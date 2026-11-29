@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Buy a Solana token in several smaller swaps over time (TWAP-style) via Jupiter to cut price impact.",
   "scripts": {
-    "buy": "node split-buy.mjs"
+    "buy": "node split-buy.mjs",
+    "floor": "node floor-buy.mjs"
   },
   "dependencies": {
     "@solana/web3.js": "^1.98.0",
