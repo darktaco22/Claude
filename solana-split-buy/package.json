@@ -1,0 +1,15 @@
+{
+  "name": "solana-split-buy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Buy a Solana token in several smaller swaps over time (TWAP-style) via Jupiter to cut price impact.",
+  "scripts": {
+    "buy": "node split-buy.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0",
+    "dotenv": "^16.4.5"
+  }
+}
