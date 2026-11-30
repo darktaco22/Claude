@@ -1,0 +1,131 @@
+# Solana Yield Router: research notes
+
+Collected 2026-11-29/30 from live public APIs (DefiLlama, Hyperliquid, Pacifica, Gate, Meteora) and web sources.
+All returns are historical and gross of tax. "Net" means after modeled trading costs.
+
+## Bottom line
+
+Nothing tested makes money "no matter what". What holds up:
+
+| Strategy | Return seen | Consistency | Main risks | Verdict |
+|---|---|---|---|---|
+| USDC lending (Kamino, Jupiter Lend) | 4-9%/yr | Every day | Protocol hack, withdrawal queue at high utilization, RWA credit risk in curated vaults | **Base layer** |
+| Cross-exchange funding spread (short on Hyperliquid/Pacifica, long on Gate) | ~4-11%/yr on notional net, ~6-17% on capital at 3x | Positive in nearly every month for WIF, BONK, FARTCOIN | Exchange counterparty risk, one leg liquidated in a spike, regime change, regional access | **Best opportunity found** |
+| Same-exchange funding arb (spot + short perp) | SOL +1.2%/yr over 12 months; several negative months | Poor | Funding flips negative | Only in bursts |
+| JitoSOL/SOL leverage loop (Kamino Multiply) | Staking ~5% vs SOL borrow 4.7-5.7% now | Spread is ~0 or negative | Borrow-rate inversion, liquidation | **Dead right now**, watch only |
+| Meteora stable/LST pairs | 0.2-1.5% fee APR | - | - | Not worth it |
+| Meteora SOL-USDC tight bins | 40-170% fee APR (gross) | - | Losses to price moves (adverse selection) likely eat most of it | Needs its own backtest before any use |
+| Lending rotation (move USDC weekly to best pool) | 8.43% vs 8.40% for best single pool | - | - | Small gain; mostly value is avoiding bad pools |
+
+## Scale check
+
+"A few dollars a day" = about $3/day = about $1,100/yr.
+
+- At 6-8%/yr (lending): about $14,000-18,000 of capital.
+- At ~10%/yr (lending + funding spreads, blended): about $11,000.
+- With $1,000: expect roughly $0.15-0.30/day.
+
+## 1. Funding rates (12 months, Hyperliquid)
+
+| Coin | Avg funding | % of hours positive | Worst month | Best month |
+|---|---|---|---|---|
+| SOL | +1.2%/yr | 65% | Feb −18% | Aug +9% |
+| JUP | −0.2%/yr | 68% | Nov −15% | Sep +13% |
+| BONK | +1.5%/yr | 76% | Jul −24% | Sep +16% |
+| WIF | +3.9%/yr | 84% | Mar −26% | Sep +14% |
+
+Blogs quote 10-30%/yr for funding arb. That is bull-market data. Context: SOL is about $72 now.
+
+## 2. Cross-exchange funding spreads (the real finding)
+
+Gate's funding runs structurally below the on-chain perps venues (Hyperliquid, and Pacifica, which runs on Solana).
+Being short where funding is high and long where it is low collects the gap, with no price exposure.
+
+Rules modeled: every 8h, pick the side from the trailing 7-day mean spread (no look-ahead); only switch when it is
+beyond 0.3 bp per 8h; 0.04% cost per leg per trade; costs charged on every entry, flip and exit. About 165 days.
+
+Net %/yr on notional:
+
+| Coin | Hyperliquid−Gate | Pacifica−Gate | Hyperliquid−Pacifica |
+|---|---|---|---|
+| FARTCOIN | **+11.3** (0 flips) | **+8.7** (0 flips) | +2.5 |
+| BONK | **+8.9** | +1.8 | **+8.7** |
+| WIF | **+6.5** | **+5.8** (0 flips) | −0.4 |
+| JUP | +5.2 | −0.3 | +2.0 |
+| SOL | +2.6 | +4.1 | +0.7 |
+| PENGU | +2.3 | +3.9 | +2.1 |
+
+Every single month was positive for FARTCOIN Hyperliquid−Gate, WIF Pacifica−Gate and BONK Hyperliquid−Gate.
+
+Caveats:
+- The 0.3 bp threshold was picked after looking at two values. That's mild overfitting; re-test it on new data.
+- Return on capital depends on leverage per leg: 3x per leg means about 1.5x the notional return, but a 30%+ spike can
+  liquidate the short leg unless margin is moved between exchanges. Memecoins do move 30% in a day.
+- Two exchanges = two counterparty risks. Gate is a centralized exchange. Hyperliquid isn't on Solana.
+- Binance and Bybit APIs are geo-blocked from this server; Gate and OKX worked. Check what's legal where you live.
+- Gate history API only goes back 180 days.
+
+Data endpoints:
+- Hyperliquid: `POST https://api.hyperliquid.xyz/info {"type":"fundingHistory","coin":"WIF","startTime":ms}` (hourly)
+- Pacifica: `GET https://api.pacifica.fi/api/v1/funding_rate/history?symbol=WIF&limit=4000&cursor=` (hourly)
+- Gate: `GET https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract=WIF_USDT&from=&to=` (8h, 180 days max)
+- OKX: `GET https://www.okx.com/api/v5/public/funding-rate-history?instId=SOL-USDT-SWAP`
+
+## 3. Lending and staking (DefiLlama, live)
+
+- Staked SOL (JitoSOL, JupSOL, INF, mSOL): 4.6-5.5%, paid in SOL.
+- USDC: Jupiter Lend 4.8% ($459M), Kamino main 6.6% at 92% utilization, curated/RWA Kamino vaults 6-8.4%.
+- SOL borrow: Kamino 4.66% (87% util), Jupiter Lend 5.1-5.7%. That's why loops are dead.
+- High utilization (90%+) means you may not be able to withdraw instantly. Score it.
+- Rates spike briefly to 15-20% when utilization jumps. A watcher could catch these, but they last days.
+
+Data: `https://yields.llama.fi/pools`, `https://yields.llama.fi/lendBorrow`, `https://yields.llama.fi/chart/{pool}`.
+
+## 4. Protocol risk (DefiLlama hacks API)
+
+62 hacks involving Solana are listed. Recent: Drift $295M (Apr 2026, admin/upgrade hijack via durable nonces, 2-of-5
+multisig with no timelock), BonkDAO $20M (malicious governance proposal), Raydium AMM $1.3M (infinite mint), FlashTrade,
+DefiTuna, Loopscale, Bullpen. Meteora had a $1.5M impersonation incident in Jan 2026.
+
+Risk-score inputs worth automating: admin key / multisig threshold / timelock on program upgrades, exploit history,
+TVL trend (fast outflows), utilization, audit count, how long the protocol has existed.
+
+Data: `https://api.llama.fi/hacks`.
+
+## 5. Meteora DLMM (live, top 500 pools by TVL)
+
+- Stable-stable pairs: 0-0.3% fee APR. LST pairs: 0.6-1.5%.
+- SOL-USDC: 42-172% fee APR depending on bin step. Gross only. A tight-bin LP is effectively selling volatility; the
+  losses from price moving through the range need a proper backtest before trusting any of that.
+
+Data: `https://dlmm.datapi.meteora.ag/pools?page=1&page_size=100` (fees and volume by window, TVL, bin step).
+
+## 6. Things looked at and rejected
+
+- "Free MEV/sniper/copy" bots on GitHub: often wallet drainers or fake stars.
+- Copy-trading top pump.fun wallets by raw PnL: insiders, latency, bait wallets, luck.
+- LST discount arbitrage: Sanctum's delayed unstake has a 0.1% fee and a 2-3 day wait; no persistent discount found.
+- Jupiter Perps: charges borrow fees instead of paying funding, so it can't be the "collect funding" leg.
+
+## Open questions for the next round
+
+1. Hyperliquid/Pacifica vs OKX spreads (OKX history is shorter; check depth).
+2. Real liquidation risk: replay the worst 1-day moves against a 2x and 3x short leg.
+3. A Meteora SOL-USDC LP backtest with real price path (fees minus losses from price moves).
+4. Pacifica fees, margin rules, and how fast USDC can be moved between venues.
+5. Whether Drift relaunched and what its funding looks like now.
+
+## Sources
+
+- https://thehackernews.com/2026/04/drift-loses-285-million-in-durable.html
+- https://decrypt.co/363087/solana-drift-protocol-exploited-285-million
+- https://trmlabs.com/resources/blog/north-korean-hackers-attack-drift-protocol-in-285-million-heist
+- https://github.com/psyto/yogi
+- https://kamino.com/docs/products/multiply/concepts
+- https://sanctum.so/blog/swap-vs-unstake-sol-lst-cheapest-exit
+- https://madeonsol.com/blog/meteora-dlmm-pools-explained
+- https://defillama.com/protocol/meteora
+- https://solanacompass.com/news/solana-perp-platforms-cross-108-trillion-in-cumulative-volume-second-globally
+- https://perpfinder.com/chains/solana
+- https://www.chaincatcher.com/en/article/2299452
+- https://cryptobriefing.com/jupiter-exchange-hits-4b-weekly-volume-leads-solana-perps-market/
