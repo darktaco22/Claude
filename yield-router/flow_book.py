@@ -108,7 +108,7 @@ def run(state, lend_apy, alert=None):
     except Exception as e:
         print('narrative scan:', e); nar = dict(topics=[], picks=[])
     n_open = sum(1 for p in F['positions'].values() if p.get('kind') == 'narrative')
-    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in F['positions'] and x['mint'] not in recent and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 300]:
+    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in F['positions'] and x['mint'] not in recent and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150]:
         if n_open >= C['narrative_slots']: break
         usd = min(F['working'], C['narrative_usd'])
         if usd < 10 or not p['price']: break

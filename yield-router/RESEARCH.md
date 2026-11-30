@@ -597,3 +597,16 @@ prices re-checked ~2 hours later: top 10 by organic flow score avg −1.84% (28%
 organic buy pressure did not separate winners from losers; everything drifted down with the market. Small sample (one
 2-hour window); the hourly tracker keeps logging flow snapshots for a longer test. (The run was cut at 2 hours by the
 session's background-job limit.)
+
+## Round 19: first live paper chunk (2h, 2026-11-30 18:50-20:43 UTC) and adjustments
+
+Live short-term trader, $1,000, real Jupiter quotes, 2-minute exit checks: value $988.45 (−$11.55). Trades: PQC (revival,
++282% before entry) stopped at −26% (−$12.90) after 48 min; open: MYRO (revival, +130% before entry) +13.8%, NIO
+(linked to the generic topic 'video') −1.1%, Squishy (revival, +124% before entry) −9.6%. Trending-runner side idle
+(cold market). Narrative candidates logged 173, re-priced ~1.8h later: the 4 worst (Anthropic copy −98%, SI −86%,
+Jensenstein −49%, Castillero −38%) all failed the checks; winners blocked mainly by the liquidity floor (RSA-2048
++55% earlier, QUANT +15%).
+Adjustments: (1) common-English-word filter for topics (title-case headlines made 'like', 'video', 'right', 'prime',
+'fort' look like names); (2) narrative entries only if up < 150% in 24h (was 300%: PQC); (3) liquidity floor $8k ->
+$4k, relying on the live trader's real-quote price-impact cap (5%) for tradability. Kept: rug / serial-launcher checks.
+Richer candidate logging (link type, 24h move, liquidity, competitors) active from chunk 2 for the next evaluation.

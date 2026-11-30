@@ -143,7 +143,7 @@ def scan(S):
     nar = narrative_scan.scan()
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent
-              and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 300][:max(0, R['nar_slots'] - n_nar)]:
+              and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150][:max(0, R['nar_slots'] - n_nar)]:
         open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})")
     S['scans'] += 1; S['last_scan'] = now()
     S['last_topics'] = [t['topic'] for t in nar['topics'][:10]]
