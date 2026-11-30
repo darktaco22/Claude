@@ -27,6 +27,9 @@ PRE = 'mixamorig:'
 MOVES = {
     # stances and footwork
     'guard': ('13_17', 20, 50, None, None),
+    'advance': ('17_10', 132, 152, None, None),       # boxer's shuffle forward, ~0.55 m, no turn
+    'advance_long': ('17_10', 129, 158, None, None),
+    'retreat': ('17_10', 438, 458, None, None),       # shuffle back, ~0.55 m
     'bounce': ('14_01', 0, 40, None, None),
     'feint': ('76_02', 120, 200, None, None),
     'circle': ('76_03', 60, 140, None, None),
@@ -78,7 +81,8 @@ MOVES = {
 }
 
 # moves whose mocap root wanders (the actor drifted around the capture stage): keep most of them in place
-TRAVEL = {'fall_back': 0.55, 'fall_face': 0.6, 'flip_fall': 0.6, 'block_high': 0.05, 'block_tight': 0.05, 'guard': 0.15, 'bounce': 0.2, 'feint': 0.4, 'circle': 0.5, 'duck': 0.2, 'duck_under': 0.25, 'flurry': 0.5}
+TRAVEL = {'jump_kick': 0.45, 'flying_kick': 0.5, 'spin_kick': 0.5, 'jump_spin_kick': 0.5, 'kickflip': 0.55,
+          'fall_back': 0.55, 'fall_face': 0.6, 'flip_fall': 0.6, 'block_high': 0.05, 'block_tight': 0.05, 'guard': 0.15, 'bounce': 0.2, 'feint': 0.4, 'circle': 0.5, 'duck': 0.2, 'duck_under': 0.25, 'flurry': 0.5}
 
 # how each strike lands (mocap velocity at contact is noisy): sideways whip and lift, by move
 STYLE = {
@@ -86,6 +90,21 @@ STYLE = {
     'spin_kick': {'lat': 0.8}, 'jump_spin_kick': {'lat': 0.8}, 'kickflip': {'up': 0.6},
     'uppercut': {'up': 0.85, 'lat': 0.0}, 'knee': {'up': 0.5}, 'front_kick': {'lat': 0.0}, 'front_kick_l': {'lat': 0.0},
     'jab': {'lat': 0.1}, 'cross': {'lat': 0.15}, 'jab_cross': {'lat': 0.15}, 'body_shot': {'lat': 0.2},
+}
+
+TRACK = ('advance', 'advance_long', 'retreat', 'guard', 'bounce', 'feint', 'circle', 'duck', 'duck_under', 'block_high', 'block_tight')
+
+# knobs the automatic review (review.py) turns between passes
+TUNE = {
+    'smooth': {},          # (move, bone short name or '*') -> extra de-jitter sigma (frames)
+    'blend_min': {},       # move -> minimum blend-in time (s)
+    'travel': {},          # move -> root travel scale override
+    'step_at': 0.16,       # planted foot lag before a catch-up step (m)
+    'ground_margin': 0.0,  # extra lift of the soles above the floor (m)
+    'contact_margin': 0.008,
+    'mesh_margin': 0.015,
+    'mesh_iters': 3,
+    'radius_scale': 1.0,   # body capsule radii scale
 }
 
 FIGHT = []          # (time s, attacker, defender, move, kind, contact xyz)
@@ -123,11 +142,10 @@ class Clip:
         data = mocap.sample(arm, MOCAP_DIR + clip + '.bvh', f0 * 4, f1 * 4 + 1)
         self.hrot, self.hpos, self.local = data['hips_rot'], data['hips_pos'], data['local']
         self.n = len(self.hrot)
-        # normalise: start at the origin, and turn so the performer's average line of sight is -Y (yaw 0). Boxers
-        # stand bladed and turn their hips, but they always look at the opponent, so 'face=' means 'look at'.
+        # normalise: start at the origin, turned so the hips' average facing over the move is -Y (yaw 0)
         sx = sy = 0.0
         for i in range(len(self.hrot)):
-            v = look_dir(arm, self.hrot[i], self.hpos[i], self.local[i])
+            v = chest_dir(arm, self.hrot[i], self.hpos[i], self.local[i])
             sx += v.x; sy += v.y
         y0 = dir_yaw(Vector((sx, sy, 0))) if abs(sx) + abs(sy) > 1e-3 else yaw_of(arm, self.hrot[0])
         p0 = self.hpos[0].copy(); p0.z = 0
@@ -136,10 +154,9 @@ class Clip:
         self.hpos = [r @ (p - p0) + Vector((0, 0, 0)) for p in self.hpos]
         for p, q in zip(self.hpos, data['hips_pos']):
             p.z = q.z
-        # collarbones and neck: the cgspeed T-pose frame holds them in a calibration pose, so their mocap rotation
         # carries a large constant offset (30-45 deg: hunched shoulders, a craned neck). Centre them on the clip's
         # average so the character keeps its own shoulders and neck, and only the movement around it transfers.
-        for bn in (PRE + 'LeftShoulder', PRE + 'RightShoulder', PRE + 'Neck'):
+        for bn in (PRE + 'LeftShoulder', PRE + 'RightShoulder', PRE + 'Neck', PRE + 'Head'):
             qs = [l[bn] for l in self.local if bn in l]
             if not qs:
                 continue
@@ -151,20 +168,175 @@ class Clip:
             for l in self.local:
                 if bn in l:
                     l[bn] = inv @ l[bn]
-        # airborne frames: a short-legged rig must still clear the floor by as much as the performer did (x0.8);
-        # no frame may sink below the floor. The lift is smoothed so it reads as a jump, not a pop.
-        lift = []
+        # repair capture glitches: some CMU takes flip a collarbone or the neck by ~180 deg for a few frames, and
+        # single frames can spike. Axial bones far (>100 deg) from their robust average, and any one-frame spike
+        # (>45 deg from both neighbours that agree with each other), are rebuilt from the nearest good frames.
+        self.repaired = 0
+        names = set()
+        for l in self.local:
+            names |= set(l.keys())
+        for bn in names:
+            seq = [l.get(bn) for l in self.local]
+            if any(q is None for q in seq):
+                continue
+            bad = [False] * self.n
+            if bn[len(PRE):].replace('Left', '').replace('Right', '') in ('Shoulder', 'Neck', 'Head', 'Spine', 'Spine1', 'Spine2'):
+                ref = Quaternion()                     # axial bones live near their rest pose
+                for _ in range(3):
+                    acc = Quaternion((0, 0, 0, 0)); cnt = 0
+                    for q in seq:
+                        qq = q if q.dot(ref) >= 0 else -q
+                        if math.degrees(ref.rotation_difference(qq).angle) < 90:
+                            acc = acc + qq; cnt += 1
+                    if cnt:
+                        ref = acc.normalized()
+                lim_ = 60 if 'Shoulder' in bn else 75 if bn.endswith('Head') else 100   # beyond: capture error
+                for i, q in enumerate(seq):
+                    d = math.degrees(ref.rotation_difference(q if q.dot(ref) >= 0 else -q).angle)
+                    if min(d, 360 - d) > lim_:
+                        bad[i] = True
+            for i in range(1, self.n - 1):
+                a_, b_, c_ = seq[i - 1], seq[i], seq[i + 1]
+                da = math.degrees(a_.rotation_difference(b_).angle); dc = math.degrees(c_.rotation_difference(b_).angle)
+                dac = math.degrees(a_.rotation_difference(c_).angle)
+                da, dc, dac = min(da, 360 - da), min(dc, 360 - dc), min(dac, 360 - dac)
+                if da > 45 and dc > 45 and dac < 30:
+                    bad[i] = True
+            for i in range(1, self.n - 2):               # two-frame spikes
+                a_, d_ = seq[i - 1], seq[i + 2]
+                dad = math.degrees(a_.rotation_difference(d_).angle); dad = min(dad, 360 - dad)
+                for j in (i, i + 1):
+                    dj = math.degrees(a_.rotation_difference(seq[j]).angle); dj = min(dj, 360 - dj)
+                    if dad < 30 and dj > 50:
+                        bad[j] = True
+            if not any(bad):
+                continue
+            good = [i for i in range(self.n) if not bad[i]]
+            if not good:
+                continue
+            for i in range(self.n):
+                if not bad[i]:
+                    continue
+                lo = max([g for g in good if g < i], default=None)
+                hi = min([g for g in good if g > i], default=None)
+                if lo is None:
+                    q = seq[hi]
+                elif hi is None:
+                    q = seq[lo]
+                else:
+                    q2 = seq[hi] if seq[hi].dot(seq[lo]) >= 0 else -seq[hi]
+                    q = seq[lo].slerp(q2, (i - lo) / (hi - lo))
+                self.local[i][bn] = q.copy()
+                self.repaired += 1
+        # collarbones and neck: the cgspeed T-pose frame holds them in a calibration pose, so their mocap rotation
+        # collarbones: keep a third of their motion (they follow the arm; the capture's clavicle markers are the
+        # least reliable on the body, and full mocap clavicles hunch stylised shoulders)
+        for l in self.local:
+            for bn in (PRE + 'LeftShoulder', PRE + 'RightShoulder'):
+                if bn in l:
+                    q = l[bn] if l[bn].w >= 0 else -l[bn]
+                    l[bn] = Quaternion().slerp(q, 0.35)
+        # a neck carrying a big twist with the head counter-twisting (a capture artefact: the world head is fine)
+        # is folded into the head, so neither joint holds an impossible rotation for the limits to break
+        nb, hb_ = arm.data.bones.get(PRE + 'Neck'), arm.data.bones.get(PRE + 'Head')
+        if nb is not None and hb_ is not None:
+            Rh = (nb.matrix_local.to_3x3().inverted() @ hb_.matrix_local.to_3x3()).to_quaternion()
+            for l in self.local:
+                qn, qh = l.get(nb.name), l.get(hb_.name)
+                if qn is None or qh is None:
+                    continue
+                qn_ = qn if qn.w >= 0 else -qn
+                if qn_.angle > math.radians(60):
+                    l[hb_.name] = (Rh.inverted() @ qn_ @ Rh) @ qh
+                    l[nb.name] = Quaternion()
+        # de-jitter: CMU hand and head markers wobble; a light gaussian over frames (hands stronger) keeps the
+        # motion and removes single-frame flips
+        for bn in list(self.local[0].keys()) if self.local else []:
+            sig = 2.0 if bn.endswith('Hand') else 0.8
+            short = bn[len(PRE):]
+            sig += TUNE['smooth'].get((move, short), 0.0) + TUNE['smooth'].get((move, '*'), 0.0)
+            R_ = max(3, int(math.ceil(2.5 * sig)))
+            ks = [math.exp(-0.5 * (j / sig) ** 2) for j in range(-R_, R_ + 1)]
+            src = [l.get(bn) for l in self.local]
+            if any(q is None for q in src):
+                continue
+            for i in range(self.n):
+                acc = Quaternion((0, 0, 0, 0)); ws = 0.0
+                for j, w in zip(range(-R_, R_ + 1), ks):
+                    q = src[max(0, min(self.n - 1, i + j))]
+                    acc = acc + (q if q.dot(src[i]) >= 0 else -q) * w
+                    ws += w
+                self.local[i][bn] = acc.normalized()
+        # neck and head, last: follow the capture's frame-to-frame motion (continuous by construction), while
+        # being eased back inside a natural range (neck 40 deg, head 60 deg from rest). Large capture errors on
+        # these joints then show up as a calm head, never as a snap.
+        for bn, lim in ((PRE + 'Neck', 40.0), (PRE + 'Head', 60.0), (PRE + 'LeftShoulder', 25.0), (PRE + 'RightShoulder', 25.0)):
+            raw = [l.get(bn) for l in self.local]
+            if any(q is None for q in raw):
+                continue
+            out = []
+            for i, q in enumerate(raw):
+                tgt = _clamp_angle(q if q.w >= 0 else -q, lim)
+                if i == 0:
+                    cur = tgt
+                else:
+                    a_ = raw[i - 1]
+                    b_ = q if q.dot(a_) >= 0 else -q
+                    d = a_.inverted() @ b_
+                    cur = out[-1] @ d
+                    if cur.dot(tgt) < 0:
+                        tgt = -tgt
+                    cur = cur.slerp(tgt, 0.2)
+                    cur = _clamp_angle(cur if cur.w >= 0 else -cur, lim * 1.15)
+                out.append(cur.normalized())
+            for i in range(self.n):
+                self.local[i][bn] = out[i]
+        # grounding: whenever the performer stood on the floor, put this rig's lowest foot point exactly at its
+        # rest height (proportions differ, so scaled hips alone leave feet 3-5 cm in or above the floor); in the
+        # air, clear the floor by as much as the performer did (x0.8). Smoothed so it never pops.
+        footb = [b for b in arm.data.bones if b.name[len(PRE):] in ('LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase')]
+        sole = sole_samples(arm)
+        rest_low = min(p.z for p in (arm.data.bones[bn].matrix_local @ q for bn, q in sole)) if sole else \
+            (min(min(b.head_local.z, b.tail_local.z) for b in footb) if footb else 0.0)
+        rest_low = max(0.0, rest_low) + TUNE['ground_margin']
+        corr = []
         for i in range(self.n):
             pts = fk(arm, self.hrot[i], self.hpos[i], self.local[i])
-            low = min(min(h.z, tl.z) for h, tl in pts.values())
+            ls = lowest_sole(arm, fk.mats)
+            low_feet = ls if ls is not None else (min(min(pts[b.name][0].z, pts[b.name][1].z) for b in footb) if footb else 0.0)
+            low_all = min(min(h.z, tl.z) for h, tl in pts.values())
             sl = data['src_low'][i]
-            want = 0.8 * sl if sl > 0.08 else 0.0
-            lift.append(max(0.0, want - low, -low))
-        k = 3
+            if sl < 0.06:                                 # standing, crouching, lying: feet (or body) on the floor
+                c_ = rest_low - low_feet
+                c_ = max(c_, -low_all)                    # but never push any part through the floor
+            else:
+                c_ = max(rest_low + 0.8 * sl - low_feet, -low_all)
+            corr.append(c_)
+        k = 2
         for i in range(self.n):
-            win = lift[max(0, i - k):i + k + 1]
-            self.hpos[i].z += max(lift[i], sum(win) / len(win))
+            win = corr[max(0, i - k):i + k + 1]
+            self.hpos[i].z += sum(win) / len(win)
+        self.rest_low = rest_low
 
+        # final orientation: the clean-up passes above (repair, shoulder centring, de-jitter) move the shoulders and
+        # with them the chest's facing, so square the move to its average chest facing once more, at the very end
+        def _chest_yaws():
+            out_ = []
+            for i in range(self.n):
+                v = chest_dir(arm, self.hrot[i], self.hpos[i], self.local[i])
+                a_ = dir_yaw(v)
+                out_.append((a_ + math.pi) % (2 * math.pi) - math.pi)
+            return out_
+        cy = _chest_yaws()
+        mx = sum(math.cos(a_) for a_ in cy); my = sum(math.sin(a_) for a_ in cy)
+        mean = math.atan2(my, mx)
+        if abs(mean) > 0.01:
+            r2 = rotz(-mean)
+            p0 = self.hpos[0].copy()
+            self.hrot = [r2 @ m for m in self.hrot]
+            self.hpos = [Vector(((r2 @ (p - p0)).x, (r2 @ (p - p0)).y, p.z)) for p in self.hpos]
+            cy = _chest_yaws()
+        self.cyaw = cy
         # strike frame: the moment of full extension (largest horizontal reach from the hips) near the marked frame
         if self.strike is not None:
             best, bi = -1.0, self.strike
@@ -208,6 +380,47 @@ def fk(arm, hrot, hpos, local):
     return out
 
 
+SOLE = {}
+
+
+def sole_samples(arm, per_foot=60):
+    """Vertices of the shoes / paws (skinned mostly to Foot or ToeBase), stored in their bone's rest space, so the
+    real lowest point of the feet can be found for any pose (the mesh reaches below the foot bones)."""
+    if arm.name in SOLE:
+        return SOLE[arm.name]
+    inv = arm.matrix_world.inverted()
+    out = []
+    for ob in arm.children_recursive:
+        if ob.type != 'MESH' or ob.hide_render:
+            continue
+        names = {g.index: g.name for g in ob.vertex_groups}
+        mw = inv @ ob.matrix_world
+        buckets = {}
+        for v in ob.data.vertices:
+            if not v.groups:
+                continue
+            g = max(v.groups, key=lambda g_: g_.weight)
+            bn = names.get(g.group, '')
+            if bn[len(PRE):] in ('LeftFoot', 'RightFoot', 'LeftToeBase', 'RightToeBase') and g.weight > 0.4:
+                buckets.setdefault(bn, []).append(mw @ v.co)
+        for bn, pts in buckets.items():
+            pts.sort(key=lambda p: p.z)
+            pick = pts[:max(8, len(pts) // 4)]          # the lower quarter: soles, toe tips, heels
+            step = max(1, len(pick) // per_foot)
+            b = arm.data.bones[bn]
+            mi = b.matrix_local.inverted()
+            out.extend((bn, mi @ p) for p in pick[::step])
+    SOLE[arm.name] = out
+    return out
+
+
+def lowest_sole(arm, mats):
+    s = sole_samples(arm)
+    if not s:
+        return None
+    return min((mats[bn] @ p).z for bn, p in s if bn in mats)
+
+
 def look_dir(arm, hr, hp, loc):
     """Horizontal direction the character is looking (head forward): where a fighter's opponent is."""
     fk(arm, hr, hp, loc)
@@ -217,6 +430,18 @@ def look_dir(arm, hr, hp, loc):
     f = fk.mats[b.name].to_3x3() @ b.matrix_local.to_3x3().inverted() @ Vector((0, -1, 0))
     f = Vector((f.x, f.y, 0))
     return f.normalized() if f.length > 1e-4 else facing(arm, hr)
+
+
+def chest_dir(arm, hr, hp, loc):
+    """Horizontal forward of the chest (perpendicular to the shoulder line): boxers' hips stand bladed, but the
+    chest and the eyes stay on the opponent."""
+    pts = fk(arm, hr, hp, loc)
+    l, r = pts.get(PRE + 'LeftArm'), pts.get(PRE + 'RightArm')
+    if l is None or r is None:
+        return facing(arm, hr)
+    f = Vector((0, 0, 1)).cross(r[0] - l[0])
+    f = Vector((f.x, f.y, 0))
+    return f.normalized() if f.length > 1e-5 else facing(arm, hr)
 
 
 def dir_yaw(v):
@@ -246,12 +471,18 @@ def leg_ik(arm, hr, loc, mats, targets):
         a, b = (K - H).length, (A - K).length
         d = max(abs(a - b) + 1e-3, min(a + b - 1e-3, (F - H).length))
         u = (F - H).normalized()
-        n = (A - H).cross(K - H)
-        if n.length < 1e-6:
-            n = (A - H).cross(Vector((1, 0, 0)))
-        v = n.cross(u).normalized()
-        if v.dot(K - H) < 0:
-            v = -v
+        # the knee keeps pointing where it pointed (forward, as fallback when the leg is straight): no flips
+        kv = (K - H) - u * (K - H).dot(u)
+        fwd = (hr @ arm.data.bones[PRE + 'Hips'].matrix_local.to_3x3().inverted()) @ Vector((0, -1, 0))
+        fv = fwd - u * fwd.dot(u)
+        if kv.length < 0.03 * a or (fv.length > 1e-6 and kv.dot(fv) < 0):
+            v = fv
+        else:
+            w = min(1.0, kv.length / (0.15 * a))
+            v = kv.normalized() * w + (fv.normalized() if fv.length > 1e-6 else kv.normalized()) * (1 - w)
+        if v.length < 1e-6:
+            continue
+        v = v.normalized()
         ca = (a * a + d * d - b * b) / (2 * a * d)
         ca = max(-1.0, min(1.0, ca))
         Kn = H + u * a * ca + v * a * math.sqrt(max(0.0, 1 - ca * ca))
@@ -323,12 +554,24 @@ def _swing_twist(q):
     return q @ tw.inverted(), tw
 
 
+def _soft(x, lim):
+    """Smooth saturation: ~x for small x, approaches lim without a kink (no snapping at the limit)."""
+    if lim <= 0:
+        return 0.0
+    k = 0.75 * lim                               # linear below 75 % of the limit
+    if abs(x) <= k:
+        return x
+    s = 1 if x > 0 else -1
+    return s * (k + (lim - k) * math.tanh((abs(x) - k) / (lim - k)))
+
+
 def _clamp_angle(q, maxdeg):
     if q.w < 0:
         q = -q
-    if q.angle <= math.radians(maxdeg):
+    a = q.angle
+    if a < 1e-6:
         return q
-    return Quaternion(q.axis, math.radians(maxdeg))
+    return Quaternion(q.axis, _soft(a, math.radians(maxdeg)))
 
 
 def limit_pose(arm, loc):
@@ -348,9 +591,11 @@ def limit_pose(arm, loc):
             rv = sw.axis * sw.angle if sw.angle > 1e-6 else Vector()
             a = rv.dot(h)
             off = rv - h * a
-            a = max(math.radians(lo), min(math.radians(hi), a))
-            if off.length > math.radians(omax):
-                off = off.normalized() * math.radians(omax)
+            mid = math.radians((lo + hi) / 2.0)
+            half = math.radians((hi - lo) / 2.0)
+            a = mid + _soft(a - mid, half)
+            if off.length > 1e-6:
+                off = off.normalized() * _soft(off.length, math.radians(omax))
             nv = h * a + off
             sw2 = Quaternion(nv.normalized(), nv.length) if nv.length > 1e-6 else Quaternion()
             out[bn] = sw2 @ _clamp_angle(tw, tmax)
@@ -394,19 +639,78 @@ def arm_ik(arm, loc, mats, side, target, pole):
     return loc
 
 
+def _fit_advance(F, adv):
+    """Aim and scale an inserted advance so it starts where the fighter is and ends where its attack begins."""
+    nxt = adv.auto_advance
+    live = [s_ for s_ in F.segs if s_.t < adv.t and s_ is not adv]
+    if not live:
+        return
+    prev = max(live, key=lambda s_: s_.t)
+    a = prev.pose(adv.t, F._warp, True)[1]
+    b = nxt.pose(nxt.t, F._warp, True)[1]
+    v = Vector((b.x - a.x, b.y - a.y, 0))
+    # moving away from the opponent: back-pedal (retreat) instead of walking off with your back turned
+    tgt = getattr(nxt, 'target', None)
+    if tgt is not None:
+        op = tgt.where_static(adv.t)
+        toward = Vector((op.x - a.x, op.y - a.y, 0))
+        going_in = not (toward.length > 1e-3 and v.dot(toward) < 0)
+        # pick the clip whose own travel (in its normalised space, chest facing -Y) goes the right way
+        best = None
+        for mv in ('advance', 'retreat'):
+            cc = clip(F.arm, mv)
+            fwd = -(cc.hpos[-1].y - cc.hpos[0].y)          # > 0: travels the way the chest faces
+            if (fwd > 0) == going_in:
+                best = cc
+        if best is not None and best is not adv.c:
+            adv.c = best
+            adv.speed = (best.n - 1) / 30.0 / max(0.2, adv.t1 - adv.t)
+    c = adv.c
+    L = Vector((c.hpos[-1].x - c.hpos[0].x, c.hpos[-1].y - c.hpos[0].y)).length
+    if v.length < 1e-3 or L < 1e-3:
+        return
+    trav = Vector((c.hpos[-1].x - c.hpos[0].x, c.hpos[-1].y - c.hpos[0].y))
+    adv.yaw = math.atan2(v.y, v.x) - math.atan2(trav.y, trav.x)
+    adv.track = None
+    if v.length / L > 1.35:                       # a stride stretched further skates: cover the rest by blending
+        pass
+    adv.travel = min(1.35, v.length / L)
+    adv.off = Vector((a.x, a.y, 0))
+
+
 class Seg:
     def __init__(self, t, c, yaw, off, speed=1.0, blend=0.15, travel=1.0, i0=0):
+        travel = TUNE['travel'].get(c.move, travel)
+        blend = max(blend, TUNE['blend_min'].get(c.move, 0.0))
         self.t, self.c, self.yaw, self.off, self.speed, self.blend, self.travel, self.i0 = t, c, yaw, off, speed, blend, travel, i0
         self.t1 = t + (c.n - 1 - i0) / 30.0 / speed
         self.anchored = False
         self.is_attack = False
+        self.track = None             # a Fighter: keep facing its opponent while this move plays
+        self.target = None            # attacks: who, and when the blow lands (to re-square after it)
+        self.auto_advance = None      # footwork inserted to close distance: the attack segment it leads into
+        self.t_strike = None
+        self._rs_angle = None
 
-    def pose(self, t, warp=None):
+    def pose(self, t, warp=None, static=False):
+        if self.track is not None and not static:
+            yaw = self.track._track_yaw(t, self)
+            saved, self.yaw = self.yaw, yaw
+            try:
+                hr, hp, loc = self.pose(t, warp, static=True)
+            finally:
+                self.yaw = saved
+            # keep the chest on the opponent: take out most of the clip's own turning away from its average
+            i = self.i0 + int(round(((warp(t) - warp(self.t)) if warp else (t - self.t)) * 30 * self.speed))
+            dy = self.c.cyaw[max(0, min(self.c.n - 1, i))]
+            return rotz(-0.65 * dy) @ hr, hp, loc
         if warp is not None:
             i = self.i0 + int(round((warp(t) - warp(self.t)) * 30 * self.speed))
         else:
             i = self.i0 + int(round((t - self.t) * 30 * self.speed))
         hr, hp, loc = self.c.at(i)
+        if self.auto_advance is not None:          # footwork: keep the chest on the line of travel/opponent
+            hr = rotz(-0.7 * self.c.cyaw[max(0, min(self.c.n - 1, i))]) @ hr
         if self.travel != 1.0:
             hp = Vector((hp.x * self.travel, hp.y * self.travel, hp.z))
         r = rotz(self.yaw)
@@ -420,6 +724,9 @@ class Fighter:
         self.hits = []                 # dicts, see hit()
         self.stops = []                # hit-stop times (this fighter's blow connected)
         self.plant = True              # planted-foot IK and catch-up steps
+        lb = arm.data.bones.get(PRE + 'LeftLeg')
+        if lb is not None and lb.length < 0.1:
+            self.plant = False         # stubby legs (the cat): IK on a 5 cm shin flips; feet are paws anyway
         self.strikes = []              # connecting blows, for close_gaps()
         self.guards = []               # (t0, t1) high-guard windows (arm IK)
         # which way local X bends the knee back / lifts the thigh forward on this rig (rest pose, facing -Y)
@@ -456,6 +763,8 @@ class Fighter:
             travel = TRAVEL.get(move, 1.0)
         s = Seg(t, c, yaw, off, speed, blend, travel)
         s.anchored = at is None                      # continues from the previous move: moves with it
+        if move in TRACK and getattr(self, 'opponent', None) is not None:
+            s.track = self                           # stance, footwork, ducks, guards: keep squared up
         self.segs.append(s)
         self.segs.sort(key=lambda s_: s_.t)
         return s
@@ -532,14 +841,40 @@ class Fighter:
         off = Vector((tgt.x - tipw.x, tgt.y - tipw.y, 0))
         if reach:
             off -= Vector((want.x, want.y, 0)).normalized() * reach
+        if me is not None and getattr(self, 'auto_footwork', True):
+            st0 = r @ c.hpos[max(0, i0)]
+            need = (Vector((off.x + st0.x, off.y + st0.y)) - Vector((me.x, me.y))).length
+            pv = before[-1]
+            earliest = pv.t + 0.3
+            if pv.t_strike is not None:
+                earliest = max(earliest, pv.t_strike + 0.2)       # let the previous blow land and recoil first
+            for h in self.hits:                                  # and never step in while being hit
+                if h['t'] < t0:
+                    earliest = max(earliest, h['t'] + 0.4)
+            room = t0 - earliest
+            if need > 0.22 and room > 0.28:
+                ac = clip(self.arm, 'advance')
+                dur = min(room, max(0.3, need / 1.4))
+                adv = Seg(t0 - dur, ac, 0.0, Vector((me.x, me.y, 0)), (ac.n - 1) / 30.0 / dur, 0.15, 1.0)
+                adv.auto_advance = s_next = None
+                adv.anchored = True
+                self.segs.append(adv)
+                self._pending_adv = adv
         if me is not None:                      # stepping in: blend over a time that fits the distance covered
             st = r @ c.hpos[i0]
             step = (Vector((off.x + st.x, off.y + st.y)) - Vector((me.x, me.y))).length
-            blend = max(blend, min(0.45, step / 2.2, (c.strike - i0) / 30.0 / speed * 0.8))
+            blend = max(blend, min(0.55, step / 1.8, (c.strike - i0) / 30.0 / speed * 0.85))
             if step > 0.6:
                 print('CHOREO WARN %s %s at %.2f: lunges %.2f m in %.2f s (stage them closer)' % (self.name, move, t_strike, step, blend))
         s = Seg(t0, c, yaw, off, speed, blend, TRAVEL.get(move, 1.0), i0)
         s.is_attack = True
+        s.target, s.t_strike = target, t_strike
+        adv = getattr(self, '_pending_adv', None)
+        if adv is not None:
+            adv.auto_advance = s
+            s.blend = 0.12
+            self._pending_adv = None
+            _fit_advance(self, adv)
         self.segs.append(s)
         self.segs.sort(key=lambda s_: s_.t)
         FIGHT.append((t_strike, self.name, target.name, move, 'kick' if 'Foot' in c.limb else 'punch', tuple(tgt)))
@@ -658,7 +993,7 @@ class Fighter:
             yaw = math.atan2(direction.y, direction.x) - math.atan2(travel.y, travel.x)
         else:
             yaw = yaw_of(self.arm, hr)
-        s = Seg(t, c, yaw, Vector((hp.x, hp.y, 0)), speed, 0.08, TRAVEL.get(move, 1.0))
+        s = Seg(t, c, yaw, Vector((hp.x, hp.y, 0)), speed, 0.18, TRAVEL.get(move, 1.0))
         s.anchored = True
         self.segs.append(s)
         self.segs.sort(key=lambda s_: s_.t)
@@ -666,23 +1001,77 @@ class Fighter:
         return s
 
     # ---------------------------------------------------------------- evaluation
-    def pose_at(self, t):
+    def _track_yaw(self, t, seg):
+        """Yaw that keeps this move squared up to the opponent (averaged over +-0.1 s so it turns smoothly)."""
+        op = self.opponent
+        acc = Vector()
+        for dt in (-0.1, 0.0, 0.1):
+            tt = max(seg.t, t + dt)
+            me = seg.pose(tt, None, static=True)[1] + self._hit_offsets(tt)[0] + self._sep(tt)
+            ohp = op.where_static(tt)
+            v = Vector((ohp.x - me.x, ohp.y - me.y, 0))
+            if v.length > 1e-4:
+                acc += v.normalized()
+        if acc.length < 1e-4:
+            return seg.yaw
+        return dir_yaw(acc)
+
+    def pose_at(self, t, static=False):
         """Blended pose (hips world rot, hips pos, local quats) at time t, without hit reactions."""
         live = [s for s in self.segs if s.t <= t]
         if not live:
             s = self.segs[0]
-            return s.pose(s.t, self._warp)
+            return s.pose(s.t, self._warp, static)
         cur = live[-1]
-        hr, hp, loc = cur.pose(t, self._warp)
+        hr, hp, loc = cur.pose(t, self._warp, static)
+        if not static:
+            hr = self._resquare(cur, t, hr, hp, loc)
         if len(live) > 1 and t - cur.t < cur.blend:
             prev = live[-2]
             w = (t - cur.t) / cur.blend
             w = w * w * (3 - 2 * w)
-            phr, php, ploc = prev.pose(min(t, prev.t1), self._warp)
-            hr = phr.to_quaternion().slerp(hr.to_quaternion(), w).to_matrix()
+            phr, php, ploc = prev.pose(t, self._warp, static)          # (the clip holds its last frame itself)
+            if not static:
+                phr = self._resquare(prev, t, phr, php, ploc)
+            qa_, qb_ = phr.to_quaternion(), hr.to_quaternion()
+            if qa_.dot(qb_) < 0:
+                qb_.negate()
+            hr = qa_.slerp(qb_, w).to_matrix()
             hp = php.lerp(hp, w)
-            loc = {k: ploc.get(k, Quaternion()).slerp(q, w) for k, q in loc.items()}
+            nl = {}
+            for k, q in loc.items():
+                q0 = ploc.get(k, Quaternion())
+                nl[k] = q0.slerp(q if q0.dot(q) >= 0 else -q, w)
+            loc = nl
         return hr, hp, loc
+
+    def _resquare(self, seg, t, hr, hp, loc):
+        """After a blow lands, turn the body back square to the target (in place, about the hips) over 0.35 s.
+        The angle is measured once, on the move's landing pose (mid-air chest directions flip), then eased in."""
+        if seg is None or seg.target is None or seg.t_strike is None or t < seg.t_strike + 0.1:
+            return hr
+        w = min(1.0, (t - seg.t_strike - 0.1) / 0.35)
+        w = w * w * (3 - 2 * w)
+        if getattr(seg, '_rs_angle', None) is None:
+            tl = max(seg.t_strike + 0.12, seg.t1 - 0.02)
+            lhr, lhp, lloc = seg.pose(tl, self._warp, True)
+            ohp = seg.target.where_static(tl)
+            me = lhp + self._hit_offsets(tl)[0] + self._sep(tl)
+            v = Vector((ohp.x - me.x, ohp.y - me.y, 0))
+            c = chest_dir(self.arm, lhr, lhp, lloc)
+            if v.length < 0.05:
+                seg._rs_angle = 0.0
+            else:
+                d = math.atan2(v.y, v.x) - math.atan2(c.y, c.x)
+                seg._rs_angle = (d + math.pi) % (2 * math.pi) - math.pi
+        return rotz(seg._rs_angle * w) @ hr
+
+    def where_static(self, t):
+        """Where the body really is (pushes and spacing included), without tracking or re-squaring: safe to call
+        from another fighter's facing logic."""
+        hr, hp, loc = self.pose_at(t, static=True)
+        push, _, _ = self._hit_offsets(t)
+        return hp + push + self._sep(t)
 
     def where(self, t):
         """pose_at plus the push of hits already taken (where the body really is)."""
@@ -712,7 +1101,7 @@ class Fighter:
         """Impact envelope: 2-frame rise, overshoot, damped settle."""
         if dt < 0:
             return 0.0
-        return (1 - math.exp(-dt * 45)) * math.exp(-dt * k) * math.cos(dt * w)
+        return (1 - math.exp(-dt * 18)) * math.exp(-dt * k) * math.cos(dt * w)
 
     @staticmethod
     def _slow(dt, rise=22.0, decay=3.2):
@@ -760,8 +1149,8 @@ class Fighter:
             right = h['face'].cross(Z).normalized()          # the fighter's right
             for sd, sgn in (('Left', -1), ('Right', 1)):
                 outv = right * sgn
-                add(rots, sd + 'Arm', Quaternion(axis, -whip * 1.3))
-                add(rots, sd + 'ForeArm', Quaternion(axis, -whip * 0.9))
+                add(rots, sd + 'Arm', Quaternion(axis, -whip * 0.8))
+                add(rots, sd + 'ForeArm', Quaternion(axis, -whip * 0.45))
                 # flail: the arm swings out and up, the side the blow travels toward swings more
                 bias = 1.0 + 0.6 * (sgn * -h['lat'])
                 add(rots, sd + 'Arm', Quaternion(outv.cross(Z).normalized(), -flail * bias))
@@ -821,47 +1210,59 @@ class Fighter:
         return hr, hp, limit_pose(self.arm, loc)
 
     # ---------------------------------------------------------------- feet
-    STEP_AT = 0.11          # m of drift before a foot steps
-    STEP_T = 0.2            # s per step
-    LIFT = 0.07             # m foot lift at mid-step
+    STEP_AT = 0.16          # m a planted foot may lag the body before it steps
+    STEP_T = 0.17           # s per step
+    LIFT = 0.06             # m foot lift at mid-step
 
     def _feet(self, t, hr, hp, loc, o, st, oz=0.0):
-        """Planted-foot IK with catch-up steps. o: the root offset the mocap does not know about (push + spacing).
-        Each foot carries how much of that offset it has caught up with (st[side]['s']); the foot is drawn at
-        (mocap position - o + s), so a foot that has not stepped stays planted on the floor."""
+        """Foot contact: a foot that is down stays exactly where it landed (two-bone leg IK), whatever the body does
+        (moves joining, pushes, spacing, turning to face the opponent). When the body has moved too far from a
+        planted foot, it takes a quick step (lift and place). When the mocap lifts a foot, it is released smoothly."""
         arm = self.arm
-        pts = fk(arm, hr, hp, loc)
+        fk(arm, hr, hp, loc)
         mats = dict(fk.mats)
         targets = {}
         for sd in ('Left', 'Right'):
             fb = PRE + sd + 'Foot'
             if fb not in mats or PRE + sd + 'UpLeg' not in mats or PRE + sd + 'Leg' not in mats:
                 return loc
-            S = st.setdefault(sd, {'s': o.copy(), 'step': None})
-            ank = mats[fb].translation
-            grounded = ank.z < arm.data.bones[fb].head_local.z + 0.06        # ankle near its standing height
-            if not grounded:                         # in the air (kicks, jumps): the foot drifts back under the body
-                S['step'] = None
-                g = o - S['s']
-                if g.length > 0.025:
-                    g = g.normalized() * 0.025
-                S['s'] = S['s'] + g
-            elif S['step'] is not None:
-                ts, a, b = S['step']
-                u = (t - ts) / self.STEP_T
-                if u >= 1:
-                    S['s'] = b.copy(); S['step'] = None
-                else:
-                    w = u * u * (3 - 2 * u)
-                    S['s'] = a.lerp(b, w)
-                    S['lift'] = self.LIFT * math.sin(math.pi * u)
+            ank = mats[fb].translation.copy()
+            S = st.setdefault(sd, {'lock': None, 'step': None, 'rel': None})
+            down = ank.z < arm.data.bones[fb].head_local.z + 0.045
             other = st.get('Right' if sd == 'Left' else 'Left')
-            lag = o - S['s']
-            if grounded and S['step'] is None and lag.length > self.STEP_AT and not (other and other.get('step')):
-                # step to where the body is going, a little past it
-                S['step'] = (t, S['s'].copy(), o + lag.normalized() * 0.04)
-            lift = S.get('lift', 0.0) if S['step'] is not None else 0.0
-            targets[sd] = ank - o + S['s'] + Vector((0, 0, lift - oz))      # the knees take the dip, not the feet
+            lift = 0.0
+            if down:
+                if S['lock'] is None:
+                    S['lock'] = ank.copy()
+                    S['rel'] = None
+                if S['step'] is not None:
+                    ts, a_, b_ = S['step']
+                    u = (t - ts) / self.STEP_T
+                    if u >= 1:
+                        S['lock'] = b_.copy(); S['step'] = None
+                    else:
+                        w = u * u * (3 - 2 * u)
+                        S['lock'] = a_.lerp(b_, w)
+                        lift = self.LIFT * math.sin(math.pi * u)
+                gap = Vector((ank.x - S['lock'].x, ank.y - S['lock'].y, 0))
+                if S['step'] is None and gap.length > TUNE['step_at'] and not (other and other.get('step')):
+                    dst = Vector((ank.x, ank.y, ank.z)) + gap.normalized() * 0.04
+                    S['step'] = (t, S['lock'].copy(), dst)
+                tgt = Vector((S['lock'].x, S['lock'].y, ank.z + lift))
+            else:
+                if S['lock'] is not None:
+                    S['rel'] = (t, S['lock'].copy())
+                    S['lock'] = None; S['step'] = None
+                tgt = ank
+                if S['rel'] is not None:
+                    u = (t - S['rel'][0]) / 0.12
+                    if u < 1:
+                        w = u * u * (3 - 2 * u)
+                        p0 = S['rel'][1]
+                        tgt = Vector((p0.x, p0.y, ank.z)).lerp(ank, w)
+                    else:
+                        S['rel'] = None
+            targets[sd] = tgt
         return leg_ik(arm, hr, loc, mats, targets)
 
     # ---------------------------------------------------------------- baking
@@ -915,10 +1316,30 @@ class Fighter:
                     loc[name] = loc[name] @ (P.inverted() @ eq.to_matrix() @ P).to_quaternion()
             # feet: the root was moved by pushes and spacing, the mocap feet were not. Planted feet stay where they
             # are (leg IK) and when the body has drifted too far the fighter takes a quick step to catch up.
-            if self.plant:
+            live_ = [s_ for s_ in self.segs if s_.t <= t]
+            mv_ = live_[-1].c.move if live_ else ''
+            grounded_body = mv_ in ('fall_back', 'fall_face', 'flip_fall', 'twist_fall', 'getup_back', 'getup_face',
+                                    'dive_roll', 'backflip', 'side_flip', 'cartwheel_flip')
+            low_hips = hp.z < 0.6 * self.arm.data.bones[PRE + 'Hips'].head_local.z
+            want_ik = 1.0 if (self.plant and not grounded_body and not low_hips) else 0.0
+            ikw = feet_state.get('_w', want_ik)
+            step_w = 1.0 / (0.15 * 30)                 # foot contact fades in/out over 0.15 s, never snaps
+            ikw = min(want_ik, ikw + step_w) if want_ik > ikw else max(want_ik, ikw - step_w)
+            if self.plant and ikw > 1e-3:
                 o = push + self._sep(t)
                 o = Vector((o.x, o.y, 0))
-                loc = self._feet(t, hr, hp, loc, o, feet_state, push.z)
+                st_ = {k_: v_ for k_, v_ in feet_state.items() if k_ != '_w'}
+                ik = self._feet(t, hr, hp, loc, o, st_, push.z)
+                feet_state.update(st_)
+                if ikw < 1.0:
+                    loc = {k_: (loc[k_].slerp(q_ if loc[k_].dot(q_) >= 0 else -q_, ikw) if k_ in loc else q_)
+                           for k_, q_ in ik.items()}
+                else:
+                    loc = ik
+            elif want_ik == 0.0:
+                for k_ in [k_ for k_ in feet_state if k_ != '_w']:
+                    del feet_state[k_]                 # re-plant from scratch when they stand up again
+            feet_state['_w'] = ikw
             loc = self._apply_guard(t, hr, hp, loc)
             loc = limit_pose(self.arm, loc)
             for k, v in loc.items():
@@ -937,6 +1358,33 @@ class Fighter:
             c.update()
         arm.animation_data_create()
         return act
+
+
+def _smooth_corr(raw, f0, f1, k=6):
+    """Spacing corrections as smooth curves: a max filter (so the smoothed curve still covers every frame that
+    needed it) followed by a triangle blur. Never passes a raw single-frame spike through."""
+    dil = {}
+    for fr in range(f0 - k, f1 + k + 1):
+        best = None
+        for j in range(-k // 2, k // 2 + 1):
+            v = raw.get(fr + j)
+            if v is not None:
+                v = Vector((v[0], v[1], 0.0))
+            if v is not None and (best is None or v.length > best.length):
+                best = v
+        if best is not None:
+            dil[fr] = best
+    out = {}
+    for fr in range(f0, f1 + 1):
+        acc, ws = Vector(), 0.0
+        for j in range(-k, k + 1):
+            w = 1 - abs(j) / (k + 1)
+            acc += dil.get(fr + j, Vector()) * w
+            ws += w
+        v = acc / ws
+        if v.length > 1e-6:
+            out[fr] = Vector((v.x, v.y, 0))
+    return out
 
 
 def separate(fighters, t0, t1, min_d=0.55, radius=None, iters=3, head_r=None):
@@ -982,25 +1430,15 @@ def separate(fighters, t0, t1, min_d=0.55, radius=None, iters=3, head_r=None):
                         raw[A][fr] = raw[A].get(fr, Vector((0, 0))) - n * corr
                         raw[B][fr] = raw[B].get(fr, Vector((0, 0))) + n * corr
         for F in fighters:
-            k = 7
-            for fr in range(f0, f1 + 1):
-                acc = Vector((0, 0)); wsum = 0
-                for j in range(-k, k + 1):
-                    w = 1 - abs(j) / (k + 1)
-                    acc += raw[F].get(fr + j, Vector((0, 0))) * w; wsum += w
-                # raw correction is a minimum: keep the max of smoothed and raw so contact never interpenetrates
-                v = acc / wsum
-                r = raw[F].get(fr)
-                if r is not None and r.length > v.length:
-                    v = r
-                F.sep[fr] = F.sep.get(fr, Vector()) + Vector((v.x, v.y, 0))
+            for fr, v in _smooth_corr(raw[F], f0, f1, 7).items():
+                F.sep[fr] = F.sep.get(fr, Vector()) + v
 
 
 # ---------------------------------------------------------------- body capsules and contact
 CAPS = {}
 # radius caps: tails, capes and skirts are skinned to hips and thighs; the body inside them is much thinner
 CAP_MAX = {'Hips': 0.22, 'UpLeg': 0.14, 'Leg': 0.12, 'Spine': 0.24, 'Spine1': 0.24, 'Spine2': 0.24, 'Shoulder': 0.16,
-           'Neck': 0.12, 'Head': 0.36, 'Arm': 0.1, 'ForeArm': 0.08, 'Hand': 0.07, 'Foot': 0.1, 'ToeBase': 0.09}
+           'Neck': 0.12, 'Head': 0.42, 'Arm': 0.1, 'ForeArm': 0.08, 'Hand': 0.07, 'Foot': 0.1, 'ToeBase': 0.09}
 DEFAULT_R = {'ForeArm': 0.065, 'Arm': 0.08, 'Leg': 0.1, 'UpLeg': 0.12, 'Hand': 0.055, 'Spine1': 0.18, 'Neck': 0.08}
 
 
@@ -1049,7 +1487,7 @@ def fit_capsules(arm, pct=0.7):
         hp_ = 97 if b.name.endswith('Head') else pct * 100
         r = float(np.percentile(dist if b.name.endswith('Head') else dist[keep], hp_))
         u0, u1 = float(np.percentile(us[keep], 5)), float(np.percentile(us[keep], 95))
-        caps[b.name] = (min(r, CAP_MAX.get(b.name[len(PRE):].replace('Left', '').replace('Right', ''), 0.28)), u0, u1)
+        caps[b.name] = (min(r, CAP_MAX.get(b.name[len(PRE):].replace('Left', '').replace('Right', ''), 0.28)) * TUNE['radius_scale'], u0, u1)
     # limbs whose skin is weighted elsewhere still need a capsule (blocks land on forearms)
     for b in bones:
         base = b.name[len(PRE):].replace('Left', '').replace('Right', '')
@@ -1116,10 +1554,11 @@ def overlap(A, B, t, skip_a=(), skip_b=()):
     return best
 
 
-def resolve_contacts(fighters, t0, t1, iters=4, margin=0.008, report=True):
+def resolve_contacts(fighters, t0, t1, iters=4, margin=None, report=True):
     """Wherever two fighters' bodies overlap (a fist in a face, a shin through a hip, a head through a head),
     push them apart by the overlap plus a hair, smoothed into footwork like separate(). Blows then stop on the
     surface of the body, and blocks stop on the forearms."""
+    margin = TUNE['contact_margin'] if margin is None else margin
     f0, f1 = int(t0 * 30), int(t1 * 30)
     for F in fighters:
         if not hasattr(F, 'sep'):
@@ -1159,19 +1598,8 @@ def resolve_contacts(fighters, t0, t1, iters=4, margin=0.008, report=True):
         if n == 0:
             break
         for F in fighters:
-            k = 5
-            for fr in range(f0, f1 + 1):
-                acc, ws = Vector(), 0.0
-                for j in range(-k, k + 1):
-                    w = 1 - abs(j) / (k + 1)
-                    acc += raw[F].get(fr + j, Vector()) * w
-                    ws += w
-                v = acc / ws
-                r = raw[F].get(fr)
-                if r is not None and r.length > v.length:
-                    v = r
-                if v.length > 1e-6:
-                    F.sep[fr] = F.sep.get(fr, Vector()) + v
+            for fr, v in _smooth_corr(raw[F], f0, f1, 5).items():
+                F.sep[fr] = F.sep.get(fr, Vector()) + v
 
 
 def strike_gap(A, B, t, limb, want_dir=False):
@@ -1224,6 +1652,7 @@ def close_gaps(fighters, iters=5, want=0.004, tol=0.006, report=True):
                                 break
                     delta = best[1] - base
                     seg.off = best[1]
+                    seg._rs_angle = None
                     # moves that continue from this one (guards, reactions) travel with it, up to the next blow
                     for s2 in sorted(F.segs, key=lambda x: x.t):
                         if s2.t <= seg.t:
@@ -1238,3 +1667,132 @@ def close_gaps(fighters, iters=5, want=0.004, tol=0.006, report=True):
             print('GAPS pass %d: worst %.3f m' % (it + 1, worst))
         if worst <= tol:
             break
+
+
+def finalize_blends(fighters, max_speed=1.6, report=True):
+    """After contact solving has moved blows around, re-time every step-in: the root may travel at most
+    max_speed (m/s) between the end of the previous move and the start of the attack. If the wind-up is too short
+    for that, the attack starts earlier holding its first pose (a set-up step), never later than the previous
+    move's first 0.3 s."""
+    for F in fighters:
+        for s_ in F.segs:
+            if s_.auto_advance is not None:
+                _fit_advance(F, s_)
+    for F in fighters:
+        segs = sorted(F.segs, key=lambda s_: s_.t)
+        for k, s_ in enumerate(segs):
+            if k == 0 or s_.auto_advance is not None:
+                continue
+            prev = segs[k - 1]
+            a = prev.pose(s_.t, F._warp, True)[1]
+            b = s_.pose(s_.t, F._warp, True)[1]
+            step = Vector((b.x - a.x, b.y - a.y)).length
+            need = step / max_speed
+            if need <= s_.blend:
+                continue
+            room = (s_.t_strike - s_.t) * 0.85 if s_.t_strike is not None else 9.0
+            if need > room and s_.t_strike is not None:
+                # start earlier, holding the first frame (i0 below 0 holds frame 0 in Clip.at)
+                earliest = prev.t + 0.3
+                extra = min(need - room, max(0.0, s_.t - earliest))
+                if extra > 0:
+                    s_.i0 -= int(round(extra * 30 * s_.speed))
+                    s_.t -= extra
+                    room = (s_.t_strike - s_.t) * 0.85
+            s_.blend = max(s_.blend, min(need, room))
+            if report and need > s_.blend + 0.02:
+                print('CHOREO WARN %s %s: step-in %.2f m in %.2f s (%.1f m/s) - stage closer' % (
+                    F.name, s_.c.move, step, s_.blend, step / max(0.01, s_.blend)))
+
+
+DOWN_MOVES = ('fall_back', 'fall_face', 'flip_fall', 'twist_fall')
+
+
+def fill_gaps(fighters, t_end, idle=('guard', 'bounce')):
+    """Nobody ever freezes: wherever a fighter's last move has ended and nothing new starts, keep them in a live
+    stance squared up to their opponent (alternating guard / bounce). Fighters lying after a fall stay down."""
+    for F in fighters:
+        k = 0
+        while True:
+            segs = sorted(F.segs, key=lambda s_: s_.t)
+            gap = None
+            for i, s_ in enumerate(segs):
+                nxt = segs[i + 1].t if i + 1 < len(segs) else t_end
+                # the moment this move stops moving (later moves that started before it ended cover it)
+                end = max([x.t1 for x in segs[:i + 1]])
+                if s_.c.move in DOWN_MOVES:
+                    continue
+                if nxt - end > 0.2 and end < t_end - 0.1 and s_ is segs[-1] or (i + 1 < len(segs) and nxt - end > 0.2):
+                    gap = (end, nxt)
+                    break
+            if gap is None or k > 40:
+                break
+            mv = idle[k % len(idle)]
+            F.play(gap[0] - 0.15, mv, blend=0.2)
+            k += 1
+    return fighters
+
+
+def solve(fighters, t0, t1, radius=None, head_r=None, report=True):
+    """The whole fight pipeline, in the order that converges: fill gaps, keep bodies apart, put every blow on the
+    surface, re-time step-ins and footwork, then bake. Returns the baked actions."""
+    fill_gaps(fighters, t1)
+    separate(fighters, t0, t1, radius=radius or {}, head_r=head_r or {})
+    resolve_contacts(fighters, t0, t1, iters=8, report=report)
+    close_gaps(fighters, report=report)
+    resolve_contacts(fighters, t0, t1, iters=8, report=report)
+    close_gaps(fighters, report=report)
+    finalize_blends(fighters, report=report)
+    close_gaps(fighters, report=report)
+    for F in fighters:
+        F.arm.animation_data_create()
+    mesh_pass(fighters, t0, t1, report=report)
+    return [F.arm.animation_data.action for F in fighters]
+
+
+def mesh_pass(fighters, t0, t1, iters=None, margin=None, report=True, every=1):
+    """Final authority on overlaps: bake, then test the real skinned meshes (qa.mesh_inside_count, ray parity)
+    frame by frame; where one body is inside the other, push both apart along the line between them by the depth
+    plus a margin, as a smooth correction. Catches what bone capsules cannot (boxes on heads, capes, hair)."""
+    import bpy
+    import qa
+    iters = TUNE['mesh_iters'] if iters is None else iters
+    margin = TUNE['mesh_margin'] if margin is None else margin
+    sc = bpy.context.scene
+    f0, f1 = int(t0 * 30), int(t1 * 30)
+    for it in range(iters):
+        for F in fighters:
+            F.arm.animation_data.action = F.bake(t0, t1)
+        raw = {F: {} for F in fighters}
+        worst, n = (0.0, None), 0
+        for fr in range(f0, f1 + 1, every):
+            sc.frame_set(fr + 1)
+            dg = bpy.context.evaluated_depsgraph_get()
+            for i, A in enumerate(fighters):
+                for B in fighters[i + 1:]:
+                    pa, pb = A.where(fr / 30.0)[1], B.where(fr / 30.0)[1]
+                    if (pa - pb).length > 2.2:
+                        continue
+                    n1, d1 = qa.mesh_inside_count(A, B, dg, thresh=0.01, every=3)
+                    n2, d2 = qa.mesh_inside_count(B, A, dg, thresh=0.01, every=3)
+                    d = max(d1 if n1 > 2 else 0.0, d2 if n2 > 2 else 0.0)
+                    if d <= 0.0:
+                        continue
+                    n += 1
+                    v = Vector((pa.x - pb.x, pa.y - pb.y, 0))
+                    v = v.normalized() if v.length > 1e-4 else Vector((1, 0, 0))
+                    c = (d + margin) / 2
+                    for j in range(every):
+                        raw[A][fr + j] = raw[A].get(fr + j, Vector()) + v * c
+                        raw[B][fr + j] = raw[B].get(fr + j, Vector()) - v * c
+                    if d > worst[0]:
+                        worst = (d, (round(fr / 30.0, 2), A.name, B.name))
+        if report:
+            print('MESH pass %d: %d overlapping frames, deepest %.3f m %s' % (it + 1, n, worst[0], worst[1]))
+        if n == 0:
+            break
+        for F in fighters:
+            for fr, v in _smooth_corr(raw[F], f0, f1, 4).items():
+                F.sep[fr] = F.sep.get(fr, Vector()) + v
+    for F in fighters:
+        F.arm.animation_data.action = F.bake(t0, t1)

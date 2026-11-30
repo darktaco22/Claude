@@ -36,3 +36,16 @@ moves (push on big moments, arc for depth, low angle for heroes).
 continuing that film.
 
 "Deployed" (2.5-minute drop ship comedy): state and render plan are in `commercial/deployed/HANDOFF.md`.
+
+## Fight animation: every fight goes through the 3-pass review before anyone sees it
+
+The user found the fights "extremely buggy" when they were judged by eye from contact sheets. Rule since 2026-11-30:
+no fight animation is shown or rendered for the film until it has passed
+`commercial/memetrix3/review.py` (at least 3 passes, the 2nd and 3rd stricter):
+
+    blender -b -P commercial/memetrix3/review.py -- commercial/memetrix3/fights/<fight>.py <outdir> [--video]
+
+Each pass solves the choreography (`choreo.solve`), checks every frame (`qa.check`: facing, pops, floor, floating,
+knees, foot sliding, skinned-mesh overlap, strike contact), renders the worst frames from three angles, and turns
+knobs (`choreo.TUNE`) for the next pass. Read `review.md` and look at every `pass*_worst.jpg` before reporting; after
+the user sees a result, run the review again on whatever they flagged. Choreography lives in `fights/*.py` (build()).
