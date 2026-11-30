@@ -1,0 +1,35 @@
+625 one-second snapshots over 15.0 minutes (books_1796052457.jsonl)
+
+  coin  pair                   samples  own spreads (bps) median gap  gap>0 %  p99 gap fees 4 legs gap>fees % sim trades  avg net
+  SOL   Hyperliquid/Lighter        625      0.1 /    0.6      +0.7    76.2%    +4.1        9.0      0.00%          0    +0.0
+  SOL   Hyperliquid/Gate           625      0.1 /    1.4      +1.1    76.3%    +9.5       19.0      0.00%          0    +0.0
+  SOL   Hyperliquid/Pacifica       625      0.1 /    1.4      +0.7    72.0%    +4.7       17.0      0.00%          0    +0.0
+  SOL   Lighter/Gate               625      0.6 /    1.4      +1.7    78.1%    +9.9       10.0      0.96%          3    +1.9
+  SOL   Lighter/Pacifica           625      0.6 /    1.4      -0.1    41.4%    +2.7        8.0      0.00%          0    +0.0
+  SOL   Gate/Pacifica              625      1.4 /    1.4      +1.4    65.0%   +10.0       18.0      0.00%          0    +0.0
+  BTC   Hyperliquid/Lighter        624      0.2 /    0.5      +0.5    76.8%    +4.0        9.0      0.00%          0    +0.0
+  BTC   Hyperliquid/Gate           624      0.2 /    0.0      +1.5    95.2%   +10.8       19.0      0.00%          0    +0.0
+  BTC   Hyperliquid/Pacifica       624      0.2 /    0.2      +0.7    83.8%    +3.6       17.0      0.00%          0    +0.0
+  BTC   Lighter/Gate               625      0.5 /    0.0      +1.6    89.1%   +10.8       10.0      1.76%          5    +2.2
+  BTC   Lighter/Pacifica           625      0.5 /    0.2      +0.6    79.0%    +3.4        8.0      0.00%          0    +0.0
+  BTC   Gate/Pacifica              625      0.0 /    0.2      +1.6    97.0%   +10.2       18.0      0.00%          0    +0.0
+  PUMP  Hyperliquid/Lighter        625      3.8 /    3.8      +0.0    32.3%    +7.7        9.0      0.00%          0    +0.0
+  PUMP  Hyperliquid/Gate           625      3.8 /    3.9      +0.0    16.2%   +11.5       19.0      0.00%          0    +0.0
+  PUMP  Hyperliquid/Pacifica       625      3.8 /    3.8      +0.0     4.3%    +3.9       17.0      0.00%          0    +0.0
+  PUMP  Lighter/Gate               625      3.9 /    3.9      +0.0    49.6%   +11.6       10.0      4.48%         10    +0.8
+  PUMP  Lighter/Pacifica           625      3.8 /    3.8      +0.0     7.8%    +3.8        8.0      0.00%          0    +0.0
+  PUMP  Gate/Pacifica              625      3.9 /    3.8      +0.0    30.9%   +11.6       18.0      0.00%          0    +0.0
+  WIF   Hyperliquid/Lighter        625      5.1 /    4.4      +0.7    51.8%    +8.8        9.0      0.48%          1   -14.1
+  WIF   Hyperliquid/Gate           625      5.1 /    7.4      -4.4    14.1%    +5.9       19.0      0.00%          0    +0.0
+  WIF   Hyperliquid/Pacifica       625      5.1 /   11.7      -6.6     0.5%    -0.7       17.0      0.00%          0    +0.0
+  WIF   Lighter/Gate               625      4.4 /    7.4      -2.2    25.1%    +8.1       10.0      0.00%          0    +0.0
+  WIF   Lighter/Pacifica           625      4.4 /   11.7      -2.9    13.9%    +2.2        8.0      0.00%          0    +0.0
+  WIF   Gate/Pacifica              625      7.4 /   11.7      -7.3     3.8%    +2.9       18.0      0.00%          0    +0.0
+  ZEC   Hyperliquid/Lighter        625      0.5 /    1.5      +0.9    69.4%    +7.4        9.0      0.48%          3    +4.7
+  ZEC   Hyperliquid/Gate           625      0.5 /    0.8      +8.2    95.4%   +25.0       19.0      6.72%          8    +6.6
+  ZEC   Hyperliquid/Pacifica       625      0.5 /    0.9      +3.5    92.8%   +10.7       17.0      0.16%          0    +0.0
+  ZEC   Lighter/Gate               625      1.5 /    0.8      +9.2    97.4%   +26.3       10.0     44.48%         19    +5.6
+  ZEC   Lighter/Pacifica           625      1.5 /    0.9      +4.5    99.4%    +9.4        8.0      3.68%          3    +3.0
+  ZEC   Gate/Pacifica              625      0.8 /    0.9      +4.6    92.0%   +21.1       18.0      3.36%          8    +7.1
+
+  gap = buy at one venue's ask and sell at the other's bid at the same second (bps of price). Negative = no free money.

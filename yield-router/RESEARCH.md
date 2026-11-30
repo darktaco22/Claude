@@ -436,3 +436,22 @@ Circulating / total supply (Jupiter, 2026-11-30; lower = more supply still to co
 MET 57%, KMNO 61%, ZEC / WIF / BONK 100%. The revenue tokens all still have half or more of supply locked or held
 back, which can weigh on price during a bull run (as JUP's unlocks did until June 2026). Check unlock calendars before
 adding real money.
+
+## Round 12: second-to-5-minute high-leverage trading (`micro_backtest.py`, `micro_sampler.py`, `micro_spreads.py`)
+
+1. Fade / follow big 1-minute moves (Hyperliquid 1m candles, last 3.5 days, 8 coins; rule picked on the first half,
+   scored on the second). A first run showed 100% win rates: a look-ahead bug (signal used the candle containing the
+   entry). Fixed results: with market-order fees (9 bps round trip) every coin loses (−0.7 to −16 bps/trade); at zero
+   fees a few show +1 to +7 bps over 14-38 trades (noise). Leverage: 20x −11% to −97%; 50-100x mostly wiped out.
+2. Funding-hour capture (hold the receiving side :58 to :02): Hyperliquid funding is ~0.1 bps/hour vs 1-3 bps of
+   price noise and 9 bps of fees. Negative on every coin.
+3. Cross-exchange gaps (best bid/ask every second for 15 min on Hyperliquid, Lighter, Gate, Pacifica; SOL, BTC,
+   PUMP, WIF, ZEC): SOL/BTC gaps 0.5-2 bps median vs 8-19 bps for 4 taker legs. The only "profitable" pair, ZEC
+   Lighter/Gate (gap > fees 44% of the time), is the USDC/USDT exchange rate: 1 USDC = 1.00102 USDT on Gate (+10.2 bps),
+   ZEC gap median +10.1 bps. Gate's ticker matched its live book (median +0.7 bps). Not capturable without paying
+   the same basis to convert stablecoins.
+4. Structural: Lighter's zero-fee accounts delay taker orders 300 ms; Hyperliquid's validators sit in AWS Tokyo
+   (2-3 ms for co-located firms vs 100+ ms from here). Sub-second gaps go to co-located market makers.
+
+Conclusion: no edge for second-to-5-minute leveraged trading from retail infrastructure; leverage multiplies the
+fee drag. The tested strategies that worked stay at hours-to-months horizons (funding gap, hedged stacking, stages).
