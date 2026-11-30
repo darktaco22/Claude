@@ -27,6 +27,12 @@ def get(url):
     except Exception: return None
 
 
+def token_list(url):
+    """A Jupiter token list, or [] when the API answers with an error object (rate limit, outage)."""
+    d = get(url)
+    return [t for t in d if isinstance(t, dict) and t.get('id')] if isinstance(d, list) else []
+
+
 def legit(t, now):
     a = t.get('audit') or {}; tags = set(t.get('tags') or [])
     fp = (t.get('firstPool') or {}).get('createdAt')
@@ -59,16 +65,16 @@ def flow(t):
 def scan():
     now = dt.datetime.now(dt.timezone.utc)
     toks = {}
-    for t in get('https://lite-api.jup.ag/tokens/v2/tag?query=verified') or []:   # full verified universe
+    for t in token_list('https://lite-api.jup.ag/tokens/v2/tag?query=verified'):   # full verified universe
         if (t.get('mcap') or 0) >= 5e6 and (t.get('liquidity') or 0) >= 2.5e5: toks[t['id']] = t
     for l in LISTS:
-        for t in get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100') or []:
+        for t in token_list(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100'):
             toks[t['id']] = t
     # also always include the plan's coins
     try:
         for c in json.load(open(os.path.join(HERE, 'plan.json')))['coins'].values():
             if c['mint'] not in toks:
-                r = get(f"https://lite-api.jup.ag/tokens/v2/search?query={c['mint']}")
+                r = token_list(f"https://lite-api.jup.ag/tokens/v2/search?query={c['mint']}")
                 if r: toks[c['mint']] = r[0]
     except Exception:
         pass

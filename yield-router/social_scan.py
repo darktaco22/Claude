@@ -33,22 +33,27 @@ def get(url, js=True):
 def trending_lists():
     lists = collections.defaultdict(set); info = {}
     for w in ('1h', '6h', '24h'):
-        for t in get(f'https://lite-api.jup.ag/tokens/v2/toptrending/{w}?limit=100') or []:
+        lst = get(f'https://lite-api.jup.ag/tokens/v2/toptrending/{w}?limit=100')
+        for t in (lst if isinstance(lst, list) else []):
+            if not isinstance(t, dict) or 'id' not in t: continue
             lists[t['id']].add(f'jupiter {w}'); info[t['id']] = (t.get('symbol'), t.get('name'))
-        d = get(f'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={w}&include=base_token') or {}
-        for p in d.get('data', []):
+        d = get(f'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={w}&include=base_token')
+        for p in (d.get('data') or [] if isinstance(d, dict) else []):
             m = p['relationships']['base_token']['data']['id'].replace('solana_', ''); lists[m].add(f'geckoterminal {w}')
         time.sleep(2.2)
-    cg = get('https://api.coingecko.com/api/v3/search/trending') or {}
-    cg_syms = {c['item']['symbol'].upper(): i + 1 for i, c in enumerate(cg.get('coins', []))}
-    for c in get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=50&offset=0&includeNsfw=false') or []:
+    cg = get('https://api.coingecko.com/api/v3/search/trending')
+    cg_syms = {c['item']['symbol'].upper(): i + 1 for i, c in enumerate(cg.get('coins', []) if isinstance(cg, dict) else [])}
+    live = get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=50&offset=0&includeNsfw=false')
+    for c in (live if isinstance(live, list) else []):
+        if not isinstance(c, dict) or 'mint' not in c: continue
         lists[c['mint']].add('pump.fun live'); info.setdefault(c['mint'], (c.get('symbol'), c.get('name')))
     dex = {}
     for kind, url in (('community takeover', 'https://api.dexscreener.com/community-takeovers/latest/v1'),
                       ('paid profile', 'https://api.dexscreener.com/token-profiles/latest/v1'),
                       ('paid boost', 'https://api.dexscreener.com/token-boosts/top/v1')):
-        for x in get(url) or []:
-            if x.get('chainId') == 'solana': dex.setdefault(x['tokenAddress'], set()).add(kind)
+        lst = get(url)
+        for x in (lst if isinstance(lst, list) else []):
+            if isinstance(x, dict) and x.get('chainId') == 'solana' and x.get('tokenAddress'): dex.setdefault(x['tokenAddress'], set()).add(kind)
     return lists, info, cg_syms, dex
 
 
