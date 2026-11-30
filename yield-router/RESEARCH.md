@@ -588,3 +588,12 @@ cryptography" + social), with 'claude' and 'musk' as related topics; Israel/Iran
 Not adopted yet (candidates): local sentence embeddings for semantic matching (solana-narrative-scanner), bundle /
 linked-wallet detection (gem-search), KOL wallet tracking (kol-quest), outcome-based weight learning once enough
 narrative trades are logged.
+
+## Round 18: buy-pressure forward test (`flow_scanner.py --loop / --eval`)
+
+8 snapshots, 15 minutes apart (2026-11-30 ~17:25-19:10 UTC, Sunday evening, extreme fear), ~12 legit coins each,
+prices re-checked ~2 hours later: top 10 by organic flow score avg −1.84% (28% up), bottom 10 −1.88% (28% up), all
+−1.74% (28% up). No coin had consistent buy pressure (>= 1.15 in 1h, 6h and 24h) in any snapshot. In a cold market,
+organic buy pressure did not separate winners from losers; everything drifted down with the market. Small sample (one
+2-hour window); the hourly tracker keeps logging flow snapshots for a longer test. (The run was cut at 2 hours by the
+session's background-job limit.)
