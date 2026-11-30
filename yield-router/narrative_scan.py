@@ -4,7 +4,10 @@
    channels, Google Trends (daily US searches), CoinGecko trending, X via J7Tracker (if j7_feed.py runs). A topic's
    score = number of different source types mentioning it, plus how often it appears.
 2. Coins: for each top topic, search DexScreener and Jupiter for Solana tokens whose name or symbol contains it.
-3. Organic / safety checks for new coins (they can't have weeks of history):
+3. Organic / safety checks for new coins (they can't have weeks of history). Two presets in checks(): 'strict' and
+   'loose' (default, plan.json -> flow_chaser.narrative_checks). For new coins, mint and freeze authority disabled is
+   never loosened; the loose preset lets verified tokens >= 90 days old keep them (bridged / tokenized / issuer assets).
+   Strict preset:
      mint and freeze authority disabled; liquidity >= $20k; market cap >= $50k; trading >= 30 minutes;
      holders >= 200; top holders <= 35%; creator holds <= 5%; creator launched <= 10 other tokens (serial launchers);
      Jupiter organic score >= 30; >= 15 organic buyers in 6h; organic buys >= sells (1h or 6h).
@@ -27,7 +30,14 @@ monday tuesday wednesday thursday friday saturday sunday watcherguru lunarcrush 
 just state states digital strategy group company companies inc corp capital labs network protocol foundation team
 president minister government official officials ceo chief sources source social mentions mention category
 cryptocurrency cryptocurrencies asset assets index bullish bearish analysts analyst updates performance pumpfun
-three four five real prediction predictions things know backed trump-backed'''.split())
+three four five real prediction predictions things know backed trump-backed your you our their'''.split())
+
+
+NEG = re.compile(r'\b(crash\w*|plung\w*|halve[sd]?|collaps\w*|hack\w*|exploit\w*|drain\w*|lawsuit|sued|sues|fraud|scam|'
+                 r'rug\w*|dump\w*|sell-?off|liquidat\w*|bankrupt\w*|probe|charged|arrest\w*|delist\w*|ban(?:s|ned)?|outage|tumbl\w*|sink\w*|slump\w*)\b', re.I)
+POS = re.compile(r'\b(surg\w*|soar\w*|rall\w*|jump\w*|record|launch\w*|partner\w*|approv\w*|breakthrough|wins?|reclaims?|'
+                 r'listing|lists|adopt\w*|bull\w*|gain\w*|tops|beats?|raises?|funding|deal)\b', re.I)
+MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSOL', 'MSOL', 'JUPSOL', 'XBTC', 'ZBTC'}
 
 
 def phrases(text):
@@ -53,11 +63,13 @@ def google_trends(geo='US'):
 
 
 def topics():
-    src = collections.defaultdict(set); count = collections.Counter(); example = {}
+    src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0])
+    def mood(p, text):
+        tone[p][0] += len(NEG.findall(text)); tone[p][1] += len(POS.findall(text))
     for s, title, full in SS.news_items():
-        for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title)
+        for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, title)
     for ch, post in SS.telegram_posts():
-        for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120])
+        for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
     for geo in ('US', 'GB'):
         for title, traffic, heads in google_trends(geo):
             ps = {title.lower()} | phrases(title) | set().union(*[phrases(h) for h in heads[:2]]) if heads else {title.lower()} | phrases(title)
@@ -80,7 +92,9 @@ def topics():
     for p, s in src.items():
         if len(p) < 4 or p.isdigit(): continue
         score = 2 * len(s) + min(count[p], 8)
-        if len(s) >= 2 or count[p] >= 3: ranked.append(dict(topic=p, score=score, sources=sorted(s), mentions=count[p], example=example.get(p, '')))
+        neg, pos = tone[p]
+        if len(s) >= 2 or count[p] >= 3: ranked.append(dict(topic=p, score=score, sources=sorted(s), mentions=count[p], example=example.get(p, ''),
+                                                            negative=neg > pos, tone=f'{pos} positive / {neg} negative words'))
     ranked.sort(key=lambda r: -r['score'])
     # drop single words already covered by a stronger 2-word topic
     out, seen = [], set()
@@ -106,24 +120,41 @@ def search(term):
     return [t for t in jt.values() if any(w in (t.get('name') or '').lower() or w in (t.get('symbol') or '').lower() for w in words)]
 
 
-def checks(t, now):
-    a = t.get('audit') or {}; s1 = t.get('stats1h') or {}; s6 = t.get('stats6h') or {}
+STRICT = dict(liq=2e4, mcap=5e4, age_h=0.5, holders=200, top=35, dev_pct=5, dev_mints=10, organic=30, buyers6h=15, flow='1h_or_6h')
+LOOSE = dict(liq=8e3, mcap=2.5e4, age_h=0.25, holders=75, top=55, dev_pct=10, dev_mints=50, organic=10, buyers6h=4, flow='any',
+             issuer_ok=True)   # verified tokens >= 90 days old may keep mint/freeze (bridged / tokenized / issuer assets)
+
+
+def limits():
+    """Thresholds from plan.json -> flow_chaser.narrative_checks ('strict', 'loose' or a dict); default loose."""
+    try:
+        c = json.load(open(os.path.join(HERE, 'plan.json')))['flow_chaser'].get('narrative_checks', 'loose')
+    except Exception:
+        c = 'loose'
+    return STRICT if c == 'strict' else LOOSE if c == 'loose' else {**LOOSE, **c}
+
+
+def checks(t, now, L=None):
+    L = L or limits()
+    a = t.get('audit') or {}; s1 = t.get('stats1h') or {}; s6 = t.get('stats6h') or {}; s24 = t.get('stats24h') or {}
     fp = (t.get('firstPool') or {}).get('createdAt')
     age_h = (now - dt.datetime.fromisoformat(fp.replace('Z', '+00:00'))).total_seconds() / 3600 if fp else 0
-    bo, so = s1.get('buyOrganicVolume') or 0, s1.get('sellOrganicVolume') or 0
-    bo6, so6 = s6.get('buyOrganicVolume') or 0, s6.get('sellOrganicVolume') or 0
+    up = lambda s: (s.get('buyOrganicVolume') or 0) >= (s.get('sellOrganicVolume') or 0) and (s.get('buyOrganicVolume') or 0) > 0
+    flow_ok = (up(s1) or up(s6)) if L['flow'] == '1h_or_6h' else (up(s1) or up(s6) or up(s24) or (s1.get('numNetBuyers') or 0) > 0)
     c = {
-        'mint/freeze off': bool(a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled')),
-        'liquidity >= $20k': (t.get('liquidity') or 0) >= 2e4,
-        'mcap >= $50k': (t.get('mcap') or 0) >= 5e4,
-        'age >= 30 min': age_h >= 0.5,
-        'holders >= 200': (t.get('holderCount') or 0) >= 200,
-        'top holders <= 35%': (a.get('topHoldersPercentage') or 100) <= 35,
-        'creator holds <= 5%': (a.get('devBalancePercentage') or 0) <= 5,
-        'creator launched <= 10 tokens': (a.get('devMints') or 0) <= 10 or age_h > 24 * 30,
-        'organic score >= 30': (t.get('organicScore') or 0) >= 30,
-        '>= 15 organic buyers (6h)': (s6.get('numOrganicBuyers') or 0) >= 15,
-        'organic buys >= sells (1h or 6h)': (bo >= so and bo > 0) or (bo6 >= so6 and bo6 > 0),
+        'mint/freeze off': bool(a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled'))
+                           or (L.get('issuer_ok') and t.get('isVerified') and age_h >= 24 * 90),   # new coins: never loosened
+        'not a stablecoin': not ({'stablecoin'} & set(t.get('tags') or [])) and (t.get('symbol') or '').upper() not in ('USD1', 'USDC', 'USDT', 'PYUSD', 'USDS', 'USDG'),
+        f"liquidity >= ${L['liq'] / 1e3:.0f}k": (t.get('liquidity') or 0) >= L['liq'],
+        f"mcap >= ${L['mcap'] / 1e3:.0f}k": (t.get('mcap') or 0) >= L['mcap'],
+        f"age >= {L['age_h'] * 60:.0f} min": age_h >= L['age_h'],
+        f"holders >= {L['holders']}": (t.get('holderCount') or 0) >= L['holders'],
+        f"top holders <= {L['top']}%": (a.get('topHoldersPercentage') or 100) <= L['top'],
+        f"creator holds <= {L['dev_pct']}%": (a.get('devBalancePercentage') or 0) <= L['dev_pct'],
+        f"creator launched <= {L['dev_mints']} tokens": (a.get('devMints') or 0) <= L['dev_mints'] or age_h > 24 * 30,
+        f"organic score >= {L['organic']}": (t.get('organicScore') or 0) >= L['organic'],
+        f">= {L['buyers6h']} organic buyers (6h)": (s6.get('numOrganicBuyers') or 0) >= L['buyers6h'],
+        'buying >= selling': flow_ok,
     }
     return c, age_h
 
@@ -134,12 +165,15 @@ def scan(n_topics=15):
     picks, seen = [], set()
     for tp in tops:
         for t in search(tp['topic']):
-            if t['id'] in seen: continue
+            if t['id'] in seen or (t.get('symbol') or '').upper() in MAJORS: continue
             seen.add(t['id'])
             c, age_h = checks(t, now)
+            c['topic news not negative'] = not tp.get('negative')
             s1 = t.get('stats1h') or {}; s24 = t.get('stats24h') or {}
             picks.append(dict(mint=t['id'], sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'],
                               ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
+                              issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
+                              tags=[x for x in (t.get('tags') or []) if x in ('rwa', 'stocks', 'prestocks', 'verified')],
                               price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
                               organic=t.get('organicScore'), buyers1h=s1.get('numOrganicBuyers'),
                               ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
@@ -157,11 +191,11 @@ if __name__ == '__main__':
     s = scan()
     print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC\n\nTOP TOPICS (news, Telegram, Google Trends, CoinGecko, X via J7):")
     for t in s['topics']:
-        print(f"  {t['score']:3}  {t['topic']:28} {', '.join(t['sources']):40} e.g. {t['example'][:70]}")
+        print(f"  {t['score']:3}  {t['topic']:28} {', '.join(t['sources']):40} {'NEGATIVE ' if t['negative'] else ''}e.g. {t['example'][:60]}")
     ok = [p for p in s['picks'] if p['ok']]
     print(f"\nCOINS THEMED ON THOSE TOPICS: {len(s['picks'])} found, {len(ok)} pass every organic / safety check")
     for p in ok[:15]:
-        print(f"  PASS {p['sym'][:10]:10} topic '{p['topic']}'  age {p['age_h']:.0f}h  mcap ${(p['mcap'] or 0) / 1e3:,.0f}k  liq ${(p['liq'] or 0) / 1e3:,.0f}k  "
+        print(f"  PASS {p['sym'][:10]:10} {'(issuer-controlled ' + '/'.join(p['tags']) + ') ' if p['issuer'] else ''}topic '{p['topic']}'  age {p['age_h']:.0f}h  mcap ${(p['mcap'] or 0) / 1e3:,.0f}k  liq ${(p['liq'] or 0) / 1e3:,.0f}k  "
               f"holders {p['holders']}  organic buyers 1h {p['buyers1h']}  buy/sell 1h {p['ratio1h']:.2f}  1h {p['chg1h'] or 0:+.1f}%")
     near = [p for p in s['picks'] if not p['ok']][:12]
     print("\n  closest misses:")

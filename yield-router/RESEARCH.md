@@ -532,3 +532,14 @@ selling > buying, low organic score, mint/freeze still on (bridged assets like W
 The vast majority of topic coins are tiny copies (< $20k liquidity, < 200 holders).
 No history exists to backtest this; the tracker logs every scan to tracker_data/narrative_snapshots.jsonl so picks
 can be scored later (price 1h / 6h / 24h after).
+
+Loosened narrative checks (2026-11-30, at the user's request; preset 'loose' in plan.json, 'strict' still available):
+liquidity >= $8k, mcap >= $25k, age >= 15 min, holders >= 75, top holders <= 55%, creator holds <= 10%, creator
+launched <= 50 tokens, organic score >= 10, >= 4 organic buyers in 6h, buying >= selling in any window. Kept: mint and
+freeze authority off for new coins (the main rug-pull path); exception only for Jupiter-verified tokens >= 90 days old
+(bridged / tokenized / issuer assets). Added: skip topics whose headlines are mostly negative (crash, plunge, hack,
+exploit, lawsuit...), skip wrapped majors (cbBTC, ETH, LSTs).
+Finding: even loose, the themed new coins fail because they have no real trading (organic score 0, a handful of
+traders); a 61h-old "WLFI" copy from a creator with 17,071 launches was correctly rejected. Result today: 1 pass,
+ANTHROPIC (verified PreStocks tokenized pre-IPO share, 115k holders, $893k liquidity, positive headlines). WLFI topics
+were flagged negative ("halves in weekend plunge"). First narrative paper trade: ANTHROPIC $50 at $71.34.
