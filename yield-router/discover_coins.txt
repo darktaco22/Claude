@@ -1,36 +1,36 @@
 32 verified Solana tokens (mcap >= $10M, liquidity >= $500k, age >= 270d, organic score >= 40), 2026-11-30.
 'vs SOL' = performance relative to holding SOL over the window (180 days, or ~120 for tokens without a perp).
 
-  token      name                    vs SOL 90d vs SOL from high  holders organic top10%     mcap     liq  perp   rev30  score
-  MPLX       Metaplex Token           +159%      +155%      -36%   27,586      75     69 $    25M $  1.9M    no   $0.1M  +7.34
-  JUICED     JUICED                    +97%       +37%       -0%    3,733      66     35 $    38M $ 38.2M    no       -  +4.21
-  CASH       CASH                       +4%       +44%       -1%  803,481      95     77 $   136M $  7.7M    no       -  +3.64
-  JUP        Jupiter                   +34%       +61%      -33%  835,591      97     15 $   799M $  4.4M   yes   $0.0M  +3.58
-  TSLAx      Tesla xStock               -1%       +58%       -8%   68,945      90     63 $    95M $  2.1M    no       -  +3.47
-  AAPLx      Apple xStock              +18%       +64%       -0%   54,055      54     94 $    55M $  0.6M    no       -  +3.12
-  ONyc       OnRe Tokenized Reinsur    +10%       +48%       -0%    9,084      75     88 $   263M $  1.9M    no       -  +2.93
-  SPYx       SP500 xStock               +1%       +38%       -7%   85,777      73     66 $    70M $  2.6M    no       -  +2.53
-  ZEC        Zcash                     +28%       +28%      -55%  147,788      95     36 $    85M $  3.3M   yes       -  +1.86
-  KMNO       Kamino                    +46%       +35%      -54%   56,249      71     53 $   139M $  2.5M    no       -  +1.63
-  PUMP       Pump                      +70%       -14%      -59%  456,433      97     60 $   937M $ 30.7M   yes   $0.0M  +1.63
-  PRIME                                 -0%       +47%       -1%    1,689      42     94 $   127M $  7.5M    no       -  +1.63
-  HYPE       HYPE                       -2%       +13%      -32%   86,096      92     24 $    44M $  4.9M   yes       -  +1.57
-  MET        Meteora                   +24%       +14%      -65%   44,087      93     27 $    92M $  1.6M   yes   $0.2M  +0.71
-  NVDAx      NVIDIA xStock             -29%        -1%      -37%  232,631      91     59 $    78M $  2.4M    no       -  +0.45
-  GRIFFAIN   test griffain.com         +17%       +28%      -60%   51,126      59     48 $    10M $  0.7M   yes       -  +0.25
-  $WIF       dogwifhat                 -19%        +1%      -47%  269,427      70     33 $   139M $  4.2M    no       -  -0.28
-  MEW        cat in a dogs world       -31%        +2%      -47%  158,902      67     56 $    27M $  6.5M    no       -  -0.62
-  BIRB       Moonbirds                 -37%       +27%      -46%   16,402      61     88 $    16M $  1.1M    no       -  -0.64
-  SPX        SPX6900 (Wormhole)        -10%       -29%      -62%   82,286      75     16 $    21M $  2.0M   yes       -  -1.22
-  GOAT       Goatseus Maximus          -17%       +12%      -72%   89,012      50     46 $    12M $  1.2M   yes       -  -1.55
-  PENGU      Pudgy Penguins            -34%       -28%      -67%  562,712      80     37 $   335M $  1.4M   yes       -  -1.70
-  BOME       BOOK OF MEME               +0%       -26%      -63%   93,304      52     15 $    32M $  9.5M   yes       -  -1.70
-  MOODENG    Moo Deng                  -35%        +3%      -72%   94,192      55     45 $    28M $  0.9M   yes       -  -1.94
-  Bonk       Bonk                      -57%        -1%      -83% 1,027,227      84     30 $   184M $  5.5M   yes       -  -2.00
-  POPCAT     Popcat                    -43%       -25%      -76%  142,258      74     38 $    27M $  2.8M   yes       -  -2.33
-  TROLL      TROLL                     -65%       -25%      -72%   68,836      75     27 $    24M $  1.0M    no       -  -2.60
-  Fartcoin   Fartcoin                  -40%       -36%      -83%  193,583      75     35 $    80M $  4.3M   yes       -  -2.77
-  Pnut       Peanut the Squirrel       -44%       -22%      -73%   88,682      49     42 $    26M $  2.0M   yes       -  -2.97
-  MELANIA    Melania Meme              -47%       -37%      -75%  219,851      52     80 $    46M $  2.0M   yes       -  -3.34
-  arc        AI Rig Complex            -60%       -44%      -70%   47,444      62     64 $    29M $ 11.7M    no       -  -3.59
-  TRUMP      OFFICIAL TRUMP            -62%       -58%      -88%  693,153      79     80 $   209M $ 12.2M   yes       -  -3.79
+  token      name                    vs SOL 90d vs SOL from high  holders organic top10%     mcap     liq  perp   rev30  circ%  score
+  MPLX       Metaplex Token           +159%      +155%      -36%   27,586      75     69 $    25M $  1.9M    no   $0.1M    47%  +6.84
+  JUICED     JUICED                    +97%       +37%       -0%    3,733      66     35 $    38M $ 38.2M    no       -   100%  +4.21
+  CASH       CASH                       +4%       +44%       -1%  803,481      95     77 $   136M $  7.7M    no       -   100%  +3.64
+  TSLAx      Tesla xStock               -1%       +58%       -8%   68,945      90     63 $    95M $  2.1M    no       -   100%  +3.47
+  AAPLx      Apple xStock              +18%       +64%       -0%   54,055      54     94 $    55M $  0.6M    no       -   100%  +3.12
+  JUP        Jupiter                   +34%       +61%      -33%  835,591      97     15 $   799M $  4.4M   yes   $0.0M    48%  +3.08
+  ONyc       OnRe Tokenized Reinsur    +10%       +48%       -0%    9,084      75     88 $   263M $  1.9M    no       -    90%  +2.93
+  SPYx       SP500 xStock               +1%       +38%       -7%   85,777      73     66 $    70M $  2.6M    no       -   100%  +2.53
+  ZEC        Zcash                     +28%       +28%      -55%  147,788      95     36 $    85M $  3.3M   yes       -   100%  +1.86
+  KMNO       Kamino                    +46%       +35%      -54%   56,249      71     53 $   139M $  2.5M    no       -    61%  +1.63
+  PRIME                                 -0%       +47%       -1%    1,689      42     94 $   127M $  7.5M    no       -   100%  +1.63
+  HYPE       HYPE                       -2%       +13%      -32%   86,096      92     24 $    44M $  4.9M   yes       -   100%  +1.57
+  PUMP       Pump                      +70%       -14%      -59%  456,433      97     60 $   937M $ 30.7M   yes   $0.0M    43%  +1.13
+  MET        Meteora                   +24%       +14%      -65%   44,087      93     27 $    92M $  1.6M   yes   $0.2M    57%  +0.71
+  NVDAx      NVIDIA xStock             -29%        -1%      -37%  232,631      91     59 $    78M $  2.4M    no       -   100%  +0.45
+  GRIFFAIN   test griffain.com         +17%       +28%      -60%   51,126      59     48 $    10M $  0.7M   yes       -   100%  +0.25
+  $WIF       dogwifhat                 -19%        +1%      -47%  269,427      70     33 $   139M $  4.2M    no       -   100%  -0.28
+  MEW        cat in a dogs world       -31%        +2%      -47%  158,902      67     56 $    27M $  6.5M    no       -   100%  -0.62
+  BIRB       Moonbirds                 -37%       +27%      -46%   16,402      61     88 $    16M $  1.1M    no       -    29%  -1.14
+  SPX        SPX6900 (Wormhole)        -10%       -29%      -62%   82,286      75     16 $    21M $  2.0M   yes       -   100%  -1.22
+  GOAT       Goatseus Maximus          -17%       +12%      -72%   89,012      50     46 $    12M $  1.2M   yes       -   100%  -1.55
+  PENGU      Pudgy Penguins            -34%       -28%      -67%  562,712      80     37 $   335M $  1.4M   yes       -   100%  -1.70
+  BOME       BOOK OF MEME               +0%       -26%      -63%   93,304      52     15 $    32M $  9.5M   yes       -   100%  -1.70
+  MOODENG    Moo Deng                  -35%        +3%      -72%   94,192      55     45 $    28M $  0.9M   yes       -   100%  -1.94
+  Bonk       Bonk                      -57%        -1%      -83% 1,027,227      84     30 $   184M $  5.5M   yes       -   100%  -2.00
+  POPCAT     Popcat                    -43%       -25%      -76%  142,258      74     38 $    27M $  2.8M   yes       -   100%  -2.33
+  TROLL      TROLL                     -65%       -25%      -72%   68,836      75     27 $    24M $  1.0M    no       -   100%  -2.60
+  Fartcoin   Fartcoin                  -40%       -36%      -83%  193,583      75     35 $    80M $  4.3M   yes       -   100%  -2.77
+  Pnut       Peanut the Squirrel       -44%       -22%      -73%   88,682      49     42 $    26M $  2.0M   yes       -   100%  -2.97
+  MELANIA    Melania Meme              -47%       -37%      -75%  219,851      52     80 $    46M $  2.0M   yes       -   100%  -3.34
+  arc        AI Rig Complex            -60%       -44%      -70%   47,444      62     64 $    29M $ 11.7M    no       -   100%  -3.59
+  TRUMP      OFFICIAL TRUMP            -62%       -58%      -88%  693,153      79     80 $   209M $ 12.2M   yes       -    29%  -4.29

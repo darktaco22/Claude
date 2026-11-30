@@ -431,3 +431,8 @@ supply). JUP's run since mid-2026 lines up with its monthly unlocks ending in Ju
 Book rules (plan_engine.py): coins with a perp put 60% in a hedged stack and 40% in a lending reserve; coins without
 one keep 100% in the reserve. Each book's near/mid/deep support levels are computed when it opens; each level buys
 10% of the book (also when SOL touches SOL's matching level); each reversal stage buys 1/3 of what's left.
+
+Circulating / total supply (Jupiter, 2026-11-30; lower = more supply still to come): PUMP 43%, MPLX 47%, JUP 48%,
+MET 57%, KMNO 61%, ZEC / WIF / BONK 100%. The revenue tokens all still have half or more of supply locked or held
+back, which can weigh on price during a bull run (as JUP's unlocks did until June 2026). Check unlock calendars before
+adding real money.
