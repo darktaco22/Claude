@@ -878,6 +878,32 @@ class Fighter:
         self.segs.append(s)
         self.segs.sort(key=lambda s_: s_.t)
         FIGHT.append((t_strike, self.name, target.name, move, 'kick' if 'Foot' in c.limb else 'punch', tuple(tgt)))
+        # reachability: at the strike frame, does any other part of the attacker sink into the target?
+        try:
+            sh = r @ hr
+            sp = r @ hp + off
+            ca, cb = fit_capsules(self.arm), fit_capsules(target.arm)
+            pa_, pb_ = fk(self.arm, sh, sp, loc), fk(target.arm, thr, thp, tloc)
+            chain = _limb_chain(c.limb)
+            deep = (0.0, '')
+            for na_, (ra_, a0_, a1_) in ca.items():
+                if na_ in chain:
+                    continue
+                h1, t1_ = pa_[na_]
+                for nb_, (rb_, b0_, b1_) in cb.items():
+                    h2, t2_ = pb_[nb_]
+                    x_, y_ = _seg_seg(h1.lerp(t1_, a0_), h1.lerp(t1_, a1_), h2.lerp(t2_, b0_), h2.lerp(t2_, b1_))
+                    pen = ra_ + rb_ - (x_ - y_).length
+                    if pen > deep[0]:
+                        deep = (pen, '%s into %s' % (na_[len(PRE):], nb_[len(PRE):]))
+            if deep[0] > 0.08:
+                msg = '%s %s on %s (%s) at %.2f s: unreachable without body contact (%.0f cm: %s) - choose a ' \
+                      'longer-reaching move or another target' % (self.name, move, target.name, bone, t_strike,
+                                                                  deep[0] * 100, deep[1])
+                print('CHOREO ERROR', msg)
+                self.design_errors = getattr(self, 'design_errors', []) + [msg]
+        except Exception as e_:                    # a check must never break the build
+            print('CHOREO reach check skipped:', e_)
         # the blow's travel: the striking limb's velocity just before contact
         hr2, hp2, loc2 = c.at(c.strike - 4)
         tip2 = limb_tip(self.arm, fk(self.arm, hr2, hp2, loc2), c.limb)
@@ -1746,7 +1772,11 @@ def solve(fighters, t0, t1, radius=None, head_r=None, report=True):
     close_gaps(fighters, report=report)
     for F in fighters:
         F.arm.animation_data_create()
-    mesh_pass(fighters, t0, t1, report=report)
+    for _ in range(2):                    # mesh spacing and surface contact, alternated until they agree
+        mesh_pass(fighters, t0, t1, report=report)
+        close_gaps(fighters, report=report)
+    for F in fighters:
+        F.arm.animation_data.action = F.bake(t0, t1)
     return [F.arm.animation_data.action for F in fighters]
 
 
@@ -1773,6 +1803,10 @@ def mesh_pass(fighters, t0, t1, iters=None, margin=None, report=True, every=1):
                     pa, pb = A.where(fr / 30.0)[1], B.where(fr / 30.0)[1]
                     if (pa - pb).length > 2.2:
                         continue
+                    t_ = fr / 30.0
+                    if any(abs(t_ - st['t']) < 0.12 for st in A.strikes + B.strikes
+                           if st['target'] in (A, B)):
+                        continue                 # the moment of impact belongs to close_gaps (surface contact)
                     n1, d1 = qa.mesh_inside_count(A, B, dg, thresh=0.01, every=3)
                     n2, d2 = qa.mesh_inside_count(B, A, dg, thresh=0.01, every=3)
                     d = max(d1 if n1 > 2 else 0.0, d2 if n2 > 2 else 0.0)

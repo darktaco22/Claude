@@ -32,7 +32,7 @@ def build():
     J.attack(5.4, 'haymaker', A, bone='Head', power=1.3)
     A.then('guard')
     A.attack(6.5, 'body_shot', J, bone='Spine', power=1.0)
-    A.attack(7.5, 'jump_kick', J, bone='Hips', power=1.4)
+    A.attack(7.5, 'front_kick', J, bone='LeftUpLeg', power=1.4)
     J.react(7.5, 'fall_back', from_fighter=A)
     A.then('guard')
     return dict(fighters=[A, J], t1=10.0,

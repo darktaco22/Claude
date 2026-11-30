@@ -76,7 +76,6 @@ def heads(fighters):
 
 def render_sheet(fighters, frames, path, cam):
     """Top, side and front views of each frame, one column per frame."""
-    from PIL import Image
     sc = bpy.context.scene
     sc.render.resolution_x = sc.render.resolution_y = 300
     tiles = []
@@ -94,13 +93,17 @@ def render_sheet(fighters, frames, path, cam):
         tiles.append(col)
     if not tiles:
         return None
-    sheet = Image.new('RGB', (300 * len(tiles), 900))
-    for i, col in enumerate(tiles):
-        for j, fp in enumerate(col):
-            sheet.paste(Image.open(fp), (i * 300, j * 300))
-            os.remove(fp)
-    sheet.save(path, quality=85)
-    return path
+    # Blender's Python has no PIL: assemble the sheet with the system Python
+    code = ('import sys,json;from PIL import Image;t=json.loads(sys.argv[1]);'
+            's=Image.new("RGB",(300*len(t),900))\n'
+            'for i,c in enumerate(t):\n for j,f in enumerate(c): s.paste(Image.open(f),(i*300,j*300))\n'
+            's.save(sys.argv[2],quality=85)')
+    subprocess.run(['/usr/local/bin/python3', '-c', code, json.dumps(tiles), path], check=False)
+    for col in tiles:
+        for fp in col:
+            if os.path.exists(fp):
+                os.remove(fp)
+    return path if os.path.exists(path) else None
 
 
 def worst_frames(rep, k=8):
@@ -128,8 +131,12 @@ def plan(rep, fighters):
     kinds = {}
     for r in rep:
         kinds.setdefault(r[2].split('-')[0], []).append(r)
+    seen_pop = set()
     for r in kinds.get('pop', []):
         bone, mv = r[2][4:], (r[4] if len(r) > 4 else '')
+        if (bone, mv) in seen_pop:
+            continue
+        seen_pop.add((bone, mv))
         if bone == 'hips':
             T['blend_min'][mv] = max(T['blend_min'].get(mv, 0.0), 0.3)
             done.append('longer blend into %s (hips jump)' % mv)
@@ -147,9 +154,13 @@ def plan(rep, fighters):
     if kinds.get('slide'):
         T['step_at'] = max(0.08, T['step_at'] - 0.03)
         done.append('feet step sooner (%.2f m)' % T['step_at'])
+        seen = set()
         for r in kinds['slide']:
             F = next((f for f in fighters if f.name == r[1]), None)
             mv = r[4] if len(r) > 4 else ''
+            if (r[1], mv) in seen:
+                continue
+            seen.add((r[1], mv))
             if F is not None and not F.plant and mv:
                 base = T['travel'].get(mv, choreo.TRAVEL.get(mv, 1.0))
                 T['travel'][mv] = round(base * 0.8, 3)
@@ -210,12 +221,13 @@ def main():
         frames = worst_frames(rep)
         sheet = render_sheet(fighters, frames, os.path.join(OUT, 'pass%d_worst.jpg' % k), cam) if frames else None
         remedies = plan(rep, fighters) if k < PASSES else []
-        entry = dict(pass_=k, level=level, issues=counts, total=len(rep), strike_gaps=gaps, bad_gaps=bad_gaps,
+        design = [e for F in fighters for e in getattr(F, 'design_errors', [])]
+        entry = dict(pass_=k, level=level, design_errors=design, issues=counts, total=len(rep), strike_gaps=gaps, bad_gaps=bad_gaps,
                      worst_frames=frames, sheet=sheet, remedies=remedies,
                      samples=[list(map(str, r)) for r in rep[:25]])
         log.append(entry)
-        print('REVIEW pass %d (level %d): %d issues %s; strike gaps %s; remedies: %s' % (
-            k, level, len(rep), counts, gaps, remedies), flush=True)
+        print('REVIEW pass %d (level %d): %d issues %s; strike gaps %s; design errors %d; remedies: %s' % (
+            k, level, len(rep), counts, gaps, len(design), remedies), flush=True)
         if k == PASSES and VIDEO:
             entry['video'] = video(fighters, t1, cam)
     json.dump(dict(fight=FIGHT, tune=_tune_json(), passes=log), open(os.path.join(OUT, 'review.json'), 'w'), indent=1)
@@ -224,6 +236,9 @@ def main():
         for e in log:
             f.write('## Pass %d (strictness %d): %d issues\n' % (e['pass_'], e['level'], e['total']))
             f.write('- issues: %s\n- strike gaps (m): %s\n' % (e['issues'] or 'none', e['strike_gaps']))
+            if e['design_errors']:
+                f.write('- CHOREOGRAPHY ERRORS (change the fight, not the solver):\n' +
+                        ''.join('  - %s\n' % d for d in e['design_errors']))
             if e['sheet']:
                 f.write('- worst frames %s: `%s`\n' % (e['worst_frames'], os.path.basename(e['sheet'])))
             if e['remedies']:

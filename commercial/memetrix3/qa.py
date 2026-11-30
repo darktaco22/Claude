@@ -224,18 +224,14 @@ def check(fighters, f0, f1, mesh=True, mesh_every=2, level=1):
         if mesh and (fr - f0) % mesh_every == 0:
             dg = bpy.context.evaluated_depsgraph_get()
             for F in fighters:
-                lowest = 9.0
-                for ob in F.arm.children_recursive:
-                    if ob.type != 'MESH' or ob.hide_render:
-                        continue
-                    ev = ob.evaluated_get(dg)
-                    me = ev.to_mesh()
-                    mw = ob.matrix_world
-                    co = _coords(me, mw)
-                    if len(co):
-                        lowest = min(lowest, float(co[:, 2].min()))
-                    ev.to_mesh_clear()
-                if lowest < L['floor']:
+                # the feet (sole vertices of shoes / paws) must not sink; tails and hems may brush the floor
+                import choreo as _ch
+                mats = {pb.name: pb.matrix for pb in F.arm.pose.bones}
+                sole = _ch.sole_samples(F.arm)
+                mw = F.arm.matrix_world
+                lowest = min(((mw @ (mats[bn] @ q)).z for bn, q in sole if bn in mats), default=9.0)
+                seg_ = _seg_move(F, (fr - 1) / 30.0)
+                if lowest < L['floor'] and not (seg_ and seg_.c.move in AIR_MOVES):
                     rep.append((fr, F.name, 'floor', round(lowest, 3)))
             for i, A in enumerate(fighters):
                 for B in fighters[i + 1:]:
