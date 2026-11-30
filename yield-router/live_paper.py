@@ -9,12 +9,12 @@ Same rules as the runner book (flow_book.py), run at trading speed:
     runners also exit when organic buying fades
   - fills: Jupiter /quote for the exact USD amount (USDC in / out), so price impact on thin coins is real;
     + $0.05 network fee per swap. Profits are banked in USDC; only the stake minus losses is re-used.
-State: tracker_data/live_paper.json; log: tracker_data/live_paper_log.md.
+State: live/live_paper.json; log: live/live_paper_log.md (own folder; the hourly Action owns tracker_data/).
 Stops cleanly before RENDER_BUDGET-style budget (LIVE_BUDGET seconds, default 6600) and exits 3 = run again.
 """
 import json, os, sys, time, math, subprocess, datetime as dt, traceback
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tracker_data')
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')   # own folder: the hourly Action owns tracker_data/
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
 USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
 CHECK_SEC, SCAN_MIN, BUDGET = 120, 20, int(os.environ.get('LIVE_BUDGET', 6600))
@@ -127,6 +127,8 @@ def check_positions(S, flow_rows=None):
 
 def scan(S):
     import flow_scanner as FS, social_scan, narrative_scan, flow_book
+    # keep this session's scan snapshots and caches out of tracker_data/ (the hourly GitHub Action writes there)
+    social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
     recent = {t.get('mint') for t in S['trades'] if now() - t['t_out'] < 24 * 3600}
     s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
     soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()}); att = {x['mint']: x for x in soc['rows']}

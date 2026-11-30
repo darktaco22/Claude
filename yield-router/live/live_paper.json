@@ -1,0 +1,27 @@
+{
+ "started": 1796064601.1625412,
+ "working": 1000,
+ "banked": 0.0,
+ "positions": {},
+ "trades": [],
+ "scans": 1,
+ "last_scan": 1796064719.7895086,
+ "events": [
+  "11-30 18:50 live paper session start (value $1,000.00)",
+  "11-30 18:51 scan #1: 11 legit coins, market cold; 406 narrative coins, 1 pass. Topics: israel, anthropic, liberty, michael, right, iran"
+ ],
+ "market": "SOL $70.87 vs 20-day avg $73.31 (DOWN); memecoins trending in 48h: 1 (MELANIA)",
+ "last_topics": [
+  "israel",
+  "anthropic",
+  "liberty",
+  "michael",
+  "right",
+  "iran",
+  "binance",
+  "nvidia",
+  "msci",
+  "claude"
+ ],
+ "last_scan_summary": "11 legit coins, market cold; 406 narrative coins, 1 pass"
+}
