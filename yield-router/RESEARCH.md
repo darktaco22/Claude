@@ -543,3 +543,27 @@ Finding: even loose, the themed new coins fail because they have no real trading
 traders); a 61h-old "WLFI" copy from a creator with 17,071 launches was correctly rejected. Result today: 1 pass,
 ANTHROPIC (verified PreStocks tokenized pre-IPO share, 115k holders, $893k liquidity, positive headlines). WLFI topics
 were flagged negative ("halves in weekend plunge"). First narrative paper trade: ANTHROPIC $50 at $71.34.
+
+## Round 16: closing the name-search blind spot
+
+Proof of the blind spot: RSA-2048 (a 2024 pump.fun coin) was up +951% in 24h on the "frontier AI lab may have cracked
+2048-bit RSA" story (Polymarket post, 16,339 likes) without "Anthropic" in its name. A new copy linked that post.
+Websites found: BLIX (AI memecoin terminal with narrative tracking), DexTrading Solana narratives page, Sharpe.ai
+memecoin narratives, DexScreener trending, j7tracker (X feed). None has a free API for "new coins by narrative".
+
+Solution built into narrative_scan.py (free sources only):
+1. Movers, whatever their name: pump.fun most recently traded coins (3 pages), Jupiter top-trending / top-traded (1h, 6h),
+   GeckoTerminal trending + new pools, DexScreener new profiles + community takeovers.
+2. Each coin's story: name, symbol, description (pump.fun metadata via the Pinata IPFS gateway; ipfs.io now blocks
+   direct reads), the X post it links to (text + likes via the free fxtwitter API), website, DexScreener description.
+3. Linking: a coin links to a topic if its story mentions the topic or 2+ related words. Related words come from the
+   topic's headlines, then a second pass learns words that recur in 2+ linked coins' stories (anthropic -> quantum,
+   cryptography, security), so coins riding a story under another name link too.
+4. Also flagged: viral linked X posts (>= 5,000 likes) even before the news covers them, and revivals (coins >= 30 days
+   old up >= 100% in 24h).
+
+First run found: QUANT +474% ("anthropic is gonna announce that quantum security has been compromised"), RSA-2048
++958%, PQC (post-quantum) +308%, AI +153% (Kalshi post on Amazon AI chips vs Nvidia), XSTEIN +147% (post with 99,558
+likes), GROKTIMUS +287%, Amika +98%. Most failed safety checks for real reasons (< $8k liquidity, creators with 50+
+launches). Passing: PQC and Squishy (revivals), ANTHROPIC. The narrative sleeve bought Squishy ($50); PQC was skipped
+by the "not already up > 300% in 24h" rule. Caches: tracker_data/narrative_cache.json (post texts, descriptions).

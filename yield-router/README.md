@@ -29,7 +29,10 @@ Two systems:
   Narrative sleeve (`narrative_scan.py`): today's topics from news, Telegram, Google Trends, CoinGecko (and X via J7)
   -> Solana coins themed on them, new launches included -> strict new-coin checks (mint/freeze off, liquidity, holders,
   top holders, creator holdings and past launches, organic buyers) -> up to 5 x $50, -25% stop, half at +25%, rest at
-  +50%, 24h max. `python3 narrative_scan.py` prints today's topics and themed coins.
+  +50%, 24h max. It also starts from coins that are moving now (pump.fun, Jupiter, GeckoTerminal, DexScreener) and reads
+  each coin's story (description, the X post it links to via fxtwitter, website) to link it to today's topics, learning
+  related words (anthropic -> quantum, cryptography), and flags viral linked posts (5,000+ likes) and revivals.
+  `python3 narrative_scan.py` prints today's topics, linked movers and themed coins.
   `python3 social_scan.py` / `python3 flow_scanner.py` print the current scans.
 
 Reversal stages (BTC-based, `bottom_signals.py`), in the order they must happen:

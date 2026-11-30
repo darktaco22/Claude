@@ -37,6 +37,7 @@ NEG = re.compile(r'\b(crash\w*|plung\w*|halve[sd]?|collaps\w*|hack\w*|exploit\w*
                  r'rug\w*|dump\w*|sell-?off|liquidat\w*|bankrupt\w*|probe|charged|arrest\w*|delist\w*|ban(?:s|ned)?|outage|tumbl\w*|sink\w*|slump\w*)\b', re.I)
 POS = re.compile(r'\b(surg\w*|soar\w*|rall\w*|jump\w*|record|launch\w*|partner\w*|approv\w*|breakthrough|wins?|reclaims?|'
                  r'listing|lists|adopt\w*|bull\w*|gain\w*|tops|beats?|raises?|funding|deal)\b', re.I)
+COMMON_CTX = set('''https http www com html status with from that this have will been they their more about after says said into over than also would could which while other there what when just like only some most were still being them into make made does even many much'''.split())
 MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSOL', 'MSOL', 'JUPSOL', 'XBTC', 'ZBTC'}
 
 
@@ -64,10 +65,13 @@ def google_trends(geo='US'):
 
 def topics():
     src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0])
+    ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
     def mood(p, text):
         tone[p][0] += len(NEG.findall(text)); tone[p][1] += len(POS.findall(text))
+        for w in re.findall(r"[a-z][a-z0-9\-]{3,}", text.lower()):
+            if w not in STOP and w not in p.split(): ctx[p][w] += 1
     for s, title, full in SS.news_items():
-        for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, title)
+        for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, full)
     for ch, post in SS.telegram_posts():
         for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
     for geo in ('US', 'GB'):
@@ -93,8 +97,10 @@ def topics():
         if len(p) < 4 or p.isdigit(): continue
         score = 2 * len(s) + min(count[p], 8)
         neg, pos = tone[p]
-        if len(s) >= 2 or count[p] >= 3: ranked.append(dict(topic=p, score=score, sources=sorted(s), mentions=count[p], example=example.get(p, ''),
-                                                            negative=neg > pos, tone=f'{pos} positive / {neg} negative words'))
+        if len(s) >= 2 or count[p] >= 3:
+            related = [w for w, k in ctx[p].most_common(12) if w not in COMMON_CTX][:6]
+            ranked.append(dict(topic=p, score=score, sources=sorted(s), mentions=count[p], example=example.get(p, ''),
+                               negative=neg > pos, tone=f'{pos} positive / {neg} negative words', related=related))
     ranked.sort(key=lambda r: -r['score'])
     # drop single words already covered by a stronger 2-word topic
     out, seen = [], set()
@@ -159,6 +165,92 @@ def checks(t, now, L=None):
     return c, age_h
 
 
+
+CACHE = os.path.join(OUT, 'narrative_cache.json')
+
+
+def _cache():
+    try: return json.load(open(CACHE))
+    except Exception: return dict(tweets={}, meta={})
+
+
+def tweet(url, cache):
+    """Text and likes of an X post linked by a coin (free fxtwitter API). Cached."""
+    m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)', url or '')
+    if not m: return None
+    tid = m.group(2)
+    if tid not in cache['tweets']:
+        d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
+        t = (d or {}).get('tweet') if isinstance(d, dict) else None
+        cache['tweets'][tid] = dict(author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
+                                    retweets=t.get('retweets') or 0, created=t.get('created_at')) if t else None
+        time.sleep(0.3)
+    return cache['tweets'][tid]
+
+
+def description(uri, cache):
+    """pump.fun metadata description via the Pinata IPFS gateway (ipfs.io no longer serves files directly). Cached."""
+    cid = (uri or '').rstrip('/').split('/ipfs/')[-1] if '/ipfs/' in (uri or '') else None
+    if not cid: return ''
+    if cid not in cache['meta']:
+        d = SS.get(f'https://gateway.pinata.cloud/ipfs/{cid}')
+        cache['meta'][cid] = ((d or {}).get('description') or '')[:400] if isinstance(d, dict) else ''
+        time.sleep(0.2)
+    return cache['meta'][cid]
+
+
+def movers():
+    """Coins moving right now, whatever their name: pump.fun most active, Jupiter trending / top traded, GeckoTerminal
+    trending + new pools, DexScreener profiles / boosts / CTOs. Returns {mint: dict(sources, twitter, website, meta_uri)}."""
+    M = collections.defaultdict(lambda: dict(sources=set(), twitter=None, website=None, meta_uri=None))
+    for off in (0, 50, 100):
+        d = SS.get(f'https://frontend-api-v3.pump.fun/coins?offset={off}&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false')
+        for c in (d if isinstance(d, list) else []):
+            if not isinstance(c, dict) or 'mint' not in c or float(c.get('usd_market_cap') or 0) < 5000: continue
+            x = M[c['mint']]; x['sources'].add('pump.fun active'); x['twitter'] = c.get('twitter'); x['website'] = c.get('website'); x['meta_uri'] = c.get('metadata_uri')
+    for l in ('toptrending/1h', 'toptrending/6h', 'toptraded/1h', 'toptraded/6h'):
+        d = SS.get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100')
+        for t in (d if isinstance(d, list) else []):
+            if isinstance(t, dict) and 'id' in t:
+                x = M[t['id']]; x['sources'].add('jupiter ' + l); x['twitter'] = x['twitter'] or t.get('twitter'); x['website'] = x['website'] or t.get('website')
+    for path in ('trending_pools?duration=1h', 'trending_pools?duration=6h', 'new_pools?page=1'):
+        d = SS.get(f'https://api.geckoterminal.com/api/v2/networks/solana/{path}&include=base_token' if '?' in path else f'https://api.geckoterminal.com/api/v2/networks/solana/{path}?include=base_token')
+        for p in ((d or {}).get('data') or [] if isinstance(d, dict) else []):
+            M[p['relationships']['base_token']['data']['id'].replace('solana_', '')]['sources'].add('geckoterminal ' + path.split('?')[0])
+        time.sleep(2.2)
+    for kind, url in (('dexscreener profile', 'https://api.dexscreener.com/token-profiles/latest/v1'),
+                      ('dexscreener CTO', 'https://api.dexscreener.com/community-takeovers/latest/v1')):
+        d = SS.get(url)
+        for x in (d if isinstance(d, list) else []):
+            if isinstance(x, dict) and x.get('chainId') == 'solana' and x.get('tokenAddress'):
+                m = M[x['tokenAddress']]; m['sources'].add(kind); m['desc'] = (x.get('description') or '')[:400]
+                for l in x.get('links') or []:
+                    if isinstance(l, dict) and 'x.com' in (l.get('url') or '') and not m['twitter']: m['twitter'] = l['url']
+    M.pop('So11111111111111111111111111111111111111112', None)
+    return M
+
+
+def jupiter_many(mints):
+    out = {}
+    for i in range(0, len(mints), 50):
+        r = SS.get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(mints[i:i + 50]))
+        for t in (r if isinstance(r, list) else []):
+            if isinstance(t, dict) and 'id' in t: out[t['id']] = t
+    return out
+
+
+def link_topics(text, tops):
+    """Which topics a coin's story matches: the topic itself, or 2+ of its related words. Returns [(topic, how)]."""
+    low = text.lower(); hits = []
+    for tp in tops:
+        words = [w for w in tp['topic'].split() if len(w) >= 4]
+        if words and all(re.search(rf'(?<![a-z]){re.escape(w)}', low) for w in words):
+            hits.append((tp, f"mentions '{tp['topic']}'")); continue
+        rel = [w for w in tp.get('related', []) if re.search(rf'(?<![a-z]){re.escape(w)}', low)]
+        if len(rel) >= 2: hits.append((tp, f"related words: {', '.join(rel[:3])}"))
+    return hits
+
+
 def scan(n_topics=15):
     now = dt.datetime.now(dt.timezone.utc)
     tops = topics()[:n_topics]
@@ -179,6 +271,49 @@ def scan(n_topics=15):
                               ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
                               chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange')))
         time.sleep(0.5)
+    # movers: coins moving now whose story (name, description, linked X post, website) matches a topic, plus coins
+    # whose linked X post is going viral (>= 5,000 likes) even if the story isn't in the news yet
+    cache = _cache(); M = movers(); J = jupiter_many(list(M))
+    stories, enriched = {}, 0
+    for mint, x in M.items():
+        t = J.get(mint)
+        if not t or mint in seen or (t.get('symbol') or '').upper() in MAJORS: continue
+        tw = tweet(x.get('twitter') or t.get('twitter'), cache) if enriched < 80 else None
+        desc = x.get('desc') or (description(x.get('meta_uri'), cache) if enriched < 80 and x.get('meta_uri') else '')
+        enriched += 1
+        stories[mint] = (t, x, tw, ' '.join(filter(None, [t.get('name'), t.get('symbol'), desc, (tw or {}).get('text'), x.get('website') or t.get('website')])))
+    # pass 1 links coins that mention a topic; pass 2 adds the distinctive words from those coins' stories
+    # (e.g. 'anthropic' -> quantum, encryption, security) so coins that ride the story under another name also link
+    for tp in tops:
+        linked = [st for (_, _, _, st) in stories.values() if any(h[0] is tp for h in link_topics(st, [tp]))]
+        words = collections.Counter(w for st in linked for w in set(re.findall(r"[a-z][a-z0-9\-]{3,}", st.lower())) if w not in STOP and w not in COMMON_CTX)
+        learned = [w for w, k in words.most_common(20) if k >= 2 and w not in tp['topic']][:8]   # must recur across coins
+        tp['related'] = list(dict.fromkeys(tp.get('related', []) + learned))[:14]
+        tp['learned'] = learned
+    for mint, (t, x, tw, story) in stories.items():
+        links = link_topics(story, tops)
+        viral = tw and (tw.get('likes') or 0) >= 5000
+        s24 = t.get('stats24h') or {}
+        age_d = 0
+        fp = (t.get('firstPool') or {}).get('createdAt')
+        if fp: age_d = (now - dt.datetime.fromisoformat(fp.replace('Z', '+00:00'))).days
+        revival = age_d >= 30 and (s24.get('priceChange') or 0) >= 100
+        if not links and not viral and not revival: continue
+        seen.add(mint)
+        tp = links[0][0] if links else dict(topic=('viral X post' if viral else 'revival'), score=6, negative=bool(tw and NEG.search(tw.get('text') or '')))
+        c, age_h = checks(t, now)
+        c['topic news not negative'] = not tp.get('negative')
+        s1 = t.get('stats1h') or {}
+        picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'],
+                          ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
+                          issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
+                          tags=[], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
+                          organic=t.get('organicScore'), buyers1h=s1.get('numOrganicBuyers'),
+                          ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
+                          chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange'),
+                          via='movers', link=(links[0][1] if links else 'viral linked X post' if viral else f'revival: old coin +{s24.get("priceChange", 0):.0f}% in 24h'),
+                          tweet=(f"@{tw['author']} ({tw['likes']:,} likes): {tw['text'][:140]}" if tw else None), sources=sorted(x['sources'])))
+    json.dump(cache, open(CACHE, 'w'))
     picks.sort(key=lambda p: (-p['ok'], -p['topic_score'], -(p['ratio1h'] or 0)))
     snap = dict(t=int(time.time()), topics=tops, picks=picks)
     os.makedirs(OUT, exist_ok=True)
@@ -193,6 +328,12 @@ if __name__ == '__main__':
     for t in s['topics']:
         print(f"  {t['score']:3}  {t['topic']:28} {', '.join(t['sources']):40} {'NEGATIVE ' if t['negative'] else ''}e.g. {t['example'][:60]}")
     ok = [p for p in s['picks'] if p['ok']]
+    mv = [p for p in s['picks'] if p.get('via') == 'movers']
+    print(f"\nMOVING COINS LINKED TO A TOPIC, A VIRAL X POST OR A REVIVAL: {len(mv)}")
+    for p in mv[:20]:
+        print(f"  {'PASS' if p['ok'] else 'fail'} {(p['sym'] or '?')[:12]:12} {p['topic'][:18]:18} via {p['link'][:40]:40} 24h {p['chg24h'] or 0:+6.0f}%  liq ${(p['liq'] or 0) / 1e3:,.0f}k  holders {p['holders']}")
+        if p.get('tweet'): print(f"       linked post: {p['tweet']}")
+        if not p['ok']: print(f"       failed: {', '.join(p['failed'][:4])}")
     print(f"\nCOINS THEMED ON THOSE TOPICS: {len(s['picks'])} found, {len(ok)} pass every organic / safety check")
     for p in ok[:15]:
         print(f"  PASS {p['sym'][:10]:10} {'(issuer-controlled ' + '/'.join(p['tags']) + ') ' if p['issuer'] else ''}topic '{p['topic']}'  age {p['age_h']:.0f}h  mcap ${(p['mcap'] or 0) / 1e3:,.0f}k  liq ${(p['liq'] or 0) / 1e3:,.0f}k  "
