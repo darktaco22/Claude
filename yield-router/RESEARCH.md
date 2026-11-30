@@ -202,3 +202,60 @@ Findings:
   +0.8%), and (2) the cost of each margin transfer, which is paid dozens of times.
 - Venue choice per coin was picked with hindsight. A live bot should pick the venue from trailing data.
 - Lighter isn't on Solana and is another counterparty. The $0.25 transfer cost is a target, not a verified number.
+
+## Round 5: token rotation, uneven margin, market mood, directional shorts (2026-11-30)
+
+Market now: Fear & Greed 19 (extreme fear), BTC ~$60k (−38% from its 12-month high, −22% in 30 days), SOL ~$72,
+Fed hike expected Dec 9 (~95% odds) after hot PCE/CPI.
+
+### Rotation (`backtest_rotation.py`, `rotation_results.txt`), 40 coins, $1,000, 3x, ~165 days
+
+| Setup | $/day | Days up |
+|---|---|---|
+| Fixed BONK / FARTCOIN / WIF (picked with hindsight) | +0.27 / +0.24 / +0.18 | 74-81% |
+| Weekly rotation, hold top 1 by trailing 7-day gap | **+0.34** | 74% |
+| Hold top 2 / 3 / 5 | +0.16 / −0.04 / −0.35 | 47-64% |
+| Top 3, 60-70% margin on the short leg | −0.35 to −2.55 | |
+| Top 3, only coins up over the past 7 days | +0.13 (vs −0.04) | 69% |
+
+- On $1,000, more slots means more fixed transfer costs per dollar earned: hold one coin.
+- Uneven margin backfired: in a bear market coins crash as often as they spike, so the starved long leg gets liquidated.
+- Tracker defaults changed to top 1, even margin.
+
+### Market mood vs the hedge (`regime_test.py` part A)
+
+| Mood (days) | Hyperliquid funding | Gate funding | Best gap | Coin-days with negative HL funding |
+|---|---|---|---|---|
+| Extreme fear (39) | +2.1%/yr | −0.4% | **+8.8%** | 27% |
+| Fear (50) | +7.5% | +3.8% | +6.2% | 13% |
+| Neutral/greed (72) | +13.0% | +6.1% | +10.2% | 6% |
+
+Fear cuts funding everywhere, but the gap between exchanges held up. More coins flip negative, so the weekly re-pick matters.
+
+### Directional shorts (`regime_test.py` part B, `regime_robustness.txt`, `trend_longrun.txt`)
+
+Short the 3 weakest coins (14-day return), re-picked daily, 15% stop, Hyperliquid funding and fees included:
+
+| Signal | 1x $/day | Max drawdown |
+|---|---|---|
+| Always | −1.72 | 62% |
+| Fear & Greed < 30 | +0.95 | 23% |
+| BTC below 50-day average | **+2.54** | 14% |
+| Greed (≥ 45) | −2.37 | 45% |
+
+Robustness:
+- First half of the period −1.80/day, second half +6.86/day: it all came from the Oct-Nov selloff.
+- Random coins under the same BTC-trend signal: +2.27/day average over 5 seeds (−0.23 to +5.36). Picking the
+  weakest/bad-news coins adds little; the money came from being short while everything fell.
+- Three years of daily data (Dec 2023 to now): shorting SOL below its 50-day average lost 42%; most SOL trend variants lost
+  42-77% with 60-93% drawdowns. BTC variants were mixed (−13% to +117%) with 30-59% drawdowns.
+
+Conclusion: shorting in a downtrend is a bet that the bear continues, not a lasting edge. It pays big in sustained selloffs
+and loses in rebounds and squeezes. Macro events (Dec 9 Fed meeting) can reverse it fast in either direction.
+
+### Social and news data
+
+- Free and working: CoinGecko trending (search interest), DexScreener boosts (paid ads, so promotion rather than organic),
+  Fear & Greed (daily, history back to 2018), Lighter's feed of Binance/Bybit/Hyperliquid funding.
+- Blocked or paid: X API (paid), Reddit (blocks bots), GDELT news tone (failed through this server's proxy).
+- No free social history exists to backtest, so the tracker now records it hourly for a later test.

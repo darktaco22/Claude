@@ -1,25 +1,11 @@
 {
- "equity": 999.7068772594795,
+ "equity": 999.706847260274,
  "positions": {
   "XMR": {
    "venue": "lt",
-   "n": 500.00342465753425,
-   "cap": 333.33561643835617,
-   "ref": 407.04,
-   "opened": 1796011200
-  },
-  "PEPE": {
-   "venue": "lt",
-   "n": 499.95342431506856,
-   "cap": 333.30228287671235,
-   "ref": 0.003556,
-   "opened": 1796011200
-  },
-  "BCH": {
-   "venue": "lt",
-   "n": 499.903428972637,
-   "cap": 333.26895264842466,
-   "ref": 212.07,
+   "n": 1500.0102739726028,
+   "cap": 1000.0068493150685,
+   "ref": 407.12,
    "opened": 1796011200
   }
  },
@@ -32,12 +18,10 @@
  "log": [
   {
    "t": 1796011200,
-   "equity": 999.7069,
-   "delta": -0.2931,
+   "equity": 999.7068,
+   "delta": -0.2932,
    "note": [
-    "opened XMR (short on Lighter, long on Gate)",
-    "opened PEPE (short on Lighter, long on Gate)",
-    "opened BCH (short on Lighter, long on Gate)"
+    "opened XMR (short on Lighter, long on Gate)"
    ]
   }
  ],

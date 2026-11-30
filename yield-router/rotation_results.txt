@@ -1,0 +1,23 @@
+
+40 coins with enough history (14 Solana-ecosystem). $1,000, ~165 days.
+  setup                                                 $/day    up     worst  liqs  moves    sw
+  -- fixed coin, no rotation (from before, Lighter short, limit orders)
+  kBONK only, 3x                                        +0.27    74%     -3.85     0     16    10
+  FARTCOIN only, 3x                                     +0.24    75%     -1.10     0     21     7
+  WIF only, 3x                                          +0.18    81%     -1.85     0     10     4
+  -- weekly rotation, all coins, 3x
+  top 1, 7-day lookback                                 +0.34    74%     -3.98     0     28    20
+  top 2, 7-day lookback                                 +0.16    64%     -3.90     0     56    32
+  top 3, 7-day lookback                                 -0.04    57%     -5.46     0     83    45
+  top 5, 7-day lookback                                 -0.35    47%     -7.18     0    119    76
+  top 3, 14-day lookback                                -0.03    58%     -4.25     0     83    31
+  top 3, Solana-ecosystem coins only                    -0.24    51%     -4.61     0     90    43
+  -- uneven margin (share on the short leg), top 3
+  top 3, 3x, 60% margin on short                        -0.35    50%    -14.41     2    100    45
+  top 3, 4x, 60% margin on short                        -1.45    41%    -59.76     7    187    45
+  top 3, 3x, 70% margin on short                        -0.43    52%    -16.54     1    128    45
+  top 3, 4x, 70% margin on short                        -2.55    36%    -57.96    15    229    45
+  -- market-signal filters, top 3, 3x
+  only coins up over the past 7 days                    +0.13    69%     -3.59     0     57    47
+  skip coins up >15% in 7 days                          -0.04    58%     -5.46     0     78    50
+  only if trailing spread > 10%/yr                      -0.04    57%     -5.46     0     83    44

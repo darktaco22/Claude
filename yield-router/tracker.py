@@ -17,7 +17,7 @@ import json, os, sys, time, csv, math, urllib.request, urllib.error, datetime as
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'tracker_data')
-CFG = dict(capital=1000.0, top_k=3, lev=3, short_share=0.6, look_h=168, min_score=0.05,
+CFG = dict(capital=1000.0, top_k=1, lev=3, short_share=0.5, look_h=168, min_score=0.05,
            liq_cost=0.03, mm=0.05, transfer_usd=1.0, lend_apy=0.06,
            fee={'hl': 0.00015, 'lt': 0.0, 'gate': 0.0002})
 UA = {'User-Agent': 'yield-router-tracker/0.1', 'Content-Type': 'application/json', 'accept': 'application/json'}
@@ -98,6 +98,23 @@ def snap_social():
     return dict(cg_trending=trending, dex_boosted=boosted)
 
 
+def snap_macro():
+    out = {}
+    try:
+        f = http('https://api.alternative.me/fng/?limit=1&format=json')['data'][0]
+        out['fear_greed'] = int(f['value']); out['fear_greed_label'] = f['value_classification']
+    except Exception as e:
+        print('fear&greed:', e, file=sys.stderr)
+    try:
+        now = int(time.time()) * 1000
+        c = http('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "1d", "startTime": now - 60 * 86400000, "endTime": now}})
+        closes = [float(x['c']) for x in c][:-1]
+        out['btc'] = closes[-1]; out['btc_ma50'] = sum(closes[-50:]) / len(closes[-50:])
+    except Exception as e:
+        print('btc trend:', e, file=sys.stderr)
+    return out
+
+
 def snapshot():
     t = int(time.time()) // 3600 * 3600
     hl, lf, gate, social = snap_hyperliquid(), snap_lighter_feed(), snap_gate(), snap_social()
@@ -108,7 +125,7 @@ def snapshot():
                         f_hl=hl[s]['funding_h'], f_lt=f.get('lighter'), f_gate=gate[s]['funding_h'],
                         f_binance=f.get('binance'), f_bybit=f.get('bybit'),
                         cg_rank=social['cg_trending'].get(s), boosted=social['dex_boosted'].get(s, 0))
-    return dict(t=t, coins=coins, social=social)
+    return dict(t=t, coins=coins, social=social, macro=snap_macro())
 
 
 # ---------- trailing history for weekly selection (same rules as backtest_rotation.py) ----------
@@ -189,12 +206,22 @@ def update(state, snap):
     return state, '; '.join(note) or 'ok'
 
 
+def macro_line(m):
+    if not m: return 'unavailable'
+    parts = []
+    if 'fear_greed' in m: parts.append(f"Fear & Greed **{m['fear_greed']}** ({m['fear_greed_label']})")
+    if 'btc' in m:
+        parts.append(f"BTC ${m['btc']:,.0f} vs 50-day avg ${m['btc_ma50']:,.0f} ({'below: downtrend' if m['btc'] < m['btc_ma50'] else 'above: uptrend'})")
+    parts.append('In extreme fear the hedge still worked historically (gap +8.8%/yr), but more coins had negative funding.')
+    return '. '.join(parts)
+
+
 def write_outputs(state, snap):
     os.makedirs(OUT, exist_ok=True)
     json.dump(state, open(os.path.join(OUT, 'state.json'), 'w'), indent=1)
     keep = ('px', 'oi_usd', 'vol24', 'premium', 'chg24', 'f_hl', 'f_lt', 'f_gate', 'f_binance', 'f_bybit', 'cg_rank', 'boosted')
     compact = dict(t=snap['t'], coins={s: [None if c[k] is None else round(c[k], 9 if k.startswith('f_') or k == 'premium' else 4) for k in keep]
-                                        for s, c in snap['coins'].items()}, fields=keep)
+                                        for s, c in snap['coins'].items()}, fields=keep, macro=snap.get('macro'))
     with open(os.path.join(OUT, 'snapshots.jsonl'), 'a') as f:
         f.write(json.dumps(compact, separators=(',', ':')) + '\n')
     # daily rollup
@@ -215,6 +242,8 @@ def write_outputs(state, snap):
              f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
              + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. ")
              + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
+             '## Market mood', '',
+             macro_line(snap.get('macro') or {}), '',
              '## Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
     for s, p in state['positions'].items():
         lines.append(f"| {s} | {'Hyperliquid' if p['venue'] == 'hl' else 'Lighter'} | ${p['n']:.0f} | {utc(p['opened']):%m-%d %H:00} |")

@@ -1,0 +1,24 @@
+40 coins, 166 days. Mood mix: Extreme fear (<25) 41d, Fear (25-45) 52d, Neutral/greed (45+) 73d
+BTC over the test: $62,935 -> $60,404 (-4%)
+
+(A) Funding by market mood, average across coins (annualized %, equal weight)
+  mood                    days  HL funding    Gate  best gap  HL negative
+  Extreme fear (<25)        39       +2.1%   -0.4%     +8.8%         27% of coin-days
+  Fear (25-45)              50       +7.5%   +3.8%     +6.2%         13% of coin-days
+  Neutral/greed (45+)       72      +13.0%   +6.1%    +10.2%          6% of coin-days
+
+(B) Directional shorts of the weakest coins on Hyperliquid, $1,000, re-picked daily
+  setup                                             $/day   end $   up   worst  max DD  stops
+  short 3 weakest, 1x, when always                    -1.72     739  50%  -101.4     62%     28
+  short 3 weakest, 2x, when always                    -4.11     375  50%  -201.5     87%     28
+  short 3 weakest, 1x, when fear                      +0.95    1145  24%  -101.4     23%     11
+  short 3 weakest, 2x, when fear                      +0.98    1148  24%  -201.5     43%     11
+  short 3 weakest, 1x, when trend                     +2.54    1387  22%  -110.2     14%      7
+  short 3 weakest, 2x, when trend                     +4.61    1701  22%  -280.6     26%      7
+  short 3 weakest, 1x, when fear+trend                +1.46    1221  17%   -97.1     15%      6
+  short 3 weakest, 2x, when fear+trend                +2.38    1361  17%  -224.5     30%      6
+  short 3 weakest, 1x, when greed                     -2.37     640  21%  -127.9     45%     16
+  short 3 weakest, 2x, when greed                     -4.42     328  21%  -244.0     73%     16
+  short 3 weakest + long 3 strongest, 1x, always            -0.02     996  53%   -85.6     19%     40
+  short 3 weakest + long 3 strongest, 1x, fear              +0.51    1078  23%   -53.5     14%     15
+  short 3 weakest, 1x, fear, tighter 8% stop            +0.53    1081  22%   -79.8     14%     34

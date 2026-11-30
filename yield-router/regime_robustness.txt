@@ -1,0 +1,23 @@
+  variant (1x unless noted)                       $/day   end $   maxDD   worst stops
+  baseline: 3 weakest, 14d, 15% stop              +2.54    1387     14%  -110.2     7
+  -- halves of the period
+  first half only                                 -1.80     876     12%   -87.5     2
+  second half only                                +6.86    1583     14%  -125.9     5
+  -- settings
+  1 weakest                                       +2.38    1362     27%  -199.8     4
+  5 weakest                                       +3.80    1577     12%  -123.4     7
+  7-day weakness lookback                         +7.43    2182     19%  -130.9     6
+  21-day weakness lookback                        +1.95    1282     24%  -175.0     8
+  30-day weakness lookback                        +2.19    1298     22%  -167.7     8
+  8% stop                                         +1.10    1167     13%   -77.7    28
+  25% stop                                        +2.25    1342     16%  -102.7     2
+  -- costs
+  fees+slippage 0.10% per trade (2x base)         +2.00    1304     15%  -106.3     7
+  -- random coins instead of weakest (same BTC-trend signal)
+  random 3 coins, seed 0                          +2.48    1377     10%   -92.0     2
+  random 3 coins, seed 1                          +5.36    1815     10%   -58.9     2
+  random 3 coins, seed 2                          -0.23     965     17%   -88.1     2
+  random 3 coins, seed 3                          +2.18    1331     15%   -68.0     2
+  random 3 coins, seed 4                          +1.57    1239     14%   -71.1     3
+  -- just short BTC 1x when the trend signal is on
+  BTC only                                        +1.02    1156     10%   -42.5     0
