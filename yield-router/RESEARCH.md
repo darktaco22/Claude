@@ -129,3 +129,48 @@ Data: `https://dlmm.datapi.meteora.ag/pools?page=1&page_size=100` (fees and volu
 - https://perpfinder.com/chains/solana
 - https://www.chaincatcher.com/en/article/2299452
 - https://cryptobriefing.com/jupiter-exchange-hits-4b-weekly-volume-leads-solana-perps-market/
+
+## Round 3: can $1,000 make $1+/day if it sits out bad days? (2026-11-30)
+
+Scripts: `sim_spread_regime.py` (funding gap with leverage + volatility filter), `sim_lp_regime.py` (Meteora LP with
+bad-day filter). Both use real hourly data; decisions only use past candles.
+
+### Funding gap (short Hyperliquid / long Gate), $1,000, ~165 days
+
+Margin moved between exchanges only when price drifts halfway to liquidation ($1 per transfer); 3% of notional lost per
+liquidation.
+
+| Leverage per leg | FARTCOIN $/day | BONK $/day | WIF $/day | Liquidations |
+|---|---|---|---|---|
+| 2x | +0.14 | +0.11 | +0.11 | 0 |
+| 3x | +0.13 | +0.15 | +0.10 | 0 |
+| 4x | −0.24 | −0.30 | +0.10 | 0-1 |
+| 5x | −1.33 | −0.45 | −0.50 | 1-3 |
+| 8x | −6.10 | −5.87 | −5.37 | 14-22 |
+
+- Moving margin every day instead of on demand turns every row negative: $1 per transfer is more than $1,000 earns.
+- The volatility filter (sit out when 72h vol is high) made every row **worse**: funding pays most when markets are
+  wild, and each exit/re-entry costs fees.
+
+### Meteora SOL-USDC concentrated LP, $1,000, 125 days (SOL $73 -> $72)
+
+| Setup | End value | $/day | Worst day |
+|---|---|---|---|
+| ±5% range, always in | $809 | −1.52 | −$76 |
+| ±10% range, always in | $851 | −1.18 | −$77 |
+| ±10%, out when 24h vol > 60% | $902 | −0.77 | −$61 |
+| Best filter variant | still negative | | |
+| Hold 50% SOL / 50% USDC | $984 | | |
+| USDC lending 6% | $1,021 | +0.17 | |
+
+Breakdown for ±5%: fees **+$558** (about $4.50/day), price-move losses **−$719**, swap costs −$19. Fees are real and
+large; losses from price crossing the range are larger. This is the well-known "LVR" problem for tight-range LPs.
+Sitting out volatile days cut losses but never made it profitable.
+
+Model limits: our fee share assumed equal to the pool's average per dollar (scaled for range width), pool TVL assumed
+constant at $2.9M, Meteora's dynamic fee ignored (it reported ~0 extra at the time).
+
+### Conclusion
+
+Neither the biggest-yield trade (LP fees) nor the most consistent one (funding gaps) reaches $1/day on $1,000, with or
+without a bad-day filter. The filter doesn't help because the profitable hours and the dangerous hours are the same hours.
