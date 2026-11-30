@@ -210,7 +210,7 @@ def main():
     print(f"  readings: MVRV {s['mvrv']:.2f}, 200-week avg ${s['ma200w']:,.0f}, F&G 30d {s['fng30']:.0f}, funding 30d {s['fund30']:+.1f}%/yr, "
           f"CPI {s['cpi']:.1f}%, M2 growth {s['m2']:+.1f}%, Fed {s['fed']:.2f}%")
     os.makedirs(os.path.join(HERE, 'tracker_data'), exist_ok=True)
-    json.dump(dict(date=date(t), price=P[-1], signals={n: bool(s[n]) for n in SIGNALS},
+    json.dump(dict(computed=time.time(), date=date(t), price=P[-1], signals={n: bool(s[n]) for n in SIGNALS},
                    readings={**{k: s[k] for k in ('mvrv', 'ma200w', 'ma200d', 'fng30', 'fund30', 'cpi', 'm2', 'fed', 'drawdown')},
                              'below_days_prev': sig[days[-2]]['_below_days']}),
               open(os.path.join(HERE, 'tracker_data', 'bottom_now.json'), 'w'), indent=1)

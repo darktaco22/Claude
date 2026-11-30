@@ -356,3 +356,22 @@ $1,000 from the first day 30% below the peak, valued 2 years after the bottom:
   that already understates intraday spikes), negative funding in fear (−4%/yr on SOL now), exchange/protocol risk,
   and 2022 SOL funding is proxied by BTC funding.
 - The tracker now runs this plan as a second paper portfolio ("Hedged SOL stack").
+
+## Round 9: PUMP, NEET, ZEC and bear-market resilience (`resilience_screen.py`, `resilience_screen.txt`)
+
+| Token | What it is | Facts (2026-11-30) | Risks |
+|---|---|---|---|
+| PUMP | pump.fun's token | ~$940M mcap, mint/freeze disabled, $18.6M liquidity. Revenue $18-44M/month (DefiLlama), 30d $27.5M, last 90d +39% vs prior 90d. Burned 36% of supply (Apr 2026); 50% of revenue goes to buybacks. Perps on Hyperliquid, Lighter, Pacifica; funding +11%/yr (shorts get paid) | Buybacks haven't held the price (−59% from 12m high, −40% in 90d); 125% annual volatility |
+| NEET | Community memecoin from pump.fun (2025) | ~$19M mcap, mint/freeze disabled, $1.2M liquidity. No revenue, no named team. −40% in ~180 days, −62% from its high | No perp, so it can't be hedged; thin liquidity; pure sentiment |
+| ZEC (Solana) | Zcash bridged via NEAR OmniBridge, 1:1 backed | ~110k ZEC bridged (~$85M), $2.1M liquidity on Orca. ZEC +23% in 180d (+28% vs SOL); Hyperliquid OI $338M, funding +11%/yr | The bridge holds mint authority: bridge failure = token failure. Hedge on the native ZEC perp |
+
+Resilience screen (180d / 90d performance vs SOL, drop from 12-month high, volatility, revenue):
+- Held up best: JUP (+34% vs SOL, $6.6M/month revenue, rising), KMNO (+46%), PYTH (+24%), PUMP (+70% over 180d but −14% over 90d),
+  ZEC (+28%), cbBTC (+10% over 90d), JitoSOL (≈SOL plus staking).
+- Faded with retail: TRUMP (−62% vs SOL), JTO (−58%), BONK (−57%), POPCAT (−43%), FARTCOIN (−40%), PENGU (−34%), and NEET (−37%).
+- Pattern: tokens with real revenue/buybacks (JUP, PUMP, KMNO) or a non-retail narrative (ZEC privacy, BTC) held up;
+  pure memecoins faded. The screen runs daily in the tracker.
+
+Plan engine (`plan_engine.py`, `plan.json`) tested with a simulated 25% selloff + capitulation stage: ladders fired at
+each level, hedges dropped to 67%, a third of the reserve was deployed, all 6 alerts were delivered, SOL stack grew
+3.72 -> 5.86 SOL, plan total −4% vs −25% for the coins.

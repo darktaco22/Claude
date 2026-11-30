@@ -1,0 +1,24 @@
+  NEET: not enough price history
+  RAY: not enough price history
+  ORCA: not enough price history
+  HNT: not enough price history
+Solana token resilience, 2026-11-30 (SOL $71.35). 'vs SOL' = performance relative to holding SOL.
+
+  token           price   180d  vs SOL    90d  vs SOL  from 12m high  vol/yr   rev 30d rev trend  liquidity  perp  score
+  JUP              0.25   +29%    +34%   +12%    +61%           -33%    115%     $6.6M      +15% $     0.0M   yes  +5.19
+  cbBTC           6e+04   -10%     -7%   -24%    +10%           -38%     40%         -         - $     0.0M   yes  +2.82
+  KMNO          0.02272   +40%    +46%    -6%    +35%           -54%    105%     $0.6M       -4% $     2.4M    no  +2.68
+  JitoSOL         93.79    -1%     +3%   -30%     +1%           -41%     58%     $0.4M      +39% $     8.0M    no  +2.51
+  PYTH          0.04579   +19%    +24%    -8%    +33%           -51%    100%         -         - $     0.0M   yes  +2.40
+  PUMP          0.00267   +63%    +70%   -40%    -14%           -59%    125%    $27.5M      +39% $    22.5M   yes  +1.80
+  ZEC             751.9   +23%    +28%   -11%    +28%           -55%    126%         -         - $     0.0M   yes  +1.57
+  SOL             71.35    -4%     +0%   -31%     +0%           -51%     57%         -         - $  1833.2M   yes  +1.47
+  RENDER          1.306   -36%    -33%    -8%    +32%           -49%     82%         -         - $     0.0M   yes  +1.34
+  MET            0.1556   +19%    +24%   -21%    +14%           -65%    142%     $2.1M     +118% $     0.0M   yes  +0.85
+  WIF            0.1368   -22%    -19%   -31%     +0%           -69%     94%         -         - $     0.0M   yes  -0.81
+  PENGU        0.004372   -36%    -34%   -50%    -28%           -67%     90%         -         - $     0.0M   yes  -1.97
+  POPCAT        0.02723   -45%    -43%   -48%    -25%           -76%     84%         -         - $     2.8M   yes  -2.54
+  BONK         0.002063   -59%    -57%   -31%     -1%           -83%     90%         -         - $     0.6M   yes  -2.66
+  JTO            0.2239   -60%    -58%   -49%    -27%           -73%    107%     $0.4M      +39% $     0.9M   yes  -2.95
+  FARTCOIN      0.07769   -42%    -40%   -56%    -36%           -83%    101%         -         - $     0.0M   yes  -3.64
+  TRUMP          0.7088   -64%    -62%   -71%    -58%           -88%     91%         -         - $     4.5M   yes  -5.06

@@ -1,5 +1,6 @@
-# Runs the paper tracker (no real money, no keys) every hour and commits its data.
+# Runs the paper plan tracker (no real money, no keys) every hour and commits its data.
 # GitHub only runs scheduled workflows from the repository's default branch.
+# Optional: add a repository secret ALERT_WEBHOOK_URL (Discord or Slack incoming webhook) for alerts.
 name: paper-tracker
 on:
   schedule:
@@ -13,17 +14,20 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: python3 yield-router/tracker.py
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
       - name: Commit tracker data
         run: |
           git config user.name "paper-tracker"
           git config user.email "paper-tracker@users.noreply.github.com"
           git add yield-router/tracker_data
           git diff --cached --quiet || git commit -m "paper tracker: hourly update"
+          git pull --rebase --autostash || true
           git push

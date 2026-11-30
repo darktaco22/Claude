@@ -1,0 +1,27 @@
+{
+  "_about": "Paper plan for $1,000 (no real orders). Edit and re-run; tracker.py reads this every hour. Shares must add to 1.0.",
+  "capital": 1000,
+  "shares": {
+    "lending_reserve": 0.30,
+    "gap_hedge": 0.10,
+    "stacks": {"SOL": 0.40, "PUMP": 0.10, "ZEC": 0.10}
+  },
+  "stack_staking_apy": {"SOL": 0.06, "PUMP": 0.0, "ZEC": 0.0},
+  "reserve": {
+    "_about": "Lending reserve. Earns the live USDC lending rate. Pays for ladder buys. When a reversal stage fires, 1/3 of what is left above the floor buys the stack coins (split by stack share), unhedged.",
+    "floor_share": 0.10,
+    "deploy_on_stage": true
+  },
+  "ladders": {
+    "_about": "Unhedged buys from the lending reserve when the spot price (DexScreener) touches each level. Each level fires once.",
+    "SOL":  {"mint": "So11111111111111111111111111111111111111112", "usd_each": 40, "levels": [60, 50, 40]},
+    "PUMP": {"mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn", "usd_each": 15, "levels": [0.0022, 0.0018, 0.0014]},
+    "ZEC":  {"mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS", "usd_each": 15, "levels": [600, 450, 300]},
+    "NEET": {"mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump", "usd_each": 10, "levels": [0.015, 0.011]}
+  },
+  "watchlist_daily": true,
+  "alerts": {
+    "_about": "Set the environment variable ALERT_WEBHOOK_URL (Discord or Slack incoming webhook) to get a message when a stage, ladder level, liquidation or reserve deployment fires.",
+    "on": ["stage", "ladder", "liquidation", "reserve", "gap_switch"]
+  }
+}

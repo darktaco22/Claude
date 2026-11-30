@@ -1,11 +1,11 @@
 {
- "equity": 999.706847260274,
+ "equity": 99.9706847260274,
  "positions": {
   "XMR": {
    "venue": "lt",
-   "n": 1500.0102739726028,
-   "cap": 1000.0068493150685,
-   "ref": 384.77,
+   "n": 150.0010273972603,
+   "cap": 100.00068493150685,
+   "ref": 385.62,
    "opened": 1796036400
   }
  },
@@ -18,8 +18,8 @@
  "log": [
   {
    "t": 1796036400,
-   "equity": 999.7068,
-   "delta": -0.2932,
+   "equity": 99.9707,
+   "delta": -0.0293,
    "note": [
     "opened XMR (short on Lighter, long on Gate)"
    ]
@@ -77,24 +77,106 @@
    "score_pct": 7.9
   }
  ],
- "stack": {
-  "coin": 9.30557496157608,
-  "short": 9.30557496157608,
-  "margin": 333.3333333333333,
-  "hedge": 1.0,
-  "last_px": 71.57,
-  "last_t": 1796036400,
-  "fired": {},
-  "liqs": 0,
-  "moves": 0,
-  "start_px": 71.57,
+ "plan": {
   "started": 1796036400,
+  "last_t": 1796036400,
+  "reserve": 300.0,
+  "reserve_interest": 0.0,
+  "stacks": {
+   "SOL": {
+    "coin": 3.7266559418059737,
+    "short": 3.7266559418059737,
+    "margin": 133.33333333333334,
+    "hedge": 1.0,
+    "last_px": 71.485,
+    "start_px": 71.485,
+    "start_usd": 400.0,
+    "liqs": 0,
+    "moves": 0,
+    "spot_added": 0.0
+   },
+   "PUMP": {
+    "coin": 24850.746268656716,
+    "short": 24850.746268656716,
+    "margin": 33.333333333333336,
+    "hedge": 1.0,
+    "last_px": 0.00268,
+    "start_px": 0.00268,
+    "start_usd": 100.0,
+    "liqs": 0,
+    "moves": 0,
+    "spot_added": 0.0
+   },
+   "ZEC": {
+    "coin": 0.08640597835958382,
+    "short": 0.08640597835958382,
+    "margin": 33.333333333333336,
+    "hedge": 1.0,
+    "last_px": 770.78,
+    "start_px": 770.78,
+    "start_usd": 100.0,
+    "liqs": 0,
+    "moves": 0,
+    "spot_added": 0.0
+   }
+  },
+  "ladder": {
+   "SOL": {
+    "units": 0.0,
+    "spent": 0.0,
+    "filled": [],
+    "value": 0.0
+   },
+   "PUMP": {
+    "units": 0.0,
+    "spent": 0.0,
+    "filled": [],
+    "value": 0.0
+   },
+   "ZEC": {
+    "units": 0.0,
+    "spent": 0.0,
+    "filled": [],
+    "value": 0.0
+   },
+   "NEET": {
+    "units": 0.0,
+    "spent": 0.0,
+    "filled": [],
+    "value": 0.0
+   }
+  },
+  "fired": {},
+  "events": [],
   "hist": [
    [
     1796036400,
-    9.3056,
-    999.33
+    999.57
    ]
-  ]
+  ],
+  "_view": {
+   "spot": {
+    "SOL": 71.37,
+    "PUMP": 0.002665,
+    "ZEC": 765.68,
+    "NEET": 0.01918
+   },
+   "rate": {
+    "apy": 0.0633164,
+    "pools": [
+     "jupiter-lend Earn 4.81% ($460M)",
+     "kamino-lend RockawayX RWA USDC 6.33% ($47M)",
+     "kamino-lend Kamino Institutional Commodity Yield 8.00% ($41M)"
+    ],
+    "ts": 1796038341.4185498
+   },
+   "stack_val": {
+    "SOL": 399.73333333333335,
+    "PUMP": 99.93333333333334,
+    "ZEC": 99.93333333333334
+   },
+   "total": 999.5706847260274,
+   "gap": 99.9706847260274
+  }
  }
 }

@@ -1,8 +1,25 @@
-# Paper tracker (no real money)
+# Paper plan tracker (no real money)
 
-Updated 2026-11-30 11:00 UTC, running 0.0 days.
+Updated 2026-11-30 11:00 UTC. Settings: plan.json.
 
-**Equity $999.71** (start $1000), avg $/day shown after the first full day. Liquidations 0, margin moves 0, switches 0.
+## The plan
+
+**Total $999.57** from $1,000 (0 hours in; $/day shown after day 1). Reversal stages fired: 0/3 (none).
+
+| Part | Value | What it holds |
+|---|---|---|
+| Lending reserve | $300.00 | USDC at 6.33% (median of 3 large Kamino/Jupiter Lend pools); +$0.00 earned |
+| Funding-gap hedge | $99.97 | see Positions below |
+| SOL hedged stack | $399.73 | **3.727 SOL**, short 3.727, hedge 100%, funding on short -6%/yr; unhedged would be $400.00 |
+| PUMP hedged stack | $99.93 | **2.485e+04 PUMP**, short 2.485e+04, hedge 100%, funding on short +11%/yr; unhedged would be $100.00 |
+| ZEC hedged stack | $99.93 | **0.08641 ZEC**, short 0.08641, hedge 100%, funding on short +11%/yr; unhedged would be $100.00 |
+
+**Ladder levels** (unhedged buys from the reserve, DexScreener spot price):
+
+- SOL $71.37: 60 (-16%), 50 (-30%), 40 (-44%), $40 each
+- PUMP $0.002665: 0.0022 (-17%), 0.0018 (-32%), 0.0014 (-47%), $15 each
+- ZEC $765.7: 600 (-22%), 450 (-41%), 300 (-61%), $15 each
+- NEET $0.01918: 0.015 (-22%), 0.011 (-43%), $10 each
 
 ## Market mood
 
@@ -35,31 +52,49 @@ Data as of 2026-11-29. BTC $59,675, -52% from its all-time high. Backtest (2018,
 Other context: below the 200-week average ($68,327) ✅ - rare, but in 2022 it fired 5 months early.
 Long-term buys only; this is a plan to test on paper, not a prediction.
 
-## Hedged SOL stack (paper): stack SOL hedged until the reversal stages fire
+## Watchlist
 
-Started at SOL $71.57, 0.0 days ago. Now SOL $71.57.
+Bear-market resilience of Solana tokens (resilience_screen.py, refreshed daily). Higher score = held up better vs SOL, smaller drop from the 12-month high, steadier, real revenue.
 
-**9.306 SOL** (staked), short 9.306 SOL on Hyperliquid, margin $333.33. Hedge **100%**. Value **$999.33** (if bought unhedged at the start instead: $1,000.00).
+| Token | Price | 180d vs SOL | 90d vs SOL | From 12m high | Revenue 30d | Perp | Score |
+|---|---|---|---|---|---|---|---|
+| JUP | 0.25 | +34% | +61% | -33% | $6.6M | yes | +5.2 |
+| cbBTC | 6e+04 | -7% | +10% | -38% | - | yes | +2.8 |
+| KMNO | 0.02272 | +46% | +35% | -54% | $0.6M | no | +2.7 |
+| JitoSOL | 93.79 | +3% | +1% | -41% | $0.4M | no | +2.5 |
+| PYTH | 0.04579 | +24% | +33% | -51% | - | yes | +2.4 |
+| PUMP | 0.00267 | +70% | -14% | -59% | $27.5M | yes | +1.8 |
+| ZEC | 751.9 | +28% | +28% | -55% | - | yes | +1.6 |
+| SOL | 71.35 | +0% | +0% | -51% | - | yes | +1.5 |
+| RENDER | 1.306 | -33% | +32% | -49% | - | yes | +1.3 |
+| MET | 0.1556 | +24% | +14% | -65% | $2.1M | yes | +0.8 |
+| WIF | 0.1368 | -19% | +0% | -69% | - | yes | -0.8 |
+| PENGU | 0.004372 | -34% | -28% | -67% | - | yes | -2.0 |
+| POPCAT | 0.02723 | -43% | -25% | -76% | - | yes | -2.5 |
+| BONK | 0.002063 | -57% | -1% | -83% | - | yes | -2.7 |
+| JTO | 0.2239 | -58% | -27% | -73% | $0.4M | yes | -2.9 |
+| FARTCOIN | 0.07769 | -40% | -36% | -83% | - | yes | -3.6 |
+| TRUMP | 0.7088 | -62% | -58% | -88% | - | yes | -5.1 |
 
-Stages fired: none yet. Rebalances 0, liquidations 0. Funding on the short now -4.0%/yr.
+## Funding-gap hedge
 
-Backtest (hedged_stack.py): SOL 2022 bear -> 68 SOL / $13.3k two years after the bottom from $1k, vs 5 SOL / $968 bought on day 1.
+**Equity $99.97** (start $100), avg $/day shown after the first full day. Liquidations 0, margin moves 0, switches 0.
 
-## Positions
+### Positions
 
 | Token | Short on | Notional/leg | Opened |
 |---|---|---|---|
-| XMR | Lighter | $1500 | 11-30 11:00 |
+| XMR | Lighter | $150 | 11-30 11:00 |
 
-## Right now: biggest Hyperliquid-vs-Gate gaps (annualized)
+### Right now: biggest Hyperliquid-vs-Gate gaps (annualized)
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| XPL | +30% | +11% | +11% | +11% | $23M | +1.9% | - | - |
-| JUP | +23% | -47% | -2% | -7% | $6M | +4.6% | - | - |
-| SKY | +19% | +11% | -5% | -15% | $4M | +11.4% | - | - |
-| BCH | +17% | +7% | -24% | -18% | $4M | +3.1% | - | - |
-| HYPE | +12% | -12% | +11% | +8% | $1257M | +8.0% | 8 | - |
-| NEAR | +12% | +11% | +11% | -3% | $105M | +4.6% | - | - |
-| FARTCOIN | +10% | +11% | +11% | +11% | $10M | +7.4% | - | - |
-| AAVE | +10% | -10% | +7% | -16% | $35M | +3.3% | - | - |
+| XPL | +33% | +11% | +11% | +11% | $23M | +1.7% | - | - |
+| SKY | +20% | +11% | -4% | -12% | $4M | +10.0% | - | - |
+| BCH | +15% | +6% | -24% | -17% | $4M | +3.4% | - | - |
+| JUP | +14% | -4% | +1% | +1% | $6M | +4.9% | - | - |
+| CASHCAT | +12% | +11% | - | -201% | $11M | +44.8% | - | - |
+| HYPE | +11% | +7% | +11% | +8% | $1246M | +6.3% | - | - |
+| ONDO | +8% | -23% | -4% | +8% | $8M | +1.8% | - | - |
+| NEAR | +8% | +11% | +11% | -1% | $105M | +3.9% | - | - |

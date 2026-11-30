@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Paper-trading tracker for the funding-gap hedge, with market and social signals.
+"""Paper-trading tracker for the whole plan (plan.json): lending reserve, hedged stacks, buy ladders, funding-gap hedge,
+market mood, reversal stages, watchlist and alerts.
 
 Run once an hour (cron, GitHub Actions, or `--loop`). Each run:
   1. Snapshots live data: funding on Hyperliquid, Lighter, Gate (+ Binance/Bybit via Lighter's feed),
@@ -162,7 +163,7 @@ def snapshot():
                         f_hl=hl[s]['funding_h'], f_lt=f.get('lighter'), f_gate=gate[s]['funding_h'],
                         f_binance=f.get('binance'), f_bybit=f.get('bybit'),
                         cg_rank=social['cg_trending'].get(s), boosted=social['dex_boosted'].get(s, 0))
-    return dict(t=t, coins=coins, social=social, macro=snap_macro())
+    return dict(t=t, coins=coins, social=social, macro=snap_macro(), hl=hl)
 
 
 # ---------- trailing history for weekly selection (same rules as backtest_rotation.py) ----------
@@ -267,7 +268,10 @@ def macro_line(m):
 def bottom_watch():
     """Daily: recompute the bottom signals (bottom_signals.py) and describe the 3-stage buying plan."""
     f = os.path.join(OUT, 'bottom_now.json')
-    if not os.path.exists(f) or time.time() - os.path.getmtime(f) > 20 * 3600:
+    def age(path):   # stored timestamp, not file mtime (a git checkout resets mtimes)
+        try: return time.time() - json.load(open(path)).get('computed', 0)
+        except Exception: return 1e9
+    if age(f) > 20 * 3600:
         try:
             import io, contextlib, bottom_signals
             with contextlib.redirect_stdout(io.StringIO()): bottom_signals.main()
@@ -287,72 +291,6 @@ def bottom_watch():
             'Long-term buys only; this is a plan to test on paper, not a prediction.']
 
 
-STACK = dict(stake_apy=0.06, cost=0.001, transfer=1.0, lev_lo=1.5, lev_hi=3.0, lev_liq=8.0)
-
-
-def update_stack(state, snap):
-    """Paper 'hedged SOL stack' (hedged_stack.py, ordered rule): staked SOL + equal SOL short on Hyperliquid.
-    Short profits buy more SOL. The hedge comes off in thirds: capitulation, inflation clearly falling, and BTC back
-    above its 200-day average (that last one only counts after capitulation)."""
-    c = snap['coins'].get('SOL')
-    if not c: return []
-    p, f = c['px'], c['f_hl']; C = STACK; notes = []
-    st = state.setdefault('stack', None)
-    if st is None:
-        cap = CFG['capital']
-        coin = cap * 2 / 3 / p * (1 - C['cost'])
-        st = state['stack'] = dict(coin=coin, short=coin, margin=cap / 3, hedge=1.0, last_px=p, last_t=snap['t'],
-                                   fired={}, liqs=0, moves=0, start_px=p, started=snap['t'], hist=[])
-        notes.append('stack opened')
-    hours = max(0, min(6, (snap['t'] - st['last_t']) // 3600))
-    if hours:
-        st['coin'] *= (1 + C['stake_apy'] / (24 * 365)) ** hours
-        st['margin'] += -st['short'] * (p - st['last_px']) + st['short'] * p * f * hours
-    st['last_px'], st['last_t'] = p, snap['t']
-    # stages (daily signals from bottom_signals.py)
-    try:
-        b = json.load(open(os.path.join(OUT, 'bottom_now.json'))); s, r = b['signals'], b['readings']
-        fd = st['fired']
-        if 'cap' not in fd and (s['MVRV < 1'] or s['Funding capitulation (< -5%/yr)']): fd['cap'] = b['date']
-        if 'infl' not in fd and s['Inflation falling (CPI 6m chg < -1)']: fd['infl'] = b['date']
-        if 'reclaim' not in fd and 'cap' in fd and b['price'] > r['ma200d'] and r.get('below_days_prev', 0) >= 30: fd['reclaim'] = b['date']
-        want = round(1 - len(fd) / 3, 6)
-        if want < st['hedge'] - 1e-6:
-            notes.append(f"stage fired: hedge {st['hedge']:.0%} -> {want:.0%}"); st['hedge'] = want
-    except Exception as e:
-        print('stack stages:', e, file=sys.stderr)
-    # rebalance / liquidation
-    if st['short'] > 0:
-        lev = st['short'] * p / max(st['margin'], 1e-9)
-        if lev > C['lev_liq']:
-            st['liqs'] += 1; st['margin'] = 0; st['short'] = 0; notes.append('SOL short liquidated (paper)')
-    total = st['coin'] * p + st['margin']
-    target = st['hedge'] * st['coin']
-    lev = st['short'] * p / st['margin'] if st['short'] > 0 and st['margin'] > 0 else 0
-    if st['hedge'] > 0 and (lev > C['lev_hi'] or lev < C['lev_lo'] or abs(st['short'] - target) > 0.05 * st['coin']):
-        new_coin_val = total / (1 + st['hedge'] / 2); delta = new_coin_val - st['coin'] * p
-        st['coin'] += (delta - abs(delta) * C['cost']) / p; st['margin'] = total - new_coin_val - C['transfer']
-        st['short'] = st['hedge'] * st['coin']; st['moves'] += 1
-        notes.append(('bought' if delta > 0 else 'sold') + f" {abs(delta) / p:.3f} SOL to rebalance")
-    elif st['hedge'] == 0 and st['margin'] > 1:
-        st['coin'] += st['margin'] * (1 - C['cost']) / p; st['margin'] = 0; st['short'] = 0
-    st['hist'] = (st['hist'] + [[snap['t'], round(st['coin'], 4), round(st['coin'] * p + st['margin'], 2)]])[-24 * 60:]
-    return notes
-
-
-def stack_lines(state, snap):
-    st = state.get('stack'); c = snap['coins'].get('SOL')
-    if not st or not c: return ['not started']
-    p = c['px']; val = st['coin'] * p + st['margin']; days = max(1e-9, (st['last_t'] - st['started']) / 86400)
-    hold = CFG['capital'] / st['start_px'] * p
-    return [f"Started at SOL ${st['start_px']:.2f}, {days:.1f} days ago. Now SOL ${p:.2f}.", '',
-            f"**{st['coin']:.3f} SOL** (staked), short {st['short']:.3f} SOL on Hyperliquid, margin ${st['margin']:.2f}. "
-            f"Hedge **{st['hedge']:.0%}**. Value **${val:,.2f}** (if bought unhedged at the start instead: ${hold:,.2f}).", '',
-            f"Stages fired: {', '.join(f'{k} {v}' for k, v in st['fired'].items()) or 'none yet'}. "
-            f"Rebalances {st['moves']}, liquidations {st['liqs']}. Funding on the short now {c['f_hl'] * 24 * 365 * 100:+.1f}%/yr.", '',
-            'Backtest (hedged_stack.py): SOL 2022 bear -> 68 SOL / $13.3k two years after the bottom from $1k, vs 5 SOL / $968 bought on day 1.']
-
-
 def write_outputs(state, snap):
     os.makedirs(OUT, exist_ok=True)
     json.dump(state, open(os.path.join(OUT, 'state.json'), 'w'), indent=1)
@@ -362,33 +300,37 @@ def write_outputs(state, snap):
     with open(os.path.join(OUT, 'snapshots.jsonl'), 'a') as f:
         f.write(json.dumps(compact, separators=(',', ':')) + '\n')
     # daily rollup
+    import plan_engine
+    plan = plan_engine.load_plan()
     days = {}
-    for r in state['log']:
-        d = utc(r['t']).strftime('%Y-%m-%d')
-        days[d] = r['equity']
+    for t, total in (state.get('plan') or {}).get('hist', []):
+        days[utc(t).strftime('%Y-%m-%d')] = total
     with open(os.path.join(OUT, 'daily.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['date_utc', 'equity_end', 'pnl_day'])
-        prev = CFG['capital']
+        w = csv.writer(f); w.writerow(['date_utc', 'plan_total_end', 'pnl_day'])
+        prev = plan['capital']
         for d in sorted(days):
             w.writerow([d, round(days[d], 2), round(days[d] - prev, 2)]); prev = days[d]
     # human summary
     run_days = max(1e-9, (state['last_t'] - state['started']) / 86400)
     hot = sorted(((c['f_hl'] - c['f_gate']) * 24 * 365 * 100, s, c) for s, c in snap['coins'].items() if c['vol24'] > 1e6)[::-1][:8]
-    lines = [f"# Paper tracker (no real money)", '',
-             f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC, running {run_days:.1f} days.", '',
-             f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
-             + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. ")
-             + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
+    lines = [f"# Paper plan tracker (no real money)", '',
+             f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
+             '## The plan', '',
+             *plan_engine.lines(state, snap), '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
              *bottom_watch(), '',
-             '## Hedged SOL stack (paper): stack SOL hedged until the reversal stages fire', '',
-             *stack_lines(state, snap), '',
-             '## Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
+             '## Watchlist', '',
+             *plan_engine.watch_lines(), '',
+             '## Funding-gap hedge', '',
+             f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
+             + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. ")
+             + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
+             '### Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
     for s, p in state['positions'].items():
         lines.append(f"| {s} | {'Hyperliquid' if p['venue'] == 'hl' else 'Lighter'} | ${p['n']:.0f} | {utc(p['opened']):%m-%d %H:00} |")
-    lines += ['', '## Right now: biggest Hyperliquid-vs-Gate gaps (annualized)', '',
+    lines += ['', '### Right now: biggest Hyperliquid-vs-Gate gaps (annualized)', '',
               '| Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |',
               '|---|---|---|---|---|---|---|---|---|']
     for g, s, c in hot:
@@ -398,12 +340,19 @@ def write_outputs(state, snap):
 
 
 def once():
+    import plan_engine
+    plan = plan_engine.load_plan()
+    CFG['capital'] = plan['capital'] * plan['shares']['gap_hedge']
     snap = snapshot()
-    bottom_watch()   # refresh daily signals before the stack reads them
-    state, msg = update(load_state(), snap)
-    msg += ''.join('; ' + n for n in update_stack(state, snap))
+    bottom_watch()   # refresh daily signals before the plan reads them
+    state = load_state()
+    prev_pos = set(state.get('positions', {}))
+    state, msg = update(state, snap)
+    if set(state['positions']) != prev_pos and prev_pos:
+        plan_engine.alert(plan, 'gap_switch', f"[plan] Funding-gap hedge now on: {', '.join(state['positions']) or 'nothing (lending)'}", [])
+    msg += ''.join('; ' + n for n in plan_engine.run(state, snap, state['equity']))
     write_outputs(state, snap)
-    print(f"{utc(snap['t']):%Y-%m-%d %H:00} equity ${state['equity']:.2f}  {msg}")
+    print(f"{utc(snap['t']):%Y-%m-%d %H:00} plan ${state['plan']['_view']['total']:.2f}  {msg}")
 
 
 if __name__ == '__main__':
