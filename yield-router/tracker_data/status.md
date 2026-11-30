@@ -22,6 +22,19 @@ Fear & Greed **19** (Extreme Fear). BTC $60,001 vs 50-day avg $73,392 (below: do
 
 One past cycle is a guide, not a forecast. The 2026 hikes are far smaller than 2022 (+0.25 vs +4.25 points).
 
+## Bottom watch: 3-stage long-term buying plan
+
+Data as of 2026-11-29. BTC $59,675, -52% from its all-time high. Backtest (2018, 2020, 2022): this plan paid 22-73% above the exact bottom and turned $1k into $4.5-4.9k two years after it.
+
+| Stage (1/3 each) | Trigger | Now |
+|---|---|---|
+| 1 Capitulation | MVRV < 1 or funding < -5%/yr (fired 10 days before the 2022 bottom) | MVRV 1.13, funding +2.1%/yr ❌ |
+| 2 Inflation clearly falling | CPI down >1 pt over 6 months (fired 1-65 days after each bottom) | CPI 3.7% ❌ |
+| 3 Trend turns | BTC back above its 200-day average after 30+ days below | $59,675 vs $71,599 ❌ |
+
+Other context: below the 200-week average ($68,327) ✅ - rare, but in 2022 it fired 5 months early.
+Long-term buys only; this is a plan to test on paper, not a prediction.
+
 ## Positions
 
 | Token | Short on | Notional/leg | Opened |
@@ -32,11 +45,11 @@ One past cycle is a guide, not a forecast. The 2026 hikes are far smaller than 2
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| SKY | +120% | +4% | -24% | -23% | $3M | +2.7% | - | - |
-| PONS | +94% | +11% | +11% | +11% | $7M | +13.9% | - | - |
-| MET | +90% | +11% | -7% | +11% | $2M | -9.1% | - | - |
-| ETHFI | +54% | +11% | -6% | +8% | $9M | -0.8% | - | - |
-| FARTCOIN | +40% | +11% | +11% | -22% | $10M | +3.1% | - | - |
-| WLFI | +32% | -518% | -464% | -509% | $7M | -21.0% | 3 | - |
-| LDO | +29% | +11% | -3% | +10% | $5M | -1.0% | - | - |
-| ENA | +27% | +11% | +11% | -12% | $27M | +0.1% | - | - |
+| SKY | +88% | -3% | -24% | -72% | $3M | +0.6% | - | - |
+| CASHCAT | +75% | +11% | - | -22% | $10M | +33.4% | - | - |
+| WLFI | +69% | -491% | -470% | -414% | $7M | -20.4% | 3 | - |
+| MET | +44% | +11% | -8% | +11% | $2M | -9.6% | - | - |
+| FARTCOIN | +36% | +11% | +11% | +5% | $10M | +3.2% | - | - |
+| ETHFI | +23% | +11% | -6% | +11% | $9M | -0.7% | - | - |
+| LTC | +20% | -4% | +7% | +3% | $13M | -0.4% | - | - |
+| XMR | +20% | +11% | +11% | +11% | $69M | -0.9% | 7 | - |

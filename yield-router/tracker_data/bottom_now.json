@@ -1,0 +1,27 @@
+{
+ "date": "2026-11-29",
+ "price": 59675.0793783752,
+ "signals": {
+  "MVRV < 1": false,
+  "Below 200-week avg": true,
+  "Hash ribbon recovery": false,
+  "Extreme fear (30d avg < 20)": false,
+  "Funding capitulation (< -5%/yr)": false,
+  "Stablecoin supply turns up": false,
+  "Inflation falling (CPI 6m chg < -1)": false,
+  "Fed: no hike for 3 months": false,
+  "M2 growth turns positive": false,
+  "Reclaims 200-day avg after 90d+ below": false
+ },
+ "readings": {
+  "mvrv": 1.1266823662500598,
+  "ma200w": 68327.06060543568,
+  "ma200d": 71598.70088714051,
+  "fng30": 20.966666666666665,
+  "fund30": 2.110580452670995,
+  "cpi": 3.7172508442689933,
+  "m2": 5.893417210020213,
+  "fed": 4.0,
+  "drawdown": -0.5219279746447788
+ }
+}

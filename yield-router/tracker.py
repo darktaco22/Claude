@@ -264,6 +264,29 @@ def macro_line(m):
     return '\n'.join(lines)
 
 
+def bottom_watch():
+    """Daily: recompute the bottom signals (bottom_signals.py) and describe the 3-stage buying plan."""
+    f = os.path.join(OUT, 'bottom_now.json')
+    if not os.path.exists(f) or time.time() - os.path.getmtime(f) > 20 * 3600:
+        try:
+            import io, contextlib, bottom_signals
+            with contextlib.redirect_stdout(io.StringIO()): bottom_signals.main()
+        except Exception as e:
+            print('bottom watch:', e, file=sys.stderr)
+    if not os.path.exists(f): return ['unavailable']
+    b = json.load(open(f)); s, r = b['signals'], b['readings']
+    cap = s['MVRV < 1'] or s['Funding capitulation (< -5%/yr)']
+    tick = lambda x: '✅' if x else '❌'
+    return [f"Data as of {b['date']}. BTC ${b['price']:,.0f}, {r['drawdown']*100:.0f}% from its all-time high. "
+            f"Backtest (2018, 2020, 2022): this plan paid 22-73% above the exact bottom and turned $1k into $4.5-4.9k two years after it.", '',
+            '| Stage (1/3 each) | Trigger | Now |', '|---|---|---|',
+            f"| 1 Capitulation | MVRV < 1 or funding < -5%/yr (funding fired 10 days before the 2022 bottom; MVRV 5 months early) | MVRV {r['mvrv']:.2f}, funding {r['fund30']:+.1f}%/yr {tick(cap)} |",
+            f"| 2 Inflation clearly falling | CPI down >1 pt over 6 months (fired 1-65 days after each bottom) | CPI {r['cpi']:.1f}% {tick(s['Inflation falling (CPI 6m chg < -1)'])} |",
+            f"| 3 Trend turns | BTC back above its 200-day average after 30+ days below | ${b['price']:,.0f} vs ${r['ma200d']:,.0f} {tick(b['price'] > r['ma200d'])} |",
+            '', f"Other context: below the 200-week average (${r['ma200w']:,.0f}) {tick(s['Below 200-week avg'])} - rare, but in 2022 it fired 5 months early.",
+            'Long-term buys only; this is a plan to test on paper, not a prediction.']
+
+
 def write_outputs(state, snap):
     os.makedirs(OUT, exist_ok=True)
     json.dump(state, open(os.path.join(OUT, 'state.json'), 'w'), indent=1)
@@ -292,6 +315,8 @@ def write_outputs(state, snap):
              + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',
+             '## Bottom watch: 3-stage long-term buying plan', '',
+             *bottom_watch(), '',
              '## Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
     for s, p in state['positions'].items():
         lines.append(f"| {s} | {'Hyperliquid' if p['venue'] == 'hl' else 'Lighter'} | ${p['n']:.0f} | {utc(p['opened']):%m-%d %H:00} |")

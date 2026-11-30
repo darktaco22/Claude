@@ -287,3 +287,45 @@ Takeaways:
 - Shorts lost in every phase on a full-period basis; longs only paid once BTC was back above its 200-day average.
 - The tracker now prints the phase, that phase's playbook, and a 5-signal checklist of the 2022 turn.
 - Caveat: one cycle. 2026 differs: much smaller hikes, ETFs, inflation lower and not clearly falling.
+
+## Round 7: bottom signals across cycles, and Meteora pool creation (2026-11-30)
+
+`bottom_signals.py` / `bottom_signals.txt`: BTC 2014-2026 (CoinMetrics), cycle bottoms 2018-12-15, 2020-03-12, 2022-11-21.
+
+Signal timing vs the bottom (first day of each episode):
+
+| Signal | 2018 | 2020 | 2022 | Note |
+|---|---|---|---|---|
+| Inflation clearly falling (CPI −1 pt in 6m) | +62d | +65d | +25d | Also 2015 bottom +1d. Most consistent; 5/6 episodes up a year later |
+| Funding capitulation (< −5%/yr) | (−141d, +146d) | +3d | −10d | Also one false alarm in Jul 2021 (−40% a year later) |
+| MVRV < 1 | −26d | 0d | −161d | 2022: fired 5 months early, −29% more to come |
+| Below 200-week average | - | 0d | −160d | Firing now (since Jun 2026) |
+| Extreme fear (30d < 20) | −99d | +18d | −186d | Early and noisy |
+| BTC reclaims 200-day avg | +108d | ~+60d | +53d | Late but safe: +116% median a year later |
+| Hash ribbons, Fed pause, M2, stablecoin turn | noisy | | | Many false signals |
+
+Staged buying ("B": 1/3 on capitulation, 1/3 when inflation is clearly falling, 1/3 on the 200-day reclaim):
+
+| Cycle | Bottom | Lump sum at −30% | Monthly DCA | Plan B avg cost | vs bottom | $1k via B, 2y after bottom |
+|---|---|---|---|---|---|---|
+| 2018 | $3,185 | $12,949 | $6,580 | $4,328 | +36% | $4,456 |
+| 2020 | $4,959 | $8,614 | $10,011 | $8,591 | +73% | $4,534 |
+| 2022 | $15,778 | $46,785 | $26,124 | $19,310 | +22% | $4,876 |
+
+Caveats: three cycles, and the rules were chosen after looking at them. No signal found the exact bottom in real time;
+the plan gets within 22-73% of it and beat monthly DCA every time. Today: none of the three stages has fired (MVRV 1.13,
+funding +2%/yr, CPI 3.7% flat, BTC below its 200-day average). The tracker shows this daily.
+
+`meteora_pools_signal.py`: 138,019 DLMM pools, Dec 2023-Nov 2026, new pools/day vs trailing 30-day average, SOL forward returns.
+
+| New-pool activity | 7-day SOL return | Up share |
+|---|---|---|
+| Quiet (<0.8x) | −0.8% | 45% |
+| Normal | +0.2% | 47% |
+| Busy (1.25-2x) | +1.6% (both halves above baseline) | 51% |
+| Surge (>2x, launch manias) | −7.0% (14d: −13%) | 16% |
+
+- Busy pool creation leans slightly positive; extreme surges marked local tops. Too weak alone to trade.
+- "Bullish news" proxied by +5% weekly momentum didn't add anything.
+- Limits: only pools that still exist (survivorship), overlapping windows. Meteora's API has no historical bins or
+  positions, so "auto-following bin" strategies can't be identified; that needs indexed on-chain data (e.g. Dune).

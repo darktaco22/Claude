@@ -1,0 +1,93 @@
+BTC daily 2014-01-01 -> 2026-11-29. Cycle bottoms checked: 2018-12-15, 2020-03-12, 2022-11-21
+
+1) SIGNAL TRACK RECORD (first day of each episode; a new episode needs 90 days without the signal)
+
+  MVRV < 1: 4 episodes, 3/4 up a year later, median 1y +43%
+     2014-10-04  $     329   -102d vs bottom 2015-01-14   1y   -27%   2y    +86%   worst next 12m  -47%
+     2018-11-19  $   4,792    -26d vs bottom 2018-12-15   1y   +69%   2y   +272%   worst next 12m  -34%
+     2020-03-12  $   4,959     +0d vs bottom 2020-03-12   1y +1056%   2y   +685%   worst next 12m   +0%
+     2022-06-13  $  22,316   -161d vs bottom 2022-11-21   1y   +16%   2y   +206%   worst next 12m  -29%
+
+  Below 200-week avg: 3 episodes, 2/2 up a year later, median 1y +535%
+     2020-03-12  $   4,959     +0d vs bottom 2020-03-12   1y +1056%   2y   +685%   worst next 12m   +0%
+     2022-06-14  $  22,073   -160d vs bottom 2022-11-21   1y   +14%   2y   +203%   worst next 12m  -29%
+     2026-06-05  $  60,908  +1292d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m   -4%
+
+  Hash ribbon recovery: 13 episodes, 7/10 up a year later, median 1y +87%
+     2024-07-23  $  65,916   +610d vs bottom 2022-11-21   1y   +80%   2y     -1%   worst next 12m  -18%
+     2025-02-02  $  97,425   +804d vs bottom 2022-11-21   1y   -19%   2y   +nan%   worst next 12m  -22%
+     2025-05-21  $ 109,705   +912d vs bottom 2022-11-21   1y   -29%   2y   +nan%   worst next 12m  -42%
+     2026-01-03  $  90,598  +1139d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -35%
+     2026-05-10  $  82,257  +1266d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -29%
+     2026-08-26  $  78,955  +1374d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -25%
+
+  Extreme fear (30d avg < 20): 5 episodes, 2/4 up a year later, median 1y +26%
+     2018-09-07  $   6,409    -99d vs bottom 2018-12-15   1y   +64%   2y    +60%   worst next 12m  -50%
+     2020-03-30  $   6,437    +18d vs bottom 2020-03-12   1y  +812%   2y   +632%   worst next 12m   -0%
+     2021-06-12  $  35,669   +457d vs bottom 2020-03-12   1y   -25%   2y    -27%   worst next 12m  -20%
+     2022-05-19  $  30,258   -186d vs bottom 2022-11-21   1y   -11%   2y   +121%   worst next 12m  -48%
+     2025-12-04  $  92,206  +1109d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -37%
+
+  Funding capitulation (< -5%/yr): 5 episodes, 4/5 up a year later, median 1y +74%
+     2019-05-10  $   6,357   +146d vs bottom 2018-12-15   1y   +51%   2y   +817%   worst next 12m  -22%
+     2019-10-23  $   7,458   -141d vs bottom 2020-03-12   1y   +74%   2y   +715%   worst next 12m  -34%
+     2020-03-15  $   5,359     +3d vs bottom 2020-03-12   1y  +947%   2y   +634%   worst next 12m   -6%
+     2021-07-06  $  34,124   +481d vs bottom 2020-03-12   1y   -40%   2y    -12%   worst next 12m  -44%
+     2022-11-11  $  16,917    -10d vs bottom 2022-11-21   1y  +119%   2y   +375%   worst next 12m   -7%
+
+  Stablecoin supply turns up: 5 episodes, 3/3 up a year later, median 1y +55%
+     2018-10-06  $   6,550    -70d vs bottom 2018-12-15   1y   +20%   2y    +64%   worst next 12m  -51%
+     2019-05-05  $   5,728   +141d vs bottom 2018-12-15   1y   +55%   2y   +838%   worst next 12m  -13%
+     2023-11-04  $  35,091   +348d vs bottom 2022-11-21   1y   +96%   2y   +203%   worst next 12m   -0%
+     2026-02-22  $  67,550  +1189d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -13%
+     2026-09-26  $  84,386  +1405d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -30%
+
+  Inflation falling (CPI 6m chg < -1): 6 episodes, 5/6 up a year later, median 1y +114%
+     2014-01-01  $     752   -378d vs bottom 2015-01-14   1y   -58%   2y    -42%   worst next 12m  -59%
+     2015-01-15  $     212     +1d vs bottom 2015-01-14   1y   +73%   2y   +286%   worst next 12m   -6%
+     2019-02-15  $   3,565    +62d vs bottom 2018-12-15   1y  +178%   2y  +1270%   worst next 12m   +0%
+     2020-05-16  $   9,395    +65d vs bottom 2020-03-12   1y  +390%   2y   +218%   worst next 12m   -6%
+     2022-12-16  $  16,606    +25d vs bottom 2022-11-21   1y  +154%   2y   +530%   worst next 12m   -1%
+     2024-10-16  $  67,663   +695d vs bottom 2022-11-21   1y   +60%   2y    +21%   worst next 12m   -2%
+
+  Fed: no hike for 3 months: 8 episodes, 6/8 up a year later, median 1y +77%
+     2017-03-15  $   1,259   -640d vs bottom 2018-12-15   1y  +557%   2y   +210%   worst next 12m  -26%
+     2017-09-14  $   3,247   -457d vs bottom 2018-12-15   1y  +100%   2y   +219%   worst next 12m   +0%
+     2018-03-15  $   8,269   -275d vs bottom 2018-12-15   1y   -53%   2y    -38%   worst next 12m  -61%
+     2018-09-13  $   6,491    -93d vs bottom 2018-12-15   1y   +59%   2y    +61%   worst next 12m  -51%
+     2019-03-21  $   3,976    +96d vs bottom 2018-12-15   1y   +55%   2y  +1365%   worst next 12m   -2%
+     2023-10-26  $  34,181   +339d vs bottom 2022-11-21   1y   +94%   2y   +227%   worst next 12m   -1%
+
+  M2 growth turns positive: 1 episodes, 1/1 up a year later, median 1y +32%
+     2024-04-15  $  63,393   +511d vs bottom 2022-11-21   1y   +32%   2y    +18%   worst next 12m  -15%
+
+  Reclaims 200-day avg after 90d+ below: 4 episodes, 3/3 up a year later, median 1y +116%
+     2015-06-29  $     257   +166d vs bottom 2015-01-14   1y  +152%   2y   +899%   worst next 12m  -17%
+     2019-04-02  $   4,904   +108d vs bottom 2018-12-15   1y   +35%   2y  +1099%   worst next 12m   +0%
+     2023-01-13  $  19,869    +53d vs bottom 2022-11-21   1y  +116%   2y   +375%   worst next 12m   +0%
+     2026-08-19  $  69,268  +1367d vs bottom 2022-11-21   1y  +nan%   2y   +nan%   worst next 12m  -15%
+
+2) STAGED BUYING IN BEAR MARKETS (from the first day 30% below the cycle peak; values 2 years after the bottom)
+   A 'five signals': 1/5 on the first firing of each distinct signal, rest on the 200-day reclaim
+   B 'three stages': 1/3 on capitulation (funding < -5%/yr or MVRV < 1), 1/3 when inflation is clearly falling,
+     1/3 when BTC reclaims its 200-day average after 30+ days below. Unfilled stages buy at the reclaim.
+  cycle           peak   bottom  lump -30%  monthly DCA  A: 5 sig  B: 3 stage  B vs bottom  $1k via B, 2y later
+  2018-12-15    19,641    3,185     12,949        6,580     5,471       4,328        +36%               4,456$
+              B fills: capitulation $4,792, inflation falling $3,565, 200-day reclaim $4,904
+  2020-03-12    12,863    4,959      8,614       10,011     6,182       8,591        +73%               4,534$
+              B fills: capitulation $7,458, inflation falling $9,297, 200-day reclaim $9,297
+  2022-11-21    67,542   15,778     46,785       26,124    25,992      19,310        +22%               4,876$
+              B fills: capitulation $22,316, inflation falling $16,606, 200-day reclaim $19,869
+
+3) TODAY (2026-11-29): BTC $59,675, -52% from its all-time high
+  off  MVRV < 1                                   
+  ON   Below 200-week avg                         
+  off  Hash ribbon recovery                       (last fired 2026-08-26)
+  off  Extreme fear (30d avg < 20)                (last fired 2026-07-15)
+  off  Funding capitulation (< -5%/yr)            
+  off  Stablecoin supply turns up                 (last fired 2026-10-25)
+  off  Inflation falling (CPI 6m chg < -1)        
+  off  Fed: no hike for 3 months                  (last fired 2026-09-16)
+  off  M2 growth turns positive                   
+  off  Reclaims 200-day avg after 90d+ below      (last fired 2026-08-19)
+  readings: MVRV 1.13, 200-week avg $68,327, F&G 30d 21, funding 30d +2.1%/yr, CPI 3.7%, M2 growth +5.9%, Fed 4.00%
