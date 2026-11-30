@@ -174,3 +174,31 @@ constant at $2.9M, Meteora's dynamic fee ignored (it reported ~0 extra at the ti
 
 Neither the biggest-yield trade (LP fees) nor the most consistent one (funding gaps) reaches $1/day on $1,000, with or
 without a bad-day filter. The filter doesn't help because the profitable hours and the dangerous hours are the same hours.
+
+## Round 4: cheapest fees (2026-11-30)
+
+Fee schedules (base tier, from docs and reviews; check each venue before trading):
+
+| Venue | Maker | Taker | Withdrawal | Notes |
+|---|---|---|---|---|
+| Hyperliquid | 0.015% | 0.045% | $1 USDC flat | Discounts via 14-day volume tiers and HYPE staking (5% at 10 HYPE) |
+| Pacifica (Solana) | 0.015% | 0.040% | ~$1 (review) | 14-day volume tiers |
+| Gate | 0.020% | 0.050% | Varies by network | Had zero-fee stablecoin withdrawal promos on some networks |
+| Lighter (zk-rollup) | 0% | 0% | Unverified | Standard accounts pay no trading fees |
+| Paradex (Starknet) | 0% | 0% | Unverified | Retail zero-fee model |
+
+`fees_compare.py` reruns the $1,000 funding-gap trade per setup. Net $/day:
+
+| Setup | FARTCOIN 3x | BONK 3x | WIF 3x | SOL 5x |
+|---|---|---|---|---|
+| Hyperliquid + Gate, market orders | +0.13 | +0.15 | +0.10 | +0.13 |
+| Hyperliquid + Gate, limit orders | +0.13 | +0.15 | +0.10 | +0.14 |
+| Lighter + Gate, limit orders | +0.18 | +0.34 | +0.11 | +0.06 |
+| Lighter + Gate, limit, $0.25 transfers | +0.30 | +0.41 | +0.20 | +0.16 |
+
+Findings:
+- Taker vs maker barely matters: the trade only trades a few times a month, so fees are a few dollars total.
+- What matters: (1) the venue with the highest funding for that coin (Lighter paid BONK shorts +5.3%/yr vs Hyperliquid
+  +0.8%), and (2) the cost of each margin transfer, which is paid dozens of times.
+- Venue choice per coin was picked with hindsight. A live bot should pick the venue from trailing data.
+- Lighter isn't on Solana and is another counterparty. The $0.25 transfer cost is a target, not a verified number.
