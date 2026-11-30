@@ -259,3 +259,31 @@ and loses in rebounds and squeezes. Macro events (Dec 9 Fed meeting) can reverse
   Fear & Greed (daily, history back to 2018), Lighter's feed of Binance/Bybit/Hyperliquid funding.
 - Blocked or paid: X API (paid), Reddit (blocks bots), GDELT news tone (failed through this server's proxy).
 - No free social history exists to backtest, so the tracker now records it hourly for a later test.
+
+## Round 6: the 2022 analog (`analog_2022.py`, `analog_2022.txt`)
+
+Data: Coinbase daily BTC/SOL (2021-), Deribit BTC hourly funding, Fear & Greed, FRED (Fed target, CPI, 3-month T-bill).
+
+Today vs 2022: BTC −38% from its 12-month high (2022 bottom: −73%), F&G 30-day avg 20 (2022 low: 6), Fed 4.00% after
+one +0.25 hike in 6 months (2022: +3.00 in 6 months), CPI ~3.7-4.1% and flat (2022: 9% peak, then falling).
+Nearest 2022 match: late July 2022. From there BTC fell another 34% before bottoming; SOL was −42% a year later.
+
+What worked in each phase, 2022-2026 (annualized, 1x, before costs):
+
+| Phase | Days | Long BTC | Short BTC | Long SOL | Short SOL | Single-venue hedge | Lending/T-bill |
+|---|---|---|---|---|---|---|---|
+| Bear + Fed hiking (now) | 287 | −13% | −14% | −47% | −43% | −2% | +4% |
+| Bear, Fed paused/cutting | 399 | +9% | −26% | +7% | −42% | +2% | +4% |
+| Recovery (above 200d) | 418 | +60% | −46% | +39% | −68% | +7% | +5% |
+| Bull (above 200d, greed) | 523 | +48% | −40% | +87% | −73% | +11% | +5% |
+
+2022-23 turning points: first hike Mar 17 2022 -> CPI peak Jun 2022 (9.0%) -> F&G low 6 (Jun 18) -> BTC bottom $15,760
+(Nov 21, FTX) -> BTC back above 200-day average Jan 13 2023 -> funding solidly positive Jan 26 2023 -> last hike Jul 27 2023.
+The recovery started ~6 months before the Fed's last hike, after inflation had been falling for ~7 months.
+
+Takeaways:
+- In "bear + hiking", both directions lost (bear-market rallies hurt shorts). Lending won; the cross-exchange gap hedge
+  (+8.8%/yr in extreme fear, round 5) is the only active strategy that held up.
+- Shorts lost in every phase on a full-period basis; longs only paid once BTC was back above its 200-day average.
+- The tracker now prints the phase, that phase's playbook, and a 5-signal checklist of the 2022 turn.
+- Caveat: one cycle. 2026 differs: much smaller hikes, ETFs, inflation lower and not clearly falling.

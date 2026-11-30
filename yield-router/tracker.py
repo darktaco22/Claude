@@ -98,6 +98,27 @@ def snap_social():
     return dict(cg_trending=trending, dex_boosted=boosted)
 
 
+def fred_csv(series):
+    import csv as _csv
+    url = f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}'
+    try:
+        txt = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode()
+    except Exception:   # some proxies drop urllib's connection to FRED; curl works there
+        import subprocess
+        txt = subprocess.run(['curl', '-s', '-m', '40', url], capture_output=True, text=True, check=True).stdout
+    return [(d, float(v)) for d, v in list(_csv.reader(txt.splitlines()))[1:] if v not in ('.', '')]
+
+
+# What worked in each phase, 2022-2026 (analog_2022.py, annualized, 1x, before costs)
+PLAYBOOK = {
+    '1 Bear + Fed hiking': 'Long BTC -13%/yr, short BTC -14%/yr (violent rallies hurt both), single-venue hedge -2%, lending +4%. '
+                           'Use: stablecoin lending as the core, plus the cross-exchange gap hedge on 1 token at 3x or less. No directional bets.',
+    '2 Bear, Fed paused/cutting': 'Long BTC +9%/yr, short BTC -26%, lending +4%. Use: lending + gap hedge; start small BTC buys only once BTC is back above its 200-day average.',
+    '3 Recovery (above 200d, not greedy)': 'Long BTC +60%/yr, long SOL +39%, hedge +7%. Use: long tilt plus the gap hedge. Shorts lost 46-68%/yr.',
+    '4 Bull (above 200d, greed)': 'Long SOL +87%/yr, long BTC +48%, hedge +11% (funding is richest). Use: hedge at full size plus long exposure.',
+}
+
+
 def snap_macro():
     out = {}
     try:
@@ -112,6 +133,22 @@ def snap_macro():
         out['btc'] = closes[-1]; out['btc_ma50'] = sum(closes[-50:]) / len(closes[-50:])
     except Exception as e:
         print('btc trend:', e, file=sys.stderr)
+    try:
+        now = int(time.time()) * 1000
+        c = http('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": "BTC", "interval": "1d", "startTime": now - 400 * 86400000, "endTime": now}})
+        closes = [float(x['c']) for x in c][:-1]
+        out['btc_ma200'] = sum(closes[-200:]) / 200; out['btc_high365'] = max(float(x['h']) for x in c[-365:])
+        fed = fred_csv('DFEDTARU'); cpi = fred_csv('CPIAUCSL')
+        out['fed'] = fed[-1][1]; out['fed_6m_ago'] = [v for d, v in fed if d <= (dt.date.today() - dt.timedelta(days=182)).isoformat()][-1]
+        yoy = lambda i: (cpi[i][1] / cpi[i - 12][1] - 1) * 100
+        out['cpi_yoy'] = yoy(len(cpi) - 1); out['cpi_yoy_6m_ago'] = yoy(len(cpi) - 7)
+        f30 = http('https://api.alternative.me/fng/?limit=30&format=json')['data']
+        out['fng30'] = sum(int(x['value']) for x in f30) / len(f30)
+        bear = out['btc'] < out['btc_ma200']; hiking = out['fed'] > out['fed_6m_ago']
+        out['phase'] = ('1 Bear + Fed hiking' if bear and hiking else '2 Bear, Fed paused/cutting' if bear
+                        else '3 Recovery (above 200d, not greedy)' if out['fng30'] < 60 else '4 Bull (above 200d, greed)')
+    except Exception as e:
+        print('phase:', e, file=sys.stderr)
     return out
 
 
@@ -213,7 +250,18 @@ def macro_line(m):
     if 'btc' in m:
         parts.append(f"BTC ${m['btc']:,.0f} vs 50-day avg ${m['btc_ma50']:,.0f} ({'below: downtrend' if m['btc'] < m['btc_ma50'] else 'above: uptrend'})")
     parts.append('In extreme fear the hedge still worked historically (gap +8.8%/yr), but more coins had negative funding.')
-    return '. '.join(parts)
+    lines = ['. '.join(parts)]
+    if 'phase' in m:
+        lines += ['', f"**Phase: {m['phase']}.** {PLAYBOOK[m['phase']]}", '',
+                  '2022 turning-point checklist (in 2022-23 these came in roughly this order before the recovery):', '',
+                  '| Signal | 2022-23 | Now |', '|---|---|---|',
+                  f"| Inflation peaks and starts falling | CPI peaked Jun 2022 (9.0%) | CPI {m['cpi_yoy']:.1f}%, {m['cpi_yoy'] - m['cpi_yoy_6m_ago']:+.1f} pts vs 6 months ago {'✅' if m['cpi_yoy'] < m['cpi_yoy_6m_ago'] - 0.3 else '❌'} |",
+                  f"| Capitulation: extreme fear | F&G hit 6 (Jun 2022) | F&G 30-day avg {m['fng30']:.0f} {'✅' if m['fng30'] < 15 else '❌'} |",
+                  f"| Deep drawdown | BTC -73% from high at the Nov 2022 bottom | BTC {m['btc'] / m['btc_high365'] - 1:+.0%} from 12-month high {'✅' if m['btc'] / m['btc_high365'] - 1 < -0.6 else '❌'} |",
+                  f"| BTC back above its 200-day average | Jan 13 2023 | ${m['btc']:,.0f} vs ${m['btc_ma200']:,.0f} {'✅' if m['btc'] > m['btc_ma200'] else '❌'} |",
+                  f"| Fed stops hiking | Last hike Jul 2023 (6 months after the turn) | Fed {m['fed']:.2f}%, {m['fed'] - m['fed_6m_ago']:+.2f} in 6 months {'✅' if m['fed'] <= m['fed_6m_ago'] else '❌'} |",
+                  '', 'One past cycle is a guide, not a forecast. The 2026 hikes are far smaller than 2022 (+0.25 vs +4.25 points).']
+    return '\n'.join(lines)
 
 
 def write_outputs(state, snap):
