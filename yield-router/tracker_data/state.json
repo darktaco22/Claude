@@ -5,7 +5,7 @@
    "venue": "lt",
    "n": 150.0010273972603,
    "cap": 100.00068493150685,
-   "ref": 385.62,
+   "ref": 386.33,
    "opened": 1796036400
   }
  },
@@ -84,36 +84,36 @@
   "reserve_interest": 0.0,
   "stacks": {
    "SOL": {
-    "coin": 3.7266559418059737,
-    "short": 3.7266559418059737,
+    "coin": 3.7320332857022778,
+    "short": 3.7320332857022778,
     "margin": 133.33333333333334,
     "hedge": 1.0,
-    "last_px": 71.485,
-    "start_px": 71.485,
+    "last_px": 71.382,
+    "start_px": 71.382,
     "start_usd": 400.0,
     "liqs": 0,
     "moves": 0,
     "spot_added": 0.0
    },
    "PUMP": {
-    "coin": 24850.746268656716,
-    "short": 24850.746268656716,
+    "coin": 24878.595442659695,
+    "short": 24878.595442659695,
     "margin": 33.333333333333336,
     "hedge": 1.0,
-    "last_px": 0.00268,
-    "start_px": 0.00268,
+    "last_px": 0.002677,
+    "start_px": 0.002677,
     "start_usd": 100.0,
     "liqs": 0,
     "moves": 0,
     "spot_added": 0.0
    },
    "ZEC": {
-    "coin": 0.08640597835958382,
-    "short": 0.08640597835958382,
+    "coin": 0.08676167895573332,
+    "short": 0.08676167895573332,
     "margin": 33.333333333333336,
     "hedge": 1.0,
-    "last_px": 770.78,
-    "start_px": 770.78,
+    "last_px": 767.62,
+    "start_px": 767.62,
     "start_usd": 100.0,
     "liqs": 0,
     "moves": 0,
@@ -122,6 +122,12 @@
   },
   "ladder": {
    "SOL": {
+    "units": 0.0,
+    "spent": 0.0,
+    "filled": [],
+    "value": 0.0
+   },
+   "JUP": {
     "units": 0.0,
     "spent": 0.0,
     "filled": [],
@@ -156,10 +162,11 @@
   ],
   "_view": {
    "spot": {
-    "SOL": 71.37,
+    "SOL": 71.29,
+    "JUP": 0.2437,
     "PUMP": 0.002665,
-    "ZEC": 765.68,
-    "NEET": 0.01918
+    "ZEC": 768.49,
+    "NEET": 0.01915
    },
    "rate": {
     "apy": 0.0633164,
@@ -168,7 +175,7 @@
      "kamino-lend RockawayX RWA USDC 6.33% ($47M)",
      "kamino-lend Kamino Institutional Commodity Yield 8.00% ($41M)"
     ],
-    "ts": 1796038341.4185498
+    "ts": 1796038652.4089565
    },
    "stack_val": {
     "SOL": 399.73333333333335,

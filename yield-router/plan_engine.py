@@ -174,13 +174,16 @@ def update_ladders(plan, P, spot, notes):
     for sym, cfg in plan['ladders'].items():
         if sym.startswith('_') or sym not in spot: continue
         L = P['ladder'].setdefault(sym, dict(units=0.0, spent=0.0, filled=[]))
-        for lvl in cfg['levels']:
-            if lvl in L['filled'] or spot[sym] > lvl: continue
+        trig = cfg.get('sol_trigger', [])
+        for i, lvl in enumerate(cfg['levels']):
+            sol_hit = i < len(trig) and spot.get('SOL') is not None and spot['SOL'] <= trig[i]
+            if lvl in L['filled'] or (spot[sym] > lvl and not sol_hit): continue
+            why = f"level {lvl}" if spot[sym] <= lvl else f"SOL hit ${trig[i]}"
             usd = min(cfg['usd_each'], P['reserve'] - plan['capital'] * plan['reserve']['floor_share'])
             if usd < 1:
                 notes.append(f'{sym} ladder level {lvl} hit but the reserve is at its floor'); L['filled'].append(lvl); continue
             L['units'] += usd * (1 - COST) / spot[sym]; L['spent'] += usd; P['reserve'] -= usd; L['filled'].append(lvl)
-            alert(plan, 'ladder', f"[plan] Ladder buy: {sym} at ${spot[sym]:.4g} (level {lvl}), ${usd:.0f} from the reserve.", notes)
+            alert(plan, 'ladder', f"[plan] Ladder buy: {sym} at ${spot[sym]:.4g} ({why}), ${usd:.0f} from the reserve.", notes)
 
 
 def run(state, snap, gap_equity):
@@ -227,11 +230,44 @@ def lines(state, snap):
         if sym.startswith('_'): continue
         px = v['spot'].get(sym); done = P['ladder'].get(sym, {}).get('filled', [])
         lv = ', '.join(f"{'~~' if l in done else ''}{l}{'~~' if l in done else ''} ({(l / px - 1) * 100:+.0f}%)" if px else str(l) for l in cfg['levels'])
-        out.append(f"- {sym} ${px:.4g}: {lv}, ${cfg['usd_each']} each" if px else f"- {sym}: price unavailable")
+        tr = f"; also fires when SOL hits {', '.join('$%g' % x for x in cfg['sol_trigger'])}" if cfg.get('sol_trigger') else ''
+        out.append(f"- {sym} ${px:.4g}: {lv}, ${cfg['usd_each']} each{tr}" if px else f"- {sym}: price unavailable")
     ev = P['events'][-8:]
     if ev:
         from datetime import datetime, timezone
         out += ['', '**Recent events:**', ''] + [f"- {datetime.fromtimestamp(t, timezone.utc):%m-%d %H:00} {n}" for t, n in ev]
+    return out
+
+
+def supports_now():
+    f = os.path.join(OUT, 'supports.json')
+    try:
+        w = json.load(open(f)); fresh = time.time() - w.get('ts', 0) < 20 * 3600
+    except Exception:
+        w, fresh = None, False
+    if not fresh:
+        try:
+            import io, contextlib, support_levels as S
+            with contextlib.redirect_stdout(io.StringIO()): S.main()
+            src = os.path.join(HERE, 'data', 'supports.json')
+            if os.path.exists(src): w = dict(ts=time.time(), rows=json.load(open(src))); json.dump(w, open(f, 'w'))
+        except Exception as ex:
+            print('supports:', ex, file=sys.stderr)
+    return (w or {}).get('rows', {})
+
+
+def support_lines():
+    s = supports_now()
+    if not s: return ['unavailable']
+    out = ['Strongest support in each band below the price, recomputed daily (support_levels.py). Ladder levels in plan.json stay fixed.',
+           'Backtest since 2023: support held clearly better than random levels for BTC (98% vs 63%) and ZEC (88% vs 76%), '
+           'a little for PYTH, and no better than random for SOL, JUP and PUMP. Treat these as buy zones, not floors.', '',
+           '| Token | Price | Near (5-20%) | Mid (20-40%) | Deep (40-65%) | Moves with SOL (beta, corr) |', '|---|---|---|---|---|---|']
+    for sym, r in s.items():
+        cells = [f"{c['level']:.4g} ({(c['level'] / r['price'] - 1) * 100:+.0f}%){' *' if c['score'] == 0 else ''}" for c in r['levels']]
+        bc = f"{r['beta']:.2f}, {r['corr']:.2f}" if r.get('beta') is not None else '-'
+        out.append(f"| {sym} | {r['price']:.4g} | " + ' | '.join(cells) + f" | {bc} |")
+    out += ['', '\\* no trading history in that band (midpoint shown).']
     return out
 
 

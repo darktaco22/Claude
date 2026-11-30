@@ -375,3 +375,30 @@ Resilience screen (180d / 90d performance vs SOL, drop from 12-month high, volat
 Plan engine (`plan_engine.py`, `plan.json`) tested with a simulated 25% selloff + capitulation stage: ladders fired at
 each level, hedges dropped to 67%, a third of the reserve was deployed, all 6 alerts were delivered, SOL stack grew
 3.72 -> 5.86 SOL, plan total −4% vs −25% for the coins.
+
+## Round 10: support levels (`support_levels.py`, `support_levels.txt`)
+
+Support = clustered swing lows (±10 and ±30 days), old swing highs now below price, and high-volume price zones,
+scored by swing strength, touches and volume. Daily data: Hyperliquid since 2023; NEET/KMNO ~6 months (GeckoTerminal).
+
+Does support hold better than random levels? Every 2 weeks since 2023, top 3 supports below price; first touch within
+180 days; held = +15% bounce before a close 15% below the level.
+
+| Token | Support held | Random levels held | Edge |
+|---|---|---|---|
+| BTC | 98% (50 touches) | 63% | strong |
+| ZEC | 88% (113) | 76% | real |
+| PYTH | 68% (124) | 60% | some |
+| JUP | 75% (114) | 73% | ~none |
+| PUMP | 63% (30) | 62% | none |
+| SOL | 61% (87) | 61% | none |
+
+How closely each follows SOL (180 days): JUP beta 1.18 / corr 0.68, ZEC 1.40 / 0.64, PUMP 1.10 / 0.50, PYTH 0.82 / 0.51,
+KMNO 0.85 / 0.49, NEET 1.38 / 0.47, BTC 0.57 / 0.85.
+
+Ladder levels set in plan.json (strongest support in near 5-20%, mid 20-40%, deep 40-65% bands):
+- SOL $67.66 / $50 / $40 / $25.85. No trading history between ~$43 and $57 (2023 ran through it fast): a thin zone.
+  Next major historical zone ~$20-26.
+- JUP 0.2048 / 0.1662 / 0.1371; PUMP 0.002407 / 0.001671 / 0.001361; ZEC 658.7 / 480.5 / 392.5; NEET 0.01756 / 0.01345.
+- Each alt's level i also fires when SOL touches its matching level (sol_trigger), as requested. With correlations of
+  0.5-0.7, alts can be well above their own levels when SOL triggers them.

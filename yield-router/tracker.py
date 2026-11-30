@@ -321,6 +321,8 @@ def write_outputs(state, snap):
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
              *bottom_watch(), '',
+             '## Support map', '',
+             *plan_engine.support_lines(), '',
              '## Watchlist', '',
              *plan_engine.watch_lines(), '',
              '## Funding-gap hedge', '',
