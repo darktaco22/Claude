@@ -8,7 +8,24 @@ import json, os, time, datetime as dt
 import flow_scanner as FS
 
 DEFAULT = dict(capital=1000, max_positions=5, cost_per_side=0.003, stop=-0.15, take_profit=0.25, take_profit_2=0.50, max_hours=72,
-               min_ratio=1.15, min_attention=2, max_day_gain=0.5, exit_ratio_1h=0.85, feed_every_days=7)
+               min_ratio=1.15, min_attention=2, max_day_gain=0.5, exit_ratio_1h=0.85, feed_every_days=7, min_hot=4)
+
+
+def market_hot(min_others=4):
+    """Backtest filter (runner_regime.py): trade only when SOL is above its 20-day average AND at least `min_others`
+    memecoins gave a trending signal in the last 48h (Hyperliquid hourly candles). Returns (ok, why)."""
+    try:
+        import runner_targets as RT
+        sol = RT.hourly('SOL')
+        ma = sum(x[3] for x in sol[-481:-1]) / 480; sol_up = sol[-1][3] > ma
+        n = len(sol); hot = set()
+        for c in RT.COINS:
+            C = RT.hourly(c)
+            if len(C) > 24 * 9 and any(i >= len(C) - 48 for i in RT.signals(C)): hot.add(c)
+        ok = sol_up and len(hot) >= min_others
+        return ok, f"SOL ${sol[-1][3]:.2f} vs 20-day avg ${ma:.2f} ({'up' if sol_up else 'DOWN'}); memecoins trending in 48h: {len(hot)} ({', '.join(sorted(hot)) or 'none'})"
+    except Exception as e:
+        return False, f'market check failed: {e}'
 
 
 def cfg():
@@ -69,6 +86,8 @@ def run(state, lend_apy, alert=None):
              and r['flow']['24h']['price'] < C['max_day_gain'] * 100 and r['flow']['1h']['ratio'] >= C['min_ratio']
              and r['flow']['6h']['ratio'] >= C['min_ratio'] and r['flow']['24h']['ratio'] >= 1.0 and r['attention'] >= C['min_attention']]
     cands.sort(key=lambda r: -(r['score'] + 0.3 * min(r['attention'], 6)))
+    hot, why_hot = market_hot(C['min_hot']); F['market'] = why_hot
+    if not hot: cands = []   # manage open trades, but no new entries in a cold market
     for r in cands[:max(0, slots)]:
         usd = min(F['working'], C['capital'] / C['max_positions'])
         if usd < 10: break
@@ -107,6 +126,7 @@ def lines(state):
            f"Rules: legit coins with organic buy/sell >= {C['min_ratio']} in 1h and 6h (>= 1 in 24h), price rising this hour, not up >{C['max_day_gain'] * 100:.0f}% in 24h, "
            f"on >= {C['min_attention']} trending/social/news sources. Exit: {C['stop'] * 100:.0f}% stop; half at +{C['take_profit'] * 100:.0f}% (stop -> entry), rest at +{C['take_profit_2'] * 100:.0f}%; {C['max_hours']}h max. "
            f"Banked profit feeds the long-term books every {C['feed_every_days']} days. "
+           f"New buys only in a hot market: {F.get('market', '?')}. "
            f"Now: {v['n_legit']} coins pass the legitimacy checks, {v['n_consistent']} with consistent buy pressure.", '']
     if F['positions']:
         out += ['| Holding | Bought | $ | Entry buy/sell (1h, 6h, 24h) |', '|---|---|---|---|']
@@ -117,8 +137,8 @@ def lines(state):
     out += [f"| {s} | {a:.2f} | {b:.2f} | {c:.2f} | {k} |" for s, a, b, c, k in v['top']]
     out += ['', '| Most attention now (any token) | score | news | Telegram | trending lists |', '|---|---|---|---|---|']
     out += [f"| {s} | {a} | {n} | {t} | {l} |" for s, a, n, t, l in v.get('social', [])]
-    out += ['', 'Backtest (runner_targets.py, 16 memecoins, ~200 days): trending entries hit +25% within 3 days 17% of the time and +50% 5%; '
-                'avg +1.0 to +1.6% per trade after costs vs -1.3% for random entries. Expect many small losses and a few big wins.']
+    out += ['', 'Backtest (runner_portfolio.py / runner_regime.py, 16 memecoins, 208 days, $1,000): 10 slots with the hot-market filter '
+                '+$225 (+$1.08/day, 50 trades); without the filter -$3. Losing stretches happen (May-Aug 2026 lost money with every exit rule).']
     if tr:
         out += ['', 'Last trades: ' + '; '.join(f"{t['sym']} {t['why']} ${t['pnl']:+.2f}" for t in tr[-6:])]
     return out

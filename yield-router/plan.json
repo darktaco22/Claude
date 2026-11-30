@@ -77,9 +77,9 @@
     ]
   },
   "flow_chaser": {
-    "_about": "Short-term runner book (paper): legit coins with organic buy pressure AND social/news attention. Half sold at +25% (stop -> entry), rest at +50%; -15% stop; 72h max. Profits banked in USDC and fed into the long-term books weekly.",
+    "_about": "Short-term runner book (paper): 10 slots of $100. Legit coins with organic buy pressure AND social/news attention, only when SOL is above its 20-day average and >= 4 memecoins trended in 48h. Half sold at +25% (stop -> entry), rest at +50%; -15% stop; 72h max. Profits banked in USDC, fed into the long-term books weekly.",
     "capital": 1000,
-    "max_positions": 5,
+    "max_positions": 10,
     "cost_per_side": 0.003,
     "stop": -0.15,
     "take_profit": 0.25,
@@ -89,6 +89,7 @@
     "exit_ratio_1h": 0.85,
     "take_profit_2": 0.5,
     "min_attention": 2,
-    "feed_every_days": 7
+    "feed_every_days": 7,
+    "min_hot": 4
   }
 }

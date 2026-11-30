@@ -1,0 +1,23 @@
+16 memecoin perps, 208 days of hourly data (2026-05-06 to now), 214 trending signals.
+
+  split mode         end $  $/day  max drop trades   won +25% hits     best    worst   banked
+      1 bank           816  -0.89       37%     42   33%         3     +170     -131      706
+      1 compound       499  -2.40       63%     42   33%         3     +265     -180        0
+      3 bank           785  -1.03       35%     68   31%         6     +123      -52      669
+      3 compound       741  -1.24       39%     91   33%         8      +86      -55        0
+      5 bank           748  -1.21       31%     92   30%         9      +74      -31      592
+      5 compound       728  -1.30       35%    119   32%        12      +50      -31        0
+      8 bank           869  -0.63       26%    125   32%        14      +46      -20      579
+      8 compound       945  -0.26       24%    138   35%        17      +37      -22        0
+     10 bank           997  -0.01       18%    135   36%        17      +37      -16      598
+     10 compound       997  -0.02       21%    142   35%        19      +31      -18        0
+
+  Month by month, 5 slots of $200, profits banked (the live book's setup):
+   days   0- 29: account $1,000 -> $806 (-194)
+   days  30- 59: account $806 -> $779 (-27)
+   days  60- 89: account $779 -> $711 (-69)
+   days  90-119: account $711 -> $851 (+140)
+   days 120-149: account $852 -> $915 (+63)
+   days 150-179: account $915 -> $865 (-49)
+   days 180-208: account $864 -> $748 (-116)
+  P&L by coin: BOME +93, ZEC +93, FARTCOIN +13, kBONK +11, kPEPE -2, SPX -3, PENGU -4, PUMP -9, POPCAT -14, WIF -16, MOODENG -34, PNUT -43, JUP -60, TRUMP -81, MELANIA -96, GOAT -103

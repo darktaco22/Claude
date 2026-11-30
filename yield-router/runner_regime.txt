@@ -1,0 +1,14 @@
+$1,000, 10 slots, all at +25% / -15% / 72h, profits banked. P&L per half (~104 days each).
+
+  filter                                   signals   1st half   2nd half    total
+  no filter                                    214      -184$      +213$     +30$   (67 / 83 trades)
+  >= 2 other coins trending (48h)              150      -148$      +239$     +91$   (38 / 61 trades)
+  >= 4 other coins trending (48h)              101       -66$      +292$    +226$   (17 / 40 trades)
+  >= 6 other coins trending (48h)               72       -11$      +242$    +231$   (6 / 33 trades)
+  SOL above its 20-day average                 145       -59$      +358$    +298$   (38 / 56 trades)
+  >= 4 others trending AND SOL uptrend          99       -34$      +292$    +257$   (15 / 40 trades)
+
+Full period, recommended setup: 10 slots of $100, enter only when SOL is above its 20-day average AND >= 4 other
+memecoins trended in the last 48h; exit half at +25% (stop -> entry), rest at +50%, -15% stop, 72h max; profits banked.
+  recommended filters          P&L   +225$ over 208 days (+1.08$/day), 50 trades
+  no filter (for comparison)   P&L     -3$ over 208 days (-0.02$/day), 135 trades

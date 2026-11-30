@@ -481,3 +481,35 @@ rising this hour, 2x normal volume), 0.6% round-trip costs:
 Median best price within 3 days after a trending entry: +9%. Trending entries beat random ones, but 25-50% wins come
 about 1 trade in 6 (25%) or 1 in 20 (50%): the edge is a few big winners paying for many small losses. Wide stops
 (−15%) beat tight ones (−8%). Runner book uses: −15% stop, half at +25% with stop to entry, rest at +50%, 72h max.
+
+## Round 14: $1,000 paper test of the runner trader (`runner_portfolio.py`, `runner_exits.py`, `runner_regime.py`)
+
+16 memecoin perps, 208 days hourly (May-Nov 2026), 214 'trending' signals (stand-in: 24h +5-50%, rising this hour,
+2x normal volume; no history of organic flow / social attention exists). 0.3% cost per side, profits banked.
+
+Splitting $1,000 (exit: half at +25% with stop to entry, rest at +50%; -15% stop; 72h):
+
+| Slots | End value | $/day | Max drop | Trades | Won |
+|---|---|---|---|---|---|
+| 1 | $816 | −0.89 | 37% | 42 | 33% |
+| 5 | $748 | −1.21 | 31% | 92 | 30% |
+| 8 | $869 | −0.63 | 26% | 125 | 32% |
+| 10 | $997 | −0.01 | 18% | 135 | 36% |
+
+More slots = smoother and better, but no filter = no profit. Exit rules hardly mattered; timing did: every exit rule
+lost $170-310 in the first 104 days and made $160-355 in the second 104 days.
+
+Market filters (10 slots, all at +25% / −15%), P&L in first / second half:
+
+| Filter | 1st half | 2nd half | Total |
+|---|---|---|---|
+| none | −$184 | +$213 | +$30 |
+| >= 4 other memecoins trending (48h) | −$66 | +$292 | +$226 |
+| SOL above its 20-day average | −$59 | +$358 | +$298 |
+| both | −$34 | +$292 | +$257 |
+
+Both filters improved both halves. Recommended setup, full period: 10 slots of $100, both filters, half at +25% /
+rest +50%: **+$225 over 208 days (+$1.08/day), 50 trades** vs −$3 without filters. Caveats: stand-in signal on 16
+established memecoins (not new launches), filters chosen after looking (though consistent across halves), 50 trades.
+Leverage was not added: earlier tests showed it multiplies losses on these swings. The live runner book now uses this
+setup; on 2026-11-30 the market check was cold (SOL below its 20-day average, 1 memecoin trending).

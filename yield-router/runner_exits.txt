@@ -1,0 +1,10 @@
+$1,000, profits banked, 3-day max hold. P&L in each half of the 208 days (~104 days each).
+
+  exit rule                                 5 slots: 1st / 2nd half     10 slots: 1st / 2nd half
+  all at +25%, stop -15%                   -285 ( 52) /   +232 ( 62)     -184 ( 67) /   +213 ( 83)
+  half +25%, rest +50% (stop->entry)       -274 ( 52) /   +201 ( 57)     -172 ( 65) /   +232 ( 76)
+  half +25%, rest trails 15% off top       -276 ( 53) /   +160 ( 58)     -169 ( 65) /   +186 ( 76)
+  all at +15%, stop -15%                   -308 ( 55) /   +355 ( 74)     -226 ( 70) /   +249 ( 97)
+  all at +40%, stop -20%                   -288 ( 51) /   +265 ( 59)     -196 ( 66) /   +317 ( 77)
+
+  (number of trades in brackets)
