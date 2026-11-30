@@ -1,0 +1,57 @@
+$1,000 from the first day 30% below the peak, to 2 years after the bottom.
+
+  case            strategy                            coins at end  value at end  worst drop
+  BTC 2018 bear   stages fired: cap 2018-11-19 ($4,792.20), infl 2019-02-15 ($3,565.01), reclaim 2019-04-02 ($4,903.72)
+                  hedged stack, unhedge in thirds            0.22B        4,292$         12% while hedged  [33 rebalances]
+                    + re-hedge if the reclaim fails          0.19B        3,573$
+                  cash at T-bill, buy in thirds              0.24B        4,546$
+                  monthly DCA (24 buys)                      0.15B        2,966$
+                  buy everything on day 1                    0.09B        1,686$         75% to the bottom
+
+  BTC 2018 bear (ordered) stages fired: cap 2018-11-19 ($4,792.20), infl 2019-02-15 ($3,565.01), reclaim 2019-04-02 ($4,903.72)
+                  hedged stack, unhedge in thirds            0.22B        4,292$         12% while hedged  [33 rebalances]
+                    + re-hedge if the reclaim fails          0.19B        3,573$
+                  cash at T-bill, buy in thirds              0.24B        4,546$
+                  monthly DCA (24 buys)                      0.15B        2,966$
+                  buy everything on day 1                    0.09B        1,686$         75% to the bottom
+
+  BTC 2022 bear   stages fired: cap 2022-06-13 ($22,316.26), infl 2022-12-16 ($16,606.11), reclaim 2023-01-13 ($19,868.72)
+                  hedged stack, unhedge in thirds            0.05B        4,814$         11% while hedged  [18 rebalances]
+                    + re-hedge if the reclaim fails          0.04B        4,084$
+                  cash at T-bill, buy in thirds              0.05B        4,944$
+                  monthly DCA (24 buys)                      0.04B        3,626$
+                  buy everything on day 1                    0.03B        2,578$         67% to the bottom
+
+  BTC 2022 bear (ordered) stages fired: cap 2022-06-13 ($22,316.26), infl 2022-12-16 ($16,606.11), reclaim 2023-01-13 ($19,868.72)
+                  hedged stack, unhedge in thirds            0.05B        4,814$         11% while hedged  [18 rebalances]
+                    + re-hedge if the reclaim fails          0.04B        4,084$
+                  cash at T-bill, buy in thirds              0.05B        4,944$
+                  monthly DCA (24 buys)                      0.04B        3,626$
+                  buy everything on day 1                    0.03B        2,578$         67% to the bottom
+
+  SOL 2022 bear   stages fired: cap 2022-06-13 ($27.60), infl 2022-12-16 ($12.24), reclaim 2023-01-13 ($18.23)
+                  hedged stack, unhedge in thirds           68.13S       13,267$         35% while hedged  [58 rebalances]
+                    + re-hedge if the reclaim fails         48.72S        9,486$
+                  cash at T-bill, buy in thirds             66.41S       12,931$
+                  monthly DCA (24 buys)                     35.69S        6,949$
+                  buy everything on day 1                    4.97S          968$         95% to the bottom
+
+  SOL 2022 bear (ordered) stages fired: cap 2022-06-13 ($27.60), infl 2022-12-16 ($12.24), reclaim 2023-01-13 ($18.23)
+                  hedged stack, unhedge in thirds           68.13S       13,267$         35% while hedged  [58 rebalances]
+                    + re-hedge if the reclaim fails         48.72S        9,486$
+                  cash at T-bill, buy in thirds             66.41S       12,931$
+                  monthly DCA (24 buys)                     35.69S        6,949$
+                  buy everything on day 1                    4.97S          968$         95% to the bottom
+
+  original rule:
+  SOL 2025-26 so far (from 2025-02-01, $214, to now $71); stages fired: reclaim 2026-08-19 ($85), cap 2026-08-19 ($85), infl 2026-08-19 ($85)
+                  hedged stack: 12.45 SOL worth $883, worst drop 2%
+                  bought on day 1: 4.67 SOL worth $331, worst drop 75%
+                  cash at T-bill + stage buys: 12.64 SOL-equivalent, $896
+                  with re-hedge on a failed reclaim: 10.66 SOL worth $879
+  ORDERED rule (trend stage needs capitulation first):
+  SOL 2025-26 so far (from 2025-02-01, $214, to now $71); stages fired: none
+                  hedged stack: 10.19 SOL worth $1,062, worst drop 2%
+                  bought on day 1: 4.67 SOL worth $331, worst drop 75%
+                  cash at T-bill + stage buys: 15.14 SOL-equivalent, $1,074
+                  with re-hedge on a failed reclaim: 10.19 SOL worth $1,062

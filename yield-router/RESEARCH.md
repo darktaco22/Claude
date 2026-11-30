@@ -329,3 +329,30 @@ funding +2%/yr, CPI 3.7% flat, BTC below its 200-day average). The tracker shows
 - "Bullish news" proxied by +5% weekly momentum didn't add anything.
 - Limits: only pools that still exist (survivorship), overlapping windows. Meteora's API has no historical bins or
   positions, so "auto-following bin" strategies can't be identified; that needs indexed on-chain data (e.g. Dune).
+
+## Round 8: hedged stacking until the reversal (`hedged_stack.py`, `hedged_stack.txt`)
+
+Plan: 2/3 of capital in staked coin, 1/3 as margin for an equal short. Short profits buy more coin as the price falls
+(rebalance when short leverage leaves 1.5-3x). The hedge comes off in thirds on plan B's stages; then hold unhedged.
+$1,000 from the first day 30% below the peak, valued 2 years after the bottom:
+
+| Bear market | Hedged stack | Cash at T-bill, buy in thirds | Monthly DCA | Buy on day 1 |
+|---|---|---|---|---|
+| SOL 2022 | **68.1 SOL, $13,267** (−35% max while partly hedged) | 66.4 SOL, $12,931 | 35.7 SOL, $6,949 | 5.0 SOL, $968 (−95% on the way) |
+| BTC 2022 | $4,814 (−11%) | $4,944 | $3,626 | $2,578 (−67%) |
+| BTC 2018 | $4,292 (−12%) | $4,546 | $2,966 | $1,686 (−75%) |
+
+- Hedged stacking ≈ holding cash and buying on the stages. It edges ahead for SOL (staking ~6% > T-bills) and lags
+  slightly for BTC (no staking, funding costs). The big win over buy-and-hold/DCA comes from waiting for the stages.
+- The coin count grows while hedged (SOL 2022: 7.5 -> 27 -> 67 SOL) while dollar value stays roughly flat.
+- Rules tested and rejected: a stricter "confirmed" 200-day reclaim (cost 7-20% in past cycles and still fired on the
+  Sep 2026 bear rally); re-hedging after a failed reclaim (whipsawed through 2023: SOL 68 -> 49 coins).
+- Rule kept: **the trend stage only counts after capitulation has fired** (and stages don't fill each other). Identical
+  results in 2018/2022; in 2026 it ignores the Aug/Sep false reclaim. Without it, the plan would have dropped the hedge
+  at SOL $85 in Aug 2026 (now $71). Caveat: this rule was chosen after seeing 2026.
+- 2025-26 so far with the ordered rule (from Feb 2025, SOL $214): still fully hedged, 10.2 SOL, $1,062 (+6%) vs
+  4.7 SOL / $331 bought unhedged.
+- Risks: sharp rallies against the short (SOL doubled in weeks in Jan 2023; one liquidation in a daily-close model
+  that already understates intraday spikes), negative funding in fear (−4%/yr on SOL now), exchange/protocol risk,
+  and 2022 SOL funding is proxied by BTC funding.
+- The tracker now runs this plan as a second paper portfolio ("Hedged SOL stack").

@@ -287,6 +287,72 @@ def bottom_watch():
             'Long-term buys only; this is a plan to test on paper, not a prediction.']
 
 
+STACK = dict(stake_apy=0.06, cost=0.001, transfer=1.0, lev_lo=1.5, lev_hi=3.0, lev_liq=8.0)
+
+
+def update_stack(state, snap):
+    """Paper 'hedged SOL stack' (hedged_stack.py, ordered rule): staked SOL + equal SOL short on Hyperliquid.
+    Short profits buy more SOL. The hedge comes off in thirds: capitulation, inflation clearly falling, and BTC back
+    above its 200-day average (that last one only counts after capitulation)."""
+    c = snap['coins'].get('SOL')
+    if not c: return []
+    p, f = c['px'], c['f_hl']; C = STACK; notes = []
+    st = state.setdefault('stack', None)
+    if st is None:
+        cap = CFG['capital']
+        coin = cap * 2 / 3 / p * (1 - C['cost'])
+        st = state['stack'] = dict(coin=coin, short=coin, margin=cap / 3, hedge=1.0, last_px=p, last_t=snap['t'],
+                                   fired={}, liqs=0, moves=0, start_px=p, started=snap['t'], hist=[])
+        notes.append('stack opened')
+    hours = max(0, min(6, (snap['t'] - st['last_t']) // 3600))
+    if hours:
+        st['coin'] *= (1 + C['stake_apy'] / (24 * 365)) ** hours
+        st['margin'] += -st['short'] * (p - st['last_px']) + st['short'] * p * f * hours
+    st['last_px'], st['last_t'] = p, snap['t']
+    # stages (daily signals from bottom_signals.py)
+    try:
+        b = json.load(open(os.path.join(OUT, 'bottom_now.json'))); s, r = b['signals'], b['readings']
+        fd = st['fired']
+        if 'cap' not in fd and (s['MVRV < 1'] or s['Funding capitulation (< -5%/yr)']): fd['cap'] = b['date']
+        if 'infl' not in fd and s['Inflation falling (CPI 6m chg < -1)']: fd['infl'] = b['date']
+        if 'reclaim' not in fd and 'cap' in fd and b['price'] > r['ma200d'] and r.get('below_days_prev', 0) >= 30: fd['reclaim'] = b['date']
+        want = round(1 - len(fd) / 3, 6)
+        if want < st['hedge'] - 1e-6:
+            notes.append(f"stage fired: hedge {st['hedge']:.0%} -> {want:.0%}"); st['hedge'] = want
+    except Exception as e:
+        print('stack stages:', e, file=sys.stderr)
+    # rebalance / liquidation
+    if st['short'] > 0:
+        lev = st['short'] * p / max(st['margin'], 1e-9)
+        if lev > C['lev_liq']:
+            st['liqs'] += 1; st['margin'] = 0; st['short'] = 0; notes.append('SOL short liquidated (paper)')
+    total = st['coin'] * p + st['margin']
+    target = st['hedge'] * st['coin']
+    lev = st['short'] * p / st['margin'] if st['short'] > 0 and st['margin'] > 0 else 0
+    if st['hedge'] > 0 and (lev > C['lev_hi'] or lev < C['lev_lo'] or abs(st['short'] - target) > 0.05 * st['coin']):
+        new_coin_val = total / (1 + st['hedge'] / 2); delta = new_coin_val - st['coin'] * p
+        st['coin'] += (delta - abs(delta) * C['cost']) / p; st['margin'] = total - new_coin_val - C['transfer']
+        st['short'] = st['hedge'] * st['coin']; st['moves'] += 1
+        notes.append(('bought' if delta > 0 else 'sold') + f" {abs(delta) / p:.3f} SOL to rebalance")
+    elif st['hedge'] == 0 and st['margin'] > 1:
+        st['coin'] += st['margin'] * (1 - C['cost']) / p; st['margin'] = 0; st['short'] = 0
+    st['hist'] = (st['hist'] + [[snap['t'], round(st['coin'], 4), round(st['coin'] * p + st['margin'], 2)]])[-24 * 60:]
+    return notes
+
+
+def stack_lines(state, snap):
+    st = state.get('stack'); c = snap['coins'].get('SOL')
+    if not st or not c: return ['not started']
+    p = c['px']; val = st['coin'] * p + st['margin']; days = max(1e-9, (st['last_t'] - st['started']) / 86400)
+    hold = CFG['capital'] / st['start_px'] * p
+    return [f"Started at SOL ${st['start_px']:.2f}, {days:.1f} days ago. Now SOL ${p:.2f}.", '',
+            f"**{st['coin']:.3f} SOL** (staked), short {st['short']:.3f} SOL on Hyperliquid, margin ${st['margin']:.2f}. "
+            f"Hedge **{st['hedge']:.0%}**. Value **${val:,.2f}** (if bought unhedged at the start instead: ${hold:,.2f}).", '',
+            f"Stages fired: {', '.join(f'{k} {v}' for k, v in st['fired'].items()) or 'none yet'}. "
+            f"Rebalances {st['moves']}, liquidations {st['liqs']}. Funding on the short now {c['f_hl'] * 24 * 365 * 100:+.1f}%/yr.", '',
+            'Backtest (hedged_stack.py): SOL 2022 bear -> 68 SOL / $13.3k two years after the bottom from $1k, vs 5 SOL / $968 bought on day 1.']
+
+
 def write_outputs(state, snap):
     os.makedirs(OUT, exist_ok=True)
     json.dump(state, open(os.path.join(OUT, 'state.json'), 'w'), indent=1)
@@ -317,6 +383,8 @@ def write_outputs(state, snap):
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
              *bottom_watch(), '',
+             '## Hedged SOL stack (paper): stack SOL hedged until the reversal stages fire', '',
+             *stack_lines(state, snap), '',
              '## Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
     for s, p in state['positions'].items():
         lines.append(f"| {s} | {'Hyperliquid' if p['venue'] == 'hl' else 'Lighter'} | ${p['n']:.0f} | {utc(p['opened']):%m-%d %H:00} |")
@@ -331,7 +399,9 @@ def write_outputs(state, snap):
 
 def once():
     snap = snapshot()
+    bottom_watch()   # refresh daily signals before the stack reads them
     state, msg = update(load_state(), snap)
+    msg += ''.join('; ' + n for n in update_stack(state, snap))
     write_outputs(state, snap)
     print(f"{utc(snap['t']):%Y-%m-%d %H:00} equity ${state['equity']:.2f}  {msg}")
 

@@ -32,7 +32,7 @@ def coinmetrics(asset, metrics, start='2011-01-01'):
     out = collections.defaultdict(dict); url = (f'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets={asset}'
                                                 f'&metrics={metrics}&start_time={start}&page_size=10000'); i = 0
     while url:
-        d = json.loads(curl(url, f'cm_{asset}_{i}.json')); i += 1
+        d = json.loads(curl(url, f'cm_{asset}_{metrics.replace(",", "-")}_{start}_{i}.json')); i += 1
         for x in d['data']:
             for m in metrics.split(','):
                 if x.get(m) not in (None, ''): out[m][day_of(x['time'])] = float(x[m])
@@ -211,7 +211,8 @@ def main():
           f"CPI {s['cpi']:.1f}%, M2 growth {s['m2']:+.1f}%, Fed {s['fed']:.2f}%")
     os.makedirs(os.path.join(HERE, 'tracker_data'), exist_ok=True)
     json.dump(dict(date=date(t), price=P[-1], signals={n: bool(s[n]) for n in SIGNALS},
-                   readings={k: s[k] for k in ('mvrv', 'ma200w', 'ma200d', 'fng30', 'fund30', 'cpi', 'm2', 'fed', 'drawdown')}),
+                   readings={**{k: s[k] for k in ('mvrv', 'ma200w', 'ma200d', 'fng30', 'fund30', 'cpi', 'm2', 'fed', 'drawdown')},
+                             'below_days_prev': sig[days[-2]]['_below_days']}),
               open(os.path.join(HERE, 'tracker_data', 'bottom_now.json'), 'w'), indent=1)
 
 

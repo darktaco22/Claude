@@ -1,6 +1,6 @@
 # Paper tracker (no real money)
 
-Updated 2026-11-30 04:00 UTC, running 0.0 days.
+Updated 2026-11-30 11:00 UTC, running 0.0 days.
 
 **Equity $999.71** (start $1000), avg $/day shown after the first full day. Liquidations 0, margin moves 0, switches 0.
 
@@ -28,28 +28,38 @@ Data as of 2026-11-29. BTC $59,675, -52% from its all-time high. Backtest (2018,
 
 | Stage (1/3 each) | Trigger | Now |
 |---|---|---|
-| 1 Capitulation | MVRV < 1 or funding < -5%/yr (fired 10 days before the 2022 bottom) | MVRV 1.13, funding +2.1%/yr ❌ |
+| 1 Capitulation | MVRV < 1 or funding < -5%/yr (funding fired 10 days before the 2022 bottom; MVRV 5 months early) | MVRV 1.13, funding +2.1%/yr ❌ |
 | 2 Inflation clearly falling | CPI down >1 pt over 6 months (fired 1-65 days after each bottom) | CPI 3.7% ❌ |
 | 3 Trend turns | BTC back above its 200-day average after 30+ days below | $59,675 vs $71,599 ❌ |
 
 Other context: below the 200-week average ($68,327) ✅ - rare, but in 2022 it fired 5 months early.
 Long-term buys only; this is a plan to test on paper, not a prediction.
 
+## Hedged SOL stack (paper): stack SOL hedged until the reversal stages fire
+
+Started at SOL $71.57, 0.0 days ago. Now SOL $71.57.
+
+**9.306 SOL** (staked), short 9.306 SOL on Hyperliquid, margin $333.33. Hedge **100%**. Value **$999.33** (if bought unhedged at the start instead: $1,000.00).
+
+Stages fired: none yet. Rebalances 0, liquidations 0. Funding on the short now -4.0%/yr.
+
+Backtest (hedged_stack.py): SOL 2022 bear -> 68 SOL / $13.3k two years after the bottom from $1k, vs 5 SOL / $968 bought on day 1.
+
 ## Positions
 
 | Token | Short on | Notional/leg | Opened |
 |---|---|---|---|
-| XMR | Lighter | $1500 | 11-30 04:00 |
+| XMR | Lighter | $1500 | 11-30 11:00 |
 
 ## Right now: biggest Hyperliquid-vs-Gate gaps (annualized)
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| SKY | +88% | -3% | -24% | -72% | $3M | +0.6% | - | - |
-| CASHCAT | +75% | +11% | - | -22% | $10M | +33.4% | - | - |
-| WLFI | +69% | -491% | -470% | -414% | $7M | -20.4% | 3 | - |
-| MET | +44% | +11% | -8% | +11% | $2M | -9.6% | - | - |
-| FARTCOIN | +36% | +11% | +11% | +5% | $10M | +3.2% | - | - |
-| ETHFI | +23% | +11% | -6% | +11% | $9M | -0.7% | - | - |
-| LTC | +20% | -4% | +7% | +3% | $13M | -0.4% | - | - |
-| XMR | +20% | +11% | +11% | +11% | $69M | -0.9% | 7 | - |
+| XPL | +30% | +11% | +11% | +11% | $23M | +1.9% | - | - |
+| JUP | +23% | -47% | -2% | -7% | $6M | +4.6% | - | - |
+| SKY | +19% | +11% | -5% | -15% | $4M | +11.4% | - | - |
+| BCH | +17% | +7% | -24% | -18% | $4M | +3.1% | - | - |
+| HYPE | +12% | -12% | +11% | +8% | $1257M | +8.0% | 8 | - |
+| NEAR | +12% | +11% | +11% | -3% | $105M | +4.6% | - | - |
+| FARTCOIN | +10% | +11% | +11% | +11% | $10M | +7.4% | - | - |
+| AAVE | +10% | -10% | +7% | -16% | $35M | +3.3% | - | - |

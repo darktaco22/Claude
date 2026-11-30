@@ -5,19 +5,19 @@
    "venue": "lt",
    "n": 1500.0102739726028,
    "cap": 1000.0068493150685,
-   "ref": 414.31,
-   "opened": 1796011200
+   "ref": 384.77,
+   "opened": 1796036400
   }
  },
- "last_t": 1796011200,
- "last_select": 1796011200,
+ "last_t": 1796036400,
+ "last_select": 1796036400,
  "liqs": 0,
  "transfers": 0,
  "switches": 0,
- "started": 1796011200,
+ "started": 1796036400,
  "log": [
   {
-   "t": 1796011200,
+   "t": 1796036400,
    "equity": 999.7068,
    "delta": -0.2932,
    "note": [
@@ -29,52 +29,72 @@
   {
    "coin": "XMR",
    "venue": "lt",
-   "score_pct": 47.1
+   "score_pct": 48.2
   },
   {
    "coin": "PEPE",
    "venue": "lt",
-   "score_pct": 18.7
+   "score_pct": 17.3
   },
   {
    "coin": "BCH",
    "venue": "lt",
-   "score_pct": 17.3
-  },
-  {
-   "coin": "MON",
-   "venue": "hl",
-   "score_pct": 15.2
+   "score_pct": 15.7
   },
   {
    "coin": "ZRO",
    "venue": "lt",
-   "score_pct": 13.9
+   "score_pct": 14.3
   },
   {
-   "coin": "MET",
+   "coin": "USELESS",
+   "venue": "hl",
+   "score_pct": 14.2
+  },
+  {
+   "coin": "MON",
+   "venue": "hl",
+   "score_pct": 13.6
+  },
+  {
+   "coin": "CHIP",
    "venue": "lt",
-   "score_pct": 9.8
+   "score_pct": 10.2
   },
   {
    "coin": "ENA",
    "venue": "lt",
-   "score_pct": 9.6
+   "score_pct": 9.3
   },
   {
-   "coin": "PONS",
+   "coin": "MET",
    "venue": "lt",
-   "score_pct": 8.6
+   "score_pct": 9.0
   },
   {
-   "coin": "LDO",
-   "venue": "lt",
-   "score_pct": 8.5
-  },
-  {
-   "coin": "XPL",
-   "venue": "lt",
-   "score_pct": 7.3
+   "coin": "FARTCOIN",
+   "venue": "hl",
+   "score_pct": 7.9
   }
- ]
+ ],
+ "stack": {
+  "coin": 9.30557496157608,
+  "short": 9.30557496157608,
+  "margin": 333.3333333333333,
+  "hedge": 1.0,
+  "last_px": 71.57,
+  "last_t": 1796036400,
+  "fired": {},
+  "liqs": 0,
+  "moves": 0,
+  "start_px": 71.57,
+  "started": 1796036400,
+  "hist": [
+   [
+    1796036400,
+    9.3056,
+    999.33
+   ]
+  ]
+ }
 }
