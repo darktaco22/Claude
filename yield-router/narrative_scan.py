@@ -371,7 +371,11 @@ def scan(n_topics=15):
     snap = dict(t=int(time.time()), topics=tops, picks=picks)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'narrative_snapshots.jsonl'), 'a') as f:
-        f.write(json.dumps(dict(t=snap['t'], topics=[x['topic'] for x in tops], picks=[{k: p[k] for k in ('mint', 'sym', 'topic', 'ok', 'price')} for p in picks if p['ok'] or p['topic_score'] >= 8][:60])) + '\n')
+        keep = ('mint', 'sym', 'topic', 'topic_score', 'ok', 'price', 'via', 'link', 'chg1h', 'chg24h', 'liq', 'mcap', 'holders', 'organic',
+                'ratio1h', 'age_h', 'competitors', 'issuer')
+        logged = [p for p in picks if p['ok'] or p.get('via') == 'movers' or p['topic_score'] >= 8][:80]
+        f.write(json.dumps(dict(t=snap['t'], topics=[x['topic'] for x in tops],
+                                picks=[dict({k: p.get(k) for k in keep}, failed=p['failed'][:3]) for p in logged]), default=str) + '\n')
     return snap
 
 
