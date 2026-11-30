@@ -303,11 +303,11 @@ def write_outputs(state, snap):
     import plan_engine
     plan = plan_engine.load_plan()
     days = {}
-    for t, total in (state.get('plan') or {}).get('hist', []):
+    for t, total, *_ in (state.get('plan') or {}).get('hist', []):
         days[utc(t).strftime('%Y-%m-%d')] = total
     with open(os.path.join(OUT, 'daily.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['date_utc', 'plan_total_end', 'pnl_day'])
-        prev = plan['capital']
+        prev = sum(c.get('capital', plan['capital_per_coin']) for c in plan['coins'].values()) + plan.get('gap_hedge_capital', 0)
         for d in sorted(days):
             w.writerow([d, round(days[d], 2), round(days[d] - prev, 2)]); prev = days[d]
     # human summary
@@ -344,7 +344,7 @@ def write_outputs(state, snap):
 def once():
     import plan_engine
     plan = plan_engine.load_plan()
-    CFG['capital'] = plan['capital'] * plan['shares']['gap_hedge']
+    CFG['capital'] = plan.get('gap_hedge_capital', 0) or 1e-9
     snap = snapshot()
     bottom_watch()   # refresh daily signals before the plan reads them
     state = load_state()

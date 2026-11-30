@@ -1,26 +1,28 @@
 # Paper plan tracker (no real money)
 
-Updated 2026-11-30 11:00 UTC. Settings: plan.json.
+Updated 2026-11-30 13:00 UTC. Settings: plan.json.
 
 ## The plan
 
-**Total $999.57** from $1,000 (0 hours in; $/day shown after day 1). Reversal stages fired: 0/3 (none).
+**Total $5,998.11** from $6,000 (5 coin books of $1,000 + $1,000 funding-gap hedge). 0 hours in. Lending rate 6.33%. Reversal stages fired: 0/3.
 
-| Part | Value | What it holds |
-|---|---|---|
-| Lending reserve | $300.00 | USDC at 6.33% (median of 3 large Kamino/Jupiter Lend pools); +$0.00 earned |
-| Funding-gap hedge | $99.97 | see Positions below |
-| SOL hedged stack | $399.73 | **3.732 SOL**, short 3.732, hedge 100%, funding on short -5%/yr; unhedged would be $400.00 |
-| PUMP hedged stack | $99.93 | **2.488e+04 PUMP**, short 2.488e+04, hedge 100%, funding on short +11%/yr; unhedged would be $100.00 |
-| ZEC hedged stack | $99.93 | **0.08676 ZEC**, short 0.08676, hedge 100%, funding on short +11%/yr; unhedged would be $100.00 |
+| Coin | Value | vs bought at start | Price (start) | Holdings | Reserve | Ladder levels (filled ✓) |
+|---|---|---|---|---|---|---|
+| SOL | $999.60 | $1,000.00 | $71.28 ($71.28) | 5.603 hedged 100% | $400.00 | 67.66 (-5%), 50.00 (-30%), 40.00 (-44%), 25.85 (-64%) |
+| PUMP | $999.60 | $1,000.00 | $0.002653 ($0.002653) | 1.501e+05 hedged 100% | $400.00 | 0.002407 (-9%), 0.001671 (-37%), 0.00136 (-49%) |
+| ZEC | $999.60 | $1,000.00 | $770.74 ($770.74) | 0.5185 hedged 100% | $400.00 | 658.71 (-15%), 480.50 (-38%), 392.55 (-49%) |
+| JUP | $999.60 | $1,000.00 | $0.2393 ($0.2393) | 1669 hedged 100% | $400.00 | 0.2048 (-14%), 0.1662 (-31%), 0.1371 (-43%) |
+| NEET | $1,000.00 | $1,000.00 | $0.01901 ($0.01901) | none yet | $1,000.00 | 0.01756 (-8%), 0.01331* (-30%), 0.00903* (-52%) |
 
-**Ladder levels** (unhedged buys from the reserve, DexScreener spot price):
+'vs bought at start' = value if the whole $1,000 had bought the coin on day 1. * = no trading history at that level. Alts' level i also fires when SOL touches SOL's level i.
 
-- SOL $71.29: 67.66 (-5%), 50 (-30%), 40 (-44%), 25.85 (-64%), $20 each
-- JUP $0.2437: 0.2048 (-16%), 0.1662 (-32%), 0.1371 (-44%), $8 each; also fires when SOL hits $67.66, $50, $40
-- PUMP $0.002665: 0.002407 (-10%), 0.001671 (-37%), 0.001361 (-49%), $8 each; also fires when SOL hits $67.66, $50, $40
-- ZEC $768.5: 658.7 (-14%), 480.5 (-37%), 392.5 (-49%), $8 each; also fires when SOL hits $67.66, $50, $40
-- NEET $0.01915: 0.01756 (-8%), 0.01345 (-30%), $4 each; also fires when SOL hits $67.66, $50
+**Recent events:**
+
+- 11-30 13:00 opened SOL book: $1,000, levels 67.66, 50.00, 40.00, 25.85
+- 11-30 13:00 opened PUMP book: $1,000, levels 0.002407, 0.001671, 0.00136
+- 11-30 13:00 opened ZEC book: $1,000, levels 658.71, 480.50, 392.55
+- 11-30 13:00 opened JUP book: $1,000, levels 0.2048, 0.1662, 0.1371
+- 11-30 13:00 opened NEET book: $1,000, levels 0.01756, 0.01331, 0.00903
 
 ## Market mood
 
@@ -55,25 +57,19 @@ Long-term buys only; this is a plan to test on paper, not a prediction.
 
 ## Support map
 
-Strongest support in each band below the price, recomputed daily (support_levels.py). Ladder levels in plan.json stay fixed.
-Backtest since 2023: support held clearly better than random levels for BTC (98% vs 63%) and ZEC (88% vs 76%), a little for PYTH, and no better than random for SOL, JUP and PUMP. Treat these as buy zones, not floors.
+Recomputed daily (support_levels.py). Since 2023 support held clearly better than random levels for BTC and ZEC, a little for PYTH, and not for SOL, JUP or PUMP: treat these as buy zones, not floors.
 
-| Token | Price | Near (5-20%) | Mid (20-40%) | Deep (40-65%) | Moves with SOL (beta, corr) |
-|---|---|---|---|---|---|
-| SOL | 71.35 | 67.66 (-5%) | 49.95 (-30%) * | 25.85 (-64%) | - |
-| BTC | 6e+04 | 5.591e+04 (-7%) | 4.063e+04 (-32%) | 2.694e+04 (-55%) | 0.57, 0.85 |
-| PUMP | 0.00267 | 0.002407 (-10%) | 0.001671 (-37%) | 0.001361 (-49%) | 1.10, 0.50 |
-| ZEC | 751.9 | 658.7 (-12%) | 480.5 (-36%) | 392.5 (-48%) | 1.40, 0.64 |
-| JUP | 0.25 | 0.2048 (-18%) | 0.1662 (-34%) | 0.1371 (-45%) | 1.18, 0.68 |
-| PYTH | 0.04579 | 0.03767 (-18%) | 0.03627 (-21%) | 0.02175 (-52%) * | 0.82, 0.51 |
-| NEET | 0.01921 | 0.01756 (-9%) | 0.01345 (-30%) * | 0.009126 (-52%) * | 1.38, 0.47 |
-| KMNO | 0.02279 | 0.02138 (-6%) | 0.01798 (-21%) | 0.01082 (-52%) * | 0.85, 0.49 |
-
-\* no trading history in that band (midpoint shown).
+| Coin | Price | Near (5-20%) | Mid (20-40%) | Deep (40-65%) |
+|---|---|---|---|---|
+| SOL | 71.28 | 67.66 (-5%) | 49.90 (-30%)* | 25.84 (-64%) |
+| PUMP | 0.002653 | 0.002407 (-9%) | 0.001671 (-37%) | 0.00136 (-49%) |
+| ZEC | 770.74 | 658.71 (-15%) | 480.50 (-38%) | 392.55 (-49%) |
+| JUP | 0.2393 | 0.2048 (-14%) | 0.1662 (-31%) | 0.1371 (-43%) |
+| NEET | 0.01901 | 0.01756 (-8%) | 0.01331 (-30%)* | 0.00903 (-52%)* |
 
 ## Watchlist
 
-Bear-market resilience of Solana tokens (resilience_screen.py, refreshed daily). Higher score = held up better vs SOL, smaller drop from the 12-month high, steadier, real revenue.
+Bear-market resilience (resilience_screen.py, daily): performance vs SOL, drop from the 12-month high, volatility, revenue.
 
 | Token | Price | 180d vs SOL | 90d vs SOL | From 12m high | Revenue 30d | Perp | Score |
 |---|---|---|---|---|---|---|---|
@@ -97,23 +93,23 @@ Bear-market resilience of Solana tokens (resilience_screen.py, refreshed daily).
 
 ## Funding-gap hedge
 
-**Equity $99.97** (start $100), avg $/day shown after the first full day. Liquidations 0, margin moves 0, switches 0.
+**Equity $999.71** (start $1000), avg $/day shown after the first full day. Liquidations 0, margin moves 0, switches 0.
 
 ### Positions
 
 | Token | Short on | Notional/leg | Opened |
 |---|---|---|---|
-| XMR | Lighter | $150 | 11-30 11:00 |
+| XMR | Lighter | $1500 | 11-30 13:00 |
 
 ### Right now: biggest Hyperliquid-vs-Gate gaps (annualized)
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| XPL | +34% | +11% | +11% | +11% | $23M | +1.0% | - | - |
-| JUP | +22% | -9% | +0% | -2% | $6M | +3.7% | - | - |
-| SKY | +20% | +11% | -6% | -15% | $4M | +8.9% | - | - |
-| BCH | +14% | +3% | -24% | -19% | $4M | +2.6% | - | - |
-| CASHCAT | +14% | +11% | - | -194% | $11M | +44.7% | - | - |
-| HYPE | +10% | +10% | +11% | +8% | $1241M | +5.0% | - | - |
-| ONDO | +9% | -23% | -5% | +6% | $8M | +1.2% | - | - |
-| PUMP | +8% | +11% | +2% | -9% | $46M | +5.9% | - | - |
+| XPL | +35% | +11% | +11% | +11% | $23M | +0.2% | - | - |
+| ETHFI | +33% | +11% | +1% | +11% | $9M | +1.0% | - | - |
+| PAXG | +10% | +11% | +6% | +11% | $18M | -0.4% | - | - |
+| BTC | +10% | +7% | +2% | -2% | $2261M | +1.3% | 9 | - |
+| AAVE | +8% | +11% | +5% | -12% | $36M | +1.9% | - | - |
+| ARB | +8% | -19% | -20% | -9% | $7M | -2.9% | - | - |
+| TRX | +6% | -16% | -23% | -36% | $9M | -0.0% | - | - |
+| NEAR | +6% | +11% | +11% | +2% | $105M | +2.2% | 14 | - |

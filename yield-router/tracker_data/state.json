@@ -1,25 +1,25 @@
 {
- "equity": 99.9706847260274,
+ "equity": 999.706847260274,
  "positions": {
   "XMR": {
    "venue": "lt",
-   "n": 150.0010273972603,
-   "cap": 100.00068493150685,
-   "ref": 386.33,
-   "opened": 1796036400
+   "n": 1500.0102739726028,
+   "cap": 1000.0068493150685,
+   "ref": 380.685,
+   "opened": 1796043600
   }
  },
- "last_t": 1796036400,
- "last_select": 1796036400,
+ "last_t": 1796043600,
+ "last_select": 1796043600,
  "liqs": 0,
  "transfers": 0,
  "switches": 0,
- "started": 1796036400,
+ "started": 1796043600,
  "log": [
   {
-   "t": 1796036400,
-   "equity": 99.9707,
-   "delta": -0.0293,
+   "t": 1796043600,
+   "equity": 999.7068,
+   "delta": -0.2932,
    "note": [
     "opened XMR (short on Lighter, long on Gate)"
    ]
@@ -44,17 +44,12 @@
   {
    "coin": "ZRO",
    "venue": "lt",
-   "score_pct": 14.3
-  },
-  {
-   "coin": "USELESS",
-   "venue": "hl",
-   "score_pct": 14.2
+   "score_pct": 14.4
   },
   {
    "coin": "MON",
    "venue": "hl",
-   "score_pct": 13.6
+   "score_pct": 13.5
   },
   {
    "coin": "CHIP",
@@ -62,128 +57,235 @@
    "score_pct": 10.2
   },
   {
+   "coin": "USELESS",
+   "venue": "hl",
+   "score_pct": 9.6
+  },
+  {
    "coin": "ENA",
    "venue": "lt",
-   "score_pct": 9.3
+   "score_pct": 9.1
   },
   {
    "coin": "MET",
    "venue": "lt",
-   "score_pct": 9.0
+   "score_pct": 8.9
   },
   {
-   "coin": "FARTCOIN",
-   "venue": "hl",
-   "score_pct": 7.9
+   "coin": "XPL",
+   "venue": "lt",
+   "score_pct": 8.3
   }
  ],
  "plan": {
-  "started": 1796036400,
-  "last_t": 1796036400,
-  "reserve": 300.0,
-  "reserve_interest": 0.0,
-  "stacks": {
+  "started": 1796043600,
+  "last_t": 1796043600,
+  "fired": {},
+  "books": {
    "SOL": {
-    "coin": 3.7320332857022778,
-    "short": 3.7320332857022778,
-    "margin": 133.33333333333334,
-    "hedge": 1.0,
-    "last_px": 71.382,
-    "start_px": 71.382,
-    "start_usd": 400.0,
-    "liqs": 0,
-    "moves": 0,
-    "spot_added": 0.0
+    "capital": 1000,
+    "opened": 1796043600,
+    "start_px": 71.28,
+    "levels": [
+     67.66,
+     50,
+     40,
+     25.85
+    ],
+    "thin": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "filled": [],
+    "spot_units": 0.0,
+    "spot_cost": 0.0,
+    "reserve": 400.0,
+    "interest": 0.0,
+    "stack": {
+     "coin": 5.6031521236170905,
+     "short": 5.6031521236170905,
+     "margin": 200.0,
+     "hedge": 1.0,
+     "last_px": 71.317,
+     "liqs": 0,
+     "moves": 0
+    }
    },
    "PUMP": {
-    "coin": 24878.595442659695,
-    "short": 24878.595442659695,
-    "margin": 33.333333333333336,
-    "hedge": 1.0,
-    "last_px": 0.002677,
-    "start_px": 0.002677,
-    "start_usd": 100.0,
-    "liqs": 0,
-    "moves": 0,
-    "spot_added": 0.0
+    "capital": 1000,
+    "opened": 1796043600,
+    "start_px": 0.002653,
+    "levels": [
+     0.0024068235,
+     0.001671,
+     0.0013605
+    ],
+    "thin": [
+     false,
+     false,
+     false
+    ],
+    "filled": [],
+    "spot_units": 0.0,
+    "spot_cost": 0.0,
+    "reserve": 400.0,
+    "interest": 0.0,
+    "stack": {
+     "coin": 150112.69722013525,
+     "short": 150112.69722013525,
+     "margin": 200.0,
+     "hedge": 1.0,
+     "last_px": 0.002662,
+     "liqs": 0,
+     "moves": 0
+    }
    },
    "ZEC": {
-    "coin": 0.08676167895573332,
-    "short": 0.08676167895573332,
-    "margin": 33.333333333333336,
-    "hedge": 1.0,
-    "last_px": 767.62,
-    "start_px": 767.62,
-    "start_usd": 100.0,
-    "liqs": 0,
-    "moves": 0,
-    "spot_added": 0.0
-   }
-  },
-  "ladder": {
-   "SOL": {
-    "units": 0.0,
-    "spent": 0.0,
+    "capital": 1000,
+    "opened": 1796043600,
+    "start_px": 770.74,
+    "levels": [
+     658.7069578655,
+     480.500957194,
+     392.55
+    ],
+    "thin": [
+     false,
+     false,
+     false
+    ],
     "filled": [],
-    "value": 0.0
+    "spot_units": 0.0,
+    "spot_cost": 0.0,
+    "reserve": 400.0,
+    "interest": 0.0,
+    "stack": {
+     "coin": 0.5184560493026273,
+     "short": 0.5184560493026273,
+     "margin": 200.0,
+     "hedge": 1.0,
+     "last_px": 770.75,
+     "liqs": 0,
+     "moves": 0
+    }
    },
    "JUP": {
-    "units": 0.0,
-    "spent": 0.0,
+    "capital": 1000,
+    "opened": 1796043600,
+    "start_px": 0.2393,
+    "levels": [
+     0.2048392593,
+     0.16616,
+     0.13705
+    ],
+    "thin": [
+     false,
+     false,
+     false
+    ],
     "filled": [],
-    "value": 0.0
-   },
-   "PUMP": {
-    "units": 0.0,
-    "spent": 0.0,
-    "filled": [],
-    "value": 0.0
-   },
-   "ZEC": {
-    "units": 0.0,
-    "spent": 0.0,
-    "filled": [],
-    "value": 0.0
+    "spot_units": 0.0,
+    "spot_cost": 0.0,
+    "reserve": 400.0,
+    "interest": 0.0,
+    "stack": {
+     "coin": 1668.754698070659,
+     "short": 1668.754698070659,
+     "margin": 200.0,
+     "hedge": 1.0,
+     "last_px": 0.23946,
+     "liqs": 0,
+     "moves": 0
+    }
    },
    "NEET": {
-    "units": 0.0,
-    "spent": 0.0,
+    "capital": 1000,
+    "opened": 1796043600,
+    "start_px": 0.01901,
+    "levels": [
+     0.0175648167,
+     0.013307,
+     0.00902975
+    ],
+    "thin": [
+     false,
+     true,
+     true
+    ],
     "filled": [],
-    "value": 0.0
+    "spot_units": 0.0,
+    "spot_cost": 0.0,
+    "reserve": 1000,
+    "interest": 0.0,
+    "stack": null
    }
   },
-  "fired": {},
-  "events": [],
   "hist": [
    [
-    1796036400,
-    999.57
+    1796043600,
+    5998.11,
+    999.6,
+    1000.0,
+    999.6,
+    999.6,
+    999.6
    ]
+  ],
+  "events": [
+   [
+    1796043600,
+    "opened SOL book: $1,000, levels 67.66, 50.00, 40.00, 25.85"
+   ],
+   [
+    1796043600,
+    "opened PUMP book: $1,000, levels 0.002407, 0.001671, 0.00136"
+   ],
+   [
+    1796043600,
+    "opened ZEC book: $1,000, levels 658.71, 480.50, 392.55"
+   ],
+   [
+    1796043600,
+    "opened JUP book: $1,000, levels 0.2048, 0.1662, 0.1371"
+   ],
+   [
+    1796043600,
+    "opened NEET book: $1,000, levels 0.01756, 0.01331, 0.00903"
+   ]
+  ],
+  "hist_cols": [
+   "t",
+   "total",
+   "JUP",
+   "NEET",
+   "PUMP",
+   "SOL",
+   "ZEC"
   ],
   "_view": {
    "spot": {
-    "SOL": 71.29,
-    "JUP": 0.2437,
-    "PUMP": 0.002665,
-    "ZEC": 768.49,
-    "NEET": 0.01915
+    "SOL": 71.28,
+    "PUMP": 0.002653,
+    "ZEC": 770.74,
+    "JUP": 0.2393,
+    "NEET": 0.01901
    },
    "rate": {
     "apy": 0.0633164,
-    "pools": [
-     "jupiter-lend Earn 4.81% ($460M)",
-     "kamino-lend RockawayX RWA USDC 6.33% ($47M)",
-     "kamino-lend Kamino Institutional Commodity Yield 8.00% ($41M)"
-    ],
-    "ts": 1796038652.4089565
+    "n": 3,
+    "ts": 1796044336.073554
    },
-   "stack_val": {
-    "SOL": 399.73333333333335,
-    "PUMP": 99.93333333333334,
-    "ZEC": 99.93333333333334
+   "vals": {
+    "SOL": 999.6,
+    "PUMP": 999.6,
+    "ZEC": 999.6,
+    "JUP": 999.6,
+    "NEET": 1000.0
    },
-   "total": 999.5706847260274,
-   "gap": 99.9706847260274
+   "total": 5998.106847260274,
+   "gap": 999.706847260274
   }
  }
 }

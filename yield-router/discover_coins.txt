@@ -1,0 +1,3 @@
+1 Solana tokens passed the filters (age >= 270d, liquidity >= $500k, FDV >= $10M). ~184 days of prices.
+  token        name                       ~6mo  vs SOL    90d  vs SOL from high  vol/yr  liquidity       FDV  age d   rev 30d
+  HYPE         HYPE                        -9%     +5%   -20%    +12%      -32%     81% $     5.2M $     44M    416         -
