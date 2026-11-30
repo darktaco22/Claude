@@ -31,7 +31,7 @@ def build():
     M.attack(6.3, 'uppercut', J, bone='Head', power=1.2)
     J.attack(7.4, 'front_kick', M, bone='Spine', power=1.0)
     M.attack(8.6, 'roundhouse', J, bone='Spine1', power=1.3)
-    M.attack(9.6, 'high_kick', J, bone='Head', power=1.5)
+    M.attack(9.6, 'high_kick', J, bone='Spine2', power=1.5)
     J.react(9.6, 'fall_back', from_fighter=M)
     return dict(fighters=[M, J], t1=12.0,
                 solve=dict(radius={'michi': 0.28, 'jean': 0.3}, head_r={'michi': 0.22, 'jean': 0.18}))

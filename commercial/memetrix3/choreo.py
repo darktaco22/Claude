@@ -457,7 +457,7 @@ def limb_tip(arm, pts, limb):
     raise KeyError(limb)
 
 
-def leg_ik(arm, hr, loc, mats, targets):
+def leg_ik(arm, hr, loc, mats, targets, ends=None, keep_foot=True):
     """Two-bone IK: put each ankle (Foot head) on its target, keeping the knee in its original bending plane and
     the foot's world orientation. mats: armature-space pose matrices for the current pose (fk.mats)."""
     loc = dict(loc)
@@ -466,6 +466,8 @@ def leg_ik(arm, hr, loc, mats, targets):
         nu, nl, nf = PRE + sd + 'UpLeg', PRE + sd + 'Leg', PRE + sd + 'Foot'
         Mu, Ml, Mf = mats[nu], mats[nl], mats[nf]
         H, K, A = Mu.translation, Ml.translation, Mf.translation
+        if ends and sd in ends:
+            A = ends[sd].copy()                        # a point carried rigidly by the shin (the toes of a kick)
         if (F - A).length < 1e-4:
             continue
         a, b = (K - H).length, (A - K).length
@@ -499,7 +501,8 @@ def leg_ik(arm, hr, loc, mats, targets):
         rel = lambda bb: (bb.parent.matrix_local.to_3x3().inverted() @ bb.matrix_local.to_3x3())
         loc[nu] = ((par3 @ rel(bu)).inverted() @ up3).to_quaternion()
         loc[nl] = ((up3 @ rel(bl)).inverted() @ leg3).to_quaternion()
-        loc[nf] = ((leg3 @ rel(bf)).inverted() @ foot3).to_quaternion()
+        if keep_foot:
+            loc[nf] = ((leg3 @ rel(bf)).inverted() @ foot3).to_quaternion()
     return loc
 
 
@@ -606,15 +609,16 @@ def limit_pose(arm, loc):
     return out
 
 
-def arm_ik(arm, loc, mats, side, target, pole):
-    """Two-bone IK for an arm: the end of the forearm (wrist) goes to target, the elbow toward pole."""
+def arm_ik(arm, loc, mats, side, target, pole, end=None):
+    """Two-bone IK for an arm: the end point (the wrist, or a given point carried rigidly by the forearm, e.g. the
+    knuckles) goes to target, the elbow toward pole."""
     nu, nl = PRE + side + 'Arm', PRE + side + 'ForeArm'
     if nu not in mats or nl not in mats:
         return loc
     B = arm.data.bones
     Mu, Ml = mats[nu], mats[nl]
     H, K = Mu.translation, Ml.translation
-    E = Ml @ Vector((0, B[nl].length, 0))
+    E = end.copy() if end is not None else Ml @ Vector((0, B[nl].length, 0))
     a, b = (K - H).length, (E - K).length
     d = max(abs(a - b) + 1e-3, min(a + b - 1e-3, (target - H).length))
     u = (target - H).normalized()
@@ -925,6 +929,18 @@ class Fighter:
                 dirv = away
             dirv = dirv.normalized()
             dirv.z = vel.normalized().z
+            # the real line of the blow: from the fist (or foot) at the wind-up to the point it lands on. A short
+            # fighter punching a tall one's head drives upward, a tall one striking down drives downward.
+            pts_w = fk(self.arm, r @ hr, r @ hp + off, loc)
+            base_w, _ = self._limb_base(pts_w, c.limb)
+            line = (tgt - base_w)
+            if line.length > 1e-4:
+                line.normalize()
+                lh = Vector((line.x, line.y, 0))
+                if lh.length < 0.2 or lh.normalized().dot(away) < 0.2:
+                    lh = away.copy() * max(0.2, lh.length)
+                dirv = Vector((lh.x, lh.y, 0)).normalized() * math.sqrt(max(0.0, 1 - line.z ** 2))
+                dirv.z = max(-0.85, min(0.85, line.z))
             # sideways component of the blow relative to the line of attack: hooks and roundhouses twist the
             # defender, straight punches don't
             lat = away.cross(vh.normalized()).z * min(1.0, vh.length / max(1e-6, vel.length)) if vh.length > 1e-4 else 0
@@ -936,7 +952,9 @@ class Fighter:
                 dirv.z = max(dirv.z, st['up'])
             target.hit(t_strike, self, direction=dirv, power=power, zone=zone, contact=tgt, lat=lat)
             self.stops.append(t_strike)
-            self.strikes.append({'t': t_strike, 'seg': s, 'target': target, 'limb': c.limb, 'dir': away.copy()})
+            self.strikes.append({'t': t_strike, 'seg': s, 'target': target, 'limb': c.limb, 'dir': away.copy(),
+                                 'bone': best_bone if blocked else PRE + bone, 'aim': Vector(aim), 'depth': 0.0,
+                                 'blocked': blocked})
         return s, tgt, vel.normalized()
 
     def block(self, t, hold=0.55, move='block_high'):
@@ -1161,9 +1179,13 @@ class Fighter:
             pitch = math.radians(34) * p
             for bn, k in self.ZONES[zone]:
                 ang = pitch * k * env
-                if bn in ('Neck', 'Head') and h['up'] > 0.2:            # uppercut: chin lifts
-                    ang += math.radians(25) * p * h['up'] * env
+                if bn in ('Neck', 'Head') and h['up'] > 0.2:            # rising blow: chin lifts
+                    ang += math.radians(28) * p * h['up'] * env
+                if h['up'] < -0.2:                                       # blow driving down: head and chest go down
+                    ang -= math.radians(30) * p * (-h['up']) * env * (1.0 if bn in ('Neck', 'Head') else 0.5)
                 add(rots, bn, Quaternion(axis, ang))
+            if h['up'] < -0.2:
+                push.z -= 0.06 * p * (-h['up']) * self._slow(dt, 16, 4)
             # hooks and side kicks: twist the chain and the hips with the blow
             tw = math.radians(28) * p * h['lat']
             for bn, k in (('Hips', 0.25), ('Spine1', 0.2), ('Spine2', 0.3), ('Neck', 0.4), ('Head', 0.7)):
@@ -1183,7 +1205,8 @@ class Fighter:
                 add(rots, sd + 'Shoulder', Quaternion(outv.cross(Z).normalized(), -flail * 0.25 * bias))
                 add(rots, sd + 'ForeArm', Quaternion(outv.cross(Z).normalized(), -flail * 0.35 * bias))
             # legs: knees give, more for body shots and leg kicks
-            kb = math.radians(26) * p * (1.4 if zone in ('gut', 'legs') else 1.0) * self._slow(dt, 20, 4.5)
+            kb = math.radians(26) * p * (1.4 if zone in ('gut', 'legs') else 1.0) * self._slow(dt, 20, 4.5) * \
+                (1.0 + max(0.0, -h['up']))
             for sd in ('Left', 'Right'):
                 add(lrots, sd + 'UpLeg', Quaternion((1, 0, 0), self.knee_sign[0] * kb * 0.6))
                 add(lrots, sd + 'Leg', Quaternion((1, 0, 0), self.knee_sign[1] * kb))
@@ -1204,7 +1227,128 @@ class Fighter:
                 w -= 0.9 * min(dt, 0.07)
         return w
 
-    def final_pose(self, t):
+    def _aim_center(self, st):
+        """Centre of the body part a blow is aimed at (head centre, belly, forearm middle), world space."""
+        pts = fk(st['target'].arm, *self._target_pose(st))
+        h_, t_ = pts[st['bone']]
+        return (h_ + t_) / 2 + st['aim']
+
+    def _target_pose(self, st):
+        """The target exactly as it will render at the strike frame (facing, re-squaring, hits, spacing)."""
+        return st['target'].final_pose(st['t'], strike_ik=False)
+
+    def _target_bone_matrix(self, st):
+        fk(st['target'].arm, *self._target_pose(st))
+        return fk.mats[st['bone']].copy()
+
+    def _strike_point(self, st):
+        if st.get('surface_local') is not None:        # measured on the real skin, carried by the target's bone
+            return self._target_bone_matrix(st) @ st['surface_local'] + st.get('line', st['dir']) * st['depth']
+        """Where a blow lands, in world space: the target part's surface (bone point backed off toward the attacker
+        by its capsule radius), plus the mesh-measured correction 'depth' along the blow's line."""
+        T = st['target']
+        pts = fk(T.arm, *self._target_pose(st))                           # exactly as it renders
+        b = st['bone']
+        if st.get('blocked'):
+            h_, t_ = pts[b]
+            p = (h_ + t_) / 2 + st['aim']
+        else:
+            p = pts[b][0] + st['aim']
+        me = self.where_static(st['t'])
+        tow = Vector((me.x - p.x, me.y - p.y, 0))
+        r = fit_capsules(T.arm).get(b, (0.08,))[0] / max(1e-6, TUNE['radius_scale'])
+        if tow.length > 1e-4:
+            p = p + tow.normalized() * r
+        return p + st.get('line', st['dir']) * st['depth']
+
+    def _limb_base(self, pts, limb):
+        """Shoulder (top of the upper arm) or hip joint of the striking limb, and the limb's full length."""
+        side = 'Left' if limb.startswith('Left') else 'Right'
+        if 'Hand' in limb:
+            chain = [PRE + side + n for n in ('Arm', 'ForeArm', 'Hand')]
+        else:
+            chain = [PRE + side + n for n in ('UpLeg', 'Leg', 'Foot', 'ToeBase')]
+        chain = [c for c in chain if c in pts]
+        base = pts[chain[0]][0]
+        L = sum((pts[c][1] - pts[c][0]).length for c in chain)
+        kn = knuckle(self.arm, limb)
+        if kn is not None:      # real reach: from the shoulder / hip joint to the skinned knuckle / toe at rest
+            L = min(L, (kn[0][0] - self.arm.data.bones[chain[0]].head_local).length)
+        return base, L
+
+    def _blow_line(self, st, spts):
+        """The line a blow travels: from the shoulder (or hip) to the target. Rises when the target is higher,
+        falls when it is lower, which is what the reaction follows."""
+        base, _ = self._limb_base(spts, st['limb'])
+        st_ = dict(st); st_['depth'] = 0.0; st_['line'] = st['dir']
+        P0 = self._strike_point(st_)
+        v = P0 - base
+        return v.normalized() if v.length > 1e-4 else st['dir']
+
+    def _tip_and_root(self, pts, limb):
+        """(striking tip, chain end the IK moves: wrist or ankle). The tip is the real skinned knuckle / toe point
+        when the mesh has one (fk.mats must hold the same pose as pts)."""
+        kn = knuckle(self.arm, limb)
+        if kn is not None:
+            tip = lbs(self.arm, fk.mats, kn[0][0], kn[0][1])
+            end = pts[PRE + limb.replace('Hand', 'ForeArm')][1] if 'Hand' in limb else pts[PRE + limb][0]
+            return tip, end
+        tip = limb_tip(self.arm, pts, limb)
+        if 'Hand' in limb:
+            end = pts[PRE + limb.replace('Hand', 'ForeArm')][1]
+        else:
+            end = pts[PRE + limb][0]
+        return tip, end
+
+    def _strike_ik(self, t, hr, hp, loc):
+        """Bend each blow onto its target: the fist or foot is carried, over the wind-up, from where the mocap
+        put it to the exact point it lands on (rising or falling as the heights require), held through impact,
+        then released. Arm or leg two-bone IK; the elbow / knee stays in its own plane."""
+        for st in self.strikes:
+            dt = t - st['t']
+            if dt < -0.26 or dt > 0.4:
+                continue
+            if dt < 0:
+                u = (dt + 0.26) / 0.26
+            elif dt < 0.1:
+                u = 1.0
+            else:
+                u = max(0.0, 1 - (dt - 0.1) / 0.3)
+            w = u * u * (3 - 2 * u)
+            if w <= 1e-3:
+                continue
+            if st.get('_cache_t') != t:          # (no stale caches: spacing and placement move things between bakes)
+                shr, shp, sloc = self.final_pose(st['t'], strike_ik=False)
+                spts = fk(self.arm, shr, shp, sloc)
+                st['_e_s'] = self._tip_and_root(spts, st['limb'])[0]
+                st['line'] = self._blow_line(st, spts)
+                st['_P'] = self._strike_point(st)
+                st['_cache_t'] = t
+            pts = fk(self.arm, hr, hp, loc)
+            tip0, end0 = self._tip_and_root(pts, st['limb'])          # (fk.mats is this pose)
+            want_tip = tip0 + (st['_P'] - st['_e_s']) * w
+            limb = st['limb']
+            side = 'Left' if limb.startswith('Left') else 'Right'
+            kn = knuckle(self.arm, limb)
+            if 'Hand' in limb:
+                chain = [PRE + side + n for n in ('Arm', 'ForeArm', 'Hand') if PRE + side + n in self.arm.data.bones]
+            else:
+                chain = [PRE + side + n for n in ('UpLeg', 'Leg', 'Foot') if PRE + side + n in self.arm.data.bones]
+            if kn is not None:
+                loc = ccd_reach(self.arm, hr, hp, loc, chain, kn[0][0], kn[0][1], want_tip)
+            else:
+                fk(self.arm, hr, hp, loc)
+                mats = dict(fk.mats)
+                if 'Hand' in limb:
+                    elbow = mats[PRE + side + 'ForeArm'].translation
+                    sh = mats[PRE + side + 'Arm'].translation
+                    loc = arm_ik(self.arm, loc, mats, side, want_tip, elbow + (elbow - (sh + want_tip) / 2) * 2.0,
+                                 end=tip0)
+                else:
+                    loc = leg_ik(self.arm, hr, loc, mats, {side: want_tip}, ends={side: tip0}, keep_foot=False)
+        return loc
+
+    def final_pose(self, t, strike_ik=True):
         """The pose as it will be baked (mocap + hits + spacing), minus foot IK: for contact tests."""
         hr, hp, loc = self.pose_at(t)
         push, extra, lextra = self._hit_offsets(t)
@@ -1233,7 +1377,10 @@ class Fighter:
                     P = poses[name]
                     loc[name] = loc[name] @ (P.inverted() @ eq.to_matrix() @ P).to_quaternion()
         loc = self._apply_guard(t, hr, hp, loc)
-        return hr, hp, limit_pose(self.arm, loc)
+        loc = limit_pose(self.arm, loc)
+        if strike_ik and self.strikes:
+            loc = self._strike_ik(t, hr, hp, loc)
+        return hr, hp, loc
 
     # ---------------------------------------------------------------- feet
     STEP_AT = 0.16          # m a planted foot may lag the body before it steps
@@ -1368,6 +1515,8 @@ class Fighter:
             feet_state['_w'] = ikw
             loc = self._apply_guard(t, hr, hp, loc)
             loc = limit_pose(self.arm, loc)
+            if self.strikes:
+                loc = self._strike_ik(t, hr, hp, loc)
             for k, v in loc.items():
                 vals[k] = v
             for k, v in vals.items():
@@ -1765,18 +1914,17 @@ def solve(fighters, t0, t1, radius=None, head_r=None, report=True):
     fill_gaps(fighters, t1)
     separate(fighters, t0, t1, radius=radius or {}, head_r=head_r or {})
     resolve_contacts(fighters, t0, t1, iters=8, report=report)
-    close_gaps(fighters, report=report)
+    place_strikes(fighters, report=report)
     resolve_contacts(fighters, t0, t1, iters=8, report=report)
-    close_gaps(fighters, report=report)
+    place_strikes(fighters, report=report)
     finalize_blends(fighters, report=report)
-    close_gaps(fighters, report=report)
+    place_strikes(fighters, report=report)
     for F in fighters:
         F.arm.animation_data_create()
     for _ in range(2):                    # mesh spacing and surface contact, alternated until they agree
         mesh_pass(fighters, t0, t1, report=report)
-        close_gaps(fighters, report=report)
-    for F in fighters:
-        F.arm.animation_data.action = F.bake(t0, t1)
+        place_strikes(fighters, report=report)
+    mesh_contact(fighters, t0, t1, report=report)   # last word: fists and feet meet the real skin
     return [F.arm.animation_data.action for F in fighters]
 
 
@@ -1830,3 +1978,334 @@ def mesh_pass(fighters, t0, t1, iters=None, margin=None, report=True, every=1):
                 F.sep[fr] = F.sep.get(fr, Vector()) + v
     for F in fighters:
         F.arm.animation_data.action = F.bake(t0, t1)
+
+
+LIMBV = {}
+
+
+def limb_vertices(arm, limb):
+    """Skinned vertices of the striking fist (Hand and fingers, or the far end of the forearm on rigs without hands)
+    or foot (Foot and ToeBase): [(mesh object name, vertex index), ...]."""
+    key = (arm.name, limb)
+    if key in LIMBV:
+        return LIMBV[key]
+    side = 'Left' if limb.startswith('Left') else 'Right'
+    if 'Hand' in limb:
+        want = {PRE + side + 'Hand'} | {b.name for b in arm.data.bones if b.name.startswith(PRE + side + 'Hand')}
+        if PRE + side + 'Hand' not in arm.data.bones:
+            want = {PRE + side + 'ForeArm'}
+    else:
+        want = {PRE + side + 'Foot', PRE + side + 'ToeBase'}
+    out = []
+    inv = arm.matrix_world.inverted()
+    for ob in arm.children_recursive:
+        if ob.type != 'MESH' or ob.hide_render:
+            continue
+        names = {g.index: g.name for g in ob.vertex_groups}
+        mw = inv @ ob.matrix_world
+        for v in ob.data.vertices:
+            if not v.groups:
+                continue
+            g = max(v.groups, key=lambda g_: g_.weight)
+            bn = names.get(g.group)
+            if bn not in want:
+                continue
+            if bn.endswith('ForeArm'):                      # no hand bone: only the far 40 % of the forearm
+                b = arm.data.bones[bn]
+                ab = b.tail_local - b.head_local
+                if (mw @ v.co - b.head_local).dot(ab) / max(1e-9, ab.dot(ab)) < 0.6:
+                    continue
+            out.append((ob.name, v.index))
+    if len(out) < 6 and 'Hand' in limb and PRE + side + 'ForeArm' in arm.data.bones:   # thinly skinned hands
+        LIMBV[key] = []
+        keep = LIMBV.pop(key)
+        alt = limb.replace('Hand', 'ForeArm')
+        b = arm.data.bones[PRE + side + 'ForeArm']
+        for ob in arm.children_recursive:
+            if ob.type != 'MESH' or ob.hide_render:
+                continue
+            names = {g.index: g.name for g in ob.vertex_groups}
+            mw = inv @ ob.matrix_world
+            ab = b.tail_local - b.head_local
+            for v in ob.data.vertices:
+                if not v.groups:
+                    continue
+                g = max(v.groups, key=lambda g_: g_.weight)
+                if names.get(g.group) != b.name:
+                    continue
+                if (mw @ v.co - b.head_local).dot(ab) / max(1e-9, ab.dot(ab)) >= 0.75:
+                    out.append((ob.name, v.index))
+    LIMBV[key] = out
+    return out
+
+
+def mesh_strike_gap(A, st, dg):
+    """Signed surface gap between A's striking fist/foot mesh and the target's skin (m): 0 touching, negative
+    inside. Measured on the evaluated (posed, skinned) meshes."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    T = st['target']
+    verts, polys = [], []
+    for ob in T.arm.children_recursive:
+        if ob.type != 'MESH' or ob.hide_render:
+            continue
+        ev = ob.evaluated_get(dg)
+        me = ev.to_mesh()
+        base = len(verts)
+        verts.extend([ob.matrix_world @ v.co for v in me.vertices])
+        polys.extend([[base + i for i in p.vertices] for p in me.polygons])
+        ev.to_mesh_clear()
+    bvh = BVHTree.FromPolygons(verts, polys)
+    best = 9.0
+    meshes = {}
+    kn = knuckle(A.arm, st['limb'])
+    if kn is not None:                                # the skinned contact patch, posed exactly like Blender does
+        import bpy as _b
+        mats = {pb.name: pb.matrix for pb in A.arm.pose.bones}
+        mw = A.arm.matrix_world
+        for p0, ws in kn[1]:
+            p = mw @ lbs(A.arm, mats, p0, ws)
+            hit = bvh.find_nearest(p, 1.0)
+            if hit[0] is None:
+                continue
+            loc, nrm, _, d = hit
+            best = min(best, (-1.0 if (p - loc).dot(nrm) < 0 else 1.0) * d)
+        return best
+    for obn, vi in limb_vertices(A.arm, st['limb']):
+        if obn not in meshes:
+            ob = bpy.data.objects[obn]
+            ev = ob.evaluated_get(dg)
+            meshes[obn] = (ob.matrix_world.copy(), [v.co.copy() for v in ev.to_mesh().vertices])
+            ev.to_mesh_clear()
+        mw, cos = meshes[obn]
+        p = mw @ cos[vi]
+        hit = bvh.find_nearest(p, 1.0)
+        if hit[0] is None:
+            continue
+        loc, nrm, _, d = hit
+        sgn = -1.0 if (p - loc).dot(nrm) < 0 else 1.0
+        best = min(best, sgn * d)
+    return best
+
+
+def mesh_contact(fighters, t0, t1, iters=6, press=0.004, tol=0.006, report=True):
+    """Make every connecting blow land on the real skin:
+      1. bake; at each strike frame cast a ray from the attacker's shoulder (or hip) to the centre of the target
+         part and take the first point where it meets the target's skinned mesh: that is where the blow lands
+      2. re-place the attacker so the limb reaches it (place_strikes) and bake again
+      3. measure fist/foot mesh against the target mesh and nudge the landing point along the blow by the gap."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene
+
+    def target_bvh(T, dg):
+        verts, polys = [], []
+        for ob in T.arm.children_recursive:
+            if ob.type != 'MESH' or ob.hide_render:
+                continue
+            ev = ob.evaluated_get(dg)
+            me = ev.to_mesh()
+            base = len(verts)
+            verts.extend([ob.matrix_world @ v.co for v in me.vertices])
+            polys.extend([[base + i for i in p.vertices] for p in me.polygons])
+            ev.to_mesh_clear()
+        return BVHTree.FromPolygons(verts, polys)
+
+    for it in range(iters):
+        for F in fighters:
+            F.arm.animation_data.action = F.bake(t0, t1)
+        for F in fighters:
+            for st in F.strikes:
+                sc.frame_set(int(round(st['t'] * 30)) + 1)
+                dg = bpy.context.evaluated_depsgraph_get()
+                bvh = target_bvh(st['target'], dg)
+                shr, shp, sloc = F.final_pose(st['t'], strike_ik=False)
+                base, _ = F._limb_base(fk(F.arm, shr, shp, sloc), st['limb'])
+                c = F._aim_center(st)
+                d = c - base
+                hit = bvh.ray_cast(base, d.normalized(), d.length + 0.3) if d.length > 1e-4 else (None,)
+                if hit[0] is None:                      # aim through the part's centre from slightly higher/lower
+                    for dz in (0.08, -0.08, 0.16):
+                        c2 = c + Vector((0, 0, dz))
+                        d2 = c2 - base
+                        hit = bvh.ray_cast(base, d2.normalized(), d2.length + 0.3)
+                        if hit[0] is not None:
+                            d = d2
+                            break
+                if hit[0] is not None:
+                    st['surface_local'] = F._target_bone_matrix(st).inverted() @ hit[0]
+                    st['line'] = d.normalized()
+                    st['depth'] = 0.0
+                st['_cache_t'] = None
+        place_strikes(fighters, report=False)
+        for F in fighters:
+            F.arm.animation_data.action = F.bake(t0, t1)
+        worst, res = 0.0, []
+        for F in fighters:
+            for st in F.strikes:
+                sc.frame_set(int(round(st['t'] * 30)) + 1)
+                dg = bpy.context.evaluated_depsgraph_get()
+                g = mesh_strike_gap(F, st, dg)
+                st['mesh_gap'] = g
+                res.append(round(g, 3))
+                if g > 5:
+                    continue
+                worst = max(worst, abs(g + press))
+                if abs(g + press) > tol:              # fix a gap by moving the attacker, never the landing point
+                    st['reach_adj'] = st.get('reach_adj', 0.0) - max(-0.08, min(0.08, g + press))
+        if report:
+            print('MESH-CONTACT pass %d: skin gaps %s' % (it + 1, res))
+        if worst <= tol:
+            break
+    for F in fighters:
+        F.arm.animation_data.action = F.bake(t0, t1)
+
+
+def place_strikes(fighters, extend=0.9, iters=4, report=True):
+    """Put every attacker where the blow can really land: at the strike frame the shoulder (or hip) must be
+    extend x limb length from the landing point (a nearly straight arm or leg), so the strike IK reaches it
+    exactly. Moves the attack segment (and the guard/reaction segments that continue from it) horizontally."""
+    for it in range(iters):
+        worst = 0.0
+        for F in fighters:
+            for st in F.strikes:
+                seg = st['seg']
+                shr, shp, sloc = F.final_pose(st['t'], strike_ik=False)
+                pts = fk(F.arm, shr, shp, sloc)
+                base, L = F._limb_base(pts, st['limb'])
+                tip0, _ = F._tip_and_root(pts, st['limb'])
+                st_ = dict(st); st_['depth'] = 0.0
+                P = F._strike_point(st_)
+                v = P - base
+                dz = v.z
+                vh = Vector((v.x, v.y, 0))
+                # the arm (leg) keeps the extension the move has at its strike frame; the IK only swings it, so the
+                # attacker stands where that extension meets the landing point (+ the skin-measured correction)
+                ext = (tip0 - base).length if knuckle(F.arm, st['limb']) is not None else extend * L
+                want = max(0.25 * L, min(1.35 * L, ext + st.get('reach_adj', 0.0)))
+                if abs(dz) >= want * 0.97:
+                    msg = '%s %s on %s at %.2f s: target %.0f cm %s the %s, out of reach - change height or move' % (
+                        F.name, seg.c.move, st['target'].name, st['t'], abs(dz) * 100, 'above' if dz > 0 else 'below',
+                        'shoulder' if 'Hand' in st['limb'] else 'hip')
+                    if msg not in getattr(F, 'design_errors', []):
+                        F.design_errors = getattr(F, 'design_errors', []) + [msg]
+                        print('CHOREO ERROR', msg)
+                    dh_new = 0.15
+                else:
+                    dh_new = math.sqrt(want * want - dz * dz)
+                if vh.length < 1e-4:
+                    continue
+                shift = vh.length - dh_new
+                delta = vh.normalized() * shift
+                worst = max(worst, abs(shift))
+                if abs(shift) < 0.004:
+                    continue
+                seg.off = seg.off + Vector((delta.x, delta.y, 0))
+                seg._rs_angle = None
+                st['_cache_t'] = None
+                if st.get('surface') is not None:
+                    pass                                   # the target did not move: the landing point stays
+                for s2 in sorted(F.segs, key=lambda x: x.t):
+                    if s2.t <= seg.t:
+                        continue
+                    if s2.is_attack:
+                        break
+                    if s2.anchored:
+                        s2.off = s2.off + Vector((delta.x, delta.y, 0))
+        if report:
+            print('PLACE pass %d: worst shift %.3f m' % (it + 1, worst))
+        if worst < 0.005:
+            break
+
+
+# ---------------------------------------------------------------- the real fist / foot: skinned contact points
+KNUCKLE = {}
+
+
+def knuckle(arm, limb):
+    """The striking point on the MESH: the fist's front (the vertex furthest from the shoulder among the vertices
+    around the hand) or the foot's toe / ball (furthest forward and low among the foot vertices), kept with its skin
+    weights so it can be posed exactly as Blender will deform it (linear blend skinning). Also returns the
+    cluster of vertices within 6 cm of it (the contact patch). Works whatever the skinning (stubby arms whose
+    hands are weighted to the upper arm, paws, shoes)."""
+    key = (arm.name, limb)
+    if key in KNUCKLE:
+        return KNUCKLE[key]
+    side = 'Left' if limb.startswith('Left') else 'Right'
+    B = arm.data.bones
+    inv = arm.matrix_world.inverted()
+    if 'Hand' in limb:
+        end = B.get(PRE + side + 'Hand') or B.get(PRE + side + 'ForeArm')
+        centre = (end.head_local + end.tail_local) / 2 if end.name.endswith('Hand') else end.tail_local
+        root = B[PRE + side + 'Arm'].head_local
+        radius = max(0.07, (end.length if end.name.endswith('Hand') else 0.0) + 0.06)
+    else:
+        f = B.get(PRE + side + 'Foot')
+        t_ = B.get(PRE + side + 'ToeBase')
+        centre = t_.head_local if t_ else f.tail_local
+        root = B[PRE + side + 'UpLeg'].head_local
+        radius = 0.12
+    cand = []
+    for ob in arm.children_recursive:
+        if ob.type != 'MESH' or ob.hide_render:
+            continue
+        names = {g.index: g.name for g in ob.vertex_groups}
+        mw = inv @ ob.matrix_world
+        for v in ob.data.vertices:
+            p = mw @ v.co
+            if (p - centre).length > radius:
+                continue
+            ws = [(names[g.group], g.weight) for g in v.groups if names.get(g.group) in B and g.weight > 0.0]
+            if not ws:
+                continue
+            cand.append((p, ws))
+    if not cand:
+        KNUCKLE[key] = None
+        return None
+    if 'Hand' in limb:
+        score = lambda c: (c[0] - root).length
+    else:
+        score = lambda c: -c[0].y - 0.5 * c[0].z           # forward (-Y) and low: the ball / toes
+    main = max(cand, key=score)
+    patch = [c for c in cand if (c[0] - main[0]).length < 0.06]
+    KNUCKLE[key] = (main, patch)
+    return KNUCKLE[key]
+
+
+def lbs(arm, mats, rest_p, weights):
+    """Where a rest-pose vertex goes under the pose (armature space), exactly as the Armature modifier deforms it."""
+    acc, ws = Vector(), 0.0
+    for bn, w in weights:
+        if bn not in mats:
+            continue
+        b = arm.data.bones[bn]
+        acc += (mats[bn] @ (b.matrix_local.inverted() @ rest_p)) * w
+        ws += w
+    return acc / ws if ws > 0 else rest_p.copy()
+
+
+def ccd_reach(arm, hr, hp, loc, chain, rest_p, weights, target, iters=10, tol=0.003):
+    """Cyclic coordinate descent: turn each bone of the chain (tip first) about its head so the skinned contact
+    point swings toward the target; joint limits after every step. Handles any skinning and any chain."""
+    loc = dict(loc)
+    for _ in range(iters):
+        for bn in reversed(chain):
+            fk(arm, hr, hp, loc)
+            mats = dict(fk.mats)
+            tip = lbs(arm, mats, rest_p, weights)
+            if (tip - target).length < tol:
+                return loc
+            head = mats[bn].translation
+            v1, v2 = tip - head, target - head
+            if v1.length < 1e-4 or v2.length < 1e-4:
+                continue
+            q = v1.rotation_difference(v2)
+            q = Quaternion().slerp(q, 0.85)                       # damped: smoother, no overshoot
+            b = arm.data.bones[bn]
+            P = mats[bn].to_3x3()
+            newP = q.to_matrix() @ P
+            par = mats[b.parent.name].to_3x3() if b.parent else Matrix.Identity(3)
+            rel = (b.parent.matrix_local.to_3x3().inverted() @ b.matrix_local.to_3x3()) if b.parent else b.matrix_local.to_3x3()
+            loc[bn] = ((par @ rel).inverted() @ newP).to_quaternion()
+            loc = limit_pose(arm, loc)
+    return loc

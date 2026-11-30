@@ -209,14 +209,14 @@ def main():
         spec = mod.build()
         fighters, t1 = spec['fighters'], spec['t1']
         choreo.solve(fighters, 0, t1, report=False, **spec.get('solve', {}))
-        gaps = [round(choreo.strike_gap(F, st['target'], st['t'], st['limb']), 3) for F in fighters for st in F.strikes]
+        gaps = [round(st.get('mesh_gap', 9.0), 3) for F in fighters for st in F.strikes]     # real skin-to-skin
         level = min(3, k)
         rep = qa.check(fighters, 1, int(t1 * 30), mesh=True, mesh_every=2 if k < PASSES else 1, level=level)
         counts = {}
         for r in rep:
             key = r[2].split('-')[0]
             counts[key] = counts.get(key, 0) + 1
-        bad_gaps = [g for g in gaps if g < -0.01 or g > 0.03]
+        bad_gaps = [g for g in gaps if g < -0.012 or g > 0.008]
         cam = stage()
         frames = worst_frames(rep)
         sheet = render_sheet(fighters, frames, os.path.join(OUT, 'pass%d_worst.jpg' % k), cam) if frames else None
