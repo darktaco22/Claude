@@ -1330,10 +1330,11 @@ class Fighter:
             limb = st['limb']
             side = 'Left' if limb.startswith('Left') else 'Right'
             kn = knuckle(self.arm, limb)
-            if 'Hand' in limb:
-                chain = [PRE + side + n for n in ('Arm', 'ForeArm', 'Hand') if PRE + side + n in self.arm.data.bones]
+            if 'Hand' in limb:      # a puncher leans in: spine and collarbone join the reach (within limits)
+                names = ('Spine1', 'Spine2', side + 'Shoulder', side + 'Arm', side + 'ForeArm', side + 'Hand')
             else:
-                chain = [PRE + side + n for n in ('UpLeg', 'Leg', 'Foot') if PRE + side + n in self.arm.data.bones]
+                names = (side + 'UpLeg', side + 'Leg', side + 'Foot')
+            chain = [PRE + n for n in names if PRE + n in self.arm.data.bones]
             if kn is not None:
                 loc = ccd_reach(self.arm, hr, hp, loc, chain, kn[0][0], kn[0][1], want_tip)
             else:
@@ -2196,6 +2197,33 @@ def place_strikes(fighters, extend=0.9, iters=4, report=True):
                 if vh.length < 1e-4:
                     continue
                 shift = vh.length - dh_new
+                # bodies must not overlap at the strike: if standing there would sink any other part of the
+                # attacker into the target, stand back and let the lean / IK make up the reach
+                ca_, cb_ = fit_capsules(F.arm), fit_capsules(st['target'].arm)
+                chain_ = _limb_chain(st['limb'])
+                tp_ = fk(st['target'].arm, *F._target_pose(st))
+                for _k in range(8):
+                    test = vh.normalized() * shift
+                    pa_ = fk(F.arm, shr, shp + Vector((test.x, test.y, 0)), sloc)
+                    deep_ = 0.0
+                    for na_, (ra_, a0_, a1_) in ca_.items():
+                        if na_ in chain_ or na_.endswith(('Shoulder', 'Arm', 'ForeArm', 'Hand')) and 'Hand' in st['limb']:
+                            continue
+                        if 'Foot' in st['limb'] and na_.endswith(('UpLeg', 'Hips')):   # the kicking hip leads in
+                            continue
+                        h1, t1_ = pa_[na_]
+                        for nb_, (rb_, b0_, b1_) in cb_.items():
+                            if nb_.endswith(('Arm', 'ForeArm', 'Hand')):              # guards may be brushed
+                                continue
+                            h2, t2_ = tp_[nb_]
+                            x_, y_ = _seg_seg(h1.lerp(t1_, a0_), h1.lerp(t1_, a1_), h2.lerp(t2_, b0_), h2.lerp(t2_, b1_))
+                            pen_ = ra_ + rb_ - (x_ - y_).length
+                            if na_.endswith('Head') or nb_.endswith('Head'):
+                                pen_ -= 0.07                 # heads (fur, ears, hair) may pass close at a punch
+                            deep_ = max(deep_, pen_)
+                    if deep_ <= 0.005:
+                        break
+                    shift -= deep_ + 0.01
                 delta = vh.normalized() * shift
                 worst = max(worst, abs(shift))
                 if abs(shift) < 0.004:
@@ -2288,6 +2316,8 @@ def ccd_reach(arm, hr, hp, loc, chain, rest_p, weights, target, iters=10, tol=0.
     """Cyclic coordinate descent: turn each bone of the chain (tip first) about its head so the skinned contact
     point swings toward the target; joint limits after every step. Handles any skinning and any chain."""
     loc = dict(loc)
+    orig = dict(loc)
+    cap = {'Spine1': 0.21, 'Spine2': 0.21, 'Spine': 0.15, 'LeftShoulder': 0.25, 'RightShoulder': 0.25}
     for _ in range(iters):
         for bn in reversed(chain):
             fk(arm, hr, hp, loc)
@@ -2307,5 +2337,12 @@ def ccd_reach(arm, hr, hp, loc, chain, rest_p, weights, target, iters=10, tol=0.
             par = mats[b.parent.name].to_3x3() if b.parent else Matrix.Identity(3)
             rel = (b.parent.matrix_local.to_3x3().inverted() @ b.matrix_local.to_3x3()) if b.parent else b.matrix_local.to_3x3()
             loc[bn] = ((par @ rel).inverted() @ newP).to_quaternion()
+            short = bn[len(PRE):]
+            if short in cap and bn in orig:            # a lean, not a fold: at most ~12-14 deg per torso joint
+                q0 = orig[bn]
+                q1 = loc[bn] if loc[bn].dot(q0) >= 0 else -loc[bn]
+                dq = q0.rotation_difference(q1)
+                if dq.angle > cap[short]:
+                    loc[bn] = q0.slerp(q1, cap[short] / dq.angle)
             loc = limit_pose(arm, loc)
     return loc
