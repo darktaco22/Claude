@@ -6,6 +6,7 @@ Two small scripts for buying a Solana token through Jupiter from one wallet. Bot
 | Script | Command | What it does |
 |---|---|---|
 | `split-buy.mjs` | `npm run buy` | Spends `TOTAL_SOL` as `NUM_BUYS` smaller buys, `INTERVAL_SEC` apart |
+| `backtest.mjs` | `npm run backtest -- <mint>` | Tests trading strategies on the token's real price history (no wallet needed) |
 | `floor-buy.mjs` | `npm run floor` | Waits and buys `BUY_SOL` whenever the token is at or below `FLOOR_PRICE`, until `BUDGET_SOL` is spent |
 
 ## Setup
@@ -42,7 +43,25 @@ Things to know before running it:
   normal and tend to build more trust.
 - Keep `MAX_PRICE_IMPACT_PCT` low and `BUY_SOL` small compared with the pool, so each buy doesn't overshoot.
 
-## Safety checks (both scripts)
+## backtest: does a strategy actually make money?
+
+```bash
+npm run backtest -- <token mint>                       # 1h candles, ~4 months
+npm run backtest -- <mint> --timeframe hour --aggregate 4 --pages 3
+npm run backtest -- <mint> --timeframe minute --aggregate 15 --fee 1
+```
+
+It pulls free candle data from GeckoTerminal (the token's most liquid pool) and tests three long-only strategies:
+SMA crossover, RSI dip-buy and breakout. For each strategy it picks the best settings on the first 70% of the history,
+then runs those settings on the last 30%, which they never saw. That **TEST** column is the honest number; compare it
+with buy & hold.
+
+The simulation fills trades at the next candle's open (no peeking ahead) and charges `--fee` percent per side (default
+0.5%, covering swap fee and slippage; use 1-2% for small, thin tokens).
+
+Expect most results to be "don't trade this". That's the point: it costs nothing to find out.
+
+## Safety checks (split-buy and floor-buy)
 
 - Skip any buy whose quoted price impact is above `MAX_PRICE_IMPACT_PCT`.
 - Cap the priority fee per transaction (`MAX_PRIORITY_LAMPORTS`).
