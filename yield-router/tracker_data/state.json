@@ -1,0 +1,96 @@
+{
+ "equity": 999.7068772594795,
+ "positions": {
+  "XMR": {
+   "venue": "lt",
+   "n": 500.00342465753425,
+   "cap": 333.33561643835617,
+   "ref": 407.04,
+   "opened": 1796011200
+  },
+  "PEPE": {
+   "venue": "lt",
+   "n": 499.95342431506856,
+   "cap": 333.30228287671235,
+   "ref": 0.003556,
+   "opened": 1796011200
+  },
+  "BCH": {
+   "venue": "lt",
+   "n": 499.903428972637,
+   "cap": 333.26895264842466,
+   "ref": 212.07,
+   "opened": 1796011200
+  }
+ },
+ "last_t": 1796011200,
+ "last_select": 1796011200,
+ "liqs": 0,
+ "transfers": 0,
+ "switches": 0,
+ "started": 1796011200,
+ "log": [
+  {
+   "t": 1796011200,
+   "equity": 999.7069,
+   "delta": -0.2931,
+   "note": [
+    "opened XMR (short on Lighter, long on Gate)",
+    "opened PEPE (short on Lighter, long on Gate)",
+    "opened BCH (short on Lighter, long on Gate)"
+   ]
+  }
+ ],
+ "ranking": [
+  {
+   "coin": "XMR",
+   "venue": "lt",
+   "score_pct": 47.1
+  },
+  {
+   "coin": "PEPE",
+   "venue": "lt",
+   "score_pct": 18.7
+  },
+  {
+   "coin": "BCH",
+   "venue": "lt",
+   "score_pct": 17.3
+  },
+  {
+   "coin": "MON",
+   "venue": "hl",
+   "score_pct": 15.2
+  },
+  {
+   "coin": "ZRO",
+   "venue": "lt",
+   "score_pct": 13.9
+  },
+  {
+   "coin": "MET",
+   "venue": "lt",
+   "score_pct": 9.8
+  },
+  {
+   "coin": "ENA",
+   "venue": "lt",
+   "score_pct": 9.6
+  },
+  {
+   "coin": "PONS",
+   "venue": "lt",
+   "score_pct": 8.6
+  },
+  {
+   "coin": "LDO",
+   "venue": "lt",
+   "score_pct": 8.5
+  },
+  {
+   "coin": "XPL",
+   "venue": "lt",
+   "score_pct": 7.3
+  }
+ ]
+}

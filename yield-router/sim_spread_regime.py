@@ -24,7 +24,7 @@ def _fetch(req, key):
         except urllib.error.HTTPError as e:
             if e.code != 429 or attempt == 5: raise
             time.sleep(5 * (attempt + 1))
-    json.dump(d, open(f, 'w')); return d
+    json.dump(d, open(f, 'w')); time.sleep(0.3); return d
 def post(b):
     r = urllib.request.Request('https://api.hyperliquid.xyz/info', data=json.dumps(b).encode(), headers={'Content-Type': 'application/json'})
     return _fetch(r, json.dumps(b, sort_keys=True))

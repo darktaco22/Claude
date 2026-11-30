@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""Paper-trading tracker for the funding-gap hedge, with market and social signals.
+
+Run once an hour (cron, GitHub Actions, or `--loop`). Each run:
+  1. Snapshots live data: funding on Hyperliquid, Lighter, Gate (+ Binance/Bybit via Lighter's feed),
+     open interest / volume / premium from Hyperliquid, CoinGecko trending, DexScreener boosted tokens.
+  2. Appends it to tracker_data/snapshots.jsonl (the history needed to later test if socials help).
+  3. Updates a pretend $1,000 portfolio (no real orders): accrues funding, checks liquidation distance,
+     charges modeled costs, and once a week re-picks the top tokens by trailing 7-day spread.
+  4. Writes tracker_data/daily.csv and tracker_data/status.md.
+
+No keys, no wallets, no orders. Usage:
+  python3 tracker.py            # one update
+  python3 tracker.py --loop     # update every hour until stopped
+"""
+import json, os, sys, time, csv, math, urllib.request, urllib.error, datetime as dt
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'tracker_data')
+CFG = dict(capital=1000.0, top_k=3, lev=3, short_share=0.6, look_h=168, min_score=0.05,
+           liq_cost=0.03, mm=0.05, transfer_usd=1.0, lend_apy=0.06,
+           fee={'hl': 0.00015, 'lt': 0.0, 'gate': 0.0002})
+UA = {'User-Agent': 'yield-router-tracker/0.1', 'Content-Type': 'application/json', 'accept': 'application/json'}
+
+
+def http(url, body=None, tries=4):
+    for a in range(tries):
+        try:
+            req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers=UA)
+            return json.load(urllib.request.urlopen(req, timeout=30))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or a == tries - 1: raise
+            time.sleep(5 * (a + 1))
+
+
+def utc(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc)
+
+
+def norm(sym):
+    """Map venue symbols to one name: kBONK / 1000BONK / BONK -> BONK."""
+    for p in ('1000', 'k'):
+        if sym.startswith(p) and sym[len(p):].isupper() and len(sym) > len(p) + 1:
+            return sym[len(p):]
+    return sym
+
+
+# ---------- live data ----------
+def snap_hyperliquid():
+    meta, ctx = http('https://api.hyperliquid.xyz/info', {"type": "metaAndAssetCtxs"})
+    out = {}
+    for a, c in zip(meta['universe'], ctx):
+        if a.get('isDelisted'): continue
+        px = float(c['markPx'] or 0)
+        out[norm(a['name'])] = dict(hl_name=a['name'], funding_h=float(c['funding']), px=px,
+                                    oi_usd=float(c['openInterest']) * px, vol24=float(c['dayNtlVlm']),
+                                    premium=float(c.get('premium') or 0),
+                                    chg24=(px / float(c['prevDayPx']) - 1) if float(c['prevDayPx'] or 0) else 0)
+    return out
+
+
+def snap_lighter_feed():
+    """Lighter publishes current rates (per 8h) for itself, Binance, Bybit and Hyperliquid."""
+    out = {}
+    for x in http('https://mainnet.zklighter.elliot.ai/api/v1/funding-rates')['funding_rates']:
+        out.setdefault(norm(x['symbol']), {})[x['exchange']] = x['rate'] / 8   # -> per hour
+        out[norm(x['symbol'])]['lt_id'] = x['market_id']
+    return out
+
+
+def snap_gate():
+    out = {}
+    for c in http('https://api.gateio.ws/api/v4/futures/usdt/contracts'):
+        h = (c.get('funding_interval') or 28800) / 3600
+        out[norm(c['name'].replace('_USDT', ''))] = dict(gate_name=c['name'], funding_h=float(c['funding_rate']) / h)
+    return out
+
+
+def snap_social():
+    trending = {}
+    try:
+        for i, c in enumerate(http('https://api.coingecko.com/api/v3/search/trending')['coins']):
+            trending[c['item']['symbol'].upper()] = i + 1
+    except Exception as e:
+        print('coingecko:', e, file=sys.stderr)
+    boosted = {}
+    try:
+        boosts = [b for b in http('https://api.dexscreener.com/token-boosts/top/v1') if b.get('chainId') == 'solana']
+        addrs = [b['tokenAddress'] for b in boosts][:30]
+        if addrs:
+            pairs = http('https://api.dexscreener.com/tokens/v1/solana/' + ','.join(addrs))
+            sym = {p['baseToken']['address']: p['baseToken']['symbol'].upper() for p in pairs}
+            for b in boosts:
+                s = sym.get(b['tokenAddress'])
+                if s: boosted[s] = boosted.get(s, 0) + (b.get('totalAmount') or 0)
+    except Exception as e:
+        print('dexscreener:', e, file=sys.stderr)
+    return dict(cg_trending=trending, dex_boosted=boosted)
+
+
+def snapshot():
+    t = int(time.time()) // 3600 * 3600
+    hl, lf, gate, social = snap_hyperliquid(), snap_lighter_feed(), snap_gate(), snap_social()
+    coins = {}
+    for s in set(hl) & set(gate) & set(lf):
+        f = lf[s]
+        coins[s] = dict(**hl[s], lt_id=f.get('lt_id'), gate_name=gate[s]['gate_name'],
+                        f_hl=hl[s]['funding_h'], f_lt=f.get('lighter'), f_gate=gate[s]['funding_h'],
+                        f_binance=f.get('binance'), f_bybit=f.get('bybit'),
+                        cg_rank=social['cg_trending'].get(s), boosted=social['dex_boosted'].get(s, 0))
+    return dict(t=t, coins=coins, social=social)
+
+
+# ---------- trailing history for weekly selection (same rules as backtest_rotation.py) ----------
+def trailing_scores(snap, look_h):
+    end = snap['t']; start = end - look_h * 3600
+    ranked = []
+    for s, c in snap['coins'].items():
+        if c['vol24'] < 1e6 or c.get('lt_id') is None: continue   # skip illiquid
+        try:
+            g = http(f"https://api.gateio.ws/api/v4/futures/usdt/funding_rate?contract={c['gate_name']}&limit=200&from={start}&to={end}")
+            gsum = sum(float(x['r']) for x in g)
+            h = http('https://api.hyperliquid.xyz/info', {"type": "fundingHistory", "coin": c['hl_name'], "startTime": start * 1000})
+            hsum = sum(float(x['fundingRate']) for x in h if x['time'] // 1000 < end)
+            l = http(f"https://mainnet.zklighter.elliot.ai/api/v1/fundings?market_id={c['lt_id']}&resolution=1h&start_timestamp={start}&end_timestamp={end}&count_back={look_h}")
+            lsum = sum(float(x['rate']) / 100 * (1 if x['direction'] == 'long' else -1) for x in l.get('fundings', []))
+        except Exception as e:
+            print(f'history {s}:', e, file=sys.stderr); continue
+        yr = 24 * 365 / look_h
+        for venue, v in (('hl', hsum), ('lt', lsum)):
+            ranked.append(((v - gsum) * yr, s, venue))
+        time.sleep(0.2)
+    best = {}
+    for sc, s, v in sorted(ranked, reverse=True):
+        best.setdefault(s, (sc, v))
+    return sorted(((sc, s, v) for s, (sc, v) in best.items()), reverse=True)
+
+
+# ---------- paper portfolio ----------
+def load_state():
+    p = os.path.join(OUT, 'state.json')
+    if os.path.exists(p): return json.load(open(p))
+    return dict(equity=CFG['capital'], positions={}, last_t=None, last_select=None, liqs=0, transfers=0,
+                switches=0, started=None, log=[])
+
+
+def update(state, snap):
+    t = snap['t']; C = CFG
+    if state['last_t'] == t: return state, 'already updated this hour'
+    hours = 1 if state['last_t'] is None else min(6, (t - state['last_t']) // 3600)
+    note = []
+    eq0 = state['equity']
+    # 1. accrue funding / lending since last update
+    for s, p in list(state['positions'].items()):
+        c = snap['coins'].get(s)
+        if not c: continue
+        short_f = c['f_hl'] if p['venue'] == 'hl' else (c['f_lt'] or 0)
+        state['equity'] += p['n'] * (short_f - c['f_gate']) * hours
+        # liquidation / margin top-up check on hourly mark price
+        move = c['px'] / p['ref'] - 1
+        dist_s = C['short_share'] * p['cap'] / p['n'] - C['mm']
+        dist_l = (1 - C['short_share']) * p['cap'] / p['n'] - C['mm']
+        if move > dist_s or -move > dist_l:
+            state['equity'] -= p['n'] * (C['liq_cost'] + C['fee'][p['venue']] + C['fee']['gate'])
+            state['liqs'] += 1; p['ref'] = c['px']; note.append(f'{s} leg liquidated (paper)')
+        elif move > 0.5 * dist_s or -move > 0.5 * dist_l:
+            state['equity'] -= C['transfer_usd']; state['transfers'] += 1; p['ref'] = c['px']; note.append(f'{s} margin moved')
+    idle = state['equity'] - sum(p['cap'] for p in state['positions'].values())
+    if idle > 0: state['equity'] += idle * C['lend_apy'] / (24 * 365) * hours
+    # 2. weekly re-selection
+    if state['last_select'] is None or t - state['last_select'] >= 7 * 86400:
+        ranked = trailing_scores(snap, C['look_h'])
+        want = {s: v for sc, s, v in [r for r in ranked if r[0] >= C['min_score']][:C['top_k']]}
+        for s in list(state['positions']):
+            p = state['positions'][s]
+            if s not in want or want[s] != p['venue']:
+                state['equity'] -= p['n'] * (C['fee'][p['venue']] + C['fee']['gate'])
+                del state['positions'][s]; state['switches'] += 1; note.append(f'closed {s}')
+        for s, v in want.items():
+            if s in state['positions']: continue
+            cap = state['equity'] / C['top_k']; n = C['lev'] * cap / 2
+            state['equity'] -= n * (C['fee'][v] + C['fee']['gate'])
+            state['positions'][s] = dict(venue=v, n=n, cap=cap, ref=snap['coins'][s]['px'], opened=t)
+            note.append(f'opened {s} (short on {"Hyperliquid" if v == "hl" else "Lighter"}, long on Gate)')
+        state['last_select'] = t
+        state['ranking'] = [dict(coin=s, venue=v, score_pct=round(sc * 100, 1)) for sc, s, v in ranked[:10]]
+    state['last_t'] = t; state['started'] = state['started'] or t
+    state['log'] = (state['log'] + [dict(t=t, equity=round(state['equity'], 4), delta=round(state['equity'] - eq0, 4), note=note)])[-24 * 30:]
+    return state, '; '.join(note) or 'ok'
+
+
+def write_outputs(state, snap):
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(state, open(os.path.join(OUT, 'state.json'), 'w'), indent=1)
+    keep = ('px', 'oi_usd', 'vol24', 'premium', 'chg24', 'f_hl', 'f_lt', 'f_gate', 'f_binance', 'f_bybit', 'cg_rank', 'boosted')
+    compact = dict(t=snap['t'], coins={s: [None if c[k] is None else round(c[k], 9 if k.startswith('f_') or k == 'premium' else 4) for k in keep]
+                                        for s, c in snap['coins'].items()}, fields=keep)
+    with open(os.path.join(OUT, 'snapshots.jsonl'), 'a') as f:
+        f.write(json.dumps(compact, separators=(',', ':')) + '\n')
+    # daily rollup
+    days = {}
+    for r in state['log']:
+        d = utc(r['t']).strftime('%Y-%m-%d')
+        days[d] = r['equity']
+    with open(os.path.join(OUT, 'daily.csv'), 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['date_utc', 'equity_end', 'pnl_day'])
+        prev = CFG['capital']
+        for d in sorted(days):
+            w.writerow([d, round(days[d], 2), round(days[d] - prev, 2)]); prev = days[d]
+    # human summary
+    run_days = max(1e-9, (state['last_t'] - state['started']) / 86400)
+    hot = sorted(((c['f_hl'] - c['f_gate']) * 24 * 365 * 100, s, c) for s, c in snap['coins'].items() if c['vol24'] > 1e6)[::-1][:8]
+    lines = [f"# Paper tracker (no real money)", '',
+             f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC, running {run_days:.1f} days.", '',
+             f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
+             + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. ")
+             + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
+             '## Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
+    for s, p in state['positions'].items():
+        lines.append(f"| {s} | {'Hyperliquid' if p['venue'] == 'hl' else 'Lighter'} | ${p['n']:.0f} | {utc(p['opened']):%m-%d %H:00} |")
+    lines += ['', '## Right now: biggest Hyperliquid-vs-Gate gaps (annualized)', '',
+              '| Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |',
+              '|---|---|---|---|---|---|---|---|---|']
+    for g, s, c in hot:
+        a = lambda x: f"{x * 24 * 365 * 100:+.0f}%" if x is not None else '-'
+        lines.append(f"| {s} | {g:+.0f}% | {a(c['f_lt'])} | {a(c['f_binance'])} | {a(c['f_bybit'])} | ${c['oi_usd'] / 1e6:.0f}M | {c['chg24'] * 100:+.1f}% | {c['cg_rank'] or '-'} | {c['boosted'] or '-'} |")
+    open(os.path.join(OUT, 'status.md'), 'w').write('\n'.join(lines) + '\n')
+
+
+def once():
+    snap = snapshot()
+    state, msg = update(load_state(), snap)
+    write_outputs(state, snap)
+    print(f"{utc(snap['t']):%Y-%m-%d %H:00} equity ${state['equity']:.2f}  {msg}")
+
+
+if __name__ == '__main__':
+    if '--loop' in sys.argv:
+        while True:
+            try: once()
+            except Exception as e: print('update failed:', e, file=sys.stderr)
+            time.sleep(3600 - time.time() % 3600 + 30)
+    else:
+        once()

@@ -1,0 +1,770 @@
+[
+ {
+  "hl": "BTC",
+  "lt": "BTC",
+  "lt_id": 1,
+  "gate": "BTC_USDT",
+  "hl_vol": 4110163255.1152105,
+  "hl_oi": 2162312797.84164
+ },
+ {
+  "hl": "ETH",
+  "lt": "ETH",
+  "lt_id": 0,
+  "gate": "ETH_USDT",
+  "hl_vol": 704600727.8740101,
+  "hl_oi": 1060636506.9114106
+ },
+ {
+  "hl": "HYPE",
+  "lt": "HYPE",
+  "lt_id": 24,
+  "gate": "HYPE_USDT",
+  "hl_vol": 485885595.0210299,
+  "hl_oi": 1290150165.8550007
+ },
+ {
+  "hl": "ZEC",
+  "lt": "ZEC",
+  "lt_id": 90,
+  "gate": "ZEC_USDT",
+  "hl_vol": 303844918.44609994,
+  "hl_oi": 342129413.4984
+ },
+ {
+  "hl": "SOL",
+  "lt": "SOL",
+  "lt_id": 2,
+  "gate": "SOL_USDT",
+  "hl_vol": 166032457.12997004,
+  "hl_oi": 290059714.099938
+ },
+ {
+  "hl": "XMR",
+  "lt": "XMR",
+  "lt_id": 77,
+  "gate": "XMR_USDT",
+  "hl_vol": 81669632.72685002,
+  "hl_oi": 68044739.60309999
+ },
+ {
+  "hl": "NEAR",
+  "lt": "NEAR",
+  "lt_id": 10,
+  "gate": "NEAR_USDT",
+  "hl_vol": 36611128.56898999,
+  "hl_oi": 104801025.51887998
+ },
+ {
+  "hl": "XRP",
+  "lt": "XRP",
+  "lt_id": 7,
+  "gate": "XRP_USDT",
+  "hl_vol": 30928789.161760002,
+  "hl_oi": 57369779.98752
+ },
+ {
+  "hl": "WLFI",
+  "lt": "WLFI",
+  "lt_id": 72,
+  "gate": "WLFI_USDT",
+  "hl_vol": 27952477.478764005,
+  "hl_oi": 6900654.3827100005
+ },
+ {
+  "hl": "LIT",
+  "lt": "LIT",
+  "lt_id": 120,
+  "gate": "LIT_USDT",
+  "hl_vol": 20309348.376600005,
+  "hl_oi": 91736569.7712
+ },
+ {
+  "hl": "PUMP",
+  "lt": "PUMP",
+  "lt_id": 45,
+  "gate": "PUMP_USDT",
+  "hl_vol": 15826229.348981002,
+  "hl_oi": 45736926.985986
+ },
+ {
+  "hl": "TRUMP",
+  "lt": "TRUMP",
+  "lt_id": 15,
+  "gate": "TRUMP_USDT",
+  "hl_vol": 13827818.501204003,
+  "hl_oi": 8296451.891648001
+ },
+ {
+  "hl": "UNI",
+  "lt": "UNI",
+  "lt_id": 30,
+  "gate": "UNI_USDT",
+  "hl_vol": 13565237.638929999,
+  "hl_oi": 20805463.85356
+ },
+ {
+  "hl": "kPEPE",
+  "lt": "1000PEPE",
+  "lt_id": 4,
+  "gate": "PEPE_USDT",
+  "hl_vol": 12758881.406118998,
+  "hl_oi": 18045569.257664
+ },
+ {
+  "hl": "LINK",
+  "lt": "LINK",
+  "lt_id": 8,
+  "gate": "LINK_USDT",
+  "hl_vol": 10242451.454690007,
+  "hl_oi": 32417426.915379994
+ },
+ {
+  "hl": "VVV",
+  "lt": "VVV",
+  "lt_id": 69,
+  "gate": "VVV_USDT",
+  "hl_vol": 10016979.313650003,
+  "hl_oi": 60527521.5718
+ },
+ {
+  "hl": "ENA",
+  "lt": "ENA",
+  "lt_id": 29,
+  "gate": "ENA_USDT",
+  "hl_vol": 7481013.649048002,
+  "hl_oi": 26977357.26336
+ },
+ {
+  "hl": "AAVE",
+  "lt": "AAVE",
+  "lt_id": 27,
+  "gate": "AAVE_USDT",
+  "hl_vol": 6504519.829719999,
+  "hl_oi": 35172565.93872
+ },
+ {
+  "hl": "BNB",
+  "lt": "BNB",
+  "lt_id": 25,
+  "gate": "BNB_USDT",
+  "hl_vol": 6063122.085439998,
+  "hl_oi": 21749614.54288
+ },
+ {
+  "hl": "DOGE",
+  "lt": "DOGE",
+  "lt_id": 3,
+  "gate": "DOGE_USDT",
+  "hl_vol": 6015421.896409999,
+  "hl_oi": 22882204.460032
+ },
+ {
+  "hl": "TAO",
+  "lt": "TAO",
+  "lt_id": 13,
+  "gate": "TAO_USDT",
+  "hl_vol": 5663438.690829999,
+  "hl_oi": 18123539.726719998
+ },
+ {
+  "hl": "ADA",
+  "lt": "ADA",
+  "lt_id": 39,
+  "gate": "ADA_USDT",
+  "hl_vol": 5544977.537049997,
+  "hl_oi": 20624747.1276
+ },
+ {
+  "hl": "ZRO",
+  "lt": "ZRO",
+  "lt_id": 60,
+  "gate": "ZRO_USDT",
+  "hl_vol": 5276352.652509998,
+  "hl_oi": 40775678.45208
+ },
+ {
+  "hl": "SUI",
+  "lt": "SUI",
+  "lt_id": 16,
+  "gate": "SUI_USDT",
+  "hl_vol": 4875850.4185350025,
+  "hl_oi": 15425935.733229998
+ },
+ {
+  "hl": "PONS",
+  "lt": "PONS",
+  "lt_id": 231,
+  "gate": "PONS_USDT",
+  "hl_vol": 4413687.551306,
+  "hl_oi": 6842678.924
+ },
+ {
+  "hl": "WLD",
+  "lt": "WLD",
+  "lt_id": 6,
+  "gate": "WLD_USDT",
+  "hl_vol": 4084712.054661999,
+  "hl_oi": 19403527.86514
+ },
+ {
+  "hl": "FARTCOIN",
+  "lt": "FARTCOIN",
+  "lt_id": 21,
+  "gate": "FARTCOIN_USDT",
+  "hl_vol": 3757325.019973001,
+  "hl_oi": 9849876.273252
+ },
+ {
+  "hl": "CASHCAT",
+  "lt": "CASHCAT",
+  "lt_id": 221,
+  "gate": "CASHCAT_USDT",
+  "hl_vol": 3745769.2236719993,
+  "hl_oi": 9760029.816064
+ },
+ {
+  "hl": "ONDO",
+  "lt": "ONDO",
+  "lt_id": 38,
+  "gate": "ONDO_USDT",
+  "hl_vol": 3285664.442219999,
+  "hl_oi": 8187937.583488001
+ },
+ {
+  "hl": "CRV",
+  "lt": "CRV",
+  "lt_id": 36,
+  "gate": "CRV_USDT",
+  "hl_vol": 2487360.1973129995,
+  "hl_oi": 5193624.955352
+ },
+ {
+  "hl": "XPL",
+  "lt": "XPL",
+  "lt_id": 71,
+  "gate": "XPL_USDT",
+  "hl_vol": 2385416.6269549998,
+  "hl_oi": 23260687.859840002
+ },
+ {
+  "hl": "PAXG",
+  "lt": "PAXG",
+  "lt_id": 48,
+  "gate": "PAXG_USDT",
+  "hl_vol": 2319213.860099999,
+  "hl_oi": 18251248.2519
+ },
+ {
+  "hl": "LTC",
+  "lt": "LTC",
+  "lt_id": 35,
+  "gate": "LTC_USDT",
+  "hl_vol": 2177638.269310001,
+  "hl_oi": 12698276.616600001
+ },
+ {
+  "hl": "AVAX",
+  "lt": "AVAX",
+  "lt_id": 9,
+  "gate": "AVAX_USDT",
+  "hl_vol": 2165343.943614001,
+  "hl_oi": 11002454.382144
+ },
+ {
+  "hl": "MON",
+  "lt": "MON",
+  "lt_id": 91,
+  "gate": "MON_USDT",
+  "hl_vol": 2159453.5499520013,
+  "hl_oi": 24531393.063936
+ },
+ {
+  "hl": "ARB",
+  "lt": "ARB",
+  "lt_id": 50,
+  "gate": "ARB_USDT",
+  "hl_vol": 1913884.3414630005,
+  "hl_oi": 6699511.917
+ },
+ {
+  "hl": "TRX",
+  "lt": "TRX",
+  "lt_id": 43,
+  "gate": "TRX_USDT",
+  "hl_vol": 1853695.4285500003,
+  "hl_oi": 9618270.1615
+ },
+ {
+  "hl": "JUP",
+  "lt": "JUP",
+  "lt_id": 26,
+  "gate": "JUP_USDT",
+  "hl_vol": 1807293.6829299997,
+  "hl_oi": 6425085.4609199995
+ },
+ {
+  "hl": "SKY",
+  "lt": "SKY",
+  "lt_id": 79,
+  "gate": "SKY_USDT",
+  "hl_vol": 1742227.438018,
+  "hl_oi": 3368241.81227
+ },
+ {
+  "hl": "ETHFI",
+  "lt": "ETHFI",
+  "lt_id": 64,
+  "gate": "ETHFI_USDT",
+  "hl_vol": 1598937.6315180003,
+  "hl_oi": 8944088.0049
+ },
+ {
+  "hl": "BCH",
+  "lt": "BCH",
+  "lt_id": 58,
+  "gate": "BCH_USDT",
+  "hl_vol": 1589002.9531200004,
+  "hl_oi": 3798800.4105479997
+ },
+ {
+  "hl": "LDO",
+  "lt": "LDO",
+  "lt_id": 46,
+  "gate": "LDO_USDT",
+  "hl_vol": 1484918.8433429995,
+  "hl_oi": 5085580.63026
+ },
+ {
+  "hl": "AERO",
+  "lt": "AERO",
+  "lt_id": 65,
+  "gate": "AERO_USDT",
+  "hl_vol": 1388227.72064,
+  "hl_oi": 7564108.845516
+ },
+ {
+  "hl": "MET",
+  "lt": "MET",
+  "lt_id": 95,
+  "gate": "MET_USDT",
+  "hl_vol": 1380747.1843599998,
+  "hl_oi": 1650142.866
+ },
+ {
+  "hl": "DOT",
+  "lt": "DOT",
+  "lt_id": 11,
+  "gate": "DOT_USDT",
+  "hl_vol": 1299732.18726,
+  "hl_oi": 5277018.017724
+ },
+ {
+  "hl": "USELESS",
+  "lt": "USELESS",
+  "lt_id": 66,
+  "gate": "USELESS_USDT",
+  "hl_vol": 937691.6763839998,
+  "hl_oi": 3205325.4297680003
+ },
+ {
+  "hl": "GRAM",
+  "lt": "GRAM",
+  "lt_id": 12,
+  "gate": "GRAM_USDT",
+  "hl_vol": 934750.5211,
+  "hl_oi": 8975173.06278
+ },
+ {
+  "hl": "STRK",
+  "lt": "STRK",
+  "lt_id": 104,
+  "gate": "STRK_USDT",
+  "hl_vol": 933939.9384699995,
+  "hl_oi": 18312325.321992002
+ },
+ {
+  "hl": "OP",
+  "lt": "OP",
+  "lt_id": 55,
+  "gate": "OP_USDT",
+  "hl_vol": 915073.2188709999,
+  "hl_oi": 1524930.5185919998
+ },
+ {
+  "hl": "WIF",
+  "lt": "WIF",
+  "lt_id": 5,
+  "gate": "WIF_USDT",
+  "hl_vol": 898084.2144499999,
+  "hl_oi": 2227454.4390000002
+ },
+ {
+  "hl": "MORPHO",
+  "lt": "MORPHO",
+  "lt_id": 68,
+  "gate": "MORPHO_USDT",
+  "hl_vol": 870832.5653500004,
+  "hl_oi": 2964973.28889
+ },
+ {
+  "hl": "ICP",
+  "lt": "ICP",
+  "lt_id": 102,
+  "gate": "ICP_USDT",
+  "hl_vol": 864210.9697799999,
+  "hl_oi": 2186978.08736
+ },
+ {
+  "hl": "XLM",
+  "lt": "XLM",
+  "lt_id": 119,
+  "gate": "XLM_USDT",
+  "hl_vol": 809025.6536799996,
+  "hl_oi": 4853110.87008
+ },
+ {
+  "hl": "SEI",
+  "lt": "SEI",
+  "lt_id": 32,
+  "gate": "SEI_USDT",
+  "hl_vol": 762549.9418599997,
+  "hl_oi": 1535627.5803
+ },
+ {
+  "hl": "APT",
+  "lt": "APT",
+  "lt_id": 31,
+  "gate": "APT_USDT",
+  "hl_vol": 738382.347166,
+  "hl_oi": 1929620.2061519998
+ },
+ {
+  "hl": "CHIP",
+  "lt": "CHIP",
+  "lt_id": 163,
+  "gate": "CHIP_USDT",
+  "hl_vol": 722635.1235729998,
+  "hl_oi": 3464415.1087040002
+ },
+ {
+  "hl": "ASTER",
+  "lt": "ASTER",
+  "lt_id": 83,
+  "gate": "ASTER_USDT",
+  "hl_vol": 720553.89303,
+  "hl_oi": 11006702.8552
+ },
+ {
+  "hl": "TIA",
+  "lt": "TIA",
+  "lt_id": 67,
+  "gate": "TIA_USDT",
+  "hl_vol": 673693.1831940003,
+  "hl_oi": 3338788.009788
+ },
+ {
+  "hl": "GRASS",
+  "lt": "GRASS",
+  "lt_id": 52,
+  "gate": "GRASS_USDT",
+  "hl_vol": 652670.0048689998,
+  "hl_oi": 10412047.004687998
+ },
+ {
+  "hl": "PENDLE",
+  "lt": "PENDLE",
+  "lt_id": 37,
+  "gate": "PENDLE_USDT",
+  "hl_vol": 641915.291,
+  "hl_oi": 5041141.648200001
+ },
+ {
+  "hl": "SPX",
+  "lt": "SPX",
+  "lt_id": 42,
+  "gate": "SPX_USDT",
+  "hl_vol": 625797.922675,
+  "hl_oi": 2200128.679848
+ },
+ {
+  "hl": "BERA",
+  "lt": "BERA",
+  "lt_id": 20,
+  "gate": "BERA_USDT",
+  "hl_vol": 584271.0079249997,
+  "hl_oi": 1043988.2527620002
+ },
+ {
+  "hl": "HBAR",
+  "lt": "HBAR",
+  "lt_id": 59,
+  "gate": "HBAR_USDT",
+  "hl_vol": 561856.1563490002,
+  "hl_oi": 5285771.352888
+ },
+ {
+  "hl": "2Z",
+  "lt": "2Z",
+  "lt_id": 88,
+  "gate": "2Z_USDT",
+  "hl_vol": 558995.9105400001,
+  "hl_oi": 513429.12394200003
+ },
+ {
+  "hl": "SYRUP",
+  "lt": "SYRUP",
+  "lt_id": 44,
+  "gate": "SYRUP_USDT",
+  "hl_vol": 558212.4839609999,
+  "hl_oi": 2336972.932404
+ },
+ {
+  "hl": "CC",
+  "lt": "CC",
+  "lt_id": 101,
+  "gate": "CC_USDT",
+  "hl_vol": 555382.0203000001,
+  "hl_oi": 4483690.823052
+ },
+ {
+  "hl": "kBONK",
+  "lt": "1000BONK",
+  "lt_id": 18,
+  "gate": "BONK_USDT",
+  "hl_vol": 505809.4963729999,
+  "hl_oi": 2769423.940752
+ },
+ {
+  "hl": "FIL",
+  "lt": "FIL",
+  "lt_id": 103,
+  "gate": "FIL_USDT",
+  "hl_vol": 498914.4538610003,
+  "hl_oi": 2517305.244528
+ },
+ {
+  "hl": "PENGU",
+  "lt": "PENGU",
+  "lt_id": 47,
+  "gate": "PENGU_USDT",
+  "hl_vol": 492986.0259209997,
+  "hl_oi": 2538661.36848
+ },
+ {
+  "hl": "PYTH",
+  "lt": "PYTH",
+  "lt_id": 78,
+  "gate": "PYTH_USDT",
+  "hl_vol": 483157.8516980001,
+  "hl_oi": 1622404.931828
+ },
+ {
+  "hl": "MNT",
+  "lt": "MNT",
+  "lt_id": 63,
+  "gate": "MNT_USDT",
+  "hl_vol": 358697.104121,
+  "hl_oi": 1553238.102762
+ },
+ {
+  "hl": "kSHIB",
+  "lt": "1000SHIB",
+  "lt_id": 17,
+  "gate": "SHIB_USDT",
+  "hl_vol": 357413.343068,
+  "hl_oi": 2495619.973392
+ },
+ {
+  "hl": "EIGEN",
+  "lt": "EIGEN",
+  "lt_id": 49,
+  "gate": "EIGEN_USDT",
+  "hl_vol": 351218.5797069999,
+  "hl_oi": 1196996.563174
+ },
+ {
+  "hl": "MEGA",
+  "lt": "MEGA",
+  "lt_id": 94,
+  "gate": "MEGA_USDT",
+  "hl_vol": 338840.1763790001,
+  "hl_oi": 5699498.696452
+ },
+ {
+  "hl": "DASH",
+  "lt": "DASH",
+  "lt_id": 127,
+  "gate": "DASH_USDT",
+  "hl_vol": 326682.89156,
+  "hl_oi": 1566131.8582800003
+ },
+ {
+  "hl": "KAITO",
+  "lt": "KAITO",
+  "lt_id": 33,
+  "gate": "KAITO_USDT",
+  "hl_vol": 313211.5194500001,
+  "hl_oi": 411837.192
+ },
+ {
+  "hl": "JTO",
+  "lt": "JTO",
+  "lt_id": 134,
+  "gate": "JTO_USDT",
+  "hl_vol": 296391.41312,
+  "hl_oi": 1389293.35668
+ },
+ {
+  "hl": "VIRTUAL",
+  "lt": "VIRTUAL",
+  "lt_id": 41,
+  "gate": "VIRTUAL_USDT",
+  "hl_vol": 288464.2987240001,
+  "hl_oi": 2821493.488736
+ },
+ {
+  "hl": "POL",
+  "lt": "POL",
+  "lt_id": 14,
+  "gate": "POL_USDT",
+  "hl_vol": 227022.792156,
+  "hl_oi": 3227954.9020999996
+ },
+ {
+  "hl": "LINEA",
+  "lt": "LINEA",
+  "lt_id": 76,
+  "gate": "LINEA_USDT",
+  "hl_vol": 206053.539313,
+  "hl_oi": 680314.8933799999
+ },
+ {
+  "hl": "SKR",
+  "lt": "SKR",
+  "lt_id": 130,
+  "gate": "SKR_USDT",
+  "hl_vol": 161117.3913220001,
+  "hl_oi": 148299.74762
+ },
+ {
+  "hl": "STBL",
+  "lt": "STBL",
+  "lt_id": 85,
+  "gate": "STBL_USDT",
+  "hl_vol": 159199.479041,
+  "hl_oi": 1563746.073816
+ },
+ {
+  "hl": "AVNT",
+  "lt": "AVNT",
+  "lt_id": 82,
+  "gate": "AVNT_USDT",
+  "hl_vol": 146152.312493,
+  "hl_oi": 453860.79580799997
+ },
+ {
+  "hl": "S",
+  "lt": "S",
+  "lt_id": 40,
+  "gate": "S_USDT",
+  "hl_vol": 144166.1706029999,
+  "hl_oi": 341130.497618
+ },
+ {
+  "hl": "0G",
+  "lt": "0G",
+  "lt_id": 84,
+  "gate": "0G_USDT",
+  "hl_vol": 133410.2555140001,
+  "hl_oi": 634947.0421999999
+ },
+ {
+  "hl": "GMX",
+  "lt": "GMX",
+  "lt_id": 61,
+  "gate": "GMX_USDT",
+  "hl_vol": 125244.987708,
+  "hl_oi": 695514.795248
+ },
+ {
+  "hl": "ZK",
+  "lt": "ZK",
+  "lt_id": 56,
+  "gate": "ZK_USDT",
+  "hl_vol": 117438.201627,
+  "hl_oi": 594495.785772
+ },
+ {
+  "hl": "AXS",
+  "lt": "AXS",
+  "lt_id": 131,
+  "gate": "AXS_USDT",
+  "hl_vol": 115262.379507,
+  "hl_oi": 238764.576834
+ },
+ {
+  "hl": "DYDX",
+  "lt": "DYDX",
+  "lt_id": 62,
+  "gate": "DYDX_USDT",
+  "hl_vol": 101155.430498,
+  "hl_oi": 1061361.549822
+ },
+ {
+  "hl": "BIO",
+  "lt": "BIO",
+  "lt_id": 171,
+  "gate": "BIO_USDT",
+  "hl_vol": 97157.068045,
+  "hl_oi": 519299.50094
+ },
+ {
+  "hl": "ZORA",
+  "lt": "ZORA",
+  "lt_id": 53,
+  "gate": "ZORA_USDT",
+  "hl_vol": 93535.312979,
+  "hl_oi": 381774.08578799997
+ },
+ {
+  "hl": "POPCAT",
+  "lt": "POPCAT",
+  "lt_id": 23,
+  "gate": "POPCAT_USDT",
+  "hl_vol": 82471.015901,
+  "hl_oi": 1025683.903552
+ },
+ {
+  "hl": "NOT",
+  "lt": "1000NOT",
+  "lt_id": 172,
+  "gate": "NOT_USDT",
+  "hl_vol": 75154.607513,
+  "hl_oi": 185216.963662
+ },
+ {
+  "hl": "STABLE",
+  "lt": "STABLE",
+  "lt_id": 118,
+  "gate": "STABLE_USDT",
+  "hl_vol": 67189.598181,
+  "hl_oi": 590872.783122
+ },
+ {
+  "hl": "kFLOKI",
+  "lt": "1000FLOKI",
+  "lt_id": 19,
+  "gate": "FLOKI_USDT",
+  "hl_vol": 59308.85138,
+  "hl_oi": 317677.7856
+ },
+ {
+  "hl": "AZTEC",
+  "lt": "AZTEC",
+  "lt_id": 144,
+  "gate": "AZTEC_USDT",
+  "hl_vol": 48559.058034,
+  "hl_oi": 728730.5252220001
+ }
+]

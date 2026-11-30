@@ -1,0 +1,29 @@
+# Runs the paper tracker (no real money, no keys) every hour and commits its data.
+# GitHub only runs scheduled workflows from the repository's default branch.
+name: paper-tracker
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-tracker
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 yield-router/tracker.py
+      - name: Commit tracker data
+        run: |
+          git config user.name "paper-tracker"
+          git config user.email "paper-tracker@users.noreply.github.com"
+          git add yield-router/tracker_data
+          git diff --cached --quiet || git commit -m "paper tracker: hourly update"
+          git push
