@@ -1,0 +1,25 @@
+Hyperliquid 1-minute candles, last 3.5 days (4999 per coin).
+
+A) FADE / FOLLOW BIG 1-MINUTE MOVES (picked on first half, scored on second half)
+  coin   best rule (first half)         trades gross/trade  win% |        market (9 bps) |         limit (3 bps) | zero-fee venue (1 bp)
+  SOL    fade |z|>=4, hold 2m (in-sample +4.0bps)     14      +7.8bp   57% |        -1.2 bps/trade |        +4.8 bps/trade |        +6.8 bps/trade
+  BTC    follow |z|>=3, hold 5m (in-sample +6.0bps)     39      -1.7bp   36% |       -10.7 bps/trade |        -4.7 bps/trade |        -2.7 bps/trade
+  ETH    follow |z|>=4, hold 1m (in-sample +4.1bps)     24      -2.2bp   38% |       -11.2 bps/trade |        -5.2 bps/trade |        -3.2 bps/trade
+  PUMP   fade |z|>=2, hold 5m (in-sample +2.7bps)     96      -7.4bp   44% |       -16.4 bps/trade |       -10.4 bps/trade |        -8.4 bps/trade
+  WIF    fade |z|>=2, hold 5m (in-sample +6.9bps)    102      +2.4bp   56% |        -6.6 bps/trade |        -0.6 bps/trade |        +1.4 bps/trade
+  ZEC    fade |z|>=3, hold 2m (in-sample +2.6bps)     38      +8.3bp   58% |        -0.7 bps/trade |        +5.3 bps/trade |        +7.3 bps/trade
+  JUP    fade |z|>=3, hold 5m (in-sample +13.1bps)     33      +2.1bp   42% |        -6.9 bps/trade |        -0.9 bps/trade |        +1.1 bps/trade
+  kBONK  fade |z|>=4, hold 2m (in-sample +6.3bps)     15      +5.8bp   53% |        -3.2 bps/trade |        +2.8 bps/trade |        +4.8 bps/trade
+
+B) LEVERAGE on those out-of-sample trades (market-order costs), return on margin over the test half
+  coin                 5x              20x              50x             100x
+  SOL         -1% (0 liq)      -4% (0 liq)     -15% (0 liq)    -100% (1 liq)
+  BTC        -19% (0 liq)     -58% (0 liq)     -90% (0 liq)    -100% (1 liq)
+  ETH        -13% (0 liq)     -43% (0 liq)     -78% (0 liq)     -96% (0 liq)
+  PUMP       -55% (0 liq)     -97% (0 liq)    -100% (1 liq)    -100% (1 liq)
+  WIF        -29% (0 liq)     -78% (0 liq)     -99% (0 liq)    -100% (1 liq)
+  ZEC         -2% (0 liq)     -12% (0 liq)     -47% (0 liq)    -100% (1 liq)
+  JUP        -11% (0 liq)     -40% (0 liq)     -79% (0 liq)    -100% (1 liq)
+  kBONK       -2% (0 liq)     -11% (0 liq)     -29% (0 liq)     -60% (0 liq)
+   (every trade uses the whole margin; one liquidation wipes the account)
+
