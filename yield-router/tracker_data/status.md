@@ -1,23 +1,23 @@
 # Paper plan tracker (no real money)
 
-Updated 2026-11-30 20:00 UTC. Settings: plan.json.
+Updated 2026-11-30 22:00 UTC. Settings: plan.json.
 
 ## LONG-TERM: coin books
 
-**Total $11,027.94** from $11,000 (10 coin books of $1,000 + $1,000 funding-gap hedge). 7 hours in. Lending rate 6.33%. Reversal stages fired: 0/3.
+**Total $11,028.09** from $11,000 (10 coin books of $1,000 + $1,000 funding-gap hedge). 9 hours in. Lending rate 6.33%. Reversal stages fired: 0/3.
 
 | Coin | Value | vs bought at start | Price (start) | Holdings | Reserve | Ladder levels (filled ✓) |
 |---|---|---|---|---|---|---|
-| SOL | $1,003.14 | $992.28 | $70.73 ($71.28) | 5.603 hedged 100% | $400.02 | 67.66 (-4%), 50.00 (-29%), 40.00 (-43%), 25.85 (-63%) |
-| PUMP | $1,010.91 | $1,009.80 | $0.002679 ($0.002653) | 1.501e+05 hedged 100% | $400.02 | 0.002407 (-10%), 0.001671 (-38%), 0.00136 (-49%) |
-| ZEC | $1,007.01 | $1,011.15 | $779.33 ($770.74) | 0.5185 hedged 100% | $400.02 | 658.71 (-15%), 480.50 (-38%), 392.55 (-50%) |
-| JUP | $1,003.35 | $1,017.55 | $0.2435 ($0.2393) | 1669 hedged 100% | $400.02 | 0.2048 (-16%), 0.1662 (-32%), 0.1371 (-44%) |
-| NEET | $1,000.05 | $1,019.46 | $0.01938 ($0.01901) | none yet | $1,000.05 | 0.01756 (-9%), 0.01331* (-31%), 0.00903* (-53%) |
-| KMNO | $1,000.05 | $992.96 | $0.02258 ($0.02274) | none yet | $1,000.05 | 0.02138 (-5%), 0.01798 (-20%), 0.0108* (-52%) |
-| MPLX | $1,000.05 | $1,004.23 | $0.05227 ($0.05205) | none yet | $1,000.05 | 0.04906 (-6%), 0.03196 (-39%), 0.02763 (-47%) |
-| MET | $1,000.57 | $1,041.88 | $0.1667 ($0.16) | 2487 hedged 100% | $400.02 | 0.1502 (-10%), 0.1245 (-25%), 0.09429 (-43%) |
-| WIF | $1,000.85 | $997.82 | $0.1371 ($0.1374) | 2902 hedged 100% | $400.02 | 0.1113 (-19%), 0.09618* (-30%), 0.066 (-52%) |
-| BONK | $1,002.33 | $1,004.33 | $2.086e-06 ($2.077e-06) | 1.922e+05 hedged 100% | $400.02 | 1.95e-06 (-7%), 1.454e-06* (-30%), 9.866e-07* (-53%) |
+| SOL | $1,003.16 | $1,002.95 | $71.49 ($71.28) | 5.603 hedged 100% | $400.03 | 67.66 (-5%), 50.00 (-30%), 40.00 (-44%), 25.85 (-64%) |
+| PUMP | $1,010.93 | $1,013.95 | $0.00269 ($0.002653) | 1.501e+05 hedged 100% | $400.03 | 0.002407 (-11%), 0.001671 (-38%), 0.00136 (-49%) |
+| ZEC | $1,007.03 | $1,027.23 | $791.73 ($770.74) | 0.5185 hedged 100% | $400.03 | 658.71 (-17%), 480.50 (-39%), 392.55 (-50%) |
+| JUP | $1,003.37 | $1,026.33 | $0.2456 ($0.2393) | 1669 hedged 100% | $400.03 | 0.2048 (-17%), 0.1662 (-32%), 0.1371 (-44%) |
+| NEET | $1,000.07 | $1,029.46 | $0.01957 ($0.01901) | none yet | $1,000.07 | 0.01756 (-10%), 0.01331* (-32%), 0.00903* (-54%) |
+| KMNO | $1,000.07 | $1,009.23 | $0.02295 ($0.02274) | none yet | $1,000.07 | 0.02138 (-7%), 0.01798 (-22%), 0.0108* (-53%) |
+| MPLX | $1,000.07 | $1,009.99 | $0.05257 ($0.05205) | none yet | $1,000.07 | 0.04906 (-7%), 0.03196 (-39%), 0.02763 (-47%) |
+| MET | $1,000.58 | $1,069.38 | $0.1711 ($0.16) | 2487 hedged 100% | $400.03 | 0.1502 (-12%), 0.1245 (-27%), 0.09429 (-45%) |
+| WIF | $1,000.87 | $1,003.64 | $0.1379 ($0.1374) | 2902 hedged 100% | $400.03 | 0.1113 (-19%), 0.09618* (-30%), 0.066 (-52%) |
+| BONK | $1,002.34 | $1,019.74 | $2.118e-06 ($2.077e-06) | 1.922e+05 hedged 100% | $400.03 | 1.95e-06 (-8%), 1.454e-06* (-31%), 9.866e-07* (-53%) |
 
 'vs bought at start' = value if the whole $1,000 had bought the coin on day 1. * = no trading history at that level. Alts' level i also fires when SOL touches SOL's level i.
 
@@ -36,42 +36,42 @@ Updated 2026-11-30 20:00 UTC. Settings: plan.json.
 
 ## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books
 
-**$1,015.11** from $1,000: working $800.00, in positions $215.11, **banked in USDC $0.00**, fed into the long-term books so far $0.00.
+**$1,022.20** from $1,000: working $825.00, in positions $188.82, **banked in USDC $8.38**, fed into the long-term books so far $0.00.
 Closed trades 0.
-Rules: legit coins with organic buy/sell >= 1.15 in 1h and 6h (>= 1 in 24h), price rising this hour, not up >50% in 24h, on >= 2 trending/social/news sources. Exit: -15% stop; half at +25% (stop -> entry), rest at +50%; 72h max. Banked profit feeds the long-term books every 7 days. New buys only in a hot market: SOL $70.30 vs 20-day avg $73.24 (DOWN); memecoins trending in 48h: 1 (MELANIA). Now: 13 coins pass the legitimacy checks, 2 with consistent buy pressure.
+Rules: legit coins with organic buy/sell >= 1.15 in 1h and 6h (>= 1 in 24h), price rising this hour, not up >50% in 24h, on >= 2 trending/social/news sources. Exit: -15% stop; half at +25% (stop -> entry), rest at +50%; 72h max. Banked profit feeds the long-term books every 7 days. New buys only in a hot market: SOL $71.45 vs 20-day avg $73.19 (DOWN); memecoins trending in 48h: 1 (MELANIA). Now: 12 coins pass the legitimacy checks, 1 with consistent buy pressure.
 
 | Holding | Type | Bought | $ | Why |
 |---|---|---|---|---|
 | ANTHROPIC | narrative | 11-30 17:00 | $50 | topic 'anthropic' |
-| Squishy | narrative | 11-30 18:00 | $50 | topic 'revival' |
+| Squishy | narrative | 11-30 18:00 | $25 | topic 'revival' |
 | SPCX | narrative | 11-30 18:00 | $50 | topic 'spacex' |
 | MYRO | narrative | 11-30 20:00 | $50 | topic 'revival' |
 
-**Today's topics** (news, Telegram, Google Trends, CoinGecko, X via J7): israel (4chan /biz/, google news, polymarket); anthropic (4chan /biz/, google news, hacker news); nvidia (google news, hacker news, telegram); liberty (4chan /biz/, news, telegram); welcome (4chan /biz/, google trends, telegram); claude (4chan /biz/, news, telegram); iran (4chan /biz/, google news, polymarket); netflix (google news, hacker news, telegram); binance (news, telegram); msci (news, telegram)
+**Today's topics** (news, Telegram, Google Trends, CoinGecko, X via J7): anthropic (4chan /biz/, google news, hacker news); trump (4chan /biz/, google news, news); nvidia (google news, hacker news, telegram); liberty (4chan /biz/, news, telegram); claude (4chan /biz/, news, telegram); iran (google news, polymarket, telegram); united (google news, google trends, telegram); bank (4chan /biz/, google news, telegram); netflix (google news, hacker news, telegram); binance (news, telegram)
 
-Coins themed on those topics: 121 found, 1 pass the organic / safety checks for new coins: MYRO ('revival', 3868h old, 1372 holders, buy/sell 2.78) Narrative sleeve: up to 5 x $50, -25% stop, half at +25%, rest at +50%, 24h max.
+Coins themed on those topics: 136 found, 0 pass the organic / safety checks for new coins. Narrative sleeve: up to 5 x $50, -25% stop, half at +25%, rest at +50%, 24h max.
 
 | Top organic flow now | buy/sell 1h | 6h | 24h | attention |
 |---|---|---|---|---|
-| TROLL | 5.33 | 1.96 | 2.25 | 0 |
-| Fartcoin | 3.16 | 1.69 | 0.97 | 1 |
-| JUP | 8.55 | 0.65 | 0.80 | 0 |
-| VINE | 0.69 | 3.60 | 2.39 | 0 |
-| CATE | 1.36 | 1.54 | 1.39 | 3 |
-| Bonk | 1.26 | 0.79 | 0.96 | 0 |
-| PUMP | 0.99 | 0.82 | 1.01 | 2 |
-| STONK | 0.87 | 0.87 | 1.10 | 0 |
+| MET | 10.53 | 3.30 | 0.48 | 0 |
+| JUP | 6.55 | 0.83 | 0.91 | 0 |
+| CATE | 1.67 | 1.50 | 1.43 | 3 |
+| neet | 2.56 | 0.66 | 1.44 | 0 |
+| PUMP | 1.55 | 0.88 | 1.19 | 2 |
+| STONK | 1.32 | 0.93 | 1.27 | 0 |
+| ANSEM | 1.22 | 0.72 | 1.14 | 3 |
+| ANTFUN | 1.40 | 0.43 | 0.82 | 0 |
 
 | Most attention now (any token) | score | news | Telegram | trending lists |
 |---|---|---|---|---|
-| CATE | 3 | 0 | 1 | geckoterminal 1h, geckoterminal 24h |
+| ANSEM | 3 | 0 | 2 | geckoterminal 24h |
+| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
+| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
+| CATE | 3 | 0 | 1 | geckoterminal 24h, geckoterminal 6h |
 | None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
 | None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
 | None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 24h, geckoterminal 6h |
 
 Backtest (runner_portfolio.py / runner_regime.py, 16 memecoins, 208 days, $1,000): 10 slots with the hot-market filter +$225 (+$1.08/day, 50 trades); without the filter -$3. Losing stretches happen (May-Aug 2026 lost money with every exit rule).
 
@@ -156,11 +156,11 @@ Bear-market resilience (resilience_screen.py, daily): performance vs SOL, drop f
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| XPL | +30% | +11% | +11% | +11% | $22M | -2.8% | - | - |
-| ONDO | +21% | +8% | +5% | +11% | $8M | -2.2% | - | - |
-| WLFI | +20% | -320% | -276% | -512% | $8M | -15.7% | 4 | - |
-| INJ | +13% | +11% | -22% | -23% | $4M | -3.5% | - | - |
-| PAXG | +10% | +11% | +6% | +11% | $18M | -1.1% | - | - |
-| NEAR | +10% | +11% | +11% | +11% | $104M | -0.5% | - | - |
-| WLD | +9% | +1% | -8% | -5% | $19M | -0.6% | - | - |
-| SUI | +9% | +11% | -2% | +10% | $15M | -1.2% | - | - |
+| UNI | +26% | +11% | +7% | -6% | $21M | +3.0% | - | - |
+| XPL | +26% | +11% | +11% | +11% | $22M | +0.0% | - | - |
+| INJ | +24% | +10% | -18% | -20% | $4M | -0.9% | - | - |
+| WLD | +15% | +11% | -5% | -1% | $19M | +2.9% | - | - |
+| STRK | +13% | -14% | -3% | -17% | $18M | +2.0% | - | - |
+| ZRO | +12% | +20% | +5% | +11% | $39M | -1.0% | - | - |
+| SUI | +10% | +11% | -1% | +9% | $15M | +2.0% | 7 | - |
+| AVAX | +10% | +9% | +2% | +7% | $11M | +2.8% | - | - |
