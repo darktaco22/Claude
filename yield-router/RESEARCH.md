@@ -567,3 +567,24 @@ First run found: QUANT +474% ("anthropic is gonna announce that quantum security
 likes), GROKTIMUS +287%, Amika +98%. Most failed safety checks for real reasons (< $8k liquidity, creators with 50+
 launches). Passing: PQC and Squishy (revivals), ANTHROPIC. The narrative sleeve bought Squishy ($50); PQC was skipped
 by the "not already up > 300% in 24h" rule. Caches: tracker_data/narrative_cache.json (post texts, descriptions).
+
+## Round 17: ideas from open-source projects on GitHub
+
+Searched GitHub for narrative / trend memecoin tools and read (did not run) six: emberet/cashcow.exe (trend
+detection -> pump.fun launcher; documented evidence for its design), DoradoDevs/solana-narrative-scanner (sentence-
+embedding narrative clustering + 9 risk checks + weights learned from outcomes), jeffersonnnn/trollscan (narrative
+families + velocity), christopherhem/trench-scan (ticker velocity from X via Nitter), h100envy/gem-search (bundle /
+linked-wallet / dev-history checks), nirholas/kol-quest (open KOL wallet tracker).
+
+Adopted from cashcow.exe:
+- New free sources (no keys, verified from here): Polymarket markets by 24h volume, Wikipedia top pageviews, Hacker
+  News front page (Algolia), 4chan /biz/ catalog, Urban Dictionary words of the day, Google News RSS.
+- Corroboration by independent source FAMILIES (press, search, forum, social, markets, culture): one family = 0, three
+  or more saturate, +0.5 per extra feed in a family. Their outcome sample: every hit had cross-family agreement and
+  every dud was single-source (they say too small to be conclusive).
+- Saturation: count coins chasing each topic and trade only the leader (most liquidity x organic score); copies fail.
+First run: Anthropic rose to 3 families (press + forum: HN "Anthropic has made a major breakthrough in theoretical
+cryptography" + social), with 'claude' and 'musk' as related topics; Israel/Iran 4 families (incl. Polymarket).
+Not adopted yet (candidates): local sentence embeddings for semantic matching (solana-narrative-scanner), bundle /
+linked-wallet detection (gem-search), KOL wallet tracking (kol-quest), outcome-based weight learning once enough
+narrative trades are logged.

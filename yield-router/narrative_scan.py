@@ -30,7 +30,8 @@ monday tuesday wednesday thursday friday saturday sunday watcherguru lunarcrush 
 just state states digital strategy group company companies inc corp capital labs network protocol foundation team
 president minister government official officials ceo chief sources source social mentions mention category
 cryptocurrency cryptocurrencies asset assets index bullish bearish analysts analyst updates performance pumpfun
-three four five real prediction predictions things know backed trump-backed your you our their'''.split())
+three four five real prediction predictions things know backed trump-backed your you our their
+stock stocks financial finance people person man woman men women life world-wide thread threads anon anons buy sell will'''.split())
 
 
 NEG = re.compile(r'\b(crash\w*|plung\w*|halve[sd]?|collaps\w*|hack\w*|exploit\w*|drain\w*|lawsuit|sued|sues|fraud|scam|'
@@ -63,6 +64,41 @@ def google_trends(geo='US'):
     return items
 
 
+FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'wikipedia': 'search', 'hacker news': 'forum',
+          '4chan /biz/': 'forum', 'telegram': 'social', 'x (j7)': 'social', 'polymarket': 'markets', 'coingecko': 'markets',
+          'urban dictionary': 'culture'}
+
+
+def extra_feeds():
+    """More free attention sources (ideas from the open-source cashcow.exe trend detector). Yields (feed, text)."""
+    d = SS.get('https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=30')
+    for m in (d if isinstance(d, list) else []):
+        if isinstance(m, dict) and m.get('question'): yield 'polymarket', m['question']
+    y = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime('%Y/%m/%d')
+    d = SS.get(f'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{y}')
+    try:
+        for a in d['items'][0]['articles'][:60]:
+            t = a['article']
+            if ':' in t or t in ('Main_Page',) or t.startswith('Deaths_in'): continue
+            yield 'wikipedia', t.replace('_', ' ')
+    except Exception:
+        pass
+    d = SS.get('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30')
+    for h in ((d or {}).get('hits') or [] if isinstance(d, dict) else []):
+        if h.get('title'): yield 'hacker news', h['title']
+    d = SS.get('https://a.4cdn.org/biz/catalog.json')
+    for p in (d if isinstance(d, list) else []):
+        for t in (p.get('threads') or [])[:40]:
+            txt = html.unescape(re.sub(r'<[^>]+>', ' ', (t.get('sub') or '') + ' ' + (t.get('com') or '')))[:300]
+            if txt.strip(): yield '4chan /biz/', txt
+    d = SS.get('https://api.urbandictionary.com/v0/words_of_the_day')
+    for w in ((d or {}).get('list') or [] if isinstance(d, dict) else [])[:10]:
+        yield 'urban dictionary', w.get('word', '')
+    x = SS.get('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en', js=False) or ''
+    for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:40]:
+        yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0]
+
+
 def topics():
     src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0])
     ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
@@ -74,6 +110,11 @@ def topics():
         for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, full)
     for ch, post in SS.telegram_posts():
         for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
+    for feed, text in extra_feeds():
+        for p in phrases(text):
+            src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text[:90]}'); mood(p, text)
+        if feed in ('wikipedia', 'urban dictionary') and len(text) >= 4:   # whole titles are topics too
+            p = text.lower(); src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text}')
     for geo in ('US', 'GB'):
         for title, traffic, heads in google_trends(geo):
             ps = {title.lower()} | phrases(title) | set().union(*[phrases(h) for h in heads[:2]]) if heads else {title.lower()} | phrases(title)
@@ -95,11 +136,13 @@ def topics():
     ranked = []
     for p, s in src.items():
         if len(p) < 4 or p.isdigit(): continue
-        score = 2 * len(s) + min(count[p], 8)
+        fams = {FAMILY.get(x, 'social') for x in s}
+        # corroboration by independent families (one family = 0, three or more saturate), small bonus for extra feeds
+        score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2
         neg, pos = tone[p]
-        if len(s) >= 2 or count[p] >= 3:
+        if len(fams) >= 2 or count[p] >= 3:
             related = [w for w, k in ctx[p].most_common(12) if w not in COMMON_CTX][:6]
-            ranked.append(dict(topic=p, score=score, sources=sorted(s), mentions=count[p], example=example.get(p, ''),
+            ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''),
                                negative=neg > pos, tone=f'{pos} positive / {neg} negative words', related=related))
     ranked.sort(key=lambda r: -r['score'])
     # drop single words already covered by a stronger 2-word topic
@@ -314,6 +357,16 @@ def scan(n_topics=15):
                           via='movers', link=(links[0][1] if links else 'viral linked X post' if viral else f'revival: old coin +{s24.get("priceChange", 0):.0f}% in 24h'),
                           tweet=(f"@{tw['author']} ({tw['likes']:,} likes): {tw['text'][:140]}" if tw else None), sources=sorted(x['sources'])))
     json.dump(cache, open(CACHE, 'w'))
+    # saturation (idea from cashcow.exe): many coins chasing one topic split the attention. Trade only the leader
+    # (most liquidity, weighted by organic score); the copies are marked as such.
+    by_topic = collections.defaultdict(list)
+    for p in picks: by_topic[p['topic']].append(p)
+    for tp, ps in by_topic.items():
+        lead = max(ps, key=lambda p: (p['liq'] or 0) * (1 + (p['organic'] or 0) / 100))
+        for p in ps:
+            p['competitors'] = len(ps) - 1
+            if p is not lead and p['ok'] and tp not in ('revival', 'viral X post'):
+                p['ok'] = False; p['failed'] = p['failed'] + [f"not the leading coin on '{tp}' ({len(ps)} coins chase it; leader {lead['sym']})"]
     picks.sort(key=lambda p: (-p['ok'], -p['topic_score'], -(p['ratio1h'] or 0)))
     snap = dict(t=int(time.time()), topics=tops, picks=picks)
     os.makedirs(OUT, exist_ok=True)
@@ -326,7 +379,7 @@ if __name__ == '__main__':
     s = scan()
     print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC\n\nTOP TOPICS (news, Telegram, Google Trends, CoinGecko, X via J7):")
     for t in s['topics']:
-        print(f"  {t['score']:3}  {t['topic']:28} {', '.join(t['sources']):40} {'NEGATIVE ' if t['negative'] else ''}e.g. {t['example'][:60]}")
+        print(f"  {t['score']:5}  {t['topic']:26} {len(t['families'])} families: {', '.join(t['sources'])[:52]:52} {'NEGATIVE ' if t['negative'] else ''}e.g. {t['example'][:50]}")
     ok = [p for p in s['picks'] if p['ok']]
     mv = [p for p in s['picks'] if p.get('via') == 'movers']
     print(f"\nMOVING COINS LINKED TO A TOPIC, A VIRAL X POST OR A REVIVAL: {len(mv)}")
