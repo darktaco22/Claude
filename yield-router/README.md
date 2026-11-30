@@ -5,12 +5,17 @@ No keys, no wallets, no real orders.
 
 ## What the plan does (`plan.json`)
 
-| Part | Default | Rule |
+One $1,000 book per coin (SOL, PUMP, ZEC, JUP, NEET, KMNO, MPLX, MET, WIF, BONK) plus $1,000 in the funding-gap hedge.
+
+| Part of each book | Coins with a perp | Coins without |
 |---|---|---|
-| Lending reserve | 30% | USDC at the live median rate of large Kamino / Jupiter Lend pools. Pays for ladder buys. When a reversal stage fires, 1/3 of what's left above a 10% floor buys the stack coins. |
-| Hedged stacks | SOL 40%, PUMP 10%, ZEC 10% | 2/3 in the coin + 1/3 as margin for an equal Hyperliquid short. Falling prices turn short profits into more coins. The hedge comes off in thirds as the reversal stages fire. |
-| Buy ladders | SOL $60/50/40, PUMP, ZEC, NEET | Unhedged buys from the reserve when the spot price touches a level. Each level fires once. |
-| Funding-gap hedge | 10% | Short the best funding venue (Hyperliquid or Lighter), long Gate, top token by trailing 7-day gap, re-picked weekly. |
+| Hedged stack (coin + equal Hyperliquid short; falling prices turn short profits into more coins; the hedge comes off in thirds as the reversal stages fire) | 60% | - |
+| Lending reserve (live USDC rate) | 40% | 100% |
+| Ladder: each support level (near / mid / deep, computed when the book opens) buys 10% of the book, also when SOL touches SOL's matching level | from the reserve | from the reserve |
+| Stage buys: each reversal stage buys 1/3 of the reserve above a 5% floor | from the reserve | from the reserve |
+
+Add a coin: put its verified mint (and Hyperliquid perp name, if any) under `coins` in `plan.json`. It opens a
+$1,000 book on the next run.
 
 Reversal stages (BTC-based, `bottom_signals.py`), in the order they must happen:
 1. Capitulation: BTC MVRV < 1 or BTC funding < −5%/yr.

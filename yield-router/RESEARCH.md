@@ -402,3 +402,32 @@ Ladder levels set in plan.json (strongest support in near 5-20%, mid 20-40%, dee
 - JUP 0.2048 / 0.1662 / 0.1371; PUMP 0.002407 / 0.001671 / 0.001361; ZEC 658.7 / 480.5 / 392.5; NEET 0.01756 / 0.01345.
 - Each alt's level i also fires when SOL touches its matching level (sol_trigger), as requested. With correlations of
   0.5-0.7, alts can be well above their own levels when SOL triggers them.
+
+## Round 11: more coins, one $1,000 book each (`discover_coins.py`, `discover_coins.txt`)
+
+Universe: Jupiter's verified token list (3,805 tokens; excludes copycats). Filters: market cap >= $10M, liquidity
+>= $500k, first pool >= 270 days old, organic score >= 40. 32 passed. Warning seen while researching: copycat tokens
+with fake liquidity appear in DEX search (an "ARX" claiming $2.1B, an "HNT" claiming $664M); always use the verified mint.
+
+Excluded on purpose: tokenized stocks (TSLAx, AAPLx, SPYx, NVDAx: follow stocks, not the crypto cycle), yield / RWA
+tokens (ONyc, PRIME, CASH, JUICED), bridged HYPE (not a Solana project).
+
+Added as $1,000 books (with the earlier SOL, PUMP, ZEC, JUP, NEET = 10 books + $1,000 funding-gap hedge):
+
+| Coin | vs SOL (~180d) | Holders | Why | Watch out |
+|---|---|---|---|---|
+| MPLX (Metaplex) | +159% | 27.6k | 50% of monthly revenue buys MPLX for the DAO (~$100k/month); $1.5M revenue in 2026 | No perp (unhedged); thin liquidity; buybacks go to treasury, not burned; mint authority not disabled |
+| KMNO (Kamino) | +46% | 56k | Largest Solana lender; ~$0.6M protocol revenue/30d | No buyback, holders have no revenue claim; no perp |
+| MET (Meteora) | +24% | 44k | $10M buyback (2.3% of supply) in Q4 2025; perp available | Revenue −25% in Q1 2026; team/reserve unlocks |
+| WIF | −19% | 269k | The meme that held up best; perp | Pure sentiment |
+| BONK | −57% | 1.03M | Largest Solana community; bonk.fun revenue; perp (kBONK = 1,000 BONK) | Already −83% from its high |
+
+Also strong but not added: CASH, ONyc, xStocks (not cycle assets); PENGU (−34% vs SOL, 563k holders, perp) and MEW
+(−31%) as further meme candidates; HYPE (bridged).
+
+Token unlocks: DefiLlama's unlock API is paid. Proxy used: circulating / total supply from Jupiter (low = more future
+supply). JUP's run since mid-2026 lines up with its monthly unlocks ending in June 2026.
+
+Book rules (plan_engine.py): coins with a perp put 60% in a hedged stack and 40% in a lending reserve; coins without
+one keep 100% in the reserve. Each book's near/mid/deep support levels are computed when it opens; each level buys
+10% of the book (also when SOL touches SOL's matching level); each reversal stage buys 1/3 of what's left.

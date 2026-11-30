@@ -92,6 +92,8 @@ def compute_levels(sym, cfg, price):
     import io, contextlib, support_levels as S
     with contextlib.redirect_stdout(io.StringIO()):
         bars = S.hl_ohlcv(cfg['perp']) if cfg.get('perp') else S.gt_ohlcv(sym, cfg['mint'])
+        k = cfg.get('perp_scale', 1) if cfg.get('perp') else 1     # e.g. kBONK = 1,000 BONK
+        if k != 1: bars = {d: tuple(x / k for x in b[:4]) + (b[4],) for d, b in bars.items()}
         lv = S.banded(bars, max(bars) + 1, price)
     return [round(c['level'], 10) for c in lv], [c['score'] == 0 for c in lv]
 
@@ -115,12 +117,12 @@ def stage_update(plan, P, notes):
 # ---------- books ----------
 def open_book(plan, sym, cfg, hl, spot, t):
     d = plan['defaults']; cap = cfg.get('capital', plan['capital_per_coin'])
-    px = spot.get(sym) or (hl.get(cfg.get('perp') or '', {}) or {}).get('px')
+    px = spot.get(sym) or (hl.get(hl_key(cfg.get('perp')) or '', {}) or {}).get('px')
     if not px: return None
     levels, thin = (cfg['levels'], [False] * len(cfg['levels'])) if cfg.get('levels') else compute_levels(sym, cfg, px)
     B = dict(capital=cap, opened=t, start_px=px, levels=levels, thin=thin, filled=[], spot_units=0.0, spot_cost=0.0,
              reserve=cap * (d['reserve_share_hedged'] if cfg.get('perp') else 1.0), interest=0.0, stack=None)
-    perp = cfg.get('perp')
+    perp = hl_key(cfg.get('perp'))
     if perp and perp in hl:
         p = hl[perp]['px']; usd = cap - B['reserve']; coin = usd * 2 / 3 / p * (1 - COST)
         B['stack'] = dict(coin=coin, short=coin, margin=usd / 3, hedge=1.0, last_px=p, liqs=0, moves=0)
@@ -129,13 +131,19 @@ def open_book(plan, sym, cfg, hl, spot, t):
     return B
 
 
+def hl_key(perp):
+    """tracker.py stores Hyperliquid markets under normalized names (kBONK -> BONK)."""
+    if perp and perp[:1] == 'k' and perp[1:].isupper(): return perp[1:]
+    return perp
+
+
 def buy_spot(B, usd, px):
     B['spot_units'] += usd * (1 - COST) / px; B['spot_cost'] += usd; B['reserve'] -= usd
 
 
 def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     d = plan['defaults']; px = spot.get(sym)
-    perp = cfg.get('perp'); st = B['stack']
+    perp = hl_key(cfg.get('perp')); st = B['stack']
     # reserve interest
     if hours:
         g = B['reserve'] * rate['apy'] / (24 * 365) * hours; B['reserve'] += g; B['interest'] += g
@@ -184,7 +192,8 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
 def book_value(B, sym, cfg, hl, spot):
     v = B['reserve'] + B['spot_units'] * spot.get(sym, 0)
     st = B['stack']
-    if st and cfg.get('perp') in hl: v += st['coin'] * hl[cfg['perp']]['px'] + st['margin']
+    k = hl_key(cfg.get('perp'))
+    if st and k in hl: v += st['coin'] * hl[k]['px'] + st['margin']
     return v
 
 

@@ -40,6 +40,30 @@
     "NEET": {
       "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
       "why": "community meme; no perp so unhedged; weakest of the five"
+    },
+    "KMNO": {
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "why": "Kamino: +46% vs SOL over 180d; real protocol revenue (~$0.6M/30d) but no buyback and no holder revenue claim; no perp, so unhedged"
+    },
+    "MPLX": {
+      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+      "why": "Metaplex: +159% vs SOL; 50% of monthly revenue buys MPLX for the DAO (~$100k/month); no perp, so unhedged; thin liquidity"
+    },
+    "MET": {
+      "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+      "perp": "MET",
+      "why": "Meteora: +24% vs SOL; $10M buyback in Q4 2025; revenue fell 25% in Q1 2026; team unlocks ongoing"
+    },
+    "WIF": {
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "perp": "WIF",
+      "why": "the meme that held up best: -19% vs SOL, 269k holders"
+    },
+    "BONK": {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "perp": "kBONK",
+      "perp_scale": 1000,
+      "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
     }
   },
   "alerts": {
