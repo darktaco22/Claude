@@ -2,3 +2,5 @@ data/
 __pycache__/
 rotation_progress.log
 regime_progress.log
+live/*snapshots.jsonl
+live/narrative_cache.json
