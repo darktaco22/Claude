@@ -8,7 +8,8 @@ import json, os, time, datetime as dt
 import flow_scanner as FS
 
 DEFAULT = dict(capital=1000, max_positions=5, cost_per_side=0.003, stop=-0.15, take_profit=0.25, take_profit_2=0.50, max_hours=72,
-               min_ratio=1.15, min_attention=2, max_day_gain=0.5, exit_ratio_1h=0.85, feed_every_days=7, min_hot=4)
+               min_ratio=1.15, min_attention=2, max_day_gain=0.5, exit_ratio_1h=0.85, feed_every_days=7, min_hot=4,
+               narrative_slots=5, narrative_usd=50, narrative_stop=-0.25, narrative_max_hours=24)
 
 
 def market_hot(min_others=4):
@@ -62,10 +63,11 @@ def run(state, lend_apy, alert=None):
             F['banked'] += max(0, pnl); F['working'] += half + min(0, pnl); p['usd'] -= half; p['half'] = True; p['realized'] = pnl
             msg = f"[flow] +{ret * 100:.0f}%: sold half of {p['sym']} (${pnl:+.2f} banked in USDC); rest rides to +{C['take_profit_2'] * 100:.0f}% with its stop at entry"
             notes.append(msg); alert and alert('ladder', msg); continue
-        stop = 0.0 if p.get('half') else C['stop']
+        stop = 0.0 if p.get('half') else p.get('stop', C['stop'])
+        flow_trade = p.get('kind', 'flow') == 'flow'    # narrative coins aren't in the flow scan, so no 'buying faded' exit
         why = ('stop at entry' if p.get('half') and ret <= stop else 'stop-loss' if ret <= stop else 'second target' if ret >= C['take_profit_2']
-               else 'time limit' if age >= C['max_hours']
-               else 'buying faded' if not p.get('half') and (r is None or (r['flow']['1h']['ratio'] < C['exit_ratio_1h'] and r['flow']['6h']['ratio'] < 1.0)) and age >= 1 else None)
+               else 'time limit' if age >= p.get('max_h', C['max_hours'])
+               else 'buying faded' if flow_trade and not p.get('half') and (r is None or (r['flow']['1h']['ratio'] < C['exit_ratio_1h'] and r['flow']['6h']['ratio'] < 1.0)) and age >= 1 else None)
         if not why: continue
         proceeds = p['usd'] * (1 + ret) * (1 - C['cost_per_side'])
         pnl = proceeds - p['usd'] + p.get('realized', 0)
@@ -78,11 +80,12 @@ def run(state, lend_apy, alert=None):
         del F['positions'][m]
         msg = f"[flow] {why}: sold {p['sym']} {ret * 100:+.1f}% (${pnl:+.2f}" + (', banked in USDC)' if pnl > 0 else ')')
         notes.append(msg); alert and alert('ladder', msg)
-    # entries
-    slots = C['max_positions'] - len(F['positions'])
+    # entries (no re-buying a coin sold in the last 24h)
+    recent = {t['mint'] for t in F['trades'] if now - t['t_out'] < 24 * 3600}
+    slots = C['max_positions'] - sum(1 for p in F['positions'].values() if p.get('kind', 'flow') == 'flow')
     # runners: legit, organic buyers ahead in 1h and 6h (not net selling over 24h), more buyers than sellers, price rising
     # this hour but not already up > max_day_gain in 24h, and on at least min_attention trending / social / news sources
-    cands = [r for r in s['rows'] if r['mint'] not in F['positions'] and r['flow']['1h']['price'] > 0 and r['flow']['1h']['net_buyers'] > 0
+    cands = [r for r in s['rows'] if r['mint'] not in F['positions'] and r['mint'] not in recent and r['flow']['1h']['price'] > 0 and r['flow']['1h']['net_buyers'] > 0
              and r['flow']['24h']['price'] < C['max_day_gain'] * 100 and r['flow']['1h']['ratio'] >= C['min_ratio']
              and r['flow']['6h']['ratio'] >= C['min_ratio'] and r['flow']['24h']['ratio'] >= 1.0 and r['attention'] >= C['min_attention']]
     cands.sort(key=lambda r: -(r['score'] + 0.3 * min(r['attention'], 6)))
@@ -97,6 +100,24 @@ def run(state, lend_apy, alert=None):
         msg = (f"[flow] bought {r['sym']} ${usd:.0f} at {r['price']:.4g} (organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, 6h {r['flow']['6h']['ratio']:.2f}, "
                f"24h {r['flow']['24h']['ratio']:.2f}; attention {r['attention']}: {', '.join(r['att_detail'].get('lists', [])[:4])})")
         notes.append(msg); alert and alert('ladder', msg)
+    # narrative sleeve: coins themed on today's news / social topics, new coins included, that pass the organic checks.
+    # Not gated by the hot-market filter (news moves on its own); smaller size, wider stop, 24h max.
+    try:
+        import narrative_scan
+        nar = narrative_scan.scan()
+    except Exception as e:
+        print('narrative scan:', e); nar = dict(topics=[], picks=[])
+    n_open = sum(1 for p in F['positions'].values() if p.get('kind') == 'narrative')
+    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in F['positions'] and x['mint'] not in recent and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 300]:
+        if n_open >= C['narrative_slots']: break
+        usd = min(F['working'], C['narrative_usd'])
+        if usd < 10 or not p['price']: break
+        F['working'] -= usd; n_open += 1
+        F['positions'][p['mint']] = dict(sym=p['sym'], t=now, entry=p['price'] * (1 + C['cost_per_side']), usd=usd, kind='narrative',
+                                         topic=p['topic'], stop=C['narrative_stop'], max_h=C['narrative_max_hours'], ratios=[round(p['ratio1h'], 2)])
+        msg = (f"[narrative] bought {p['sym']} ${usd:.0f} at {p['price']:.4g}: topic '{p['topic']}', age {p['age_h']:.0f}h, "
+               f"{p['holders']} holders, {p['buyers1h']} organic buyers in 1h, buy/sell {p['ratio1h']:.2f}")
+        notes.append(msg); alert and alert('ladder', msg)
     if F['banked'] >= 5 and now - F.get('last_feed', F['started']) >= C['feed_every_days'] * 86400:
         books = (state.get('plan') or {}).get('books') or {}
         if books:
@@ -109,7 +130,10 @@ def run(state, lend_apy, alert=None):
     F['hist'] = (F['hist'] + [[now, round(F['working'] + F['banked'] + pos_val, 2)]])[-24 * 120:]
     F['_view'] = dict(n_legit=len(s['rows']), n_consistent=sum(r['consistent'] for r in s['rows']), pos_val=pos_val,
                       top=[(r['sym'], r['flow']['1h']['ratio'], r['flow']['6h']['ratio'], r['flow']['24h']['ratio'], r['attention']) for r in s['rows'][:8]],
-                      social=[(x['sym'], x['attention'], x['news'], x['telegram'], ', '.join(x['lists'][:3])) for x in soc['rows'][:8]])
+                      social=[(x['sym'], x['attention'], x['news'], x['telegram'], ', '.join(x['lists'][:3])) for x in soc['rows'][:8]],
+                      topics=[(t['topic'], t['score'], ', '.join(t['sources'])) for t in nar['topics'][:10]],
+                      nar_ok=[(p['sym'], p['topic'], p['age_h'], p['holders'], p['ratio1h']) for p in nar['picks'] if p['ok']][:8],
+                      nar_found=len(nar['picks']))
     return notes
 
 
@@ -129,10 +153,15 @@ def lines(state):
            f"New buys only in a hot market: {F.get('market', '?')}. "
            f"Now: {v['n_legit']} coins pass the legitimacy checks, {v['n_consistent']} with consistent buy pressure.", '']
     if F['positions']:
-        out += ['| Holding | Bought | $ | Entry buy/sell (1h, 6h, 24h) |', '|---|---|---|---|']
+        out += ['| Holding | Type | Bought | $ | Why |', '|---|---|---|---|---|']
         for m, p in F['positions'].items():
-            out.append(f"| {p['sym']} | {dt.datetime.fromtimestamp(p['t'], dt.timezone.utc):%m-%d %H:00} | ${p['usd']:.0f} | {', '.join(map(str, p['ratios']))} |")
+            why = f"topic '{p.get('topic')}'" if p.get('kind') == 'narrative' else 'organic buy/sell ' + ', '.join(map(str, p['ratios']))
+            out.append(f"| {p['sym']} | {p.get('kind', 'flow')} | {dt.datetime.fromtimestamp(p['t'], dt.timezone.utc):%m-%d %H:00} | ${p['usd']:.0f} | {why} |")
         out.append('')
+    out += ['**Today\'s topics** (news, Telegram, Google Trends, CoinGecko, X via J7): ' + '; '.join(f"{t} ({', '.join(s.split(', ')[:3])})" for t, sc, s in v.get('topics', [])),
+            '', f"Coins themed on those topics: {v.get('nar_found', 0)} found, {len(v.get('nar_ok', []))} pass the organic / safety checks for new coins"
+            + (': ' + '; '.join(f"{s} ('{t}', {a:.0f}h old, {h} holders, buy/sell {r:.2f})" for s, t, a, h, r in v['nar_ok']) if v.get('nar_ok') else '.')
+            + f" Narrative sleeve: up to {C['narrative_slots']} x ${C['narrative_usd']}, {C['narrative_stop'] * 100:.0f}% stop, half at +25%, rest at +50%, {C['narrative_max_hours']}h max.", '']
     out += ['| Top organic flow now | buy/sell 1h | 6h | 24h | attention |', '|---|---|---|---|---|']
     out += [f"| {s} | {a:.2f} | {b:.2f} | {c:.2f} | {k} |" for s, a, b, c, k in v['top']]
     out += ['', '| Most attention now (any token) | score | news | Telegram | trending lists |', '|---|---|---|---|---|']

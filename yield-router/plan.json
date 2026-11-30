@@ -90,6 +90,11 @@
     "take_profit_2": 0.5,
     "min_attention": 2,
     "feed_every_days": 7,
-    "min_hot": 4
+    "min_hot": 4,
+    "narrative_slots": 5,
+    "narrative_usd": 50,
+    "narrative_stop": -0.25,
+    "narrative_max_hours": 24,
+    "_narrative": "Narrative sleeve: coins themed on today's news/social topics (new coins too) that pass organic/safety checks; up to 5 x $50, not gated by the hot-market filter, -25% stop, half at +25%, rest +50%, 24h max."
   }
 }

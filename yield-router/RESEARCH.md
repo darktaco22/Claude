@@ -513,3 +513,22 @@ rest +50%: **+$225 over 208 days (+$1.08/day), 50 trades** vs −$3 without filt
 established memecoins (not new launches), filters chosen after looking (though consistent across halves), 50 trades.
 Leverage was not added: earlier tests showed it multiplies losses on these swings. The live runner book now uses this
 setup; on 2026-11-30 the market check was cold (SOL below its 20-day average, 1 memecoin trending).
+
+## Round 15: narrative trading (`narrative_scan.py`, narrative sleeve in `flow_book.py`)
+
+Pipeline, hourly: (1) topics from the last 24h of news headlines, public Telegram channels, Google Trends (US + UK
+daily searches), CoinGecko trending coins/categories and X via J7 (when connected); score = different source types +
+frequency, with months/weekdays/source names/generic words removed. (2) For each top topic, search DexScreener and
+Jupiter for Solana tokens whose name/symbol contains it (new launches included). (3) New-coin organic/safety checks:
+mint & freeze off, liquidity >= $20k, mcap >= $50k, trading >= 30 min, holders >= 200, top holders <= 35%, creator
+holds <= 5%, creator launched <= 10 tokens (serial launchers), organic score >= 30, >= 15 organic buyers in 6h,
+organic buys >= sells (1h or 6h). (4) Paper sleeve: up to 5 x $50 from the runner book's $1,000, not gated by the
+hot-market filter, -25% stop, half at +25% (stop -> entry), rest +50%, 24h max, no re-buy within 24h.
+
+First live scan (2026-11-30 17:45 UTC): topics Galaxy Digital, Binance, Anthropic, MSCI / Strategy, World Liberty /
+WLFI, Nvidia, Hyperliquid, Bittensor, Russia. ~310 themed Solana tokens found; ~31 had >= $20k liquidity; 0 passed
+all checks. Most common failures among liquid ones: too few organic buyers (29 of 31 with a 1h window), organic
+selling > buying, low organic score, mint/freeze still on (bridged assets like WLFI, NVDA), top holders > 35%.
+The vast majority of topic coins are tiny copies (< $20k liquidity, < 200 holders).
+No history exists to backtest this; the tracker logs every scan to tracker_data/narrative_snapshots.jsonl so picks
+can be scored later (price 1h / 6h / 24h after).
