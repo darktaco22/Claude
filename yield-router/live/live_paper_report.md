@@ -1,20 +1,21 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 11-30 18:50 UTC, running 1.9 h. Updated 11-30 20:44 UTC.
+Started 11-30 18:50 UTC, running 3.8 h. Updated 11-30 22:35 UTC.
 
-**Value $987.08** (P&L -12.92): working $836.90, banked $0.00, 3 open. Closed trades 1, won 0 (0%), realized $-12.90.
+**Value $1,000.90** (P&L +0.90): working $836.85, banked $23.62, 3 open. Closed trades 2, won 1 (50%), realized $+10.72.
 Market: SOL $70.87 vs 20-day avg $73.31 (DOWN); memecoins trending in 48h: 1 (MELANIA)
-Last scan: 11 legit coins, market cold; 404 narrative coins, 2 pass. Topics: israel, iran, anthropic, liberty, like, michael, prime, spain, fort, netflix
+Last scan: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: netflix, anthropic, trump, nvidia, liberty, claude, iran, binance, msci, mike
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| Squishy | narrative | 11-30 19:16 | $50 | -9.5% | topic 'revival' (revival: old coin +124% in 24h) |
-| NIO | narrative | 11-30 19:38 | $50 | -1.1% | topic 'video' (mentions 'video') |
-| MYRO | narrative | 11-30 20:25 | $50 | +10.9% | topic 'revival' (revival: old coin +130% in 24h) |
+| NIO | narrative | 11-30 19:38 | $50 | -13.6% | topic 'video' (mentions 'video') |
+| MYRO | narrative | 11-30 20:25 | $50 | -9.0% | topic 'revival' (revival: old coin +130% in 24h) |
+| ZEC | narrative | 11-30 21:57 | $50 | +3.6% | topic 'zcash' (name) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
 | PQC | narrative | 0.81h | $-12.90 | stop-loss -26% |
+| Squishy | narrative | 3.23h | $+23.62 | +51% second target |
 
 ## Events
 
@@ -32,3 +33,12 @@ Last scan: 11 legit coins, market cold; 404 narrative coins, 2 pass. Topics: isr
 - 11-30 20:25 scan #5: 11 legit coins, market cold; 404 narrative coins, 2 pass. Topics: israel, iran, anthropic, liberty, like, michael
 - 11-30 20:43 chunk budget reached; value $988.45. RELAUNCH
 - 11-30 20:44 live paper session start (value $988.45)
+- 11-30 20:49 scan #6: 11 legit coins, market cold; 391 narrative coins, 2 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty
+- 11-30 21:13 scan #7: 14 legit coins, market cold; 419 narrative coins, 2 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty
+- 11-30 21:35 scan #8: 12 legit coins, market cold; 440 narrative coins, 1 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty
+- 11-30 21:57 BUY narrative ZEC $50 at 793.065 (impact 0.27%) - topic 'zcash' (name)
+- 11-30 21:57 scan #9: 9 legit coins, market cold; 350 narrative coins, 3 pass. Topics: anthropic, nvidia, liberty, trump, israel, claude
+- 11-30 22:13 SELL half Squishy (+43% first target): $35.84 back, P&L $+10.84 banked
+- 11-30 22:19 scan #10: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: netflix, anthropic, trump, nvidia, liberty, claude
+- 11-30 22:29 SELL all Squishy (+51% second target): $37.78 back, P&L $+12.78 banked
+- 11-30 22:35 chunk budget reached; value $1,000.90. RELAUNCH

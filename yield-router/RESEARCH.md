@@ -610,3 +610,10 @@ Adjustments: (1) common-English-word filter for topics (title-case headlines mad
 'fort' look like names); (2) narrative entries only if up < 150% in 24h (was 300%: PQC); (3) liquidity floor $8k ->
 $4k, relying on the live trader's real-quote price-impact cap (5%) for tradability. Kept: rug / serial-launcher checks.
 Richer candidate logging (link type, 24h move, liquidity, competitors) active from chunk 2 for the next evaluation.
+
+Chunk 2 (20:44-22:35 UTC): value $1,000.90; realized +$10.72 over 2 closed trades (Squishy +$23.62: half at +43%,
+rest at +51%, 3.2h; PQC −$12.90). Open: ZEC +3.6%, MYRO −9.0%, NIO −13.6% (pre-filter 'video' buy).
+Candidate groups (172 re-priced ~2h after first seen): already up > 300% in 24h avg −17.9% (PQC −53%) -> supports the
+150% cap; new 'Anthropic' copies −54% / −17% both failed checks (one serial launcher); biggest mover '英伟达'
+(Chinese for Nvidia) +530% failed mcap/organic checks -> topics can surface in other languages (possible upgrade:
+translated topic aliases). No further rule changes: sample too small to justify more.
