@@ -1,15 +1,15 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 11-30 18:50 UTC, running 0.4 h. Updated 11-30 19:16 UTC.
+Started 11-30 18:50 UTC, running 0.5 h. Updated 11-30 19:22 UTC.
 
-**Value $996.77** (P&L -3.23): working $899.90, banked $0.00, 2 open. Closed trades 0.
+**Value $995.58** (P&L -4.42): working $899.90, banked $0.00, 2 open. Closed trades 0.
 Market: SOL $70.87 vs 20-day avg $73.31 (DOWN); memecoins trending in 48h: 1 (MELANIA)
 Last scan: 11 legit coins, market cold; 421 narrative coins, 2 pass. Topics: israel, anthropic, trump, liberty, michael, right, spain, iran, binance, nvidia
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| Squishy | narrative | 11-30 19:16 | $50 | -3.2% | topic 'revival' (revival: old coin +124% in 24h) |
-| PQC | narrative | 11-30 19:16 | $50 | -3.0% | topic 'revival' (revival: old coin +282% in 24h) |
+| Squishy | narrative | 11-30 19:16 | $50 | -5.8% | topic 'revival' (revival: old coin +124% in 24h) |
+| PQC | narrative | 11-30 19:16 | $50 | -2.9% | topic 'revival' (revival: old coin +282% in 24h) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
