@@ -1,0 +1,68 @@
+# Hourly paper tracker (no real money). GitHub only runs scheduled workflows from the repository's DEFAULT branch,
+# so this file must exist there; it checks out and updates the branch that holds the tracker code.
+#
+# Optional repository secrets (Settings -> Secrets and variables -> Actions):
+#   ALERT_WEBHOOK_URL  Discord or Slack incoming webhook for buy/sell/stage alerts
+#   J7_KEY             long random passphrase; enables the J7Tracker feed once an encrypted refresh token exists
+#   J7_REFRESH_TOKEN   first J7 refresh token only (the __Host-j7_rt cookie); afterwards the rotating token is kept
+#                      encrypted with J7_KEY in yield-router/tracker_data/j7_rt.enc and this secret can be deleted
+name: paper-tracker
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: paper-tracker
+  cancel-in-progress: false
+env:
+  TRACKER_BRANCH: claude/exciting-ramanujan-n6kenn
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TRACKER_BRANCH }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: J7 token (optional)
+        id: j7
+        env:
+          J7_KEY: ${{ secrets.J7_KEY }}
+          J7_REFRESH_TOKEN: ${{ secrets.J7_REFRESH_TOKEN }}
+        run: |
+          f=yield-router/tracker_data/j7_rt.enc
+          if [ -n "$J7_KEY" ] && [ -f "$f" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:J7_KEY -in "$f" -out ~/.j7_refresh_token && echo "on=1" >> "$GITHUB_OUTPUT"
+          elif [ -n "$J7_KEY" ] && [ -n "$J7_REFRESH_TOKEN" ]; then
+            printf '%s' "$J7_REFRESH_TOKEN" > ~/.j7_refresh_token && echo "on=1" >> "$GITHUB_OUTPUT"
+          fi
+          [ -f ~/.j7_refresh_token ] && chmod 600 ~/.j7_refresh_token || true
+      - name: Listen to the J7 feed (12 min, optional)
+        if: steps.j7.outputs.on == '1'
+        run: |
+          pip install -q "python-socketio[client]"
+          timeout 900 python3 yield-router/j7_feed.py --minutes 12 || echo "J7 feed failed (token expired? see README)"
+      - name: Run the tracker
+        run: python3 yield-router/tracker.py
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      - name: Save the rotated J7 token (encrypted)
+        if: steps.j7.outputs.on == '1'
+        env:
+          J7_KEY: ${{ secrets.J7_KEY }}
+        run: |
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:J7_KEY -in ~/.j7_refresh_token -out yield-router/tracker_data/j7_rt.enc
+          rm -f ~/.j7_refresh_token
+      - name: Commit tracker data
+        run: |
+          git config user.name "paper-tracker"
+          git config user.email "paper-tracker@users.noreply.github.com"
+          git add yield-router/tracker_data
+          git diff --cached --quiet || git commit -m "paper tracker: hourly update"
+          git pull --rebase --autostash origin "$TRACKER_BRANCH" || true
+          git push origin "HEAD:$TRACKER_BRANCH"
