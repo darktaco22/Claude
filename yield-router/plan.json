@@ -75,5 +75,17 @@
       "reserve",
       "gap_switch"
     ]
+  },
+  "flow_chaser": {
+    "_about": "Paper chase of legit coins with organic buy pressure (flow_scanner.py, flow_book.py). Profits are banked in USDC lending; only the original stake minus losses is re-used.",
+    "capital": 1000,
+    "max_positions": 5,
+    "cost_per_side": 0.003,
+    "stop": -0.08,
+    "take_profit": 0.15,
+    "max_hours": 24,
+    "min_ratio": 1.15,
+    "max_day_gain": 0.5,
+    "exit_ratio_1h": 0.85
   }
 }

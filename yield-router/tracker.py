@@ -317,6 +317,8 @@ def write_outputs(state, snap):
              f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
              '## The plan', '',
              *plan_engine.lines(state, snap), '',
+             '## Flow chaser (paper): legit coins with more organic buying than selling, profits banked in USDC', '',
+             *__import__('flow_book').lines(state), '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
@@ -353,6 +355,11 @@ def once():
     if set(state['positions']) != prev_pos and prev_pos:
         plan_engine.alert(plan, 'gap_switch', f"[plan] Funding-gap hedge now on: {', '.join(state['positions']) or 'nothing (lending)'}", [])
     msg += ''.join('; ' + n for n in plan_engine.run(state, snap, state['equity']))
+    try:
+        import flow_book
+        msg += ''.join('; ' + n for n in flow_book.run(state, plan_engine.lending_rate()['apy'], lambda k, m: plan_engine.alert(plan, k, m, [])))
+    except Exception as e:
+        print('flow book:', e, file=sys.stderr)
     write_outputs(state, snap)
     print(f"{utc(snap['t']):%Y-%m-%d %H:00} plan ${state['plan']['_view']['total']:.2f}  {msg}")
 

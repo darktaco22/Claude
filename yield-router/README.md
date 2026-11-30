@@ -17,6 +17,12 @@ One $1,000 book per coin (SOL, PUMP, ZEC, JUP, NEET, KMNO, MPLX, MET, WIF, BONK)
 Add a coin: put its verified mint (and Hyperliquid perp name, if any) under `coins` in `plan.json`. It opens a
 $1,000 book on the next run.
 
+Flow chaser (`flow_scanner.py`, `flow_book.py`, `plan.json` -> `flow_chaser`): every hour, scan legitimate coins
+(verified, mint/freeze off, liquidity, age, organic score, holder concentration) for organic buy volume above sell
+volume in the last 1h, 6h and 24h; buy up to 5 at $200, exit on -8% / +15% / 24h / buying fading. Profits are banked
+in USDC lending; only the original stake minus losses is re-used. `python3 flow_scanner.py` prints the current scan;
+`--eval` checks whether buy pressure came before price gains.
+
 Reversal stages (BTC-based, `bottom_signals.py`), in the order they must happen:
 1. Capitulation: BTC MVRV < 1 or BTC funding < −5%/yr.
 2. Inflation clearly falling: CPI down more than 1 point over 6 months.
