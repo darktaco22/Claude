@@ -7,8 +7,8 @@ hourly (real fills would be worse in fast drops).
 import json, os, time, datetime as dt
 import flow_scanner as FS
 
-DEFAULT = dict(capital=1000, max_positions=5, cost_per_side=0.003, stop=-0.08, take_profit=0.15, max_hours=24,
-               min_ratio=1.15, max_day_gain=0.5, exit_ratio_1h=0.85)
+DEFAULT = dict(capital=1000, max_positions=5, cost_per_side=0.003, stop=-0.15, take_profit=0.25, take_profit_2=0.50, max_hours=72,
+               min_ratio=1.15, min_attention=2, max_day_gain=0.5, exit_ratio_1h=0.85, feed_every_days=7)
 
 
 def cfg():
@@ -25,6 +25,14 @@ def run(state, lend_apy, alert=None):
     F['banked'] *= (1 + lend_apy / (24 * 365)) ** hours
     s = FS.scan(); FS.save(s, os.path.join(FS.HERE, 'tracker_data', 'flow_snapshots.jsonl'))
     rows = {r['mint']: r for r in s['rows']}
+    try:
+        import social_scan
+        soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()})
+        att = {x['mint']: x for x in soc['rows']}
+    except Exception as e:
+        print('social scan:', e); soc, att = {'rows': []}, {}
+    for m, r in rows.items():
+        a = att.get(m, {}); r['attention'] = a.get('attention', 0); r['att_detail'] = a
     held = list(F['positions'])
     px = FS.prices(held) if held else {}
     # exits
@@ -32,35 +40,57 @@ def run(state, lend_apy, alert=None):
         p = F['positions'][m]; cur = px.get(m) or (rows.get(m) or {}).get('price')
         if not cur: continue
         ret = cur / p['entry'] - 1; age = (now - p['t']) / 3600; r = rows.get(m)
-        why = ('stop-loss' if ret <= C['stop'] else 'take-profit' if ret >= C['take_profit'] else 'time limit' if age >= C['max_hours']
-               else 'buying faded' if (r is None or (r['flow']['1h']['ratio'] < C['exit_ratio_1h'] and r['flow']['6h']['ratio'] < 1.0)) and age >= 1 else None)
+        if not p.get('half') and ret >= C['take_profit']:          # sell half at the first target, bank it, stop -> entry
+            half = p['usd'] / 2; proceeds = half * (1 + ret) * (1 - C['cost_per_side']); pnl = proceeds - half
+            F['banked'] += max(0, pnl); F['working'] += half + min(0, pnl); p['usd'] -= half; p['half'] = True; p['realized'] = pnl
+            msg = f"[flow] +{ret * 100:.0f}%: sold half of {p['sym']} (${pnl:+.2f} banked in USDC); rest rides to +{C['take_profit_2'] * 100:.0f}% with its stop at entry"
+            notes.append(msg); alert and alert('ladder', msg); continue
+        stop = 0.0 if p.get('half') else C['stop']
+        why = ('stop at entry' if p.get('half') and ret <= stop else 'stop-loss' if ret <= stop else 'second target' if ret >= C['take_profit_2']
+               else 'time limit' if age >= C['max_hours']
+               else 'buying faded' if not p.get('half') and (r is None or (r['flow']['1h']['ratio'] < C['exit_ratio_1h'] and r['flow']['6h']['ratio'] < 1.0)) and age >= 1 else None)
         if not why: continue
         proceeds = p['usd'] * (1 + ret) * (1 - C['cost_per_side'])
-        pnl = proceeds - p['usd']
-        if pnl > 0:
-            F['banked'] += pnl; F['working'] += p['usd']          # profit goes to USDC, stake returns to working capital
+        pnl = proceeds - p['usd'] + p.get('realized', 0)
+        proceeds_pnl = proceeds - p['usd']
+        if proceeds_pnl > 0:
+            F['banked'] += proceeds_pnl; F['working'] += p['usd']   # profit goes to USDC, stake returns to working capital
         else:
-            F['working'] += proceeds                              # losses shrink the working capital
+            F['working'] += proceeds                                # losses shrink the working capital
         F['trades'].append(dict(sym=p['sym'], mint=m, t_in=p['t'], t_out=now, entry=p['entry'], exit=cur, usd=p['usd'], pnl=round(pnl, 2), why=why))
         del F['positions'][m]
         msg = f"[flow] {why}: sold {p['sym']} {ret * 100:+.1f}% (${pnl:+.2f}" + (', banked in USDC)' if pnl > 0 else ')')
         notes.append(msg); alert and alert('ladder', msg)
     # entries
     slots = C['max_positions'] - len(F['positions'])
-    cands = [r for r in s['rows'] if r['consistent'] and r['mint'] not in F['positions'] and r['flow']['1h']['price'] > 0
-             and r['flow']['24h']['price'] < C['max_day_gain'] * 100 and all(r['flow'][w]['ratio'] >= C['min_ratio'] for w in FS.WINDOWS)]
+    # runners: legit, organic buyers ahead in 1h and 6h (not net selling over 24h), more buyers than sellers, price rising
+    # this hour but not already up > max_day_gain in 24h, and on at least min_attention trending / social / news sources
+    cands = [r for r in s['rows'] if r['mint'] not in F['positions'] and r['flow']['1h']['price'] > 0 and r['flow']['1h']['net_buyers'] > 0
+             and r['flow']['24h']['price'] < C['max_day_gain'] * 100 and r['flow']['1h']['ratio'] >= C['min_ratio']
+             and r['flow']['6h']['ratio'] >= C['min_ratio'] and r['flow']['24h']['ratio'] >= 1.0 and r['attention'] >= C['min_attention']]
+    cands.sort(key=lambda r: -(r['score'] + 0.3 * min(r['attention'], 6)))
     for r in cands[:max(0, slots)]:
         usd = min(F['working'], C['capital'] / C['max_positions'])
         if usd < 10: break
         F['working'] -= usd
         F['positions'][r['mint']] = dict(sym=r['sym'], t=now, entry=r['price'] * (1 + C['cost_per_side']), usd=usd,
                                          ratios=[round(r['flow'][w]['ratio'], 2) for w in FS.WINDOWS])
-        msg = f"[flow] bought {r['sym']} ${usd:.0f} at {r['price']:.4g} (organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, 6h {r['flow']['6h']['ratio']:.2f}, 24h {r['flow']['24h']['ratio']:.2f})"
+        msg = (f"[flow] bought {r['sym']} ${usd:.0f} at {r['price']:.4g} (organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, 6h {r['flow']['6h']['ratio']:.2f}, "
+               f"24h {r['flow']['24h']['ratio']:.2f}; attention {r['attention']}: {', '.join(r['att_detail'].get('lists', [])[:4])})")
         notes.append(msg); alert and alert('ladder', msg)
+    if F['banked'] >= 5 and now - F.get('last_feed', F['started']) >= C['feed_every_days'] * 86400:
+        books = (state.get('plan') or {}).get('books') or {}
+        if books:
+            amt = F['banked']; each = amt / len(books)
+            for B in books.values(): B['reserve'] += each; B['capital'] += each
+            F['banked'] = 0.0; F['fed'] = F.get('fed', 0) + amt; F['last_feed'] = now
+            msg = f"[flow] fed ${amt:,.2f} of banked profit into the {len(books)} long-term books (${each:,.2f} each, added to their reserves)"
+            notes.append(msg); alert and alert('reserve', msg)
     pos_val = sum(p['usd'] * ((px.get(m) or p['entry']) / p['entry']) for m, p in F['positions'].items())
     F['hist'] = (F['hist'] + [[now, round(F['working'] + F['banked'] + pos_val, 2)]])[-24 * 120:]
     F['_view'] = dict(n_legit=len(s['rows']), n_consistent=sum(r['consistent'] for r in s['rows']), pos_val=pos_val,
-                      top=[(r['sym'], r['flow']['1h']['ratio'], r['flow']['6h']['ratio'], r['flow']['24h']['ratio'], r['consistent']) for r in s['rows'][:8]])
+                      top=[(r['sym'], r['flow']['1h']['ratio'], r['flow']['6h']['ratio'], r['flow']['24h']['ratio'], r['attention']) for r in s['rows'][:8]],
+                      social=[(x['sym'], x['attention'], x['news'], x['telegram'], ', '.join(x['lists'][:3])) for x in soc['rows'][:8]])
     return notes
 
 
@@ -71,18 +101,24 @@ def lines(state):
     tr = F['trades']; wins = [t for t in tr if t['pnl'] > 0]
     days = max(1e-9, (F['last_t'] - F['started']) / 86400)
     out = [f"**${total:,.2f}** from ${C['capital']:,.0f}: working ${F['working']:,.2f}, in positions ${v['pos_val']:,.2f}, "
-           f"**banked in USDC ${F['banked']:,.2f}**" + (f", avg ${(total - C['capital']) / days:+.2f}/day" if days >= 1 else '') + '.',
+           f"**banked in USDC ${F['banked']:,.2f}**, fed into the long-term books so far ${F.get('fed', 0):,.2f}"
+           + (f", avg ${(total + F.get('fed', 0) - C['capital']) / days:+.2f}/day" if days >= 1 else '') + '.',
            f"Closed trades {len(tr)}" + (f", won {len(wins)} ({len(wins) / len(tr) * 100:.0f}%), total P&L ${sum(t['pnl'] for t in tr):+.2f}" if tr else '') + '.',
-           f"Rules: legit coins with organic buy/sell >= {C['min_ratio']} in 1h, 6h and 24h, price rising this hour, not up >{C['max_day_gain'] * 100:.0f}% in 24h; "
-           f"exit at {C['stop'] * 100:.0f}% / +{C['take_profit'] * 100:.0f}% / {C['max_hours']}h / buying fades. "
+           f"Rules: legit coins with organic buy/sell >= {C['min_ratio']} in 1h and 6h (>= 1 in 24h), price rising this hour, not up >{C['max_day_gain'] * 100:.0f}% in 24h, "
+           f"on >= {C['min_attention']} trending/social/news sources. Exit: {C['stop'] * 100:.0f}% stop; half at +{C['take_profit'] * 100:.0f}% (stop -> entry), rest at +{C['take_profit_2'] * 100:.0f}%; {C['max_hours']}h max. "
+           f"Banked profit feeds the long-term books every {C['feed_every_days']} days. "
            f"Now: {v['n_legit']} coins pass the legitimacy checks, {v['n_consistent']} with consistent buy pressure.", '']
     if F['positions']:
         out += ['| Holding | Bought | $ | Entry buy/sell (1h, 6h, 24h) |', '|---|---|---|---|']
         for m, p in F['positions'].items():
             out.append(f"| {p['sym']} | {dt.datetime.fromtimestamp(p['t'], dt.timezone.utc):%m-%d %H:00} | ${p['usd']:.0f} | {', '.join(map(str, p['ratios']))} |")
         out.append('')
-    out += ['| Top flow now | buy/sell 1h | 6h | 24h | consistent |', '|---|---|---|---|---|']
-    out += [f"| {s} | {a:.2f} | {b:.2f} | {c:.2f} | {'yes' if k else ''} |" for s, a, b, c, k in v['top']]
+    out += ['| Top organic flow now | buy/sell 1h | 6h | 24h | attention |', '|---|---|---|---|---|']
+    out += [f"| {s} | {a:.2f} | {b:.2f} | {c:.2f} | {k} |" for s, a, b, c, k in v['top']]
+    out += ['', '| Most attention now (any token) | score | news | Telegram | trending lists |', '|---|---|---|---|---|']
+    out += [f"| {s} | {a} | {n} | {t} | {l} |" for s, a, n, t, l in v.get('social', [])]
+    out += ['', 'Backtest (runner_targets.py, 16 memecoins, ~200 days): trending entries hit +25% within 3 days 17% of the time and +50% 5%; '
+                'avg +1.0 to +1.6% per trade after costs vs -1.3% for random entries. Expect many small losses and a few big wins.']
     if tr:
         out += ['', 'Last trades: ' + '; '.join(f"{t['sym']} {t['why']} ${t['pnl']:+.2f}" for t in tr[-6:])]
     return out

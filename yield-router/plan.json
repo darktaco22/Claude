@@ -77,15 +77,18 @@
     ]
   },
   "flow_chaser": {
-    "_about": "Paper chase of legit coins with organic buy pressure (flow_scanner.py, flow_book.py). Profits are banked in USDC lending; only the original stake minus losses is re-used.",
+    "_about": "Short-term runner book (paper): legit coins with organic buy pressure AND social/news attention. Half sold at +25% (stop -> entry), rest at +50%; -15% stop; 72h max. Profits banked in USDC and fed into the long-term books weekly.",
     "capital": 1000,
     "max_positions": 5,
     "cost_per_side": 0.003,
-    "stop": -0.08,
-    "take_profit": 0.15,
-    "max_hours": 24,
+    "stop": -0.15,
+    "take_profit": 0.25,
+    "max_hours": 72,
     "min_ratio": 1.15,
     "max_day_gain": 0.5,
-    "exit_ratio_1h": 0.85
+    "exit_ratio_1h": 0.85,
+    "take_profit_2": 0.5,
+    "min_attention": 2,
+    "feed_every_days": 7
   }
 }

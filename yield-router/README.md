@@ -17,11 +17,16 @@ One $1,000 book per coin (SOL, PUMP, ZEC, JUP, NEET, KMNO, MPLX, MET, WIF, BONK)
 Add a coin: put its verified mint (and Hyperliquid perp name, if any) under `coins` in `plan.json`. It opens a
 $1,000 book on the next run.
 
-Flow chaser (`flow_scanner.py`, `flow_book.py`, `plan.json` -> `flow_chaser`): every hour, scan legitimate coins
-(verified, mint/freeze off, liquidity, age, organic score, holder concentration) for organic buy volume above sell
-volume in the last 1h, 6h and 24h; buy up to 5 at $200, exit on -8% / +15% / 24h / buying fading. Profits are banked
-in USDC lending; only the original stake minus losses is re-used. `python3 flow_scanner.py` prints the current scan;
-`--eval` checks whether buy pressure came before price gains.
+Two systems:
+- **Long-term** (the coin books above): accumulate through the bear market, hold into the bull run.
+- **Short-term runner book** (`flow_scanner.py`, `social_scan.py`, `flow_book.py`, `plan.json` -> `flow_chaser`), hourly:
+  legitimate coins (verified, mint/freeze off, liquidity, age, organic score, holder concentration) with organic buy
+  volume above sell volume in the last 1h and 6h (not net selling over 24h), price rising this hour (not already up
+  >50% in a day), and on at least 2 attention sources: Jupiter / GeckoTerminal trending, CoinGecko trending, pump.fun
+  live, DexScreener community takeovers, news RSS (CoinDesk, Cointelegraph, Decrypt, The Block), public Telegram channels.
+  Buys up to 5 at $200. Exits: −15% stop; half sold at +25% (stop moves to entry), rest at +50%; 72h max.
+  Profits are banked in USDC and fed into the long-term books every 7 days.
+  `python3 social_scan.py` / `python3 flow_scanner.py` print the current scans.
 
 Reversal stages (BTC-based, `bottom_signals.py`), in the order they must happen:
 1. Capitulation: BTC MVRV < 1 or BTC funding < −5%/yr.

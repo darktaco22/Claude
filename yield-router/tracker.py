@@ -315,9 +315,9 @@ def write_outputs(state, snap):
     hot = sorted(((c['f_hl'] - c['f_gate']) * 24 * 365 * 100, s, c) for s, c in snap['coins'].items() if c['vol24'] > 1e6)[::-1][:8]
     lines = [f"# Paper plan tracker (no real money)", '',
              f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
-             '## The plan', '',
+             '## LONG-TERM: coin books', '',
              *plan_engine.lines(state, snap), '',
-             '## Flow chaser (paper): legit coins with more organic buying than selling, profits banked in USDC', '',
+             '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
              *__import__('flow_book').lines(state), '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',

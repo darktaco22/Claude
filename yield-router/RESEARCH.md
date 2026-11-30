@@ -455,3 +455,29 @@ adding real money.
 
 Conclusion: no edge for second-to-5-minute leveraged trading from retail infrastructure; leverage multiplies the
 fee drag. The tested strategies that worked stay at hours-to-months horizons (funding gap, hedged stacking, stages).
+
+## Round 13: short-term runners (`runner_targets.py`, `social_scan.py`, `flow_scanner.py`, `flow_book.py`)
+
+j7tracker.io: a logged-in trading terminal ("real-time X/Twitter and Telegram tracking, a multi-launchpad token
+deployer and fast multi-wallet trading"); data comes over a private websocket (automations.j7tracker.io) and links
+out to Axiom, GMGN, Photon and Padre. No public feed. Similar paid/closed tools: LunarCrush, Santiment, Kaito, GMGN,
+Kolscan/Cielo (KOL wallets). X/Twitter API is paid. Free sources that work from here: Jupiter and GeckoTerminal trending,
+CoinGecko trending, pump.fun currently-live, DexScreener CTOs / profiles / boosts, RSS (CoinDesk, Cointelegraph,
+Decrypt, The Block), public Telegram channel pages (t.me/s/...).
+
+Organic volume (Jupiter's bot-filtered estimate) is only ~1-15% of total volume (SOL 0.8%); most "buy volume" is bots.
+Of ~355 tokens on trending/verified lists, ~12-19 pass the legitimacy checks at a given time.
+
+Can trending memecoins reliably return 25-50%? 16 memecoin perps, ~208 days hourly, 214 'trending' entries (24h +5-50%,
+rising this hour, 2x normal volume), 0.6% round-trip costs:
+
+| Target / stop / max hold | Hit target | Stopped | Avg per trade | Random entries |
+|---|---|---|---|---|
+| +25% / −15% / 72h | 17% | 14% | +1.0% | −1.3% |
+| +50% / −15% / 72h | 5% | 14% | +1.6% | −1.4% |
+| +25% / −8% / 72h | 15% | 46% | +0.5% | −1.3% |
+| +15% / −15% / 72h | 32% | 14% | +0.5% | −1.4% |
+
+Median best price within 3 days after a trending entry: +9%. Trending entries beat random ones, but 25-50% wins come
+about 1 trade in 6 (25%) or 1 in 20 (50%): the edge is a few big winners paying for many small losses. Wide stops
+(−15%) beat tight ones (−8%). Runner book uses: −15% stop, half at +25% with stop to entry, rest at +50%, 72h max.

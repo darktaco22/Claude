@@ -81,7 +81,7 @@ def scan():
         if f['24h']['org_share'] < 0.02 or f['1h']['org_vol'] < 500 or f['24h']['org_vol'] < 10000: continue
         consistent = all(f[w]['ratio'] >= 1.15 for w in WINDOWS) and f['1h']['net_buyers'] > 0
         score = sum(math.log(min(max(f[w]['ratio'], 0.2), 5)) * wt for w, wt in (('1h', 0.5), ('6h', 0.3), ('24h', 0.2)))
-        rows.append(dict(top_holders=(t.get('audit') or {}).get('topHoldersPercentage'), mint=mint, sym=t['symbol'], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'),
+        rows.append(dict(name=t.get('name'), top_holders=(t.get('audit') or {}).get('topHoldersPercentage'), mint=mint, sym=t['symbol'], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'),
                          holders=t.get('holderCount'), organic=t.get('organicScore'), age=age, flow=f, score=score, consistent=consistent))
     rows.sort(key=lambda r: -r['score'])
     return dict(t=int(time.time()), rows=rows, n_seen=len(toks))
