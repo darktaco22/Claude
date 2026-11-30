@@ -7,9 +7,11 @@ Sources (all public, no keys):
                    not counted as attention)
   news           : RSS from CoinDesk, Cointelegraph, Decrypt, The Block (last 24h), matched on $TICKER / token name
   Telegram       : public channel pages (t.me/s/...), last ~20 posts, matched on $TICKER / token name
-Paid / closed (not used): X/Twitter API, j7tracker (logged-in terminal), LunarCrush / Santiment APIs.
+  X / social via J7Tracker: optional, needs your own J7 account and j7_feed.py running (records token mentions from
+                   tracked accounts to tracker_data/j7_mentions.jsonl); adds up to 3 points for distinct accounts in 24h.
+Paid (not used): X/Twitter API, LunarCrush / Santiment APIs.
 
-attention = number of trending lists the token is on + news mentions + Telegram mentions + 1 if a community takeover.
+attention = trending lists + CoinGecko + news mentions + Telegram mentions + 1 if a community takeover + J7 accounts (max 3).
 Usage: python3 social_scan.py   (prints the top tokens by attention; snapshot -> tracker_data/social_snapshots.jsonl)
 """
 import json, os, re, subprocess, time, html, collections, datetime as dt, email.utils
@@ -88,14 +90,21 @@ def scan(extra=None):
     lists, info, cg_syms, dex = trending_lists()
     info.update(extra or {})
     news = news_items(); tg = telegram_posts()
+    try:
+        import j7_feed; j7 = j7_feed.recent(24)          # tracked X / social accounts (J7Tracker), if j7_feed.py is running
+    except Exception:
+        j7 = {}
+    for m, o in j7.items(): info.setdefault(m, (o.get('symbol'), None))
     rows = []
-    for m in set(lists) | set(extra or {}) | {k for k, v in dex.items() if 'community takeover' in v}:
+    for m in set(lists) | set(extra or {}) | set(j7) | {k for k, v in dex.items() if 'community takeover' in v}:
         sym, name = info.get(m, (None, None))
         nm = mentions(sym, name, [t for _, _, t in news]); tm = mentions(sym, name, [t for _, t in tg])
         cg = cg_syms.get((sym or '').upper())
-        att = len(lists.get(m, ())) + (1 if cg else 0) + nm + tm + (1 if 'community takeover' in dex.get(m, ()) else 0)
+        jo = j7.get(m); j7a = len(jo['authors']) if jo else 0
+        att = len(lists.get(m, ())) + (1 if cg else 0) + nm + tm + (1 if 'community takeover' in dex.get(m, ()) else 0) + min(3, j7a)
         if att == 0: continue
-        rows.append(dict(mint=m, sym=sym, name=name, attention=att, lists=sorted(lists.get(m, ())), coingecko_rank=cg,
+        lst = sorted(lists.get(m, ())) + ([f"X via J7: {jo['mentions']} posts / {j7a} accounts"] if jo else [])
+        rows.append(dict(mint=m, sym=sym, name=name, attention=att, lists=lst, coingecko_rank=cg, j7_accounts=j7a,
                          news=nm, telegram=tm, dex=sorted(dex.get(m, ())),
                          headlines=[t for s, t, full in news if mentions(sym, name, [full])][:2]))
     rows.sort(key=lambda r: -r['attention'])

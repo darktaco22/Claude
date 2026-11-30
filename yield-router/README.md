@@ -52,6 +52,20 @@ buys, reserve deployments, liquidations and hedge switches.
 GitHub Actions: `.github/workflows/paper-tracker.yml` runs it hourly and commits the data. GitHub only runs scheduled
 workflows from the default branch. Add a repository secret `ALERT_WEBHOOK_URL` for alerts.
 
+## Optional: X / social attention via J7Tracker
+
+`j7_feed.py` listens to J7Tracker's documented Feed API with your own account (its docs allow server-side use of
+your own account). J7 matches contract addresses in posts from tracked X / social accounts and sends the token
+(mint, symbol, market cap). Mentions go to `tracker_data/j7_mentions.jsonl`, and `social_scan.py` adds up to 3
+attention points for the number of distinct accounts posting about a token in the last 24 hours.
+
+1. Create a J7Tracker account and log in at https://j7tracker.io (use a separate login for the script).
+2. Copy the `__Host-j7_rt` cookie for core.j7tracker.io into `~/.j7_refresh_token` (`chmod 600`). It works like a
+   password: never commit it or paste it into chat. It rotates on every refresh; the script saves the newest one.
+3. `pip install "python-socketio[client]"`, then run `python3 yield-router/j7_feed.py` next to the tracker.
+
+The rotating token is why this runs on your own machine rather than in GitHub Actions.
+
 ## Change the plan
 
 Edit `plan.json` (shares must add to 1.0). To restart from scratch after big changes, delete `tracker_data/`.
