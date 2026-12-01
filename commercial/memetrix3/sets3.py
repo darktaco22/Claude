@@ -266,14 +266,14 @@ def light_server_farm(info, morning=True):
     nt = vm.node_tree
     nt.nodes.remove(nt.nodes['Principled BSDF'])
     vol = nt.nodes.new('ShaderNodeVolumePrincipled')
-    vol.inputs['Density'].default_value = 0.018
+    vol.inputs['Density'].default_value = 0.032
     vol.inputs['Anisotropy'].default_value = 0.55
     nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
     box('farm_haze', (23.4, 15.4, 6.8), (o.x, o.y, o.z + 3.45), vm, c)
     # morning sun through the slats (east, low)
     bpy.ops.object.light_add(type='SUN', location=(o.x + 20, o.y, o.z + 12))
     sun = link(bpy.context.object, c)
-    sun.data.energy = 9.0 if morning else 0.0
+    sun.data.energy = 12.0 if morning else 0.0
     sun.data.color = (1.0, 0.86, 0.68)
     sun.data.angle = math.radians(0.8)
     sun.rotation_euler = Euler((math.radians(62), 0, math.radians(90)))
@@ -313,3 +313,235 @@ def alarm(info, t_frame, ramp=6):
         a.data.keyframe_insert('color', frame=t_frame - 1)
         a.data.color = (1.0, 0.08, 0.05)
         a.data.keyframe_insert('color', frame=t_frame + ramp)
+
+
+# ---------------------------------------------------------------- dressing helpers
+TEX = os.path.join(W, 'tex3')
+
+
+def img_mat(name, png, emit=0.0, rough=0.5, alpha=False, metal=0.0):
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tx = nt.nodes.new('ShaderNodeTexImage')
+    p = os.path.join(TEX, png)
+    if os.path.exists(p):
+        tx.image = bpy.data.images.load(p, check_existing=True)
+    nt.links.new(tx.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = rough
+    b.inputs['Metallic'].default_value = metal
+    if emit > 0:
+        nt.links.new(tx.outputs['Color'], b.inputs['Emission Color'])
+        b.inputs['Emission Strength'].default_value = emit
+    if alpha:
+        nt.links.new(tx.outputs['Alpha'], b.inputs['Alpha'])
+        m.blend_method = 'BLEND' if hasattr(m, 'blend_method') else None
+    return m
+
+
+def plane(name, size, loc, rot, m, c):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.name = name
+    ob.scale = (size[0], size[1], 1)
+    bpy.ops.object.transform_apply(scale=True)
+    ob.data.materials.append(m)
+    return link(ob, c)
+
+
+def cyl(name, r, h, loc, m, c, rot=(0, 0, 0), verts=24):
+    bpy.ops.mesh.primitive_cylinder_add(radius=r, depth=h, vertices=verts, location=loc, rotation=rot)
+    ob = bpy.context.object
+    ob.name = name
+    ob.data.materials.append(m)
+    return link(ob, c)
+
+
+def cable(name, pts, r, m, c):
+    """A floor cable: a smooth curve through pts with a round profile."""
+    cu = bpy.data.curves.new(name, 'CURVE')
+    cu.dimensions = '3D'
+    cu.bevel_depth = r
+    cu.bevel_resolution = 3
+    sp = cu.splines.new('BEZIER')
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, p in zip(sp.bezier_points, pts):
+        bp.co = p
+        bp.handle_left_type = bp.handle_right_type = 'AUTO'
+    ob = bpy.data.objects.new(name, cu)
+    ob.data.materials.append(m)
+    c.objects.link(ob)
+    return ob
+
+
+def gpu_rig(name, loc, rot_z, c, rng):
+    """An open-frame GPU mining rig: aluminium rails, six graphics cards with twin fans, a PSU, a riser mess."""
+    alu = mat('rig_alu', (0.55, 0.56, 0.58), rough=0.35, metal=1.0, noise=0.2)
+    pcb = mat('gpu_shroud', (0.06, 0.06, 0.07), rough=0.4, metal=0.5, noise=0.3)
+    fan = mat('gpu_fan', (0.02, 0.02, 0.02), rough=0.6)
+    led = mat('gpu_led', (0.0, 0.0, 0.0), emit=(0.2, 0.9, 1.0), strength=4.0)
+    x0, y0, z0 = loc
+    rz = Euler((0, 0, rot_z))
+    def P(dx, dy, dz):
+        v = rz.to_matrix() @ Vector((dx, dy, dz))
+        return (x0 + v.x, y0 + v.y, z0 + v.z)
+    for dy in (-0.2, 0.2):
+        for dz in (0.0, 0.42):
+            box(name + '_rail', (0.9, 0.025, 0.025), P(0, dy, dz + 0.02), alu, c, rot=(0, 0, rot_z))
+    for dx in (-0.44, 0.44):
+        for dy in (-0.2, 0.2):
+            box(name + '_post', (0.025, 0.025, 0.44), P(dx, dy, 0.22), alu, c, rot=(0, 0, rot_z))
+    for k in range(6):
+        dx = -0.36 + k * 0.145
+        g = box(name + '_gpu%d' % k, (0.045, 0.3, 0.13), P(dx, 0.0, 0.52), pcb, c, rot=(0, 0, rot_z))
+        for fy in (-0.07, 0.07):
+            cyl(name + '_fan', 0.05, 0.008, P(dx + 0.026, fy, 0.52), fan, c, rot=(0, math.pi / 2, rot_z))
+        box(name + '_ledstrip', (0.005, 0.26, 0.006), P(dx - 0.024, 0.0, 0.585), led, c, rot=(0, 0, rot_z))
+    box(name + '_psu', (0.16, 0.14, 0.09), P(0.3, -0.12, 0.08), pcb, c, rot=(0, 0, rot_z))
+
+
+def dress_server_farm(info, seed=11):
+    """Make the farm feel used: rack details, mining rigs, live screens, signs, a whiteboard, cables everywhere,
+    the crew's mess (cans, pizza boxes, papers), stains, a proper camp bed, and a lot of Poly Haven props."""
+    rng = random.Random(seed)
+    o = info['origin']
+    ox, oy, oz = o.x, o.y, o.z
+    c = coll('SET_server_farm')
+    steel = mat('farm_steel', (0.05, 0.055, 0.06), rough=0.5, metal=0.9, noise=0.3)
+    black = mat('cable_black', (0.01, 0.01, 0.01), rough=0.4)
+    # --- rack backs: fan grilles and cable bundles on the hot-aisle side
+    fanm = mat('rack_fan', (0.015, 0.015, 0.018), rough=0.5, metal=0.6)
+    for row in range(4):
+        y = oy - 4.5 + row * 3.0
+        back = 1 if row % 2 == 0 else -1
+        for k in range(8):
+            x = ox - 8.0 + k * 0.62
+            for fz in (0.6, 1.1, 1.6):
+                cyl('rackfan_%d_%d' % (row, k), 0.11, 0.02, (x, y + back * 0.51, oz + fz), fanm, c,
+                    rot=(math.pi / 2, 0, 0))
+            if rng.random() < 0.5:
+                cable('rackcab_%d_%d' % (row, k), [(x, y + back * 0.52, oz + 2.0), (x + 0.1, y + back * 0.6, oz + 2.3),
+                                                    (x + 0.05, y + back * 0.5, oz + 2.58)], 0.015, black, c)
+    # --- floor cable runs: from every row end to the power box and the desk, plus strays
+    pw = Vector((ox - 11.6, oy + 3.8, oz + 0.01))
+    for row in range(4):
+        y = oy - 4.5 + row * 3.0
+        a = Vector((ox - 3.3, y, oz + 0.012))
+        pts = [a, a + Vector((1.2, rng.uniform(-0.6, 0.6), 0)), Vector((ox + 2.0, oy - 0.2 + rng.uniform(-0.5, 0.5), oz + 0.012)),
+               Vector((ox + 3.4, oy - 0.4, oz + 0.012))]
+        cable('floorcab_desk%d' % row, pts, 0.012, black, c)
+        b = Vector((ox - 8.4, y, oz + 0.012))
+        cable('floorcab_pw%d' % row, [b, b + Vector((-1.0, rng.uniform(-0.5, 0.5), 0)),
+                                       Vector((ox - 11.0, pw.y + rng.uniform(-0.4, 0.4), oz + 0.012)), pw], 0.014, black, c)
+    for k in range(10):
+        s = Vector((ox + rng.uniform(-10, 10), oy + rng.uniform(-7, 7), oz + 0.01))
+        pts = [s]
+        for j in range(4):
+            pts.append(pts[-1] + Vector((rng.uniform(-1.2, 1.2), rng.uniform(-1.2, 1.2), 0)))
+        cable('stray%d' % k, pts, rng.choice((0.006, 0.009, 0.012)),
+              mat('cable_%d' % (k % 3), [(0.01, 0.01, 0.01), (0.6, 0.45, 0.05), (0.5, 0.05, 0.04)][k % 3], rough=0.45), c)
+    # --- mining rigs: on the shelves and on the floor by the west wall
+    for k, (x, y, z, r) in enumerate([(-10.9, -2.0, 0.3, math.pi / 2), (-10.9, -2.0, 1.15, math.pi / 2),
+                                       (-10.9, 0.2, 0.3, math.pi / 2), (-10.9, 0.2, 1.15, math.pi / 2),
+                                       (-9.6, 5.8, 0.0, 0.2), (-8.3, 6.1, 0.0, -0.1), (-9.4, -6.6, 0.0, 0.0)]):
+        gpu_rig('rig%d' % k, (ox + x, oy + y, oz + z), r, c, rng)
+    # --- the desk: real screens (charts, terminals) with bezels and stands
+    bez = mat('bezel', (0.02, 0.02, 0.022), rough=0.35)
+    shots = ['screen_chart0.png', 'screen_term0.png', 'screen_chart2.png', 'screen_chart1.png', 'screen_term1.png']
+    for k in range(5):
+        x = ox + 2.55 + k * 0.52
+        zr = 1.12 if k in (1, 2, 3) else 1.12
+        ang = (k - 2) * 0.22
+        box('mon_bezel%d' % k, (0.5, 0.035, 0.31), (x, oy - 0.22, oz + zr), bez, c, rot=(0, 0, ang))
+        plane('mon_screen%d' % k, (0.47, 0.28), (x - math.sin(ang) * 0.019, oy - 0.24 - 0.0, oz + zr),
+              (math.pi / 2, 0, ang), img_mat('scr_' + shots[k], shots[k], emit=2.2, rough=0.15), c)
+        box('mon_stand%d' % k, (0.04, 0.04, 0.28), (x, oy - 0.2, oz + 0.9), bez, c)
+    for k in ('monitor0', 'monitor1', 'monitor2'):          # the old flat placeholders
+        ob = bpy.data.objects.get(k)
+        if ob:
+            bpy.data.objects.remove(ob)
+    # a wall of old CRT-style TVs stacked on crates showing the alert, by the desk
+    tv = import_ph('Television_01', (ox + 5.6, oy - 0.3, oz + 0.62), rot=(0, 0, -2.6), c=c)
+    import_ph('wooden_crate_01', (ox + 5.6, oy - 0.3, oz), rot=(0, 0, 0.3), c=c)
+    # --- whiteboard with the charts Mensa draws
+    import_ph('standing_chalkboard_01', (ox + 7.2, oy + 1.6, oz), rot=(0, 0, 2.6), c=c)
+    plane('whiteboard', (1.2, 0.8), (ox + 2.3, oy + 7.84, oz + 1.6), (math.pi / 2, 0, 0), img_mat('wb', 'whiteboard.png', rough=0.3), c)
+    box('wb_frame', (1.28, 0.03, 0.88), (ox + 2.3, oy + 7.86, oz + 1.6), mat('alu_frame', (0.7, 0.7, 0.72), rough=0.3, metal=1.0), c)
+    # --- signs on the walls
+    for k, (png, loc, rot) in enumerate([('sign_voltage.png', (-11.83, 3.8, 2.2), (math.pi / 2, 0, math.pi / 2)),
+                                          ('sign_auth.png', (11.83, -6.0, 2.0), (math.pi / 2, 0, -math.pi / 2)),
+                                          ('sign_nosmoke.png', (-4.0, 7.83, 2.1), (math.pi / 2, 0, math.pi)),
+                                          ('sign_hearing.png', (-7.5, -7.83, 2.1), (math.pi / 2, 0, 0)),
+                                          ('sign_voltage.png', (-6.0, 7.83, 2.1), (math.pi / 2, 0, math.pi))]):
+        plane('sign%d' % k, (0.6, 0.42), (ox + loc[0], oy + loc[1], oz + loc[2]), rot, img_mat('sign_' + png, png, rough=0.5), c)
+    # --- props everywhere they would end up
+    for name, loc, r in [('korean_fire_extinguisher_01', (-11.6, -4.6, 0.0), 1.57), ('korean_fire_extinguisher_01', (11.6, 2.4, 0.0), -1.57),
+                         ('WetFloorSign_01', (-1.5, -6.8, 0.0), 0.4), ('metal_toolbox', (1.25, -2.6, 0.9), 0.2),
+                         ('cardboard_box_01', (9.9, -6.6, 0.0), 0.3), ('cardboard_box_01', (10.4, -6.7, 0.0), -0.4),
+                         ('cardboard_box_01', (10.1, -6.6, 0.42), 0.1), ('ladder_sectioned_01', (11.4, -1.2, 0.0), -1.57),
+                         ('old_tyre', (9.0, 4.4, 0.0), 0.0), ('metal_jerrycan', (10.2, 3.4, 0.0), 0.5),
+                         ('desk_lamp_arm_01', (4.45, -0.65, 0.76), 2.8), ('vintage_radio_transceiver', (2.7, -0.75, 0.76), 3.0),
+                         ('retro_multimeter', (4.2, -0.4, 0.76), 2.0), ('office_notepads', (3.2, -0.85, 0.76), 0.3),
+                         ('stationery_supplies', (3.9, -0.8, 0.76), 0.0), ('clipboard', (1.3, -2.4, 0.9), 0.5),
+                         ('boombox', (1.6, 2.6, 0.0), -0.5), ('gamepad', (0.95, 1.9, 0.56), 0.7),
+                         ('spray_paint_bottles', (-10.6, 6.9, 0.0), 0.0), ('plastic_bottle_gallon', (8.9, 6.9, 0.0), 0.0),
+                         ('fire_alarm', (11.83, 0.6, 1.6), -1.57), ('drill_press_01', (10.8, -4.6, 0.0), -1.2),
+                         ('trashbag', (-2.6, -7.1, 0.0), 0.3), ('trashbag', (-2.0, -7.3, 0.0), 1.9), ('street_rat', (-2.4, -6.6, 0.0), 2.0),
+                         ('can_rusted', (6.8, 6.6, 0.0), 0.0), ('industrial_wall_lamp', (-11.8, -1.0, 3.2), 1.57),
+                         ('industrial_wall_lamp', (11.8, 4.0, 3.2), -1.57), ('caged_hanging_light', (2.2, -0.4, 4.2), 0.0),
+                         ('caged_hanging_light', (-5.2, 0.0, 4.2), 0.0)]:
+        import_ph(name, (ox + loc[0], oy + loc[1], oz + loc[2]), rot=(0, 0, r), c=c)
+    # --- the crew's mess: energy drinks, pizza boxes, papers, mugs
+    cans = [img_mat('can_' + n, n, rough=0.25, metal=0.6) for n in ('can_green.png', 'can_blue.png', 'can_red.png')]
+    spots = [(2.8, -0.6, 0.77), (3.3, -0.4, 0.77), (4.6, -0.95, 0.77), (0.7, 2.2, 0.0), (1.9, 2.0, 0.0), (5.2, 0.4, 0.0),
+             (-1.0, -1.2, 0.0), (-2.3, 1.7, 0.0), (6.9, -2.1, 0.0), (0.4, 0.6, 0.0), (8.5, 6.2, 0.55)]
+    for k, (x, y, z) in enumerate(spots):
+        fallen = z == 0.0 and rng.random() < 0.6
+        cyl('can%d' % k, 0.033, 0.12, (ox + x, oy + y, oz + z + (0.033 if fallen else 0.06)), cans[k % 3], c,
+            rot=((math.pi / 2, 0, rng.uniform(0, 6.28)) if fallen else (0, 0, rng.uniform(0, 6.28))), verts=20)
+    lid = img_mat('pizza', 'pizza_lid.png', rough=0.8)
+    card = mat('cardboard', (0.55, 0.42, 0.28), rough=0.9, noise=0.3)
+    for k, (x, y, z, rz_) in enumerate([(5.0, -0.8, 0.0, 0.3), (5.05, -0.78, 0.045, 0.1), (5.0, -0.8, 0.09, 0.5),
+                                         (1.8, 1.0, 0.0, 1.2), (-0.4, 2.7, 0.0, 2.0)]):
+        box('pizza_base%d' % k, (0.4, 0.4, 0.04), (ox + x, oy + y, oz + z + 0.02), card, c, rot=(0, 0, rz_))
+        plane('pizza_lid%d' % k, (0.4, 0.4), (ox + x, oy + y, oz + z + 0.0405), (0, 0, rz_), lid, c)
+    paper = mat('paper', (0.85, 0.85, 0.82), rough=0.8)
+    for k in range(26):
+        x, y = rng.uniform(-6, 8), rng.uniform(-6.5, 6.5)
+        plane('paper%d' % k, (0.21, 0.297), (ox + x, oy + y, oz + 0.002 + k * 0.0002), (0, 0, rng.uniform(0, 6.28)), paper, c)
+    mug = mat('mug', (0.85, 0.82, 0.78), rough=0.3)
+    for (x, y) in ((3.05, -0.85), (4.0, -0.5)):
+        cyl('mug', 0.04, 0.1, (ox + x, oy + y, oz + 0.81), mug, c)
+    # --- oil stains and scuffs on the concrete
+    for k in range(9):
+        x, y = rng.uniform(-10, 10), rng.uniform(-7, 7)
+        s_ = rng.uniform(0.8, 2.2)
+        st = img_mat('stain%d' % (k % 3), 'stain%d.png' % (k % 3), rough=0.25, alpha=True)
+        plane('stain%d' % k, (s_, s_), (ox + x, oy + y, oz + 0.003), (0, 0, rng.uniform(0, 6.28)), st, c)
+    # --- a proper camp bed: mattress, pillow, rumpled sleeping bag
+    for nm in ('camp_bed', 'blanket'):
+        ob = bpy.data.objects.get(nm)
+        if ob:
+            bpy.data.objects.remove(ob)
+    box('cot_frame', (0.78, 1.95, 0.04), (ox + 1.0, oy + 1.4, oz + 0.4), steel, c, bevel=0.01)
+    box('mattress', (0.72, 1.86, 0.1), (ox + 1.0, oy + 1.4, oz + 0.47), mat('mattress', (0.35, 0.36, 0.33), rough=0.95, noise=0.3), c, bevel=0.04)
+    box('pillow', (0.5, 0.32, 0.1), (ox + 1.0, oy + 2.15, oz + 0.56), mat('pillow', (0.78, 0.76, 0.7), rough=0.95), c, bevel=0.045)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(ox + 1.0, oy + 1.05, oz + 0.56))
+    bag = bpy.context.object
+    bag.name = 'sleeping_bag'
+    bag.scale = (0.74, 1.2, 0.09)
+    bpy.ops.object.transform_apply(scale=True)
+    sub = bag.modifiers.new('sub', 'SUBSURF')
+    sub.levels = sub.render_levels = 3
+    tx = bpy.data.textures.new('rumple', 'CLOUDS')
+    tx.noise_scale = 0.18
+    dm = bag.modifiers.new('rumple', 'DISPLACE')
+    dm.texture = tx
+    dm.strength = 0.05
+    bag.data.materials.append(mat('sleeping_bag', (0.45, 0.1, 0.06), rough=0.85, noise=0.35))
+    link(bag, c)
+    return info
