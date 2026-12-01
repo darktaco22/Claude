@@ -63,9 +63,12 @@ def run(state, lend_apy, alert=None):
             F['banked'] += max(0, pnl); F['working'] += half + min(0, pnl); p['usd'] -= half; p['half'] = True; p['realized'] = pnl
             msg = f"[flow] +{ret * 100:.0f}%: sold half of {p['sym']} (${pnl:+.2f} banked in USDC); rest rides to +{C['take_profit_2'] * 100:.0f}% with its stop at entry"
             notes.append(msg); alert and alert('ladder', msg); continue
-        stop = 0.0 if p.get('half') else p.get('stop', C['stop'])
         flow_trade = p.get('kind', 'flow') == 'flow'    # narrative coins aren't in the flow scan, so no 'buying faded' exit
-        why = ('stop at entry' if p.get('half') and ret <= stop else 'stop-loss' if ret <= stop else 'second target' if ret >= C['take_profit_2']
+        p['peak'] = max(p.get('peak', 0.0), ret)
+        trail = C.get('trail') if flow_trade else None  # runners: after the first target the rest trails 10% off its best price (exit_grid.py)
+        stop = (max(0.0, p['peak'] - trail * (1 + p['peak'])) if trail else 0.0) if p.get('half') else p.get('stop', C['stop'])
+        why = (('trailing stop' if trail else 'stop at entry') if p.get('half') and ret <= stop else 'stop-loss' if ret <= stop
+               else 'second target' if not trail and ret >= C['take_profit_2']
                else 'time limit' if age >= p.get('max_h', C['max_hours'])
                else 'buying faded' if flow_trade and not p.get('half') and (r is None or (r['flow']['1h']['ratio'] < C['exit_ratio_1h'] and r['flow']['6h']['ratio'] < 1.0)) and age >= 1 else None)
         if not why: continue

@@ -5,8 +5,8 @@
   "defaults": {
     "reserve_share_hedged": 0.4,
     "_reserve_share_hedged": "coins with a perp: 60% hedged stack, 40% lending reserve. Coins without a perp: 100% reserve.",
-    "ladder_share": 0.1,
-    "_ladder_share": "each support level buys 10% of the book from the reserve",
+    "ladder_share": 0.05,
+    "_ladder_share": "each support level buys 5% of the book from the reserve. ladder_weights.py (8 dips/bears 2014-2026): half-size ladder ended with more coins in 6/8 cases (avg +26%, worst -6%) because more cash is left for the reversal-stage buys near the real bottom; live 10% bought too early in deep bears.",
     "floor_share": 0.05
   },
   "coins": {
@@ -77,11 +77,11 @@
     ]
   },
   "flow_chaser": {
-    "_about": "Short-term runner book (paper): 10 slots of $100. Legit coins with organic buy pressure AND social/news attention, only when SOL is above its 20-day average and >= 4 memecoins trended in 48h. Half sold at +25% (stop -> entry), rest at +50%; -15% stop; 72h max. Profits banked in USDC, fed into the long-term books weekly.",
+    "_about": "Short-term runner book (paper): 10 slots of $100. Legit coins with organic buy pressure AND social/news attention, only when SOL is above its 20-day average and >= 4 memecoins trended in 48h. Half sold at +25% (stop -> entry), rest trails 10% off its best price; -20% stop; 72h max. Profits banked in USDC, fed into the long-term books weekly.",
     "capital": 1000,
     "max_positions": 10,
     "cost_per_side": 0.003,
-    "stop": -0.15,
+    "stop": -0.2,
     "take_profit": 0.25,
     "max_hours": 72,
     "min_ratio": 1.15,
@@ -96,6 +96,8 @@
     "narrative_stop": -0.25,
     "narrative_max_hours": 24,
     "_narrative": "Narrative sleeve: coins themed on today's news/social topics (new coins too) that pass organic/safety checks; up to 5 x $50, not gated by the hot-market filter, -25% stop, half at +25%, rest +50%, 24h max.",
-    "narrative_checks": "loose"
+    "narrative_checks": "loose",
+    "trail": 0.1,
+    "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period."
   }
 }

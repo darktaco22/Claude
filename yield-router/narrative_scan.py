@@ -40,6 +40,13 @@ NEG = re.compile(r'\b(crash\w*|plung\w*|halve[sd]?|collaps\w*|hack\w*|exploit\w*
 POS = re.compile(r'\b(surg\w*|soar\w*|rall\w*|jump\w*|record|launch\w*|partner\w*|approv\w*|breakthrough|wins?|reclaims?|'
                  r'listing|lists|adopt\w*|bull\w*|gain\w*|tops|beats?|raises?|funding|deal)\b', re.I)
 COMMON_CTX = set('''https http www com html status with from that this have will been they their more about after says said into over than also would could which while other there what when just like only some most were still being them into make made does even many much'''.split())
+STOP |= set('''they them their theirs we us our ours i me mine he him his she her hers it its you your yours who whom whose
+which what that this these those not no nor any all some none each every both either neither one ones another other others
+very really just only also even still yet ever never always again here there where when why how than then thus hence
+been being have has had having do does did doing done get gets got gotten make makes made making go goes went going
+can cannot could would should shall must might may will wont dont doesnt didnt isnt arent wasnt werent cant couldnt
+like likes liked video videos photo photos clip clips post posts posted watch watching viral trending story stories
+breaking exclusive update updates latest official officially new news report reports reported says said tells told'''.split())   # pronouns and filler that slipped through as topics ('they', 'like', 'video')
 MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSOL', 'MSOL', 'JUPSOL', 'XBTC', 'ZBTC'}
 
 

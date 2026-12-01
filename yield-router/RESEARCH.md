@@ -631,3 +631,34 @@ generic words added to the topic filter. The system is avoiding the disasters; o
 - Coins linked only because their description *mentions* a topic ('anthropic', 'trump') did worst: avg −25% to −38%. None were bought, so no rule change yet.
 - Coins already up >150% in 24h when seen: avg −35%, 38–40% hit −25%. The 150% chase cap holds.
 - Sample is still too small to retune stops or targets; no parameter changes this round.
+
+## Round 20: tuning day (12-01)
+
+**Runner exits (exit_grid.py).** 640 exit rules (stop x first target x share sold x second target / trailing stop x
+max hold) on 16 memecoin perps, 208 days, scored on three ~69-day periods separately.
+- Without the hot-market filter every rule loses in 2 of 3 periods (about -$140 to -$180 each). Exits can't fix bad
+  entries; the hot-market filter is what makes this work.
+- With the filter (live rule), the best robust rule is stop -20%, half at +25%, rest trails 10% off its best price:
+  +$289 total, worst period -$24 (old -15% / +50% rule: +$250, worst -$33, rank 107/640). Trail 10% and 15% and first
+  targets +20-25% all score close: a plateau, not a spike. Stops beyond -20% almost never trigger on hot entries.
+- Applied to the live trader (live_paper.py) and the hourly book (flow_book.py, plan.json flow_chaser.trail).
+
+**Long-term hedge, adaptive vs stages (longterm_regime.py).** Six ways to cut the hedge in relief rallies / when the
+short pays funding / deep in a drawdown, vs the live rule (full hedge until the ordered reversal stages fire). Coins at
+the end vs live: every variant lost in the past bears (BTC 2018, BTC 2022, SOL 2022: -3% to -55%). Relief rallies
+fake out trend signals and the hedge comes off right before the next leg down. The live rule stays.
+
+**Reserve ladder size (ladder_weights.py).** 8 cases (BTC 2014, 2018, 2019-20, 2021 mid-cycle, 2022; SOL 2022, 2024
+dip, 2025-26 now). Buying 10% of the book at each support level spent cash too early in deep bears; waiting for the
+reversal-stage buys got far more coins. Half-size ladder (5%): more coins in 6 of 8 cases, avg +26%, worst -6% (the
+mild 2024 SOL dip). Deep-only levels (-50/-70/-85%) average slightly more (+29%) but worst -13%. Applied: ladder_share
+0.05. No level had filled yet in the live books.
+
+**Bugs fixed.** (1) Topic words 'they', 'like', 'video', 'bank' passed the stop list; SPCX was bought on 'bank', NIO
+on 'video', WINSTON passed on 'they'. Added pronouns and filler words. (2) A coin with no sell route (rug) kept its
+last price forever; now marked to zero and closed after an hour without a route.
+
+**Shadow books (shadow.py).** Every passing or near-miss narrative signal is followed on live Jupiter prices under 9
+rule sets at once (stops -15/-25/-35, targets, trailing, pullback entry, hold-24h). Results land in
+live/shadow_results.jsonl and drive the next narrative-sleeve change. Idle USDC in the live book now earns the
+DefiLlama median lending rate.
