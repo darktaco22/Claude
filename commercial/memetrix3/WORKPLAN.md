@@ -71,6 +71,14 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (9, autopilot 17:10): Crew opening staging works in stills: Mensa (four-legged rig) loops his own game
+  idle `mensa:idle` at the monitors facing them; Slerf holds the end of `slerf:die` (lying), centred and turned
+  lengthwise in the hammock (`game_pose`, `settle_hammock`: the die clip has ~1.5 m root motion); Anon lies and
+  sits up on the bed (`wake_sit_up`), Michi dozes in the scaled chair (`sit_chin`). Decision: non-fight staging may
+  use the rigs' game clips (the "repetitive" complaint was about fights). NEXT: Anon nearer the pillow; scene3
+  opening builder (stage + alarm at the end so it joins the raid), dialogue shots with voices.py (Michi, Mensa,
+  Slerf lines from SCRIPT.md), animatic; then a first full-quality render of the raid.
+
 - 2026-12-01 (8, autopilot 16:10): Raid animatic v4 (20 s) reviewed: run for the hatch works (sprint at the lens with
   the fire behind); hatch now opens (`sets3.open_hatch`, pit + ladder) and the last shot ends when the first runner
   reaches it. Crew opening WIP (`fights/opening.py`, probe opening_test.py): Michi dozing in the chair works (chair
