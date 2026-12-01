@@ -71,6 +71,14 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (21, autopilot 23:10): Swordcat's stand (`fights/swordcat.py`): sword_b/sword_c with six cuts at the
+  blade-tip speed peaks (the hand speed was a poor proxy: one "cut" had the blade at 0.7 m/s); cut plane = blade
+  direction x swing; bots charge along the blade's outward line, stop at FIRST CONTACT with the blade (his body is an
+  obstacle) and are sliced the next frame. Review: 3 mild issues. Problem: these swordplay clips keep the blade close
+  (~0.9 m reach), so 1 m bears also brush his body -> bots shrunk for this sequence; cut report now flags "BODY
+  TOUCHED FIRST". NEXT: check the report, pick wider swings (or the swordcat's own game attack clips for the cuts),
+  then the rear-car scene + animatic.
+
 - 2026-12-01 (20): `bots.slice_bot` - Swordcat's clean cut: the posed bot bisected by the blade plane, two halves
   with glowing red cut rims (solidify rim: the bot meshes are open shells, so hole-fill caps fail), a beat of
   stillness, then the upper half slips off and both fall and fade. Tested on a bear. NEXT: Swordcat on the rear car
