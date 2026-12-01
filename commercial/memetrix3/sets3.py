@@ -1238,11 +1238,12 @@ def open_hatch(info, frame, dur=10):
     for k in range(3):
         box('hatch_rung', (0.5, 0.025, 0.025), (cx, cy - 0.42 + 0.12 * k, o.z + 0.008), rung, c)
     # hinge: re-origin the lid (box() bakes transforms) on its -y edge, then rotate about x
-    hinge = Vector((cx, cy + 0.55, o.z + 0.04))         # far (+y) edge: it swings away from the hatch-side camera
-    for v in lid.data.vertices:
+    hinge = Vector((cx, cy - 0.6, o.z + 0.04))          # near (-y) edge: flung all the way open, it lies flat on the
+    for v in lid.data.vertices:                           # floor and blocks nothing (standing up, it hid the runners)
         v.co -= hinge
     lid.location = hinge
-    for f, a in ((frame - 1, 0.0), (frame + int(dur * 0.7), -118.0), (frame + dur, -108.0), (frame + dur + 4, -110.0)):
+    for f, a in ((frame - 1, 0.0), (frame + int(dur * 0.6), 160.0), (frame + dur, 176.0), (frame + dur + 3, 172.0),
+                 (frame + dur + 6, 175.0)):
         lid.rotation_euler = (math.radians(a), 0, 0)
         lid.keyframe_insert('rotation_euler', frame=f)
     info['hatch_open'] = frame
