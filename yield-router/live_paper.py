@@ -171,7 +171,7 @@ def add_shadows(S, nar):
                     chg1h=x.get('chg1h'), liq=x.get('liq'), revival=x['topic'] == 'revival', link_mention=link.startswith('mentions'),
                     link_name=link == 'name', link=link, organic=x.get('organic'), holders=x.get('holders'), age_h=x.get('age_h'),
                     mcap=x.get('mcap'), cap_tier=shadow.cap_tier(x.get('mcap')), topic_score=x.get('topic_score'),
-                    news_tier=shadow.news_tier(x['topic'], x.get('topic_score')))
+                    news_tier=shadow.news_tier(x['topic'], x.get('topic_score'), x.get('viral_meme')), posts=x.get('posts'))
         seen[x['mint']] = now()
         shadow.add(SH, x['mint'], dict(sym=x['sym'], kind='narrative', tags=tags), buy_fill(x['mint'], 50))
     shadow.save(SH)
@@ -201,7 +201,7 @@ def scan(S):
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150][:max(0, R['nar_slots'] - n_nar)]:
         import shadow
         open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})",
-                 tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'))))
+                 tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))))
     S['scans'] += 1; S['last_scan'] = now()
     S['last_topics'] = [t['topic'] for t in nar['topics'][:10]]
     S['last_scan_summary'] = (f"{len(s['rows'])} legit coins, market {'HOT' if hot else 'cold'}; {len(nar['picks'])} narrative coins, "

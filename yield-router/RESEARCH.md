@@ -680,3 +680,17 @@ news >= 14). `python3 shadow.py segments` scores every rule set per segment and 
 and a win over the live rule in both halves. The live trader reads per-segment rules from plan.json
 flow_chaser.narrative_rules (empty until something qualifies; market-cap segment wins over news segment). The
 3-hourly improvement cycle sets and removes them.
+
+**Meme and viral-social sources (12-01).** Most meme runners are named after a cat, dog, catchphrase or clip that is
+everywhere on social media, not a news headline. Added to narrative_scan.py:
+- X trending topics with post counts (getdaytrends, US + worldwide). Topics with >= 20k / >= 100k posts score higher.
+- Know Your Meme: newly confirmed memes and meme news. A confirmed meme counts as a topic on its own; only the meme's
+  name is used (headline fragments like 'affair scandal' were junk), and long names are also searched by their key
+  word ('snow leopard paws at you' -> 'leopard').
+- 10 extra topic slots reserved for memes / viral trends (confirmed memes first, English only, one slot per meme), so
+  news topics don't crowd them out. Fan-club hashtags trend hard on X but rarely have coins; they rank below memes.
+- New segment 'viral meme / social trend' for conditional rules.
+- Probe: Reddit, 9GAG, TikTok and Imgur block automated access; YouTube trending needs a login now.
+- First scan: 349 meme-linked coins (e.g. Huss $458k from a new slang meme, 'paws' $215k from Snow Leopard Paws at
+  You, SMOOVE from a viral AI song); none passed the organic-buyer checks in today's cold market. Near-misses are
+  followed by the shadow books.

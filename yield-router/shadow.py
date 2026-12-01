@@ -32,10 +32,12 @@ def cap_tier(mcap):
     return 'micro (<$100k)' if m < 1e5 else 'small ($100k-1M)' if m < 1e6 else 'mid ($1-10M)' if m < 1e7 else 'large (>$10M)'
 
 
-def news_tier(topic, score):
-    """How strong the reason to buy is: no news (revival), a viral X post, or news on several source families."""
+def news_tier(topic, score, viral_meme=False):
+    """How strong the reason to buy is: no news (revival), a viral X post, a viral meme / social trend (Know Your Meme,
+    or an X trend with >= 100k posts), or news on several source families."""
     if topic == 'revival': return 'revival (no news)'
     if topic == 'viral X post': return 'viral X post'
+    if viral_meme: return 'viral meme / social trend'
     return 'strong news (score >= 14)' if (score or 0) >= 14 else 'news (score < 14)'
 
 

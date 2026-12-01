@@ -13,7 +13,7 @@
      Jupiter organic score >= 30; >= 15 organic buyers in 6h; organic buys >= sells (1h or 6h).
 Usage: python3 narrative_scan.py   (prints topics and qualifying coins; snapshot -> tracker_data/narrative_snapshots.jsonl)
 """
-import json, os, re, time, collections, datetime as dt, html
+import json, os, re, sys, time, collections, datetime as dt, html
 import social_scan as SS
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tracker_data')
@@ -74,7 +74,7 @@ def google_trends(geo='US'):
 
 FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'wikipedia': 'search', 'hacker news': 'forum',
           '4chan /biz/': 'forum', 'telegram': 'social', 'x (j7)': 'social', 'polymarket': 'markets', 'coingecko': 'markets',
-          'urban dictionary': 'culture'}
+          'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture'}
 
 
 def extra_feeds():
@@ -107,6 +107,22 @@ def extra_feeds():
         yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0]
 
 
+def viral_feeds():
+    """Memes and viral social stories, not just news: X trending topics with post counts (getdaytrends, US and
+    worldwide) and Know Your Meme (newly confirmed memes + meme news). Most meme runners are named after a cat, dog,
+    catchphrase or viral clip that is everywhere on social media; these catch them. Yields (feed, text, posts)."""
+    for geo in ('united-states', ''):
+        x = SS.get(f'https://getdaytrends.com/{geo}/' if geo else 'https://getdaytrends.com/', js=False) or ''
+        for name, vol in re.findall(r'<td class="main"><a[^>]*>(.*?)</a>(?:<div class="desc"><span[^>]*>([^<]*)</span>)?', x)[:50]:
+            m = re.match(r'([\d.]+)\s*([KM]?)', vol or '')
+            posts = float(m.group(1)) * {'K': 1e3, 'M': 1e6, '': 1}[m.group(2)] if m else 0
+            yield 'x trends', html.unescape(name), posts
+    for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
+        x = SS.get(url, js=False) or ''
+        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:30]:
+            yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0
+
+
 def topics():
     src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0])
     ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
@@ -123,6 +139,22 @@ def topics():
             src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text[:90]}'); mood(p, text)
         if feed in ('wikipedia', 'urban dictionary') and len(text) >= 4:   # whole titles are topics too
             p = text.lower(); src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text}')
+    posts = collections.Counter()
+    try:
+        for feed, text, n in viral_feeds():
+            whole = text.lstrip('#').lower()
+            # whole meme / trend names and 2-word names only: title-case meme headlines leak common single words
+            ps = {p for p in phrases(text) if ' ' in p} | ({whole} if 4 <= len(whole) <= 40 and whole not in STOP else set())
+            short = re.split(r'\s*[/(:]\s*', text)[0].strip().lower()        # 'Snow Leopard Paws at You / ...' -> first part
+            if feed == 'know your meme':   # the meme's own name only ('Snow Leopard Paws at You'), not headline fragments
+                ps = {short} if 4 <= len(short) <= 40 and short not in STOP else set()
+            if text.startswith('#'):   # #CatsOfX -> 'cats of x' too
+                ps.add(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text[1:]).lower())
+            for p in ps:
+                src[p].add(feed); count[p] += 1 + (n >= 2e4) + (n >= 1e5); posts[p] = max(posts[p], n)
+                example.setdefault(p, f'{feed}: {text}' + (f' ({n:,.0f} posts)' if n else ''))
+    except Exception as e:
+        print('viral feeds:', e, file=sys.stderr)
     for geo in ('US', 'GB'):
         for title, traffic, heads in google_trends(geo):
             ps = {title.lower()} | phrases(title) | set().union(*[phrases(h) for h in heads[:2]]) if heads else {title.lower()} | phrases(title)
@@ -147,10 +179,12 @@ def topics():
         fams = {FAMILY.get(x, 'social') for x in s}
         # corroboration by independent families (one family = 0, three or more saturate), small bonus for extra feeds
         score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2
+        score += 2 * (posts[p] >= 1e5) + (posts[p] >= 2e4) + 2 * ('know your meme' in s)   # social virality, not just press
         neg, pos = tone[p]
-        if len(fams) >= 2 or count[p] >= 3:
+        if len(fams) >= 2 or count[p] >= 3 or 'know your meme' in s:   # a newly confirmed meme counts on its own
             related = [w for w, k in ctx[p].most_common(12) if w not in COMMON_CTX][:6]
-            ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''),
+            ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''), posts=posts[p],
+                               viral_meme='know your meme' in s or posts[p] >= 1e5,
                                negative=neg > pos, tone=f'{pos} positive / {neg} negative words', related=related))
     ranked.sort(key=lambda r: -r['score'])
     # drop single words already covered by a stronger 2-word topic
@@ -302,18 +336,33 @@ def link_topics(text, tops):
     return hits
 
 
-def scan(n_topics=15):
+def scan(n_topics=15, n_memes=10):
     now = dt.datetime.now(dt.timezone.utc)
-    tops = topics()[:n_topics]
+    allt = topics(); tops = allt[:n_topics]
+    memes = [t for t in allt[n_topics:] if t.get('viral_meme') and t['topic'].isascii()]
+    memes.sort(key=lambda t: (-('know your meme' in t['sources']), -t['score']))   # confirmed memes first, then big X trends
+    words = set()
+    for t in memes:                                       # one slot per meme: 'ttp spread' and 'ttp bb spread happiness' are the same
+        w = set(t['topic'].split())
+        if len(tops) >= n_topics + n_memes: break
+        if w & words: continue
+        words |= w; tops.append(t)                        # meme / viral slots so news doesn't crowd them out
     picks, seen = [], set()
+    def terms(tp):
+        """Search the topic, and for a long meme name also its key word ('snow leopard paws at you' -> 'leopard')."""
+        out = [tp['topic']]
+        if tp.get('viral_meme') and len(tp['topic'].split()) >= 3:
+            key = max((w for w in re.findall(r'[a-z]{5,}', tp['topic']) if w not in STOP and w not in ('memes', 'controversy', 'scandal')), key=len, default=None)
+            if key: out.append(key)
+        return out
     for tp in tops:
-        for t in search(tp['topic']):
+        for t in [x for q in terms(tp) for x in search(q)]:
             if t['id'] in seen or (t.get('symbol') or '').upper() in MAJORS: continue
             seen.add(t['id'])
             c, age_h = checks(t, now)
             c['topic news not negative'] = not tp.get('negative')
             s1 = t.get('stats1h') or {}; s24 = t.get('stats24h') or {}
-            picks.append(dict(mint=t['id'], sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'],
+            picks.append(dict(mint=t['id'], sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False), posts=tp.get('posts', 0),
                               ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
                               issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
                               tags=[x for x in (t.get('tags') or []) if x in ('rwa', 'stocks', 'prestocks', 'verified')],
@@ -355,7 +404,7 @@ def scan(n_topics=15):
         c, age_h = checks(t, now)
         c['topic news not negative'] = not tp.get('negative')
         s1 = t.get('stats1h') or {}
-        picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'],
+        picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False), posts=tp.get('posts', 0),
                           ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
                           issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
                           tags=[], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
@@ -379,7 +428,7 @@ def scan(n_topics=15):
     snap = dict(t=int(time.time()), topics=tops, picks=picks)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'narrative_snapshots.jsonl'), 'a') as f:
-        keep = ('mint', 'sym', 'topic', 'topic_score', 'ok', 'price', 'via', 'link', 'chg1h', 'chg24h', 'liq', 'mcap', 'holders', 'organic',
+        keep = ('mint', 'sym', 'topic', 'topic_score', 'viral_meme', 'posts', 'ok', 'price', 'via', 'link', 'chg1h', 'chg24h', 'liq', 'mcap', 'holders', 'organic',
                 'ratio1h', 'age_h', 'competitors', 'issuer')
         logged = [p for p in picks if p['ok'] or p.get('via') == 'movers' or p['topic_score'] >= 8][:80]
         f.write(json.dumps(dict(t=snap['t'], topics=[x['topic'] for x in tops],
