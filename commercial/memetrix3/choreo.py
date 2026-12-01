@@ -79,6 +79,8 @@ MOVES = {
     'sit_fidget': ('13_04', 375, 540, None, None),   # seated, hands at the chin, fidgeting (at the monitors)
     'yawn_stretch': ('56_07', 0, 270, None, None),   # standing yawn and stretch (waking up)
     'run': ('09_01', 0, 34, None, None),             # one run cycle (~2 strides), repeat with then()
+    'wake_sit_up': ('139_18', 30, 108, None, None),  # lying on the back, then sits up (the start of getup_back)
+    'lie_back': ('139_18', 0, 40, None, None),       # lying still on the back (Slerf in the hammock)
     # weapons (Swordcat)
     'sword_a': ('02_07', 0, 180, None, 'RightHand'),
     'sword_b': ('02_08', 0, 180, None, 'RightHand'),
