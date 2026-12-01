@@ -624,3 +624,10 @@ the worst were all blocked by the checks: jersen −97.5% (Nvidia copy, no organ
 (minutes-old Anthropic copy), $TRPPP −85.3%, QUANT −82.6% (the +474% runner from earlier collapsed), Jensenstein −73.7%.
 New coins whose post merely mentions a topic: avg −37% (n=5). Passed coins avg −6.7% (n=6). Change: 'bank' and a few
 generic words added to the topic filter. The system is avoiding the disasters; on what it buys it is roughly flat.
+
+### Live paper check, 12-01 06:53 UTC (after ~26 h, 33 scans)
+- Value $986.58 (−1.3%). Closed 4: Squishy +$23.62, PQC −$12.90, MYRO −$12.85, NIO −$12.68. Open: ZEC +6%, SPCX +1%, Pois −17%, PQC +14% (the re-buy the cooldown bug allowed).
+- 330 logged candidates re-priced ~7.6 h later: passed checks avg +7.7% (n=8) vs failed −3.3% (n=322). The checks are separating the two groups.
+- Coins linked only because their description *mentions* a topic ('anthropic', 'trump') did worst: avg −25% to −38%. None were bought, so no rule change yet.
+- Coins already up >150% in 24h when seen: avg −35%, 38–40% hit −25%. The 150% chase cap holds.
+- Sample is still too small to retune stops or targets; no parameter changes this round.

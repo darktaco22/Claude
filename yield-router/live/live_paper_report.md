@@ -1,16 +1,17 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 11-30 18:50 UTC, running 10.0 h. Updated 12-01 04:51 UTC.
+Started 11-30 18:50 UTC, running 12.1 h. Updated 12-01 06:53 UTC.
 
-**Value $979.58** (P&L -20.42): working $811.22, banked $23.62, 3 open. Closed trades 4, won 1 (25%), realized $-14.81.
-Market: SOL $71.95 vs 20-day avg $73.16 (DOWN); memecoins trending in 48h: 1 (MELANIA)
-Last scan: 16 legit coins, market cold; 398 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, senate, claude, liberty, israel, binance, india, coinbase
+**Value $986.58** (P&L -13.42): working $761.17, banked $23.62, 4 open. Closed trades 4, won 1 (25%), realized $-14.81.
+Market: SOL $73.42 vs 20-day avg $73.01 (up); memecoins trending in 48h: 2 (MELANIA, TRUMP)
+Last scan: 14 legit coins, market cold; 425 narrative coins, 3 pass. Topics: trump, anthropic, nvidia, claude, liberty, iran, binance, coinbase, what, jensen
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| ZEC | narrative | 11-30 21:57 | $50 | +6.8% | topic 'zcash' (name) |
-| SPCX | narrative | 11-30 23:50 | $50 | +0.7% | topic 'bank' (related words: spacex, spcx) |
-| Pois | narrative | 12-01 02:28 | $50 | -18.0% | topic 'revival' (revival: old coin +116% in 24h) |
+| ZEC | narrative | 11-30 21:57 | $50 | +6.2% | topic 'zcash' (name) |
+| SPCX | narrative | 11-30 23:50 | $50 | +0.5% | topic 'bank' (related words: spacex, spcx) |
+| Pois | narrative | 12-01 02:28 | $50 | -16.7% | topic 'revival' (revival: old coin +116% in 24h) |
+| PQC | narrative | 12-01 05:03 | $50 | +13.6% | topic 'revival' (revival: old coin +147% in 24h) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -21,7 +22,6 @@ Last scan: 16 legit coins, market cold; 398 narrative coins, 1 pass. Topics: tru
 
 ## Events
 
-- 11-30 18:50 live paper session start (value $1,000.00)
 - 11-30 18:51 scan #1: 11 legit coins, market cold; 406 narrative coins, 1 pass. Topics: israel, anthropic, liberty, michael, right, iran
 - 11-30 18:52 live paper session start (value $1,000.00)
 - 11-30 19:16 BUY narrative Squishy $50 at 8.08633e-05 (impact 0.83%) - topic 'revival' (revival: old coin +124% in 24h)
@@ -72,3 +72,13 @@ Last scan: 16 legit coins, market cold; 398 narrative coins, 1 pass. Topics: tru
 - 12-01 04:18 scan #26: 17 legit coins, market cold; 374 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, senate, claude, liberty
 - 12-01 04:41 scan #27: 16 legit coins, market cold; 398 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, senate, claude, liberty
 - 12-01 04:51 chunk budget reached; value $979.58. RELAUNCH
+- 12-01 04:51 live paper session start (value $979.58)
+- 12-01 05:03 BUY narrative PQC $50 at 5.16905e-05 (impact 2.75%) - topic 'revival' (revival: old coin +147% in 24h)
+- 12-01 05:03 scan #28: 15 legit coins, market cold; 394 narrative coins, 1 pass. Topics: trump, anthropic, senate, liberty, nvidia, claude
+- 12-01 05:03 live paper session start (value $978.17)
+- 12-01 05:25 scan #29: 14 legit coins, market cold; 341 narrative coins, 1 pass. Topics: trump, anthropic, liberty, nvidia, claude, binance
+- 12-01 05:48 scan #30: 13 legit coins, market cold; 402 narrative coins, 1 pass. Topics: trump, anthropic, claude, zcash, liberty, nvidia
+- 12-01 06:10 scan #31: 13 legit coins, market cold; 398 narrative coins, 1 pass. Topics: trump, anthropic, senate, liberty, nvidia, claude
+- 12-01 06:31 scan #32: 14 legit coins, market cold; 412 narrative coins, 2 pass. Topics: trump, anthropic, liberty, nvidia, claude, binance
+- 12-01 06:53 scan #33: 14 legit coins, market cold; 425 narrative coins, 3 pass. Topics: trump, anthropic, nvidia, claude, liberty, iran
+- 12-01 06:53 chunk budget reached; value $986.58. RELAUNCH
