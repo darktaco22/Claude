@@ -314,6 +314,9 @@ def light_server_farm(info, morning=True):
     vol.inputs['Anisotropy'].default_value = 0.55
     nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
     box('farm_haze', (23.4, 15.4, 6.8), (o.x, o.y, o.z + 3.45), vm, c)
+    if 'bay' in info:                                    # the loading bay behind the shutter: thicker haze
+        b_ = info['bay']
+        box('bay_haze', (3.9, 4.2, 3.5), (b_.x, b_.y, b_.z + 1.8), vm, c)
     # morning sun through the slats (east, low)
     bpy.ops.object.light_add(type='SUN', location=(o.x + 20, o.y, o.z + 12))
     sun = link(bpy.context.object, c)
@@ -762,6 +765,30 @@ def story_props(info, rng):
         sl = box('shutter_slat%02d' % k, (0.05, sw, sh / n - 0.006), (ox - 11.74, sy, z), galv, c, bevel=0.012)
         slats.append(sl)
     box('shutter_bottom', (0.08, sw, 0.05), (ox - 11.73, sy, oz + 0.025), steel, c)
+    # cut the opening in the west wall (three pieces around it) and put a loading bay behind it, lit by a warm
+    # sodium light through haze: once the shutter bursts, the bots charge in silhouetted against it
+    ww = bpy.data.objects.get('farm_wall_w')
+    if ww is not None:
+        bpy.data.objects.remove(ww)
+    wallm = mat('farm_wall', (0.22, 0.23, 0.24), rough=0.9, noise=0.4, noise_scale=2.0)
+    y_lo, y_hi = sy - sw / 2 - 0.12, sy + sw / 2 + 0.12
+    box('farm_wall_w_s', (0.3, y_lo - (oy - 8.0), 7.0), (ox - 12.0, (oy - 8.0 + y_lo) / 2, oz + 3.5), wallm, c)
+    box('farm_wall_w_n', (0.3, oy + 8.0 - y_hi, 7.0), (ox - 12.0, (y_hi + oy + 8.0) / 2, oz + 3.5), wallm, c)
+    box('farm_wall_w_top', (0.3, y_hi - y_lo, 7.0 - sh), (ox - 12.0, sy, oz + sh + (7.0 - sh) / 2), wallm, c)
+    bay = mat('bay_concrete', (0.25, 0.24, 0.23), rough=0.9, noise=0.5, noise_scale=3.0)
+    box('bay_floor', (4.0, 4.4, 0.2), (ox - 14.15, sy, oz - 0.1), bay, c)
+    box('bay_ceiling', (4.0, 4.4, 0.2), (ox - 14.15, sy, oz + 3.6), bay, c)
+    for dy in (-2.3, 2.3):
+        box('bay_wall', (4.0, 0.2, 3.8), (ox - 14.15, sy + dy, oz + 1.8), bay, c)
+    box('bay_back', (0.2, 4.4, 3.8), (ox - 16.2, sy, oz + 1.8), bay, c)
+    bpy.ops.object.light_add(type='AREA', location=(ox - 15.6, sy, oz + 2.6))
+    lt = link(bpy.context.object, c)
+    lt.name = 'bay_sodium'
+    lt.data.shape, lt.data.size, lt.data.size_y = 'RECTANGLE', 3.0, 1.2
+    lt.data.energy, lt.data.color = 300.0, (1.0, 0.5, 0.2)
+    lt.rotation_euler = Euler((0, math.radians(-70), 0))     # aimed into the hall through the opening
+    info['bay_light'] = lt
+    info['bay'] = Vector((ox - 14.15, sy, oz))
     for k in range(9):                               # hazard stripes on the floor in front of it
         box('shutter_hazard%d' % k, (0.5, 0.12, 0.004), (ox - 11.3, sy - sw / 2 + 0.15 + k * 0.32, oz + 0.002),
             yellow, c, rot=(0, 0, 0.7))
@@ -834,3 +861,80 @@ def story_props(info, rng):
 
 def steel_dark():
     return mat('steel_dark', (0.03, 0.032, 0.035), rough=0.45, metal=0.9)
+
+
+def burst_shutter(info, frame, bulge_frames=12, power=6.0, seed=3, fps=30, floor=0.0):
+    """The raid's entrance: the roll-up shutter bulges into the room (dents growing from the centre, 0.4 s), then
+    its slats burst inward - each flies in, tumbles, bounces on the concrete and slides to rest. Keyed physics,
+    no rigid-body cache. Returns the frame the slats come to rest."""
+    rng = random.Random(seed)
+    slats = info['shutters']
+    o = info['origin']
+    zc = o.z + 1.2                                 # the impact centre (where the lead bear hits it)
+    yc = slats[0].location.y
+    end = frame
+    bpy.context.view_layer.update()
+    boxes = []                                     # rack bodies: slats bounce off them instead of passing through
+    for rk in info.get('racks', []):
+        pts = [rk.matrix_world @ Vector(b) for b in rk.bound_box]
+        boxes.append((Vector([min(q[i] for q in pts) - 0.06 for i in range(3)]),
+                      Vector([max(q[i] for q in pts) + 0.06 for i in range(3)])))
+    for k, sl in enumerate(slats):
+        # box() bakes the transform into the mesh: move the origin to the slat's centre so it can tumble and fall
+        cen = sum((v.co for v in sl.data.vertices), Vector()) / max(1, len(sl.data.vertices))
+        if cen.length > 1e-4:
+            for v in sl.data.vertices:
+                v.co -= cen
+            sl.location = sl.matrix_world @ cen
+        p0 = sl.location.copy()
+        r0 = sl.rotation_euler.copy()
+        dz = (p0.z - zc)
+        for f in range(frame - bulge_frames, frame + 1):
+            u = (f - (frame - bulge_frames)) / bulge_frames
+            dent = 0.28 * u * u * math.exp(-(dz / 0.9) ** 2)            # inward (+x) dent, deepest at the centre
+            sl.location = p0 + Vector((dent, 0, 0))
+            sl.rotation_euler = (r0.x + 0.25 * u * u * math.copysign(1, dz) * math.exp(-(dz / 0.9) ** 2), r0.y, r0.z)
+            sl.keyframe_insert('location', frame=f)
+            sl.keyframe_insert('rotation_euler', frame=f)
+        # burst: the slats near the impact go fastest; the bottom ones skid along the floor
+        near = math.exp(-(dz / 1.1) ** 2)
+        v = Vector((power * (0.45 + 0.55 * near) * rng.uniform(0.8, 1.15), rng.uniform(-1.6, 1.6),
+                    rng.uniform(0.5, 2.8) * near + 0.3))
+        w = Vector((rng.uniform(-9, 9), rng.uniform(-4, 4), rng.uniform(-7, 7))) * (0.4 + near)
+        p, rot = Vector(sl.location), Vector(sl.rotation_euler)
+        half = 0.08
+        f = frame
+        rest = 0
+        while f < frame + 90 and rest < 6:
+            f += 1
+            v.z -= 9.81 / fps
+            p = p + v / fps
+            rot = rot + w / fps
+            if p.z < floor + half:
+                p.z = floor + half
+                if v.z < 0:
+                    v.z = -v.z * 0.25
+                v.x *= 0.72
+                v.y *= 0.72
+                w *= 0.55
+                rot.x *= 0.7                         # settle flat on the floor
+                rot.y *= 0.7
+            for lo, hi in boxes:
+                if lo.x < p.x < hi.x and lo.y < p.y < hi.y and p.z < hi.z:
+                    pen = {0: min(p.x - lo.x, hi.x - p.x), 1: min(p.y - lo.y, hi.y - p.y)}
+                    ax = min(pen, key=pen.get)          # push out along the shallowest side, bounce, lose energy
+                    if ax == 0:
+                        p.x = lo.x if v.x > 0 else hi.x
+                        v.x = -v.x * 0.3
+                    else:
+                        p.y = lo.y if v.y > 0 else hi.y
+                        v.y = -v.y * 0.3
+                    w *= 0.6
+            rest = rest + 1 if v.length < 0.15 else 0
+            sl.location = p
+            sl.rotation_euler = rot
+            sl.keyframe_insert('location', frame=f)
+            sl.keyframe_insert('rotation_euler', frame=f)
+        end = max(end, f)
+    info['shutter_burst'] = (frame, end)
+    return end

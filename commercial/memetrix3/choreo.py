@@ -270,7 +270,12 @@ class Clip:
         # neck and head, last: follow the capture's frame-to-frame motion (continuous by construction), while
         # being eased back inside a natural range (neck 40 deg, head 60 deg from rest). Large capture errors on
         # these joints then show up as a calm head, never as a snap.
-        for bn, lim in ((PRE + 'Neck', 40.0), (PRE + 'Head', 60.0), (PRE + 'LeftShoulder', 25.0), (PRE + 'RightShoulder', 25.0)):
+        # Toes and ankles too (the capture flips them: side_flip's right ankle spins 325 deg in 5 frames), with
+        # speed caps of 10 / 20 deg per frame (kicks stay well under).
+        for bn, lim, vmax in ((PRE + 'Neck', 40.0, None), (PRE + 'Head', 60.0, None), (PRE + 'LeftShoulder', 25.0, None),
+                              (PRE + 'RightShoulder', 25.0, None), (PRE + 'LeftToeBase', 35.0, 10.0),
+                              (PRE + 'RightToeBase', 35.0, 10.0), (PRE + 'LeftFoot', 50.0, 20.0),
+                              (PRE + 'RightFoot', 50.0, 20.0)):
             raw = [l.get(bn) for l in self.local]
             if any(q is None for q in raw):
                 continue
@@ -283,6 +288,8 @@ class Clip:
                     a_ = raw[i - 1]
                     b_ = q if q.dot(a_) >= 0 else -q
                     d = a_.inverted() @ b_
+                    if vmax is not None and d.angle > math.radians(vmax):
+                        d = Quaternion().slerp(d, math.radians(vmax) / d.angle)
                     cur = out[-1] @ d
                     if cur.dot(tgt) < 0:
                         tgt = -tgt
@@ -1396,13 +1403,19 @@ class Fighter:
         fk(arm, hr, hp, loc)
         mats = dict(fk.mats)
         targets = {}
+        # acrobatics: with the torso sideways or upside down (flips, cartwheels, rolls, falls) an ankle near the
+        # floor is not a planted foot - locking it twists the leg through itself. Plant feet only when upright.
+        upright = True
+        if PRE + 'Hips' in mats and PRE + 'Spine2' in mats:
+            ax = mats[PRE + 'Spine2'].translation - mats[PRE + 'Hips'].translation
+            upright = ax.length < 1e-6 or ax.normalized().z > 0.64
         for sd in ('Left', 'Right'):
             fb = PRE + sd + 'Foot'
             if fb not in mats or PRE + sd + 'UpLeg' not in mats or PRE + sd + 'Leg' not in mats:
                 return loc
             ank = mats[fb].translation.copy()
             S = st.setdefault(sd, {'lock': None, 'step': None, 'rel': None})
-            down = ank.z < arm.data.bones[fb].head_local.z + 0.045
+            down = upright and ank.z < arm.data.bones[fb].head_local.z + 0.045
             other = st.get('Right' if sd == 'Left' else 'Left')
             lift = 0.0
             if down:

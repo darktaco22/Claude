@@ -190,9 +190,13 @@ def check(fighters, f0, f1, mesh=True, mesh_every=2, level=1):
             prev[F.name] = w
             # knees / elbows bending the wrong way
             fwd = _chest_dir(F, w)
+            # the test compares the knee with the chest's forward direction: meaningless with the body sideways or
+            # inverted (flips, cartwheels, falls), so only upright (same criterion as choreo's foot contact)
+            ax = (w[PRE + 'Spine2'][0] - w[PRE + 'Hips'][0]) if PRE + 'Spine2' in w and PRE + 'Hips' in w else None
+            upright = ax is None or ax.length < 1e-6 or ax.normalized().z > 0.64
             for sd in ('Left', 'Right'):
                 a, b, c = (w.get(PRE + sd + n) for n in ('UpLeg', 'Leg', 'Foot'))
-                if a and b and c and fwd is not None:
+                if a and b and c and fwd is not None and upright:
                     thigh, shin = b[0] - a[0], c[0] - b[0]
                     # knee bends the natural way when the shin swings back relative to the thigh
                     bend = math.degrees(thigh.angle(shin)) if thigh.length > 1e-5 and shin.length > 1e-5 else 0

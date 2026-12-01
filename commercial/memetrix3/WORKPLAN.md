@@ -56,7 +56,7 @@ the checks below. Never ask the user to review intermediate work.
        red-alarm LED switch, floor hatch, camp corner with the crew placed (Anon on the bed, Michi in the chair).
        Dress it densely (cable runs on the floor, mining rigs on shelves, energy-drink cans, pizza boxes, a
        whiteboard with charts, warning signs, oil stains, scuffed paint, dust in the light shafts).
-2. [ ] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
+2. [x] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
        (bots.py), lunges; shatter effect (cell fracture or pre-split shards + rigid bodies) on hit.
 3. [ ] Raid fight `fights/raid.py`: Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
        run to the hatch. Review 3 passes; impact close-ups.
@@ -70,6 +70,16 @@ the checks below. Never ask the user to review intermediate work.
 7. [ ] Sound: real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
+
+- 2026-12-01 (3): Raid v1 passes review at 9 mild issues (pops 21-32 deg in acrobatics, no contact errors). Fixed:
+  side_flip ankle capture flip (325 deg in 5 frames) -> feet/toes in the clip continuity limiter with speed caps;
+  foot contact and the QA knee test only when the torso is upright (flips/falls). Bots: yaw search in
+  first_contact, bears 1.25 m (an uppercut at 1.08 m cannot reach the face of a 1.0 m bear). Set: Poly Haven
+  scale audit (steel_frame_shelves_01 imported 10x = 21 m tall through the roof; flood_lights is a bundle of ~10
+  variants -> import_ph keep=/height=; gamepad, laptop scaled), shutter burst effect (`sets3.burst_shutter`: bulge,
+  burst, tumble, bounce, rack collisions; box() bakes transforms, so re-origin before physics), wall opening + lit
+  loading bay behind the shutter. NEXT: dress the loading bay; scene3.py raid sequence (set + fighters + bots +
+  burst + red alarm) with cine.py cameras; crane pallet drop; rack-explosion chain (fire/smoke).
 
 - 2026-12-01 (2): Farm polish: rack fronts (open racks with 1U bezels, handles, labels), +exposure, brighter
   fluorescents; story props from the script (roll-up shutter as 18 separate slats, Slerf's hammock, Michi's folding
