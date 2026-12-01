@@ -17,8 +17,18 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 ANON_AT, MICHI_AT = (-0.7, -1.3), (1.7, -0.1)
+T0 = 3.0            # the shutter bursts at 0; the bots need ~3 s to run in from it
+SHUTTER = (-11.3, -4.8)
+ROUTES = {          # run-in paths from the burst shutter (bots appear there), by beat label prefix
+    'bear1': [SHUTTER, (-9.2, -6.5), (-3.2, -6.6)],
+    'bear2': [SHUTTER, (-9.2, -3.0), (-3.1, -3.0)],
+    'bear3': [SHUTTER, (-9.2, -6.5), (1.5, -6.6)],
+    'shark': [SHUTTER, (-9.2, 0.0), (-3.1, 0.0)],
+    'bird1': [SHUTTER + (2.0,), (-7.0, -2.5, 4.6), (-3.0, 2.0, 4.0)],
+    'bird2': [SHUTTER + (2.0,), (-6.0, -5.5, 4.8), (2.0, -4.0, 4.4)],
+}
 BEATS = []
-SIZE = {'003_Hexabear_Art': 1.0, '011_Rectashark_Art': 0.75, '026_Tribird_Art': 0.6}          # (fighter name, segment, limb, bot model, start, arc, label)
+SIZE = {'003_Hexabear_Art': 1.25, '011_Rectashark_Art': 0.75, '026_Tribird_Art': 0.6}          # (fighter name, segment, limb, bot model, start, arc, label)
 
 
 def face(frm, to):
@@ -39,28 +49,28 @@ def build():
     BEATS.clear()
     # --- Anon: bear 1 from the south aisle, bear 2 round the rack ends, bear 3 from the south, the shark from the north
     b1, b2, b3, sh = (-2.4, -6.6), (-2.8, -2.2), (3.0, -2.2), (-2.6, 1.6)
-    A.play(0.0, 'guard', at=ANON_AT, face=face(ANON_AT, b1))
-    A.play(0.55, 'duck_under', face=face(ANON_AT, b1))
-    s = A.play(1.35, 'uppercut', face=face(ANON_AT, b1))
+    A.play(T0 + 0.0, 'guard', at=ANON_AT, face=face(ANON_AT, b1))
+    A.play(T0 + 0.55, 'duck_under', face=face(ANON_AT, b1))
+    s = A.play(T0 + 1.35, 'uppercut', face=face(ANON_AT, b1))
     BEATS.append(('anon', s, 'RightHand', '003_Hexabear_Art', b1, 0.0, 'bear1 uppercut'))
-    s = A.play(2.35, 'hook', face=face(ANON_AT, b2))
+    s = A.play(T0 + 2.35, 'hook', face=face(ANON_AT, b2))
     BEATS.append(('anon', s, 'RightHand', '003_Hexabear_Art', b2, 0.0, 'bear2 hook'))
     A.then('bounce')
-    s = A.play(3.7, 'front_kick', face=face(ANON_AT, b3))
+    s = A.play(T0 + 3.7, 'front_kick', face=face(ANON_AT, b3))
     BEATS.append(('anon', s, 'RightFoot', 'CART', b3, 0.0, 'bear3 cart kick'))
-    s = A.play(5.4, 'spin_kick', face=face(ANON_AT, sh))
+    s = A.play(T0 + 5.4, 'spin_kick', face=face(ANON_AT, sh))
     BEATS.append(('anon', s, 'LeftFoot', '011_Rectashark_Art', sh, 0.0, 'shark spin kick'))
     A.then('guard')
     # --- Michi: wakes into a guard, a bird swoops from the north-west, high kick; side flip; a jump kick at the second
     bd1, bd2 = (-1.8, 3.2, 3.2), (4.6, 3.4, 3.4)
-    M.play(0.0, 'guard', at=MICHI_AT, face=face(MICHI_AT, bd1))
-    s = M.play(1.8, 'high_kick', face=face(MICHI_AT, bd1))
+    M.play(T0 + 0.0, 'guard', at=MICHI_AT, face=face(MICHI_AT, bd1))
+    s = M.play(T0 + 1.8, 'high_kick', face=face(MICHI_AT, bd1))
     BEATS.append(('michi', s, 'RightFoot', '026_Tribird_Art', bd1, 0.8, 'bird1 high kick'))
     M.then('side_flip')
-    s = M.play(4.4, 'jump_kick', face=face(MICHI_AT, bd2))
+    s = M.play(T0 + 4.4, 'jump_kick', face=face(MICHI_AT, bd2))
     BEATS.append(('michi', s, 'LeftFoot', '026_Tribird_Art', bd2, 0.6, 'bird2 jump kick'))
     M.then('guard')
-    return dict(fighters=[A, M], t1=9.0, post=post,
+    return dict(fighters=[A, M], t1=T0 + 9.0, post=post,
                 solve=dict(radius={'anon': 0.3, 'michi': 0.28}, head_r={'anon': 0.24, 'michi': 0.22}))
 
 
@@ -93,10 +103,11 @@ def post(fighters, coll=None, report=True):
             root = root.parent
         b = bots.Bot(arm, model, seed=k)
         t_hit = fr / 30.0
-        b.cycle(0.0, t_hit, 'fly' if arc else 'run', 1.2)
+        b.cycle(0.0, t_hit, 'fly' if arc else 'run', 1.3)
         b.lunge(t_hit - 0.05)
         b.bake(0.0, t_hit + 0.2)
-        sh = bots.meet(root, mesh, tip, fr, start3, arc=arc, seed=k, power=3.5 if arc else 4.5, others=body + [o for o in obstacles if o not in body])
+        sh = bots.meet(root, mesh, tip, fr, start3, arc=arc, seed=k, power=3.5 if arc else 4.5, others=body + [o for o in obstacles if o not in body],
+                       via=ROUTES.get(label.split()[0]), speed=6.0 if arc else 4.2)
         if report:
             print('BEAT %-18s frame %3d tip (%.2f %.2f %.2f) first contact %.3f m from the tip%s' % (
                 label, fr, tip.x, tip.y, tip.z, bots.meet.last_gap,

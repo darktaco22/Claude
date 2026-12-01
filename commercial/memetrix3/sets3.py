@@ -79,8 +79,11 @@ def box(name, size, loc, m, c, rot=(0, 0, 0), bevel=0.0):
     return link(ob, c)
 
 
-def import_ph(name, loc, rot=(0, 0, 0), scale=1.0, c=None):
-    """Import a Poly Haven glTF model; returns its parent empty (all parts parented under it)."""
+def import_ph(name, loc, rot=(0, 0, 0), scale=1.0, c=None, keep=None, height=None):
+    """Import a Poly Haven glTF model; returns its parent empty (all parts parented under it).
+    keep: name substrings - multi-variant assets (e.g. flood_lights holds ~10 lamp variants laid out side by side):
+    only matching parts are kept, re-centred on the root (x, y) and stood on the floor.
+    height: scale so the model is this tall (some assets import at the wrong scale: shelves_01 came in 10x)."""
     d = os.path.join(EXT, 'polyhaven', name)
     gl = [f for f in os.listdir(d) if f.endswith('.gltf')] if os.path.isdir(d) else []
     if not gl:
@@ -89,11 +92,28 @@ def import_ph(name, loc, rot=(0, 0, 0), scale=1.0, c=None):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=os.path.join(d, gl[0]))
     new = [o for o in bpy.data.objects if o not in before]
+    if keep:
+        for o in list(new):
+            if o.type == 'MESH' and not any(k in o.name for k in keep):
+                new.remove(o)
+                bpy.data.objects.remove(o)
     root = bpy.data.objects.new(name + '_root', None)
     bpy.context.scene.collection.objects.link(root)
     for o in new:
         if o.parent is None:
             o.parent = root
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(b) for o in new if o.type == 'MESH' for b in o.bound_box]
+    if pts and (keep or height):
+        lo = Vector([min(p[i] for p in pts) for i in range(3)])
+        hi = Vector([max(p[i] for p in pts) for i in range(3)])
+        if keep:                                       # re-centre the kept variant on the root, on the floor
+            shift = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+            for o in new:
+                if o.parent is root:
+                    o.location -= shift
+        if height:
+            scale *= height / max(1e-6, hi.z - lo.z)
     root.location = loc
     root.rotation_euler = Euler(rot)
     root.scale = (scale, scale, scale)
@@ -225,11 +245,12 @@ def build_server_farm(origin=(0, 0, 0), seed=7):
     P = {}
     P['crane'] = import_ph('overhead_crane', (ox + 2.0, oy, oz + H - 1.6), c=c)
     for k, (x, y, r) in enumerate([(-11, -7, 0.6), (11, 7, 3.6), (-11, 7, -0.6)]):
-        import_ph('flood_lights', (ox + x, oy + y, oz), rot=(0, 0, r), c=c)
+        import_ph('flood_lights', (ox + x, oy + y, oz), rot=(0, 0, r), c=c,
+                  keep=('standing_double_a',) if k != 1 else ('standing_single_',))
     P['gen'] = import_ph('portable_generator', (ox + 9.5, oy + 5.5, oz), rot=(0, 0, 1.2), c=c)
     P['cart'] = import_ph('tool_cart', (ox + 1.2, oy - 2.6, oz), rot=(0, 0, 0.4), c=c)
     import_ph('industrial_storage_cart', (ox + 4.5, oy + 4.0, oz), rot=(0, 0, -0.3), c=c)
-    sh = import_ph('steel_frame_shelves_01', (ox - 11.3, oy - 2.0, oz), rot=(0, 0, math.pi / 2), c=c)
+    sh = import_ph('steel_frame_shelves_01', (ox - 11.3, oy - 1.6, oz), rot=(0, 0, math.pi / 2), c=c, height=2.1)
     if sh:
         dupli(sh, (ox - 11.3, oy + 0.2, oz), (0, 0, math.pi / 2), c)
     import_ph('steel_frame_shelves_02', (ox + 11.3, oy - 3.0, oz), rot=(0, 0, -math.pi / 2), c=c)
@@ -253,7 +274,7 @@ def build_server_farm(origin=(0, 0, 0), seed=7):
     import_ph('plastic_crate_01', (ox - 10.2, oy - 6.8, oz), c=c)
     # the crew's corner: monitor desk, laptop, camp bed, folding stool, hammock between two racks
     desk = import_ph('metal_office_desk', (ox + 3.6, oy - 0.6, oz), rot=(0, 0, math.pi), c=c)
-    import_ph('classic_laptop', (ox + 3.6, oy - 0.55, oz + 0.76), rot=(0, 0, math.pi), c=c)
+    import_ph('classic_laptop', (ox + 3.6, oy - 0.55, oz + 0.76), rot=(0, 0, math.pi), c=c, scale=0.55)
     import_ph('folding_wooden_stool', (ox + 3.4, oy - 1.4, oz), c=c)
     for k in range(3):                                  # wall of monitors on the desk (glowing charts)
         scr = mat('monitor_glow%d' % k, (0.0, 0.0, 0.0), rough=0.2, emit=(0.15, 0.9, 0.35) if k != 1 else (0.9, 0.15, 0.1),
@@ -507,7 +528,7 @@ def dress_server_farm(info, seed=11):
                                           ('sign_voltage.png', (-6.0, 7.83, 2.1), (math.pi / 2, 0, math.pi))]):
         plane('sign%d' % k, (0.6, 0.42), (ox + loc[0], oy + loc[1], oz + loc[2]), rot, img_mat('sign_' + png, png, rough=0.5), c)
     # --- props everywhere they would end up
-    for name, loc, r in [('korean_fire_extinguisher_01', (-11.6, -4.6, 0.0), 1.57), ('korean_fire_extinguisher_01', (11.6, 2.4, 0.0), -1.57),
+    for name, loc, r in [('korean_fire_extinguisher_01', (-11.6, -2.75, 0.0), 1.57), ('korean_fire_extinguisher_01', (11.6, 2.4, 0.0), -1.57),
                          ('WetFloorSign_01', (-1.5, -6.8, 0.0), 0.4), ('metal_toolbox', (1.25, -2.6, 0.9), 0.2),
                          ('cardboard_box_01', (9.9, -6.6, 0.0), 0.3), ('cardboard_box_01', (10.4, -6.7, 0.0), -0.4),
                          ('cardboard_box_01', (10.1, -6.6, 0.42), 0.1), ('ladder_sectioned_01', (11.4, -1.2, 0.0), -1.57),
@@ -522,7 +543,8 @@ def dress_server_farm(info, seed=11):
                          ('can_rusted', (6.8, 6.6, 0.0), 0.0), ('industrial_wall_lamp', (-11.8, -1.0, 3.2), 1.57),
                          ('industrial_wall_lamp', (11.8, 4.0, 3.2), -1.57), ('caged_hanging_light', (2.2, -0.4, 4.2), 0.0),
                          ('caged_hanging_light', (-5.2, 0.0, 4.2), 0.0)]:
-        import_ph(name, (ox + loc[0], oy + loc[1], oz + loc[2]), rot=(0, 0, r), c=c)
+        import_ph(name, (ox + loc[0], oy + loc[1], oz + loc[2]), rot=(0, 0, r), c=c,
+                  scale={'gamepad': 0.38}.get(name, 1.0))     # gamepad imports ~2.5x too big
     # --- the crew's mess: energy drinks, pizza boxes, papers, mugs
     cans = [img_mat('can_' + n, n, rough=0.25, metal=0.6) for n in ('can_green.png', 'can_blue.png', 'can_red.png')]
     spots = [(2.8, -0.6, 0.77), (3.3, -0.4, 0.77), (4.6, -0.95, 0.77), (0.7, 2.2, 0.0), (1.9, 2.0, 0.0), (5.2, 0.4, 0.0),

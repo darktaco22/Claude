@@ -463,7 +463,7 @@ def _world_mesh(ob, dg):
     return v, f
 
 
-def first_contact(mesh, end0, u, frame, others, tip, arc=False, back=None, patch=0.10):
+def first_contact(mesh, end0, u, frame, others, tip, arc=False, back=None, patch=0.10, pivot=None):
     """Where the bot must stop so that the FIRST thing it touches, travelling along u, is the strike tip.
 
     With the bot posed at `frame` and its root at end0, try approach lines shifted sideways (and vertically for
@@ -471,11 +471,12 @@ def first_contact(mesh, end0, u, frame, others, tip, arc=False, back=None, patch
     (rays from the bot's vertices forward and from the others' vertices backward). Pick the line whose first
     contact point is nearest the tip. Returns (end, contact_point, miss) with miss = distance from the tip."""
     from mathutils.bvhtree import BVHTree
+    from mathutils import Matrix
     sc = bpy.context.scene
     sc.frame_set(frame)
     dg = bpy.context.evaluated_depsgraph_get()
-    bv, bf = _world_mesh(mesh, dg)
-    bot_bvh = BVHTree.FromPolygons(bv, bf)
+    bv0, bf = _world_mesh(mesh, dg)
+    pivot = Vector(pivot) if pivot is not None else sum(bv0, Vector()) / len(bv0)
     ov, of = [], []
     for ob in others:
         v, f = _world_mesh(ob, dg)
@@ -485,13 +486,25 @@ def first_contact(mesh, end0, u, frame, others, tip, arc=False, back=None, patch
     oth_bvh = BVHTree.FromPolygons(ov, of)
     if back is None:                     # far enough back to clear both objects whatever the first guess
         ext = lambda pts: max(p.dot(u) for p in pts) - min(p.dot(u) for p in pts)
-        back = 0.3 + ext(bv) + ext(ov)
+        back = 0.3 + ext(bv0) + ext(ov)
     side = Vector((-u.y, u.x, 0)).normalized()
     up = u.cross(side).normalized()
-    offs = [side * a for a in (0, 0.07, -0.07, 0.14, -0.14, 0.21, -0.21, 0.28, -0.28, 0.36, -0.36)]
+    offs = [side * a for a in (0, 0.035, -0.035, 0.07, -0.07, 0.105, -0.105, 0.14, -0.14, 0.21, -0.21, 0.28, -0.28,
+                               0.36, -0.36)]
     if arc:
         offs += [side * a + up * b for a in (0, 0.1, -0.1, 0.2, -0.2) for b in (0.08, -0.08, 0.16, -0.16, 0.25, -0.25)]
     best = None
+    for dyaw in (0.0, 0.12, -0.12, 0.24, -0.24):         # a slight turn changes which face meets the blow
+        R = Matrix.Rotation(dyaw, 3, 'Z')
+        bv = [pivot + R @ (v - pivot) for v in bv0]
+        bot_bvh = BVHTree.FromPolygons(bv, bf)
+        best = _scan(bv, bot_bvh, ov, oth_bvh, offs, u, back, tip, end0, best, dyaw, pivot)
+    if best is None:
+        return end0, tip, 1e9, 0.0
+    return best[1], best[2], best[3], best[4]
+
+
+def _scan(bv, bot_bvh, ov, oth_bvh, offs, u, back, tip, end0, best, dyaw, pivot):
     for o in offs:
         sh = o - u * back
         t, cp = 1e9, None
@@ -506,16 +519,14 @@ def first_contact(mesh, end0, u, frame, others, tip, arc=False, back=None, patch
         if cp is None:
             continue
         miss = (cp - tip).length
-        score = miss + 0.15 * o.length
+        score = miss + 0.15 * o.length + 0.05 * abs(dyaw)
         if best is None or score < best[0]:
-            best = (score, end0 + sh + u * t, cp, miss)
-    if best is None:
-        return end0, tip, 1e9
-    return best[1], best[2], best[3]
+            best = (score, end0 + sh + u * t, cp, miss, dyaw)
+    return best
 
 
 def meet(root, mesh, contact, frame, start, arc=0.0, fps=30, t_travel=None, shatter_on_hit=True, others=None,
-         **kw):
+         via=None, speed=4.0, **kw):
     """Key `root` to travel from `start` so that the bot's skin touches `contact` (a world point: the fist or foot
     of a strike) exactly on `frame`; optional upward `arc` (m) for swooping birds. Then shatter it there.
     The fighter's blow is fixed first (choreo solve + bake); the bot is placed to meet it, so contact is exact."""
@@ -556,9 +567,12 @@ def meet(root, mesh, contact, frame, start, arc=0.0, fps=30, t_travel=None, shat
     if others:
         key(end)
         u = (end - start).normalized()
-        end, cp, gap = first_contact(mesh, end, u, frame, others, contact, arc=bool(arc))
+        bpy.context.view_layer.update()
+        end, cp, gap, dyaw = first_contact(mesh, end, u, frame, others, contact, arc=bool(arc),
+                                           pivot=root.matrix_world.translation.copy())
         if not arc:
             end.z = start.z
+        yaw += dyaw
         key(end)
     else:
         for _ in range(5):                # no bodies given: close the skin gap onto the contact point
@@ -571,6 +585,25 @@ def meet(root, mesh, contact, frame, start, arc=0.0, fps=30, t_travel=None, shat
                 break
             end = end + g
     meet.last_gap = gap
+    # the run-in before the charge: along `via` (first point = where it appears, e.g. the burst shutter) to start,
+    # keyed backwards from f0 at `speed`, each leg facing its direction of travel
+    if via:
+        pts = [Vector((p[0], p[1], p[2] if len(p) > 2 else start.z)) for p in via] + [start]
+        f = f0
+        prev = yaw
+        for a_, b_ in reversed(list(zip(pts[:-1], pts[1:]))):
+            n = max(1, int(round((b_ - a_).length / speed * fps)))
+            dv = b_ - a_
+            yl = root.get('rz0', 0.0) + math.atan2(dv.y, dv.x) + math.pi / 2 + (yaw - (root.get('rz0', 0.0) + math.atan2(flat.y, flat.x) + math.pi / 2))
+            yl += 2 * math.pi * round((prev - yl) / (2 * math.pi))      # unwrap: never spin the long way
+            prev = yl
+            for i in range(n, -1, -1):
+                root.location = a_.lerp(b_, i / n)
+                root.rotation_euler.z = yl
+                root.keyframe_insert('location', frame=f - (n - i))
+                root.keyframe_insert('rotation_euler', frame=f - (n - i))
+            f -= n
+        f0 = f
     # hidden until it enters
     objs = [root] + list(root.children_recursive)
     for ob in objs:
