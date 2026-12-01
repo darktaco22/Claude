@@ -38,6 +38,7 @@ choreo.solve(F, 0.0, D['t1'], report=False, **D['solve'])
 ROOF_H = 0.12 + 3.1                                       # build_train: gap + H
 info = sets3.build_maglev_run(origin=(0, 0, -ROOF_H), f0=1, f1=int(D['t1'] * 30) + 30)
 beats = roof.post(F)
+print('SPARKS', sets3.rail_sparks(info, 1, int(D['t1'] * 30) + 1))
 sc = bpy.context.scene
 sc.frame_start, sc.frame_end = 1, int(D['t1'] * 30) + 1
 sc.render.fps = 30

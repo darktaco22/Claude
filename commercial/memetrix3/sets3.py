@@ -1467,3 +1467,49 @@ def build_maglev_run(origin=(0, 0, 0), speed=45.0, f0=1, f1=900, half=180.0, see
         info['scroll'].append(rg)
     info['speed'] = speed
     return info
+
+
+def rail_sparks(info, f0, f1, every=2, per=8, seed=9, fps=30):
+    """Sparks spraying off the guideway under the moving train: every `every` frames, `per` sparks leave a random
+    point under the cars' skirts, thrown back along -y (the world streams past at speed) with a little outward and
+    upward kick, falling, dying in 0.2-0.4 s. Stretched emissive streaks sharing one mesh (cheap); motion blur does
+    the rest. Returns the number of sparks."""
+    rng = random.Random(seed)
+    c = coll('SET_maglev')
+    tr = info['train']
+    base_z = tr['roof_z'] - 3.1 - 0.12 + 0.05             # the skirt bottom
+    m = mat('spark', (0.0, 0.0, 0.0), emit=(1.0, 0.55, 0.15), strength=90.0)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.4, vertices=6)
+    proto = bpy.context.object
+    proto.data.materials.append(m)
+    me = proto.data
+    bpy.data.objects.remove(proto)
+    n_cars, L = tr['cars'], tr['car_len']
+    n = 0
+    for f in range(f0, f1, every):
+        for _ in range(per):
+            k = rng.randrange(n_cars)
+            y = -k * (L + 0.9) + rng.uniform(-L / 2 + 0.5, L / 2 - 0.5)
+            x = rng.choice((-1, 1)) * rng.uniform(1.3, 1.6)      # the skirt edges: they spray out past the beam
+            ob = bpy.data.objects.new('spark', me)
+            c.objects.link(ob)
+            v = Vector((math.copysign(rng.uniform(2.0, 5.0), x), -info['speed'] * rng.uniform(0.25, 0.6),
+                        rng.uniform(1.0, 4.0)))
+            life = int(rng.uniform(0.2, 0.4) * fps)
+            p = Vector((x, y, base_z))
+            ob.rotation_mode = 'QUATERNION'
+            ob.hide_render = True
+            ob.keyframe_insert('hide_render', frame=f - 1)
+            ob.hide_render = False
+            ob.keyframe_insert('hide_render', frame=f)
+            for i in range(life + 1):
+                ob.location = p
+                ob.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(v.normalized())
+                ob.keyframe_insert('location', frame=f + i)
+                ob.keyframe_insert('rotation_quaternion', frame=f + i)
+                v.z -= 9.81 / fps
+                p = p + v / fps
+            ob.hide_render = True
+            ob.keyframe_insert('hide_render', frame=f + life + 1)
+            n += 1
+    return n

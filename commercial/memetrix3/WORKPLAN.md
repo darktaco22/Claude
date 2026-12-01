@@ -71,6 +71,11 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (19, autopilot 22:10): Rail sparks (`sets3.rail_sparks`: emissive streaks from the skirt edges, thrown
+  back with the world's speed, outward/up kick, gravity, 0.2-0.4 s life; one shared mesh) wired into scene3_roof;
+  first version was hidden under the body/beam -> spawn at the edges, stronger kick, brighter. NEXT: wind on
+  fur/cloth (Michi's cape), Swordcat on the rear car, Octozilla + candle flight, station boarding, seq-2 sound.
+
 - 2026-12-01 (18): Roof fight review 14 -> 3 mild issues (cartwheel_flip has a 139-deg leg glitch at its start ->
   side_flip; knee travel 0.4). Roof animatic v3 (9.4 s, hips within 0.53 m of the centre line) previewed to the user.
   NEXT: wind on fur/cloth, rail sparks, the bot kicked into a sponsor ring, Swordcat on the rear car, Octozilla and
