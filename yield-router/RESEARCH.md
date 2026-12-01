@@ -804,3 +804,11 @@ only the hedge/lend split changes, the coin share is now left alone instead of b
 Conclusion: the overrides that looked smart did not generalise; they came mostly from recognised periods (memory or
 luck). The allocator rule stays as is. Judgment is still tested on the honest track (Jul-Sep 2026: after the
 model's training data, real headlines and most-viewed Wikipedia articles allowed) and live, daily.
+
+### Cycle 2026-12-01 18:34
+Trades since last cycle: BUY PAWS $50 (17:14, Know Your Meme 'Snow Leopard Paws At You'). Shadows: 0 finished yet
+(first ones finish ~24h after 14:37); no segment rule qualifies. Runner post-mortem: 2 runners, both blind spots
+(SLOP: launched off a 7k-view X post; geeg: no story), nothing in common to source. Allocator book $1,000.01 vs live
+SOL book $1,003.01 (day 1, both hedged/lending). Action runs all succeeded; no allocator/pump-short errors.
+Done this cycle (see Round 21-22): daily allocator backtest + paper book, blind decision test, GDELT coverage fix.
+No rule change: not enough evidence.
