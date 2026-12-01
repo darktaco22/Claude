@@ -820,3 +820,27 @@ STONKINU -$13.09 (stopped out 8 minutes after the buy). The 7th (NIO, -$12.68) w
 since filtered. The runner backtests showed chasing only pays in a hot meme market; the narrative sleeve did not
 apply that to revivals. Change: when the market is cold, revivals are shadow-only (still followed by every shadow
 variant, so the data can bring them back). News and viral-meme picks still trade. This only tightens entries.
+
+### 2026-12-01 19:45: missed CLAUDIA, fast theme watch added
+User asked why the system missed CLAUDIA (2j5SaS7x...). It was found and passed every safety check at 18:26, but:
+the move was 0.0071 -> 0.0154 in 15 minutes from 18:00 (peak 0.0239 at 18:15-18:30), and the scan runs every ~20
+minutes, so it was seen after the move (+4% since); it was labeled 'revival' (no news) although 'claude'/'anthropic'
+were top topics all day (Claudia is an AI popstar: songs 'Clodyssey', 'Fable'), because topic matching needs the whole
+word; and all 5 narrative slots were held by flat positions (ZEC flat for 20h).
+Changes (live_paper.py):
+- fast_watch: every 2 minutes, Jupiter's 5-minute trending/traded/organic lists; a coin whose name shares a stem with
+  a top-25 topic ('claude' -> 'claud' matches Claudia) that is up >= 8% in 5 minutes, <= 150% in 1h, with net buyers,
+  mint & freeze authority off, liquidity >= $50k, top holders <= 35%, organic score high/medium -> buy $50 at once
+  (own 3 slots; exits: stop -20%, half at +25%, rest trails 10%, 24h). Tokenized stocks excluded. Every signal also
+  goes to the shadow books.
+- revivals whose name stem matches a top topic count as theme coins (not 'revival').
+- dead money: when narrative slots are full and a new pick passes, the oldest position 6h+ old within +/-5% is sold.
+Dry run: Claudia -> 'claude'; ZEC, TRUMP and Anthropic PreStocks rejected by the safety checks.
+
+### Honest track of the blind test (Jul-Sep 2026, after the model's training data; real headlines + top Wikipedia)
+14 cases (10 with 90 days of outcome). The worker followed the rule in every case (no overrides), so judgment added
+nothing here. The rule itself did badly in this stretch: hedged through the Jul-Aug rally (hold +22..+49% over 90d),
+then released to 100% coin on 08-31 just before a -24% (BTC) / -30% (SOL) fall. 90d average: rule -4.3%, live plan
+mix +1.3%, hold +14.2%. One whipsaw period, against a 54-start backtest that favours the rule; the live allocator
+book vs the live SOL book will keep measuring it. Candidate fix to test next: confirmation before the release (e.g.
+both averages rising, or N days above), checked across all 54 starts plus this period.

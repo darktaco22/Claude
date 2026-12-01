@@ -12,7 +12,7 @@ Same rules as the runner book (flow_book.py), run at trading speed:
 State: live/live_paper.json; log: live/live_paper_log.md (own folder; the hourly Action owns tracker_data/).
 Stops cleanly before RENDER_BUDGET-style budget (LIVE_BUDGET seconds, default 6600) and exits 3 = run again.
 """
-import json, os, sys, time, math, subprocess, datetime as dt, traceback
+import re, json, os, sys, time, math, subprocess, datetime as dt, traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')   # own folder: the hourly Action owns tracker_data/
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
@@ -177,6 +177,72 @@ def add_shadows(S, nar):
     shadow.save(SH)
 
 
+# ---------- fast theme watch: catch a coin tied to a top topic in its first minutes (CLAUDIA, 12-01: +118% in 15 min) ----------
+STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
+FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
+
+
+def stems(topics):
+    """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Words of 5+ letters only."""
+    out = {}
+    for t in topics:
+        for w in re.findall(r'[a-z]{5,}', t.lower()):
+            out.setdefault(w[:-1] if len(w) >= 6 else w, t)
+    return out
+
+
+def theme_of(name, sym, st):
+    words = re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())
+    for stem, topic in st.items():
+        if any(w.startswith(stem) for w in words): return topic
+    return None
+
+
+def fast_watch(S):
+    st = S.get('fast_stems') or {}
+    if not st: return
+    seen = S.setdefault('fast_seen', {})
+    n = sum(1 for p in S['positions'].values() if p['kind'] == 'fast')
+    toks = {}
+    for l in ('toptrending/5m', 'toptraded/5m', 'toporganicscore/5m'):
+        try: d = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100'], capture_output=True, text=True).stdout)
+        except Exception: continue
+        for t in d if isinstance(d, list) else []:
+            if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
+    for m, t in toks.items():
+        name, sym = t.get('name') or '', t.get('symbol') or ''
+        if m in S['positions'] or now() - seen.get(m, 0) < 6 * 3600 or any(w in name.lower() for w in STOCK_WORDS): continue
+        if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or t.get('isVerified') is None: continue
+        topic = theme_of(name, sym, st)
+        if not topic: continue
+        c5, c1 = (t.get('stats5m') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
+        a = t.get('audit') or {}; nb = (t.get('stats5m') or {}).get('numNetBuyers') or 0
+        if c5 < FAST['min_5m'] or c1 > FAST['max_1h'] or nb <= 0: continue
+        seen[m] = now()
+        why = f"fast theme '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
+        fails = [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
+                                  (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
+                                  (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
+                                  (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium'))) if bad]
+        if fails: event(S, f'skip {why}: ' + ', '.join(fails)); continue
+        if n >= FAST['slots']: event(S, f'skip {why}: fast slots full'); continue
+        open_pos(S, 'fast', m, sym, FAST['usd'], why)
+        if m in S['positions']:
+            S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
+            try:
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, topic=topic)), buy_fill(m, 50))
+            except Exception: pass
+
+
+def free_slot(S, kind):
+    """Dead money: when every slot of this kind is full, sell the oldest position that is 6h+ old and within +/-5%."""
+    old = [(p['t'], m) for m, p in S['positions'].items() if p['kind'] == kind and now() - p['t'] >= 6 * 3600
+           and abs(p.get('last_ret', 0)) <= 0.05 and not p['half']]
+    if not old: return False
+    m = min(old)[1]; p = S['positions'][m]
+    close_part(S, m, 1.0, p['usd'] * (1 + p.get('last_ret', 0)), 'dead money: flat 6h+, slot freed'); return True
+
+
 def scan(S):
     import flow_scanner as FS, social_scan, narrative_scan, flow_book
     # keep this session's scan snapshots and caches out of tracker_data/ (the hourly GitHub Action writes there)
@@ -196,7 +262,15 @@ def scan(S):
     nar = narrative_scan.scan()
     try: add_shadows(S, nar)
     except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
+    S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]])
+    st = S['fast_stems']
+    for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
+        tp = x['topic'] == 'revival' and theme_of(x.get('name') or '', x['sym'], st)
+        if tp: x['topic'], x['link'] = tp, f"name stem matches '{tp}'"
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
+    want = [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
+            and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and (hot or x['topic'] != 'revival')]
+    while want and n_nar >= R['nar_slots'] and free_slot(S, 'narrative'): n_nar -= 1
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150
               and (hot or x['topic'] != 'revival')][:max(0, R['nar_slots'] - n_nar)]:   # cold market: no-news revivals are shadow-only (live: 2 won / 5 lost, -$35)
@@ -254,6 +328,7 @@ def main():
         try:
             if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
             check_positions(S, rows)
+            fast_watch(S)
             shadow.update(SH, sell_value); shadow.save(SH)
             accrue_interest(S, last_i); last_i = now()
         except Exception:
