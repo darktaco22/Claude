@@ -25,9 +25,29 @@ gen funny cute baby king queen life world dark light song songs girl boy guy guy
 real fake game games time year week today new old big small best good bad""".split())
 
 
+def chains(topics):
+    """Rejoin phrases the extractor split: 'grand theft' + 'theft auto' -> 'grand theft auto'."""
+    two = [t for t in topics if len(t.split()) == 2]
+    out = []
+    for a in two:
+        for b in two:
+            if a != b and a.split()[1] == b.split()[0]: out.append(f"{a} {b.split()[1]}")
+    return out
+
+
+def acronyms(topics):
+    """Initials of 3+ word names: 'grand theft auto' -> 'gta' (coins use them: GTA, GTA6, GTAVI)."""
+    out = {}
+    for t in list(topics) + chains(topics):
+        ws = [w for w in re.findall(r'[a-z]+', t.lower()) if w not in ('of', 'the', 'and', 'a', 'in', 'on', 'for', 'to')]
+        if len(ws) >= 3: out.setdefault(''.join(w[0] for w in ws), t if len(t.split()) >= 3 else t)
+    return out
+
+
 def stems(topics):
     """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Only distinctive words:
-    4+ letters, not a common English word or a generic meme word ('memes' in a meme title matched 'GTA memes')."""
+    4+ letters, not a common English word or a generic meme word ('memes' in a meme title matched 'GTA memes').
+    Acronyms of 3+ word names are added as exact words ('gta' for 'grand theft auto')."""
     try:
         import narrative_scan as N; common = N.COMMON | N.STOP
     except Exception: common = set()
@@ -37,13 +57,19 @@ def stems(topics):
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
+    for a, t in acronyms(topics).items():
+        out.setdefault('=' + a, t)                                # '=' marks an exact-word match
     return out
 
 
 def theme_of(name, sym, st):
-    words = re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())
+    raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
+    exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3}
+    words = [w for w in re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())]
     for stem, topic in st.items():
-        if any(w.startswith(stem) for w in words): return topic
+        if stem.startswith('='):
+            if stem[1:] in exact: return topic
+        elif any(w.startswith(stem) for w in words): return topic
     return None
 
 
@@ -90,7 +116,8 @@ PROMPT = """You match Solana memecoins to the news, memes and trends they are a 
 after a person, product, meme, animal or event in the news, usually NOT with the exact name: nicknames, puns, a
 character or product tied to it, an in-joke from the story (e.g. an AI popstar 'Claudia' with a song 'Fable' is a
 play on Anthropic's Claude; 'MAGA', '47' or 'Donald' coins are Trump plays; a coin named after an animal in a viral
-video is a play on that video). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
+video is a play on that video; 'GTA' coins are Grand Theft Auto plays, abbreviations and initials count; a topic
+split into pieces like 'grand theft' and 'theft auto' is one name). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
 are trending, an 'artificial intelligence' coin rides the AI wave (link it to the closest topic and say 'AI wave');
 seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
 would see the connection.

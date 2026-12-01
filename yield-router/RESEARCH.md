@@ -1014,3 +1014,11 @@ Fix (theme_linker.stems): words from multi-word topics must be distinctive: no c
 generic meme words (meme, coin, token, official, viral, rage, male, gen, ...); one-word topics keep their word
 (christmas, senate). Checked: GTA memes -> no match; Claudia -> claude; Christmas Dog -> christmas; Musk Four -> elon
 musk. GTA sold at 22:29 (+$1.13).
+
+### 2026-12-01 22:45: correction: GTA memes was a real theme play (GTA 6)
+Owner: "GTA memes" plays on GTA 6 (huge game launch two weeks ago). Our topics carried it ('grand theft', 'theft auto'
+from Google News and Wikipedia), but name matching could not see GTA = Grand Theft Auto, and the phrase extractor
+split the name in two. It matched only by accident through 'memes'; selling it as a wrong match was my mistake.
+Fix (theme_linker): overlapping two-word topics are rejoined ('grand theft' + 'theft auto' -> 'grand theft auto');
+initials of 3+ word names match coin words exactly ('gta' matches GTA, GTA6, GTAVI; 'nfl' = national football
+league); the meaning prompt names abbreviations too. Generic words stay excluded.
