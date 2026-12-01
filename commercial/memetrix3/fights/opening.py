@@ -49,25 +49,54 @@ def place(F, info):
     # Michi dozing in the chair, turned toward the bed
     M.play(0.0, 'sit_chin', at=(chair.x, chair.y), face=yaw_to((chair.x, chair.y), (bed.x, bed.y)), speed=0.7)
     M.then('sit_chin', speed=0.7)
-    # Mensa stands at the monitors ("not turning"): long legs make a human seated pose sit on the desk
-    N.play(0.0, 'stand_idle', at=(desk.x - 0.2, desk.y - 0.95), face=math.pi, speed=0.8)
-    for _ in range(4):
-        N.then('stand_idle', speed=0.8)
-    # Slerf in the hammock: lying along it (+y), sunk into the sag
-    S.play(0.0, 'lie_back', at=(hm.x, hm.y - 0.45), face=math.pi / 2, speed=0.25)     # along the hammock
-    S.arm.location.z = hm.z - o.z
+    # Mensa (a four-legged rig: human mocap does not fit him) loops his own game idle at the monitors, facing them
+    game_pose(N.arm, 'mensa:idle', (desk.x - 0.2, desk.y - 1.05, o.z), math.pi, loop=True)
+    # Slerf holds the end of his game 'die' clip (lying) in the hammock, turned along it
+    game_pose(S.arm, 'slerf:die', (hm.x, hm.y, hm.z), math.pi / 2, hold_end=True)   # long axis along the hammock
+    del F['mensa'], F['slerf']                            # not solved by choreo
+    F['_staged'] = (N, S)
     return F
+
+
+def game_pose(arm, action, loc, yaw, loop=False, hold_end=False):
+    """Play one of the rig's own game clips through the NLA: looped (idles) or held on its last frame (poses)."""
+    act = bpy.data.actions[action]
+    arm.animation_data_create()
+    arm.animation_data.action = None
+    tr = arm.animation_data.nla_tracks.new()
+    f0, f1 = act.frame_range
+    if hold_end:
+        st = tr.strips.new(action, 1, act)
+        st.action_frame_start, st.action_frame_end = f1 - 1, f1
+        st.frame_end = 2
+        st.extrapolation = 'HOLD'
+    else:
+        st = tr.strips.new(action, 1, act)
+        st.repeat = 12 if loop else 1
+        st.extrapolation = 'HOLD'
+    arm.location = loc
+    arm.rotation_mode = 'XYZ'
+    arm.rotation_euler.z = yaw
+    return st
 
 
 def settle_hammock(F, info, frame=30):
     """Lower Slerf until his lowest skin point rests 2 cm into the hammock's sag."""
     sc = bpy.context.scene
     sc.frame_set(frame)
-    S = F['slerf'].arm
+    S = F['_staged'][1].arm
     dg = bpy.context.evaluated_depsgraph_get()
-    low = min((ob.evaluated_get(dg).matrix_world @ v.co).z for ob in S.children_recursive if ob.type == 'MESH'
-              for v in ob.evaluated_get(dg).to_mesh().vertices)
+    pts = [ob.evaluated_get(dg).matrix_world @ v.co for ob in S.children_recursive if ob.type == 'MESH'
+           for v in ob.evaluated_get(dg).to_mesh().vertices]
+    low = min(p.z for p in pts)
+    cx = (min(p.x for p in pts) + max(p.x for p in pts)) / 2
+    cy = (min(p.y for p in pts) + max(p.y for p in pts)) / 2
+    # the game 'die' clip carries root motion (he falls back ~1.5 m): centre the body over the hammock first
+    S.location.x += info['hammock'].x - cx
+    S.location.y += info['hammock'].y - cy
     S.location.z += (info['hammock'].z - 0.07) - low
+    print('OPENING Slerf extent x %.2f y %.2f' % (max(p.x for p in pts) - min(p.x for p in pts),
+                                                   max(p.y for p in pts) - min(p.y for p in pts)))
     print('OPENING Slerf lowest point %.2f -> %.2f' % (low, info['hammock'].z - 0.07))
 
 
