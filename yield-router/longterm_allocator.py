@@ -110,6 +110,7 @@ def _features(M, asset, d):
              hype=ratio(M['att'][asset] or M['att']['crypto'], d) or ratio(M['att']['crypto'], d),
              mvrv=M['mvrv'].get(d - 1), hi365=max(px.get(d - k, 0) for k in range(1, 366)))
     f['dd'] = 1 - p / f['hi365'] if f['hi365'] else 0
+    f['ma200_prev'] = avg(px, d - 14, 200)
     return f
 
 
@@ -242,13 +243,51 @@ def p_sp_contra(f, st):
     return p_live(f, dict(st, stages=min(3, st['stages'] + st.get('contra', 0))))
 
 
+# ---- candidates from the blind test (blind_test.py): patterns in the worker's overrides that beat the rule ----
+def base_release(f, st):
+    return mix(spot=1) if up(f) and up50(f) else p_live(f, st)
+
+
+def p_r_funding(f, st):
+    """Release rule; outside the release, the hedge moves to USDC lending while shorts pay funding (7d < 0)."""
+    m = base_release(f, st)
+    if m['hedge'] and f['fund7'] < 0: m = mix(spot=m['spot'], lend=m['lend'] + m['hedge'])
+    return m
+
+
+def p_r_dip(f, st):
+    """Release rule; a dip under the 50-day while above a rising 200-day keeps half the book in the coin."""
+    m = base_release(f, st)
+    rising = f.get('ma200_prev') and f['ma200'] > f['ma200_prev']
+    if up(f) and not up50(f) and rising and m['spot'] < 0.5:
+        rest = 1 - 0.5; tot = m['hedge'] + m['lend'] or 1
+        m = mix(spot=0.5, hedge=rest * m['hedge'] / tot, lend=rest * m['lend'] / tot)
+    return m
+
+
+def p_r_carry(f, st):
+    """Release rule; while released, a quarter of the book is hedged when funding pays shorts > 30%/yr."""
+    m = base_release(f, st)
+    if m['spot'] == 1 and f['fund7'] > 0.30: m = mix(spot=0.75, hedge=0.25)
+    return m
+
+
+def p_r_all(f, st):
+    m = p_r_dip(f, st)
+    if m['spot'] == 1 and f['fund7'] > 0.30: m = mix(spot=0.75, hedge=0.25)
+    if m['hedge'] and f['fund7'] < 0: m = mix(spot=m['spot'], lend=m['lend'] + m['hedge'], lp=m['lp'])
+    return m
+
+
 POLICIES = {'live: stages only': p_live, 'hold staked coin': p_hold, 'trend 200d: spot / hedge': p_trend,
             'trend + carry (lend when shorts pay)': p_trend_carry, 'trend + LP in chop': p_trend_lp,
             'trend + carry + sentiment': p_sentiment, 'all: news shock, LP, sentiment': p_full,
             'stages + trend release': p_stages_plus, 'stages + banded release (no euphoria sell)': p_release2,
             'banded release, not while bored': p_release_bored, 'banded release + buy bad-news dips': p_release_contra,
             'banded release + LP reserve': p_release_lp, 'release, no euphoria sell': p_sp_noeuph,
-            'release, not while bored': p_sp_bored, 'release + LP reserve': p_sp_lp, 'release + buy bad-news dips': p_sp_contra}
+            'release, not while bored': p_sp_bored, 'release + LP reserve': p_sp_lp, 'release + buy bad-news dips': p_sp_contra,
+            'release + lend when shorts pay': p_r_funding, 'release + half coin on uptrend dips': p_r_dip,
+            'release + harvest high funding': p_r_carry, 'release + all three worker patterns': p_r_all}
 
 
 # ---------- simulation ----------
@@ -267,8 +306,12 @@ def simulate(M, asset, policy, start, end, fee_lp=None, log=None):
             t = policy(f, st)
             if t != target:
                 cur = {k: hold[k] * val for k in hold}; tot = sum(cur.values())
-                turn = sum(abs(t[k] * tot - cur[k]) for k in t) / 2
-                val -= turn * MOVE_COST; moved += turn; hold = dict(t); changes += 1
+                new = dict(t)
+                if target and abs(t['spot'] - target['spot']) < 1e-9:      # only the hedge/lend/lp split changed: leave the coin alone
+                    rest = 1 - t['spot']; held = hold['spot']; o = sum(t[k] for k in t if k != 'spot') or 1
+                    new = {k: (held if k == 'spot' else (1 - held) * t[k] / o) for k in t} if rest > 0 else new
+                turn = sum(abs(new[k] * tot - cur[k]) for k in new) / 2
+                val -= turn * MOVE_COST; moved += turn; hold = new; changes += 1
                 if log is not None: log.append((d, t, f))
                 target = t
         r = px[d] / px[d - 1]

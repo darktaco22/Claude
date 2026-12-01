@@ -776,3 +776,31 @@ News, attention and sentiment did not improve on the price trend as rules; they 
 (allocator_book.py, status.md) so live data can test them again. Running as a paper book next to the live SOL book;
 not merged into the live books until it holds up live.
 Today (12-01): SOL $72.54 under its 50-day ($88.27) and 200-day ($87.48): live mix (60% hedged, 40% reserve). F&G 12.
+
+### Round 22: blind decision test (blind_test.py): can judgment on top of the rule beat the rule?
+Setup: a worker (same model that runs the system, started with NO tools, in an empty folder outside the repo, no MCP)
+gets one past day per case: price index (decision day = 100), trend, fear & greed, funding, news volume and tone,
+attention, the system readout (allocator rule mix, live plan mix, reversal stages fired, flags), our playbook and the
+historical evidence. It picks spot/hedge/lend/lp and says whether it follows or overrides the rule. Scored on the next
+30/90 days against the rule, the live mix, holding, lending and the best choice in hindsight.
+Anti-cheat: no tools (0 web lookups recorded every batch); leak probe before every run (it reported no files, no
+project notes, no git, and did not know prices after June 2026); no-peek test (cases rebuilt from data cut off at
+the decision day are byte-identical: 12/12); cases and prompts committed before scoring; every run kept (v1 files).
+Caveat: the model remembers history. Despite no dates or names it named the period in 38/54 cases.
+
+Run 1 (data/blind/v1_*) had a bug in the case builder: stages that fired in an earlier cycle (2020) counted in the
+2022 bear, so the readout said "rule = 100% coin" in a bear. Fixed (stages count only since the last 1-year high).
+Run 2 (54 cases, BTC 2018-26 and SOL 2021-26), next 90 days, average:
+  worker +34.7% | allocator rule +32.3% | live mix +9.3% | hold +38.3% | best in hindsight +51.4%
+  follows (39): same as the rule. Overrides (15): beat the rule in 11, +25.4% vs +16.8%.
+Override patterns: (a) hedge -> USDC lending when shorts pay funding; (b) half in the coin on dips under the 50-day
+while above a rising 200-day; (c) hedge a quarter when funding pays shorts > 30%/yr.
+Backtested as rules over the 54 start dates, head-to-head vs the current rule (after fixing a simulator flaw: when
+only the hedge/lend split changes, the coin share is now left alone instead of being rebalanced back to target):
+  (a) worse in 33/54, median -0.4% (the hedge also earns staking; switching only pays in deep negative funding)
+  (b) worse in 28/54, median -1.0%, worst -14%
+  (c) worse in 35/54, median -1.6%, worst -25%
+  all three: worse in 48/54, median -7.4%
+Conclusion: the overrides that looked smart did not generalise; they came mostly from recognised periods (memory or
+luck). The allocator rule stays as is. Judgment is still tested on the honest track (Jul-Sep 2026: after the
+model's training data, real headlines and most-viewed Wikipedia articles allowed) and live, daily.
