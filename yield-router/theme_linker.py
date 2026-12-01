@@ -20,12 +20,22 @@ ROOM = os.environ.get('LINK_ROOM', '/tmp/linkroom')
 STOP4 = set('this that with from have will been they them were what when your more news says said also into than over just like only some year time week days best live free real coin play game show'.split())
 
 
+GENERIC = set("""meme memes coin coins token tokens official viral video videos trend trends trending news memecoin crypto rage male female
+gen funny cute baby king queen life world dark light song songs girl boy guy guys man men woman women people thing things
+real fake game games time year week today new old big small best good bad""".split())
+
+
 def stems(topics):
-    """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Words of 5+ letters only."""
+    """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Only distinctive words:
+    4+ letters, not a common English word or a generic meme word ('memes' in a meme title matched 'GTA memes')."""
+    try:
+        import narrative_scan as N; common = N.COMMON | N.STOP
+    except Exception: common = set()
     out = {}
     for t in topics:
-        for w in re.findall(r'[a-z]{4,}', t.lower()):
-            if w in STOP4: continue
+        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(t.split()) == 1
+        for w in ws:
+            if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     return out
 

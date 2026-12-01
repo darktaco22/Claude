@@ -1006,3 +1006,11 @@ Today's runners, fast-watch replay with the theme gate (topics carried at the ti
 +$46.27, SICLA (claude) +$22.33, GROKTIMUS (AI wave) +$13.17, MUSK4 (musk) +$39.87, XMAS (christmas) -$10.00 stop;
 missed: JOB (no theme), SLOP (never a clean +8%/5m entry), DI/🟢 (no minute history). Shadows: 0 finished yet.
 No rule change: not enough finished shadows.
+
+### 2026-12-01 22:30: wrong theme match fixed (generic words in long meme titles)
+The fast watch bought GTA ("GTA memes", $73k market cap, 2.7% price impact) as a play on the Know Your Meme title
+'anakin skywalker gen z male rage memes', because the stem matcher took the generic word 'memes' from the title.
+Fix (theme_linker.stems): words from multi-word topics must be distinctive: no common English words (top 5,000), no
+generic meme words (meme, coin, token, official, viral, rage, male, gen, ...); one-word topics keep their word
+(christmas, senate). Checked: GTA memes -> no match; Claudia -> claude; Christmas Dog -> christmas; Musk Four -> elon
+musk. GTA sold at 22:29 (+$1.13).
