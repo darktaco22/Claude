@@ -1,7 +1,7 @@
 {
  "equity": 998.0524859291097,
  "positions": {},
- "last_t": 1796162400,
+ "last_t": 1796166000,
  "last_select": 1796043600,
  "liqs": 0,
  "transfers": 0,
@@ -173,7 +173,7 @@
  ],
  "plan": {
   "started": 1796158800,
-  "last_t": 1796162400,
+  "last_t": 1796166000,
   "fired": {},
   "books": {
    "SOL": {
@@ -195,14 +195,14 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 160.0009999196347,
-    "interest": 0.0009999196347031964,
+    "reserve": 160.00199984551838,
+    "interest": 0.0019998455184018667,
     "stack": {
-     "coin": 2.1796909233966146,
+     "coin": 2.1797058527865008,
      "short": 2.179675994108984,
-     "margin": 80.28034730006206,
+     "margin": 81.71360448646928,
      "hedge": 1.0,
-     "last_px": 73.1345,
+     "last_px": 72.4768,
      "liqs": 0,
      "moves": 0
     },
@@ -225,8 +225,8 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 150.00093742465754,
-    "interest": 0.0009374246575342466,
+    "reserve": 150.0018748551735,
+    "interest": 0.0018748551735017504,
     "stack": null,
     "armed": {}
    },
@@ -247,14 +247,14 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 60.00037496986301,
-    "interest": 0.0003749698630136987,
+    "reserve": 60.0007499420694,
+    "interest": 0.0007499420694007002,
     "stack": {
      "coin": 0.07060153829844876,
      "short": 0.07060153829844876,
-     "margin": 30.331159780710017,
+     "margin": 31.467868913670948,
      "hedge": 1.0,
-     "last_px": 843.7,
+     "last_px": 827.61,
      "liqs": 0,
      "moves": 0
     },
@@ -277,8 +277,8 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 100.00062494977169,
-    "interest": 0.0006249497716894978,
+    "reserve": 100.00124990344901,
+    "interest": 0.0012499034490011669,
     "stack": null,
     "armed": {}
    },
@@ -299,14 +299,14 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 40.00024997990867,
-    "interest": 0.0002499799086757991,
+    "reserve": 40.000499961379596,
+    "interest": 0.0004999613796004667,
     "stack": {
      "coin": 13527.420446851726,
      "short": 13527.420446851726,
-     "margin": 20.176353429417738,
+     "margin": 20.88026746343941,
      "hedge": 1.0,
-     "last_px": 0.002939,
+     "last_px": 0.002887,
      "liqs": 0,
      "moves": 0
     },
@@ -329,14 +329,14 @@
     "filled": [],
     "spot_units": 0.0,
     "spot_cost": 0.0,
-    "reserve": 40.00024997990867,
-    "interest": 0.0002499799086757991,
+    "reserve": 40.000499961379596,
+    "interest": 0.0004999613796004667,
     "stack": {
      "coin": 163.8712323149477,
      "short": 163.8712323149477,
-     "margin": 20.274160811831045,
+     "margin": 20.769541601148248,
      "hedge": 1.0,
-     "last_px": 0.24207,
+     "last_px": 0.23905,
      "liqs": 0,
      "moves": 0
     },
@@ -366,6 +366,16 @@
    ],
    [
     1796162400,
+    999.47,
+    99.94,
+    150.0,
+    99.93,
+    399.69,
+    100.0,
+    149.9
+   ],
+   [
+    1796166000,
     999.47,
     99.94,
     150.0,
@@ -418,12 +428,12 @@
   ],
   "_view": {
    "spot": {
-    "SOL": 73.15,
-    "NEET": 0.02294,
-    "ZEC": 844.53,
-    "USELESS": 0.09389,
-    "PUMP": 0.002934,
-    "JUP": 0.2421
+    "SOL": 72.48,
+    "NEET": 0.02233,
+    "ZEC": 827.34,
+    "USELESS": 0.0925,
+    "PUMP": 0.002883,
+    "JUP": 0.2392
    },
    "rate": {
     "apy": 0.054745600000000005,
@@ -431,22 +441,22 @@
     "ts": 1796138595.8421223
    },
    "vals": {
-    "SOL": 399.6919530568465,
-    "NEET": 150.00093742465754,
-    "ZEC": 149.89805261297425,
-    "USELESS": 100.00062494977169,
-    "PUMP": 99.93369210262364,
-    "JUP": 99.9427199982191
+    "SOL": 399.6937094832243,
+    "NEET": 150.0018748551735,
+    "ZEC": 149.89915796691952,
+    "USELESS": 100.00124990344901,
+    "PUMP": 99.93443025487994,
+    "JUP": 99.94345964741609
    },
-   "total": 999.4679801450927,
+   "total": 999.4738821110624,
    "gap": 0.0
   }
  },
  "flow": {
   "started": 1796054400,
-  "last_t": 1796162400,
+  "last_t": 1796166000,
   "working": 784.8825470641328,
-  "banked": 26.06707383440378,
+  "banked": 26.067236740522194,
   "positions": {
    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
     "sym": "ZEC",
@@ -474,7 +484,7 @@
     "ratios": [
      1.01
     ],
-    "peak": 0.1693313610387046
+    "peak": 0.21408952401111137
    },
    "CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump": {
     "sym": "Huss",
@@ -659,83 +669,94 @@
    [
     1796162400,
     1021.67
+   ],
+   [
+    1796166000,
+    1015.96
    ]
   ],
   "_view": {
-   "n_legit": 16,
-   "n_consistent": 2,
-   "pos_val": 210.72502602924862,
+   "n_legit": 15,
+   "n_consistent": 0,
+   "pos_val": 205.00809275710975,
    "top": [
     [
-     "MASK",
-     2.2245667685215365,
-     4.2261283562987275,
-     2.2488039442548082,
+     "NOS",
+     1.5590468363971444,
+     1.2841907461863387,
+     0.8332521151269281,
      0
     ],
     [
-     "KLED",
-     2.3263925078341856,
-     2.4253075696456596,
-     2.204287492947246,
-     0
-    ],
-    [
-     "MET",
-     1.1153611831821209,
-     6.267088554371914,
-     0.8217143987285904,
-     0
-    ],
-    [
-     "JUP",
-     1.6936586415199604,
-     0.8910325415470886,
-     1.2638573949311804,
-     0
+     "neet",
+     1.0411728799334183,
+     1.625655895322017,
+     1.2144727355741507,
+     1
     ],
     [
      "STONK",
-     1.0257279443875713,
-     1.476128948965921,
-     1.3424569535085447,
-     4
+     0.9825590042016623,
+     1.5718834906276276,
+     1.3071012371397215,
+     3
     ],
     [
-     "mihao",
-     1.7661308523937613,
-     0.6532603829700183,
-     0.8070430952445102,
-     2
+     "PUMP",
+     1.1851015223767474,
+     0.7801537479900407,
+     1.0414748831414815,
+     3
     ],
     [
-     "VINE",
-     1.5004148106260387,
-     0.7525172791315697,
-     0.7951636784955171,
+     "MASK",
+     0.7377100053720371,
+     1.21100451731626,
+     1.7132604116787205,
      0
     ],
     [
-     "CLAUDIA",
-     1.1566007740954614,
-     0.8304318305385332,
-     0.8487473036883247,
-     3
+     "MPLX",
+     0.5469315090501797,
+     1.4273001945909318,
+     2.291455967666491,
+     0
+    ],
+    [
+     "SI",
+     0.7555831822760007,
+     1.1901069220906964,
+     1.2988937560287064,
+     2
+    ],
+    [
+     "ANSEM",
+     0.7778031256904887,
+     0.907119587088027,
+     0.8521702456494111,
+     4
     ]
    ],
    "social": [
     [
-     "STONK",
+     "ANSEM",
      4,
      0,
-     0,
-     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
+     2,
+     "geckoterminal 1h, geckoterminal 6h"
     ],
     [
      "CATE",
      4,
      0,
      1,
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
+    ],
+    [
+     "CLAUDIA",
+     3,
+     0,
+     0,
      "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
@@ -746,20 +767,6 @@
      ""
     ],
     [
-     "USELESS",
-     3,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
-    ],
-    [
-     "CLAUDIA",
-     3,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
-    ],
-    [
      null,
      3,
      0,
@@ -768,6 +775,13 @@
     ],
     [
      null,
+     3,
+     0,
+     0,
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
+    ],
+    [
+     "STONK",
      3,
      0,
      0,
@@ -783,24 +797,34 @@
    ],
    "topics": [
     [
+     "warren buffett",
+     17.5,
+     "4chan /biz/, bluesky, google news, google trends, hacker news, news, telegram"
+    ],
+    [
+     "michael caine",
+     17.0,
+     "4chan /biz/, bluesky, google news, hacker news, lemmy, mastodon, x trends"
+    ],
+    [
      "trump",
      16.5,
      "4chan /biz/, google news, google trends, news, telegram"
     ],
     [
-     "michael caine",
-     16.5,
-     "4chan /biz/, bluesky, google news, hacker news, mastodon, x trends"
-    ],
-    [
      "schumer",
-     15.0,
-     "google news, polymarket, x trends"
+     15.5,
+     "google news, mastodon, polymarket, x trends"
     ],
     [
      "huang",
      12.5,
      "4chan /biz/, google news, news, telegram"
+    ],
+    [
+     "zcash",
+     12.5,
+     "coingecko, coinmarketcap search, news, telegram"
     ],
     [
      "jensen",
@@ -821,22 +845,41 @@
      "anthropic",
      12.0,
      "4chan /biz/, news, telegram"
-    ],
-    [
-     "zcash",
-     12.0,
-     "coinmarketcap search, news, telegram"
-    ],
-    [
-     "senate",
-     11.5,
-     "google news, news, polymarket, telegram"
     ]
    ],
-   "nar_ok": [],
-   "nar_found": 156
+   "nar_ok": [
+    [
+     "BUFFETT",
+     "warren buffett",
+     0.6,
+     321,
+     1.4676508336186582
+    ],
+    [
+     "ZEC",
+     "zcash",
+     9894.7,
+     148292,
+     0.03873283369234956
+    ],
+    [
+     "LEVERCAT",
+     "revival",
+     2052.6,
+     3976,
+     1.7811473013896517
+    ],
+    [
+     "BUFFETT",
+     "revival",
+     2046.5,
+     674,
+     1.1727565309370194
+    ]
+   ],
+   "nar_found": 234
   },
-  "market": "SOL $73.21 vs 20-day avg $72.66 (up); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)"
+  "market": "SOL $72.45 vs 20-day avg $72.63 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)"
  },
  "pump_short": {
   "started": 1796145295,
@@ -845,18 +888,18 @@
   "positions": {},
   "trades": [],
   "done": [],
-  "last_t": 1796162400
+  "last_t": 1796166000
  },
  "allocator": {
   "started": 1796144400,
-  "val": 1000.0386853887355,
+  "val": 1000.0431256766462,
   "mix": {
    "spot": 0.0,
-   "hedge": 0.6000029748887499,
-   "lend": 0.3999970251112502
+   "hedge": 0.6000022511447165,
+   "lend": 0.3999977488552835
   },
-  "last_t": 1796162400,
-  "last_px": 73.1345,
+  "last_t": 1796166000,
+  "last_px": 72.4768,
   "day": "2026-12-01",
   "log": [
    {
@@ -882,21 +925,21 @@
  "attention_lp": {
   "ANT": {
    "start": 1796155200,
-   "last_t": 1796162400,
+   "last_t": 1796166000,
    "entry": 111.968129128015,
-   "last_px": 109.75648108726828,
+   "last_px": 109.2104289425555,
    "lp": {
-    "val": 990.9284128105384,
-    "fees": 0.8550078875619307,
+    "val": 988.7650222481401,
+    "fees": 1.159686942871597,
     "out": false
    },
    "spot": {
     "units": 8.931112878171641
    },
    "hedged": {
-    "val": 1000.759391311313,
-    "fees": 0.8580940346331936,
-    "funding": -0.02988082026262253,
+    "val": 1000.9862428883876,
+    "fees": 1.1657901607556689,
+    "funding": -0.056596759322857,
     "short": 4.4655564390858205,
     "out": false
    },
@@ -922,6 +965,17 @@
      "hedged": 1000.76,
      "spot": 980.25,
      "funding_h": -3.74152e-05
+    },
+    {
+     "t": 1796166000,
+     "px": 109.2104289425555,
+     "tvl": 533708,
+     "turnover": 3.79,
+     "fees4": 659.25,
+     "lp": 988.77,
+     "hedged": 1000.99,
+     "spot": 975.37,
+     "funding_h": -5.47811e-05
     }
    ]
   }
@@ -992,6 +1046,38 @@
  },
  "last_topics": [
   {
+   "topic": "warren buffett",
+   "score": 17.5,
+   "sources": [
+    "4chan /biz/",
+    "bluesky",
+    "google news",
+    "google trends",
+    "hacker news",
+    "news",
+    "telegram"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 11
+  },
+  {
+   "topic": "michael caine",
+   "score": 17.0,
+   "sources": [
+    "4chan /biz/",
+    "bluesky",
+    "google news",
+    "hacker news",
+    "lemmy",
+    "mastodon",
+    "x trends"
+   ],
+   "negative": false,
+   "tone": "1 positive / 0 negative words",
+   "mentions": 16
+  },
+  {
    "topic": "trump",
    "score": 16.5,
    "sources": [
@@ -1003,34 +1089,20 @@
    ],
    "negative": false,
    "tone": "4 positive / 3 negative words",
-   "mentions": 21
-  },
-  {
-   "topic": "michael caine",
-   "score": 16.5,
-   "sources": [
-    "4chan /biz/",
-    "bluesky",
-    "google news",
-    "hacker news",
-    "mastodon",
-    "x trends"
-   ],
-   "negative": false,
-   "tone": "1 positive / 0 negative words",
-   "mentions": 14
+   "mentions": 22
   },
   {
    "topic": "schumer",
-   "score": 15.0,
+   "score": 15.5,
    "sources": [
     "google news",
+    "mastodon",
     "polymarket",
     "x trends"
    ],
    "negative": false,
-   "tone": "1 positive / 0 negative words",
-   "mentions": 8
+   "tone": "0 positive / 0 negative words",
+   "mentions": 9
   },
   {
    "topic": "huang",
@@ -1043,7 +1115,20 @@
    ],
    "negative": false,
    "tone": "1 positive / 0 negative words",
-   "mentions": 10
+   "mentions": 9
+  },
+  {
+   "topic": "zcash",
+   "score": 12.5,
+   "sources": [
+    "coingecko",
+    "coinmarketcap search",
+    "news",
+    "telegram"
+   ],
+   "negative": false,
+   "tone": "11 positive / 0 negative words",
+   "mentions": 12
   },
   {
    "topic": "jensen",
@@ -1056,7 +1141,7 @@
    ],
    "negative": false,
    "tone": "0 positive / 0 negative words",
-   "mentions": 9
+   "mentions": 8
   },
   {
    "topic": "hyperliquid",
@@ -1081,7 +1166,7 @@
    ],
    "negative": true,
    "tone": "0 positive / 2 negative words",
-   "mentions": 8
+   "mentions": 9
   },
   {
    "topic": "anthropic",
@@ -1093,32 +1178,32 @@
    ],
    "negative": false,
    "tone": "10 positive / 1 negative words",
-   "mentions": 19
+   "mentions": 18
   },
   {
-   "topic": "zcash",
-   "score": 12.0,
+   "topic": "las vegas",
+   "score": 11.0,
    "sources": [
-    "coinmarketcap search",
+    "google trends",
     "news",
     "telegram"
    ],
-   "negative": false,
-   "tone": "11 positive / 0 negative words",
-   "mentions": 11
+   "negative": true,
+   "tone": "0 positive / 2 negative words",
+   "mentions": 6
   },
   {
-   "topic": "senate",
-   "score": 11.5,
+   "topic": "europe",
+   "score": 11.0,
    "sources": [
     "google news",
+    "hacker news",
     "news",
-    "polymarket",
     "telegram"
    ],
    "negative": false,
    "tone": "1 positive / 0 negative words",
-   "mentions": 6
+   "mentions": 5
   },
   {
    "topic": "ergo",
@@ -1128,6 +1213,18 @@
     "news",
     "telegram",
     "x trends"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 5
+  },
+  {
+   "topic": "berkshire",
+   "score": 10.5,
+   "sources": [
+    "google trends",
+    "news",
+    "telegram"
    ],
    "negative": false,
    "tone": "0 positive / 0 negative words",
@@ -1144,42 +1241,6 @@
    "negative": false,
    "tone": "2 positive / 0 negative words",
    "mentions": 5
-  },
-  {
-   "topic": "chainlink",
-   "score": 10.5,
-   "sources": [
-    "4chan /biz/",
-    "coinmarketcap search",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "2 positive / 0 negative words",
-   "mentions": 5
-  },
-  {
-   "topic": "bitcoin",
-   "score": 9.5,
-   "sources": [
-    "coingecko",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "0 positive / 0 negative words",
-   "mentions": 3
-  },
-  {
-   "topic": "nvidia",
-   "score": 8.5,
-   "sources": [
-    "google news",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "3 positive / 1 negative words",
-   "mentions": 15
   },
   {
    "topic": "o algo keys",
@@ -1289,9 +1350,9 @@
    "BNB": {
     "t": 1796158800,
     "entry": 568.41,
-    "last": 569.986,
+    "last": 565.3,
     "usd": 100.0,
-    "funding": 0.00023232,
+    "funding": 0.0009634299999999999,
     "kind": "crypto",
     "topic": "binance",
     "tone": "0 positive / 2 negative words"
@@ -1301,6 +1362,6 @@
   "seen": {
    "BNB": 1796158800
   },
-  "last_t": 1796162400
+  "last_t": 1796166000
  }
 }
