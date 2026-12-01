@@ -778,9 +778,10 @@ def story_props(info, rng):
     bay = mat('bay_concrete', (0.25, 0.24, 0.23), rough=0.9, noise=0.5, noise_scale=3.0)
     box('bay_floor', (4.0, 4.4, 0.2), (ox - 14.15, sy, oz - 0.1), bay, c)
     box('bay_ceiling', (4.0, 4.4, 0.2), (ox - 14.15, sy, oz + 3.6), bay, c)
+    clad = corrugated('bay_cladding', (0.3, 0.28, 0.25))      # ribbed, grimy steel walls, not flat paint
     for dy in (-2.3, 2.3):
-        box('bay_wall', (4.0, 0.2, 3.8), (ox - 14.15, sy + dy, oz + 1.8), bay, c)
-    box('bay_back', (0.2, 4.4, 3.8), (ox - 16.2, sy, oz + 1.8), bay, c)
+        box('bay_wall', (4.0, 0.2, 3.8), (ox - 14.15, sy + dy, oz + 1.8), clad, c)
+    box('bay_back', (0.2, 4.4, 3.8), (ox - 16.2, sy, oz + 1.8), clad, c)
     bpy.ops.object.light_add(type='AREA', location=(ox - 15.6, sy, oz + 2.6))
     lt = link(bpy.context.object, c)
     lt.name = 'bay_sodium'
@@ -789,6 +790,35 @@ def story_props(info, rng):
     lt.rotation_euler = Euler((0, math.radians(-70), 0))     # aimed into the hall through the opening
     info['bay_light'] = lt
     info['bay'] = Vector((ox - 14.15, sy, oz))
+    # dress the bay (seen through the opening and in silhouette behind the bots): pallets, crates, a tyre,
+    # jerrycans, trash, yellow bollards, rubber dock bumpers, a caged work light, tyre marks
+    bx = ox - 14.15
+    wood = mat('pallet_wood', (0.42, 0.3, 0.18), rough=0.85, noise=0.5)
+    def pallet(x, y, z, rz):
+        R = Euler((0, 0, rz)).to_matrix()
+        for k in range(5):
+            d_ = R @ Vector((0, -0.5 + k * 0.25, 0))
+            box('bay_pallet_board', (1.2, 0.14, 0.025), (x + d_.x, y + d_.y, z + 0.13), wood, c, rot=(0, 0, rz))
+        for k in range(3):
+            d_ = R @ Vector((0, -0.5 + k * 0.5, 0))
+            box('bay_pallet_runner', (1.2, 0.1, 0.1), (x + d_.x, y + d_.y, z + 0.05), wood, c, rot=(0, 0, rz))
+    for k in range(4):                                   # a leaning stack of empty pallets against the back wall
+        pallet(bx - 1.3, sy + 1.3, oz + k * 0.145, 0.05 * (k % 2) - 0.02)
+    pallet(bx - 1.2, sy - 1.2, oz, 0.3)
+    for (dx, dy, dz, r_, nm) in ((-1.25, -1.2, 0.145, 0.25, 'wooden_crate_01'), (-1.3, -1.3, 0.5, 0.4, 'cardboard_box_01'),
+                                 (0.2, -1.75, 0.0, 0.1, 'wooden_crate_01'), (0.9, 1.75, 0.0, 0.0, 'plastic_crate_01'),
+                                 (0.6, 1.8, 0.0, 0.6, 'metal_jerrycan'), (0.2, 1.85, 0.0, -0.4, 'metal_jerrycan'),
+                                 (-0.3, 1.6, 0.0, 0.0, 'old_tyre'), (1.3, -1.8, 0.0, 0.8, 'trashbag'),
+                                 (1.1, -1.4, 0.0, 2.0, 'trashbag')):
+        import_ph(nm, (bx + dx, sy + dy, oz + dz), rot=(0, 0, r_), c=c)
+    bol = mat('bollard_yellow', (0.8, 0.6, 0.05), rough=0.5, metal=0.2, noise=0.4)
+    for dy in (-1.65, 1.65):                             # bollards guarding the door frame
+        cyl('bay_bollard', 0.08, 1.0, (ox - 12.55, sy + dy, oz + 0.5), bol, c, verts=16)
+        box('bay_bumper', (0.12, 0.3, 0.45), (ox - 16.05, sy + dy * 0.6, oz + 0.9), mat('rubber', (0.02, 0.02, 0.02), rough=0.8), c)
+    import_ph('caged_hanging_light', (bx + 0.6, sy, oz + 3.0), c=c)
+    for k in range(3):                                   # tyre marks / grime on the bay floor
+        st_ = img_mat('stain%d' % k, 'stain%d.png' % k, rough=0.25, alpha=True)
+        plane('bay_stain%d' % k, (1.6, 1.0), (bx - 0.6 + k * 0.7, sy + (k - 1) * 0.6, oz + 0.004), (0, 0, 0.3 * k), st_, c)
     for k in range(9):                               # hazard stripes on the floor in front of it
         box('shutter_hazard%d' % k, (0.5, 0.12, 0.004), (ox - 11.3, sy - sw / 2 + 0.15 + k * 0.32, oz + 0.002),
             yellow, c, rot=(0, 0, 0.7))
