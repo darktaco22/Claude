@@ -89,7 +89,7 @@ MOVES = {
 }
 
 # moves whose mocap root wanders (the actor drifted around the capture stage): keep most of them in place
-TRAVEL = {'cartwheel_flip': 0.5, 'jump_kick': 0.45, 'flying_kick': 0.5, 'spin_kick': 0.5, 'jump_spin_kick': 0.5, 'kickflip': 0.55,
+TRAVEL = {'knee': 0.4, 'cartwheel_flip': 0.5, 'jump_kick': 0.45, 'flying_kick': 0.5, 'spin_kick': 0.5, 'jump_spin_kick': 0.5, 'kickflip': 0.55,
           'fall_back': 0.55, 'fall_face': 0.6, 'flip_fall': 0.6, 'block_high': 0.05, 'block_tight': 0.05, 'guard': 0.15, 'bounce': 0.2, 'feint': 0.4, 'circle': 0.5, 'duck': 0.2, 'duck_under': 0.25, 'flurry': 0.5}
 
 # how each strike lands (mocap velocity at contact is noisy): sideways whip and lift, by move

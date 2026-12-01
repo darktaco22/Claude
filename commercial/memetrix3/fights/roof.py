@@ -57,7 +57,7 @@ def build():
     M.play(0.0, 'guard', at=MICHI_AT, face=0.0)               # facing the rear (-y)
     s = M.play(1.5, 'jab_cross', face=face(MICHI_AT, (0.0, -8.0)))
     BEATS.append(('michi', s, 'RightHand', '026_Tribird_Art', (-0.2, -11.0, 4.0), 1.0, 'birdC jab-cross'))
-    M.play(2.7, 'cartwheel_flip', face=face(MICHI_AT, (0.0, -9.0)))      # along the car (across it went off the edge)
+    M.play(2.7, 'side_flip', face=face(MICHI_AT, (0.0, -9.0)))   # (cartwheel_flip: 139-deg leg glitch at its start)
     s = M.play(4.0, 'roundhouse', face=face(MICHI_AT, (-3.0, -4.0)))
     BEATS.append(('michi', s, 'RightFoot', '011_Rectashark_Art', (-4.0, -4.6, -1.6), 1.4, 'sharkD roundhouse'))
     s = M.play(5.4, 'high_kick', face=face(MICHI_AT, (0.0, -7.0)))
