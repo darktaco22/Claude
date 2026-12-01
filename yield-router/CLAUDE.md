@@ -1,0 +1,35 @@
+# yield-router: paper crypto trading system (owner's rules and current state)
+
+Read this first; details and evidence for every decision are in RESEARCH.md (dated entries). Everything is PAPER:
+no real orders, no wallets, no secrets in commits (the repo is public; ALERT_WEBHOOK_URL and J7 tokens are secrets).
+Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HEAD if a push is rejected; never force.
+
+## Owner's rules (from the owner, 12-01)
+- The TREND FINDER is the core: it finds what has attention (news, viral memes, social trends, trending waves like AI
+  or Trump, calendar themes like Christmas, "coins of the day") and BOTH traders only buy assets tied to it. Never buy
+  a coin without a trending-topic link (name stem, acronym, or meaning via theme_linker.py). Perfecting the trend and
+  news finder and the coin-to-theme matching is the top priority, every day.
+- Coins rarely use exact names: match by meaning (Claudia -> Claude, GTA -> Grand Theft Auto, ALFRED -> Michael Caine),
+  spin-offs of the coin of the day (SI Claudia), abbreviations. Generic words (memes, coin, official) never match alone.
+- Keep the safety checks (owner likes them): mint/freeze off, no serial launchers (> 50 tokens), organic buyers,
+  holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
+- Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
+- Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 + ~$750 weekly, sizes as % of the
+  account. Report P&L net of deposits. Research books ($1,000 paper each) are measurements, not the budget.
+- Long-term: only legitimate businesses rotate (tokenized stocks, revenue protocols, major chains:
+  rotation_universe.json); memes stay with the short-term trader EXCEPT strong-community coins (NEET, USELESS) that
+  hold up vs SOL and keep coming back: accumulate like SOL at support levels once attention returns, hold for the bull.
+- Every vehicle is a daily choice (spot, LP, LP+hedge, hedge, USDC lending), like everything else.
+- Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
+  bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.
+- Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
+  54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
+
+## Running pieces
+- live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch).
+  State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
+- tracker.py: hourly GitHub Action (workflow on the default branch) -> long-term books (plan_engine.py, plan.json),
+  SOL allocator book, attention LP, narrative watch, bad-news and pump shorts, runner post-mortem -> tracker_data/status.md.
+- Scheduled tasks: improvement cycle every 3h (trend finder first), daily review 01:24 UTC (report to the owner).
+- Key tools: fast_replay.py (replay the fast watch on runners), theme_linker.py, narrative_scan.py, runner_postmortem.py,
+  shadow.py (`segments`, `blocked`), blind_test.py (no-tool decision tests), longterm_allocator.py, rotation_backtest.py.
