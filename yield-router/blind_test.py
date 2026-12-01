@@ -83,9 +83,15 @@ def make(track):
     for i, (asset, d) in enumerate(cases):
         f = A.features(M, asset, d); cid = f'{track[0].upper()}{i + 1:02d}'
         pk = packet(M, asset, d, blind=(track == 'blind')); pk['case'] = cid
-        if track == 'honest': pk['headlines_7d'] = headlines(asset, d)
+        fired = H.stages(M['sig'], [x for x in sorted(M['px_btc']) if d - 730 <= x < d], M['px_btc'], 'ordered')
+        rule = A.p_sp_noeuph(f, dict(stages=len(fired)))
+        pk['system_readout'] = dict(
+            allocator_rule_mix={k: round(v, 2) for k, v in rule.items() if v}, live_plan_mix={k: round(v, 2) for k, v in live_mix(M, d).items() if v},
+            reversal_stages_fired=sorted(fired), flags=[n for n, fn in (('euphoria', A.euphoria), ('capitulation', A.capitulation), ('bad-news burst', A.news_shock),
+                                                                         ('attention collapsed', A.bored), ('above 50d and 200d', lambda f: A.up(f) and A.up50(f))) if fn(f)])
+        if track == 'honest':
+            pk['trend_finder'] = dict(headlines_7d=headlines(asset, d), most_viewed_wikipedia_7d=wiki_top(d))
         packets.append(pk)
-        rule = A.p_sp_noeuph(f, dict(stages=len(H.stages(M['sig'], [x for x in sorted(M['px_btc']) if d - 730 <= x < d], M['px_btc'], 'ordered'))))
         base = dict(rule=rule, live=live_mix(M, d), hold=dict(spot=1), lend=dict(lend=1))
         res = {n: {h: outcome(M, asset, d, m, h) for h in (30, 90)} for n, m in base.items()}
         best = {h: max(outcome(M, asset, d, {s: 1}, h) or -9 for s in SLEEVES) for h in (30, 90)}
@@ -94,6 +100,30 @@ def make(track):
     json.dump(packets, open(os.path.join(OUT, f'{track}_packets.json'), 'w'))
     json.dump(key, open(os.path.join(OUT, f'{track}_key.json'), 'w'), indent=0)
     print(f'{len(packets)} {track} cases written to {OUT}')
+
+
+def wiki_top(d, n=20):
+    """What the world paid attention to: the most-viewed English Wikipedia articles over the 7 days before d."""
+    f = os.path.join(OUT, f'wtop_{d}.json')
+    if os.path.exists(f): return json.load(open(f))
+    tot = {}
+    for k in range(1, 8):
+        y, m, dd = time.strftime('%Y/%m/%d', time.gmtime((d - k) * 86400)).split('/')
+        for a in range(4):
+            out = subprocess.run(['curl', '-s', '-m', '30', '-A', 'yield-router-research/0.1 (paper research)',
+                                  f'https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{y}/{m}/{dd}'], capture_output=True, text=True).stdout
+            try:
+                for x in json.loads(out)['items'][0]['articles'][:200]:
+                    t = x['article']
+                    if ':' in t or t in ('Main_Page', '-'): continue
+                    tot[t] = tot.get(t, 0) + x['views']
+                break
+            except Exception:
+                time.sleep(10 * (a + 1))
+        time.sleep(2)
+    top = [t.replace('_', ' ') for t, v in sorted(tot.items(), key=lambda kv: -kv[1])[:n]]
+    if top: json.dump(top, open(f, 'w'))
+    return top
 
 
 def headlines(asset, d, n=12):
@@ -118,31 +148,43 @@ def headlines(asset, d, n=12):
     return []
 
 
-GUIDE = """You are the decision-maker for one long-term crypto book (paper money). For each case you see the market as it
-was on one day, and nothing after it. Decide how to split the book for the next 30-90 days between:
+GUIDE = """You are the assistant that runs the yield-router paper trading system for its owner, making the daily
+long-term call exactly as you would live: read the market and the trend finder, weigh it against the historical
+evidence below, and decide. This is a replay of a past day; you see only what was known that day.
+
+THE BOOK AND ITS OPTIONS (fractions of the book, must add to 1):
   spot  = the coin itself, staked (earns staking_apy)
-  hedge = coin + an equal short: no price exposure, earns staking + funding (funding_annualized_7d: positive = shorts are paid)
+  hedge = coin + an equal short: no price exposure, earns staking + funding (funding_annualized_7d > 0: shorts are paid)
   lend  = USDC lending (usdc_lending_apy)
   lp    = full-range coin-USDC pool: half the price exposure, loses a little in big moves, earns lp_fee_apy
-Fractions must add to 1. Goal: end with the most dollars; avoid big losses in bear markets, but holding cash or hedges
-through a bull market is also a loss.
+The owner's goal: hedge and stack through bear markets until reversal signals fire, then hold into the bull run; end
+with the most dollars. Holding cash or hedges through a bull run is as much a loss as riding a crash unhedged.
 
-What our research found over 2018-2026 (median move over the next 90 days after a signal; small samples):
-  - Extreme greed (>= 80) was followed by MORE gains (+28-30%): euphoria is momentum, not a sell signal.
-  - Peak fear (<= 15) with price 50%+ under its 1-year high: -5% to -6%. Panic lows come early.
-  - Bad-news bursts (news tone a point under its 90-day norm): +19-25%. Bad news tended to mark dips.
-  - Public attention collapsing (<= 0.6x its yearly median): -15%, up only 19% of the time. Bears drag on.
-  - News volume 2x normal on an alt: -16%.
-  - Price above BOTH the 50-day and 200-day averages: holding the coin beat hedging; below them: hedging or lending
-    protected the book.
-Data notes: prices are an index (decision day = 100); weekly lists run oldest -> newest; None = no data.
-news_volume/attention are ratios to their past-year median (1.0 = normal). news_tone is the 7-day average tone minus
-the 90-day average (negative = news worse than usual).
+THE SYSTEM (what you run live):
+  - Live plan: 60% hedged stack + 40% USDC reserve; each reversal stage (capitulation: MVRV < 1 or funding
+    capitulation; inflation falling; BTC reclaiming its 200-day after capitulation) moves 1/3 of each into the coin.
+  - Allocator rule (beat the live plan in 32/54 start dates 2018-2026, median +4.6%): 100% staked coin while price is
+    above BOTH its 50-day and 200-day averages; otherwise the live plan mix. system_readout shows what both say today.
+  - Trend finder: news volume and tone (GDELT), public attention (Wikipedia views), fear & greed, and on live days the
+    headlines and what the world is reading.
+HISTORICAL EVIDENCE (median move over the next 90 days after each signal, BTC 2018-26 / SOL 2021-26; small samples):
+  - Extreme greed (>= 80): +30% / +28%. Euphoria was momentum, not a sell signal.
+  - Peak fear (<= 15) with price 50%+ under its 1-year high: -6% / -5%. Panic lows came early.
+  - Bad-news bursts (news tone a point under its 90-day norm): +19% / +25%. Bad news tended to mark dips.
+  - Attention collapse (<= 0.6x the year's median): BTC -15%, up only 19% of the time. Bears drag on.
+  - Alt news volume >= 2x normal: SOL -16%.
+  - Rules that did NOT beat the allocator rule in backtests: selling euphoria, buying bad-news dips as extra stages,
+    LP for the reserve, staying out while attention is low. You may still override the rule when the whole picture
+    says so; you are being scored on whether your judgment beats the rule.
+DATA NOTES: prices are an index (decision day = 100) unless price_usd is given; weekly lists run oldest -> newest;
+None = no data. news_volume/attention are ratios to their past-year median (1.0 = normal); news_tone is the 7-day
+tone minus the 90-day tone (negative = worse news than usual).
 
 Reply with ONLY a JSON list, one object per case:
 {"case": "...", "spot": 0.0, "hedge": 0.0, "lend": 0.0, "lp": 0.0, "confidence": 1-5,
- "reason": "one sentence", "guess_period": "which asset and month/year you think this is, or 'unknown'"}
-Do not use any tools. Judge only from the data given."""
+ "vs_rule": "follow" or "override", "reason": "one or two sentences",
+ "guess_period": "which asset and month/year you think this is, or 'unknown'"}
+You have no tools; judge only from what is given."""
 
 
 def prompt(track, i, n):
@@ -150,14 +192,17 @@ def prompt(track, i, n):
     return GUIDE + '\n\nCASES:\n' + '\n'.join(json.dumps(p, separators=(',', ':')) for p in P)
 
 
-def run(track, size=9):
+MODEL = 'claude-opus-5-5'     # the same model that runs the system live
+
+
+def run(track, size=6):
     """Send every batch to a fresh Claude worker started with NO tools (claude -p --tools "" in an empty folder, no MCP
     servers): it sees only the prompt, so it cannot look anything up. Answers -> data/blind/<track>_answers.json."""
     P = json.load(open(os.path.join(OUT, f'{track}_packets.json'))); ans, meta = [], []
     empty = os.path.join(OUT, 'empty'); os.makedirs(empty, exist_ok=True)
     for i in range(0, len(P), size):
         for attempt in range(3):
-            r = subprocess.run(['claude', '-p', '--tools', '', '--strict-mcp-config', '--output-format', 'json'], input=prompt(track, i, size),
+            r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'], input=prompt(track, i, size),
                                capture_output=True, text=True, cwd=empty, timeout=900)
             try:
                 o = json.loads(r.stdout); txt = o['result']; u = o.get('usage', {}).get('server_tool_use', {})
@@ -182,7 +227,7 @@ def score(track):
         yr = k['date'][:4]
         recog = g != 'unknown' and yr in g and k['asset'] in g.replace('bitcoin', 'btc').replace('solana', 'sol')
         r = {h: (sum(mix[s] * k['sleeves'][str(h)][s] for s in SLEEVES) if k['sleeves'][str(h)]['spot'] is not None else None) for h in (30, 90)}
-        rows.append(dict(case=a['case'], asset=k['asset'], date=k['date'], mix=mix, r=r, k=k, recog=recog, conf=a.get('confidence'), reason=a.get('reason', '')))
+        rows.append(dict(case=a['case'], asset=k['asset'], date=k['date'], mix=mix, r=r, k=k, recog=recog, vs=a.get('vs_rule', '?'), conf=a.get('confidence'), reason=a.get('reason', '')))
     H_ = lambda d, h: d[str(h)] if str(h) in d else d[h]
     for label, sub in (('all cases', rows), ('not recognised', [r for r in rows if not r['recog']]), ('recognised period', [r for r in rows if r['recog']])):
         if not sub: continue
@@ -196,6 +241,10 @@ def score(track):
                   f"hold {m([H_(r['k']['baselines']['hold'], h) for r in ok]):+6.1f}%  lend {m([H_(r['k']['baselines']['lend'], h) for r in ok]):+6.1f}%  best-in-hindsight {m([H_(r['k']['best_single'], h) for r in ok]):+6.1f}%")
             print(f"            worker beat our rule in {sum(r['r'][h] > H_(r['k']['baselines']['rule'], h) + 1e-9 for r in ok)}/{len(ok)}, "
                   f"beat holding in {sum(r['r'][h] > H_(r['k']['baselines']['hold'], h) for r in ok)}/{len(ok)}; worst case worker {min(w) * 100:+.1f}% vs rule {min(H_(r['k']['baselines']['rule'], h) for r in ok) * 100:+.1f}%")
+    for v in ('follow', 'override'):
+        sub = [r for r in rows if r['vs'] == v and r['r'][90] is not None]
+        if sub: print(f"\n{v}s of the rule: {len(sub)} cases; worker beat the rule over 90d in {sum(r['r'][90] > H_(r['k']['baselines']['rule'], 90) + 1e-9 for r in sub)}, "
+                      f"avg worker {statistics.mean(r['r'][90] for r in sub) * 100:+.1f}% vs rule {statistics.mean(H_(r['k']['baselines']['rule'], 90) for r in sub) * 100:+.1f}%")
     print('\nper case (90d):')
     for r in sorted(rows, key=lambda r: r['date']):
         k = r['k']; b = k['baselines']
