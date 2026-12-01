@@ -61,11 +61,13 @@ info = sets3.build_server_farm()
 sets3.dress_server_farm(info)
 sets3.light_server_farm(info)
 beats = raid.post(F)
+bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, int(D['t1'] * 30) + 1
 sets3.alarm(info, int(T_ALARM * 30) + 1)
 sets3.burst_shutter(info, int(T_BURST * 30) + 1)
 sc = bpy.context.scene
-sc.frame_start, sc.frame_end = 1, int(D['t1'] * 30) + 1
 sc.render.fps = 30
+sc.render.engine = 'CYCLES'
+sc.cycles.device = 'CPU'
 
 # ---------------------------------------------------------------- subject tracks (feet + heading, per scene frame)
 NAMES = {}

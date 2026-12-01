@@ -361,6 +361,46 @@ def alarm(info, t_frame, ramp=6):
         a.data.keyframe_insert('color', frame=t_frame - 1)
         a.data.color = (1.0, 0.08, 0.05)
         a.data.keyframe_insert('color', frame=t_frame + ramp)
+    # every other blue emissive in the room too (the GPU rigs' LEDs)
+    for nm in ('gpu_led',):
+        m = bpy.data.materials.get(nm)
+        if m is None or m in info['leds']:
+            continue
+        sock = m.node_tree.nodes['Principled BSDF'].inputs['Emission Color']
+        c0 = tuple(sock.default_value)
+        sock.keyframe_insert('default_value', frame=t_frame - 1)
+        sock.default_value = (1.0, 0.06, 0.03, 1)
+        sock.keyframe_insert('default_value', frame=t_frame + ramp)
+    # rotating red beacons: above the shutter, the desk and the rack rows; they sweep the room from the alarm on
+    o = info['origin']
+    c = coll('SET_server_farm')
+    glass = mat('beacon_glass', (0.3, 0.0, 0.0), emit=(1.0, 0.05, 0.02), strength=0.0, rough=0.2)
+    em = glass.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+    em.default_value = 0.0
+    em.keyframe_insert('default_value', frame=t_frame - 1)
+    em.default_value = 25.0
+    em.keyframe_insert('default_value', frame=t_frame + 2)
+    end = bpy.context.scene.frame_end or 400
+    for k, (x, y, z) in enumerate(((-11.55, -4.8, 3.2), (3.6, -0.2, 2.4), (-5.6, 7.6, 3.0), (-5.6, -7.6, 3.0))):
+        cyl('beacon_base', 0.07, 0.05, (o.x + x, o.y + y, o.z + z - 0.06), steel_dark(), c, verts=16)
+        cyl('beacon_dome', 0.06, 0.12, (o.x + x, o.y + y, o.z + z + 0.03), glass, c, verts=16)
+        bpy.ops.object.light_add(type='SPOT', location=(o.x + x, o.y + y, o.z + z + 0.03))
+        sp = link(bpy.context.object, c)
+        sp.name = 'beacon_spot%d' % k
+        sp.data.color = (1.0, 0.06, 0.02)
+        sp.data.spot_size = math.radians(40)
+        sp.data.spot_blend = 0.6
+        sp.data.energy = 0.0
+        sp.data.keyframe_insert('energy', frame=t_frame - 1)
+        sp.data.energy = 900.0
+        sp.data.keyframe_insert('energy', frame=t_frame + 2)
+        sp.rotation_mode = 'XYZ'
+        for f in range(t_frame, end + 1, 3):                  # 1.5 turns a second, beam tilted 15 deg down
+            sp.rotation_euler = (math.radians(75), 0, (f - t_frame) / 30.0 * 2 * math.pi * 1.5 + k)
+            sp.keyframe_insert('rotation_euler', frame=f)
+        for fc in sp.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
 
 
 # ---------------------------------------------------------------- dressing helpers

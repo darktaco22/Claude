@@ -85,7 +85,19 @@ def _in_rack(p, racks):
     return any(lo.x < p.x < hi.x and lo.y < p.y < hi.y and p.z < hi.z for lo, hi in racks)
 
 
-def fit_room(cam, s, where, aspect, racks, samples=9):
+def _near_geometry(sc, pos, r=0.3):
+    """The camera inside or within r of any solid (props, carts, desks, walls): rays in six directions."""
+    import bpy
+    dg = bpy.context.evaluated_depsgraph_get()
+    for d in (Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0)), Vector((0, 0, 1)),
+              Vector((0, 0, -1))):
+        hit = sc.ray_cast(dg, pos, d, distance=r if d.z >= 0 else min(r, max(0.01, pos.z - 0.02)))
+        if hit[0]:
+            return hit[4].name
+    return None
+
+
+def fit_room(cam, s, where, aspect, racks, samples=9, sc=None):
     """Shrink the distance (and lift the angle) until every sampled camera position is inside the hall, above the
     floor and outside the racks. Returns (cam, note)."""
     if 'cam_at' in cam:
@@ -101,6 +113,14 @@ def fit_room(cam, s, where, aspect, racks, samples=9):
             if not _in_room(pos) or _in_rack(pos, racks):
                 bad = pos
                 break
+            if sc is not None:
+                if 'frame_set' in dir(sc):
+                    sc.frame_set(int(t * 30) + 1)
+                hit = _near_geometry(sc, pos)
+                if hit:
+                    bad = pos
+                    notes.append('near %s' % hit)
+                    break
         if bad is None:
             return cam, ', '.join(notes)
         if bad.z <= ROOM[4]:
@@ -160,7 +180,7 @@ def make(sc, tracks, H, t1, edl_path):
     out, notes = [], []
     for s in shot_list(H, t1):
         cam = dict(s['cam'], subject=s['subject'])
-        cam, fit = fit_room(cam, s, where, aspect, racks)
+        cam, fit = fit_room(cam, s, where, aspect, racks, samples=13, sc=sc)
         solved, note = cine.solve(cam, where, sc, s['s0'], s['s1'])
         notes.append('%-8s %5.2f-%5.2f  %s %s' % (s['subject'], s['s0'], s['s1'], note, ('[fit: %s]' % fit) if fit else ''))
         out.append(dict(s, cam=solved))

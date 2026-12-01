@@ -25,6 +25,13 @@ os.makedirs(OUT, exist_ok=True)
 cine.EYES.update(E['eyes'])
 cine.FRAME_SCALE = E['frame_scale']
 sc = bpy.context.scene
+sc.render.engine = 'CYCLES'                     # chars.blend comes with EEVEE, which has no GPU/EGL here
+sc.cycles.device = 'CPU'
+sc.cycles.max_bounces = 6
+sc.cycles.volume_step_rate = 4.0
+sc.view_settings.view_transform = 'AgX'
+sc.view_settings.look = 'AgX - Punchy'
+sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 sc.render.resolution_percentage = int(os.environ.get('SCALE', '100'))
 sc.cycles.samples = int(os.environ.get('SAMPLES', '64'))
 sc.cycles.use_denoising = True

@@ -71,6 +71,22 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (5, autopilot 14:10): First raid animatic (14.4 s, 25 %) reviewed: burst, charges, Michi's slow-mo
+  shatter and the cart beat read well. Found: 2 black frames in the spin-kick orbit (camera swept through a prop:
+  fit now also rejects positions within 0.3 m of any geometry); opening still blue (GPU-rig LEDs were not on the
+  alarm; now switched too) + 4 rotating red beacons. The red dot on Anon's chest is his model (same in ep 2), not a
+  bug. Rebuilding + re-rendering the animatic. NEXT: review it; crew in the opening; crane drop; rack explosions.
+
+- 2026-12-01 (4, autopilot 13:10): Loading bay dressed (pallets, crates, bollards, bumpers, corrugated walls). Raid
+  sequence pipeline: `scene3_raid.py` (fighters with review's knobs -> farm -> bots -> red alarm t=0, shutter burst
+  t=1 s -> subject tracks -> W/raid.blend), `shots_raid.py` (11 shots, room-fitted: camera inside the hall, above
+  the floor, outside racks; actor tags so cine looks through the subject; haze hidden while solving; ramps and
+  2-frame hit-stops; re-solve on the saved blend without rebuilding), `render3.py` (resumable, budget, exit 3;
+  forces Cycles - chars.blend carries EEVEE which cannot start here). Lessons: "low" angles at wide distances put
+  the camera under the floor for 1.2 m characters; haze volumes block ray casts. Animatic rendering (25 %, every
+  2nd frame). NEXT: review the animatic frame by frame; crew in the opening (Mensa, Slerf, Michi waking); crane
+  pallet drop; rack-explosion chain.
+
 - 2026-12-01 (3): Raid v1 passes review at 9 mild issues (pops 21-32 deg in acrobatics, no contact errors). Fixed:
   side_flip ankle capture flip (325 deg in 5 frames) -> feet/toes in the clip continuity limiter with speed caps;
   foot contact and the QA knee test only when the torso is upright (flips/falls). Bots: yaw search in
