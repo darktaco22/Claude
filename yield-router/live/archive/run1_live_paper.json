@@ -1,0 +1,651 @@
+{
+ "started": 1796064601.1625412,
+ "working": 680.4333870000005,
+ "banked": 30.018876159553468,
+ "positions": {
+  "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
+   "sym": "ZEC",
+   "kind": "narrative",
+   "t": 1796075826.4495692,
+   "usd": 50,
+   "units": 0.06304651,
+   "entry": 793.0653100385731,
+   "half": false,
+   "realized": 0.0,
+   "stop": -0.25,
+   "max_h": 24,
+   "why": "topic 'zcash' (name)",
+   "peak": 0.10974158000000012,
+   "last_ret": 0.0917,
+   "misses": 0
+  },
+  "Fp4JkqEcKYKBKhb9iMu9NSDeo71HWgq2q9QtXaaKpump": {
+   "sym": "paws",
+   "kind": "narrative",
+   "t": 1796145273.9638555,
+   "usd": 50,
+   "units": 234874.081528,
+   "entry": 0.0002128800235203447,
+   "half": false,
+   "realized": 0.0,
+   "stop": -0.25,
+   "max_h": 24,
+   "why": "topic 'snow leopard paws at you' (name)",
+   "peak": 0.0355086,
+   "tp1": 0.25,
+   "frac": 0.5,
+   "tp2": 0.5,
+   "trail": null,
+   "misses": 0,
+   "last_ret": 0.0282
+  },
+  "CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump": {
+   "sym": "Huss",
+   "kind": "narrative",
+   "t": 1796150951.256904,
+   "usd": 50,
+   "units": 124945.534483,
+   "entry": 0.00040017436562971335,
+   "half": false,
+   "realized": 0.0,
+   "stop": -0.25,
+   "max_h": 24,
+   "why": "topic 'huss' (name)",
+   "peak": 0.0029626799999999953,
+   "tp1": 0.25,
+   "frac": 0.5,
+   "tp2": 0.5,
+   "trail": null,
+   "misses": 0,
+   "last_ret": -0.0124
+  },
+  "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": {
+   "sym": "CLAUDIA",
+   "kind": "narrative",
+   "t": 1796153952.233742,
+   "usd": 50,
+   "units": 3055.690807,
+   "entry": 0.01636291207391128,
+   "half": false,
+   "realized": 0.0,
+   "stop": -0.25,
+   "max_h": 24,
+   "why": "topic 'claude' (name stem matches 'claude')",
+   "peak": 0.09719999999999995,
+   "tp1": 0.25,
+   "frac": 0.5,
+   "tp2": 0.5,
+   "trail": null,
+   "misses": 0,
+   "last_ret": -0.0251
+  },
+  "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g": {
+   "sym": "WLFI",
+   "kind": "narrative",
+   "t": 1796156028.5467114,
+   "usd": 50,
+   "units": 3410.725249,
+   "entry": 0.014659638742422784,
+   "half": false,
+   "realized": 0.0,
+   "stop": -0.25,
+   "max_h": 24,
+   "why": "topic 'wlfi' (name)",
+   "peak": 0.0,
+   "tp1": 0.25,
+   "frac": 0.5,
+   "tp2": 0.5,
+   "trail": null,
+   "misses": 0,
+   "last_ret": -0.0214
+  }
+ },
+ "trades": [
+  {
+   "sym": "PQC",
+   "kind": "narrative",
+   "t_in": 1796066167.3813467,
+   "t_out": 1796069075.79248,
+   "pnl": -12.9,
+   "reason": "stop-loss -26%",
+   "hours": 0.81,
+   "why": "topic 'revival' (revival: old coin +282% in 24h)"
+  },
+  {
+   "sym": "Squishy",
+   "kind": "narrative",
+   "t_in": 1796066167.1851053,
+   "t_out": 1796077793.2540066,
+   "pnl": 23.62,
+   "reason": "+51% second target",
+   "hours": 3.23,
+   "why": "topic 'revival' (revival: old coin +124% in 24h)"
+  },
+  {
+   "sym": "MYRO",
+   "kind": "narrative",
+   "t_in": 1796070336.2332447,
+   "t_out": 1796086345.1089969,
+   "pnl": -12.85,
+   "reason": "stop-loss -26%",
+   "hours": 4.45,
+   "why": "topic 'revival' (revival: old coin +130% in 24h)"
+  },
+  {
+   "sym": "NIO",
+   "kind": "narrative",
+   "t_in": 1796067492.0173361,
+   "t_out": 1796094141.661105,
+   "pnl": -12.68,
+   "reason": "stop-loss -25%",
+   "hours": 7.4,
+   "why": "topic 'video' (mentions 'video')"
+  },
+  {
+   "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+   "sym": "JOB",
+   "kind": "narrative",
+   "t_in": 1796118479.926912,
+   "t_out": 1796125691.583959,
+   "pnl": -12.75,
+   "reason": "stop-loss -25%",
+   "hours": 2.0,
+   "why": "topic 'revival' (revival: old coin +107% in 24h)"
+  },
+  {
+   "mint": "6XhzSy3VTTkwqMUSQsStM3ncGy6ozcPnzLVmv4HZ64cC",
+   "sym": "STONKINU",
+   "kind": "narrative",
+   "t_in": 1796138366.2936308,
+   "t_out": 1796138861.451135,
+   "pnl": -13.09,
+   "reason": "stop-loss -26%",
+   "hours": 0.14,
+   "why": "topic 'revival' (revival: old coin +114% in 24h)"
+  },
+  {
+   "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+   "sym": "Pois",
+   "kind": "narrative",
+   "t_in": 1796092086.672768,
+   "t_out": 1796150325.1661313,
+   "pnl": 5.25,
+   "reason": "stop at entry",
+   "hours": 16.18,
+   "why": "topic 'revival' (revival: old coin +116% in 24h)"
+  },
+  {
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "sym": "SPCX",
+   "kind": "narrative",
+   "t_in": 1796082627.4748576,
+   "t_out": 1796153951.9566283,
+   "pnl": 0.14,
+   "reason": "dead money: flat 6h+, slot freed",
+   "hours": 19.81,
+   "why": "topic 'bank' (related words: spacex, spcx)"
+  },
+  {
+   "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+   "sym": "PQC",
+   "kind": "narrative",
+   "t_in": 1796101382.9325645,
+   "t_out": 1796156028.2667615,
+   "pnl": -3.61,
+   "reason": "no trending topic (revival): sold",
+   "hours": 15.18,
+   "why": "topic 'revival' (revival: old coin +147% in 24h)"
+  }
+ ],
+ "scans": 69,
+ "last_scan": 1796156028.5470507,
+ "events": [
+  "11-30 18:50 live paper session start (value $1,000.00)",
+  "11-30 18:51 scan #1: 11 legit coins, market cold; 406 narrative coins, 1 pass. Topics: israel, anthropic, liberty, michael, right, iran",
+  "11-30 18:52 live paper session start (value $1,000.00)",
+  "11-30 19:16 BUY narrative Squishy $50 at 8.08633e-05 (impact 0.83%) - topic 'revival' (revival: old coin +124% in 24h)",
+  "11-30 19:16 BUY narrative PQC $50 at 7.70804e-05 (impact 0.29%) - topic 'revival' (revival: old coin +282% in 24h)",
+  "11-30 19:16 scan #2: 11 legit coins, market cold; 421 narrative coins, 2 pass. Topics: israel, anthropic, trump, liberty, michael, right",
+  "11-30 19:38 BUY narrative NIO $50 at 0.000890711 (impact 1.75%) - topic 'video' (mentions 'video')",
+  "11-30 19:38 scan #3: 13 legit coins, market cold; 354 narrative coins, 3 pass. Topics: israel, anthropic, liberty, michael, like, europe",
+  "11-30 20:02 scan #4: 13 legit coins, market cold; 408 narrative coins, 1 pass. Topics: israel, iran, anthropic, michael, trump, liberty",
+  "11-30 20:04 SELL all PQC (stop-loss -26%): $37.10 back, P&L $-12.90",
+  "11-30 20:25 BUY narrative MYRO $50 at 0.00207869 (impact 1.29%) - topic 'revival' (revival: old coin +130% in 24h)",
+  "11-30 20:25 scan #5: 11 legit coins, market cold; 404 narrative coins, 2 pass. Topics: israel, iran, anthropic, liberty, like, michael",
+  "11-30 20:43 chunk budget reached; value $988.45. RELAUNCH",
+  "11-30 20:44 live paper session start (value $988.45)",
+  "11-30 20:49 scan #6: 11 legit coins, market cold; 391 narrative coins, 2 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty",
+  "11-30 21:13 scan #7: 14 legit coins, market cold; 419 narrative coins, 2 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty",
+  "11-30 21:35 scan #8: 12 legit coins, market cold; 440 narrative coins, 1 pass. Topics: israel, iran, anthropic, nvidia, trump, liberty",
+  "11-30 21:57 BUY narrative ZEC $50 at 793.065 (impact 0.27%) - topic 'zcash' (name)",
+  "11-30 21:57 scan #9: 9 legit coins, market cold; 350 narrative coins, 3 pass. Topics: anthropic, nvidia, liberty, trump, israel, claude",
+  "11-30 22:13 SELL half Squishy (+43% first target): $35.84 back, P&L $+10.84 banked",
+  "11-30 22:19 scan #10: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: netflix, anthropic, trump, nvidia, liberty, claude",
+  "11-30 22:29 SELL all Squishy (+51% second target): $37.78 back, P&L $+12.78 banked",
+  "11-30 22:35 chunk budget reached; value $1,000.90. RELAUNCH",
+  "11-30 22:36 live paper session start (value $1,000.90)",
+  "11-30 22:43 scan #11: 13 legit coins, market cold; 362 narrative coins, 3 pass. Topics: anthropic, nvidia, trump, liberty, claude, iran",
+  "11-30 23:05 scan #12: 13 legit coins, market cold; 370 narrative coins, 4 pass. Topics: anthropic, trump, nvidia, liberty, claude, iran",
+  "11-30 23:27 scan #13: 12 legit coins, market cold; 348 narrative coins, 2 pass. Topics: anthropic, india, liberty, nvidia, trump, claude",
+  "11-30 23:50 BUY narrative SPCX $50 at 137.24 (impact 0.00%) - topic 'bank' (related words: spacex, spcx)",
+  "11-30 23:50 scan #14: 11 legit coins, market cold; 325 narrative coins, 3 pass. Topics: anthropic, liberty, india, bank, trump, nvidia",
+  "12-01 00:11 scan #15: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: anthropic, india, trump, nvidia, liberty, claude",
+  "12-01 00:27 chunk budget reached; value $991.30. RELAUNCH",
+  "12-01 00:28 live paper session start (value $991.30)",
+  "12-01 00:34 scan #16: 18 legit coins, market cold; 345 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, liberty, cryptography, binance",
+  "12-01 00:52 SELL all MYRO (stop-loss -26%): $37.15 back, P&L $-12.85",
+  "12-01 00:56 scan #17: 17 legit coins, market cold; 365 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, buccaneers, liberty, cryptography",
+  "12-01 01:09 live paper session start (value $989.95)",
+  "12-01 01:19 scan #18: 13 legit coins, market cold; 384 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, liberty, binance, claude",
+  "12-01 01:43 scan #19: 13 legit coins, market cold; 387 narrative coins, 2 pass. Topics: anthropic, trump, nvidia, liberty, binance, claude",
+  "12-01 02:05 scan #20: 14 legit coins, market cold; 344 narrative coins, 2 pass. Topics: trump, liberty, anthropic, nvidia, panthers, buccaneers",
+  "12-01 02:28 BUY narrative Pois $50 at 0.000915137 (impact 2.15%) - topic 'revival' (revival: old coin +116% in 24h)",
+  "12-01 02:28 scan #21: 17 legit coins, market cold; 302 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, liberty, buccaneers, binance",
+  "12-01 02:49 scan #22: 17 legit coins, market cold; 354 narrative coins, 2 pass. Topics: anthropic, trump, nvidia, buccaneers, liberty, binance",
+  "12-01 02:59 chunk budget reached; value $985.84. RELAUNCH",
+  "12-01 03:00 live paper session start (value $985.84)",
+  "12-01 03:02 SELL all NIO (stop-loss -25%): $37.32 back, P&L $-12.68",
+  "12-01 03:12 scan #23: 19 legit coins, market cold; 346 narrative coins, 2 pass. Topics: anthropic, nvidia, trump, liberty, binance, claude",
+  "12-01 03:34 scan #24: 19 legit coins, market cold; 350 narrative coins, 1 pass. Topics: anthropic, trump, senate, nvidia, buccaneers, claude",
+  "12-01 03:56 scan #25: 15 legit coins, market cold; 346 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, senate, buccaneers, liberty",
+  "12-01 04:18 scan #26: 17 legit coins, market cold; 374 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, senate, claude, liberty",
+  "12-01 04:41 scan #27: 16 legit coins, market cold; 398 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, senate, claude, liberty",
+  "12-01 04:51 chunk budget reached; value $979.58. RELAUNCH",
+  "12-01 04:51 live paper session start (value $979.58)",
+  "12-01 05:03 BUY narrative PQC $50 at 5.16905e-05 (impact 2.75%) - topic 'revival' (revival: old coin +147% in 24h)",
+  "12-01 05:03 scan #28: 15 legit coins, market cold; 394 narrative coins, 1 pass. Topics: trump, anthropic, senate, liberty, nvidia, claude",
+  "12-01 05:03 live paper session start (value $978.17)",
+  "12-01 05:25 scan #29: 14 legit coins, market cold; 341 narrative coins, 1 pass. Topics: trump, anthropic, liberty, nvidia, claude, binance",
+  "12-01 05:48 scan #30: 13 legit coins, market cold; 402 narrative coins, 1 pass. Topics: trump, anthropic, claude, zcash, liberty, nvidia",
+  "12-01 06:10 scan #31: 13 legit coins, market cold; 398 narrative coins, 1 pass. Topics: trump, anthropic, senate, liberty, nvidia, claude",
+  "12-01 06:31 scan #32: 14 legit coins, market cold; 412 narrative coins, 2 pass. Topics: trump, anthropic, liberty, nvidia, claude, binance",
+  "12-01 06:53 scan #33: 14 legit coins, market cold; 425 narrative coins, 3 pass. Topics: trump, anthropic, nvidia, claude, liberty, iran",
+  "12-01 06:53 chunk budget reached; value $986.58. RELAUNCH",
+  "12-01 06:54 live paper session start (value $986.58)",
+  "12-01 07:15 scan #34: 15 legit coins, market cold; 409 narrative coins, 4 pass. Topics: trump, anthropic, nvidia, claude, liberty, iran",
+  "12-01 07:37 scan #35: 11 legit coins, market cold; 416 narrative coins, 3 pass. Topics: trump, nvidia, anthropic, claude, liberty, israel",
+  "12-01 07:59 scan #36: 12 legit coins, market cold; 446 narrative coins, 3 pass. Topics: trump, nvidia, anthropic, claude, liberty, don't",
+  "12-01 08:20 scan #37: 10 legit coins, market cold; 408 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, zcash, claude, liberty",
+  "12-01 08:42 scan #38: 10 legit coins, market cold; 408 narrative coins, 1 pass. Topics: trump, anthropic, french, nvidia, zcash, claude",
+  "12-01 08:44 chunk budget reached; value $979.55. RELAUNCH",
+  "12-01 08:44 live paper session start (value $979.55)",
+  "12-01 09:04 scan #39: 9 legit coins, market cold; 431 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, liberty, claude, india",
+  "12-01 09:26 scan #40: 13 legit coins, market cold; 393 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, liberty, claude, india",
+  "12-01 09:47 BUY narrative JOB $50 at 0.00462477 (impact 0.17%) - topic 'revival' (revival: old coin +107% in 24h)",
+  "12-01 09:47 scan #41: 14 legit coins, market cold; 401 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, french, liberty, claude",
+  "12-01 10:10 scan #42: 12 legit coins, market cold; 422 narrative coins, 0 pass. Topics: trump, anthropic, nvidia, french, liberty, claude",
+  "12-01 10:31 scan #43: 11 legit coins, market cold; 378 narrative coins, 0 pass. Topics: trump, anthropic, nvidia, liberty, claude, spain",
+  "12-01 10:35 chunk budget reached; value $976.00. RELAUNCH",
+  "12-01 10:36 live paper session start (value $976.00)",
+  "12-01 10:54 scan #44: 10 legit coins, market cold; 411 narrative coins, 0 pass. Topics: trump, anthropic, democrats, claude, liberty, israel",
+  "12-01 11:15 scan #45: 12 legit coins, market cold; 414 narrative coins, 0 pass. Topics: trump, anthropic, claude, democrats, liberty, nvidia",
+  "12-01 11:38 scan #46: 14 legit coins, market cold; 399 narrative coins, 2 pass. Topics: trump, anthropic, claude, liberty, nvidia, israel",
+  "12-01 11:48 SELL all JOB (stop-loss -25%): $37.25 back, P&L $-12.75",
+  "12-01 12:01 scan #47: 16 legit coins, market cold; 416 narrative coins, 1 pass. Topics: trump, anthropic, nvidia, democrats, claude, liberty",
+  "12-01 12:22 scan #48: 18 legit coins, market cold; 407 narrative coins, 1 pass. Topics: trump, iran, anthropic, nvidia, claude, liberty",
+  "12-01 12:27 chunk budget reached; value $991.38. RELAUNCH",
+  "12-01 12:27 live paper session start (value $991.38)",
+  "12-01 12:27 SELL half Pois (+25% first target): $31.24 back, P&L $+6.24 banked",
+  "12-01 12:45 scan #49: 17 legit coins, market cold; 431 narrative coins, 2 pass. Topics: trump, israel, anthropic, nvidia, claude, united",
+  "12-01 13:06 scan #50: 18 legit coins, market cold; 445 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, claude, liberty, united",
+  "12-01 13:28 scan #51: 17 legit coins, market cold; 415 narrative coins, 2 pass. Topics: trump, iran, anthropic, claude, nvidia, liberty",
+  "12-01 13:50 scan #52: 17 legit coins, market cold; 353 narrative coins, 1 pass. Topics: trump, review, anthropic, claude, democrats, israel",
+  "12-01 14:11 scan #53: 17 legit coins, market cold; 421 narrative coins, 1 pass. Topics: trump, anthropic, democrats, senate, liberty, huang",
+  "12-01 14:17 chunk budget reached; value $984.50. RELAUNCH",
+  "12-01 14:18 live paper session start (value $984.50)",
+  "12-01 14:21 live paper session start (value $984.35)",
+  "12-01 14:33 scan #54: 13 legit coins, market cold; 411 narrative coins, 1 pass. Topics: trump, senate, israel, anthropic, huang, jensen",
+  "12-01 14:56 scan #55: 16 legit coins, market cold; 365 narrative coins, 1 pass. Topics: trump, senate, israel, iran, anthropic, democrats",
+  "12-01 15:02 live paper session start (value $985.03)",
+  "12-01 15:17 live paper session start (value $981.97)",
+  "12-01 15:19 BUY narrative STONKINU $50 at 0.000162057 (impact 4.08%) - topic 'revival' (revival: old coin +114% in 24h)",
+  "12-01 15:19 scan #56: 18 legit coins, market cold; 735 narrative coins, 1 pass. Topics: trump, senate, iran, anthropic, democrats, liberty",
+  "12-01 15:27 SELL all STONKINU (stop-loss -26%): $36.91 back, P&L $-13.09",
+  "12-01 15:39 live paper session start (value $969.25)",
+  "12-01 15:42 scan #57: 21 legit coins, market cold; 710 narrative coins, 1 pass. Topics: trump, senate, iran, huang, anthropic, democrats",
+  "12-01 16:04 scan #58: 22 legit coins, market cold; 728 narrative coins, 2 pass. Topics: anthropic, trump, huang, zcash, liberty, israel",
+  "12-01 16:27 scan #59: 20 legit coins, market cold; 657 narrative coins, 2 pass. Topics: trump, senate, iran, anthropic, van hollen, huang",
+  "12-01 16:51 skip LEVERCAT: price impact 7.9% for $50 (too thin)",
+  "12-01 16:51 scan #60: 18 legit coins, market cold; 775 narrative coins, 6 pass. Topics: trump, senate, iran, huang, anthropic, zcash",
+  "12-01 17:11 live paper session start (value $968.25)",
+  "12-01 17:14 BUY narrative paws $50 at 0.00021288 (impact 1.29%) - topic 'snow leopard paws at you' (name)",
+  "12-01 17:14 scan #61: 16 legit coins, market cold; 721 narrative coins, 4 pass. Topics: trump, huang, anthropic, zcash, jensen, hyperliquid",
+  "12-01 17:38 scan #62: 17 legit coins, market cold; 770 narrative coins, 4 pass. Topics: trump, huang, anthropic, hyperliquid, zcash, jensen",
+  "12-01 18:02 scan #63: 19 legit coins, market cold; 655 narrative coins, 5 pass. Topics: huang, anthropic, zcash, trump, hyperliquid, jensen",
+  "12-01 18:26 scan #64: 16 legit coins, market cold; 740 narrative coins, 6 pass. Topics: michael caine, huang, anthropic, zcash, trump, hyperliquid",
+  "12-01 18:38 SELL all Pois (stop at entry): $24.01 back, P&L $-0.99",
+  "12-01 18:49 BUY narrative Huss $50 at 0.000400174 (impact 1.79%) - topic 'huss' (name)",
+  "12-01 18:49 scan #65: 16 legit coins, market cold; 673 narrative coins, 8 pass. Topics: trump, michael caine, huang, anthropic, zcash, hyperliquid",
+  "12-01 19:01 chunk budget reached; value $957.52. RELAUNCH",
+  "12-01 19:02 live paper session start (value $957.52)",
+  "12-01 19:12 scan #66: 14 legit coins, market cold; 722 narrative coins, 8 pass. Topics: michael caine, huang, anthropic, zcash, trump, hyperliquid",
+  "12-01 19:27 live paper session start (value $963.70)",
+  "12-01 19:36 live paper session start (value $963.76)",
+  "12-01 19:39 SELL all SPCX (dead money: flat 6h+, slot freed): $50.14 back, P&L $+0.14 banked",
+  "12-01 19:39 BUY narrative CLAUDIA $50 at 0.0163629 (impact 0.05%) - topic 'claude' (name stem matches 'claude')",
+  "12-01 19:39 scan #67: 15 legit coins, market cold; 619 narrative coins, 8 pass. Topics: michael caine, huang, anthropic, trump, zcash, hyperliquid",
+  "12-01 19:54 live paper session start (value $965.15)",
+  "12-01 19:56 live paper session start (value $967.54)",
+  "12-01 19:57 skip fast theme 'bitcoin': Bitcoin Pizza (PIZZA) +10% in 5m, +14% in 1h, mcap $22,928: liquidity $8,895, top holders 37%, organic low",
+  "12-01 20:02 scan #68: 15 legit coins, market cold; 755 narrative coins, 7 pass. Topics: michael caine, huang, anthropic, trump, zcash, hyperliquid",
+  "12-01 20:05 live paper session start (value $968.17)",
+  "12-01 20:11 live paper session start (value $967.32)",
+  "12-01 20:13 SELL all PQC (no trending topic (revival): sold): $46.39 back, P&L $-3.61",
+  "12-01 20:13 BUY narrative WLFI $50 at 0.0146596 (impact 0.00%) - topic 'wlfi' (name)",
+  "12-01 20:13 scan #69: 15 legit coins, market cold; 739 narrative coins, 7 pass. Topics: anthropic, hyperliquid, zcash, trump, binance, huang"
+ ],
+ "market": "SOL $73.07 vs 20-day avg $72.75 (up); memecoins trending in 48h: 1 (TRUMP)",
+ "last_topics": [
+  "anthropic",
+  "hyperliquid",
+  "zcash",
+  "trump",
+  "binance",
+  "huang",
+  "michael caine",
+  "jensen",
+  "coinbase",
+  "schumer"
+ ],
+ "last_scan_summary": "15 legit coins, market cold; 739 narrative coins, 7 pass",
+ "interest": 0.026726159553444696,
+ "shadow_seen": {
+  "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump": 1796135635.3300402,
+  "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw": 1796135635.4206598,
+  "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g": 1796135635.621598,
+  "CTgiaZUK12kCcB8sosn4Nt2NZtzLgtPqDwyQyr2syATC": 1796135635.8403869,
+  "6XGHv8KvqJg5Kekr8zydwmpHrJhWSARJZKJNTHJ97UyQ": 1796135636.0897806,
+  "HfMbPyDdZH6QMaDDUokjYCkHxzjoGBMpgaUvpLWGbF5p": 1796135636.5800717,
+  "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u": 1796135636.792339,
+  "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": 1796135636.9980903,
+  "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv": 1796135637.2009025,
+  "2GYMvnSv37djKecDshE8bYe2sRypcETeAF8G9h6un4J2": 1796135637.4073288,
+  "2GDKok8kwNcfLWrtZ6AMeiecqt5WapzJhcLXaL4Qpump": 1796136978.1088936,
+  "6XhzSy3VTTkwqMUSQsStM3ncGy6ozcPnzLVmv4HZ64cC": 1796138364.075693,
+  "CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump": 1796138364.6792932,
+  "BSe1q3SL6KQPLeZHFG9nNw5VFbDL3ZXvBmtjBVpYpump": 1796138364.930131,
+  "MASNGHCenfnpkNqeZjDLFVUeHAwvLW2EYxcbppppump": 1796138365.179315,
+  "FkP1aXNU4SsqxbFVPLKtYPV5f7gjPtmoq1dgAg5fR61D": 1796138365.3683307,
+  "Fp4JkqEcKYKBKhb9iMu9NSDeo71HWgq2q9QtXaaKpump": 1796138365.5608206,
+  "Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw": 1796138365.7912638,
+  "daKZvBEvEvtnX5nhHjoNiuSTWQu5EFWBEJDPkZnm7or": 1796138366.0032437,
+  "J36mBMBFnGznSibqSemkCFnT2BNvaxNsxDMNS2mYLeA9": 1796139720.7391453,
+  "3giek4YMpTKQn214YoNL31Xf5cE7o8ePP7Ekg6W6pump": 1796139721.2575808,
+  "G7M3qZQQzjESrLFkt4skjPqZHBY2x1GdZYHEiuxBDUSD": 1796141088.1228147,
+  "4uA8HhXaoi9AAPa6QWWsSX9AaAsdmssLJQBfNYEXZKXZ": 1796141088.8846116,
+  "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": 1796142466.106508,
+  "DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF": 1796142466.9388344,
+  "CqpUBhhSxHsXbq6AGPKnbxDpWgECUXAVy3BCrwhGpump": 1796143901.0397012,
+  "2Nyb2GXVoXM42hVQxJg5RppTbiN5SCZFL4LtZVVDpump": 1796143902.0576808,
+  "AGi2s9zPRPHs3zEDPhPTroumTEXK5ufymYSfEFndCSSW": 1796143902.548503,
+  "5C4KKKoqkaaxwsWcBTW3G2zrStqzrVwoztgySTmLpump": 1796143903.0519462,
+  "HmGQsYJyeiWrV6jABUY2Cb3bEmVxwk6LzVxCchsCpump": 1796145272.4512596,
+  "3umHFkiMHyphCkLxtbf8Aabie8r5hxn86QeBAovTpump": 1796145272.9794643,
+  "DDLgQGL6RffzriJkvaCWSzY7FypoiHx84ZaLHqe8pump": 1796145273.3777454,
+  "4RbsHw9H3EayjgfWXq2KaLvbREFua8wkER3gdLViLK3T": 1796146717.3041103,
+  "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": 1796148144.6093566,
+  "Hp4mAKtDZoqtXmSZgEcd3eG6o6WioTYQjJLuaehXpump": 1796149561.585633,
+  "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": 1796149562.1769476,
+  "3HKKrXhDvGFWPdkALw3KofESZexsEx9opGtq37n9pump": 1796149562.580919,
+  "HSjStsku3vmfsW3coezpkb3B2vHXNYSYQzymX4Zmpump": 1796152376.3384545,
+  "Bq8t7KDUF6iABDCywSLRWV9JU69TjT79qb5PLqe5pump": 1796152377.015112,
+  "HnRPNwcYZFhsuRg5ChqdBEUR7DLx1XrGXdYkuSBqpump": 1796152377.298331
+ },
+ "fast_stems": {
+  "anthropi": "anthropic",
+  "hyperliqui": "hyperliquid",
+  "zcash": "zcash",
+  "trump": "trump",
+  "binanc": "binance",
+  "huang": "huang",
+  "michae": "michael caine",
+  "caine": "michael caine",
+  "jense": "jensen",
+  "coinbas": "coinbase",
+  "schume": "schumer",
+  "claud": "claude",
+  "bitcoi": "bitcoin",
+  "nvidi": "nvidia",
+  "edward": "huw edwards",
+  "wlfi": "wlfi",
+  "algo": "o algo keys",
+  "keys": "o algo keys",
+  "jupite": "jupiter incident 2011",
+  "inciden": "jupiter incident 2011",
+  "lucia": "lucia will appreciate this",
+  "appreciat": "lucia will appreciate this",
+  "huss": "huss",
+  "smoov": "\"smoove off\" ai song",
+  "song": "\"smoove off\" ai song",
+  "frutige": "frutiger aero",
+  "aero": "frutiger aero",
+  "fortnit": "fortnite pirate shop token",
+  "pirat": "fortnite pirate shop token",
+  "shop": "fortnite pirate shop token",
+  "token": "fortnite pirate shop token",
+  "snow": "snow leopard paws at you",
+  "leopar": "snow leopard paws at you",
+  "paws": "snow leopard paws at you",
+  "woke": "woke 3",
+  "anaki": "anakin skywalker gen z male rage memes",
+  "skywalke": "anakin skywalker gen z male rage memes",
+  "male": "anakin skywalker gen z male rage memes",
+  "rage": "anakin skywalker gen z male rage memes",
+  "memes": "anakin skywalker gen z male rage memes"
+ },
+ "fast_seen": {
+  "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump": 1796155014.820117,
+  "DuMbhu7mvQvqQHGcnikDgb4XegXJRyhUBfdU22uELiZA": 1796155014.8202832,
+  "ZEUS1aR7aX8DFFJf5QjWj2ftDDdNTroMNGo8YoQm3Gq": 1796155058.9059367,
+  "G9ivB7K41a4G8m1k4QdxxN4L5eGKL7Mr12S26B85pump": 1796155058.9060533,
+  "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU": 1796155153.2167814,
+  "BLVxek8YMXUQhcKmMvrFTrzh5FXg8ec88Crp6otEaCMf": 1796155448.4509053,
+  "AGi2s9zPRPHs3zEDPhPTroumTEXK5ufymYSfEFndCSSW": 1796155720.781741
+ },
+ "topics40": [
+  {
+   "topic": "anthropic",
+   "sources": [
+    "4chan /biz/",
+    "hacker news",
+    "news",
+    "telegram"
+   ],
+   "example": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes"
+  },
+  {
+   "topic": "hyperliquid",
+   "sources": [
+    "coingecko",
+    "coinmarketcap search",
+    "news",
+    "telegram"
+   ],
+   "example": "Fidelity confirms Hyperliquid Fund trust filing, stays quiet on spot HYPE ETF plans"
+  },
+  {
+   "topic": "zcash",
+   "sources": [
+    "coinmarketcap search",
+    "news",
+    "telegram"
+   ],
+   "example": "Bitcoin reclaims $61,000, Zcash jumps 10% as Anthropic's encryption scare proves theoretical"
+  },
+  {
+   "topic": "trump",
+   "sources": [
+    "4chan /biz/",
+    "news",
+    "telegram"
+   ],
+   "example": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC"
+  },
+  {
+   "topic": "binance",
+   "sources": [
+    "4chan /biz/",
+    "news",
+    "telegram"
+   ],
+   "example": "Binance executive handled funds linked to drug traffickers after $4.3 billion U.S. settlement: Report"
+  },
+  {
+   "topic": "huang",
+   "sources": [
+    "4chan /biz/",
+    "news",
+    "telegram"
+   ],
+   "example": "Nvidia\u2019s Huang pushes back on China spy concerns ahead of closed-door Congress meeting"
+  },
+  {
+   "topic": "michael caine",
+   "sources": [
+    "hacker news",
+    "mastodon",
+    "x trends"
+   ],
+   "example": "hacker news: Michael Caine has died"
+  },
+  {
+   "topic": "jensen",
+   "sources": [
+    "4chan /biz/",
+    "news",
+    "telegram"
+   ],
+   "example": "Jensen Huang to Face Congress Amid Reports Megaspeed Booked $13B for Nvidia Hardware"
+  },
+  {
+   "topic": "coinbase",
+   "sources": [
+    "4chan /biz/",
+    "news",
+    "telegram"
+   ],
+   "example": "Coinbase, Bitget and more react to Anthropic\u2019s quantum research, urge crypto industry to keep testing cryptographic defenses"
+  },
+  {
+   "topic": "schumer",
+   "sources": [
+    "polymarket",
+    "x trends"
+   ],
+   "example": "polymarket: Will Chuck Schumer be the next Senate Majority Leader?"
+  },
+  {
+   "topic": "claude",
+   "sources": [
+    "hacker news",
+    "news",
+    "telegram"
+   ],
+   "example": "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe"
+  },
+  {
+   "topic": "bitcoin",
+   "sources": [
+    "coingecko",
+    "news",
+    "telegram"
+   ],
+   "example": "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes"
+  },
+  {
+   "topic": "nvidia",
+   "sources": [
+    "news",
+    "telegram"
+   ],
+   "example": "Nvidia\u2019s Huang pushes back on China spy concerns ahead of closed-door Congress meeting"
+  },
+  {
+   "topic": "huw edwards",
+   "sources": [
+    "bluesky",
+    "google trends",
+    "wikipedia"
+   ],
+   "example": "wikipedia: Huw Edwards"
+  },
+  {
+   "topic": "wlfi",
+   "sources": [
+    "news",
+    "telegram"
+   ],
+   "example": "WLFI surges as Trump-backed World Liberty Financial cuts ties with Dolomite lending pool"
+  },
+  {
+   "topic": "o algo keys",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: O Algo Keys"
+  },
+  {
+   "topic": "jupiter incident 2011",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Jupiter Incident 2011"
+  },
+  {
+   "topic": "lucia will appreciate this",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Lucia Will Appreciate This"
+  },
+  {
+   "topic": "huss",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Huss (Slang)"
+  },
+  {
+   "topic": "\"smoove off\" ai song",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: \"Smoove Off\" AI Song / Blow Your Shit Smooth Off Theo Von Memes"
+  },
+  {
+   "topic": "frutiger aero",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Frutiger Aero"
+  },
+  {
+   "topic": "fortnite pirate shop token",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Fortnite Pirate Shop Token / Pirate Coin"
+  },
+  {
+   "topic": "snow leopard paws at you",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Snow Leopard Paws at You"
+  },
+  {
+   "topic": "woke 3",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Woke 3"
+  },
+  {
+   "topic": "anakin skywalker gen z male rage memes",
+   "sources": [
+    "know your meme"
+   ],
+   "example": "know your meme: Anakin Skywalker Gen Z Male Rage Memes"
+  }
+ ]
+}

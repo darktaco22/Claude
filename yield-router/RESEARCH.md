@@ -904,3 +904,9 @@ needs a link to a trending topic (top topics, trending waves, calendar themes), 
 - holdings bought as revivals are sold: PQC sold at 20:13 (-$3.61).
 stems()/theme_of() moved to theme_linker.py so the live trader and the hourly tracker share them.
 First scan after the change bought WLFI ($50, topic 'wlfi': World Liberty Financial in the news).
+
+### 2026-12-01 20:14: short-term live test restarted (run 2, fresh $1,000)
+Run 1 (12-01 ~03:00 to 20:13, archived in live/archive/run1_*): final value $963.50, 9 closed trades, 3 won,
+realized -$38.87; most losses were no-news revivals, now never bought. Run 2 starts with every fix of today: only
+coins tied to a trending topic (name stem or meaning via theme_linker), fast theme watch every 30 s, dead-money slot
+freeing, junk-word filter. Shadow books carry over. First buy: Huss ($50, Know Your Meme 'Huss Huss Huss').
