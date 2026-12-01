@@ -71,6 +71,13 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (14): Sequence 2 started. Transit kit measured: the tower station is a 42 m figure-eight steampunk
+  tower; both PM trains are open pods/skeletons with no roof -> decision: procedural maglev (`sets3.build_train`:
+  3 cars 15 x 3.1 x 3.1 m, walkable roof with vents/fins, livery, doors, running lights, skirts, bellows, lofted
+  bullet nose `lofted_nose`). Anon on the roof reads at a good scale. TODO train: windscreen/headlights projected onto
+  the nose surface (now inside it). NEXT: `build_maglev` set (tower station at the platform end, track on stilts at
+  ~9 m through a procedural sky city of towers + sponsor rings, dusk HDRI), then `fights/roof.py`.
+
 - 2026-12-01 (13, autopilot 20:10): Sound pass v1 for sequence 1 (`sfx3.py`): machine-room tone, a swept klaxon from
   the alarm, the shutter (creepy impact, metal hit, clattering slats), swoosh + hit + glass shatter on every bot,
   cart kick/crash, crane lever + drop, eight synthesised rack explosions (filtered noise + sub thump; the Oculus

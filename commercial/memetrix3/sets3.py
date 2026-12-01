@@ -1248,3 +1248,106 @@ def open_hatch(info, frame, dur=10):
         lid.keyframe_insert('rotation_euler', frame=f)
     info['hatch_open'] = frame
     return frame + dur
+
+
+# ---------------------------------------------------------------- B. the maglev
+def lofted_nose(name, W, H, length, base, m, c, rows=14, cols=24):
+    """A bullet nose lofted from superellipse sections: full car section at the base, narrowing, dropping and
+    rounding to a blunt tip `length` ahead (+y). Base = (x, y, z) of the bottom centre of the rear section."""
+    verts, faces = [], []
+    bx, by, bz = base
+    for i in range(rows + 1):
+        u = i / rows
+        w = W / 2 * (1 - 0.62 * u ** 1.7)
+        top = H * (1 - 0.72 * u ** 1.25)                     # the roof line sweeps down to the tip
+        bot = 0.05 + 0.22 * u ** 2                            # the chin lifts a little
+        hh = (top - bot) / 2
+        zc = bz + bot + hh
+        n = 4.0 - 1.6 * u                                     # boxier at the car, rounder at the tip
+        for j in range(cols):
+            a = 2 * math.pi * j / cols
+            ca, sa = math.cos(a), math.sin(a)
+            x = w * math.copysign(abs(ca) ** (2 / n), ca)
+            z = hh * math.copysign(abs(sa) ** (2 / n), sa)
+            verts.append((bx + x, by + u * length, zc + z))
+    for i in range(rows):
+        for j in range(cols):
+            a, b = i * cols + j, i * cols + (j + 1) % cols
+            faces.append((a, b, b + cols, a + cols))
+    tip = len(verts)
+    verts.append((bx, by + length + 0.12, bz + 0.05 + 0.22 + (H * 0.28 - 0.27) / 2))
+    for j in range(cols):
+        faces.append((rows * cols + j, rows * cols + (j + 1) % cols, tip))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    for p_ in me.polygons:
+        p_.use_smooth = True
+    ob = bpy.data.objects.new(name, me)
+    ob.data.materials.append(m)
+    sb = ob.modifiers.new('sub', 'SUBSURF')
+    sb.levels = sb.render_levels = 2
+    return link(ob, c)
+
+
+def build_train(origin=(0, 0, 0), cars=3, name='maglev', c=None):
+    """A sleek three-car maglev sized for the cast (cats ~1.2 m): cars 15 m long, 3.1 m wide, 3.1 m tall, a flat
+    walkable roof (the roof fight), rounded edges, glossy white paint with a red livery stripe, a dark window band
+    with lit interiors, door outlines, emissive running strips, skirts over a 12 cm hover gap, roof vents and fins,
+    a tapered nose with headlights on the lead car, bellows between cars. The train runs along +y. Returns
+    {'root': empty (animate it), 'cars': [...], 'roof_z': world z of the roof walking surface}."""
+    c = c or coll('SET_maglev')
+    ox, oy, oz = origin
+    root = bpy.data.objects.new(name + '_root', None)
+    link(root, c)
+    root.location = origin
+    paint = mat('train_paint', (0.82, 0.84, 0.86), rough=0.18, metal=0.2, noise=0.08)
+    red = mat('train_red', (0.55, 0.03, 0.03), rough=0.25, metal=0.2)
+    glass = mat('train_glass', (0.004, 0.005, 0.008), rough=0.04, metal=0.8, emit=(0.95, 0.75, 0.45), strength=0.04)
+    strip = mat('train_strip', (0.0, 0.0, 0.0), emit=(0.3, 0.85, 1.0), strength=6.0)
+    dark = mat('train_dark', (0.03, 0.03, 0.035), rough=0.5, metal=0.6)
+    head = mat('train_head', (0.0, 0.0, 0.0), emit=(1.0, 0.95, 0.85), strength=20.0)
+    L, Wd, H, gap = 15.0, 3.1, 3.1, 0.12
+    parts = []
+
+    def P(o):
+        o.parent = root
+        parts.append(o)
+        return o
+
+    for k in range(cars):
+        cy = -k * (L + 0.9)                                   # cars trail toward -y
+        body = box('%s_car%d' % (name, k), (Wd, L, H - 0.35), (0, cy, gap + 0.35 + (H - 0.35) / 2), paint, c, bevel=0.0)
+        bv = body.modifiers.new('round', 'BEVEL')
+        bv.width, bv.segments = 0.45, 6
+        P(body)
+        P(box('%s_skirt%d' % (name, k), (Wd - 0.25, L - 0.6, 0.4), (0, cy, gap + 0.2), dark, c))
+        for sx in (-1, 1):
+            x = sx * (Wd / 2 + 0.003)
+            P(box('%s_win%d' % (name, k), (0.02, L - 1.6, 0.75), (x, cy, gap + 2.05), glass, c, bevel=0.01))
+            P(box('%s_stripe%d' % (name, k), (0.02, L - 0.6, 0.16), (x, cy, gap + 1.45), red, c))
+            P(box('%s_run%d' % (name, k), (0.02, L - 0.8, 0.04), (x, cy, gap + 0.55), strip, c))
+            for dy in (-L / 2 + 2.2, L / 2 - 2.2):              # door outlines (dark grooves)
+                P(box('%s_door%d' % (name, k), (0.025, 1.3, 0.02), (x, cy + dy, gap + 2.7), dark, c))
+                for e in (-0.65, 0.65):
+                    P(box('%s_doorside%d' % (name, k), (0.025, 0.02, 2.3), (x, cy + dy + e, gap + 1.55), dark, c))
+        # roof: flat walking surface with vents, fins and a grab rail (the fight happens up here)
+        rz = gap + H
+        for j in range(4):
+            P(box('%s_vent%d' % (name, k), (1.1, 0.9, 0.08), (0.0, cy - L / 2 + 2.5 + j * 3.4, rz + 0.04), dark, c,
+                  bevel=0.02))
+        for sx in (-1, 1):
+            P(box('%s_fin%d' % (name, k), (0.06, 1.4, 0.22), (sx * 1.05, cy + L / 2 - 1.4, rz + 0.11), red, c))
+        if k < cars - 1:                                      # bellows to the next car
+            for j in range(5):
+                P(box('%s_bellow%d' % (name, k), (Wd - 0.5 - 0.06 * (j % 2), 0.14, H - 0.9),
+                      (0, cy - L / 2 - 0.1 - j * 0.15, gap + 0.45 + (H - 0.9) / 2), dark, c))
+    # nose on the lead car: a tapered, rounded wedge with headlights and a red chin
+    nose = lofted_nose('%s_nose' % name, Wd, H - 0.35, 4.6, (0, L / 2 - 0.05, gap + 0.35), paint, c)
+    P(nose)
+    P(box('%s_windscreen' % name, (Wd - 1.2, 1.3, 0.03), (0, L / 2 + 1.05, gap + 2.62), glass, c, rot=(-0.5, 0, 0)))
+    for sx in (-1, 1):
+        P(cyl('%s_headlight' % name, 0.12, 0.04, (sx * 1.05, L / 2 + 2.6, gap + 0.95), head, c,
+              rot=(math.pi / 2, 0, sx * 0.5)))
+    P(box('%s_chin' % name, (Wd - 0.6, 2.4, 0.16), (0, L / 2 + 1.6, gap + 0.42), red, c, bevel=0.04))
+    return {'root': root, 'parts': parts, 'roof_z': oz + gap + H, 'car_len': L, 'width': Wd, 'cars': cars}
