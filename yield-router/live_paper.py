@@ -99,7 +99,7 @@ def close_part(S, mint, frac, value_now, reason):
     else: S['working'] += got
     p['units'] -= units; p['usd'] -= stake; p['realized'] += pnl
     if frac >= 0.999:
-        S['trades'].append(dict(sym=p['sym'], kind=p['kind'], t_in=p['t'], t_out=now(), pnl=round(p['realized'], 2), reason=reason,
+        S['trades'].append(dict(mint=mint, sym=p['sym'], kind=p['kind'], t_in=p['t'], t_out=now(), pnl=round(p['realized'], 2), reason=reason,
                                 hours=round((now() - p['t']) / 3600, 2), why=p['why']))
         del S['positions'][mint]
     event(S, f"SELL {'all' if frac >= 0.999 else 'half'} {p['sym']} ({reason}): ${got:.2f} back, P&L ${pnl:+.2f}" + (' banked' if pnl > 0 else ''))
@@ -130,19 +130,20 @@ def scan(S):
     # keep this session's scan snapshots and caches out of tracker_data/ (the hourly GitHub Action writes there)
     social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
     recent = {t.get('mint') for t in S['trades'] if now() - t['t_out'] < 24 * 3600}
+    recent_syms = {t['sym'] for t in S['trades'] if now() - t['t_out'] < 24 * 3600}   # older records have no mint
     s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
     soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()}); att = {x['mint']: x for x in soc['rows']}
     hot, why_hot = flow_book.market_hot(4); S['market'] = why_hot
     n_run = sum(1 for p in S['positions'].values() if p['kind'] == 'runner')
     if hot:
-        cands = [r for r in s['rows'] if r['mint'] not in S['positions'] and r['mint'] not in recent and r['flow']['1h']['price'] > 0
+        cands = [r for r in s['rows'] if r['mint'] not in S['positions'] and r['mint'] not in recent and r['sym'] not in recent_syms and r['flow']['1h']['price'] > 0
                  and r['flow']['1h']['net_buyers'] > 0 and r['flow']['24h']['price'] < 50 and r['flow']['1h']['ratio'] >= 1.15
                  and r['flow']['6h']['ratio'] >= 1.15 and r['flow']['24h']['ratio'] >= 1.0 and att.get(r['mint'], {}).get('attention', 0) >= 2]
         for r in cands[:R['runner_slots'] - n_run]:
             open_pos(S, 'runner', r['mint'], r['sym'], R['runner_usd'], f"organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, attention {att[r['mint']]['attention']}")
     nar = narrative_scan.scan()
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
-    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent
+    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150][:max(0, R['nar_slots'] - n_nar)]:
         open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})")
     S['scans'] += 1; S['last_scan'] = now()
