@@ -271,10 +271,6 @@ def run(state, snap, gap_equity):
 
 def lines(state, snap):
     P = state.get('plan')
-    if P and plan.get('reset_tag') and P.get('reset_tag') != plan['reset_tag']:    # plan restarted (e.g. new capital): archive the old books
-        state.setdefault('plan_archive', {})[P.get('reset_tag') or 'before 2026-12-01 ($1,000 per coin)'] = dict(
-            total=P.get('_view', {}).get('total'), started=P.get('started'), ended=snap['t'], events=P.get('events', [])[-50:])
-        P = None; notes.append(f"plan restarted: {plan['reset_tag']}")
     if not P or 'books' not in P: return ['not started']
     plan = load_plan(); v = P['_view']; hl = snap.get('hl', {})
     cap_total = sum(B['capital'] for B in P['books'].values()) + plan.get('gap_hedge_capital', 0)
