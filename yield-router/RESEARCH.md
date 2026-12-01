@@ -861,3 +861,18 @@ Confirmation variants, head-to-head vs the current rule over 54 starts, and Jul-
 | live plan (stages only) | 8 / 32 | -96% | 1,013 / 1,028 |
 No change: every confirmation is slower and worse. blind_test.py now also scores the rule re-decided daily.
 Live: dead-money freeing sold SPCX (flat 6h+, +$0.14) and bought CLAUDIA as a 'claude' theme coin at 19:39.
+
+### 2026-12-01 20:30: fast-watch replay (fast_replay.py)
+Honest track rescored with the rule re-decided daily (as it runs live): next 90 days avg +19.6% vs hold +14.2%,
+best-in-hindsight +20.7% (frozen-decision scoring had shown -4.3%).
+Fast watch replayed minute by minute (GeckoTerminal 1m candles, topics our scanner carried at the time):
+| coin | theme-gated | pure momentum (no theme) |
+|---|---|---|
+| CLAUDIA | entry 18:07, half +25%, rest out +153% at 18:18: +$46.27 | same |
+| MUSK4 | missed: BUG, 4-letter topic words ('musk') were ignored | +$39.87 |
+| JOB | missed: no theme | +$19.15 |
+| XMAS | missed | -$10.00 stop |
+Fixed: 4-letter topic words now match (musk, pepe, doge, hype, iran), with a small stoplist. Pure momentum looked
+better (+$95 vs +$46) but these are coins known to have run (survivor bias). To measure it fairly the fast watch now
+shadow-trades EVERY safe spike (+8% in 5m, <= +150% in 1h, net buyers, safety checks), themed or not, tagged
+themed=True/False; live buys stay theme-gated until the shadows show untethered momentum pays overall.

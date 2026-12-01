@@ -183,12 +183,16 @@ STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 
 
+STOP4 = set('this that with from have will been they them were what when your more news says said also into than over just like only some year time week days best live free real coin play game show'.split())
+
+
 def stems(topics):
     """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Words of 5+ letters only."""
     out = {}
     for t in topics:
-        for w in re.findall(r'[a-z]{5,}', t.lower()):
-            out.setdefault(w[:-1] if len(w) >= 6 else w, t)
+        for w in re.findall(r'[a-z]{4,}', t.lower()):
+            if w in STOP4: continue
+            out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     return out
 
 
@@ -215,11 +219,18 @@ def fast_watch(S):
         if m in S['positions'] or now() - seen.get(m, 0) < 6 * 3600 or any(w in name.lower() for w in STOCK_WORDS): continue
         if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or t.get('isVerified') is None: continue
         topic = theme_of(name, sym, st)
-        if not topic: continue
         c5, c1 = (t.get('stats5m') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         a = t.get('audit') or {}; nb = (t.get('stats5m') or {}).get('numNetBuyers') or 0
         if c5 < FAST['min_5m'] or c1 > FAST['max_1h'] or nb <= 0: continue
         seen[m] = now()
+        safe = (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
+                and (a.get('topHoldersPercentage') or 100) <= FAST['max_top'] and t.get('organicScoreLabel') in ('high', 'medium'))
+        if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
+            try:
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1),
+                                                                                        mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
+            except Exception: pass
+        if not topic: continue
         why = f"fast theme '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
         fails = [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
                                   (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
@@ -230,9 +241,6 @@ def fast_watch(S):
         open_pos(S, 'fast', m, sym, FAST['usd'], why)
         if m in S['positions']:
             S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
-            try:
-                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, topic=topic)), buy_fill(m, 50))
-            except Exception: pass
 
 
 def free_slot(S, kind):
