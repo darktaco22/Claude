@@ -71,6 +71,15 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (7, autopilot 15:11): Rack-explosion chain (`sets3.explode_racks`: flash light, two blackbody
+  fireballs per rack out of the doors and the top, noise-broken smoke with spherical falloff, PCB debris) wired after
+  the crane drop, with an east pull-back as the closing shot. For the crew opening: CMU index searched
+  (raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/cmu-mocap-index-text.txt; files at data/NNN/NN_NN.bvh);
+  fetched 09_01 run, 13_01/13_04 sitting, 14_30 sit chin-in-hand, 56_07 yawn+stretch, 22_03; new moves sit_chin,
+  sit_fidget, yawn_stretch, run. All crew rigs are in chars.blend. Animatic v3 (with explosions) rendering.
+  NEXT: review v3; crew opening (Michi dozing in the chair - chair fitted to her seated hip height; Mensa at the
+  monitors; Slerf in the hammock; Anon waking on the bed) + the hatch run.
+
 - 2026-12-01 (6): Crane drop added (pallet + rigs fall 0.9 s on three bears that regroup under it; chains vanish at
   release). Fight extended to 14 s; re-reviewed: 6 mild pops left (hook/jump-kick, 21-32 deg), guard-loop seam pops
   fixed with a 0.35 s idle cross-blend. Animatic v2 (16.6 s) reviewed: fixed a black frame (bear charging into an

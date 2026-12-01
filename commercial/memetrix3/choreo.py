@@ -74,6 +74,11 @@ MOVES = {
     'twist_fall': ('85_15', 220, 332, None, None),
     'getup_back': ('139_18', 0, 214, None, None),
     'getup_face': ('140_01', 0, 208, None, None),
+    # everyday (the crew's opening in the farm, the run for the hatch)
+    'sit_chin': ('14_30', 390, 600, None, None),     # seated on a low stool, chin in hand (dozing in a chair)
+    'sit_fidget': ('13_04', 375, 540, None, None),   # seated, hands at the chin, fidgeting (at the monitors)
+    'yawn_stretch': ('56_07', 0, 270, None, None),   # standing yawn and stretch (waking up)
+    'run': ('09_01', 0, 34, None, None),             # one run cycle (~2 strides), repeat with then()
     # weapons (Swordcat)
     'sword_a': ('02_07', 0, 180, None, 'RightHand'),
     'sword_b': ('02_08', 0, 180, None, 'RightHand'),
