@@ -1,0 +1,123 @@
+"""Find coins like NEET: memes with a strong, long-running narrative that keeps pulling buyers back. Run daily.
+
+The news for these often arrives after they are already pumping, so they are watched in advance and bought by the
+long-term books on the owner's rule: when SOL/BTC (or the coin) reaches a support level AND attention returns.
+
+Candidates: Jupiter's 24h top organic / top traded / top trending lists (plus coins already on the watch).
+Kept when: 9+ months old, market cap $5M-$1B, liquidity >= $250k, >= 10k holders, organic score high/medium, mint and
+freeze authority off, not a stock, stablecoin or a business token already in the long-term universe.
+Scored on its full daily history (GeckoTerminal, main pool):
+  comebacks   separate rallies of +100% or more off a 30-day low (the narrative keeps coming back)
+  survived    fell 50%+ from a high at least once and is now 2x+ off the low after it (holders bought it back)
+  steady      share of days with real volume (>= $50k)
+Writes tracker_data/narrative_watch.json; status.md shows it. python3 narrative_screen.py
+"""
+import json, os, time, subprocess, statistics
+
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tracker_data', 'narrative_watch.json')
+SKIP = {'SOL', 'WSOL', 'USDC', 'USDT', 'JUP', 'BONK'}
+
+
+def get(url):
+    for a in range(3):
+        try: return json.loads(subprocess.run(['curl', '-s', '-m', '30', '-A', 'Mozilla/5.0', url], capture_output=True, text=True).stdout)
+        except Exception: time.sleep(5 * (a + 1))
+    return None
+
+
+def candidates():
+    found = {}
+    for l in ('toporganicscore/24h', 'toptraded/24h', 'toptrending/24h'):
+        for t in get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100') or []:
+            if isinstance(t, dict) and t.get('id'): found[t['id']] = t
+    try:                                                    # owner's picks are always checked
+        picks = list(json.load(open(os.path.join(HERE, 'rotation_universe.json'))).get('meme_exceptions', {}).values())
+        for m in [p['mint'] for p in picks] + list(json.load(open(OUT)).get('watch', {})) if os.path.exists(OUT) else [p['mint'] for p in picks]:
+            if m not in found:
+                j = get(f'https://lite-api.jup.ag/tokens/v2/search?query={m}')
+                if j: found[m] = j[0]
+    except Exception: pass
+    return found
+
+
+def history(mint):
+    d = get(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+    if not d: return []
+    pool = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]['pairAddress']
+    out, before = {}, None
+    for _ in range(6):                                  # pages of ~6 months (GeckoTerminal caps each request)
+        time.sleep(2.2)                                 # ~30 requests a minute
+        g = get(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day?limit=1000' + (f'&before_timestamp={before}' if before else '')) or {}
+        try: L = g['data']['attributes']['ohlcv_list']
+        except Exception: break
+        if not L: break
+        for c in L: out[c[0]] = c
+        oldest = min(c[0] for c in L)
+        if before and oldest >= before: break
+        before = oldest
+        if len(L) < 150: break
+    return [out[k] for k in sorted(out)]
+
+
+def score(C):
+    closes = [c[4] for c in C]; vols = [c[5] for c in C]
+    comebacks, last = 0, -99
+    for i in range(30, len(closes)):
+        lo = min(closes[i - 30:i])
+        if lo and closes[i] / lo >= 2 and i - last > 30: comebacks += 1; last = i
+    hi, survived, low_after = 0, False, None
+    for p in closes:
+        if p > hi: hi, low_after = p, None
+        elif hi and p <= hi * 0.5: low_after = p if low_after is None else min(low_after, p)
+    if low_after and closes[-1] >= 2 * low_after: survived = True
+    steady = sum(v >= 5e4 for v in vols) / len(vols) if vols else 0
+    return dict(comebacks=comebacks, survived=survived, steady=round(steady, 2), days=len(C),
+                from_high=round(closes[-1] / max(closes) - 1, 2), score=comebacks + 2 * survived + 2 * steady)
+
+
+def run():
+    U = json.load(open(os.path.join(HERE, 'rotation_universe.json')))
+    biz = set(U['crypto_business']) | set(U['chains'])
+    rows = []
+    for m, t in candidates().items():
+        sym = (t.get('symbol') or '').upper(); a = t.get('audit') or {}; name = (t.get('name') or '').lower()
+        created = t.get('createdAt'); age = (time.time() - time.mktime(time.strptime(created[:19], '%Y-%m-%dT%H:%M:%S'))) / 86400 if created else 0
+        if (sym in SKIP or sym in biz or any(w in name for w in ('xstock', 'securities', 'prestocks', 'ondo', 'usd'))
+                or age < 270 or not (5e6 <= (t.get('mcap') or 0) <= 1e9) or (t.get('liquidity') or 0) < 2.5e5
+                or (t.get('holderCount') or 0) < 1e4 or t.get('organicScoreLabel') not in ('high', 'medium')
+                or not a.get('mintAuthorityDisabled') or not a.get('freezeAuthorityDisabled')):
+            continue
+        C = history(m)
+        if len(C) < 180: continue
+        s = score(C)
+        rows.append(dict(mint=m, sym=t.get('symbol'), name=t.get('name'), age_d=round(age), mcap=round(t.get('mcap') or 0),
+                         holders=t.get('holderCount'), **s))
+    rows.sort(key=lambda r: -r['score'])
+    keep = [r for r in rows if r['comebacks'] >= 2 and r['steady'] >= 0.8]   # the narrative keeps coming back, with real volume
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(dict(t=int(time.time()), watch={r['mint']: r for r in keep}, checked=len(rows)), open(OUT, 'w'), indent=1)
+    return keep, rows
+
+
+def lines():
+    try: W = json.load(open(OUT))
+    except Exception: return ['Not run yet.']
+    L = ["Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real volume on 80%+ of days. "
+         f"Bought only when SOL/BTC or the coin reaches a support level AND attention returns. Checked {W.get('checked', 0)} candidates "
+         f"on {time.strftime('%Y-%m-%d', time.gmtime(W['t']))}.", '',
+         '| Coin | Age | Market cap | Holders | Comebacks | From its high | Steady volume | Attention now |', '|---|---|---|---|---|---|---|---|']
+    import plan_engine
+    for r in list(W['watch'].values())[:12]:
+        tr = plan_engine.traction(r['mint']) or {}
+        att = (f"{tr.get('vol_ratio', 0):.1f}x volume, {'above' if tr.get('above_7d') else 'below'} 7d avg, holders {tr.get('holders_24h', 0):+.1f}%"
+               + (' **ATTENTION BACK**' if tr.get('ok') else '')) if tr else '-'
+        L.append(f"| {r['sym']} | {r['age_d']}d | ${r['mcap']:,.0f} | {r['holders']:,} | {r['comebacks']} | {r['from_high'] * 100:+.0f}% | {r['steady'] * 100:.0f}% of days | {att} |")
+    return L
+
+
+if __name__ == '__main__':
+    keep, rows = run()
+    print(f'{len(rows)} candidates passed the filters; {len(keep)} kept')
+    for r in rows[:25]:
+        print(f"  {'KEEP' if r in keep else '    '} {r['sym']!s:10} {r['age_d']:4}d mcap ${r['mcap']:>13,} holders {r['holders']:>7,} comebacks {r['comebacks']} "
+              f"survived {r['survived']!s:5} steady {r['steady']:.2f} from high {r['from_high'] * 100:+.0f}%")

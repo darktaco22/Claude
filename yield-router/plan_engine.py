@@ -141,6 +141,22 @@ def buy_spot(B, usd, px):
     B['spot_units'] += usd * (1 - COST) / px; B['spot_cost'] += usd; B['reserve'] -= usd
 
 
+def traction(mint):
+    """Is attention back on a coin? 24h volume >= 1.5x its 30-day median (main pool, GeckoTerminal daily), close above
+    its 7-day average, and holders growing over 24h (Jupiter). Cached hourly per coin."""
+    def make():
+        d = curl_json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+        pool = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]['pairAddress']
+        C = sorted(curl_json(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day?limit=40')['data']['attributes']['ohlcv_list'])
+        vols = [c[5] for c in C[:-1]][-30:]; closes = [c[4] for c in C]
+        j = (curl_json(f'https://lite-api.jup.ag/tokens/v2/search?query={mint}') or [{}])[0]
+        hc = ((j.get('stats24h') or {}).get('holderChange')) or 0
+        vr = C[-1][5] / statistics.median(vols) if vols and statistics.median(vols) else 0
+        above = closes[-1] > sum(closes[-8:-1]) / 7
+        return dict(vol_ratio=round(vr, 2), above_7d=above, holders_24h=round(hc, 2), ok=bool(vr >= 1.5 and above and hc > 0))
+    return cached(f'traction_{mint[:8]}.json', 3600, make) or None
+
+
 def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     d = plan['defaults']; px = spot.get(sym)
     perp = hl_key(cfg.get('perp')); st = B['stack']
@@ -176,16 +192,31 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
             alert(plan, 'reserve', f"[plan] {sym}: stage buy ${spend:,.0f} at ${fmt(px)} (unhedged).", notes)
     # ladder
     sol_levels = (P['books'].get('SOL') or {}).get('levels', [])
+    gate = cfg.get('traction_gate')            # narrative coins (NEET): a level only ARMS the buy; it fires once attention returns
+    armed = B.setdefault('armed', {})
+    tr = traction(cfg['mint']) if gate and cfg.get('mint') else None
     for i, lvl in enumerate(B['levels']):
         if i in B['filled']: continue
         sol_hit = sym != 'SOL' and cfg.get('sol_trigger', True) and i < len(sol_levels) and spot.get('SOL') and spot['SOL'] <= sol_levels[i]
-        if px > lvl and not sol_hit: continue
+        if gate:
+            k = str(i)
+            if (px <= lvl or sol_hit) and k not in armed:
+                armed[k] = int(time.time())
+                alert(plan, 'ladder', f"[plan] {sym}: level {i + 1} armed at ${fmt(px)} ({'its level' if px <= lvl else 'SOL at its level'}); "
+                      f"buys when attention returns (volume >= 1.5x its 30-day median, price above its 7-day average, holders growing).", notes)
+            if k not in armed: continue
+            if time.time() - armed[k] > 30 * 86400 or px > lvl * 1.25:
+                del armed[k]; continue                                # stale: attention never came back near the level
+            if not (tr and tr['ok']): continue
+            del armed[k]
+        elif px > lvl and not sol_hit: continue
         usd = min(B['capital'] * d['ladder_share'], B['reserve'] - floor)
         B['filled'].append(i)
         if usd < 1:
             notes.append(f'{sym} level {fmt(lvl)} hit, reserve at floor'); continue
         buy_spot(B, usd, px)
         why = f"its level ${fmt(lvl)}" if px <= lvl else f"SOL hit ${fmt(sol_levels[i])}"
+        if gate and tr: why += f"; attention back: volume {tr['vol_ratio']:.1f}x, holders {tr['holders_24h']:+.1f}% 24h"
         alert(plan, 'ladder', f"[plan] {sym}: ladder buy ${usd:,.0f} at ${fmt(px)} ({why}).", notes)
 
 

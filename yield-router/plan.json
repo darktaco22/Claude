@@ -1,105 +1,107 @@
 {
-  "_about": "Paper plan (no real orders): one book per coin, each with its own capital. tracker.py reads this hourly. New coins open a book on the next run; their ladder levels are computed from support automatically unless 'levels' is given.",
-  "capital_per_coin": 1000,
-  "gap_hedge_capital": 1000,
-  "defaults": {
-    "reserve_share_hedged": 0.4,
-    "_reserve_share_hedged": "coins with a perp: 60% hedged stack, 40% lending reserve. Coins without a perp: 100% reserve.",
-    "ladder_share": 0.05,
-    "_ladder_share": "each support level buys 5% of the book from the reserve. ladder_weights.py (8 dips/bears 2014-2026): half-size ladder ended with more coins in 6/8 cases (avg +26%, worst -6%) because more cash is left for the reversal-stage buys near the real bottom; live 10% bought too early in deep bears.",
-    "floor_share": 0.05
+ "_about": "Paper plan (no real orders): one book per coin, each with its own capital. tracker.py reads this hourly. New coins open a book on the next run; their ladder levels are computed from support automatically unless 'levels' is given.",
+ "capital_per_coin": 1000,
+ "gap_hedge_capital": 1000,
+ "defaults": {
+  "reserve_share_hedged": 0.4,
+  "_reserve_share_hedged": "coins with a perp: 60% hedged stack, 40% lending reserve. Coins without a perp: 100% reserve.",
+  "ladder_share": 0.05,
+  "_ladder_share": "each support level buys 5% of the book from the reserve. ladder_weights.py (8 dips/bears 2014-2026): half-size ladder ended with more coins in 6/8 cases (avg +26%, worst -6%) because more cash is left for the reversal-stage buys near the real bottom; live 10% bought too early in deep bears.",
+  "floor_share": 0.05
+ },
+ "coins": {
+  "SOL": {
+   "mint": "So11111111111111111111111111111111111111112",
+   "perp": "SOL",
+   "staking_apy": 0.06,
+   "levels": [
+    67.66,
+    50,
+    40,
+    25.85
+   ],
+   "why": "core; staked as JitoSOL-like"
   },
-  "coins": {
-    "SOL": {
-      "mint": "So11111111111111111111111111111111111111112",
-      "perp": "SOL",
-      "staking_apy": 0.06,
-      "levels": [
-        67.66,
-        50,
-        40,
-        25.85
-      ],
-      "why": "core; staked as JitoSOL-like"
-    },
-    "PUMP": {
-      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-      "perp": "PUMP",
-      "why": "pump.fun revenue $27M/mo, 50% buybacks"
-    },
-    "ZEC": {
-      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-      "perp": "ZEC",
-      "why": "privacy; bridged via NEAR OmniBridge (bridge risk)"
-    },
-    "JUP": {
-      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-      "perp": "JUP",
-      "why": "best bear-market resilience; unlocks ended Jun 2026"
-    },
-    "NEET": {
-      "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-      "why": "community meme; no perp so unhedged; weakest of the five"
-    },
-    "KMNO": {
-      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-      "why": "Kamino: +46% vs SOL over 180d; real protocol revenue (~$0.6M/30d) but no buyback and no holder revenue claim; no perp, so unhedged"
-    },
-    "MPLX": {
-      "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-      "why": "Metaplex: +159% vs SOL; 50% of monthly revenue buys MPLX for the DAO (~$100k/month); no perp, so unhedged; thin liquidity"
-    },
-    "MET": {
-      "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-      "perp": "MET",
-      "why": "Meteora: +24% vs SOL; $10M buyback in Q4 2025; revenue fell 25% in Q1 2026; team unlocks ongoing"
-    },
-    "WIF": {
-      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-      "perp": "WIF",
-      "why": "the meme that held up best: -19% vs SOL, 269k holders"
-    },
-    "BONK": {
-      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-      "perp": "kBONK",
-      "perp_scale": 1000,
-      "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
-    }
+  "PUMP": {
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "perp": "PUMP",
+   "why": "pump.fun revenue $27M/mo, 50% buybacks"
   },
-  "alerts": {
-    "_about": "Set the environment variable ALERT_WEBHOOK_URL (Discord or Slack incoming webhook) to get a message when a stage, ladder level, liquidation or reserve deployment fires.",
-    "on": [
-      "stage",
-      "ladder",
-      "liquidation",
-      "reserve",
-      "gap_switch"
-    ]
+  "ZEC": {
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "perp": "ZEC",
+   "why": "privacy; bridged via NEAR OmniBridge (bridge risk)"
   },
-  "flow_chaser": {
-    "_about": "Short-term runner book (paper): 10 slots of $100. Legit coins with organic buy pressure AND social/news attention, only when SOL is above its 20-day average and >= 4 memecoins trended in 48h. Half sold at +25% (stop -> entry), rest trails 10% off its best price; -20% stop; 72h max. Profits banked in USDC, fed into the long-term books weekly.",
-    "capital": 1000,
-    "max_positions": 10,
-    "cost_per_side": 0.003,
-    "stop": -0.2,
-    "take_profit": 0.25,
-    "max_hours": 72,
-    "min_ratio": 1.15,
-    "max_day_gain": 0.5,
-    "exit_ratio_1h": 0.85,
-    "take_profit_2": 0.5,
-    "min_attention": 2,
-    "feed_every_days": 7,
-    "min_hot": 4,
-    "narrative_slots": 5,
-    "narrative_usd": 50,
-    "narrative_stop": -0.25,
-    "narrative_max_hours": 24,
-    "_narrative": "Narrative sleeve: coins themed on today's news/social topics (new coins too) that pass organic/safety checks; up to 5 x $50, not gated by the hot-market filter, -25% stop, half at +25%, rest +50%, 24h max.",
-    "narrative_checks": "loose",
-    "trail": 0.1,
-    "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period.",
-    "narrative_rules": {},
-    "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
+  "JUP": {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "perp": "JUP",
+   "why": "best bear-market resilience; unlocks ended Jun 2026"
+  },
+  "NEET": {
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "why": "owner's pick: long-running crypto narrative (community meme); no perp so unhedged; bought at support levels once attention returns",
+   "traction_gate": true,
+   "_traction_gate": "Owner's rule for narrative coins: a support level (its own or SOL's) only arms the buy; it fires when attention returns (plan_engine.traction). Strong long-running narrative; news often comes after the pump starts."
+  },
+  "KMNO": {
+   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "why": "Kamino: +46% vs SOL over 180d; real protocol revenue (~$0.6M/30d) but no buyback and no holder revenue claim; no perp, so unhedged"
+  },
+  "MPLX": {
+   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+   "why": "Metaplex: +159% vs SOL; 50% of monthly revenue buys MPLX for the DAO (~$100k/month); no perp, so unhedged; thin liquidity"
+  },
+  "MET": {
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "perp": "MET",
+   "why": "Meteora: +24% vs SOL; $10M buyback in Q4 2025; revenue fell 25% in Q1 2026; team unlocks ongoing"
+  },
+  "WIF": {
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "perp": "WIF",
+   "why": "the meme that held up best: -19% vs SOL, 269k holders"
+  },
+  "BONK": {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "perp": "kBONK",
+   "perp_scale": 1000,
+   "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
   }
+ },
+ "alerts": {
+  "_about": "Set the environment variable ALERT_WEBHOOK_URL (Discord or Slack incoming webhook) to get a message when a stage, ladder level, liquidation or reserve deployment fires.",
+  "on": [
+   "stage",
+   "ladder",
+   "liquidation",
+   "reserve",
+   "gap_switch"
+  ]
+ },
+ "flow_chaser": {
+  "_about": "Short-term runner book (paper): 10 slots of $100. Legit coins with organic buy pressure AND social/news attention, only when SOL is above its 20-day average and >= 4 memecoins trended in 48h. Half sold at +25% (stop -> entry), rest trails 10% off its best price; -20% stop; 72h max. Profits banked in USDC, fed into the long-term books weekly.",
+  "capital": 1000,
+  "max_positions": 10,
+  "cost_per_side": 0.003,
+  "stop": -0.2,
+  "take_profit": 0.25,
+  "max_hours": 72,
+  "min_ratio": 1.15,
+  "max_day_gain": 0.5,
+  "exit_ratio_1h": 0.85,
+  "take_profit_2": 0.5,
+  "min_attention": 2,
+  "feed_every_days": 7,
+  "min_hot": 4,
+  "narrative_slots": 5,
+  "narrative_usd": 50,
+  "narrative_stop": -0.25,
+  "narrative_max_hours": 24,
+  "_narrative": "Narrative sleeve: coins themed on today's news/social topics (new coins too) that pass organic/safety checks; up to 5 x $50, not gated by the hot-market filter, -25% stop, half at +25%, rest +50%, 24h max.",
+  "narrative_checks": "loose",
+  "trail": 0.1,
+  "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period.",
+  "narrative_rules": {},
+  "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
+ }
 }

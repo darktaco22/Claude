@@ -927,3 +927,29 @@ ANT, real pool fees (Meteora data API) x our share, real Hyperliquid funding; LP
 volume < 2x pool TVL. Test: ~$0.42/hour of fees on $1,000 at 4.6x daily turnover.
 Live short-term run 2: fast watch bought jobcoin 20:28 as an AI-wave coin (site: "AI is changing how people work
 and get paid... Man vs. Machine"), +8% in 5 minutes.
+
+### 2026-12-01 21:30: long-term rotation (businesses only) and narrative coins like NEET
+Rotation universe (rotation_universe.json, owner's rule): only businesses. 103 tokenized stocks/indices (Hyperliquid
+xyz:, excluding commodities, currencies, bond and leveraged funds), 21 crypto protocols with >= $1M revenue in 30 days
+(DefiLlama: HYPE, PUMP, TRX, SKY, WLFI, AERO, AAVE, JUP, UNI, LINK...), BTC/ETH/SOL/BNB. Memes only as hand-picked
+exceptions (NEET). Tokenized stocks have ~1 year of history (since 2025-11), crypto businesses since 2023-04.
+rotation_backtest.py (attention = volume vs 60-day median; hold 3; exits on attention fade / trend break; $1,000 per
+6-month period, 2023-04 .. 2026-12):
+| variant | overall | worst drop | periods won |
+|---|---|---|---|
+| rotation, spot only (trail 20%, no chase >50%) | 1,613 | 47% | 4/7 |
+| daily vehicle: spot / LP+hedge / USDC | 1,367 | 40% | 4/7 |
+| daily vehicle: spot / LP / USDC | 1,634 | 42% | 4/7 |
+| no chase >30% in 7 days | 1,712 | 34% | 5/7 |
+| hold SOL | 3,522 | (70%+) | 4/7 |
+| hold BTC | 2,042 | | 5/7 |
+Rotation beats holding in the bear and chop periods (Oct-25..Apr-26: 865 vs SOL 368, BTC 577) with much smaller
+drops, but misses the big trends (Oct-23..Apr-24: SOL x7.8). Not ready to replace the books; next: rotation only while
+the allocator says "hedged" (bear/chop), staked core while it says "uptrend" (combines both strengths).
+Narrative coins (owner): NEET has a long-running crypto narrative; news often comes after the pump starts. Rule now in
+plan.json (NEET traction_gate): a support level (its own or SOL's) only ARMS the buy; it fires when attention
+returns (plan_engine.traction: volume >= 1.5x its 30-day median, close above its 7-day average, holders growing);
+armed levels expire after 30 days or if price runs 25% above the level. NEET today: volume 0.7x, holders +0.3%: quiet.
+narrative_screen.py (daily via tracker.py, status.md section): finds coins like NEET among Jupiter's top lists and the
+owner's picks: 9+ months old, $5M-$1B, liquidity >= $250k, 10k+ holders, organic, mint/freeze off, 2+ comebacks of
++100% off a 30-day low, real volume on 80%+ of days. First run: CARDS (5 comebacks, 63k holders) and NEET (2).

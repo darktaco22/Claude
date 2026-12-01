@@ -319,6 +319,8 @@ def write_outputs(state, snap):
              *plan_engine.lines(state, snap), '',
              '## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)', '',
              *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
+             '## LONG-TERM: narrative coins to watch (like NEET)', '',
+             *__import__('narrative_screen').lines(), '',
              '## LONG-TERM: attention LP (pool fees on trending assets, paper)', '',
              *__import__('attention_lp').lines(state), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
@@ -378,6 +380,13 @@ def once():
         msg += ''.join('; ' + n for n in allocator_book.run(state, snap.get('hl', {}), plan_engine.lending_rate()['apy'], len(state['plan'].get('fired') or {})))
     except Exception as e:
         print('allocator:', e, file=sys.stderr)
+    try:
+        import narrative_screen          # once a day: coins like NEET (long-running narratives) to watch
+        W = json.load(open(narrative_screen.OUT)) if os.path.exists(narrative_screen.OUT) else {}
+        if time.time() - W.get('t', 0) > 20 * 3600:
+            keep, _ = narrative_screen.run(); msg += f"; [narrative watch] {len(keep)} coins: " + ', '.join(str(r['sym']) for r in keep[:8])
+    except Exception as e:
+        print('narrative screen:', e, file=sys.stderr)
     try:
         import attention_lp             # earn pool fees on a trending asset (first: ANT, tokenized Anthropic stock)
         msg += ''.join('; ' + n for n in attention_lp.run(state, plan_engine.lending_rate()['apy']))
