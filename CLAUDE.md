@@ -16,3 +16,6 @@ stops. That is why renders kept "stopping"; nothing crashed. Full evidence: `com
   the scene are dropped automatically.
 - Workers (other sessions) follow the same rules. Put "launch with run_in_background, timeout 7200000; on exit 3 run it
   again" in every worker prompt.
+
+## Paper trading system (yield-router/)
+Owner's rules, priorities and the running pieces are in `yield-router/CLAUDE.md`; read it before any trading work.
