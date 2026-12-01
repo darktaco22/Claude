@@ -1,0 +1,34 @@
+{
+ "t": 1796159039,
+ "watch": {
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": {
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "sym": "CARDS",
+   "name": "Collector Crypt",
+   "age_d": 462,
+   "mcap": 150710807,
+   "holders": 63030,
+   "comebacks": 5,
+   "survived": false,
+   "steady": 1.0,
+   "days": 364,
+   "from_high": -0.55,
+   "score": 7.0
+  },
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "sym": "neet",
+   "name": "NotInEmploymentEducationTraining",
+   "age_d": 584,
+   "mcap": 23103961,
+   "holders": 35756,
+   "comebacks": 2,
+   "survived": false,
+   "steady": 1.0,
+   "days": 215,
+   "from_high": -0.54,
+   "score": 4.0
+  }
+ },
+ "checked": 14
+}
