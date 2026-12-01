@@ -71,6 +71,14 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (16): Roof fight v1 (`fights/roof.py`: roof = world z 0; Anon and Michi back to back, 10 beats vs
+  birds diving / sharks leaping from the sides; post() checks the roof edge). Review 14 -> 8 issues (pass 3), no
+  contact or design errors. Engine fix (affects all fights): foot contact now has hysteresis (plant after 2 still,
+  low frames; release only when clearly lifted) - a sweeping kick foot dipping near the floor for one frame used to
+  lock/unlock and snap the leg 60-80 deg (found by bisecting raw -> final_pose -> bake). cartwheel_flip travel 0.5;
+  Michi's jump_spin_kick swapped for spin_kick. Raid re-review running. Known: cartwheel hips 0.2 m/frame, Anon's
+  knee slides 19 cm. NEXT: roof scene builder (run set at z=-roof, bots, wind, sparks), orbit camera, animatic.
+
 - 2026-12-01 (15, autopilot 21:10): `sets3.build_maglev_run`: treadmill world for the roof fight - the train stays
   at the origin, guideway beam + rails + pylons, 70 towers with box-projected dusk window facades (facade0-3.png),
   sponsor rings and the street scroll along -y at 45 m/s in a 360 m loop (keyed, wrap-around; no Python drivers),

@@ -89,7 +89,7 @@ MOVES = {
 }
 
 # moves whose mocap root wanders (the actor drifted around the capture stage): keep most of them in place
-TRAVEL = {'jump_kick': 0.45, 'flying_kick': 0.5, 'spin_kick': 0.5, 'jump_spin_kick': 0.5, 'kickflip': 0.55,
+TRAVEL = {'cartwheel_flip': 0.5, 'jump_kick': 0.45, 'flying_kick': 0.5, 'spin_kick': 0.5, 'jump_spin_kick': 0.5, 'kickflip': 0.55,
           'fall_back': 0.55, 'fall_face': 0.6, 'flip_fall': 0.6, 'block_high': 0.05, 'block_tight': 0.05, 'guard': 0.15, 'bounce': 0.2, 'feint': 0.4, 'circle': 0.5, 'duck': 0.2, 'duck_under': 0.25, 'flurry': 0.5}
 
 # how each strike lands (mocap velocity at contact is noisy): sideways whip and lift, by move
@@ -1422,8 +1422,18 @@ class Fighter:
             if fb not in mats or PRE + sd + 'UpLeg' not in mats or PRE + sd + 'Leg' not in mats:
                 return loc
             ank = mats[fb].translation.copy()
-            S = st.setdefault(sd, {'lock': None, 'step': None, 'rel': None})
-            down = upright and ank.z < arm.data.bones[fb].head_local.z + 0.045
+            S = st.setdefault(sd, {'lock': None, 'step': None, 'rel': None, 'dn': 0, 'pz': None})
+            # hysteresis: plant only after 2 frames low and (nearly) still; release only when clearly lifted. A
+            # sweeping kick foot dipping near the floor for one frame used to lock/unlock and snap the leg 60-80 deg
+            h0 = arm.data.bones[fb].head_local.z
+            vz = 0.0 if S['pz'] is None else abs(ank.z - S['pz']) * self.fps
+            S['pz'] = ank.z
+            if S['lock'] is not None:
+                down = upright and ank.z < h0 + 0.07
+            else:
+                low = upright and ank.z < h0 + 0.045 and vz < 0.8
+                S['dn'] = S['dn'] + 1 if low else 0
+                down = S['dn'] >= 2
             other = st.get('Right' if sd == 'Left' else 'Left')
             lift = 0.0
             if down:
@@ -1448,8 +1458,8 @@ class Fighter:
                 if S['lock'] is not None:
                     S['rel'] = (t, S['lock'].copy())
                     S['lock'] = None; S['step'] = None
-                tgt = ank
-                if S['rel'] is not None:
+                tgt = None                     # a free leg keeps its animation: IK onto its own ankle sits at the
+                if S['rel'] is not None:       # straight-leg singularity and flips the knee (60-80 deg pops in kicks)
                     u = (t - S['rel'][0]) / 0.12
                     if u < 1:
                         w = u * u * (3 - 2 * u)
@@ -1457,7 +1467,10 @@ class Fighter:
                         tgt = Vector((p0.x, p0.y, ank.z)).lerp(ank, w)
                     else:
                         S['rel'] = None
-            targets[sd] = tgt
+            if tgt is not None:
+                targets[sd] = tgt
+        if not targets:
+            return loc
         return leg_ik(arm, hr, loc, mats, targets)
 
     # ---------------------------------------------------------------- baking
