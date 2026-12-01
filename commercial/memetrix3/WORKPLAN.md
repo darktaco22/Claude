@@ -78,6 +78,8 @@ the checks below. Never ask the user to review intermediate work.
   use the rigs' game clips (the "repetitive" complaint was about fights). NEXT: Anon nearer the pillow; scene3
   opening builder (stage + alarm at the end so it joins the raid), dialogue shots with voices.py (Michi, Mensa,
   Slerf lines from SCRIPT.md), animatic; then a first full-quality render of the raid.
+  (later) `voices3.py` (Kokoro, ep 1-2 casting): opening lines m30/n30/s30 and Mensa's "Platform nine!" n31 in
+  pack/vo (2.2/4.9/3.0/1.2 s).
 
 - 2026-12-01 (8, autopilot 16:10): Raid animatic v4 (20 s) reviewed: run for the hatch works (sprint at the lens with
   the fire behind); hatch now opens (`sets3.open_hatch`, pit + ladder) and the last shot ends when the first runner
