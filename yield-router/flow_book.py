@@ -93,6 +93,14 @@ def run(state, lend_apy, alert=None):
              and r['flow']['6h']['ratio'] >= C['min_ratio'] and r['flow']['24h']['ratio'] >= 1.0 and r['attention'] >= C['min_attention']]
     cands.sort(key=lambda r: -(r['score'] + 0.3 * min(r['attention'], 6)))
     hot, why_hot = market_hot(C['min_hot']); F['market'] = why_hot
+    try:                                     # only coins tied to what has attention: name stem of a top-25 topic
+        import narrative_scan, theme_linker
+        nar = narrative_scan.scan()
+    except Exception as e:
+        print('narrative scan:', e); nar = dict(topics=[], picks=[])
+    st = theme_linker.stems([t['topic'] for t in nar['topics'][:25]]) if nar['topics'] else {}
+    for r in cands: r['topic'] = theme_linker.theme_of(r.get('name') or '', r['sym'], st) if st else None
+    cands = [r for r in cands if r['topic']]
     if not hot: cands = []   # manage open trades, but no new entries in a cold market
     for r in cands[:max(0, slots)]:
         usd = min(F['working'], C['capital'] / C['max_positions'])
@@ -100,18 +108,13 @@ def run(state, lend_apy, alert=None):
         F['working'] -= usd
         F['positions'][r['mint']] = dict(sym=r['sym'], t=now, entry=r['price'] * (1 + C['cost_per_side']), usd=usd,
                                          ratios=[round(r['flow'][w]['ratio'], 2) for w in FS.WINDOWS])
-        msg = (f"[flow] bought {r['sym']} ${usd:.0f} at {r['price']:.4g} (organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, 6h {r['flow']['6h']['ratio']:.2f}, "
+        msg = (f"[flow] bought {r['sym']} ${usd:.0f} at {r['price']:.4g} (topic '{r['topic']}'; organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, 6h {r['flow']['6h']['ratio']:.2f}, "
                f"24h {r['flow']['24h']['ratio']:.2f}; attention {r['attention']}: {', '.join(r['att_detail'].get('lists', [])[:4])})")
         notes.append(msg); alert and alert('ladder', msg)
     # narrative sleeve: coins themed on today's news / social topics, new coins included, that pass the organic checks.
     # Not gated by the hot-market filter (news moves on its own); smaller size, wider stop, 24h max.
-    try:
-        import narrative_scan
-        nar = narrative_scan.scan()
-    except Exception as e:
-        print('narrative scan:', e); nar = dict(topics=[], picks=[])
     n_open = sum(1 for p in F['positions'].values() if p.get('kind') == 'narrative')
-    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in F['positions'] and x['mint'] not in recent and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150]:
+    for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in F['positions'] and x['mint'] not in recent and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and x['topic'] != 'revival']:
         if n_open >= C['narrative_slots']: break
         usd = min(F['working'], C['narrative_usd'])
         if usd < 10 or not p['price']: break

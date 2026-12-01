@@ -183,24 +183,7 @@ STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 
 
-STOP4 = set('this that with from have will been they them were what when your more news says said also into than over just like only some year time week days best live free real coin play game show'.split())
-
-
-def stems(topics):
-    """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Words of 5+ letters only."""
-    out = {}
-    for t in topics:
-        for w in re.findall(r'[a-z]{4,}', t.lower()):
-            if w in STOP4: continue
-            out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
-    return out
-
-
-def theme_of(name, sym, st):
-    words = re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())
-    for stem, topic in st.items():
-        if any(w.startswith(stem) for w in words): return topic
-    return None
+from theme_linker import stems, theme_of, STOP4   # shared with the hourly tracker (flow_book.py)
 
 
 def fast_watch(S):
@@ -272,8 +255,7 @@ def scan(S):
         cands = [r for r in s['rows'] if r['mint'] not in S['positions'] and r['mint'] not in recent and r['sym'] not in recent_syms and r['flow']['1h']['price'] > 0
                  and r['flow']['1h']['net_buyers'] > 0 and r['flow']['24h']['price'] < 50 and r['flow']['1h']['ratio'] >= 1.15
                  and r['flow']['6h']['ratio'] >= 1.15 and r['flow']['24h']['ratio'] >= 1.0 and att.get(r['mint'], {}).get('attention', 0) >= 2]
-        for r in cands[:R['runner_slots'] - n_run]:
-            open_pos(S, 'runner', r['mint'], r['sym'], R['runner_usd'], f"organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, attention {att[r['mint']]['attention']}")
+        S['_runner_cands'] = [dict(mint=r['mint'], sym=r['sym'], name=r.get('name') or '', ratio=r['flow']['1h']['ratio'], att=att[r['mint']]['attention']) for r in cands]
     nar = narrative_scan.scan()
     S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]])
     S['topics40'] = [dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
@@ -291,13 +273,27 @@ def scan(S):
         event(S, 'theme linker error: ' + traceback.format_exc().strip().splitlines()[-1])
     try: add_shadows(S, nar)
     except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
+    # runners (hot market only) must also be tied to a trending topic: by name stem, else by meaning
+    rc = S.pop('_runner_cands', [])
+    if rc:
+        try:
+            import theme_linker; mean = theme_linker.link([c for c in rc if not theme_of(c['name'], c['sym'], st)], S['topics40'])
+        except Exception: mean = {}
+        for c in rc:
+            if sum(1 for p in S['positions'].values() if p['kind'] == 'runner') >= R['runner_slots']: break
+            tp = theme_of(c['name'], c['sym'], st) or (mean.get(c['mint']) or [None])[0]
+            if tp: open_pos(S, 'runner', c['mint'], c['sym'], R['runner_usd'], f"topic '{tp}', organic buy/sell 1h {c['ratio']:.2f}, attention {c['att']}")
+    # holdings bought without a trending topic (no-news revivals) are sold: only coins tied to attention are held
+    for m, p in list(S['positions'].items()):
+        if p['why'].startswith("topic 'revival'") and not p['half']:
+            close_part(S, m, 1.0, p['usd'] * (1 + p.get('last_ret', 0)), 'no trending topic (revival): sold')
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     want = [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
-            and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and (hot or x['topic'] != 'revival')]
+            and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and x['topic'] != 'revival']   # only coins tied to what has attention
     while want and n_nar >= R['nar_slots'] and free_slot(S, 'narrative'): n_nar -= 1
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150
-              and (hot or x['topic'] != 'revival')][:max(0, R['nar_slots'] - n_nar)]:   # cold market: no-news revivals are shadow-only (live: 2 won / 5 lost, -$35)
+              and x['topic'] != 'revival'][:max(0, R['nar_slots'] - n_nar)]:   # only coins tied to a trending topic; revivals are shadow-only
         import shadow
         open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})",
                  tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))))

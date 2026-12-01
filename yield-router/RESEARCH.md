@@ -893,3 +893,14 @@ ALFRED -> Michael Caine (his Batman butler role), Jewnsen/Jensun/jersen -> Jense
 Wired in: live scan relabels no-news picks by meaning (before shadows and buys); the 30-second fast watch checks the
 meaning of any safe spiking coin whose name has no topic stem; the daily runner post-mortem uses it before calling a
 runner a blind spot (on GitHub Actions there is no CLI, so there it falls back to word matching).
+
+### 2026-12-01 20:15: only coins tied to what has attention
+Owner's rule: the trend finder exists to find what has attention; buy ONLY coins related to it. Every buy path now
+needs a link to a trending topic (top topics, trending waves, calendar themes), by name stem or by meaning:
+- live narrative sleeve: revivals (no topic) are never bought, hot market or not; shadow-only for data.
+- live runner sleeve: organic-flow runners need a topic link too (stem, else the theme linker).
+- live fast watch: was already topic-gated.
+- hourly Action runner book (flow_book.py): flow runners need a top-25 topic stem; its narrative sleeve skips revivals.
+- holdings bought as revivals are sold: PQC sold at 20:13 (-$3.61).
+stems()/theme_of() moved to theme_linker.py so the live trader and the hourly tracker share them.
+First scan after the change bought WLFI ($50, topic 'wlfi': World Liberty Financial in the news).

@@ -17,6 +17,26 @@ MODEL = os.environ.get('LINK_MODEL', 'claude-haiku-5-5')
 ROOM = os.environ.get('LINK_ROOM', '/tmp/linkroom')
 
 
+STOP4 = set('this that with from have will been they them were what when your more news says said also into than over just like only some year time week days best live free real coin play game show'.split())
+
+
+def stems(topics):
+    """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Words of 5+ letters only."""
+    out = {}
+    for t in topics:
+        for w in re.findall(r'[a-z]{4,}', t.lower()):
+            if w in STOP4: continue
+            out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
+    return out
+
+
+def theme_of(name, sym, st):
+    words = re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())
+    for stem, topic in st.items():
+        if any(w.startswith(stem) for w in words): return topic
+    return None
+
+
 def _get(url, ua='Mozilla/5.0', t=8):
     try: return subprocess.run(['curl', '-s', '-L', '-m', str(t), '-A', ua, url], capture_output=True, text=True).stdout
     except Exception: return ''
