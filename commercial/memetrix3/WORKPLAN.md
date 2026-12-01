@@ -1,0 +1,56 @@
+# THE MEMETRIX III: autopilot work plan
+
+Any Claude session working on Episode 3 starts here: read this file, `SCRIPT.md`, `ASSETS.md` and the repo
+`CLAUDE.md`, pick the top unfinished item, work on it, then update the log at the bottom. The user checks in
+about once a day; they expect continuous progress, self-found bugs fixed, and nothing shown that has not passed
+the checks below. Never ask the user to review intermediate work.
+
+## Standing rules (learned the hard way)
+
+**Fights**
+- Every fight lives in `fights/<name>.py` (`build()`), is solved with `choreo.solve`, and must pass
+  `review.py` (3 passes, rising strictness) before anything is rendered for the film or shown:
+  `blender -b -P review.py -- fights/<name>.py <outdir> [--video]`.
+- Contact is judged on the skinned meshes, not bone capsules: every connecting blow's skin gap must be within
+  -1.2 to +0.8 cm (`mesh_contact`, `strike gaps` in review.md). Look at close-ups of every impact from three
+  angles (impacts.py pattern) before trusting numbers.
+- Blows travel along the line from shoulder/hip to the landing point: shorter fighters strike upward, taller
+  downward, and reactions follow that line.
+- Big-headed or short-armed characters (cats, Michi, Anon) must not throw straight punches at a taller target's
+  chest/head: heads collide. Give them uppercuts, hooks from the side, low kicks, jumps. The engine flags
+  `CHOREOGRAPHY ERRORS`: fix the fight, not the solver.
+- No frozen fighters (fill_gaps), no foot sliding (foot contact), no facing away (tracking/re-square), no joint
+  flips (glitch repair, soft limits), no body overlap (capsules + mesh pass).
+- Known rig facts: Jeanphil's fists are skinned ~80 % to the upper arm (stiff arms); Anon (zcat) has 5 cm shins
+  (no foot IK) and a bag head; Michi's dress hides her legs (her kicks barely read on camera).
+
+**Renders**
+- Long jobs: Bash `run_in_background: true`, `timeout: 7200000`; on exit 3 run the same command again; never
+  nohup / setsid / `&`. One fallback check of an hour or more, not polling.
+- Review every render: contact sheets at 3 frames/s, close-ups of anything suspicious, then fix and re-render.
+- Disk is tight (~4 GB free): delete probe renders and old frames once checked; `frames_jpg` is git-ignored.
+- Commit and push to `claude/eager-brown-rlfja0` after each meaningful step, with the session trailers.
+
+**Assets**
+- New locations only, dressed from open-licensed packs (`fetch_assets.py`; licences in `ASSETS.md`).
+  The Oculus sound pack is CC BY 4.0: credit it in the closing titles.
+
+## Backlog (top = next)
+
+1. [ ] Server Farm set (`sets3.build_server_farm`): look-dev renders, fix scale/placement/lighting issues,
+       red-alarm LED switch, floor hatch, camp corner with the crew placed (Anon on the bed, Michi in the chair).
+2. [ ] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
+       (bots.py), lunges; shatter effect (cell fracture or pre-split shards + rigid bodies) on hit.
+3. [ ] Raid fight `fights/raid.py`: Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
+       run to the hatch. Review 3 passes; impact close-ups.
+4. [ ] Proportion-aware strike choice for big heads (rule above) in the test duel; re-review.
+5. [ ] scene3.py skeleton for sequence 1 (shots, cameras via cine.py, voices via voices.py).
+6. [ ] Maglev station + train roof fight (needs a procedural train), then Neon Shrine, Street, Sky Docks,
+       Exchange, Crystal Desert, in script order.
+7. [ ] Sound: real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
+
+## Log (newest first; one short entry per work session or scheduled wake)
+
+- 2026-12-01: Fight engine complete enough to move on (skin contact, angled blows, 3-pass review). Fetched farm,
+  street, HDRI and Exchange assets (fixed UA/paths). Started the Server Farm set (sets3.py) and its look-dev
+  renders. Set up this plan and the hourly autopilot.

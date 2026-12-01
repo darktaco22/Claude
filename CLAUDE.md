@@ -49,3 +49,10 @@ Each pass solves the choreography (`choreo.solve`), checks every frame (`qa.chec
 knees, foot sliding, skinned-mesh overlap, strike contact), renders the worst frames from three angles, and turns
 knobs (`choreo.TUNE`) for the next pass. Read `review.md` and look at every `pass*_worst.jpg` before reporting; after
 the user sees a result, run the review again on whatever they flagged. Choreography lives in `fights/*.py` (build()).
+
+## Episode 3 autopilot
+
+The user wants Episode 3 worked on continuously without check-ins. A scheduled task ("Memetrix III autopilot")
+wakes the working session every hour. Every session, scheduled or not, starts from
+`commercial/memetrix3/WORKPLAN.md` (standing rules, prioritised backlog, dated log), works the top item, hunts and
+fixes glitches itself, commits, and appends a short log entry before ending its turn.

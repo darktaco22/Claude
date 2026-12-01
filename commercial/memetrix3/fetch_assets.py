@@ -16,7 +16,7 @@ W = os.environ.get('W', os.path.expanduser('~/mx_work'))
 OUT = os.path.join(W, 'ext3')
 RAW = 'https://raw.githubusercontent.com'
 PM = RAW + '/ToxSam/cc0-models-Polygonal-Mind/main/projects/'
-QT = RAW + '/Malcolmnixon/Quaternius-Modular-Scifi-Pack/main/addons/quaternius-modular-scifi-pack/blender/'
+QT = RAW + '/Malcolmnixon/Quaternius-Modular-Scifi-Pack/main/blender/'
 SND = RAW + '/facebookincubator/Meta-open-sound/main/corpora/oculus-audio-pack/ogg/'
 
 # Polygonal Mind: folder -> model names (GLB)
@@ -93,8 +93,13 @@ def get(url, path):
     return True
 
 
+def api(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'memetrix-asset-fetch'})
+    return json.load(urllib.request.urlopen(req, timeout=60))
+
+
 def ph_model(name):
-    files = json.load(urllib.request.urlopen('https://api.polyhaven.com/files/' + name, timeout=60))
+    files = api('https://api.polyhaven.com/files/' + name)
     g = files['gltf']['1k']['gltf']
     d = os.path.join(OUT, 'polyhaven', name)
     get(g['url'], os.path.join(d, os.path.basename(g['url'])))
@@ -103,7 +108,7 @@ def ph_model(name):
 
 
 def ph_hdri(name):
-    files = json.load(urllib.request.urlopen('https://api.polyhaven.com/files/' + name, timeout=60))
+    files = api('https://api.polyhaven.com/files/' + name)
     h = files['hdri']['2k']['hdr']
     get(h['url'], os.path.join(OUT, 'hdri', name + '_2k.hdr'))
 
@@ -118,10 +123,16 @@ def main(sets):
                     n += get(PM + folder + '/' + urllib.parse.quote(nm) + '.glb', os.path.join(OUT, 'pm', folder, nm + '.glb'))
             elif s == 'exchange':
                 for nm in QT_FILES:
-                    n += get(QT + nm + '.blend', os.path.join(OUT, 'quaternius', nm.split('/')[-1] + '.blend'))
+                    try:
+                        n += get(QT + nm + '.blend', os.path.join(OUT, 'quaternius', nm.split('/')[-1] + '.blend'))
+                    except Exception as e:
+                        print('  skip', nm, e)
             elif s in PH_SETS:
                 for nm in PH_SETS[s]:
-                    ph_model(nm); n += 1
+                    try:
+                        ph_model(nm); n += 1
+                    except Exception as e:
+                        print('  skip', nm, e)
             elif s == 'hdri':
                 for nm in HDRIS['hdri']:
                     ph_hdri(nm); n += 1
