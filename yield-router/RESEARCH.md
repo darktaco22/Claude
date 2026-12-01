@@ -982,3 +982,15 @@ The hourly run archives the $11,000 books (state plan_archive) and opens the rea
 Short-term (live_paper.py): trade size = share of current value (narrative and fast 5%, runner 10%, min $10), so it
 grows with deposits and profits; weekly deposit $750 into working capital; P&L shown net of deposits. Run 2 continues.
 Research books (SOL allocator, ANT attention LP, shadows) stay $1,000 paper measurements; they are not part of the budget.
+
+### 2026-12-01 22:40: bad-news shorts (paper, measuring) and real-size books live
+Owner: bearish news could make money on a short perp. History (GDELT tone/volume, daily): BTC, no edge after bad-news
+days (next 1/3/7 days ~coin flip); SOL, bad tone + 2x news volume -> next 3 days median -3.2%, down 70% of the time
+(37 days, few episodes); 90 days later bad-news bursts were mostly dips to buy. So: short horizon, specific names.
+news_short.py (hourly via tracker.py, status.md): a corroborated trend-finder topic (score >= 10) with negative tone
+that names an asset with a Hyperliquid perp (crypto, or tokenized stock xyz:) -> paper $100 short at 1x; stop +8%
+stocks / +12% crypto, target -10%, 72h, real funding; max 5 open, one per asset per 72h. Ambiguous names (arm, near,
+meta, circle, strategy) need the full company name. Real use only after ~20 signals show it pays.
+Fix: the plan reset had been inserted into plan_engine.lines() instead of run() (my edit matched the wrong function)
+and crashed the 21:24 hourly run; moved, tested on a copy of state: real-size books open as SOL $400 (hedged stack +
+$160 USDC), NEET $150, ZEC $150, USELESS $100, PUMP $100, JUP $100.

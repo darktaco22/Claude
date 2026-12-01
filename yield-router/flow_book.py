@@ -98,6 +98,7 @@ def run(state, lend_apy, alert=None):
         nar = narrative_scan.scan()
     except Exception as e:
         print('narrative scan:', e); nar = dict(topics=[], picks=[])
+    state['last_topics'] = [{k: t.get(k) for k in ('topic', 'score', 'sources', 'negative', 'tone', 'mentions')} for t in nar['topics'][:40]]
     st = theme_linker.stems([t['topic'] for t in nar['topics'][:25]]) if nar['topics'] else {}
     for r in cands: r['topic'] = theme_linker.theme_of(r.get('name') or '', r['sym'], st) if st else None
     cands = [r for r in cands if r['topic']]

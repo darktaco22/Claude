@@ -325,6 +325,8 @@ def write_outputs(state, snap):
              *__import__('attention_lp').lines(state), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
              *__import__('flow_book').lines(state), '',
+             '## SHORT-TERM: bad-news shorts (paper, measuring)', '',
+             *__import__('news_short').lines(state), '',
              '## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade', '',
              *__import__('pump_short').lines(state), '',
              '## Trend finder: runner post-mortem (daily self-check of the sources)', '',
@@ -392,6 +394,11 @@ def once():
         msg += ''.join('; ' + n for n in attention_lp.run(state, plan_engine.lending_rate()['apy']))
     except Exception as e:
         print('attention lp:', e, file=sys.stderr)
+    try:
+        import news_short               # paper: short perps on corroborated bad news (measuring before real use)
+        msg += ''.join('; ' + n for n in news_short.run(state, state.get('last_topics') or []))
+    except Exception as e:
+        print('news short:', e, file=sys.stderr)
     try:
         import pump_short
         msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))
