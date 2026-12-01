@@ -71,6 +71,11 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (18): Roof fight review 14 -> 3 mild issues (cartwheel_flip has a 139-deg leg glitch at its start ->
+  side_flip; knee travel 0.4). Roof animatic v3 (9.4 s, hips within 0.53 m of the centre line) previewed to the user.
+  NEXT: wind on fur/cloth, rail sparks, the bot kicked into a sponsor ring, Swordcat on the rear car, Octozilla and
+  the candle flight; the station boarding scene; sound for sequence 2.
+
 - 2026-12-01 (17): Roof scene (`scene3_roof.py`: run set at z=-3.22 so the roof is z 0, 9 bots meeting the blows
   at 0-5 cm, motion blur, establishing + low roof + dive + a 300-degree continuous orbit). Animatic v1 reads well.
   Found: Michi's cartwheel across the car took her off the roof edge (|x| 1.77 > 1.55) -> along the car (0.71).
