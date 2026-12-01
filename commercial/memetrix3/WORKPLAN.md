@@ -71,6 +71,15 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (8, autopilot 16:10): Raid animatic v4 (20 s) reviewed: run for the hatch works (sprint at the lens with
+  the fire behind); hatch now opens (`sets3.open_hatch`, pit + ladder) and the last shot ends when the first runner
+  reaches it. Crew opening WIP (`fights/opening.py`, probe opening_test.py): Michi dozing in the chair works (chair
+  scaled to her seated hips 0.30 m); lying clips needed face=pi/2 to lie along bed/hammock; Slerf lowered onto the
+  sag (`settle_hammock`). BROKEN: Mensa's rig is four-legged (human head on an all-fours body): human mocap does not
+  fit (he faces the wrong way); Slerf's lie_back start pose has an arm raised; the opening test cameras are blocked
+  by monitors. NEXT: Mensa from his own rest/ep-2 poses facing the screens, a calmer lying pose for Slerf (later
+  frames of 139_18 or a held pose), cameras for the opening + dialogue (voices.py), rebuild + animatic v5.
+
 - 2026-12-01 (7, autopilot 15:11): Rack-explosion chain (`sets3.explode_racks`: flash light, two blackbody
   fireballs per rack out of the doors and the top, noise-broken smoke with spherical falloff, PCB debris) wired after
   the crane drop, with an east pull-back as the closing shot. For the crew opening: CMU index searched

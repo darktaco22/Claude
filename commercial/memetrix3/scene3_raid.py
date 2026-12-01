@@ -65,6 +65,7 @@ crane_impact, crane_bots = raid.crane_drop(info, F)
 T_BLAST = crane_impact / 30.0 + 0.55                     # then the racks go up, down row 2 toward the crew
 row2 = sorted([r for r in info['racks'] if r.name.startswith('rack_2_')], key=lambda r: r.name)
 sets3.explode_racks(info, row2, int(T_BLAST * 30) + 1, interval=5)
+sets3.open_hatch(info, int((T_BLAST + 0.6) * 30) + 1)          # Mensa pushes it open from below
 bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, int(D['t1'] * 30) + 1
 sets3.alarm(info, int(T_ALARM * 30) + 1)
 sets3.burst_shutter(info, int(T_BURST * 30) + 1)
@@ -101,6 +102,10 @@ tracks['shutter'] = [[-11.6, -4.8, 0.0, 90.0]] * len(tracks['anon'])
 HIT = {label.split()[0]: fr / 30.0 for label, fr, tip, root, mesh, sh in beats}
 HIT['crane'] = crane_impact / 30.0
 HIT['blast'] = T_BLAST
+# the first runner reaching the hatch ends the sequence (the drop is on the cut)
+_hx, _hy = raid.HATCH
+HIT['hatch'] = min(next((i / 30.0 for i, (x, y, z, h) in enumerate(tracks[n]) if i / 30.0 > T_BLAST and
+                         (x - _hx) ** 2 + (y - _hy) ** 2 < 0.9 ** 2), D['t1']) for n in ('anon', 'michi'))
 HIT['cartkick'] = [b for b in beats if b[0].startswith('tool cart')][0][1] / 30.0
 import shots_raid  # noqa: E402
 

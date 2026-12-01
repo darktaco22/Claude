@@ -57,7 +57,7 @@ def shot_list(H, t1):
           lens=16, slow=[(H['crane'], 0.4, 0.15)], hold=[H['crane']]),      # low, looking up the drop path
         S('anon', H['crane'] + 0.5, H['blast'] + 1.4, cam_at=(3.4, -2.6, 1.4), cam_at1=(4.0, -3.0, 1.9),
           look_at=(-4.5, 1.2, 1.4), lens=22, fstop=8.0),     # pull back: the crew, and the racks going up in a chain
-        S('anon', H['blast'] + 1.4, t1 - 0.1, cam_at=(7.3, -6.5, 0.45), lens=26, fstop=4.0,
+        S('anon', H['blast'] + 1.4, min(t1 - 0.1, H.get('hatch', t1)), cam_at=(7.3, -6.5, 0.45), lens=26, fstop=4.0,
           frame='center'),                                   # from the hatch: they sprint at us, fire behind them
     ]
 

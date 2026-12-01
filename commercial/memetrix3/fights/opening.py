@@ -44,19 +44,31 @@ def place(F, info):
     hm = info['hammock']
     A, M, N, S = F['anon'], F['michi'], F['mensa'], F['slerf']
     # Anon on the bed: lying along the bed (head toward +y, the pillow), sits up at 3.0 s
-    A.play(0.0, 'wake_sit_up', at=(bed.x, bed.y - 0.35), face=math.pi, speed=0.45)
+    A.play(0.0, 'wake_sit_up', at=(bed.x, bed.y - 0.35), face=math.pi / 2, speed=0.45)   # body along the bed
     A.arm.location.z = o.z + 0.52                         # the mattress top
     # Michi dozing in the chair, turned toward the bed
     M.play(0.0, 'sit_chin', at=(chair.x, chair.y), face=yaw_to((chair.x, chair.y), (bed.x, bed.y)), speed=0.7)
     M.then('sit_chin', speed=0.7)
-    # Mensa at the monitors (they stand at y = desk.y + 0.35, facing -y): on the stool, facing the screens
-    N.play(0.0, 'sit_fidget', at=(desk.x - 0.2, desk.y - 0.75), face=0.0, speed=0.8)
-    for _ in range(3):
-        N.then('sit_fidget', speed=0.8)
+    # Mensa stands at the monitors ("not turning"): long legs make a human seated pose sit on the desk
+    N.play(0.0, 'stand_idle', at=(desk.x - 0.2, desk.y - 0.95), face=math.pi, speed=0.8)
+    for _ in range(4):
+        N.then('stand_idle', speed=0.8)
     # Slerf in the hammock: lying along it (+y), sunk into the sag
-    S.play(0.0, 'lie_back', at=(hm.x, hm.y - 0.45), face=math.pi / 2 * 0 + math.pi, speed=0.25)
+    S.play(0.0, 'lie_back', at=(hm.x, hm.y - 0.45), face=math.pi / 2, speed=0.25)     # along the hammock
     S.arm.location.z = hm.z - o.z
     return F
+
+
+def settle_hammock(F, info, frame=30):
+    """Lower Slerf until his lowest skin point rests 2 cm into the hammock's sag."""
+    sc = bpy.context.scene
+    sc.frame_set(frame)
+    S = F['slerf'].arm
+    dg = bpy.context.evaluated_depsgraph_get()
+    low = min((ob.evaluated_get(dg).matrix_world @ v.co).z for ob in S.children_recursive if ob.type == 'MESH'
+              for v in ob.evaluated_get(dg).to_mesh().vertices)
+    S.location.z += (info['hammock'].z - 0.07) - low
+    print('OPENING Slerf lowest point %.2f -> %.2f' % (low, info['hammock'].z - 0.07))
 
 
 def fit_seat(F, info, frame=30):

@@ -1217,3 +1217,27 @@ def explode_racks(info, racks, frame0, interval=5, seed=5, fps=30):
         last = max(last, f0 + 90)
     info['explosions'] = (frame0, last)
     return last
+
+
+def open_hatch(info, frame, dur=10):
+    """The floor hatch swings open on its -y hinge (110 degrees, eased, a small bounce), showing the dark shaft below
+    with the top rungs of a ladder."""
+    lid = info['hatch']
+    o = info['origin']
+    cx, cy = o.x + 6.0, o.y - 5.5
+    c = coll('SET_server_farm')
+    # the shaft: a black pit plane just under the lid level and the ladder's top rungs
+    plane('hatch_pit', (1.08, 1.08), (cx, cy, o.z + 0.004), (0, 0, 0), mat('pit_black', (0.0, 0.0, 0.0), rough=1.0), c)
+    rung = mat('ladder_steel', (0.4, 0.4, 0.4), rough=0.4, metal=1.0)
+    for k in range(3):
+        box('hatch_rung', (0.5, 0.025, 0.025), (cx, cy + 0.42, o.z + 0.0065 + 0.001 * k), rung, c)
+    # hinge: re-origin the lid (box() bakes transforms) on its -y edge, then rotate about x
+    hinge = Vector((cx, cy - 0.55, o.z + 0.04))
+    for v in lid.data.vertices:
+        v.co -= hinge
+    lid.location = hinge
+    for f, a in ((frame - 1, 0.0), (frame + int(dur * 0.7), 118.0), (frame + dur, 108.0), (frame + dur + 4, 110.0)):
+        lid.rotation_euler = (math.radians(a), 0, 0)
+        lid.keyframe_insert('rotation_euler', frame=f)
+    info['hatch_open'] = frame
+    return frame + dur
