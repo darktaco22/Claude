@@ -58,7 +58,7 @@ the checks below. Never ask the user to review intermediate work.
        whiteboard with charts, warning signs, oil stains, scuffed paint, dust in the light shafts).
 2. [x] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
        (bots.py), lunges; shatter effect (cell fracture or pre-split shards + rigid bodies) on hit.
-3. [ ] Raid fight `fights/raid.py`: Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
+3. [x] Raid fight `fights/raid.py` (v1 done: 6 beats + crane; explosions/hatch run still to do in 5b): Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
        run to the hatch. Review 3 passes; impact close-ups.
 4. [ ] Proportion-aware strike choice for big heads (rule above) in the test duel; re-review.
 5. [ ] scene3.py skeleton for sequence 1 (shots, cameras via cine.py, voices via voices.py): a full shot list
@@ -70,6 +70,15 @@ the checks below. Never ask the user to review intermediate work.
 7. [ ] Sound: real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
+
+- 2026-12-01 (6): Crane drop added (pallet + rigs fall 0.9 s on three bears that regroup under it; chains vanish at
+  release). Fight extended to 14 s; re-reviewed: 6 mild pops left (hook/jump-kick, 21-32 deg), guard-loop seam pops
+  fixed with a 0.35 s idle cross-blend. Animatic v2 (16.6 s) reviewed: fixed a black frame (bear charging into an
+  orbiting camera -> fixed low camera), cart edge filling Michi's jump-kick shot, Michi's cape filling the orbit
+  start, and the crane shot (3 camera positions tried; the pallet now falls through frame onto the bears). Lesson:
+  for set-piece effects use fixed camera positions chosen against the actual blocking, then look. NEXT: rack
+  explosion chain (fire/smoke/sparks) as the crew runs for the hatch; the crew opening (Mensa, Slerf, Michi waking,
+  dialogue); dust/sparks on impacts; then a higher-quality render pass of the raid.
 
 - 2026-12-01 (5, autopilot 14:10): First raid animatic (14.4 s, 25 %) reviewed: burst, charges, Michi's slow-mo
   shatter and the cart beat read well. Found: 2 black frames in the spin-kick orbit (camera swept through a prop:

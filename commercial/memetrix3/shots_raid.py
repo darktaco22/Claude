@@ -35,8 +35,8 @@ def shot_list(H, t1):
           lens=24, fstop=8.0),                                                         # establishing: the burst
         S('anon', 2.1, 3.3, size='MS', angle=-6, bearing=25, move='push', amount=0.3, lens=40, distance=2.6,
           frame='right'),                                                              # Anon squares up
-        S('bear1', 3.3, H['bear1'] - 0.35, angle=-6, bearing=15, lens=28, distance=3.4, height=1.25,
-          clutter_max=0.2),                                                            # it charges at the lens
+        S('bear1', 3.3, H['bear1'] - 0.35, cam_at=(-0.2, -3.4, 0.55), cam_at1=(-0.4, -3.0, 0.5), lens=24,
+          height=1.25),                                    # low by Anon's feet: the bear charges past the lens
         S('anon', H['bear1'] - 0.35, H['bird1'] - 0.3, angle=-8, bearing=75, lens=35, distance=3.2,
           slow=[(H['bear1'], 0.3, 0.18)], hold=[H['bear1']], clutter_max=0.2),      # the uppercut
         S('michi', H['bird1'] - 0.3, H['bear2'] - 0.25, angle=-8, bearing=-80, move='arc', amount=25, lens=32,
@@ -47,14 +47,14 @@ def shot_list(H, t1):
           clutter_max=0.2),                                                            # the kick sends the cart
         S('bear3', H['bear3'] - 0.12, H['bird2'] - 0.2, angle=-6, bearing=40, lens=32, distance=3.0, height=1.25,
           slow=[(H['bear3'], 0.4, 0.12)], hold=[H['bear3']], clutter_max=0.2),
-        S('michi', H['bird2'] - 0.2, H['shark'] - 0.6, angle=-10, bearing=-60, lens=28, distance=2.8,
+        S('michi', H['bird2'] - 0.2, H['shark'] - 0.6, cam_at=(2.5, -2.3, 0.6), lens=26,
           slow=[(H['bird2'], 0.35, 0.15)], hold=[H['bird2']], clutter_max=0.2),
         S('anon', H['shark'] - 0.6, H['shark'] + 0.7, angle=-5, bearing=150, move='arc', amount=70, lens=30,
-          distance=3.6, slow=[(H['shark'], 0.25, 0.3)], hold=[H['shark']], clutter_max=0.2),   # the long orbit
+          distance=3.6, slow=[(H['shark'], 0.25, 0.3)], hold=[H['shark']], clutter_max=0.06),  # the long orbit
         S('anon', H['shark'] + 0.7, H['crane'] - 0.55, angle=-4, bearing=200, lens=32, distance=3.2,
           clutter_max=0.2),                                                            # three more bears regroup
-        S('pallet', H['crane'] - 0.55, H['crane'] + 0.5, angle=-35, bearing=150, lens=20, distance=4.0,
-          eye=1.6, slow=[(H['crane'], 0.4, 0.15)], hold=[H['crane']], clutter_max=0.25),   # the crane drops it on them
+        S('pallet', H['crane'] - 0.55, H['crane'] + 0.5, cam_at=(-2.9, -1.5, 0.5), look_at=(-1.0, -0.2, 1.7),
+          lens=16, slow=[(H['crane'], 0.4, 0.15)], hold=[H['crane']]),      # low, looking up the drop path
         S('anon', H['crane'] + 0.5, min(t1 - 0.1, H['crane'] + 2.2), angle=25, bearing=200, move='crane',
           amount=20, lens=24, distance=6.0),                                           # pull back over the debris
     ]
