@@ -17,7 +17,7 @@ import re, json, os, sys, time, math, subprocess, datetime as dt, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')   # own folder: the hourly Action owns tracker_data/
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
 USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
-CHECK_SEC, SCAN_MIN, BUDGET = 120, 20, int(os.environ.get('LIVE_BUDGET', 6600))
+FAST_SEC, CHECK_SEC, SCAN_MIN, BUDGET = 30, 120, 20, int(os.environ.get('LIVE_BUDGET', 6600))
 R = dict(capital=1000, runner_slots=10, runner_usd=100, runner_stop=-0.20, runner_trail=0.10, runner_max_h=72,
          nar_slots=5, nar_usd=50, nar_stop=-0.25, nar_max_h=24, tp1=0.25, tp2=0.50, fee_usd=0.05, max_impact=0.05)
 
@@ -125,9 +125,10 @@ def close_part(S, mint, frac, value_now, reason):
     event(S, f"SELL {'all' if frac >= 0.999 else 'half'} {p['sym']} ({reason}): ${got:.2f} back, P&L ${pnl:+.2f}" + (' banked' if pnl > 0 else ''))
 
 
-def check_positions(S, flow_rows=None):
+def check_positions(S, flow_rows=None, only=None):
     for mint in list(S['positions']):
         p = S['positions'][mint]
+        if only and p['kind'] != only: continue
         val, imp = sell_value(mint, p['units'])
         if val is None:
             # no route: after an hour of misses treat the coin as rugged (worth 0) instead of carrying a stale price
@@ -322,21 +323,23 @@ def main():
     global SH
     import shadow
     SH = shadow.load()
-    S = load(); t0 = now(); rows = None; last_i = now()
+    S = load(); t0 = now(); rows = None; last_i = now(); last_c = 0
     event(S, f'live paper session start (value ${value(S):,.2f})')
     while True:
         try:
             if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
-            check_positions(S, rows)
-            fast_watch(S)
-            shadow.update(SH, sell_value); shadow.save(SH)
-            accrue_interest(S, last_i); last_i = now()
+            fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
+            if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
+            if now() - last_c >= CHECK_SEC:
+                check_positions(S, rows)
+                shadow.update(SH, sell_value); shadow.save(SH)
+                accrue_interest(S, last_i); last_i = now(); last_c = now()
         except Exception:
             event(S, 'error: ' + traceback.format_exc().strip().splitlines()[-1])
         save(S); write_log(S)
         if now() - t0 > BUDGET:
             event(S, f'chunk budget reached; value ${value(S):,.2f}. RELAUNCH'); save(S); write_log(S); sys.exit(3)
-        time.sleep(CHECK_SEC)
+        time.sleep(FAST_SEC)
 
 
 if __name__ == '__main__':
