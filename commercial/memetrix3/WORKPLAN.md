@@ -31,6 +31,21 @@ the checks below. Never ask the user to review intermediate work.
 - Disk is tight (~4 GB free): delete probe renders and old frames once checked; `frames_jpg` is git-ignored.
 - Commit and push to `claude/eager-brown-rlfja0` after each meaningful step, with the session trailers.
 
+**Look and feel (the user's standing asks, apply to every location and shot)**
+- Realistic and professional: physically plausible materials (no flat colours; grime, wear, roughness variation,
+  bevels), real-world scale, believable lighting with motivated sources, volumetrics where the air would show it.
+- Dense set dressing: every room must feel lived-in and logical - many props placed where people would leave them
+  (cables, tools, cups, papers, signage, debris, wear marks), no empty floors or bare walls. Check each set from
+  the actual shot cameras and add detail wherever the frame looks sparse.
+- More visual effects in every sequence (the SCRIPT effects list: fracture, fire/smoke sims, sparks, god rays,
+  speed blur, swarms, lasers, glitch shaders, rain on neon, rigid-body collapse, smoke whale, dissolves), each
+  checked frame by frame for glitches.
+- Camera work: cinematic coverage planned with `commercial/tools/cine.py` and the playbook's camera language -
+  varied sizes and angles, motivated moves (push-ins, orbits, cranes, handheld in action), long-take orbits in
+  fights, speed ramps and hit-stops on big impacts, rack focus, no jump cuts, 180-degree rule.
+- Professional finish: grade, letterbox, sound design, titles as in episodes 1-2, but every sequence held to a
+  higher bar than the last. Compare against the previous episode's best shots before calling anything done.
+
 **Assets**
 - New locations only, dressed from open-licensed packs (`fetch_assets.py`; licences in `ASSETS.md`).
   The Oculus sound pack is CC BY 4.0: credit it in the closing titles.
@@ -39,12 +54,17 @@ the checks below. Never ask the user to review intermediate work.
 
 1. [ ] Server Farm set (`sets3.build_server_farm`): look-dev renders, fix scale/placement/lighting issues,
        red-alarm LED switch, floor hatch, camp corner with the crew placed (Anon on the bed, Michi in the chair).
+       Dress it densely (cable runs on the floor, mining rigs on shelves, energy-drink cans, pizza boxes, a
+       whiteboard with charts, warning signs, oil stains, scuffed paint, dust in the light shafts).
 2. [ ] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
        (bots.py), lunges; shatter effect (cell fracture or pre-split shards + rigid bodies) on hit.
 3. [ ] Raid fight `fights/raid.py`: Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
        run to the hatch. Review 3 passes; impact close-ups.
 4. [ ] Proportion-aware strike choice for big heads (rule above) in the test duel; re-review.
-5. [ ] scene3.py skeleton for sequence 1 (shots, cameras via cine.py, voices via voices.py).
+5. [ ] scene3.py skeleton for sequence 1 (shots, cameras via cine.py, voices via voices.py): a full shot list
+       with varied coverage, motivated camera moves, speed ramps on impacts; animatic, then look renders.
+5b. [ ] Effects pass per sequence (fracture shards, sparks, rack explosion fire/smoke sim, dust, god rays), each
+       reviewed frame by frame.
 6. [ ] Maglev station + train roof fight (needs a procedural train), then Neon Shrine, Street, Sky Docks,
        Exchange, Crystal Desert, in script order.
 7. [ ] Sound: real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
