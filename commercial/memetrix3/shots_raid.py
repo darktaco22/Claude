@@ -20,7 +20,7 @@ from mathutils import Vector  # noqa: E402
 FILM_FPS = 24
 ROOM = (-11.5, 11.5, -7.5, 7.5, 0.25, 6.5)                # x0 x1 y0 y1 z0 z1 inside the hall
 EYES = {'anon': 1.24, 'michi': 1.30, 'bear1': 0.95, 'bear2': 0.95, 'bear3': 0.95, 'shark': 0.5, 'bird1': 0.35,
-        'bird2': 0.35, 'cart': 0.7, 'shutter': 1.4}
+        'bird2': 0.35, 'cart': 0.7, 'shutter': 1.4, 'pallet': 1.6}
 
 
 def S(subject, s0, s1, slow=(), hold=(), **cam):
@@ -51,7 +51,11 @@ def shot_list(H, t1):
           slow=[(H['bird2'], 0.35, 0.15)], hold=[H['bird2']], clutter_max=0.2),
         S('anon', H['shark'] - 0.6, H['shark'] + 0.7, angle=-5, bearing=150, move='arc', amount=70, lens=30,
           distance=3.6, slow=[(H['shark'], 0.25, 0.3)], hold=[H['shark']], clutter_max=0.2),   # the long orbit
-        S('anon', H['shark'] + 0.7, min(t1 - 0.1, H['shark'] + 2.4), angle=25, bearing=200, move='crane',
+        S('anon', H['shark'] + 0.7, H['crane'] - 0.55, angle=-4, bearing=200, lens=32, distance=3.2,
+          clutter_max=0.2),                                                            # three more bears regroup
+        S('pallet', H['crane'] - 0.55, H['crane'] + 0.5, angle=-35, bearing=150, lens=20, distance=4.0,
+          eye=1.6, slow=[(H['crane'], 0.4, 0.15)], hold=[H['crane']], clutter_max=0.25),   # the crane drops it on them
+        S('anon', H['crane'] + 0.5, min(t1 - 0.1, H['crane'] + 2.2), angle=25, bearing=200, move='crane',
           amount=20, lens=24, distance=6.0),                                           # pull back over the debris
     ]
 

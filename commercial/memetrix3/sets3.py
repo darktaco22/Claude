@@ -1008,3 +1008,46 @@ def burst_shutter(info, frame, bulge_frames=12, power=6.0, seed=3, fps=30, floor
         end = max(end, f)
     info['shutter_burst'] = (frame, end)
     return end
+
+
+def drop_pallet(info, frame, fps=30):
+    """The crane lets go: the pallet of mining rigs (boards, runners, both rigs) falls as one, lands with a short
+    bounce and a tilt toward the heavier side, and the chains vanish at the release. Returns the impact frame."""
+    p = info['pallet']
+    parts = [o for o in bpy.data.objects if o.name.startswith(('pallet_board', 'pallet_runner', 'pallet_rig'))]
+    chains = [o for o in bpy.data.objects if o.name.startswith('pallet_chain')]
+    root = bpy.data.objects.new('pallet_drop', None)
+    bpy.context.scene.collection.objects.link(root)
+    root.location = p
+    bpy.context.view_layer.update()
+    for o in parts:
+        mw = o.matrix_world.copy()
+        o.parent = root
+        o.matrix_parent_inverse = root.matrix_world.inverted()
+        o.matrix_world = mw
+    z0 = p.z
+    for f in (0, frame):
+        root.location = p
+        root.keyframe_insert('location', frame=f)
+    # free fall from z0 to the floor (the pallet's underside is ~0 below its origin)
+    t_fall = math.sqrt(2 * (z0 - info['origin'].z) / 9.81)
+    impact = frame + int(round(t_fall * fps))
+    for f in range(frame, impact + 1):
+        t = (f - frame) / fps
+        root.location = (p.x, p.y, max(info['origin'].z, z0 - 0.5 * 9.81 * t * t))
+        root.keyframe_insert('location', frame=f)
+    # bounce 6 cm, tilt 4 degrees, settle
+    for k, (dz, rx) in enumerate(((0.06, 0.05), (0.02, 0.07), (0.0, 0.07), (0.0, 0.07))):
+        root.location = (p.x, p.y, info['origin'].z + dz)
+        root.rotation_euler = (rx, 0, 0)
+        root.keyframe_insert('location', frame=impact + 3 * (k + 1))
+        root.keyframe_insert('rotation_euler', frame=impact + 3 * (k + 1))
+    root.rotation_euler = (0, 0, 0)
+    root.keyframe_insert('rotation_euler', frame=impact)
+    for ch in chains:
+        ch.hide_render = False
+        ch.keyframe_insert('hide_render', frame=frame - 1)
+        ch.hide_render = True
+        ch.keyframe_insert('hide_render', frame=frame)
+    info['pallet_impact'] = impact
+    return impact

@@ -617,3 +617,55 @@ def meet(root, mesh, contact, frame, start, arc=0.0, fps=30, t_travel=None, shat
         back.z += 0.2
         return shatter(mesh, frame + 1, contact, back, **kw)
     return None
+
+
+def run_to(root, mesh, via, end, frame_arrive, hold_until, speed=4.2, face_to=None, fps=30):
+    """Key a bot running along `via` (first point = where it appears) to `end`, arriving on frame_arrive, then
+    standing there (facing `face_to`, if given) until hold_until. Hidden before it appears."""
+    pts = [Vector((p[0], p[1], 0.0)) for p in via] + [Vector((end[0], end[1], 0.0))]
+    rz0 = root.get('rz0', 0.0)
+
+    def yaw_of(d):
+        return rz0 + math.atan2(d.y, d.x) + math.pi / 2
+
+    eye = bpy.data.objects.get(mesh.name + '_eye')
+    flip = 0.0
+    if eye is not None:                         # make sure the face (the eye) leads, as in meet()
+        d = pts[-1] - pts[-2]
+        root.rotation_euler.z = yaw_of(d)
+        bpy.context.view_layer.update()
+        if (eye.matrix_world.translation - root.matrix_world.translation).dot(d) < 0:
+            flip = math.pi
+    keys = []                                    # (frame, location, yaw), built backwards from the arrival
+    f = frame_arrive
+    prev = None
+    for a_, b_ in reversed(list(zip(pts[:-1], pts[1:]))):
+        n = max(1, int(round((b_ - a_).length / speed * fps)))
+        y = yaw_of(b_ - a_) + flip
+        if prev is not None:
+            y += 2 * math.pi * round((prev - y) / (2 * math.pi))
+        prev = y
+        for i in range(n, -1, -1):
+            keys.append((f - (n - i), a_.lerp(b_, i / n), y))
+        f -= n
+    f0 = f
+    for fr, loc, y in sorted(keys, key=lambda k: k[0]):
+        root.location = loc
+        root.rotation_euler.z = y
+        root.keyframe_insert('location', frame=fr)
+        root.keyframe_insert('rotation_euler', frame=fr)
+    if face_to is not None:                      # turn to face the target over 6 frames, then hold
+        d = Vector((face_to[0], face_to[1], 0)) - pts[-1]
+        y = yaw_of(d) + flip
+        y += 2 * math.pi * round((prev - y) / (2 * math.pi))
+        root.rotation_euler.z = y
+        root.keyframe_insert('rotation_euler', frame=frame_arrive + 6)
+    root.location = pts[-1]
+    root.keyframe_insert('location', frame=hold_until)
+    for ob in [root] + list(root.children_recursive):
+        ob.hide_render = True
+        ob.keyframe_insert('hide_render', frame=0)
+        ob.keyframe_insert('hide_render', frame=max(0, f0 - 1))
+        ob.hide_render = False
+        ob.keyframe_insert('hide_render', frame=f0)
+    return f0

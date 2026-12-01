@@ -61,6 +61,7 @@ info = sets3.build_server_farm()
 sets3.dress_server_farm(info)
 sets3.light_server_farm(info)
 beats = raid.post(F)
+crane_impact, crane_bots = raid.crane_drop(info, F)
 bpy.context.scene.frame_start, bpy.context.scene.frame_end = 1, int(D['t1'] * 30) + 1
 sets3.alarm(info, int(T_ALARM * 30) + 1)
 sets3.burst_shutter(info, int(T_BURST * 30) + 1)
@@ -90,10 +91,12 @@ for fr in range(sc.frame_start, sc.frame_end + 1):
         eye = [c for c in root.children_recursive if c.name.endswith('_eye')]
         d = (eye[0].matrix_world.translation - p) if eye else Vector((0, 1, 0))
         tracks.setdefault(nm, []).append([p.x, p.y, p.z, math.degrees(math.atan2(d.x, d.y))])
+tracks['pallet'] = [[info['pallet'].x, info['pallet'].y, 0.0, 180.0]] * len(tracks['anon'])
 tracks['shutter'] = [[-11.6, -4.8, 0.0, 90.0]] * len(tracks['anon'])
 
 # ---------------------------------------------------------------- shots (scene-time ranges, film-time mapping)
 HIT = {label.split()[0]: fr / 30.0 for label, fr, tip, root, mesh, sh in beats}
+HIT['crane'] = crane_impact / 30.0
 HIT['cartkick'] = [b for b in beats if b[0].startswith('tool cart')][0][1] / 30.0
 import shots_raid  # noqa: E402
 

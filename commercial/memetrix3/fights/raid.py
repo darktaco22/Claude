@@ -70,7 +70,7 @@ def build():
     s = M.play(T0 + 4.4, 'jump_kick', face=face(MICHI_AT, bd2))
     BEATS.append(('michi', s, 'LeftFoot', '026_Tribird_Art', bd2, 0.6, 'bird2 jump kick'))
     M.then('guard')
-    return dict(fighters=[A, M], t1=T0 + 9.0, post=post,
+    return dict(fighters=[A, M], t1=T0 + 11.0, post=post,
                 solve=dict(radius={'anon': 0.3, 'michi': 0.28}, head_r={'anon': 0.24, 'michi': 0.22}))
 
 
@@ -114,6 +114,44 @@ def post(fighters, coll=None, report=True):
                 '' if (anywhere or bots.meet.last_gap < 0.15) else '   CHOREOGRAPHY ERROR: the body is touched first'))
         out.append((label, fr, tip, root, mesh, sh))
     return out
+
+
+CRANE_RELEASE = T0 + 7.2            # Mensa pulls the pendant: the crane lets the pallet go (falls ~0.9 s)
+CRANE_BOTS = [('003_Hexabear_Art', (-1.0, -0.15), 1.0), ('003_Hexabear_Art', (-1.75, 0.35), 1.0),
+              ('003_Hexabear_Art', (-0.3, 0.45), 1.0)]
+CRANE_ROUTE = [SHUTTER, (-9.2, 0.0), (-3.1, 0.0)]
+
+
+def crane_drop(info, fighters, coll=None, report=True):
+    """Three bears regroup under the hanging pallet; the crane drops it on them (needs the set: sets3 info)."""
+    import bots
+    import sets3
+    release = int(round(CRANE_RELEASE * 30)) + 1
+    impact = sets3.drop_pallet(info, release)
+    target = fighters[0].arm.matrix_world @ fighters[0].arm.pose.bones[choreo.PRE + 'Hips'].head
+    out = []
+    for k, (model, pos, h) in enumerate(CRANE_BOTS):
+        arm, mesh = bots.import_bot(model, (pos[0], pos[1], 0.0), 0.0, height=h, coll=coll)
+        root = arm
+        while root.parent is not None:
+            root = root.parent
+        b = bots.Bot(arm, model, seed=20 + k)
+        arrive = impact - 10 - 8 * k
+        b.cycle(0.0, arrive / 30.0, 'run', 1.3)
+        b.cycle(arrive / 30.0, impact / 30.0 + 0.3, 'idle', 1.0)
+        b.lunge(impact / 30.0 - 0.15)
+        b.bake(0.0, impact / 30.0 + 0.4)
+        lane = (k - 1) * 0.6                      # separate lanes down the 2 m aisle
+        route = [CRANE_ROUTE[0], (CRANE_ROUTE[1][0], CRANE_ROUTE[1][1] + lane), (CRANE_ROUTE[2][0], CRANE_ROUTE[2][1] + lane)]
+        bots.run_to(root, mesh, route, pos, arrive, impact, face_to=(target.x, target.y))
+        away = Vector((pos[0], pos[1], 0)) - Vector((info['pallet'].x, info['pallet'].y, 0))
+        away = away.normalized() if away.length > 0.05 else Vector((0, 1, 0))
+        sh = bots.shatter(mesh, impact, Vector((pos[0], pos[1], 0.9)), away + Vector((0, 0, 0.6)), power=3.0,
+                          seed=30 + k)
+        out.append(('crane bot %d' % k, impact, root, mesh, sh))
+        if report:
+            print('CRANE bot %d arrives %d, crushed at %d, shards %d' % (k, arrive, impact, len(sh)))
+    return impact, out
 
 
 def kick_cart(tip, hip, fr, coll=None, v0=4.2, decel=3.0, hit_after=12, fps=30):
