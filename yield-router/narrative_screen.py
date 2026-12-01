@@ -135,8 +135,34 @@ def run():
     # the narrative keeps coming back with real volume, AND it holds up against the market (not just a dead cat)
     keep = [r for r in rows if r['comebacks'] >= 2 and r['steady'] >= 0.8 and (r.get('vs_sol_180') or -1) > -0.25]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    json.dump(dict(t=int(time.time()), watch={r['mint']: r for r in keep}, checked=len(rows)), open(OUT, 'w'), indent=1)
+    try: old = json.load(open(OUT))
+    except Exception: old = {}
+    day = time.strftime('%Y-%m-%d')
+    streak = {m: (old.get('streak', {}).get(m, 0) + (old.get('day') != day)) or 1 for m in (r['mint'] for r in keep)}
+    hold = old.get('holders', {})                         # community growth: daily holder counts
+    for r in rows:
+        h = [x for x in hold.get(r['mint'], []) if x[0] != day] + [[day, r['holders']]]; hold[r['mint']] = h[-90:]
+        past = [x for x in h if x[0] <= time.strftime('%Y-%m-%d', time.gmtime(time.time() - 30 * 86400))]
+        r['holders_30d'] = round(r['holders'] / past[-1][1] - 1, 3) if past and past[-1][1] else None
+    json.dump(dict(t=int(time.time()), day=day, watch={r['mint']: r for r in keep}, checked=len(rows), streak=streak, holders=hold), open(OUT, 'w'), indent=1)
+    added = add_books(keep, streak)
     return keep, rows
+
+
+def add_books(keep, streak, need=3, max_books=5):
+    """A coin kept 3 days running gets a long-term community book in plan.json (accumulated like SOL)."""
+    p = os.path.join(HERE, 'plan.json'); P = json.load(open(p)); added = []
+    have = {c.get('mint') for c in P['coins'].values()}
+    n = sum(1 for c in P['coins'].values() if c.get('community'))
+    for r in keep:
+        if r['mint'] in have or streak.get(r['mint'], 0) < need or n >= max_books: continue
+        sym = str(r['sym']).upper()
+        P['coins'][sym] = dict(mint=r['mint'], traction_gate=True, community=True, auto=True,
+                               why=f"auto: narrative_screen kept {streak[r['mint']]} days running: {r['comebacks']} comebacks, {r['holders']:,} holders, "
+                                   f"{(r.get('vs_sol_life') or 0) * 100:+.0f}% vs SOL since launch")
+        n += 1; added.append(sym)
+    if added: json.dump(P, open(p, 'w'), indent=1)
+    return added
 
 
 def lines():
@@ -145,14 +171,14 @@ def lines():
     L = ["Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real volume on 80%+ of days, holding up vs SOL (180 days no worse than -25%). "
          f"Bought only when SOL/BTC or the coin reaches a support level AND attention returns. Checked {W.get('checked', 0)} candidates "
          f"on {time.strftime('%Y-%m-%d', time.gmtime(W['t']))}.", '',
-         '| Coin | Age | Market cap | Holders | Comebacks | vs SOL 90d / 180d / since launch | Worst drop vs SOL\'s (180d) | Attention now |', '|---|---|---|---|---|---|---|---|']
+         '| Coin | Age | Market cap | Holders (30d) | Comebacks | vs SOL 90d / 180d / since launch | Worst drop vs SOL\'s (180d) | Attention now |', '|---|---|---|---|---|---|---|---|']
     import plan_engine
     pc = lambda x: f'{x * 100:+.0f}%' if x is not None else '-'
     for r in list(W['watch'].values())[:12]:
         tr = plan_engine.traction(r['mint']) or {}
         att = (f"{tr.get('vol_ratio', 0):.1f}x volume, {'above' if tr.get('above_7d') else 'below'} 7d avg, holders {tr.get('holders_24h', 0):+.1f}%"
                + (' **ATTENTION BACK**' if tr.get('ok') else '')) if tr else '-'
-        L.append(f"| {r['sym']} | {r['age_d']}d | ${r['mcap']:,.0f} | {r['holders']:,} | {r['comebacks']} | {pc(r.get('vs_sol_90'))} / {pc(r.get('vs_sol_180'))} / {pc(r.get('vs_sol_life'))} | {r.get('dd_vs_sol') or '-'}x | {att} |")
+        L.append(f"| {r['sym']} | {r['age_d']}d | ${r['mcap']:,.0f} | {r['holders']:,} ({pc(r.get('holders_30d'))}) | {r['comebacks']} | {pc(r.get('vs_sol_90'))} / {pc(r.get('vs_sol_180'))} / {pc(r.get('vs_sol_life'))} | {r.get('dd_vs_sol') or '-'}x | {att} |")
     return L
 
 

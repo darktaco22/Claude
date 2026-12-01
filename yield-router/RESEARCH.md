@@ -961,3 +961,13 @@ to SOL's. Keep rule: 2+ comebacks, real volume on 80%+ of days, and no worse tha
 Run: NEET vs SOL +12% (90d), -13% (180d), 0% since launch (memes of its age mostly trail SOL badly: Fartcoin -52%,
 JTO -23%, MELANIA -15%). USELESS kept: +6% / +16% / +179% vs SOL, 3 comebacks, 71k holders. CARDS dropped (1 comeback
 on the longer history; -13% vs SOL since launch).
+
+### 2026-12-01 22:00: strong-community coins accumulated like SOL
+Owner: strong communities do best in the bull run; accumulate them like SOL. plan.json: USELESS gets a $1,000 community
+book (traction_gate like NEET: support levels arm, returning attention fires; reserve also buys in thirds as reversal
+stages fire). narrative_screen.py adds a coin kept 3 days running as a community book automatically (max 5), and logs
+daily holder counts (30-day holder growth shown once there is history).
+Bug fixed (resilience_screen.curl, used by support_levels): GeckoTerminal's rate-limit reply in the
+{"status":{"error_code":429}} format was saved as data and reused for 12 hours, so a new book's support levels could
+not be computed (14 such cached errors found locally, incl. NEET, JUP, PYTH). Rate-limit/error replies are no longer
+cached.

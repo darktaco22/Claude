@@ -36,11 +36,14 @@ def curl(url, name, max_age=12 * 3600):
     if not (os.path.exists(f) and time.time() - os.path.getmtime(f) < max_age):
         for a in range(5):
             r = subprocess.run(['curl', '-s', '-m', '60', '-A', 'Mozilla/5.0', '-H', 'accept: application/json', url], capture_output=True, text=True)
-            if r.returncode == 0 and r.stdout.strip().startswith(('{', '[')) and '"status":"429"' not in r.stdout:
+            body = r.stdout.strip()
+            limited = '"status":"429"' in body or '"error_code":429' in body or 'exceeded the Rate Limit' in body or body.startswith('{"errors"')
+            if r.returncode == 0 and body.startswith(('{', '[')) and not limited:      # never cache a rate-limit or error reply
                 open(f, 'w').write(r.stdout); break
             time.sleep(8 * (a + 1))
         time.sleep(2.2)   # GeckoTerminal free tier ~30 req/min
-    return json.load(open(f)) if os.path.exists(f) else None
+    try: return json.load(open(f)) if os.path.exists(f) else None
+    except Exception: return None
 
 
 HL_NAME = {'SOL': 'SOL', 'cbBTC': 'BTC', 'ZEC': 'ZEC', 'PUMP': 'PUMP', 'JUP': 'JUP', 'JTO': 'JTO', 'RAY': 'RAY', 'MET': 'MET',
