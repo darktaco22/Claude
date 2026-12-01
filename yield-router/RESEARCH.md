@@ -844,3 +844,20 @@ then released to 100% coin on 08-31 just before a -24% (BTC) / -30% (SOL) fall. 
 mix +1.3%, hold +14.2%. One whipsaw period, against a 54-start backtest that favours the rule; the live allocator
 book vs the live SOL book will keep measuring it. Candidate fix to test next: confirmation before the release (e.g.
 both averages rising, or N days above), checked across all 54 starts plus this period.
+
+### 2026-12-01 20:00: the "Aug-2026 whipsaw" was a test artifact; release-confirmation variants rejected
+The honest track froze each decision for 90 days. The real rule re-decides daily. From 2026-08-31 over 90 days:
+rule re-decided daily BTC +3.3% (worst dip 7%), SOL +4.8% (worst dip 13%); frozen 100% coin -24% / -31%. The rule
+went to the coin on 08-31 and back to the hedged mix on 10-13 (SOL) / 10-18 (BTC), above its entry.
+Confirmation variants, head-to-head vs the current rule over 54 starts, and Jul-Nov 2026 run daily ($1,000 BTC / SOL):
+| variant | better / worse | worst start | Jul-Nov 2026 |
+|---|---|---|---|
+| current: release above both averages | - | - | 1,162 / 1,264 |
+| only while the 200d rises | 7 / 26 | -34% | 1,037 / 1,060 |
+| only after golden cross | 6 / 27 | -35% | 1,028 / 1,079 |
+| after 7 days above both | 8 / 32 | -39% | 1,038 / 1,115 |
+| after 14 days above both | 14 / 26 | -23% | 1,055 / 1,080 |
+| half release, full after golden cross | 6 / 27 | -16% | 1,095 / 1,172 |
+| live plan (stages only) | 8 / 32 | -96% | 1,013 / 1,028 |
+No change: every confirmation is slower and worse. blind_test.py now also scores the rule re-decided daily.
+Live: dead-money freeing sold SPCX (flat 6h+, +$0.14) and bought CLAUDIA as a 'claude' theme coin at 19:39.

@@ -120,6 +120,8 @@ def make(track):
         packets.append(pk)
         base = dict(rule=rule, live=live_mix(M, d), hold=dict(spot=1), lend=dict(lend=1))
         res = {n: {h: outcome(M, asset, d, m, h) for h in (30, 90)} for n, m in base.items()}
+        # the rule as it really runs: re-decided every day (a frozen 90-day mix overstates its losses: Aug-2026 case)
+        res['rule_daily'] = {h: (A.simulate(M, asset, A.p_sp_noeuph, d, d + h - 1)['val'] / 1000 - 1 if d + h - 1 in M['px'][asset] else None) for h in (30, 90)}
         best = {h: max(outcome(M, asset, d, {s: 1}, h) or -9 for s in SLEEVES) for h in (30, 90)}
         key.append(dict(case=cid, asset=asset, date=BS.date(d), day=d, baselines=res, best_single=best,
                         sleeves={h: {s: outcome(M, asset, d, {s: 1}, h) for s in SLEEVES} for h in (30, 90)}))
@@ -276,7 +278,8 @@ def score(track):
             if not ok: continue
             m = lambda xs: statistics.mean(xs) * 100
             w = [r['r'][h] for r in ok]
-            print(f"  next {h}d: worker avg {m(w):+6.1f}%  | our rule {m([H_(r['k']['baselines']['rule'], h) for r in ok]):+6.1f}%  live mix {m([H_(r['k']['baselines']['live'], h) for r in ok]):+6.1f}%  "
+            rd = [H_(r['k']['baselines']['rule_daily'], h) for r in ok if 'rule_daily' in r['k']['baselines'] and H_(r['k']['baselines']['rule_daily'], h) is not None]
+            print(f"  next {h}d: worker avg {m(w):+6.1f}%  | our rule frozen {m([H_(r['k']['baselines']['rule'], h) for r in ok]):+6.1f}%" + (f", re-decided daily {m(rd):+6.1f}%" if rd else '') + f"  live mix {m([H_(r['k']['baselines']['live'], h) for r in ok]):+6.1f}%  "
                   f"hold {m([H_(r['k']['baselines']['hold'], h) for r in ok]):+6.1f}%  lend {m([H_(r['k']['baselines']['lend'], h) for r in ok]):+6.1f}%  best-in-hindsight {m([H_(r['k']['best_single'], h) for r in ok]):+6.1f}%")
             print(f"            worker beat our rule in {sum(r['r'][h] > H_(r['k']['baselines']['rule'], h) + 1e-9 for r in ok)}/{len(ok)}, "
                   f"beat holding in {sum(r['r'][h] > H_(r['k']['baselines']['hold'], h) for r in ok)}/{len(ok)}; worst case worker {min(w) * 100:+.1f}% vs rule {min(H_(r['k']['baselines']['rule'], h) for r in ok) * 100:+.1f}%")

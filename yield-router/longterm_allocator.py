@@ -111,6 +111,12 @@ def _features(M, asset, d):
              mvrv=M['mvrv'].get(d - 1), hi365=max(px.get(d - k, 0) for k in range(1, 366)))
     f['dd'] = 1 - p / f['hi365'] if f['hi365'] else 0
     f['ma200_prev'] = avg(px, d - 14, 200)
+    n = 0                                              # consecutive closes above both averages, up to yesterday
+    for k in range(1, 31):
+        q = px.get(d - k); a50, a200 = avg(px, d - k + 1, 50), avg(px, d - k + 1, 200)
+        if q and a50 and a200 and q > a50 and q > a200: n += 1
+        else: break
+    f['above_both_days'] = n
     return f
 
 
@@ -279,6 +285,37 @@ def p_r_all(f, st):
     return m
 
 
+# ---- release confirmation (fix for the Aug-2026 whipsaw: released 08-31, then -24% / -30%) ----
+def _above_days(f): return f.get('above_both_days', 0)
+
+
+def p_rc_rising(f, st):
+    """Release only while the 200-day average itself is rising (vs 14 days ago)."""
+    ok = up(f) and up50(f) and f.get('ma200_prev') and f['ma200'] > f['ma200_prev']
+    return mix(spot=1) if ok else p_live(f, st)
+
+
+def p_rc_cross(f, st):
+    """Release only while the 50-day average is above the 200-day (golden cross)."""
+    ok = up(f) and up50(f) and f['ma50'] > f['ma200']
+    return mix(spot=1) if ok else p_live(f, st)
+
+
+def p_rc_days(n):
+    def pol(f, st):
+        return mix(spot=1) if up(f) and up50(f) and _above_days(f) >= n else p_live(f, st)
+    return pol
+
+
+def p_rc_half(f, st):
+    """Step in: half the hedge comes off when price is above both averages; all of it once the 50d is above the 200d."""
+    if up(f) and up50(f):
+        if f['ma50'] > f['ma200']: return mix(spot=1)
+        m = p_live(f, st); h = m['hedge'] / 2
+        return mix(spot=m['spot'] + h + m['lend'] / 2, hedge=h, lend=m['lend'] / 2)
+    return p_live(f, st)
+
+
 POLICIES = {'live: stages only': p_live, 'hold staked coin': p_hold, 'trend 200d: spot / hedge': p_trend,
             'trend + carry (lend when shorts pay)': p_trend_carry, 'trend + LP in chop': p_trend_lp,
             'trend + carry + sentiment': p_sentiment, 'all: news shock, LP, sentiment': p_full,
@@ -287,7 +324,10 @@ POLICIES = {'live: stages only': p_live, 'hold staked coin': p_hold, 'trend 200d
             'banded release + LP reserve': p_release_lp, 'release, no euphoria sell': p_sp_noeuph,
             'release, not while bored': p_sp_bored, 'release + LP reserve': p_sp_lp, 'release + buy bad-news dips': p_sp_contra,
             'release + lend when shorts pay': p_r_funding, 'release + half coin on uptrend dips': p_r_dip,
-            'release + harvest high funding': p_r_carry, 'release + all three worker patterns': p_r_all}
+            'release + harvest high funding': p_r_carry, 'release + all three worker patterns': p_r_all,
+            'release only while 200d rising': p_rc_rising, 'release only after golden cross': p_rc_cross,
+            'release after 7 days above both': p_rc_days(7), 'release after 14 days above both': p_rc_days(14),
+            'half release, full after golden cross': p_rc_half}
 
 
 # ---------- simulation ----------
