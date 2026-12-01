@@ -1022,3 +1022,14 @@ split the name in two. It matched only by accident through 'memes'; selling it a
 Fix (theme_linker): overlapping two-word topics are rejoined ('grand theft' + 'theft auto' -> 'grand theft auto');
 initials of 3+ word names match coin words exactly ('gta' matches GTA, GTA6, GTAVI; 'nfl' = national football
 league); the meaning prompt names abbreviations too. Generic words stay excluded.
+
+### 2026-12-01 23:20: what today's winners had in common -> "coin of the day" topics
+Winners: CLAUDIA (AI popstar, songs 'Clodyssey'/'Fable': Claude), SICLA ("SI Claudia: booted up, already smarter than
+the chart": a spin-off of CLAUDIA), DI ("SI was super intelligence, DI is digital intelligence": a riff on SI
+Claudia), GROKTIMUS (Grok: AI + Elon), MUSK4 (MUSK Index), XMAS (calendar). Common: one dominant story (Claude/AI) spawns
+a family of coins within hours, each pumps after the first; every winner states its story in name/site/X; holders
+spread out (top holders 1-19%); same entry shape (quiet, then +8% in minutes); age did not matter (56 days vs <1 day).
+Gap: spin-offs matched only via the broad 'AI wave'; nothing said "CLAUDIA is the coin of the day".
+Change (live_paper.py): a coin becomes a topic for 48h ("coin of the day") when (a) a themed position we hold hits its
++25% first target, or (b) hourly, it is one of today's runners (+100% in 24h) tied to a theme by name or meaning.
+Its name joins the name stems and the meaning linker's topics, so 'SI Claudia', 'Claudia Jr' match directly.

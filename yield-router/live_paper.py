@@ -154,6 +154,8 @@ def check_positions(S, flow_rows=None, only=None):
         tp1, frac, tp2 = p.get('tp1', R['tp1']), p.get('frac', 0.5), p.get('tp2', R['tp2'])
         trail = p.get('trail', R['runner_trail'] if p['kind'] == 'runner' else None)
         if not p['half'] and ret >= tp1:
+            m_ = re.search(r"theme '([^']+)'|topic '([^']+)'", p['why'])
+            if m_ and 'revival' not in p['why']: lead(S, p['sym'], p.get('name') or p['sym'], m_.group(1) or m_.group(2))
             close_part(S, mint, frac, val, f'+{ret * 100:.0f}% first target'); p = S['positions'].get(mint)
             if p: p['half'] = True
             continue
@@ -245,6 +247,14 @@ def fast_watch(S):
             S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
 
 
+def lead(S, sym, name, theme):
+    """A theme coin that runs becomes a topic for 48h: its spin-offs and sister coins get matched to it directly."""
+    nm = (name or sym or '').strip().lower()
+    if nm and len(nm) >= 4 and nm not in ('revival',):
+        S.setdefault('leaders', {})[nm] = dict(name=nm, theme=theme, t=now())
+        event(S, f"coin of the day: '{nm}' (theme '{theme}') is now a topic for 48h")
+
+
 def free_slot(S, kind):
     """Dead money: when every slot of this kind is full, sell the oldest position that is 6h+ old and within +/-5%."""
     old = [(p['t'], m) for m, p in S['positions'].items() if p['kind'] == kind and now() - p['t'] >= 6 * 3600
@@ -270,8 +280,24 @@ def scan(S):
                  and r['flow']['6h']['ratio'] >= 1.15 and r['flow']['24h']['ratio'] >= 1.0 and att.get(r['mint'], {}).get('attention', 0) >= 2]
         S['_runner_cands'] = [dict(mint=r['mint'], sym=r['sym'], name=r.get('name') or '', ratio=r['flow']['1h']['ratio'], att=att[r['mint']]['attention']) for r in cands]
     nar = narrative_scan.scan()
-    S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]])
-    S['topics40'] = [dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
+    S['leaders'] = {k: v for k, v in (S.get('leaders') or {}).items() if now() - v['t'] < 48 * 3600}
+    if now() - S.get('leaders_checked', 0) >= 3600:                    # hourly: today's runners tied to a theme become topics
+        S['leaders_checked'] = now()
+        try:
+            import runner_postmortem as RP, theme_linker as TL
+            run_ = [dict(mint=r['mint'], sym=r.get('sym') or '?', name=r.get('name') or '') for r in RP.todays_runners()][:30]
+            tps = [dict(topic=t['topic'], sources=t.get('sources', [])) for t in nar['topics'][:40]]
+            st0 = stems([t['topic'] for t in nar['topics'][:25]])
+            hits = TL.link([c for c in run_ if not theme_of(c['name'], c['sym'], st0)], tps)
+            for c in run_:
+                th = theme_of(c['name'], c['sym'], st0) or (hits.get(c['mint']) or [None])[0]
+                if th and (c['name'] or c['sym']).strip().lower() not in S['leaders']: lead(S, c['sym'], c['name'] or c['sym'], th)
+        except Exception:
+            event(S, 'leaders error: ' + traceback.format_exc().strip().splitlines()[-1])
+    lead_topics = [v['name'] for v in S['leaders'].values()]          # coins of the day: spin-offs ('SI Claudia') match them
+    S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]] + lead_topics)
+    S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
+                     + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     st = S['fast_stems']
     for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
         tp = x['topic'] == 'revival' and theme_of(x.get('name') or '', x['sym'], st)
