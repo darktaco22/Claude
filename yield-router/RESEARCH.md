@@ -617,3 +617,10 @@ Candidate groups (172 re-priced ~2h after first seen): already up > 300% in 24h 
 150% cap; new 'Anthropic' copies −54% / −17% both failed checks (one serial launcher); biggest mover '英伟达'
 (Chinese for Nvidia) +530% failed mcap/organic checks -> topics can surface in other languages (possible upgrade:
 translated topic aliases). No further rule changes: sample too small to justify more.
+
+Chunk 3 (22:36-00:27 UTC): value $991.30 (realized still +$10.72; open MYRO −21.9%, NIO −20.5%, ZEC +4.6%, SPCX −0.4%,
+bought on SpaceX attention but filed under the generic topic 'bank'). 238 candidates re-priced ~3h after first seen:
+the worst were all blocked by the checks: jersen −97.5% (Nvidia copy, no organic buyers), nothingburger −95.4%
+(minutes-old Anthropic copy), $TRPPP −85.3%, QUANT −82.6% (the +474% runner from earlier collapsed), Jensenstein −73.7%.
+New coins whose post merely mentions a topic: avg −37% (n=5). Passed coins avg −6.7% (n=6). Change: 'bank' and a few
+generic words added to the topic filter. The system is avoiding the disasters; on what it buys it is roughly flat.

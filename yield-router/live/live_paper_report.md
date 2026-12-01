@@ -1,16 +1,17 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 11-30 18:50 UTC, running 3.8 h. Updated 11-30 22:35 UTC.
+Started 11-30 18:50 UTC, running 5.6 h. Updated 12-01 00:27 UTC.
 
-**Value $1,000.90** (P&L +0.90): working $836.85, banked $23.62, 3 open. Closed trades 2, won 1 (50%), realized $+10.72.
-Market: SOL $70.87 vs 20-day avg $73.31 (DOWN); memecoins trending in 48h: 1 (MELANIA)
-Last scan: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: netflix, anthropic, trump, nvidia, liberty, claude, iran, binance, msci, mike
+**Value $991.30** (P&L -8.70): working $786.80, banked $23.62, 4 open. Closed trades 2, won 1 (50%), realized $+10.72.
+Market: SOL $71.95 vs 20-day avg $73.16 (DOWN); memecoins trending in 48h: 1 (MELANIA)
+Last scan: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: anthropic, india, trump, nvidia, liberty, claude, buccaneers, quantum-resistant, media, development
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | narrative | 11-30 19:38 | $50 | -13.6% | topic 'video' (mentions 'video') |
-| MYRO | narrative | 11-30 20:25 | $50 | -9.0% | topic 'revival' (revival: old coin +130% in 24h) |
-| ZEC | narrative | 11-30 21:57 | $50 | +3.6% | topic 'zcash' (name) |
+| NIO | narrative | 11-30 19:38 | $50 | -20.5% | topic 'video' (mentions 'video') |
+| MYRO | narrative | 11-30 20:25 | $50 | -21.9% | topic 'revival' (revival: old coin +130% in 24h) |
+| ZEC | narrative | 11-30 21:57 | $50 | +4.6% | topic 'zcash' (name) |
+| SPCX | narrative | 11-30 23:50 | $50 | -0.4% | topic 'bank' (related words: spacex, spcx) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -42,3 +43,11 @@ Last scan: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: net
 - 11-30 22:19 scan #10: 13 legit coins, market cold; 371 narrative coins, 2 pass. Topics: netflix, anthropic, trump, nvidia, liberty, claude
 - 11-30 22:29 SELL all Squishy (+51% second target): $37.78 back, P&L $+12.78 banked
 - 11-30 22:35 chunk budget reached; value $1,000.90. RELAUNCH
+- 11-30 22:36 live paper session start (value $1,000.90)
+- 11-30 22:43 scan #11: 13 legit coins, market cold; 362 narrative coins, 3 pass. Topics: anthropic, nvidia, trump, liberty, claude, iran
+- 11-30 23:05 scan #12: 13 legit coins, market cold; 370 narrative coins, 4 pass. Topics: anthropic, trump, nvidia, liberty, claude, iran
+- 11-30 23:27 scan #13: 12 legit coins, market cold; 348 narrative coins, 2 pass. Topics: anthropic, india, liberty, nvidia, trump, claude
+- 11-30 23:50 BUY narrative SPCX $50 at 137.24 (impact 0.00%) - topic 'bank' (related words: spacex, spcx)
+- 11-30 23:50 scan #14: 11 legit coins, market cold; 325 narrative coins, 3 pass. Topics: anthropic, liberty, india, bank, trump, nvidia
+- 12-01 00:11 scan #15: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: anthropic, india, trump, nvidia, liberty, claude
+- 12-01 00:27 chunk budget reached; value $991.30. RELAUNCH
