@@ -19,7 +19,7 @@ COST, LEND = 0.001, 0.05
 
 
 def daily(coin):
-    f = os.path.join(D, f'1d_{coin}.json')
+    f = os.path.join(D, f"1d_{coin.replace(':', '_')}.json")
     if not os.path.exists(f) or time.time() - os.path.getmtime(f) > 20 * 3600:
         now = int(time.time()) * 1000
         d = SP.post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1d", "startTime": now - 1400 * DAY * 1000, "endTime": now}})
@@ -29,7 +29,7 @@ def daily(coin):
 
 
 def funding_daily(coin, start_day):
-    f = os.path.join(D, f'fundd_{coin}.json')
+    f = os.path.join(D, f"fundd_{coin.replace(':', '_')}.json")
     if os.path.exists(f) and time.time() - os.path.getmtime(f) < 20 * 3600: return {int(k): v for k, v in json.load(open(f)).items()}
     out, s = collections.defaultdict(float), start_day * DAY * 1000
     for _ in range(80):
@@ -50,9 +50,14 @@ class LazyFunding(dict):
         return dict.get(self, c, default)
 
 
+def universe():
+    """Businesses only (rotation_universe.json): tokenized stocks/indices, revenue protocols, major chains. No memes."""
+    U = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rotation_universe.json')))
+    return U['stocks'] + U['crypto_business'] + U['chains']
+
+
 def load():
-    meta = SP.post({"type": "meta"})
-    coins = [a['name'] for a in meta['universe'] if not a.get('isDelisted')]
+    coins = universe()
     data = {}
     for c in coins:
         d = daily(c)
