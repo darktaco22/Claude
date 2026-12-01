@@ -1043,3 +1043,11 @@ tokens and Jupiter counted 0 organic buyers among 21,395 buys (bot volume). Bloc
 To measure whether the checks cost money: the fast watch now shadow-trades theme-matched spikes that FAIL a safety
 check (tag blocked=True with the failed checks); `python3 shadow.py blocked` reports them. The fast watch also
 checks the creator's launch count (> 50 tokens = blocked), like the narrative scan.
+
+### 2026-12-01 23:35: buying the dip under the real peak (owner idea, BUFFETTCOIN)
+Live entries buy strength (narrative: rising in the last hour; fast watch: +8% in 5 minutes). The shadow 'pullback
+10%' variant measures the dip from the signal price, not the peak. Owner: let the spike happen, then buy a set % under
+its real high (manual test: BUFFETTCOIN peak 0.000702 at 23:24, bought $50 at 0.000576, 18% under, standard exits).
+New shadow variants on every signal (shadow.py): 'buy 10% under the peak, live rule', 'buy 20% under the peak, live
+rule', 'buy 20% under the peak, trail 10%' (peak = highest price since the signal; wait up to 12h, else skipped).
+Variants added later now join already-open shadows; segment report tolerates rows without them.

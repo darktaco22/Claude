@@ -24,6 +24,10 @@ VARIANTS = {
     'stop -20, half +25, trail 15%, 48h': dict(stop=-0.20, t1=0.25, frac=0.5, t2=None, trail=0.15, max_h=48),
     'pullback 10% then live rule':       dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, dip=0.10, wait_h=6),
     'hold 24h, no stop':                 dict(stop=-1.01, t1=99, frac=1.0, t2=None, trail=None, max_h=24),
+    # owner 12-01 (BUFFETTCOIN): let the spike happen, then buy a set % under its real peak since the signal
+    'buy 10% under the peak, live rule': dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, peak_dip=0.10, wait_h=12),
+    'buy 20% under the peak, live rule': dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, peak_dip=0.20, wait_h=12),
+    'buy 20% under the peak, trail 10%': dict(stop=-0.20, t1=0.25, frac=0.5, t2=None, trail=0.10, max_h=24, peak_dip=0.20, wait_h=12),
 }
 
 
@@ -56,7 +60,7 @@ def save(S):
 
 
 def _new_var(V):
-    return dict(state='wait' if V.get('dip') else 'open', base=None, realized=0.0, left=1.0, peak=0.0, half=False, result=None, exit=None)
+    return dict(state='wait' if V.get('dip') or V.get('peak_dip') else 'open', base=None, wpeak=0.0, realized=0.0, left=1.0, peak=0.0, half=False, result=None, exit=None)
 
 
 def add(S, key, info, buy_fill):
@@ -69,6 +73,13 @@ def add(S, key, info, buy_fill):
 def _step(V, x, ret, age_h):
     """Advance one variant given the position's return vs the signal price (ret) at age_h hours."""
     if x['result'] is not None: return
+    if x['state'] == 'wait' and V.get('peak_dip'):
+        x['wpeak'] = max(x.get('wpeak', 0.0), ret)                    # highest price since the signal (as a return)
+        if (1 + ret) <= (1 + x['wpeak']) * (1 - V['peak_dip']):
+            x['state'] = 'open'; x['base'] = 1 + ret                  # bought peak_dip under the peak
+        elif age_h >= V['wait_h']:
+            x['result'] = 0.0; x['exit'] = 'no dip from the peak, skipped'
+        return
     if x['state'] == 'wait':
         if ret <= -V['dip']:
             x['state'] = 'open'; x['base'] = 1 + ret             # bought on the dip
@@ -106,7 +117,7 @@ def update(S, sell_value):
             s['misses'] = 0
         ret = usd / 50.0 - 1
         s['path'] = (s['path'] + [[round(age_h, 3), round(ret, 4)]])[-2000:]
-        for n, V in VARIANTS.items(): _step(V, s['v'][n], ret, age_h)
+        for n, V in VARIANTS.items(): _step(V, s['v'].setdefault(n, _new_var(V)), ret, age_h)   # variants added later join open shadows
         if all(x['result'] is not None for x in s['v'].values()):
             os.makedirs(OUT, exist_ok=True)
             with open(RESULTS, 'a') as f:
@@ -136,7 +147,7 @@ def segment_report(path=RESULTS, min_n=20):
     for sg in segs:
         sub = sorted([r for r in rows if sg in segments(r['tags'])], key=lambda r: r['t'])
         h = len(sub) // 2; A, B = sub[:h], sub[h:]
-        avg = lambda rs, n: sum(r['results'][n][0] for r in rs) / len(rs) if rs else 0
+        avg = lambda rs, n: (lambda xs: sum(xs) / len(xs) if xs else 0)([r['results'][n][0] for r in rs if n in r['results']])
         out.append(f"{sg}  (n={len(sub)})")
         for n in VARIANTS:
             a, b = avg(A, n), avg(B, n)
