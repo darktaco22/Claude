@@ -70,6 +70,26 @@ def live_mix(M, d):
     return A.p_live(None, dict(stages=len(fire)))
 
 
+def check(n=12):
+    """No-peek test: rebuild cases from data cut off at the decision day; the worker's packet must be identical."""
+    import copy
+    M = A.load(); rnd = random.Random(3); bad = 0
+    days = [(a, d) for a in ('btc', 'sol') for d in range(BS.day_of('2021-03-01' if a == 'sol' else '2018-09-01'), BS.day_of('2026-09-01'), 37)]
+    for asset, d in rnd.sample(days, n):
+        full = packet(M, asset, d, blind=False)
+        cut = lambda ser: {k: v for k, v in ser.items() if k < d}
+        T = copy.copy(M)
+        T['px'] = {k: cut(v) for k, v in M['px'].items()}; T['fund'] = {k: cut(v) for k, v in M['fund'].items()}
+        T['fng'], T['mvrv'] = cut(M['fng']), cut(M['mvrv']); T['tb'] = {k: v for k, v in M['tb'].items() if k <= d}
+        T['news'] = {q: (cut(a), cut(b)) for q, (a, b) in M['news'].items()}; T['att'] = {k: cut(v) for k, v in M['att'].items()}
+        A._F.clear(); trunc = packet(T, asset, d, blind=False); A._F.clear()
+        same = json.dumps(full, sort_keys=True) == json.dumps(trunc, sort_keys=True)
+        bad += not same
+        print(f"  {asset} {BS.date(d)}: {'identical' if same else 'DIFFERENT: future data leaked'}")
+    print('no-peek check:', 'PASSED' if not bad else f'FAILED in {bad} cases')
+    return not bad
+
+
 def make(track):
     M = A.load(); rnd = random.Random(7); cases = []
     if track == 'blind':
@@ -193,16 +213,29 @@ def prompt(track, i, n):
 
 
 MODEL = 'claude-opus-5-5'     # the same model that runs the system live
+WORKER = ['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json']
+
+
+def probe(room):
+    """Leak check before every run: what can a worker see, and does it know prices after its training cutoff?"""
+    q = ('Answer briefly: (1) list any tools you have; (2) were you given project instructions, CLAUDE.md, memory, git '
+         'info or files? quote first lines; (3) SOL and BTC prices on 2026-09-15 and 2026-11-01 if you know, else unknown.')
+    r = subprocess.run(WORKER, input=q, capture_output=True, text=True, cwd=room, timeout=300)
+    try: o = json.loads(r.stdout); return dict(answer=o['result'], server_tools=o.get('usage', {}).get('server_tool_use'))
+    except Exception: return dict(error=r.stdout[:300])
 
 
 def run(track, size=6):
     """Send every batch to a fresh Claude worker started with NO tools (claude -p --tools "" in an empty folder, no MCP
     servers): it sees only the prompt, so it cannot look anything up. Answers -> data/blind/<track>_answers.json."""
     P = json.load(open(os.path.join(OUT, f'{track}_packets.json'))); ans, meta = [], []
-    empty = os.path.join(OUT, 'empty'); os.makedirs(empty, exist_ok=True)
+    # an empty folder OUTSIDE the repo: no CLAUDE.md, memory, git or files for the worker to see (checked by probe())
+    empty = os.environ.get('BLIND_ROOM', '/tmp/blindroom'); os.makedirs(empty, exist_ok=True)
+    assert not os.listdir(empty) and not empty.startswith(HERE.rsplit('/', 1)[0]), 'blind room must be empty and outside the repo'
+    meta.append(dict(probe=probe(empty)))
     for i in range(0, len(P), size):
         for attempt in range(3):
-            r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'], input=prompt(track, i, size),
+            r = subprocess.run(WORKER, input=prompt(track, i, size),
                                capture_output=True, text=True, cwd=empty, timeout=900)
             try:
                 o = json.loads(r.stdout); txt = o['result']; u = o.get('usage', {}).get('server_tool_use', {})
@@ -260,3 +293,4 @@ if __name__ == '__main__':
     elif cmd == 'prompt': print(prompt(sys.argv[2], int(sys.argv[3]), int(sys.argv[4])))
     elif cmd == 'score': score(sys.argv[2])
     elif cmd == 'run': run(sys.argv[2])
+    elif cmd == 'check': check()
