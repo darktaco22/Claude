@@ -669,3 +669,85 @@ def run_to(root, mesh, via, end, frame_arrive, hold_until, speed=4.2, face_to=No
         ob.hide_render = False
         ob.keyframe_insert('hide_render', frame=f0)
     return f0
+
+
+def slice_bot(mesh, frame, point, normal, coll=None, life=1.6, fps=30, seed=0, floor=0.0):
+    """Swordcat's clean cut: the posed bot at `frame` is split by the plane (point, normal) into two halves with
+    glowing red caps on the cut faces; the halves slide apart along the cut (the upper one slipping off), tumble and
+    fall, then shrink away. The bot itself is hidden from `frame`. Returns the two half objects."""
+    import bmesh
+    import random
+    rng = random.Random(seed)
+    sc = bpy.context.scene
+    sc.frame_set(frame)
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = mesh.evaluated_get(dg)
+    src = ev.to_mesh()
+    mw = ev.matrix_world.copy()
+    point, normal = Vector(point), Vector(normal).normalized()
+    rim = _shard_rim_material()
+    halves = []
+    for side in (1, -1):
+        bm = bmesh.new()
+        bm.from_mesh(src)
+        bm.transform(mw)
+        geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+        res = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=point, plane_no=normal * side,
+                                     clear_outer=True, clear_inner=False)
+        cut_edges = [e for e in res['geom_cut'] if isinstance(e, bmesh.types.BMEdge)]
+        caps = bmesh.ops.holes_fill(bm, edges=cut_edges, sides=0)
+        cen = sum((v.co for v in bm.verts), Vector()) / max(1, len(bm.verts))
+        for v in bm.verts:
+            v.co -= cen
+        me = bpy.data.meshes.new('%s_half%d' % (mesh.name, side))
+        bm.to_mesh(me)
+        ncap = len(caps['faces'])
+        for m_ in mesh.data.materials:
+            me.materials.append(m_)
+        me.materials.append(rim)
+        bm.free()
+        # the cap faces are the last ones created: give them the glowing rim material
+        for p_ in me.polygons[len(me.polygons) - ncap:]:
+            p_.material_index = len(me.materials) - 1
+        ob = bpy.data.objects.new(me.name, me)
+        (coll or sc.collection).objects.link(ob)
+        so = ob.modifiers.new('cut_glow', 'SOLIDIFY')        # open shells: the cut edges get a glowing red rim
+        so.thickness, so.use_rim = 0.025, True
+        so.material_offset_rim = len(me.materials) - 1
+        # flight: slide apart along the cut plane (the upper half slips off), then gravity and tumble
+        slip = (normal.cross(Vector((0, 0, 1)))).normalized() if abs(normal.z) < 0.95 else Vector((1, 0, 0))
+        v = normal * side * rng.uniform(0.9, 1.5) + slip * side * rng.uniform(0.6, 1.2) + Vector((0, 0, 0.8 if side > 0 else 0.2))
+        w = Vector((rng.uniform(-2, 2), rng.uniform(-2, 2), rng.uniform(-1.5, 1.5))) * (1.5 if side > 0 else 0.8)
+        p, rot = cen.copy(), Vector()
+        nfr = int(life * fps)
+        ob.hide_render = True
+        ob.keyframe_insert('hide_render', frame=frame - 1)
+        ob.hide_render = False
+        ob.keyframe_insert('hide_render', frame=frame)
+        for i in range(nfr + 1):
+            ob.location, ob.rotation_euler = p, rot
+            s = 1.0 if i < nfr - 12 else max(0.0, (nfr - i) / 12.0)
+            ob.scale = (s, s, s)
+            for path in ('location', 'rotation_euler', 'scale'):
+                ob.keyframe_insert(path, frame=frame + i)
+            if i > 3:                                       # a beat of stillness: the cut lands before it falls
+                v.z -= 9.81 / fps
+                p = p + v / fps
+                rot = rot + w / fps
+            if p.z < floor + 0.15:
+                p.z = floor + 0.15
+                v = Vector((v.x * 0.5, v.y * 0.5, -v.z * 0.25))
+                w *= 0.5
+        halves.append(ob)
+    ev.to_mesh_clear()
+    root = mesh
+    while root.parent is not None:
+        root = root.parent
+    for ob in [root] + list(root.children_recursive):
+        for path in ('hide_render', 'hide_viewport'):
+            setattr(ob, path, False)
+            ob.keyframe_insert(path, frame=frame - 1)
+            setattr(ob, path, True)
+            ob.keyframe_insert(path, frame=frame)
+        ob.hide_viewport = False
+    return halves

@@ -71,6 +71,12 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (20): `bots.slice_bot` - Swordcat's clean cut: the posed bot bisected by the blade plane, two halves
+  with glowing red cut rims (solidify rim: the bot meshes are open shells, so hole-fill caps fail), a beat of
+  stillness, then the upper half slips off and both fall and fade. Tested on a bear. NEXT: Swordcat on the rear car
+  (`fights/swordcat.py`: sword_a/b/c clips, six bots, each cut on the blade's strike frame, slow-motion arcs), then
+  Octozilla + candle flight.
+
 - 2026-12-01 (19, autopilot 22:10): Rail sparks (`sets3.rail_sparks`: emissive streaks from the skirt edges, thrown
   back with the world's speed, outward/up kick, gravity, 0.2-0.4 s life; one shared mesh) wired into scene3_roof;
   first version was hidden under the body/beam -> spawn at the edges, stronger kick, brighter. NEXT: wind on
