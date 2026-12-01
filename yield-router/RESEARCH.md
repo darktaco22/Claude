@@ -812,3 +812,11 @@ Trades since last cycle: BUY PAWS $50 (17:14, Know Your Meme 'Snow Leopard Paws 
 SOL book $1,003.01 (day 1, both hedged/lending). Action runs all succeeded; no allocator/pump-short errors.
 Done this cycle (see Round 21-22): daily allocator backtest + paper book, blind decision test, GDELT coverage fix.
 No rule change: not enough evidence.
+
+### 2026-12-01 19:20: revivals paused in cold markets (live short-term)
+Live short-term after 1.5 days: $957.52 (-4.2%). 7 closed trades, 2 won, -$35.40. 6 of 7 were 'revival' buys (old
+coins already +107% to +282% in 24h, no news): Squishy +$23.62, Pois +$5.25, PQC -$12.90, MYRO -$12.85, JOB -$12.75,
+STONKINU -$13.09 (stopped out 8 minutes after the buy). The 7th (NIO, -$12.68) was a junk-topic match ('video'),
+since filtered. The runner backtests showed chasing only pays in a hot meme market; the narrative sleeve did not
+apply that to revivals. Change: when the market is cold, revivals are shadow-only (still followed by every shadow
+variant, so the data can bring them back). News and viral-meme picks still trade. This only tightens entries.

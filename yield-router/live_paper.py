@@ -198,7 +198,8 @@ def scan(S):
     except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
-              and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150][:max(0, R['nar_slots'] - n_nar)]:
+              and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150
+              and (hot or x['topic'] != 'revival')][:max(0, R['nar_slots'] - n_nar)]:   # cold market: no-news revivals are shadow-only (live: 2 won / 5 lost, -$35)
         import shadow
         open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})",
                  tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))))
