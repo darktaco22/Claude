@@ -71,6 +71,11 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (12): Hatch ending fixed in two passes (solid frame hid the shaft -> border + black pit + rungs; a lid
+  standing open hid the runners -> flung 175 deg, lying flat). Sequence-1 animatic re-stitched (35.9 s, preview MP4
+  sent to the user). Small: a red floor cable crosses the open pit (reroute in dress_server_farm). NEXT: sequence 2
+  Maglev set + roof fight; sound design pass for sequence 1 (alarm, hits, glass, explosions from CC BY samples).
+
 - 2026-12-01 (11, autopilot 19:10): Opening camera passes settled (Michi's line is an over-the-shoulder two-shot;
   Slerf framed from 3 m above the aisle). `animatic3.py` stitches opening + raid + dialogue into a 36.5 s sequence-1
   animatic MP4 (preview in /home/user/Claude/previews, excluded from git). Raid being rebuilt so the hatch opens in the
