@@ -77,7 +77,20 @@ def event(S, msg):
         pass
 
 
-def open_pos(S, kind, mint, sym, usd, why):
+def segment_rule(tags):
+    """Rule set for a narrative coin's segment, if the improvement cycle has set one in plan.json
+    (flow_chaser.narrative_rules: {"cap:mid ($1-10M)": "stop -35", ...}; names are shadow.VARIANTS keys).
+    Market-cap segment wins over news segment. Pullback-entry variants are not used live yet."""
+    import shadow
+    try: rules = json.load(open(os.path.join(HERE, 'plan.json')))['flow_chaser'].get('narrative_rules') or {}
+    except Exception: rules = {}
+    for sg in shadow.segments(tags):
+        name = rules.get(sg)
+        if name in shadow.VARIANTS and not shadow.VARIANTS[name].get('dip'): return sg, name, shadow.VARIANTS[name]
+    return None
+
+
+def open_pos(S, kind, mint, sym, usd, why, tags=None):
     if usd > S['working'] or usd < 10: return
     f = buy_fill(mint, usd)
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
@@ -85,7 +98,14 @@ def open_pos(S, kind, mint, sym, usd, why):
     S['working'] -= usd + R['fee_usd']
     S['positions'][mint] = dict(sym=sym, kind=kind, t=now(), usd=usd, units=f['units'], entry=f['price'], half=False, realized=0.0,
                                 stop=R['runner_stop'] if kind == 'runner' else R['nar_stop'],
-                                max_h=R['runner_max_h'] if kind == 'runner' else R['nar_max_h'], why=why, peak=0.0)
+                                max_h=R['runner_max_h'] if kind == 'runner' else R['nar_max_h'], why=why, peak=0.0,
+                                tp1=R['tp1'], frac=0.5, tp2=R['tp2'], trail=R['runner_trail'] if kind == 'runner' else None)
+    p = S['positions'][mint]
+    rule = segment_rule(tags) if kind == 'narrative' and tags else None
+    if rule:
+        sg, name, V = rule
+        p.update(stop=V['stop'], tp1=V['t1'], frac=V['frac'], tp2=V['t2'], trail=V['trail'], max_h=V['max_h'], rule=f'{sg}: {name}')
+        why += f' [rule {sg}: {name}]'
     event(S, f'BUY {kind} {sym} ${usd:.0f} at {f["price"]:.6g} (impact {f["impact"] * 100:.2f}%) - {why}')
 
 
@@ -117,15 +137,16 @@ def check_positions(S, flow_rows=None):
         p['misses'] = 0
         ret = val / p['usd'] - 1 if p['usd'] > 0 else 0; age_h = (now() - p['t']) / 3600
         p['last_ret'] = round(ret, 4); p['peak'] = max(p['peak'], ret)
-        if not p['half'] and ret >= R['tp1']:
-            close_part(S, mint, 0.5, val, f'+{ret * 100:.0f}% first target'); p = S['positions'].get(mint)
+        tp1, frac, tp2 = p.get('tp1', R['tp1']), p.get('frac', 0.5), p.get('tp2', R['tp2'])
+        trail = p.get('trail', R['runner_trail'] if p['kind'] == 'runner' else None)
+        if not p['half'] and ret >= tp1:
+            close_part(S, mint, frac, val, f'+{ret * 100:.0f}% first target'); p = S['positions'].get(mint)
             if p: p['half'] = True
             continue
-        trail = R['runner_trail'] if p['kind'] == 'runner' else None
         stop = (max(0.0, p['peak'] - trail * (1 + p['peak'])) if trail else 0.0) if p['half'] else p['stop']
         reason = ((f'trailing stop {ret * 100:+.0f}%' if trail else 'stop at entry') if p['half'] and ret <= stop
                   else f'stop-loss {ret * 100:.0f}%' if ret <= stop
-                  else f'+{ret * 100:.0f}% second target' if not trail and ret >= R['tp2']
+                  else f'+{ret * 100:.0f}% second target' if not trail and tp2 and ret >= tp2
                   else f'time limit {age_h:.0f}h' if age_h >= p['max_h'] else None)
         if not reason and p['kind'] == 'runner' and flow_rows is not None and age_h >= 1 and not p['half']:
             r = flow_rows.get(mint)
@@ -148,7 +169,9 @@ def add_shadows(S, nar):
         tags = dict(passed=x['ok'], near_miss=near, failed=(x.get('failed') or [None])[0], topic=x['topic'],
                     chg1h_up=(x.get('chg1h') or 0) > 0, chg24h_under_150=(x.get('chg24h') or 0) < 150, chg24h=x.get('chg24h'),
                     chg1h=x.get('chg1h'), liq=x.get('liq'), revival=x['topic'] == 'revival', link_mention=link.startswith('mentions'),
-                    link_name=link == 'name', link=link, organic=x.get('organic'), holders=x.get('holders'), age_h=x.get('age_h'))
+                    link_name=link == 'name', link=link, organic=x.get('organic'), holders=x.get('holders'), age_h=x.get('age_h'),
+                    mcap=x.get('mcap'), cap_tier=shadow.cap_tier(x.get('mcap')), topic_score=x.get('topic_score'),
+                    news_tier=shadow.news_tier(x['topic'], x.get('topic_score')))
         seen[x['mint']] = now()
         shadow.add(SH, x['mint'], dict(sym=x['sym'], kind='narrative', tags=tags), buy_fill(x['mint'], 50))
     shadow.save(SH)
@@ -176,7 +199,9 @@ def scan(S):
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150][:max(0, R['nar_slots'] - n_nar)]:
-        open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})")
+        import shadow
+        open_pos(S, 'narrative', p['mint'], p['sym'], R['nar_usd'], f"topic '{p['topic']}' ({p.get('link', 'name')})",
+                 tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'))))
     S['scans'] += 1; S['last_scan'] = now()
     S['last_topics'] = [t['topic'] for t in nar['topics'][:10]]
     S['last_scan_summary'] = (f"{len(s['rows'])} legit coins, market {'HOT' if hot else 'cold'}; {len(nar['picks'])} narrative coins, "

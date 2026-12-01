@@ -98,6 +98,8 @@
     "_narrative": "Narrative sleeve: coins themed on today's news/social topics (new coins too) that pass organic/safety checks; up to 5 x $50, not gated by the hot-market filter, -25% stop, half at +25%, rest +50%, 24h max.",
     "narrative_checks": "loose",
     "trail": 0.1,
-    "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period."
+    "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period.",
+    "narrative_rules": {},
+    "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
   }
 }

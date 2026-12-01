@@ -673,3 +673,10 @@ DefiLlama median lending rate.
   (1h up, 24h < +150%) averaged +5% to +11%; revival coins +1% to +8% vs -2% to -10% for the rest.
 - Decision: no change yet. Two candidates to watch in the live shadows: wider stop (-35%) and the pullback entry.
   The 3-hourly cycle adopts one only after >= 20 live shadow signals and a win in both halves.
+
+**Conditional rules (12-01).** Shadow signals are now tagged by market-cap tier (micro < $100k, small $100k-1M,
+mid $1-10M, large > $10M) and news strength (revival with no news, viral X post, news with topic score < 14, strong
+news >= 14). `python3 shadow.py segments` scores every rule set per segment and marks one QUALIFIES at >= 20 signals
+and a win over the live rule in both halves. The live trader reads per-segment rules from plan.json
+flow_chaser.narrative_rules (empty until something qualifies; market-cap segment wins over news segment). The
+3-hourly improvement cycle sets and removes them.

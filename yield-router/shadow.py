@@ -27,6 +27,23 @@ VARIANTS = {
 }
 
 
+def cap_tier(mcap):
+    m = mcap or 0
+    return 'micro (<$100k)' if m < 1e5 else 'small ($100k-1M)' if m < 1e6 else 'mid ($1-10M)' if m < 1e7 else 'large (>$10M)'
+
+
+def news_tier(topic, score):
+    """How strong the reason to buy is: no news (revival), a viral X post, or news on several source families."""
+    if topic == 'revival': return 'revival (no news)'
+    if topic == 'viral X post': return 'viral X post'
+    return 'strong news (score >= 14)' if (score or 0) >= 14 else 'news (score < 14)'
+
+
+def segments(tags):
+    """Every segment a signal belongs to; rules can be set per segment (plan.json flow_chaser.narrative_rules)."""
+    return [f"{k}:{tags[f]}" for k, f in (('cap', 'cap_tier'), ('news', 'news_tier')) if tags.get(f)]   # early shadows have no tiers
+
+
 def load():
     try: return json.load(open(STATE))
     except Exception: return {}
@@ -108,8 +125,29 @@ def report(path=RESULTS, tag=None):
     return '\n'.join(out)
 
 
+def segment_report(path=RESULTS, min_n=20):
+    """Each variant per segment, split into the first and second half of that segment's signals by time.
+    QUALIFIES = at least min_n signals and better than the live rule in both halves."""
+    rows = [json.loads(l) for l in open(path)] if os.path.exists(path) else []
+    live = 'live: -25 / half +25 / +50 / 24h'; out, best = [], {}
+    segs = sorted({sg for r in rows for sg in segments(r['tags'])})
+    for sg in segs:
+        sub = sorted([r for r in rows if sg in segments(r['tags'])], key=lambda r: r['t'])
+        h = len(sub) // 2; A, B = sub[:h], sub[h:]
+        avg = lambda rs, n: sum(r['results'][n][0] for r in rs) / len(rs) if rs else 0
+        out.append(f"{sg}  (n={len(sub)})")
+        for n in VARIANTS:
+            a, b = avg(A, n), avg(B, n)
+            ok = len(sub) >= min_n and n != live and a > avg(A, live) and b > avg(B, live)
+            if ok and (sg not in best or a + b > best[sg][1]): best[sg] = (n, a + b)
+            out.append(f"   {n:38} avg {avg(sub, n) * 100:+6.1f}%   halves {a * 100:+6.1f}% / {b * 100:+6.1f}%" + ('   QUALIFIES' if ok else ''))
+    return '\n'.join(out), {k: v[0] for k, v in best.items()}
+
+
 if __name__ == '__main__':
     import sys
+    if 'segments' in sys.argv:
+        txt, best = segment_report(); print(txt); print('\nqualifying segment rules:', best or 'none yet'); sys.exit()
     print(report(tag=sys.argv[1] if len(sys.argv) > 1 else None))
     rows = [json.loads(l) for l in open(RESULTS)] if os.path.exists(RESULTS) else []
     for t in ('chg1h_up', 'chg24h_under_150', 'link_name', 'link_mention', 'revival', 'passed', 'near_miss'):
