@@ -239,8 +239,17 @@ def fast_watch(S):
         fails = [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
                                   (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
                                   (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
-                                  (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium'))) if bad]
-        if fails: event(S, f'skip {why}: ' + ', '.join(fails)); continue
+                                  (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
+                                  (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
+        if fails:
+            event(S, f'skip {why}: ' + ', '.join(fails))
+            if len(SH or {}) < 150:        # measure the safety checks: would the blocked theme coins have paid?
+                try:
+                    import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=True, blocked=True, failed=fails, topic=topic,
+                                                                                            c5=round(c5, 1), c1=round(c1, 1), mcap=t.get('mcap'),
+                                                                                            dev_mints=a.get('devMints'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
+                except Exception: pass
+            continue
         if n >= FAST['slots']: event(S, f'skip {why}: fast slots full'); continue
         open_pos(S, 'fast', m, sym, size(S, R['fast_frac']), why)
         if m in S['positions']:

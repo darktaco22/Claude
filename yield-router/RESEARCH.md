@@ -1033,3 +1033,13 @@ Gap: spin-offs matched only via the broad 'AI wave'; nothing said "CLAUDIA is th
 Change (live_paper.py): a coin becomes a topic for 48h ("coin of the day") when (a) a themed position we hold hits its
 +25% first target, or (b) hourly, it is one of today's runners (+100% in 24h) tied to a theme by name or meaning.
 Its name joins the name stems and the meaning linker's topics, so 'SI Claudia', 'Claudia Jr' match directly.
+
+### 2026-12-01 23:45: Warren Buffett news; are the safety checks costing winners? (now measured)
+23:19 our feeds carried "BREAKING: Berkshire Hathaway announces Warren Buffett has died at 96" (WatcherGuru via
+Telegram, Google Trends, Hacker News, 4chan; #8 topic). Within minutes the scanner found ~25 Buffett coins; none
+passed the safety checks (age < 15 min, serial creators, inorganic trading, tiny). Owner pointed at BUFFETTCOIN
+(4bv1Vy4r...): +2,211% in 1h, $341k market cap, 1,674 holders, mint/freeze off, but its creator launched 6,336
+tokens and Jupiter counted 0 organic buyers among 21,395 buys (bot volume). Blocked by design.
+To measure whether the checks cost money: the fast watch now shadow-trades theme-matched spikes that FAIL a safety
+check (tag blocked=True with the failed checks); `python3 shadow.py blocked` reports them. The fast watch also
+checks the creator's launch count (> 50 tokens = blocked), like the narrative scan.
