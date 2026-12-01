@@ -261,6 +261,7 @@ def run(state, snap, gap_equity):
         cfg = plan['coins'].get(sym)
         if cfg: update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new, notes)
     vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, spot) for s, B in P['books'].items()}
+    gap_equity = gap_equity if plan.get('gap_hedge_capital') else 0.0   # the funding-gap hedge is off at real size
     total = sum(vals.values()) + gap_equity
     P['hist'] = (P['hist'] + [[snap['t'], round(total, 2)] + [round(vals[s], 2) for s in sorted(vals)]])[-24 * 120:]
     P['hist_cols'] = ['t', 'total'] + sorted(vals)

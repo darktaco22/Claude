@@ -363,7 +363,14 @@ def once():
     bottom_watch()   # refresh daily signals before the plan reads them
     state = load_state()
     prev_pos = set(state.get('positions', {}))
-    state, msg = update(state, snap)
+    if plan.get('gap_hedge_capital'):
+        state, msg = update(state, snap)
+    else:                                   # funding-gap hedge switched off (real size): close it out once, then skip it
+        msg = ''
+        if state.get('positions'):
+            state.setdefault('gap_archive', dict(closed=snap['t'], equity=state.get('equity'), positions=list(state['positions'])))
+            state['positions'] = {}; msg = 'funding-gap hedge closed (off at real size)'
+        state['last_t'] = snap['t']
     if set(state['positions']) != prev_pos and prev_pos:
         plan_engine.alert(plan, 'gap_switch', f"[plan] Funding-gap hedge now on: {', '.join(state['positions']) or 'nothing (lending)'}", [])
     msg += ''.join('; ' + n for n in plan_engine.run(state, snap, state['equity']))
