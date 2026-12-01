@@ -1,34 +1,42 @@
 {
- "t": 1796159039,
+ "t": 1796159189,
  "watch": {
-  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": {
-   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
-   "sym": "CARDS",
-   "name": "Collector Crypt",
-   "age_d": 462,
-   "mcap": 150710807,
-   "holders": 63030,
-   "comebacks": 5,
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "sym": "USELESS",
+   "name": "USELESS COIN",
+   "age_d": 570,
+   "mcap": 95149607,
+   "holders": 70983,
+   "comebacks": 3,
    "survived": false,
    "steady": 1.0,
-   "days": 364,
-   "from_high": -0.55,
-   "score": 7.0
+   "days": 215,
+   "from_high": -0.73,
+   "score": 7.0,
+   "vs_sol_90": 0.06,
+   "vs_sol_180": 0.16,
+   "vs_sol_life": 1.79,
+   "dd_vs_sol": 1.83
   },
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
    "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
    "sym": "neet",
    "name": "NotInEmploymentEducationTraining",
    "age_d": 584,
-   "mcap": 23103961,
+   "mcap": 23001970,
    "holders": 35756,
    "comebacks": 2,
    "survived": false,
    "steady": 1.0,
    "days": 215,
    "from_high": -0.54,
-   "score": 4.0
+   "score": 4.0,
+   "vs_sol_90": 0.12,
+   "vs_sol_180": -0.13,
+   "vs_sol_life": 0.0,
+   "dd_vs_sol": 1.45
   }
  },
- "checked": 14
+ "checked": 10
 }

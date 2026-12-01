@@ -59,6 +59,44 @@ def history(mint):
     return [out[k] for k in sorted(out)]
 
 
+_SOL = {}
+
+
+def sol_daily():
+    """SOL daily closes by day (Hyperliquid), to judge how a coin holds up against the market."""
+    if not _SOL:
+        import short_pumps as SP
+        now = int(time.time()) * 1000
+        for x in SP.post({"type": "candleSnapshot", "req": {"coin": "SOL", "interval": "1d", "startTime": now - 1000 * 86400000, "endTime": now}}) or []:
+            _SOL[x['t'] // 86400000] = float(x['c'])
+    return _SOL
+
+
+def relative(C):
+    """How the coin held up vs SOL: return vs SOL over 90/180 days and since its first day, and its worst drop
+    over the last 180 days compared with SOL's worst drop over the same days (< 1.0 = fell less than the market)."""
+    S = sol_daily(); out = {}
+    days = {int(c[0]) // 86400: c[4] for c in C}; last = max(days)
+    def ret(series, a, b):
+        xs = [series.get(a + k) for k in range(0, 3)]; ys = [series.get(b - k) for k in range(0, 3)]
+        x = next((v for v in xs if v), None); y = next((v for v in ys if v), None)
+        return y / x - 1 if x and y else None
+    for n in (90, 180):
+        c, s = ret(days, last - n, last), ret(S, last - n, last)
+        out[f'vs_sol_{n}'] = round((1 + c) / (1 + s) - 1, 2) if c is not None and s is not None else None
+    first = min(days); c, s = ret(days, first, last), ret(S, first, last)
+    out['vs_sol_life'] = round((1 + c) / (1 + s) - 1, 2) if c is not None and s is not None else None
+    def dd(series, a, b):
+        hi, worst = 0, 0
+        for d in range(a, b + 1):
+            v = series.get(d)
+            if v: hi = max(hi, v); worst = max(worst, 1 - v / hi)
+        return worst
+    cd, sd = dd(days, last - 180, last), dd(S, last - 180, last)
+    out['dd_vs_sol'] = round(cd / sd, 2) if sd else None
+    return out
+
+
 def score(C):
     closes = [c[4] for c in C]; vols = [c[5] for c in C]
     comebacks, last = 0, -99
@@ -89,11 +127,13 @@ def run():
             continue
         C = history(m)
         if len(C) < 180: continue
-        s = score(C)
+        s = score(C); s.update(relative(C))
+        s['score'] += 2 * ((s.get('vs_sol_180') or 0) > 0) + ((s.get('dd_vs_sol') or 9) < 1.2)
         rows.append(dict(mint=m, sym=t.get('symbol'), name=t.get('name'), age_d=round(age), mcap=round(t.get('mcap') or 0),
                          holders=t.get('holderCount'), **s))
     rows.sort(key=lambda r: -r['score'])
-    keep = [r for r in rows if r['comebacks'] >= 2 and r['steady'] >= 0.8]   # the narrative keeps coming back, with real volume
+    # the narrative keeps coming back with real volume, AND it holds up against the market (not just a dead cat)
+    keep = [r for r in rows if r['comebacks'] >= 2 and r['steady'] >= 0.8 and (r.get('vs_sol_180') or -1) > -0.25]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(dict(t=int(time.time()), watch={r['mint']: r for r in keep}, checked=len(rows)), open(OUT, 'w'), indent=1)
     return keep, rows
@@ -102,16 +142,17 @@ def run():
 def lines():
     try: W = json.load(open(OUT))
     except Exception: return ['Not run yet.']
-    L = ["Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real volume on 80%+ of days. "
+    L = ["Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real volume on 80%+ of days, holding up vs SOL (180 days no worse than -25%). "
          f"Bought only when SOL/BTC or the coin reaches a support level AND attention returns. Checked {W.get('checked', 0)} candidates "
          f"on {time.strftime('%Y-%m-%d', time.gmtime(W['t']))}.", '',
-         '| Coin | Age | Market cap | Holders | Comebacks | From its high | Steady volume | Attention now |', '|---|---|---|---|---|---|---|---|']
+         '| Coin | Age | Market cap | Holders | Comebacks | vs SOL 90d / 180d / since launch | Worst drop vs SOL\'s (180d) | Attention now |', '|---|---|---|---|---|---|---|---|']
     import plan_engine
+    pc = lambda x: f'{x * 100:+.0f}%' if x is not None else '-'
     for r in list(W['watch'].values())[:12]:
         tr = plan_engine.traction(r['mint']) or {}
         att = (f"{tr.get('vol_ratio', 0):.1f}x volume, {'above' if tr.get('above_7d') else 'below'} 7d avg, holders {tr.get('holders_24h', 0):+.1f}%"
                + (' **ATTENTION BACK**' if tr.get('ok') else '')) if tr else '-'
-        L.append(f"| {r['sym']} | {r['age_d']}d | ${r['mcap']:,.0f} | {r['holders']:,} | {r['comebacks']} | {r['from_high'] * 100:+.0f}% | {r['steady'] * 100:.0f}% of days | {att} |")
+        L.append(f"| {r['sym']} | {r['age_d']}d | ${r['mcap']:,.0f} | {r['holders']:,} | {r['comebacks']} | {pc(r.get('vs_sol_90'))} / {pc(r.get('vs_sol_180'))} / {pc(r.get('vs_sol_life'))} | {r.get('dd_vs_sol') or '-'}x | {att} |")
     return L
 
 
@@ -120,4 +161,4 @@ if __name__ == '__main__':
     print(f'{len(rows)} candidates passed the filters; {len(keep)} kept')
     for r in rows[:25]:
         print(f"  {'KEEP' if r in keep else '    '} {r['sym']!s:10} {r['age_d']:4}d mcap ${r['mcap']:>13,} holders {r['holders']:>7,} comebacks {r['comebacks']} "
-              f"survived {r['survived']!s:5} steady {r['steady']:.2f} from high {r['from_high'] * 100:+.0f}%")
+              f"steady {r['steady']:.2f} from high {r['from_high'] * 100:+.0f}% | vs SOL 90d {r.get('vs_sol_90')} 180d {r.get('vs_sol_180')} life {r.get('vs_sol_life')} | worst drop vs SOL {r.get('dd_vs_sol')}x")

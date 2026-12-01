@@ -953,3 +953,11 @@ armed levels expire after 30 days or if price runs 25% above the level. NEET tod
 narrative_screen.py (daily via tracker.py, status.md section): finds coins like NEET among Jupiter's top lists and the
 owner's picks: 9+ months old, $5M-$1B, liquidity >= $250k, 10k+ holders, organic, mint/freeze off, 2+ comebacks of
 +100% off a 30-day low, real volume on 80%+ of days. First run: CARDS (5 comebacks, 63k holders) and NEET (2).
+
+### 2026-12-01 21:45: narrative screen measures how a coin holds up vs the market
+Owner: NEET holding up through these conditions since launch is the signal to look for. narrative_screen.py now
+scores each coin vs SOL: return vs SOL over 90 days, 180 days and since launch, and its worst 180-day drop relative
+to SOL's. Keep rule: 2+ comebacks, real volume on 80%+ of days, and no worse than -25% vs SOL over 180 days.
+Run: NEET vs SOL +12% (90d), -13% (180d), 0% since launch (memes of its age mostly trail SOL badly: Fartcoin -52%,
+JTO -23%, MELANIA -15%). USELESS kept: +6% / +16% / +179% vs SOL, 3 comebacks, 71k holders. CARDS dropped (1 comeback
+on the longer history; -13% vs SOL since launch).
