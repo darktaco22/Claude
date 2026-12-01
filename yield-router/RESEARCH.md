@@ -707,3 +707,10 @@ funding included, 0.1% per side, stop counted first when stop and target share a
 - Paper sleeve in the hourly tracker: $500, 5 shorts of $100 at 1x, that rule exactly. Replays of 15 past pumps
   through the live code match the backtest. Two bugs found in the dry run and fixed: the candle window was too short
   to see pumps older than 3 days, and the fade check skipped the latest closed hour.
+
+**Cycle 12-01 15:33.** Live trader running. Trades since start of tuning: STONKINU bought 15:19 (revival +114%, 4.1%
+price impact), stopped 15:27 at -26% (-$13.09); revival coins now 2 wins / 3 losses live. Live book $969.35; long-term
+books $11,027.94. Shadows: 19 open, 0 finished (first ones finish ~24h after 14:37), so no segment qualifies. No rule
+change. Watch item: losing revival entries had 2.8-4.1% buy impact; the exit quote adds a similar impact, so a $50
+entry on such a coin starts ~-6 to -8% down. Shadow tags carry liquidity, so an impact/liquidity filter can be tested
+once shadows finish.
