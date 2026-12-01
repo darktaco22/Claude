@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ANON_AT, MICHI_AT = (-0.7, -1.3), (1.7, -0.1)
 T0 = 3.0            # the shutter bursts at 0; the bots need ~3 s to run in from it
 SHUTTER = (-11.3, -4.8)
+HATCH = (6.0, -5.5)
 ROUTES = {          # run-in paths from the burst shutter (bots appear there), by beat label prefix
     'bear1': [SHUTTER, (-9.2, -6.5), (-3.2, -6.6)],
     'bear2': [SHUTTER, (-9.2, -3.0), (-3.1, -3.0)],
@@ -70,7 +71,13 @@ def build():
     s = M.play(T0 + 4.4, 'jump_kick', face=face(MICHI_AT, bd2))
     BEATS.append(('michi', s, 'LeftFoot', '026_Tribird_Art', bd2, 0.6, 'bird2 jump kick'))
     M.then('guard')
-    return dict(fighters=[A, M], t1=T0 + 11.0, post=post,
+    # the racks go up: both run for the floor hatch (sets3: hatch at (6.0, -5.5)), toward the closing camera
+    for F, t_run in ((A, T0 + 9.1), (M, T0 + 9.3)):
+        here = F.where(t_run)[1]
+        F.play(t_run, 'run', face=face((here.x, here.y), HATCH))
+        for _ in range(4):
+            F.then('run', blend=0.12)
+    return dict(fighters=[A, M], t1=T0 + 14.0, post=post,
                 solve=dict(radius={'anon': 0.3, 'michi': 0.28}, head_r={'anon': 0.24, 'michi': 0.22}))
 
 
