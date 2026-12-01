@@ -1,0 +1,120 @@
+"""Attention rotation for the long-term books: move the money to whatever has the attention, rotate out when it fades.
+
+Universe: every Hyperliquid perp (crypto) with daily candles; volume is the attention measure that exists for every
+asset historically (24h notional volume vs its own 60-day median = 'attention ratio').
+Each day (decisions on yesterday's close, no look-ahead):
+  candidates: attention ratio >= A_IN, price above its 20-day average, 7-day return > 0, 60-day median volume >= $5M
+  hold up to K assets (equal weight), ranked by attention ratio; an asset leaves when its attention ratio < A_OUT or
+  it closes under its 20-day average; empty slots sit in USDC lending (5%/yr). Long perp at 1x: pays/earns real
+  hourly funding summed per day; 0.1% per trade.
+Compared with: hold SOL, hold BTC, and a 50/50 mix of rotation + SOL. Scored by period (each 6 months) and overall.
+Caveat: delisted coins are not in today's universe (survivor bias: real results would be worse).
+  python3 rotation_backtest.py
+"""
+import json, os, time, statistics, collections, sys
+import short_pumps as SP
+
+D = SP.D; DAY = 86400
+COST, LEND = 0.001, 0.05
+
+
+def daily(coin):
+    f = os.path.join(D, f'1d_{coin}.json')
+    if not os.path.exists(f) or time.time() - os.path.getmtime(f) > 20 * 3600:
+        now = int(time.time()) * 1000
+        d = SP.post({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1d", "startTime": now - 1400 * DAY * 1000, "endTime": now}})
+        json.dump(d or [], open(f, 'w')); time.sleep(0.25)
+    try: return {x['t'] // 1000 // DAY: (float(x['c']), float(x['v']) * float(x['c'])) for x in json.load(open(f))}
+    except Exception: return {}
+
+
+def funding_daily(coin, start_day):
+    f = os.path.join(D, f'fundd_{coin}.json')
+    if os.path.exists(f) and time.time() - os.path.getmtime(f) < 20 * 3600: return {int(k): v for k, v in json.load(open(f)).items()}
+    out, s = collections.defaultdict(float), start_day * DAY * 1000
+    for _ in range(80):
+        d = SP.post({"type": "fundingHistory", "coin": coin, "startTime": s})
+        if not d: break
+        for x in d: out[x['time'] // 1000 // DAY] += float(x['fundingRate'])
+        s = d[-1]['time'] + 1
+        if len(d) < 500: break
+        time.sleep(0.15)
+    json.dump(out, open(f, 'w')); return dict(out)
+
+
+class LazyFunding(dict):
+    """Funding history fetched only for coins the rotation actually holds."""
+    def __init__(self, start): super().__init__(); self.start = start
+    def get(self, c, default=None):
+        if c not in self: self[c] = funding_daily(c, self.start)
+        return dict.get(self, c, default)
+
+
+def load():
+    meta = SP.post({"type": "meta"})
+    coins = [a['name'] for a in meta['universe'] if not a.get('isDelisted')]
+    data = {}
+    for c in coins:
+        d = daily(c)
+        if len(d) >= 120: data[c] = d
+    return data
+
+
+def run(data, fund, K=3, A_IN=2.5, A_OUT=1.3, start=None, end=None, exclude=()):
+    days = sorted({d for v in data.values() for d in v})
+    start = start or days[0] + 70; end = end or days[-1]
+    val, hold, trades, peak, mdd = 1000.0, {}, 0, 1000.0, 0.0
+    for d in [x for x in days if start <= x <= end]:
+        # today's returns for holdings (decided yesterday)
+        new = 0.0; cash = val * (1 - len(hold) / K)
+        for c, w in hold.items():
+            p0, p1 = data[c].get(d - 1, (None,))[0], data[c].get(d, (None,))[0]
+            r = p1 / p0 if p0 and p1 else 1.0
+            new += val / K * (r - fund.get(c, {}).get(d, 0.0))        # long pays positive funding
+        val = new + cash * (1 + LEND / 365)
+        peak = max(peak, val); mdd = max(mdd, 1 - val / peak)
+        # decide for tomorrow on today's close
+        def ind(c):
+            s = data[c]; p = s.get(d, (None, 0))[0]
+            if not p: return None
+            vols = [s[d - k][1] for k in range(1, 61) if d - k in s]; ps = [s[d - k][0] for k in range(0, 20) if d - k in s]
+            if len(vols) < 40 or len(ps) < 15: return None
+            med = statistics.median(vols); att = statistics.mean([s[d - k][1] for k in range(0, 2) if d - k in s]) / med if med else 0
+            r7 = p / s[d - 7][0] - 1 if d - 7 in s else 0
+            return dict(att=att, above=p > sum(ps) / len(ps), r7=r7, med=med)
+        I = {c: ind(c) for c in data if c not in exclude}
+        for c in list(hold):
+            x = I.get(c)
+            if not x or x['att'] < A_OUT or not x['above']: del hold[c]; val -= val / K * COST; trades += 1
+        cand = sorted([c for c, x in I.items() if x and c not in hold and x['att'] >= A_IN and x['above'] and x['r7'] > 0 and x['med'] >= 5e6],
+                      key=lambda c: -I[c]['att'])
+        for c in cand[:K - len(hold)]:
+            hold[c] = 1; val -= val / K * COST; trades += 1
+    return dict(val=val, mdd=mdd, trades=trades)
+
+
+def hold_val(s, start, end):
+    ds = [d for d in sorted(s) if start <= d <= end]
+    return 1000 * s[ds[-1]][0] / s[ds[0] - 1][0] if ds and ds[0] - 1 in s else None
+
+
+def main():
+    data = load()
+    start_all = min(data['SOL']) + 70; last = max(data['SOL'])
+    fund = LazyFunding(start_all)
+    print(f"{len(data)} perps, {time.strftime('%Y-%m-%d', time.gmtime(start_all * DAY))} .. {time.strftime('%Y-%m-%d', time.gmtime(last * DAY))}\n")
+    periods = [(s, min(s + 182, last)) for s in range(start_all, last - 60, 182)]
+    print(f"{'period':23} {'SOL hold':>9} {'BTC hold':>9} " + ' '.join(f'{f"K{k} in{a}":>10}' for k, a in ((3, 2.5), (3, 2.0), (5, 2.5), (1, 3.0))))
+    tot = collections.defaultdict(list)
+    for s, e in periods + [(start_all, last)]:
+        row = [hold_val(data['SOL'], s, e), hold_val(data['BTC'], s, e)]
+        for k, a in ((3, 2.5), (3, 2.0), (5, 2.5), (1, 3.0)):
+            r = run(data, fund, K=k, A_IN=a, start=s, end=e); row.append(r['val']); tot[(k, a)].append(r)
+        lab = ('ALL ' if (s, e) == (start_all, last) else '') + time.strftime('%Y-%m-%d', time.gmtime(s * DAY)) + '..' + time.strftime('%m-%d', time.gmtime(e * DAY))
+        print(f"{lab:23} " + ' '.join(f"{(x or 0):9,.0f}" if i < 2 else f"{x:10,.0f}" for i, x in enumerate(row)))
+    r = run(data, fund, start=start_all, end=last)
+    print(f"\nK3 in2.5 overall: worst drop {r['mdd'] * 100:.0f}%, {r['trades']} trades")
+
+
+if __name__ == '__main__':
+    main()
