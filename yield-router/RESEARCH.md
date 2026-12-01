@@ -971,3 +971,14 @@ Bug fixed (resilience_screen.curl, used by support_levels): GeckoTerminal's rate
 {"status":{"error_code":429}} format was saved as data and reused for 12 hours, so a new book's support levels could
 not be computed (14 such cached errors found locally, incl. NEET, JUP, PYTH). Rate-limit/error replies are no longer
 cached.
+
+### 2026-12-01 22:15: real size: $1,000 long-term + $1,000 short-term, ~$750 added weekly to each
+Owner: realistic budget is ~$1,000 per trader to start, plus $500-1,000 a week each.
+Long-term (plan.json): $1,000 total by weight: SOL 40%, NEET 15%, ZEC 15%, USELESS 10%, PUMP 10%, JUP 10% (KMNO, MPLX,
+MET, WIF, BONK and the separate funding-gap hedge dropped: at this size they would be $50-90 positions eaten by fees;
+kept under _coins_removed_12_01). Weekly deposit $750 (setting) split by weight into each book's USDC reserve and
+deployed by the existing rules (ladder at support levels, reversal stages, attention gate for community coins).
+The hourly run archives the $11,000 books (state plan_archive) and opens the real-size books (reset_tag).
+Short-term (live_paper.py): trade size = share of current value (narrative and fast 5%, runner 10%, min $10), so it
+grows with deposits and profits; weekly deposit $750 into working capital; P&L shown net of deposits. Run 2 continues.
+Research books (SOL allocator, ANT attention LP, shadows) stay $1,000 paper measurements; they are not part of the budget.

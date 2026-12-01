@@ -1,7 +1,7 @@
 {
  "_about": "Paper plan (no real orders): one book per coin, each with its own capital. tracker.py reads this hourly. New coins open a book on the next run; their ladder levels are computed from support automatically unless 'levels' is given.",
  "capital_per_coin": 1000,
- "gap_hedge_capital": 1000,
+ "gap_hedge_capital": 0,
  "defaults": {
   "reserve_share_hedged": 0.4,
   "_reserve_share_hedged": "coins with a perp: 60% hedged stack, 40% lending reserve. Coins without a perp: 100% reserve.",
@@ -20,59 +20,41 @@
     40,
     25.85
    ],
-   "why": "core; staked as JitoSOL-like"
-  },
-  "PUMP": {
-   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
-   "perp": "PUMP",
-   "why": "pump.fun revenue $27M/mo, 50% buybacks"
-  },
-  "ZEC": {
-   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "perp": "ZEC",
-   "why": "privacy; bridged via NEAR OmniBridge (bridge risk)"
-  },
-  "JUP": {
-   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
-   "perp": "JUP",
-   "why": "best bear-market resilience; unlocks ended Jun 2026"
+   "why": "core; staked as JitoSOL-like",
+   "weight": 0.4
   },
   "NEET": {
    "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
    "why": "owner's pick: long-running crypto narrative (community meme); no perp so unhedged; bought at support levels once attention returns",
    "traction_gate": true,
    "_traction_gate": "Owner's rule for narrative coins: a support level (its own or SOL's) only arms the buy; it fires when attention returns (plan_engine.traction). Strong long-running narrative; news often comes after the pump starts.",
-   "community": true
+   "community": true,
+   "weight": 0.15
   },
-  "KMNO": {
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
-   "why": "Kamino: +46% vs SOL over 180d; real protocol revenue (~$0.6M/30d) but no buyback and no holder revenue claim; no perp, so unhedged"
-  },
-  "MPLX": {
-   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-   "why": "Metaplex: +159% vs SOL; 50% of monthly revenue buys MPLX for the DAO (~$100k/month); no perp, so unhedged; thin liquidity"
-  },
-  "MET": {
-   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
-   "perp": "MET",
-   "why": "Meteora: +24% vs SOL; $10M buyback in Q4 2025; revenue fell 25% in Q1 2026; team unlocks ongoing"
-  },
-  "WIF": {
-   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "perp": "WIF",
-   "why": "the meme that held up best: -19% vs SOL, 269k holders"
-  },
-  "BONK": {
-   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
-   "perp": "kBONK",
-   "perp_scale": 1000,
-   "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
+  "ZEC": {
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+   "perp": "ZEC",
+   "why": "privacy; bridged via NEAR OmniBridge (bridge risk)",
+   "weight": 0.15
   },
   "USELESS": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "traction_gate": true,
    "community": true,
-   "why": "strong community (narrative_screen 12-01): 3 comebacks of +100%, 71k holders, +179% vs SOL since launch; accumulated at support levels once attention returns, held for the bull run"
+   "why": "strong community (narrative_screen 12-01): 3 comebacks of +100%, 71k holders, +179% vs SOL since launch; accumulated at support levels once attention returns, held for the bull run",
+   "weight": 0.1
+  },
+  "PUMP": {
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "perp": "PUMP",
+   "why": "pump.fun revenue $27M/mo, 50% buybacks",
+   "weight": 0.1
+  },
+  "JUP": {
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "perp": "JUP",
+   "why": "best bear-market resilience; unlocks ended Jun 2026",
+   "weight": 0.1
   }
  },
  "alerts": {
@@ -111,5 +93,38 @@
   "narrative_rules": {},
   "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
  },
- "_community": "Strong-community coins (owner: they lead in bull runs): accumulated like SOL. Support levels arm the buy, attention returning fires it (traction_gate); the reserve also buys in thirds as reversal stages fire. narrative_screen.py adds a coin that passes the screen 3 days running (max 5 community books)."
+ "_community": "Strong-community coins (owner: they lead in bull runs): accumulated like SOL. Support levels arm the buy, attention returning fires it (traction_gate); the reserve also buys in thirds as reversal stages fire. narrative_screen.py adds a coin that passes the screen 3 days running (max 5 community books).",
+ "_coins_removed_12_01": {
+  "KMNO": {
+   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "why": "Kamino: +46% vs SOL over 180d; real protocol revenue (~$0.6M/30d) but no buyback and no holder revenue claim; no perp, so unhedged"
+  },
+  "MPLX": {
+   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+   "why": "Metaplex: +159% vs SOL; 50% of monthly revenue buys MPLX for the DAO (~$100k/month); no perp, so unhedged; thin liquidity"
+  },
+  "MET": {
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "perp": "MET",
+   "why": "Meteora: +24% vs SOL; $10M buyback in Q4 2025; revenue fell 25% in Q1 2026; team unlocks ongoing"
+  },
+  "WIF": {
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "perp": "WIF",
+   "why": "the meme that held up best: -19% vs SOL, 269k holders"
+  },
+  "BONK": {
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "perp": "kBONK",
+   "perp_scale": 1000,
+   "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
+  }
+ },
+ "capital_total": 1000,
+ "deposits": {
+  "weekly": 750,
+  "_note": "owner: ~$500-1,000 added weekly; split by weight into each book's USDC reserve, deployed by the ladder/stage/attention rules"
+ },
+ "_capital": "Real size (owner 12-01): $1,000 total split by coin weight, plus weekly deposits. Was $1,000 per coin (11 books) until 12-01.",
+ "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits"
 }

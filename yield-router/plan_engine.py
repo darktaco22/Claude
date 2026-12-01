@@ -116,7 +116,7 @@ def stage_update(plan, P, notes):
 
 # ---------- books ----------
 def open_book(plan, sym, cfg, hl, spot, t):
-    d = plan['defaults']; cap = cfg.get('capital', plan['capital_per_coin'])
+    d = plan['defaults']; cap = cfg.get('capital') or (plan['capital_total'] * cfg['weight'] if plan.get('capital_total') and cfg.get('weight') else plan['capital_per_coin'])
     px = spot.get(sym) or (hl.get(hl_key(cfg.get('perp')) or '', {}) or {}).get('px')
     if not px: return None
     levels, thin = (cfg['levels'], [False] * len(cfg['levels'])) if cfg.get('levels') else compute_levels(sym, cfg, px)
@@ -232,8 +232,12 @@ def run(state, snap, gap_equity):
     plan = load_plan(); notes = []
     hl = snap.get('hl', {}); spot = spot_prices(plan); rate = lending_rate()
     P = state.get('plan')
+    if P and plan.get('reset_tag') and P.get('reset_tag') != plan['reset_tag']:    # plan restarted (e.g. new capital): archive the old books
+        state.setdefault('plan_archive', {})[P.get('reset_tag') or 'before 2026-12-01 ($1,000 per coin)'] = dict(
+            total=P.get('_view', {}).get('total'), started=P.get('started'), ended=snap['t'], events=P.get('events', [])[-50:])
+        P = None; notes.append(f"plan restarted: {plan['reset_tag']}")
     if not P or 'books' not in P:
-        P = state['plan'] = dict(started=snap['t'], last_t=snap['t'], fired={}, books={}, hist=[], events=[])
+        P = state['plan'] = dict(started=snap['t'], last_t=snap['t'], fired={}, books={}, hist=[], events=[], reset_tag=plan.get('reset_tag'))
     hours = max(0, min(6, (snap['t'] - P['last_t']) // 3600)); P['last_t'] = snap['t']
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
         if sym not in P['books']:
@@ -244,6 +248,14 @@ def run(state, snap, gap_equity):
             if B:
                 P['books'][sym] = B
                 notes.append(f"opened {sym} book: ${B['capital']:,.0f}, levels " + ', '.join(fmt(x) for x in B['levels']))
+    dep = plan.get('deposits') or {}                 # weekly deposits: split by weight into each book's USDC reserve
+    if dep.get('weekly') and P['books'] and snap['t'] - P.get('last_deposit', P['started']) >= 7 * 86400:
+        wsum = sum(plan['coins'][s].get('weight', 0) for s in P['books'] if s in plan['coins']) or 1
+        for s_, B in P['books'].items():
+            add = dep['weekly'] * plan['coins'].get(s_, {}).get('weight', 0) / wsum
+            B['reserve'] += add; B['capital'] += add
+        P['last_deposit'] = snap['t']; P['deposited'] = P.get('deposited', 0) + dep['weekly']
+        notes.append(f"weekly deposit ${dep['weekly']:,.0f} added to the books' USDC reserves (total deposited ${P['deposited']:,.0f})")
     new = stage_update(plan, P, notes)
     for sym, B in P['books'].items():
         cfg = plan['coins'].get(sym)
@@ -259,11 +271,15 @@ def run(state, snap, gap_equity):
 
 def lines(state, snap):
     P = state.get('plan')
+    if P and plan.get('reset_tag') and P.get('reset_tag') != plan['reset_tag']:    # plan restarted (e.g. new capital): archive the old books
+        state.setdefault('plan_archive', {})[P.get('reset_tag') or 'before 2026-12-01 ($1,000 per coin)'] = dict(
+            total=P.get('_view', {}).get('total'), started=P.get('started'), ended=snap['t'], events=P.get('events', [])[-50:])
+        P = None; notes.append(f"plan restarted: {plan['reset_tag']}")
     if not P or 'books' not in P: return ['not started']
     plan = load_plan(); v = P['_view']; hl = snap.get('hl', {})
     cap_total = sum(B['capital'] for B in P['books'].values()) + plan.get('gap_hedge_capital', 0)
     days = max(1e-9, (P['last_t'] - P['started']) / 86400)
-    out = [f"**Total ${v['total']:,.2f}** from ${cap_total:,.0f} ({len(P['books'])} coin books of ${plan['capital_per_coin']:,.0f}"
+    out = [f"**Total ${v['total']:,.2f}** from ${cap_total:,.0f} ({len(P['books'])} coin books by weight" + (f", incl. ${P.get('deposited', 0):,.0f} weekly deposits" if P.get('deposited') else '')
            + (f" + ${plan['gap_hedge_capital']:,.0f} funding-gap hedge" if plan.get('gap_hedge_capital') else '') + ")"
            + (f", avg **${(v['total'] - cap_total) / days:+.2f}/day** over {days:.1f} days." if days >= 1 else f". {days * 24:.0f} hours in.")
            + f" Lending rate {v['rate']['apy'] * 100:.2f}%. Reversal stages fired: {len(P['fired'])}/3"

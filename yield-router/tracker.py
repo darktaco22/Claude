@@ -307,7 +307,7 @@ def write_outputs(state, snap):
         days[utc(t).strftime('%Y-%m-%d')] = total
     with open(os.path.join(OUT, 'daily.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['date_utc', 'plan_total_end', 'pnl_day'])
-        prev = sum(c.get('capital', plan['capital_per_coin']) for c in plan['coins'].values()) + plan.get('gap_hedge_capital', 0)
+        prev = (plan.get('capital_total') or sum(c.get('capital', plan['capital_per_coin']) for c in plan['coins'].values())) + plan.get('gap_hedge_capital', 0)
         for d in sorted(days):
             w.writerow([d, round(days[d], 2), round(days[d] - prev, 2)]); prev = days[d]
     # human summary
