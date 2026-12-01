@@ -60,10 +60,11 @@ def load():
     return data
 
 
-def run(data, fund, K=3, A_IN=2.5, A_OUT=1.3, start=None, end=None, exclude=()):
+def run(data, fund, K=3, A_IN=2.5, A_OUT=1.3, start=None, end=None, exclude=(), trail=None, max_chase=None, cool=0):
     days = sorted({d for v in data.values() for d in v})
     start = start or days[0] + 70; end = end or days[-1]
     val, hold, trades, peak, mdd = 1000.0, {}, 0, 1000.0, 0.0
+    best, stopped = {}, {}          # safety net: best close since entry; coins stopped out (no re-entry for `cool` days)
     for d in [x for x in days if start <= x <= end]:
         # today's returns for holdings (decided yesterday)
         new = 0.0; cash = val * (1 - len(hold) / K)
@@ -84,12 +85,17 @@ def run(data, fund, K=3, A_IN=2.5, A_OUT=1.3, start=None, end=None, exclude=()):
             return dict(att=att, above=p > sum(ps) / len(ps), r7=r7, med=med)
         I = {c: ind(c) for c in data if c not in exclude}
         for c in list(hold):
-            x = I.get(c)
-            if not x or x['att'] < A_OUT or not x['above']: del hold[c]; val -= val / K * COST; trades += 1
-        cand = sorted([c for c, x in I.items() if x and c not in hold and x['att'] >= A_IN and x['above'] and x['r7'] > 0 and x['med'] >= 5e6],
+            x = I.get(c); p = data[c].get(d, (None,))[0]
+            if p: best[c] = max(best.get(c, p), p)
+            hit = trail and p and p < best[c] * (1 - trail)            # fell `trail` from its best close: to USDC
+            if not x or x['att'] < A_OUT or not x['above'] or hit:
+                del hold[c]; best.pop(c, None); val -= val / K * COST; trades += 1
+                if hit: stopped[c] = d
+        cand = sorted([c for c, x in I.items() if x and c not in hold and x['att'] >= A_IN and x['above'] and x['r7'] > 0 and x['med'] >= 5e6
+                       and (max_chase is None or x['r7'] <= max_chase) and d - stopped.get(c, -999) >= cool],
                       key=lambda c: -I[c]['att'])
         for c in cand[:K - len(hold)]:
-            hold[c] = 1; val -= val / K * COST; trades += 1
+            hold[c] = 1; best[c] = data[c][d][0]; val -= val / K * COST; trades += 1
     return dict(val=val, mdd=mdd, trades=trades)
 
 
@@ -116,5 +122,21 @@ def main():
     print(f"\nK3 in2.5 overall: worst drop {r['mdd'] * 100:.0f}%, {r['trades']} trades")
 
 
+def nets():
+    """Safety-net variants on the K=3 rotation: trailing stop to USDC, no-chase cap on the 7-day run, cool-off."""
+    data = load(); start_all = min(data['SOL']) + 70; last = max(data['SOL']); fund = LazyFunding(start_all)
+    periods = [(s, min(s + 182, last)) for s in range(start_all, last - 60, 182)]
+    V = [('no net', {}), ('trail 15%', dict(trail=0.15)), ('trail 25%', dict(trail=0.25)), ('no chase >50%/7d', dict(max_chase=0.5)),
+         ('no chase >30%/7d', dict(max_chase=0.3)), ('trail 15% + no chase >50%', dict(trail=0.15, max_chase=0.5)),
+         ('trail 20% + no chase >50% + 7d cool-off', dict(trail=0.20, max_chase=0.5, cool=7))]
+    print('period values ($1,000 each, 6-month periods) | overall | worst drop')
+    for name, kw in V:
+        vals = [run(data, fund, K=3, A_IN=2.5, start=s, end=e, **kw)['val'] for s, e in periods]
+        r = run(data, fund, K=3, A_IN=2.5, start=start_all, end=last, **kw)
+        print(f"{name:40} " + ' '.join(f'{v:6,.0f}' for v in vals) + f" | {r['val']:7,.0f} | {r['mdd'] * 100:3.0f}%  won {sum(v > 1000 for v in vals)}/{len(vals)}")
+    print(f"{'hold SOL':40} " + ' '.join(f"{hold_val(data['SOL'], s, e) or 0:6,.0f}" for s, e in periods) + f" | {hold_val(data['SOL'], start_all, last):7,.0f}")
+    print(f"{'hold BTC':40} " + ' '.join(f"{hold_val(data['BTC'], s, e) or 0:6,.0f}" for s, e in periods) + f" | {hold_val(data['BTC'], start_all, last):7,.0f}")
+
+
 if __name__ == '__main__':
-    main()
+    nets() if 'nets' in sys.argv else main()
