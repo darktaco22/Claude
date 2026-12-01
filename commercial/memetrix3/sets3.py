@@ -1226,17 +1226,23 @@ def open_hatch(info, frame, dur=10):
     o = info['origin']
     cx, cy = o.x + 6.0, o.y - 5.5
     c = coll('SET_server_farm')
-    # the shaft: a black pit plane just under the lid level and the ladder's top rungs
-    plane('hatch_pit', (1.08, 1.08), (cx, cy, o.z + 0.004), (0, 0, 0), mat('pit_black', (0.0, 0.0, 0.0), rough=1.0), c)
+    # the frame was a solid slab: replace it with a hazard-yellow border around an open, black shaft
+    fr = bpy.data.objects.get('hatch_frame')
+    if fr is not None:
+        bpy.data.objects.remove(fr)
+    yellow = mat('farm_yellow', (0.75, 0.55, 0.05), rough=0.55, metal=0.3, noise=0.3)
+    for dx, dy, sx, sy in ((0, 0.6, 1.3, 0.1), (0, -0.6, 1.3, 0.1), (0.6, 0, 0.1, 1.1), (-0.6, 0, 0.1, 1.1)):
+        box('hatch_border', (sx, sy, 0.04), (cx + dx, cy + dy, o.z + 0.02), yellow, c)
+    plane('hatch_pit', (1.1, 1.1), (cx, cy, o.z + 0.006), (0, 0, 0), mat('pit_black', (0.0, 0.0, 0.0), rough=1.0), c)
     rung = mat('ladder_steel', (0.4, 0.4, 0.4), rough=0.4, metal=1.0)
     for k in range(3):
-        box('hatch_rung', (0.5, 0.025, 0.025), (cx, cy + 0.42, o.z + 0.0065 + 0.001 * k), rung, c)
+        box('hatch_rung', (0.5, 0.025, 0.025), (cx, cy - 0.42 + 0.12 * k, o.z + 0.008), rung, c)
     # hinge: re-origin the lid (box() bakes transforms) on its -y edge, then rotate about x
-    hinge = Vector((cx, cy - 0.55, o.z + 0.04))
+    hinge = Vector((cx, cy + 0.55, o.z + 0.04))         # far (+y) edge: it swings away from the hatch-side camera
     for v in lid.data.vertices:
         v.co -= hinge
     lid.location = hinge
-    for f, a in ((frame - 1, 0.0), (frame + int(dur * 0.7), 118.0), (frame + dur, 108.0), (frame + dur + 4, 110.0)):
+    for f, a in ((frame - 1, 0.0), (frame + int(dur * 0.7), -118.0), (frame + dur, -108.0), (frame + dur + 4, -110.0)):
         lid.rotation_euler = (math.radians(a), 0, 0)
         lid.keyframe_insert('rotation_euler', frame=f)
     info['hatch_open'] = frame
