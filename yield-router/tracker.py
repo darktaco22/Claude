@@ -319,6 +319,8 @@ def write_outputs(state, snap):
              *plan_engine.lines(state, snap), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
              *__import__('flow_book').lines(state), '',
+             '## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade', '',
+             *__import__('pump_short').lines(state), '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
@@ -360,6 +362,11 @@ def once():
         msg += ''.join('; ' + n for n in flow_book.run(state, plan_engine.lending_rate()['apy'], lambda k, m: plan_engine.alert(plan, k, m, [])))
     except Exception as e:
         print('flow book:', e, file=sys.stderr)
+    try:
+        import pump_short
+        msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))
+    except Exception as e:
+        print('pump short:', e, file=sys.stderr)
     write_outputs(state, snap)
     print(f"{utc(snap['t']):%Y-%m-%d %H:00} plan ${state['plan']['_view']['total']:.2f}  {msg}")
 

@@ -694,3 +694,16 @@ everywhere on social media, not a news headline. Added to narrative_scan.py:
 - First scan: 349 meme-linked coins (e.g. Huss $458k from a new slang meme, 'paws' $215k from Snow Leopard Paws at
   You, SMOOVE from a viral AI song); none passed the organic-buyer checks in today's cold market. Near-misses are
   followed by the shadow books.
+
+**Shorting meme pumps (short_pumps.py, pump_short.py, 12-01).** Only coins with a perp can be shorted; fresh
+pump.fun coins can't (no perps, nobody lends them). Tested every Hyperliquid perp, ~208 days of hourly candles,
+funding included, 0.1% per side, stop counted first when stop and target share an hour.
+- How far pumps fall: after a +100% run in 72h (16 cases), the low of the next 2 weeks was a median -59% below the
+  top; 67% fell 50%+, 20% fell 70%+. After a +50% run (104 cases): median -36%, 17% fell 50%+.
+- Squeeze risk: after the signal, price rose a median +14% more within 3 days, and 10% of cases went +50% higher.
+- Shorting right at the signal: about break-even with a 25% stop. Waiting until the price closes 15% below its top,
+  then stop +25% / target -50% / 7 days: 99 trades, 68% won, +5.3% per trade, both halves positive (+$287 / +$234
+  with $100 per short), worst trade -29%. Wider stops (50%) win more often but the worst trade is -53%.
+- Paper sleeve in the hourly tracker: $500, 5 shorts of $100 at 1x, that rule exactly. Replays of 15 past pumps
+  through the live code match the backtest. Two bugs found in the dry run and fixed: the candle window was too short
+  to see pumps older than 3 days, and the fade check skipped the latest closed hour.
