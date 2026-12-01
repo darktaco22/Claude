@@ -58,7 +58,9 @@ def gdelt(query, mode):
     r = fetch(u, f'gdelt_{query}_{mode}.json', check=lambda r: isinstance(r, dict) and r.get('timeline'))
     out = {}
     for x in ((r or {}).get('timeline') or [{}])[0].get('data', []):
-        out[BS.day_of(f"{x['date'][:4]}-{x['date'][4:6]}-{x['date'][6:8]}")] = x['value']
+        # volume as a share of everything GDELT saw that day: GDELT's own coverage fell ~90% in Oct-Nov 2026
+        v = x['value'] / x['norm'] * 1e4 if mode == 'timelinevolraw' and x.get('norm') else x['value']
+        out[BS.day_of(f"{x['date'][:4]}-{x['date'][4:6]}-{x['date'][6:8]}")] = v
     return out
 
 

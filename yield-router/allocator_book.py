@@ -47,9 +47,10 @@ def readings():
     for mode, key in (('timelinevolraw', 'news'), ('timelinetone', 'tone')):
         time.sleep(6)
         g = get(f'https://api.gdeltproject.org/api/v2/doc/doc?query=solana&mode={mode}&format=json&startdatetime={s}&enddatetime={time.strftime("%Y%m%d000000", time.gmtime())}')
-        xs = [x['value'] for x in (((g or {}).get('timeline') or [{}])[0].get('data') or [])]
+        xs = [x['value'] / x['norm'] if key == 'news' and x.get('norm') else x['value']      # news: share of all coverage
+              for x in (((g or {}).get('timeline') or [{}])[0].get('data') or []) if key != 'news' or x.get('norm')]
         if len(xs) > 200:
-            if key == 'news': out['news'] = round(sum(xs[-8:-1]) / 7 / max(1, statistics.median(xs[:-8])), 2)
+            if key == 'news': out['news'] = round(sum(xs[-8:-1]) / 7 / max(1e-9, statistics.median(xs[:-8])), 2)
             else: out['tone_7d_vs_90d'] = round(sum(xs[-8:-1]) / 7 - sum(xs[-98:-8]) / 90, 2)
     return out
 
