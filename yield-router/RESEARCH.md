@@ -738,3 +738,41 @@ such a word gets linked to "news" it has nothing to do with (the 'ber' pick matc
 topics ('they', 'like', 'bank') led to losing buys. Fix: a single-word topic on the 5,000 most common English words
 (common_words.txt) needs 4+ sources, or a coin/meme source (Know Your Meme, runner words, CoinGecko, CMC searches,
 J7). Names and real themes stay (trump, huang, schumer, zcash, senate with 5 sources); 134 topics left vs 150.
+
+### Round 21: daily allocator for the long-term books (longterm_allocator.py)
+Question: should the long-term books move every day between spot (staked coin), hedged, USDC lending and LP pools,
+using trend, fear/greed, funding, news and attention, as known on each day? New history: GDELT daily news volume and
+tone since 2017 (bitcoin, cryptocurrency, solana) and Wikipedia daily page views since 2015 (Bitcoin, Solana,
+Cryptocurrency), next to the existing price, MVRV, Fear & Greed, funding and T-bill data. Every policy runs from a new
+start every 3 months, 2 years each: 32 BTC starts (2018-07 .. 2026-03) and 22 SOL starts (2021-01 .. 2026-03). 0.2% cost
+on every dollar moved. LP = full-range pool (sqrt-price value) with 15%/yr SOL / 8%/yr BTC fees, checked at half.
+
+What news and attention did next (median move after the signal, BTC since 2018 / SOL since 2021):
+- Extreme greed (>= 80): +30% / +28% over 90 days. Euphoria is momentum, not a sell signal.
+- Peak fear (<= 15) with price 50%+ under its high: -6% / -5% over 90 days. Panic lows come early; buying them is early.
+- Bad-news bursts (7-day tone a point under the 90-day norm): +19% / +25% over 90 days.
+- Attention collapse (page views <= 60% of the year's median): BTC -15% over 90 days, up only 19% of the time.
+- SOL news volume >= 2x normal: -16% over 90 days (FTX-type news).
+
+Policies vs the live rule (stages only), across all 54 starts:
+| policy | median vs live | worst start vs live | beats live |
+|---|---|---|---|
+| hold staked coin | -17% | -90% | 20/54 |
+| trend 200d: spot above, hedge below | -13% | -80% | 19/54 |
+| trend + LP in chop | -15% | -71% | 17/54 |
+| trend + carry + sentiment (sell euphoria, buy panic) | -17% | -82% | 17/54 |
+| all signals (news shock hedge, LP, sentiment) | -16% | -75% | 18/54 |
+| live + release when above 50d AND 200d (+ sell half in euphoria) | +4.9% | -50% | 35/54 |
+| **live + release when above 50d AND 200d** | **+4.6%** | **-47%** | **32/54** |
+| same, + LP pool for the reserve | +2.1% | -49% | 32/54 |
+| same, + buy bad-news dips as extra stages | -13% | -62% | 18/54 |
+| same, 3% band around the 200d instead of the 50d exit | 0% | -55% | 16/54 |
+
+Chosen: the live plan, plus 100% staked coin while the coin is above both its 50-day and 200-day averages (back to
+the live mix as soon as it falls under the 50-day). It fixes the live plan's blind spot: with no bear-market stage
+firing it stays hedged through a whole bull market (2023-12 BTC start: live $1,195 after 2 years, release $1,614,
+hold $1,992). Its worst start is no worse in dollars than the live rule's worst (BTC $926 vs $687; SOL $529 both).
+News, attention and sentiment did not improve on the price trend as rules; they are logged daily with every decision
+(allocator_book.py, status.md) so live data can test them again. Running as a paper book next to the live SOL book;
+not merged into the live books until it holds up live.
+Today (12-01): SOL $72.54 under its 50-day ($88.27) and 200-day ($87.48): live mix (60% hedged, 40% reserve). F&G 12.

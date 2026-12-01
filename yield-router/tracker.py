@@ -317,6 +317,8 @@ def write_outputs(state, snap):
              f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
              '## LONG-TERM: coin books', '',
              *plan_engine.lines(state, snap), '',
+             '## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)', '',
+             *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
              *__import__('flow_book').lines(state), '',
              '## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade', '',
@@ -369,6 +371,11 @@ def once():
         msg += ''.join('; ' + n for n in runner_postmortem.run())
     except Exception as e:
         print('runner post-mortem:', e, file=sys.stderr)
+    try:
+        import allocator_book           # SOL: daily allocator (live mix, hedge off in confirmed uptrends), compared with the live SOL book
+        msg += ''.join('; ' + n for n in allocator_book.run(state, snap.get('hl', {}), plan_engine.lending_rate()['apy'], len(state['plan'].get('fired') or {})))
+    except Exception as e:
+        print('allocator:', e, file=sys.stderr)
     try:
         import pump_short
         msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))
