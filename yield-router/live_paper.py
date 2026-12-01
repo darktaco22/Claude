@@ -230,6 +230,12 @@ def fast_watch(S):
                 import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
+        if not topic and safe and S.get('topics40'):
+            try:
+                import theme_linker
+                hit = theme_linker.link([dict(mint=m, sym=sym, name=name)], S['topics40']).get(m)
+                if hit: topic = hit[0]; name = f"{name} [{hit[2]}]"
+            except Exception: pass
         if not topic: continue
         why = f"fast theme '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
         fails = [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
@@ -269,13 +275,22 @@ def scan(S):
         for r in cands[:R['runner_slots'] - n_run]:
             open_pos(S, 'runner', r['mint'], r['sym'], R['runner_usd'], f"organic buy/sell 1h {r['flow']['1h']['ratio']:.2f}, attention {att[r['mint']]['attention']}")
     nar = narrative_scan.scan()
-    try: add_shadows(S, nar)
-    except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
     S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]])
+    S['topics40'] = [dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
     st = S['fast_stems']
     for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
         tp = x['topic'] == 'revival' and theme_of(x.get('name') or '', x['sym'], st)
         if tp: x['topic'], x['link'] = tp, f"name stem matches '{tp}'"
+    try:                                         # then by meaning: what the coin says about itself vs today's topics
+        import theme_linker
+        unl = [dict(mint=x['mint'], sym=x['sym'], name=x.get('name') or '') for x in nar['picks'] if x['topic'] == 'revival' and x['ok']][:30]
+        for x in nar['picks']:
+            hit = theme_linker.link(unl, S['topics40']).get(x['mint']) if unl and x['topic'] == 'revival' else None
+            if hit: x['topic'], x['link'] = hit[0], f"meaning ({hit[1]:.1f}): {hit[2]}"
+    except Exception:
+        event(S, 'theme linker error: ' + traceback.format_exc().strip().splitlines()[-1])
+    try: add_shadows(S, nar)
+    except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     want = [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
             and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and (hot or x['topic'] != 'revival')]

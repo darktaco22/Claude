@@ -1,0 +1,149 @@
+"""Match coins to the news and memes they are a play on, by meaning rather than spelling.
+
+Word matching misses most theme coins: CLAUDIA (an AI popstar whose songs are 'Clodyssey' and 'Fable') was a Claude
+play while 'claude' was a top topic all day, and the scanner called it a no-news revival. This module:
+  1. builds a short profile per coin: name, ticker, its DexScreener links, the title/description of its website,
+     and the bio of its X account (fxtwitter, free);
+  2. asks a fast model (Claude via the local `claude` CLI, no tools) which of today's topics each coin is a play on,
+     with a confidence and a one-line reason; unrelated coins get none.
+Results are cached per coin for 6 hours. If the CLI is unavailable (e.g. on GitHub Actions) it returns nothing and
+the word/stem matching still applies.
+  python3 theme_linker.py <mint> [...]     -> profiles + links against the current topics
+"""
+import json, os, re, subprocess, time, html, hashlib
+
+HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, 'live', 'theme_links.json')
+MODEL = os.environ.get('LINK_MODEL', 'claude-haiku-5-5')
+ROOM = os.environ.get('LINK_ROOM', '/tmp/linkroom')
+
+
+def _get(url, ua='Mozilla/5.0', t=8):
+    try: return subprocess.run(['curl', '-s', '-L', '-m', str(t), '-A', ua, url], capture_output=True, text=True).stdout
+    except Exception: return ''
+
+
+def _json(url):
+    try: return json.loads(_get(url))
+    except Exception: return None
+
+
+def profile(mint, name='', sym=''):
+    """Everything the coin says about itself, in under ~600 characters."""
+    d = _json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+    p = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0] if d else {}
+    b = p.get('baseToken') or {}; info = p.get('info') or {}
+    name, sym = name or b.get('name') or '', sym or b.get('symbol') or ''
+    parts = [f'{name} (${sym})']
+    for w in (info.get('websites') or [])[:2]:
+        u = w.get('url') or ''
+        if not u.startswith('http') or any(x in u for x in ('x.com', 'twitter.com', 't.me', 'pump.fun')): continue
+        page = _get(u, t=6)[:200000]
+        title = re.search(r'<title[^>]*>(.*?)</title>', page, re.S | re.I)
+        desc = re.search(r'<meta[^>]+(?:name|property)=["\'](?:og:)?description["\'][^>]+content=["\']([^"\']+)', page, re.I)
+        body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)))
+        txt = ' | '.join(x for x in (title and title.group(1), desc and desc.group(1), body[:250]) if x)
+        if txt: parts.append('site: ' + html.unescape(re.sub(r'\s+', ' ', txt))[:350])
+    for s in (info.get('socials') or [])[:3]:
+        u = s.get('url') or ''
+        m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)(?:/status/(\d+))?', u)
+        if not m: continue
+        if m.group(2):
+            t = (_json(f'https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}') or {}).get('tweet') or {}
+            if t.get('text'): parts.append(f"launch post by @{m.group(1)} ({t.get('views') or 0} views): {t['text'][:200]}")
+        else:
+            u2 = (_json(f'https://api.fxtwitter.com/{m.group(1)}') or {}).get('user') or {}
+            if u2.get('description'): parts.append(f"X @{m.group(1)} bio: {u2['description'][:200]}")
+    return ' ; '.join(parts)[:700]
+
+
+PROMPT = """You match Solana memecoins to the news, memes and trends they are a play on. Traders launch coins named
+after a person, product, meme, animal or event in the news, usually NOT with the exact name: nicknames, puns, a
+character or product tied to it, an in-joke from the story (e.g. an AI popstar 'Claudia' with a song 'Fable' is a
+play on Anthropic's Claude; 'MAGA', '47' or 'Donald' coins are Trump plays; a coin named after an animal in a viral
+video is a play on that video). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
+are trending, an 'artificial intelligence' coin rides the AI wave (link it to the closest topic and say 'AI wave');
+seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
+would see the connection.
+
+TODAY'S TOPICS (with where they were trending):
+{topics}
+
+COINS:
+{coins}
+
+Reply with ONLY a JSON object mapping each coin's ticker to either null or
+{{"topic": "<one topic from the list, exactly as written>", "confidence": 0.0-1.0, "why": "<under 15 words>"}}"""
+
+
+CALENDAR = {1: ['new year'], 2: ['valentine', 'super bowl'], 3: ['st patrick'], 4: ['easter', '4/20'], 5: ['memorial day'],
+            6: ['summer'], 7: ['fourth of july'], 9: ['back to school'], 10: ['halloween'], 11: ['thanksgiving', 'black friday', 'christmas'],
+            12: ['christmas', 'new year', 'santa']}
+
+
+WAVES = {'AI wave (artificial intelligence)': 'anthropic claude openai chatgpt gpt nvidia jensen huang gemini grok altman deepseek copilot llm agents',
+         'Trump / US politics wave': 'trump maga melania barron vance senate congress white house election republicans democrats',
+         'Elon / X / SpaceX wave': 'elon musk tesla spacex starship xai grok doge',
+         'crypto market wave': 'bitcoin etf binance coinbase hyperliquid sec cftc stablecoin'}
+
+
+def wave_topics(topics):
+    """A broad wave becomes its own topic when 2+ of its names are trending (DI 'digital intelligence' rides the AI wave)."""
+    txt = ' '.join((t['topic'] if isinstance(t, dict) else t).lower() for t in topics)
+    return [dict(topic=w, sources=['wave of today\'s topics']) for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
+
+
+def calendar_topics(t=None):
+    """Seasonal themes for this month and the next (coins launch ahead of the holiday)."""
+    m = time.gmtime(t or time.time()).tm_mon
+    return [dict(topic=x, sources=['calendar']) for x in dict.fromkeys(CALENDAR.get(m, []) + CALENDAR.get(m % 12 + 1, []))]
+
+
+def _load():
+    try: return json.load(open(CACHE))
+    except Exception: return {}
+
+
+def link(coins, topics, min_conf=0.6):
+    """coins: [dict(mint, sym, name)], topics: [dict(topic, sources, example)] or [str]. Returns {mint: (topic, conf, why)}."""
+    C = _load(); out = {}; todo = []
+    topics = list(topics[:40]) + wave_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
+    tkey = hashlib.sha1(json.dumps(sorted(t['topic'] if isinstance(t, dict) else t for t in topics)).encode()).hexdigest()[:10]
+    for c in coins:
+        k = f"{c['mint']}:{tkey}"
+        if k in C and time.time() - C[k]['t'] < 6 * 3600:
+            if C[k]['topic']: out[c['mint']] = (C[k]['topic'], C[k]['conf'], C[k]['why'])
+        else: todo.append(c)
+    if not todo: return out
+    os.makedirs(ROOM, exist_ok=True)
+    tl = '\n'.join(f"- {t['topic']} ({', '.join(t.get('sources', [])[:4])}){': ' + t['example'][:80] if t.get('example') else ''}" if isinstance(t, dict) else f'- {t}'
+                   for t in topics)
+    names = {t['topic'] if isinstance(t, dict) else t for t in topics}
+    for i in range(0, len(todo), 15):
+        batch = todo[i:i + 15]
+        cl = '\n'.join(f"- ${c['sym']}: {c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])}" for c in batch)
+        try:
+            r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                               input=PROMPT.format(topics=tl, coins=cl), capture_output=True, text=True, cwd=ROOM, timeout=180)
+            txt = json.loads(r.stdout)['result']; ans = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+        except Exception:
+            continue
+        for c in batch:
+            a = ans.get(c['sym']) or ans.get('$' + c['sym'])
+            ok = isinstance(a, dict) and a.get('topic') in names and float(a.get('confidence') or 0) >= min_conf
+            C[f"{c['mint']}:{tkey}"] = dict(t=time.time(), topic=a['topic'] if ok else None, conf=float(a.get('confidence') or 0) if ok else 0,
+                                           why=(a.get('why') or '')[:100] if ok else '')
+            if ok: out[c['mint']] = (a['topic'], float(a['confidence']), a.get('why', ''))
+    C = {k: v for k, v in C.items() if time.time() - v['t'] < 24 * 3600}
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w'))
+    return out
+
+
+if __name__ == '__main__':
+    import sys
+    log = [json.loads(l) for l in open(os.path.join(HERE, 'live', 'narrative_snapshots.jsonl'))][-1]
+    topics = [dict(topic=t, sources=s) for t, s in list((log.get('topic_src') or {}).items())[:40]]
+    coins = []
+    for m in sys.argv[1:]:
+        pr = profile(m); sym = re.search(r'\(\$([^)]*)\)', pr).group(1) if '($' in pr else m[:6]
+        coins.append(dict(mint=m, sym=sym, profile=pr)); print(pr, '\n')
+    print(link(coins, topics, min_conf=0.0))

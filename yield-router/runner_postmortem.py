@@ -120,6 +120,17 @@ def run(force=False):
     for r in todays_runners():
         if (r['mint'], time.strftime('%Y-%m-%d')) in seen: continue
         m = match(r, log); p = picks.get(r['mint'])
+        if not m:                                   # by meaning: the coin's own profile vs the topics of the last 48h
+            try:
+                import theme_linker
+                cnt = collections.Counter(t for row in log for t in list((row.get('topic_src') or {}).keys())[:60])
+                hit = theme_linker.link([dict(mint=r['mint'], sym=r.get('sym') or '?', name=r.get('name') or '')],
+                                        [dict(topic=t) for t, _ in cnt.most_common(40)]).get(r['mint'])
+                if hit:
+                    first = next((row for row in log if hit[0] in (row.get('topic_src') or {})), {})
+                    m = (first.get('t', time.time()), hit[0], ['(meaning) ' + hit[2]] + (first.get('topic_src') or {}).get(hit[0], []))
+            except Exception:
+                pass
         if not m and p and p.get('topic') not in (None, 'revival') and p['topic'] not in N.STOP and len(p['topic']) >= 4:   # the scanner already linked it to a theme (e.g. via its description)
             row = next((x for x in log if any(q['mint'] == r['mint'] for q in x.get('picks') or [])), {})
             m = (row.get('t', time.time()), p['topic'], (row.get('topic_src') or {}).get(p['topic'], ['(source not logged)']))

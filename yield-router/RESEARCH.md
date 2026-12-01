@@ -876,3 +876,20 @@ Fixed: 4-letter topic words now match (musk, pepe, doge, hype, iran), with a sma
 better (+$95 vs +$46) but these are coins known to have run (survivor bias). To measure it fairly the fast watch now
 shadow-trades EVERY safe spike (+8% in 5m, <= +150% in 1h, net buyers, safety checks), themed or not, tagged
 themed=True/False; live buys stay theme-gated until the shadows show untethered momentum pays overall.
+
+### 2026-12-01 21:00: matching coins to news by meaning (theme_linker.py)
+Correction: the earlier "most runners have nothing to do with the news" came from 5 coins whose names lacked the exact
+topic word: it measured the matcher, not the market. New: each coin's profile (name, ticker, website title and text,
+X bio or launch post) goes with today's top 40 topics to a fast model (claude-haiku via the local CLI, no tools),
+which says which topic the coin is a play on (puns, nicknames, characters, in-jokes), with confidence and reason.
+Added topics: trending waves (2+ names of a wave trending: AI, Trump/US politics, Elon/X/SpaceX, crypto market) and
+calendar themes (this month and next: Christmas, New Year...). Cached 6h per coin.
+Today's 7 runners (+100% in 24h): word match linked 1 (MUSK4); by meaning 4: CLAUDIA -> claude ("AI popstar with
+the song Fable"), DI -> AI wave ("digital intelligence" vs "super intelligence"), XMAS -> christmas (calendar),
+MUSK4 -> musk. Unlinked: a nameless emoji coin, JOB (old revival), ZEUS (no profile).
+False-positive check, 44 unrelated coins (top traded 24h + no-news revivals): 7 linked, all defensible (the topic's
+own coin: ZEC, HYPE, TRUMP, cbBTC; theme plays: CLAUDIA, DI, FROSTY -> christmas). It also finds what words cannot:
+ALFRED -> Michael Caine (his Batman butler role), Jewnsen/Jensun/jersen -> Jensen Huang.
+Wired in: live scan relabels no-news picks by meaning (before shadows and buys); the 30-second fast watch checks the
+meaning of any safe spiking coin whose name has no topic stem; the daily runner post-mortem uses it before calling a
+runner a blind spot (on GitHub Actions there is no CLI, so there it falls back to word matching).
