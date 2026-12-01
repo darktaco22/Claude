@@ -65,9 +65,15 @@ def packet(M, asset, d, blind=True):
     return P
 
 
+def fired_stages(M, d):
+    """Reversal stages fired in the CURRENT drawdown: since BTC's highest close of the past year (the live plan counts
+    stages from when its books opened in the bear; stages from an earlier cycle's bottom don't count)."""
+    pb = M['px_btc']; top = max((x for x in range(d - 365, d) if x in pb), key=lambda x: pb[x])
+    return H.stages(M['sig'], [x for x in sorted(pb) if top <= x < d], pb, 'ordered')
+
+
 def live_mix(M, d):
-    fire = H.stages(M['sig'], [x for x in sorted(M['px_btc']) if d - 730 <= x < d], M['px_btc'], 'ordered')
-    return A.p_live(None, dict(stages=len(fire)))
+    return A.p_live(None, dict(stages=len(fired_stages(M, d))))
 
 
 def check(n=12):
@@ -103,7 +109,7 @@ def make(track):
     for i, (asset, d) in enumerate(cases):
         f = A.features(M, asset, d); cid = f'{track[0].upper()}{i + 1:02d}'
         pk = packet(M, asset, d, blind=(track == 'blind')); pk['case'] = cid
-        fired = H.stages(M['sig'], [x for x in sorted(M['px_btc']) if d - 730 <= x < d], M['px_btc'], 'ordered')
+        fired = fired_stages(M, d)
         rule = A.p_sp_noeuph(f, dict(stages=len(fired)))
         pk['system_readout'] = dict(
             allocator_rule_mix={k: round(v, 2) for k, v in rule.items() if v}, live_plan_mix={k: round(v, 2) for k, v in live_mix(M, d).items() if v},
