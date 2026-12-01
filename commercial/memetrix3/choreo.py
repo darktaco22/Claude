@@ -1917,7 +1917,7 @@ def fill_gaps(fighters, t_end, idle=('guard', 'bounce')):
             if gap is None or k > 40:
                 break
             mv = idle[k % len(idle)]
-            F.play(gap[0] - 0.15, mv, blend=0.2)
+            F.play(gap[0] - 0.3, mv, blend=0.35)            # long cross-blend: guard and bounce stand differently
             k += 1
     return fighters
 
