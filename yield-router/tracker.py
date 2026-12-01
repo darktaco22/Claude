@@ -319,6 +319,8 @@ def write_outputs(state, snap):
              *plan_engine.lines(state, snap), '',
              '## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)', '',
              *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
+             '## LONG-TERM: attention LP (pool fees on trending assets, paper)', '',
+             *__import__('attention_lp').lines(state), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
              *__import__('flow_book').lines(state), '',
              '## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade', '',
@@ -376,6 +378,11 @@ def once():
         msg += ''.join('; ' + n for n in allocator_book.run(state, snap.get('hl', {}), plan_engine.lending_rate()['apy'], len(state['plan'].get('fired') or {})))
     except Exception as e:
         print('allocator:', e, file=sys.stderr)
+    try:
+        import attention_lp             # earn pool fees on a trending asset (first: ANT, tokenized Anthropic stock)
+        msg += ''.join('; ' + n for n in attention_lp.run(state, plan_engine.lending_rate()['apy']))
+    except Exception as e:
+        print('attention lp:', e, file=sys.stderr)
     try:
         import pump_short
         msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))

@@ -910,3 +910,20 @@ Run 1 (12-01 ~03:00 to 20:13, archived in live/archive/run1_*): final value $963
 realized -$38.87; most losses were no-news revivals, now never bought. Run 2 starts with every fix of today: only
 coins tied to a trending topic (name stem or meaning via theme_linker), fast theme watch every 30 s, dead-money slot
 freeing, junk-word filter. Shadow books carry over. First buy: Huss ($50, Know Your Meme 'Huss Huss Huss').
+
+### 2026-12-01 20:40: attention LP on ANT (tokenized Anthropic stock) while Anthropic trends
+Owner's question: LP the Anthropic stock token while attention is on it? Data (12-01 ~20:30 UTC):
+ANT (Anthropic - Backpack Securities) $112.38, +7.5% 24h, +40% from the 11-24 low ($80). Meteora DLMM ANT-USDC pools:
+FJs4... $1,433 fees on $109k TVL in 24h (1.3%/day), 3p56... $6,267 on $564k (1.1%/day); ANT-SPCX 0.8%/day, ANT-SOL
+0.5%/day. Hyperliquid xyz:ANT perp: $567M 24h volume, funding now -27%/yr (shorts pay), 14-day average -4%/yr.
+Options ranked: LP + short the LP's ANT half on the perp (fees ~1%/day vs funding cost 0.01-0.07%/day) > LP alone
+(half the price move) > spot or long perp (long perp currently earns funding) > hedge alone or lending (no staking
+yield, no lending market). Risks: fees follow attention (perp volume $1.5B on 11-19 vs $8M on a quiet day);
+concentrated pools pay most near the price; ANT keeps freeze authority (issuer can freeze); private-valuation gaps.
+Theme-coin check (CLAUDIA, XMAS, MUSK4, $1,000 from detection): LP beat spot only after the spike (CLAUDIA $972 vs
+$923); while coins kept running spot won big (XMAS $2,862 vs LP $1,694). For memes: spot in the breakout, LP after.
+New attention_lp.py, run hourly by tracker.py (status.md section): $1,000 books for LP, LP + perp hedge and spot on
+ANT, real pool fees (Meteora data API) x our share, real Hyperliquid funding; LP books exit to lending when 24h
+volume < 2x pool TVL. Test: ~$0.42/hour of fees on $1,000 at 4.6x daily turnover.
+Live short-term run 2: fast watch bought jobcoin 20:28 as an AI-wave coin (site: "AI is changing how people work
+and get paid... Man vs. Machine"), +8% in 5 minutes.
