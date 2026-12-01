@@ -143,7 +143,10 @@ def viral_feeds():
 
 
 ALL_TOPICS = []
-LEARNED = os.path.join(HERE, 'tracker_data', 'learned.json')   # written by runner_postmortem.py (source weights, runner words)
+LEARNED = os.path.join(HERE, 'tracker_data', 'learned.json')
+try: COMMON = {w.strip() for w in open(os.path.join(HERE, 'common_words.txt')) if w.strip() and not w.startswith('#')}
+except Exception: COMMON = set()
+COIN_SRC = {'know your meme', 'runner words', 'coingecko', 'coinmarketcap search', 'x (j7)'}   # written by runner_postmortem.py (source weights, runner words)
 
 
 def learned():
@@ -212,6 +215,7 @@ def topics():
     ranked = []
     for p, s in src.items():
         if len(p) < 4 or p.isdigit(): continue
+        if ' ' not in p and (p in COMMON or p.replace("'", '') in COMMON or p.split("'")[0] in STOP) and len(s) < 4 and not (s & COIN_SRC): continue   # 'everything', 'leader': everyday words, not themes
         fams = {FAMILY.get(x, 'social') for x in s}
         # corroboration by independent families (one family = 0, three or more saturate), small bonus for extra feeds
         score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2

@@ -730,3 +730,11 @@ once shadows finish.
   +125%). None matched a theme our feeds carried; the scanner had picked WINSTON (it passed checks but was +4,490% when
   seen, so the chase cap blocked the buy). Most runners right now are not news- or meme-driven by name: the loop's
   runner words and source weights are how the feeds learn what they miss.
+
+### Round 20: junk-topic filter (17:20)
+The 16:51 scan still ranked everyday words as topics ('everything', 'leader', 'majority', 'welcome', 'problems',
+'review', 'store', "don't"), carried by 2-3 news feeds that just used the word. A coin whose name or description holds
+such a word gets linked to "news" it has nothing to do with (the 'ber' pick matched 'everything'). Earlier junk
+topics ('they', 'like', 'bank') led to losing buys. Fix: a single-word topic on the 5,000 most common English words
+(common_words.txt) needs 4+ sources, or a coin/meme source (Know Your Meme, runner words, CoinGecko, CMC searches,
+J7). Names and real themes stay (trump, huang, schumer, zcash, senate with 5 sources); 134 topics left vs 150.
