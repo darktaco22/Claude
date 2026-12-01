@@ -714,3 +714,19 @@ books $11,027.94. Shadows: 19 open, 0 finished (first ones finish ~24h after 14:
 change. Watch item: losing revival entries had 2.8-4.1% buy impact; the exit quote adds a similar impact, so a $50
 entry on such a coin starts ~-6 to -8% down. Shadow tags carry liquidity, so an impact/liquidity filter can be tested
 once shadows finish.
+
+**Trend finder: wider sources + self-improvement loop (12-01).**
+- New topic sources: Bluesky trending (with post counts), Mastodon trending tags and links, TikTok Discover hashtags
+  (with views), Lemmy top posts (Reddit-like; Reddit itself blocks us), CoinMarketCap most-searched coins. New coin
+  source: pump.fun coins that are livestreaming right now (>= $20k cap). Probe: GMGN, Twitch, Kick, TikTok Creative
+  Center need logins or block automated access.
+- runner_postmortem.py, daily from the hourly tracker: finds the day's runners (>= +100% in 24h, >= $20k liquidity,
+  $100k-$1B cap), checks the last 48h of topic logs (every scan now logs each topic with the sources that carried it)
+  for a matching theme, and whether the scanner picked it and it passed. Learns:
+  source weights (share of runner themes vs share of all topics, after >= 15 matched runners, clipped 0.5-2.0, max
+  0.25 change per day) and runner words (a word in the names of >= 2 unmatched runners in 7 days becomes a watch topic
+  for 7 days). Both feed narrative_scan.topics(). Results in status.md under 'Trend finder'.
+- First run: 5 runners (a green-circle emoji coin +16,914%, WINSTON +2,677%, PEGE +439%, DEXDATA +137%, INFINITE
+  +125%). None matched a theme our feeds carried; the scanner had picked WINSTON (it passed checks but was +4,490% when
+  seen, so the chase cap blocked the buy). Most runners right now are not news- or meme-driven by name: the loop's
+  runner words and source weights are how the feeds learn what they miss.

@@ -321,6 +321,8 @@ def write_outputs(state, snap):
              *__import__('flow_book').lines(state), '',
              '## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade', '',
              *__import__('pump_short').lines(state), '',
+             '## Trend finder: runner post-mortem (daily self-check of the sources)', '',
+             *['    ' + l for l in __import__('runner_postmortem').report().splitlines()[:14]], '',
              '## Market mood', '',
              macro_line(snap.get('macro') or {}), '',
              '## Bottom watch: 3-stage long-term buying plan', '',
@@ -362,6 +364,11 @@ def once():
         msg += ''.join('; ' + n for n in flow_book.run(state, plan_engine.lending_rate()['apy'], lambda k, m: plan_engine.alert(plan, k, m, [])))
     except Exception as e:
         print('flow book:', e, file=sys.stderr)
+    try:
+        import runner_postmortem          # once a day: which sources found the coins that ran, learn weights + missed words
+        msg += ''.join('; ' + n for n in runner_postmortem.run())
+    except Exception as e:
+        print('runner post-mortem:', e, file=sys.stderr)
     try:
         import pump_short
         msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))

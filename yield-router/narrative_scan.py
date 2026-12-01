@@ -74,7 +74,8 @@ def google_trends(geo='US'):
 
 FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'wikipedia': 'search', 'hacker news': 'forum',
           '4chan /biz/': 'forum', 'telegram': 'social', 'x (j7)': 'social', 'polymarket': 'markets', 'coingecko': 'markets',
-          'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture'}
+          'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture', 'bluesky': 'social',
+          'mastodon': 'social', 'tiktok': 'social', 'lemmy': 'forum', 'coinmarketcap search': 'markets', 'runner words': 'markets'}
 
 
 def extra_feeds():
@@ -117,10 +118,37 @@ def viral_feeds():
             m = re.match(r'([\d.]+)\s*([KM]?)', vol or '')
             posts = float(m.group(1)) * {'K': 1e3, 'M': 1e6, '': 1}[m.group(2)] if m else 0
             yield 'x trends', html.unescape(name), posts
+    d = SS.get('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends')            # Bluesky trending (post counts)
+    for t in ((d or {}).get('trends') or [] if isinstance(d, dict) else []):
+        if t.get('status') != 'stale' and t.get('displayName'): yield 'bluesky', t['displayName'], float(t.get('postCount') or 0)
+    d = SS.get('https://mastodon.social/api/v1/trends/tags?limit=20')                        # Mastodon trending hashtags
+    for t in (d if isinstance(d, list) else []):
+        if isinstance(t, dict) and t.get('name'):
+            yield 'mastodon', '#' + t['name'], float(sum(int(h.get('uses') or 0) for h in (t.get('history') or [])[:2]))
+    d = SS.get('https://mastodon.social/api/v1/trends/links?limit=20')
+    for t in (d if isinstance(d, list) else []):
+        if isinstance(t, dict) and t.get('title'): yield 'mastodon', t['title'], 0
+    d = SS.get('https://www.tiktok.com/node/share/discover')                                  # TikTok Discover: trending hashtags + views
+    for b in ((d or {}).get('body') or [] if isinstance(d, dict) else []):
+        for c in (b.get('exploreList') or []):
+            it = c.get('cardItem') or {}; ttl = it.get('title') or ''
+            if ttl.startswith('#'): yield 'tiktok', ttl, float((it.get('extraInfo') or {}).get('views') or 0) / 100   # views >> posts
+    d = SS.get('https://lemmy.world/api/v3/post/list?sort=TopDay&limit=30')                  # Lemmy (Reddit-like) top posts today
+    for p in ((d or {}).get('posts') or [] if isinstance(d, dict) else []):
+        if p.get('post', {}).get('name'): yield 'lemmy', p['post']['name'], 0
     for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
         x = SS.get(url, js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:30]:
             yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0
+
+
+ALL_TOPICS = []
+LEARNED = os.path.join(HERE, 'tracker_data', 'learned.json')   # written by runner_postmortem.py (source weights, runner words)
+
+
+def learned():
+    try: return json.load(open(LEARNED))
+    except Exception: return {}
 
 
 def topics():
@@ -159,6 +187,10 @@ def topics():
         for title, traffic, heads in google_trends(geo):
             ps = {title.lower()} | phrases(title) | set().union(*[phrases(h) for h in heads[:2]]) if heads else {title.lower()} | phrases(title)
             for p in ps: src[p].add('google trends'); count[p] += 2; example.setdefault(p, f'Google Trends {geo}: {title} ({traffic} searches)')
+    cmc = SS.get('https://api.coinmarketcap.com/data-api/v3/topsearch/rank')               # most-searched coins on CoinMarketCap
+    for c in (((cmc or {}).get('data') or {}).get('cryptoTopSearchRanks') or [] if isinstance(cmc, dict) else [])[:30]:
+        n = (c.get('name') or '').lower()
+        if n and n not in STOP: src[n].add('coinmarketcap search'); count[n] += 1; example.setdefault(n, 'CoinMarketCap top search')
     cg = SS.get('https://api.coingecko.com/api/v3/search/trending')
     if isinstance(cg, dict):
         for c in cg.get('coins', []):
@@ -173,6 +205,10 @@ def topics():
                 n = o['symbol'].lower(); src[n].add('x (j7)'); count[n] += len(o['authors']); example.setdefault(n, f"{len(o['authors'])} X accounts (J7)")
     except Exception:
         pass
+    L = learned()
+    for w, info in (L.get('runner_words') or {}).items():          # words shared by recent runners' names
+        src[w].add('runner words'); count[w] += 2; example.setdefault(w, f"in the names of {info.get('n', 2)} recent runners")
+    weights = L.get('source_weights') or {}
     ranked = []
     for p, s in src.items():
         if len(p) < 4 or p.isdigit(): continue
@@ -180,8 +216,9 @@ def topics():
         # corroboration by independent families (one family = 0, three or more saturate), small bonus for extra feeds
         score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2
         score += 2 * (posts[p] >= 1e5) + (posts[p] >= 2e4) + 2 * ('know your meme' in s)   # social virality, not just press
+        score += 3 * sum(min(2.0, max(0.5, weights.get(x, 1.0))) - 1 for x in s)   # sources that found past runners count more
         neg, pos = tone[p]
-        if len(fams) >= 2 or count[p] >= 3 or 'know your meme' in s:   # a newly confirmed meme counts on its own
+        if len(fams) >= 2 or count[p] >= 3 or 'know your meme' in s or 'runner words' in s:   # a newly confirmed meme counts on its own
             related = [w for w, k in ctx[p].most_common(12) if w not in COMMON_CTX][:6]
             ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''), posts=posts[p],
                                viral_meme='know your meme' in s or posts[p] >= 1e5,
@@ -293,6 +330,11 @@ def movers():
         for c in (d if isinstance(d, list) else []):
             if not isinstance(c, dict) or 'mint' not in c or float(c.get('usd_market_cap') or 0) < 5000: continue
             x = M[c['mint']]; x['sources'].add('pump.fun active'); x['twitter'] = c.get('twitter'); x['website'] = c.get('website'); x['meta_uri'] = c.get('metadata_uri')
+    d = SS.get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=60&offset=0&includeNsfw=false')   # live streams = live attention
+    for c in (d if isinstance(d, list) else []):
+        if not isinstance(c, dict) or 'mint' not in c or float(c.get('usd_market_cap') or 0) < 20000: continue
+        x = M[c['mint']]; x['sources'].add('pump.fun livestream'); x['twitter'] = x['twitter'] or c.get('twitter')
+        x['website'] = x['website'] or c.get('website'); x['meta_uri'] = x['meta_uri'] or c.get('metadata_uri'); x['desc'] = (c.get('description') or '')[:400]
     for l in ('toptrending/1h', 'toptrending/6h', 'toptraded/1h', 'toptraded/6h'):
         d = SS.get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100')
         for t in (d if isinstance(d, list) else []):
@@ -338,7 +380,8 @@ def link_topics(text, tops):
 
 def scan(n_topics=15, n_memes=10):
     now = dt.datetime.now(dt.timezone.utc)
-    allt = topics(); tops = allt[:n_topics]
+    global ALL_TOPICS
+    allt = ALL_TOPICS = topics(); tops = allt[:n_topics]
     memes = [t for t in allt[n_topics:] if t.get('viral_meme') and t['topic'].isascii()]
     memes.sort(key=lambda t: (-('know your meme' in t['sources']), -t['score']))   # confirmed memes first, then big X trends
     words = set()
@@ -431,7 +474,7 @@ def scan(n_topics=15, n_memes=10):
         keep = ('mint', 'sym', 'topic', 'topic_score', 'viral_meme', 'posts', 'ok', 'price', 'via', 'link', 'chg1h', 'chg24h', 'liq', 'mcap', 'holders', 'organic',
                 'ratio1h', 'age_h', 'competitors', 'issuer')
         logged = [p for p in picks if p['ok'] or p.get('via') == 'movers' or p['topic_score'] >= 8][:80]
-        f.write(json.dumps(dict(t=snap['t'], topics=[x['topic'] for x in tops],
+        f.write(json.dumps(dict(t=snap['t'], topics=[x['topic'] for x in tops], topic_src={x['topic']: x['sources'] for x in ALL_TOPICS[:150]},
                                 picks=[dict({k: p.get(k) for k in keep}, failed=p['failed'][:3]) for p in logged]), default=str) + '\n')
     return snap
 
