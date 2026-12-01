@@ -71,6 +71,13 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (10, autopilot 18:10): Opening scene builder `scene3_opening.py` (W/opening.blend + edl_opening.json,
+  dialogue cues timed from vo.json; alarm at 16.0 s -> the raid). Animatic reviewed: establishing wide, Anon sitting
+  up, Mensa at the sliding charts work; Michi's line camera was behind Anon (moved to the bed head), Slerf's camera
+  was under the hammock (moved 3 m off and up). Four-legged rigs have no LeftArm: headings fall back to the object.
+  NEXT: check the re-rendered shots; finish.py-style assembly of opening + raid with sound (dialogue + CC BY hits,
+  alarm, explosions) into a first sequence-1 animatic MP4; then sequence 2 (Maglev).
+
 - 2026-12-01 (9, autopilot 17:10): Crew opening staging works in stills: Mensa (four-legged rig) loops his own game
   idle `mensa:idle` at the monitors facing them; Slerf holds the end of `slerf:die` (lying), centred and turned
   lengthwise in the hammock (`game_pose`, `settle_hammock`: the die clip has ~1.5 m root motion); Anon lies and

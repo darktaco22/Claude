@@ -64,8 +64,12 @@ for fr in range(sc.frame_start, sc.frame_end + 1):
     for nm, rig in (('anon', F['anon'].arm), ('michi', F['michi'].arm), ('mensa', mensa.arm), ('slerf', slerf.arm)):
         hips = rig.matrix_world @ rig.pose.bones[choreo.PRE + 'Hips'].head
         pb = rig.pose.bones
-        lr = rig.matrix_world.to_3x3() @ (pb[choreo.PRE + 'LeftArm'].head - pb[choreo.PRE + 'RightArm'].head)
-        fwd = lr.cross(Vector((0, 0, 1)))
+        if choreo.PRE + 'LeftArm' in pb and choreo.PRE + 'RightArm' in pb:
+            lr = rig.matrix_world.to_3x3() @ (pb[choreo.PRE + 'LeftArm'].head - pb[choreo.PRE + 'RightArm'].head)
+            fwd = lr.cross(Vector((0, 0, 1)))
+        else:                                     # four-legged / staged rigs: the object's facing (-Y)
+            fwd = rig.matrix_world.to_3x3() @ Vector((0, -1, 0))
+        fwd.z = 0
         h = math.degrees(math.atan2(fwd.x, fwd.y)) if fwd.length > 1e-4 else 0.0
         floor = 0.0 if nm in ('michi', 'mensa') else (hips.z - 0.3)
         tracks.setdefault(nm, []).append([hips.x, hips.y, floor, h])
@@ -77,11 +81,11 @@ SHOTS = [
     S('anon', 0.0, T_WAKE, cam_at=(9.0, -6.6, 2.6), cam_at1=(8.3, -6.0, 2.4), look_at=(0.0, 1.0, 1.2), lens=22,
       fstop=8.0),                                                         # the farm at dawn: shafts, blue LEDs
     S('anon', T_WAKE, T_M30, cam_at=(2.5, 3.3, 1.1), look_at=(bed.x, bed.y, 0.85), lens=40, fstop=2.2),   # he stirs
-    S('michi', T_M30 - 0.15, T_N30 - 0.2, cam_at=(0.3, 0.2, 0.95), lens=55, fstop=2.0, frame='right'),     # Michi
-    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(desk.x - 1.6, desk.y - 2.6, 1.6), look_at=(desk.x, desk.y + 0.3, 1.1),
+    S('michi', T_M30 - 0.15, T_N30 - 0.2, cam_at=(0.15, 2.65, 1.4), lens=40, fstop=2.2, frame='right'),     # Michi
+    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(desk.x - 2.4, desk.y - 3.2, 1.5), look_at=(desk.x, desk.y + 0.35, 1.2),
       lens=30, fstop=2.8),                                                # Mensa's back, the chart sliding
-    S('slerf', T_S30 - 0.25, T_END, cam_at=(hm.x + 1.1, hm.y - 1.6, 1.2), look_at=(hm.x, hm.y, hm.z + 0.2), lens=35,
-      fstop=2.4),                                                         # "...Capitu... what?"
+    S('slerf', T_S30 - 0.25, T_END, cam_at=(hm.x + 3.1, hm.y, 2.7), look_at=(hm.x, hm.y, hm.z + 0.25), lens=32,
+      fstop=2.8),                                                         # "...Capitu... what?"
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'mensa': 1.42, 'slerf': 1.30})
 cine.FRAME_SCALE = 1.0
