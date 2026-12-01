@@ -122,6 +122,80 @@ def main():
     print(f"\nK3 in2.5 overall: worst drop {r['mdd'] * 100:.0f}%, {r['trades']} trades")
 
 
+def run_vehicles(data, fund, K=3, A_IN=2.5, A_OUT=1.3, start=None, end=None, trail=0.20, max_chase=0.5, fee_k=0.001, lp_mode='hedged', choose=True):
+    """Rotation where each held asset is re-assigned a vehicle every day:
+      spot      trend strong (close above its 20d and 50d averages, 7d return > 0)
+      LP        attention still high but the trend stalls (above the 50d, below the 20d): full-range pool, value moves
+                with sqrt(price); fee income per day = fee_k x attention ratio (volume vs its 60d median), i.e. 0.1%/day
+                at normal volume with fee_k=0.001 (assumption, also run at half). lp_mode 'hedged' shorts the pool's
+                coin half on the perp (no price exposure, pays/earns funding).
+      exit      below the 50d, attention < A_OUT, or the trailing stop: USDC lending, slot rotates.
+    choose=False holds every position as spot (the plain rotation) for comparison. 0.1% per switch."""
+    days = sorted({d for v in data.values() for d in v})
+    start = start or days[0] + 70; end = end or days[-1]
+    val, hold, peak, mdd, trades = 1000.0, {}, 1000.0, 0.0, 0
+    best, stopped, use = {}, {}, collections.Counter()
+    def ma(c, d, n):
+        xs = [data[c][d - k][0] for k in range(n) if d - k in data[c]]
+        return sum(xs) / len(xs) if len(xs) >= n * 0.7 else None
+    for d in [x for x in days if start <= x <= end]:
+        new = 0.0; cash = val * (1 - len(hold) / K)
+        for c, veh in hold.items():
+            p0, p1 = data[c].get(d - 1, (None,))[0], data[c].get(d, (None,))[0]
+            r = p1 / p0 if p0 and p1 else 1.0; f = fund.get(c, {}).get(d, 0.0); slot = val / K; use[veh] += 1
+            if veh == 'spot': new += slot * (r - f)
+            else:
+                med = statistics.median([data[c][d - k][1] for k in range(1, 61) if d - k in data[c]] or [1])
+                att = data[c].get(d, (0, 0))[1] / med if med else 1
+                g = r ** 0.5 + fee_k * min(att, 10)
+                if veh == 'lp_hedged': g += -0.5 * (r - 1) + 0.5 * f      # short the coin half: removes ~half the move, earns funding
+                new += slot * g
+        val = new + cash * (1 + LEND / 365)
+        peak = max(peak, val); mdd = max(mdd, 1 - val / peak)
+        def ind(c):
+            s = data[c]; p = s.get(d, (None, 0))[0]
+            if not p: return None
+            vols = [s[d - k][1] for k in range(1, 61) if d - k in s]
+            if len(vols) < 40: return None
+            med = statistics.median(vols); att = statistics.mean([s[d - k][1] for k in range(0, 2) if d - k in s]) / med if med else 0
+            m20, m50 = ma(c, d, 20), ma(c, d, 50)
+            if not m20 or not m50: return None
+            return dict(p=p, att=att, m20=m20, m50=m50, r7=p / s[d - 7][0] - 1 if d - 7 in s else 0, med=med)
+        I = {c: ind(c) for c in data}
+        for c in list(hold):
+            x = I.get(c)
+            if x: best[c] = max(best.get(c, x['p']), x['p'])
+            hit = x and trail and x['p'] < best[c] * (1 - trail)
+            if not x or x['att'] < A_OUT or x['p'] < x['m50'] or hit:
+                del hold[c]; best.pop(c, None); val -= val / K * COST; trades += 1
+                if hit: stopped[c] = d
+                continue
+            veh = 'spot' if (not choose or (x['p'] > x['m20'] and x['r7'] > 0)) else ('lp_hedged' if lp_mode == 'hedged' else 'lp')
+            if veh != hold[c]: hold[c] = veh; val -= val / K * COST; trades += 1
+        cand = sorted([c for c, x in I.items() if x and c not in hold and x['att'] >= A_IN and x['p'] > x['m20'] and x['r7'] > 0 and x['med'] >= 5e6
+                       and (max_chase is None or x['r7'] <= max_chase) and d - stopped.get(c, -999) >= 7], key=lambda c: -I[c]['att'])
+        for c in cand[:K - len(hold)]:
+            hold[c] = 'spot'; best[c] = I[c]['p']; val -= val / K * COST; trades += 1
+    return dict(val=val, mdd=mdd, trades=trades, use={k: round(v / max(1, sum(use.values())), 2) for k, v in use.items()})
+
+
+def vehicles():
+    data = load(); start_all = min(data['SOL']) + 70; last = max(data['SOL']); fund = LazyFunding(start_all)
+    periods = [(s, min(s + 182, last)) for s in range(start_all, last - 60, 182)]
+    V = [('rotation, spot only (trail 20%, no chase >50%)', dict(choose=False)),
+         ('daily vehicle: spot / LP+hedge / USDC', dict()),
+         ('daily vehicle: spot / LP (unhedged) / USDC', dict(lp_mode='lp')),
+         ('daily vehicle, LP fees at half', dict(fee_k=0.0005)),
+         ('daily vehicle, no trailing stop', dict(trail=None))]
+    print('6-month periods ($1,000 each) | overall | worst drop | time in each vehicle')
+    for name, kw in V:
+        vals = [run_vehicles(data, fund, start=s, end=e, **kw)['val'] for s, e in periods]
+        r = run_vehicles(data, fund, start=start_all, end=last, **kw)
+        print(f"{name:48} " + ' '.join(f'{v:6,.0f}' for v in vals) + f" | {r['val']:7,.0f} | {r['mdd'] * 100:3.0f}% | won {sum(v > 1000 for v in vals)}/{len(vals)} | {r['use']}")
+    print(f"{'hold SOL':48} " + ' '.join(f"{hold_val(data['SOL'], s, e) or 0:6,.0f}" for s, e in periods) + f" | {hold_val(data['SOL'], start_all, last):7,.0f}")
+    print(f"{'hold BTC':48} " + ' '.join(f"{hold_val(data['BTC'], s, e) or 0:6,.0f}" for s, e in periods) + f" | {hold_val(data['BTC'], start_all, last):7,.0f}")
+
+
 def nets():
     """Safety-net variants on the K=3 rotation: trailing stop to USDC, no-chase cap on the 7-day run, cool-off."""
     data = load(); start_all = min(data['SOL']) + 70; last = max(data['SOL']); fund = LazyFunding(start_all)
@@ -139,4 +213,4 @@ def nets():
 
 
 if __name__ == '__main__':
-    nets() if 'nets' in sys.argv else main()
+    nets() if 'nets' in sys.argv else vehicles() if 'vehicles' in sys.argv else main()
