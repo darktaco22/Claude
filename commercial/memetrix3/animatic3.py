@@ -26,13 +26,22 @@ for i, f in enumerate(files):
         os.remove(dst)
     os.symlink(f, dst)
 dur = len(files) / fps
-sr = 24000
+sr = 48000
+import sfx3  # noqa: E402
+ER = json.load(open(os.path.join(HERE, 'edl_raid.json')))
+n_op = len([f for f in os.listdir(op_dir) if f.endswith('.jpg')]) / fps        # film seconds of the opening part
 audio = np.zeros(int(dur * sr) + sr, np.float32)
+fx_op, fx_raid = sfx3.opening(EO, sr), sfx3.raid(ER, sr)
+audio[:min(len(fx_op), len(audio))] += fx_op[:len(audio)]
+s0 = int(n_op * sr)
+audio[s0:s0 + min(len(fx_raid), len(audio) - s0)] += fx_raid[:len(audio) - s0]
 for c in EO['cues']:                       # scene time -> first film frame showing it -> film time
     k = next(i for i, (si, u, t) in enumerate(EO['frames']) if t >= c['t'])
     a, r = sf.read(os.path.join(HERE, 'pack', 'vo', c['id'] + '.wav'), dtype='float32')
-    s0 = int(k / 24.0 * sr)
-    audio[s0:s0 + len(a)] += a[:len(audio) - s0]
+    a = np.interp(np.linspace(0, len(a) - 1, int(len(a) * sr / r)), np.arange(len(a)), a).astype(np.float32)
+    v0 = int(k / 24.0 * sr)
+    audio[v0:v0 + len(a)] += 1.4 * a[:len(audio) - v0]
+audio = np.tanh(audio).astype(np.float32)
 wav = os.path.join(tmp, 'audio.wav')
 sf.write(wav, audio, sr)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(fps), '-i', os.path.join(tmp, 'a%05d.jpg'),

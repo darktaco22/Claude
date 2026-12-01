@@ -67,9 +67,15 @@ the checks below. Never ask the user to review intermediate work.
        reviewed frame by frame.
 6. [ ] Maglev station + train roof fight (needs a procedural train), then Neon Shrine, Street, Sky Docks,
        Exchange, Crystal Desert, in script order.
-7. [ ] Sound: real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
+7. [~] Sound (seq 1 v1 done): real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
+
+- 2026-12-01 (13, autopilot 20:10): Sound pass v1 for sequence 1 (`sfx3.py`): machine-room tone, a swept klaxon from
+  the alarm, the shutter (creepy impact, metal hit, clattering slats), swoosh + hit + glass shatter on every bot,
+  cart kick/crash, crane lever + drop, eight synthesised rack explosions (filtered noise + sub thump; the Oculus
+  pack has none), the hatch; events placed at the first film frame that shows them. Mixed with dialogue in
+  animatic3.py at 48 kHz (dialogue -16..-19 dB over -35 dB room tone; raid -13..-22 dB). NEXT: sequence 2 Maglev.
 
 - 2026-12-01 (12): Hatch ending fixed in two passes (solid frame hid the shaft -> border + black pit + rungs; a lid
   standing open hid the runners -> flung 175 deg, lying flat). Sequence-1 animatic re-stitched (35.9 s, preview MP4
