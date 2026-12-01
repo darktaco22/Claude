@@ -1051,3 +1051,169 @@ def drop_pallet(info, frame, fps=30):
         ch.keyframe_insert('hide_render', frame=frame)
     info['pallet_impact'] = impact
     return impact
+
+
+def _fire_material():
+    m = bpy.data.materials.get('blast_fire')
+    if m:
+        return m
+    m = bpy.data.materials.new('blast_fire')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    vol = nt.nodes.new('ShaderNodeVolumePrincipled')
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 3.5
+    nz.inputs['Detail'].default_value = 6.0
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')                # breaks the sphere into licks of flame
+    ramp.color_ramp.elements[0].position = 0.45
+    ramp.color_ramp.elements[1].position = 0.7
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    grad = nt.nodes.new('ShaderNodeTexGradient')            # soft spherical falloff: no visible ball edge
+    grad.gradient_type = 'SPHERICAL'
+    nt.links.new(tc.outputs['Object'], grad.inputs['Vector'])
+    fall = nt.nodes.new('ShaderNodeMath')
+    fall.operation = 'MULTIPLY'
+    nt.links.new(ramp.outputs['Color'], fall.inputs[0])
+    nt.links.new(grad.outputs['Fac'], fall.inputs[1])
+    dens = nt.nodes.new('ShaderNodeMath')
+    dens.operation = 'MULTIPLY'
+    dens.inputs[1].default_value = 8.0
+    nt.links.new(fall.outputs['Value'], dens.inputs[0])
+    nt.links.new(dens.outputs['Value'], vol.inputs['Density'])
+    vol.inputs['Color'].default_value = (0.05, 0.03, 0.02, 1)
+    vol.inputs['Blackbody Intensity'].default_value = 8.0
+    nt.links.new(ramp.outputs['Color'], vol.inputs['Temperature'])
+    vol.inputs['Temperature'].default_value = 1800.0
+    mul = nt.nodes.new('ShaderNodeMath')
+    mul.operation = 'MULTIPLY'
+    mul.inputs[1].default_value = 2700.0
+    nt.links.new(ramp.outputs['Color'], mul.inputs[0])
+    nt.links.new(mul.outputs['Value'], vol.inputs['Temperature'])
+    nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
+    return m
+
+
+def _smoke_material():
+    m = bpy.data.materials.get('blast_smoke')
+    if m:
+        return m
+    m = bpy.data.materials.new('blast_smoke')
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    vol = nt.nodes.new('ShaderNodeVolumePrincipled')
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 2.2
+    nz.inputs['Detail'].default_value = 5.0
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].position = 0.48
+    ramp.color_ramp.elements[1].position = 0.66
+    nz.inputs['Scale'].default_value = 3.2
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    grad = nt.nodes.new('ShaderNodeTexGradient')            # billows, not a ball: density fades to the edge
+    grad.gradient_type = 'SPHERICAL'
+    nt.links.new(tc.outputs['Object'], grad.inputs['Vector'])
+    fall = nt.nodes.new('ShaderNodeMath')
+    fall.operation = 'MULTIPLY'
+    nt.links.new(ramp.outputs['Color'], fall.inputs[0])
+    nt.links.new(grad.outputs['Fac'], fall.inputs[1])
+    dens = nt.nodes.new('ShaderNodeMath')
+    dens.operation = 'MULTIPLY'
+    dens.inputs[1].default_value = 3.0
+    nt.links.new(fall.outputs['Value'], dens.inputs[0])
+    nt.links.new(dens.outputs['Value'], vol.inputs['Density'])
+    vol.inputs['Color'].default_value = (0.08, 0.075, 0.07, 1)
+    nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
+    return m
+
+
+def explode_racks(info, racks, frame0, interval=5, seed=5, fps=30):
+    """A chain of rack explosions starting at frame0, one every `interval` frames: per rack a flash (keyed light),
+    a fireball (noise-broken blackbody volume swelling and burning out in ~0.6 s), a smoke column that keeps
+    rising and spreading, and a spray of circuit boards (ballistic, tumbling, bouncing). Returns the last frame."""
+    rng = random.Random(seed)
+    c = coll('SET_server_farm')
+    fire, smoke = _fire_material(), _smoke_material()
+    pcb = mat('pcb_green', (0.03, 0.25, 0.08), rough=0.4, metal=0.3, noise=0.4, noise_scale=40.0)
+    last = frame0
+    for k, rk in enumerate(racks):
+        f0 = frame0 + k * interval + rng.randint(-1, 1)
+        bpy.context.view_layer.update()
+        pts = [rk.matrix_world @ Vector(b) for b in rk.bound_box]
+        cen = sum(pts, Vector()) / 8
+        top = max(p.z for p in pts)
+        row = int(rk.name.split('_')[1]) if rk.name.count('_') >= 2 else 0
+        fwd = Vector((0, -1, 0)) if row % 2 == 0 else Vector((0, 1, 0))     # rack fronts alternate per row
+        front = cen + fwd * 0.75
+        # flash
+        bpy.ops.object.light_add(type='POINT', location=(front.x, front.y, top * 0.6))
+        lt = link(bpy.context.object, c)
+        lt.name = 'blast_light%d' % k
+        lt.data.color = (1.0, 0.45, 0.12)
+        lt.data.shadow_soft_size = 0.6
+        for f, e in ((f0 - 1, 0.0), (f0, 20000.0), (f0 + 3, 12000.0), (f0 + 10, 5000.0), (f0 + 24, 1000.0), (f0 + 40, 0.0)):
+            lt.data.energy = e
+            lt.data.keyframe_insert('energy', frame=f)
+        # fireball
+        for jj, (base, push, sz) in enumerate(((front, fwd * 0.5, 1.0), (Vector((cen.x, cen.y, top)), Vector((0, 0, 0.6)), 0.8))):
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(base.x, base.y, top * 0.55))
+            fb = link(bpy.context.object, c)
+            fb.name = 'blast_fire%d_%d' % (k, jj)
+            fb.data.materials.append(fire)
+            z0 = top * 0.55 if jj == 0 else top
+            for f, s_, u in ((f0 - 1, 0.01, 0.0), (f0, 0.3, 0.0), (f0 + 4, 0.95, 0.4), (f0 + 10, 1.3, 0.8),
+                             (f0 + 18, 1.4, 1.0), (f0 + 21, 0.01, 1.1)):
+                fb.scale = (s_ * sz, s_ * sz, s_ * sz * 1.2)
+                fb.location = Vector((base.x, base.y, z0)) + push * u + Vector((0, 0, 0.5 * u))
+                fb.keyframe_insert('scale', frame=f)
+                fb.keyframe_insert('location', frame=f)
+            fb.rotation_euler = (0, 0, 0)
+            fb.keyframe_insert('rotation_euler', frame=f0)
+            fb.rotation_euler = (0.3, 0.2, 1.4)               # churn the noise inside it
+            fb.keyframe_insert('rotation_euler', frame=f0 + 20)
+        # smoke column: rises and spreads for the rest of the shot
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0, location=(cen.x, cen.y, top))
+        sm = link(bpy.context.object, c)
+        sm.name = 'blast_smoke%d' % k
+        sm.data.materials.append(smoke)
+        for f, s_, z in ((f0 + 2, 0.01, 0.0), (f0 + 8, 0.8, 0.3), (f0 + 30, 1.6, 1.4), (f0 + 90, 2.4, 3.2)):
+            sm.scale = (s_, s_, s_ * 0.8)
+            sm.location.z = top + z
+            sm.keyframe_insert('scale', frame=f)
+            sm.keyframe_insert('location', frame=f)
+        # circuit boards
+        for j in range(10):
+            bd = box('blast_pcb', (rng.uniform(0.12, 0.3), rng.uniform(0.08, 0.2), 0.008),
+                     (0, 0, 0), pcb, c)
+            v = Vector((rng.uniform(-1, 1), rng.uniform(-1, 1), 0)).normalized() * rng.uniform(2.0, 5.5)
+            v.z = rng.uniform(2.0, 6.0)
+            w = Vector((rng.uniform(-15, 15), rng.uniform(-15, 15), rng.uniform(-10, 10)))
+            p = Vector((cen.x, cen.y, top * rng.uniform(0.3, 0.9)))
+            rot = Vector((0, 0, 0))
+            bd.hide_render = True
+            bd.keyframe_insert('hide_render', frame=f0 - 1)
+            bd.hide_render = False
+            bd.keyframe_insert('hide_render', frame=f0)
+            for f in range(f0, f0 + 60):
+                bd.location = p
+                bd.rotation_euler = rot
+                bd.keyframe_insert('location', frame=f)
+                bd.keyframe_insert('rotation_euler', frame=f)
+                v.z -= 9.81 / fps
+                p = p + v / fps
+                rot = rot + w / fps
+                if p.z < 0.01:
+                    p.z = 0.01
+                    v = Vector((v.x * 0.5, v.y * 0.5, -v.z * 0.3))
+                    w *= 0.5
+        # the rack itself: scorched
+        if rk.data.materials:
+            pass
+        last = max(last, f0 + 90)
+    info['explosions'] = (frame0, last)
+    return last

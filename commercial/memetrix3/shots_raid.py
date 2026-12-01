@@ -55,8 +55,8 @@ def shot_list(H, t1):
           clutter_max=0.2),                                                            # three more bears regroup
         S('pallet', H['crane'] - 0.55, H['crane'] + 0.5, cam_at=(-2.9, -1.5, 0.5), look_at=(-1.0, -0.2, 1.7),
           lens=16, slow=[(H['crane'], 0.4, 0.15)], hold=[H['crane']]),      # low, looking up the drop path
-        S('anon', H['crane'] + 0.5, min(t1 - 0.1, H['crane'] + 2.2), angle=25, bearing=200, move='crane',
-          amount=20, lens=24, distance=6.0),                                           # pull back over the debris
+        S('anon', H['crane'] + 0.5, t1 - 0.1, cam_at=(3.4, -2.6, 1.4), cam_at1=(4.4, -3.4, 2.3),
+          look_at=(-4.5, 1.2, 1.4), lens=22, fstop=8.0),     # pull back: the crew, and the racks going up in a chain
     ]
 
 
