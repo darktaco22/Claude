@@ -2346,3 +2346,18 @@ def ccd_reach(arm, hr, hp, loc, chain, rest_p, weights, target, iters=10, tol=0.
                     loc[bn] = q0.slerp(q1, cap[short] / dq.angle)
             loc = limit_pose(arm, loc)
     return loc
+
+
+def tip_world(arm, limb, frame):
+    """World position of the striking point (knuckle / ball of the foot, on the skin) at `frame`, from the baked
+    action, deformed exactly as the Armature modifier does."""
+    import bpy
+    bpy.context.scene.frame_set(frame)
+    kn = knuckle(arm, limb)
+    mats = {pb.name: pb.matrix.copy() for pb in arm.pose.bones}
+    return arm.matrix_world @ lbs(arm, mats, kn[0][0], kn[0][1])
+
+
+def strike_time(seg):
+    """Scene time of a played segment's strike frame (the clip's refined strike index)."""
+    return seg.t + seg.c.strike / 30.0 / seg.speed

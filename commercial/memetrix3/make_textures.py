@@ -133,6 +133,47 @@ def can(name, color, text):
     im.save(os.path.join(OUT, name))
 
 
+def sell_eye(name):
+    """The Liquidators' eye: a glowing red iris with a dark slit; the scrolling sell-price band is a separate
+    ticker texture (sell_ticker.png) that the eye material scrolls across it."""
+    im = Image.new('RGB', (512, 512), (0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for r in range(256, 0, -4):
+        k = r / 256
+        d.ellipse([256 - r, 256 - r, 256 + r, 256 + r], fill=(int(255 * (1 - 0.6 * k) ** 0.6), int(40 * (1 - k)), int(20 * (1 - k))))
+    d.ellipse([20, 20, 492, 492], outline=(40, 0, 0), width=22)
+    im.save(os.path.join(OUT, name))
+
+
+def ticker(name):
+    im = Image.new('RGB', (2048, 128), (0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rng = random.Random(9)
+    x = 10
+    while x < 2000:
+        s = 'SELL %.4f' % rng.uniform(0.0001, 0.09)
+        d.text((x, 22), s, fill=(255, 235, 220), font=font(80))
+        x += 520
+    im.save(os.path.join(OUT, name))
+
+
+def stripes(name):
+    """Hammock canvas: faded multicolour stripes with a woven grain."""
+    rng = random.Random(4)
+    im = Image.new('RGB', (512, 512), (220, 210, 190))
+    d = ImageDraw.Draw(im)
+    cols = [(196, 60, 40), (230, 170, 50), (40, 120, 150), (230, 220, 200), (60, 140, 80)]
+    x = 0
+    while x < 512:
+        w = rng.choice((18, 30, 44, 10))
+        d.rectangle([x, 0, x + w, 512], fill=rng.choice(cols))
+        x += w
+    for y in range(0, 512, 3):
+        d.line([(0, y), (512, y)], fill=(0, 0, 0), width=1)
+    im = Image.blend(im, Image.new('RGB', im.size, (200, 190, 170)), 0.35).filter(ImageFilter.GaussianBlur(0.7))
+    im.save(os.path.join(OUT, name))
+
+
 def stain(name, seed):
     rng = random.Random(seed)
     im = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
@@ -160,6 +201,9 @@ if __name__ == '__main__':
     can('can_green.png', (30, 160, 60), 'MOON FUEL')
     can('can_blue.png', (30, 80, 200), 'DEGEN+')
     can('can_red.png', (190, 30, 30), 'PUMP!')
+    sell_eye('sell_eye.png')
+    stripes('hammock_stripes.png')
+    ticker('sell_ticker.png')
     for k in range(3):
         stain('stain%d.png' % k, k)
     print('textures ->', OUT)

@@ -121,7 +121,7 @@ def dupli(root, loc, rot=(0, 0, 0), c=None):
 # ---------------------------------------------------------------- A. the server farm
 def server_rack(name, loc, rot_z, c, rng, leds_out):
     """A 42U rack: steel frame, perforated front door, a column of blinking status LEDs (blue, later red)."""
-    rack = mat('rack_steel', (0.035, 0.038, 0.045), rough=0.45, metal=0.9, noise=0.35)
+    rack = mat('rack_steel', (0.07, 0.075, 0.085), rough=0.42, metal=0.9, noise=0.4)
     door = mat('rack_mesh', (0.02, 0.022, 0.026), rough=0.5, metal=0.8)
     w, d, h = 0.6, 1.0, 2.0
     body = box(name, (w, d, h), (loc[0], loc[1], h / 2), rack, c, rot=(0, 0, rot_z), bevel=0.01)
@@ -129,9 +129,32 @@ def server_rack(name, loc, rot_z, c, rng, leds_out):
     fwd = Vector((math.sin(rot_z), -math.cos(rot_z), 0))     # rack front faces fwd
     side = Vector((math.cos(rot_z), math.sin(rot_z), 0))
     front = Vector(loc[:2] + (0,)) + fwd * (d / 2 + 0.012)
-    for k in range(9):
-        z = 0.2 + k * 0.2
-        box(name + '_vent%d' % k, (w * 0.86, 0.012, 0.012), (front.x, front.y, z), door, c, rot=(0, 0, rot_z))
+    open_rack = rng.random() < 0.3              # door removed: the 1U servers and mining boards show
+    if open_rack:
+        bez = mat('server_bezel', (0.42, 0.43, 0.45), rough=0.35, metal=0.7, noise=0.3)
+        bez_dark = mat('server_bezel_dk', (0.12, 0.12, 0.13), rough=0.4, metal=0.6, noise=0.3)
+        z = 0.12
+        while z < 1.86:
+            u = rng.choice((1, 1, 1, 2, 2, 4))
+            hh = u * 0.0445
+            if rng.random() > 0.12:                 # a few empty slots
+                box(name + '_srv%d' % int(z * 1000), (w * 0.82, 0.03, hh - 0.004),
+                    (front.x - fwd.x * 0.02, front.y - fwd.y * 0.02, z + hh / 2),
+                    bez if rng.random() < 0.6 else bez_dark, c, rot=(0, 0, rot_z), bevel=0.003)
+            z += hh
+    else:
+        for k in range(9):
+            z = 0.2 + k * 0.2
+            box(name + '_vent%d' % k, (w * 0.86, 0.012, 0.012), (front.x, front.y, z), door, c, rot=(0, 0, rot_z))
+        # door handle, an asset-tag label and the vendor strip on top
+        hp = front + side * (-w * 0.4) + fwd * 0.02
+        box(name + '_handle', (0.02, 0.025, 0.22), (hp.x, hp.y, 1.05), mat('chrome', (0.6, 0.6, 0.62), rough=0.2,
+            metal=1.0), c, rot=(0, 0, rot_z), bevel=0.005)
+    lp = front + side * (w * 0.05) + fwd * 0.004
+    box(name + '_label', (0.12, 0.003, 0.05), (lp.x, lp.y, 1.88), mat('label_white', (0.75, 0.75, 0.72),
+        rough=0.8), c, rot=(0, 0, rot_z))
+    box(name + '_vendor', (w * 0.9, 0.004, 0.06), (front.x, front.y, 1.95), mat('vendor_strip', (0.02, 0.02, 0.022),
+        rough=0.3, metal=0.5), c, rot=(0, 0, rot_z))
     # status LEDs: one emissive material per rack, so a driver/keyframe can blink or turn them red
     led_m = bpy.data.materials.new(name + '_led')
     led_m.use_nodes = True
@@ -294,8 +317,9 @@ def light_server_farm(info, morning=True):
             a = link(bpy.context.object, c)
             a.data.shape = 'RECTANGLE'
             a.data.size, a.data.size_y = 1.4, 0.2
-            a.data.energy = 90
+            a.data.energy = 260
             a.data.color = (0.85, 0.95, 1.0)
+    sc.view_settings.exposure = 0.5
     return w
 
 
@@ -454,11 +478,15 @@ def dress_server_farm(info, seed=11):
     shots = ['screen_chart0.png', 'screen_term0.png', 'screen_chart2.png', 'screen_chart1.png', 'screen_term1.png']
     for k in range(5):
         x = ox + 2.55 + k * 0.52
-        zr = 1.12 if k in (1, 2, 3) else 1.12
-        ang = (k - 2) * 0.22
-        box('mon_bezel%d' % k, (0.5, 0.035, 0.31), (x, oy - 0.22, oz + zr), bez, c, rot=(0, 0, ang))
-        plane('mon_screen%d' % k, (0.47, 0.28), (x - math.sin(ang) * 0.019, oy - 0.24 - 0.0, oz + zr),
-              (math.pi / 2, 0, ang), img_mat('scr_' + shots[k], shots[k], emit=2.2, rough=0.15), c)
+        zr = 1.12
+        # monitors curve around the chair (at y - 1.4): each one turns to face it
+        ang = math.atan2((x - (ox + 3.6)), 1.2) * 0.8
+        nrm = Vector((math.sin(ang), -math.cos(ang), 0))                # screen normal toward the chair
+        cen = Vector((x, oy - 0.22, oz + zr))
+        box('mon_bezel%d' % k, (0.5, 0.035, 0.31), tuple(cen), bez, c, rot=(0, 0, ang))
+        sp = cen + nrm * 0.019
+        plane('mon_screen%d' % k, (0.47, 0.28), tuple(sp), (math.pi / 2, 0, ang),
+              img_mat('scr_' + shots[k], shots[k], emit=2.2, rough=0.15), c)
         box('mon_stand%d' % k, (0.04, 0.04, 0.28), (x, oy - 0.2, oz + 0.9), bez, c)
     for k in ('monitor0', 'monitor1', 'monitor2'):          # the old flat placeholders
         ob = bpy.data.objects.get(k)
@@ -530,18 +558,257 @@ def dress_server_farm(info, seed=11):
     box('cot_frame', (0.78, 1.95, 0.04), (ox + 1.0, oy + 1.4, oz + 0.4), steel, c, bevel=0.01)
     box('mattress', (0.72, 1.86, 0.1), (ox + 1.0, oy + 1.4, oz + 0.47), mat('mattress', (0.35, 0.36, 0.33), rough=0.95, noise=0.3), c, bevel=0.04)
     box('pillow', (0.5, 0.32, 0.1), (ox + 1.0, oy + 2.15, oz + 0.56), mat('pillow', (0.78, 0.76, 0.7), rough=0.95), c, bevel=0.045)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(ox + 1.0, oy + 1.05, oz + 0.56))
-    bag = bpy.context.object
-    bag.name = 'sleeping_bag'
-    bag.scale = (0.74, 1.2, 0.09)
-    bpy.ops.object.transform_apply(scale=True)
-    sub = bag.modifiers.new('sub', 'SUBSURF')
-    sub.levels = sub.render_levels = 3
-    tx = bpy.data.textures.new('rumple', 'CLOUDS')
-    tx.noise_scale = 0.18
-    dm = bag.modifiers.new('rumple', 'DISPLACE')
-    dm.texture = tx
-    dm.strength = 0.05
-    bag.data.materials.append(mat('sleeping_bag', (0.45, 0.1, 0.06), rough=0.85, noise=0.35))
-    link(bag, c)
+    cloth_mesh('sleeping_bag', sleeping_bag_shape(ox + 1.0, oy + 1.12, oz + 0.515),
+               mat('sleeping_bag', (0.42, 0.06, 0.04), rough=0.5, noise=0.3, noise_scale=12.0), c, rumple=0.012)
+    cloth_mesh('bag_flap', bag_flap_shape(ox + 1.0, oy + 1.12, oz + 0.515),
+               mat('bag_lining', (0.55, 0.42, 0.24), rough=0.95, noise=0.3), c, rumple=0.008)
+    dress_walls(info, rng)
+    story_props(info, rng)
     return info
+
+
+def corrugated(name, color):
+    """Corrugated steel cladding: a wave bump plus grime noise."""
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = mat(name + '_base', color, rough=0.6, metal=0.7, noise=0.45, noise_scale=1.5).copy()
+    m.name = name
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    wv = nt.nodes.new('ShaderNodeTexWave')
+    wv.wave_profile = 'SIN'
+    wv.inputs['Scale'].default_value = 7.0
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.6
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector'])
+    nt.links.new(wv.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def dress_walls(info, rng):
+    """Break up the bare walls: corrugated cladding bays, conduit runs with junction boxes, vents, an electrical
+    panel bank, graffiti and posters, and drop cables for every hanging lamp."""
+    o = info['origin']
+    ox, oy, oz = o.x, o.y, o.z
+    c = coll('SET_server_farm')
+    clad = corrugated('farm_cladding', (0.16, 0.18, 0.2))
+    conduit = mat('conduit', (0.45, 0.46, 0.47), rough=0.35, metal=1.0, noise=0.2)
+    jbox = mat('jbox', (0.5, 0.52, 0.5), rough=0.5, metal=0.6, noise=0.3)
+    # cladding bays on the north and south walls (between pilasters)
+    for side, y, ry in (('n', 7.83, math.pi), ('s', -7.83, 0.0)):
+        for k in range(6):
+            x = -10 + k * 4
+            plane('clad_%s%d' % (side, k), (3.6, 3.8), (ox + x, oy + y + (-0.02 if side == 'n' else 0.02), oz + 2.6),
+                  (math.pi / 2, 0, ry), clad, c)
+            box('pilaster_%s%d' % (side, k), (0.3, 0.25, 6.9), (ox + x + 2.0, oy + y, oz + 3.45),
+                mat('farm_steel', (0.05, 0.055, 0.06)), c)
+    # conduit runs at 3 m along three walls, with junction boxes every few metres
+    for (a, b) in (((-11.8, -7.6), (-11.8, 7.6)), ((-11.6, 7.8), (11.6, 7.8)), ((-11.6, -7.8), (11.6, -7.8))):
+        A, B = Vector((ox + a[0], oy + a[1], oz + 3.0)), Vector((ox + b[0], oy + b[1], oz + 3.0))
+        for dz in (0.0, 0.09, 0.18):
+            d = B - A
+            ang = math.atan2(d.y, d.x)
+            cyl('conduit', 0.025, d.length, tuple((A + B) / 2 + Vector((0, 0, dz))), conduit, c,
+                rot=(0, math.pi / 2, ang), verts=12)
+        for k in range(int((B - A).length // 3)):
+            p = A + (B - A).normalized() * (1.5 + k * 3)
+            box('jbox', (0.18, 0.18, 0.24), tuple(p + Vector((0, 0, 0.09))), jbox, c)
+    # vents high on the west wall
+    vent = mat('vent', (0.08, 0.085, 0.09), rough=0.4, metal=0.8)
+    for k in range(4):
+        y = oy - 6 + k * 4
+        box('vent%d' % k, (0.06, 1.0, 0.6), (ox - 11.82, y, oz + 5.2), vent, c)
+        for j in range(6):
+            box('vent_slat', (0.07, 0.95, 0.03), (ox - 11.8, y, oz + 4.95 + j * 0.1), steel_dark(), c)
+    # an electrical panel bank on the west wall next to the power box (Poly Haven utility boxes)
+    for k in range(3):
+        import_ph('utility_box_01' if k % 2 else 'utility_box_02', (ox - 11.65, oy + 5.0 + k * 0.9, oz + 0.9),
+                  rot=(0, 0, math.pi / 2), c=c)
+    # graffiti / posters: reuse the sign and screen textures as torn posters at odd angles
+    for k, (png, x, y, rz, z) in enumerate([('screen_chart3.png', -9.0, 7.81, math.pi, 1.9),
+                                            ('screen_alert.png', 6.0, -7.81, 0.0, 1.8),
+                                            ('whiteboard.png', 9.5, 7.81, math.pi, 2.2)]):
+        plane('poster%d' % k, (0.8, 0.5), (ox + x, oy + y, oz + z), (math.pi / 2, rng.uniform(-0.08, 0.08), rz),
+              img_mat('poster_' + png, png, rough=0.7), c)
+    # drop cables for the hanging lamps
+    for ob in [o_ for o_ in bpy.data.objects if o_.name.startswith('caged_hanging_light')]:
+        if ob.parent is None and ob.type == 'EMPTY':
+            p = ob.location
+            cyl('lamp_cable', 0.006, 7.0 - p.z, (p.x, p.y, p.z + (7.0 - p.z) / 2 + 0.25), mat('cable_black', (0.01, 0.01, 0.01)), c, verts=8)
+
+
+
+
+def cloth_mesh(name, grid, m, c, thick=0.006, rumple=0.01, smooth=2):
+    """A cloth surface from a grid of points (rows of equal length): solidified, subdivided, lightly rumpled."""
+    rows = len(grid)
+    cols = len(grid[0])
+    verts = [p for row in grid for p in row]
+    faces = [(i * cols + j, i * cols + j + 1, (i + 1) * cols + j + 1, (i + 1) * cols + j)
+             for i in range(rows - 1) for j in range(cols - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    uvl = me.uv_layers.new(name='UVMap')
+    for p_ in me.polygons:
+        p_.use_smooth = True
+        for li in p_.loop_indices:
+            k = me.loops[li].vertex_index
+            uvl.data[li].uv = ((k % cols) / (cols - 1), (k // cols) / (rows - 1) * 2.0)
+    ob = bpy.data.objects.new(name, me)
+    ob.data.materials.append(m)
+    so = ob.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness = thick
+    if rumple:
+        tx = bpy.data.textures.get('cloth_rumple') or bpy.data.textures.new('cloth_rumple', 'CLOUDS')
+        tx.noise_scale = 0.09
+        dm = ob.modifiers.new('rumple', 'DISPLACE')
+        dm.texture, dm.texture_coords, dm.strength = tx, 'GLOBAL', rumple
+    sb = ob.modifiers.new('sub', 'SUBSURF')
+    sb.levels = sb.render_levels = smooth
+    return link(ob, c)
+
+
+def sleeping_bag_shape(cx, cy, z0, L=1.55, W=0.74, H=0.11, open_frac=0.3):
+    """A slept-in mummy bag lying on the mattress, foot toward -y: puffy cross-section, quilted channels every
+    18 cm, a tapered foot box; the top 30 % is unzipped and thrown open (that part is the flap)."""
+    rows = []
+    nu, nv = 40, 18
+    for i in range(nu + 1):
+        u = i / nu                                       # 0 = foot, 1 = shoulders
+        if u > 1 - open_frac:
+            u = 1 - open_frac + (u - (1 - open_frac)) * 0.25   # the shell stops where it is unzipped
+        y = cy - L / 2 + u * L
+        w = W * (0.62 + 0.38 * min(1.0, u / 0.35) ** 0.5)       # foot taper
+        quilt = 1 - 0.22 * (0.5 + 0.5 * math.cos(2 * math.pi * (u * L) / 0.18)) ** 4
+        hh = H * quilt * (0.7 + 0.3 * min(1.0, u / 0.15))
+        row = []
+        for j in range(nv + 1):
+            v = j / nv * 2 - 1
+            prof = max(0.0, 1 - abs(v) ** 2.4) ** 0.5          # flat sides, round top
+            row.append((cx + v * w / 2 + 0.03 * math.sin(u * 5.0), y, z0 + hh * prof + 0.004))
+        rows.append(row)
+    return rows
+
+
+def bag_flap_shape(cx, cy, z0, L=1.55, W=0.74, open_frac=0.3):
+    """The unzipped top of the bag, folded back diagonally over the side (lining up): it hangs off the +x edge."""
+    rows = []
+    nu, nv = 14, 16
+    y0 = cy - L / 2 + (1 - open_frac) * L
+    for i in range(nu + 1):
+        u = i / nu
+        y = y0 + u * open_frac * L * 0.95
+        row = []
+        for j in range(nv + 1):
+            v = j / nv
+            x = cx - W / 2 + v * W * 1.05 + 0.12 * u
+            # lies on the mattress, then rolls over the +x edge and droops
+            edge = cx + 0.36
+            z = z0 + 0.02 + 0.03 * math.sin(math.pi * v) * (1 - u)
+            if x > edge:
+                d = x - edge
+                x = edge + d * 0.35
+                z = z0 + 0.02 - d * 0.9
+            row.append((x, y, z))
+        rows.append(row)
+    return rows
+
+
+def story_props(info, rng):
+    """The things the raid needs: the roll-up shutters the Liquidators burst through (one object per slat, so the
+    scene can bulge and scatter them), Slerf's hammock between two racks, Michi's folding chair by the bed, the
+    crane's pallet of mining rigs on chains, and the crane's dangling control pendant (Mensa's "lever")."""
+    o = info['origin']
+    ox, oy, oz = o.x, o.y, o.z
+    c = coll('SET_server_farm')
+    steel = steel_dark()
+    galv = mat('shutter_galv', (0.38, 0.39, 0.4), rough=0.45, metal=1.0, noise=0.45, noise_scale=4.0)
+    yellow = mat('farm_yellow', (0.75, 0.55, 0.05), rough=0.55, metal=0.3, noise=0.3)
+    # --- roll-up shutter in the west wall: 2.8 m wide, 2.7 m high, 18 ribbed slats
+    sy, sw, sh = oy - 4.8, 2.8, 2.7
+    box('shutter_frame_l', (0.16, 0.12, sh + 0.25), (ox - 11.78, sy - sw / 2 - 0.06, oz + (sh + 0.25) / 2), steel, c)
+    box('shutter_frame_r', (0.16, 0.12, sh + 0.25), (ox - 11.78, sy + sw / 2 + 0.06, oz + (sh + 0.25) / 2), steel, c)
+    box('shutter_housing', (0.42, sw + 0.3, 0.32), (ox - 11.66, sy, oz + sh + 0.12), steel, c, bevel=0.02)
+    slats = []
+    n = 18
+    for k in range(n):
+        z = oz + (k + 0.5) * sh / n
+        sl = box('shutter_slat%02d' % k, (0.05, sw, sh / n - 0.006), (ox - 11.74, sy, z), galv, c, bevel=0.012)
+        slats.append(sl)
+    box('shutter_bottom', (0.08, sw, 0.05), (ox - 11.73, sy, oz + 0.025), steel, c)
+    for k in range(9):                               # hazard stripes on the floor in front of it
+        box('shutter_hazard%d' % k, (0.5, 0.12, 0.004), (ox - 11.3, sy - sw / 2 + 0.15 + k * 0.32, oz + 0.002),
+            yellow, c, rot=(0, 0, 0.7))
+    info['shutters'] = slats
+    # --- Slerf's hammock between the ends of rack rows 2 and 3 (hot aisle, y 2.0..4.0, x -3.45)
+    rope = mat('hammock_rope', (0.55, 0.48, 0.36), rough=0.9)
+    cloth = mat('hammock_cloth', (0.12, 0.3, 0.38), rough=0.9, noise=0.35)
+    hx, y0, y1, zt, sag = ox - 3.4, oy + 2.15, oy + 3.85, oz + 1.55, 0.55
+    grid = []
+    for i in range(25):
+        u = i / 24
+        y = y0 + (y1 - y0) * u
+        drop = sag * (1 - (2 * u - 1) ** 2)
+        half = 0.06 + 0.3 * math.sin(math.pi * u) ** 0.7       # gathered at the ends, wide in the middle
+        row = []
+        for j in range(13):
+            v = j / 12 * 2 - 1
+            curl = 0.2 * v * v * math.sin(math.pi * u) ** 0.7  # the sides curl up around the sag
+            dent = -0.06 * math.exp(-((u - 0.5) / 0.18) ** 2) * (1 - v * v)   # where Slerf lies
+            row.append((hx + v * half, y, zt - drop + curl + dent))
+        grid.append(row)
+    cloth_mesh('hammock', grid, img_mat('hammock_stripes', 'hammock_stripes.png', rough=0.9), c, thick=0.004,
+               rumple=0.006)
+    for ye in (y0, y1):                                   # wooden spreader bars at the gathered ends
+        box('hammock_bar', (0.2, 0.025, 0.025), (hx, ye + (0.04 if ye == y0 else -0.04), zt - 0.01),
+            mat('hammock_wood', (0.45, 0.3, 0.16), rough=0.7), c)
+    for ye, yr in ((y0, oy + 1.95), (y1, oy + 4.05)):
+        cable('hammock_rope', [(hx, ye, zt), (hx, (ye + yr) / 2, zt + 0.2), (hx, yr, oz + 1.92)], 0.012, rope, c)
+    info['hammock'] = Vector((hx, (y0 + y1) / 2, zt - sag + 0.05))
+    # --- Michi's folding chair by the bed, turned toward it
+    alu = mat('chair_alu', (0.5, 0.5, 0.52), rough=0.35, metal=1.0, noise=0.2)
+    seatm = mat('chair_canvas', (0.08, 0.09, 0.12), rough=0.9, noise=0.3)
+    cx, cy, rz = ox + 2.0, oy + 1.25, math.radians(100)
+    R = Euler((0, 0, rz)).to_matrix()
+    def CP(dx, dy, dz):
+        v = R @ Vector((dx, dy, dz))
+        return (cx + v.x, cy + v.y, oz + v.z)
+    box('chair_seat', (0.44, 0.42, 0.03), CP(0, 0, 0.45), seatm, c, rot=(0, 0, rz), bevel=0.01)
+    box('chair_back', (0.44, 0.03, 0.34), CP(0, 0.22, 0.78), seatm, c, rot=(math.radians(-12), 0, rz), bevel=0.01)
+    for sx in (-0.21, 0.21):
+        for a_ in (0.35, -0.35):                     # crossed legs (the folding X)
+            cyl('chair_leg', 0.012, 0.56, CP(sx, 0.0, 0.25), alu, c, rot=(a_, 0, rz), verts=8)
+        cyl('chair_upright', 0.011, 0.62, CP(sx, 0.2, 0.68), alu, c, rot=(math.radians(-12), 0, rz), verts=8)
+    info['chair'] = Vector(CP(0, 0, 0.45))
+    # --- the crane: control pendant on a cable, and a pallet of mining rigs hanging on chains
+    hook = Vector((ox + 2.0, oy - 1.2, oz + 5.4))
+    cable('pendant_cable', [tuple(hook), (hook.x + 0.05, hook.y + 0.02, oz + 3.0), (hook.x + 0.1, hook.y, oz + 1.55)],
+          0.007, mat('cable_black', (0.01, 0.01, 0.01)), c)
+    box('crane_pendant', (0.09, 0.07, 0.3), (hook.x + 0.1, hook.y, oz + 1.4), yellow, c, bevel=0.01)
+    for k in range(4):
+        cyl('pendant_btn', 0.014, 0.02, (hook.x + 0.1, hook.y - 0.04, oz + 1.5 - k * 0.06),
+            mat('btn_red' if k == 0 else 'btn_black', (0.7, 0.03, 0.02) if k == 0 else (0.02, 0.02, 0.02), rough=0.4), c,
+            rot=(math.pi / 2, 0, 0), verts=10)
+    px, py, pz = ox - 1.0, oy - 0.2, oz + 4.1
+    wood = mat('pallet_wood', (0.42, 0.3, 0.18), rough=0.85, noise=0.5)
+    for k in range(5):
+        box('pallet_board', (1.2, 0.14, 0.025), (px, py - 0.5 + k * 0.25, pz + 0.12), wood, c)
+    for k in range(3):
+        box('pallet_runner', (1.2, 0.1, 0.1), (px, py - 0.5 + k * 0.5, pz + 0.05), wood, c)
+    gpu_rig('pallet_rig_a', (px - 0.3, py, pz + 0.135), 0.0, c, rng)
+    gpu_rig('pallet_rig_b', (px + 0.3, py, pz + 0.135), 0.0, c, rng)
+    chain = mat('chain', (0.3, 0.3, 0.3), rough=0.5, metal=1.0)
+    top = Vector((px, py, oz + 5.6))
+    for dx in (-0.55, 0.55):
+        for dy in (-0.5, 0.5):
+            a_ = Vector((px + dx, py + dy, pz + 0.14))
+            cable('pallet_chain', [tuple(a_), tuple(top)], 0.008, chain, c)
+    info['pallet'] = Vector((px, py, pz))
+
+
+def steel_dark():
+    return mat('steel_dark', (0.03, 0.032, 0.035), rough=0.45, metal=0.9)

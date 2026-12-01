@@ -71,6 +71,16 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (2): Farm polish: rack fronts (open racks with 1U bezels, handles, labels), +exposure, brighter
+  fluorescents; story props from the script (roll-up shutter as 18 separate slats, Slerf's hammock, Michi's folding
+  chair, crane pendant control, pallet of rigs on chains); cloth-mesh sleeping bag/flap and striped hammock.
+  Liquidators: `bots.import_bot` (glTF root forced to Euler mode: yaw was silently ignored), ray-cast sell-eye disc with
+  a scrolling SELL ticker, procedural gait, `bots.shatter` (Voronoi shards, red rims, ballistic + bounce),
+  `bots.meet` + `first_contact` (bot placed so the FIRST skin it touches is the fist/foot on the strike frame; lateral
+  search; flags CHOREOGRAPHY ERROR otherwise). `fights/raid.py` v1: 6 beats incl. a kicked tool cart that rolls into a
+  bear. Contacts within 1-6 cm, no ray-parity penetration. Lesson: nearest-normal inside tests give false positives on
+  open low-poly shells; use ray parity.
+
 - 2026-12-01: Fight engine complete enough to move on (skin contact, angled blows, 3-pass review). Fetched farm,
   street, HDRI and Exchange assets (fixed UA/paths). Started the Server Farm set (sets3.py) and its look-dev
   renders. Set up this plan and the hourly autopilot.
