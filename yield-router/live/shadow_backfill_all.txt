@@ -1,0 +1,61 @@
+41 of 90 signals with 5-minute history (all).
+
+  live: -25 / half +25 / +50 / 24h       total   -14.72$  avg   -0.7%  won 18/41
+  stop -15                               total   -43.69$  avg   -2.1%  won 16/41
+  stop -35                               total  +196.19$  avg   +9.6%  won 20/41
+  half +25, rest trails 10%              total    -3.05$  avg   -0.1%  won 18/41
+  half +15, rest +40                     total   -33.15$  avg   -1.6%  won 20/41
+  all at +15, stop -15                   total   -35.83$  avg   -1.7%  won 19/41
+  stop -20, half +25, trail 15%, 48h     total   -33.93$  avg   -1.7%  won 17/41
+  pullback 10% then live rule            total +6160.65$  avg +300.5%  won 11/41
+  hold 24h, no stop                      total   +80.80$  avg   +3.9%  won 17/41
+
+  chg1h_up=True   n= 22  live-rule avg   +1.5%
+  chg1h_up=False  n= 19  live-rule avg   -3.3%
+  chg24h_under_150=True   n= 36  live-rule avg   +1.4%
+  chg24h_under_150=False  n=  5  live-rule avg  -16.2%
+  revival=True   n=  6  live-rule avg   +7.6%
+  revival=False  n= 35  live-rule avg   -2.1%
+  live entry filter (1h up, 24h < +150%) n=18 avg +4.9%
+
+  DAnthropic near   -42   -42   -42   -42   -42   -42   -42   +89   -90   (9h data)
+  sexcoin    near   -36   -36   -36   -36   -36   -36   -36   +60   -18   (1h data)
+  ELBOCA     near   -34   -34   -34   -34   -40   +18   -34 +11893   -99   (3h data)
+  250        near   -30   -22   -16   -30   -30   -22   -22    +8   -16   (7h data)
+  Amika      near   -28   -15   -37   -28   -28   -15   -28   -26   +30   (13h data)
+  fuck       near   -28   -22   +41   -28   -28   -22   -22   +45   -15   (8h data)
+  WINSTON    pass   -26   -23   -39   -26   -26   -23   -23   -31   -36   (3h data)
+  PQC        pass   -26   -24  +350   -26   -26   -24   -24   +19    -8   (16h data)
+  FIGHT      near   -26   -18   -39   -26   -26   -18   -23   -25   -43   (17h data)
+  JOB        pass   -25   -15   -27   -25   -25   -15   -22   -15   -27   (5h data)
+  ETF500     near   -11   -11   -11   -11   -11   -11   -11    +0   -11   (2h data)
+  FORK       near    -7    -7    -7    -7    -7    -7    -7    +0    -7   (4h data)
+  ca         near    -6    -6    -6    -6    -6    -6    -6    +0    -6   (4h data)
+  ANT        near    -6    -6    -6    -6    -6    -6    -6    +0    -6   (2h data)
+  IRR        near    -5    -5    -5    -5    +5   +15    -5    +0    -5   (3h data)
+  CASHCAT    near    -5    -5    -5    -5    +7   +17    -5    +0    -5   (4h data)
+  ANTHROPIC  near    -3    -3    -3    -3    -3    -3    -3    +0    -3   (7h data)
+  ANT        near    -2    -2    -2    -2    -2    -2    -2    +0    -2   (16h data)
+  ANTx       near    -2    -2    -2    -2    -2    -2    -2    +0    -2   (17h data)
+  USD1       near    -1    -1    -1    -1    -1    -1    -1    +0    -1   (17h data)
+  NFLX       near    -1    -1    -1    -1    -1    -1    -1    +0    -1   (1h data)
+  DOPE       pass    -0    -0    -0    -0    -0    -0    -0    +0    -0   (9h data)
+  SPCX       pass    -0    -0    -0    -0    -0    -0    -0    +0    -0   (15h data)
+  COYT       near    +1    +1    +1    +1    +1    +1    +1    +0    +1   (1h data)
+  DJT        near    +1    +1    +1    +1    +1    +1    +1    +0    +1   (15h data)
+  DJT        near    +2    +2    +2    +2    +2    +2    +2    +0    +2   (1h data)
+  TrumpBucks near    +3    +3    +3    +3    +3    +3    +3    +0    +3   (2h data)
+  NVDA       near    +3    +3    +3    +3    +3    +3    +3    +0    +3   (11h data)
+  NVDAx      near    +3    +3    +3    +3    +3    +3    +3    +0    +3   (18h data)
+  A47        near    +5    +5    +5    +5    +5    +5    +5    +0    +5   (3h data)
+  Anthropic  near    +8    +8    +8    +8    +4   +21    +8   +55  +187   (1h data)
+  Huang      near    +8   -17    +8   +20    +5   -17    +8   +49   -29   (4h data)
+  TRUMP      near   +11   +11   +11   +11   +11   +11   +11    +0   +11   (18h data)
+  MYRO       pass   +13   +13   +13   +25    +6   +16   +22    +0   -12   (16h data)
+  USELESS    pass   +20   +20   +20   +20   +17   +15   +20    +0   +20   (18h data)
+  JENSEN     near   +25   +25   +25   +17   +18   +16   +17    +0   +20   (3h data)
+  1          near   +28   +28   +28   +19   +23   +16   +19    +0   +30   (11h data)
+  TrumpWars  near   +38   +38   +38   +47   +31   +15   +43    +0   +43   (11h data)
+  英伟达        near   +43   +43   +43   +90   +36   +20   +90  +146  +146   (1h data)
+  Squishy    pass   +46   +46   +46   +26   +37   +25   +23    +0   +66   (14h data)
+  Pois       pass   +63   -20   +63   +44   +63   -20   -20   +54   +34   (12h data)

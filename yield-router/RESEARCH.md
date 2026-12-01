@@ -662,3 +662,14 @@ last price forever; now marked to zero and closed after an hour without a route.
 rule sets at once (stops -15/-25/-35, targets, trailing, pullback entry, hold-24h). Results land in
 live/shadow_results.jsonl and drive the next narrative-sleeve change. Idle USDC in the live book now earns the
 DefiLlama median lending rate.
+
+**Narrative-sleeve backfill (shadow_backfill.py, 12-01).** Rule sets replayed on 5-minute GeckoTerminal history.
+- Passed or one-check-short coins (19): live rule -$63 total; stop -35 -$49; stop -15 -$78; pullback-10% entry +$23
+  (from two near-miss coins; among coins that passed, it did worse than the live rule).
+- All logged coins with >= $8k liquidity (41 with history): live -$15; stop -35 +$196 but only +$21 without PQC;
+  pullback entry +$6,161 is one bad candle (ELBOCA +11,893%); +$214 without it. Hold-24h-no-stop +$81, -$13 without
+  its best coin.
+- Entry filters hold up in both samples: coins already up >150% in 24h averaged -16% to -36%; the live entry filter
+  (1h up, 24h < +150%) averaged +5% to +11%; revival coins +1% to +8% vs -2% to -10% for the rest.
+- Decision: no change yet. Two candidates to watch in the live shadows: wider stop (-35%) and the pullback entry.
+  The 3-hourly cycle adopts one only after >= 20 live shadow signals and a win in both halves.
