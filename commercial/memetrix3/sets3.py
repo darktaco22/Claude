@@ -1351,3 +1351,119 @@ def build_train(origin=(0, 0, 0), cars=3, name='maglev', c=None):
               rot=(math.pi / 2, 0, sx * 0.5)))
     P(box('%s_chin' % name, (Wd - 0.6, 2.4, 0.16), (0, L / 2 + 1.6, gap + 0.42), red, c, bevel=0.04))
     return {'root': root, 'parts': parts, 'roof_z': oz + gap + H, 'car_len': L, 'width': Wd, 'cars': cars}
+
+
+def facade_material(k):
+    """Dusk window facade, box-projected in object space: 2.5 m bays, 3.2 m storeys, lit windows glowing."""
+    name = 'facade_%d' % k
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bs = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1 / 20.0, 1 / 20.0, 1 / 76.8)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    tx = nt.nodes.new('ShaderNodeTexImage')
+    tx.image = bpy.data.images.load(os.path.join(TEX, 'facade%d.png' % (k % 4)), check_existing=True)
+    tx.projection = 'BOX'
+    tx.projection_blend = 0.1
+    nt.links.new(mp.outputs['Vector'], tx.inputs['Vector'])
+    nt.links.new(tx.outputs['Color'], bs.inputs['Base Color'])
+    nt.links.new(tx.outputs['Color'], bs.inputs['Emission Color'])
+    bs.inputs['Emission Strength'].default_value = 1.6
+    bs.inputs['Roughness'].default_value = 0.35
+    bs.inputs['Metallic'].default_value = 0.3
+    return m
+
+
+def _scroll(ob, y0, speed, f0, f1, half, fps=30):
+    """Key `ob` sliding along -y at `speed` (m/s) through a loop of length 2*half, wrapping instantly."""
+    period = 2 * half / speed * fps                       # frames per loop
+    y = lambda f: ((y0 - speed * (f - f0) / fps + half) % (2 * half)) - half
+    f = f0
+    keys = [(f0, y(f0))]
+    while f < f1:
+        to_wrap = (y(f) + half) / speed * fps             # frames until this object passes -half
+        fw = f + to_wrap
+        if fw >= f1:
+            keys.append((f1, y(f1)))
+            break
+        keys.append((fw - 0.01, -half))
+        keys.append((fw, half))
+        f = fw + 1e-3
+    ob.animation_data_create()
+    act = bpy.data.actions.new(ob.name + '_scroll')
+    ob.animation_data.action = act
+    fc = act.fcurves.new('location', index=1)
+    for fr, v in keys:
+        kp = fc.keyframe_points.insert(fr, v, options={'FAST'})
+        kp.interpolation = 'LINEAR'
+    fc.update()
+
+
+def build_maglev_run(origin=(0, 0, 0), speed=45.0, f0=1, f1=900, half=180.0, seed=4):
+    """The roof-fight world: the train stays put at the origin (track level z=0 here, 9 m above the street) and the
+    city streams past along -y at `speed` m/s, wrapping in a 2*half loop. Track modules on stilts, towers on both
+    sides with dusk window facades, sponsor rings over the track, a street grid far below, dusk sky.
+    Returns info with 'train' (from build_train) and the scrolling objects."""
+    rng = random.Random(seed)
+    c = coll('SET_maglev')
+    ox, oy, oz = origin
+    info = {'origin': Vector(origin), 'scroll': []}
+    # sky
+    sc = bpy.context.scene
+    w = bpy.data.worlds.new('maglev_world')
+    sc.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    env = nt.nodes.new('ShaderNodeTexEnvironment')
+    env.image = bpy.data.images.load(os.path.join(EXT, 'hdri', 'qwantani_dusk_2_puresky_2k.hdr'), check_existing=True)
+    nt.links.new(env.outputs['Color'], nt.nodes['Background'].inputs['Color'])
+    nt.nodes['Background'].inputs['Strength'].default_value = 1.0
+    bpy.ops.object.light_add(type='SUN', location=(0, 0, 50))
+    sun = link(bpy.context.object, c)
+    sun.data.energy, sun.data.color, sun.data.angle = 3.5, (1.0, 0.62, 0.38), math.radians(1.5)
+    sun.rotation_euler = Euler((math.radians(78), 0, math.radians(-120)))      # low, from ahead-left
+    # the train, standing still at the origin; track level = oz
+    info['train'] = build_train((ox, oy, oz), c=c)
+    steel = mat('pylon_concrete', (0.35, 0.34, 0.33), rough=0.8, noise=0.4)
+    rail = mat('rail_steel', (0.55, 0.56, 0.58), rough=0.3, metal=1.0, noise=0.2)
+    street = mat('street_asphalt', (0.05, 0.05, 0.055), rough=0.85, noise=0.3)
+    # a guideway beam (procedural: the PM track is a ground rail) and pylons every 24 m, scrolling
+    for k in range(int(2 * half / 24)):
+        y0 = -half + k * 24
+        beam = box('guideway%d' % k, (3.0, 24.2, 0.9), (ox, oy + 0, oz - 0.45), steel, c)
+        r1 = box('guiderail%d' % k, (0.25, 24.2, 0.12), (ox - 0.9, oy, oz + 0.06), rail, c)
+        r2 = box('guiderail%db' % k, (0.25, 24.2, 0.12), (ox + 0.9, oy, oz + 0.06), rail, c)
+        py = box('pylon%d' % k, (1.4, 1.4, 9.0), (ox, oy, oz - 0.9 - 4.5), steel, c)
+        for ob in (beam, r1, r2, py):
+            _scroll(ob, y0, speed, f0, f1, half)
+            info['scroll'].append(ob)
+    # the street grid far below (one big plane is enough: it reads as speed through the motion blur of its lines)
+    plane('street', (400, 2 * half + 60), (ox, oy, oz - 9.9), (0, 0, 0), street, c)
+    # towers: both sides, 12-70 m off the track, 20-120 m tall
+    for k in range(70):
+        sd = rng.choice((-1, 1))
+        y0 = rng.uniform(-half, half)
+        wdt, dep, hgt = rng.uniform(10, 26), rng.uniform(10, 26), rng.uniform(20, 120)
+        x = sd * (12.0 + wdt / 2 + rng.uniform(0, 55))     # a 12 m clear corridor each side: room for the cameras
+        tw = box('tower%d' % k, (wdt, dep, hgt), (ox + x, oy, oz - 10 + hgt / 2), facade_material(k), c)
+        _scroll(tw, y0, speed, f0, f1, half)
+        info['scroll'].append(tw)
+    # sponsor rings arching over the track every ~60 m (a torus standing across the guideway)
+    ringm = [mat('ring_pink', (0.0, 0.0, 0.0), emit=(1.0, 0.25, 0.6), strength=6.0),
+             mat('ring_yellow', (0.0, 0.0, 0.0), emit=(1.0, 0.8, 0.2), strength=6.0)]
+    for k in range(int(2 * half / 60)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=6.5, minor_radius=0.35, location=(ox, oy, oz + 1.5),
+                                         rotation=(math.pi / 2, 0, 0))
+        rg = link(bpy.context.object, c)
+        rg.name = 'sponsor_ring%d' % k
+        rg.data.materials.append(ringm[k % 2])
+        _scroll(rg, -half + 30 + k * 60, speed, f0, f1, half)
+        info['scroll'].append(rg)
+    info['speed'] = speed
+    return info

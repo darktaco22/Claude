@@ -71,6 +71,13 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (15, autopilot 21:10): `sets3.build_maglev_run`: treadmill world for the roof fight - the train stays
+  at the origin, guideway beam + rails + pylons, 70 towers with box-projected dusk window facades (facade0-3.png),
+  sponsor rings and the street scroll along -y at 45 m/s in a 360 m loop (keyed, wrap-around; no Python drivers),
+  dusk HDRI + low warm sun. Look render: reads fast with motion blur; a camera landed inside a tower -> towers keep a
+  12 m clear corridor. NEXT: tower variety (setbacks, rooftop units, antennas), then `fights/roof.py` (Anon and
+  Michi vs birds/sharks on the roof; review 3 passes), wind (cloth/fur) and sparks off the rail.
+
 - 2026-12-01 (14): Sequence 2 started. Transit kit measured: the tower station is a 42 m figure-eight steampunk
   tower; both PM trains are open pods/skeletons with no roof -> decision: procedural maglev (`sets3.build_train`:
   3 cars 15 x 3.1 x 3.1 m, walkable roof with vents/fins, livery, doors, running lights, skirts, bellows, lofted

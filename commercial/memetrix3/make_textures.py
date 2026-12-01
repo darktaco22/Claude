@@ -174,6 +174,25 @@ def stripes(name):
     im.save(os.path.join(OUT, name))
 
 
+def facade(name, seed, lit=0.35, tint=(255, 214, 150)):
+    """A tower facade at dusk: a grid of windows on dark cladding, some lit warm, some cold, mullions and floor
+    bands; tiles vertically and horizontally."""
+    rng = random.Random(seed)
+    im = Image.new('RGB', (512, 1024), (24, 26, 32))
+    d = ImageDraw.Draw(im)
+    cols, rows = 8, 24
+    cw, rh = 512 // cols, 1024 // rows
+    for r in range(rows):
+        d.rectangle([0, r * rh, 512, r * rh + 5], fill=(40, 42, 50))           # floor bands
+        for c in range(cols):
+            x0, y0 = c * cw + 6, r * rh + 10
+            on = rng.random() < lit
+            col = tuple(int(v * rng.uniform(0.7, 1.0)) for v in (tint if rng.random() < 0.8 else (150, 200, 255))) \
+                if on else (rng.randint(10, 22), rng.randint(14, 26), rng.randint(22, 36))
+            d.rectangle([x0, y0, x0 + cw - 12, y0 + rh - 16], fill=col)
+    im.save(os.path.join(OUT, name))
+
+
 def stain(name, seed):
     rng = random.Random(seed)
     im = Image.new('RGBA', (512, 512), (0, 0, 0, 0))
@@ -203,6 +222,8 @@ if __name__ == '__main__':
     can('can_red.png', (190, 30, 30), 'PUMP!')
     sell_eye('sell_eye.png')
     stripes('hammock_stripes.png')
+    for k in range(4):
+        facade('facade%d.png' % k, 40 + k, lit=0.25 + 0.1 * k)
     ticker('sell_ticker.png')
     for k in range(3):
         stain('stain%d.png' % k, k)
