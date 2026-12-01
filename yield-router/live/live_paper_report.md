@@ -1,22 +1,23 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 11-30 18:50 UTC, running 5.6 h. Updated 12-01 00:27 UTC.
+Started 11-30 18:50 UTC, running 8.2 h. Updated 12-01 02:59 UTC.
 
-**Value $991.30** (P&L -8.70): working $786.80, banked $23.62, 4 open. Closed trades 2, won 1 (50%), realized $+10.72.
+**Value $985.84** (P&L -14.16): working $773.89, banked $23.62, 4 open. Closed trades 3, won 1 (33%), realized $-2.13.
 Market: SOL $71.95 vs 20-day avg $73.16 (DOWN); memecoins trending in 48h: 1 (MELANIA)
-Last scan: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: anthropic, india, trump, nvidia, liberty, claude, buccaneers, quantum-resistant, media, development
+Last scan: 17 legit coins, market cold; 354 narrative coins, 2 pass. Topics: anthropic, trump, nvidia, buccaneers, liberty, binance, rockets, claude, panthers, coinbase
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | narrative | 11-30 19:38 | $50 | -20.5% | topic 'video' (mentions 'video') |
-| MYRO | narrative | 11-30 20:25 | $50 | -21.9% | topic 'revival' (revival: old coin +130% in 24h) |
-| ZEC | narrative | 11-30 21:57 | $50 | +4.6% | topic 'zcash' (name) |
-| SPCX | narrative | 11-30 23:50 | $50 | -0.4% | topic 'bank' (related words: spacex, spcx) |
+| NIO | narrative | 11-30 19:38 | $50 | -23.9% | topic 'video' (mentions 'video') |
+| ZEC | narrative | 11-30 21:57 | $50 | +8.3% | topic 'zcash' (name) |
+| SPCX | narrative | 11-30 23:50 | $50 | +1.1% | topic 'bank' (related words: spacex, spcx) |
+| Pois | narrative | 12-01 02:28 | $50 | -8.9% | topic 'revival' (revival: old coin +116% in 24h) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
 | PQC | narrative | 0.81h | $-12.90 | stop-loss -26% |
 | Squishy | narrative | 3.23h | $+23.62 | +51% second target |
+| MYRO | narrative | 4.45h | $-12.85 | stop-loss -26% |
 
 ## Events
 
@@ -51,3 +52,15 @@ Last scan: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: ant
 - 11-30 23:50 scan #14: 11 legit coins, market cold; 325 narrative coins, 3 pass. Topics: anthropic, liberty, india, bank, trump, nvidia
 - 12-01 00:11 scan #15: 16 legit coins, market cold; 333 narrative coins, 2 pass. Topics: anthropic, india, trump, nvidia, liberty, claude
 - 12-01 00:27 chunk budget reached; value $991.30. RELAUNCH
+- 12-01 00:28 live paper session start (value $991.30)
+- 12-01 00:34 scan #16: 18 legit coins, market cold; 345 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, liberty, cryptography, binance
+- 12-01 00:52 SELL all MYRO (stop-loss -26%): $37.15 back, P&L $-12.85
+- 12-01 00:56 scan #17: 17 legit coins, market cold; 365 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, buccaneers, liberty, cryptography
+- 12-01 01:09 live paper session start (value $989.95)
+- 12-01 01:19 scan #18: 13 legit coins, market cold; 384 narrative coins, 1 pass. Topics: anthropic, trump, nvidia, liberty, binance, claude
+- 12-01 01:43 scan #19: 13 legit coins, market cold; 387 narrative coins, 2 pass. Topics: anthropic, trump, nvidia, liberty, binance, claude
+- 12-01 02:05 scan #20: 14 legit coins, market cold; 344 narrative coins, 2 pass. Topics: trump, liberty, anthropic, nvidia, panthers, buccaneers
+- 12-01 02:28 BUY narrative Pois $50 at 0.000915137 (impact 2.15%) - topic 'revival' (revival: old coin +116% in 24h)
+- 12-01 02:28 scan #21: 17 legit coins, market cold; 302 narrative coins, 2 pass. Topics: trump, anthropic, nvidia, liberty, buccaneers, binance
+- 12-01 02:49 scan #22: 17 legit coins, market cold; 354 narrative coins, 2 pass. Topics: anthropic, trump, nvidia, buccaneers, liberty, binance
+- 12-01 02:59 chunk budget reached; value $985.84. RELAUNCH
