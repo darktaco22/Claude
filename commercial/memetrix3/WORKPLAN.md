@@ -71,6 +71,13 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (11, autopilot 19:10): Opening camera passes settled (Michi's line is an over-the-shoulder two-shot;
+  Slerf framed from 3 m above the aisle). `animatic3.py` stitches opening + raid + dialogue into a 36.5 s sequence-1
+  animatic MP4 (preview in /home/user/Claude/previews, excluded from git). Raid being rebuilt so the hatch opens in the
+  animatic. Maglev prep: the transit trains (Train_01/02_Art, CC0) were missing from the fetch list; fetched.
+  NEXT: re-stitch with the new raid; sequence 2 set (`sets3.build_maglev`: tower station, track on stilts, the
+  train, procedural sky-city towers + sponsor rings, dusk HDRI) and the roof fight (`fights/roof.py`).
+
 - 2026-12-01 (10, autopilot 18:10): Opening scene builder `scene3_opening.py` (W/opening.blend + edl_opening.json,
   dialogue cues timed from vo.json; alarm at 16.0 s -> the raid). Animatic reviewed: establishing wide, Anon sitting
   up, Mensa at the sliding charts work; Michi's line camera was behind Anon (moved to the bed head), Slerf's camera
