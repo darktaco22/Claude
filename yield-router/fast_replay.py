@@ -56,13 +56,23 @@ def replay(mint, log, themed=True):
     if not i: return dict(mint=mint, result='no pool data')
     C = candles(i['pool'])
     if len(C) < 70: return dict(mint=mint, sym=i['sym'], result='no candle history')
-    trig = None
+    trig = None; meaning = {}
     for k in range(5, len(C) - 1):
         t, o, h, l, c, v = C[k]
         c5 = c / C[k - 5][1] - 1
         c60 = c / C[max(0, k - 60)][1] - 1
         if c5 < 0.08 or c60 > 1.5: continue
-        topic = L.theme_of(i['name'], i['sym'], L.stems(topics_at(log, t))) if themed else 'none needed'
+        if themed:
+            tps = topics_at(log, t); topic = L.theme_of(i['name'], i['sym'], L.stems(tps))
+            if not topic and meaning is not None:          # as live: by meaning when the name has no topic stem
+                key = tuple(tps[:40])
+                if key not in meaning:
+                    try:
+                        import theme_linker
+                        meaning[key] = theme_linker.link([dict(mint=mint, sym=i['sym'], name=i['name'])], [dict(topic=x) for x in tps[:40]]).get(mint)
+                    except Exception: meaning[key] = None
+                topic = meaning[key] and meaning[key][0]
+        else: topic = 'none needed'
         if topic: trig = (k, topic, c5, c60); break
     if not trig:
         why = 'no theme match at the time' if themed and replay(mint, log, themed=False).get('entry') else 'never +8% in 5 minutes within +150% in the hour'

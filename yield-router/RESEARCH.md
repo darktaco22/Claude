@@ -994,3 +994,15 @@ meta, circle, strategy) need the full company name. Real use only after ~20 sign
 Fix: the plan reset had been inserted into plan_engine.lines() instead of run() (my edit matched the wrong function)
 and crashed the 21:24 hourly run; moved, tested on a copy of state: real-size books open as SOL $400 (hedged stack +
 $160 USDC), NEET $150, ZEC $150, USELESS $100, PUMP $100, JUP $100.
+
+### Cycle 2026-12-01 21:33
+Trades since last cycle (run 2): BUY Huss 20:16 ($50, KYM meme), BUY jobcoin 20:28 ($50, fast watch, AI wave by
+meaning). Run 2 value $1,000.38. Long-term real-size books opened (21:28 run): $999.40 from $1,000.
+Bugs fixed: (1) the long-term total showed $1,997.75 from $1,000: the switched-off funding-gap hedge ($998 equity, an
+open XMR position) was still updated and added in; it is now closed once (gap_archive) and excluded while
+gap_hedge_capital is 0. (2) fast_replay judged theme coins by name stems only; it now also matches by meaning like
+the live system.
+Today's runners, fast-watch replay with the theme gate (topics carried at the time, $50 each): CLAUDIA (claude)
++$46.27, SICLA (claude) +$22.33, GROKTIMUS (AI wave) +$13.17, MUSK4 (musk) +$39.87, XMAS (christmas) -$10.00 stop;
+missed: JOB (no theme), SLOP (never a clean +8%/5m entry), DI/🟢 (no minute history). Shadows: 0 finished yet.
+No rule change: not enough finished shadows.
