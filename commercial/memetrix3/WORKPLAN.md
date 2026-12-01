@@ -71,6 +71,12 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-01 (17): Roof scene (`scene3_roof.py`: run set at z=-3.22 so the roof is z 0, 9 bots meeting the blows
+  at 0-5 cm, motion blur, establishing + low roof + dive + a 300-degree continuous orbit). Animatic v1 reads well.
+  Found: Michi's cartwheel across the car took her off the roof edge (|x| 1.77 > 1.55) -> along the car (0.71).
+  Raid re-review after the foot-lock change: 6 mild issues, no regression. NEXT: roof animatic v2 check, wind
+  (cloth/fur), rail sparks, bot kicked into a sponsor ring; station sequence (crew boards, doors close on a claw).
+
 - 2026-12-01 (16): Roof fight v1 (`fights/roof.py`: roof = world z 0; Anon and Michi back to back, 10 beats vs
   birds diving / sharks leaping from the sides; post() checks the roof edge). Review 14 -> 8 issues (pass 3), no
   contact or design errors. Engine fix (affects all fights): foot contact now has hysteresis (plant after 2 still,
