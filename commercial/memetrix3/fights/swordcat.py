@@ -108,8 +108,14 @@ def post(fighters, coll=None, report=True):
             # charge in along the blade's outward line and stop at FIRST CONTACT with the blade tip (his body and
             # blade are the obstacle: the bot can never end up inside him), then it is cut on the next frame
             body = [o for o in S.arm.children_recursive if o.type == 'MESH']
-            start = Vector((tip.x, tip.y, 0)) + out_dir * 6.5 + Vector((0.25 * ((-1) ** k), 0, 0))
-            bots.meet(root, mesh, tip, fr, start, arc=0.0, shatter_on_hit=False, others=body, speed=5.0)
+            # the fencing clips hold the blade at 1.0-1.7 m: walking bots pass under it into his legs, so every bot
+            # pounces (bears and sharks leap, birds dive) and meets the blade tip in the air
+            bird = 'Tribird' in model
+            start = Vector((tip.x, tip.y, tip.z + (1.2 if bird else -0.4))) + out_dir * 6.5 + \
+                Vector((0.25 * ((-1) ** k), 0, 0))
+            start.z = max(0.0, start.z)
+            bots.meet(root, mesh, tip, fr, start, arc=0.5 if bird else 1.1, shatter_on_hit=False, others=body,
+                      speed=6.0 if bird else 5.0)
             body_at = Vector((root.location.x, root.location.y, 0))
             cut_at = Vector((tip.x, tip.y, (tip.z + mid.z) / 2)) + out_dir * 0.25
             halves = bots.slice_bot(mesh, fr + 1, cut_at, n, coll=coll, seed=k)

@@ -71,6 +71,13 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-02 (22, autopilot 00:10): Swordcat cuts fixed: all six were "body touched first" (0.24-1.26 m) because
+  the fencing clips hold the blade at 1.0-1.7 m and walking bots passed under it into his legs -> every bot pounces
+  (bears/sharks leap, birds dive) and meets the blade tip in the air: first contact 0.000 m from the tip on all six.
+  User cleanup (2026-12-01 late): 22 old worker sessions archived (ep 1 + ep 2); the 30 worker branches must be
+  deleted by the user on GitHub (this session may only write its own branch). NEXT: Swordcat shots in scene3_roof
+  (rear car, slow-motion arcs), Octozilla + candle flight, station boarding, seq-2 sound.
+
 - 2026-12-01 (21, autopilot 23:10): Swordcat's stand (`fights/swordcat.py`): sword_b/sword_c with six cuts at the
   blade-tip speed peaks (the hand speed was a poor proxy: one "cut" had the blade at 0.7 m/s); cut plane = blade
   direction x swing; bots charge along the blade's outward line, stop at FIRST CONTACT with the blade (his body is an
