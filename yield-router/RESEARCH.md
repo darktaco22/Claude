@@ -1083,3 +1083,11 @@ Variants added later now join already-open shadows; segment report tolerates row
 - carry_variants.py runs four $1,000 paper books hourly next to the carry book: spread3 (hedged, top 3 pools), fast_switch (hedged, switches at +15 pts, no safety exit), unhedged (top-fee legitimate-business pool including xStocks with no perp, such as BRK.Bx; -10% exit), trend_lp (unhedged, only pools whose 4h fees run above their 24h rate; leaves when fees halve).
 - First picks: spread3 = ANT-USDC, SOL-HYPE, ZEC-USDC. fast_switch = ANT-USDC. unhedged and trend_lp = BRK.Bx-SOL (874% APR on the Buffett news). First test hour: unhedged +$4.48; the hedged books are -$1.8 from entry costs.
 - CLAUDE.md now records the owner's paper-risk rule: run bold ideas as parallel paper books right away.
+
+## 2026-12-02 02:45 Berkshire / SOL take-profit on attention (owner's rule)
+- Owner: "Keep an eye on the Berkshire and SOL attention. Pull it out as soon as enough profit is made and the attention isn't there."
+- carry_variants.attention_exit applies to every unhedged pool holding (unhedged and trend_lp, now BRK.Bx-SOL) and to the attention_lp BRK.Bx LP book.
+  - Take profit at +3% on the holding once the story fades AND trading slows. The story fades when its trend-finder score drops under half its peak since entry, or it leaves today's topics. Trading slows when the pool's last-4h pace is under 60% of its 24h pace; for SOL pairs, SOL's own main pool slowing also counts.
+  - Profit lock: after reaching +3%, leave if half the best gain is given back.
+  - A book that exits this way stays in lending (no re-entry on fees alone).
+- Readings now: Buffett story score 17.5 (at its peak), BRK.Bx pool's last 4h running 6.0x its 24h pace (attention still rising), SOL pool 0.95x (normal). Gain so far +0.7%.

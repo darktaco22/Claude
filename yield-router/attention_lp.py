@@ -17,7 +17,7 @@ import json, os, time, subprocess, math
 TARGETS = {'ANT': dict(pool='3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E', perp='xyz:ANT', dex='xyz', topic='anthropic'),
            # 12-02: Berkshire's tokenized stock while Buffett's death is the top story (pool fees ~1,000% APR on the day).
            # Paired with SOL and no Berkshire perp: LP and spot books only.
-           'BRK.Bx': dict(pool='Bxmqw98rbnVUBX4FdzqZVY1HiYwsomh2oek93dkHeers', perp=None, quote='SOL', topic='warren buffett'),
+           'BRK.Bx': dict(pool='Bxmqw98rbnVUBX4FdzqZVY1HiYwsomh2oek93dkHeers', perp=None, quote='SOL', topic='warren buffett', take_profit=True),
            # 12-02: ZEC (a long-term plan coin) pays ~120% APR in pool fees and +11% funding to shorts: the fee vehicle
            # the hedged ZEC book could use instead of plain spot + short.
            'ZEC': dict(pool='9ToMYnmEeYKc1AWYAFo8yjPKM1bt3vPhgw1U6qh9RxBd', perp='ZEC', dex='', topic='zcash')}
@@ -82,9 +82,19 @@ def run(state, lend_apy):
             if now - b.get('resized', b['start']) >= 86400:          # daily: short = the LP's ANT half
                 new = h['val'] / 2 / px; h['val'] -= abs(new - h['short']) * px * TAKER; h['short'] = new; b['resized'] = now
         fee_apr = fees4 / 4 * 8760 / tvl if tvl else 0      # what the pool pays now (last 4h), vs lending: decided every hour
+        if T.get('take_profit') and not b['lp']['out'] and not b['lp'].get('locked'):   # owner 12-02: Berkshire on the Buffett news
+            import carry_variants as CV
+            f = P.get('fees') or {}; c = dict(f4=float(f.get('4h') or 0) * 6, f24=float(f.get('24h') or 0))
+            SP = pool(SOL_POOL) or {}; sf = SP.get('fees') or {}
+            sc = dict(f4=float(sf.get('4h') or 0) * 6, f24=float(sf.get('24h') or 0)) if sf else None
+            w = b.setdefault('watch', dict(name=f"{sym}-{T.get('quote', 'USDC')}", quote=T.get('quote', 'USDC')))
+            why = CV.attention_exit(w, c, sc, state.get('last_topics') or [], b['lp']['val'] / CAP - 1)
+            if why:
+                b['lp']['out'] = b['lp']['locked'] = True; b['lp']['val'] *= 0.9985
+                notes.append(f"[attention LP] {sym} lp: {why}: moved to USDC lending")
         for k in ('lp', 'hedged'):
             x = b[k]
-            if x.get('na'): continue
+            if x.get('na') or x.get('locked'): continue
             if not x['out'] and fee_apr < OUT_X * lend_apy:
                 x['out'] = True; notes.append(f"[attention LP] {sym} {k}: pool fees {fee_apr:.0%} APR < {OUT_X}x lending: moved to USDC lending")
             elif x['out'] and fee_apr >= IN_X * lend_apy:

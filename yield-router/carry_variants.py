@@ -21,6 +21,13 @@ VARIANTS = {
 }
 
 
+_LAST = {}
+
+
+def UC_all():
+    return _LAST.get('uc', [])
+
+
 def unhedged_candidates():
     """Legitimate-business pools by fee rate, perp not required (xStocks 'NVDAx', 'BRK.Bx' count as stocks)."""
     U = CB.universe()
@@ -40,6 +47,7 @@ def unhedged_candidates():
         out.append(dict(pool=r['address'], name=r['name'], flip=flip, quote=CB.QUOTES[q], tvl=round(tvl),
                         fee_apr=min(f4, f24) * 365 / (tvl + CB.CAP), f4=f4, f24=f24, net=min(f4, f24) * 365 / (tvl + CB.CAP)))
     out.sort(key=lambda c: -c['net'])
+    _LAST['uc'] = out
     return out
 
 
@@ -55,7 +63,36 @@ def _sol():
     return float(s['current_price']) if s and s.get('current_price') else None
 
 
-def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes):
+TOPIC_WORDS = {'BRK.Bx': ('buffett', 'berkshire'), 'ANT': ('anthropic', 'claude'), 'SPCX': ('spacex', 'elon', 'musk'), 'NVDAx': ('nvidia', 'huang', 'jensen')}
+TAKE_AT, GIVE_BACK, FADE = 0.03, 0.5, 0.6
+
+
+def topic_score(topics, sym):
+    """Trend-finder score of the story behind a token (0 = not in today's topics)."""
+    words = TOPIC_WORDS.get(sym, (sym.lower().rstrip('x'),))
+    return max([t.get('score', 0) for t in topics or [] if any(w in t.get('topic', '') for w in words)] or [0])
+
+
+def attention_exit(h, c, sol_c, topics, gain):
+    """Owner 12-02 (Berkshire on the Buffett news): pull out once enough profit is made and the attention is gone.
+    Enough profit: +3% on the holding. Attention gone: the story's trend score under half its peak since entry (or out of
+    today's topics) AND the pool's last-4h trading under 60% of its 24h pace; for SOL pairs SOL's own pool fading counts too.
+    Also locks profit: after reaching +3%, leave if half of the best gain is given back."""
+    tok = h['name'].replace('-SOL', '').replace('-USDC', '').replace('SOL-', '').replace('USDC-', '')
+    sc = topic_score(topics, tok); h['topic_peak'] = max(h.get('topic_peak', 0), sc); h['gain_peak'] = max(h.get('gain_peak', 0), gain)
+    pool_fading = bool(c) and c['f4'] < FADE * c['f24']
+    sol_fading = h.get('quote') == 'SOL' and bool(sol_c) and sol_c['f4'] < FADE * sol_c['f24']
+    story_gone = sc < 0.5 * h['topic_peak'] or sc == 0
+    h['attention'] = dict(topic=sc, topic_peak=h['topic_peak'], pool_4h_vs_24h=round(c['f4'] / c['f24'], 2) if c and c['f24'] else None,
+                          sol_4h_vs_24h=round(sol_c['f4'] / sol_c['f24'], 2) if sol_c and sol_c['f24'] else None)
+    if gain >= TAKE_AT and story_gone and (pool_fading or sol_fading):
+        return f"took profit {gain:+.1%}: attention gone (story score {sc:.0f} vs peak {h['topic_peak']:.0f}, trading {'fading' if pool_fading else 'SOL fading'})"
+    if h['gain_peak'] >= TAKE_AT and gain <= GIVE_BACK * h['gain_peak']:
+        return f"locked profit {gain:+.1%} after a best of {h['gain_peak']:+.1%}"
+    return None
+
+
+def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, sol_c=None):
     v0 = B['val']
     # mark holdings
     for h in list(B['holds']):
@@ -88,6 +125,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes):
         hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool'])
         why = None
         if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"
+        elif not V['hedged'] and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): pass
         elif V.get('rising') and c and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
         elif not c or c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
@@ -126,11 +164,13 @@ def run(state, lend_apy):
     S = state.setdefault('carry_variants', {}); notes = []
     now = int(time.time()) // 3600 * 3600
     HC, P = CB.candidates(lend_apy); UC = unhedged_candidates(); sol = _sol()
+    topics = state.get('last_topics') or []
+    sol_c = max((c for c in UC_all() if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
     for name, V in VARIANTS.items():
         B = S.setdefault(name, dict(start=now, val=CB.CAP, cash=CB.CAP, holds=[], last_t=None, skip={}, days={}))
         if B['last_t'] == now: continue
         hours = min(6, (now - B['last_t']) // 3600) if B['last_t'] else 0
-        try: step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes)
+        try: step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
         except Exception as e: notes.append(f'[carry {name}] error: {e}')
         B['last_t'] = now
     return notes
@@ -144,6 +184,6 @@ def lines(state):
         days = max(1 / 24, ((B['last_t'] or B['start']) - B['start']) / 86400); pnl = B['val'] - CB.CAP
         met = sum(1 for v in B['days'].values() if v >= 1); L.append(
             f"| {name} | ${B['val']:,.2f} | {('%+.2f' % (pnl / days)) if days >= 1 else 'n/a (<1 day)'} | {met}/{len(B['days'])} | "
-            f"{', '.join(h['name'] for h in B['holds']) or 'lending'} |")
+            f"{', '.join(h['name'] + (' (%+.1f%%, story %s/%s, pool 4h/24h %s, SOL 4h/24h %s)' % ((h['lp'] + h.get('margin', 0)) / h['entry'] * 100 - 100, (h.get('attention') or {}).get('topic'), (h.get('attention') or {}).get('topic_peak'), (h.get('attention') or {}).get('pool_4h_vs_24h'), (h.get('attention') or {}).get('sol_4h_vs_24h')) if h.get('attention') else '') for h in B['holds']) or 'lending'} |")
     return L + ['', 'spread3: hedged, best 3 pools. fast_switch: hedged, switches at +15 pts, no safety exit. '
-                    'unhedged: top-fee business pool, price risk kept, -10% exit. trend_lp: unhedged, only pools whose fees are still rising.']
+                    'unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising.']
