@@ -49,7 +49,7 @@ def shot_list(H, t1):
           slow=[(H['bear3'], 0.4, 0.12)], hold=[H['bear3']], clutter_max=0.2),
         S('michi', H['bird2'] - 0.2, H['shark'] - 0.6, cam_at=(2.5, -2.3, 0.6), lens=26,
           slow=[(H['bird2'], 0.35, 0.15)], hold=[H['bird2']], clutter_max=0.2),
-        S('anon', H['shark'] - 0.6, H['shark'] + 0.7, angle=-5, bearing=150, move='arc', amount=70, lens=30,
+        S('anon', H['shark'] - 0.6, H['shark'] + 0.7, angle=22, bearing=150, move='arc', amount=50, lens=30,
           distance=3.6, slow=[(H['shark'], 0.25, 0.3)], hold=[H['shark']], clutter_max=0.06),  # the long orbit
         S('anon', H['shark'] + 0.7, H['crane'] - 0.55, angle=-4, bearing=200, lens=32, distance=3.2,
           clutter_max=0.2),                                                            # three more bears regroup
@@ -103,6 +103,33 @@ def _near_geometry(sc, pos, r=0.3):
     return None
 
 
+def _in_bear(sc, pos, margin=0.9):
+    """A bear's skin within `margin` of the camera at the current frame (a bear running past closer than that fills
+    the frame). The bears are fast and big, so fit_room tests them on every frame of a shot."""
+    import bpy
+    dg = bpy.context.evaluated_depsgraph_get()
+    for ob in _in_bear.meshes:
+        if ob.hide_render:
+            continue
+        ev = ob.evaluated_get(dg)
+        mw = ev.matrix_world
+        pts = [mw @ Vector(c) for c in ev.bound_box]
+        lo = Vector([min(p[i] for p in pts) - margin for i in range(3)])
+        hi = Vector([max(p[i] for p in pts) + margin for i in range(3)])
+        if not all(lo[i] <= pos[i] <= hi[i] for i in range(3)):
+            continue
+        inv = mw.inverted()
+        lp = inv @ pos
+        k = margin / max(1e-6, mw.to_scale()[0])
+        vs = ev.data.vertices
+        if any((vs[i].co - lp).length < k for i in range(0, len(vs), 4)):
+            return ob.name
+    return None
+
+
+_in_bear.meshes = []
+
+
 def fit_room(cam, s, where, aspect, racks, samples=9, sc=None):
     """Shrink the distance (and lift the angle) until every sampled camera position is inside the hall, above the
     floor and outside the racks. Returns (cam, note)."""
@@ -127,8 +154,24 @@ def fit_room(cam, s, where, aspect, racks, samples=9, sc=None):
                     bad = pos
                     notes.append('near %s' % hit)
                     break
+        if bad is None and sc is not None and _in_bear.meshes:
+            n = max(2, int((s['s1'] - s['s0']) * 30) + 1)
+            for i in range(n):
+                u = i / (n - 1)
+                t = s['s0'] + (s['s1'] - s['s0']) * u
+                pos = cine.rig(cam, u, t, where, aspect)[0]
+                sc.frame_set(int(t * 30) + 1)
+                hit = _in_bear(sc, pos)
+                if hit:
+                    bad = pos
+                    notes.append('bear %s' % hit)
+                    break
         if bad is None:
             return cam, ', '.join(notes)
+        if notes and notes[-1].startswith('bear '):           # a bear passes the lens: look from elsewhere
+            cam['bearing'] = cam.get('bearing', 30) + 25
+            notes.append('bearing +25')
+            continue
         if bad.z <= ROOM[4]:
             cam['angle'] = cine.elevation_of(cam.get('angle', 'eye')) + 3
             notes.append('angle +3')
@@ -140,7 +183,7 @@ def fit_room(cam, s, where, aspect, racks, samples=9, sc=None):
                 cam['bearing'] = cam.get('bearing', 30) + 25
                 cam['distance'] = 3.0
                 notes.append('bearing +25')
-    return cam, 'UNFIT ' + ', '.join(notes[-3:])
+    return cam, 'UNFIT ' + ', '.join(notes[-3:] if not getattr(fit_room, 'verbose', 0) else notes)
 
 
 def make(sc, tracks, H, t1, edl_path):
@@ -180,6 +223,8 @@ def make(sc, tracks, H, t1, edl_path):
     if cart is not None:
         cart['actor'] = 'cart'
     # volumetric haze boxes are solid to ray casts: hide them while solving
+    _in_bear.meshes = [o for o in bpy.data.objects if o.type == 'MESH' and o.parent is not None
+                       and o.parent.get('bear')]
     haze = [o for o in bpy.data.objects if 'haze' in o.name]
     for o in haze:
         o.hide_viewport = True
