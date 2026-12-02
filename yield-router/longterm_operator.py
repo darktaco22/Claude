@@ -34,7 +34,8 @@ LOCK = 0.5          # book profit lock: half of the best profit
 TREND = dict(min_score=10, beat=1.2, frac=0.15, lev=2.0, stop=0.05, tp=0.12, trail_at=0.06, max_h=72,
              short_frac=0.10, short_drop=0.05, short_stop=0.04, short_tp=0.08, short_h=48, watch_h=48)
 ATT_V = dict(hedged=False, n=1, switch=0.5, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True,
-             learn=True)   # learn: skip entry conditions the decision journal proved losing (carry_variants.lesson_ok)
+             learn=True,   # learn: skip entry conditions the decision journal proved losing (carry_variants.lesson_ok)
+             bank=True, dip_reentry=0.03)   # owner 12-02: bank gains (not redeployed); re-open a pool we took profit on after a 3% dip
 ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
 ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
 

@@ -117,6 +117,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   (carry_variants.step: 5-min farms, experiments, the operator's hourly books) has a daily profit lock: once up >= $5 on
   the day it keeps at least half of its best gain that day, else it sells to cash (recorded) and pauses entries 1h.
   (12-02: the 5-min farm peaked +$19.67 on the ANT spike ~15:25 and gave it all back as ANT fell $111 -> $107.5.)
+- Owner 12-02 ("take the 10 we made earlier and put it away, wait for a drop and re-open the LP"): the attention farms
+  (LO.ATT_V: operator's 5-min farm, research twin) bank every realized gain (B['banked']: counts in value, earns lending,
+  never redeployed; the principal keeps working) and, after a profitable exit (fade, give-back, profit lock; not a
+  switch), every pool of that TOKEN waits until its price is 3% below our exit (within 12h) before the LP re-opens; other
+  hot pools stay open meanwhile.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

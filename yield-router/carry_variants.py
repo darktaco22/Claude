@@ -179,11 +179,22 @@ def lesson_ok(c, topics, now):
     return not (L and L.get('verdict') == 'avoid')
 
 
+def _tok(name):
+    """The pool's non-quote token: 'ANT-USDC' and 'ANT-SOL' -> 'ANT'; 'SOL-HYPE' -> 'HYPE'."""
+    a, b = (name.split('-', 1) + [''])[:2]
+    return b if a in CB.QUOTES else a
+
+
 def record(B, name, h, cash_out, why, now, c=None, topics=None):
     """Decision journal (owner 12-02: "note our most profitable decisions every day"): one row per closed holding,
     with the conditions at entry (feat) and at exit (feat_out)."""
     paid = h.get('paid', h['entry'])
     veh = 'LP + hedge' if h.get('perp') else 'LP + SOL short' if h.get('ssol') else 'LP (unhedged)'
+    gain = cash_out - paid
+    if B.get('bank_on') and gain > 0:                 # owner 12-02: "take the 10 we made and put it away" (lending, not redeployed)
+        B['cash'] -= gain; B['banked'] = B.get('banked', 0) + gain
+    if B.get('dip_on') and gain > 0 and h.get('px') and not why.startswith('switched'):   # "wait for a drop and re-open the LP"
+        B.setdefault('reentry', {})[_tok(h['name'])] = dict(px=h['px'], t=now, name=h['name'])   # per TOKEN: every ANT pool waits
     B['closed'] = (B.get('closed', []) + [dict(book=name, what=f"{h['name']} {veh}", pool=h.get('pool'), token=h['name'].split('-')[0],
                                                veh=veh, since=h.get('since'), t=now, paid=round(paid, 2),
                                                out=round(cash_out, 2), pnl=round(cash_out - paid, 2), fees=round(h.get('fees', 0), 2),
@@ -225,8 +236,9 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
                 if not h['center'] / (1 + bs) ** k <= r <= h['center'] * (1 + bs) ** k:
                     h['lp'] *= 1 - CB.POOL_COST; h['center'] = r; h['recentres'] = h.get('recentres', 0) + 1
                     notes.append(f"[carry {name}] {h['name']} left its {k}-bin range ({bs:.2%} bins): re-centred on the new price")
-    if hours: B['cash'] *= (1 + lend_apy / 8760) ** hours
-    val = lambda: B['cash'] + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
+    if hours: B['cash'] *= (1 + lend_apy / 8760) ** hours; B['banked'] = B.get('banked', 0) * (1 + lend_apy / 8760) ** hours
+    B['bank_on'] = bool(V.get('bank')); B['dip_on'] = V.get('dip_reentry')
+    val = lambda: B['cash'] + B.get('banked', 0) + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
     B['val'] = val()
     # exits
     C = HC if V['hedged'] else UC
@@ -258,6 +270,20 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] \
         if not V.get('block') and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
+    RE = B.get('reentry') or {}
+    for k in [k for k, r in RE.items() if now - r['t'] > 12 * 3600]: del RE[k]   # no dip within 12h: normal rules again
+    if RE and V.get('dip_reentry'):
+        keep = []
+        for c in pick:
+            r = RE.get(_tok(c['name']))
+            if not r: keep.append(c); continue
+            pl = CB._pool(c['pool'])
+            if not pl or (c['quote'] == 'SOL' and not sol): continue
+            px = _usd(pl, c['flip'], c['quote'], sol)[0]
+            if px <= r['px'] * (1 - V['dip_reentry']):
+                notes.append(f"[carry {name}] {c['name']} dipped {px / r['px'] - 1:.1%} below our profit-taking exit: re-opening the LP")
+                del RE[_tok(c['name'])]; keep.append(c)
+        pick = keep
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:

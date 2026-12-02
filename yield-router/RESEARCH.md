@@ -1519,3 +1519,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   own gain stayed small) and the operator's lock is hourly. Added a daily profit lock to every pool book (>= $5 up -> keep
   half of the day's best; else sell to cash, pause entries 1h). Simulated on the 5-min farm: fires, sells to cash.
   Not backdated: the gain was already gone and the ANT position is earning 3x-pace fees again.
+- 17:00 owner: bank gains and re-open the LP after a dip. carry_variants: B['banked'] (gains out of the working cash;
+  in value, earns lending), B['reentry'] per token after a profitable exit (re-open only at >= 3% below the exit price,
+  12h window), on for LO.ATT_V books. Test: a +$12 ANT exit banked $10.92 and held every ANT pool back (farm moved to
+  MU-USDC meanwhile); with ANT 4.5% below the exit it re-opened ANT-USDC.
