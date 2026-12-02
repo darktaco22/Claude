@@ -8,6 +8,8 @@ slight noise"; "whatever has the attention receives the volume").
      These carry stock stories (Buffett -> Berkshire was #1 on all three on 12-02) the crypto feeds miss.
    - x trends: trends24.in (a second X trends source next to getdaytrends).
    - press: Google News business and technology sections.
+   - entertainment / culture: YouTube trending, Spotify daily chart, entertainment headlines (Google News, TMZ,
+     Variety, Deadline, Billboard, Rolling Stone, IGN), Know Your Meme (owner 12-02: memes, pop culture, entertainment).
 2. Pulse (every 4 min inside live_paper, between the ~20 min full scans): the fast sources only; a phrase that is
    not yet a topic becomes one at once when 2+ source families carry it, or when its mentions jumped >= 3x in 24h
    (ApeWisdom) with >= 50 mentions. New topics go straight to the fast watch stems and the 5-min attention farm.
@@ -26,6 +28,7 @@ import social_scan as SS
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(HERE, 'live', 'topic_history.json')
 FAM = {'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors', 'x trends': 'social',
+       'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment', 'know your meme': 'culture',
        'bluesky': 'social', 'google news': 'press', 'news': 'press', 'google trends': 'search', 'wikipedia': 'search'}
 SUFFIX = re.compile(r'\b(inc|corp|corporation|co|company|holdings?|group|ltd|plc|technologies|technology|class [ab]|-)\.?$', re.I)
 
@@ -56,6 +59,33 @@ def investor_feeds():
             if n and m >= 10: yield 'apewisdom', n, m, (m / m0 if m0 else (9.0 if m >= 50 else 0.0))
 
 
+JUNK = re.compile(r'\b(official|music video|video|audio|visualizer|lyric[s]?|trailer|teaser|review|reaction|full episode|highlights|'
+                  r'pre-order|in theaters|prime video|netflix|feat\.?|ft\.?|remix|live|episode|season \d+|part \d+)\b', re.I)
+
+
+def culture_feeds():
+    """Memes, pop culture and entertainment (owner 12-02: "don't forget memes, pop culture references, and
+    entertainment"): YouTube trending US (kworb), Spotify US daily chart (kworb), entertainment headlines (Google News
+    Entertainment, TMZ, Variety, Deadline, Billboard, Rolling Stone, IGN), Know Your Meme. Yields (feed, text, w, v)."""
+    x = SS.get('https://kworb.net/youtube/trending/us.html', js=False) or ''
+    for t in re.findall(r'<td class="text">(?:<div>)?<a[^>]*>([^<]+)</a>', x)[:40]:
+        t = html.unescape(t); yield 'youtube trending', re.split(r'\s[|(\[]', t)[0], 0.0, 0.0
+    x = SS.get('https://kworb.net/spotify/country/us_daily.html', js=False) or ''
+    for row in re.findall(r'<td class="text mp"><div>(.*?)</div>', x)[:30]:
+        t = html.unescape(re.sub(r'<[^>]+>', '', row))            # 'Artist - Song'
+        for part in t.split(' - ')[:2]: yield 'spotify', re.sub(r'\s*\(.*', '', part).strip(), 0.0, 0.0
+    for url in ('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en', 'https://www.tmz.com/rss.xml',
+                'https://variety.com/feed/', 'https://deadline.com/feed/', 'https://www.billboard.com/feed/', 'https://www.rollingstone.com/feed/',
+                'https://www.ign.com/rss/articles/feed'):
+        x = SS.get(url, js=False) or ''
+        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
+            yield 'entertainment news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
+    for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
+        x = SS.get(url, js=False) or ''
+        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
+            yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0.0, 0.0
+
+
 def fast_feeds():
     """The quick sources for the pulse. Yields (feed, text, weight, velocity)."""
     yield from investor_feeds()
@@ -66,6 +96,7 @@ def fast_feeds():
     d = SS.get('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends')
     for t in ((d or {}).get('trends') or [] if isinstance(d, dict) else []):
         if t.get('status') != 'stale' and t.get('displayName'): yield 'bluesky', t['displayName'], float(t.get('postCount') or 0), 0.0
+    yield from culture_feeds()
     for sec in ('', '/headlines/section/topic/BUSINESS', '/headlines/section/topic/TECHNOLOGY'):
         x = SS.get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
@@ -76,6 +107,11 @@ def phrases_of(feed, text):
     import narrative_scan as NS
     whole = text.lstrip('#').strip().lower()
     if feed in ('stocktwits', 'yahoo trending', 'apewisdom'): return {whole} if len(whole) >= 3 else set()
+    if feed in ('spotify', 'know your meme'):            # artist / song / meme names are whole topics
+        w = re.split(r'\s*[/:]\s*', whole)[0].strip()
+        return {w} if 4 <= len(w) <= 40 and w not in NS.STOP else set()
+    if feed == 'youtube trending':                      # a trending video title: its names ('gta 6', 'star wars') minus video words
+        text = JUNK.sub(' ', text)
     ps = {p for p in NS.phrases(text) if ' ' in p}
     if feed in ('x trends', 'bluesky') and 4 <= len(whole) <= 40 and whole not in NS.STOP: ps.add(whole)
     return ps

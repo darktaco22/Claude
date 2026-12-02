@@ -1361,3 +1361,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trend state per topic (confirmed >= 3 families for 30+ min / rising / fading <= 70% of its 6h peak / noise) saved
   in live/topic_history.json; every buy records it; learn_short has a per-state verdict (avoid only with >= 8 trades,
   4 coins, 2 days). live_paper restarted.
+- 15:20 owner: "don't forget memes, pop culture references, and entertainment". Probed: Google News Entertainment,
+  Variety, Deadline, Billboard, Rolling Stone, IGN, TMZ, kworb YouTube trending + Spotify daily (all 200); EW 402,
+  Wikipedia 429, Netflix top 10 (no parseable names), Steam (static all-time list) skipped. trend_pulse.culture_feeds
+  adds them to the pulse and the full scan (family 'entertainment'; 202 items, 4 s). Full scan: 161 topics, 29 now
+  carry entertainment/culture: 'spotify wrapped' (entertainment + search + social, 10.5), christopher nolan,
+  avengers doomsday, mariah carey (Christmas chart); single-source fragments stay unpromoted (pulse needs 2 families).

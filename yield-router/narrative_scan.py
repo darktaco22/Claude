@@ -76,7 +76,8 @@ FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'w
           '4chan /biz/': 'forum', 'telegram': 'social', 'x (j7)': 'social', 'polymarket': 'markets', 'coingecko': 'markets',
           'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture', 'bluesky': 'social',
           'mastodon': 'social', 'tiktok': 'social', 'lemmy': 'forum', 'coinmarketcap search': 'markets', 'runner words': 'markets',
-          'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors'}   # investors: trend_pulse.py (12-02)
+          'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors',   # investors: trend_pulse.py (12-02)
+          'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment'}
 
 
 def extra_feeds():
@@ -191,7 +192,7 @@ def topics():
     try:                                  # trend_pulse (owner 12-02: more sources, real trend vs noise): investor chatter with
         import trend_pulse as TP          # 24h velocity, a second X trends source, Google News business / tech sections
         for feed, text, w, v in TP.fast_feeds():
-            if feed in ('bluesky',) or (feed == 'x trends' and 'getdaytrends' in feed): continue   # already counted above
+            if feed in ('bluesky', 'know your meme'): continue                                   # already counted above
             for p in TP.phrases_of(feed, text):
                 src[p].add(feed); count[p] += 1; velocity[p] = max(velocity[p], v if w >= 50 else 0)
                 example.setdefault(p, f'{feed}: {text[:90]}')

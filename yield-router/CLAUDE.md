@@ -67,6 +67,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   that adds new topics between scans (2+ source families or a 3x mention jump). Every topic gets a state from its own
   history: confirmed / rising / fading / noise (live/topic_history.json); buys record it and learn_short learns which
   states pay before any are blocked. The trend lab should score the pulse: minutes it found topics before the scan.
+  Owner 12-02: "don't forget memes, pop culture references, and entertainment": trend_pulse.culture_feeds adds YouTube
+  trending (kworb), Spotify US daily chart (kworb), entertainment headlines (Google News Entertainment, TMZ, Variety,
+  Deadline, Billboard, Rolling Stone, IGN) and Know Your Meme to the pulse and the full scan (family 'entertainment').
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
