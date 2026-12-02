@@ -1,0 +1,49 @@
+{
+ "updated": 1796216083,
+ "buckets": {},
+ "vehicle": {
+  "BRK.Bx": {
+   "LP (unhedged)": {
+    "n": 3,
+    "avg": 0.0111
+   },
+   "LP + SOL short": {
+    "n": 1,
+    "avg": 0.0057
+   },
+   "ready": false,
+   "best": null
+  },
+  "ANT": {
+   "LP (unhedged)": {
+    "n": 1,
+    "avg": -0.0015
+   },
+   "ready": false,
+   "best": null
+  },
+  "ZEC": {
+   "LP (unhedged)": {
+    "n": 1,
+    "avg": -0.0063
+   },
+   "ready": false,
+   "best": null
+  }
+ },
+ "holds": {
+  "<2h": {
+   "n": 4,
+   "avg": 0.0079
+  },
+  "2-8h": {
+   "n": 3,
+   "avg": 0.001
+  },
+  ">8h": {
+   "n": 1,
+   "avg": -0.0063
+  }
+ },
+ "decisions": 8
+}

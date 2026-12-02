@@ -1,4 +1,4 @@
-# Decision journal (updated 12-02 12:48 UTC)
+# Decision journal (updated 12-02 12:54 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -12,7 +12,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | -0.66 |
 | experiment spread3 | -0.83 |
 | operator (all) | -8.30 |
-| fast farm (5 min) | -8.57 |
+| fast farm (5 min) | -11.02 |
 | short-term (closed trades) | -13.40 |
 
 ## Today's closed decisions, best first
@@ -33,15 +33,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +7.79  fast farm (5 min): ANT-USDC for 1.8h, fees so far +0.40
-- +5.35  experiment trend_lp: MET-SOL for 2.8h, fees so far +0.11
-- +1.29  experiment fast_switch: ANT-USDC for 11.8h, fees so far +1.44
-- +0.43  experiment spread3: ANT-USDC for 11.8h, fees so far +0.48
-- +0.39  experiment spread3: ZEC-USDC for 11.8h, fees so far +0.37
-- +0.30  experiment spread3: SOL-HYPE for 11.8h, fees so far +0.29
-- +0.04  operator hedged: ANT-USDC for 11.8h, fees so far +0.14
+- +5.35  experiment trend_lp: MET-SOL for 2.9h, fees so far +0.11
+- +5.35  fast farm (5 min): ANT-USDC for 1.9h, fees so far +0.43
+- +1.29  experiment fast_switch: ANT-USDC for 11.9h, fees so far +1.44
+- +0.43  experiment spread3: ANT-USDC for 11.9h, fees so far +0.48
+- +0.39  experiment spread3: ZEC-USDC for 11.9h, fees so far +0.37
+- +0.30  experiment spread3: SOL-HYPE for 11.9h, fees so far +0.29
+- +0.04  operator hedged: ANT-USDC for 11.9h, fees so far +0.14
 - -0.36  operator trades: trend long xyz:NVDA
-- -3.45  experiment unhedged: ANT-USDC for 10.8h, fees so far +1.59
+- -3.45  experiment unhedged: ANT-USDC for 10.9h, fees so far +1.59
 
 ## Consistency by book (all days so far)
 
@@ -54,7 +54,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment spread3 | 1 | -0.83 | -0.83 | 0/1 | -0.83 |
 | short-term (closed trades) | 2 | -12.27 | -6.13 | 1/2 | -13.40 |
 | operator (all) | 1 | -8.30 | -8.30 | 0/1 | -8.30 |
-| fast farm (5 min) | 1 | -8.57 | -8.57 | 0/1 | -8.57 |
+| fast farm (5 min) | 1 | -11.02 | -11.02 | 0/1 | -11.02 |
 
 ## Which kinds of decision pay (all closed decisions)
 
@@ -69,5 +69,22 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | operator hedged: LP + hedge, exit 'closed' | 2 | 0/2 | -1.26 | -0.63 |
 | operator attention: LP (unhedged), exit 'closed' | 2 | 0/2 | -1.35 | -0.68 |
 | short-term: (narrative), exit 'stop-loss -27%' | 1 | 0/1 | -13.40 | -13.40 |
+
+## Lessons the long-term books act on (tracker_data/lessons.json)
+
+8 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
+fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.
+
+| Entry conditions | n | avg return | won | pools | days | $ | verdict |
+|---|---|---|---|---|---|---|---|
+| (conditions are recorded from 12-02 13:00 on) | | | | | | | |
+
+Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 decisions):
+
+- BRK.Bx: LP (unhedged) 3x avg +1.11%, LP + SOL short 1x avg +0.57% (learning)
+- ANT: LP (unhedged) 1x avg -0.15% (learning)
+- ZEC: LP (unhedged) 1x avg -0.63% (learning)
+
+Return by time held: 2-8h 3x avg +0.10%, <2h 4x avg +0.79%, >8h 1x avg -0.63%
 
 A decision kind needs several winning days across different stories before it gets more money (evidence first).

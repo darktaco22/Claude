@@ -10,8 +10,9 @@ until we find it."). $1,000 each, run hourly by tracker.py, same pools and price
 Each holding: LP value x sqrt(token move x quote move) + real pool fees x our share; hedged ones short both halves on
 Hyperliquid (real funding). Moving costs 0.15% pool + 0.045% perp.
 """
-import re, json, math, time
+import re, os, json, math, time
 import carry_book as CB
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 VARIANTS = {
     'spread3': dict(hedged=True, n=3, switch=0.30, stop=0.005),
@@ -142,13 +143,48 @@ def attention_exit(h, c, sol_c, topics, gain):
 
 
 
-def record(B, name, h, cash_out, why, now):
-    """Decision journal (owner 12-02: "note our most profitable decisions every day"): one row per closed holding."""
+def features(c, topics, now):
+    """The conditions a decision was made under, so the journal can learn which conditions pay (owner 12-02: "learn from
+    the data you are accumulating"). stage: where the pool's trading was vs its 24h pace (spike / steady / fading)."""
+    if not c: return {}
+    r = c.get('f1', c.get('f4', 0)) / max(c.get('f24', 0), 1e-9)
+    return dict(stage='spike' if r >= 1.5 else 'fading' if r < 0.67 else 'steady', pace=round(r, 2),
+                story=topic_score(topics, c['name'].split('-')[0] if c['name'].split('-')[0] not in CB.QUOTES else c['name'].split('-')[-1]),
+                quote=c.get('quote'), net_now=round(c.get('net_now', c.get('net', 0)), 3), hour=time.gmtime(now).tm_hour)
+
+
+def lessons():
+    """tracker_data/lessons.json, written by decisions.py from every closed decision (all books, so the experiments
+    teach the operator)."""
+    try: return json.load(open(os.path.join(HERE, 'tracker_data', 'lessons.json')))
+    except Exception: return {}
+
+
+def vehicle_for(name, V):
+    """Per token: the vehicle that has done better on this token's pools (owner 12-02: switch decisions 'in the same
+    token if need be'). Only once both vehicles have >= 3 closed decisions on it; else the book's default."""
+    L = lessons().get('vehicle', {}).get(name.split('-')[0])
+    return L['best'] if L and L.get('ready') else None
+
+
+def lesson_ok(c, topics, now):
+    """False when the conditions of this entry (stage x story) have lost money with enough evidence: >= 6 closed
+    decisions over >= 2 pools and >= 2 days, average < 0 and under 40% won. Never blocks on thin data."""
+    f = features(c, topics, now); k = f"{f.get('stage')}|{'story' if f.get('story') else 'no story'}"
+    L = lessons().get('buckets', {}).get(k)
+    return not (L and L.get('verdict') == 'avoid')
+
+
+def record(B, name, h, cash_out, why, now, c=None, topics=None):
+    """Decision journal (owner 12-02: "note our most profitable decisions every day"): one row per closed holding,
+    with the conditions at entry (feat) and at exit (feat_out)."""
     paid = h.get('paid', h['entry'])
     veh = 'LP + hedge' if h.get('perp') else 'LP + SOL short' if h.get('ssol') else 'LP (unhedged)'
-    B['closed'] = (B.get('closed', []) + [dict(book=name, what=f"{h['name']} {veh}", since=h.get('since'), t=now, paid=round(paid, 2),
+    B['closed'] = (B.get('closed', []) + [dict(book=name, what=f"{h['name']} {veh}", pool=h.get('pool'), token=h['name'].split('-')[0],
+                                               veh=veh, since=h.get('since'), t=now, paid=round(paid, 2),
                                                out=round(cash_out, 2), pnl=round(cash_out - paid, 2), fees=round(h.get('fees', 0), 2),
-                                               why=why, exp=h.get('exp'))])[-300:]
+                                               why=why, exp=h.get('exp'), feat=h.get('feat', {}),
+                                               feat_out=features(c, topics, now) if c else {})])[-300:]
 
 def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, sol_c=None):
     v0 = B['val']
@@ -210,13 +246,13 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         elif c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
-            B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, why, now)
+            B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, why, now, c, topics)
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
     key = 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
-            and (not V.get('entry_ok') or V['entry_ok'](c))] if not V.get('block') and (B['cash'] >= 10 or B['holds']) else []
+            and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] if not V.get('block') and (B['cash'] >= 10 or B['holds']) else []
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:
@@ -225,7 +261,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             if not worst or c.get(key, c['net']) - by.get(worst['pool'], {}).get(key, -9) < V['switch']: break
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
-            B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now)
+            B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now, by.get(worst['pool']), topics)
             notes.append(f"[carry {name}] switched out of {worst['name']}"); worst = None
         usd = B['cash'] / (V['n'] - len(B['holds']))
         if usd < 10: break
@@ -238,9 +274,9 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             pl = CB._pool(c['pool'])
             if not pl or (c['quote'] == 'SOL' and not sol): B['cash'] += usd; continue
             px, pq = _usd(pl, c['flip'], c['quote'], sol); h = dict(pool=c['pool'], name=c['name'], flip=c['flip'], quote=c['quote'], lp=v, px=px, pq=pq)
-            if V.get('sol_hedge') and c['quote'] == 'SOL' and 'SOL' in P:
+            if V.get('sol_hedge') and c['quote'] == 'SOL' and 'SOL' in P and vehicle_for(c['name'], V) != 'LP (unhedged)':
                 lp = v * 0.9; h.update(lp=lp, margin=v - lp, ssol=lp / 2 / sol, sol0=sol, resized=now); h['margin'] -= lp / 2 * CB.TAKER
-        h.update(entry=v, paid=usd, fees=0.0, since=now, exp=c['net']); B['holds'].append(h); held.add(c['pool'])
+        h.update(entry=v, paid=usd, fees=0.0, since=now, exp=c['net'], feat=features(c, topics, now)); B['holds'].append(h); held.add(c['pool'])
         notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP + SOL short' if h.get('ssol') else ' LP (unhedged)'}: "
                      f"{c.get(key, c['net']):.0%} APR expected")
         if len(B['holds']) >= V['n']: break

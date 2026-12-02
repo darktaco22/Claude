@@ -60,5 +60,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   consistently bring in money"): every book records each closed holding (carry_variants.record); decisions.py (run by
   the hourly tracker) writes tracker_data/decision_journal.md (today per book, best/worst decisions, open positions,
   consistency by book and by kind of decision) and decision_days.jsonl; the daily review adds live/what_worked.md.
+- Learning (owner 12-02: "learn from the data you are accumulating... rotate properly and switch our decisions
+  accordingly in the same token"): each entry records its conditions (carry_variants.features: pool pace spike/steady/
+  fading, story score); decisions.learn() writes tracker_data/lessons.json from ALL books' closed decisions. Books with
+  learn=True (operator attention farm, fast farm) skip entry conditions proven losing (>= 6 decisions, 2 pools, 2 days,
+  avg < 0, < 40% won) and pick per token the vehicle (unhedged LP vs LP + SOL short) that did better once each has
+  >= 3 decisions. Thin data never changes a decision.
 - Key tools: fast_replay.py (replay the fast watch on runners), theme_linker.py, narrative_scan.py, runner_postmortem.py,
   shadow.py (`segments`, `blocked`), blind_test.py (no-tool decision tests), longterm_allocator.py, rotation_backtest.py.

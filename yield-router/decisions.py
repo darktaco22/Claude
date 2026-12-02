@@ -84,6 +84,44 @@ def kind(c):
     return f"{c.get('book', '').split(' (')[0]}: {veh}, exit '{why}'"
 
 
+def learn(closed):
+    """Turn closed decisions into lessons the long-term books use (owner 12-02: "learn from the data you are
+    accumulating ... rotate properly and switch our decisions accordingly in the same token"). Returns and saves
+    tracker_data/lessons.json:
+      buckets   entry conditions (stage of the pool's trading x story or not): n, avg return, won %, pools, days, verdict.
+                'avoid' only with >= 6 decisions over >= 2 pools and >= 2 days, avg < 0 and < 40% won; 'favour' mirrors it.
+      vehicle   per token: LP (unhedged) vs LP + SOL short, average return per $; 'ready' once each has >= 3 decisions.
+      holds     return by hours held, to see whether we leave too early or too late."""
+    LP = [c for c in closed if c.get('paid') and c.get('veh')]
+    B = defaultdict(list)
+    for c in LP:
+        f = c.get('feat') or {}
+        if f: B[f"{f.get('stage')}|{'story' if f.get('story') else 'no story'}"].append(c)
+    buckets = {}
+    for k, xs in B.items():
+        r = [x['pnl'] / x['paid'] for x in xs]; won = sum(x > 0 for x in r) / len(r)
+        pools = len({x.get('pool') for x in xs}); days = len({DAY(x['t']) for x in xs}); avg = sum(r) / len(r)
+        enough = len(xs) >= 6 and pools >= 2 and days >= 2
+        buckets[k] = dict(n=len(xs), avg=round(avg, 4), won=round(won, 2), pools=pools, days=days, usd=round(sum(x['pnl'] for x in xs), 2),
+                          verdict='avoid' if enough and avg < 0 and won < 0.4 else 'favour' if enough and avg > 0 and won >= 0.6 else 'learning')
+    V = defaultdict(lambda: defaultdict(list))
+    for c in LP:
+        if c['veh'] in ('LP (unhedged)', 'LP + SOL short') and c.get('token'): V[c['token']][c['veh']].append(c['pnl'] / c['paid'])
+    veh = {}
+    for t, d in V.items():
+        st = {v: dict(n=len(r), avg=round(sum(r) / len(r), 4)) for v, r in d.items()}
+        ready = len(st) == 2 and all(x['n'] >= 3 for x in st.values())
+        veh[t] = dict(st, ready=ready, best=max(st, key=lambda v: st[v]['avg']) if ready else None)
+    H = defaultdict(list)
+    for c in LP:
+        if c.get('since'):
+            h = (c['t'] - c['since']) / 3600; H['<2h' if h < 2 else '2-8h' if h < 8 else '>8h'].append(c['pnl'] / c['paid'])
+    holds = {k: dict(n=len(r), avg=round(sum(r) / len(r), 4)) for k, r in H.items()}
+    out = dict(updated=int(time.time()), buckets=buckets, vehicle=veh, holds=holds, decisions=len(LP))
+    json.dump(out, open(P('tracker_data', 'lessons.json'), 'w'), indent=1)
+    return out
+
+
 def write(now=None, st=None):
     now = now or time.time(); today = DAY(now)
     st = st or _load('tracker_data/state.json', {}); B = books(st); short = short_term()
@@ -119,6 +157,17 @@ def write(now=None, st=None):
     L += ['', '## Which kinds of decision pay (all closed decisions)', '', '| Decision | n | won | total $ | avg $ |', '|---|---|---|---|---|']
     for k, xs in sorted(kd.items(), key=lambda kv: -sum(kv[1]))[:25]:
         L.append(f"| {k} | {len(xs)} | {sum(x > 0 for x in xs)}/{len(xs)} | {sum(xs):+.2f} | {sum(xs) / len(xs):+.2f} |")
+    Ls = learn(closed)
+    L += ['', '## Lessons the long-term books act on (tracker_data/lessons.json)', '',
+          f"{Ls['decisions']} LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,",
+          "fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.", '',
+          '| Entry conditions | n | avg return | won | pools | days | $ | verdict |', '|---|---|---|---|---|---|---|---|']
+    L += [f"| {k} | {b['n']} | {b['avg']:+.2%} | {b['won']:.0%} | {b['pools']} | {b['days']} | {b['usd']:+.2f} | {b['verdict']} |"
+          for k, b in sorted(Ls['buckets'].items(), key=lambda kv: -kv[1]['usd'])] or ['| (conditions are recorded from 12-02 13:00 on) | | | | | | | |']
+    L += ['', 'Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 decisions):', '']
+    L += [f"- {t}: " + ', '.join(f"{v} {x['n']}x avg {x['avg']:+.2%}" for v, x in d.items() if isinstance(x, dict))
+          + (f" -> use {d['best']}" if d['ready'] else ' (learning)') for t, d in Ls['vehicle'].items()] or ['- none yet']
+    L += ['', 'Return by time held: ' + ', '.join(f"{k} {x['n']}x avg {x['avg']:+.2%}" for k, x in sorted(Ls['holds'].items()))]
     L += ['', 'A decision kind needs several winning days across different stories before it gets more money (evidence first).']
     open(P('tracker_data', 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
     return L
@@ -155,7 +204,7 @@ def backfill(day):
                         # experiments keep their own cash; operator sleeves hand cash to the book, so use the last hourly mark there
                         o = total * v / w if lab.startswith('experiment') else v * 0.9985
                         veh = 'LP + hedge' if h.get('perp') else 'LP + SOL short' if h.get('ssol') else 'LP (unhedged)'
-                        out.append(dict(book=lab, what=f"{h['name']} {veh}", since=h.get('since'), t=ct, paid=round(h['entry'], 2), out=round(o, 2),
+                        out.append(dict(book=lab, what=f"{h['name']} {veh}", veh=veh, token=h['name'].split('-')[0], pool=h.get('pool'), since=h.get('since'), t=ct, paid=round(h['entry'], 2), out=round(o, 2),
                                         pnl=round(o - h['entry'], 2), fees=round(h.get('fees', 0), 2), why='closed (rebuilt from hourly state' + ('' if lab.startswith('experiment') else ', approx: last hourly mark') + ')', exp=h.get('exp')))
             prev[lab] = F
     return out

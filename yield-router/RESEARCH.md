@@ -1304,3 +1304,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Today rebuilt from the hourly state commits (`decisions.py backfill`): unhedged and trend_lp made their day in ONE
   hour: BRK.Bx-SOL unhedged 01:00-02:00 (Buffett spike) +$17.32 each; afterwards ANT/ZEC holdings gave some back.
 - Dry runs: carry_variants.run + longterm_operator.run on a copy record without errors; live_paper restarted.
+
+## 2026-12-02 13:10 learning from the decision journal (owner request)
+- Entries now record their conditions (pool trading pace vs its 24h pace: spike >= 1.5x / steady / fading < 0.67x;
+  story score; quote; expected APR; hour); exits record the same at exit. decisions.learn() builds
+  tracker_data/lessons.json hourly from every book's closed decisions (experiments teach the operator):
+  entry-condition buckets with avoid/favour verdicts, vehicle per token, return by hours held.
+- The operator's attention farm and the fast farm (learn=True) now skip 'avoid' buckets and use the better vehicle per
+  token once proven. Guardrails: avoid needs >= 6 decisions over >= 2 pools and >= 2 days with avg < 0 and < 40% won;
+  vehicle needs >= 3 decisions each. Nothing acts yet (0 decisions with conditions recorded).
+- First readings from today's rebuilt decisions (thin, not acted on): held < 2h avg +0.79% (4), 2-8h +0.10% (3),
+  > 8h -0.63% (1); BRK.Bx unhedged LP +1.11% (3) vs LP + SOL short +0.57% (1).
+- Dry run on a copy: books run, features recorded (SOL-HYPE: spike 2.7x, story 12); live_paper restarted.
