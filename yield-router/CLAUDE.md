@@ -41,6 +41,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
 - tracker.py: hourly GitHub Action (workflow on the default branch) -> long-term books (plan_engine.py, plan.json),
   SOL allocator book, attention LP, narrative watch, bad-news and pump shorts, runner post-mortem -> tracker_data/status.md.
-- Scheduled tasks: improvement cycle every 3h (trend finder first), daily review 01:24 UTC (report to the owner).
+- Scheduled tasks: improvement cycle every 3h at :33 (trend finder first, operator adjustment check), overnight
+  trend-finder lab every 3h at :03 (hours 2,5,8,...: scoreboard live/trend_scoreboard.md, one measured fix, keep only if
+  it catches more runners without more false links), daily review 01:24 UTC. Both cycles re-dispatch the hourly
+  tracker when GitHub skips it (> 75 min since the last run).
 - Key tools: fast_replay.py (replay the fast watch on runners), theme_linker.py, narrative_scan.py, runner_postmortem.py,
   shadow.py (`segments`, `blocked`), blind_test.py (no-tool decision tests), longterm_allocator.py, rotation_backtest.py.
