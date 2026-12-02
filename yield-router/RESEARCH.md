@@ -1442,3 +1442,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   liquidity floor today. Scan time 141 s (runs every ~20 min).
 - Viral watch bought two different GROKTIMUS mints linking the same @elonmusk post (14:19, 14:24): duplicate exposure.
   Now one viral buy per post URL and per name; the two open positions stay (each $39-40).
+
+## 2026-12-02 audit 14:49
+- HIGH operator day -$13.18 (as of the 14:00 mark): no new bug. Breakdown: NVDA trend perp long 153.57 -> 150.92 at 2x
+  on ~$150 margin (~-$5.2); attention-farm handover at 14:00 closed the hourly farm's SOL-HYPE LP + SOL short entered at
+  13:00 (-$2.04: entry and exit costs of a holding the 5-min farm made redundant; one-off); the 5-min farm's ANT-USDC was
+  -$2.7 at that mark (now $702.25, +$8.06); profit-lock exits and zone churn (-$0.3) and the 06:00 lock-margin bug net of
+  its credit. Value now $992.33 with the 5-min farm's latest mark (-$7.7 on the day).
+- MED duplicates (GROKTIMUS x2): known, fixed in code at 14:30 (one viral buy per post/name); positions run to their exits.
+- MED 06:00/09:00 jumps: the known lock bug and its credit. Tracker ran 14:38 (watchdog). No restart needed.
