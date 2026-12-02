@@ -77,7 +77,8 @@ FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'w
           'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture', 'bluesky': 'social',
           'mastodon': 'social', 'tiktok': 'social', 'lemmy': 'forum', 'coinmarketcap search': 'markets', 'runner words': 'markets',
           'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors',   # investors: trend_pulse.py (12-02)
-          'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment'}
+          'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment',
+          'wikipedia spike': 'search', 'scheduled event': 'calendar'}   # trend_pulse.wiki_spikes / events (12-02)
 
 
 def extra_feeds():
@@ -198,6 +199,13 @@ def topics():
                 example.setdefault(p, f'{feed}: {text[:90]}')
     except Exception as e:
         print('trend pulse feeds:', e, file=sys.stderr)
+    spike_x = {}
+    try:                                   # Wikipedia pages far above their own normal (trend_pulse.wiki_spikes, 12-02)
+        for topic, views, x, art in TP.wiki_spikes():
+            src[topic].add('wikipedia spike'); count[topic] += 2; spike_x[topic] = x
+            example.setdefault(topic, f'Wikipedia: {art.replace("_", " ")} {views:,} views yesterday ({x:.0f}x its normal)')
+    except Exception as e:
+        print('wiki spikes:', e, file=sys.stderr)
     for geo in ('US', 'GB'):
         for title, traffic, heads in google_trends(geo):
             ps = {title.lower()} | phrases(title) | set().union(*[phrases(h) for h in heads[:2]]) if heads else {title.lower()} | phrases(title)
@@ -233,6 +241,7 @@ def topics():
         score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2
         score += 2 * (posts[p] >= 1e5) + (posts[p] >= 2e4) + 2 * ('know your meme' in s)   # social virality, not just press
         score += 3 * (velocity[p] >= 3)                   # mentions >= 3x in 24h (ApeWisdom): attention arriving, not standing
+        score += 2 * (spike_x.get(p, 0) >= 5) + 2 * (spike_x.get(p, 0) >= 30)   # Wikipedia views jumped vs a week ago
         score += 3 * sum(min(2.0, max(0.5, weights.get(x, 1.0))) - 1 for x in s)   # sources that found past runners count more
         neg, pos = tone[p]
         if len(fams) >= 2 or count[p] >= 3 or 'know your meme' in s or 'runner words' in s:   # a newly confirmed meme counts on its own
@@ -240,6 +249,19 @@ def topics():
             ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''), posts=posts[p],
                                viral_meme='know your meme' in s or posts[p] >= 1e5, velocity=round(velocity[p], 1),
                                negative=neg > pos, tone=f'{pos} positive / {neg} negative words', related=related))
+    try:                                   # scheduled events in the next 72h (trend_pulse.events, 12-02): boost or add their topic
+        import datetime as dt2
+        now_d = dt2.datetime.now(dt2.timezone.utc).date()
+        for e in TP.events([r['topic'] for r in sorted(ranked, key=lambda r: -r['score'])[:15]]):
+            days = (dt2.date.fromisoformat(e['date']) - now_d).days
+            if days > 3: continue
+            et = e['topic'].lower(); hit = next((r for r in ranked if r['topic'] == et or et in r['topic'] or r['topic'] in et), None)
+            note = f"scheduled: {e['event']} on {e['date']}"
+            if hit: hit['score'] += 3; hit['sources'] = sorted(set(hit['sources']) | {'scheduled event'}); hit['event'] = dict(e, in_days=days)
+            else: ranked.append(dict(topic=et, score=8.0, sources=['scheduled event'], families=['calendar'], mentions=1, example=note, posts=0,
+                                     viral_meme=False, negative=False, tone='', related=[], event=dict(e, in_days=days)))
+    except Exception as e:
+        print('events:', e, file=sys.stderr)
     ranked.sort(key=lambda r: -r['score'])
     # drop single words already covered by a stronger 2-word topic
     out, seen = [], set()

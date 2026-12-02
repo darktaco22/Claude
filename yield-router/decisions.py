@@ -168,7 +168,20 @@ def learn_short(trades):
         enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
         ages[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
                        verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
-    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, trades=len(trades))
+    E = defaultdict(list)                        # scheduled event behind the topic at the buy (12-02): does buying ahead of it pay?
+    for t in trades:
+        f = t.get('feat') or {}
+        if 'event' in f:
+            try: dd = (time.mktime(time.strptime(f['event'], '%Y-%m-%d')) - t.get('t_in', t['t_out'])) / 86400 if f['event'] else None
+            except Exception: dd = None
+            E['no event' if dd is None else 'event within 1 day' if dd <= 1 else 'event in 2-3 days'].append(t)
+    events = {}
+    for k, xs in E.items():
+        r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+        enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
+        events[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
+                         verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'

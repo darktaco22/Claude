@@ -174,3 +174,96 @@ if __name__ == '__main__':
     print(f'{len(C)} phrases from the fast sources in {time.time() - t0:.0f}s')
     for p, o in sorted(C.items(), key=lambda kv: (-len(kv[1]['fams']), -kv[1]['velocity']))[:25]:
         print(f"  {p:35} {', '.join(sorted(o['feeds']))}" + (f"  velocity {o['velocity']:.1f}x" if o['velocity'] else ''))
+
+
+# ---------- Wikipedia view spikes (owner 12-02, "Add both"): a page jumping far above its own normal is the cleanest
+# "this just went viral" alarm (Fiona the hippo: 60-90 views/day -> 84k on 11-19, 124k on 11-20, the day her coin
+# launched). Wikimedia publishes yesterday's top-1,000 pages (floor ~7k views/day); a page with >= 20k views that was
+# not in the list a week earlier, or is >= 5x its views then, has spiked. Two requests a day, cached.
+SPIKES = os.path.join(HERE, 'live', 'wiki_spikes.json')
+WIKI_SKIP = re.compile(r'^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:|Talk:|User:|Template:|Category:|Deaths_in_|List_of_|\d{4}_in_|XXX|Cleopatra)', re.I)
+
+
+def _wiki_top(day):
+    import urllib.request
+    url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{day.strftime('%Y/%m/%d')}"
+    for wait in (0, 5, 20):
+        time.sleep(wait)
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'paper-trend-research/1.0'})
+            d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+            return {a['article']: a['views'] for a in d['items'][0]['articles']}
+        except Exception:
+            continue
+    return None
+
+
+def wiki_spikes():
+    """[(topic, views, x_vs_week_ago, article)] for yesterday (UTC); cached per day in live/wiki_spikes.json."""
+    import datetime as dt
+    y = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=1)
+    try:
+        C = json.load(open(SPIKES))
+        if C.get('day') == str(y): return C['spikes']
+    except Exception: pass
+    now_l, ago = _wiki_top(y), _wiki_top(y - dt.timedelta(days=7))
+    if not now_l or not ago: return []
+    floor = min(ago.values())
+    out = []
+    for art, v in now_l.items():
+        if v < 20000 or WIKI_SKIP.search(art): continue
+        x = v / ago.get(art, floor)
+        if art not in ago or x >= 5:
+            name = html.unescape(art.replace('_', ' '))
+            base, _, desc = name.partition(' (')                 # 'Fiona (hippopotamus)' -> 'fiona hippopotamus'
+            topic = (base + (' ' + desc.rstrip(')') if desc and len(base.split()) == 1 else '')).lower()
+            out.append((topic, v, round(x, 1), art))
+    out.sort(key=lambda r: -r[2])
+    json.dump(dict(day=str(y), spikes=out[:40]), open(SPIKES, 'w'))
+    return out[:40]
+
+
+# ---------- Scheduled events (owner 12-02, "Add both"): attention is predictable around dated events (a memorial or
+# celebration of life, a launch, premiere, release, keynote, trial verdict, vote). Every 3h, Google News headlines for
+# the top topics + the entertainment feeds go to the model, which returns events in the next 14 days with a date.
+# An event within 72h boosts its topic (narrative_scan.topics) so its coins are linked and watched before the day.
+EVENTS = os.path.join(HERE, 'live', 'events.json')
+EVENT_PROMPT = """From these news headlines and snippets (today is {today} UTC, a {weekday}), list SCHEDULED future events in the next 14 days that
+the public will pay attention to: memorials / celebrations of life / funerals, launches, product releases, premieres,
+album / game / film releases, keynotes, award shows, big sports finals, trial verdicts, votes, listings, earnings.
+Only events with a date you can tell from the headline (exact date, weekday or 'tomorrow' -> convert to YYYY-MM-DD).
+
+HEADLINES:
+{heads}
+
+Reply with ONLY a JSON list of {{"topic": "<2-4 word name people use>", "event": "<under 10 words>", "date": "YYYY-MM-DD"}}."""
+
+
+def events(top_topics=(), every_h=3):
+    """Upcoming dated events, cached in live/events.json and refreshed every `every_h` hours."""
+    import datetime as dt, subprocess
+    try: C = json.load(open(EVENTS))
+    except Exception: C = dict(t=0, events=[])
+    today = dt.datetime.now(dt.timezone.utc).date()
+    if time.time() - C.get('t', 0) < every_h * 3600:
+        return [e for e in C['events'] if e.get('date', '') >= str(today)]
+    heads = []
+    GENERIC = ['celebration of life', 'memorial service this week', 'premiere date', 'launch date', 'release date this week',
+               'livestream event', 'keynote this week', 'verdict expected']   # events outside today's topics (Fiona's memorial)
+    for t in list(top_topics)[:15] + GENERIC:  # Bing News RSS: headline + the article's first lines, which carry the date
+        x = SS.get('https://www.bing.com/news/search?q=' + re.sub(r'\s+', '+', t) + '&format=rss', js=False) or ''
+        heads += [html.unescape(f'{h} | {d}')[:300] for h, d in re.findall(r'<item>.*?<title>(.*?)</title>.*?<description>(.*?)</description>', x, re.S)[:6]]
+        time.sleep(0.3)
+    heads += [text for feed, text, _, _ in culture_feeds() if feed == 'entertainment news'][:60]
+    heads = list(dict.fromkeys(heads))[:260]
+    try:
+        import theme_linker as TL
+        os.makedirs(TL.ROOM, exist_ok=True)
+        r = subprocess.run(['claude', '-p', '--model', TL.MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                           input=EVENT_PROMPT.format(today=today, weekday=today.strftime('%A'), heads='\n'.join('- ' + h for h in heads)), capture_output=True, text=True, cwd=TL.ROOM, timeout=240)
+        txt = json.loads(r.stdout)['result']; ev = json.loads(txt[txt.index('['):txt.rindex(']') + 1])
+        ev = [e for e in ev if isinstance(e, dict) and re.match(r'\d{4}-\d{2}-\d{2}$', str(e.get('date', ''))) and str(today) <= e['date'] <= str(today + dt.timedelta(days=14))]
+    except Exception:
+        ev = C.get('events', [])
+    C = dict(t=time.time(), events=ev); json.dump(C, open(EVENTS, 'w'), indent=1)
+    return ev

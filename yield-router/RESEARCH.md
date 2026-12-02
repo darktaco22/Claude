@@ -1465,3 +1465,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   72h, all name words in the headline, crypto listing/price pages excluded, short or plain-English one-word names
   skipped) -> topic 'news: <name>'. Tests: Fiona 10, Groktimus 17, Spotify Wrapped 87; Jellykit 0 (CryptoRank pages
   excluded), Warren Currency 0, Pois 0 (was matching 'POIs'), Useless 0 (was matching 'useless muscle'), Pepe/Bonk 0.
+
+## 2026-12-02 18:40 Wikipedia view spikes + scheduled events (owner: "Add both")
+- wiki_spikes: Wikimedia daily top-1,000 (floor ~7k views) vs a week earlier, 2 requests/day cached. 12-01 spikes:
+  Michael Caine 2.1M views (299x), his filmography 70x, Haloti Ngata 63x, Warren Buffett 47x, Star Wars: Starfighter 17x,
+  Voltron film 9.5x, Chuck Schumer 8.8x. In the scan they add the 'search' family; Buffett / Caine rank #1-2.
+- events: Google News headlines carry no dates; Bing News RSS snippets do ("Dec. 5 at 11 a.m."). The model reads ~260
+  headlines + snippets (top-15 topics + generic upcoming-event searches) and returns dated events: Fiona the hippo
+  celebration of life 2026-12-05 (found by the generic search, not a topic), Anthropic IPO first lockup expiry 12-15.
+  Events within 72h boost / add their topic; buys record the date; learn_short 'events' table.
+- Full scan now 38 s for topics (206 topics); events refresh every 3h.

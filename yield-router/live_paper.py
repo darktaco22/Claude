@@ -402,7 +402,7 @@ def fast_watch(S):
         age_h = (now() - (S.get('topic_first') or {}).get(topic, now())) / 3600
         feat = dict(cap_tier=__import__('shadow').cap_tier(t.get('mcap')), fresh=age_h < 3, topic_age_h=round(age_h, 1), c5=round(c5, 1), coin_age_h=coin_age_h(t),
                     organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), topic=topic,
-                    trend_state=(S.get('topic_states') or {}).get(topic, 'unlabelled'))
+                    trend_state=(S.get('topic_states') or {}).get(topic, 'unlabelled'), event=(S.get('sched') or {}).get(topic))
         kind = 'lowcap' if low else 'fast'
         verdict, mult = short_lesson(S, kind, feat)
         if verdict == 'avoid': event(S, f'skip {why}: lessons say {kind} / {feat["cap_tier"]} / {"fresh" if feat["fresh"] else "older"} news loses'); continue
@@ -671,6 +671,7 @@ def scan(S):
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
+    S['sched'] = {t['topic']: t['event']['date'] for t in nar['topics'][:40] if t.get('event')}   # topics with an event in 72h
     try:                                                # real trend vs noise (owner 12-02): confirmed / rising / fading / noise
         import trend_pulse as TP
         S['topic_states'] = {t['topic']: t['state'] for t in TP.label([dict(t) for t in nar['topics'][:40]])}

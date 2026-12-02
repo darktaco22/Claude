@@ -105,6 +105,14 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   name word in the headline (crypto listing / price pages excluded, short or plain-English single names skipped) makes
   it a 'news: <name>' topic. Test: Fiona the Hippo 10, Groktimus 17 (Tesla/SpaceX robot), Spotify Wrapped 87;
   Jellykit, Warren Currency, Pois, Pepe, Bonk, Useless 0.
+- Owner 12-02 ("Add both"): (1) trend_pulse.wiki_spikes: yesterday's Wikipedia top-1,000 vs a week earlier; a page with
+  >= 20k views that was absent then (or >= 5x) is a 'wikipedia spike' topic (+2, +4 at >= 30x; 12-02: Michael Caine 299x,
+  Warren Buffett 47x; Fiona the hippo would have fired 11-19). (2) trend_pulse.events: every 3h Bing News headlines +
+  snippets for the top 15 topics plus generic 'upcoming event' searches (celebration of life, premiere, launch, release,
+  keynote, verdict) go to the model, which returns dated events in the next 14 days (live/events.json); an event within
+  72h boosts its topic (+3) or adds it (score 8), so its coins are linked before the day. Buys record the event date;
+  learn_short has an 'events' table (event within 1 day / 2-3 days / none). First finds: Fiona the hippo celebration of
+  life 12-05; Anthropic IPO first lockup expiry 12-15 (ANT pools).
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
