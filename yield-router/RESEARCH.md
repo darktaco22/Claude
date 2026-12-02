@@ -1284,3 +1284,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   SOL, so their ticks don't line up; the fade exit at 09:14 sold at a noisy low ($993.98 vs ~$998 average). Then
   unhedged ZEC -$7 (price) and two switches (~$3). For the next improvement cycle / audit: (1) mark the hedged LP with
   one consistent SOL price, (2) switch on a smoother fee pace (two checks in a row), both with evidence first.
+
+## 2026-12-02 improvement cycle 12:33
+- Bug: the profit lock re-fired at 12:00 when its 6h pause ended (peak still $1,005.86 from 04:00, value $991.70),
+  closing the ZEC and JUP zone trades opened in that same run (-$0.09 each, entry costs only). It would re-fire every
+  6h for the rest of the day and keep the attention farm out. Fix: a fired lock resets the peak to the current value;
+  one-off reset of the stale peak (fix_1202c). Dry run with the pause over: zones + farms enter normally, no lock.
+- Tracker watchdog in live_paper fired at 12:01 (81 min since the last run): works.
+- Books: operator $991.70 (-$8.30 today); carry book $999.38; spread3 $999.17, fast_switch $999.34, unhedged $1,010.84,
+  trend_lp $1,011.73; fast farm $991.34 (-$8.66). Below $1/day on all but unhedged/trend_lp (running since 12-01).
+- Berkshire: no BRK.Bx position anywhere now (operator out 06:00 ~+$5, fast farm out 09:14 on fade). Lead story is
+  'huang' (NVDA perp long, $153.57 -> $153.39, stop $145.89).
+- Short-term: no trades since Huss (-$13.40). Shadows: 0 finished. Runners: SLOP, geeg (liquidity floor).

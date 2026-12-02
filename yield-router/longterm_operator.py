@@ -105,6 +105,8 @@ def run(state, lend_apy):
     if O['last_t'] == now: return notes
     if not O.get('fix_1202'):
         O['farm_attention']['skip'] = {}; O['fix_1202'] = True     # BRK.Bx ban from the 12-02 02:00 exit bug
+    if not O.get('fix_1202c'):
+        O['peak'] = value(O); O['fix_1202c'] = True     # reset the stale 06:00 peak (see the lock below)
     if not O.get('fix_1202b'):     # 12-02 06:00 profit lock dropped the BRK.Bx-SOL SOL-short margin ($66.15 at 04:00, SOL flat
         O['cash'] += 65.50; O['fix_1202b'] = True; O['days']['2026-12-02'] = O['days'].get('2026-12-02', 0) + 65.50   # 72.4 -> 72.4 by 06:00) less the short's close cost: credit it back
     hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
@@ -197,6 +199,8 @@ def run(state, lend_apy):
             O['cash'] += (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
         O['cash'] += O['farm_attention']['cash']; O['farm_attention']['cash'] = 0.0
         O['derisk_until'] = now + 6 * 3600
+        O['peak'] = value(O)       # the lock has done its job: measure the next lock from here (audit 12-02 12:33: an unchanged
+                                   # peak re-fired the lock every time the pause ended, closing zone trades opened that same run)
         notes.append(f"[operator] profit lock: value ${value(O):,.2f} fell under ${lock:,.2f} (half of the best ${gain:.2f} gain); "
                      "closed the unhedged farm and zone trades, risky parts paused 6h")
     O['peak'] = max(O['peak'], value(O))

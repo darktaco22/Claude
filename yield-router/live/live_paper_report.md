@@ -1,19 +1,19 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 13.3 h. Updated 12-02 09:33 UTC.
+Started 12-01 20:14 UTC, running 16.3 h. Updated 12-02 12:34 UTC.
 
-**Value $993.69** (P&L -6.31 net of $0 deposits): working $688.43, banked $1.19, 6 open, lending interest $0.06. Closed trades 2, won 1 (50%), realized $-12.27.
+**Value $988.80** (P&L -11.20 net of $0 deposits): working $688.43, banked $1.21, 6 open, lending interest $0.08. Closed trades 2, won 1 (50%), realized $-12.27.
 Market: SOL $72.38 vs 20-day avg $72.48 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)
-Last scan: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: warren buffett, michael caine, huang, jensen, jensen huang, trump, binance, zcash, anthropic, robinhood
+Last scan: 13 legit coins, market cold; 755 narrative coins, 6 pass. Topics: warren buffett, michael caine, trump, huang, jensen, jensen huang, review, chuck schumer, ergo, amazon
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| jobcoin | fast | 12-01 20:28 | $50 | +9.2% | fast theme 'AI wave (artificial intelligence)': buy instead of getting |
-| CLAUDIA | narrative | 12-01 21:48 | $50 | +3.8% | topic 'claude' (name stem matches 'claude') |
-| SAPLING | fast | 12-01 23:05 | $50 | -6.8% | fast theme 'zcash': Sapling [Sapling is a Zcash-native launchpad; Zcas |
-| LINK | narrative | 12-02 00:51 | $49 | +0.1% | topic 'chainlink' (name) |
-| SIB | narrative | 12-02 01:15 | $49 | +7.5% | topic 'viral X post' (viral linked X post) |
-| ZEC | narrative | 12-02 03:08 | $49 | -1.2% | topic 'zcash' (name) |
+| jobcoin | fast | 12-01 20:28 | $50 | +7.8% | fast theme 'AI wave (artificial intelligence)': buy instead of getting |
+| CLAUDIA | narrative | 12-01 21:48 | $50 | +5.2% | topic 'claude' (name stem matches 'claude') |
+| SAPLING | fast | 12-01 23:05 | $50 | -10.0% | fast theme 'zcash': Sapling [Sapling is a Zcash-native launchpad; Zcas |
+| LINK | narrative | 12-02 00:51 | $49 | +0.4% | topic 'chainlink' (name) |
+| SIB | narrative | 12-02 01:15 | $49 | -0.8% | topic 'viral X post' (viral linked X post) |
+| ZEC | narrative | 12-02 03:08 | $49 | +0.0% | topic 'zcash' (name) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -22,22 +22,6 @@ Last scan: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: war
 
 ## Events
 
-- 12-01 23:19 coin of the day: 'si claudia' (theme 'anthropic') is now a topic for 48h
-- 12-01 23:19 coin of the day: 'buffettcoin' (theme 'buffett') is now a topic for 48h
-- 12-01 23:19 coin of the day: 'rip warren buffet' (theme 'warren') is now a topic for 48h
-- 12-01 23:19 coin of the day: 'xmas inu' (theme 'christmas') is now a topic for 48h
-- 12-01 23:19 scan #9: 16 legit coins, market cold; 774 narrative coins, 3 pass. Topics: michael caine, schumer, trump, huang, zcash, jensen
-- 12-01 23:22 live paper session start (value $982.77)
-- 12-01 23:29 live paper session start (value $983.75)
-- 12-01 23:42 scan #10: 17 legit coins, market cold; 766 narrative coins, 5 pass. Topics: warren buffett, michael caine, schumer, trump, huang, zcash
-- 12-02 00:05 scan #11: 15 legit coins, market cold; 703 narrative coins, 3 pass. Topics: warren buffett, michael caine, trump, schumer, huang, jensen
-- 12-02 00:29 coin of the day: 'warren currency' (theme 'warren buffett') is now a topic for 48h
-- 12-02 00:29 scan #12: 13 legit coins, market cold; 700 narrative coins, 2 pass. Topics: warren buffett, michael caine, trump, schumer, college, huang
-- 12-02 00:36 live paper session start (value $984.53)
-- 12-02 00:51 BUY narrative LINK $49 at 8.90448 (impact 0.00%) - topic 'chainlink' (name)
-- 12-02 00:51 scan #13: 14 legit coins, market cold; 740 narrative coins, 3 pass. Topics: trump, huang, michael caine, schumer, warren buffett, zcash
-- 12-02 01:13 live paper session start (value $985.00)
-- 12-02 01:15 BUY narrative SIB $49 at 9.24931e-05 (impact 0.00%) - topic 'viral X post' (viral linked X post)
 - 12-02 01:15 scan #14: 15 legit coins, market cold; 755 narrative coins, 6 pass. Topics: warren buffett, trump, michael caine, anthropic, schumer, huang
 - 12-02 01:38 scan #15: 16 legit coins, market cold; 766 narrative coins, 4 pass. Topics: warren buffett, trump, michael caine, anthropic, schumer, huang
 - 12-02 02:00 scan #16: 12 legit coins, market cold; 754 narrative coins, 4 pass. Topics: warren buffett, trump, michael caine, anthropic, schumer, huang
@@ -82,3 +66,19 @@ Last scan: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: war
 - 12-02 09:14 [carry fast farm] left BRK.Bx-SOL: trading fading (last hour 21% of the 24h pace)
 - 12-02 09:14 [carry fast farm] into ZEC-USDC LP (unhedged): 84% APR expected
 - 12-02 09:31 scan #36: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: warren buffett, michael caine, huang, jensen, jensen huang, trump
+- 12-02 09:33 live paper session start (value $993.69)
+- 12-02 09:52 scan #37: 13 legit coins, market cold; 686 narrative coins, 5 pass. Topics: warren buffett, michael caine, trump, huang, jensen huang, binance
+- 12-02 10:14 scan #38: 11 legit coins, market cold; 707 narrative coins, 7 pass. Topics: warren buffett, huang, michael caine, jensen huang, ergo, trump
+- 12-02 10:30 [carry fast farm] left ZEC-USDC: trading fading (last hour 30% of the 24h pace)
+- 12-02 10:30 [carry fast farm] into SOL-HYPE LP + SOL short: 86% APR expected
+- 12-02 10:35 scan #39: 14 legit coins, market cold; 671 narrative coins, 5 pass. Topics: warren buffett, michael caine, huang, jensen huang, trump, ergo
+- 12-02 10:57 scan #40: 13 legit coins, market cold; 756 narrative coins, 5 pass. Topics: warren buffett, huang, michael caine, jensen huang, trump, ergo
+- 12-02 11:02 [carry fast farm] switched out of SOL-HYPE
+- 12-02 11:02 [carry fast farm] into ANT-USDC LP (unhedged): 112% APR expected
+- 12-02 11:18 scan #41: 16 legit coins, market cold; 781 narrative coins, 5 pass. Topics: warren buffett, huang, michael caine, jensen huang, trump, ergo
+- 12-02 11:24 chunk budget reached; value $986.29. RELAUNCH
+- 12-02 11:24 live paper session start (value $986.29)
+- 12-02 11:40 scan #42: 16 legit coins, market cold; 773 narrative coins, 7 pass. Topics: warren buffett, michael caine, trump, huang, jensen, jensen huang
+- 12-02 12:01 scan #43: 17 legit coins, market cold; 756 narrative coins, 7 pass. Topics: warren buffett, trump, huang, jensen, jensen huang, michael caine
+- 12-02 12:01 tracker watchdog: last run 81 min ago, dispatched
+- 12-02 12:24 scan #44: 13 legit coins, market cold; 755 narrative coins, 6 pass. Topics: warren buffett, michael caine, trump, huang, jensen, jensen huang
