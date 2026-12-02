@@ -165,7 +165,7 @@ def viral_dims(f):
             'post age': 'unknown' if pa is None else 'under 6h' if pa < 6 else '6-24h' if pa < 24 else 'over 24h',
             'coin 1h move': 'under +30%' if c1 < 30 else '+30-100%' if c1 < 100 else 'over +100%',
             'market cap': f.get('cap_tier') or 'unknown',
-            'creator': 'serial launcher (waived)' if f.get('override') else 'normal',
+            'creator wallet': 'mass launcher (> 50 launches)' if f.get('override') else 'normal',
             'momentum at signal': 'dipping' if f.get('dipping') else 'rising'}
 
 

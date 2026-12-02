@@ -11,8 +11,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   news finder and the coin-to-theme matching is the top priority, every day.
 - Coins rarely use exact names: match by meaning (Claudia -> Claude, GTA -> Grand Theft Auto, ALFRED -> Michael Caine),
   spin-offs of the coin of the day (SI Claudia), abbreviations. Generic words (memes, coin, official) never match alone.
-- Keep the safety checks (owner likes them): mint/freeze off, no serial launchers (> 50 tokens; waived for a linked
-  X post over 1M views, owner 12-02), organic buyers,
+- Keep the safety checks (owner likes them): mint/freeze off, creator holds <= 10% of supply (owner 12-02: judge creators
+  by supply held, not launch count; launchpad bot wallets show thousands of launches), organic buyers,
   holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
 - Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
 - Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 + ~$750 weekly, sizes as % of the
@@ -71,10 +71,12 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Owner 12-02: "don't forget memes, pop culture references, and entertainment": trend_pulse.culture_feeds adds YouTube
   trending (kworb), Spotify US daily chart (kworb), entertainment headlines (Google News Entertainment, TMZ, Variety,
   Deadline, Billboard, Rolling Stone, IGN) and Know Your Meme to the pulse and the full scan (family 'entertainment').
-- Owner 12-02: "Allow viral posts over 1M views to override the serial launcher rule." If any X post the coin links
-  (its X field, DexScreener socials, or its description) has >= 1M views, the 'creator launched > N tokens' check is
-  waived (narrative_scan.VIRAL_OVERRIDE; live_paper.viral_views in the fast watch). Only that check: mint/freeze,
-  liquidity, top holders, organic and price-impact checks still apply. (Jellykit 12-02: 16.4M views, 2,472 launches.)
+- Owner 12-02: "Judge creators by supply held instead of launch count." The launch-count (serial launcher) check is gone
+  from every path (narrative_scan.checks, live_paper fast / low-cap / viral): instead the creator must hold <= 10% of
+  supply (live_paper.CREATOR_MAX; narrative presets dev_pct 10 loose / 5 strict; Jupiter devBalancePercentage, missing
+  = 0%). Today's three biggest runners (Warren 5,301 launches, SLOP 7,794, Jellykit 2,472) all had creators holding 0%.
+  The launch count is still recorded (viral learner: 'creator wallet: mass launcher') so the data can show its effect.
+  (This replaces the earlier 1M-view override of the serial-launcher rule; 1M+ views still counts as a viral post.)
 - Owner 12-02 ("Yes build the viral watch"): live_paper.viral_watch every 60 s reads the X posts linked by coins climbing
   Jupiter's 5m/1h lists, pump.fun live streams and DexScreener boosts (X field, DexScreener socials, pump.fun
   description); a post >= 1M views or >= 5,000 likes = 'viral X post' buy (kind 'viral', 3 slots, 4%, -25% stop, 12%

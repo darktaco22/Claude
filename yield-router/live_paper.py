@@ -214,6 +214,10 @@ def add_shadows(S, nar):
 
 # ---------- fast theme watch: catch a coin tied to a top topic in its first minutes (CLAUDIA, 12-01: +118% in 15 min) ----------
 STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
+# Owner 12-02: "Judge creators by supply held instead of launch count." Launchpad bot wallets show thousands of launches
+# (today's top runners: Warren 5,301, SLOP 7,794, Jellykit 2,472, all holding 0%); what can dump on us is supply the
+# creator still holds. Every buy path: creator holds <= 10% of supply (Jupiter devBalancePercentage; missing = 0%).
+CREATOR_MAX = 10.0
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
 # something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic
@@ -235,7 +239,7 @@ def low_cap_checks(t, a):
                              (f"liquidity ${liq:,.0f} < ${need:,.0f}", liq < need),
                              (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
                              (f"organic buys 1h ${ob:,.0f} (need ${org_need:,.0f}, >= sells ${osl:,.0f})", not org_ok),
-                             (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
+                             (f"creator holds {a.get('devBalancePercentage') or 0:.0f}% of supply", (a.get('devBalancePercentage') or 0) > CREATOR_MAX)) if bad]
 
 
 from theme_linker import stems, theme_of, STOP4   # shared with the hourly tracker (flow_book.py)
@@ -335,10 +339,7 @@ def fast_watch(S):
                                   (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
                                   (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
                                   (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
-                                  (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
-        if fails and all(f.startswith('creator launched') for f in fails) and viral_views(m, t) >= 1_000_000:
-            event(S, f"serial-launcher check overridden for {sym}: linked X post has {viral_views(m, t):,.0f} views (owner rule: > 1M)")
-            fails = []
+                                  (f"creator holds {a.get('devBalancePercentage') or 0:.0f}% of supply", (a.get('devBalancePercentage') or 0) > CREATOR_MAX)) if bad]
         if fails:
             event(S, f'skip {why}: ' + ', '.join(fails))
             if len(SH or {}) < 150:        # measure the safety checks: would the blocked theme coins have paid?
@@ -385,7 +386,7 @@ def safety_fails(t, a, low):
                              (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
                              (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
                              (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
-                             (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
+                             (f"creator holds {a.get('devBalancePercentage') or 0:.0f}% of supply", (a.get('devBalancePercentage') or 0) > CREATOR_MAX)) if bad]
 
 
 def _json_get(url, timeout=12):
@@ -460,8 +461,7 @@ def viral_watch(S):
         why = (f"viral X post: {t.get('name')} ({sym}) linked post by @{best.get('author')} {best.get('views') or 0:,.0f} views / "
                f"{best.get('likes') or 0:,.0f} likes \"{(best.get('text') or '')[:60]}\"; +{c5:.0f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
         fails = safety_fails(t, a, low)
-        override = (best.get('views') or 0) >= VIRAL['min_views'] and any(f.startswith('creator launched') for f in fails)
-        if (best.get('views') or 0) >= VIRAL['min_views']: fails = [f for f in fails if not f.startswith('creator launched')]   # owner rule
+        override = (a.get('devMints') or 0) > 50          # mass-launch creator wallet: recorded for the learner, not a block (owner 12-02)
         dipping = not (c5 > 0 and nb > 0)
         try: post_age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(best['created']).timestamp()) / 3600
         except Exception: post_age = None

@@ -9,7 +9,7 @@
    never loosened; the loose preset lets verified tokens >= 90 days old keep them (bridged / tokenized / issuer assets).
    Strict preset:
      mint and freeze authority disabled; liquidity >= $20k; market cap >= $50k; trading >= 30 minutes;
-     holders >= 200; top holders <= 35%; creator holds <= 5%; creator launched <= 10 other tokens (serial launchers);
+     holders >= 200; top holders <= 35%; creator holds <= 5% (owner 12-02: creators are judged by supply held, not launch count);
      Jupiter organic score >= 30; >= 15 organic buyers in 6h; organic buys >= sells (1h or 6h).
 Usage: python3 narrative_scan.py   (prints topics and qualifying coins; snapshot -> tracker_data/narrative_snapshots.jsonl)
 """
@@ -296,7 +296,6 @@ def checks(t, now, L=None):
         f"holders >= {L['holders']}": (t.get('holderCount') or 0) >= L['holders'],
         f"top holders <= {L['top']}%": (a.get('topHoldersPercentage') or 100) <= L['top'],
         f"creator holds <= {L['dev_pct']}%": (a.get('devBalancePercentage') or 0) <= L['dev_pct'],
-        f"creator launched <= {L['dev_mints']} tokens": (a.get('devMints') or 0) <= L['dev_mints'] or age_h > 24 * 30,
         f"organic score >= {L['organic']}": (t.get('organicScore') or 0) >= L['organic'],
         f">= {L['buyers6h']} organic buyers (6h)": (s6.get('numOrganicBuyers') or 0) >= L['buyers6h'],
         'buying >= selling': flow_ok,
@@ -470,8 +469,6 @@ def scan(n_topics=15, n_memes=10):
         seen.add(mint)
         tp = links[0][0] if links else dict(topic=('viral X post' if viral else 'revival'), score=6, negative=bool(tw and NEG.search(tw.get('text') or '')))
         c, age_h = checks(t, now)
-        if (tw or {}).get('views', 0) >= VIRAL_OVERRIDE:   # owner 12-02: a viral post over 1M views overrides the serial-launcher rule
-            for k in [k for k in c if k.startswith('creator launched')]: c[k] = True
         c['topic news not negative'] = not tp.get('negative')
         s1 = t.get('stats1h') or {}
         picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False), posts=tp.get('posts', 0),

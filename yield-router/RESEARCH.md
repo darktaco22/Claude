@@ -1428,3 +1428,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Even found, the serial-launcher rule would have blocked it (its linked post: 52k views, so no 1M override). Pattern:
   today's three biggest runners all came from mass-launch creator wallets (Warren 5,301 on letsbonk.fun, SLOP 7,794
   and Jellykit 2,472 on pump.fun). Near-miss shadows now measure such coins; the owner decides on any rule change.
+- 17:05 owner: "Judge creators by supply held instead of launch count." Launch-count check removed from the scan and all
+  live buy paths; creator must hold <= 10% of supply (missing = 0%). Re-test: Warren and Jellykit now pass every check
+  (SLOP only fails on its current $4k liquidity after collapsing); 11 of 100 top-traded coins fail the new check
+  (creators holding 17-81%). Launch count stays in shadow tags / viral learner as information.
