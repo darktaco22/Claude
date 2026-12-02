@@ -1,0 +1,140 @@
+"""Trend pulse: faster, wider, and able to tell a real trend from noise (owner 12-02: "our trending tracker needs to keep
+improving... getting faster and having more sources to compare what's actually trending vs what is only getting
+slight noise"; "whatever has the attention receives the volume").
+
+1. More sources (free, no login), added to the full scan (narrative_scan.topics) and to the pulse:
+   - investors: StockTwits trending symbols (with company names and a trending score), Yahoo Finance trending
+     tickers, ApeWisdom (Reddit mention counts now vs 24h ago, stocks and crypto: velocity, not just volume).
+     These carry stock stories (Buffett -> Berkshire was #1 on all three on 12-02) the crypto feeds miss.
+   - x trends: trends24.in (a second X trends source next to getdaytrends).
+   - press: Google News business and technology sections.
+2. Pulse (every 4 min inside live_paper, between the ~20 min full scans): the fast sources only; a phrase that is
+   not yet a topic becomes one at once when 2+ source families carry it, or when its mentions jumped >= 3x in 24h
+   (ApeWisdom) with >= 50 mentions. New topics go straight to the fast watch stems and the 5-min attention farm.
+3. Trend state for every topic, from its own history (live/topic_history.json, last 24h of scores; 'momentum' = score
+   change vs ~1h ago):
+   confirmed  >= 3 source families and seen for >= 30 min
+   rising     new within 2h with >= 2 families, score up >= 25% vs ~1h ago, or mentions >= 3x in 24h
+   fading     score <= 70% of its peak in the last 6h
+   noise      everything else (one family, or a blip seen once)
+   Buys record the state (feat['trend_state']); decisions.learn_short learns which states pay before anything is
+   blocked (evidence first).
+"""
+import collections, html, json, os, re, time
+import social_scan as SS
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HIST = os.path.join(HERE, 'live', 'topic_history.json')
+FAM = {'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors', 'x trends': 'social',
+       'bluesky': 'social', 'google news': 'press', 'news': 'press', 'google trends': 'search', 'wikipedia': 'search'}
+SUFFIX = re.compile(r'\b(inc|corp|corporation|co|company|holdings?|group|ltd|plc|technologies|technology|class [ab]|-)\.?$', re.I)
+
+
+def _name(title):
+    """'Berkshire Hathaway Inc. - Class B' -> 'berkshire hathaway'; 'Marvell Technology Inc' -> 'marvell technology'."""
+    n = re.split(r'\s+-\s+|,', html.unescape(title or ''))[0].strip()
+    for _ in range(3): n = SUFFIX.sub('', n).strip(' .,')
+    return n.lower()
+
+
+def investor_feeds():
+    """Yields (feed, text, weight, velocity). velocity = mentions now / 24h ago (ApeWisdom) or 0."""
+    names = {}
+    d = SS.get('https://api.stocktwits.com/api/2/trending/symbols.json')
+    for s in ((d or {}).get('symbols') or [] if isinstance(d, dict) else [])[:30]:
+        n = _name(s.get('title')); names[s.get('symbol', '').replace('.', '-')] = n
+        if n: yield 'stocktwits', n, float(s.get('trending_score') or 0), 0.0
+    d = SS.get('https://query1.finance.yahoo.com/v1/finance/trending/US?count=25')
+    for q in (((d or {}).get('finance') or {}).get('result') or [{}])[0].get('quotes', []) if isinstance(d, dict) else []:
+        n = names.get(q.get('symbol', ''))
+        if n: yield 'yahoo trending', n, 1.0, 0.0
+    for kind in ('all-stocks', 'all-crypto'):
+        d = SS.get(f'https://apewisdom.io/api/v1.0/filter/{kind}/page/1')
+        for r in ((d or {}).get('results') or [] if isinstance(d, dict) else [])[:30]:
+            m, m0 = float(r.get('mentions') or 0), float(r.get('mentions_24h_ago') or 0)
+            n = _name(r.get('name')) or r.get('ticker', '').split('.')[0].lower()
+            if n and m >= 10: yield 'apewisdom', n, m, (m / m0 if m0 else (9.0 if m >= 50 else 0.0))
+
+
+def fast_feeds():
+    """The quick sources for the pulse. Yields (feed, text, weight, velocity)."""
+    yield from investor_feeds()
+    x = SS.get('https://trends24.in/united-states/', js=False) or ''
+    for t in re.findall(r'class=trend-link[^>]*>([^<]+)<', x)[:30]: yield 'x trends', html.unescape(t), 0.0, 0.0
+    x = SS.get('https://getdaytrends.com/united-states/', js=False) or ''
+    for name in re.findall(r'<td class="main"><a[^>]*>(.*?)</a>', x)[:30]: yield 'x trends', html.unescape(name), 0.0, 0.0
+    d = SS.get('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends')
+    for t in ((d or {}).get('trends') or [] if isinstance(d, dict) else []):
+        if t.get('status') != 'stale' and t.get('displayName'): yield 'bluesky', t['displayName'], float(t.get('postCount') or 0), 0.0
+    for sec in ('', '/headlines/section/topic/BUSINESS', '/headlines/section/topic/TECHNOLOGY'):
+        x = SS.get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False) or ''
+        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
+            yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
+
+
+def phrases_of(feed, text):
+    import narrative_scan as NS
+    whole = text.lstrip('#').strip().lower()
+    if feed in ('stocktwits', 'yahoo trending', 'apewisdom'): return {whole} if len(whole) >= 3 else set()
+    ps = {p for p in NS.phrases(text) if ' ' in p}
+    if feed in ('x trends', 'bluesky') and 4 <= len(whole) <= 40 and whole not in NS.STOP: ps.add(whole)
+    return ps
+
+
+def collect(feeds):
+    """{phrase: dict(feeds, fams, weight, velocity, example)}"""
+    out = collections.defaultdict(lambda: dict(feeds=set(), fams=set(), weight=0.0, velocity=0.0, example=''))
+    for feed, text, w, v in feeds:
+        for p in phrases_of(feed, text):
+            o = out[p]; o['feeds'].add(feed); o['fams'].add(FAM.get(feed, 'social')); o['weight'] = max(o['weight'], w)
+            o['velocity'] = max(o['velocity'], v); o['example'] = o['example'] or f'{feed}: {text[:90]}'
+    return out
+
+
+def pulse(known):
+    """New topics since the last full scan. known: set of current topic strings. Returns [topic dicts]."""
+    new = []
+    for p, o in collect(fast_feeds()).items():
+        if p in known or any(p in k.split() or k in p for k in known if len(k) >= 5): continue
+        if re.search(r'\b(etf|trust|fund|index|s&p|spdr|invesco|ishares)\b', p): continue     # funds are not stories
+        hot = o['velocity'] >= 3 and o['weight'] >= 50
+        if len(o['fams']) >= 2 or hot:
+            score = 4 * min(len(o['fams']) - 1, 3) + 0.5 * (len(o['feeds']) - len(o['fams'])) + (4 if hot else 0) + 2
+            new.append(dict(topic=p, score=round(score, 1), sources=sorted(o['feeds']), families=sorted(o['fams']), example=o['example'],
+                            velocity=round(o['velocity'], 1), via='pulse'))
+    return sorted(new, key=lambda t: -t['score'])[:10]
+
+
+def _hist():
+    try: return json.load(open(HIST))
+    except Exception: return {}
+
+
+def label(topics, now=None):
+    """Adds 'state' (confirmed / rising / fading / noise) and 'velocity' to each topic dict, and saves the history."""
+    now = now or time.time(); H = _hist()
+    for t in topics:
+        h = H.setdefault(t['topic'], [])
+        h.append([int(now), t.get('score', 0)])
+        h[:] = [x for x in h if now - x[0] < 86400][-300:]
+        first = h[0][0]; ago = [s for ts, s in h if 2400 <= now - ts <= 5400]
+        peak6 = max([s for ts, s in h if now - ts <= 6 * 3600] or [0])
+        fams = len(t.get('families') or []) or (1 + int(t.get('score', 0) >= 8))
+        vel = t.get('velocity') or 0; sc = t.get('score', 0)
+        up = (sc >= 1.25 * ago[-1]) if ago else False
+        t['momentum'] = round(sc - ago[-1], 1) if ago else None     # score change vs ~1h ago
+        t['state'] = ('fading' if peak6 and sc <= 0.7 * peak6 and now - first > 3600 else
+                      'confirmed' if fams >= 3 and now - first >= 1800 else
+                      'rising' if (fams >= 2 and (now - first < 7200 or up)) or vel >= 3 else
+                      'noise')
+    for k in [k for k, v in H.items() if not v or now - v[-1][0] > 86400]: del H[k]
+    try: json.dump(H, open(HIST, 'w'))
+    except Exception: pass
+    return topics
+
+
+if __name__ == '__main__':
+    t0 = time.time(); C = collect(fast_feeds())
+    print(f'{len(C)} phrases from the fast sources in {time.time() - t0:.0f}s')
+    for p, o in sorted(C.items(), key=lambda kv: (-len(kv[1]['fams']), -kv[1]['velocity']))[:25]:
+        print(f"  {p:35} {', '.join(sorted(o['feeds']))}" + (f"  velocity {o['velocity']:.1f}x" if o['velocity'] else ''))

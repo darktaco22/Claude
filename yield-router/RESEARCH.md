@@ -1349,3 +1349,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   cash/hedged farm (anything it cannot free is 'owed' and settled from later cash), then counts the 5-min book in
   value() and stops running its own attention farm. Dry run on copies: value $991.70 -> $993.28 after the handover
   (marks), no double counting; status line shows the 5-min book. audit.py checks it (stale > 30 min, owed).
+
+## 2026-12-02 15:00 trend tracker: faster, more sources, real trend vs noise (owner request)
+- Probed free sources: StockTwits trending (200, names + score), Yahoo Finance trending (200), ApeWisdom stocks and
+  crypto (200, mentions now vs 24h ago), trends24 X trends (200), Google News business/tech (200 via redirect),
+  Kalshi (200, not added yet), Dow Jones / BBC RSS (200, not added); Reddit 403, CNBC 403, GDELT timeout.
+- trend_pulse.py: the new sources join the full scan (family 'investors'; +3 for a 3x mention jump; scan 17 s,
+  149 topics: nvidia, amazon, apple now carry the investor family) and a 4-minute pulse inside live_paper (2 s per
+  pulse). First pulse found 'marvell' (3 investor feeds, mentions 16x in 24h), 'berkshire hathaway' (StockTwits +
+  X trends + Yahoo), 'microsoft' (3x), 'supreme court', 'ayanna pressley' before the next full scan. Funds/ETFs filtered.
+- Trend state per topic (confirmed >= 3 families for 30+ min / rising / fading <= 70% of its 6h peak / noise) saved
+  in live/topic_history.json; every buy records it; learn_short has a per-state verdict (avoid only with >= 8 trades,
+  4 coins, 2 days). live_paper restarted.

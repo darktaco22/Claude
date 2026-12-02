@@ -232,11 +232,39 @@ def low_cap_checks(t, a):
 from theme_linker import stems, theme_of, STOP4   # shared with the hourly tracker (flow_book.py)
 
 
+PULSE_SEC = 240
+
+
+def trend_pulse(S):
+    """Every 4 min between full scans (owner 12-02: "getting faster"): the quick sources (investor chatter with 24h
+    velocity, two X trends sources, Bluesky, Google News top / business / tech). A new phrase carried by 2+ source
+    families (or mentions >= 3x in 24h) becomes a topic at once: fast-watch stems, theme linker list, the 5-min
+    attention farm's topic scores, and its first-seen time."""
+    t = now()
+    if t - S.get('pulse_t', 0) < PULSE_SEC or not S.get('topics40'): return
+    S['pulse_t'] = t
+    try:
+        import trend_pulse as TP
+        known = {x['topic'] for x in S['topics40']}
+        new = TP.label(TP.pulse(known), t)
+        for x in new:
+            S['topics40'].append(dict(topic=x['topic'], sources=x['sources'], example=x['example']))
+            S['topic_scores'].append(dict(topic=x['topic'], score=x['score']))
+            for k, v in stems([x['topic']]).items(): S['fast_stems'].setdefault(k, v)
+            S.setdefault('topic_first', {}).setdefault(x['topic'], t)
+            S.setdefault('topic_states', {})[x['topic']] = x['state']
+            event(S, f"pulse: new topic '{x['topic']}' ({', '.join(x['sources'])}{', mentions %.0fx in 24h' % x['velocity'] if x.get('velocity', 0) >= 3 else ''}; {x['state']})")
+    except Exception:
+        event(S, 'trend pulse error: ' + traceback.format_exc().strip().splitlines()[-1])
+
+
 def short_lesson(S, kind, feat):
     """(verdict, size multiplier) from the short-term trader's own closed trades (decisions.learn_short, refreshed each
     scan): 'avoid' skips the entry, 'favour' sizes it 1.5x. Needs >= 8 trades over >= 4 coins and >= 2 days."""
     b = (S.get('short_lessons') or {}).get('buckets', {}).get(f"{kind}|{feat.get('cap_tier')}|{'fresh' if feat.get('fresh') else 'older'}")
     v = (b or {}).get('verdict', 'learning')
+    sv = ((S.get('short_lessons') or {}).get('states', {}).get(feat.get('trend_state')) or {}).get('verdict')   # trend state (12-02)
+    if sv == 'avoid': v = 'avoid'
     return v, 1.5 if v == 'favour' else 1.0
 
 
@@ -293,7 +321,8 @@ def fast_watch(S):
             continue
         age_h = (now() - (S.get('topic_first') or {}).get(topic, now())) / 3600
         feat = dict(cap_tier=__import__('shadow').cap_tier(t.get('mcap')), fresh=age_h < 3, topic_age_h=round(age_h, 1), c5=round(c5, 1),
-                    organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), topic=topic)
+                    organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), topic=topic,
+                    trend_state=(S.get('topic_states') or {}).get(topic, 'unlabelled'))
         kind = 'lowcap' if low else 'fast'
         verdict, mult = short_lesson(S, kind, feat)
         if verdict == 'avoid': event(S, f'skip {why}: lessons say {kind} / {feat["cap_tier"]} / {"fresh" if feat["fresh"] else "older"} news loses'); continue
@@ -439,6 +468,11 @@ def scan(S):
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
+    try:                                                # real trend vs noise (owner 12-02): confirmed / rising / fading / noise
+        import trend_pulse as TP
+        S['topic_states'] = {t['topic']: t['state'] for t in TP.label([dict(t) for t in nar['topics'][:40]])}
+    except Exception:
+        event(S, 'trend states error: ' + traceback.format_exc().strip().splitlines()[-1])
     TF = S.setdefault('topic_first', {})                # when each topic first appeared: 'as soon as it sees news' (owner 12-02)
     for t in S['topic_scores']: TF.setdefault(t['topic'], now())
     for k in [k for k, v in TF.items() if now() - v > 3 * 86400]: del TF[k]
@@ -540,6 +574,7 @@ def main():
             nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
             self_audit(S)                                    # every 15 min: money-leak checks on both traders
+            trend_pulse(S)                                   # every 4 min: new topics from the fast sources
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm

@@ -142,7 +142,17 @@ def learn_short(trades):
         enough = len(xs) >= 8 and coins >= 4 and days >= 2; avg = sum(r) / len(r)
         out[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), coins=coins, days=days, usd=round(sum(r), 2),
                       verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
-    return dict(updated=int(time.time()), buckets=out, trades=len(trades))
+    S2 = defaultdict(list)                       # by trend state at the buy: does 'noise' lose and 'confirmed' pay? (owner 12-02)
+    for t in trades:
+        st = (t.get('feat') or {}).get('trend_state')
+        if st: S2[st].append(t)
+    states = {}
+    for k, xs in S2.items():
+        r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+        enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
+        states[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
+                         verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+    return dict(updated=int(time.time()), buckets=out, states=states, trades=len(trades))
 
 
 def write(now=None, st=None):

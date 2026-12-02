@@ -60,6 +60,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   hands that capital over once (lt_operator.fast_att), counts the book's value, and no longer runs its own attention
   farm; it keeps the hedged farm, zones, trend perps and the profit lock (the 5-min book honours its pause). Keep
   live/op_attention.json committed: the GitHub tracker reads it. live/fast_farm.json stays as the $1,000 research twin.
+- Owner 12-02: "our trending tracker needs to keep improving... getting faster and having more sources to compare what's
+  actually trending vs what is only getting slight noise." trend_pulse.py: new free sources (StockTwits trending,
+  Yahoo Finance trending, ApeWisdom mention velocity for stocks and crypto, trends24 X trends, Google News business /
+  tech) in the full scan (family 'investors', +3 score for mentions >= 3x in 24h) and a 4-minute pulse in live_paper
+  that adds new topics between scans (2+ source families or a 3x mention jump). Every topic gets a state from its own
+  history: confirmed / rising / fading / noise (live/topic_history.json); buys record it and learn_short learns which
+  states pay before any are blocked. The trend lab should score the pulse: minutes it found topics before the scan.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
