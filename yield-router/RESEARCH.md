@@ -1209,3 +1209,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   5% trend stop. Dry run on a copy of state.json: runs clean.
 - audit.py reports a churn only during the 6h after it happens, not for a whole day.
 - Watchdogs: live_paper running; tracker last run 04:32 (fresh).
+
+## 2026-12-02 trend lab 05:03
+- Scoreboard started (live/trend_scoreboard.md). Runners today: SLOP +3492%, geeg +275%; both missed (no topic link,
+  both also under the $50k liquidity floor, which stays). Fast replay: theme gate on CLAUDIA/XMAS/BUFFETT +$100 on $50 each.
+- Fix tried: linker prompt says AI-culture memes ("AI slop", AI art, chatbots) ride the AI wave. SLOP ("the official
+  currency of AI slop") went from no link to AI wave 0.8 (2 of 2 runs). False links on 40 top-traded non-runners: 4
+  before, 4 after (cbBTC-Coinbase, BUFFETTCOIN, Barkshire, plus GROKSIE swapped for LMSM "larp mog slop maxx": both
+  defensible). Kept. Live trading still needs the liquidity floor, so the gain shows in shadows first.
+- Long-term: BRK.Bx-SOL still spiking (1h fees 1.9x the 24h pace); operator +$5.86 today, fast farm +$0.40,
+  unhedged research book $1,012, trend_lp $1,014.
