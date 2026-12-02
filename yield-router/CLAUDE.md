@@ -20,9 +20,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Long-term: only legitimate businesses rotate (tokenized stocks, revenue protocols, major chains:
   rotation_universe.json); memes stay with the short-term trader EXCEPT strong-community coins (NEET, USELESS) that
   hold up vs SOL and keep coming back: accumulate like SOL at support levels once attention returns, hold for the bull.
-  Owner 12-02: "add to long-term alongside NEET": ISHOESPEED (BvDo9vo..., IShowSpeed sportswear-brand coin, day one)
-  has its own $100 book (plan.json, capital_total 1000 -> 1100), same rules as NEET; levels set by hand from day-one
-  hourly lows (too young for support_levels); coins under 8 days old judge attention on hourly bars (last completed hour).
+  Owner 12-02: "add to long-term alongside NEET": STONK (6GmAFSYs..., StonkFun launchpad token, since 08-12) has its
+  own $100 book (plan.json, capital_total 1000 -> 1100), same rules as NEET, levels from support_levels. ISHOESPEED is
+  short-term only (owner: "only short term for that one"). Coins under 8 days old judge attention on hourly bars.
 - Every vehicle is a daily choice (spot, LP, LP+hedge, hedge, USDC lending), like everything else.
 - Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
   bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.

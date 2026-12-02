@@ -1679,3 +1679,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the last 7 hours). Otherwise the attention gate could never fire. NEET is unchanged (daily). Dry run: the book opens; traction now
   vol 0.41× (not firing).
 - Risk noted: day-one coin, $27k liquidity, nothing like NEET's 585-day history. Owner's pick.
+- 21:30 correction (owner: "Not ishoespeed, this one: 6GmAFSYs... Delete ishoespeed from long-term, only short term for that one"):
+  the ISHOESPEED book was removed before the hourly tracker ever opened it, and a STONK book took its place. STONK is the StonkFun launchpad token, 4 months old,
+  ~$62M mcap. Same $100 and NEET rules, with levels from support_levels: 0.0548 / 0.0439 / 0.0298 vs 0.0626. capital_total stays 1100.
+  The hourly attention check for young coins stays in.
