@@ -709,6 +709,14 @@ def scan(S, pre=None):
             if hit: x['topic'], x['link'] = hit[0], f"meaning ({hit[1]:.1f}): {hit[2]}"
     except Exception:
         event(S, 'theme linker error: ' + traceback.format_exc().strip().splitlines()[-1])
+    try:                     # second waves (12-02, Warren Currency +72% in an hour the day after its +36,000% launch): coins that
+        import shadow        # pass every check, link a live topic and are rising again, blocked only by the 24h anti-chase
+        for x in nar['picks']:   # filter (chg24h < 150), are shadow-traded so the data can say whether second waves pay
+            if (x['ok'] and x['topic'] not in ('revival',) and (x.get('chg1h') or 0) >= 15 and (x.get('chg24h') or 0) >= 150
+                    and x['mint'] not in SH and x['mint'] not in S['positions'] and len(SH) < 150):
+                shadow.add(SH, x['mint'], dict(sym=x['sym'], kind='second wave', tags=dict(second_wave=True, topic=x['topic'], chg1h=x.get('chg1h'),
+                           chg24h=x.get('chg24h'), mcap=x.get('mcap'), cap_tier=shadow.cap_tier(x.get('mcap')), age_h=x.get('age_h'))), buy_fill(x['mint'], 50))
+    except Exception: pass
     try: add_shadows(S, nar)
     except Exception: event(S, 'shadow error: ' + traceback.format_exc().strip().splitlines()[-1])
     # runners (hot market only) must also be tied to a trending topic: by name stem, else by meaning

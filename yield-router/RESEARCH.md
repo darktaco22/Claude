@@ -1530,3 +1530,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviewed today's new code (daily profit lock, banking, per-token dip re-entry, 1.3x switch rule, one-writer folders,
   background scan): no money bugs found. Loop timing: slowest 32.8 s (pulse 15 s and fast watch 15 s on slow API
   replies), scan apply 21 s, no slow-loop events. Last tracker run 15:50 (watchdog re-dispatches at 70 min).
+- 17:05 owner pasted Warren Currency again: second wave (+72% in the 16:00 hour, $423k volume, $1.04M mcap, $138k liq,
+  passes every check, linked to 'warren buffett'). Not bought: the scan's anti-chase filter (chg24h < 150; it is
+  +36,700% from launch) and the fast watch's +8%-in-5-min trigger (it climbed in steps). Caution noted: organic sells
+  > buys over 1h and 6h. No rule change; second-wave signals (passes checks, live topic, 1h >= +15%, 24h >= +150%) are now
+  shadow-traded (kind 'second wave') so the data decides.
