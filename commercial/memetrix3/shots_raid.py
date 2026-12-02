@@ -19,8 +19,8 @@ from mathutils import Vector  # noqa: E402
 
 FILM_FPS = 24
 ROOM = (-11.5, 11.5, -7.5, 7.5, 0.25, 6.5)                # x0 x1 y0 y1 z0 z1 inside the hall
-EYES = {'anon': 1.24, 'michi': 1.30, 'bear1': 0.95, 'bear2': 0.95, 'bear3': 0.95, 'shark': 0.5, 'bird1': 0.35,
-        'bird2': 0.35, 'cart': 0.7, 'shutter': 1.4, 'pallet': 1.6}
+EYES = {'anon': 1.24, 'michi': 1.30, 'bear1': 1.75, 'bear2': 1.75, 'bear3': 1.75, 'shark': 1.55, 'bird1': 1.4,
+        'bird2': 1.4, 'cart': 0.7, 'shutter': 1.4, 'pallet': 1.6}    # bears: bots.BEAR_H 1.95 / 1.75 / 1.55 m
 
 
 def S(subject, s0, s1, slow=(), hold=(), **cam):
@@ -36,8 +36,8 @@ def shot_list(H, t1):
         S('anon', 2.1, 3.3, size='MS', angle=-6, bearing=25, move='push', amount=0.3, lens=40, distance=2.6,
           frame='right'),                                                              # Anon squares up
         S('bear1', 3.3, H['bear1'] - 0.35, cam_at=(-0.2, -3.4, 0.55), cam_at1=(-0.4, -3.0, 0.5), lens=24,
-          height=1.25),                                    # low by Anon's feet: the bear charges past the lens
-        S('anon', H['bear1'] - 0.35, H['bird1'] - 0.3, angle=-8, bearing=75, lens=35, distance=3.2,
+          height=1.95),                                    # low by Anon's feet: the bear charges past the lens
+        S('anon', H['bear1'] - 0.35, H['bird1'] - 0.3, angle=-8, bearing=75, lens=35, distance=3.9,
           slow=[(H['bear1'], 0.3, 0.18)], hold=[H['bear1']], clutter_max=0.2),      # the uppercut
         S('michi', H['bird1'] - 0.3, H['bear2'] - 0.25, angle=-8, bearing=-80, move='arc', amount=25, lens=32,
           distance=3.2, slow=[(H['bird1'], 0.25, 0.2)], hold=[H['bird1']], clutter_max=0.2),   # slow-mo shatter
@@ -45,7 +45,7 @@ def shot_list(H, t1):
           hold=[H['bear2']], clutter_max=0.2),                                        # the hook
         S('anon', H['cartkick'] - 0.35, H['bear3'] - 0.12, angle=-5, bearing=95, lens=28, distance=4.2,
           clutter_max=0.2),                                                            # the kick sends the cart
-        S('bear3', H['bear3'] - 0.12, H['bird2'] - 0.2, angle=-6, bearing=40, lens=32, distance=3.0, height=1.25,
+        S('bear3', H['bear3'] - 0.12, H['bird2'] - 0.2, angle=-6, bearing=40, lens=32, distance=3.4, height=1.95,
           slow=[(H['bear3'], 0.4, 0.12)], hold=[H['bear3']], clutter_max=0.2),
         S('michi', H['bird2'] - 0.2, H['shark'] - 0.6, cam_at=(2.5, -2.3, 0.6), lens=26,
           slow=[(H['bird2'], 0.35, 0.15)], hold=[H['bird2']], clutter_max=0.2),

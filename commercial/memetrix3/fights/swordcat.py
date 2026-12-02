@@ -115,7 +115,12 @@ def post(fighters, coll=None, report=True):
             start = Vector((tip.x, tip.y, tip.z + (1.2 if bird else -0.4))) + out_dir * 6.5 + \
                 Vector((0.25 * ((-1) ** k), 0, 0))
             start.z = max(0.0, start.z)
-            bots.meet(root, mesh, tip, fr, start, arc=0.5 if bird else 1.1, shatter_on_hit=False, others=body,
+            # bears (1.5-1.95 m) stand as tall as the blade is held: they charge on foot into it (a pounce left them
+            # hanging over him through the slow motion)
+            arc = (0.45 if tip.z > 1.6 else 0.0) if bots.USE_BEARS else (0.5 if bird else 1.1)   # overhead: a short rear-up hop
+            if bots.USE_BEARS:
+                start.z = 0.0
+            bots.meet(root, mesh, tip, fr, start, arc=arc, shatter_on_hit=False, others=body,
                       speed=6.0 if bird else 5.0)
             body_at = Vector((root.location.x, root.location.y, 0))
             cut_at = Vector((tip.x, tip.y, (tip.z + mid.z) / 2)) + out_dir * 0.25
