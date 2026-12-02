@@ -154,6 +154,15 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   watch', normal narrative size): 12-02 funnel showed 477 trend-linked sightings in 6 scans, 10 passing, 7 of them missed
   only because they were not rising at the scan moment (scans ~20 min apart). The size / holder / liquidity checks
   mostly reject untraded copycats (115 coins chased Buffett) and stay.
+- Owner 12-02 ("it wouldn't have hit a stop loss if you bought it at the bottom"): DIP ENTRIES for every meme buy path
+  (fast, low-cap, narrative, viral, second wave, top story, trend watch): a signal is registered (live_paper.open_pos ->
+  S['pending']) and bought only when the price is 20% under its peak since the signal (within 12h), rug checks re-run at the
+  fill; exits -20% stop, half at +25%, rest trails 10%, 24h (DIP). Evidence (shadow variants on the same signals): buy at
+  the signal median -25.7% (n=59); 20% under the peak +11.1% (n=34), with a 10% trail +17.5% (n=36); 10% pullback +10.3%
+  (n=43). NIO and runners still buy at once.
+- Owner 12-02 ("watch the trending coins on pump.fun, mostly the hot coins"): pump.fun's list API now 404s, so
+  narrative_scan.pump_hot (GeckoTerminal pump.fun bonding-curve pools by 24h volume, PumpSwap by volume and trade count,
+  pump.fun live streams; cached 5 min) feeds the scan's movers and the 60 s viral watch (first in its queue).
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

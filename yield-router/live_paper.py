@@ -133,7 +133,64 @@ def deposit(S):
         event(S, f"weekly deposit ${R['weekly_deposit']:,.0f} (total deposited ${S['deposited']:,.0f})")
 
 
+# ---------- Dip entries (owner 12-02: "it wouldn't have hit a stop loss if you bought it at the bottom"). Shadow evidence
+# (12 rule variants on the same signals, 34-59 finished each): buying at the signal had a median of -25.7% (n=59);
+# buying 20% under the peak since the signal had +11.1% (n=34) and with a 10% trail +17.5% (n=36); a 10% pullback +10.3%
+# (n=43). So meme buys (every path below) register the signal and buy only when the price is 20% under its peak since
+# the signal (within 12h; rug checks re-run at the fill); exits: -20% stop, half at +25%, rest trails 10%, 24h.
+# NIO (SOL-down) and runners buy at once.
+DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'narrative', 'viral', 'second wave', 'top story', 'trend watch'),
+           stop=-0.20, tp1=0.25, frac=0.5, trail=0.10, max_h=24, max_pending=6)
+
+
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
+    """Meme kinds wait for a dip (DIP); others buy now."""
+    if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):
+        P = S.setdefault('pending', {})
+        if mint in P or mint in S['positions'] or sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
+        px = _price(mint)
+        if not px: return
+        P[mint] = dict(kind=kind, sym=sym, usd=usd, why=why, tags=tags, feat=feat, t=now(), sig_px=px, peak=px)
+        event(S, f"WATCH dip {kind} {sym}: signal at {px:.6g}, buy at or under {px * (1 - DIP['under']):.6g} (20% under its peak) within {DIP['wait_h']}h - {why[:120]}")
+        return
+    return _open_now(S, kind, mint, sym, usd, why, tags, feat)
+
+
+def _price(mint):
+    try:
+        d = json.loads(subprocess.run(['curl', '-s', '-m', '12', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)
+        return float(d[mint]['usdPrice'])
+    except Exception: return None
+
+
+def dip_watch(S):
+    """Every 30 s: track each pending signal's peak; buy when the price is 20% under it (rug checks again); drop after 12h."""
+    P = S.get('pending') or {}; t0 = now()
+    if not P or t0 - S.get('dip_t', 0) < DIP['every']: return
+    S['dip_t'] = t0
+    try: d = json.loads(subprocess.run(['curl', '-s', '-m', '12', 'https://lite-api.jup.ag/price/v3?ids=' + ','.join(P)], capture_output=True, text=True).stdout)
+    except Exception: return
+    for m, p in list(P.items()):
+        if t0 - p['t'] > DIP['wait_h'] * 3600:
+            event(S, f"no dip in {DIP['wait_h']}h for {p['sym']} ({p['kind']}): peak {p['peak'] / p['sig_px'] - 1:+.0%} from the signal, skipped"); del P[m]; continue
+        px = float((d.get(m) or {}).get('usdPrice') or 0) if isinstance(d, dict) else 0
+        if not px: continue
+        p['peak'] = max(p['peak'], px)
+        if px > p['peak'] * (1 - DIP['under']): continue
+        t = (_json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + m) or [None])[0]
+        if not isinstance(t, dict): continue
+        fails = safety_fails(t, t.get('audit') or {}, 0 < (t.get('mcap') or 0) < LOW['max_mcap'])
+        if fails:
+            event(S, f"dip on {p['sym']} but it no longer passes: {', '.join(fails)} - dropped"); del P[m]; continue
+        S['_filling'] = True
+        try: _open_now(S, p['kind'], m, p['sym'], p['usd'], p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]", p['tags'], p['feat'])
+        finally: S['_filling'] = False
+        if m in S['positions']:
+            S['positions'][m].update(stop=DIP['stop'], tp1=DIP['tp1'], frac=DIP['frac'], trail=DIP['trail'], tp2=None, max_h=DIP['max_h'], dip=True)
+        del P[m]
+
+
+def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
     f = buy_fill(mint, usd)
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
@@ -562,7 +619,10 @@ def viral_watch(S):
     extra += [x.get('mint') for x in (d if isinstance(d, list) else []) if isinstance(x, dict)]
     d = _json_get('https://api.dexscreener.com/token-boosts/top/v1')
     extra += [x.get('tokenAddress') for x in (d if isinstance(d, list) else []) if isinstance(x, dict) and x.get('chainId') == 'solana']
-    extra = [m for m in dict.fromkeys(filter(None, extra)) if m not in toks and m not in seen][:50]
+    try:
+        import narrative_scan as N; extra = list(N.pump_hot().keys()) + extra     # hot pump.fun coins first (owner 12-02)
+    except Exception: pass
+    extra = [m for m in dict.fromkeys(filter(None, extra)) if m not in toks and m not in seen][:80]
     if extra:
         d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(extra), 15)
         for t in d if isinstance(d, list) else []:
@@ -945,6 +1005,7 @@ def main():
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
             timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
+            timed('dip watch', dip_watch, S)                 # every 30 s: buy pending signals 20% under their peak
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm

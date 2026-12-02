@@ -363,10 +363,46 @@ def description(uri, cache):
     return cache['meta'][cid]
 
 
+PUMP_HOT = os.path.join(HERE, 'live', 'pump_hot.json')
+
+
+def pump_hot(max_age=300):
+    """The hot pump.fun coins (owner 12-02: "you need to be watching the trending coins on pump.fun, that's where I am
+    finding these, mostly the hot coins"). pump.fun's own list API now 404s, so: GeckoTerminal's pump.fun bonding-curve
+    pools by 24h volume and PumpSwap (graduated pump coins) by 24h volume and by trade count, plus pump.fun live streams.
+    Cached 5 min (GeckoTerminal rate-limits hard). Returns {mint: dict(sources, name, h1, vol24)}."""
+    try:
+        C = json.load(open(PUMP_HOT))
+        if time.time() - C.get('t', 0) < max_age: return C['coins']
+    except Exception: C = dict(t=0, coins={})
+    out = {}
+    for dex, sort in (('pump-fun', 'h24_volume_usd_desc'), ('pumpswap', 'h24_volume_usd_desc'), ('pumpswap', 'h24_tx_count_desc')):
+        d = SS.get(f'https://api.geckoterminal.com/api/v2/networks/solana/dexes/{dex}/pools?sort={sort}&page=1')
+        for p in ((d or {}).get('data') or [] if isinstance(d, dict) else []):
+            try:
+                mint = p['relationships']['base_token']['data']['id'].replace('solana_', ''); a = p['attributes']
+                x = out.setdefault(mint, dict(sources=[], name=a.get('name', ''), h1=float(a['price_change_percentage'].get('h1') or 0),
+                                              vol24=float(a['volume_usd'].get('h24') or 0)))
+                x['sources'].append(f'pump.fun hot ({dex} {sort.split("_")[1]})')
+            except Exception: continue
+        time.sleep(2.5)
+    d = SS.get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=60&offset=0&includeNsfw=false')
+    for c in (d if isinstance(d, list) else []):
+        if isinstance(c, dict) and c.get('mint') and float(c.get('usd_market_cap') or 0) >= 20000:
+            out.setdefault(c['mint'], dict(sources=[], name=c.get('name', ''), h1=0, vol24=0))['sources'].append('pump.fun livestream')
+    if out or not C.get('coins'):
+        C = dict(t=time.time(), coins=out)
+        try: json.dump(C, open(PUMP_HOT, 'w'))
+        except Exception: pass
+    return C['coins']
+
+
 def movers():
     """Coins moving right now, whatever their name: pump.fun most active, Jupiter trending / top traded, GeckoTerminal
     trending + new pools, DexScreener profiles / boosts / CTOs. Returns {mint: dict(sources, twitter, website, meta_uri)}."""
     M = collections.defaultdict(lambda: dict(sources=set(), twitter=None, website=None, meta_uri=None))
+    for mint, h in pump_hot().items():               # hot pump.fun coins (the old pump.fun list API below 404s since 12-02)
+        M[mint]['sources'].update(h['sources'])
     for off in (0, 50, 100):
         d = SS.get(f'https://frontend-api-v3.pump.fun/coins?offset={off}&limit=50&sort=last_trade_timestamp&order=DESC&includeNsfw=false')
         for c in (d if isinstance(d, list) else []):

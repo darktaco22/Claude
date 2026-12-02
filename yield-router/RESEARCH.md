@@ -1626,3 +1626,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 18:50 trend-watch bug: bought Mr. Mmmmm ($47) at -32% in 5 min on a +217% hour; its topic was 'viral X post', which
   also bypassed the viral watch's shadow mode. Now the minute watch needs the coin rising NOW (5m > 0, 1h <= +300%) and
   never takes viral-post picks (those belong to the viral watch). Sold at market: -$1.42.
+
+## 2026-12-02 19:20 dip entries + pump.fun hot coins (owner)
+- Owner: "it wouldn't have hit a stop loss if you bought it at the bottom" (Jellykit: bought 15:03 at $0.00084, low
+  $0.00043 at 16:15, $0.00101 by 18:30). Shadow evidence on the same signals (medians, finished outcomes): buy at the signal
+  -25.7% (n=59, 17 won); viral rule -23.4% (n=58); 10% pullback +10.3% (n=43, 22 won); 20% under the peak +11.1% (n=34,
+  18 won); 20% under the peak + 10% trail +17.5% (n=36, 19 won); 41% of signals never dipped 20% in 12h (skipped).
+  Now every meme path waits for the 20% dip (rug checks re-run at the fill), exits -20% / half +25% / trail 10%. Harness:
+  pending -> fill at -33% from peak with the dip exits; a coin failing liquidity at the dip is dropped; NIO buys at once.
+- Jellykit was bought 18:52 at $0.000999 by the viral second-run rule (a top-chasing entry, before this change).
+- Owner: "watch the trending coins on pump.fun... mostly the hot coins". pump.fun's frontend-api-v3 coin lists now 404
+  (only currently-live works), so our movers had lost pump.fun 'most active'. New narrative_scan.pump_hot: GeckoTerminal
+  pump-fun / pumpswap pools by 24h volume and trades + live streams (62 coins in 8 s, cached 5 min), fed to the scan and the
+  viral watch.
