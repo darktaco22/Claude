@@ -80,6 +80,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   description); a post >= 1M views or >= 5,000 likes = 'viral X post' buy (kind 'viral', 3 slots, 4%, -25% stop, 12%
   trail) through the normal rug checks (1M+ views waives only the serial-launcher check), still-rising momentum, and
   the short-term lessons. Every find is shadow-traded; a dip-only skip is rechecked after 5 min.
+  Owner 12-02: the viral watch is for the SHORT-TERM trader only, alongside the trend watch (fast_watch, narrative scan),
+  never a replacement; it adds no topics and the long-term books (operator, 5-min attention farm, experiments) never use it.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
