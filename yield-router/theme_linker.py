@@ -186,6 +186,55 @@ def aliases(topics, max_new=12):
     return {t: (C.get(t) or {}).get('aliases', []) for t in topics}
 
 
+STRENGTH_CACHE = os.path.join(HERE, 'live', 'narrative_strength.json')
+STRENGTH_PROMPT = """Rate how strong each Solana memecoin's NARRATIVE is as a play on its trending topic (owner 12-02: 'Warren
+Currency' on the Warren Buffett story is the model of a strong one: Buffett said on video he would make a 'Warren
+currency' people could have after he died; he died; the coin IS that currency, 21M units like Bitcoin: direct tie to
+the #1 story, built on the person's own words, and a money / crypto story at its core).
+
+Score 0-3:
+3 = direct and native: the coin is the thing in the story (something the person said / did / owned / named), and the
+    story is about money, finance, markets or crypto, OR it is the obvious meme of the story everyone will buy
+2 = direct play on the story (named after the person / event / its key meme) without that extra fit
+1 = loose or generic tie (pun on a related word, one copy among many with nothing special)
+0 = not really about the story
+
+TOPIC: {topic}
+
+COINS:
+{coins}
+
+Reply with ONLY a JSON object mapping each ticker to {{"strength": 0-3, "why": "<under 15 words>"}}."""
+
+
+def narrative_strength(coins, topic):
+    """coins: [dict(mint, sym, name)] on one topic. Returns {mint: (strength, why)}; cached 24h per mint+topic."""
+    try: C = json.load(open(STRENGTH_CACHE))
+    except Exception: C = {}
+    now = time.time(); C = {k: v for k, v in C.items() if now - v.get('t', 0) < 86400}
+    out, todo = {}, []
+    for c in coins:
+        k = f"{c['mint']}:{topic}"
+        if k in C: out[c['mint']] = (C[k]['s'], C[k]['why'])
+        else: todo.append(c)
+    if todo:
+        try:
+            os.makedirs(ROOM, exist_ok=True)
+            cl = '\n'.join(f"- ${c['sym']}: {c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])}" for c in todo[:12])
+            r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                               input=STRENGTH_PROMPT.format(topic=topic, coins=cl), capture_output=True, text=True, cwd=ROOM, timeout=180)
+            txt = json.loads(r.stdout)['result']; ans = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+        except Exception:
+            ans = {}
+        for c in todo[:12]:
+            a = ans.get(c['sym']) or ans.get('$' + c['sym'])
+            if isinstance(a, dict):
+                sv = max(0, min(3, int(a.get('strength') or 0)))
+                C[f"{c['mint']}:{topic}"] = dict(t=now, s=sv, why=(a.get('why') or '')[:100]); out[c['mint']] = (sv, C[f"{c['mint']}:{topic}"]['why'])
+        os.makedirs(os.path.dirname(STRENGTH_CACHE), exist_ok=True); json.dump(C, open(STRENGTH_CACHE, 'w'))
+    return out
+
+
 def wave_topics(topics):
     """A broad wave becomes its own topic when 2+ of its names are trending (DI 'digital intelligence' rides the AI wave)."""
     txt = ' '.join((t['topic'] if isinstance(t, dict) else t).lower() for t in topics)

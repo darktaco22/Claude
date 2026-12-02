@@ -1574,3 +1574,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   now carry token tags too). Re-scan: Warren ok, leader, +16.8% 1h, +47,461% 24h.
 - Second-wave real buys added (owner decision): leader of a top-5 topic, passes checks, 24h >= +150%, 1h >= +10%; no
   buy/sell-ratio filter (Warren's run had organic sells > buys throughout). Next scan forced at restart.
+- 18:40 owner: Warren should have been caught earlier (#1 trend, ran twice, Buffett narrative fits finance and crypto).
+  The coin's own story: Buffett said on video he would make a 'Warren currency' people could have after he died; he
+  died; the coin presents itself as that currency (21,000,000 units). New: narrative_strength (Warren 3/3 'the Warren
+  currency Buffett promised; money story, 21M cap'; generic Buffett tributes 2; OMAHA 1) and lead_watch (top-3 stories'
+  strongest coins polled every minute, bought on +3% 5m or +5% 1h). Dry run: buys Warren now at $71.80 (5% x 1.5)
+  on +18% 1h. Scan forced at restart to fill the watch list.

@@ -136,6 +136,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Warren was marked a copy); (2) second-wave REAL buys: the leading coin of a top-5 topic that passes every check, is up
   >= 150% in 24h (blocked by the anti-chase filter) and >= 10% in the last hour: kind 'second wave', 2 slots, 4% size,
   -20% stop, 12% trail, 30 s checks; learn_short tracks the kind.
+- Owner 12-02 ("should have caught it earlier, it matches the #1 trend and has ran twice... Warren Buffett and that
+  narrative aligns with finance and crypto"): theme_linker.narrative_strength scores each top-story coin's own story 0-3
+  (3 = the coin IS the thing in the story, e.g. the 'Warren currency' Buffett promised on video, and a money / crypto
+  story; 2 = direct play; 1 = loose; cached 24h). live_paper.lead_watch polls the two strongest-narrative coins (>= 2/3)
+  of each top-3 story every 60 s (not only via Jupiter top lists or 20-min scans) and buys fresh momentum, first or
+  second run: +3% in 5 min or +5% in 1h with net buyers, normal rug checks; kind 'top story', 3 slots, 5% size (x1.5 at
+  3/3), -20% stop, 12% trail, 30 s checks; learners track the kind.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

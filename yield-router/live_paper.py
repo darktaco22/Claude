@@ -290,6 +290,42 @@ def viral_views(mint, t):
         return 0
 
 
+# ---------- Top-story leader watch (owner 12-02: "should have caught it earlier, it matches the #1 trend and has ran twice...
+# Warren Buffett and that narrative aligns with finance and crypto"). The strongest-narrative coins (2-3/3, see
+# theme_linker.narrative_strength) on the top-3 stories are polled directly every 60 s (not only when they appear in
+# Jupiter's top lists or a 20-min scan) and bought on fresh momentum, first run or second: +3% in 5 min or +5% in 1h with
+# net buyers, normal rug checks for their size. Kind 'top story', 3 slots, 5% size (x1.5 for a 3/3 narrative), -20% stop,
+# 12% trail, 24h, 30 s checks; the learners track the kind.
+LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24)
+
+
+def lead_watch(S):
+    t0 = now(); W = S.get('lead_watch') or []
+    if not W or t0 - S.get('lead_t', 0) < LEAD['every']: return
+    S['lead_t'] = t0
+    d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(w['mint'] for w in W), 15)
+    J = {t['id']: t for t in (d if isinstance(d, list) else []) if isinstance(t, dict) and t.get('id')}
+    recent = {x.get('mint') for x in S['trades'] if t0 - x['t_out'] < 24 * 3600}
+    for w in W:
+        t = J.get(w['mint']); m = w['mint']
+        if not t or m in S['positions'] or m in recent: continue
+        s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
+        c5, c1, nb = s5.get('priceChange') or 0, s1.get('priceChange') or 0, s5.get('numNetBuyers') or 0
+        if not ((c5 >= LEAD['min_5m'] or c1 >= LEAD['min_1h']) and nb > 0): continue
+        mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
+        fails = safety_fails(t, t.get('audit') or {}, low)
+        why = (f"top story #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
+               f"+{c5:.1f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
+        if fails: event(S, f'skip {why}: ' + ', '.join(fails)); S['lead_t'] = t0; continue
+        feat = dict(cap_tier=__import__('shadow').cap_tier(mc), coin_age_h=coin_age_h(t), topic=w['topic'], c5=round(c5, 1), c1=round(c1, 1),
+                    strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
+        v, mult = short_lesson(S, 'top story', feat)
+        if v == 'avoid': event(S, f'skip {why}: lessons say top-story buys lose'); continue
+        if sum(1 for p in S['positions'].values() if p['kind'] == 'top story') >= LEAD['slots']: event(S, f'skip {why}: top-story slots full'); continue
+        open_pos(S, 'top story', m, w['sym'], size(S, LEAD['frac'] * mult * (LEAD['strong_mult'] if w['strength'] >= 3 else 1)), why, feat=feat)
+        if m in S['positions']: S['positions'][m].update(stop=LEAD['stop'], trail=LEAD['trail'], max_h=LEAD['max_h'], tp2=None)
+
+
 def short_lesson(S, kind, feat):
     """(verdict, size multiplier) from the short-term trader's own closed trades (decisions.learn_short, refreshed each
     scan): 'avoid' skips the entry, 'favour' sizes it 1.5x. Needs >= 8 trades over >= 4 coins and >= 2 days."""
@@ -653,7 +689,21 @@ def scan_fetch():
     social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
     s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
     soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()})
-    return dict(s=s, soc=soc, hot=flow_book.market_hot(4), nar=narrative_scan.scan(), t=now())
+    nar = narrative_scan.scan()
+    watch = []
+    try:                     # owner 12-02 (Warren Currency): the strongest NARRATIVE coins on the top-3 stories, watched every minute
+        import theme_linker as TL
+        for rank, tp in enumerate([t['topic'] for t in nar['topics'][:3]], 1):
+            cands = [p for p in nar['picks'] if p['topic'] == tp and (p['ok'] or all(f.startswith('not the leading coin') for f in p['failed']))]
+            cands = sorted(cands, key=lambda p: -(p.get('liq') or 0))[:12]
+            if not cands: continue
+            st = TL.narrative_strength([dict(mint=p['mint'], sym=p['sym'] or '?', name=p.get('name') or '') for p in cands], tp)
+            for p in cands: p['strength'], p['strength_why'] = st.get(p['mint'], (0, ''))
+            best = sorted([p for p in cands if p['strength'] >= 2], key=lambda p: (-p['strength'], -(p.get('liq') or 0) * (1 + (p.get('organic') or 0) / 100)))[:2]
+            watch += [dict(mint=p['mint'], sym=p['sym'], topic=tp, rank=rank, strength=p['strength'], why=p['strength_why']) for p in best]
+    except Exception:
+        pass
+    return dict(s=s, soc=soc, hot=flow_book.market_hot(4), nar=nar, watch=watch, t=now())
 
 
 def scan(S, pre=None):
@@ -830,7 +880,10 @@ def main():
                     except Exception: j['err'] = traceback.format_exc().strip().splitlines()[-1]
                 job['th'] = threading.Thread(target=_run, daemon=True); job['th'].start(); job['t0'] = now()
             if job is not None and not job['th'].is_alive():  # scan data ready: apply it here (one thread touches S)
-                if job['res']: rows = timed('scan apply', scan, S, job['res']); S['scan_s'] = round(job['res']['t'] - job['t0'])
+                if job['res']:
+                    rows = timed('scan apply', scan, S, job['res']); S['scan_s'] = round(job['res']['t'] - job['t0'])
+                    S['lead_watch'] = job['res'].get('watch') or []
+                    if S['lead_watch']: event(S, 'lead watch: ' + ', '.join(f"{w['sym']} ({w['topic']} #{w['rank']}, narrative {w['strength']}/3)" for w in S['lead_watch']))
                 else: event(S, f"scan error: {job['err']}"); S['last_scan'] = now()
                 job = None
             elif job is not None and now() - job['t0'] > 900:
@@ -841,6 +894,7 @@ def main():
             timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
+            timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm
@@ -853,6 +907,7 @@ def main():
             if any(p['kind'] == 'lowcap' for p in S['positions'].values()): check_positions(S, rows, only='lowcap')   # low caps swing fast: 30 s checks
             if any(p['kind'] == 'viral' for p in S['positions'].values()): check_positions(S, rows, only='viral')
             if any(p['kind'] == 'second wave' for p in S['positions'].values()): check_positions(S, rows, only='second wave')
+            if any(p['kind'] == 'top story' for p in S['positions'].values()): check_positions(S, rows, only='top story')
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)
