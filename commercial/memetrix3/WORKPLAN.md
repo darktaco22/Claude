@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (46, autopilot 13:12): bundle job: opening rebuilt with atmosphere, raid rebuilding, then pack +
+  split; voice worker running. NEXT: push the bundle, launch 8 render workers + a local range.
 - 2026-12-02 (45): User: "use workers" -> render3 K0/K1 ranges + render3_worker.sh; scenes are packed
   (pack_all) and split into 90 MB parts for branch claude/mx3-bundle (user approved that branch; delete after the
   render); bundle build/pack job running. User: "voices more realistic... excited, scared, exhausted, happy,
