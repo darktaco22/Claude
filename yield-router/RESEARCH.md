@@ -1275,3 +1275,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   last hour's fees (min(f1, f4)); one quiet hour makes a held pool look dead (SOL-HYPE net 85% but net_now 48%,
   HYPE-SOL net 45% / net_now 1% on a 29 $/day hour). Rule, not bug: for the improvement cycle to test switching on a
   smoother pace (e.g. 30m+1h+4h blend, or require two checks in a row) against today's switches.
+
+## 2026-12-02 trend lab 11:03
+- No new runners; no story pool spiking (MET-USDC 1.7x at 21% APR, PUMP-USDC 3.1x at 6%). Operator -$5.38 today,
+  fast farm -$16.36. No finder/linker change: today's misses are the liquidity floor, not finding or linking.
+- Fast farm loss breakdown (its log): BRK.Bx-SOL + SOL short swung +-$4-5 between 5-minute marks (07:27-09:14) while
+  the hedge should hold it near flat: the LP is marked from the pool's BRK.Bx/SOL price and the short from Jupiter
+  SOL, so their ticks don't line up; the fade exit at 09:14 sold at a noisy low ($993.98 vs ~$998 average). Then
+  unhedged ZEC -$7 (price) and two switches (~$3). For the next improvement cycle / audit: (1) mark the hedged LP with
+  one consistent SOL price, (2) switch on a smoother fee pace (two checks in a row), both with evidence first.
