@@ -1100,3 +1100,18 @@ Variants added later now join already-open shadows; segment report tolerates row
   - parked: profits above principal are swept daily into USDC lending and redeployed when the best pool pays 5x lending.
 - First hour: long JUP 0.2382 (1.1% above support 0.2357; stop 0.2286; target 0.2535); attention farm BRK.Bx-SOL; hedged farm ANT-USDC + SOL-HYPE. Test run +$1.36.
 - CLAUDE.md records the owner's operating rule.
+
+## 2026-12-02 01:40 Daily review
+- Trend finder:
+  - Caught: CLAUDIA, SICLA, BUFFETT, XMAS. Fast-watch replay +$89 at $50 each.
+  - Missed: SLOP (AI-slop meme, linked to the AI wave at only 0.55) and geeg (Fortnite parody, not linked). Both had $27k liquidity, under the $50k floor, so they would not have been bought anyway.
+  - False-link check on the 25 top-traded coins: 10 linked. Nine are defensible (they trade BECAUSE of the themes: BRK.Bx, Warren, MUNGER, ANT, CLAUDIA, NVDAx, ZEC, HYPE, TRUMP). One is weak: cbBTC -> 'coinbase' at 0.6. Harmless for the fast watch, since cbBTC never spikes 8% in 5 minutes.
+  - New buy type to watch: SIB, bought on 'viral X post' (its own post went viral, not a news story).
+- GitHub Action: no scheduled runs since 23:51 (the 00:17 and 01:17 slots were skipped or delayed by GitHub). Dispatched one manually; it succeeded and started the operator, carry book, carry experiments and BRK.Bx/ZEC attention books. The only failure in the last 12 runs (21:18) was the plan-reset bug fixed on 12-01.
+- Short-term run 2: $984 (from $1,000). 1 closed trade (GTA +$1.13). 6 open: Huss -11%, CLAUDIA -9%, SAPLING -8%, jobcoin -1%, LINK 0%, SIB -1%.
+- Long-term:
+  - Coin books $998.41 (holding instead: $975).
+  - SOL allocator $1,000.05 (hedge 60%, lend 40%; SOL $72.45 under both averages).
+  - Operator $998.36, carry book $998.05, carry experiments ~$998-999 (all just entered; entry costs).
+  - ANT attention LP + hedge $1,001.34 vs spot $970.52 (the hedge saved $31 on a 3% drop).
+- Not a bug: the allocator's day table was hidden only by my own grep filter. The 12-02 allocator readings lack news volume and tone (GDELT rate limit); the rule does not use them.
