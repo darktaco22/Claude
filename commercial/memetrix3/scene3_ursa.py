@@ -275,9 +275,10 @@ SHOTS = [
     S('ursa', T_SLAM + 0.5, t_s31, cam_at=(-0.8, 3.5, 0.6), look_at=(-0.2, -1.5, 1.1), lens=35, fstop=2.8),
     S('ursa', t_s31, T_JUMP + 0.4, cam_at=(2.6, 1.5, 0.5), look_at=(0.2, -1.0, 1.4), lens=24, fstop=4.0),
     S('anon', T_JUMP + 0.4, T_HIT - 0.3, cam_at=(0.6, -6.0, 2.2), look_at=tuple(vis_hit), lens=50, fstop=11.0),  # off the roof at it
-    S('visor', T_HIT - 0.3, T_HIT + 1.0, cam_at=tuple(vis_hit + Vector((-9.0, -14.0, -3.0))), look_at=tuple(vis_hit),
-      lens=40, fstop=5.6, slow=[(T_HIT, 0.15, 0.4)], hold=[T_HIT]),
-    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-10.5, 55.0, 3.0), cam_at1=(-10.5, 45.0, 3.5), look_at=(4.0, 8.0, 12.0),
+    S('visor', T_HIT - 0.3, T_HIT + 1.0, cam_at=(-1.2, -2.0, 2.2), look_at=tuple(vis_hit), lens=70, fstop=8.0,
+      slow=[(T_HIT, 0.15, 0.4)], hold=[T_HIT]),      # from the train: the visor rushes in and bursts (a city-fixed
+                                                     # camera can't hold it: the giant passes at 45 m/s)
+    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-10.5, -30.0, 4.0), cam_at1=(-10.5, -24.0, 5.0), look_at=(12.0, 30.0, 14.0),
       lens=24, fstop=8.0),                                   # the train blasts under the falling arm
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'ursa': 34.0, 'visor': 0.0})
