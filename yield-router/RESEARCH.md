@@ -1263,3 +1263,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   experiments spread3 $998.75, fast_switch $998.80, unhedged $1,007.56, trend_lp $1,012.12; fast farm $992.01 (-$7.99).
 - Short-term: Huss stop-loss -$13.40 (09:14). Shadows: 0 finished; no qualifying segment rule.
 - Runners: SLOP, geeg (see trend lab: both now link; blocked by the $50k liquidity floor, which stays).
+
+## 2026-12-02 audit 10:48
+- audit.py: 0 HIGH, 2 MED, both explained: -7.4% at 06:00 is the profit-lock margin bug (fixed 07:48) and +7.0% at
+  09:00 is its $65.50 credit landing. Operator now $994.62, day -$5.38 (lock exit costs, JUP/NVDA marks, SOL).
+- Reviewed today's new code (profit-lock close, live_paper.tracker_watchdog): no money bugs. Tracker ran 10:40.
+- Watch item for the improvement cycle (rule, not bug): fast farm switched BRK.Bx -> ZEC (09:14) -> SOL-HYPE (10:30),
+  ~$1.5 of costs per switch; ZEC was entered on its topic while its trading was already slowing.
+- Audit clean otherwise; no restart needed.
