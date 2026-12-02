@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (45): User: "use workers" -> render3 K0/K1 ranges + render3_worker.sh; scenes are packed
+  (pack_all) and split into 90 MB parts for branch claude/mx3-bundle (user approved that branch; delete after the
+  render); bundle build/pack job running. User: "voices more realistic... excited, scared, exhausted, happy,
+  sad" -> voices3.PERFORMANCE (emotion + reading per line), emo_fx.py (synth breaths/pants, tremble, shout,
+  laptop comms), voices3_expressive.py (Chatterbox, MIT, clones each Kokoro voice, 3 takes, rejects rambling or
+  dead air). This container has 2.8 GB free (deleting /root/dep_work, old finish frames, was refused by the
+  permission classifier), so a worker session (session_011y2L9gxiyk6HoTkVcmo3AE, branch claude/mx3-voices)
+  generates them.
 - 2026-12-02 (44): roof atmosphere test reviewed: fog swallows the far towers, haze round the train, rings and
   beacons glow through it - much more depth. Cost: ~2 min/frame at 50 %/32 samples. User chose the final render at
   720p, 32 samples + denoise (~4-5 min/frame, ~4-5 days for seq 1+2). render_full.sh rebuilds opening/raid/sword
