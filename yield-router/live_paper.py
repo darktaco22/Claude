@@ -422,7 +422,10 @@ def runner_sweep(S):
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
         else:
             try:
-                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'missed_runners.jsonl'), 'a') as f: f.write(json.dumps(row) + '\n')
+                fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'missed_runners.jsonl')
+                with open(fn, 'a') as f: f.write(json.dumps(row) + '\n')
+                if os.path.getsize(fn) > 1_500_000:      # keep the last ~3,000 rows (state must not grow without bound)
+                    L_ = open(fn).readlines()[-3000:]; open(fn, 'w').writelines(L_)
             except Exception: pass
     S['sweep_matches'] = dict(sorted(SM.items(), key=lambda kv: -kv[1]['t'])[:SWEEP['max_watch']])
     if found: event(S, 'runner sweep: linked ' + '; '.join(found[:6]))
