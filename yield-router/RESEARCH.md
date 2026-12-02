@@ -1535,3 +1535,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   +36,700% from launch) and the fast watch's +8%-in-5-min trigger (it climbed in steps). Caution noted: organic sells
   > buys over 1h and 6h. No rule change; second-wave signals (passes checks, live topic, 1h >= +15%, 24h >= +150%) are now
   shadow-traded (kind 'second wave') so the data decides.
+
+## 2026-12-02 trend lab 17:03
+- Scoreboard: 9 runners, caught 1; every miss explained, fixes for 4 shipped today (see 15:40-17:45 entries). Pulse
+  added 63 topics since 14:04; coin-first news check has not fired yet (no unlinked safe mover in the news since 18:10).
+- Viral watch: 0/4 closed (FOLD -$13.16 via scan, Jellykit -$10.14, GROKTIMUS -$10.71, FOLD bought again 15:40).
+  Bug: the viral watch had no 'traded in the last 24h' exclusion (the scan has one), so it re-bought FOLD 54 min after
+  its stop. Fixed. The viral learner has 18 open viral shadows; no rule change until it has evidence.
+- Long-term: ANT pools still 1.6-3.4x their 24h pace, HYPE-USDC 2.2x; 5-min farm in ANT-USDC (+$0.67 today after giving
+  back the spike); operator -$15.06 (morning bugs, NVDA perp); research twin -$10.31.

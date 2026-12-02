@@ -497,7 +497,10 @@ def viral_watch(S):
         d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(extra), 15)
         for t in d if isinstance(d, list) else []:
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
-    todo = [(m, t) for m, t in toks.items() if m not in seen and m not in S['positions'] and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
+    recent = {x.get('mint') for x in S['trades'] if t0 - x['t_out'] < 24 * 3600} | {x['sym'].lower() for x in S['trades'] if t0 - x['t_out'] < 24 * 3600}
+    # no re-buy of a coin we traded in the last 24h (12-02: FOLD stopped at 14:46, bought again by the viral watch at 15:40)
+    todo = [(m, t) for m, t in toks.items() if m not in seen and m not in S['positions'] and m not in recent and (t.get('symbol') or '').lower() not in recent
+            and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
             and ((t.get('stats1h') or {}).get('priceChange') or 0) > 0]
     todo.sort(key=lambda x: -((x[1].get('stats1h') or {}).get('priceChange') or 0))
     for m, t in todo[:VIRAL['per_cycle']]:
