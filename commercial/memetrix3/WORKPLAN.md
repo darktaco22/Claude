@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (49, autopilot 16:11): render ~2 h in: opening 68+58/424, raid 56+37+38/472, roof 26+23/226, sword
+  31 (r8) + 27 (local)/304. Roof (~16 frames/h per worker) and the local sword range are the long poles: when the
+  opening workers finish, give them the unrendered tails of roof/sword (render3 skips existing frames only per
+  machine, so split by K ranges, not by sharing).
 - 2026-12-02 (48, autopilot 15:11): workers' first launch failed (render3_worker.sh ran `git archive` inside
   commercial/memetrix3: archive from a subdirectory only takes that subdirectory) -> extracted from the repo root;
   all 8 relaunched and pushing: after ~30 min r1 24, r2 19, r3 20, r4 12, r5 13, r6 9, r7 8, r8 10 frames; local
