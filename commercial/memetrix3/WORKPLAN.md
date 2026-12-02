@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (48, autopilot 15:11): workers' first launch failed (render3_worker.sh ran `git archive` inside
+  commercial/memetrix3: archive from a subdirectory only takes that subdirectory) -> extracted from the repo root;
+  all 8 relaunched and pushing: after ~30 min r1 24, r2 19, r3 20, r4 12, r5 13, r6 9, r7 8, r8 10 frames; local
+  sword 12. Spot-check of worker frames: farm sun shafts in haze, armoured bears, the train in fog - all right.
+  ETA ~4-6.5 h (roof slowest).
 - 2026-12-02 (47): FINAL RENDER RUNNING. Voices: the worker's Chatterbox takes merged (all 7, emotion per line).
   The atmosphere build silently failed for opening/raid (dust motes used a 4.2-missing setting; Blender exits 0 on
   script errors) -> fixed, rebuilt, builds now must print SAVED with no Traceback. Final-frame test from the
