@@ -1244,3 +1244,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   12:00. Not changed here (rule, not bug): flagged for the improvement cycle (a $2 gain floor is too twitchy for a
   $700 hedged LP whose hourly marks swing +-$5 on SOL noise).
 - Watchdogs: live_paper running; tracker ran 07:27.
+
+## 2026-12-02 trend lab 08:03
+- No new runners. Both of today's misses now link (SLOP via the AI-wave fix; geeg to the Know Your Meme topic
+  'fortnite pirate shop token', present since 12-01 15:19, conf 0.6). Their remaining blocker is the $50k liquidity
+  floor, which stays: the finder and linker are not the gap today. No change (nothing to measure a fix against).
+- Long-term: no legitimate-business pool spikes now (only SOL-USDC / cbBTC-USDC at 30-56% APR). Fast farm -$6.82
+  today, still holding the fading BRK.Bx-SOL pool; operator ~-$4.5 after the 07:48 accounting fix.
