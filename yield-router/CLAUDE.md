@@ -99,6 +99,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   entries into coins that had already run). Every find is still shadow-traded under the viral rule; a real buy happens
   only when the viral learner has proven at least one of the find's conditions winning ('favour', >= 8 samples over
   4 coins and 2 days) and none losing. Set live=True only with the owner's OK and evidence.
+- Re-buys (owner 12-02, Jellykit's second run +135% after our 15:30 stop-out): live_paper.blocked_rebuy: after a
+  STOP-LOSS a coin may be bought again after 2h (each path's own momentum trigger must fire); after any other exit
+  (wrong theme / news match, take-profit, time, rug) it stays blocked for 24h. Used by every buy path.
 - Viral watch buys one coin per viral post / per name (12-02: two GROKTIMUS copies linked the same Elon post).
 - Owner 12-02: the learners must account for how new or old a coin is. Every short-term buy records coin_age_h (hours
   since its first pool; scan picks' age_h for narrative buys); decisions.age_bucket: under 1h / 1-6h / 6-24h / 1-7 days /

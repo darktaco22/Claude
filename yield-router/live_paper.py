@@ -317,7 +317,7 @@ def lead_watch(S):
     S['lead_t'] = t0
     d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(w['mint'] for w in W), 15)
     J = {t['id']: t for t in (d if isinstance(d, list) else []) if isinstance(t, dict) and t.get('id')}
-    recent = {x.get('mint') for x in S['trades'] if t0 - x['t_out'] < 24 * 3600}
+    recent = blocked_rebuy(S, t0)
     for w in W:
         t = J.get(w['mint']); m = w['mint']
         if not t or m in S['positions'] or m in recent: continue
@@ -395,6 +395,18 @@ def news_hits(name, hours=72):
         r = (0, '')
     NEWS_HITS[q] = (now(), r[0], r[1])
     return r
+
+
+def blocked_rebuy(S, t0):
+    """Mints / symbols we may not buy again yet (owner 12-02, Jellykit's second run after our stop-out): after a STOP-LOSS a
+    coin is free again after 2h (a fresh run still has to fire each path's own momentum trigger); after any other exit
+    (wrong theme / news match, take-profit, time, rug) it stays blocked for 24h."""
+    out = set()
+    for x in S['trades']:
+        age = t0 - x['t_out']
+        if age < 24 * 3600 and (age < 2 * 3600 or not str(x.get('reason', '')).startswith('stop-loss')):
+            out.add(x.get('mint')); out.add((x.get('sym') or '').lower())
+    return out
 
 
 def fast_watch(S):
@@ -553,7 +565,7 @@ def viral_watch(S):
         d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(extra), 15)
         for t in d if isinstance(d, list) else []:
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
-    recent = {x.get('mint') for x in S['trades'] if t0 - x['t_out'] < 24 * 3600} | {x['sym'].lower() for x in S['trades'] if t0 - x['t_out'] < 24 * 3600}
+    recent = blocked_rebuy(S, t0)
     # no re-buy of a coin we traded in the last 24h (12-02: FOLD stopped at 14:46, bought again by the viral watch at 15:40)
     todo = [(m, t) for m, t in toks.items() if m not in seen and m not in S['positions'] and m not in recent and (t.get('symbol') or '').lower() not in recent
             and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
@@ -735,8 +747,8 @@ def scan(S, pre=None):
     import flow_scanner as FS, social_scan, narrative_scan, flow_book
     # keep this session's scan snapshots and caches out of tracker_data/ (the hourly GitHub Action writes there)
     social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
-    recent = {t.get('mint') for t in S['trades'] if now() - t['t_out'] < 24 * 3600}
-    recent_syms = {t['sym'] for t in S['trades'] if now() - t['t_out'] < 24 * 3600}   # older records have no mint
+    recent = blocked_rebuy(S, now())                   # 2h after a stop-loss, 24h after other exits (owner 12-02)
+    recent_syms = {x for x in recent if x} | {t['sym'] for t in S['trades'] if t['sym'].lower() in recent}
     s = pre['s'] if pre else FS.scan(); rows = {r['mint']: r for r in s['rows']}
     soc = pre['soc'] if pre else social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()}); att = {x['mint']: x for x in soc['rows']}
     hot, why_hot = pre['hot'] if pre else flow_book.market_hot(4); S['market'] = why_hot

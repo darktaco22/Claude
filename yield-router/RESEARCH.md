@@ -1608,3 +1608,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   data / charts / live price / market cap / '/USD' pages, exchanges (Binance, Bitget, MEXC, KuCoin, Gate, Bybit, OKX),
   wallet / swap / staking / how-to-buy pages. apeonfone now 0; Fiona 13, Groktimus 16, Spotify Wrapped 89 unchanged.
   FONE sold at market as a wrong news match: +$0.97.
+- 18:55 owner pasted Jellykit again: second run $0.00043 (16:15) -> $0.00101 (18:30), +64.7% 1h with organic buys > sells.
+  Not bought: the 17:03 '24h no re-buy' fix also blocked real second runs after a stop-out (we stopped out at 15:30, -$10.14),
+  and its topic is a viral post (viral watch is shadow-only). Now: 2h after a stop-loss, 24h after other exits
+  (blocked_rebuy, all buy paths). Jellykit is eligible again via the minute watch (passes all checks); scan forced.
