@@ -59,8 +59,11 @@ for k, (model, fr, mid, root, mesh, halves) in enumerate(cuts):
     t = fr / 30.0
     t_end = (cuts[k + 1][1] / 30.0 - 0.4) if k + 1 < len(cuts) else D['t1'] - 0.2
     side = 1 if k % 2 == 0 else -1
-    shots.append(S('swordcat', t - 0.4, t_end, cam_at=(side * 2.4, AT[1] - 1.4, 1.1), look_at=tuple(mid), lens=32,
-                   fstop=2.8, slow=[(t, 0.2, 0.35)], hold=[t]))        # each cut in slow motion, a hit-stop
+    big = k in (0, len(cuts) - 1)                     # deep slow motion on the first and last cut only
+    t_end = min(t_end, t + (0.9 if big else 0.45))
+    shots.append(S('swordcat', t - (0.4 if big else 0.25), t_end, cam_at=(side * 2.4, AT[1] - 1.4, 1.1),
+                   look_at=tuple(mid), lens=32, fstop=2.8, slow=[(t, 0.2 if big else 0.55, 0.35 if big else 0.15)],
+                   hold=[t]))
 cine.EYES.update({'swordcat': 1.25})
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 shots = [dict(s, cam=dict(s['cam'], subject=s['subject'])) for s in shots]

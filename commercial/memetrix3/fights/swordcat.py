@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 CAR_Y = -2 * (15.0 + 0.9)
 AT = (0.0, CAR_Y + 3.0)
-CUTS = [('sword_b', 0.4, (55, 95, 130, 167)), ('sword_c', 0.4 + 180 / 30.0 - 0.6, (62, 127))]
+LEAD = 2.0                                                # the wide and his line before the first cut
+CUTS = [('sword_b', LEAD, (55, 95, 130, 167)), ('sword_c', LEAD + 180 / 30.0 - 0.6, (62, 127))]
 MODELS = ['003_Hexabear_Art', '011_Rectashark_Art', '003_Hexabear_Art', '026_Tribird_Art', '011_Rectashark_Art',
           '003_Hexabear_Art']
 SIZE = {'003_Hexabear_Art': 0.75, '011_Rectashark_Art': 0.65, '026_Tribird_Art': 0.6}   # short blade reach
