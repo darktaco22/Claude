@@ -34,6 +34,8 @@ LINES = [  # id, speaker, text as spoken, speed factor, caption
     ('n31', 'mensa', 'Platform nine! The maglev!', 1.1, None),
     # --- 2. the maglev
     ('w30', 'swordcat', 'Still. / Here.', 0.85, 'Still. Here.'),
+    ('m31', 'mensa', 'Slerf. / Faster.', 1.05, 'Slerf. Faster.'),
+    ('s31', 'slerf', 'This... / IS... / faster.', 0.8, '...This... IS... faster.'),
 ]
 
 

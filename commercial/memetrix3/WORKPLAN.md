@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (35, autopilot 11:10): Ursazilla started: m31 'Slerf. Faster.' and s31 '...This... IS... faster.'
+  voiced (Kokoro); the green candle reuses memetrix/mxsets.candle (ep 2's chart candle). First look probe: a 30 m
+  bear on the street beside the track, jab pose reaching across, from the roof and wide. Sword animatic 127/152.
 - 2026-12-02 (34, autopilot 10:10): rim-light test frames good (fur and red accents read, contacts 9/9 + 6/6);
   roof+sword animatics rendering (roof 73/113), seq-2 v3 stitches itself when done. SCRIPT.md updated for the
   bears: Liquidators = bear-market enforcers; Octozilla -> Ursazilla (a giant armoured bear climbing a tower, the
