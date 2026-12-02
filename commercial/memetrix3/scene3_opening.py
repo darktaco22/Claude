@@ -84,7 +84,7 @@ SHOTS = [
     S('anon', T_M30 - 0.15, T_N30 - 0.2, cam_at=(2.3, -1.5, 1.0), look_at=(1.5, 1.1, 0.85), lens=32,
       fstop=2.8),                       # side two-shot: Michi's line as he sits up facing her (the old over-the-
                                         # shoulder camera stood 1.3 m behind her: her head filled half the frame)
-    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(desk.x + 1.3, desk.y - 0.9, 1.05), look_at=(desk.x - 0.3, desk.y - 1.55, 0.85),
+    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(1.85, -0.5, 1.4), look_at=(3.43, -1.15, 1.25),
       lens=45, fstop=2.8),            # three-quarter front across the desk: his face in the monitor glow, the desk
                                       # and screens hide his four-legged body (from behind it read as a head on a table)
     S('slerf', T_S30 - 0.25, T_END, cam_at=(hm.x + 3.1, hm.y, 2.7), look_at=(hm.x, hm.y, hm.z + 0.55), lens=32,
