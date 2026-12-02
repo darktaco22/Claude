@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (54, autopilot 21:10): all ranges done except sword 255-269 (r6, 8/15). Collected: opening 424,
+  raid 472, roof 226, sword 289/304. Opening fixes in progress: the m30 shot is now a side two-shot (old camera
+  stood 1.3 m behind Michi); Mensa's shot moves to a close three-quarter front on his face (from behind, his
+  quadruped body read as a head on a table); test frames rendering. Then finish3.py -> the cut.
 - 2026-12-02 (53, autopilot 20:10): opening (424) and raid r3/r5 collected into /root/mx3_full. r1/r2 now on
   roof tails, r5 on sword 130-151 + 255-269, r8 shortened to 0-129, local to 152-254. Final opening reviewed: renders
   fine, but two old framing faults show at full quality: Michi's head fills half the frame in the m30 over-the-
