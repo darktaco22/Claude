@@ -1,0 +1,104 @@
+"""Money-leak audit for both traders (owner 12-02: "an automated system that checks both the short term and long term
+trader for bugs and issues that could lose us unnecessary amounts").
+
+Read-only checks of the saved books; prints issues by severity and exits 1 if any HIGH issue is found. Run by the
+scheduled bug-audit task, which investigates and fixes what this flags. Usage: python3 audit.py
+Past bugs these checks would have caught: WEN +860% on bad quotes (price outlier), BRK.Bx exit + 24h ban on a missing
+data row (churn / exit while paying), SOL-HYPE full exit and re-entry to fund a zone trade (churn), negative idle cash.
+"""
+import json, os, re, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+NOW = time.time(); ISSUES = []
+
+
+def flag(sev, book, msg): ISSUES.append((sev, book, msg))
+
+
+def load(p):
+    try: return json.load(open(os.path.join(HERE, p)))
+    except Exception as e: flag('HIGH', p, f'cannot read: {e}'); return None
+
+
+def short_term():
+    S = load('live/live_paper.json')
+    if not S: return
+    if S['working'] < -0.01: flag('HIGH', 'short', f"negative working cash ${S['working']:.2f}")
+    seen = {}
+    for m, p in S['positions'].items():
+        age = (NOW - p['t']) / 3600; r = p.get('last_ret')
+        if age > p.get('max_h', 24) + 1: flag('HIGH', 'short', f"{p['sym']} open {age:.1f}h, past its {p.get('max_h')}h limit (stuck)")
+        if r is not None and not p.get('half') and r < p.get('stop', -0.25) - 0.05:
+            flag('HIGH', 'short', f"{p['sym']} at {r:+.0%}, below its stop {p.get('stop'):+.0%} and still open")
+        if r is not None and r > 3: flag('HIGH', 'short', f"{p['sym']} marked {r:+.0%}: check for a bad quote (WEN 12-01)")
+        if p.get('misses', 0) >= 10: flag('MED', 'short', f"{p['sym']} has no sell route for {p['misses']} checks")
+        if p['usd'] <= 0 or p['units'] <= 0: flag('HIGH', 'short', f"{p['sym']} has size {p['usd']} / units {p['units']}")
+        seen.setdefault(p['sym'].lower(), []).append(m)
+    for sym, ms in seen.items():
+        if len(ms) > 1: flag('MED', 'short', f"{len(ms)} open positions named {sym} (duplicate buy?)")
+    day = [t for t in S['trades'] if NOW - t['t_out'] < 86400]
+    for t in day:
+        pct = t['pnl'] / 50
+        if pct < -0.40: flag('HIGH', 'short', f"{t['sym']} closed {t['pnl']:+.2f} ({t['reason']}): loss far past the stop (slippage or slow exit?)")
+        if pct > 3: flag('MED', 'short', f"{t['sym']} closed {t['pnl']:+.2f}: verify the sell price was real")
+    rebuys = {}
+    for t in day: rebuys[t['mint']] = rebuys.get(t['mint'], 0) + 1
+    for m, n in rebuys.items():
+        if n >= 3: flag('MED', 'short', f"{m[:8]} traded {n} times in 24h (churn)")
+    ev = [e for e in S.get('events', [])[-300:] if re.search(r'error|Traceback', e)]
+    if ev: flag('MED' if len(ev) < 5 else 'HIGH', 'short', f"{len(ev)} errors in recent events, last: {ev[-1][:140]}")
+    last = (S.get('events') or [''])[-1][:11]
+    try:
+        lt = time.mktime(time.strptime(time.strftime('%Y-') + last, '%Y-%m-%d %H:%M')) - time.timezone
+        if NOW - lt > 1800: flag('HIGH', 'short', f"no live trader event since {last} UTC (not running?)")
+    except Exception: pass
+
+
+def farm(book, B, cap=1000.0):
+    for h in B.get('holds') or []:
+        hv = h.get('lp', 0) + h.get('margin', 0)
+        if h.get('entry', 0) <= 0 or hv <= 0: flag('HIGH', book, f"{h.get('name')} has entry {h.get('entry')} / value {hv:.2f}")
+        elif hv / h['entry'] - 1 < -0.12: flag('HIGH', book, f"{h['name']} down {1 - hv / h['entry']:.0%} and still held (stop missed?)")
+        elif hv / h['entry'] - 1 > 0.5: flag('MED', book, f"{h['name']} up {hv / h['entry'] - 1:.0%}: check the pool price")
+        if h.get('margin', 1) < 0: flag('HIGH', book, f"{h['name']} hedge margin negative ${h['margin']:.2f} (liquidation in reality)")
+        if h.get('recentres', 0) >= 4: flag('MED', book, f"{h['name']} re-centred {h['recentres']} times (range too tight, 0.15% each)")
+    if B.get('cash', 0) < -0.5: flag('HIGH', book, f"negative cash ${B['cash']:.2f}")
+
+
+def long_term():
+    st = load('tracker_data/state.json')
+    if not st: return
+    O = st.get('lt_operator')
+    if O:
+        if O['last_t'] and NOW - O['last_t'] > 2.5 * 3600: flag('HIGH', 'operator', f"last hourly run {(NOW - O['last_t']) / 3600:.1f}h ago (tracker skipped?)")
+        if O['cash'] < -0.5: flag('HIGH', 'operator', f"negative idle cash ${O['cash']:.2f}")
+        for n in ('farm_attention', 'farm_hedged'): farm(f'operator {n}', O[n])
+        for z in O['zones']:
+            sgn = 1 if z['side'] == 'long' else -1
+            if sgn * (z['px'] - z['stop']) < 0: flag('HIGH', 'operator', f"{z['side']} {z['coin']} price {z['px']:.6g} beyond stop {z['stop']:.6g}, still open")
+        L = O['log'][-24:]
+        for a, b in zip(L, L[1:]):
+            if a['val'] and abs(b['val'] / a['val'] - 1) > 0.03:
+                flag('MED', 'operator', f"value jumped {b['val'] / a['val'] - 1:+.1%} in an hour at {time.strftime('%H:%M', time.gmtime(b['t']))} (glitch or real?)")
+            for k in ('att', 'hedged'):
+                gone = set(a[k]) - set(b[k])
+                for c in L[L.index(b) + 1:L.index(b) + 4]:
+                    if gone & set(c[k]): flag('MED', 'operator', f"{k} farm left and re-entered {gone & set(c[k])} within 3h (churn costs)")
+        cl = [c for c in O.get('closed', []) if NOW - c['t'] < 86400]
+        if sum(c['pnl'] < 0 for c in cl) >= 3 and sum(c['pnl'] for c in cl) < -10:
+            flag('MED', 'operator', f"zone trades lost ${-sum(c['pnl'] for c in cl):.2f} in 24h over {len(cl)} trades")
+        for d, x in sorted(O['days'].items())[-2:]:
+            if x < -10: flag('HIGH', 'operator', f"{d}: ${x:+.2f} (big loss day: find the cause)")
+    for n, B in (st.get('carry_variants') or {}).items(): farm(f'carry {n}', B)
+    try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); farm('fast farm', FF)
+    except Exception: pass
+    cb = st.get('carry_book') or {}
+    if cb.get('last_t') and NOW - cb['last_t'] > 2.5 * 3600: flag('HIGH', 'carry book', 'not updated for 2.5h')
+
+
+if __name__ == '__main__':
+    short_term(); long_term()
+    order = {'HIGH': 0, 'MED': 1}
+    for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
+    print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')
+    sys.exit(1 if any(s == 'HIGH' for s, _, _ in ISSUES) else 0)

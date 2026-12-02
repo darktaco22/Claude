@@ -50,5 +50,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   trend-finder lab every 3h at :03 (hours 2,5,8,...: scoreboard live/trend_scoreboard.md, one measured fix, keep only if
   it catches more runners without more false links), daily review 01:24 UTC. Both cycles re-dispatch the hourly
   tracker when GitHub skips it (> 75 min since the last run).
+- Bug audit every 3h at :48 (hours 1,4,7,...): `python3 audit.py` (read-only money-leak checks on both traders, exit 1 on
+  HIGH) plus a code review of the day's changes; fixes are dry-run on a copy of the saved state before committing.
 - Key tools: fast_replay.py (replay the fast watch on runners), theme_linker.py, narrative_scan.py, runner_postmortem.py,
   shadow.py (`segments`, `blocked`), blind_test.py (no-tool decision tests), longterm_allocator.py, rotation_backtest.py.
