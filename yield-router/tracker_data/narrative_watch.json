@@ -1,42 +1,37 @@
 {
- "t": 1796159189,
+ "t": 1796231544,
+ "day": "2026-12-02",
  "watch": {
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
-   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
-   "sym": "USELESS",
-   "name": "USELESS COIN",
-   "age_d": 570,
-   "mcap": 95149607,
-   "holders": 70983,
-   "comebacks": 3,
-   "survived": false,
-   "steady": 1.0,
-   "days": 215,
-   "from_high": -0.73,
-   "score": 7.0,
-   "vs_sol_90": 0.06,
-   "vs_sol_180": 0.16,
-   "vs_sol_life": 1.79,
-   "dd_vs_sol": 1.83
-  },
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
    "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
    "sym": "neet",
    "name": "NotInEmploymentEducationTraining",
-   "age_d": 584,
-   "mcap": 23001970,
-   "holders": 35756,
+   "age_d": 585,
+   "mcap": 22532540,
+   "holders": 35774,
    "comebacks": 2,
    "survived": false,
    "steady": 1.0,
-   "days": 215,
-   "from_high": -0.54,
+   "days": 216,
+   "from_high": -0.55,
    "score": 4.0,
-   "vs_sol_90": 0.12,
-   "vs_sol_180": -0.13,
-   "vs_sol_life": 0.0,
-   "dd_vs_sol": 1.45
+   "vs_sol_90": 0.03,
+   "vs_sol_180": -0.12,
+   "vs_sol_life": -0.01,
+   "dd_vs_sol": 1.45,
+   "holders_30d": null
   }
  },
- "checked": 10
+ "checked": 1,
+ "streak": {
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
+ },
+ "holders": {
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
+   [
+    "2026-12-02",
+    35774
+   ]
+  ]
+ }
 }
