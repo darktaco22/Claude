@@ -1617,3 +1617,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Now: mega-viral (>= 5M views) coins that already ran and are on a fresh run (+30% 1h, organic buys >= sells) buy as
   'second wave' even in shadow mode; fresh-run coins re-checked after 30 min; known viral coins first in the queue.
   Dry run: buys Jellykit (18.1M-view post, +54-60% 1h, buys $16.7k > sells $11.2k, passes every check).
+
+## 2026-12-02 audit 18:48
+- Clean beyond known items (operator day -$14.28: morning lock bug, NVDA, ANT give-back; 06:00/09:00 jumps).
+- Today's evening fixes reviewed: decimals never guessed (LINK/ZEC $0 sales), news-check exclusions (FONE), 2h re-buy
+  after stop-losses, viral second-run buys, lead watch / trend watch, stock tokens out of the leader slot. No new money
+  bugs found; dry runs pass. Tracker last ran 17:59 (watchdog re-dispatches at 70 min).
