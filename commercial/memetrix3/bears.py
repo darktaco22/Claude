@@ -117,6 +117,7 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     (coll or bpy.context.scene.collection).objects.link(arm)
     arm.location = loc
     arm.scale = (src.scale[0] * scale,) * 3
+    arm.data.pose_position = 'REST'                               # everything is built and parented at rest
     bpy.context.view_layer.update()
     P = lambda bn: _bone(arm, bn)
     hips, _ = P('Hips')
@@ -188,9 +189,40 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
         col.objects.unlink(nose)
     (coll or bpy.context.scene.collection).objects.link(nose)
     _on_bone(nose, arm, 'Head')
+    _claws(body, arm, name, H, coll)
     _vest(body, arm, name, H, hips, neck, coll)
     _gear(arm, name, H, coll, hc=hc, skull_r=skull_r)
+    arm.data.pose_position = 'POSE'
     return arm
+
+
+def _claws(body, arm, name, H, coll):
+    """Three dark claws on the front of each paw (along the hand) and each hind paw (forward, -Y)."""
+    mat = _mat('bear_claw', (0.02, 0.018, 0.015), rough=0.3)
+    vs = [body.matrix_world @ v.co for v in body.data.vertices]
+    for sd in ('Left', 'Right'):
+        for bone, fwd_of in (('Hand', lambda a, b: (b - a).normalized()), ('Foot', lambda a, b: Vector((0, -1, 0)))):
+            a, b = _bone(arm, sd + bone)
+            d = fwd_of(a, b)
+            near = [p for p in vs if (p - a).length < 0.12 * H]
+            if not near:
+                continue
+            tip = max(near, key=lambda p: (p - a).dot(d))
+            side = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((0, 1, 0))).normalized()
+            for k in (-1, 0, 1):
+                base = tip + side * (k * 0.018 * H) - d * 0.006 * H
+                if bone == 'Foot':
+                    base.z = max(base.z, 0.012 * H)
+                bpy.ops.mesh.primitive_cone_add(radius1=0.008 * H, radius2=0.0, depth=0.035 * H, vertices=8,
+                                                location=base + d * 0.0175 * H)
+                c = bpy.context.object
+                c.name = '%s_claw%s%s%d' % (name, sd, bone, k + 1)
+                c.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+                c.data.materials.append(mat)
+                for col in list(c.users_collection):
+                    col.objects.unlink(c)
+                (coll or bpy.context.scene.collection).objects.link(c)
+                _on_bone(c, arm, sd + bone)
 
 
 def _vest(body, arm, name, H, hips, neck, coll):
