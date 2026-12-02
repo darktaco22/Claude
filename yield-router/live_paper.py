@@ -60,6 +60,15 @@ def sell_value(mint, units, basis=50.0):
     q = quote(mint, USDC, units * 10 ** decimals(mint))
     if not q: return (None, None)
     usd, imp = int(q['outAmount']) / 1e6, float(q.get('priceImpactPct') or 0)
+    if usd < 0.6 * basis:          # a big loss must be confirmed too (audit 12-02 13:48: ZEC sold at $0.44 on one bad route
+        try:                       # while the price feed had it at $803 = $48.65; the stop fired on that single reading)
+            px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)[mint]['usdPrice']
+            if usd < 0.5 * px * units:                      # quote under half the market price: a broken route, ask once more
+                q2 = quote(mint, USDC, units * 10 ** decimals(mint))
+                u2 = int(q2['outAmount']) / 1e6 if q2 else 0
+                if u2 < 0.5 * px * units: return (None, None)   # still broken: skip this reading (no route counts as a miss)
+                usd, imp = u2, float(q2.get('priceImpactPct') or 0)
+        except Exception: pass     # no price feed (fresh coin): trust the route, as before
     if usd > 2 * basis:
         try:
             px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)[mint]['usdPrice']

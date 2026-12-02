@@ -1385,3 +1385,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 16:10 viral watch built (owner: yes). First live run: 7 s for 12 coins; found The Fold (FOLD, $61k mcap) linking a
   7.1M-view post, skipped on momentum (5m -5%), rechecked in 5 min; Jellykit's 16.4M-view post resolves via the
   pump.fun/DexScreener links. Viral buys are kind 'viral' so learn_short measures them separately.
+
+## 2026-12-02 audit 13:48
+- HIGH: ZEC (narrative, $49) closed 13:41 'stop-loss -99%', $0.44 back, -$49.02. Root cause: one broken Jupiter route
+  quoted $0.44 for a position the price feed valued at $48.65 (ZEC $803 vs $809 entry); sell_value only sanity-checked
+  quotes that were too HIGH (the WEN fix), so a single too-LOW quote tripped the stop and the sale used it.
+- Fix: a quote under 60% of cost is checked against Jupiter's price feed; under half the market value it is re-quoted
+  once and, if still broken, the reading is skipped (counts as a no-route miss). Real crashes (price feed agrees) still
+  sell. Paper book corrected: the bad trade removed, ZEC position restored, $0.44 taken back (+$48.58 vs the bad
+  record). Quote at 13:55: $48.68 for the position.
+- MED (06:00 / 09:00 operator jumps): the known lock bug and its credit. Viral watch working (FOLD 7.1M views,
+  Groktimus via an @elonmusk post 1.3M views, both skipped on momentum; Amazon Inu just under the liquidity floor).
+- Operator handover to the 5-min attention farm pending its next hourly run (tracker last ran 13:16).
