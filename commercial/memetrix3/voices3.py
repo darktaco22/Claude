@@ -10,11 +10,8 @@ import sys
 
 import numpy as np
 import soundfile as sf
-from kokoro_onnx import Kokoro
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'memetrix'))
-from voices import PAUSE, say  # noqa: E402  (episode 1's recorder)
 
 VOICES = {
     'anon': ('am_adam', 'en-us', 1.05),
@@ -39,7 +36,23 @@ LINES = [  # id, speaker, text as spoken, speed factor, caption
 ]
 
 
+# How each line is played (emo_fx.EMOTIONS: TTS exaggeration/pace + breaths, tremble, shout, comms speaker), the
+# text as the expressive model reads it (punctuation carries the delivery), and why.
+PERFORMANCE = {
+    'm30': ('tender', 'You were out... for nine hours.', 'Michi, relieved and worried, quiet as he wakes'),
+    'n30': ('tense', "It's a dead-cat bounce. He's not gone. He's in Jeanphil. And he's going for capitulation.",
+            'Mensa, fast and clipped, not looking up from the screens'),
+    's30': ('drowsy', 'Capitu... what?', 'Slerf, half asleep, slow'),
+    'n31': ('alarm', 'Platform nine! The maglev!', 'Mensa shouting over the klaxon'),
+    'w30': ('calm', 'Still. Here.', 'Swordcat, low and level, unshakeable'),
+    'm31': ('panic', 'Slerf! Faster!', 'Mensa on the laptop link as the giant blocks the track'),
+    's31': ('exhausted', 'This... IS... faster!', 'Slerf straining at the controls, out of breath'),
+}
+
+
 def main():
+    from kokoro_onnx import Kokoro
+    from voices import PAUSE, say          # episode 1's recorder (imported here: the tables above load without it)
     kdir = sys.argv[1] if len(sys.argv) > 1 else '/root/kokoro'
     out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'pack', 'vo')
     only = set(sys.argv[3].split(',')) if len(sys.argv) > 3 else None
