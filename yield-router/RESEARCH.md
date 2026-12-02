@@ -1650,3 +1650,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Bitquery (Trading.Pairs: top by market cap, 5-min movers, King of the Hill) would fill the rest of the explore page, but it needs an
   access token from the owner's own account.
 - audit 20:40: the operator's −$12.98 day and its ±7% hourly jumps are the 06:00 profit-lock margin glitch, already credited (fix_1202b/c). Nothing new.
+
+- audit 20:50: clean. The trader is running with no errors since the 20:35 restart. pump_stream is connected (99 launches, 11 graduations so far), and no launch has matched a top-10 topic yet. The operator HIGH and MED flags are still the 06:00 profit-lock margin glitch, already credited.
