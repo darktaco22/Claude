@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (36): Ursazilla look (probe/ursa_look.py): 40 m bear on the street beside the guideway, arm aimed at a
+  point over the rails (pose-bone aim, shoulder -> forearm -> paw): reads as a giant armoured bear looming over the
+  track; reach still short (paw at x 4.6) -> stand it at x 11.5. Plan: scene3_ursa.py - it climbs up a tower ahead
+  (scrolls with the city at 45 m/s), paw slams across the track; m31/s31; Anon's candle jump + flight into the
+  visor (visor faces split off and shattered), flash, train through the gap, slow-motion collapse backwards.
 - 2026-12-02 (35, autopilot 11:10): Ursazilla started: m31 'Slerf. Faster.' and s31 '...This... IS... faster.'
   voiced (Kokoro); the green candle reuses memetrix/mxsets.candle (ep 2's chart candle). First look probe: a 30 m
   bear on the street beside the track, jab pose reaching across, from the roof and wide. Sword animatic 127/152.
