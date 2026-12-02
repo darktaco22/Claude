@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (32, autopilot 08:10): sword v2 animatic reviewed: cut cameras now frame him with the bear beside
+  him (a few keep a dark bear shoulder as foreground - fine for now). New: sfx3.roof/sword (city bed, gusting
+  wind, maglev pass-by; blows = swoosh + punch + armour clang + shatter; cuts = blade whistle + sheared metal +
+  halves landing), cut times in the sword EDL, animatic3_seq2.py. Seq-2 animatic (22 s, sound) sent. NEXT: rebuild
+  scenes for the pauldron fix, roof rim light, Octozilla + candle flight, station boarding.
 - 2026-12-02 (31, autopilot 07:11): the first pick_cam passed every old spot: a 2 m bear 1.2 m from a 32 mm lens
   fills the frame without blocking the line to his head. Now: 1.8 m skin clearance, sight lines to head, hips and
   the cut point, 16 spots incl. farther ones, 38 mm. Sword rebuild + render running.

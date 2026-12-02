@@ -127,3 +127,44 @@ def opening(E, sr=48000):
         put(tr, tone, k * len(tone) / sr, sr, 0.35)
     put(tr, load('DSGNDron_DroneCreepy_OS_01', sr), max(0.0, dur - 7.0), sr, 0.35)   # unease before the alarm
     return tr
+
+
+def _bed(E, sr, wind_gain=0.5):
+    """Sequence 2 bed: the city under the train, the gale (filtered noise with gusts), the maglev's pass-by hum."""
+    dur = len(E['frames']) / float(E.get('fps', 24)) + 1.0
+    n = int(dur * sr)
+    tr = np.zeros(n, np.float32)
+    city = load('AMBUrbn_CityAmerican_LOOP_01', sr)
+    for k in range(int(dur / (len(city) / sr)) + 1):
+        put(tr, city, k * len(city) / sr, sr, 0.25)
+    rng = np.random.default_rng(5)
+    w = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+    w -= np.convolve(w, np.ones(2000) / 2000, mode='same')
+    w /= np.abs(w).max() + 1e-9
+    t = np.arange(n) / sr
+    gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.23 * t) * np.sin(2 * np.pi * 0.07 * t + 1.0)
+    tr += wind_gain * w * gust
+    put(tr, load('TRNElec_TrainPassby_OS_01', sr), 0.0, sr, 0.6)
+    return tr
+
+
+def roof(E, sr=48000):
+    tr = _bed(E, sr)
+    rng = random.Random(7)
+    for nm, t in E['hits'].items():                       # swoosh, the blow on armour, the bear shattering
+        put(tr, load('SWSH_Swoosh_OS_0%d' % rng.randint(1, 6), sr), film_time(E, t - 0.18), sr, 0.7)
+        put(tr, load('FGHTImpt_Kick_OS_0%d' % rng.randint(1, 5), sr), film_time(E, t), sr, 1.0)
+        put(tr, load('METLImpt_MetalHitSurface_OS_0%d' % rng.randint(1, 3), sr), film_time(E, t + 0.01), sr, 0.7)
+        put(tr, load('GLASBrk_GlassBottleBreak_OS_01', sr), film_time(E, t + 0.03), sr, 0.6)
+    return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def sword(E, sr=48000):
+    tr = _bed(E, sr, wind_gain=0.35)
+    rng = random.Random(9)
+    for nm, t in E.get('hits', {}).items():               # the blade's whistle, the armour sheared, the halves landing
+        put(tr, load('SWSH_Swoosh_OS_0%d' % rng.randint(1, 6), sr), film_time(E, t - 0.25), sr, 0.9)
+        put(tr, load('METLImpt_MetalHitSurface_OS_03', sr), film_time(E, t), sr, 0.9)
+        put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_0%d' % rng.randint(1, 3), sr), film_time(E, t + 0.02), sr, 0.5)
+        put(tr, load('METLImpt_MetalObjDrop_OS_0%d' % rng.randint(1, 2), sr), film_time(E, t + 0.7), sr, 0.5)
+    return np.tanh(tr * 0.9).astype(np.float32)

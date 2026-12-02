@@ -106,7 +106,8 @@ sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 shots = [dict(s, cam=dict(s['cam'], subject=s['subject'])) for s in shots]
 frames = shots_raid.film_frames(shots)
 json.dump(dict(fps=24, scene_fps=30, shots=shots, frames=frames, tracks=tracks, eyes=dict(cine.EYES), frame_scale=1.0,
-               cues=[dict(id='w30', t=T_LINE + 0.2)]), open(EDL, 'w'))
+               cues=[dict(id='w30', t=T_LINE + 0.2)],
+               hits={'cut%d' % k: c[1] / 30.0 for k, c in enumerate(cuts)}), open(EDL, 'w'))
 print('EDL', EDL, 'film frames', len(frames), '(%.1f s)' % (len(frames) / 24))
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print('SAVED', OUT)
