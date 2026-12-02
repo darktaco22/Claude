@@ -16,8 +16,8 @@ if [ ! -x "$BL" ]; then
 fi
 if [ ! -f "$W/$SEQ.ok" ]; then                       # fetch, join and verify the scene
   git fetch -q origin claude/mx3-bundle || { echo "cannot fetch the bundle branch"; exit 1; }
-  rm -rf "$W/b" && mkdir -p "$W/b"
-  git archive FETCH_HEAD bundle | tar -x -C "$W/b"
+  rm -rf "$W/b" && mkdir -p "$W/b/bundle"
+  git archive FETCH_HEAD:bundle | tar -x -C "$W/b/bundle"   # (tree path: independent of the current directory)
   cat "$W"/b/bundle/$SEQ.blend.part* > "$W/$SEQ.blend"
   (cd "$W" && sed "s#  .*/#  #" b/bundle/$SEQ.blend.sha256 | sha256sum -c -) || { echo "bundle checksum FAILED"; exit 1; }
   rm -rf "$W/b"; touch "$W/$SEQ.ok"
