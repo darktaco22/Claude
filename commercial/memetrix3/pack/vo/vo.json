@@ -1,37 +1,51 @@
 {
  "m30": {
-  "dur": 2.166,
+  "dur": 3.58,
   "sub": "You were out for nine hours.",
-  "who": "michi"
+  "who": "michi",
+  "emotion": "tender",
+  "engine": "chatterbox"
  },
  "n30": {
-  "dur": 4.934,
+  "dur": 5.52,
   "sub": "It's a dead-cat bounce. He's not gone. He's in Jeanphil. And he's going for capitulation.",
-  "who": "mensa"
+  "who": "mensa",
+  "emotion": "tense",
+  "engine": "chatterbox"
  },
  "s30": {
-  "dur": 2.975,
+  "dur": 2.38,
   "sub": "...Capitu... what?",
-  "who": "slerf"
+  "who": "slerf",
+  "emotion": "drowsy",
+  "engine": "chatterbox"
  },
  "n31": {
-  "dur": 1.221,
+  "dur": 2.54,
   "sub": "Platform nine! The maglev!",
-  "who": "mensa"
+  "who": "mensa",
+  "emotion": "alarm",
+  "engine": "chatterbox"
  },
  "w30": {
-  "dur": 1.668,
+  "dur": 1.74,
   "sub": "Still. Here.",
-  "who": "swordcat"
+  "who": "swordcat",
+  "emotion": "calm",
+  "engine": "chatterbox"
  },
  "m31": {
-  "dur": 1.387,
+  "dur": 1.96,
   "sub": "Slerf. Faster.",
-  "who": "mensa"
+  "who": "mensa",
+  "emotion": "panic",
+  "engine": "chatterbox"
  },
  "s31": {
-  "dur": 4.396,
+  "dur": 3.5,
   "sub": "...This... IS... faster.",
-  "who": "slerf"
+  "who": "slerf",
+  "emotion": "exhausted",
+  "engine": "chatterbox"
  }
 }
