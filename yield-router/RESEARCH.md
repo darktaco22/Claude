@@ -1115,3 +1115,11 @@ Variants added later now join already-open shadows; segment report tolerates row
   - Operator $998.36, carry book $998.05, carry experiments ~$998-999 (all just entered; entry costs).
   - ANT attention LP + hedge $1,001.34 vs spot $970.52 (the hedge saved $31 on a 3% drop).
 - Not a bug: the allocator's day table was hidden only by my own grep filter. The 12-02 allocator readings lack news volume and tone (GDELT rate limit); the rule does not use them.
+
+## 12-02 03:20 NIO, the SOL-down coin (owner's idea, confirmed)
+NIO vs SOL, 43 days: daily corr -0.50 (-0.44 first half, -0.57 second); SOL day < -3% -> NIO +53% avg (6/8 up); 4h SOL
+< -1.5% -> +25% (23/31); hour SOL < -1% -> same hour +12% (47/57). Counterexample 11-14 (SOL -10%, NIO -12%).
+The move is simultaneous: buying at the close of the SOL-drop hour, 3h hold +3.8% avg but median -1.3%; one hour late
+loses (-0.8% to -1.2%). So live_paper.nio_watch triggers fast: SOL -1% within 15 min (30 s checks) or a new bearish
+crypto/market topic (news tends to lead SOL). 5% of account, half off at +25%, 10% trail, stop -15%, 12h max, 4h cooldown;
+every trigger also shadow-traded (kind 'nio') to measure the rule. Owner: stick to NIO; other coins only via trend links.

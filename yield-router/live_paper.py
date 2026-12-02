@@ -265,6 +265,42 @@ def fast_watch(S):
             S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
 
 
+# ---------- NIO: the owner's SOL-down coin (12-02). A doom meme ("It's over") that historically pumps the same hours SOL
+# falls: daily corr -0.50 (41 days), SOL day < -3% -> NIO +53% avg (6/8 up); SOL hour < -1% -> same hour +12% (47/57 up).
+# The move is simultaneous: buying 1h after the drop lost money, so the triggers are fast: SOL down >= 1% inside 15 min
+# (checked every 30 s) or a new bearish crypto/market topic from the trend finder (bad news usually comes before SOL drops).
+# Owner: stick to NIO; other coins only when the bearish news itself makes a trend-linked coin (the normal theme path).
+NIO = dict(mint='7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump', sym='NIO', frac=0.05, drop=0.01, win=900, tp1=0.25, trail=0.10,
+           stop=-0.15, max_h=12, cool=4 * 3600)
+SOL_MINT = 'So11111111111111111111111111111111111111112'
+BEAR_WORDS = re.compile(r'(?i)\b(crypto\w*|bitcoin|btc|solana|sol|ethereum|eth|markets?|stocks?|nasdaq|liquidat\w*|crash\w*|sell-?off|hack\w*|exploit\w*|sec|bans?|tariffs?|recession|fed|rate cuts?|rate hikes?|bear\w*)\b')
+
+
+def nio_watch(S):
+    d = get(f'https://lite-api.jup.ag/price/v3?ids={SOL_MINT}')
+    try: px = float(d[SOL_MINT]['usdPrice'])
+    except Exception: return
+    t = now(); h = [x for x in S.get('sol_hist', []) if t - x[0] <= NIO['win']] + [[t, px]]; S['sol_hist'] = h
+    hi = max(x[1] for x in h); drop = px / hi - 1
+    if 'bear_topics' not in S: return                 # wait for the first scan
+    if 'nio_seen' not in S: S['nio_seen'] = dict(topics=list(S['bear_topics']), last=0)   # topics already up at start are old news
+    seen = S['nio_seen']
+    new_bear = [b for b in S.get('bear_topics', []) if b not in seen['topics']]
+    seen['topics'] = (seen['topics'] + new_bear)[-100:]
+    why = (f"SOL {drop * 100:.1f}% in {NIO['win'] // 60} min (${hi:.2f} -> ${px:.2f})" if drop <= -NIO['drop']
+           else f"bearish news: '{new_bear[0]}'" if new_bear else None)
+    if not why or NIO['mint'] in S['positions'] or t - seen['last'] < NIO['cool']: return
+    seen['last'] = t
+    if SH is not None and len(SH) < 150:          # every trigger is also shadow-traded under all rule sets
+        try:
+            import shadow; shadow.add(SH, NIO['mint'], dict(sym='NIO', kind='nio', tags=dict(nio=True, themed=True, topic='SOL falling',
+                                                                                              trigger='sol' if drop <= -NIO['drop'] else 'news')), buy_fill(NIO['mint'], 50))
+        except Exception: pass
+    open_pos(S, 'nio', NIO['mint'], 'NIO', size(S, NIO['frac']), f"topic 'SOL falling' (owner's SOL-down coin): {why}")
+    p = S['positions'].get(NIO['mint'])
+    if p: p.update(stop=NIO['stop'], tp1=NIO['tp1'], frac=0.5, tp2=None, trail=NIO['trail'], max_h=NIO['max_h'])
+
+
 def lead(S, sym, name, theme):
     """A theme coin that runs becomes a topic for 48h: its spin-offs and sister coins get matched to it directly."""
     nm = (name or sym or '').strip().lower()
@@ -316,6 +352,7 @@ def scan(S):
     S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]] + lead_topics)
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
+    S['bear_topics'] = [t['topic'] for t in nar['topics'][:40] if t.get('negative') and (t.get('score') or 0) >= 10 and BEAR_WORDS.search(t['topic'])]
     st = S['fast_stems']
     for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
         tp = x['topic'] == 'revival' and theme_of(x.get('name') or '', x['sym'], st)
@@ -406,6 +443,8 @@ def main():
             deposit(S)
             if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
             fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
+            nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
+            if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')
             if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)

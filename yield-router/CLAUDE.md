@@ -29,6 +29,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   deciding from what it finds: farm fees where the attention is (hedged or not), set up longs at support zones and
   sells/shorts at resistance or breakdowns, take profit when attention fades. USDC lending is only for PARKING profits
   until redeploying them compounds best (or when nothing pays). longterm_operator.py is this book; keep extending it.
+- Owner 12-02, bearish news: NIO (7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump, "It's over" doom meme) pumps when SOL
+  falls (daily corr -0.50, confirmed). Its topic is "SOL falling". live_paper.nio_watch buys it within 30 s of SOL -1% in
+  15 min or a new bearish crypto/market topic. Stick to NIO as the SOL-down coin; other coins only when the bearish
+  news itself produces a trend-linked coin (normal theme path), no generic "inverse SOL" basket.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
