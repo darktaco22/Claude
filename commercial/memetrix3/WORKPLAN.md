@@ -74,6 +74,18 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-02 (25): User: "They don't look like bears at all... body gear needs to look like actual armored plates."
+  No licensed bipedal bear exists in reachable libraries (GitHub hits are unlicensed game files or quadrupeds that
+  can't run the mocap), so bears v2 is rebuilt in bears.py: grizzly masses (hump, thick neck, broad skull, cheeks,
+  long muzzle, round ears), particle fur (Principled Hair, silver tips; strand length = emit velocity incl. the
+  random part, FUR_K), velvet-short tan muzzle, glossy nose and eyes; armour = plates fitted to the skin by ray
+  casts from each bone axis (_shell) or a joint centre (_cap), smoothed outward, solidified, bevelled, each rigid
+  on its bone: breast/back plates, 3 abdominal lames (middle red), belt, 3-lame domed pauldrons (red crown),
+  rerebraces, vambraces, tassets, knee cops (on the shin axis), greaves, skull-cap helmet with the SELL eye-slit
+  visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
+  (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
+  /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+
 - 2026-12-02 (24, autopilot 02:10): Raid animatic with bears (25 %) reviewed from a contact sheet: works end to end
   (burst, charges, shatters, crane, blast, hatch), but the bigger bears ran past the lens (bear2 0.8 m from the
   camera in the uppercut shot, a brown wall over the hit). shots_raid.fit_room now tests every frame of every shot
