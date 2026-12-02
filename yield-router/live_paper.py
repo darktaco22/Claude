@@ -484,12 +484,14 @@ def lead_watch(S):
         # spike already dumping (12-02: Mr. Mmmmm bought at -32% in 5 min on a +217% hour)
         mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         fails = safety_fails(t, t.get('audit') or {}, low)
-        why = (f"{'top story' if w['rank'] <= 3 else 'trend watch'} #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
+        why = (f"{'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'} #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
                f"+{c5:.1f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
         if fails: event(S, f'skip {why}: ' + ', '.join(fails)); S['lead_t'] = t0; continue
+        held = {p['sym'].lower() for p in S['positions'].values()} | {(v.get('sym') or '').lower() for v in (S.get('pending') or {}).values()}
+        if (w['sym'] or '').lower() in held: event(S, f'skip {why}: already hold / waiting on a {w["sym"]} (one coin per name)'); continue
         feat = dict(cap_tier=__import__('shadow').cap_tier(mc), coin_age_h=coin_age_h(t), topic=w['topic'], c5=round(c5, 1), c1=round(c1, 1),
                     strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
-        kind = 'top story' if w['rank'] <= 3 else 'trend watch'
+        kind = 'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'   # top-story size only for >= 2/3 narratives
         v, mult = short_lesson(S, kind, feat)
         if v == 'avoid': event(S, f'skip {why}: lessons say {kind} buys lose'); continue
         if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue

@@ -1690,3 +1690,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fix in news_hits: a one-word name's headlines must share one story. Some other word must appear in ≥30% of them (min 2).
   Test: Steady 0, Blackout 0, apeonfone 0. Real stories are kept: Groktimus 16 (Tesla robot), ishowspeed 17 (shoe brand), Fiona the
   Hippo 11, Spotify Wrapped 90.
+
+## 2026-12-02 21:30 — lead watch sizing bug + duplicate names
+- BUFFETT (a $61k copy, narrative 1/3, sweep match on #1 Buffett) was bought at 21:19 with top-story size (5%) and stopped at −26%: −$12.43.
+  The rule says top-story size is for ≥2/3 narratives only, but lead_watch keyed the kind on the topic rank alone. Fixed: 'top story' needs
+  rank ≤ 3 AND strength ≥ 2; everything else is 'trend watch' (narrative size).
+- It was also our second BUFFETT that hour (BuffettCoin at 21:02). lead_watch now skips a coin whose symbol we already hold or are waiting on (one coin per name, as in the viral watch).
+- Dip entries today, real: UNCRUSTABLES −$7.88, BUFFETT copy −$12.43. Small sample; the shadow evidence (+11%/+17.5%) stands for now, and the lab checks it.
