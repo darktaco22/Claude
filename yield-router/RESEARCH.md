@@ -1559,3 +1559,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Now: close_pos and zone target/stop closes move any profit to parked; the hedged farm banks (swept to parked);
   parked profit is no longer redeployed (REDEPLOY_PARKED = False). Dry run on a copy: runs clean; a +$15.96 test close
   parks $15.96 and returns only the $40 margin to cash.
+
+## 2026-12-02 audit 17:48
+- Clean. HIGH operator day -$13.66 and MED 06:00/09:00 are known (lock bug + credit, NVDA perp, ANT give-back).
+- Reviewed the new banking code: profit moves cash -> parked (value unchanged, day P&L unchanged); the book lock's
+  gain is measured above principal + parked, so banked profit is safe and the lock then guards only new at-risk gains
+  (intended); daily sweep and REDEPLOY_PARKED=False consistent. Viral shadow mode and the 24h no-rebuy rule in place.
+- Loop: last 1.8 s, slowest 32.8 s in the last hour; no errors. Tracker last ran 17:08 (saved); watchdog covers 18:20.
