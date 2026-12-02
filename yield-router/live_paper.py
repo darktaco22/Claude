@@ -276,6 +276,28 @@ SOL_MINT = 'So11111111111111111111111111111111111111112'
 BEAR_WORDS = re.compile(r'(?i)\b(crypto\w*|bitcoin|btc|solana|sol|ethereum|eth|markets?|stocks?|nasdaq|liquidat\w*|crash\w*|sell-?off|hack\w*|exploit\w*|sec|bans?|tariffs?|recession|fed|rate cuts?|rate hikes?|bear\w*)\b')
 
 
+TRACKER_WF = 'repos/darktaco22/Claude/actions/workflows/435966394'
+
+
+def tracker_watchdog(S):
+    """GitHub runs the 'hourly' tracker every 2-2.5h (12-02 log), so the long-term books skip hours. Every 10 min: if the
+    newest run is over 70 min old and we haven't dispatched in the last hour, dispatch it (the existing paper tracker only)."""
+    t = now()
+    if t - S.get('wd_check', 0) < 600: return
+    S['wd_check'] = t
+    try:
+        r = subprocess.run(['gh', 'api', TRACKER_WF + '/runs?per_page=1', '-q', '.workflow_runs[0].created_at'],
+                           capture_output=True, text=True, timeout=30)
+        last = dt.datetime.strptime(r.stdout.strip(), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
+        if t - last > 70 * 60 and t - S.get('wd_dispatch', 0) > 3600:
+            d = subprocess.run(['gh', 'api', '-X', 'POST', TRACKER_WF + '/dispatches', '-f', 'ref=claude/blender-meme-royale-commercial-y76uf9'],
+                               capture_output=True, text=True, timeout=30)
+            S['wd_dispatch'] = t
+            event(S, f"tracker watchdog: last run {(t - last) / 60:.0f} min ago, dispatched" + ('' if d.returncode == 0 else f" (failed: {d.stderr[:80]})"))
+    except Exception as e:
+        pass
+
+
 def nio_watch(S):
     d = get(f'https://lite-api.jup.ag/price/v3?ids={SOL_MINT}')
     try: px = float(d[SOL_MINT]['usdPrice'])
@@ -445,6 +467,7 @@ def main():
             if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
             fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
             nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
+            tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm

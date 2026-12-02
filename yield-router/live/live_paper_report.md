@@ -1,43 +1,27 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 10.3 h. Updated 12-02 06:33 UTC.
+Started 12-01 20:14 UTC, running 13.3 h. Updated 12-02 09:33 UTC.
 
-**Value $989.25** (P&L -10.75 net of $0 deposits): working $651.83, banked $1.18, 7 open, lending interest $0.05. Closed trades 1, won 1 (100%), realized $+1.13.
+**Value $993.69** (P&L -6.31 net of $0 deposits): working $688.43, banked $1.19, 6 open, lending interest $0.06. Closed trades 2, won 1 (50%), realized $-12.27.
 Market: SOL $72.38 vs 20-day avg $72.48 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)
-Last scan: 12 legit coins, market cold; 755 narrative coins, 6 pass. Topics: warren buffett, trump, huang, jensen, michael caine, jensen huang, john wayne, binance, anthropic, zcash
+Last scan: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: warren buffett, michael caine, huang, jensen, jensen huang, trump, binance, zcash, anthropic, robinhood
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| Huss | narrative | 12-01 20:16 | $50 | -15.0% | topic 'huss' (name) |
-| jobcoin | fast | 12-01 20:28 | $50 | -2.9% | fast theme 'AI wave (artificial intelligence)': buy instead of getting |
-| CLAUDIA | narrative | 12-01 21:48 | $50 | -2.5% | topic 'claude' (name stem matches 'claude') |
-| SAPLING | fast | 12-01 23:05 | $50 | -11.7% | fast theme 'zcash': Sapling [Sapling is a Zcash-native launchpad; Zcas |
-| LINK | narrative | 12-02 00:51 | $49 | -0.1% | topic 'chainlink' (name) |
-| SIB | narrative | 12-02 01:15 | $49 | +10.1% | topic 'viral X post' (viral linked X post) |
-| ZEC | narrative | 12-02 03:08 | $49 | -0.9% | topic 'zcash' (name) |
+| jobcoin | fast | 12-01 20:28 | $50 | +9.2% | fast theme 'AI wave (artificial intelligence)': buy instead of getting |
+| CLAUDIA | narrative | 12-01 21:48 | $50 | +3.8% | topic 'claude' (name stem matches 'claude') |
+| SAPLING | fast | 12-01 23:05 | $50 | -6.8% | fast theme 'zcash': Sapling [Sapling is a Zcash-native launchpad; Zcas |
+| LINK | narrative | 12-02 00:51 | $49 | +0.1% | topic 'chainlink' (name) |
+| SIB | narrative | 12-02 01:15 | $49 | +7.5% | topic 'viral X post' (viral linked X post) |
+| ZEC | narrative | 12-02 03:08 | $49 | -1.2% | topic 'zcash' (name) |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
 | GTA | fast | 0.01h | $+1.13 | wrong theme match (generic word "memes"): sold |
+| Huss | narrative | 12.96h | $-13.40 | stop-loss -27% |
 
 ## Events
 
-- 12-01 20:39 scan #2: 17 legit coins, market cold; 747 narrative coins, 7 pass. Topics: michael caine, schumer, huang, anthropic, trump, binance
-- 12-01 21:02 scan #3: 13 legit coins, market cold; 723 narrative coins, 8 pass. Topics: michael caine, schumer, huang, anthropic, trump, jensen
-- 12-01 21:10 skip fast theme 'fortnite pirate shop token': Billions Network Token (BILL) +22% in 5m, +3% in 1h, mcap $33,739: mint authority on, liquidity $15,723, top holders 81%, organic low
-- 12-01 21:17 live paper session start (value $1,000.38)
-- 12-01 21:25 scan #4: 14 legit coins, market cold; 702 narrative coins, 8 pass. Topics: michael caine, schumer, huang, anthropic, trump, jensen
-- 12-01 21:48 BUY narrative CLAUDIA $50 at 0.0149427 (impact 0.25%) - topic 'claude' (name stem matches 'claude')
-- 12-01 21:48 scan #5: 16 legit coins, market cold; 751 narrative coins, 7 pass. Topics: trump, michael caine, schumer, anthropic, huang, jensen
-- 12-01 22:11 scan #6: 15 legit coins, market cold; 770 narrative coins, 4 pass. Topics: trump, michael caine, ergo, amazon, schumer, huang
-- 12-01 22:28 BUY fast GTA $50 at 7.71878e-05 (impact 2.66%) - fast theme 'anakin skywalker gen z male rage memes': GTA memes (GTA) +9% in 5m, +4% in 1h, mcap $72,759
-- 12-01 22:29 SELL all GTA (wrong theme match (generic word "memes"): sold): $50.88 back, P&L $+1.13 banked
-- 12-01 22:29 live paper session start (value $994.71)
-- 12-01 22:33 scan #7: 16 legit coins, market cold; 735 narrative coins, 4 pass. Topics: trump, michael caine, ergo, amazon, schumer, huang
-- 12-01 22:55 scan #8: 17 legit coins, market cold; 763 narrative coins, 3 pass. Topics: trump, michael caine, schumer, huang, jensen, hyperliquid
-- 12-01 23:05 live paper session start (value $994.59)
-- 12-01 23:05 BUY fast SAPLING $50 at 0.000793771 (impact 0.53%) - fast theme 'zcash': Sapling [Sapling is a Zcash-native launchpad; Zcash is trending] (SAPLING) +9% in 5m, +-12% in 1h, mcap $608,362
-- 12-01 23:16 live paper session start (value $986.95)
 - 12-01 23:19 coin of the day: 'si claudia' (theme 'anthropic') is now a topic for 48h
 - 12-01 23:19 coin of the day: 'buffettcoin' (theme 'buffett') is now a topic for 48h
 - 12-01 23:19 coin of the day: 'rip warren buffet' (theme 'warren') is now a topic for 48h
@@ -82,3 +66,19 @@ Last scan: 12 legit coins, market cold; 755 narrative coins, 6 pass. Topics: war
 - 12-02 05:46 scan #26: 13 legit coins, market cold; 759 narrative coins, 4 pass. Topics: warren, warren buffett, michael caine, trump, huang, jensen
 - 12-02 06:10 scan #27: 11 legit coins, market cold; 732 narrative coins, 6 pass. Topics: warren buffett, trump, huang, jensen, michael caine, jensen huang
 - 12-02 06:32 scan #28: 12 legit coins, market cold; 755 narrative coins, 6 pass. Topics: warren buffett, trump, huang, jensen, michael caine, jensen huang
+- 12-02 06:54 scan #29: 11 legit coins, market cold; 684 narrative coins, 4 pass. Topics: warren buffett, michael caine, trump, huang, jensen, jensen huang
+- 12-02 06:58 chunk budget reached; value $996.42. RELAUNCH
+- 12-02 06:58 live paper session start (value $996.42)
+- 12-02 07:16 scan #30: 11 legit coins, market cold; 763 narrative coins, 5 pass. Topics: warren buffett, huang, anthropic, jensen huang, michael caine, binance
+- 12-02 07:38 scan #31: 13 legit coins, market cold; 723 narrative coins, 5 pass. Topics: warren buffett, huang, jensen huang, michael caine, binance, trump
+- 12-02 08:01 scan #32: 14 legit coins, market cold; 748 narrative coins, 5 pass. Topics: warren buffett, huang, jensen huang, michael caine, trump, binance
+- 12-02 08:23 coin of the day: 'delia' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
+- 12-02 08:23 scan #33: 17 legit coins, market cold; 764 narrative coins, 5 pass. Topics: warren buffett, michael caine, huang, jensen huang, chuck schumer, trump
+- 12-02 08:46 scan #34: 15 legit coins, market cold; 734 narrative coins, 4 pass. Topics: warren buffett, michael caine, jensen huang, trump, chuck schumer, binance
+- 12-02 08:48 chunk budget reached; value $999.98. RELAUNCH
+- 12-02 08:48 live paper session start (value $999.98)
+- 12-02 09:09 scan #35: 15 legit coins, market cold; 798 narrative coins, 7 pass. Topics: warren buffett, trump, huang, jensen, jensen huang, michael caine
+- 12-02 09:14 SELL all Huss (stop-loss -27%): $36.60 back, P&L $-13.40
+- 12-02 09:14 [carry fast farm] left BRK.Bx-SOL: trading fading (last hour 21% of the 24h pace)
+- 12-02 09:14 [carry fast farm] into ZEC-USDC LP (unhedged): 84% APR expected
+- 12-02 09:31 scan #36: 15 legit coins, market cold; 748 narrative coins, 3 pass. Topics: warren buffett, michael caine, huang, jensen, jensen huang, trump

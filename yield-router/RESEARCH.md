@@ -1251,3 +1251,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   floor, which stays: the finder and linker are not the gap today. No change (nothing to measure a fix against).
 - Long-term: no legitimate-business pool spikes now (only SOL-USDC / cbBTC-USDC at 30-56% APR). Fast farm -$6.82
   today, still holding the fading BRK.Bx-SOL pool; operator ~-$4.5 after the 07:48 accounting fix.
+
+## 2026-12-02 improvement cycle 09:33
+- GitHub ran the "hourly" tracker only every 2-2.5h today (schedule runs 02:15, 04:32, 07:27; the rest were our
+  dispatches), so the operator and carry book skipped 05:00 and 08:00-09:00 (and the 06:00 run did 2h at once, which
+  is when the profit lock fired). Fix: live_paper.tracker_watchdog checks every 10 min and dispatches the existing
+  paper tracker when the newest run is > 70 min old (at most once an hour). Tested: no dispatch when fresh.
+- Berkshire: operator left BRK.Bx-SOL at 06:00 (profit lock, hold $702 vs $697 entry, ~+$5 before the margin bug
+  fixed at 07:48); fast farm left at 09:14 on fading trading (last hour 21% of 24h pace) into ZEC-USDC (84% APR).
+- Books: operator $929.22 shown (credit of $65.50 lands on the next run, ~-$4.5 today); carry book $998.90;
+  experiments spread3 $998.75, fast_switch $998.80, unhedged $1,007.56, trend_lp $1,012.12; fast farm $992.01 (-$7.99).
+- Short-term: Huss stop-loss -$13.40 (09:14). Shadows: 0 finished; no qualifying segment rule.
+- Runners: SLOP, geeg (see trend lab: both now link; blocked by the $50k liquidity floor, which stays).
