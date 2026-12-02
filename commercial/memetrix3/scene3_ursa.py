@@ -40,9 +40,9 @@ FPS = 30
 SPEED = 45.0
 ROOF_H = 0.12 + 3.1
 STREET_Z = -ROOF_H - 9.0
-URSA_X, URSA_H = 11.5, 40.0
+URSA_X, URSA_H = 9.5, 34.0
 T_SLAM, T_JUMP, T_HIT = 2.0, 4.2, 5.6
-T1 = 9.0
+T1 = 9.5
 PAW_OVER = (-1.0, 3.0)          # the paw's target over the guideway: x, z (relative to the bear's own y)
 
 
@@ -103,7 +103,7 @@ def bake_clip(arm, keys, name):
 
 
 # --------------------------------------------------------------------------- Ursazilla
-Y_SLAM = 150.0                                   # how far ahead of the roof the paw comes down
+Y_SLAM = 250.0                                   # how far ahead the paw comes down: still ~90 m ahead at the hit
 y0 = Y_SLAM + SPEED * T_SLAM                     # its y at t = 0 (it scrolls toward the train with the city)
 ursa, umesh = bears.import_bear((URSA_X, y0, STREET_Z), -math.pi / 2, height=URSA_H, name='ursa')
 ursa.rotation_mode = 'XYZ'
@@ -137,13 +137,13 @@ def aim_keys(arm, chain, target_of_t, f0, f1, weight_of_t):
         if w <= 0:
             continue
         tgt = arm.matrix_world.inverted() @ Vector(target_of_t(t))
-        for bn in chain:
+        for bn, bw in chain:
             pb = arm.pose.bones[choreo.PRE + bn]
             bpy.context.view_layer.update()
             m = pb.matrix.copy()
             y = (m.to_3x3() @ Vector((0, 1, 0))).normalized()
             d = (tgt - m.translation).normalized()
-            q = Quaternion().slerp(y.rotation_difference(d), w)
+            q = Quaternion().slerp(y.rotation_difference(d), w * bw)
             rm = q.to_matrix().to_4x4()
             pb.matrix = Matrix.Translation(m.translation) @ rm @ Matrix.Translation(-m.translation) @ m
             bpy.context.view_layer.update()
@@ -168,7 +168,8 @@ for f in range(1, fr(T1) + 1):
     ursa.rotation_euler = (-min(math.radians(80), 0.2 * u * u), 0.0, -math.pi / 2 + ursa.get('rz0', 0.0))
     ursa.keyframe_insert('location', frame=f)
     ursa.keyframe_insert('rotation_euler', frame=f)
-aim_keys(ursa, ('LeftArm', 'LeftForeArm', 'LeftHand'), paw_target, fr(T_SLAM - 1.3), fr(T_HIT + 1.3), paw_w)
+aim_keys(ursa, (('Spine1', 0.3), ('Spine2', 0.3), ('LeftArm', 1.0), ('LeftForeArm', 1.0), ('LeftHand', 1.0)),
+         paw_target, fr(T_SLAM - 1.3), fr(T_HIT + 1.3), paw_w)     # it leans into the reach
 
 # --------------------------------------------------------------------------- Anon and Michi on the roof
 ANON_AT, MICHI_AT = Vector((0.2, -1.0, 0.0)), Vector((-0.5, -2.6, 0.0))
@@ -208,8 +209,8 @@ for f in range(1, fr(T1) + 1):
 import mxsets  # noqa: E402
 coll = sc.collection
 cand = mxsets.candle('green_candle', 'green', coll, size=2.2, trail=5.0, rings=True, glow=2.5)
-cand.parent, cand.parent_type, cand.parent_bone = anon, 'BONE', choreo.PRE + 'LeftHand'
-cand.location = (0, 0.05, 0)
+cand.parent, cand.parent_type, cand.parent_bone = anon, 'BONE', choreo.PRE + 'LeftForeArm'   # (no hand bones: at the wrist)
+cand.location = (0, 0, 0)
 for ch in cand.children:
     lit = '_trail' in ch.name or '_ring' in ch.name
     ch.hide_render = lit
@@ -265,13 +266,14 @@ S = shots_raid.S
 t_m31 = T_SLAM + 0.5
 t_s31 = t_m31 + VO['m31']['dur'] + 0.2
 SHOTS = [
-    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(0.9, -4.5, 1.3), look_at=(4.0, 120.0, 22.0), lens=28, fstop=8.0),
+    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(0.9, -4.5, 1.3), look_at=(4.0, y0 - SPEED * 1.2, 14.0), lens=35, fstop=8.0),
     S('ursa', T_SLAM + 0.5, t_s31, cam_at=(-0.8, 3.5, 0.6), look_at=(-0.2, -1.5, 1.1), lens=35, fstop=2.8),
     S('ursa', t_s31, T_JUMP + 0.4, cam_at=(2.6, 1.5, 0.5), look_at=(0.2, -1.0, 1.4), lens=24, fstop=4.0),
     S('anon', T_JUMP + 0.4, T_HIT - 0.3, cam_at=(-4.0, 12.0, 6.0), look_at=tuple(vis_hit), lens=24, fstop=8.0),
     S('visor', T_HIT - 0.3, T_HIT + 1.0, cam_at=tuple(vis_hit + Vector((-9.0, -14.0, -3.0))), look_at=tuple(vis_hit),
       lens=40, fstop=5.6, slow=[(T_HIT, 0.15, 0.4)], hold=[T_HIT]),
-    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-22.0, 30.0, -6.0), look_at=(4.0, 70.0, 12.0), lens=24, fstop=8.0),
+    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-26.0, 22.0, 1.0), cam_at1=(-24.0, 14.0, 2.0), look_at=(4.0, 0.0, 8.0),
+      lens=24, fstop=8.0),                                   # the train blasts under the falling arm
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'ursa': 34.0, 'visor': 0.0})
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080

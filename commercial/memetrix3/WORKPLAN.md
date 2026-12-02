@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (39): ursa build 1 fixes: the hit came after the bear had passed the train (visor at y -12) -> slam
+  250 m ahead (visor ~88 m ahead at the hit); a standing 40 m bear can't reach the rails -> 34 m at x 9.5 leaning
+  its spine into the reach (paw lands at x 0.0, z 3.3 over the rails); candle on the wrist (Anon's rig has no
+  hand bones). Test frames rendering.
 - 2026-12-02 (38, autopilot 12:11): scene3_ursa.py written (first pass): maglev run + 40 m Ursazilla scrolling with
   the city, visor split off as its own object, guard -> haymaker with the left arm aimed over the rails at the slam
   (T 2.0), m31/s31 cues, Anon jumps (flying_kick) at 4.2 and flies at the visor with the lit green candle
