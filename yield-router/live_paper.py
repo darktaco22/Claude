@@ -375,7 +375,8 @@ def fast_watch(S):
 # >= 1M-view post waives only the serial-launcher check, owner rule), still-rising momentum (5m up, net buyers, 1h
 # under +300%), the short-term lessons, own slots (3), 4% size, -25% stop, 12% trail. Every viral find is shadow-
 # traded too, so the decision journal learns whether these pay.
-VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0)
+VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
+             max_post_age_h=72)   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
 
 
 def safety_fails(t, a, low):
@@ -410,6 +411,18 @@ def linked_posts(m, t):
     try: json.dump(c, open(N.CACHE, 'w'))
     except Exception: pass
     return out
+
+
+def viral_lesson(S, vf):
+    """From decisions.learn_viral: 'avoid' when any condition of this find is proven losing; 'buy dips' when dipping
+    finds proven to pay (then the momentum filter lets them through); size x1.25 per favoured condition (max 1.5)."""
+    import decisions
+    D = (S.get('viral_lessons') or {}).get('dims', {})
+    verdicts = [(D.get(dim) or {}).get(val, {}).get('verdict') for dim, val in decisions.viral_dims(vf).items()]
+    mult = min(1.5, 1.25 ** sum(v == 'favour' for v in verdicts))
+    if 'avoid' in verdicts: return 'avoid', 1.0
+    if vf.get('dipping') and (D.get('momentum at signal') or {}).get('dipping', {}).get('verdict') == 'favour': return 'buy dips', mult
+    return 'ok', mult
 
 
 def viral_watch(S):
@@ -447,19 +460,27 @@ def viral_watch(S):
         why = (f"viral X post: {t.get('name')} ({sym}) linked post by @{best.get('author')} {best.get('views') or 0:,.0f} views / "
                f"{best.get('likes') or 0:,.0f} likes \"{(best.get('text') or '')[:60]}\"; +{c5:.0f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
         fails = safety_fails(t, a, low)
+        override = (best.get('views') or 0) >= VIRAL['min_views'] and any(f.startswith('creator launched') for f in fails)
         if (best.get('views') or 0) >= VIRAL['min_views']: fails = [f for f in fails if not f.startswith('creator launched')]   # owner rule
-        if not (c5 > 0 and nb > 0 and c1 < VIRAL['max_1h']): fails.append(f"momentum (5m {c5:+.0f}%, net buyers {nb}, 1h {c1:+.0f}%)")
+        dipping = not (c5 > 0 and nb > 0)
+        try: post_age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(best['created']).timestamp()) / 3600
+        except Exception: post_age = None
+        vf = dict(views=best.get('views'), likes=best.get('likes'), post_age_h=None if post_age is None else round(post_age, 1), c1=round(c1, 1),
+                  c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'))
+        vlesson, vmult = viral_lesson(S, vf)
+        if (dipping and vlesson != 'buy dips') or not (c1 < VIRAL['max_1h']):
+            fails.append(f"momentum (5m {c5:+.0f}%, net buyers {nb}, 1h {c1:+.0f}%)")
+        if post_age is not None and post_age > VIRAL['max_post_age_h']: fails.append(f"post is {post_age / 24:.0f} days old (not news now)")
+        if vlesson == 'avoid' and not fails: fails.append('viral lessons: these conditions lose')
         try:
             import shadow
-            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(viral=True, blocked=bool(fails), failed=fails, views=best.get('views'),
-                                                     likes=best.get('likes'), c5=round(c5, 1), c1=round(c1, 1), mcap=mc, cap_tier=shadow.cap_tier(mc))), buy_fill(m, 50))
+            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
         except Exception: pass
         if fails:
             if all(f.startswith('momentum') for f in fails): seen[m] = t0 - 6 * 3600 + 300   # only dipping: look again in 5 min
             event(S, f'skip {why}: ' + ', '.join(fails)); continue
-        feat = dict(cap_tier=__import__('shadow').cap_tier(mc), fresh=True, topic='viral X post', views=best.get('views'), likes=best.get('likes'),
-                    c5=round(c5, 1), organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
-        verdict, mult = short_lesson(S, 'viral', feat)
+        feat = dict(vf, fresh=True, topic='viral X post', organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
+        verdict, mult = short_lesson(S, 'viral', feat); mult = min(1.5, mult * vmult)
         if verdict == 'avoid': event(S, f'skip {why}: lessons say viral-post buys lose'); continue
         if sum(1 for p in S['positions'].values() if p['kind'] == 'viral') >= VIRAL['slots']: event(S, f'skip {why}: viral slots full'); continue
         open_pos(S, 'viral', m, sym, size(S, VIRAL['frac'] * mult), why, feat=feat)
@@ -606,6 +627,7 @@ def scan(S):
     for k in [k for k, v in TF.items() if now() - v > 3 * 86400]: del TF[k]
     try:
         import decisions; S['short_lessons'] = decisions.learn_short(S['trades'])
+        S['viral_lessons'] = decisions.learn_viral(S['trades'], SH)      # viral watch learner (owner 12-02)
     except Exception:
         event(S, 'short lessons error: ' + traceback.format_exc().strip().splitlines()[-1])
     S['bear_topics'] = [t['topic'] for t in nar['topics'][:40] if t.get('negative') and (t.get('score') or 0) >= 10 and BEAR_WORDS.search(t['topic'])]

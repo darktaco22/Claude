@@ -1397,3 +1397,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - MED (06:00 / 09:00 operator jumps): the known lock bug and its credit. Viral watch working (FOLD 7.1M views,
   Groktimus via an @elonmusk post 1.3M views, both skipped on momentum; Amazon Inu just under the liquidity floor).
 - Operator handover to the 5-min attention farm pending its next hourly run (tracker last ran 13:16).
+- 16:30 viral learner (owner request): decisions.learn_viral; shadow variant 'viral rule: -25 / half +25 / trail 12%'
+  gives each viral shadow an outcome within ~24h (no wait for all 12 variants); conditions: views tier, post age,
+  coin 1h move, cap tier, serial launcher waived, rising vs dipping; refreshed every scan in live_paper; journal section.
+  Test found Pois linking a 434-day-old 8.7M-view post: viral watch now requires posts < 72h old to buy (still shadowed).

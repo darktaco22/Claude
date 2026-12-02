@@ -28,6 +28,8 @@ VARIANTS = {
     'buy 10% under the peak, live rule': dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, peak_dip=0.10, wait_h=12),
     'buy 20% under the peak, live rule': dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, peak_dip=0.20, wait_h=12),
     'buy 20% under the peak, trail 10%': dict(stop=-0.20, t1=0.25, frac=0.5, t2=None, trail=0.10, max_h=24, peak_dip=0.20, wait_h=12),
+    # the viral watch's live rule (12-02): -25% stop, half at +25%, rest trails 12%, 24h
+    'viral rule: -25 / half +25 / trail 12%': dict(stop=-0.25, t1=0.25, frac=0.5, t2=None, trail=0.12, max_h=24),
 }
 
 

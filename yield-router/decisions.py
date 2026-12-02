@@ -155,6 +155,56 @@ def learn_short(trades):
     return dict(updated=int(time.time()), buckets=out, states=states, trades=len(trades))
 
 
+VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'
+
+
+def viral_dims(f):
+    """The conditions a viral-post decision is judged on (owner 12-02: "we need a learner for viral watch trades too")."""
+    v = f.get('views') or 0; pa = f.get('post_age_h'); c1 = f.get('c1') or 0
+    return {'views': '5M+' if v >= 5e6 else '1-5M' if v >= 1e6 else 'under 1M (likes only)',
+            'post age': 'unknown' if pa is None else 'under 6h' if pa < 6 else '6-24h' if pa < 24 else 'over 24h',
+            'coin 1h move': 'under +30%' if c1 < 30 else '+30-100%' if c1 < 100 else 'over +100%',
+            'market cap': f.get('cap_tier') or 'unknown',
+            'creator': 'serial launcher (waived)' if f.get('override') else 'normal',
+            'momentum at signal': 'dipping' if f.get('dipping') else 'rising'}
+
+
+def learn_viral(trades, shadows=None, results_path=None):
+    """Learns from real viral buys AND every viral find the shadows follow (bought or skipped), so it gets data fast.
+    Outcome of a shadow = its result under the viral watch's own rule, as soon as that variant finishes. One table per
+    condition; a value is 'avoid' (skip) or 'favour' (1.25x size per favoured condition, max 1.5x) with >= 8 samples,
+    >= 4 coins, >= 2 days, avg < 0 and < 35% won / avg > 0 and >= 55% won. 'momentum at signal: dipping' turning
+    'favour' lets the watch buy dips (the momentum filter learns too)."""
+    S = []
+    for t in trades:
+        if t.get('kind') == 'viral' and t.get('feat'): S.append((t['mint'], t['t_out'], t['pnl'] / 50.0, t['feat']))
+    import shadow as SHM
+    for k, s in (shadows if shadows is not None else SHM.load()).items():
+        if s.get('kind') != 'viral': continue
+        x = (s.get('v') or {}).get(VIRAL_RULE) or {}
+        if x.get('result') is not None: S.append((k, s['t'], x['result'], s.get('tags') or {}))
+    try:
+        for l in open(results_path or SHM.RESULTS):
+            r = json.loads(l)
+            if r.get('kind') == 'viral' and VIRAL_RULE in r.get('results', {}): S.append((r['key'], r['t'], r['results'][VIRAL_RULE][0], r.get('tags') or {}))
+    except FileNotFoundError: pass
+    seen = set(); rows = []
+    for k, t, ret, f in S:                               # one outcome per coin and day (a real trade wins over its shadow)
+        if (k, DAY(t)) in seen: continue
+        seen.add((k, DAY(t))); rows.append((k, t, ret, f))
+    T = defaultdict(lambda: defaultdict(list))
+    for k, t, ret, f in rows:
+        for dim, val in viral_dims(f).items(): T[dim][val].append((k, t, ret))
+    out = {}
+    for dim, vals in T.items():
+        for val, xs in vals.items():
+            r = [x[2] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+            enough = len(xs) >= 8 and len({x[0] for x in xs}) >= 4 and len({DAY(x[1]) for x in xs}) >= 2
+            out.setdefault(dim, {})[val] = dict(n=len(xs), avg=round(avg, 4), won=round(won, 2),
+                                                verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+    return dict(updated=int(time.time()), samples=len(rows), dims=out)
+
+
 def write(now=None, st=None):
     now = now or time.time(); today = DAY(now)
     st = st or _load('tracker_data/state.json', {}); B = books(st); short = short_term()
@@ -206,6 +256,14 @@ def write(now=None, st=None):
           '| Bucket | n | avg $ | won | coins | days | $ | verdict |', '|---|---|---|---|---|---|---|---|']
     L += [f"| {k} | {b['n']} | {b['avg_usd']:+.2f} | {b['won']:.0%} | {b['coins']} | {b['days']} | {b['usd']:+.2f} | {b['verdict']} |"
           for k, b in sorted(SL['buckets'].items(), key=lambda kv: -kv[1]['usd'])] or ['| none yet | | | | | | | |']
+    try:
+        VL = learn_viral([dict(c, kind=c.get('kindx'), t_out=c.get('t_out', c['t'])) for c in short])
+        L += ['', f"## Viral watch lessons ({VL['samples']} outcomes: real viral buys + every viral find shadow-traded under the viral rule)", '',
+              '| Condition | Value | n | avg return | won | verdict |', '|---|---|---|---|---|---|']
+        L += [f"| {dim} | {val} | {b['n']} | {b['avg']:+.1%} | {b['won']:.0%} | {b['verdict']} |"
+              for dim, vals in VL['dims'].items() for val, b in sorted(vals.items())] or ['| none yet | | | | | |']
+    except Exception as e:
+        L += ['', f'Viral watch lessons unavailable: {e}']
     L += ['', 'A decision kind needs several winning days across different stories before it gets more money (evidence first).']
     open(P('tracker_data', 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
     return L

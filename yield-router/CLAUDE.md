@@ -82,6 +82,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   the short-term lessons. Every find is shadow-traded; a dip-only skip is rechecked after 5 min.
   Owner 12-02: the viral watch is for the SHORT-TERM trader only, alongside the trend watch (fast_watch, narrative scan),
   never a replacement; it adds no topics and the long-term books (operator, 5-min attention farm, experiments) never use it.
+  Viral learner (owner 12-02): decisions.learn_viral learns from real viral buys AND every viral find shadow-traded
+  (bought or skipped) under the viral rule's own shadow variant, by condition: views tier, post age, coin 1h move,
+  market cap, serial launcher waived or not, rising vs dipping at the signal. A proven-losing value skips the buy, each
+  proven-winning one sizes x1.25 (max 1.5x), and 'dipping' proven to pay lets the watch buy dips. Posts older than 72h
+  are not bought (origin story, not news) but are still shadow-traded so the learner can test that cutoff.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
