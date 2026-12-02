@@ -1475,3 +1475,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   celebration of life 2026-12-05 (found by the generic search, not a topic), Anthropic IPO first lockup expiry 12-15.
   Events within 72h boost / add their topic; buys record the date; learn_short 'events' table.
 - Full scan now 38 s for topics (206 topics); events refresh every 3h.
+
+## 2026-12-02 19:10 can everything run without skipping? (owner asked)
+- Measured 13:00-15:27: no errors; full scans every ~22 min (7), 5-min farms stepping every 5.0-7.7 min, pulse added 50
+  topics, viral watch checked 638 coins (27 viral finds), self-audits and the tracker watchdog firing; GitHub tracker
+  runs all succeeded (4-5 min each).
+- Weak spot: one sequential loop. A full scan (now ~2.5 min with the wider search, aliases and link checks) paused the
+  30 s fast watch, viral watch, NIO watch and the farms (farm steps stretched to 7.7 min): ~12% blind time.
+- Fix: live_paper.scan_fetch runs the network half of a scan in a background thread; the main loop keeps every watch
+  running and applies the scan when it lands (only the main thread touches the state). Per-step timing in
+  S['loop_stats']; a loop over 90 s logs 'slow loop'; audit.py flags a scan older than 45 min (HIGH) and loops over
+  120 s (MED).

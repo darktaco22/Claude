@@ -47,6 +47,11 @@ def short_term():
         if n >= 3: flag('MED', 'short', f"{m[:8]} traded {n} times in 24h (churn)")
     ev = [e for e in S.get('events', [])[-300:] if re.search(r'error|Traceback', e)]
     if ev: flag('MED' if len(ev) < 5 else 'HIGH', 'short', f"{len(ev)} errors in recent events, last: {ev[-1][:140]}")
+    if S.get('last_scan') and NOW - S['last_scan'] > 45 * 60: flag('HIGH', 'short', f"last full scan {(NOW - S['last_scan']) / 60:.0f} min ago (topics and coin search going stale)")
+    LS = S.get('loop_stats') or {}
+    if (LS.get('loop') or {}).get('max', 0) > 120:
+        slow = sorted(((k, v.get('max', 0)) for k, v in LS.items() if k != 'loop'), key=lambda kv: -kv[1])[:3]
+        flag('MED', 'short', f"watch loop took up to {LS['loop']['max']:.0f}s in the last hour (fast watch due every 30s); slowest: {slow}")
     last = (S.get('events') or [''])[-1][:11]
     try:
         lt = time.mktime(time.strptime(time.strftime('%Y-') + last, '%Y-%m-%d %H:%M')) - time.timezone

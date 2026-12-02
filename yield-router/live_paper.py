@@ -12,7 +12,7 @@ Same rules as the runner book (flow_book.py), run at trading speed:
 State: live/live_paper.json; log: live/live_paper_log.md (own folder; the hourly Action owns tracker_data/).
 Stops cleanly before RENDER_BUDGET-style budget (LIVE_BUDGET seconds, default 6600) and exits 3 = run again.
 """
-import re, json, os, sys, time, math, subprocess, datetime as dt, traceback
+import re, json, os, sys, time, math, subprocess, datetime as dt, traceback, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')   # own folder: the hourly Action owns tracker_data/
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
@@ -636,22 +636,33 @@ def free_slot(S, kind):
     close_part(S, m, 1.0, p['usd'] * (1 + p.get('last_ret', 0)), 'dead money: flat 6h+, slot freed'); return True
 
 
-def scan(S):
+def scan_fetch():
+    """The slow, network-only half of a scan (coin flows, social attention, topics, coin searches and link checks: 2-3 min
+    with the wider search). Runs in a background thread so the 30 s watches, viral watch, NIO and the farms keep going
+    (owner 12-02: "can you still run all of this with no problems or skipping over anything?")."""
+    import flow_scanner as FS, social_scan, narrative_scan, flow_book
+    social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
+    s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
+    soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()})
+    return dict(s=s, soc=soc, hot=flow_book.market_hot(4), nar=narrative_scan.scan(), t=now())
+
+
+def scan(S, pre=None):
     import flow_scanner as FS, social_scan, narrative_scan, flow_book
     # keep this session's scan snapshots and caches out of tracker_data/ (the hourly GitHub Action writes there)
     social_scan.OUT = OUT; narrative_scan.OUT = OUT; narrative_scan.CACHE = os.path.join(OUT, 'narrative_cache.json')
     recent = {t.get('mint') for t in S['trades'] if now() - t['t_out'] < 24 * 3600}
     recent_syms = {t['sym'] for t in S['trades'] if now() - t['t_out'] < 24 * 3600}   # older records have no mint
-    s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
-    soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()}); att = {x['mint']: x for x in soc['rows']}
-    hot, why_hot = flow_book.market_hot(4); S['market'] = why_hot
+    s = pre['s'] if pre else FS.scan(); rows = {r['mint']: r for r in s['rows']}
+    soc = pre['soc'] if pre else social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()}); att = {x['mint']: x for x in soc['rows']}
+    hot, why_hot = pre['hot'] if pre else flow_book.market_hot(4); S['market'] = why_hot
     n_run = sum(1 for p in S['positions'].values() if p['kind'] == 'runner')
     if hot:
         cands = [r for r in s['rows'] if r['mint'] not in S['positions'] and r['mint'] not in recent and r['sym'] not in recent_syms and r['flow']['1h']['price'] > 0
                  and r['flow']['1h']['net_buyers'] > 0 and r['flow']['24h']['price'] < 50 and r['flow']['1h']['ratio'] >= 1.15
                  and r['flow']['6h']['ratio'] >= 1.15 and r['flow']['24h']['ratio'] >= 1.0 and att.get(r['mint'], {}).get('attention', 0) >= 2]
         S['_runner_cands'] = [dict(mint=r['mint'], sym=r['sym'], name=r.get('name') or '', ratio=r['flow']['1h']['ratio'], att=att[r['mint']]['attention']) for r in cands]
-    nar = narrative_scan.scan()
+    nar = pre['nar'] if pre else narrative_scan.scan()
     S['leaders'] = {k: v for k, v in (S.get('leaders') or {}).items() if now() - v['t'] < 48 * 3600}
     if now() - S.get('leaders_checked', 0) >= 3600:                    # hourly: today's runners tied to a theme become topics
         S['leaders_checked'] = now()
@@ -771,18 +782,31 @@ def main():
     global SH
     import shadow
     SH = shadow.load()
-    S = load(); t0 = now(); rows = None; last_i = now(); last_c = 0
+    S = load(); t0 = now(); rows = None; last_i = now(); last_c = 0; job = None
     event(S, f'live paper session start (value ${value(S):,.2f})')
     while True:
         try:
-            deposit(S)
-            if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
-            fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
-            nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
+            deposit(S); T = {}; L0 = time.time()
+            def timed(name, fn, *a):
+                t1 = time.time(); r = fn(*a); T[name] = round(time.time() - t1, 1); return r
+            if now() - S['last_scan'] >= SCAN_MIN * 60 and job is None:   # start a scan in the background
+                job = dict(res=None, err=None)
+                def _run(j=job):
+                    try: j['res'] = scan_fetch()
+                    except Exception: j['err'] = traceback.format_exc().strip().splitlines()[-1]
+                job['th'] = threading.Thread(target=_run, daemon=True); job['th'].start(); job['t0'] = now()
+            if job is not None and not job['th'].is_alive():  # scan data ready: apply it here (one thread touches S)
+                if job['res']: rows = timed('scan apply', scan, S, job['res']); S['scan_s'] = round(job['res']['t'] - job['t0'])
+                else: event(S, f"scan error: {job['err']}"); S['last_scan'] = now()
+                job = None
+            elif job is not None and now() - job['t0'] > 900:
+                event(S, 'scan error: still running after 15 min (left to finish)'); job['t0'] = now()
+            timed('fast watch', fast_watch, S)               # every FAST_SEC: theme coins move in minutes
+            timed('nio', nio_watch, S)                       # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
-            self_audit(S)                                    # every 15 min: money-leak checks on both traders
-            trend_pulse(S)                                   # every 4 min: new topics from the fast sources
-            viral_watch(S)                                   # every 60 s: coins whose linked X post went viral
+            timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
+            timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
+            timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm
@@ -798,6 +822,10 @@ def main():
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
+            T['loop'] = round(time.time() - L0, 1)
+            LS = S.setdefault('loop_stats', {})             # rolling max per step, for the self-audit
+            for k, v in T.items(): LS[k] = dict(last=v, max=max(v, (LS.get(k) or {}).get('max', 0) if now() - (LS.get(k) or {}).get('t', 0) < 3600 else 0), t=now())
+            if T['loop'] > 90: event(S, f"slow loop {T['loop']:.0f}s: " + ', '.join(f'{k} {v:.0f}s' for k, v in sorted(T.items(), key=lambda kv: -kv[1])[:4]))
         except Exception:
             event(S, 'error: ' + traceback.format_exc().strip().splitlines()[-1])
         save(S); write_log(S)
