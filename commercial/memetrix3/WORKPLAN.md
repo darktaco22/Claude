@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (34, autopilot 10:10): rim-light test frames good (fur and red accents read, contacts 9/9 + 6/6);
+  roof+sword animatics rendering (roof 73/113), seq-2 v3 stitches itself when done. SCRIPT.md updated for the
+  bears: Liquidators = bear-market enforcers; Octozilla -> Ursazilla (a giant armoured bear climbing a tower, the
+  candle flight smashes its SELL visor). NEXT: Ursazilla + candle flight scene.
 - 2026-12-02 (33, autopilot 09:10): maglev set gets a cool rim sun (behind-right) and a 50 m soft top light over
   the cars so dark fur/gunmetal separate from the night city. Rebuilding roof + sword (also picks up the pauldron
   fix), test frames first, then full animatics.

@@ -36,7 +36,7 @@ earlier episodes are the characters and the story.
 | **WOJAK** | wojak | An ordinary holder at the end of his rope. First to break, first to buy back | **new** |
 | **GIGA** | giga | A legend who has held through every cycle. Lives in the neon shrine. One word at a time | **new** |
 | **MOODENG** | moodeng | Giga's tiny, furious sidekick. Bites things | **new** |
-| **THE LIQUIDATORS** | Polygonal Mind *xyz* creatures (CC0, rigged) | The Whale's army: geometric bots (a hexagon bear, a rectangle shark, a triangle bird, an octopus "Octozilla"), each with a red sell-order eye | **new** |
+| **THE LIQUIDATORS** | procedural bear-market enforcers (`bears.py`, humanoid rig, fur, fitted armour) | The Whale's army: grizzly bears in gunmetal riot armour with a glowing red SELL visor and a crash-arrow emblem; their giant, **Ursazilla** | **new** (2026-12-02: bears replace the geometric xyz bots, user's call) |
 
 ---
 
@@ -107,8 +107,8 @@ It's a dead-cat bounce. He's not gone. He's in Jeanphil. And he's going for **ca
 *Every LED in the room turns **red** at once. An alarm. The steel shutters on the far wall bulge, then burst inward.*
 
 **THE RAID (0:28-0:44):**
-- **LIQUIDATORS** pour in: geometric bots, a hexagon bear, a rectangle shark crawling on its fins, triangle birds
-  swooping under the gantry. Each one has a single glowing red eye with a sell price scrolling across it.
+- **LIQUIDATORS** pour in: armoured bear-market bears, shoulders hunched under gunmetal plates, charging on all
+  fours and rising to swing. Each helmet's red eye-slit visor scrolls a sell price.
 - **Anon** kicks a tool cart into the first bear and vaults a rack. The cart hits and the bear bursts into red polygon
   shards (a fracture simulation).
 - **Michi** fights two birds in the god rays; slow motion as one shatters inches from her face.
@@ -148,10 +148,10 @@ behind them.
 **SWORDCAT**
 Still. Here.
 
-- **Octozilla**, a giant octopus Liquidator, rises off a building ahead and reaches its tentacles across the track.
+- **Ursazilla**, a giant armoured Liquidator bear, hauls itself up a tower ahead and reaches a paw across the track.
 - **MENSA** *(on his laptop)*: "Slerf. Faster." **SLERF**: "...This... IS... faster."
 - Anon grabs the green candle from his belt, the one from episode 2. He jumps, ignites it, and **flies straight at
-  Octozilla's eye**. The eye explodes into red glass. The train blasts through the gap as Octozilla collapses into the
+  Ursazilla's SELL visor**. The visor explodes into red glass. The train blasts through the gap as Ursazilla collapses into the
   street in slow motion.
 
 **Smash cut** to the train sliding to a stop in a cloud of steam at a neon-lit station: the Shrine District.
@@ -366,7 +366,7 @@ get-ups and swordplay).
 ## PRODUCTION NOTES
 
 ### New effects (none of these were in episodes 1-2)
-1. **Fracture:** Liquidators shatter into polygon shards (Cell Fracture of each bot, rigid bodies, emissive red edges
+1. **Fracture:** Liquidators shatter into shards (Cell Fracture of each bot, rigid bodies, emissive red edges
    fading out).
 2. **Destruction:** exploding server racks (Mantaflow fire and smoke plus sparks and flying circuit boards) and the
    crane's pallet drop (rigid body).
