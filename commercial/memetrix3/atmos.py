@@ -442,6 +442,6 @@ def dust_motes(centre, size, count=4000, coll=None, seed=2, name='dust_motes'):
     st.particle_size = 1.0
     st.size_random = 0.7
     st.use_rotations = False
-    st.use_render_emitter = False                                # the box itself never renders
+    em.show_instancer_for_render = False                         # the box itself never renders
     ps.seed = seed
     return em
