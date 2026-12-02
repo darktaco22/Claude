@@ -1271,3 +1271,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Watch item for the improvement cycle (rule, not bug): fast farm switched BRK.Bx -> ZEC (09:14) -> SOL-HYPE (10:30),
   ~$1.5 of costs per switch; ZEC was entered on its topic while its trading was already slowing.
 - Audit clean otherwise; no restart needed.
+- 11:02 fast farm SOL-HYPE -> ANT-USDC (3rd switch since 09:14). Cause: the switch compares `net_now`, built on the
+  last hour's fees (min(f1, f4)); one quiet hour makes a held pool look dead (SOL-HYPE net 85% but net_now 48%,
+  HYPE-SOL net 45% / net_now 1% on a 29 $/day hour). Rule, not bug: for the improvement cycle to test switching on a
+  smoother pace (e.g. 30m+1h+4h blend, or require two checks in a row) against today's switches.
