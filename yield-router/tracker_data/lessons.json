@@ -1,7 +1,38 @@
 {
- "updated": 1796217637,
- "buckets": {},
+ "updated": 1796222528,
+ "buckets": {
+  "spike|story": {
+   "n": 2,
+   "avg": -0.0053,
+   "won": 0.0,
+   "pools": 1,
+   "days": 1,
+   "usd": -8.49,
+   "verdict": "learning"
+  },
+  "fading|story": {
+   "n": 2,
+   "avg": -0.0042,
+   "won": 0.0,
+   "pools": 2,
+   "days": 1,
+   "usd": -5.56,
+   "verdict": "learning"
+  }
+ },
  "vehicle": {
+  "SOL": {
+   "LP + SOL short": {
+    "n": 1,
+    "avg": -0.0041
+   },
+   "LP (unhedged)": {
+    "n": 1,
+    "avg": -0.0064
+   },
+   "ready": false,
+   "best": null
+  },
   "MET": {
    "LP (unhedged)": {
     "n": 1,
@@ -40,6 +71,10 @@
   }
  },
  "holds": {
+  "<2h": {
+   "n": 8,
+   "avg": 0.0016
+  },
   ">8h": {
    "n": 3,
    "avg": -0.0028
@@ -47,11 +82,7 @@
   "2-8h": {
    "n": 4,
    "avg": 0.0007
-  },
-  "<2h": {
-   "n": 4,
-   "avg": 0.0079
   }
  },
- "decisions": 11
+ "decisions": 15
 }
