@@ -1219,3 +1219,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   defensible). Kept. Live trading still needs the liquidity floor, so the gain shows in shadows first.
 - Long-term: BRK.Bx-SOL still spiking (1h fees 1.9x the 24h pace); operator +$5.86 today, fast farm +$0.40,
   unhedged research book $1,012, trend_lp $1,014.
+
+## 2026-12-02 improvement cycle 06:33
+- Watchdog: GitHub skipped the 05:00 and 06:00 tracker runs (last 04:32); dispatched it. Operator last marked 04:00
+  at $1,005.86 (+$5.86 today).
+- Berkshire: BRK.Bx-SOL 1h fees collapsed to 1/6 of the 24h pace (f1 $3.5k/day vs f24 $20k/day) but the 4h window
+  is still hot, so `fading` is False; at the 1h pace the pool still pays ~470% APR on our size, so holding is right.
+  Pool TVL $270k is under the $300k ENTRY floor (held, not re-entered; held_cand keeps judging it). Exit fires when
+  the 4h pace drops under 60% of the 24h pace, likely within the next 2-3h if trading stays at this level.
+- Short-term: 0 trades today, 7 open, none past its stop. Shadows: 0 finished yet. No qualifying segment rule.
+- Runners: SLOP, geeg missed (see the 05:03 lab; SLOP now links via the AI wave). No change this cycle: not enough
+  new evidence.
