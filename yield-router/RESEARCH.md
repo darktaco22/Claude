@@ -1329,3 +1329,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fail (serial launchers 6351-26597 launches incl. the linked BUFFETTCOIN, thin organic buying, thin liquidity).
   SLOP's creator has 951-7785 launches (two SLOP mints): still blocked as a serial launcher; geeg at its peak
   ($115k mcap) would have needed ~$11.5k liquidity: likely in.
+
+## 2026-12-02 14:00 all-day bug checking (owner request)
+- Bug-audit scheduled task now hourly (cron 48 * * * *) for the rest of 12-02; reminder set for 12-03 12:00 UTC to
+  return it to every 3h. live_paper.self_audit runs audit.py every 15 min and logs each new HIGH/MED issue as an
+  'audit ...' event (deduped by text, 24h memory); the trade watcher now also wakes on 'audit'. Tested: logs the
+  known 06:00 MED once, nothing on the repeat run.

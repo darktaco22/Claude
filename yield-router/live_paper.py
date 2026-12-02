@@ -342,6 +342,26 @@ def tracker_watchdog(S):
         pass
 
 
+def self_audit(S):
+    """Owner 12-02: "leave an automated bug checker going all day so bugs can be found and fixed". Every 15 min run
+    audit.py (read-only money-leak checks on both traders) and log each NEW issue as an event ('audit HIGH: ...'), so the
+    trade watcher wakes the session to fix it; the hourly bug-audit task does the deeper code review."""
+    t = now()
+    if t - S.get('audit_t', 0) < 900: return
+    S['audit_t'] = t
+    try:
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audit.py')], capture_output=True, text=True, timeout=120)
+        lines = [l for l in r.stdout.splitlines() if l.startswith(('HIGH', 'MED'))]
+        known = S.setdefault('audit_seen', {})
+        for l in lines:
+            k = re.sub(r'[-+]?\d[\d.,]*', '#', l)            # same issue with new numbers is not new
+            if k not in known: event(S, 'audit ' + l)
+            known[k] = t
+        for k in [k for k, v in known.items() if t - v > 86400]: del known[k]
+    except Exception:
+        event(S, 'self audit error: ' + traceback.format_exc().strip().splitlines()[-1])
+
+
 def nio_watch(S):
     d = get(f'https://lite-api.jup.ag/price/v3?ids={SOL_MINT}')
     try: px = float(d[SOL_MINT]['usdPrice'])
@@ -519,6 +539,7 @@ def main():
             fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
             nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
+            self_audit(S)                                    # every 15 min: money-leak checks on both traders
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm

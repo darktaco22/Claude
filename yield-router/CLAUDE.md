@@ -61,7 +61,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   trend-finder lab every 3h at :03 (hours 2,5,8,...: scoreboard live/trend_scoreboard.md, one measured fix, keep only if
   it catches more runners without more false links), daily review 01:24 UTC. Both cycles re-dispatch the hourly
   tracker when GitHub skips it (> 75 min since the last run).
-- Bug audit every 3h at :48 (hours 1,4,7,...): `python3 audit.py` (read-only money-leak checks on both traders, exit 1 on
+- Self-audit inside live_paper every 15 min (owner 12-02: "leave an automated bug checker going all day"): audit.py,
+  each new HIGH/MED logged as an 'audit ...' event, which wakes the session to fix it.
+- Bug audit every 3h at :48 (hourly on 12-02 per the owner; back to 3h on 12-03 12:00 UTC): `python3 audit.py` (read-only money-leak checks on both traders, exit 1 on
   HIGH) plus a code review of the day's changes; fixes are dry-run on a copy of the saved state before committing.
 - Decision journal (owner 12-02: "note our most profitable decisions every day so we can determine what will
   consistently bring in money"): every book records each closed holding (carry_variants.record); decisions.py (run by
