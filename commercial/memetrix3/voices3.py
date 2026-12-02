@@ -22,6 +22,7 @@ VOICES = {
     'michi': ('af_nicole', 'en-us', 1.0),
     'mensa': ('am_fenrir', 'en-us', 1.1),
     'jean': ('am_michael', 'en-us', 0.82),
+    'swordcat': ('af_kore', 'en-us', 0.9),        # two words, low and level
 }
 
 LINES = [  # id, speaker, text as spoken, speed factor, caption
@@ -31,6 +32,8 @@ LINES = [  # id, speaker, text as spoken, speed factor, caption
      "It's a dead-cat bounce. He's not gone. He's in Jeanphil. And he's going for capitulation."),
     ('s30', 'slerf', 'Capitu... / what?', 0.85, '...Capitu... what?'),
     ('n31', 'mensa', 'Platform nine! The maglev!', 1.1, None),
+    # --- 2. the maglev
+    ('w30', 'swordcat', 'Still. / Here.', 0.85, 'Still. Here.'),
 ]
 
 
