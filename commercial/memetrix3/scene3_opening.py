@@ -81,10 +81,12 @@ SHOTS = [
     S('anon', 0.0, T_WAKE, cam_at=(9.0, -6.6, 2.6), cam_at1=(8.3, -6.0, 2.4), look_at=(0.0, 1.0, 1.2), lens=22,
       fstop=8.0),                                                         # the farm at dawn: shafts, blue LEDs
     S('anon', T_WAKE, T_M30, cam_at=(2.5, 3.3, 1.1), look_at=(bed.x, bed.y, 0.85), lens=40, fstop=2.2),   # he stirs
-    S('anon', T_M30 - 0.15, T_N30 - 0.2, cam_at=(3.0, 2.15, 1.75), look_at=(bed.x + 0.1, bed.y - 0.2, 0.95), lens=28,
-      fstop=2.8),                                    # over Michi's shoulder: her line as he sits up facing her
-    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(desk.x - 2.4, desk.y - 3.2, 1.5), look_at=(desk.x, desk.y + 0.35, 1.2),
-      lens=30, fstop=2.8),                                                # Mensa's back, the chart sliding
+    S('anon', T_M30 - 0.15, T_N30 - 0.2, cam_at=(2.3, -1.5, 1.0), look_at=(1.5, 1.1, 0.85), lens=32,
+      fstop=2.8),                       # side two-shot: Michi's line as he sits up facing her (the old over-the-
+                                        # shoulder camera stood 1.3 m behind her: her head filled half the frame)
+    S('mensa', T_N30 - 0.2, T_S30 - 0.25, cam_at=(1.85, -0.5, 1.4), look_at=(3.43, -1.15, 1.25),
+      lens=45, fstop=2.8),            # three-quarter front across the desk: his face in the monitor glow, the desk
+                                      # and screens hide his four-legged body (from behind it read as a head on a table)
     S('slerf', T_S30 - 0.25, T_END, cam_at=(hm.x + 3.1, hm.y, 2.7), look_at=(hm.x, hm.y, hm.z + 0.55), lens=32,
       fstop=2.8),                                                         # "...Capitu... what?"
 ]
