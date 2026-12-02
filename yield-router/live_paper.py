@@ -226,6 +226,8 @@ FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0
 # instead of Jupiter's score label, which marks thin-volume coins 'low'. Rug checks stay hard: mint/freeze off, top
 # holders <= 35%, creator <= 50 launches. Own slots, 4% size, wider stop (-30%) for their swings. The short-term lessons
 # (decisions.learn_short) switch the tier off by themselves if it loses with enough evidence.
+# second waves (owner 12-02): own 2 slots, 4% size, tighter -20% stop, 12% trail (they already ran once)
+SW = dict(min_1h=10.0, slots=2, frac=0.04, stop=-0.20, trail=0.12, max_h=24)
 LOW = dict(max_mcap=1e6, min_5m=4.0, liq_frac=0.10, min_liq=5e3, org_frac=0.02, org_min=1500, slots=3, frac=0.04, stop=-0.30, trail=0.12, max_h=24)
 
 
@@ -716,6 +718,23 @@ def scan(S, pre=None):
             if hit: x['topic'], x['link'] = hit[0], f"meaning ({hit[1]:.1f}): {hit[2]}"
     except Exception:
         event(S, 'theme linker error: ' + traceback.format_exc().strip().splitlines()[-1])
+    try:                     # owner 12-02 ("Should have been bought", Warren Currency +212% in its second wave on the #1 topic):
+        top5 = [t['topic'] for t in nar['topics'][:5]]        # REAL buys for second waves of the leading coin on a top-5 story:
+        n_sw = sum(1 for p in S['positions'].values() if p['kind'] == 'second wave')
+        for x in nar['picks']:                                 # passes every check, leader on its topic, 24h >= +150% (already ran)
+            if (x['ok'] and x['topic'] in top5 and (x.get('chg24h') or 0) >= 150 and (x.get('chg1h') or 0) >= SW['min_1h']   # and climbing
+                    and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms   # (no buy/sell-ratio filter:
+                    # Warren's whole +212% second wave ran with organic sells > buys)
+                    and n_sw < SW['slots']):
+                feat = dict(cap_tier=__import__('shadow').cap_tier(x.get('mcap')), coin_age_h=x.get('age_h'), topic=x['topic'], c1=x.get('chg1h'),
+                            trend_state=(S.get('topic_states') or {}).get(x['topic'], 'unlabelled'), fresh=False, second_wave=True)
+                v, mult = short_lesson(S, 'second wave', feat)
+                if v == 'avoid': event(S, f"skip second wave {x['sym']}: lessons say second waves lose"); continue
+                open_pos(S, 'second wave', x['mint'], x['sym'], size(S, SW['frac'] * mult),
+                         f"second wave on top story '{x['topic']}': {x['sym']} +{x.get('chg1h') or 0:.0f}% 1h after +{x.get('chg24h') or 0:,.0f}% 24h, leader of its topic", feat=feat)
+                if x['mint'] in S['positions']: S['positions'][x['mint']].update(stop=SW['stop'], trail=SW['trail'], max_h=SW['max_h'], tp2=None); n_sw += 1
+    except Exception:
+        event(S, 'second wave error: ' + traceback.format_exc().strip().splitlines()[-1])
     try:                     # second waves (12-02, Warren Currency +72% in an hour the day after its +36,000% launch): coins that
         import shadow        # pass every check, link a live topic and are rising again, blocked only by the 24h anti-chase
         for x in nar['picks']:   # filter (chg24h < 150), are shadow-traded so the data can say whether second waves pay
@@ -833,6 +852,7 @@ def main():
             if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
             if any(p['kind'] == 'lowcap' for p in S['positions'].values()): check_positions(S, rows, only='lowcap')   # low caps swing fast: 30 s checks
             if any(p['kind'] == 'viral' for p in S['positions'].values()): check_positions(S, rows, only='viral')
+            if any(p['kind'] == 'second wave' for p in S['positions'].values()): check_positions(S, rows, only='second wave')
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)

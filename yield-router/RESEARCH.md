@@ -1566,3 +1566,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   gain is measured above principal + parked, so banked profit is safe and the lock then guards only new at-risk gains
   (intended); daily sweep and REDEPLOY_PARKED=False consistent. Viral shadow mode and the 24h no-rebuy rule in place.
 - Loop: last 1.8 s, slowest 32.8 s in the last hour; no errors. Tracker last ran 17:08 (saved); watchdog covers 18:20.
+
+## 2026-12-02 18:20 Warren Currency should have been bought (owner)
+- Warren ran $0.021 (14:30) -> $0.067 (18:00), +212%, second wave on the #1 topic. Root cause: the scan saw it but marked
+  it "not the leading coin on 'warren buffett' (115 coins chase it; leader BRK.Bx)": the wider alias search brought in
+  the Berkshire xStock, whose liquidity won the meme leader slot. Fix: stock tokens never lead a meme topic (alias picks
+  now carry token tags too). Re-scan: Warren ok, leader, +16.8% 1h, +47,461% 24h.
+- Second-wave real buys added (owner decision): leader of a top-5 topic, passes checks, 24h >= +150%, 1h >= +10%; no
+  buy/sell-ratio filter (Warren's run had organic sells > buys throughout). Next scan forced at restart.

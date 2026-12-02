@@ -131,6 +131,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   banks too (bank=True, swept into parked); the attention farms bank into their own 'banked' pot. Parked profit is no
   longer redeployed (REDEPLOY_PARKED = False). Together with the daily profit lock (pool books, 5-min) and the book
   lock (hourly), gains are taken off the table instead of re-risked.
+- Owner 12-02 ("Should have been bought", Warren Currency second wave +212% on the #1 topic): (1) stock tokens (tags
+  stocks / prestocks / rwa, 'xStock' names) never take the meme 'leader' slot on a topic (BRK.Bx had 'led' Buffett, so
+  Warren was marked a copy); (2) second-wave REAL buys: the leading coin of a top-5 topic that passes every check, is up
+  >= 150% in 24h (blocked by the anti-chase filter) and >= 10% in the last hour: kind 'second wave', 2 slots, 4% size,
+  -20% stop, 12% trail, 30 s checks; learn_short tracks the kind.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

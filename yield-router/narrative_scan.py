@@ -487,7 +487,7 @@ def scan(n_topics=15, n_memes=10):
             picks.append(dict(mint=t['id'], sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False),
                               posts=tp.get('posts', 0), ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
                               issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
-                              tags=[], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
+                              tags=[x for x in (t.get('tags') or []) if x in ('rwa', 'stocks', 'prestocks', 'verified')], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
                               organic=t.get('organicScore'), buyers1h=s1.get('numOrganicBuyers'),
                               ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
                               chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange'), link=f"alias: {h[2][:60]}"))
@@ -531,7 +531,7 @@ def scan(n_topics=15, n_memes=10):
         picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False), posts=tp.get('posts', 0),
                           ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
                           issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
-                          tags=[], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
+                          tags=[x for x in (t.get('tags') or []) if x in ('rwa', 'stocks', 'prestocks', 'verified')], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
                           organic=t.get('organicScore'), buyers1h=s1.get('numOrganicBuyers'),
                           ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
                           chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange'),
@@ -543,7 +543,9 @@ def scan(n_topics=15, n_memes=10):
     by_topic = collections.defaultdict(list)
     for p in picks: by_topic[p['topic']].append(p)
     for tp, ps in by_topic.items():
-        lead = max(ps, key=lambda p: (p['liq'] or 0) * (1 + (p['organic'] or 0) / 100))
+        stock = lambda p: bool({'stocks', 'prestocks', 'rwa'} & set(p.get('tags') or [])) or 'xstock' in (p.get('name') or '').lower()
+        memes = [p for p in ps if not stock(p)]          # stock tokens (BRK.Bx 'Berkshire Hathaway xStock') don't lead a meme story
+        lead = max(memes or ps, key=lambda p: (p['liq'] or 0) * (1 + (p['organic'] or 0) / 100))   # (12-02: BRK.Bx 'led' Buffett, Warren lost)
         for p in ps:
             p['competitors'] = len(ps) - 1
             if p is not lead and p['ok'] and tp not in ('revival', 'viral X post'):
