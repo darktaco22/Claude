@@ -152,11 +152,14 @@ def traction(mint):
         d = curl_json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
         pool = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]['pairAddress']
         C = sorted(curl_json(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day?limit=40')['data']['attributes']['ohlcv_list'])
-        vols = [c[5] for c in C[:-1]][-30:]; closes = [c[4] for c in C]
+        young = len(C) < 8                             # under 8 days old (12-02 ISHOESPEED): hourly bars, last hour vs its own median hour
+        if young: C = sorted(curl_json(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/hour?limit=168')['data']['attributes']['ohlcv_list'])
+        vols = [c[5] for c in C[:-1]][-30 if not young else -72:]; closes = [c[4] for c in C]
         j = (curl_json(f'https://lite-api.jup.ag/tokens/v2/search?query={mint}') or [{}])[0]
         hc = ((j.get('stats24h') or {}).get('holderChange')) or 0
+        if young and len(C) > 2: vols = [c[5] for c in C[:-2]][-72:]; C = C[:-1]; closes = closes[:-1]   # hourly: the last COMPLETED hour (the run is at :00)
         vr = C[-1][5] / statistics.median(vols) if vols and statistics.median(vols) else 0
-        above = closes[-1] > sum(closes[-8:-1]) / 7
+        above = closes[-1] > sum(closes[-8:-1]) / max(1, len(closes[-8:-1]))
         return dict(vol_ratio=round(vr, 2), above_7d=above, holders_24h=round(hc, 2), ok=bool(vr >= 1.5 and above and hc > 0))
     return cached(f'traction_{mint[:8]}.json', 3600, make) or None
 

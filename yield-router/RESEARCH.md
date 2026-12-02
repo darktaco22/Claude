@@ -1671,3 +1671,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Unlinked runners go to live/missed_runners.jsonl, which shows the lab which stories our feeds are missing.
 - First run: linked ishoespeed (IShowSpeed post), Warren and BUFFETTINU (#1 Buffett). No false links. Unexplained runners included
   Soratan, Stonk Guy, Presspad, SlopCoin, Community Coin, Palantir Internet Meme, The Knower.
+
+## 2026-12-02 21:20 — ISHOESPEED long-term book (owner: "add to long-term alongside NEET")
+- plan.json gets an ISHOESPEED book: $100, rules as NEET (traction_gate, community, unhedged, reserve earns lending). capital_total goes 1000 -> 1100, so
+  the new money isn't counted as profit. Levels set by hand: 0.000087 (−27%), 0.0000767 (−35%), 0.000045 (−62%) vs 0.000119 now.
+- plan_engine.traction: a coin under 8 days old has fewer than 8 daily bars, so it now uses hourly bars (the last COMPLETED hour vs its median hour, close vs
+  the last 7 hours). Otherwise the attention gate could never fire. NEET is unchanged (daily). Dry run: the book opens; traction now
+  vol 0.41× (not firing).
+- Risk noted: day-one coin, $27k liquidity, nothing like NEET's 585-day history. Owner's pick.

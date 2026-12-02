@@ -55,6 +55,19 @@
    "perp": "JUP",
    "why": "best bear-market resilience; unlocks ended Jun 2026",
    "weight": 0.1
+  },
+  "ISHOESPEED": {
+   "mint": "BvDo9voZGZhZ4CkLMsPwJ7tyoTfv2gTnDxzYEbnuM9Ad",
+   "capital": 100.0,
+   "traction_gate": true,
+   "community": true,
+   "levels": [
+    8.7e-05,
+    7.67e-05,
+    4.5e-05
+   ],
+   "why": "owner's pick 12-02 ('add to long-term alongside NEET'): I Shoe Speed, named after IShowSpeed's sportswear-brand announcement (1.75M-view post); +3,900% on day one. Same rules as NEET: a support level arms the buy, it fires when attention returns; unhedged (no perp), the rest earns lending.",
+   "_levels": "set by hand 12-02 21:15 from day-one hourly lows (17:00/20:00 0.0000869/0.0000864, 18:00 0.0000767, launch leg ~0.000045): too young for support_levels"
   }
  },
  "alerts": {
@@ -120,7 +133,7 @@
    "why": "1M+ holders, bonk.fun revenue; -57% vs SOL (capitulated); Hyperliquid perp is per 1,000 BONK"
   }
  },
- "capital_total": 1000,
+ "capital_total": 1100,
  "deposits": {
   "weekly": 750,
   "_note": "owner: ~$500-1,000 added weekly; split by weight into each book's USDC reserve, deployed by the ladder/stage/attention rules"
