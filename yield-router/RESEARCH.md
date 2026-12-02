@@ -1163,3 +1163,14 @@ spikes in their first hour, which the hourly Action can't do. fast_farm.py runs 
 live_paper.py ($1,000 paper, live/fast_farm.json) to measure the gain from speed.
 Dry runs on the saved state: operator moves 70% into BRK.Bx-SOL + SOL short (~2,400% APR at the current pace), no dust
 entries or empty holdings; carry experiments unchanged.
+
+## 12-02 03:45 Improvement cycle
+Trades since last cycle: ZEC narrative buy $49 (03:08, 'zcash' topic); fast farm into BRK.Bx-SOL + SOL short (03:30).
+Operator $997.11 (-2.89 today): the 03:28 run applied v2 (70% into BRK.Bx-SOL + SOL short, ~$2.5 of move costs) and
+the JUP support long is -1.3%; the earlier +$4.19 was mostly marks and is gone. BRK.Bx attention still strong: story
+score 20 (rising), pool fees last hour $26k/day pace vs $17.8k 24h (not fading); attention-LP BRK book +$21.99 with
+$26.77 of fees since 01:00; no take-profit due. Carry book $998.36 (ANT hedged, 161% APR expected); experiments:
+unhedged $1,006.91, trend_lp $1,005.47, spread3/fast_switch ~$998.3. Fast farm $998.30 (entry costs).
+Runners today: 2 (SLOP, geeg), both no topic and under the $50k liquidity floor (known). fast_replay unreliable this
+hour (GeckoTerminal returned no candles on a second pass). Shadows: 52 open, 0 finished yet. audit.py: 1 MED (the
+02:00 BRK.Bx exit/re-entry, already fixed). No rule change: not enough evidence.
