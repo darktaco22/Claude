@@ -1296,3 +1296,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Berkshire: no BRK.Bx position anywhere now (operator out 06:00 ~+$5, fast farm out 09:14 on fade). Lead story is
   'huang' (NVDA perp long, $153.57 -> $153.39, stop $145.89).
 - Short-term: no trades since Huss (-$13.40). Shadows: 0 finished. Runners: SLOP, geeg (liquidity floor).
+
+## 2026-12-02 12:50 decision journal (owner request)
+- New decisions.py + carry_variants.record(): every book (experiments, operator farms and trades, fast farm, carry
+  book, short-term trades) logs each closed decision with paid / out / $ / fees / hold time / exit reason. The hourly
+  tracker writes tracker_data/decision_journal.md and decision_days.jsonl; daily review writes live/what_worked.md.
+- Today rebuilt from the hourly state commits (`decisions.py backfill`): unhedged and trend_lp made their day in ONE
+  hour: BRK.Bx-SOL unhedged 01:00-02:00 (Buffett spike) +$17.32 each; afterwards ANT/ZEC holdings gave some back.
+- Dry runs: carry_variants.run + longterm_operator.run on a copy record without errors; live_paper restarted.

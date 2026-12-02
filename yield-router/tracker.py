@@ -423,6 +423,11 @@ def once():
     except Exception as e:
         print('carry variants:', e, file=sys.stderr)
     try:
+        import decisions                # owner 12-02: note the most profitable decisions every day (tracker_data/decision_journal.md)
+        decisions.write(st=state)
+    except Exception as e:
+        print('decision journal:', e, file=sys.stderr)
+    try:
         import news_short               # paper: short perps on corroborated bad news (measuring before real use)
         msg += ''.join('; ' + n for n in news_short.run(state, state.get('last_topics') or []))
     except Exception as e:

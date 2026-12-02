@@ -155,8 +155,8 @@ def run(state, lend_apy):
         if lead_pool and lead_pool['pool'] != h['pool'] and lead_pool.get('net_now', lead_pool['net']) >= 5 * lend_apy \
                 and lead_pool.get('net_now', lead_pool['net']) >= 0.5 * cur.get('net_now', cur.get('net', 0)) \
                 and CV.topic_score(topics, tok(h['name'])) * TREND['beat'] < O['lead']['score']:
-            hv = h['lp'] + h.get('margin', 0); FA0['holds'].remove(h)
-            FA0['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0)); FA0['skip'][h['pool']] = now + 6 * 3600
+            hv = h['lp'] + h.get('margin', 0); FA0['holds'].remove(h); out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
+            FA0['cash'] += out; FA0['skip'][h['pool']] = now + 6 * 3600; CV.record(FA0, 'operator attention', h, out, f"rotated to '{O['lead']['topic']}'", now)
             notes.append(f"[operator] rotated the attention farm out of {h['name']} into the bigger story '{O['lead']['topic']}' ({lead_pool['name']})")
             perp = next((k for k in P if CV.topic_score([dict(topic=' '.join(CV.words_for(tok(h['name']))), score=1)], k) > 0
                          and (k.startswith('xyz:') or k in CB.universe())), None)
@@ -196,7 +196,8 @@ def run(state, lend_apy):
         for h in list(O['farm_attention']['holds']):
             # LP plus the SOL-short margin, less exit costs (audit 12-02 07:48: the margin, ~$66, was dropped here)
             O['farm_attention']['holds'].remove(h)
-            O['cash'] += (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
+            out = (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
+            O['cash'] += out; CV.record(O['farm_attention'], 'operator attention', h, out, 'profit lock', now)
         O['cash'] += O['farm_attention']['cash']; O['farm_attention']['cash'] = 0.0
         O['derisk_until'] = now + 6 * 3600
         O['peak'] = value(O)       # the lock has done its job: measure the next lock from here (audit 12-02 12:33: an unchanged

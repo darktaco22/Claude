@@ -141,6 +141,15 @@ def attention_exit(h, c, sol_c, topics, gain):
     return None
 
 
+
+def record(B, name, h, cash_out, why, now):
+    """Decision journal (owner 12-02: "note our most profitable decisions every day"): one row per closed holding."""
+    paid = h.get('paid', h['entry'])
+    veh = 'LP + hedge' if h.get('perp') else 'LP + SOL short' if h.get('ssol') else 'LP (unhedged)'
+    B['closed'] = (B.get('closed', []) + [dict(book=name, what=f"{h['name']} {veh}", since=h.get('since'), t=now, paid=round(paid, 2),
+                                               out=round(cash_out, 2), pnl=round(cash_out - paid, 2), fees=round(h.get('fees', 0), 2),
+                                               why=why, exp=h.get('exp'))])[-300:]
+
 def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, sol_c=None):
     v0 = B['val']
     # mark holdings
@@ -200,7 +209,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         elif V.get('rising') and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
         elif c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
-            B['holds'].remove(h); B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
+            out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
+            B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, why, now)
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
     key = 'net_now' if V.get('rank_now') else 'net'
@@ -214,7 +224,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         if len(B['holds']) >= V['n']:
             if not worst or c.get(key, c['net']) - by.get(worst['pool'], {}).get(key, -9) < V['switch']: break
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
-            B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] else 0))
+            out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
+            B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now)
             notes.append(f"[carry {name}] switched out of {worst['name']}"); worst = None
         usd = B['cash'] / (V['n'] - len(B['holds']))
         if usd < 10: break
@@ -229,14 +240,14 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             px, pq = _usd(pl, c['flip'], c['quote'], sol); h = dict(pool=c['pool'], name=c['name'], flip=c['flip'], quote=c['quote'], lp=v, px=px, pq=pq)
             if V.get('sol_hedge') and c['quote'] == 'SOL' and 'SOL' in P:
                 lp = v * 0.9; h.update(lp=lp, margin=v - lp, ssol=lp / 2 / sol, sol0=sol, resized=now); h['margin'] -= lp / 2 * CB.TAKER
-        h.update(entry=v, fees=0.0, since=now, exp=c['net']); B['holds'].append(h); held.add(c['pool'])
+        h.update(entry=v, paid=usd, fees=0.0, since=now, exp=c['net']); B['holds'].append(h); held.add(c['pool'])
         notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP + SOL short' if h.get('ssol') else ' LP (unhedged)'}: "
                      f"{c.get(key, c['net']):.0%} APR expected")
         if len(B['holds']) >= V['n']: break
     if B['holds'] and len(B['holds']) >= V['n'] and B['cash'] >= 20 and not V.get('block'):   # slots full: add spare cash to the holdings
         cost = CB.POOL_COST + (CB.TAKER if V['hedged'] else 0); add = B['cash'] / len(B['holds']); B['cash'] = 0.0
         for h in B['holds']:
-            v = add * (1 - cost); h['entry'] += v
+            v = add * (1 - cost); h['entry'] += v; h['paid'] = h.get('paid', h['entry'] - v) + add
             if V['hedged']:
                 h['lp'] += v * 0.8; h['margin'] += v * 0.2; h['sx'] += v * 0.4 / h['px']; h['sq'] += (v * 0.4 / h['pq'] if h['qperp'] else 0)
             else: h['lp'] += v

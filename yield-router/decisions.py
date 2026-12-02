@@ -1,0 +1,171 @@
+"""Decision journal (owner 12-02: "make sure we are noting our most profitable decisions every day so we can determine
+what will consistently bring in money").
+
+Reads every book's saved state and writes:
+  tracker_data/decision_journal.md   today's $ per book, today's best and worst decisions, open positions, and two
+                                     leaderboards (by book over all days; by kind of decision over all closed ones)
+  tracker_data/decision_days.jsonl   one row per book per day ($ that day), kept forever, so "consistent" is measurable
+Run hourly by tracker.py (long-term books) and by the scheduled cycles (they also refresh live/short_trades.json from
+the git-ignored live trader state). Usage: python3 decisions.py [backfill]
+"""
+import json, os, subprocess, sys, time
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = lambda *a: os.path.join(HERE, *a)
+DAY = lambda t: time.strftime('%Y-%m-%d', time.gmtime(t))
+
+
+def _load(p, d=None):
+    try: return json.load(open(P(p)))
+    except Exception: return d
+
+
+def books(st):
+    """{book: dict(days, closed, holds)} for every long-term book."""
+    B = {}
+    O = st.get('lt_operator') or {}
+    if O:
+        B['operator (all)'] = dict(days=O.get('days', {}), closed=[], holds=[])
+        for k, lab in (('farm_attention', 'operator attention'), ('farm_hedged', 'operator hedged')):
+            F = O.get(k) or {}
+            B[lab] = dict(days={}, closed=F.get('closed', []), holds=F.get('holds', []))
+        z = [dict(book='operator trades', what=f"{c.get('kind', 'zone')} {c['side']} {c['coin']}", t=c['t'], pnl=c['pnl'], why=c.get('why', ''))
+             for c in O.get('closed', [])]
+        B['operator trades'] = dict(days={}, closed=z, holds=[dict(name=f"{x.get('kind', 'zone')} {x['side']} {x['coin']}", paid=x['margin'],
+                                                                  value=x['margin'] + (1 if x['side'] == 'long' else -1) * x['size'] * (x['px'] - x['entry']) + x['funding'])
+                                                             for x in O.get('zones', []) + O.get('trend', [])])
+    for n, V in (st.get('carry_variants') or {}).items():
+        B[f'experiment {n}'] = dict(days=V.get('days', {}), closed=V.get('closed', []), holds=V.get('holds', []))
+    cb = st.get('carry_book') or {}
+    if cb: B['carry book'] = dict(days=cb.get('days', {}), closed=[], holds=[])
+    FF = _load('live/fast_farm.json')
+    if FF: B['fast farm (5 min)'] = dict(days=FF.get('days', {}), closed=FF.get('closed', []), holds=FF.get('holds', []))
+    for n, b in B.items():                        # one label per book (rows carry the book's own short name)
+        if n != 'operator trades': b['closed'] = [dict(c, book=n) for c in b['closed']]
+    return B
+
+
+def short_term():
+    """Closed short-term trades: from the live state when present (local), else the committed copy."""
+    S = _load('live/live_paper.json')
+    if S:
+        T = [dict(book='short-term', what=f"{t['sym']} ({t.get('kind') or t.get('src') or 'theme'})", t=t['t_out'], pnl=round(t['pnl'], 2),
+                  why=t.get('reason', ''), topic=t.get('topic') or t.get('theme')) for t in S.get('trades', [])]
+        json.dump(T[-500:], open(P('live', 'short_trades.json'), 'w'))
+        return T
+    return _load('live/short_trades.json', [])
+
+
+def upsert_days(B, short):
+    path = P('tracker_data', 'decision_days.jsonl')
+    rows = {}
+    if os.path.exists(path):
+        for l in open(path):
+            r = json.loads(l); rows[(r['day'], r['book'])] = r
+    for n, b in B.items():
+        for d, x in (b['days'] or {}).items(): rows[(d, n)] = dict(day=d, book=n, usd=round(x, 2))
+    sd = defaultdict(float)
+    for t in short: sd[DAY(t['t'])] += t['pnl']
+    for d, x in sd.items(): rows[(d, 'short-term (closed trades)')] = dict(day=d, book='short-term (closed trades)', usd=round(x, 2))
+    with open(path, 'w') as f:
+        for k in sorted(rows): f.write(json.dumps(rows[k]) + '\n')
+    return list(rows.values())
+
+
+def kind(c):
+    """Group a decision by what it was and why it ended, so the leaderboard says which KIND of decision pays."""
+    w = c.get('what', '')
+    veh = next((v for v in ('LP + SOL short', 'LP + hedge', 'LP (unhedged)', 'trend long', 'trend short', 'rotation short',
+                            'zone long', 'zone short') if v in w), None)
+    if not veh: veh = w.split(' ', 1)[-1] if c.get('book') == 'short-term' else w
+    why = (c.get('why') or '').split(' (')[0].split(':')[0]
+    why = 'switched' if why.startswith('switched') else 'rotated' if why.startswith('rotated') else why[:40]
+    return f"{c.get('book', '').split(' (')[0]}: {veh}, exit '{why}'"
+
+
+def write(now=None, st=None):
+    now = now or time.time(); today = DAY(now)
+    st = st or _load('tracker_data/state.json', {}); B = books(st); short = short_term()
+    days = upsert_days(B, short)
+    closed = [c for b in B.values() for c in b['closed']] + short + _load('tracker_data/decision_backfill.json', [])
+    L = [f'# Decision journal (updated {time.strftime("%m-%d %H:%M", time.gmtime(now))} UTC)', '',
+         'What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.', '',
+         f'## Today ({today}): $ per book', '', '| Book | $ today |', '|---|---|']
+    td = sorted([r for r in days if r['day'] == today], key=lambda r: -r['usd'])
+    L += [f"| {r['book']} | {r['usd']:+.2f} |" for r in td] or ['| (none yet) | |']
+    tc = sorted([c for c in closed if DAY(c['t']) == today], key=lambda c: -c['pnl'])
+    L += ['', '## Today\'s closed decisions, best first', '']
+    L += [f"- {c['pnl']:+.2f}  {c.get('book')}: {c.get('what')}"
+          + (f" held {(c['t'] - c['since']) / 3600:.1f}h" if c.get('since') else '')
+          + (f", fees {c['fees']:+.2f}" if c.get('fees') else '') + f" (exit: {c.get('why', '')})" for c in tc] or ['- none closed yet today']
+    op = []
+    for n, b in B.items():
+        for h in b['holds']:
+            v = h.get('value', h.get('lp', 0) + h.get('margin', 0)); paid = h.get('paid', h.get('entry', v))
+            op.append((v - paid, n, h.get('name'), (now - h['since']) / 3600 if h.get('since') else None, h.get('fees', 0)))
+    L += ['', '## Open now (unrealized, best first)', '']
+    L += [f"- {x[0]:+.2f}  {x[1]}: {x[2]}" + (f" for {x[3]:.1f}h" if x[3] is not None else '') + (f", fees so far {x[4]:+.2f}" if x[4] else '')
+          for x in sorted(op, key=lambda x: -x[0])] or ['- nothing open']
+    # leaderboard by book: consistency over days
+    bd = defaultdict(list)
+    for r in days: bd[r['book']].append(r['usd'])
+    L += ['', '## Consistency by book (all days so far)', '', '| Book | days | total $ | avg $/day | days up | worst day |', '|---|---|---|---|---|---|']
+    for n, xs in sorted(bd.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+        L.append(f"| {n} | {len(xs)} | {sum(xs):+.2f} | {sum(xs) / len(xs):+.2f} | {sum(x > 0 for x in xs)}/{len(xs)} | {min(xs):+.2f} |")
+    # leaderboard by kind of decision
+    kd = defaultdict(list)
+    for c in closed: kd[kind(c)].append(c['pnl'])
+    L += ['', '## Which kinds of decision pay (all closed decisions)', '', '| Decision | n | won | total $ | avg $ |', '|---|---|---|---|---|']
+    for k, xs in sorted(kd.items(), key=lambda kv: -sum(kv[1]))[:25]:
+        L.append(f"| {k} | {len(xs)} | {sum(x > 0 for x in xs)}/{len(xs)} | {sum(xs):+.2f} | {sum(xs) / len(xs):+.2f} |")
+    L += ['', 'A decision kind needs several winning days across different stories before it gets more money (evidence first).']
+    open(P('tracker_data', 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
+    return L
+
+
+def backfill(day):
+    """Rebuild closed holdings for one day from the hourly state.json commits (before books recorded them). A close is
+    priced from the sleeve's value at the snapshot where it vanished: that value minus the holdings that stayed, minus
+    the cash it had, plus the cost of any new entry, split over the closes by their last-seen size."""
+    log = subprocess.run(['git', 'log', '--reverse', f'--since={day}T00:00:00Z', '--format=%H %ct', '--', 'tracker_data/state.json'],
+                         capture_output=True, text=True, cwd=HERE).stdout.split('\n')
+    prev = {}; out = []
+    sv = lambda F: F.get('cash', 0) + sum(h['lp'] + h.get('margin', 0) for h in F.get('holds', []))
+    for line in filter(None, log):
+        sha, ct = line.split(); ct = int(ct)
+        try: st = json.loads(subprocess.run(['git', 'show', f'{sha}:yield-router/tracker_data/state.json'], capture_output=True, text=True, cwd=HERE).stdout)
+        except Exception: continue
+        if DAY(ct) != day: continue
+        O = st.get('lt_operator') or {}
+        sleeves = {f'experiment {n}': V for n, V in (st.get('carry_variants') or {}).items()}
+        sleeves.update({lab: O[k] for k, lab in (('farm_attention', 'operator attention'), ('farm_hedged', 'operator hedged')) if O.get(k)})
+        for lab, F in sleeves.items():
+            if lab in prev:
+                P0 = prev[lab]; now_pools = {h['pool'] for h in F.get('holds', [])}
+                gone = [h for h in P0.get('holds', []) if h['pool'] not in now_pools]
+                if gone:
+                    old_pools = {h['pool'] for h in P0.get('holds', [])}
+                    stay = sum(h['lp'] + h.get('margin', 0) for h in F['holds'] if h['pool'] in old_pools)
+                    new_cost = sum(h['entry'] * 0.0015 / 0.9985 for h in F['holds'] if h['pool'] not in old_pools)
+                    total = sv(F) - stay - P0.get('cash', 0) + new_cost
+                    w = sum(h['lp'] + h.get('margin', 0) for h in gone) or 1
+                    for h in gone:
+                        v = h['lp'] + h.get('margin', 0)
+                        # experiments keep their own cash; operator sleeves hand cash to the book, so use the last hourly mark there
+                        o = total * v / w if lab.startswith('experiment') else v * 0.9985
+                        veh = 'LP + hedge' if h.get('perp') else 'LP + SOL short' if h.get('ssol') else 'LP (unhedged)'
+                        out.append(dict(book=lab, what=f"{h['name']} {veh}", since=h.get('since'), t=ct, paid=round(h['entry'], 2), out=round(o, 2),
+                                        pnl=round(o - h['entry'], 2), fees=round(h.get('fees', 0), 2), why='closed (rebuilt from hourly state' + ('' if lab.startswith('experiment') else ', approx: last hourly mark') + ')', exp=h.get('exp')))
+            prev[lab] = F
+    return out
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'backfill':
+        d = sys.argv[2] if len(sys.argv) > 2 else DAY(time.time())
+        rows = backfill(d)
+        old = [r for r in _load('tracker_data/decision_backfill.json', []) if DAY(r['t']) != d]
+        json.dump(old + rows, open(P('tracker_data', 'decision_backfill.json'), 'w'))   # its own file: never races the tracker's state.json
+        print(f'{len(rows)} closed holdings rebuilt for {d}'); [print(' ', r['book'], r['what'], r['pnl']) for r in rows]
+    print('\n'.join(write()))
