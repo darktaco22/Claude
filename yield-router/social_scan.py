@@ -16,7 +16,10 @@ Usage: python3 social_scan.py   (prints the top tokens by attention; snapshot ->
 """
 import json, os, re, subprocess, time, html, collections, datetime as dt, email.utils
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tracker_data')
+HERE = os.path.dirname(os.path.abspath(__file__))
+# tracker_data/ belongs to the hourly GitHub Action; anywhere else (live trader, scheduled cycles, tests) writes to live/
+# (audit 12-02 15:49: both wrote tracker_data/narrative_cache.json, the 15:30 tracker push hit a merge conflict and was lost)
+OUT = os.path.join(HERE, 'tracker_data' if os.environ.get('GITHUB_ACTIONS') else 'live')
 RSS = {'CoinDesk': 'https://www.coindesk.com/arc/outboundfeeds/rss/', 'Cointelegraph': 'https://cointelegraph.com/rss',
        'Decrypt': 'https://decrypt.co/feed', 'The Block': 'https://www.theblock.co/rss.xml'}
 TELEGRAM = ['WatcherGuru', 'lunarcrush', 'solana', 'cointelegraph', 'CoinDeskGlobal', 'pumpfun']

@@ -1499,3 +1499,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $990.95; research twin $1,008.26 (+$8.26). Berkshire: none held (exits 06:00 / 09:14 earlier).
 - Runners today: 9; caught 1 (CLAUDIA picked & passed earlier); misses explained in the 14:04 lab, 16:50 and 17:05 entries
   (fixed: description posts, multi-word topic search, creator supply rule, aliases). No new change this cycle.
+
+## 2026-12-02 audit 15:49
+- Background scan verified: 122 s off the main loop, apply 7.7 s, slowest loop 25 s (fast watch due every 30 s).
+- HIGH (new, real): the 15:30 tracker run 'succeeded' but saved nothing: its push hit a merge conflict on
+  tracker_data/narrative_cache.json, so every long-term book missed the 15:00 hour (state.json still ended 14:00).
+  Root cause: two writers. This session wrote tracker_data/narrative_cache.json (viral watch / news checks before the
+  first scan redirected the cache; committed 17x today) plus decision_journal.md, decision_days.jsonl, lessons.json and
+  narrative_snapshots.jsonl from local runs, all of which the hourly Action also writes.
+- Fix: narrative_scan / social_scan / decisions write to tracker_data/ only inside GitHub Actions (GITHUB_ACTIONS),
+  and to live/ everywhere else: one writer per file. Local copies reset to the tracker's versions. audit.py now flags a
+  successful tracker run that left state.json behind (push lost) as HIGH. Tracker re-dispatched to redo the hour.
+- Other items: operator day -$13.18 (explained at 14:49), GROKTIMUS duplicates (fixed 14:30), 06:00/09:00 (lock bug).

@@ -13,6 +13,8 @@ from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(HERE, *a)
+# the hourly Action owns tracker_data/; local runs (cycles, tests) write their journal to live/ (one writer per file, 12-02)
+TD = 'tracker_data' if os.environ.get('GITHUB_ACTIONS') else 'live'
 DAY = lambda t: time.strftime('%Y-%m-%d', time.gmtime(t))
 
 
@@ -61,7 +63,7 @@ def short_term():
 
 
 def upsert_days(B, short):
-    path = P('tracker_data', 'decision_days.jsonl')
+    path = P(TD, 'decision_days.jsonl')
     rows = {}
     if os.path.exists(path):
         for l in open(path):
@@ -121,7 +123,7 @@ def learn(closed):
             h = (c['t'] - c['since']) / 3600; H['<2h' if h < 2 else '2-8h' if h < 8 else '>8h'].append(c['pnl'] / c['paid'])
     holds = {k: dict(n=len(r), avg=round(sum(r) / len(r), 4)) for k, r in H.items()}
     out = dict(updated=int(time.time()), buckets=buckets, vehicle=veh, holds=holds, decisions=len(LP))
-    json.dump(out, open(P('tracker_data', 'lessons.json'), 'w'), indent=1)
+    json.dump(out, open(P(TD, 'lessons.json'), 'w'), indent=1)
     return out
 
 
@@ -297,7 +299,7 @@ def write(now=None, st=None):
     except Exception as e:
         L += ['', f'Viral watch lessons unavailable: {e}']
     L += ['', 'A decision kind needs several winning days across different stories before it gets more money (evidence first).']
-    open(P('tracker_data', 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
+    open(P(TD, 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
     return L
 
 

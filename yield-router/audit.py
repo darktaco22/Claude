@@ -76,6 +76,15 @@ def long_term():
     O = st.get('lt_operator')
     if O:
         if O['last_t'] and NOW - O['last_t'] > 2.5 * 3600: flag('HIGH', 'operator', f"last hourly run {(NOW - O['last_t']) / 3600:.1f}h ago (tracker skipped?)")
+        try:                                   # a tracker run that succeeded but never saved (12-02 15:30: push hit a merge conflict)
+            import subprocess, datetime as dt
+            r = subprocess.run(['gh', 'api', 'repos/darktaco22/Claude/actions/workflows/435966394/runs?per_page=1', '-q', '.workflow_runs[0] | .created_at + " " + (.conclusion // "")'],
+                               capture_output=True, text=True, timeout=30).stdout.split()
+            if r and r[-1] == 'success':
+                ran = dt.datetime.strptime(r[0], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
+                if O['last_t'] and ran - O['last_t'] > 75 * 60 and NOW - ran > 15 * 60:
+                    flag('HIGH', 'operator', f"tracker run at {r[0][11:16]} succeeded but state.json still ends at {time.strftime('%H:%M', time.gmtime(O['last_t']))} (push lost: merge conflict on a tracker_data file?)")
+        except Exception: pass
         if O['cash'] < -0.5: flag('HIGH', 'operator', f"negative idle cash ${O['cash']:.2f}")
         for n in ('farm_attention', 'farm_hedged'): farm(f'operator {n}', O[n])
         for z in O['zones'] + O.get('trend', []):

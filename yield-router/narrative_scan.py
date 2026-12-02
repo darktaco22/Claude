@@ -16,7 +16,10 @@ Usage: python3 narrative_scan.py   (prints topics and qualifying coins; snapshot
 import json, os, re, sys, time, collections, datetime as dt, html
 import social_scan as SS
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'tracker_data')
+HERE = os.path.dirname(os.path.abspath(__file__))
+# tracker_data/ belongs to the hourly GitHub Action; anywhere else (live trader, scheduled cycles, tests) writes to live/
+# (audit 12-02 15:49: both wrote tracker_data/narrative_cache.json, the 15:30 tracker push hit a merge conflict and was lost)
+OUT = os.path.join(HERE, 'tracker_data' if os.environ.get('GITHUB_ACTIONS') else 'live')
 STOP = set('''a an the and or of to in on at for with by from as is are was were be been it its this that these those
 new news says said report reports after over into amid vs vs. how why what who when will could would may might can
 crypto bitcoin btc ethereum eth solana sol token tokens coin coins market markets price prices trading traders
