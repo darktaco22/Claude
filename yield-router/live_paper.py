@@ -368,6 +368,7 @@ def viral_views(mint, t):
 LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24)
 
 
+_SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
 
 
@@ -395,7 +396,7 @@ def runner_sweep(S):
     for k in [k for k, v in seen.items() if t0 - v > SWEEP['recheck_h'] * 3600]: del seen[k]
     SM = {m: v for m, v in (S.get('sweep_matches') or {}).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
-    st = S.get('fast_stems') or {}; found = []
+    st = S.get('fast_stems') or {}; found = []; unl = []
     for m, t in toks.items():
         s6, s1 = (t.get('stats6h') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         name, sym = t.get('name') or '', t.get('symbol') or ''
@@ -420,7 +421,34 @@ def runner_sweep(S):
         if topic:
             SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why)
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
-        else:
+        else: unl.append((m, t, row))
+    # meaning-based link for the rest (12-02 lab: SlopCoin / AGI -> AI wave, STONKMAS -> christmas; 7 of 54 unexplained
+    # runners, controls all defensible). The model call runs on a thread (up to a minute) so 30 s stops are never delayed;
+    # its answer is applied at the next sweep, 10 min later.
+    L = _SWEEP_LINK.pop('res', None) or {}
+    pend = {m: (t, row) for m, t, row in (_SWEEP_LINK.pop('todo', None) or [])}
+    for m, (t, row) in pend.items():
+        if m in L and m not in S['positions']:
+            tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
+            SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
+            found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
+    if unl and S.get('topics40') and not (_SWEEP_LINK.get('th') and _SWEEP_LINK['th'].is_alive()):
+        batch = unl[:15]; tops = list(S['topics40'])
+        def _go(b=batch, tp=tops):
+            try:
+                import theme_linker
+                _SWEEP_LINK['res'] = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '') for m, t, r in b], tp)
+            except Exception: _SWEEP_LINK['res'] = {}
+            _SWEEP_LINK['todo'] = b
+        _SWEEP_LINK['th'] = threading.Thread(target=_go, daemon=True); _SWEEP_LINK['th'].start()
+    L = {}
+    for m, t, row in unl:
+        if m in L:
+                tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
+                SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
+                found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
+    for m, t, row in unl:
+        if m not in SM:
             try:
                 fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'missed_runners.jsonl')
                 with open(fn, 'a') as f: f.write(json.dumps(row) + '\n')
@@ -473,7 +501,10 @@ def launch_watch(S):
                              why=f"new pump.fun launch '{v['name']}' named after '{' '.join(w)}'")
                 event(S, f"launch watch: {v['name']} ({v['sym']}) launched {age:.0f} min ago, named after #{rank} '{tp}'")
                 break
-    S['launch_matches'] = dict(sorted(LW.items(), key=lambda kv: kv[1]['rank'])[:LAUNCH['max_watch']])
+    keep, per = {}, {}
+    for m, v in sorted(LW.items(), key=lambda kv: (kv[1]['rank'], -kv[1]['t'])):   # max 3 per topic (12-02: Buffett copies filled the list)
+        if per.get(v['topic'], 0) < 3 and len(keep) < LAUNCH['max_watch']: keep[m] = v; per[v['topic']] = per.get(v['topic'], 0) + 1
+    S['launch_matches'] = keep
 
 
 def lead_watch(S):

@@ -1714,3 +1714,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 22:00: the one-coin-per-name check now compares symbols with letters and digits only ('$warren$' == 'WARREN' == 'Warren'); several Warren copies (launches + sweep) were on the watch at once.
 - 22:10 bug (churn, -$4.07): after the day lock's 1h pause the fast farm entered PUMP-SOL, and the lock sold it in the same step because the day was still under half its best. carry_variants.step now makes no entry while the day lock would fire. That covers the rest of the UTC day once a book has given back half its best gain; a new best above that resets it. audit.py flags any entry sold by the day lock within 10 min.
 - audit 22:55: no new money bugs. The operator's HIGH (day -$17.26) is real hedged-farm / zone / trend trading plus the 06:00 glitch, already credited. The fast-farm churn MED (-$4.07) was fixed at 22:10 and stays in the 24h window. Capped live/missed_runners.jsonl at ~3,000 rows (it grew without bound). The trader is running and the tracker ran at 22:03.
+
+## 2026-12-02 23:20 — lab: the runner sweep asks the linker about unexplained runners (kept)
+- Biggest cause on the scoreboard: runners on topics we already have, but with no exact word to match. The sweep only used stems of the top 25
+  topics (SpaceX wasn't among them; 'artificial gooner intelligence' has no topic word).
+- Change: unexplained sweep runners (max 15 per 10 min) go to theme_linker.link against all ~45 topics, plus waves and calendar. It runs on a thread
+  and is applied at the next sweep, so 30 s stops are never delayed. Replay: 7 of 54 unexplained runners linked (SlopCoin, Artificial Gooner Intelligence, Amazon Inu, SIE -> AI wave;
+  AICOIN, BUTTHOLE -> Anthropic; STONKMAS -> Christmas). False-link control: 10 of 40 top-traded non-runners linked, all defensible (Berkshire / Nvidia /
+  Anthropic stock tokens, which the sweep excludes anyway; Warren, BUFFETT, CLAUDIA, TRUMP). The rate is unchanged in kind. Kept.
+- Launch watch keeps at most 3 coins per topic (Buffett copies had filled all 15 slots).
