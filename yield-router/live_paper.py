@@ -494,6 +494,7 @@ def fast_watch(S):
 # traded too, so the decision journal learns whether these pay.
 VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
              max_post_age_h=72,   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
+             run_1h=30.0, run_views=5e6,   # mega-viral (>= 5M views) coins on a fresh run (+30% 1h) buy as second waves (owner 12-02)
              live=False)          # owner 12-02: shadow mode until it learns (0/4 real buys, all late entries): real buys only for
                                   # finds whose conditions the viral learner has proven winning (>= 1 'favour', no 'avoid')
 
@@ -567,10 +568,12 @@ def viral_watch(S):
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
     recent = blocked_rebuy(S, t0)
     # no re-buy of a coin we traded in the last 24h (12-02: FOLD stopped at 14:46, bought again by the viral watch at 15:40)
-    todo = [(m, t) for m, t in toks.items() if m not in seen and m not in S['positions'] and m not in recent and (t.get('symbol') or '').lower() not in recent
+    fresh_run = lambda t: ((t.get('stats1h') or {}).get('priceChange') or 0) >= VIRAL['run_1h']
+    todo = [(m, t) for m, t in toks.items() if (m not in seen or (fresh_run(t) and t0 - seen[m] > 1800))   # fresh run: look again after 30 min
+            and m not in S['positions'] and m not in recent and (t.get('symbol') or '').lower() not in recent
             and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
             and ((t.get('stats1h') or {}).get('priceChange') or 0) > 0]
-    todo.sort(key=lambda x: -((x[1].get('stats1h') or {}).get('priceChange') or 0))
+    todo.sort(key=lambda x: (x[0] not in seen, -((x[1].get('stats1h') or {}).get('priceChange') or 0)))   # known viral coins on a fresh run first
     for m, t in todo[:VIRAL['per_cycle']]:
         seen[m] = t0
         posts = linked_posts(m, t)
@@ -607,8 +610,17 @@ def viral_watch(S):
                     or p['sym'].lower() == sym.lower()), None)        # one coin per viral post / name (12-02: two GROKTIMUS copies)
         if dup: event(S, f'skip {why}: already hold {dup} on this post / name'); continue
         if verdict == 'avoid': event(S, f'skip {why}: lessons say viral-post buys lose'); continue
-        if not VIRAL['live'] and vmult <= 1.0:          # shadow mode: the find is shadow-traded above; no proven-winning condition yet
+        s24 = (t.get('stats24h') or {}).get('priceChange') or 0
+        second_run = (s24 >= 150 and c1 >= VIRAL['run_1h'] and (best.get('views') or 0) >= VIRAL['run_views']
+                      and (s1.get('buyOrganicVolume') or 0) >= (s1.get('sellOrganicVolume') or 0))
+        if not VIRAL['live'] and vmult <= 1.0 and not second_run:   # shadow mode: the find is shadow-traded above
             event(S, f'shadow only (viral watch learning) {why}'); continue
+        if second_run and not VIRAL['live']:            # owner 12-02 ("Should have bought", Jellykit +135% second run on an 18M-view post)
+            if sum(1 for p in S['positions'].values() if p['kind'] == 'second wave') >= SW['slots']: event(S, f'skip {why}: second-wave slots full'); continue
+            feat['second_wave'] = True
+            open_pos(S, 'second wave', m, sym, size(S, SW['frac'] * mult), 'second run of a mega-viral coin: ' + why, feat=feat)
+            if m in S['positions']: S['positions'][m].update(stop=SW['stop'], trail=SW['trail'], max_h=SW['max_h'], tp2=None)
+            continue
         if sum(1 for p in S['positions'].values() if p['kind'] == 'viral') >= VIRAL['slots']: event(S, f'skip {why}: viral slots full'); continue
         open_pos(S, 'viral', m, sym, size(S, VIRAL['frac'] * mult), why, feat=feat)
         if m in S['positions']: S['positions'][m].update(stop=VIRAL['stop'], trail=VIRAL['trail'], max_h=VIRAL['max_h'], tp2=None)

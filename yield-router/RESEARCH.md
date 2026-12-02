@@ -1612,3 +1612,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Not bought: the 17:03 '24h no re-buy' fix also blocked real second runs after a stop-out (we stopped out at 15:30, -$10.14),
   and its topic is a viral post (viral watch is shadow-only). Now: 2h after a stop-loss, 24h after other exits
   (blocked_rebuy, all buy paths). Jellykit is eligible again via the minute watch (passes all checks); scan forced.
+- 19:05 owner: "Should have bought" (Jellykit second run). Gaps: the viral watch was shadow-only, ignored a coin for 6h
+  after one check, and checked only the 12 biggest 1h movers a minute (new +1,000% launches crowd out a +60% second run).
+  Now: mega-viral (>= 5M views) coins that already ran and are on a fresh run (+30% 1h, organic buys >= sells) buy as
+  'second wave' even in shadow mode; fresh-run coins re-checked after 30 min; known viral coins first in the queue.
+  Dry run: buys Jellykit (18.1M-view post, +54-60% 1h, buys $16.7k > sells $11.2k, passes every check).
