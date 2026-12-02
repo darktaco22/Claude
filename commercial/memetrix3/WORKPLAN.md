@@ -85,6 +85,13 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (47): FINAL RENDER RUNNING. Voices: the worker's Chatterbox takes merged (all 7, emotion per line).
+  The atmosphere build silently failed for opening/raid (dust motes used a 4.2-missing setting; Blender exits 0 on
+  script errors) -> fixed, rebuilt, builds now must print SAVED with no Traceback. Final-frame test from the
+  packed blends: 1:56 / 2:13 per frame at 720p/32. Bundle pushed as an orphan commit (plumbing, no checkout) to
+  claude/mx3-bundle (delete after the render). Workers (tag mx3-render, branches claude/mx3-r1..r8): opening
+  0-211 / 212-423, raid 0-157 / 158-315 / 316-471, roof 0-112 / 113-225, sword 0-151; this container: sword
+  152-303 into /root/mx3_full/sword (relaunch on exit 3). Finish: fetch frames3/ from r1..r8, grade, sound, mux.
 - 2026-12-02 (46, autopilot 13:12): bundle job: opening rebuilt with atmosphere, raid rebuilding, then pack +
   split; voice worker running. NEXT: push the bundle, launch 8 render workers + a local range.
 - 2026-12-02 (45): User: "use workers" -> render3 K0/K1 ranges + render3_worker.sh; scenes are packed
