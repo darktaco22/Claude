@@ -38,6 +38,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   $1,000). Attention farm exits on fading TRADING (pool volume leads; news ranking lags: BRK.Bx volume fell 18x while
   Buffett stayed #1), SOL-paired pools get a SOL short (tokenized stocks track the real stock; the risk is SOL), bin range
   re-centred not stopped, 8% loss stop, book profit lock. fast_farm.py tests the same rules every 5 min in live_paper.
+- Owner 12-02, rotation: when a new story becomes more popular than the one we farm (e.g. bigger than Buffett), give it
+  a vehicle (its pool, else a perp long; spot xStock if neither) and rotate; consistency comes from always being in the
+  lead story. Short what we rotated out of if its price falls through our stop level as its story fades
+  (longterm_operator.trend_step: lead_story, rotation shorts; a weak pool never replaces a paying one).
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
