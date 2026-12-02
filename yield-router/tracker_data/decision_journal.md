@@ -1,4 +1,4 @@
-# Decision journal (updated 12-02 17:12 UTC)
+# Decision journal (updated 12-02 18:03 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,15 +6,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged | +21.10 |
-| operator attention (5 min) | +0.67 |
-| carry book | +0.62 |
-| experiment spread3 | -0.70 |
-| experiment trend_lp | -2.78 |
-| experiment fast_switch | -6.01 |
-| fast farm (5 min) | -10.31 |
+| experiment unhedged | +23.31 |
+| operator attention (5 min) | +3.55 |
+| carry book | +2.19 |
+| experiment spread3 | -0.46 |
+| experiment trend_lp | -0.62 |
+| experiment fast_switch | -5.56 |
+| fast farm (5 min) | -6.20 |
 | short-term (closed trades) | -13.40 |
-| operator (all) | -13.66 |
+| operator (all) | -14.28 |
 
 ## Today's closed decisions, best first
 
@@ -49,30 +49,30 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +3.14  experiment spread3: ANT-USDC for 16.2h, fees so far +3.21
-- +1.89  experiment fast_switch: ANT-USDC for 2.2h, fees so far +3.87
-- +0.63  experiment spread3: ANT-USDC for 2.2h, fees so far +1.29
-- +0.62  experiment spread3: SOL-HYPE for 16.2h, fees so far +0.59
-- -1.75  operator trades: zone long JUP
-- -3.20  fast farm (5 min): ANT-USDC for 0.9h, fees so far +0.86
-- -3.63  operator trades: trend long xyz:NVDA
-- -3.79  experiment trend_lp: ANT-USDC for 2.2h, fees so far +4.88
-- -3.88  experiment unhedged: ANT-USDC for 2.2h, fees so far +5.00
-- -14.48  operator attention (5 min): ANT-USDC for 2.0h, fees so far +3.91
+- +3.21  experiment spread3: ANT-USDC for 17.1h, fees so far +3.27
+- +2.34  experiment fast_switch: ANT-USDC for 3.1h, fees so far +4.31
+- +0.91  fast farm (5 min): ANT-USDC for 1.7h, fees so far +1.30
+- +0.78  experiment spread3: ANT-USDC for 3.1h, fees so far +1.43
+- +0.65  experiment spread3: SOL-HYPE for 17.1h, fees so far +0.61
+- -1.64  experiment trend_lp: ANT-USDC for 3.1h, fees so far +5.44
+- -1.67  experiment unhedged: ANT-USDC for 3.1h, fees so far +5.57
+- -2.59  operator trades: trend long xyz:NVDA
+- -3.41  operator trades: zone long JUP
+- -11.60  operator attention (5 min): ANT-USDC for 2.8h, fees so far +4.22
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 1 | +21.10 | +21.10 | 1/1 | +21.10 |
-| operator attention (5 min) | 1 | +0.67 | +0.67 | 1/1 | +0.67 |
-| carry book | 1 | +0.62 | +0.62 | 1/1 | +0.62 |
-| experiment spread3 | 1 | -0.70 | -0.70 | 0/1 | -0.70 |
-| experiment trend_lp | 1 | -2.78 | -2.78 | 0/1 | -2.78 |
-| experiment fast_switch | 1 | -6.01 | -6.01 | 0/1 | -6.01 |
+| experiment unhedged | 1 | +23.31 | +23.31 | 1/1 | +23.31 |
+| operator attention (5 min) | 1 | +3.55 | +3.55 | 1/1 | +3.55 |
+| carry book | 1 | +2.19 | +2.19 | 1/1 | +2.19 |
+| experiment spread3 | 1 | -0.46 | -0.46 | 0/1 | -0.46 |
+| experiment trend_lp | 1 | -0.62 | -0.62 | 0/1 | -0.62 |
+| experiment fast_switch | 1 | -5.56 | -5.56 | 0/1 | -5.56 |
 | short-term (closed trades) | 2 | -12.27 | -6.13 | 1/2 | -13.40 |
-| fast farm (5 min) | 1 | -10.31 | -10.31 | 0/1 | -10.31 |
-| operator (all) | 1 | -13.66 | -13.66 | 0/1 | -13.66 |
+| fast farm (5 min) | 1 | -6.20 | -6.20 | 0/1 | -6.20 |
+| operator (all) | 1 | -14.28 | -14.28 | 0/1 | -14.28 |
 
 ## Which kinds of decision pay (all closed decisions)
 
