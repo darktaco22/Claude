@@ -74,6 +74,15 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
+- 2026-12-02 (24, autopilot 02:10): Raid animatic with bears (25 %) reviewed from a contact sheet: works end to end
+  (burst, charges, shatters, crane, blast, hatch), but the bigger bears ran past the lens (bear2 0.8 m from the
+  camera in the uppercut shot, a brown wall over the hit). shots_raid.fit_room now tests every frame of every shot
+  against each bear's deformed skin (0.9 m) and answers with a bearing swing, not a dolly-in; the shark orbit is
+  now high-angle (22 deg, 50-deg arc) since a low orbit through four bears never fits. The two re-solved shots are
+  re-rendering; roof + sword animatics rendering. Bears got claws; build_bear now builds/parents at rest pose (on a
+  posed rig the rigid parts floated). Open: a dark blotch on one thigh (fur noise?); scenes to rebuild for claws
+  before final renders. NEXT: review roof/sword animatics, stitch seq 1 + seq 2 with sound, send.
+
 - 2026-12-02 (23, autopilot 01:10): Bears in. bears.py builds a 1.5-1.95 m bear enforcer (metaball body skinned to a
   copy of giga_rig, helmet + scrolling SELL visor, vest cut from its own skin by plane bisects, shoulder pads), all
   joined into one skinned mesh so meet/shatter/slice_bot work unchanged (tested: 26 shards, clean slice). BearBot
