@@ -1123,3 +1123,15 @@ The move is simultaneous: buying at the close of the SOL-drop hour, 3h hold +3.8
 loses (-0.8% to -1.2%). So live_paper.nio_watch triggers fast: SOL -1% within 15 min (30 s checks) or a new bearish
 crypto/market topic (news tends to lead SOL). 5% of account, half off at +25%, 10% trail, stop -15%, 12h max, 4h cooldown;
 every trigger also shadow-traded (kind 'nio') to measure the rule. Owner: stick to NIO; other coins only via trend links.
+
+## 12-02 03:40 Long-term operator check (owner: make sure it adjusts properly)
+Bug: the attention farm left BRK.Bx-SOL at 02:00 and banned it 24h while Buffett was still the top topic (score 17) and
+the pool paid ~1,970% APR. Cause: the pool's TVL dipped to $295k, under the $300k candidate floor, so it vanished from
+the list and "not in list" was treated as "pays under 3x lending". Same code path served every carry experiment.
+Fixes (carry_variants.step, longterm_operator): a held pool missing from the list is judged on its own pool data
+(held_cand); if no data at all, hold up to 3 hours; ordinary weak-pay exits pause a pool 3h, only stops and attention
+take-profits pause it 24h; the attention farm needs attention to ENTER but a held pool is judged on the full list
+(attention_exit still takes profit when the story fades); one-off lift of the bogus BRK.Bx ban. Also: funding a zone
+trade now trims the hedged holding by just the needed amount (was a full exit and same-hour re-entry, paying pool and
+perp costs twice), and the zone fee no longer drives cash below zero. Status shows the story score instead of "None".
+Dry run on the saved state: attention farm back into BRK.Bx-SOL, $101 trimmed from SOL-HYPE for a ZEC support long.

@@ -51,6 +51,17 @@ def unhedged_candidates():
     return out
 
 
+def held_cand(h, C):
+    """A held pool that left the candidate list (12-02: BRK.Bx-SOL TVL $295k, just under the $300k entry floor) is judged
+    on its own data, not treated as paying nothing. Hedged rows keep their perp fields from the holding."""
+    pl = CB._pool(h['pool'])
+    if not pl or not pl.get('tvl'): return None
+    tvl = float(pl['tvl']); f = pl.get('fees') or {}
+    f4, f24 = float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)
+    fee = min(f4, f24) * 365 / (tvl + CB.CAP)
+    return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, net=fee, off_list=True)   # fees decide stay vs leave
+
+
 def _usd(pl, flip, quote, sol):
     """USD price of the pool's non-quote token and of its quote token."""
     p = float(pl['current_price']); p = 1 / p if flip and p else p
@@ -122,17 +133,21 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     C = HC if V['hedged'] else UC
     by = {c['pool']: c for c in C}
     for h in list(B['holds']):
-        hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool'])
-        why = None
-        if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"
-        elif not V['hedged'] and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): pass
-        elif V.get('rising') and c and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
-        elif not c or c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
+        hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool']) or held_cand(h, C)
+        why = None; ban = 3 * 3600                    # a weak hour only pauses a pool; stops and take-profits pause it a day
+        h['missing'] = 0 if c else h.get('missing', 0) + (1 if hours else 0)
+        if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"; ban = 86400
+        elif not V['hedged'] and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): ban = 86400
+        elif not c:                                   # pool missing from one data pull (API hiccup): hold up to 3 hours
+            if h['missing'] >= 3: why = 'no pool data for 3 hours'
+        elif V.get('rising') and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
+        elif c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
             B['holds'].remove(h); B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] else 0))
-            B['skip'][h['pool']] = now + 86400; notes.append(f"[carry {name}] left {h['name']}: {why}")
+            B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
-    pick = [c for c in C if c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])]
+    pick = [c for c in C if c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
+            and (not V.get('entry_ok') or V['entry_ok'](c))]
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:
