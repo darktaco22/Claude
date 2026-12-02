@@ -409,7 +409,8 @@ def runner_sweep(S):
             if v: topic = f"viral story: @{v['author']}"; why = f"named after @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
             for q in [name] + social_terms(m):          # the coin's single-word name is no news link ('Blackout' -> any blackout story);
-                if len(re.sub(r'[^a-z]', '', q.lower())) < 4 or (q == name and len(re.findall(r'[a-z]+', q.lower())) < 2): continue   # its social search term is
+                core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
+                if len(''.join(core)) < 4 or (q == name and len(core) < 2): continue   # 'Wrapped Inu' = 'wrapped' alone (12-02); its social search term is
                 n_news, head = news_hits(q)
                 if n_news >= 3:
                     topic = f"news: {q.lower()}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"

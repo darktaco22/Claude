@@ -1697,3 +1697,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   rank ≤ 3 AND strength ≥ 2; everything else is 'trend watch' (narrative size).
 - It was also our second BUFFETT that hour (BuffettCoin at 21:02). lead_watch now skips a coin whose symbol we already hold or are waiting on (one coin per name, as in the viral watch).
 - Dip entries today, real: UNCRUSTABLES −$7.88, BUFFETT copy −$12.43. Small sample; the shadow evidence (+11%/+17.5%) stands for now, and the lab checks it.
+- 21:35: the sweep linked wINU ('Wrapped Inu', +2300% 6h) to Spotify Wrapped news. news_hits drops 'inu', so the search was 'wrapped' alone, a word already flagged as too generic. The sweep now counts the name's words the same way news_hits searches them, and wINU was dropped from the watch before any buy.
