@@ -1639,3 +1639,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (only currently-live works), so our movers had lost pump.fun 'most active'. New narrative_scan.pump_hot: GeckoTerminal
   pump-fun / pumpswap pools by 24h volume and trades + live streams (62 coins in 8 s, cached 5 min), fed to the scan and the
   viral watch.
+
+## 2026-12-02 20:45 — pump.fun launch stream + graduations (owner: "find a way to access pump.fun's explore page")
+- pump.fun's site and explore page refuse automated access, and its list API returns 404. `pump_stream.py` reads PumpPortal's free
+  websocket instead. It carries every new launch and every graduation to PumpSwap, needs no key, and runs on a background thread in live_paper.
+- `launch_watch` checks every 60 s. A launch 10–180 min old whose name or symbol carries a top-10 topic or one of its aliases joins the lead watch.
+  All the usual checks still apply there: rising now, net buyers, safety_fails, then a dip entry. Graduations from the last 2h
+  are added to `pump_hot()` as 'pump.fun graduated', so the scan and viral watch see them first.
+- Tested: the live stream connected and launches arrived. The synthetic launches 'Warren Coin' and 'Oracle of Omaha' matched #1 'warren buffett'. A launch under 10 min old was skipped.
+- Bitquery (Trading.Pairs: top by market cap, 5-min movers, King of the Hill) would fill the rest of the explore page, but it needs an
+  access token from the owner's own account.
+- audit 20:40: the operator's −$12.98 day and its ±7% hourly jumps are the 06:00 profit-lock margin glitch, already credited (fix_1202b/c). Nothing new.

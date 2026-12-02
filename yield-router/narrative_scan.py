@@ -386,6 +386,11 @@ def pump_hot(max_age=300):
                 x['sources'].append(f'pump.fun hot ({dex} {sort.split("_")[1]})')
             except Exception: continue
         time.sleep(2.5)
+    try:                                               # graduations in the last 2h (PumpPortal stream, running inside live_paper)
+        import pump_stream
+        for m, g in pump_stream.snapshot()['graduated'].items():
+            if time.time() - g['t'] < 7200: out.setdefault(m, dict(sources=[], name='', h1=0, vol24=0))['sources'].append('pump.fun graduated')
+    except Exception: pass
     d = SS.get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=60&offset=0&includeNsfw=false')
     for c in (d if isinstance(d, list) else []):
         if isinstance(c, dict) and c.get('mint') and float(c.get('usd_market_cap') or 0) >= 20000:

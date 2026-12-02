@@ -368,8 +368,49 @@ def viral_views(mint, t):
 LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24)
 
 
+LAUNCH = dict(every=60, min_age_m=10, max_age_m=180, top=10, max_watch=15)
+LAUNCH_SKIP = {'coin', 'token', 'the', 'and', 'inu', 'pump', 'meme', 'official', 'ai', 'sol', 'solana', 'new', 'king', 'baby'}
+
+
+def launch_watch(S):
+    """New pump.fun launches named after a top-10 trending topic (owner 12-02: "find a way to access pump.fun's explore
+    page"; the site blocks automation, so pump_stream reads PumpPortal's free launch stream). A launch whose name or
+    symbol carries the topic or one of its aliases joins the lead watch once it is 10 min old, where the normal checks
+    apply (rising now, net buyers, safety_fails incl. liquidity / organic buys / holders / creator supply) and the buy
+    goes through the dip entry. Matches stay for 3h."""
+    t0 = now()
+    if t0 - S.get('launch_t', 0) < LAUNCH['every']: return
+    S['launch_t'] = t0
+    try:
+        import pump_stream; pump_stream.start(); snap = pump_stream.snapshot()
+    except Exception: return
+    S['pump_stream'] = dict(connected=snap['connected'], msgs=snap['msgs'], new=len(snap['new']), graduated=len(snap['graduated']), t=t0)
+    try: AL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'topic_aliases.json')))
+    except Exception: AL = {}
+    words = lambda x: re.findall(r'[a-z0-9]+', (x or '').lower())
+    keys = []                                          # (rank, topic, phrase words)
+    for i, ts in enumerate((S.get('topic_scores') or [])[:LAUNCH['top']]):
+        tp = ts['topic']
+        for a in [tp] + list((AL.get(tp) or {}).get('aliases') or []):
+            w = [x for x in words(a) if x not in LAUNCH_SKIP]
+            if w and (len(w) > 1 or len(w[0]) >= 4): keys.append((i + 1, tp, w))
+    LW = {m: v for m, v in (S.get('launch_matches') or {}).items() if t0 - v['t'] < LAUNCH['max_age_m'] * 60}
+    for m, v in snap['new'].items():
+        age = (t0 - v['t']) / 60
+        if m in LW or not (LAUNCH['min_age_m'] <= age <= LAUNCH['max_age_m']): continue
+        nw = set(words(v['name'])) | set(words(v['sym'])); flat = ''.join(words(v['name'])) + ' ' + ''.join(words(v['sym']))
+        for rank, tp, w in keys:
+            if all(x in nw for x in w) or (len(w) > 1 and ''.join(w) in flat):
+                LW[m] = dict(t=t0, mint=m, sym=v['sym'] or v['name'][:12], topic=tp, rank=rank, strength=1,
+                             why=f"new pump.fun launch '{v['name']}' named after '{' '.join(w)}'")
+                event(S, f"launch watch: {v['name']} ({v['sym']}) launched {age:.0f} min ago, named after #{rank} '{tp}'")
+                break
+    S['launch_matches'] = dict(sorted(LW.items(), key=lambda kv: kv[1]['rank'])[:LAUNCH['max_watch']])
+
+
 def lead_watch(S):
-    t0 = now(); W = S.get('lead_watch') or []
+    t0 = now(); W = list(S.get('lead_watch') or [])
+    W += [v for m, v in (S.get('launch_matches') or {}).items() if m not in {w['mint'] for w in W}]   # trend-named pump.fun launches
     if not W or t0 - S.get('lead_t', 0) < LEAD['every']: return
     S['lead_t'] = t0
     d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(w['mint'] for w in W), 15)
@@ -1004,6 +1045,7 @@ def main():
             timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
+            timed('launch watch', launch_watch, S)           # every 60 s: new pump.fun launches named after a top-10 topic
             timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
             timed('dip watch', dip_watch, S)                 # every 30 s: buy pending signals 20% under their peak
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
