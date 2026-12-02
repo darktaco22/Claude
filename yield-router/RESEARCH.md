@@ -1511,3 +1511,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   and to live/ everywhere else: one writer per file. Local copies reset to the tracker's versions. audit.py now flags a
   successful tracker run that left state.json behind (push lost) as HIGH. Tracker re-dispatched to redo the hour.
 - Other items: operator day -$13.18 (explained at 14:49), GROKTIMUS duplicates (fixed 14:30), 06:00/09:00 (lock bug).
+- 16:20 churn fix: the research twin flipped between the two ANT-USDC pools at 15:12, 16:02, 16:18 (~$1.5 each): the
+  switch rule only needed +50 APR points, which is noise at 1,000s of % APR. Switches now also need >= 1.3x the held
+  pool's pace (all carry books, the 5-min farms and the hourly tracker's books).
