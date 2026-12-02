@@ -49,6 +49,12 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   label. Rug checks stay hard (mint/freeze off, top holders <= 35%, creator <= 50 launches, 5% max price impact).
   Own 3 slots, 4% size, -30% stop, 30 s checks. Short-term lessons (decisions.learn_short: kind x cap x news freshness)
   skip buckets proven losing and size proven winners 1.5x (>= 8 trades, 4 coins, 2 days).
+- Owner 12-02, core principle: "It's never luck when we are tracking attention, this is how things work. Whatever has
+  the attention receives the volume. Especially in a bear market with not much going on." Evidence: BRK.Bx-SOL trading
+  rose ~18x on the Buffett story; the books holding it that hour made +$17 each. So the long-term books rank pools by
+  the attention behind them first, get into the lead story's pool as fast as possible (minutes, not the next hourly
+  run), and leave when the attention (pool trading vs its 24h pace) moves on. Missing a spike is a finder/speed miss
+  to fix, not bad luck.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
