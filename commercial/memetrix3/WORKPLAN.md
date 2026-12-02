@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (31, autopilot 07:11): the first pick_cam passed every old spot: a 2 m bear 1.2 m from a 32 mm lens
+  fills the frame without blocking the line to his head. Now: 1.8 m skin clearance, sight lines to head, hips and
+  the cut point, 16 spots incl. farther ones, 38 mm. Sword rebuild + render running.
 - 2026-12-02 (30): Sword v2 animatic reviewed: bears charging down the car's axis passed the fixed cut cameras and
   filled whole frames with fur. scene3_sword.pick_cam now scores 10 spots per cut (both sides) by bear clearance
   (0.9 m skin) and line of sight to his head; rebuilding + re-rendering sword.

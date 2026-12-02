@@ -58,7 +58,8 @@ def pick_cam(side, t0, t1, mid):
     fewest frames have a bear between the lens and Swordcat (the bears charge down the car's axis, past the old
     fixed spot, and filled the frame with fur)."""
     from mathutils import Vector
-    spots = [(2.4, -1.4, 1.1), (2.6, 0.6, 1.3), (2.0, 2.2, 1.6), (3.0, -0.4, 1.9), (1.6, -2.6, 2.2)]
+    spots = [(2.4, -1.4, 1.1), (2.6, 0.6, 1.3), (2.0, 2.2, 1.6), (3.0, -0.4, 1.9), (1.6, -2.6, 2.2),
+             (3.4, 1.6, 1.4), (3.2, -2.0, 1.6), (2.6, 3.2, 1.8)]
     best = None
     for sd in (side, -side):
         for dx, dy, z in spots:
@@ -68,15 +69,17 @@ def pick_cam(side, t0, t1, mid):
             for fr in range(int(t0 * 30) + 1, int(t1 * 30) + 2, 2):
                 sc.frame_set(fr)
                 n += 1
-                if shots_raid._in_bear(sc, pos):
+                if shots_raid._in_bear(sc, pos, margin=1.8):     # a 2 m bear nearer than ~1.8 m fills a 32-40 mm frame
                     near += 1
-                h = F[0].arm.matrix_world @ F[0].arm.pose.bones[choreo.PRE + 'Head'].head
                 dg = bpy.context.evaluated_depsgraph_get()
-                d = h - pos
-                hit = sc.ray_cast(dg, pos, d.normalized(), distance=d.length - 0.3)
-                if hit[0] and hit[4].parent is not None and hit[4].parent.get('bear'):
-                    bad += 1
-            score = near * 10 + bad / max(1, n)
+                pb = F[0].arm.pose.bones
+                for tgt in (F[0].arm.matrix_world @ pb[choreo.PRE + 'Head'].head,
+                            F[0].arm.matrix_world @ pb[choreo.PRE + 'Hips'].head, Vector(mid)):
+                    d = tgt - pos
+                    hit = sc.ray_cast(dg, pos, d.normalized(), distance=max(0.0, d.length - 0.3))
+                    if hit[0] and hit[4].parent is not None and hit[4].parent.get('bear'):
+                        bad += 1
+            score = near * 10 + bad / max(1, 3 * n) + 0.02 * (pos.xy - Vector(AT)).length   # tie-break: closer to him
             if best is None or score < best[0]:
                 best = (score, tuple(pos))
     print('CUTCAM', best)
@@ -96,7 +99,7 @@ for k, (model, fr, mid, root, mesh, halves) in enumerate(cuts):
     big = k in (0, len(cuts) - 1)                     # deep slow motion on the first and last cut only
     t_end = min(t_end, t + (0.9 if big else 0.45))
     t0 = t - (0.4 if big else 0.25)
-    shots.append(S('swordcat', t0, t_end, cam_at=pick_cam(side, t0, t_end, mid), look_at=tuple(mid), lens=32,
+    shots.append(S('swordcat', t0, t_end, cam_at=pick_cam(side, t0, t_end, mid), look_at=tuple(mid), lens=38,
                    fstop=2.8, slow=[(t, 0.2 if big else 0.55, 0.35 if big else 0.15)], hold=[t]))
 cine.EYES.update({'swordcat': 1.25})
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
