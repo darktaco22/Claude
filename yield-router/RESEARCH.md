@@ -1078,3 +1078,8 @@ Variants added later now join already-open shadows; segment report tolerates row
 - Moving costs 0.195% (pool 0.15% + perp 0.045%): charged once on the move, on weekly deposits as they arrive, and on cash taken out for ladder or stage buys. The support-level buys still work as before; the cash is simply pulled from the pool first.
 - This is the owner's decision ahead of the usual evidence bar (paper). The carry book's daily table is the check; if it loses days, switch back.
 - Seen in the test run: a GeckoTerminal rate limit made NEET's traction check fail once ('data'). The cached reading covers it, so no fix is needed.
+
+## 2026-12-02 02:20 Carry experiments (owner: "paper money, take risk to find what works")
+- carry_variants.py runs four $1,000 paper books hourly next to the carry book: spread3 (hedged, top 3 pools), fast_switch (hedged, switches at +15 pts, no safety exit), unhedged (top-fee legitimate-business pool including xStocks with no perp, such as BRK.Bx; -10% exit), trend_lp (unhedged, only pools whose 4h fees run above their 24h rate; leaves when fees halve).
+- First picks: spread3 = ANT-USDC, SOL-HYPE, ZEC-USDC. fast_switch = ANT-USDC. unhedged and trend_lp = BRK.Bx-SOL (874% APR on the Buffett news). First test hour: unhedged +$4.48; the hedged books are -$1.8 from entry costs.
+- CLAUDE.md now records the owner's paper-risk rule: run bold ideas as parallel paper books right away.

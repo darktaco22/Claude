@@ -22,6 +22,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Every vehicle is a daily choice (spot, LP, LP+hedge, hedge, USDC lending), like everything else.
 - Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
   bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.
+- Owner 12-02: "This is paper money. We can take risk to find what works until we find it." Run bold ideas NOW as
+  parallel paper books (carry_variants.py, shadows, research books) instead of waiting; the owner can also move the
+  main books on request (reserves -> carry book, 12-02). Long-term goal: at least $1/day without losing.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
