@@ -24,6 +24,7 @@ import carry_book as CB, carry_variants as CV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAP = 1000.0
+REDEPLOY_PARKED = False   # owner 12-02: banked / parked profit stays in lending
 LOCK = 0.5          # book profit lock: half of the best profit
 # attention farm (owner 12-02): SOL-paired pools get a SOL short so the price risk is the asset itself; a 3% bin range is
 # re-centred when price leaves it (out of range earns nothing); loss stop 8%; exit when TRADING fades (not news);
@@ -132,6 +133,7 @@ def run(state, lend_apy):
         if hit:
             pnl = sgn * z['size'] * (hit - z['entry']) + z['funding'] - z['size'] * hit * CB.TAKER
             O['cash'] += z['margin'] + pnl; O['zones'].remove(z)
+            if pnl > 0: O['cash'] -= pnl; O['parked'] += pnl   # owner 12-02: bank the profit
             O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], pnl=round(pnl, 2), t=now, why='target' if hit == z['tp'] else 'stop')])[-100:]
             notes.append(f"[operator] {z['side']} {z['coin']} closed at {'target' if hit == z['tp'] else 'stop'} {hit:.6g}: ${pnl:+.2f}")
     # 3. new zone setups (10% of the book each, at most 3 open)
@@ -197,7 +199,8 @@ def run(state, lend_apy):
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
     if not O.get('fast_att'):            # after the handover the 5-minute book is the attention farm
         CV.step('operator attention', dict(**ATT_V, entry_ok=entry_ok, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
-    CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01, bank=True), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    if FH.get('banked', 0) > 0: O['parked'] += FH['banked']; FH['banked'] = 0.0     # the hedged farm's banked gains join parked profit
     # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
     # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
     O.setdefault('peak', value(O))                    # rule starts from the value when it was added
@@ -229,7 +232,7 @@ def run(state, lend_apy):
         if excess > 1 and O['cash'] >= excess:
             O['cash'] -= excess; O['parked'] += excess; notes.append(f"[operator] parked ${excess:.2f} of profit in USDC lending")
         O['last_sweep'] = now
-    if O['parked'] > 20 and best_net >= 5 * lend_apy:
+    if REDEPLOY_PARKED and O['parked'] > 20 and best_net >= 5 * lend_apy:   # off since 12-02 (owner: profits are put away, not re-risked)
         FH['cash'] += O['parked']; O['principal'] += O['parked']
         notes.append(f"[operator] redeployed ${O['parked']:.2f} of parked profit: best pool pays {best_net:.0%} APR"); O['parked'] = 0.0
     O['last_t'] = now
@@ -255,6 +258,7 @@ def close_pos(O, z, px, now, why, notes):
     sgn = 1 if z['side'] == 'long' else -1
     pnl = sgn * z['size'] * (px - z['entry']) + z['funding'] - z['size'] * px * CB.TAKER
     O['cash'] += z['margin'] + pnl
+    if pnl > 0: O['cash'] -= pnl; O['parked'] += pnl   # owner 12-02: profits are put away (lending), never re-risked
     O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], kind=z.get('kind', 'zone'), pnl=round(pnl, 2), t=now, why=why)])[-100:]
     notes.append(f"[operator] {z.get('kind', 'zone')} {z['side']} {z['coin']} closed ({why}) at {px:.6g}: ${pnl:+.2f}")
     return pnl

@@ -126,6 +126,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   never redeployed; the principal keeps working) and, after a profitable exit (fade, give-back, profit lock; not a
   switch), every pool of that TOKEN waits until its price is 3% below our exit (within 12h) before the LP re-opens; other
   hot pools stay open meanwhile.
+- Owner 12-02 ("would be much better if profit was being taken"): the whole long-term trader banks realized profit.
+  Trend / rotation / zone positions that close in profit move the gain to O['parked'] (USDC lending); the hedged farm
+  banks too (bank=True, swept into parked); the attention farms bank into their own 'banked' pot. Parked profit is no
+  longer redeployed (REDEPLOY_PARKED = False). Together with the daily profit lock (pool books, 5-min) and the book
+  lock (hourly), gains are taken off the table instead of re-risked.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

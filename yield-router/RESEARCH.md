@@ -1550,3 +1550,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 17:40 owner: viral watch to shadow mode until it learns. Real viral buys so far 0/4 (FOLD -$13.16 via scan, Jellykit
   -$10.14, GROKTIMUS -$10.71, FOLD -$10.02 = -$44.03). Now: every find shadow-traded; real buys only for finds with a
   proven-winning condition in learn_viral and no proven-losing one.
+
+## 2026-12-02 17:55 long-term profit taking, whole book (owner: "doing pretty horrible... better if profit was taken")
+- Today: peak $1,005.86 at 04:00 (Berkshire), -$66 lock bug at 06:00 (credited 09:00), the 5-min farm's +$19.67 ANT
+  spike given back by 16:33, NVDA perp -1.2% at 2x, JUP zone -0.9%; now $986.01 (-$13.66). The pool books' daily lock
+  and banking (16:40 / 17:00) would have kept ~$15-20 of the ANT spike; the perps, zones and hedged farm still re-risked
+  every gain.
+- Now: close_pos and zone target/stop closes move any profit to parked; the hedged farm banks (swept to parked);
+  parked profit is no longer redeployed (REDEPLOY_PARKED = False). Dry run on a copy: runs clean; a +$15.96 test close
+  parks $15.96 and returns only the $40 margin to cash.
