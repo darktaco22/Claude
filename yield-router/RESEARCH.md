@@ -1455,3 +1455,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   firstPool.createdAt, narrative from the scan's age_h); fast and viral shadows carry it too. learn_short 'ages' table
   and viral 'coin age' condition, both gating with the usual evidence bar. Test: 9 losing trades on coins under 1h old
   -> 'avoid' blocks a 40-min-old coin, not a 30h-old one. Journal shows a coin-age table.
+
+## 2026-12-02 18:10 FIONA (owner pasted B34nXKzC...pump) and the coin-first news check
+- Fiona the Hippo (FIONA): community-takeover memorial coin for the Cincinnati Zoo hippo (died; celebration of life
+  announced; USA Today, The Hill, Spectrum, FOX19 30 Nov - 1 Dec). $371k mcap, $91k liquidity, 8,652 holders, 15 days old,
+  mint/freeze off, top holders 14%, creator 0%: passes every check; +13.7% in 1h. Not linked: the story is US
+  national/regional news, in none of our feeds (not on Google Trends now), so no topic existed.
+- Fix: live_paper.news_hits / fast watch: unlinked safe movers check Google News for their own name (>= 3 articles in
+  72h, all name words in the headline, crypto listing/price pages excluded, short or plain-English one-word names
+  skipped) -> topic 'news: <name>'. Tests: Fiona 10, Groktimus 17, Spotify Wrapped 87; Jellykit 0 (CryptoRank pages
+  excluded), Warren Currency 0, Pois 0 (was matching 'POIs'), Useless 0 (was matching 'useless muscle'), Pepe/Bonk 0.

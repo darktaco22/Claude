@@ -100,6 +100,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   since its first pool; scan picks' age_h for narrative buys); decisions.age_bucket: under 1h / 1-6h / 6-24h / 1-7 days /
   7-30 days / over 30 days (old coin). learn_short has an 'ages' table (avoid skips, favour sizes 1.5x; >= 8 trades,
   4 coins, 2 days) checked by live_paper.short_lesson; the viral learner has a 'coin age' condition.
+- Coin-first news check (12-02, owner pasted FIONA: Fiona the Hippo memorial coin, a story outside our feeds): in the fast
+  watch, a safe moving coin with no topic link searches Google News for its own name; >= 3 articles in 72h with every
+  name word in the headline (crypto listing / price pages excluded, short or plain-English single names skipped) makes
+  it a 'news: <name>' topic. Test: Fiona the Hippo 10, Groktimus 17 (Tesla/SpaceX robot), Spotify Wrapped 87;
+  Jellykit, Warren Currency, Pois, Pepe, Bonk, Useless 0.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

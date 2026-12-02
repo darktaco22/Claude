@@ -311,6 +311,38 @@ def coin_age_h(t):
     except Exception: return None
 
 
+NEWS_HITS = {}
+
+
+def news_hits(name, hours=72):
+    """Recent news articles about a coin's own name (Google News search, cached 1h). Owner 12-02 (FIONA): stories outside
+    our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
+    the news FROM the coin catches them. Returns (count in the last `hours`, a headline)."""
+    q = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).strip()
+    q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu'))
+    if len(q) < 6 and ' ' not in q: return 0, ''      # short single words collide with everyday news
+    try:
+        import narrative_scan as N
+        if ' ' not in q and (q in N.COMMON or q in N.STOP or q in ('useless', 'nothing', 'everything', 'happy', 'money')): return 0, ''   # an English word, not a name
+    except Exception: pass
+    c = NEWS_HITS.get(q)
+    if c and now() - c[0] < 3600: return c[1], c[2]
+    try:
+        x = subprocess.run(['curl', '-sL', '-m', '12', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=%22' + q.replace(' ', '+') + '%22&hl=en-US&gl=US&ceid=US:en'],
+                           capture_output=True, text=True).stdout
+        items = re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>', x, re.S)
+        import email.utils
+        spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener', re.I)
+        pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
+        fresh = [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
+                 and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
+        r = (len(fresh), re.sub(r'<!\[CDATA\[|\]\]>', '', fresh[0])[:90] if fresh else '')
+    except Exception:
+        r = (0, '')
+    NEWS_HITS[q] = (now(), r[0], r[1])
+    return r
+
+
 def fast_watch(S):
     st = S.get('fast_stems') or {}
     if not st: return
@@ -341,6 +373,11 @@ def fast_watch(S):
                 hit = theme_linker.link([dict(mint=m, sym=sym, name=name)], S['topics40']).get(m)
                 if hit: topic = hit[0]; name = f"{name} [{hit[2]}]"
             except Exception: pass
+        if not topic and safe:                         # the coin's own name in the news (>= 3 articles in 72h) = a news topic
+            n_news, head = news_hits(name)
+            if n_news >= 3:
+                topic = f"news: {name.lower()}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
+                S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
         if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
                 import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
