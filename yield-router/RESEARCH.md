@@ -1514,3 +1514,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 16:20 churn fix: the research twin flipped between the two ANT-USDC pools at 15:12, 16:02, 16:18 (~$1.5 each): the
   switch rule only needed +50 APR points, which is noise at 1,000s of % APR. Switches now also need >= 1.3x the held
   pool's pace (all carry books, the 5-min farms and the hourly tracker's books).
+- 16:40 owner: protect today's ANT gains (no short). The 5-min farm peaked $713.86 (+$19.67) ~15:25 and was $691.28
+  (-$2.91) by 16:33: ANT $111.09 -> $107.47 outweighed $3.65 of fees; the per-holding give-back never fired (each holding's
+  own gain stayed small) and the operator's lock is hourly. Added a daily profit lock to every pool book (>= $5 up -> keep
+  half of the day's best; else sell to cash, pause entries 1h). Simulated on the 5-min farm: fires, sells to cash.
+  Not backdated: the gain was already gone and the ANT position is earning 3x-pace fees again.

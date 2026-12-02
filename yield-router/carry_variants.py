@@ -256,7 +256,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
-            and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] if not V.get('block') and (B['cash'] >= 10 or B['holds']) else []
+            and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] \
+        if not V.get('block') and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:
@@ -298,6 +299,17 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     B['val'] = val()
     day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))
     B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
+    # daily profit lock (owner 12-02: "we've made good money off it today, I just don't want to lose it"): once a book is up
+    # >= $5 on the day it keeps at least half of its best gain that day; below that it exits to cash, records the decision
+    # and pauses new entries for an hour. (12-02: the 5-min farm reached +$19.67 on the ANT spike, then gave it all back.)
+    pk = max((B.get('day_peak') or {}).get(day, 0), B['days'][day]); B['day_peak'] = {day: pk}
+    if V.get('day_lock', True) and pk >= 5 and B['days'][day] < 0.5 * pk and B['holds']:
+        v1 = B['val']
+        for h in list(B['holds']):
+            hv = h['lp'] + h.get('margin', 0); out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
+            B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, f"day profit lock (day +${B['days'][day]:.2f} vs best +${pk:.2f})", now)
+        B['block_until'] = now + 3600; B['val'] = val(); B['days'][day] = round(B['days'][day] + B['val'] - v1, 4)
+        notes.append(f"[carry {name}] day profit lock: up ${B['days'][day]:.2f} today vs a best of ${pk:.2f}; sold to cash, new entries paused 1h")
 
 
 def run(state, lend_apy):

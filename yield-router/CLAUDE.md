@@ -113,6 +113,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   72h boosts its topic (+3) or adds it (score 8), so its coins are linked before the day. Buys record the event date;
   learn_short has an 'events' table (event within 1 day / 2-3 days / none). First finds: Fiona the hippo celebration of
   life 12-05; Anthropic IPO first lockup expiry 12-15 (ANT pools).
+- Owner 12-02 ("we've made good money off it today, I just don't want to lose it"; not a short): every pool book
+  (carry_variants.step: 5-min farms, experiments, the operator's hourly books) has a daily profit lock: once up >= $5 on
+  the day it keeps at least half of its best gain that day, else it sells to cash (recorded) and pauses entries 1h.
+  (12-02: the 5-min farm peaked +$19.67 on the ANT spike ~15:25 and gave it all back as ANT fell $111 -> $107.5.)
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
