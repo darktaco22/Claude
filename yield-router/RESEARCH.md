@@ -1148,3 +1148,18 @@ Dry run on the saved state: attention farm back into BRK.Bx-SOL, $101 trimmed fr
 - Limit: checks are hourly (GitHub Action), so a fast drop can gap through a stop; the 30 s live trader does not hold
   these books. Dry runs on the saved state: lock fired on a simulated drop, farm and zones closed, $652 moved into the
   hedged pools, next hour paused.
+
+## 12-02 04:40 Attention farm v2 and the $50/day goal (owner)
+Data (BRK.Bx-SOL hourly, GeckoTerminal): trading $3.58M (23:00), $3.16M, $0.74M, $0.52M, $0.20M (03:00) while the
+Buffett topic stayed #1 and price moved -1%. So pool trading fades first and news ranking lags; for a tokenized stock the
+story drives fees, not price, and the price risk in a SOL pair is SOL. Changes (carry_variants.step options, operator
+ATT_V): SOL short on SOL-paired unhedged pools (resized daily, real funding); 3% bin range re-centred on either edge
+(no stop there, pays 0.15%); 8% loss stop; exit when the last hour's fees < 1/3 of the 24h pace and 4h < 60% of it;
+profit give-back lock kept; entries ranked by the current fee pace (min of 1h and 4h); spike entries (last hour > 1.5x
+the 24h pace) count as attention; a pool paying 10x the hedged farm's best gets 70% of the book (else 50%), funded by
+trimming hedged holdings. Fees now accrue from the window matching the elapsed time (was always the 4h average).
+$50/day maths: at the 23:00 peak our $1,000 would have earned ~$18/h; $50/day needs ~3 peak hours a day, i.e. entering
+spikes in their first hour, which the hourly Action can't do. fast_farm.py runs the same rules every 5 min in
+live_paper.py ($1,000 paper, live/fast_farm.json) to measure the gain from speed.
+Dry runs on the saved state: operator moves 70% into BRK.Bx-SOL + SOL short (~2,400% APR at the current pace), no dust
+entries or empty holdings; carry experiments unchanged.

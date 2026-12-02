@@ -44,11 +44,34 @@ def unhedged_candidates():
         if base == 'SOL' and CB.QUOTES[q] == 'SOL': continue
         tvl = float(r['tvl']); f = r.get('fees') or {}
         f4, f24 = float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)
-        out.append(dict(pool=r['address'], name=r['name'], flip=flip, quote=CB.QUOTES[q], tvl=round(tvl),
-                        fee_apr=min(f4, f24) * 365 / (tvl + CB.CAP), f4=f4, f24=f24, net=min(f4, f24) * 365 / (tvl + CB.CAP)))
+        f1, f30 = float(f.get('1h') or 0) * 24, float(f.get('30m') or 0) * 48
+        out.append(dict(pool=r['address'], name=r['name'], flip=flip, quote=CB.QUOTES[q], tvl=round(tvl), f1=f1, f30=f30,
+                        fee_apr=min(f4, f24) * 365 / (tvl + CB.CAP), f4=f4, f24=f24, net=min(f4, f24) * 365 / (tvl + CB.CAP),
+                        net_now=min(f1, f4) * 365 / (tvl + CB.CAP)))
     out.sort(key=lambda c: -c['net'])
     _LAST['uc'] = out
     return out
+
+
+def fee_rate_h(pl, hours):
+    """Pool fees per hour over the window that matches the time since the last mark (was always the 4h average, which
+    overstated fees in a fading pool and understated them in a spike)."""
+    f = pl.get('fees') or {}
+    for w, n in (('30m', 0.5), ('1h', 1), ('2h', 2), ('4h', 4), ('12h', 12), ('24h', 24)):
+        if hours <= n * 1.25 and f.get(w) is not None: return float(f[w] or 0) / n
+    return float(f.get('24h') or 0) / 24
+
+
+def give_back(h, gain):
+    """Profit lock on a holding: after reaching +3%, leave when half of the best gain is given back."""
+    h['gain_peak'] = max(h.get('gain_peak', 0), gain)
+    if h['gain_peak'] >= TAKE_AT and gain <= GIVE_BACK * h['gain_peak']: return f"locked profit {gain:+.1%} after a best of {h['gain_peak']:+.1%}"
+
+
+def fading(c):
+    """Owner 12-02: exit on fading TRADING, not fading news (BRK.Bx 12-01/02: hourly volume fell 18x in 4 hours while
+    Buffett stayed the #1 news topic). Last hour under a third of the 24h pace, and the last 4h under 60% of it."""
+    return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < c['f24'] / 3 and c['f4'] < FADE * c['f24']
 
 
 def held_cand(h, C):
@@ -58,8 +81,10 @@ def held_cand(h, C):
     if not pl or not pl.get('tvl'): return None
     tvl = float(pl['tvl']); f = pl.get('fees') or {}
     f4, f24 = float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)
+    f1, f30 = float(f.get('1h') or 0) * 24, float(f.get('30m') or 0) * 48
     fee = min(f4, f24) * 365 / (tvl + CB.CAP)
-    return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, net=fee, off_list=True)   # fees decide stay vs leave
+    return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, f1=f1, f30=f30, net=fee,
+                net_now=min(f1, f4) * 365 / (tvl + CB.CAP), off_list=True)   # fees decide stay vs leave
 
 
 def _usd(pl, flip, quote, sol):
@@ -117,7 +142,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             if h['quote'] == 'SOL' and not sol: continue
             px, pq = _usd(pl, h['flip'], h['quote'], sol)
         lp = h['lp'] * math.sqrt(px / h['px'] * pq / h['pq'])
-        fees = float((pl.get('fees') or {}).get('4h') or 0) / 4 * hours * lp / (float(pl['tvl']) + lp)
+        fees = fee_rate_h(pl, hours) * hours * lp / (float(pl['tvl']) + lp)
         h['fees'] += fees; h['lp'] = lp + fees
         if V['hedged']:
             fund = h['sx'] * px * P[h['perp']]['funding_h'] * hours + (h['sq'] * pq * P[h['qperp']]['funding_h'] * hours if h['qperp'] else 0)
@@ -126,15 +151,18 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
                 nx, nq = h['lp'] / 2 / px, (h['lp'] / 2 / pq if h['qperp'] else 0)
                 h['margin'] -= (abs(nx - h['sx']) * px + abs(nq - h['sq']) * pq) * CB.TAKER; h.update(sx=nx, sq=nq, resized=now)
         h.update(px=px, pq=pq)
-        if V.get('range') and not V['hedged']:          # owner 12-02: stop at a bin edge below entry (DLMM range position)
+        if h.get('ssol') and sol:                     # SOL leg hedged with a SOL short (owner 12-02: price risk here is SOL)
+            h['margin'] += -h['ssol'] * (sol - h['sol0']) + h['ssol'] * sol * P.get('SOL', {}).get('funding_h', 0) * hours; h['sol0'] = sol
+            if now - h.get('resized', now) >= 86400:
+                n = h['lp'] / 2 / sol; h['margin'] -= abs(n - h['ssol']) * sol * CB.TAKER; h.update(ssol=n, resized=now)
+        if V.get('range') and not V['hedged']:          # DLMM range of k bins: out of range earns nothing, so re-centre
             bs = float((pl.get('pool_config') or {}).get('bin_step') or 0) / 1e4
             if bs > 0:
                 k = max(1, round(V['range'] / bs)); r = px / pq
                 h.setdefault('center', r); h['bins'] = k; h['bin_step'] = bs
-                if r < h['center'] / (1 + bs) ** k: h['below'] = True
-                elif r > h['center'] * (1 + bs) ** k:      # price ran above the range: move the range up (rebalance cost)
-                    h['lp'] *= 1 - CB.POOL_COST; h['center'] = r
-                    notes.append(f"[carry {name}] {h['name']} rose above its range: re-centred {k} bins of {bs:.2%} around the new price")
+                if not h['center'] / (1 + bs) ** k <= r <= h['center'] * (1 + bs) ** k:
+                    h['lp'] *= 1 - CB.POOL_COST; h['center'] = r; h['recentres'] = h.get('recentres', 0) + 1
+                    notes.append(f"[carry {name}] {h['name']} left its {k}-bin range ({bs:.2%} bins): re-centred on the new price")
     if hours: B['cash'] *= (1 + lend_apy / 8760) ** hours
     val = lambda: B['cash'] + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
     B['val'] = val()
@@ -146,28 +174,33 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         why = None; ban = 3 * 3600                    # a weak hour only pauses a pool; stops and take-profits pause it a day
         h['missing'] = 0 if c else h.get('missing', 0) + (1 if hours else 0)
         if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"; ban = 86400
-        elif h.get('below'): why = f"price fell below its range ({h['bins']} bins of {h['bin_step']:.2%} under the entry price)"; ban = 86400
-        elif not V['hedged'] and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): ban = 86400
+        elif V.get('fade') and fading(c):
+            why = f"trading fading (last hour {c.get('f1', 0) / max(c['f24'], 1e-9):.0%} of the 24h pace)"; ban = 6 * 3600
+        elif V.get('fade') and (why := give_back(h, hv / h['entry'] - 1)): ban = 6 * 3600
+        elif not V['hedged'] and not V.get('fade') and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): ban = 86400
         elif not c:                                   # pool missing from one data pull (API hiccup): hold up to 3 hours
             if h['missing'] >= 3: why = 'no pool data for 3 hours'
         elif V.get('rising') and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
         elif c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
-            B['holds'].remove(h); B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] else 0))
+            B['holds'].remove(h); B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
-    pick = [c for c in C if c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
-            and (not V.get('entry_ok') or V['entry_ok'](c))] if not V.get('block') and B['cash'] >= 10 else []
+    key = 'net_now' if V.get('rank_now') else 'net'
+    if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
+    pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
+            and (not V.get('entry_ok') or V['entry_ok'](c))] if not V.get('block') and (B['cash'] >= 10 or B['holds']) else []
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:
         if c['pool'] in held: continue
         if len(B['holds']) >= V['n']:
-            if not worst or c['net'] - by.get(worst['pool'], {}).get('net', -9) < V['switch']: break
+            if not worst or c.get(key, c['net']) - by.get(worst['pool'], {}).get(key, -9) < V['switch']: break
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
             B['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] else 0))
             notes.append(f"[carry {name}] switched out of {worst['name']}"); worst = None
         usd = B['cash'] / (V['n'] - len(B['holds']))
+        if usd < 10: break
         v = usd * (1 - CB.POOL_COST - (CB.TAKER if V['hedged'] else 0)); B['cash'] -= usd
         if V['hedged']:
             px, pq = P[c['perp']]['px'], (P[c['qperp']]['px'] if c['qperp'] else 1.0); lp = v * 0.8
@@ -177,8 +210,11 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             pl = CB._pool(c['pool'])
             if not pl or (c['quote'] == 'SOL' and not sol): B['cash'] += usd; continue
             px, pq = _usd(pl, c['flip'], c['quote'], sol); h = dict(pool=c['pool'], name=c['name'], flip=c['flip'], quote=c['quote'], lp=v, px=px, pq=pq)
+            if V.get('sol_hedge') and c['quote'] == 'SOL' and 'SOL' in P:
+                lp = v * 0.9; h.update(lp=lp, margin=v - lp, ssol=lp / 2 / sol, sol0=sol, resized=now); h['margin'] -= lp / 2 * CB.TAKER
         h.update(entry=v, fees=0.0, since=now, exp=c['net']); B['holds'].append(h); held.add(c['pool'])
-        notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP (unhedged)'}: {c['net']:.0%} APR expected")
+        notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP + SOL short' if h.get('ssol') else ' LP (unhedged)'}: "
+                     f"{c.get(key, c['net']):.0%} APR expected")
         if len(B['holds']) >= V['n']: break
     if B['holds'] and len(B['holds']) >= V['n'] and B['cash'] >= 20 and not V.get('block'):   # slots full: add spare cash to the holdings
         cost = CB.POOL_COST + (CB.TAKER if V['hedged'] else 0); add = B['cash'] / len(B['holds']); B['cash'] = 0.0

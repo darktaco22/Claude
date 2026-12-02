@@ -24,7 +24,11 @@ import carry_book as CB, carry_variants as CV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAP = 1000.0
-RANGE, LOCK = 0.03, 0.5      # attention farm: stop at the bin edge ~3% under entry (3 bins at 1%); lock half the best profit
+LOCK = 0.5          # book profit lock: half of the best profit
+# attention farm (owner 12-02): SOL-paired pools get a SOL short so the price risk is the asset itself; a 3% bin range is
+# re-centred when price leaves it (out of range earns nothing); loss stop 8%; exit when TRADING fades (not news);
+# entries ranked by the current fee pace so a fresh spike wins.
+ATT_V = dict(hedged=False, n=1, switch=0.5, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True)
 ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
 ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
 
@@ -125,18 +129,24 @@ def run(state, lend_apy):
                                funding=0.0, t=now, why=s['why']))
         notes.append(f"[operator] {s['side']} {s['coin']} at {s['px']:.6g} (2x, ${margin:.0f} margin): {s['why']}; stop {s['stop']:.6g}")
     # 4. farms: attention first (unhedged, only pools with a story or rising trading), then hedged
-    hot = lambda c: CV.topic_score(topics, tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24']
+    hot = lambda c: CV.topic_score(topics, tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']   # story, or a trading spike
     att = [c for c in UC if hot(c)]
     derisk = O.get('derisk_until', 0) > now
     FA, FH = O['farm_attention'], O['farm_hedged']
     best_net = max([c['net'] for c in HC[:1]] + [0])
-    if att and att[0]['net'] >= 3 * lend_apy and not FA['holds'] and O['cash'] > 50 and not derisk:
-        mv = O['cash'] * 0.5; O['cash'] -= mv; FA['cash'] += mv
+    top = max(att, key=lambda c: c.get('net_now', c['net']), default=None)
+    if top and not derisk and FA['skip'].get(top['pool'], 0) < now and top.get('net_now', top['net']) >= 3 * lend_apy:
+        # a pool paying 10x the hedged farm's best (a news spike: BRK.Bx 23:00 paid ~$18/h on $1,000) gets 70% of the book
+        share = 0.7 if top.get('net_now', top['net']) >= 10 * max(best_net, lend_apy) else 0.5
+        want = share * value(O) - sleeve_val(FA)
+        if 20 < want and O['cash'] < want: free_cash(O, want - O['cash'], now, notes)
+        mv = min(want, O['cash'])
+        if mv > 50: O['cash'] -= mv; FA['cash'] += mv
     if O['cash'] > 50 and best_net >= 3 * lend_apy:
         FH['cash'] += O['cash']; O['cash'] = 0.0
     # entries need attention; a held pool is judged on the full list, so a one-hour dip in the topic list doesn't force an exit
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
-    CV.step('operator attention', dict(hedged=False, n=1, switch=0.5, stop=0.10, rising=False, entry_ok=hot, range=RANGE, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    CV.step('operator attention', dict(**ATT_V, entry_ok=hot, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
     # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
@@ -184,13 +194,16 @@ def free_cash(O, need, now, notes):
     """Take cash for a zone trade from the hedged farm (its cash first, then its weakest holding)."""
     FH = O['farm_hedged']
     take = min(need, FH['cash']); FH['cash'] -= take; O['cash'] += take; need -= take
-    if need > 0 and FH['holds']:                       # trim the last holding by just what's needed (not a full exit + re-entry)
+    while need > 0.5 and FH['holds']:                  # trim holdings by just what's needed (not a full exit + re-entry)
         h = FH['holds'][-1]; hv = h['lp'] + h.get('margin', 0); cost = CB.POOL_COST + 2 * CB.TAKER
+        if hv <= 5: FH['cash'] += max(hv, 0); FH['holds'].pop(); continue
         k = min(1.0, need / (hv * (1 - cost)))
         for f in ('lp', 'margin', 'entry', 'sx', 'sq'):
             if f in h: h[f] *= 1 - k
-        O['cash'] += hv * k * (1 - cost); notes.append(f"[operator] took ${hv * k:.0f} from {h['name']} for a zone trade")
-        if k >= 1.0: FH['holds'].pop()
+        O['cash'] += hv * k * (1 - cost); notes.append(f"[operator] took ${hv * k:.0f} from {h['name']}")
+        need -= hv * k * (1 - cost)
+        if k >= 0.99 or h['lp'] + h.get('margin', 0) < 5:
+            FH['cash'] += h['lp'] + h.get('margin', 0); FH['holds'].pop()
 
 
 def sleeve_val(F):
@@ -206,13 +219,13 @@ def lines(state):
     O = state.get('lt_operator')
     if not O: return ['Not started yet.']
     v = value(O); days = ((O['last_t'] or O['start']) - O['start']) / 86400
-    L = [f"**${v:,.2f}** from ${CAP:,.0f} ({v - CAP:+.2f}{', %+.2f/day' % ((v - CAP) / days) if days >= 1 else ''}; target +$1/day). "
+    L = [f"**${v:,.2f}** from ${CAP:,.0f} ({v - CAP:+.2f}{', %+.2f/day' % ((v - CAP) / days) if days >= 1 else ''}; target +$1/day, stretch +$50/day). "
          f"Parked profit ${O['parked']:,.2f}; idle cash ${O['cash']:,.2f}.", '']
     FA, FH = O['farm_attention'], O['farm_hedged']
     L.append(f"- Fee farm (attention, unhedged): ${sleeve_val(FA):,.2f} in " + (', '.join(
-        f"{h['name']} ({(h['lp'] / h['entry'] - 1) * 100:+.1f}%, story score {CV.topic_score(state.get('last_topics'), tok(h['name'])):.0f})" for h in FA['holds']) or 'nothing'))
+        f"{h['name']}{' + SOL short' if h.get('ssol') else ''} ({((h['lp'] + h.get('margin', 0)) / h['entry'] - 1) * 100:+.1f}%, story score {CV.topic_score(state.get('last_topics'), tok(h['name'])):.0f})" for h in FA['holds']) or 'nothing'))
     L.append(f"- Fee farm (hedged): ${sleeve_val(FH):,.2f} in " + (', '.join(
-        f"{h['name']} ({((h['lp'] + h.get('margin', 0)) / h['entry'] - 1) * 100:+.1f}%)" for h in FH['holds']) or 'nothing'))
+        f"{h['name']} ({((h['lp'] + h.get('margin', 0)) / max(h['entry'], 1e-9) - 1) * 100:+.1f}%)" for h in FH['holds']) or 'nothing'))
     L.append(f"- Zone trades: " + ('; '.join(
         f"{z['side']} {z['coin']} {z['entry']:.6g} -> {z['px']:.6g} (stop {z['stop']:.6g}, target {z['tp']:.6g}): {z['why']}" for z in O['zones']) or 'none open'))
     cl = O.get('closed') or []

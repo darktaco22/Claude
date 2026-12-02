@@ -33,6 +33,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   falls (daily corr -0.50, confirmed). Its topic is "SOL falling". live_paper.nio_watch buys it within 30 s of SOL -1% in
   15 min or a new bearish crypto/market topic. Stick to NIO as the SOL-down coin; other coins only when the bearish
   news itself produces a trend-linked coin (normal theme path), no generic "inverse SOL" basket.
+- Owner 12-02: long-term stretch goal $50/day ("possible if we keep tracking news efficiently"). Route: catch news
+  spikes in legitimate-business pools early with most of the book (BRK.Bx-SOL at the Buffett peak paid ~$18/h per
+  $1,000). Attention farm exits on fading TRADING (pool volume leads; news ranking lags: BRK.Bx volume fell 18x while
+  Buffett stayed #1), SOL-paired pools get a SOL short (tokenized stocks track the real stock; the risk is SOL), bin range
+  re-centred not stopped, 8% loss stop, book profit lock. fast_farm.py tests the same rules every 5 min in live_paper.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

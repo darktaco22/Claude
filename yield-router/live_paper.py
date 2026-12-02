@@ -352,6 +352,7 @@ def scan(S):
     S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]] + lead_topics)
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
+    S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
     S['bear_topics'] = [t['topic'] for t in nar['topics'][:40] if t.get('negative') and (t.get('score') or 0) >= 10 and BEAR_WORDS.search(t['topic'])]
     st = S['fast_stems']
     for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
@@ -444,6 +445,12 @@ def main():
             if now() - S['last_scan'] >= SCAN_MIN * 60: rows = scan(S)
             fast_watch(S)                                    # every FAST_SEC: theme coins move in minutes
             nio_watch(S)                                     # every FAST_SEC: SOL drop / bearish news -> NIO
+            if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
+                try:
+                    import fast_farm
+                    for n_ in fast_farm.run(S['topic_scores']): event(S, n_)
+                except Exception:
+                    event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
             if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')
             if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
             if now() - last_c >= CHECK_SEC:
