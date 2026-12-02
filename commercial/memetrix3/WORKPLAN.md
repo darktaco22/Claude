@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (28, autopilot 05:11): raid v2 animatic 188/236, contact sheet reviewed: armoured fur bears read in
+  the hall (silhouette + red visor through the shutter, plates catch the light, helmets fly in the shatters). Shards
+  are bare skin (no fur on fragments) - acceptable at speed. Job hits its 2 h cap ~05:32: relaunch roof/sword.
 - 2026-12-02 (27, autopilot 04:10): v2 bears rebuilt into all three scenes; first contact roof 0.000-0.054 m (9/9),
   sword 0.000 (6/6), raid 0.000-0.112 m (+cart, 3 crane bears). Animatics rendering (fur: ~18 s/frame at 25 %, so
   the job will hit the 2 h cap during roof/sword: relaunch, render3 resumes). Pauldron bands capped at 68 deg (the
