@@ -1652,3 +1652,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit 20:40: the operator's −$12.98 day and its ±7% hourly jumps are the 06:00 profit-lock margin glitch, already credited (fix_1202b/c). Nothing new.
 
 - audit 20:50: clean. The trader is running with no errors since the 20:35 restart. pump_stream is connected (99 launches, 11 graduations so far), and no launch has matched a top-10 topic yet. The operator HIGH and MED flags are still the 06:00 profit-lock margin glitch, already credited.
+
+## 2026-12-02 21:00 — missed: ishoespeed (+367% in 6h), IShowSpeed sportswear-brand post
+- At 19:17 the viral watch saw @IShowSpeedHQ's post (1.75M views), but only through a $2K untraded copy (IShowShoe). The runner
+  "I Shoe Speed" links no post: its socials are an X search for "ishowspeed". IShowSpeed was also not in the topic list.
+- Fix 1, viral story memory: every viral post the watch sees is kept for 24h (poster handle minus HQ/news, distinctive words). A coin
+  with no linked post matches a story when the handle appears in its name, symbol or social search term, or when its name has 2 of the post's words.
+  Test: I Shoe Speed matches the IShowSpeed post; Warren Coin matches nothing.
+- Fix 2: GeckoTerminal's 6h trending pools (DexScreener's 6h trending page refuses automated access with a 403) are added to `pump_hot()` as 'trending 6h'.
+  The scan and viral watch see those coins first. ishoespeed is on that list now. Calls are spaced out, with one retry after a 429.
+- Same checks as before. The viral watch is still in shadow mode except for mega-viral second runs (≥5M views), so a story match is shadow-traded unless it qualifies as a second run.

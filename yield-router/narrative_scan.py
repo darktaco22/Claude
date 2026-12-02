@@ -386,6 +386,17 @@ def pump_hot(max_age=300):
                 x['sources'].append(f'pump.fun hot ({dex} {sort.split("_")[1]})')
             except Exception: continue
         time.sleep(2.5)
+    for dur in ('6h',):                                # GeckoTerminal trending (6h = DexScreener's 6h trending view; its site blocks automation)
+        time.sleep(4); d = SS.get(f'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={dur}&page=1')
+        if isinstance(d, dict) and 'status' in d: time.sleep(15); d = SS.get(f'https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={dur}&page=1')   # 429: once more
+        for p in ((d or {}).get('data') or [] if isinstance(d, dict) else []):
+            try:
+                mint = p['relationships']['base_token']['data']['id'].replace('solana_', ''); a = p['attributes']
+                x = out.setdefault(mint, dict(sources=[], name=a.get('name', ''), h1=float(a['price_change_percentage'].get('h1') or 0),
+                                              vol24=float(a['volume_usd'].get('h24') or 0)))
+                x['sources'].append(f'trending {dur}')
+            except Exception: continue
+        time.sleep(2.5)
     try:                                               # graduations in the last 2h (PumpPortal stream, running inside live_paper)
         import pump_stream
         for m, g in pump_stream.snapshot()['graduated'].items():
