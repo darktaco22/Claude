@@ -75,6 +75,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   (its X field, DexScreener socials, or its description) has >= 1M views, the 'creator launched > N tokens' check is
   waived (narrative_scan.VIRAL_OVERRIDE; live_paper.viral_views in the fast watch). Only that check: mint/freeze,
   liquidity, top holders, organic and price-impact checks still apply. (Jellykit 12-02: 16.4M views, 2,472 launches.)
+- Owner 12-02 ("Yes build the viral watch"): live_paper.viral_watch every 60 s reads the X posts linked by coins climbing
+  Jupiter's 5m/1h lists, pump.fun live streams and DexScreener boosts (X field, DexScreener socials, pump.fun
+  description); a post >= 1M views or >= 5,000 likes = 'viral X post' buy (kind 'viral', 3 slots, 4%, -25% stop, 12%
+  trail) through the normal rug checks (1M+ views waives only the serial-launcher check), still-rising momentum, and
+  the short-term lessons. Every find is shadow-traded; a dip-only skip is rechecked after 5 min.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

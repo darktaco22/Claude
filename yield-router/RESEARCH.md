@@ -1382,3 +1382,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   view counts (fxtwitter); narrative_scan waives only the creator-launches check when a linked post has >= 1M views
   (and >= 1M views also counts as viral); the fast watch looks up linked posts (X field, DexScreener socials,
   description) when that check is the only failure. Test: Jellykit (16.4M views) passes every check now.
+- 16:10 viral watch built (owner: yes). First live run: 7 s for 12 coins; found The Fold (FOLD, $61k mcap) linking a
+  7.1M-view post, skipped on momentum (5m -5%), rechecked in 5 min; Jellykit's 16.4M-view post resolves via the
+  pump.fun/DexScreener links. Viral buys are kind 'viral' so learn_short measures them separately.

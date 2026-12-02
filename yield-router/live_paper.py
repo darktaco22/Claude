@@ -358,6 +358,105 @@ def fast_watch(S):
             S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
 
 
+# ---------- Viral watch (owner 12-02: "Yes build the viral watch"). Coins whose story is a viral X post (Jellykit:
+# a 16M-view post, +35,000% the same day) don't match a topic by name, so the 20-min scan was the only path. Every
+# 60 s: coins climbing Jupiter's lists (5m and 1h), pump.fun live streams and DexScreener boosts; for each new one read
+# every X post it links (its X field, DexScreener socials, the pump.fun description; cached). A post with >= 1M views
+# or >= 5,000 likes makes the coin a 'viral X post' play at once: normal rug checks (low-cap or fast set by mcap; a
+# >= 1M-view post waives only the serial-launcher check, owner rule), still-rising momentum (5m up, net buyers, 1h
+# under +300%), the short-term lessons, own slots (3), 4% size, -25% stop, 12% trail. Every viral find is shadow-
+# traded too, so the decision journal learns whether these pay.
+VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0)
+
+
+def safety_fails(t, a, low):
+    if low: return low_cap_checks(t, a)
+    return [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
+                             (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
+                             (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
+                             (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
+                             (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
+
+
+def _json_get(url, timeout=12):
+    try: return json.loads(subprocess.run(['curl', '-s', '-m', str(timeout), '-A', 'Mozilla/5.0', url], capture_output=True, text=True).stdout or 'null')
+    except Exception: return None
+
+
+def linked_posts(m, t):
+    """Every X post the coin links, with likes / views / text (fxtwitter via the narrative scanner's cache)."""
+    import narrative_scan as N
+    urls = [t.get('twitter')]
+    d = _json_get(f'https://api.dexscreener.com/tokens/v1/solana/{m}')
+    for p in d if isinstance(d, list) else []:
+        urls += [x.get('url') for x in ((p.get('info') or {}).get('socials') or [])]
+    if m.endswith('pump'):
+        pf = _json_get(f'https://frontend-api-v3.pump.fun/coins/{m}')
+        if isinstance(pf, dict): urls += [pf.get('twitter'), pf.get('website')] + re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', pf.get('description') or '')
+    urls += re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', json.dumps(t))
+    c = N._cache(); out = []
+    for u in list(dict.fromkeys(u for u in urls if u and re.search(r'/status/\d+', u)))[:4]:
+        w = N.tweet(u, c)
+        if w: out.append(dict(w, url=u))
+    try: json.dump(c, open(N.CACHE, 'w'))
+    except Exception: pass
+    return out
+
+
+def viral_watch(S):
+    t0 = now()
+    if t0 - S.get('viral_t', 0) < VIRAL['every']: return
+    S['viral_t'] = t0
+    seen = S.setdefault('viral_seen', {})
+    for k in [k for k, v in seen.items() if t0 - v > 6 * 3600]: del seen[k]
+    toks = {}
+    for l in ('toptrending/5m', 'toptrending/1h', 'toptraded/1h', 'toporganicscore/1h'):
+        d = _json_get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100', 15)
+        for t in d if isinstance(d, list) else []:
+            if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
+    extra = []
+    d = _json_get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=60&offset=0&includeNsfw=false')
+    extra += [x.get('mint') for x in (d if isinstance(d, list) else []) if isinstance(x, dict)]
+    d = _json_get('https://api.dexscreener.com/token-boosts/top/v1')
+    extra += [x.get('tokenAddress') for x in (d if isinstance(d, list) else []) if isinstance(x, dict) and x.get('chainId') == 'solana']
+    extra = [m for m in dict.fromkeys(filter(None, extra)) if m not in toks and m not in seen][:50]
+    if extra:
+        d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(extra), 15)
+        for t in d if isinstance(d, list) else []:
+            if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
+    todo = [(m, t) for m, t in toks.items() if m not in seen and m not in S['positions'] and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
+            and ((t.get('stats1h') or {}).get('priceChange') or 0) > 0]
+    todo.sort(key=lambda x: -((x[1].get('stats1h') or {}).get('priceChange') or 0))
+    for m, t in todo[:VIRAL['per_cycle']]:
+        seen[m] = t0
+        posts = linked_posts(m, t)
+        best = max(posts, key=lambda w: (w.get('views') or 0, w.get('likes') or 0), default=None)
+        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']): continue
+        sym = t.get('symbol') or '?'; a = t.get('audit') or {}; mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
+        s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
+        c5, c1, nb = s5.get('priceChange') or 0, s1.get('priceChange') or 0, s5.get('numNetBuyers') or 0
+        why = (f"viral X post: {t.get('name')} ({sym}) linked post by @{best.get('author')} {best.get('views') or 0:,.0f} views / "
+               f"{best.get('likes') or 0:,.0f} likes \"{(best.get('text') or '')[:60]}\"; +{c5:.0f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
+        fails = safety_fails(t, a, low)
+        if (best.get('views') or 0) >= VIRAL['min_views']: fails = [f for f in fails if not f.startswith('creator launched')]   # owner rule
+        if not (c5 > 0 and nb > 0 and c1 < VIRAL['max_1h']): fails.append(f"momentum (5m {c5:+.0f}%, net buyers {nb}, 1h {c1:+.0f}%)")
+        try:
+            import shadow
+            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(viral=True, blocked=bool(fails), failed=fails, views=best.get('views'),
+                                                     likes=best.get('likes'), c5=round(c5, 1), c1=round(c1, 1), mcap=mc, cap_tier=shadow.cap_tier(mc))), buy_fill(m, 50))
+        except Exception: pass
+        if fails:
+            if all(f.startswith('momentum') for f in fails): seen[m] = t0 - 6 * 3600 + 300   # only dipping: look again in 5 min
+            event(S, f'skip {why}: ' + ', '.join(fails)); continue
+        feat = dict(cap_tier=__import__('shadow').cap_tier(mc), fresh=True, topic='viral X post', views=best.get('views'), likes=best.get('likes'),
+                    c5=round(c5, 1), organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
+        verdict, mult = short_lesson(S, 'viral', feat)
+        if verdict == 'avoid': event(S, f'skip {why}: lessons say viral-post buys lose'); continue
+        if sum(1 for p in S['positions'].values() if p['kind'] == 'viral') >= VIRAL['slots']: event(S, f'skip {why}: viral slots full'); continue
+        open_pos(S, 'viral', m, sym, size(S, VIRAL['frac'] * mult), why, feat=feat)
+        if m in S['positions']: S['positions'][m].update(stop=VIRAL['stop'], trail=VIRAL['trail'], max_h=VIRAL['max_h'], tp2=None)
+
+
 # ---------- NIO: the owner's SOL-down coin (12-02). A doom meme ("It's over") that historically pumps the same hours SOL
 # falls: daily corr -0.50 (41 days), SOL day < -3% -> NIO +53% avg (6/8 up); SOL hour < -1% -> same hour +12% (47/57 up).
 # The move is simultaneous: buying 1h after the drop lost money, so the triggers are fast: SOL down >= 1% inside 15 min
@@ -595,6 +694,7 @@ def main():
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
             self_audit(S)                                    # every 15 min: money-leak checks on both traders
             trend_pulse(S)                                   # every 4 min: new topics from the fast sources
+            viral_watch(S)                                   # every 60 s: coins whose linked X post went viral
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm
@@ -605,6 +705,7 @@ def main():
             if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')
             if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
             if any(p['kind'] == 'lowcap' for p in S['positions'].values()): check_positions(S, rows, only='lowcap')   # low caps swing fast: 30 s checks
+            if any(p['kind'] == 'viral' for p in S['positions'].values()): check_positions(S, rows, only='viral')
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)
