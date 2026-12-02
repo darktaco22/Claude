@@ -427,7 +427,9 @@ def fast_watch(S):
 # under +300%), the short-term lessons, own slots (3), 4% size, -25% stop, 12% trail. Every viral find is shadow-
 # traded too, so the decision journal learns whether these pay.
 VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
-             max_post_age_h=72)   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
+             max_post_age_h=72,   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
+             live=False)          # owner 12-02: shadow mode until it learns (0/4 real buys, all late entries): real buys only for
+                                  # finds whose conditions the viral learner has proven winning (>= 1 'favour', no 'avoid')
 
 
 def safety_fails(t, a, low):
@@ -539,6 +541,8 @@ def viral_watch(S):
                     or p['sym'].lower() == sym.lower()), None)        # one coin per viral post / name (12-02: two GROKTIMUS copies)
         if dup: event(S, f'skip {why}: already hold {dup} on this post / name'); continue
         if verdict == 'avoid': event(S, f'skip {why}: lessons say viral-post buys lose'); continue
+        if not VIRAL['live'] and vmult <= 1.0:          # shadow mode: the find is shadow-traded above; no proven-winning condition yet
+            event(S, f'shadow only (viral watch learning) {why}'); continue
         if sum(1 for p in S['positions'].values() if p['kind'] == 'viral') >= VIRAL['slots']: event(S, f'skip {why}: viral slots full'); continue
         open_pos(S, 'viral', m, sym, size(S, VIRAL['frac'] * mult), why, feat=feat)
         if m in S['positions']: S['positions'][m].update(stop=VIRAL['stop'], trail=VIRAL['trail'], max_h=VIRAL['max_h'], tp2=None)

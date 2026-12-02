@@ -1547,3 +1547,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 17:30 false alarm: the self-audit flagged 'tracker run 17:08 succeeded but state.json ends at 15:00'. The run had
   pushed fine at 17:13 (17:00 saved); the live trader's local state.json was just behind the branch (this session
   merges during cycles). audit.py now reads last_t from origin's state.json (git fetch + git show) for that check.
+- 17:40 owner: viral watch to shadow mode until it learns. Real viral buys so far 0/4 (FOLD -$13.16 via scan, Jellykit
+  -$10.14, GROKTIMUS -$10.71, FOLD -$10.02 = -$44.03). Now: every find shadow-traded; real buys only for finds with a
+  proven-winning condition in learn_viral and no proven-losing one.

@@ -95,6 +95,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   6 aliases each: 'warren buffett' -> oracle of omaha, berkshire, brk, omaha; 'claude' -> claudia, opus, sonnet).
   A coin found only through an alias (no topic word in its name) must be confirmed by theme_linker.link before it
   counts (link 'alias: ...'), so generic aliases ('batman', 'wrapped') cannot create false links.
+- Owner 12-02: viral watch in SHADOW MODE until it learns (VIRAL['live'] = False; 0/4 real buys, -$44, all late
+  entries into coins that had already run). Every find is still shadow-traded under the viral rule; a real buy happens
+  only when the viral learner has proven at least one of the find's conditions winning ('favour', >= 8 samples over
+  4 coins and 2 days) and none losing. Set live=True only with the owner's OK and evidence.
 - Viral watch buys one coin per viral post / per name (12-02: two GROKTIMUS copies linked the same Elon post).
 - Owner 12-02: the learners must account for how new or old a coin is. Every short-term buy records coin_age_h (hours
   since its first pool; scan picks' age_h for narrative buys); decisions.age_bucket: under 1h / 1-6h / 6-24h / 1-7 days /
