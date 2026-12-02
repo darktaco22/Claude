@@ -89,6 +89,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   market cap, serial launcher waived or not, rising vs dipping at the signal. A proven-losing value skips the buy, each
   proven-winning one sizes x1.25 (max 1.5x), and 'dipping' proven to pay lets the watch buy dips. Posts older than 72h
   are not bought (origin story, not news) but are still shadow-traded so the learner can test that cutoff.
+- Owner 12-02: "For every future trending topic you will need to widen its search range like you did with Warren coin and
+  Claudia." narrative_scan.scan searches each top topic, its distinctive words ('warren', 'buffett') and model-made
+  aliases (theme_linker.aliases: nicknames, characters, products, tickers, puns; cached 24h per topic, top 12 topics,
+  6 aliases each: 'warren buffett' -> oracle of omaha, berkshire, brk, omaha; 'claude' -> claudia, opus, sonnet).
+  A coin found only through an alias (no topic word in its name) must be confirmed by theme_linker.link before it
+  counts (link 'alias: ...'), so generic aliases ('batman', 'wrapped') cannot create false links.
+- Viral watch buys one coin per viral post / per name (12-02: two GROKTIMUS copies linked the same Elon post).
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

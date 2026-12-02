@@ -144,6 +144,48 @@ WAVES = {'AI wave (artificial intelligence)': 'anthropic claude openai chatgpt g
          'crypto market wave': 'bitcoin etf binance coinbase hyperliquid sec cftc stablecoin'}
 
 
+ALIAS_CACHE = os.path.join(HERE, 'live', 'topic_aliases.json')
+ALIAS_PROMPT = """Solana memecoins ride trending topics but are rarely named exactly after them. For each topic below, list the
+names, nicknames, short forms, misspellings, related people/characters/products/places, catchphrases and pun or
+spin-off names a coin launched on that story would likely use in its NAME or TICKER (e.g. 'warren buffett' ->
+warren, buffet, oracle of omaha, berkshire, brk, omaha; 'claude' -> claudia, anthropic, opus, sonnet, haiku;
+'grand theft auto' -> gta, gta6, vice city, lucia). Only distinctive words a trader would recognise as THIS story:
+no generic words (coin, token, meme, ai, king, dog, cat, money, official). 3-8 per topic, lowercase.
+
+TOPICS:
+{topics}
+
+Reply with ONLY a JSON object mapping each topic exactly as written to a list of strings."""
+
+
+def aliases(topics, max_new=12):
+    """Search aliases for trending topics (owner 12-02: "for every future trending topic you will need to widen its
+    search range like you did with Warren coin and Claudia"). Cached 24h per topic in live/topic_aliases.json; asks the
+    model only for topics not cached (max_new per call). Returns {topic: [alias, ...]}."""
+    try: C = json.load(open(ALIAS_CACHE))
+    except Exception: C = {}
+    now = time.time(); C = {k: v for k, v in C.items() if now - v.get('t', 0) < 86400}
+    todo = [t for t in dict.fromkeys(topics) if t not in C][:max_new]
+    if todo:
+        try:
+            os.makedirs(ROOM, exist_ok=True)
+            r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                               input=ALIAS_PROMPT.format(topics='\n'.join(f'- {t}' for t in todo)), capture_output=True, text=True, cwd=ROOM, timeout=180)
+            txt = json.loads(r.stdout)['result']; ans = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+        except Exception:
+            ans = {}
+        try:
+            import narrative_scan as N; common = N.COMMON | N.STOP
+        except Exception: common = set()
+        bad = GENERIC | STOP4 | {'coin', 'token', 'meme', 'memes', 'ai', 'king', 'dog', 'cat', 'money', 'official', 'the', 'inu', 'sol'}
+        for t in todo:
+            al = [a.strip().lower() for a in (ans.get(t) or []) if isinstance(a, str)]
+            al = [a for a in al if 3 <= len(a) <= 30 and a != t and a not in bad and not (' ' not in a and a in common)][:8]
+            if t in ans: C[t] = dict(t=now, aliases=al)
+        os.makedirs(os.path.dirname(ALIAS_CACHE), exist_ok=True); json.dump(C, open(ALIAS_CACHE, 'w'))
+    return {t: (C.get(t) or {}).get('aliases', []) for t in topics}
+
+
 def wave_topics(topics):
     """A broad wave becomes its own topic when 2+ of its names are trending (DI 'digital intelligence' rides the AI wave)."""
     txt = ' '.join((t['topic'] if isinstance(t, dict) else t).lower() for t in topics)

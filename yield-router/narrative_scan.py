@@ -408,6 +408,12 @@ def scan(n_topics=15, n_memes=10):
         if w & words: continue
         words |= w; tops.append(t)                        # meme / viral slots so news doesn't crowd them out
     picks, seen = [], set()
+    try:                                   # owner 12-02: widen every trending topic's search (Warren Currency, Claudia): model-made
+        import theme_linker as TL          # aliases (nicknames, characters, products, puns) for the top topics, cached 24h
+        AL = TL.aliases([tp['topic'] for tp in tops[:12]])
+    except Exception as e:
+        AL = {}; print('topic aliases:', e, file=sys.stderr)
+    confirm = []                           # coins found only through an alias: the linker must confirm the meaning
     def terms(tp):
         """Search the topic, and for a long meme name also its key word ('snow leopard paws at you' -> 'leopard')."""
         out = [tp['topic']]
@@ -418,9 +424,16 @@ def scan(n_topics=15, n_memes=10):
             key = max((w for w in re.findall(r'[a-z]{5,}', tp['topic']) if w not in STOP and w not in ('memes', 'controversy', 'scandal')), key=len, default=None)
             if key: out.append(key)
         return list(dict.fromkeys(out))
+    def own_words(tp, t):
+        nm = f"{t.get('name') or ''} {t.get('symbol') or ''}".lower()
+        return any(re.search(rf'(?<![a-z]){re.escape(w)}', nm) for w in re.findall(r'[a-z0-9]{3,}', tp['topic']) if w not in STOP)
     for tp in tops:
-        for t in [x for q in terms(tp) for x in search(q)]:
+        found = [(x, False) for q in terms(tp) for x in search(q)] + [(x, True) for q in (AL.get(tp['topic']) or [])[:6] for x in search(q)]
+        for t, via_alias in found:
             if t['id'] in seen or (t.get('symbol') or '').upper() in MAJORS: continue
+            if via_alias and not own_words(tp, t):            # e.g. 'Claudia' for 'claude', 'Oracle of Omaha' for Buffett
+                if len(confirm) < 40: confirm.append((t, tp))
+                seen.add(t['id']); continue
             seen.add(t['id'])
             c, age_h = checks(t, now)
             c['topic news not negative'] = not tp.get('negative')
@@ -434,6 +447,25 @@ def scan(n_topics=15, n_memes=10):
                               ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
                               chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange')))
         time.sleep(0.5)
+    if confirm:
+        try:
+            hits = TL.link([dict(mint=t['id'], sym=t.get('symbol') or '', name=t.get('name') or '') for t, _ in confirm],
+                           [dict(topic=tp['topic'], sources=tp.get('sources', [])) for tp in {id(tp): tp for _, tp in confirm}.values()])
+        except Exception as e:
+            hits = {}; print('alias confirm:', e, file=sys.stderr)
+        for t, tp in confirm:
+            h = hits.get(t['id'])
+            if not h or h[0] != tp['topic']: continue
+            c, age_h = checks(t, now)
+            c['topic news not negative'] = not tp.get('negative')
+            s1 = t.get('stats1h') or {}; s24 = t.get('stats24h') or {}
+            picks.append(dict(mint=t['id'], sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False),
+                              posts=tp.get('posts', 0), ok=all(c.values()), failed=[k for k, v in c.items() if not v], age_h=round(age_h, 1),
+                              issuer=not ((t.get('audit') or {}).get('mintAuthorityDisabled') and (t.get('audit') or {}).get('freezeAuthorityDisabled')),
+                              tags=[], price=t.get('usdPrice'), mcap=t.get('mcap'), liq=t.get('liquidity'), holders=t.get('holderCount'),
+                              organic=t.get('organicScore'), buyers1h=s1.get('numOrganicBuyers'),
+                              ratio1h=((s1.get('buyOrganicVolume') or 0) + 500) / ((s1.get('sellOrganicVolume') or 0) + 500),
+                              chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange'), link=f"alias: {h[2][:60]}"))
     # movers: coins moving now whose story (name, description, linked X post, website) matches a topic, plus coins
     # whose linked X post is going viral (>= 5,000 likes) even if the story isn't in the news yet
     cache = _cache(); M = movers(); J = jupiter_many(list(M))

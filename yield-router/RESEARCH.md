@@ -1432,3 +1432,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   live buy paths; creator must hold <= 10% of supply (missing = 0%). Re-test: Warren and Jellykit now pass every check
   (SLOP only fails on its current $4k liquidity after collapsing); 11 of 100 top-traded coins fail the new check
   (creators holding 17-81%). Launch count stays in shadow tags / viral learner as information.
+
+## 2026-12-02 17:25 wider search for every trending topic (owner request) + viral duplicate fix
+- theme_linker.aliases: model-made search aliases per top topic (cached 24h). Example output: warren buffett -> warren,
+  buffett, oracle of omaha, berkshire, brk, omaha; claude -> claudia, anthropic, opus, sonnet, clawd; jensen huang ->
+  leather jacket, nvidia, nvda; michael caine -> alfie, get carter, harry palmer, batman; john wayne -> the duke,
+  rooster cogburn. Alias-only finds need the linker's confirmation. Full scan: 956 candidates, 38 alias-confirmed
+  picks, all defensible (Oracle of Omaha, Berkshire Coin, BRK, OMAHA, Berkshire Hashbrowns, BRK.Bx); most fail the
+  liquidity floor today. Scan time 141 s (runs every ~20 min).
+- Viral watch bought two different GROKTIMUS mints linking the same @elonmusk post (14:19, 14:24): duplicate exposure.
+  Now one viral buy per post URL and per name; the two open positions stay (each $39-40).

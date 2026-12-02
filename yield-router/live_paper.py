@@ -481,6 +481,10 @@ def viral_watch(S):
             event(S, f'skip {why}: ' + ', '.join(fails)); continue
         feat = dict(vf, fresh=True, topic='viral X post', organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
         verdict, mult = short_lesson(S, 'viral', feat); mult = min(1.5, mult * vmult)
+        feat['post'] = best.get('url')
+        dup = next((p['sym'] for p in S['positions'].values() if (p.get('feat') or {}).get('post') == best.get('url')
+                    or p['sym'].lower() == sym.lower()), None)        # one coin per viral post / name (12-02: two GROKTIMUS copies)
+        if dup: event(S, f'skip {why}: already hold {dup} on this post / name'); continue
         if verdict == 'avoid': event(S, f'skip {why}: lessons say viral-post buys lose'); continue
         if sum(1 for p in S['positions'].values() if p['kind'] == 'viral') >= VIRAL['slots']: event(S, f'skip {why}: viral slots full'); continue
         open_pos(S, 'viral', m, sym, size(S, VIRAL['frac'] * mult), why, feat=feat)
