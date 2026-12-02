@@ -321,6 +321,8 @@ def write_outputs(state, snap):
              *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',
              *__import__('narrative_screen').lines(), '',
+             '## LONG-TERM: operator (farms fees where the attention is, trades support/resistance zones, lends only parked profit; paper)', '',
+             *__import__('longterm_operator').lines(state), '',
              '## LONG-TERM: carry book ($1/day target without price risk: best hedged pool or lending, paper)', '',
              *__import__('carry_book').lines(state), '',
              '## LONG-TERM: carry experiments ($1,000 paper each: riskier ways to earn pool fees)', '',
@@ -410,6 +412,11 @@ def once():
         msg += ''.join('; ' + n for n in carry_book.run(state, plan_engine.lending_rate()['apy']))
     except Exception as e:
         print('carry book:', e, file=sys.stderr)
+    try:
+        import longterm_operator        # owner 12-02: flexible long-term operator, re-decides every hour
+        msg += ''.join('; ' + n for n in longterm_operator.run(state, plan_engine.lending_rate()['apy']))
+    except Exception as e:
+        print('operator:', e, file=sys.stderr)
     try:
         import carry_variants           # owner 12-02: paper, so take risk to find what works
         msg += ''.join('; ' + n for n in carry_variants.run(state, plan_engine.lending_rate()['apy']))

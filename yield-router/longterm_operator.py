@@ -1,0 +1,193 @@
+"""Long-term operator (owner 12-02): "The long term trader needs to be flexible and highly complex... constantly watching
+and analyzing and making decisions based off what it finds. Farming fees where the attention is and setting up longs or
+sells for support zones. USDC lending only for parking profits for future compounding when it's best served."
+
+One paper book ($1,000), run hourly by tracker.py. Every hour it re-decides three sleeves and a parking bucket:
+
+  farm_attention  unhedged LP in the legitimate-business pool where attention is (the trend finder has its story, or the
+                  pool's last 4h trade faster than its 24h pace). Exits: carry_variants.attention_exit (+3% and the
+                  story and trading fade; profit lock at half the best gain) or -10%.
+  farm_hedged     hedged LP (price shorted on Hyperliquid) in the 2 best pools by fees + funding - hedging loss.
+  zones           perp trades at support and resistance zones (supports.json levels + 30-day swing highs/lows):
+                    long   price 0-2.5% above a support and the last hour closed green; stop 3% under the support,
+                           target the next resistance (at least +6%)
+                    short  breakdown (last hour closed 1%+ under a support it held a day ago) or rejection (within 1.5%
+                           under a resistance and the last hour closed red); stop 3% above the level, target the next
+                           support below. 2x, 10% of the book per trade, at most 3 open, real hourly funding.
+  parked          realised profits are swept here daily and earn USDC lending; they go back to work (farm_hedged)
+                  when the best pool pays 5x lending or more ("when it's best served").
+Capital: zones take what their trades need; free cash goes to the farms (attention first when one qualifies); lending
+holds only parked profits, or everything when nothing pays 3x lending.
+"""
+import json, math, os, time
+import carry_book as CB, carry_variants as CV
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CAP = 1000.0
+ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
+ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
+
+
+def candles(coin, interval, days):
+    end = int(time.time() * 1000)
+    d = CB._curl('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": coin, "interval": interval,
+                                                       "startTime": end - days * 86400 * 1000, "endTime": end}})
+    return [dict(t=c['t'], o=float(c['o']), h=float(c['h']), l=float(c['l']), c=float(c['c'])) for c in d] if isinstance(d, list) else []
+
+
+def zones(coin, px, supports):
+    """Support and resistance levels: the plan's support levels plus 30-day swing lows/highs (+-3 days)."""
+    D = candles(coin, '1d', 45)
+    lows = [D[i]['l'] for i in range(3, len(D) - 3) if D[i]['l'] == min(x['l'] for x in D[i - 3:i + 4])]
+    highs = [D[i]['h'] for i in range(3, len(D) - 3) if D[i]['h'] == max(x['h'] for x in D[i - 3:i + 4])]
+    if D: highs.append(max(x['h'] for x in D[-30:]))
+    sup = sorted(set([round(x, 10) for x in (supports.get(coin, {}).get('levels') or []) + lows]))
+    res = sorted(set(round(x, 10) for x in highs))
+    return [s for s in sup if s > 0], res
+
+
+def zone_setups(P, supports, held):
+    out = []
+    for coin in ZONE_COINS:
+        if coin in held or coin not in P: continue
+        H = candles(coin, '1h', 2)
+        if len(H) < 26: continue
+        px = H[-1]['c']; last = H[-2] if H[-1]['t'] > time.time() * 1000 - 3600 * 1000 else H[-1]   # last CLOSED hour
+        green = last['c'] > last['o']; day_ago = H[-25]['c']
+        sup, res = zones(coin, px, supports)
+        below = [s for s in sup if s < px]; above = [r for r in res if r > px]
+        s0 = max(below) if below else None; r0 = min(above) if above else None
+        if s0 and px <= s0 * (1 + ZONE['near']) and green:
+            tp = max(r0 or 0, px * (1 + ZONE['min_tp']))
+            out.append(dict(coin=coin, side='long', px=px, stop=s0 * (1 - ZONE['stop']), tp=tp,
+                            why=f"{(px / s0 - 1) * 100:.1f}% above support {s0:.6g}, last hour green; target {tp:.6g}"))
+        broke = [s for s in sup if last['c'] < s * (1 - ZONE['brk']) and day_ago > s]
+        if broke:
+            lvl = max(broke); nxt = max([s for s in sup if s < px * 0.99] or [px * (1 - ZONE['min_tp'])])
+            out.append(dict(coin=coin, side='short', px=px, stop=lvl * (1 + ZONE['stop']), tp=min(nxt, px * (1 - ZONE['min_tp'])),
+                            why=f"broke support {lvl:.6g} (held a day ago)"))
+        elif r0 and px >= r0 * (1 - ZONE['rej']) and not green:
+            nxt = max([s for s in sup if s < px] or [px * (1 - ZONE['min_tp'])])
+            out.append(dict(coin=coin, side='short', px=px, stop=r0 * (1 + ZONE['stop']), tp=min(nxt, px * (1 - ZONE['min_tp'])),
+                            why=f"rejected under resistance {r0:.6g}, last hour red"))
+    return out
+
+
+def load_supports():
+    for p in ('tracker_data/supports.json', 'data/supports.json'):
+        try: return json.load(open(os.path.join(HERE, p))).get('rows', {})
+        except Exception: pass
+    return {}
+
+
+def run(state, lend_apy):
+    O = state.setdefault('lt_operator', dict(start=int(time.time()) // 3600 * 3600, last_t=None, cash=CAP, parked=0.0, principal=CAP,
+                                              farm_attention=dict(val=0.0, cash=0.0, holds=[], skip={}, days={}),
+                                              farm_hedged=dict(val=0.0, cash=0.0, holds=[], skip={}, days={}),
+                                              zones=[], closed=[], days={}, log=[], last_sweep=None))
+    now = int(time.time()) // 3600 * 3600; notes = []
+    if O['last_t'] == now: return notes
+    hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
+    v0 = value(O)
+    HC, P = CB.candidates(lend_apy); UC = CV.unhedged_candidates(); sol = CV._sol()
+    topics = state.get('last_topics') or []
+    sol_c = max((c for c in CV.UC_all() if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
+    # 1. idle cash and parked profits earn lending
+    if hours:
+        O['cash'] *= (1 + lend_apy / 8760) ** hours; O['parked'] *= (1 + lend_apy / 8760) ** hours
+    # 2. zone trades: mark, stop / target, funding
+    for z in list(O['zones']):
+        H = candles(z['coin'], '1h', 1) if hours else []
+        hi = max([c['h'] for c in H] or [P.get(z['coin'], {}).get('px', z['entry'])]); lo = min([c['l'] for c in H] or [hi])
+        px = P.get(z['coin'], {}).get('px', z['entry']); sgn = 1 if z['side'] == 'long' else -1
+        if hours: z['funding'] -= sgn * z['size'] * px * P.get(z['coin'], {}).get('funding_h', 0) * hours
+        hit = (z['stop'] if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else
+               z['tp'] if (hi >= z['tp'] if sgn > 0 else lo <= z['tp']) else None)
+        z['px'] = px
+        if hit:
+            pnl = sgn * z['size'] * (hit - z['entry']) + z['funding'] - z['size'] * hit * CB.TAKER
+            O['cash'] += z['margin'] + pnl; O['zones'].remove(z)
+            O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], pnl=round(pnl, 2), t=now, why='target' if hit == z['tp'] else 'stop')])[-100:]
+            notes.append(f"[operator] {z['side']} {z['coin']} closed at {'target' if hit == z['tp'] else 'stop'} {hit:.6g}: ${pnl:+.2f}")
+    # 3. new zone setups (10% of the book each, at most 3 open)
+    held = {z['coin'] for z in O['zones']}
+    for s in zone_setups(P, load_supports(), held):
+        if len(O['zones']) >= ZONE['max_open']: break
+        margin = ZONE['frac'] * value(O)
+        if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
+        if O['cash'] < margin * 0.5: break
+        margin = min(margin, O['cash']); O['cash'] -= margin
+        size = margin * ZONE['lev'] / s['px']; O['cash'] -= size * s['px'] * CB.TAKER
+        O['zones'].append(dict(coin=s['coin'], side=s['side'], entry=s['px'], px=s['px'], size=size, margin=margin, stop=s['stop'], tp=s['tp'],
+                               funding=0.0, t=now, why=s['why']))
+        notes.append(f"[operator] {s['side']} {s['coin']} at {s['px']:.6g} (2x, ${margin:.0f} margin): {s['why']}; stop {s['stop']:.6g}")
+    # 4. farms: attention first (unhedged, only pools with a story or rising trading), then hedged
+    att = [c for c in UC if CV.topic_score(topics, tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24']]
+    FA, FH = O['farm_attention'], O['farm_hedged']
+    best_net = max([c['net'] for c in HC[:1]] + [0])
+    if att and att[0]['net'] >= 3 * lend_apy and not FA['holds'] and O['cash'] > 50:
+        mv = O['cash'] * 0.5; O['cash'] -= mv; FA['cash'] += mv
+    if O['cash'] > 50 and best_net >= 3 * lend_apy:
+        FH['cash'] += O['cash']; O['cash'] = 0.0
+    CV.step('operator attention', dict(hedged=False, n=1, switch=0.5, stop=0.10, rising=False), FA, now, hours, lend_apy, HC, att, P, sol, notes, topics, sol_c)
+    CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    for F in (FA, FH):                                   # a farm with nothing to hold returns its cash to the book
+        if not F['holds'] and F['cash'] > 0: O['cash'] += F['cash']; F['cash'] = 0.0
+    # 5. daily: sweep profits above principal into parked; redeploy parked when the best pool pays 5x lending
+    if now - (O['last_sweep'] or O['start']) >= 86400:
+        excess = value(O) - O['parked'] - O['principal']
+        if excess > 1 and O['cash'] >= excess:
+            O['cash'] -= excess; O['parked'] += excess; notes.append(f"[operator] parked ${excess:.2f} of profit in USDC lending")
+        O['last_sweep'] = now
+    if O['parked'] > 20 and best_net >= 5 * lend_apy:
+        FH['cash'] += O['parked']; O['principal'] += O['parked']
+        notes.append(f"[operator] redeployed ${O['parked']:.2f} of parked profit: best pool pays {best_net:.0%} APR"); O['parked'] = 0.0
+    O['last_t'] = now
+    day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))
+    O['days'][day] = round(O['days'].get(day, 0) + value(O) - v0, 4)
+    O['log'] = (O['log'] + [dict(t=now, val=round(value(O), 2), zones=len(O['zones']), att=[h['name'] for h in FA['holds']],
+                                 hedged=[h['name'] for h in FH['holds']], parked=round(O['parked'], 2))])[-24 * 60:]
+    return notes
+
+
+def tok(name):
+    a, b = name.split('-', 1) if '-' in name else (name, '')
+    return b if a in CB.QUOTES else a
+
+
+def free_cash(O, need, now, notes):
+    """Take cash for a zone trade from the hedged farm (its cash first, then its weakest holding)."""
+    FH = O['farm_hedged']
+    take = min(need, FH['cash']); FH['cash'] -= take; O['cash'] += take; need -= take
+    if need > 0 and FH['holds']:
+        h = FH['holds'].pop(); hv = h['lp'] + h.get('margin', 0)
+        FH['cash'] += hv * (1 - CB.POOL_COST - 2 * CB.TAKER); notes.append(f"[operator] left {h['name']} to fund a zone trade")
+        take = min(need, FH['cash']); FH['cash'] -= take; O['cash'] += take
+
+
+def sleeve_val(F):
+    return F['cash'] + sum(h['lp'] + h.get('margin', 0) for h in F['holds'])
+
+
+def value(O):
+    z = sum(z['margin'] + (1 if z['side'] == 'long' else -1) * z['size'] * (z['px'] - z['entry']) + z['funding'] for z in O['zones'])
+    return O['cash'] + O['parked'] + z + sleeve_val(O['farm_attention']) + sleeve_val(O['farm_hedged'])
+
+
+def lines(state):
+    O = state.get('lt_operator')
+    if not O: return ['Not started yet.']
+    v = value(O); days = ((O['last_t'] or O['start']) - O['start']) / 86400
+    L = [f"**${v:,.2f}** from ${CAP:,.0f} ({v - CAP:+.2f}{', %+.2f/day' % ((v - CAP) / days) if days >= 1 else ''}; target +$1/day). "
+         f"Parked profit ${O['parked']:,.2f}; idle cash ${O['cash']:,.2f}.", '']
+    FA, FH = O['farm_attention'], O['farm_hedged']
+    L.append(f"- Fee farm (attention, unhedged): ${sleeve_val(FA):,.2f} in " + (', '.join(
+        f"{h['name']} ({(h['lp'] / h['entry'] - 1) * 100:+.1f}%, attention {h.get('attention')})" for h in FA['holds']) or 'nothing'))
+    L.append(f"- Fee farm (hedged): ${sleeve_val(FH):,.2f} in " + (', '.join(
+        f"{h['name']} ({((h['lp'] + h.get('margin', 0)) / h['entry'] - 1) * 100:+.1f}%)" for h in FH['holds']) or 'nothing'))
+    L.append(f"- Zone trades: " + ('; '.join(
+        f"{z['side']} {z['coin']} {z['entry']:.6g} -> {z['px']:.6g} (stop {z['stop']:.6g}, target {z['tp']:.6g}): {z['why']}" for z in O['zones']) or 'none open'))
+    cl = O.get('closed') or []
+    if cl: L.append(f"- Closed zone trades: {len(cl)}, won {sum(c['pnl'] > 0 for c in cl)}, total ${sum(c['pnl'] for c in cl):+.2f}")
+    if O['days']: L += ['', '| Day | P&L | $1 met |', '|---|---|---|'] + [f"| {d} | ${x:+.2f} | {'yes' if x >= 1 else 'no'} |" for d, x in sorted(O['days'].items())[-7:]]
+    return L

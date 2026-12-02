@@ -25,6 +25,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Owner 12-02: "This is paper money. We can take risk to find what works until we find it." Run bold ideas NOW as
   parallel paper books (carry_variants.py, shadows, research books) instead of waiting; the owner can also move the
   main books on request (reserves -> carry book, 12-02). Long-term goal: at least $1/day without losing.
+- Owner 12-02, how the long-term trader operates DAILY: flexible and highly complex, constantly watching and analysing,
+  deciding from what it finds: farm fees where the attention is (hedged or not), set up longs at support zones and
+  sells/shorts at resistance or breakdowns, take profit when attention fades. USDC lending is only for PARKING profits
+  until redeploying them compounds best (or when nothing pays). longterm_operator.py is this book; keep extending it.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

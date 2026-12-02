@@ -1091,3 +1091,12 @@ Variants added later now join already-open shadows; segment report tolerates row
   - Profit lock: after reaching +3%, leave if half the best gain is given back.
   - A book that exits this way stays in lending (no re-entry on fees alone).
 - Readings now: Buffett story score 17.5 (at its peak), BRK.Bx pool's last 4h running 6.0x its 24h pace (attention still rising), SOL pool 0.95x (normal). Gain so far +0.7%.
+
+## 2026-12-02 03:00 Long-term operator (owner: this is how the long-term trader should operate daily)
+- longterm_operator.py, paper $1,000, hourly in tracker.py, re-decides everything every hour:
+  - farm_attention: unhedged LP in the business pool where attention is (trend-finder story, or the pool's 4h pace over 1.5x its 24h pace), with the Berkshire take-profit rule.
+  - farm_hedged: the 2 best hedged pools.
+  - zones: 2x perp longs 0-2.5% above support after a green hour, and shorts on breakdowns or rejections at resistance. Levels come from supports.json plus 45-day swing highs/lows; stop 3% beyond the level; target the next level (at least 6%); 10% margin per trade; at most 3 open; real funding.
+  - parked: profits above principal are swept daily into USDC lending and redeployed when the best pool pays 5x lending.
+- First hour: long JUP 0.2382 (1.1% above support 0.2357; stop 0.2286; target 0.2535); attention farm BRK.Bx-SOL; hedged farm ANT-USDC + SOL-HYPE. Test run +$1.36.
+- CLAUDE.md records the owner's operating rule.
