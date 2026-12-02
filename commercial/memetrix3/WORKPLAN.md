@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (37): seq-2 v3 animatic (rim/top light, pauldron fix, stricter sword cameras) reviewed and sent: fur
+  and red accents read on the roof, every sword cut frames him with the bear beside him.
 - 2026-12-02 (36): Ursazilla look (probe/ursa_look.py): 40 m bear on the street beside the guideway, arm aimed at a
   point over the rails (pose-bone aim, shoulder -> forearm -> paw): reads as a giant armoured bear looming over the
   track; reach still short (paw at x 4.6) -> stand it at x 11.5. Plan: scene3_ursa.py - it climbs up a tower ahead
