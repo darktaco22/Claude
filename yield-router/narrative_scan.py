@@ -438,8 +438,12 @@ def scan(n_topics=15, n_memes=10):
     for mint, x in M.items():
         t = J.get(mint)
         if not t or mint in seen or (t.get('symbol') or '').upper() in MAJORS: continue
-        tw = tweet(x.get('twitter') or t.get('twitter'), cache) if enriched < 80 else None
         desc = x.get('desc') or (description(x.get('meta_uri'), cache) if enriched < 80 and x.get('meta_uri') else '')
+        # every X post the coin links (its X field AND posts quoted in its description): the viral one is often in the
+        # description (12-02 Jellykit: own X link dead, description linked a 75,754-like / 16M-view post; missed +35,000%)
+        urls = [u for u in [x.get('twitter'), t.get('twitter')] + re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', desc or '') if u]
+        tws = [tweet(u, cache) for u in dict.fromkeys(urls)][:3] if enriched < 80 else []
+        tw = max([w for w in tws if w], key=lambda w: w.get('likes') or 0, default=None)
         enriched += 1
         stories[mint] = (t, x, tw, ' '.join(filter(None, [t.get('name'), t.get('symbol'), desc, (tw or {}).get('text'), x.get('website') or t.get('website')])))
     # pass 1 links coins that mention a topic; pass 2 adds the distinctive words from those coins' stories

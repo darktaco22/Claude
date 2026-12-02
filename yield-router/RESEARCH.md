@@ -1367,3 +1367,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   adds them to the pulse and the full scan (family 'entertainment'; 202 items, 4 s). Full scan: 161 topics, 29 now
   carry entertainment/culture: 'spotify wrapped' (entertainment + search + social, 10.5), christopher nolan,
   avengers doomsday, mariah carey (Christmas chart); single-source fragments stay unpromoted (pulse needs 2 families).
+
+## 2026-12-02 15:40 missed runner Jellykit (owner pasted As3rxG4S...pump)
+- Jellykit: launched 07:05, +35,450% in 24h, $1.03M mcap, $170k liquidity, 4,566 holders, organic score 84 (high),
+  mint/freeze off, top holders 15%. Driver: a viral X post linked in the coin's description (@abhinavxj "college
+  students thank me later", 75,754 likes, 16.3M views). Runner log: topic none, never picked.
+- Cause 1 (bug, fixed): the viral-post check only read the coin's own X field (Kenzkxz post: dead link), not posts
+  quoted in its description. narrative_scan now reads every X post the coin links (X field + description, up to 3)
+  and keeps the most-liked: Jellykit becomes a 'viral X post' pick.
+- Cause 2 (owner rule, kept): its creator wallet launched 2,472 tokens (serial launcher check). With only that one
+  failure it is now a near-miss, which add_shadows already paper-trades, so the shadows will measure whether
+  'viral post + serial launcher' coins pay before anyone considers an exception.
