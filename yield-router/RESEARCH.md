@@ -1486,3 +1486,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   running and applies the scan when it lands (only the main thread touches the state). Per-step timing in
   S['loop_stats']; a loop over 90 s logs 'slow loop'; audit.py flags a scan older than 45 min (HIGH) and loops over
   120 s (MED).
+
+## 2026-12-02 improvement cycle 15:33
+- Trades since 12:33: SIB half +$6.27; ZEC bad-quote sale (reversed by audit); FOLD (viral post via scan) -$13.16 stop;
+  GROKTIMUS x2 viral buys (open -7.6% / +3.3%; duplicate copies, fixed); Jellykit viral buy 15:03 stopped 15:30 -$10.14
+  (post 60h old, coin already +35,000%: late entry). Viral-post buys so far: 2 closed, both stop-losses: the viral
+  learner has its first data; no rule change on 2 trades.
+- First finished shadows (17): passed signals 2 (avg -26%); near-misses failing only '>= 4 organic buyers (6h)' n=10,
+  avg +56% but only 3/10 won (a few big winners): below the 20-signal bar and driven by few coins, so the check stays.
+- Books: short-term $969.79; operator $994.22 (5-min attention farm $704.14, +$9.95 today on the ANT spike; NVDA perp
+  -1.7%); carry book $999.92; experiments unhedged $1,021.96 (+$21.96), trend_lp $998.06, spread3 $996.80, fast_switch
+  $990.95; research twin $1,008.26 (+$8.26). Berkshire: none held (exits 06:00 / 09:14 earlier).
+- Runners today: 9; caught 1 (CLAUDIA picked & passed earlier); misses explained in the 14:04 lab, 16:50 and 17:05 entries
+  (fixed: description posts, multi-word topic search, creator supply rule, aliases). No new change this cycle.
