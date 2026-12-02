@@ -126,5 +126,7 @@
   "_note": "owner: ~$500-1,000 added weekly; split by weight into each book's USDC reserve, deployed by the ladder/stage/attention rules"
  },
  "_capital": "Real size (owner 12-01): $1,000 total split by coin weight, plus weekly deposits. Was $1,000 per coin (11 books) until 12-01.",
- "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits"
+ "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits",
+ "reserve_vehicle": "carry",
+ "_reserve_vehicle_note": "owner 12-02: reserves sit in the carry book (best hedged pool or lending, carry_book.py); 'lending' to go back"
 }

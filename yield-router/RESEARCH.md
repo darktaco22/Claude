@@ -1071,3 +1071,10 @@ Variants added later now join already-open shadows; segment report tolerates row
 - carry_book.py (hourly in tracker.py, paper $1,000) scores every Meteora pool with TVL >= $300k, paired with USDC or SOL, whose token is a legitimate business with a perp. Expected net APR = fees (lower of 4h and 24h) + funding on the shorts - hedging loss (variance/8 per day from 30 days of candles) - resize costs. It holds the best pool or lends, switches only at +30 points of APR, and takes a safety exit at -0.5% since entry (that pool is skipped for 24h).
 - First reading (01:30): ANT-USDC 199% net, SOL-HYPE 124%, SPCX-SOL 121%, ZEC-USDC 107%, SOL-USDC 63%. Seven pools clear the 37% target. Entering cost ~$1.95 (pool 0.15% + perp 0.045%).
 - Caveats: DLMM liquidity is concentrated, so real fees and real hedging loss can both run above the full-range estimate. Fee rates fade when attention moves. Funding can flip. The daily table in status.md shows whether the target is met each day.
+
+## 2026-12-02 02:00 Reserves moved into the carry book (owner's call)
+- Owner: "Move the reserves into the carry book now." plan.json now has `reserve_vehicle: carry`; set it to 'lending' to switch back.
+- The plan_engine reserves ($550 of the $1,000: SOL 160, NEET 150, USELESS 100, ZEC 60, PUMP 40, JUP 40) now earn the carry book's real hourly return (hedged pool fees, its own switching costs included) instead of the 5.5% lending rate. The carry book falls back to lending when no pool pays 3x lending.
+- Moving costs 0.195% (pool 0.15% + perp 0.045%): charged once on the move, on weekly deposits as they arrive, and on cash taken out for ladder or stage buys. The support-level buys still work as before; the cash is simply pulled from the pool first.
+- This is the owner's decision ahead of the usual evidence bar (paper). The carry book's daily table is the check; if it loses days, switch back.
+- Seen in the test run: a GeckoTerminal rate limit made NEET's traction check fail once ('data'). The cached reading covers it, so no fix is needed.

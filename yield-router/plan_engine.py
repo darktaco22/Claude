@@ -137,8 +137,12 @@ def hl_key(perp):
     return perp
 
 
+CARRY_MOVE = 0.0015 + 0.00045        # pool entry/exit + perp fee when reserve cash moves in or out of the carry book
+
+
 def buy_spot(B, usd, px):
-    B['spot_units'] += usd * (1 - COST) / px; B['spot_cost'] += usd; B['reserve'] -= usd
+    B['spot_units'] += usd * (1 - COST) / px; B['spot_cost'] += usd
+    B['reserve'] -= usd * (1 + (CARRY_MOVE if B.get('in_carry') else 0))     # cash taken out of the carry pool pays the exit cost
 
 
 def traction(mint):
@@ -157,12 +161,27 @@ def traction(mint):
     return cached(f'traction_{mint[:8]}.json', 3600, make) or None
 
 
+_CARRY = {}
+
+
+def carry_return(rate, hours):
+    """The carry book's return over its last hourly run (its own switching costs included), else lending."""
+    r = _CARRY.get('ret')
+    return r if r is not None else rate['apy'] / (24 * 365) * hours
+
+
 def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     d = plan['defaults']; px = spot.get(sym)
     perp = hl_key(cfg.get('perp')); st = B['stack']
     # reserve interest
+    carry = (plan.get('reserve_vehicle') == 'carry')          # owner 12-02: reserves live in the carry book (hedged pool fees)
+    if carry and not B.get('in_carry'):
+        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True
+    elif not carry and B.get('in_carry'):
+        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = False
     if hours:
-        g = B['reserve'] * rate['apy'] / (24 * 365) * hours; B['reserve'] += g; B['interest'] += g
+        r = carry_return(rate, hours) if carry else rate['apy'] / (24 * 365) * hours
+        g = B['reserve'] * r; B['reserve'] += g; B['interest'] += g
     # hedged stack
     if st and perp in hl:
         p, f = hl[perp]['px'], hl[perp]['funding_h']
@@ -239,6 +258,7 @@ def run(state, snap, gap_equity):
     if not P or 'books' not in P:
         P = state['plan'] = dict(started=snap['t'], last_t=snap['t'], fired={}, books={}, hist=[], events=[], reset_tag=plan.get('reset_tag'))
     hours = max(0, min(6, (snap['t'] - P['last_t']) // 3600)); P['last_t'] = snap['t']
+    _CARRY['ret'] = (state.get('carry_book') or {}).get('last_ret')   # set by carry_book.run on the previous hour
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
         if sym not in P['books']:
             try:
@@ -253,7 +273,7 @@ def run(state, snap, gap_equity):
         wsum = sum(plan['coins'][s].get('weight', 0) for s in P['books'] if s in plan['coins']) or 1
         for s_, B in P['books'].items():
             add = dep['weekly'] * plan['coins'].get(s_, {}).get('weight', 0) / wsum
-            B['reserve'] += add; B['capital'] += add
+            B['reserve'] += add * (1 - (CARRY_MOVE if B.get('in_carry') else 0)); B['capital'] += add
         P['last_deposit'] = snap['t']; P['deposited'] = P.get('deposited', 0) + dep['weekly']
         notes.append(f"weekly deposit ${dep['weekly']:,.0f} added to the books' USDC reserves (total deposited ${P['deposited']:,.0f})")
     new = stage_update(plan, P, notes)

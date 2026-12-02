@@ -158,6 +158,7 @@ def run(state, lend_apy):
     elif not best and h:
         B['val'] *= 1 - POOL_COST - 2 * TAKER
         notes.append(f"[carry] left {h['name']}: nothing pays 3x lending, back to USDC lending"); B['hold'] = h = None
+    B['last_ret'] = (B['val'] / v0 - 1) if hours else None    # the plan's reserves earn this (plan_engine.carry_return)
     day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))   # costs of moving count in the day's P&L too
     B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
     B['last_t'] = now; B['top'] = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in c.items() if k in ('name', 'net', 'fee_apr', 'funding', 'hedge_loss', 'tvl')} for c in C[:5]]
