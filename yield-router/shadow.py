@@ -104,6 +104,13 @@ def _step(V, x, ret, age_h):
         x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] = 'time'
 
 
+def replay(s):
+    """Rebuild every variant from the stored path (used to repair a shadow after a bad reading is removed)."""
+    s['v'] = {n: _new_var(V) for n, V in VARIANTS.items()}
+    for age_h, ret in s['path']:
+        for n, V in VARIANTS.items(): _step(V, s['v'][n], ret, age_h)
+
+
 def update(S, sell_value):
     """Price every open shadow once (sell_value(mint, units) -> (usd, impact)) and step all variants."""
     for key in list(S):

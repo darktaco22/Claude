@@ -53,10 +53,19 @@ def buy_fill(mint, usd):
     return dict(units=units, price=usd / units, impact=float(q.get('priceImpactPct') or 0))
 
 
-def sell_value(mint, units):
-    """USDC received for selling `units` (real Jupiter route)."""
+def sell_value(mint, units, basis=50.0):
+    """USDC received for selling `units` (real Jupiter route). A quote worth more than 2x the cost is checked against
+    Jupiter's price feed: a sell can't get more than the market price, so a quote far above it is a bad route (WEN 12-01:
+    +860% for ~20 readings on a coin down 2% that day) and the price-feed value is used instead."""
     q = quote(mint, USDC, units * 10 ** decimals(mint))
-    return (int(q['outAmount']) / 1e6, float(q.get('priceImpactPct') or 0)) if q else (None, None)
+    if not q: return (None, None)
+    usd, imp = int(q['outAmount']) / 1e6, float(q.get('priceImpactPct') or 0)
+    if usd > 2 * basis:
+        try:
+            px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)[mint]['usdPrice']
+            if usd > 1.5 * px * units: usd = px * units
+        except Exception: return (None, None)      # can't confirm a big win: skip this reading
+    return (usd, imp)
 
 
 def load():
@@ -142,7 +151,7 @@ def check_positions(S, flow_rows=None, only=None):
     for mint in list(S['positions']):
         p = S['positions'][mint]
         if only and p['kind'] != only: continue
-        val, imp = sell_value(mint, p['units'])
+        val, imp = sell_value(mint, p['units'], p['usd'])
         if val is None:
             # no route: after an hour of misses treat the coin as rugged (worth 0) instead of carrying a stale price
             p['misses'] = p.get('misses', 0) + 1
@@ -223,16 +232,16 @@ def fast_watch(S):
         seen[m] = now()
         safe = (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
                 and (a.get('topHoldersPercentage') or 100) <= FAST['max_top'] and t.get('organicScoreLabel') in ('high', 'medium'))
-        if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
-            try:
-                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1),
-                                                                                        mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
-            except Exception: pass
         if not topic and safe and S.get('topics40'):
             try:
                 import theme_linker
                 hit = theme_linker.link([dict(mint=m, sym=sym, name=name)], S['topics40']).get(m)
                 if hit: topic = hit[0]; name = f"{name} [{hit[2]}]"
+            except Exception: pass
+        if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
+            try:
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1),
+                                                                                        mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
         why = f"fast theme '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"

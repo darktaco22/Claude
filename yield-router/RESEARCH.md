@@ -1051,3 +1051,10 @@ its real high (manual test: BUFFETTCOIN peak 0.000702 at 23:24, bought $50 at 0.
 New shadow variants on every signal (shadow.py): 'buy 10% under the peak, live rule', 'buy 20% under the peak, live
 rule', 'buy 20% under the peak, trail 10%' (peak = highest price since the signal; wait up to 12h, else skipped).
 Variants added later now join already-open shadows; segment report tolerates rows without them.
+
+## 2026-12-02 00:35 improvement cycle
+- Runners today with no topic link: SLOP (+3,492%, an "AI video slop" coin) and geeg (+275%, a Fortnite-style game parody). The meaning linker gave SLOP the AI wave at 0.55, just under the 0.6 bar, and gave geeg no link. Both had about $27k liquidity, under the $50k safety floor, so neither would have been bought even if linked. No linker change; the bar stays where it is to keep false links low.
+- Fast replay today: with the theme gate, +$89 on $50 each (SICLA +$12, BUFFETT +$87, Warren -$10).
+- **Bug (bad quotes):** the WEN shadow recorded +860% for about 20 readings while the coin was down 2% on the day (mcap $2.9M). The cause was bad Jupiter routes. Fix: `sell_value` now checks any quote worth more than 2x its cost against Jupiter's price feed (price/v3). If the quote is more than 1.5x the market value, the market value is used instead; if the feed can't be reached, the reading is skipped. This covers both live positions and shadows. Added `shadow.replay()`; WEN's shadow was rebuilt without the bad readings.
+- **Bug (themed tags):** fast shadows were tagged before the meaning linker ran, so coins linked only by meaning (jobcoin on the AI wave, SAPLING on zcash) were tagged themed=False. They are now tagged after linking, and those two were retagged.
+- Shadows: 0 finished so far (the oldest is 10h old; most variants run 24h). No segment rule qualifies yet.
