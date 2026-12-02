@@ -80,6 +80,7 @@ def long_term():
         for a, b in zip(L, L[1:]):
             if a['val'] and abs(b['val'] / a['val'] - 1) > 0.03:
                 flag('MED', 'operator', f"value jumped {b['val'] / a['val'] - 1:+.1%} in an hour at {time.strftime('%H:%M', time.gmtime(b['t']))} (glitch or real?)")
+            if NOW - b['t'] > 6 * 3600: continue         # report churn once (6h), not for a whole day after it was fixed
             for k in ('att', 'hedged'):
                 gone = set(a[k]) - set(b[k])
                 for c in L[L.index(b) + 1:L.index(b) + 4]:

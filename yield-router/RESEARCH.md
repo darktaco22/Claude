@@ -1199,3 +1199,13 @@ TVL list floor again, and the switch comparison used `by` (the list only), so th
 covered exits only. Now every held pool missing from the list is scored on its own pool data (held_cand) before both
 exits and switches. Test: farm holding BRK with BRK removed from the list -> holds BRK. Affects the operator, carry
 experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs plus the fee gap while in ANT.
+
+## 2026-12-02 audit 04:48
+- audit.py: 0 HIGH, 2 MED (attention farm left/re-entered BRK.Bx-SOL 01:00-03:00): the 02:00 missing-row exit, already
+  fixed (held_cand, 3h ban); fast-farm BRK->ANT->BRK at 03:40 also fixed (d3cc338). Cost about $3 + $3 in entry fees.
+- New bug: operator zone and trend stops read only the current partial hourly candle (`H[-hours:]`), so a stop or target
+  touched earlier in the hour between runs was missed (exit later at a worse price). Fixed with `since(coin, last_t)`
+  (all hourly candles since the last run). $ impact: none so far (no zone/trend position open), it protects the
+  5% trend stop. Dry run on a copy of state.json: runs clean.
+- audit.py reports a churn only during the 6h after it happens, not for a whole day.
+- Watchdogs: live_paper running; tracker last run 04:32 (fresh).

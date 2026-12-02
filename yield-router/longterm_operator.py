@@ -45,6 +45,12 @@ def candles(coin, interval, days):
     return [dict(t=c['t'], o=float(c['o']), h=float(c['h']), l=float(c['l']), c=float(c['c'])) for c in d] if isinstance(d, list) else []
 
 
+def since(coin, t0):
+    """Hourly candles from the last run's hour to now (audit 12-02: H[-hours:] took only the current partial candle, so a
+    stop touched earlier in the hour between runs was missed)."""
+    return [c for c in candles(coin, '1h', 1) if c['t'] >= t0 * 1000]
+
+
 def zones(coin, px, supports):
     """Support and resistance levels: the plan's support levels plus 30-day swing lows/highs (+-3 days)."""
     D = candles(coin, '1d', 45)
@@ -109,9 +115,9 @@ def run(state, lend_apy):
         O['cash'] *= (1 + lend_apy / 8760) ** hours; O['parked'] *= (1 + lend_apy / 8760) ** hours
     # 2. zone trades: mark, stop / target, funding
     for z in list(O['zones']):
-        H = candles(z['coin'], '1h', 1) if hours else []
+        H = since(z['coin'], O['last_t']) if hours else []
         px = P.get(z['coin'], {}).get('px', z['entry']); sgn = 1 if z['side'] == 'long' else -1
-        hi = max([c['h'] for c in H[-max(hours, 1):]] + [px]); lo = min([c['l'] for c in H[-max(hours, 1):]] + [px])   # current price counts too
+        hi = max([c['h'] for c in H] + [px]); lo = min([c['l'] for c in H] + [px])   # current price counts too
         if hours: z['funding'] -= sgn * z['size'] * px * P.get(z['coin'], {}).get('funding_h', 0) * hours
         hit = ((min(z['stop'], px) if sgn > 0 else max(z['stop'], px)) if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else
                z['tp'] if (hi >= z['tp'] if sgn > 0 else lo <= z['tp']) else None)
@@ -247,8 +253,8 @@ def trend_step(O, topics, UC, P, now, hours, notes):
         m = P.get(z['coin'])
         if not m: continue
         px = m['px']; sgn = 1 if z['side'] == 'long' else -1
-        H = candles(z['coin'], '1h', 1) if hours else []
-        hi = max([c['h'] for c in H[-hours:]] + [px]); lo = min([c['l'] for c in H[-hours:]] + [px])
+        H = since(z['coin'], O['last_t']) if hours else []
+        hi = max([c['h'] for c in H] + [px]); lo = min([c['l'] for c in H] + [px])
         if hours: z['funding'] -= sgn * z['size'] * px * m['funding_h'] * hours
         z['px'] = px; ret = sgn * (px / z['entry'] - 1); z['peak'] = max(z['peak'], ret)
         if z['side'] == 'long' and z['peak'] >= TREND['trail_at']: z['stop'] = max(z['stop'], z['entry'])   # free ride after +6%
