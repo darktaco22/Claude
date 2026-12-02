@@ -561,7 +561,7 @@ def _armour(body, arm, name, H, hc, bvh, coll):
         sh_ax0 = a0 - (a1 - a0) * 0.25                          # pauldrons start over the shoulder joint
         # pauldron: three overlapping domed lames over the shoulder joint, the crown one red
         up = (Vector((0, 0, 1)) + (a1 - a0).normalized() * 0.35).normalized()
-        for k, (p0, p1) in enumerate(((0, 38), (32, 60), (54, 82))):
+        for k, (p0, p1) in enumerate(((0, 32), (27, 50), (45, 68))):     # (past ~70 deg the band flares into a brim)
             add(_cap('%s_pauldron%s%d' % (name, sd, k), bvh, a0 + (a1 - a0) * 0.12, up, p0, p1,
                      off + 0.012 * H * (2 - k), th, c), sd + 'Arm', red if k == 0 else steel)
         # rerebrace on the upper arm (outer side), vambrace round the forearm

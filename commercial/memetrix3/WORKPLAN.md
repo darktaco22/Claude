@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (27, autopilot 04:10): v2 bears rebuilt into all three scenes; first contact roof 0.000-0.054 m (9/9),
+  sword 0.000 (6/6), raid 0.000-0.112 m (+cart, 3 crane bears). Animatics rendering (fur: ~18 s/frame at 25 %, so
+  the job will hit the 2 h cap during roof/sword: relaunch, render3 resumes). Pauldron bands capped at 68 deg (the
+  low band flared into a brim = the 'fins'); applies at the next rebuild.
 - 2026-12-02 (26, autopilot 03:11): v2 scene rebuild + animatic job running (roof build first). Known v2 nits to fix
   after it: a small point on the helmet crown, rerebrace plates read as fins in the rest pose.
 
