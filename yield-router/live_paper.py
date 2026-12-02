@@ -314,15 +314,17 @@ def lead_watch(S):
         if not ((c5 >= LEAD['min_5m'] or c1 >= LEAD['min_1h']) and nb > 0): continue
         mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         fails = safety_fails(t, t.get('audit') or {}, low)
-        why = (f"top story #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
+        why = (f"{'top story' if w['rank'] <= 3 else 'trend watch'} #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
                f"+{c5:.1f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
         if fails: event(S, f'skip {why}: ' + ', '.join(fails)); S['lead_t'] = t0; continue
         feat = dict(cap_tier=__import__('shadow').cap_tier(mc), coin_age_h=coin_age_h(t), topic=w['topic'], c5=round(c5, 1), c1=round(c1, 1),
                     strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
-        v, mult = short_lesson(S, 'top story', feat)
-        if v == 'avoid': event(S, f'skip {why}: lessons say top-story buys lose'); continue
-        if sum(1 for p in S['positions'].values() if p['kind'] == 'top story') >= LEAD['slots']: event(S, f'skip {why}: top-story slots full'); continue
-        open_pos(S, 'top story', m, w['sym'], size(S, LEAD['frac'] * mult * (LEAD['strong_mult'] if w['strength'] >= 3 else 1)), why, feat=feat)
+        kind = 'top story' if w['rank'] <= 3 else 'trend watch'
+        v, mult = short_lesson(S, kind, feat)
+        if v == 'avoid': event(S, f'skip {why}: lessons say {kind} buys lose'); continue
+        if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue
+        frac = LEAD['frac'] * (LEAD['strong_mult'] if w['strength'] >= 3 else 1) if kind == 'top story' else R['nar_frac']
+        open_pos(S, kind, m, w['sym'], size(S, frac * mult), why, feat=feat)
         if m in S['positions']: S['positions'][m].update(stop=LEAD['stop'], trail=LEAD['trail'], max_h=LEAD['max_h'], tp2=None)
 
 
@@ -701,6 +703,15 @@ def scan_fetch():
             for p in cands: p['strength'], p['strength_why'] = st.get(p['mint'], (0, ''))
             best = sorted([p for p in cands if p['strength'] >= 2], key=lambda p: (-p['strength'], -(p.get('liq') or 0) * (1 + (p.get('organic') or 0) / 100)))[:2]
             watch += [dict(mint=p['mint'], sym=p['sym'], topic=tp, rank=rank, strength=p['strength'], why=p['strength_why']) for p in best]
+        # owner 12-02 ("what's stopping you from buying coins that match what's trending?"): of 477 trend-linked sightings in
+        # 6 scans only 10 passed every check, and 7 of those were missed because they were not rising AT the scan moment
+        # (scans are ~20 min apart). Every passing coin on any trending topic is now watched every minute too.
+        have = {w['mint'] for w in watch}
+        rank = {t['topic']: i for i, t in enumerate(nar['topics'][:40], 1)}
+        for p in sorted([p for p in nar['picks'] if p['ok'] and p['topic'] not in ('revival',) and p['mint'] not in have],
+                        key=lambda p: rank.get(p['topic'], 99))[:15]:
+            watch.append(dict(mint=p['mint'], sym=p['sym'], topic=p['topic'], rank=rank.get(p['topic'], 99), strength=p.get('strength', 2),
+                              why=p.get('strength_why') or f"passes every check, linked to '{p['topic']}'"))
     except Exception:
         pass
     return dict(s=s, soc=soc, hot=flow_book.market_hot(4), nar=nar, watch=watch, t=now())
@@ -883,7 +894,7 @@ def main():
                 if job['res']:
                     rows = timed('scan apply', scan, S, job['res']); S['scan_s'] = round(job['res']['t'] - job['t0'])
                     S['lead_watch'] = job['res'].get('watch') or []
-                    if S['lead_watch']: event(S, 'lead watch: ' + ', '.join(f"{w['sym']} ({w['topic']} #{w['rank']}, narrative {w['strength']}/3)" for w in S['lead_watch']))
+                    if S['lead_watch']: event(S, f"lead watch ({len(S['lead_watch'])} coins): " + ', '.join(f"{w['sym']} ({w['topic']} #{w['rank']}, narrative {w['strength']}/3)" for w in S['lead_watch'][:8]))
                 else: event(S, f"scan error: {job['err']}"); S['last_scan'] = now()
                 job = None
             elif job is not None and now() - job['t0'] > 900:
@@ -908,6 +919,7 @@ def main():
             if any(p['kind'] == 'viral' for p in S['positions'].values()): check_positions(S, rows, only='viral')
             if any(p['kind'] == 'second wave' for p in S['positions'].values()): check_positions(S, rows, only='second wave')
             if any(p['kind'] == 'top story' for p in S['positions'].values()): check_positions(S, rows, only='top story')
+            if any(p['kind'] == 'trend watch' for p in S['positions'].values()): check_positions(S, rows, only='trend watch')
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)

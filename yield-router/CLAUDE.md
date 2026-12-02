@@ -143,6 +143,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   of each top-3 story every 60 s (not only via Jupiter top lists or 20-min scans) and buys fresh momentum, first or
   second run: +3% in 5 min or +5% in 1h with net buyers, normal rug checks; kind 'top story', 3 slots, 5% size (x1.5 at
   3/3), -20% stop, 12% trail, 30 s checks; learners track the kind.
+  Every other coin that passes all checks on ANY trending topic (up to 15) is on the same 60 s watch (kind 'trend
+  watch', normal narrative size): 12-02 funnel showed 477 trend-linked sightings in 6 scans, 10 passing, 7 of them missed
+  only because they were not rising at the scan moment (scans ~20 min apart). The size / holder / liquidity checks
+  mostly reject untraded copycats (115 coins chased Buffett) and stay.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

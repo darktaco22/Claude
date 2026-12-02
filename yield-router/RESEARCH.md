@@ -1580,3 +1580,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   currency Buffett promised; money story, 21M cap'; generic Buffett tributes 2; OMAHA 1) and lead_watch (top-3 stories'
   strongest coins polled every minute, bought on +3% 5m or +5% 1h). Dry run: buys Warren now at $71.80 (5% x 1.5)
   on +18% 1h. Scan forced at restart to fill the watch list.
+
+## 2026-12-02 19:00 what stops trend-linked buys? (owner asked: "is it the safety check?")
+- Last 6 scans: 477 sightings of coins linked to a trending topic; 10 passed every check (2%). Failures are mostly size:
+  mcap < $25k (382), liquidity < $4k (339), holders < 75 (306): untraded copycats launched on the story (115 coins chased
+  Buffett). Rug checks (mint/freeze, creator holding, top holders) rejected ~45. These stay.
+- The leaks were among the 10 that passed: 3 blocked by the 24h anti-chase filter (Warren: fixed by second-wave buys +
+  lead watch), 7 not rising at the moment of the ~20-min scan and missed when they rose later. Plus the BRK.Bx leader bug.
+- Fix: every passing trend-linked coin (up to 15) joins the 60 s lead watch (kind 'trend watch', normal size); top-3
+  stories' strongest-narrative coins stay 'top story' (5%, x1.5 at 3/3). Scan forced at restart.
