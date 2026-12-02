@@ -42,6 +42,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   a vehicle (its pool, else a perp long; spot xStock if neither) and rotate; consistency comes from always being in the
   lead story. Short what we rotated out of if its price falls through our stop level as its story fades
   (longterm_operator.trend_step: lead_story, rotation shorts; a weak pool never replaces a paying one).
+- Owner 12-02, low caps: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically
+  different than something above $100k-1M, so keep that in account if the safety is flagging." live_paper LOW tier:
+  coins under $1M mcap with a trend link buy on +4% in 5 min (vs +8%), liquidity >= 10% of mcap (min $5k), organic
+  judged on their own buying (organic buys 1h >= 2% of mcap, min $1.5k, >= sells, net buyers > 0) instead of Jupiter's
+  label. Rug checks stay hard (mint/freeze off, top holders <= 35%, creator <= 50 launches, 5% max price impact).
+  Own 3 slots, 4% size, -30% stop, 30 s checks. Short-term lessons (decisions.learn_short: kind x cap x news freshness)
+  skip buckets proven losing and size proven winners 1.5x (>= 8 trades, 4 coins, 2 days).
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

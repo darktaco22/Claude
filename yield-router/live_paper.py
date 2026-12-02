@@ -112,7 +112,7 @@ def deposit(S):
         event(S, f"weekly deposit ${R['weekly_deposit']:,.0f} (total deposited ${S['deposited']:,.0f})")
 
 
-def open_pos(S, kind, mint, sym, usd, why, tags=None):
+def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
     f = buy_fill(mint, usd)
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
@@ -123,6 +123,7 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None):
                                 max_h=R['runner_max_h'] if kind == 'runner' else R['nar_max_h'], why=why, peak=0.0,
                                 tp1=R['tp1'], frac=0.5, tp2=R['tp2'], trail=R['runner_trail'] if kind == 'runner' else None)
     p = S['positions'][mint]
+    p['feat'] = dict(feat or {}, kind=kind, cap_tier=(feat or {}).get('cap_tier') or (tags or {}).get('cap_tier'), hour=time.gmtime().tm_hour)
     rule = segment_rule(tags) if kind == 'narrative' and tags else None
     if rule:
         sg, name, V = rule
@@ -142,7 +143,7 @@ def close_part(S, mint, frac, value_now, reason):
     p['units'] -= units; p['usd'] -= stake; p['realized'] += pnl
     if frac >= 0.999:
         S['trades'].append(dict(mint=mint, sym=p['sym'], kind=p['kind'], t_in=p['t'], t_out=now(), pnl=round(p['realized'], 2), reason=reason,
-                                hours=round((now() - p['t']) / 3600, 2), why=p['why']))
+                                hours=round((now() - p['t']) / 3600, 2), why=p['why'], feat=p.get('feat', {})))
         del S['positions'][mint]
     event(S, f"SELL {'all' if frac >= 0.999 else 'half'} {p['sym']} ({reason}): ${got:.2f} back, P&L ${pnl:+.2f}" + (' banked' if pnl > 0 else ''))
 
@@ -205,9 +206,38 @@ def add_shadows(S, nar):
 # ---------- fast theme watch: catch a coin tied to a top topic in its first minutes (CLAUDIA, 12-01: +118% in 15 min) ----------
 STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
+# Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
+# something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic
+# link: a smaller momentum trigger (+4% in 5 min), liquidity scaled to their size (>= 10% of mcap, at least $5k), and
+# organic judged on their own buying (organic buys in the last hour >= 2% of mcap (min $1.5k), >= organic sells, net buyers > 0)
+# instead of Jupiter's score label, which marks thin-volume coins 'low'. Rug checks stay hard: mint/freeze off, top
+# holders <= 35%, creator <= 50 launches. Own slots, 4% size, wider stop (-30%) for their swings. The short-term lessons
+# (decisions.learn_short) switch the tier off by themselves if it loses with enough evidence.
+LOW = dict(max_mcap=1e6, min_5m=4.0, liq_frac=0.10, min_liq=5e3, org_frac=0.02, org_min=1500, slots=3, frac=0.04, stop=-0.30, trail=0.12, max_h=24)
+
+
+def low_cap_checks(t, a):
+    s1 = t.get('stats1h') or {}; mc = t.get('mcap') or 0; liq = t.get('liquidity') or 0
+    need = max(LOW['min_liq'], LOW['liq_frac'] * mc)
+    ob, osl = s1.get('buyOrganicVolume') or 0, s1.get('sellOrganicVolume') or 0
+    org_need = max(LOW['org_min'], LOW['org_frac'] * mc)          # organic buying measured against the coin's own size
+    org_ok = t.get('organicScoreLabel') in ('high', 'medium') or (ob >= org_need and ob >= osl and (s1.get('numNetBuyers') or 0) > 0)
+    return [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
+                             (f"liquidity ${liq:,.0f} < ${need:,.0f}", liq < need),
+                             (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
+                             (f"organic buys 1h ${ob:,.0f} (need ${org_need:,.0f}, >= sells ${osl:,.0f})", not org_ok),
+                             (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
 
 
 from theme_linker import stems, theme_of, STOP4   # shared with the hourly tracker (flow_book.py)
+
+
+def short_lesson(S, kind, feat):
+    """(verdict, size multiplier) from the short-term trader's own closed trades (decisions.learn_short, refreshed each
+    scan): 'avoid' skips the entry, 'favour' sizes it 1.5x. Needs >= 8 trades over >= 4 coins and >= 2 days."""
+    b = (S.get('short_lessons') or {}).get('buckets', {}).get(f"{kind}|{feat.get('cap_tier')}|{'fresh' if feat.get('fresh') else 'older'}")
+    v = (b or {}).get('verdict', 'learning')
+    return v, 1.5 if v == 'favour' else 1.0
 
 
 def fast_watch(S):
@@ -228,9 +258,11 @@ def fast_watch(S):
         topic = theme_of(name, sym, st)
         c5, c1 = (t.get('stats5m') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         a = t.get('audit') or {}; nb = (t.get('stats5m') or {}).get('numNetBuyers') or 0
-        if c5 < FAST['min_5m'] or c1 > FAST['max_1h'] or nb <= 0: continue
+        low = 0 < (t.get('mcap') or 0) < LOW['max_mcap']
+        if c5 < (LOW['min_5m'] if low else FAST['min_5m']) or c1 > FAST['max_1h'] or nb <= 0: continue
         seen[m] = now()
-        safe = (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
+        low_fails = low_cap_checks(t, a) if low else None
+        safe = (not low_fails) if low else (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
                 and (a.get('topHoldersPercentage') or 100) <= FAST['max_top'] and t.get('organicScoreLabel') in ('high', 'medium'))
         if not topic and safe and S.get('topics40'):
             try:
@@ -244,8 +276,8 @@ def fast_watch(S):
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
-        why = f"fast theme '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
-        fails = [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
+        why = f"{'low-cap news' if low else 'fast theme'} '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
+        fails = low_fails if low else [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
                                   (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),
                                   (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
                                   (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
@@ -259,8 +291,20 @@ def fast_watch(S):
                                                                                             dev_mints=a.get('devMints'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
                 except Exception: pass
             continue
+        age_h = (now() - (S.get('topic_first') or {}).get(topic, now())) / 3600
+        feat = dict(cap_tier=__import__('shadow').cap_tier(t.get('mcap')), fresh=age_h < 3, topic_age_h=round(age_h, 1), c5=round(c5, 1),
+                    organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), topic=topic)
+        kind = 'lowcap' if low else 'fast'
+        verdict, mult = short_lesson(S, kind, feat)
+        if verdict == 'avoid': event(S, f'skip {why}: lessons say {kind} / {feat["cap_tier"]} / {"fresh" if feat["fresh"] else "older"} news loses'); continue
+        if low:
+            nl = sum(1 for p in S['positions'].values() if p['kind'] == 'lowcap')
+            if nl >= LOW['slots']: event(S, f'skip {why}: low-cap slots full'); continue
+            open_pos(S, 'lowcap', m, sym, size(S, LOW['frac'] * mult), why, feat=feat)
+            if m in S['positions']: S['positions'][m].update(stop=LOW['stop'], trail=LOW['trail'], max_h=LOW['max_h'], tp2=None)
+            continue
         if n >= FAST['slots']: event(S, f'skip {why}: fast slots full'); continue
-        open_pos(S, 'fast', m, sym, size(S, R['fast_frac']), why)
+        open_pos(S, 'fast', m, sym, size(S, R['fast_frac'] * mult), why, feat=feat)
         if m in S['positions']:
             S['positions'][m].update(stop=FAST['stop'], trail=FAST['trail'], max_h=FAST['max_h'], tp2=None); n += 1
 
@@ -375,6 +419,13 @@ def scan(S):
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
+    TF = S.setdefault('topic_first', {})                # when each topic first appeared: 'as soon as it sees news' (owner 12-02)
+    for t in S['topic_scores']: TF.setdefault(t['topic'], now())
+    for k in [k for k, v in TF.items() if now() - v > 3 * 86400]: del TF[k]
+    try:
+        import decisions; S['short_lessons'] = decisions.learn_short(S['trades'])
+    except Exception:
+        event(S, 'short lessons error: ' + traceback.format_exc().strip().splitlines()[-1])
     S['bear_topics'] = [t['topic'] for t in nar['topics'][:40] if t.get('negative') and (t.get('score') or 0) >= 10 and BEAR_WORDS.search(t['topic'])]
     st = S['fast_stems']
     for x in nar['picks']:                       # a 'revival' whose name shares a stem with a top topic is a theme coin (Claudia ~ claude)
@@ -476,6 +527,7 @@ def main():
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
             if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')
             if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
+            if any(p['kind'] == 'lowcap' for p in S['positions'].values()): check_positions(S, rows, only='lowcap')   # low caps swing fast: 30 s checks
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)

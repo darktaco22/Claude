@@ -51,7 +51,8 @@ def short_term():
     S = _load('live/live_paper.json')
     if S:
         T = [dict(book='short-term', what=f"{t['sym']} ({t.get('kind') or t.get('src') or 'theme'})", t=t['t_out'], pnl=round(t['pnl'], 2),
-                  why=t.get('reason', ''), topic=t.get('topic') or t.get('theme')) for t in S.get('trades', [])]
+                  why=t.get('reason', ''), topic=(t.get('feat') or {}).get('topic'), feat=t.get('feat', {}), kindx=t.get('kind'), mint=t.get('mint'), t_out=t['t_out'])
+             for t in S.get('trades', [])]
         json.dump(T[-500:], open(P('live', 'short_trades.json'), 'w'))
         return T
     return _load('live/short_trades.json', [])
@@ -122,6 +123,26 @@ def learn(closed):
     return out
 
 
+def learn_short(trades):
+    """Short-term lessons (owner 12-02: "apply the same learning to the short term trader"): closed trades grouped by
+    kind (fast / lowcap / narrative / runner / nio) x market-cap tier x how fresh the news was (< 3h since the topic
+    first appeared). 'avoid' (skip) needs >= 8 trades over >= 4 coins and >= 2 days, avg < 0 and < 35% won; 'favour'
+    (1.5x size) the mirror with >= 55% won."""
+    B = defaultdict(list)
+    for t in trades:
+        f = t.get('feat') or {}
+        k = f"{t.get('kind')}|{f.get('cap_tier')}|{'fresh' if f.get('fresh') else 'older'}"
+        B[k].append(t)
+    out = {}
+    for k, xs in B.items():
+        r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r)
+        coins = len({x.get('mint') for x in xs}); days = len({DAY(x['t_out']) for x in xs})
+        enough = len(xs) >= 8 and coins >= 4 and days >= 2; avg = sum(r) / len(r)
+        out[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), coins=coins, days=days, usd=round(sum(r), 2),
+                      verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+    return dict(updated=int(time.time()), buckets=out, trades=len(trades))
+
+
 def write(now=None, st=None):
     now = now or time.time(); today = DAY(now)
     st = st or _load('tracker_data/state.json', {}); B = books(st); short = short_term()
@@ -168,6 +189,11 @@ def write(now=None, st=None):
     L += [f"- {t}: " + ', '.join(f"{v} {x['n']}x avg {x['avg']:+.2%}" for v, x in d.items() if isinstance(x, dict))
           + (f" -> use {d['best']}" if d['ready'] else ' (learning)') for t, d in Ls['vehicle'].items()] or ['- none yet']
     L += ['', 'Return by time held: ' + ', '.join(f"{k} {x['n']}x avg {x['avg']:+.2%}" for k, x in sorted(Ls['holds'].items()))]
+    SL = learn_short([dict(c, kind=c.get('kindx') or c.get('what', '').split('(')[-1].rstrip(')'), t_out=c.get('t_out', c['t'])) for c in short])
+    L += ['', '## Short-term lessons (kind x market cap x news freshness; the live trader acts on these)', '',
+          '| Bucket | n | avg $ | won | coins | days | $ | verdict |', '|---|---|---|---|---|---|---|---|']
+    L += [f"| {k} | {b['n']} | {b['avg_usd']:+.2f} | {b['won']:.0%} | {b['coins']} | {b['days']} | {b['usd']:+.2f} | {b['verdict']} |"
+          for k, b in sorted(SL['buckets'].items(), key=lambda kv: -kv[1]['usd'])] or ['| none yet | | | | | | | |']
     L += ['', 'A decision kind needs several winning days across different stories before it gets more money (evidence first).']
     open(P('tracker_data', 'decision_journal.md'), 'w').write('\n'.join(L) + '\n')
     return L

@@ -1316,3 +1316,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - First readings from today's rebuilt decisions (thin, not acted on): held < 2h avg +0.79% (4), 2-8h +0.10% (3),
   > 8h -0.63% (1); BRK.Bx unhedged LP +1.11% (3) vs LP + SOL short +0.57% (1).
 - Dry run on a copy: books run, features recorded (SOL-HYPE: spike 2.7x, story 12); live_paper restarted.
+
+## 2026-12-02 13:40 short-term learning + low-cap news tier (owner request)
+- Every short-term buy records its conditions (kind, cap tier, how fresh the news was: topic first seen < 3h ago, 5m
+  move, organic label, liquidity, topic); trades keep them. decisions.learn_short groups closed trades by kind x cap x
+  freshness; live_paper refreshes it every scan; 'avoid' skips, 'favour' sizes 1.5x (>= 8 trades, 4 coins, 2 days).
+- LOW tier (owner: more risk on low caps as soon as news appears; their organic volume differs): < $1M mcap, trend
+  link required, +4% in 5 min, liquidity >= 10% of mcap (min $5k), organic = organic buys 1h >= 2% of mcap (min $1.5k)
+  and >= sells with net buyers > 0 (Jupiter's list data has no organic buyer count). Hard rug checks unchanged.
+  Own slots (3), 4% size, -30% stop, trail 12%, checked every 30 s. The lessons can switch it off.
+- Test on live movers (13:35): 19 low caps up >= 4% in 5 min, 5 pass the new checks (still need a trend link), 14
+  fail (serial launchers 6351-26597 launches incl. the linked BUFFETTCOIN, thin organic buying, thin liquidity).
+  SLOP's creator has 951-7785 launches (two SLOP mints): still blocked as a serial launcher; geeg at its peak
+  ($115k mcap) would have needed ~$11.5k liquidity: likely in.
