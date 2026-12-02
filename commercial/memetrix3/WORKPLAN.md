@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (40): ursa test frames 1: Anon flew at the visor's REST-pose position (the bear leans; fixed: evaluated
+  mesh), the giant was a speck at 35 mm (now 85 mm), the flight shot sat next to the arm (now from the roof behind
+  him, 50 mm), the final wide looked away from the bear (moved ahead of it). Visor at the hit now (2.7, 86, 5.7):
+  the giant is hunched over the rails. Test frames 2 rendering.
 - 2026-12-02 (39): ursa build 1 fixes: the hit came after the bear had passed the train (visor at y -12) -> slam
   250 m ahead (visor ~88 m ahead at the hit); a standing 40 m bear can't reach the rails -> 34 m at x 9.5 leaning
   its spine into the reach (paw lands at x 0.0, z 3.3 over the rails); candle on the wrist (Anon's rig has no

@@ -182,7 +182,8 @@ bake_clip(anon, [(0.0, T_JUMP, 'guard', 'play'), (T_JUMP, T_JUMP + 0.35, 'flying
                  (T_JUMP + 0.35, T1, 'flying_kick', 'hold')], 'anon:act')
 # the visor's world position at the hit (it scrolls) -> the flight path: a jump, then a straight green streak
 sc.frame_set(fr(T_HIT))
-vis_hit = sum((visor.matrix_world @ v.co for v in visor.data.vertices), Vector()) / len(visor.data.vertices)
+_ev = visor.evaluated_get(bpy.context.evaluated_depsgraph_get())        # deformed (it leans): not the rest pose
+vis_hit = sum((_ev.matrix_world @ v.co for v in _ev.data.vertices), Vector()) / len(_ev.data.vertices)
 foot_off = Vector((0, 0, 0.9))                                      # the flying foot leads: aim the body just short
 p_jump = ANON_AT + Vector((0, 0.6, 2.2))
 for f in range(1, fr(T1) + 1):
@@ -266,13 +267,13 @@ S = shots_raid.S
 t_m31 = T_SLAM + 0.5
 t_s31 = t_m31 + VO['m31']['dur'] + 0.2
 SHOTS = [
-    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(0.9, -4.5, 1.3), look_at=(4.0, y0 - SPEED * 1.2, 14.0), lens=35, fstop=8.0),
+    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(0.9, -4.5, 1.6), look_at=(4.0, y0 - SPEED * 1.2, 14.0), lens=85, fstop=11.0),
     S('ursa', T_SLAM + 0.5, t_s31, cam_at=(-0.8, 3.5, 0.6), look_at=(-0.2, -1.5, 1.1), lens=35, fstop=2.8),
     S('ursa', t_s31, T_JUMP + 0.4, cam_at=(2.6, 1.5, 0.5), look_at=(0.2, -1.0, 1.4), lens=24, fstop=4.0),
-    S('anon', T_JUMP + 0.4, T_HIT - 0.3, cam_at=(-4.0, 12.0, 6.0), look_at=tuple(vis_hit), lens=24, fstop=8.0),
+    S('anon', T_JUMP + 0.4, T_HIT - 0.3, cam_at=(0.6, -6.0, 2.2), look_at=tuple(vis_hit), lens=50, fstop=11.0),  # off the roof at it
     S('visor', T_HIT - 0.3, T_HIT + 1.0, cam_at=tuple(vis_hit + Vector((-9.0, -14.0, -3.0))), look_at=tuple(vis_hit),
       lens=40, fstop=5.6, slow=[(T_HIT, 0.15, 0.4)], hold=[T_HIT]),
-    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-26.0, 22.0, 1.0), cam_at1=(-24.0, 14.0, 2.0), look_at=(4.0, 0.0, 8.0),
+    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-30.0, 62.0, 6.0), cam_at1=(-28.0, 50.0, 6.0), look_at=(4.0, 8.0, 12.0),
       lens=24, fstop=8.0),                                   # the train blasts under the falling arm
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'ursa': 34.0, 'visor': 0.0})
