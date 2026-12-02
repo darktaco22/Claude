@@ -3,7 +3,8 @@
 Each film frame = (shot, progress, scene time): the scene is set to that time (subframes for slow motion), the camera is
 placed by tools/cine.py from the recorded subject tracks. Resumable (frames already on disk are skipped) and
 budgeted: after RENDER_BUDGET seconds (default 6600) it exits 3 = run the same command again.
-Env: SCALE (percent, default 100), SAMPLES (default 64), EVERY (render every Nth film frame: animatics).
+Env: SCALE (percent, default 100), SAMPLES (default 64), EVERY (render every Nth film frame: animatics),
+K0/K1 (only film frames K0..K1: render workers).
 """
 import json
 import os
@@ -53,8 +54,9 @@ if cam.name not in sc.collection.objects:
     sc.collection.objects.link(cam)
 sc.camera = cam
 n = 0
+K0, K1 = int(os.environ.get('K0', '0')), int(os.environ.get('K1', str(len(E['frames']) - 1)))   # worker range
 for k, (si, u, t) in enumerate(E['frames']):
-    if k % every:
+    if k % every or not (K0 <= k <= K1):
         continue
     path = os.path.join(OUT, 'f%05d.jpg' % k)
     if os.path.exists(path):
