@@ -24,6 +24,7 @@ import carry_book as CB, carry_variants as CV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAP = 1000.0
+RANGE, LOCK = 0.03, 0.5      # attention farm: stop at the bin edge ~3% under entry (3 bins at 1%); lock half the best profit
 ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
 ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
 
@@ -113,7 +114,7 @@ def run(state, lend_apy):
             notes.append(f"[operator] {z['side']} {z['coin']} closed at {'target' if hit == z['tp'] else 'stop'} {hit:.6g}: ${pnl:+.2f}")
     # 3. new zone setups (10% of the book each, at most 3 open)
     held = {z['coin'] for z in O['zones']}
-    for s in zone_setups(P, load_supports(), held):
+    for s in ([] if O.get('derisk_until', 0) > now else zone_setups(P, load_supports(), held)):
         if len(O['zones']) >= ZONE['max_open']: break
         margin = ZONE['frac'] * value(O)
         if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
@@ -126,16 +127,35 @@ def run(state, lend_apy):
     # 4. farms: attention first (unhedged, only pools with a story or rising trading), then hedged
     hot = lambda c: CV.topic_score(topics, tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24']
     att = [c for c in UC if hot(c)]
+    derisk = O.get('derisk_until', 0) > now
     FA, FH = O['farm_attention'], O['farm_hedged']
     best_net = max([c['net'] for c in HC[:1]] + [0])
-    if att and att[0]['net'] >= 3 * lend_apy and not FA['holds'] and O['cash'] > 50:
+    if att and att[0]['net'] >= 3 * lend_apy and not FA['holds'] and O['cash'] > 50 and not derisk:
         mv = O['cash'] * 0.5; O['cash'] -= mv; FA['cash'] += mv
     if O['cash'] > 50 and best_net >= 3 * lend_apy:
         FH['cash'] += O['cash']; O['cash'] = 0.0
     # entries need attention; a held pool is judged on the full list, so a one-hour dip in the topic list doesn't force an exit
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
-    CV.step('operator attention', dict(hedged=False, n=1, switch=0.5, stop=0.10, rising=False, entry_ok=hot), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    CV.step('operator attention', dict(hedged=False, n=1, switch=0.5, stop=0.10, rising=False, entry_ok=hot, range=RANGE, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
+    # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
+    O.setdefault('peak', value(O))                    # rule starts from the value when it was added
+    gain = O['peak'] - O['principal'] - O['parked']
+    lock = O['principal'] + O['parked'] + LOCK * gain if gain >= 2 else None
+    if lock and value(O) < lock and not derisk:
+        for z in list(O['zones']):
+            sgn = 1 if z['side'] == 'long' else -1
+            pnl = sgn * z['size'] * (z['px'] - z['entry']) + z['funding'] - z['size'] * z['px'] * CB.TAKER
+            O['cash'] += z['margin'] + pnl; O['zones'].remove(z)
+            O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], pnl=round(pnl, 2), t=now, why='profit lock')])[-100:]
+        for h in list(O['farm_attention']['holds']):
+            O['farm_attention']['holds'].remove(h); O['cash'] += h['lp'] * (1 - CB.POOL_COST)
+        O['cash'] += O['farm_attention']['cash']; O['farm_attention']['cash'] = 0.0
+        O['derisk_until'] = now + 6 * 3600
+        notes.append(f"[operator] profit lock: value ${value(O):,.2f} fell under ${lock:,.2f} (half of the best ${gain:.2f} gain); "
+                     "closed the unhedged farm and zone trades, risky parts paused 6h")
+    O['peak'] = max(O['peak'], value(O))
     for F in (FA, FH):                                   # a farm with nothing to hold returns its cash to the book
         if not F['holds'] and F['cash'] > 0: O['cash'] += F['cash']; F['cash'] = 0.0
     # 5. daily: sweep profits above principal into parked; redeploy parked when the best pool pays 5x lending

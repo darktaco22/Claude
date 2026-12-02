@@ -1135,3 +1135,16 @@ take-profits pause it 24h; the attention farm needs attention to ENTER but a hel
 trade now trims the hedged holding by just the needed amount (was a full exit and same-hour re-entry, paying pool and
 perp costs twice), and the zone fee no longer drives cash below zero. Status shows the story score instead of "None".
 Dry run on the saved state: attention farm back into BRK.Bx-SOL, $101 trimmed from SOL-HYPE for a ZEC support long.
+
+## 12-02 04:00 Operator stops (owner: "never lose that $4", stop around the bin points)
+- Bin-edge stop on the unhedged attention farm: each holding gets a DLMM-style range of k bins around its entry price
+  (k = 3% / bin_step; BRK.Bx-SOL has 1% bins, so 3 bins). Price under the lower bin edge -> exit, pool paused 24h. Price
+  above the upper edge -> range re-centred on the new price (pays the 0.15% move cost), like re-opening the position.
+  At the stop an unhedged LP is down ~1.5% (sqrt of a 3% price drop), ~$7 on $450, before fees.
+- Book profit lock: once the operator is up $2+, half of its best profit is locked; if the value falls under the lock
+  (checked after the hourly marks) the unhedged farm and zone trades close and risky entries pause 6h; the hedged farm
+  keeps running. The lock rule starts from the book value when it was added.
+- Hedged farm tops up its holdings with spare cash when its slots are full (was idle cash at the lending rate).
+- Limit: checks are hourly (GitHub Action), so a fast drop can gap through a stop; the 30 s live trader does not hold
+  these books. Dry runs on the saved state: lock fired on a simulated drop, farm and zones closed, $652 moved into the
+  hedged pools, next hour paused.

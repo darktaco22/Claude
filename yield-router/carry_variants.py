@@ -126,6 +126,15 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
                 nx, nq = h['lp'] / 2 / px, (h['lp'] / 2 / pq if h['qperp'] else 0)
                 h['margin'] -= (abs(nx - h['sx']) * px + abs(nq - h['sq']) * pq) * CB.TAKER; h.update(sx=nx, sq=nq, resized=now)
         h.update(px=px, pq=pq)
+        if V.get('range') and not V['hedged']:          # owner 12-02: stop at a bin edge below entry (DLMM range position)
+            bs = float((pl.get('pool_config') or {}).get('bin_step') or 0) / 1e4
+            if bs > 0:
+                k = max(1, round(V['range'] / bs)); r = px / pq
+                h.setdefault('center', r); h['bins'] = k; h['bin_step'] = bs
+                if r < h['center'] / (1 + bs) ** k: h['below'] = True
+                elif r > h['center'] * (1 + bs) ** k:      # price ran above the range: move the range up (rebalance cost)
+                    h['lp'] *= 1 - CB.POOL_COST; h['center'] = r
+                    notes.append(f"[carry {name}] {h['name']} rose above its range: re-centred {k} bins of {bs:.2%} around the new price")
     if hours: B['cash'] *= (1 + lend_apy / 8760) ** hours
     val = lambda: B['cash'] + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
     B['val'] = val()
@@ -137,6 +146,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         why = None; ban = 3 * 3600                    # a weak hour only pauses a pool; stops and take-profits pause it a day
         h['missing'] = 0 if c else h.get('missing', 0) + (1 if hours else 0)
         if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"; ban = 86400
+        elif h.get('below'): why = f"price fell below its range ({h['bins']} bins of {h['bin_step']:.2%} under the entry price)"; ban = 86400
         elif not V['hedged'] and (why := attention_exit(h, c, sol_c, topics, hv / h['entry'] - 1)): ban = 86400
         elif not c:                                   # pool missing from one data pull (API hiccup): hold up to 3 hours
             if h['missing'] >= 3: why = 'no pool data for 3 hours'
@@ -147,7 +157,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
     pick = [c for c in C if c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
-            and (not V.get('entry_ok') or V['entry_ok'](c))]
+            and (not V.get('entry_ok') or V['entry_ok'](c))] if not V.get('block') and B['cash'] >= 10 else []
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
     for c in pick:
@@ -170,6 +180,14 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         h.update(entry=v, fees=0.0, since=now, exp=c['net']); B['holds'].append(h); held.add(c['pool'])
         notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP (unhedged)'}: {c['net']:.0%} APR expected")
         if len(B['holds']) >= V['n']: break
+    if B['holds'] and len(B['holds']) >= V['n'] and B['cash'] >= 20 and not V.get('block'):   # slots full: add spare cash to the holdings
+        cost = CB.POOL_COST + (CB.TAKER if V['hedged'] else 0); add = B['cash'] / len(B['holds']); B['cash'] = 0.0
+        for h in B['holds']:
+            v = add * (1 - cost); h['entry'] += v
+            if V['hedged']:
+                h['lp'] += v * 0.8; h['margin'] += v * 0.2; h['sx'] += v * 0.4 / h['px']; h['sq'] += (v * 0.4 / h['pq'] if h['qperp'] else 0)
+            else: h['lp'] += v
+        notes.append(f"[carry {name}] added ${add * len(B['holds']):.0f} of spare cash to {', '.join(h['name'] for h in B['holds'])}")
     B['val'] = val()
     day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))
     B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
