@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (52, autopilot 19:10): 5 h in: opening 376/424, raid 404/472, roof 136/226, sword 96+75/304.
+  Rebalanced: local sword now 152-269 (relaunched), r3 -> sword 270-303 after raid, r1 -> roof 95-112 and r2 ->
+  roof 200-225 after the opening, r6 -> roof 0-94, r7 -> roof 113-199 (messages sent). Finish: collect
+  frames3/<seq> from r1..r8 + /root/mx3_full/sword, finish3.py.
 - 2026-12-02 (51, autopilot 18:10): 4 h in: opening 294/424, raid 313/472, roof 112/226, sword 76+59/304.
   Rebalance plan when workers report done: r3 (raid, ~1 h left) -> sword 260-303 (local then stops at 259); r1 ->
   roof 95-112 (r6 stops at 94); r2 -> roof 200-225 (r7 stops at 199). Ranges render in order, so tails are safe.
