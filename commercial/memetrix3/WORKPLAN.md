@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (61): ursa: the visor hit now films from the train roof (70 mm): the hunched giant, Anon's green
+  streak into the visor, red burst and shards - works. The giant vanished after the hit because bots.shatter hid
+  the shattered mesh's whole hierarchy -> shatter(whole=False) hides only the visor. Final wide aimed along its
+  fall; test frames rendering.
 - 2026-12-02 (60): ursa test frames with atmosphere: the roof-fight fog swallowed the giant (90-300 m off) in the
   reveal, flight and final shots; Anon's bag blocked half the reveal; the 2e6 W flash washed the hit to pink; a tower
   blocked the final wide. Fixes: fog 0.0055 -> 0.0018 in this scene, reveal cam (1.7,-4,2.4), flash 3e5, final

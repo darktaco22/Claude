@@ -234,7 +234,8 @@ for f, e in ((1, 0.0), (fr(T_JUMP + 0.25), 0.0), (fr(T_JUMP + 0.4), 3000.0), (fr
     glow.data.keyframe_insert('energy', frame=f)
 
 # --------------------------------------------------------------------------- the hit: red glass, a flash
-shards = bots.shatter(visor, fr(T_HIT), vis_hit, Vector((0.6, 0.4, 0.3)), n=60, power=9.0, life=2.5)
+shards = bots.shatter(visor, fr(T_HIT), vis_hit, Vector((0.6, 0.4, 0.3)), n=60, power=9.0, life=2.5,
+                      whole=False)                          # only the visor goes: the giant stays, and falls
 bpy.ops.object.light_add(type='POINT', location=tuple(vis_hit))
 flash = bpy.context.object
 flash.name = 'visor_flash'
