@@ -85,6 +85,15 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (42): User: "adding cool effects like fog, weather, realistic night and day skies... details are
+  important." Full render STOPPED before any frame (raid rebuild only) so the days of render go into the improved
+  look. New atmos.py: night_sky (Poly Haven dikhololo_night stars + city light-pollution band), height_fog
+  (exponential street fog + aerial perspective, drifting mist banks), cloud_deck (broken low cloud lit from
+  below), aviation_lights (blinking red beacons on tall towers), searchlights (sweeping rooftop beams), day_sky
+  (kloppenheim_06 through the farm windows), dust_motes (drifting dust in the sun shafts), tune (volume steps).
+  Wired into build_maglev_run (roof/sword/ursa) and light_server_farm (opening/raid). Volumes are
+  hide_viewport (render only, out of ray casts). Roof test build + frames running. NEXT: rain for the Neon Shrine
+  and Capitulation Street, steam vents, wet surfaces; then restart render_full.sh.
 - 2026-12-02 (41): User: "start the full render". render_full.sh: rebuilds the raid once (pre-pauldron-fix),
   then renders opening, raid, roof, sword at 1920x1080, 64 samples + denoise into /root/mx3_full, resumable
   (exit 3 -> run again). Ursazilla isn't finished: not in this pass (its test render was stopped to free the CPU).

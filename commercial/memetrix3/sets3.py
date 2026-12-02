@@ -314,6 +314,10 @@ def light_server_farm(info, morning=True):
     vol.inputs['Anisotropy'].default_value = 0.55
     nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
     box('farm_haze', (23.4, 15.4, 6.8), (o.x, o.y, o.z + 3.45), vm, c)
+    import atmos                                          # a real morning sky outside the windows, dust in the shafts
+    atmos.day_sky(w, 'kloppenheim_06', strength=0.35)
+    atmos.dust_motes((o.x, o.y, o.z + 2.2), (22.0, 14.0, 4.0), count=6000, coll=c)
+    atmos.tune(sc, step=2.0)
     if 'bay' in info:                                    # the loading bay behind the shutter: thicker haze
         b_ = info['bay']
         box('bay_haze', (3.9, 4.2, 3.5), (b_.x, b_.y, b_.z + 1.8), vm, c)
@@ -1478,6 +1482,20 @@ def build_maglev_run(origin=(0, 0, 0), speed=45.0, f0=1, f1=900, half=180.0, see
         rg.data.materials.append(ringm[k % 2])
         _scroll(rg, -half + 30 + k * 60, speed, f0, f1, half)
         info['scroll'].append(rg)
+    # atmosphere: starry night sky with the city's glow on the horizon, street fog thinning with height (aerial
+    # perspective: far towers fade, which also hides the loop's wrap), a low cloud deck lit from below, blinking
+    # aviation beacons and sweeping rooftop searchlights. The fog and clouds drift with the city (-y at speed).
+    import atmos
+    atmos.night_sky(sc.world, strength=0.55, glow_strength=1.1, rotation=1.2)
+    street_z = oz - 9.9
+    atmos.height_fog((ox, oy, street_z + 90), (440, 2 * half + 80, 180), street_z, density=0.0055, falloff=28.0,
+                     ground=5.0, drift=(0.0, -speed, 0.0), coll=c)
+    atmos.cloud_deck(street_z + 135, street_z + 185, (600, 2 * half + 300), (ox, oy), density=0.035, cover=0.45,
+                     drift=(0.0, -speed * 0.6, 0.0), coll=c)
+    towers = [o for o in info['scroll'] if o.name.startswith('tower')]
+    info['beacons'] = atmos.aviation_lights(towers, coll=c)
+    info['searchlights'] = atmos.searchlights(towers, n=5, f0=f0, f1=f1, coll=c)
+    atmos.tune(sc)
     info['speed'] = speed
     return info
 
