@@ -321,6 +321,8 @@ def write_outputs(state, snap):
              *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',
              *__import__('narrative_screen').lines(), '',
+             '## LONG-TERM: carry book ($1/day target without price risk: best hedged pool or lending, paper)', '',
+             *__import__('carry_book').lines(state), '',
              '## LONG-TERM: attention LP (pool fees on trending assets, paper)', '',
              *__import__('attention_lp').lines(state), '',
              '## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books', '',
@@ -401,6 +403,11 @@ def once():
         msg += ''.join('; ' + n for n in attention_lp.run(state, plan_engine.lending_rate()['apy']))
     except Exception as e:
         print('attention lp:', e, file=sys.stderr)
+    try:
+        import carry_book               # owner 12-02: at least $1/day on the long-term side without losing: hedged pool fees
+        msg += ''.join('; ' + n for n in carry_book.run(state, plan_engine.lending_rate()['apy']))
+    except Exception as e:
+        print('carry book:', e, file=sys.stderr)
     try:
         import news_short               # paper: short perps on corroborated bad news (measuring before real use)
         msg += ''.join('; ' + n for n in news_short.run(state, state.get('last_topics') or []))

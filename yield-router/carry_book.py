@@ -1,0 +1,188 @@
+"""Paper 'carry book' for the long-term trader, run hourly by tracker.py. Owner's goal (12-02): the long-term side
+should make at least $1 a day on $1,000 without losing money. That is ~37% a year, about 7x USDC lending. The only
+place that pays this without betting on price is pool fees on busy pools, with the price hedged away on Hyperliquid.
+
+Every hour it scores every candidate and holds the best one (or USDC lending):
+  candidates  Meteora DLMM pools with TVL >= $300k, paired with USDC/USDT or SOL, whose other token is a legitimate
+              business (rotation_universe.json: tokenized stocks, revenue protocols, chains) and has a Hyperliquid perp
+              to hedge with. No memes (owner's rule).
+  expected net APR = pool fees (the lower of the last 4h and 24h, annualised, our share)
+                   + funding earned by the shorts (half the value in the token, half in SOL for SOL pairs)
+                   - hedging loss: a delta-hedged pool loses ~ variance/8 per day (daily vol of the pair from 30 days
+                     of Hyperliquid candles), which is the 'impermanent loss' that hedging cannot remove
+                   - hedge costs (daily resize).
+  switch      only if the best candidate beats the current holding by 30+ points of APR (moving costs ~0.3%).
+  safety      a vehicle that has lost more than 0.5% of the book since entry is left for lending and skipped for 24h;
+              if nothing nets 3x lending, the book lends.
+Paper value per hour: LP x sqrt(change of token price x change of quote price) + real pool fees x our share; shorts
+pay/earn the real price move and hourly funding; perp fees 0.045% per trade, pool entry/exit 0.15%.
+"""
+import json, os, time, math, subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CAP, TARGET_DAY, MIN_TVL, SWITCH_PTS, STOP_FRAC = 1000.0, 1.0, 3e5, 0.30, 0.005
+TAKER, POOL_COST = 0.00045, 0.0015
+QUOTES = {'USDC': 'USDC', 'USDT': 'USDC', 'SOL': 'SOL'}
+ALIAS = {'cbBTC': 'BTC', 'WBTC': 'BTC', 'zBTC': 'BTC', 'WETH': 'ETH', 'JitoSOL': 'SOL', 'mSOL': 'SOL', 'jupSOL': 'SOL'}
+CACHE = os.path.join(HERE, 'tracker_data', 'carry_vol.json')
+
+
+def _curl(url, body=None):
+    cmd = ['curl', '-s', '-m', '60', url] + (['-H', 'Content-Type: application/json', '-d', json.dumps(body)] if body else [])
+    try: return json.loads(subprocess.run(cmd, capture_output=True, text=True).stdout)
+    except Exception: return None
+
+
+def universe():
+    U = json.load(open(os.path.join(HERE, 'rotation_universe.json')))
+    ok = {s.split(':')[1]: s for s in U['stocks']}
+    ok.update({s: s for s in U['crypto_business'] + U['chains'] + ['ZEC']})   # ZEC: a long-term plan coin with a perp
+    return ok
+
+
+def perps():
+    out = {}
+    for dex in ('', 'xyz'):
+        d = _curl('https://api.hyperliquid.xyz/info', {"type": "metaAndAssetCtxs", **({"dex": dex} if dex else {})})
+        try:
+            for a, c in zip(d[0]['universe'], d[1]): out[a['name']] = dict(px=float(c['markPx']), funding_h=float(c['funding']))
+        except Exception: pass
+    return out
+
+
+def daily_vol(name, quote_perp=None):
+    """Daily volatility of the pair (token / quote) from 30 daily candles; cached for a day."""
+    C = {}
+    try: C = json.load(open(CACHE))
+    except Exception: pass
+    key = f'{name}/{quote_perp}'
+    if key in C and time.time() - C[key]['t'] < 86400: return C[key]['vol']
+    end = int(time.time() * 1000); start = end - 31 * 86400 * 1000
+
+    def closes(n):
+        d = _curl('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": n, "interval": "1d", "startTime": start, "endTime": end}})
+        return {c['t']: float(c['c']) for c in d} if isinstance(d, list) else {}
+    a = closes(name); b = closes(quote_perp) if quote_perp else None
+    ts = sorted(t for t in a if b is None or t in b)
+    px = [a[t] / (b[t] if b else 1) for t in ts]
+    rets = [math.log(px[i] / px[i - 1]) for i in range(1, len(px))]
+    if len(rets) < 10: return None
+    m = sum(rets) / len(rets); vol = math.sqrt(sum((r - m) ** 2 for r in rets) / (len(rets) - 1))
+    C[key] = dict(t=time.time(), vol=vol); os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w'))
+    return vol
+
+
+def candidates(lend_apy):
+    U = universe(); P = perps()
+    d = _curl('https://dlmm.datapi.meteora.ag/pools?page=1&page_size=1000')
+    rows = d.get('data', []) if isinstance(d, dict) else []
+    out = []
+    for r in rows:
+        if r.get('is_blacklisted') or (r.get('tvl') or 0) < MIN_TVL: continue
+        x, y = r['token_x'].get('symbol', ''), r['token_y'].get('symbol', '')
+        flip = x in QUOTES and y not in QUOTES
+        tok, q = (y, x) if flip else (x, y)
+        if q not in QUOTES: continue
+        base = ALIAS.get(tok, tok[:-1] if tok.endswith('x') and tok[:-1] in U else tok)
+        if base not in U or base == 'SOL' and QUOTES[q] == 'SOL': continue
+        perp = U[base]; qperp = 'SOL' if QUOTES[q] == 'SOL' else None
+        if perp not in P or (qperp and qperp not in P): continue
+        tvl = float(r['tvl']); f = r.get('fees') or {}
+        fee_apr = min(float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)) * 365 / (tvl + CAP)
+        vol = daily_vol(perp, qperp)
+        if vol is None: continue
+        hedge_loss = vol ** 2 / 8 * 365
+        funding = 0.5 * P[perp]['funding_h'] * 8760 + (0.5 * P[qperp]['funding_h'] * 8760 if qperp else 0)
+        net = fee_apr + funding - hedge_loss - 365 * TAKER * 0.1
+        out.append(dict(pool=r['address'], name=r['name'], perp=perp, qperp=qperp, flip=flip, tvl=round(tvl), fee_apr=fee_apr,
+                        funding=funding, hedge_loss=hedge_loss, net=net, price=float(r['current_price'])))
+    out.sort(key=lambda c: -c['net'])
+    return out, P
+
+
+def _pool(addr):
+    return _curl(f'https://dlmm.datapi.meteora.ag/pools/{addr}')
+
+
+def _usd_price(h, P):
+    """Token price in USD from the hedge perps (keeps the LP and the shorts on the same prices)."""
+    return P[h['perp']]['px'], (P[h['qperp']]['px'] if h['qperp'] else 1.0)
+
+
+def run(state, lend_apy):
+    B = state.setdefault('carry_book', dict(start=int(time.time()) // 3600 * 3600, val=CAP, hold=None, last_t=None, skip={}, days={}, log=[]))
+    now = int(time.time()) // 3600 * 3600; notes = []
+    if B['last_t'] == now: return notes
+    hours = min(6, (now - B['last_t']) // 3600) if B['last_t'] else 0
+    h = B['hold']; P = None
+    v0 = B['val']
+    # 1. mark the current holding to market
+    if hours and h:
+        P = perps(); pl = _pool(h['pool'])
+        if h['perp'] in P and (not h['qperp'] or h['qperp'] in P) and pl and pl.get('tvl'):
+            px, pq = _usd_price(h, P)
+            lp = h['lp'] * math.sqrt(px / h['px'] * pq / h['pq'])
+            fees = float((pl.get('fees') or {}).get('4h') or 0) / 4 * hours * lp / (float(pl['tvl']) + lp)
+            short = -h['sx'] * (px - h['px']) - h['sq'] * (pq - h['pq'])
+            fund = h['sx'] * px * P[h['perp']]['funding_h'] * hours + (h['sq'] * pq * P[h['qperp']]['funding_h'] * hours if h['qperp'] else 0)
+            h.update(lp=lp + fees, px=px, pq=pq); h['fees'] += fees; h['funding'] += fund
+            h['margin'] += short + fund
+            B['val'] = h['lp'] + h['margin']
+            if now - h['resized'] >= 86400:                  # daily: shorts = the pool's two halves again
+                nx, nq = h['lp'] / 2 / px, (h['lp'] / 2 / pq if h['qperp'] else 0)
+                cost = (abs(nx - h['sx']) * px + abs(nq - h['sq']) * pq) * TAKER
+                h['margin'] -= cost; B['val'] -= cost; h.update(sx=nx, sq=nq, resized=now)
+    elif hours:
+        B['val'] *= (1 + lend_apy / 8760) ** hours
+    # 2. safety: a holding down more than 0.5% of the book since entry goes to lending and is skipped for 24h
+    if h and B['val'] - h['entry_val'] < -STOP_FRAC * CAP:
+        notes.append(f"[carry] left {h['name']}: down ${h['entry_val'] - B['val']:.2f} since entry, safety exit to lending")
+        B['skip'][h['pool']] = now + 86400; B['val'] *= 1 - POOL_COST - TAKER; B['hold'] = h = None
+    # 3. choose
+    C, P = candidates(lend_apy)
+    C = [c for c in C if B['skip'].get(c['pool'], 0) < now]
+    best = C[0] if C and C[0]['net'] >= 3 * lend_apy else None
+    cur = next((c for c in C if h and c['pool'] == h['pool']), None)
+    cur_net = cur['net'] if cur else (lend_apy if not h else -1)
+    if best and (not h or best['pool'] != h['pool']) and best['net'] - cur_net >= SWITCH_PTS:
+        if h: B['val'] *= 1 - POOL_COST - 2 * TAKER
+        v = B['val'] * (1 - POOL_COST - TAKER)
+        px, pq = P[best['perp']]['px'], (P[best['qperp']]['px'] if best['qperp'] else 1.0)
+        lp = v * 0.8                                         # 20% kept as perp margin (shorts at ~1.25x leverage on the hedge)
+        B['hold'] = h = dict(pool=best['pool'], name=best['name'], perp=best['perp'], qperp=best['qperp'], lp=lp, margin=v - lp,
+                             px=px, pq=pq, sx=lp / 2 / px, sq=(lp / 2 / pq if best['qperp'] else 0), resized=now, since=now,
+                             entry_val=v, fees=0.0, funding=0.0, exp=best['net'])
+        B['val'] = v
+        notes.append(f"[carry] into {best['name']} LP + hedge: expected {best['net']:.0%} APR (fees {best['fee_apr']:.0%}, funding "
+                     f"{best['funding']:+.0%}, hedging loss -{best['hedge_loss']:.0%})")
+    elif not best and h:
+        B['val'] *= 1 - POOL_COST - 2 * TAKER
+        notes.append(f"[carry] left {h['name']}: nothing pays 3x lending, back to USDC lending"); B['hold'] = h = None
+    day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))   # costs of moving count in the day's P&L too
+    B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
+    B['last_t'] = now; B['top'] = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in c.items() if k in ('name', 'net', 'fee_apr', 'funding', 'hedge_loss', 'tvl')} for c in C[:5]]
+    B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), hold=h and h['name'])])[-24 * 60:]
+    return notes
+
+
+def lines(state):
+    B = state.get('carry_book')
+    if not B: return ['Not started yet.']
+    days = max(1 / 24, (B['last_t'] - B['start']) / 86400) if B.get('last_t') else 1 / 24
+    pnl = B['val'] - CAP; h = B.get('hold')
+    L = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({pnl:+.2f} over {days:.1f} days{', %+.2f/day' % (pnl / days) if days >= 1 else ''}; target +${TARGET_DAY:.2f}/day, never down). "
+         f"Now: {('%s LP + hedge (fees $%.2f, funding $%+.2f, expected %.0f%% APR)' % (h['name'], h['fees'], h['funding'], h['exp'] * 100)) if h else 'USDC lending'}.",
+         'Rule: hold the market-neutral pool (fees + funding - hedging loss) that pays most among legitimate-business pools with a perp hedge, '
+         'else USDC lending; switch at +30 points APR; safety exit at -0.5%.', '']
+    if B.get('days'):
+        L += ['| Day | P&L | Target met |', '|---|---|---|'] + [f"| {d} | ${v:+.2f} | {'yes' if v >= TARGET_DAY else 'no'} |" for d, v in sorted(B['days'].items())[-7:]] + ['']
+    if B.get('top'):
+        L += ['Best candidates now:', '', '| Pool | Expected net APR | Fees | Funding | Hedging loss | TVL |', '|---|---|---|---|---|---|']
+        L += [f"| {c['name']} | {c['net']:.0%} | {c['fee_apr']:.0%} | {c['funding']:+.0%} | -{c['hedge_loss']:.0%} | ${c['tvl']:,} |" for c in B['top']]
+    return L
+
+
+if __name__ == '__main__':
+    C, _ = candidates(0.055)
+    for c in C[:15]:
+        print(f"{c['name']:18} net {c['net']:6.0%}  fees {c['fee_apr']:6.0%}  funding {c['funding']:+5.0%}  hedge loss -{c['hedge_loss']:4.0%}  tvl ${c['tvl']:,}")

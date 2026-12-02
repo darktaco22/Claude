@@ -1065,3 +1065,9 @@ Variants added later now join already-open shadows; segment report tolerates row
 - attention_lp.py now follows BRK.Bx (LP and spot; SOL-paired with no Berkshire perp, LP value ~ sqrt(Px*Py) in USD) and ZEC (LP, LP + short on the main ZEC perp, spot) next to ANT.
 - Exit rule changed from "24h volume < 2x TVL" (which took ZEC out of a 120% APR pool) to a daily-switchable rule: leave the pool when the last 4h of fees fall below 3x the lending rate, and come back above 5x.
 - Plan: if ZEC LP + hedge beats the hedged ZEC coin book over the next days, move the hedged part of each coin book into its own LP + hedge whenever the pool pays more than 3x lending (the same daily vehicle choice as the rotation).
+
+## 2026-12-02 01:30 Carry book: $1/day target without price risk (owner's request)
+- Owner: the long-term side should make at least $1/day and not lose anything. On $1,000 that is ~37% APR, about 7x lending. Nothing guarantees it. The closest thing is pool fees on busy pools with the price hedged on Hyperliquid.
+- carry_book.py (hourly in tracker.py, paper $1,000) scores every Meteora pool with TVL >= $300k, paired with USDC or SOL, whose token is a legitimate business with a perp. Expected net APR = fees (lower of 4h and 24h) + funding on the shorts - hedging loss (variance/8 per day from 30 days of candles) - resize costs. It holds the best pool or lends, switches only at +30 points of APR, and takes a safety exit at -0.5% since entry (that pool is skipped for 24h).
+- First reading (01:30): ANT-USDC 199% net, SOL-HYPE 124%, SPCX-SOL 121%, ZEC-USDC 107%, SOL-USDC 63%. Seven pools clear the 37% target. Entering cost ~$1.95 (pool 0.15% + perp 0.045%).
+- Caveats: DLMM liquidity is concentrated, so real fees and real hedging loss can both run above the full-range estimate. Fee rates fade when attention moves. Funding can flip. The daily table in status.md shows whether the target is met each day.
