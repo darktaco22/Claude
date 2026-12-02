@@ -48,7 +48,10 @@ def unhedged_candidates():
         f1, f30 = float(f.get('1h') or 0) * 24, float(f.get('30m') or 0) * 48
         out.append(dict(pool=r['address'], name=r['name'], flip=flip, quote=CB.QUOTES[q], tvl=round(tvl), f1=f1, f30=f30,
                         fee_apr=min(f4, f24) * 365 / (tvl + CB.CAP), f4=f4, f24=f24, net=min(f4, f24) * 365 / (tvl + CB.CAP),
-                        net_now=min(f1, f4) * 365 / (tvl + CB.CAP)))
+                        net_now=min(f1, f4) * 365 / (tvl + CB.CAP),
+                        # trend lab 12-02 14:04: a spike's first hour (last hour > 1.5x the 24h pace) ranked on that hour
+                        # instead of min(1h, 4h), which hid NVDA-USDC (Huang story, 1h 4.9x: 143% APR shown as 36%)
+                        net_spike=(f1 if f1 > 1.5 * f24 else min(f1, f4)) * 365 / (tvl + CB.CAP)))
     out.sort(key=lambda c: -c['net'])
     _LAST['uc'] = out
     return out
@@ -85,7 +88,8 @@ def held_cand(h, C):
     f1, f30 = float(f.get('1h') or 0) * 24, float(f.get('30m') or 0) * 48
     fee = min(f4, f24) * 365 / (tvl + CB.CAP)
     return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, f1=f1, f30=f30, net=fee,
-                net_now=min(f1, f4) * 365 / (tvl + CB.CAP), off_list=True)   # fees decide stay vs leave
+                net_now=min(f1, f4) * 365 / (tvl + CB.CAP), off_list=True,   # fees decide stay vs leave
+                net_spike=(f1 if f1 > 1.5 * f24 else min(f1, f4)) * 365 / (tvl + CB.CAP))
 
 
 def _usd(pl, flip, quote, sol):
@@ -249,7 +253,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, why, now, c, topics)
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
-    key = 'net_now' if V.get('rank_now') else 'net'
+    key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] if not V.get('block') and (B['cash'] >= 10 or B['holds']) else []

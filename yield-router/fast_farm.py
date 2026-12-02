@@ -29,7 +29,8 @@ def run(topics):
     UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol(); notes = []
     if not UC or not P or not sol: return []
     hot = lambda c: CV.topic_score(topics, LO.tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']
-    CV.step('fast farm', dict(**LO.ATT_V, entry_ok=hot), B, now, hours, LEND, [], UC, P, sol, notes, topics, None)
+    # trend lab 12-02: A/B vs the operator's 5-min farm (same rules), ranking a spike's first hour on that hour (spike_rank)
+    CV.step('fast farm', dict(**LO.ATT_V, entry_ok=hot, spike_rank=True), B, now, hours, LEND, [], UC, P, sol, notes, topics, None)
     B['last_t'] = now
     B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), holds=[h['name'] for h in B['holds']])])[-2000:]
     json.dump(B, open(F, 'w'))

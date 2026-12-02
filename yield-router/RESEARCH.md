@@ -1401,3 +1401,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   gives each viral shadow an outcome within ~24h (no wait for all 12 variants); conditions: views tier, post age,
   coin 1h move, cap tier, serial launcher waived, rising vs dipping; refreshed every scan in live_paper; journal section.
   Test found Pois linking a 434-day-old 8.7M-view post: viral watch now requires posts < 72h old to buy (still shadowed).
+
+## 2026-12-02 trend lab 14:04
+- Runners logged today: 9 (Jellykit +38,996%, Warren +2,317%, SLOP, geeg, VIDA, ALLINU, DELIA, CLAUDIA picked and
+  passed); FOLD bought 13:53 via the description-post fix. Pulse found 9 topics before the full scans (spotify
+  wrapped reached the scan 3 min later; the rest not yet in a scan's top 6). Warren (Buffett coin) shows NO TOPIC in
+  the post-mortem although 'warren buffett' is the #1 topic: check runner_postmortem's matcher next.
+- Long-term: story pools spiking now (NVDA-USDC 4.9x on the Huang story, GOOGL-USDC 8.0x) were ranked at 36% / 55%
+  because net_now = min(1h, 4h) fee pace hides a spike's first hour (their last hour pays 143% / 175%). No fee
+  history exists to replay, so instead of changing the real farm: carry_variants adds net_spike (a pool whose last
+  hour > 1.5x its 24h pace is ranked on that hour) and the $1,000 research twin (fast_farm) uses it (spike_rank)
+  while the operator's 5-min farm keeps min(1h, 4h): a live A/B. Keep the winner after >= 3 story spikes.
+- Books today: operator -$7.67 (handover to the 5-min farm still pending), 5-min farm -$2.72 (ANT-USDC since 13:27),
+  research twin -$10.84. Trades since 11:00: SIB half +$6.27, ZEC bad-quote sale (reversed by the 13:48 audit), FOLD buy.
