@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (26, autopilot 03:11): v2 scene rebuild + animatic job running (roof build first). Known v2 nits to fix
+  after it: a small point on the helmet crown, rerebrace plates read as fins in the rest pose.
 
 - 2026-12-02 (24, autopilot 02:10): Raid animatic with bears (25 %) reviewed from a contact sheet: works end to end
   (burst, charges, shatters, crane, blast, hatch), but the bigger bears ran past the lens (bear2 0.8 m from the
