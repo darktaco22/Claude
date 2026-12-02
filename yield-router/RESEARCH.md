@@ -1723,3 +1723,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   AICOIN, BUTTHOLE -> Anthropic; STONKMAS -> Christmas). False-link control: 10 of 40 top-traded non-runners linked, all defensible (Berkshire / Nvidia /
   Anthropic stock tokens, which the sweep excludes anyway; Warren, BUFFETT, CLAUDIA, TRUMP). The rate is unchanged in kind. Kept.
 - Launch watch keeps at most 3 coins per topic (Buffett copies had filled all 15 slots).
+
+## 2026-12-02 23:30 — dip entries: stop −30% at ⅔ size (owner: "that's a horrible pnl")
+- Real dip buys since 15:00: ishoespeed +$9.52, UNCRUSTABLES −$7.88, BUFFETT copy −$12.43, Warren −$15.02, AICOIN −$11.92 (STEADY −$1.63 was a false link).
+  1 of 5 won, −$37.73. The shadow evidence (+11% at 20% under the peak) did not hold live.
+- Replay of the 6 real dip buys on 1-min GeckoTerminal candles (half at +25%, 10% trail, 24h): current −20% stop −30% total; −30% stop +5%;
+  buy 35% under the peak −1%; wait for a 5% bounce off the low −75% (it re-bought into the next leg down and missed ishoespeed).
+  The −20% stop sold at the low of normal 20–25% swings (Uncrustables then +23%).
+- Change: DIP stop −0.30, size ×⅔, so the $ at risk per stop-out is unchanged. Open BUFFETT / Huss keep −20% (bought at full size). n=6 is small:
+  re-check after the next 20 real dip buys, and go back to −20% if the wider stop does worse.

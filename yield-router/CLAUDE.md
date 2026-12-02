@@ -160,7 +160,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Owner 12-02 ("it wouldn't have hit a stop loss if you bought it at the bottom"): DIP ENTRIES for every meme buy path
   (fast, low-cap, narrative, viral, second wave, top story, trend watch): a signal is registered (live_paper.open_pos ->
   S['pending']) and bought only when the price is 20% under its peak since the signal (within 12h), rug checks re-run at the
-  fill; exits -20% stop, half at +25%, rest trails 10%, 24h (DIP). Evidence (shadow variants on the same signals): buy at
+  fill; exits half at +25%, rest trails 10%, 24h (DIP). Owner 12-02 23:30 ("that's a horrible pnl": real dip buys 1/5,
+  -$37.73): stop -30% at 2/3 size (same $ at risk); replay of the 6 real dip buys: -20% stop -30% total, -30% stop +5%,
+  35%-under entry -1%, wait-for-bounce -75%. Re-check on the next 20 real dip buys. Evidence (shadow variants on the same signals): buy at
   the signal median -25.7% (n=59); 20% under the peak +11.1% (n=34), with a 10% trail +17.5% (n=36); 10% pullback +10.3%
   (n=43). NIO and runners still buy at once.
 - Owner 12-02 ("watch the trending coins on pump.fun, mostly the hot coins"): pump.fun's list API now 404s, so

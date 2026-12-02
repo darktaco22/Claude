@@ -140,7 +140,10 @@ def deposit(S):
 # the signal (within 12h; rug checks re-run at the fill); exits: -20% stop, half at +25%, rest trails 10%, 24h.
 # NIO (SOL-down) and runners buy at once.
 DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'narrative', 'viral', 'second wave', 'top story', 'trend watch'),
-           stop=-0.20, tp1=0.25, frac=0.5, trail=0.10, max_h=24, max_pending=6)
+           stop=-0.30, size=2 / 3, tp1=0.25, frac=0.5, trail=0.10, max_h=24, max_pending=6)
+# 12-02 23:30 (owner: "that's a horrible pnl"): real dip buys went 1/5 (-$37.73); stop -20% sold right at the low of normal
+# 20-25% swings (Uncrustables then ran +23%). Replay of tonight's 6 dip buys on minute candles: -20% stop -30% total,
+# -30% stop +5%, 35%-under-peak entry -1%, wait-for-5%-bounce -75%. Stop -30% at 2/3 size = the same $ at risk per trade.
 
 
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
@@ -183,7 +186,7 @@ def dip_watch(S):
         if fails:
             event(S, f"dip on {p['sym']} but it no longer passes: {', '.join(fails)} - dropped"); del P[m]; continue
         S['_filling'] = True
-        try: _open_now(S, p['kind'], m, p['sym'], p['usd'], p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]", p['tags'], p['feat'])
+        try: _open_now(S, p['kind'], m, p['sym'], p['usd'] * DIP.get('size', 1.0), p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]", p['tags'], p['feat'])
         finally: S['_filling'] = False
         if m in S['positions']:
             S['positions'][m].update(stop=DIP['stop'], tp1=DIP['tp1'], frac=DIP['frac'], trail=DIP['trail'], tp2=None, max_h=DIP['max_h'], dip=True)
