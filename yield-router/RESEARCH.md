@@ -1698,3 +1698,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - It was also our second BUFFETT that hour (BuffettCoin at 21:02). lead_watch now skips a coin whose symbol we already hold or are waiting on (one coin per name, as in the viral watch).
 - Dip entries today, real: UNCRUSTABLES −$7.88, BUFFETT copy −$12.43. Small sample; the shadow evidence (+11%/+17.5%) stands for now, and the lab checks it.
 - 21:35: the sweep linked wINU ('Wrapped Inu', +2300% 6h) to Spotify Wrapped news. news_hits drops 'inu', so the search was 'wrapped' alone, a word already flagged as too generic. The sweep now counts the name's words the same way news_hits searches them, and wINU was dropped from the watch before any buy.
+
+## 2026-12-02 21:45 — improvement cycle
+- Short-term $913.10 (banked $10.76). Trades since 18:00: Warren −8.12, Mmmmm −1.42, Jellykit −7.95, jobcoin +2.27, STEADY −1.63
+  (false news link, fixed), UNCRUSTABLES −7.88, BUFFETT copy −12.43 (sizing bug, fixed); open: BuffettCoin, ishoespeed (sweep
+  find via the IShowSpeed story). Long-term: coin books $1,098.79 / $1,100 (STONK opened 21:00); operator $993.10 (attention farm
+  +$11.97 in ANT-USDC, NVDA trend long, JUP zone long); carry book $1,004.26 (+$4.26, target met); BRK.Bx attention LP $1,079.31.
+- Matching: "wrapped" is now a GENERIC word (crypto 'wrapped' tokens; 'Pump Wrapped' and 'Wrapped Coin' got linked to Spotify
+  Wrapped). Launch-watch matches made only through an alias need theme_linker.link to confirm them, as the scan does. Test: Pump Wrapped -> none;
+  Spotify Wrapped Inu, BuffettInu still link.
+- runner_postmortem: 9 runners logged, 0 matched a tracked topic in the hourly scan's log (SLOP, Jellykit, Warren, ...). The new runner
+  sweep and launch watch are aimed at exactly this; the lab's next scoreboard measures them.

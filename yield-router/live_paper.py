@@ -461,6 +461,11 @@ def launch_watch(S):
         nw = set(words(v['name'])) | set(words(v['sym'])); flat = ''.join(words(v['name'])) + ' ' + ''.join(words(v['sym']))
         for rank, tp, w in keys:
             if all(x in nw for x in w) or (len(w) > 1 and ''.join(w) in flat):
+                if not set(w) & set(words(tp)):        # alias-only (no topic word in the name): the linker must confirm it,
+                    try:                               # like the scan does ('Wrapped Coin' != Spotify Wrapped, 12-02)
+                        import theme_linker
+                        if not theme_linker.link([dict(mint=m, sym=v['sym'], name=v['name'])], [tp]).get(m): break
+                    except Exception: break
                 LW[m] = dict(t=t0, mint=m, sym=v['sym'] or v['name'][:12], topic=tp, rank=rank, strength=1,
                              why=f"new pump.fun launch '{v['name']}' named after '{' '.join(w)}'")
                 event(S, f"launch watch: {v['name']} ({v['sym']}) launched {age:.0f} min ago, named after #{rank} '{tp}'")

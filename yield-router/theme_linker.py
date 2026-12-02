@@ -22,7 +22,7 @@ STOP4 = set('this that with from have will been they them were what when your mo
 
 GENERIC = set("""meme memes coin coins token tokens official viral video videos trend trends trending news memecoin crypto rage male female
 gen funny cute baby king queen life world dark light song songs girl boy guy guys man men woman women people thing things
-real fake game games time year week today new old big small best good bad""".split())
+real fake game games time year week today new old big small best good bad wrapped wrap""".split())
 
 
 def chains(topics):
