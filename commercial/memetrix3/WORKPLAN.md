@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (57, autopilot 22:10): opening re-render running on r3/r4/r5/r7/r8 (pulled the new EDL 27 min ago;
+  first slices due). Then finish3 -> final, review, send.
 - 2026-12-02 (56): every frame in (sword 255-269 from r6). finish3 dry run with the old opening shots: 59.4 s
   1080p, 4.5 min to finish; flows end to end, consistent grade, audio mean -18 dB / peak -1.6 dB. 276 MB -> bitrate
   capped (crf 20, maxrate 10M) for <100 MB. Waiting on opening 111-345 (r3/r4/r5/r7/r8) then the final finish.
