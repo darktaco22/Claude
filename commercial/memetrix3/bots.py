@@ -47,7 +47,20 @@ def depth(b):
     return d
 
 
+# The user's call (2026-12): the enemies are bear-market bears, not the geometric xyz creatures. Every Polygonal Mind
+# model name now imports a procedural bear enforcer (bears.py) at a size per role; Bot() on a bear's rig returns a
+# mocap-driven bears.BearBot with the same interface. USE_BEARS = False brings the old creatures back.
+USE_BEARS = True
+BEAR_H = {'003_Hexabear_Art': 1.95, '011_Rectashark_Art': 1.75, '026_Tribird_Art': 1.55}
+
+
 class Bot:
+    def __new__(cls, arm, kind='bot', seed=0):
+        if arm.get('bear'):
+            import bears
+            return bears.BearBot(arm, kind, seed)
+        return super().__new__(cls)
+
     def __init__(self, arm, kind='bot', seed=0):
         self.arm, self.kind = arm, kind
         self.cls = {}
@@ -160,6 +173,9 @@ def import_bot(name, loc=(0, 0, 0), yaw=0.0, height=1.2, coll=None, eye=True):
     """Import a Polygonal Mind xyz creature as a Liquidator: drop the proxy sphere, scale it to `height`, stand it
     on the floor at loc facing `yaw`, and give it a glowing red sell-eye (the brightest front-facing faces of its
     texture: the eye whites in this art style). Returns (armature, mesh)."""
+    if USE_BEARS:
+        import bears
+        return bears.import_bear(loc, yaw, height=BEAR_H.get(name, 1.85), coll=coll)
     import os as _os
     d = _os.path.join(_os.environ.get('W', _os.path.expanduser('~/mx_work')), 'ext3', 'pm', 'xyz')
     path = _os.path.join(d, name + '.glb')

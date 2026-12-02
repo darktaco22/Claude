@@ -67,9 +67,20 @@ the checks below. Never ask the user to review intermediate work.
        reviewed frame by frame.
 6. [ ] Maglev station + train roof fight (needs a procedural train), then Neon Shrine, Street, Sky Docks,
        Exchange, Crystal Desert, in script order.
+2b. [~] Bear-market bears replace the geometric xyz bots everywhere (user, 2026-12-02: "Bears fit what's going on
+       right now"): bears.py (procedural bear on the humanoid rig, riot helmet, SELL visor, skin-cut vest), mocap
+       BearBot; bots.import_bot/Bot dispatch to them (USE_BEARS). Re-run raid/roof/sword builds + review, animatics.
 7. [~] Sound (seq 1 v1 done): real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
+
+- 2026-12-02 (23, autopilot 01:10): Bears in. bears.py builds a 1.5-1.95 m bear enforcer (metaball body skinned to a
+  copy of giga_rig, helmet + scrolling SELL visor, vest cut from its own skin by plane bisects, shoulder pads), all
+  joined into one skinned mesh so meet/shatter/slice_bot work unchanged (tested: 26 shards, clean slice). BearBot
+  drives it with mocap in place (run loop, guard idle, a haymaker/hook/jab-cross/uppercut lunge whose strike frame
+  lands on the lunge time). Every old model name now imports a bear (bots.USE_BEARS); diving birds became pouncing
+  bears from the floor/roof. Known: face reads weakly under the helmet; no claws yet. NEXT: check raid/roof BEAT
+  first-contact reports, contact close-ups, re-review, re-render animatics.
 
 - 2026-12-02 (22, autopilot 00:10): Swordcat cuts fixed: all six were "body touched first" (0.24-1.26 m) because
   the fencing clips hold the blade at 1.0-1.7 m and walking bots passed under it into his legs -> every bot pounces

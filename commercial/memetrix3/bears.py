@@ -322,3 +322,204 @@ def _gear(arm, name, H, coll, hc=None, skull_r=None):
             col.objects.unlink(sp)
         c.objects.link(sp)
         _on_bone(sp, arm, sd + 'Arm')
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Drop-in replacement for the glTF bots: import_bear() returns (armature, one skinned mesh) like bots.import_bot, and
+# BearBot has Bot's interface (cycle / lunge / recoil / bake) but drives the humanoid rig with mocap, in place: the
+# armature object is the root that bots.meet / bots.run_to move, so the clips' own travel is dropped.
+
+def _ensure_rig(rig='giga_rig'):
+    if rig in bpy.data.objects:
+        return bpy.data.objects[rig]
+    import shutil
+    lib = os.path.join(os.environ.get('W', os.path.expanduser('~/mx_work')), 'bear_src.blend')
+    if not os.path.exists(lib):                       # loading from the open file itself crashes Blender: use a copy
+        shutil.copy(os.path.join(os.path.dirname(lib), 'chars.blend'), lib)
+    with bpy.data.libraries.load(lib, link=False) as (src, dst):
+        dst.objects = [rig]
+    ob = dst.objects[0]
+    ob.animation_data_clear()
+    return ob                                             # not linked to the scene: only copied from
+
+
+def _join_skinned(arm, name):
+    """Everything on the bear (skin, vest, rigid gear on bones) as ONE mesh skinned to `arm`, so shatter/slice and
+    first-contact tests see the whole silhouette."""
+    vl = bpy.context.view_layer
+    parts = [c for c in arm.children if c.type == 'MESH']
+    body = next(c for c in parts if c.name.endswith('_body'))
+    for ob in parts:
+        if ob.parent_type == 'BONE':                         # rigid gear: weight every vertex to its bone
+            bone = ob.parent_bone
+            mw = ob.matrix_world.copy()
+            ob.parent, ob.parent_type = None, 'OBJECT'
+            ob.matrix_world = mw
+            g = ob.vertex_groups.new(name=bone)
+            g.add(range(len(ob.data.vertices)), 1.0, 'REPLACE')
+        else:                                                # the vest: bake its offset / thickness / bevel at rest
+            for m in list(ob.modifiers):
+                if m.type == 'ARMATURE':
+                    m.show_viewport = False
+            vl.update()
+            dg = bpy.context.evaluated_depsgraph_get()
+            me = bpy.data.meshes.new_from_object(ob.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg)
+            if ob is not body:
+                old = ob.data
+                ob.modifiers.clear()
+                ob.data = me
+                bpy.data.meshes.remove(old)
+            for m in ob.modifiers:
+                m.show_viewport = True
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    for ob in parts:
+        if not ob.visible_get():
+            ob.hide_set(False)
+        ob.select_set(True)
+    vl.objects.active = body
+    bpy.ops.object.join()
+    body.name = name + '_mesh'
+    if body.parent is not arm:
+        body.parent = arm
+    if not any(m.type == 'ARMATURE' for m in body.modifiers):
+        body.modifiers.new('rig', 'ARMATURE').object = arm
+    return body
+
+
+def import_bear(loc=(0, 0, 0), yaw=0.0, height=2.0, coll=None, name=None, seed=0):
+    """A bear-market enforcer standing at loc facing yaw (0 = -Y like the bots). Returns (armature, mesh)."""
+    import_bear.n = getattr(import_bear, 'n', 0) + 1
+    name = name or 'bear%d' % import_bear.n
+    src = _ensure_rig('giga_rig')
+    linked = src.name in bpy.context.scene.objects
+    if not linked:
+        bpy.context.scene.collection.objects.link(src)
+    rest = src.data.pose_position
+    src.data.pose_position = 'REST'
+    arm = build_bear(name, src.name, 1.3, (0, 0, 0), coll=None)
+    src.data.pose_position = rest
+    if not linked:
+        bpy.context.scene.collection.objects.unlink(src)
+    arm.data.pose_position = 'REST'
+    mesh = _join_skinned(arm, name)
+    bpy.context.view_layer.update()
+    zs = [(mesh.matrix_world @ v.co).z for v in mesh.data.vertices]
+    k = height / max(1e-6, max(zs) - min(zs))
+    arm.scale = arm.scale * k
+    arm.location = Vector(loc) - Vector((0, 0, min(zs) * k))
+    arm.rotation_mode = 'XYZ'
+    arm['rz0'] = arm.rotation_euler.z
+    arm.rotation_euler.z += yaw
+    arm.data.pose_position = 'POSE'
+    for pb in arm.pose.bones:
+        pb.rotation_mode = 'QUATERNION'
+    if coll is not None:
+        for o in [arm, mesh]:
+            for u in list(o.users_collection):
+                u.objects.unlink(o)
+            coll.objects.link(o)
+    arm['bear'] = True
+    return arm, mesh
+
+
+class BearBot:
+    """Bot's interface on mocap: cycle(t0, t1, gait) loops 'run' (or 'guard' for idle), lunge(t) plays a swipe whose
+    strike frame lands on t, recoil(t) a short stagger. Bone rotations only (plus hips height)."""
+    GAIT = {'run': 'run', 'walk': 'run', 'fly': 'run', 'idle': 'guard'}
+    STRIKES = ('haymaker', 'hook', 'jab_cross', 'uppercut')
+
+    def __init__(self, arm, kind='bear', seed=0):
+        import choreo
+        self.arm, self.kind, self.seed = arm, kind, seed
+        self.cycles, self.events = [], []
+        self.choreo = choreo
+
+    def cycle(self, t0, t1, gait='walk', speed=1.0):
+        self.cycles.append((t0, t1, gait, speed))
+
+    def lunge(self, t, power=1.0):
+        self.events.append((t, 'lunge', power))
+
+    def recoil(self, t, power=1.0):
+        self.events.append((t, 'recoil', power))
+
+    def _clip(self, move):
+        return self.choreo.clip(self.arm, move)
+
+    def _layers(self, t):
+        """[(fade, clip, index)] active at t: each later layer is blended over the ones before it by its fade."""
+        out = []
+        base = None
+        for t0, t1, g, sp in self.cycles:
+            if t0 - 0.2 <= t <= t1 + 0.2:
+                base = (self._clip(self.GAIT.get(g, 'run')), (t - t0) * sp, t0, t1)
+        if base is None:
+            base = (self._clip('guard'), t, None, None)
+        c, u, _, _ = base
+        n = c.n - 1
+        idx = int(round(u * 30 + self.seed * 7)) % max(1, n)       # loop (the clips are cyclic enough at 30 fps)
+        out.append([1.0, c, idx])
+        for te, k, p in self.events:
+            mv = self.STRIKES[self.seed % len(self.STRIKES)] if k == 'lunge' else 'guard'
+            c2 = self._clip(mv)
+            s = c2.strike if (k == 'lunge' and c2.strike is not None) else 0
+            i2 = s + int(round((t - te) * 30))
+            if k == 'lunge':
+                w = min(1.0, max(0.0, (i2 + 1) / 6.0)) if i2 < s else 1.0
+                if i2 < 0 or i2 >= c2.n + 6:
+                    continue
+            else:
+                continue
+            out.append([w, c2, min(i2, c2.n - 1)])        # w: how far this layer covers the ones before
+        return out
+
+    def pose(self, t):
+        from mathutils import Quaternion
+        hb = self.arm.data.bones[PRE + 'Hips']
+        acc_r, acc_z, acc_l = None, 0.0, {}
+        for w, c, i in self._layers(t):
+            hr, hp, loc = c.at(i)
+            q = (hb.matrix_local.to_3x3().inverted() @ hr).to_quaternion()
+            if acc_r is None:
+                acc_r, acc_z, acc_l = q, hp.z, {k: v.copy() for k, v in loc.items()}
+                continue
+            acc_r = acc_r.slerp(q if acc_r.dot(q) >= 0 else -q, w)
+            acc_z += (hp.z - acc_z) * w
+            for bn, lq in loc.items():
+                a = acc_l.get(bn)
+                acc_l[bn] = lq.copy() if a is None else a.slerp(lq if a.dot(lq) >= 0 else -lq, w)
+        hz = Vector((hb.head_local.x, hb.head_local.y, acc_z))
+        lw = hb.matrix_local.to_3x3().inverted() @ (hz - hb.head_local)
+        return acc_r or Quaternion(), lw, acc_l
+
+    def bake(self, t0, t1, name=None):
+        act = bpy.data.actions.new(name or (self.arm.name + ':bear'))
+        fcs = {}
+        prev = {}
+        hb = PRE + 'Hips'
+
+        def put(path, i, grp, f, v):
+            key = (path, i)
+            if key not in fcs:
+                fcs[key] = act.fcurves.new(path, index=i, action_group=grp)
+            fcs[key].keyframe_points.insert(f, v, options={'FAST'})
+        for fr in range(int(t0 * 30), int(t1 * 30) + 1):
+            hq, lw, loc = self.pose(fr / 30.0)
+            vals = dict(loc)
+            vals[hb] = hq
+            for k, v in vals.items():
+                if k not in self.arm.pose.bones:
+                    continue
+                if k in prev and prev[k].dot(v) < 0:
+                    v = -v
+                prev[k] = v
+                for i in range(4):
+                    put('pose.bones["%s"].rotation_quaternion' % k, i, k, fr + 1, v[i])
+            for i in range(3):
+                put('pose.bones["%s"].location' % hb, i, hb, fr + 1, lw[i])
+        for c in act.fcurves:
+            c.update()
+        self.arm.animation_data_create()
+        self.arm.animation_data.action = act
+        return act

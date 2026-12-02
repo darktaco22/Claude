@@ -25,8 +25,8 @@ ROUTES = {          # run-in paths from the burst shutter (bots appear there), b
     'bear2': [SHUTTER, (-9.2, -3.0), (-3.1, -3.0)],
     'bear3': [SHUTTER, (-9.2, -6.5), (1.5, -6.6)],
     'shark': [SHUTTER, (-9.2, 0.0), (-3.1, 0.0)],
-    'bird1': [SHUTTER + (2.0,), (-7.0, -2.5, 4.6), (-3.0, 2.0, 4.0)],
-    'bird2': [SHUTTER + (2.0,), (-6.0, -5.5, 4.8), (2.0, -4.0, 4.4)],
+    'bird1': [SHUTTER, (-7.0, -2.5), (-3.0, 2.0)],          # (bears now: they run in and pounce)
+    'bird2': [SHUTTER, (-6.0, -5.5), (2.0, -4.0)],
 }
 BEATS = []
 SIZE = {'003_Hexabear_Art': 1.25, '011_Rectashark_Art': 0.75, '026_Tribird_Art': 0.6}          # (fighter name, segment, limb, bot model, start, arc, label)
@@ -63,7 +63,7 @@ def build():
     BEATS.append(('anon', s, 'LeftFoot', '011_Rectashark_Art', sh, 0.0, 'shark spin kick'))
     A.then('guard')
     # --- Michi: wakes into a guard, a bird swoops from the north-west, high kick; side flip; a jump kick at the second
-    bd1, bd2 = (-1.8, 3.2, 3.2), (4.6, 3.4, 3.4)
+    bd1, bd2 = (-1.8, 3.2, 0.0), (4.6, 3.4, 0.0)       # pouncing bears (were diving birds)
     M.play(T0 + 0.0, 'guard', at=MICHI_AT, face=face(MICHI_AT, bd1))
     s = M.play(T0 + 1.8, 'high_kick', face=face(MICHI_AT, bd1))
     BEATS.append(('michi', s, 'RightFoot', '026_Tribird_Art', bd1, 0.8, 'bird1 high kick'))
