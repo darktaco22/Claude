@@ -41,3 +41,58 @@ def lines():
     out = [f"fast farm ${B['val']:,.2f} ({B['val'] - CAP:+.2f}{', %+.2f/day' % ((B['val'] - CAP) / d) if d >= 1 else ''}) in "
            + (', '.join(h['name'] for h in B['holds']) or 'lending')]
     return out + [f"  {k}: ${v:+.2f}" for k, v in sorted(B['days'].items())[-7:]]
+
+
+# ---------- The operator's attention farm, every 5 minutes (owner 12-02: "Yes" to moving it into the live loop, after
+# "whatever has the attention receives the volume"). The hourly operator (GitHub Action) gets into a news pool up to an
+# hour late; this book IS the operator's attention farm from now on. It starts with 70% of the operator's value (its
+# spike share); the operator's next hourly run takes that capital out of its own book once (lt_operator.fast_att) and
+# from then on counts this book's value. Rules: the operator's (ATT_V: story or trading spike, SOL-paired pools get a
+# SOL short, fade exit, profit give-back, 8% stop, learning gate), plus the lead-story preference and rotation into a
+# clearly bigger story. The operator's profit-lock pause (derisk_until) is honoured. State: live/op_attention.json.
+OPF = os.path.join(HERE, 'live', 'op_attention.json')
+OP_SHARE = 0.7
+
+
+def op_load():
+    try: return json.load(open(OPF))
+    except Exception: return None
+
+
+def op_state():
+    try: return json.load(open(os.path.join(HERE, 'tracker_data', 'state.json'))).get('lt_operator') or {}
+    except Exception: return {}
+
+
+def run_operator(topics):
+    B = op_load(); now = int(time.time()); O = op_state()
+    if B is None:
+        if not O: return []
+        cap = round(OP_SHARE * LO.value(O), 2)
+        B = dict(start=now, capital=cap, val=cap, cash=cap, holds=[], last_t=None, skip={}, days={}, log=[], closed=[])
+        json.dump(B, open(OPF, 'w'))
+        return [f"[operator attention 5m] started with ${cap:,.2f} (70% of the operator's ${LO.value(O):,.2f}); the operator hands it over on its next hourly run"]
+    if B['last_t'] and now - B['last_t'] < EVERY: return []
+    hours = min((now - B['last_t']) / 3600, 6) if B['last_t'] else 0
+    UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol(); notes = []
+    if not UC or not P or not sol: return []
+    derisk = O.get('derisk_until', 0) > now
+    hot = lambda c: CV.topic_score(topics, LO.tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']
+    L = LO.lead_story(topics, UC, P); lead = L[2] if L else None
+    for h in list(B['holds']):            # a clearly bigger story with a paying pool: rotate into it (operator rule)
+        cur = next((c for c in UC if c['pool'] == h['pool']), None) or CV.held_cand(h, UC) or {}
+        if lead and lead['pool'] != h['pool'] and lead.get('net_now', lead['net']) >= 5 * LEND \
+                and lead.get('net_now', lead['net']) >= 0.5 * cur.get('net_now', cur.get('net', 0)) \
+                and CV.topic_score(topics, LO.tok(h['name'])) * LO.TREND['beat'] < L[1]:
+            out = (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
+            B['holds'].remove(h); B['cash'] += out; B['skip'][h['pool']] = now + 6 * 3600
+            CV.record(B, 'operator attention 5m', h, out, f"rotated to '{L[0]}'", now, cur, topics)
+            notes.append(f"[operator attention 5m] rotated out of {h['name']} into the bigger story '{L[0]}' ({lead['name']})")
+    prefer = (lead['pool'] if lead and not B['holds'] and B['skip'].get(lead['pool'], 0) < now
+              and lead.get('net_now', lead['net']) >= 3 * LEND else None)
+    entry_ok = (lambda c: c['pool'] == prefer) if prefer else hot
+    CV.step('operator attention 5m', dict(**LO.ATT_V, entry_ok=entry_ok, block=derisk), B, now, hours, LEND, [], UC, P, sol, notes, topics, None)
+    B['last_t'] = now
+    B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), holds=[h['name'] for h in B['holds']])])[-2000:]
+    json.dump(B, open(OPF, 'w'))
+    return notes

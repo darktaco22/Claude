@@ -1339,3 +1339,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   re-fire also paused the risky parts until 18:00, and the cash it freed arrived after that hour's redeploy step.
   The pause came from the bug, so fix_1202c lifts it. Dry run: next hour redeploys (SOL-HYPE attention LP + SOL
   short, SOL-HYPE hedged LP, a JUP support long), cash $0.
+
+## 2026-12-02 14:30 operator attention farm moves to the 5-minute loop (owner: "Yes")
+- Why: whatever has the attention gets the volume, and a news pool pays most in its first hour; the hourly operator
+  enters up to an hour late. fast_farm.run_operator runs the operator's attention rules every 5 min in live_paper
+  (lead-story preference, rotation into a clearly bigger story, fade/give-back exits, 8% stop, learning gate,
+  operator profit-lock pause honoured). Book: live/op_attention.json, $694.19 = 70% of the operator's $991.70.
+- Handover: the operator's next hourly run closes its own attention holdings (recorded), pays the capital from
+  cash/hedged farm (anything it cannot free is 'owed' and settled from later cash), then counts the 5-min book in
+  value() and stops running its own attention farm. Dry run on copies: value $991.70 -> $993.28 after the handover
+  (marks), no double counting; status line shows the 5-min book. audit.py checks it (stale > 30 min, owed).

@@ -152,6 +152,18 @@ def run(state, lend_apy):
     att = [c for c in UC if hot(c)]
     derisk = O.get('derisk_until', 0) > now
     FA0 = O['farm_attention']
+    B5 = fast_att()
+    if B5 and not O.get('fast_att'):      # hand the attention farm over to the 5-minute book (owner 12-02): once, its capital
+        for h in list(FA0['holds']):
+            out = (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
+            FA0['holds'].remove(h); FA0['cash'] += out; CV.record(FA0, 'operator attention', h, out, 'handed to the 5-minute farm', now)
+        O['cash'] += FA0['cash']; FA0['cash'] = 0.0
+        if O['cash'] < B5['capital']: free_cash(O, B5['capital'] - O['cash'], now, notes)
+        short = max(0.0, B5['capital'] - O['cash'])          # anything we could not free (trend margin) is owed from cash later
+        O['cash'] -= B5['capital'] - short; O['fast_att'] = B5['capital']; O['fast_att_owed'] = round(short, 2)
+        notes.append(f"[operator] attention farm now runs every 5 min in the live trader with ${B5['capital']:,.2f}" + (f" (${short:.2f} owed)" if short else ''))
+    if O.get('fast_att_owed', 0) > 0 and O['cash'] > 0:     # settle what could not be freed at handover
+        pay = min(O['cash'], O['fast_att_owed']); O['cash'] -= pay; O['fast_att_owed'] = round(O['fast_att_owed'] - pay, 2)
     for h in list(FA0['holds']):          # a clearly bigger story with a paying pool: rotate the attention farm into it
         cur = next((c for c in UC if c['pool'] == h['pool']), None) or CV.held_cand(h, UC) or {}
         if lead_pool and lead_pool['pool'] != h['pool'] and lead_pool.get('net_now', lead_pool['net']) >= 5 * lend_apy \
@@ -171,7 +183,7 @@ def run(state, lend_apy):
     FA, FH = O['farm_attention'], O['farm_hedged']
     best_net = max([c['net'] for c in HC[:1]] + [0])
     top = max(att, key=lambda c: c.get('net_now', c['net']), default=None)
-    if top and not derisk and FA['skip'].get(top['pool'], 0) < now and top.get('net_now', top['net']) >= 3 * lend_apy:
+    if top and not derisk and not O.get('fast_att') and FA['skip'].get(top['pool'], 0) < now and top.get('net_now', top['net']) >= 3 * lend_apy:
         # a pool paying 10x the hedged farm's best (a news spike: BRK.Bx 23:00 paid ~$18/h on $1,000) gets 70% of the book
         share = 0.7 if top.get('net_now', top['net']) >= 10 * max(best_net, lend_apy) else 0.5
         want = share * value(O) - sleeve_val(FA)
@@ -182,7 +194,8 @@ def run(state, lend_apy):
         FH['cash'] += O['cash']; O['cash'] = 0.0
     # entries need attention; a held pool is judged on the full list, so a one-hour dip in the topic list doesn't force an exit
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
-    CV.step('operator attention', dict(**ATT_V, entry_ok=entry_ok, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    if not O.get('fast_att'):            # after the handover the 5-minute book is the attention farm
+        CV.step('operator attention', dict(**ATT_V, entry_ok=entry_ok, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
     # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
@@ -326,6 +339,15 @@ def free_cash(O, need, now, notes):
             FH['cash'] += h['lp'] + h.get('margin', 0); FH['holds'].pop()
 
 
+OPF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'op_attention.json')
+
+
+def fast_att():
+    """The operator's attention farm run every 5 min by live_paper (fast_farm.run_operator; owner 12-02)."""
+    try: return json.load(open(OPF))
+    except Exception: return None
+
+
 def sleeve_val(F):
     return F['cash'] + sum(h['lp'] + h.get('margin', 0) for h in F['holds'])
 
@@ -333,7 +355,8 @@ def sleeve_val(F):
 def value(O):
     z = sum(z['margin'] + (1 if z['side'] == 'long' else -1) * z['size'] * (z['px'] - z['entry']) + z['funding'] for z in O['zones'])
     z += sum(t['margin'] + (1 if t['side'] == 'long' else -1) * t['size'] * (t['px'] - t['entry']) + t['funding'] for t in O.get('trend', []))
-    return O['cash'] + O['parked'] + z + sleeve_val(O['farm_attention']) + sleeve_val(O['farm_hedged'])
+    fa = ((fast_att() or {}).get('val', O['fast_att']) - O.get('fast_att_owed', 0)) if O.get('fast_att') else 0   # the 5-min attention farm, once handed over
+    return O['cash'] + O['parked'] + z + sleeve_val(O['farm_attention']) + sleeve_val(O['farm_hedged']) + fa
 
 
 def lines(state):
@@ -343,7 +366,12 @@ def lines(state):
     L = [f"**${v:,.2f}** from ${CAP:,.0f} ({v - CAP:+.2f}{', %+.2f/day' % ((v - CAP) / days) if days >= 1 else ''}; target +$1/day, stretch +$50/day). "
          f"Parked profit ${O['parked']:,.2f}; idle cash ${O['cash']:,.2f}.", '']
     FA, FH = O['farm_attention'], O['farm_hedged']
-    L.append(f"- Fee farm (attention, unhedged): ${sleeve_val(FA):,.2f} in " + (', '.join(
+    B5 = fast_att() if O.get('fast_att') else None
+    if B5:
+        L.append(f"- Attention farm (every 5 min in the live trader): ${B5['val']:,.2f} from ${B5['capital']:,.2f} ({B5['val'] - B5['capital']:+.2f}) in "
+                 + (', '.join(f"{h['name']}{' + SOL short' if h.get('ssol') else ''} ({((h['lp'] + h.get('margin', 0)) / h['entry'] - 1) * 100:+.1f}%)"
+                              for h in B5['holds']) or 'lending') + (f"; ${O['fast_att_owed']:.2f} still owed to it" if O.get('fast_att_owed') else ''))
+    else: L.append(f"- Fee farm (attention, unhedged): ${sleeve_val(FA):,.2f} in " + (', '.join(
         f"{h['name']}{' + SOL short' if h.get('ssol') else ''} ({((h['lp'] + h.get('margin', 0)) / h['entry'] - 1) * 100:+.1f}%, story score {CV.topic_score(state.get('last_topics'), tok(h['name'])):.0f})" for h in FA['holds']) or 'nothing'))
     L.append(f"- Fee farm (hedged): ${sleeve_val(FH):,.2f} in " + (', '.join(
         f"{h['name']} ({((h['lp'] + h.get('margin', 0)) / max(h['entry'], 1e-9) - 1) * 100:+.1f}%)" for h in FH['holds']) or 'nothing'))

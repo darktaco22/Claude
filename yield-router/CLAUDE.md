@@ -55,6 +55,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   the attention behind them first, get into the lead story's pool as fast as possible (minutes, not the next hourly
   run), and leave when the attention (pool trading vs its 24h pace) moves on. Missing a spike is a finder/speed miss
   to fix, not bad luck.
+- Owner 12-02 ("Yes"): the operator's attention farm now runs every 5 minutes inside live_paper
+  (fast_farm.run_operator, state live/op_attention.json, started with 70% of the operator's value). The hourly operator
+  hands that capital over once (lt_operator.fast_att), counts the book's value, and no longer runs its own attention
+  farm; it keeps the hedged farm, zones, trend perps and the profit lock (the 5-min book honours its pause). Keep
+  live/op_attention.json committed: the GitHub tracker reads it. live/fast_farm.json stays as the $1,000 research twin.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 

@@ -544,6 +544,7 @@ def main():
                 try:
                     import fast_farm
                     for n_ in fast_farm.run(S['topic_scores']): event(S, n_)
+                    for n_ in fast_farm.run_operator(S['topic_scores']): event(S, n_)   # the operator's attention farm, every 5 min
                 except Exception:
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
             if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')

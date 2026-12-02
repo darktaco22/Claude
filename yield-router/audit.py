@@ -93,6 +93,12 @@ def long_term():
     for n, B in (st.get('carry_variants') or {}).items(): farm(f'carry {n}', B)
     try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); farm('fast farm', FF)
     except Exception: pass
+    try:
+        OA = json.load(open(os.path.join(HERE, 'live', 'op_attention.json'))); farm('operator attention 5m', OA)
+        if OA.get('last_t') and NOW - OA['last_t'] > 1800: flag('HIGH', 'operator attention 5m', 'not updated for 30 min (live trader stopped?)')
+        if st.get('lt_operator', {}).get('fast_att_owed', 0) > 1: flag('MED', 'operator', f"still owes ${st['lt_operator']['fast_att_owed']:.2f} to the 5-min attention farm")
+    except FileNotFoundError: pass
+    except Exception as e: flag('MED', 'operator attention 5m', f'cannot check: {e}')
     cb = st.get('carry_book') or {}
     if cb.get('last_t') and NOW - cb['last_t'] > 2.5 * 3600: flag('HIGH', 'carry book', 'not updated for 2.5h')
 

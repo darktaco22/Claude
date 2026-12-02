@@ -39,6 +39,8 @@ def books(st):
         B[f'experiment {n}'] = dict(days=V.get('days', {}), closed=V.get('closed', []), holds=V.get('holds', []))
     cb = st.get('carry_book') or {}
     if cb: B['carry book'] = dict(days=cb.get('days', {}), closed=[], holds=[])
+    OA = _load('live/op_attention.json')
+    if OA: B['operator attention (5 min)'] = dict(days=OA.get('days', {}), closed=OA.get('closed', []), holds=OA.get('holds', []))
     FF = _load('live/fast_farm.json')
     if FF: B['fast farm (5 min)'] = dict(days=FF.get('days', {}), closed=FF.get('closed', []), holds=FF.get('holds', []))
     for n, b in B.items():                        # one label per book (rows carry the book's own short name)
