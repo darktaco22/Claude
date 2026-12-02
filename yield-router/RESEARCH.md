@@ -1523,3 +1523,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   in value, earns lending), B['reentry'] per token after a profitable exit (re-open only at >= 3% below the exit price,
   12h window), on for LO.ATT_V books. Test: a +$12 ANT exit banked $10.92 and held every ANT pool back (farm moved to
   MU-USDC meanwhile); with ANT 4.5% below the exit it re-opened ANT-USDC.
+
+## 2026-12-02 audit 16:48
+- Clean: no new bugs. HIGH operator day -$15.06 is the known mix (morning lock bug net of credit, NVDA perp long
+  -1.6% at 2x, ANT price giving back the 5-min farm's spike gain); MED 06:00/09:00 = lock bug and its credit.
+- Reviewed today's new code (daily profit lock, banking, per-token dip re-entry, 1.3x switch rule, one-writer folders,
+  background scan): no money bugs found. Loop timing: slowest 32.8 s (pulse 15 s and fast watch 15 s on slow API
+  replies), scan apply 21 s, no slow-loop events. Last tracker run 15:50 (watchdog re-dispatches at 70 min).
