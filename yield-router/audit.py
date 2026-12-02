@@ -82,6 +82,14 @@ def long_term():
                                capture_output=True, text=True, timeout=30).stdout.split()
             if r and r[-1] == 'success':
                 ran = dt.datetime.strptime(r[0], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
+                lt = O['last_t']               # compare with GitHub's copy, not the local one (the session merges only now and then:
+                try:                           # 17:24 false alarm when the local state.json was 2h behind the branch)
+                    br = 'claude/exciting-ramanujan-n6kenn'
+                    subprocess.run(['git', 'fetch', '-q', 'origin', br], cwd=HERE, timeout=60)
+                    g = subprocess.run(['git', 'show', f'origin/{br}:yield-router/tracker_data/state.json'], cwd=HERE, capture_output=True, text=True, timeout=60).stdout
+                    lt = json.loads(g)['lt_operator']['last_t'] or lt
+                except Exception: pass
+                O = dict(O, last_t=lt)
                 if O['last_t'] and ran - O['last_t'] > 75 * 60 and NOW - ran > 15 * 60:
                     flag('HIGH', 'operator', f"tracker run at {r[0][11:16]} succeeded but state.json still ends at {time.strftime('%H:%M', time.gmtime(O['last_t']))} (push lost: merge conflict on a tracker_data file?)")
         except Exception: pass

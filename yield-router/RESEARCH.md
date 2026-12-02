@@ -1544,3 +1544,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   its stop. Fixed. The viral learner has 18 open viral shadows; no rule change until it has evidence.
 - Long-term: ANT pools still 1.6-3.4x their 24h pace, HYPE-USDC 2.2x; 5-min farm in ANT-USDC (+$0.67 today after giving
   back the spike); operator -$15.06 (morning bugs, NVDA perp); research twin -$10.31.
+- 17:30 false alarm: the self-audit flagged 'tracker run 17:08 succeeded but state.json ends at 15:00'. The run had
+  pushed fine at 17:13 (17:00 saved); the live trader's local state.json was just behind the branch (this session
+  merges during cycles). audit.py now reads last_t from origin's state.json (git fetch + git show) for that check.
