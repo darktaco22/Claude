@@ -1662,3 +1662,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fix 2: GeckoTerminal's 6h trending pools (DexScreener's 6h trending page refuses automated access with a 403) are added to `pump_hot()` as 'trending 6h'.
   The scan and viral watch see those coins first. ishoespeed is on that list now. Calls are spaced out, with one retry after a 429.
 - Same checks as before. The viral watch is still in shadow mode except for mega-viral second runs (≥5M views), so a story match is shadow-traded unless it qualifies as a second run.
+
+## 2026-12-02 21:15 — runner sweep (owner: "I need you to be able to find these coins before I have to show them to you")
+- `runner_sweep` runs every 10 min. It takes every coin running on the trending lists (GeckoTerminal 6h trending, pump.fun hot, Jupiter 1h trending;
+  +100% in 6h or +50% in 1h; mcap ≥ $20k) and tries to explain the run: a trending-topic stem, a remembered viral story,
+  or ≥3 news articles on a multi-word name or on the term its socials search for. A single-word name doesn't count, since 'Blackout' falsely matched a power-cut story.
+  Linked coins join the lead watch for 6h, with the usual checks (rising now, net buyers, safety_fails, dip entry).
+  Unlinked runners go to live/missed_runners.jsonl, which shows the lab which stories our feeds are missing.
+- First run: linked ishoespeed (IShowSpeed post), Warren and BUFFETTINU (#1 Buffett). No false links. Unexplained runners included
+  Soratan, Stonk Guy, Presspad, SlopCoin, Community Coin, Palantir Internet Meme, The Knower.

@@ -368,6 +368,65 @@ def viral_views(mint, t):
 LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24)
 
 
+SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
+
+
+def runner_sweep(S):
+    """Owner 12-02 ("I need you to be able to find these coins before I have to show them to you", ishoespeed +367% in
+    6h): every 10 min, every coin RUNNING on the trending lists (GeckoTerminal 6h trending, pump.fun hot, Jupiter 1h
+    trending; +100% in 6h or +50% in 1h) is explained: a trending topic (theme stems / aliases), a viral story we saw
+    (story_match), or news about its name or about the term its socials search for. Linked coins join the lead watch
+    (normal checks: rising now, net buyers, safety_fails, dip entry). Unlinked runners go to live/missed_runners.jsonl
+    for the lab: they show which stories our feeds don't carry yet."""
+    t0 = now()
+    if t0 - S.get('sweep_t', 0) < SWEEP['every']: return
+    S['sweep_t'] = t0
+    try:
+        import narrative_scan as N; cand = list(N.pump_hot().keys())
+    except Exception: cand = []
+    d = _json_get('https://lite-api.jup.ag/tokens/v2/toptrending/1h?limit=100', 15)
+    toks = {t['id']: t for t in (d if isinstance(d, list) else []) if isinstance(t, dict) and t.get('id')}
+    miss = [m for m in dict.fromkeys(cand) if m not in toks]
+    for i in range(0, len(miss), 50):
+        d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(miss[i:i + 50]), 15)
+        for t in d if isinstance(d, list) else []:
+            if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
+    seen = S.setdefault('sweep_seen', {})
+    for k in [k for k, v in seen.items() if t0 - v > SWEEP['recheck_h'] * 3600]: del seen[k]
+    SM = {m: v for m, v in (S.get('sweep_matches') or {}).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
+    ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
+    st = S.get('fast_stems') or {}; found = []
+    for m, t in toks.items():
+        s6, s1 = (t.get('stats6h') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
+        name, sym = t.get('name') or '', t.get('symbol') or ''
+        if m in seen or m in SM or m in S['positions'] or (t.get('mcap') or 0) < SWEEP['min_mcap']: continue
+        if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or any(w in name.lower() for w in STOCK_WORDS): continue
+        if not (s6 >= SWEEP['min_6h'] or s1 >= SWEEP['min_1h']): continue
+        seen[m] = t0; topic = theme_of(name, sym, st) if st else None; why = None
+        if topic: why = f"named after trending topic '{topic}'"
+        if not topic:
+            v = story_match(S, m, t)
+            if v: topic = f"viral story: @{v['author']}"; why = f"named after @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
+        if not topic:
+            for q in [name] + social_terms(m):          # the coin's single-word name is no news link ('Blackout' -> any blackout story);
+                if len(re.sub(r'[^a-z]', '', q.lower())) < 4 or (q == name and len(re.findall(r'[a-z]+', q.lower())) < 2): continue   # its social search term is
+                n_news, head = news_hits(q)
+                if n_news >= 3:
+                    topic = f"news: {q.lower()}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"
+                    S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
+                    break
+        row = dict(t=t0, mint=m, sym=sym, name=name, c6=round(s6), c1=round(s1), mcap=round(t.get('mcap') or 0), topic=topic, why=why)
+        if topic:
+            SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why)
+            found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
+        else:
+            try:
+                with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'missed_runners.jsonl'), 'a') as f: f.write(json.dumps(row) + '\n')
+            except Exception: pass
+    S['sweep_matches'] = dict(sorted(SM.items(), key=lambda kv: -kv[1]['t'])[:SWEEP['max_watch']])
+    if found: event(S, 'runner sweep: linked ' + '; '.join(found[:6]))
+
+
 LAUNCH = dict(every=60, min_age_m=10, max_age_m=180, top=10, max_watch=15)
 LAUNCH_SKIP = {'coin', 'token', 'the', 'and', 'inu', 'pump', 'meme', 'official', 'ai', 'sol', 'solana', 'new', 'king', 'baby'}
 
@@ -410,7 +469,7 @@ def launch_watch(S):
 
 def lead_watch(S):
     t0 = now(); W = list(S.get('lead_watch') or [])
-    W += [v for m, v in (S.get('launch_matches') or {}).items() if m not in {w['mint'] for w in W}]   # trend-named pump.fun launches
+    W += [v for m, v in list((S.get('launch_matches') or {}).items()) + list((S.get('sweep_matches') or {}).items()) if m not in {w['mint'] for w in W}]   # trend-named pump.fun launches
     if not W or t0 - S.get('lead_t', 0) < LEAD['every']: return
     S['lead_t'] = t0
     d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(w['mint'] for w in W), 15)
@@ -1089,6 +1148,7 @@ def main():
             timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
+            timed('runner sweep', runner_sweep, S)           # every 10 min: explain every coin running on the trending lists
             timed('launch watch', launch_watch, S)           # every 60 s: new pump.fun launches named after a top-10 topic
             timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
             timed('dip watch', dip_watch, S)                 # every 30 s: buy pending signals 20% under their peak
