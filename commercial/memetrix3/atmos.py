@@ -210,6 +210,49 @@ def height_fog(centre, size, base_z, density=0.006, falloff=30.0, ground=4.0, co
     return ob
 
 
+def mist_wisps(centre, size, speed=45.0, density=0.06, cover=0.3, stretch=4.0, coll=None, name='mist_wisps'):
+    """Fine mist right around the train, stretched along the track and streaming past at `speed` (m/s, along -y):
+    near the lens the drift reads as speed, so the train cuts through it (motion blur streaks it further)."""
+    coll = coll or bpy.context.scene.collection
+    ob = _volume_box(name, centre, size, coll)
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    vol = nt.nodes.new('ShaderNodeVolumePrincipled')
+    vol.inputs['Color'].default_value = (0.8, 0.8, 0.9, 1)
+    vol.inputs['Anisotropy'].default_value = 0.5
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    t = _frame_value(nt)
+    sh = nt.nodes.new('ShaderNodeMath')
+    sh.operation = 'MULTIPLY'
+    sh.inputs[1].default_value = speed
+    nt.links.new(t.outputs[0], sh.inputs[0])
+    off = nt.nodes.new('ShaderNodeCombineXYZ')
+    nt.links.new(sh.outputs[0], off.inputs['Y'])
+    add = nt.nodes.new('ShaderNodeVectorMath')
+    nt.links.new(geo.outputs['Position'], add.inputs[0])
+    nt.links.new(off.outputs['Vector'], add.inputs[1])
+    sq = nt.nodes.new('ShaderNodeVectorMath')                     # stretch the wisps along the track
+    sq.operation = 'MULTIPLY'
+    sq.inputs[1].default_value = (1.0, 1.0 / stretch, 1.0)
+    nt.links.new(add.outputs['Vector'], sq.inputs[0])
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 0.12
+    nz.inputs['Detail'].default_value = 6.0
+    nz.inputs['Roughness'].default_value = 0.65
+    nt.links.new(sq.outputs['Vector'], nz.inputs['Vector'])
+    cov = nt.nodes.new('ShaderNodeMapRange')
+    cov.inputs['From Min'].default_value = 1.0 - cover
+    cov.inputs['From Max'].default_value = 1.0 - cover * 0.4
+    cov.inputs['To Max'].default_value = density
+    nt.links.new(nz.outputs['Fac'], cov.inputs['Value'])
+    nt.links.new(cov.outputs['Result'], vol.inputs['Density'])
+    nt.links.new(vol.outputs['Volume'], nt.nodes['Material Output'].inputs['Volume'])
+    ob.data.materials.append(m)
+    return ob
+
+
 def cloud_deck(z0, z1, size, centre_xy=(0, 0), density=0.05, cover=0.5, drift=(0.0, -45.0, 0.0),
                underlight=(1.0, 0.45, 0.25), underlight_strength=0.04, coll=None, name='cloud_deck'):
     """A broken low cloud layer between z0 and z1: billowing noise, thinning at top and bottom, a faint warm

@@ -1490,6 +1490,7 @@ def build_maglev_run(origin=(0, 0, 0), speed=45.0, f0=1, f1=900, half=180.0, see
     street_z = oz - 9.9
     atmos.height_fog((ox, oy, street_z + 90), (440, 2 * half + 80, 180), street_z, density=0.0055, falloff=28.0,
                      ground=5.0, drift=(0.0, -speed, 0.0), coll=c)
+    atmos.mist_wisps((ox, oy - 15.0, oz + 2.0), (60.0, 200.0, 16.0), speed=speed, coll=c)   # the train tears through
     atmos.cloud_deck(street_z + 135, street_z + 185, (600, 2 * half + 300), (ox, oy), density=0.035, cover=0.45,
                      drift=(0.0, -speed * 0.6, 0.0), coll=c)
     towers = [o for o in info['scroll'] if o.name.startswith('tower')]

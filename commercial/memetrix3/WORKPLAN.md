@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (43): User: the atmosphere around the train must move so it cuts through the fog. The fog/cloud
+  noise already drifts at -speed (clouds 0.6x for parallax) but its 80 m banks don't read near the lens ->
+  atmos.mist_wisps: fine mist in a 60x200x16 m box round the train, stretched 4x along the track, streaming at
+  the train's speed (motion blur streaks it). Roof test relaunched with it.
 - 2026-12-02 (42): User: "adding cool effects like fog, weather, realistic night and day skies... details are
   important." Full render STOPPED before any frame (raid rebuild only) so the days of render go into the improved
   look. New atmos.py: night_sky (Poly Haven dikhololo_night stars + city light-pollution band), height_fog
