@@ -111,7 +111,7 @@ def post(fighters, coll=None, report=True):
             body = [o for o in S.arm.children_recursive if o.type == 'MESH']
             # the fencing clips hold the blade at 1.0-1.7 m: walking bots pass under it into his legs, so every bot
             # pounces (bears and sharks leap, birds dive) and meets the blade tip in the air
-            bird = 'Tribird' in model
+            bird = 'Tribird' in model and not bots.USE_BEARS     # bears all pounce from the roof
             start = Vector((tip.x, tip.y, tip.z + (1.2 if bird else -0.4))) + out_dir * 6.5 + \
                 Vector((0.25 * ((-1) ** k), 0, 0))
             start.z = max(0.0, start.z)
@@ -121,8 +121,8 @@ def post(fighters, coll=None, report=True):
             cut_at = Vector((tip.x, tip.y, (tip.z + mid.z) / 2)) + out_dir * 0.25
             halves = bots.slice_bot(mesh, fr + 1, cut_at, n, coll=coll, seed=k)
             if report:
-                print('CUT %d %-18s frame %3d blade speed %.1f m/s, first contact %.3f m from the tip%s' % (
-                    k, model, fr, spd, bots.meet.last_gap, '' if bots.meet.last_gap < 0.15 else '   BODY TOUCHED FIRST'))
+                print('CUT %d %-18s frame %3d tip (%.2f %.2f %.2f) blade speed %.1f m/s, first contact %.3f m from the tip%s' % (
+                    k, model, fr, tip.x, tip.y, tip.z, spd, bots.meet.last_gap, '' if bots.meet.last_gap < 0.15 else '   BODY TOUCHED FIRST'))
             out.append((model, fr, mid, root, mesh, halves))
             k += 1
     return out
