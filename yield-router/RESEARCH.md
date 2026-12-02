@@ -1683,3 +1683,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the ISHOESPEED book was removed before the hourly tracker ever opened it, and a STONK book took its place. STONK is the StonkFun launchpad token, 4 months old,
   ~$62M mcap. Same $100 and NEET rules, with levels from support_levels: 0.0548 / 0.0439 / 0.0298 vs 0.0626. capital_total stays 1100.
   The hourly attention check for young coins stays in.
+
+## 2026-12-02 21:12 — false news link: STEADY (−$1.63)
+- The low-cap path bought STEADY on 'news: steady' (86 articles in 72h; headline: a Richard John Steady obituary). "Steady" is an everyday
+  English word, so any headline using it counted. Sold as a wrong news match: −$1.63. The FONE false link had the same root cause.
+- Fix in news_hits: a one-word name's headlines must share one story. Some other word must appear in ≥30% of them (min 2).
+  Test: Steady 0, Blackout 0, apeonfone 0. Real stories are kept: Groktimus 16 (Tesla robot), ishowspeed 17 (shoe brand), Fiona the
+  Hippo 11, Spotify Wrapped 90.
