@@ -1428,6 +1428,19 @@ def build_maglev_run(origin=(0, 0, 0), speed=45.0, f0=1, f1=900, half=180.0, see
     sun = link(bpy.context.object, c)
     sun.data.energy, sun.data.color, sun.data.angle = 3.5, (1.0, 0.62, 0.38), math.radians(1.5)
     sun.rotation_euler = Euler((math.radians(78), 0, math.radians(-120)))      # low, from ahead-left
+    # cool rim from behind-right and a soft top light along the cars: dark fur and gunmetal read against the night
+    bpy.ops.object.light_add(type='SUN', location=(0, 0, 50))
+    rim = link(bpy.context.object, c)
+    rim.name = 'rim_sun'
+    rim.data.energy, rim.data.color, rim.data.angle = 2.2, (0.55, 0.72, 1.0), math.radians(3.0)
+    rim.rotation_euler = Euler((math.radians(70), 0, math.radians(60)))
+    rim.data.cycles.cast_shadow = True
+    roof_z = oz + 0.12 + 3.1
+    bpy.ops.object.light_add(type='AREA', location=(ox, oy - 16.0, roof_z + 4.0))
+    top = link(bpy.context.object, c)
+    top.name = 'roof_toplight'
+    top.data.shape, top.data.size, top.data.size_y = 'RECTANGLE', 4.0, 50.0
+    top.data.energy, top.data.color = 2500.0, (0.7, 0.82, 1.0)
     # the train, standing still at the origin; track level = oz
     info['train'] = build_train((ox, oy, oz), c=c)
     steel = mat('pylon_concrete', (0.35, 0.34, 0.33), rough=0.8, noise=0.4)

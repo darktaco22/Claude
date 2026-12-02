@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (33, autopilot 09:10): maglev set gets a cool rim sun (behind-right) and a 50 m soft top light over
+  the cars so dark fur/gunmetal separate from the night city. Rebuilding roof + sword (also picks up the pauldron
+  fix), test frames first, then full animatics.
 - 2026-12-02 (32, autopilot 08:10): sword v2 animatic reviewed: cut cameras now frame him with the bear beside
   him (a few keep a dark bear shoulder as foreground - fine for now). New: sfx3.roof/sword (city bed, gusting
   wind, maglev pass-by; blows = swoosh + punch + armour clang + shatter; cuts = blade whistle + sheared metal +
