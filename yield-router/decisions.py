@@ -125,6 +125,13 @@ def learn(closed):
     return out
 
 
+def age_bucket(h):
+    """How new or old a coin is at the decision (owner 12-02)."""
+    if h is None: return 'unknown'
+    return ('under 1h' if h < 1 else '1-6h' if h < 6 else '6-24h' if h < 24 else '1-7 days' if h < 168 else
+            '7-30 days' if h < 720 else 'over 30 days (old coin)')
+
+
 def learn_short(trades):
     """Short-term lessons (owner 12-02: "apply the same learning to the short term trader"): closed trades grouped by
     kind (fast / lowcap / narrative / runner / nio) x market-cap tier x how fresh the news was (< 3h since the topic
@@ -152,7 +159,16 @@ def learn_short(trades):
         enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
         states[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
                          verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
-    return dict(updated=int(time.time()), buckets=out, states=states, trades=len(trades))
+    A = defaultdict(list)                        # by coin age at the buy (owner 12-02: how new or old the coin is)
+    for t in trades:
+        if (t.get('feat') or {}).get('coin_age_h', 'x') != 'x': A[age_bucket(t['feat'].get('coin_age_h'))].append(t)
+    ages = {}
+    for k, xs in A.items():
+        r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+        enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
+        ages[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
+                       verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'
@@ -166,7 +182,8 @@ def viral_dims(f):
             'coin 1h move': 'under +30%' if c1 < 30 else '+30-100%' if c1 < 100 else 'over +100%',
             'market cap': f.get('cap_tier') or 'unknown',
             'creator wallet': 'mass launcher (> 50 launches)' if f.get('override') else 'normal',
-            'momentum at signal': 'dipping' if f.get('dipping') else 'rising'}
+            'momentum at signal': 'dipping' if f.get('dipping') else 'rising',
+            'coin age': age_bucket(f.get('coin_age_h'))}
 
 
 def learn_viral(trades, shadows=None, results_path=None):
@@ -256,6 +273,8 @@ def write(now=None, st=None):
           '| Bucket | n | avg $ | won | coins | days | $ | verdict |', '|---|---|---|---|---|---|---|---|']
     L += [f"| {k} | {b['n']} | {b['avg_usd']:+.2f} | {b['won']:.0%} | {b['coins']} | {b['days']} | {b['usd']:+.2f} | {b['verdict']} |"
           for k, b in sorted(SL['buckets'].items(), key=lambda kv: -kv[1]['usd'])] or ['| none yet | | | | | | | |']
+    L += ['', '## Short-term lessons by coin age at the buy', '', '| Coin age | n | avg $ | won | $ | verdict |', '|---|---|---|---|---|---|']
+    L += [f"| {k} | {b['n']} | {b['avg_usd']:+.2f} | {b['won']:.0%} | {b['usd']:+.2f} | {b['verdict']} |" for k, b in SL.get('ages', {}).items()] or ['| none yet | | | | | |']
     try:
         VL = learn_viral([dict(c, kind=c.get('kindx'), t_out=c.get('t_out', c['t'])) for c in short])
         L += ['', f"## Viral watch lessons ({VL['samples']} outcomes: real viral buys + every viral find shadow-traded under the viral rule)", '',

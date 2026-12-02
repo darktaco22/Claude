@@ -295,7 +295,20 @@ def short_lesson(S, kind, feat):
     v = (b or {}).get('verdict', 'learning')
     sv = ((S.get('short_lessons') or {}).get('states', {}).get(feat.get('trend_state')) or {}).get('verdict')   # trend state (12-02)
     if sv == 'avoid': v = 'avoid'
+    import decisions                                   # coin age (owner 12-02: how new or old the coin is)
+    av = ((S.get('short_lessons') or {}).get('ages', {}).get(decisions.age_bucket(feat.get('coin_age_h'))) or {}).get('verdict')
+    if av == 'avoid': v = 'avoid'
+    elif av == 'favour' and v != 'avoid': v = 'favour'
     return v, 1.5 if v == 'favour' else 1.0
+
+
+def coin_age_h(t):
+    """Hours since the coin's first pool (Jupiter firstPool.createdAt); None if unknown. Owner 12-02: the learners must
+    know how new or old a coin is (a coin made minutes ago vs an old coin reviving behave differently)."""
+    try:
+        fp = (t.get('firstPool') or {}).get('createdAt')
+        return round((now() - dt.datetime.fromisoformat(fp.replace('Z', '+00:00')).timestamp()) / 3600, 2) if fp else None
+    except Exception: return None
 
 
 def fast_watch(S):
@@ -330,7 +343,7 @@ def fast_watch(S):
             except Exception: pass
         if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
-                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1),
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
@@ -350,7 +363,7 @@ def fast_watch(S):
                 except Exception: pass
             continue
         age_h = (now() - (S.get('topic_first') or {}).get(topic, now())) / 3600
-        feat = dict(cap_tier=__import__('shadow').cap_tier(t.get('mcap')), fresh=age_h < 3, topic_age_h=round(age_h, 1), c5=round(c5, 1),
+        feat = dict(cap_tier=__import__('shadow').cap_tier(t.get('mcap')), fresh=age_h < 3, topic_age_h=round(age_h, 1), c5=round(c5, 1), coin_age_h=coin_age_h(t),
                     organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), topic=topic,
                     trend_state=(S.get('topic_states') or {}).get(topic, 'unlabelled'))
         kind = 'lowcap' if low else 'fast'
@@ -465,7 +478,7 @@ def viral_watch(S):
         dipping = not (c5 > 0 and nb > 0)
         try: post_age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(best['created']).timestamp()) / 3600
         except Exception: post_age = None
-        vf = dict(views=best.get('views'), likes=best.get('likes'), post_age_h=None if post_age is None else round(post_age, 1), c1=round(c1, 1),
+        vf = dict(views=best.get('views'), likes=best.get('likes'), post_age_h=None if post_age is None else round(post_age, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                   c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'))
         vlesson, vmult = viral_lesson(S, vf)
         if (dipping and vlesson != 'buy dips') or not (c1 < VIRAL['max_1h']):
@@ -672,7 +685,9 @@ def scan(S):
               and x['topic'] != 'revival'][:max(0, R['nar_slots'] - n_nar)]:   # only coins tied to a trending topic; revivals are shadow-only
         import shadow
         open_pos(S, 'narrative', p['mint'], p['sym'], size(S, R['nar_frac']), f"topic '{p['topic']}' ({p.get('link', 'name')})",
-                 tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))))
+                 tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))),
+                 feat=dict(coin_age_h=p.get('age_h'), topic=p['topic'], trend_state=(S.get('topic_states') or {}).get(p['topic'], 'unlabelled'),
+                           fresh=(now() - (S.get('topic_first') or {}).get(p['topic'], now())) / 3600 < 3))
     S['scans'] += 1; S['last_scan'] = now()
     S['last_topics'] = [t['topic'] for t in nar['topics'][:10]]
     S['last_scan_summary'] = (f"{len(s['rows'])} legit coins, market {'HOT' if hot else 'cold'}; {len(nar['picks'])} narrative coins, "

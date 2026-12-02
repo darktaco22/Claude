@@ -1451,3 +1451,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   its credit. Value now $992.33 with the 5-min farm's latest mark (-$7.7 on the day).
 - MED duplicates (GROKTIMUS x2): known, fixed in code at 14:30 (one viral buy per post/name); positions run to their exits.
 - MED 06:00/09:00 jumps: the known lock bug and its credit. Tracker ran 14:38 (watchdog). No restart needed.
+- 17:45 owner: learners must account for coin age. Buys record coin_age_h (fast / low-cap / viral from Jupiter
+  firstPool.createdAt, narrative from the scan's age_h); fast and viral shadows carry it too. learn_short 'ages' table
+  and viral 'coin age' condition, both gating with the usual evidence bar. Test: 9 losing trades on coins under 1h old
+  -> 'avoid' blocks a 40-min-old coin, not a 30h-old one. Journal shows a coin-age table.

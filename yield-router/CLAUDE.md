@@ -96,6 +96,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   A coin found only through an alias (no topic word in its name) must be confirmed by theme_linker.link before it
   counts (link 'alias: ...'), so generic aliases ('batman', 'wrapped') cannot create false links.
 - Viral watch buys one coin per viral post / per name (12-02: two GROKTIMUS copies linked the same Elon post).
+- Owner 12-02: the learners must account for how new or old a coin is. Every short-term buy records coin_age_h (hours
+  since its first pool; scan picks' age_h for narrative buys); decisions.age_bucket: under 1h / 1-6h / 6-24h / 1-7 days /
+  7-30 days / over 30 days (old coin). learn_short has an 'ages' table (avoid skips, favour sizes 1.5x; >= 8 trades,
+  4 coins, 2 days) checked by live_paper.short_lesson; the viral learner has a 'coin age' condition.
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
