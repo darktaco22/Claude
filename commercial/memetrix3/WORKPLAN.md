@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (50, autopilot 17:11): render 3 h in: opening 187/424, raid 200/472, roof 72/226, sword 91/304.
+  finish3.py written (4 sequences at 24 fps, 720p -> 1080p lanczos, S-curve, split-tone, bloom, vignette, grain,
+  2.39 letterbox; sfx3 beds/hits + expressive VO at cues; refuses missing frames). Grade test caught a magenta
+  cast: ffmpeg's screen blend ran on YUV chroma (eq hands back YUV) -> format=gbrp before curves and the bloom.
 - 2026-12-02 (49, autopilot 16:11): render ~2 h in: opening 68+58/424, raid 56+37+38/472, roof 26+23/226, sword
   31 (r8) + 27 (local)/304. Roof (~16 frames/h per worker) and the local sword range are the long poles: when the
   opening workers finish, give them the unrendered tails of roof/sword (render3 skips existing frames only per
