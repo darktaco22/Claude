@@ -61,6 +61,10 @@ for a in keep:
     a.animation_data_clear()
 anon, michi = keep
 info = sets3.build_maglev_run(origin=(0, 0, -ROOF_H), speed=SPEED, f0=1, f1=fr(T1) + 30)
+# thinner fog here: Ursazilla stands 90-300 m off and the roof-fight density (0.0055) swallowed it whole
+for n in bpy.data.materials['city_fog'].node_tree.nodes:
+    if n.type == 'MATH' and n.operation == 'MULTIPLY' and abs(n.inputs[1].default_value - 0.0055) < 1e-6:
+        n.inputs[1].default_value = 0.0018
 
 
 def bake_clip(arm, keys, name):
@@ -237,7 +241,7 @@ flash.name = 'visor_flash'
 flash.data.color, flash.data.shadow_soft_size = (1.0, 0.15, 0.08), 2.0
 flash.parent = ursa
 flash.matrix_parent_inverse = ursa.matrix_world.inverted()
-for f, e in ((fr(T_HIT) - 1, 0.0), (fr(T_HIT), 2.0e6), (fr(T_HIT) + 4, 4.0e5), (fr(T_HIT) + 20, 0.0)):
+for f, e in ((fr(T_HIT) - 1, 0.0), (fr(T_HIT), 3.0e5), (fr(T_HIT) + 4, 8.0e4), (fr(T_HIT) + 20, 0.0)):
     flash.data.energy = e
     flash.data.keyframe_insert('energy', frame=f)
 print('URSA y0 %.1f, visor at the hit (%.1f %.1f %.1f), shards %d' % (y0, vis_hit.x, vis_hit.y, vis_hit.z,
@@ -267,13 +271,13 @@ S = shots_raid.S
 t_m31 = T_SLAM + 0.5
 t_s31 = t_m31 + VO['m31']['dur'] + 0.2
 SHOTS = [
-    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(0.9, -4.5, 1.6), look_at=(4.0, y0 - SPEED * 1.2, 14.0), lens=85, fstop=11.0),
+    S('ursa', 0.0, T_SLAM + 0.5, cam_at=(1.7, -4.0, 2.4), look_at=(4.0, y0 - SPEED * 1.2, 14.0), lens=85, fstop=11.0),
     S('ursa', T_SLAM + 0.5, t_s31, cam_at=(-0.8, 3.5, 0.6), look_at=(-0.2, -1.5, 1.1), lens=35, fstop=2.8),
     S('ursa', t_s31, T_JUMP + 0.4, cam_at=(2.6, 1.5, 0.5), look_at=(0.2, -1.0, 1.4), lens=24, fstop=4.0),
     S('anon', T_JUMP + 0.4, T_HIT - 0.3, cam_at=(0.6, -6.0, 2.2), look_at=tuple(vis_hit), lens=50, fstop=11.0),  # off the roof at it
     S('visor', T_HIT - 0.3, T_HIT + 1.0, cam_at=tuple(vis_hit + Vector((-9.0, -14.0, -3.0))), look_at=tuple(vis_hit),
       lens=40, fstop=5.6, slow=[(T_HIT, 0.15, 0.4)], hold=[T_HIT]),
-    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-30.0, 62.0, 6.0), cam_at1=(-28.0, 50.0, 6.0), look_at=(4.0, 8.0, 12.0),
+    S('ursa', T_HIT + 1.0, T1 - 0.2, cam_at=(-10.5, 55.0, 3.0), cam_at1=(-10.5, 45.0, 3.5), look_at=(4.0, 8.0, 12.0),
       lens=24, fstop=8.0),                                   # the train blasts under the falling arm
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'ursa': 34.0, 'visor': 0.0})

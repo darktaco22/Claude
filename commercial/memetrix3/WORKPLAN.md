@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (60): ursa test frames with atmosphere: the roof-fight fog swallowed the giant (90-300 m off) in the
+  reveal, flight and final shots; Anon's bag blocked half the reveal; the 2e6 W flash washed the hit to pink; a tower
+  blocked the final wide. Fixes: fog 0.0055 -> 0.0018 in this scene, reveal cam (1.7,-4,2.4), flash 3e5, final
+  wide from the 12 m corridor (-10.5, 55, 3). Re-testing.
 - 2026-12-02 (59, autopilot 23:10): back on Ursazilla: rebuilding scene3_ursa with the atmosphere (night sky, fog,
   mist wisps, beacons, searchlights) and rendering 25 % test frames of all six shots.
 - 2026-12-02 (58): FINAL seq 1-2 delivered: previews/memetrix3_seq1-2_final.mp4 (59.4 s, 1080p from 720p/32
