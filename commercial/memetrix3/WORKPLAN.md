@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (58): FINAL seq 1-2 delivered: previews/memetrix3_seq1-2_final.mp4 (59.4 s, 1080p from 720p/32
+  renders, grade + bloom + grain + 2.39 letterbox, sfx3 + expressive VO; 75 MB; audio -18 dB mean / -1.6 peak),
+  opening shots 111-345 re-rendered with the fixed Michi/Mensa cameras. Cleanup for the user (this session can't
+  delete branches): claude/mx3-bundle, claude/mx3-r1..r8, claude/mx3-voices; worker sessions (tag mx3-render).
+  NEXT: Ursazilla + candle flight (scene3_ursa.py, test frames pending), then the Neon Shrine.
 - 2026-12-02 (57, autopilot 22:10): opening re-render running on r3/r4/r5/r7/r8 (pulled the new EDL 27 min ago;
   first slices due). Then finish3 -> final, review, send.
 - 2026-12-02 (56): every frame in (sword 255-269 from r6). finish3 dry run with the old opening shots: 59.4 s
