@@ -10,7 +10,7 @@ until we find it."). $1,000 each, run hourly by tracker.py, same pools and price
 Each holding: LP value x sqrt(token move x quote move) + real pool fees x our share; hedged ones short both halves on
 Hyperliquid (real funding). Moving costs 0.15% pool + 0.045% perp.
 """
-import json, math, time
+import re, json, math, time
 import carry_book as CB
 
 VARIANTS = {
@@ -99,14 +99,27 @@ def _sol():
     return float(s['current_price']) if s and s.get('current_price') else None
 
 
-TOPIC_WORDS = {'BRK.Bx': ('buffett', 'berkshire'), 'ANT': ('anthropic', 'claude'), 'SPCX': ('spacex', 'elon', 'musk'), 'NVDAx': ('nvidia', 'huang', 'jensen')}
+TOPIC_WORDS = {'BRK.Bx': ('buffett', 'berkshire'), 'BRK': ('buffett', 'berkshire'), 'ANT': ('anthropic', 'claude'), 'SPCX': ('spacex', 'elon', 'musk'),
+               'NVDA': ('nvidia', 'huang', 'jensen'), 'TSLA': ('tesla', 'elon', 'musk')}
 TAKE_AT, GIVE_BACK, FADE = 0.03, 0.5, 0.6
+
+
+def words_for(sym):
+    """Story words for a token or perp: its own name, the owner's TOPIC_WORDS, and the company/chain names that
+    news_short maps to the same ticker (nvidia/huang -> NVDA, solana -> SOL). xStocks drop the trailing x (NVDAx)."""
+    import news_short as NS
+    base = sym.split(':')[-1]; base = base[:-1] if base.endswith('x') and len(base) > 3 else base
+    w = set(TOPIC_WORDS.get(sym, ())) | set(TOPIC_WORDS.get(base, ())) | {base.lower()}
+    w |= {k for k, v in list(NS.STOCKS.items()) + list(NS.CRYPTO.items()) if v == base}
+    return tuple(x for x in w if len(x) >= 2)
 
 
 def topic_score(topics, sym):
     """Trend-finder score of the story behind a token (0 = not in today's topics)."""
-    words = TOPIC_WORDS.get(sym, (sym.lower().rstrip('x'),))
-    return max([t.get('score', 0) for t in topics or [] if any(w in t.get('topic', '') for w in words)] or [0])
+    words = words_for(sym)
+    if not words: return 0
+    pat = re.compile(r'(?<![a-z0-9])(' + '|'.join(re.escape(w) for w in words) + r')(?![a-z0-9])')   # whole words: MU must not match 'museum'
+    return max([t.get('score', 0) for t in topics or [] if pat.search(t.get('topic', '').lower())] or [0])
 
 
 def attention_exit(h, c, sol_c, topics, gain):

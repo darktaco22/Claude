@@ -28,6 +28,11 @@ LOCK = 0.5          # book profit lock: half of the best profit
 # attention farm (owner 12-02): SOL-paired pools get a SOL short so the price risk is the asset itself; a 3% bin range is
 # re-centred when price leaves it (out of range earns nothing); loss stop 8%; exit when TRADING fades (not news);
 # entries ranked by the current fee pace so a fresh spike wins.
+# trend rotation (owner 12-02): the most popular legitimate story gets a vehicle: its pool (attention farm), else a perp
+# long; a held story that a clearly bigger one overtakes is rotated out; an asset we rotated out of is shorted (perp)
+# if it then falls through our stop level while its story fades.
+TREND = dict(min_score=10, beat=1.2, frac=0.15, lev=2.0, stop=0.05, tp=0.12, trail_at=0.06, max_h=72,
+             short_frac=0.10, short_drop=0.05, short_stop=0.04, short_tp=0.08, short_h=48, watch_h=48)
 ATT_V = dict(hedged=False, n=1, switch=0.5, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True)
 ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
 ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
@@ -105,10 +110,10 @@ def run(state, lend_apy):
     # 2. zone trades: mark, stop / target, funding
     for z in list(O['zones']):
         H = candles(z['coin'], '1h', 1) if hours else []
-        hi = max([c['h'] for c in H] or [P.get(z['coin'], {}).get('px', z['entry'])]); lo = min([c['l'] for c in H] or [hi])
         px = P.get(z['coin'], {}).get('px', z['entry']); sgn = 1 if z['side'] == 'long' else -1
+        hi = max([c['h'] for c in H[-max(hours, 1):]] + [px]); lo = min([c['l'] for c in H[-max(hours, 1):]] + [px])   # current price counts too
         if hours: z['funding'] -= sgn * z['size'] * px * P.get(z['coin'], {}).get('funding_h', 0) * hours
-        hit = (z['stop'] if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else
+        hit = ((min(z['stop'], px) if sgn > 0 else max(z['stop'], px)) if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else
                z['tp'] if (hi >= z['tp'] if sgn > 0 else lo <= z['tp']) else None)
         z['px'] = px
         if hit:
@@ -128,10 +133,29 @@ def run(state, lend_apy):
         O['zones'].append(dict(coin=s['coin'], side=s['side'], entry=s['px'], px=s['px'], size=size, margin=margin, stop=s['stop'], tp=s['tp'],
                                funding=0.0, t=now, why=s['why']))
         notes.append(f"[operator] {s['side']} {s['coin']} at {s['px']:.6g} (2x, ${margin:.0f} margin): {s['why']}; stop {s['stop']:.6g}")
+    # 3c. trend rotation: lead story vehicle, rotation shorts
+    lead_pool = trend_step(O, topics, UC, P, now, hours, notes)
     # 4. farms: attention first (unhedged, only pools with a story or rising trading), then hedged
     hot = lambda c: CV.topic_score(topics, tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']   # story, or a trading spike
     att = [c for c in UC if hot(c)]
     derisk = O.get('derisk_until', 0) > now
+    FA0 = O['farm_attention']
+    for h in list(FA0['holds']):          # a clearly bigger story with a paying pool: rotate the attention farm into it
+        cur = next((c for c in UC if c['pool'] == h['pool']), None) or CV.held_cand(h, UC) or {}
+        if lead_pool and lead_pool['pool'] != h['pool'] and lead_pool.get('net_now', lead_pool['net']) >= 5 * lend_apy \
+                and lead_pool.get('net_now', lead_pool['net']) >= 0.5 * cur.get('net_now', cur.get('net', 0)) \
+                and CV.topic_score(topics, tok(h['name'])) * TREND['beat'] < O['lead']['score']:
+            hv = h['lp'] + h.get('margin', 0); FA0['holds'].remove(h)
+            FA0['cash'] += hv * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0)); FA0['skip'][h['pool']] = now + 6 * 3600
+            notes.append(f"[operator] rotated the attention farm out of {h['name']} into the bigger story '{O['lead']['topic']}' ({lead_pool['name']})")
+            perp = next((k for k in P if CV.topic_score([dict(topic=' '.join(CV.words_for(tok(h['name']))), score=1)], k) > 0
+                         and (k.startswith('xyz:') or k in CB.universe())), None)
+            O.setdefault('watch_out', {})[tok(h['name'])] = dict(t=now, px=P[perp]['px'] if perp else 0, coin=perp,
+                                                                 score_peak=h.get('topic_peak', CV.topic_score(topics, tok(h['name']))))
+    # when the farm is empty (or just rotated) and the lead story's pool pays, enter that pool rather than the top fee pool
+    prefer = (lead_pool['pool'] if lead_pool and not FA0['holds'] and FA0['skip'].get(lead_pool['pool'], 0) < now
+              and lead_pool.get('net_now', lead_pool['net']) >= 3 * lend_apy else None)
+    entry_ok = (lambda c: c['pool'] == prefer) if prefer else hot
     FA, FH = O['farm_attention'], O['farm_hedged']
     best_net = max([c['net'] for c in HC[:1]] + [0])
     top = max(att, key=lambda c: c.get('net_now', c['net']), default=None)
@@ -146,7 +170,7 @@ def run(state, lend_apy):
         FH['cash'] += O['cash']; O['cash'] = 0.0
     # entries need attention; a held pool is judged on the full list, so a one-hour dip in the topic list doesn't force an exit
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
-    CV.step('operator attention', dict(**ATT_V, entry_ok=hot, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    CV.step('operator attention', dict(**ATT_V, entry_ok=entry_ok, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
     # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
@@ -185,6 +209,85 @@ def run(state, lend_apy):
     return notes
 
 
+def lead_story(topics, UC, P):
+    """Most popular corroborated, non-negative story that maps to a legitimate asset: (topic, score, pool or None, perp or None)."""
+    for t in sorted(topics or [], key=lambda t: -(t.get('score') or 0)):
+        if (t.get('score') or 0) < TREND['min_score']: continue     # tone doesn't matter for pool fees; perp longs check it
+        one = [dict(topic=t['topic'], score=t['score'])]
+        pool = next((c for c in UC if CV.topic_score(one, tok(c['name'])) > 0), None)
+        perp = next((k for k in P if (k.startswith('xyz:') or k in CB.universe()) and CV.topic_score(one, k) > 0), None)
+        if pool or perp: return t['topic'], t['score'], pool, perp, bool(t.get('negative'))
+    return None
+
+
+def close_pos(O, z, px, now, why, notes):
+    sgn = 1 if z['side'] == 'long' else -1
+    pnl = sgn * z['size'] * (px - z['entry']) + z['funding'] - z['size'] * px * CB.TAKER
+    O['cash'] += z['margin'] + pnl
+    O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], kind=z.get('kind', 'zone'), pnl=round(pnl, 2), t=now, why=why)])[-100:]
+    notes.append(f"[operator] {z.get('kind', 'zone')} {z['side']} {z['coin']} closed ({why}) at {px:.6g}: ${pnl:+.2f}")
+    return pnl
+
+
+def open_pos(O, coin, side, px, frac, stop, tp, now, kind, why, notes, **extra):
+    margin = frac * value(O)
+    if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
+    margin = min(margin, O['cash']) / (1 + TREND['lev'] * CB.TAKER)
+    if margin < 20: return
+    size = margin * TREND['lev'] / px; O['cash'] -= margin + size * px * CB.TAKER
+    O.setdefault('trend', []).append(dict(coin=coin, side=side, entry=px, px=px, size=size, margin=margin, stop=stop, tp=tp,
+                                          funding=0.0, t=now, kind=kind, why=why, peak=0.0, **extra))
+    notes.append(f"[operator] {kind} {side} {coin} at {px:.6g} ({TREND['lev']:.0f}x, ${margin:.0f} margin): {why}; stop {stop:.6g}, target {tp:.6g}")
+
+
+def trend_step(O, topics, UC, P, now, hours, notes):
+    """Mark/exit trend and rotation-short positions, open new ones. Returns the lead story's pool (for the attention farm)."""
+    T = O.setdefault('trend', []); W = O.setdefault('watch_out', {})
+    for z in list(T):
+        m = P.get(z['coin'])
+        if not m: continue
+        px = m['px']; sgn = 1 if z['side'] == 'long' else -1
+        H = candles(z['coin'], '1h', 1) if hours else []
+        hi = max([c['h'] for c in H[-hours:]] + [px]); lo = min([c['l'] for c in H[-hours:]] + [px])
+        if hours: z['funding'] -= sgn * z['size'] * px * m['funding_h'] * hours
+        z['px'] = px; ret = sgn * (px / z['entry'] - 1); z['peak'] = max(z['peak'], ret)
+        if z['side'] == 'long' and z['peak'] >= TREND['trail_at']: z['stop'] = max(z['stop'], z['entry'])   # free ride after +6%
+        sc = CV.topic_score(topics, z['coin']); z['score_peak'] = max(z.get('score_peak', 0), sc)
+        why = (('stop', min(z['stop'], px) if sgn > 0 else max(z['stop'], px)) if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else
+               ('target', z['tp']) if (hi >= z['tp'] if sgn > 0 else lo <= z['tp']) else
+               (f"{(now - z['t']) / 3600:.0f}h limit", px) if now - z['t'] >= (TREND['max_h'] if z['kind'] == 'trend' else TREND['short_h']) * 3600 else
+               ('story faded', px) if z['kind'] == 'trend' and sc < 0.5 * z['score_peak'] else None)
+        if why:
+            close_pos(O, z, why[1], now, why[0], notes); T.remove(z)
+            if z['kind'] == 'trend': W[z['coin']] = dict(t=now, px=px, score_peak=z['score_peak'], coin=z['coin'])
+    # rotation shorts: an asset we left, now under our stop level with its story fading
+    for k, w in list(W.items()):
+        if now - w['t'] > TREND['watch_h'] * 3600: del W[k]; continue
+        perp = w.get('coin') if w.get('coin') in P else None
+        if not perp or any(z['coin'] == perp for z in T): continue
+        px = P[perp]['px']; sc = CV.topic_score(topics, perp)
+        if px < w['px'] * (1 - TREND['short_drop']) and sc < 0.5 * w.get('score_peak', 0):
+            open_pos(O, perp, 'short', px, TREND['short_frac'], px * (1 + TREND['short_stop']), px * (1 - TREND['short_tp']), now, 'rotation',
+                     f"rotated out of {k}; price {px / w['px'] - 1:+.1%} since and story score {sc:.0f} vs peak {w.get('score_peak', 0):.0f}", notes)
+            del W[k]
+    # lead story: pool -> attention farm (returned); no pool but a perp -> trend long
+    L = lead_story(topics, UC, P)
+    O['lead'] = dict(topic=L[0], score=L[1], pool=L[2]['name'] if L[2] else None, perp=L[3], negative=L[4]) if L else None
+    farm_pools = {h['pool'] for h in O['farm_attention']['holds']}
+    pool_pays = L and L[2] and L[2]['pool'] in farm_pools        # the farm already earns this story's fees
+    if L and L[3] and not L[4] and not pool_pays and not any(z['coin'] == L[3] for z in T) and not any(z['kind'] == 'trend' for z in T) \
+            and now - W.get(L[3], {}).get('t', 0) > 6 * 3600:
+        px = P[L[3]]['px']
+        open_pos(O, L[3], 'long', px, TREND['frac'], px * (1 - TREND['stop']), px * (1 + TREND['tp']), now, 'trend',
+                 f"lead story '{L[0]}' (score {L[1]:.0f}): perp long", notes, score_peak=L[1])
+    elif L and any(z['kind'] == 'trend' and z['coin'] != L[3] for z in T) and L[3]:
+        for z in [z for z in T if z['kind'] == 'trend' and z['coin'] != L[3]]:      # a bigger story overtook ours: rotate
+            if CV.topic_score(topics, z['coin']) * TREND['beat'] < L[1]:
+                close_pos(O, z, z['px'], now, f"rotated to '{L[0]}'", notes); T.remove(z)
+                W[z['coin']] = dict(t=now, px=z['px'], score_peak=z.get('score_peak', 0), coin=z['coin'])
+    return L[2] if L else None
+
+
 def tok(name):
     a, b = name.split('-', 1) if '-' in name else (name, '')
     return b if a in CB.QUOTES else a
@@ -212,6 +315,7 @@ def sleeve_val(F):
 
 def value(O):
     z = sum(z['margin'] + (1 if z['side'] == 'long' else -1) * z['size'] * (z['px'] - z['entry']) + z['funding'] for z in O['zones'])
+    z += sum(t['margin'] + (1 if t['side'] == 'long' else -1) * t['size'] * (t['px'] - t['entry']) + t['funding'] for t in O.get('trend', []))
     return O['cash'] + O['parked'] + z + sleeve_val(O['farm_attention']) + sleeve_val(O['farm_hedged'])
 
 
@@ -228,6 +332,11 @@ def lines(state):
         f"{h['name']} ({((h['lp'] + h.get('margin', 0)) / max(h['entry'], 1e-9) - 1) * 100:+.1f}%)" for h in FH['holds']) or 'nothing'))
     L.append(f"- Zone trades: " + ('; '.join(
         f"{z['side']} {z['coin']} {z['entry']:.6g} -> {z['px']:.6g} (stop {z['stop']:.6g}, target {z['tp']:.6g}): {z['why']}" for z in O['zones']) or 'none open'))
+    ld = O.get('lead')
+    L.append(f"- Lead story: " + (f"'{ld['topic']}' (score {ld['score']:.0f}) -> " + (f"pool {ld['pool']}" if ld['pool'] else f"perp {ld['perp']}") if ld else 'none mapped to a legitimate asset'))
+    L.append(f"- Trend / rotation positions: " + ('; '.join(
+        f"{t['kind']} {t['side']} {t['coin']} {t['entry']:.6g} -> {t['px']:.6g} (stop {t['stop']:.6g}, target {t['tp']:.6g})" for t in O.get('trend', [])) or 'none')
+             + (f"; watching for rotation shorts: {', '.join(O['watch_out'])}" if O.get('watch_out') else ''))
     cl = O.get('closed') or []
     if cl: L.append(f"- Closed zone trades: {len(cl)}, won {sum(c['pnl'] > 0 for c in cl)}, total ${sum(c['pnl'] for c in cl):+.2f}")
     if O['days']: L += ['', '| Day | P&L | $1 met |', '|---|---|---|'] + [f"| {d} | ${x:+.2f} | {'yes' if x >= 1 else 'no'} |" for d, x in sorted(O['days'].items())[-7:]]

@@ -1174,3 +1174,21 @@ unhedged $1,006.91, trend_lp $1,005.47, spread3/fast_switch ~$998.3. Fast farm $
 Runners today: 2 (SLOP, geeg), both no topic and under the $50k liquidity floor (known). fast_replay unreliable this
 hour (GeckoTerminal returned no candles on a second pass). Shadows: 52 open, 0 finished yet. audit.py: 1 MED (the
 02:00 BRK.Bx exit/re-entry, already fixed). No rule change: not enough evidence.
+
+## 12-02 04:20 Trend rotation and rotation shorts (owner: rotate to bigger stories, short what we rotate out of)
+longterm_operator.trend_step, hourly: the LEAD STORY is the top topic (score >= 10) that maps to a legitimate asset
+(carry_variants.words_for: own name, TOPIC_WORDS, news_short company/chain names; whole-word match). Vehicles:
+- its Meteora pool -> attention farm. The farm rotates out of its pool when the lead story beats the held story's score by
+  1.2x AND the lead pool pays >= 5x lending AND >= half the held pool's current pace (dry run caught a rotation from
+  BRK.Bx ~2,200% APR into NVDA-USDC at 34%: a bigger story with a weak pool must not cost the fee pool).
+- a perp long (Hyperliquid main or xyz stocks) when the farm isn't already in the story's pool and the story is not
+  negative: 15% of the book, 2x, stop -5%, target +12%, stop to entry after +6%, exit when the story score falls under
+  half its peak or after 72h; a 1.2x bigger story rotates it.
+- rotation short: an asset we left is watched 48h; if its price falls 5% under our exit price while its story is under half
+  its peak score, short the perp: 10% of the book, 2x, stop +4%, target -8%, 48h max. BRK.Bx has no perp (xyz:BX is
+  Blackstone), so Berkshire itself can't be shorted.
+Also fixed: topic_score was a substring match (MU matched 'museum', SOL matched 'solana' only by accident) -> whole words;
+stop checks ignored the current price (only last-hour candles) -> included; gap fills now at the worse of stop/price.
+Negative-tone stories still lead for pools (fees come from trading either way). Dry runs: Buffett is the lead story
+(pool BRK.Bx-SOL, already held: no change); simulated NVIDIA story score 30 -> NVDA perp long; story gone + price -7% ->
+stopped at -5% ($-10.35); price -14% -> rotation short NVDA. audit.py now checks trend positions too.

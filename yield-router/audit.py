@@ -73,7 +73,7 @@ def long_term():
         if O['last_t'] and NOW - O['last_t'] > 2.5 * 3600: flag('HIGH', 'operator', f"last hourly run {(NOW - O['last_t']) / 3600:.1f}h ago (tracker skipped?)")
         if O['cash'] < -0.5: flag('HIGH', 'operator', f"negative idle cash ${O['cash']:.2f}")
         for n in ('farm_attention', 'farm_hedged'): farm(f'operator {n}', O[n])
-        for z in O['zones']:
+        for z in O['zones'] + O.get('trend', []):
             sgn = 1 if z['side'] == 'long' else -1
             if sgn * (z['px'] - z['stop']) < 0: flag('HIGH', 'operator', f"{z['side']} {z['coin']} price {z['px']:.6g} beyond stop {z['stop']:.6g}, still open")
         L = O['log'][-24:]
