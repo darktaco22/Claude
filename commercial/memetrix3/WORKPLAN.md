@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (41): User: "start the full render". render_full.sh: rebuilds the raid once (pre-pauldron-fix),
+  then renders opening, raid, roof, sword at 1920x1080, 64 samples + denoise into /root/mx3_full, resumable
+  (exit 3 -> run again). Ursazilla isn't finished: not in this pass (its test render was stopped to free the CPU).
 - 2026-12-02 (40): ursa test frames 1: Anon flew at the visor's REST-pose position (the bear leans; fixed: evaluated
   mesh), the giant was a speck at 35 mm (now 85 mm), the flight shot sat next to the arm (now from the roof behind
   him, 50 mm), the final wide looked away from the bear (moved ahead of it). Visor at the hit now (2.7, 86, 5.7):
