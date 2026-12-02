@@ -265,11 +265,14 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             B['holds'].remove(h); B['cash'] += out; record(B, name, h, out, why, now, c, topics)
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
+    dk = time.strftime('%Y-%m-%d', time.gmtime(now - 3600)); dpk = (B.get('day_peak') or {}).get(dk, 0)
+    locked = V.get('day_lock', True) and dpk >= 5 and (B.get('days') or {}).get(dk, 0) < 0.5 * dpk   # the day lock would fire at once:
+    # no entry (12-02 22:03: the fast farm re-entered PUMP-SOL after the 1h pause and the lock sold it the same step, costs twice)
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] \
-        if not V.get('block') and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
+        if not V.get('block') and not locked and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
     for k in [k for k, r in RE.items() if now - r['t'] > 12 * 3600]: del RE[k]   # no dip within 12h: normal rules again
     if RE and V.get('dip_reentry'):

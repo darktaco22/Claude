@@ -76,6 +76,9 @@ def farm(book, B, cap=1000.0):
         if h.get('margin', 1) < 0: flag('HIGH', book, f"{h['name']} hedge margin negative ${h['margin']:.2f} (liquidation in reality)")
         if h.get('recentres', 0) >= 4: flag('MED', book, f"{h['name']} re-centred {h['recentres']} times (range too tight, 0.15% each)")
     if B.get('cash', 0) < -0.5: flag('HIGH', book, f"negative cash ${B['cash']:.2f}")
+    for c in (B.get('closed') or [])[-50:]:          # entered and day-locked in the same step: churn (12-02 22:03 PUMP-SOL, -$4.07)
+        if NOW - c.get('t', 0) < 86400 and 'day profit lock' in (c.get('why') or '') and c.get('t', 0) - c.get('since', 0) < 600:
+            flag('MED', book, f"{c.get('what')} entered and sold by the day lock within 10 min ({c.get('pnl', 0):+.2f}): churn")
 
 
 def long_term():
