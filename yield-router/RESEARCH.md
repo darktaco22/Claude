@@ -1378,3 +1378,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Cause 2 (owner rule, kept): its creator wallet launched 2,472 tokens (serial launcher check). With only that one
   failure it is now a near-miss, which add_shadows already paper-trades, so the shadows will measure whether
   'viral post + serial launcher' coins pay before anyone considers an exception.
+- 15:55 owner: "Allow viral posts over 1M views to override the serial launcher rule." Done: tweet cache now keeps
+  view counts (fxtwitter); narrative_scan waives only the creator-launches check when a linked post has >= 1M views
+  (and >= 1M views also counts as viral); the fast watch looks up linked posts (X field, DexScreener socials,
+  description) when that check is the only failure. Test: Jellykit (16.4M views) passes every check now.

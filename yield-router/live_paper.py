@@ -258,6 +258,23 @@ def trend_pulse(S):
         event(S, 'trend pulse error: ' + traceback.format_exc().strip().splitlines()[-1])
 
 
+def viral_views(mint, t):
+    """Most views of any X post the coin links (its X field, DexScreener socials, its description). Owner 12-02: a post
+    over 1M views overrides the serial-launcher rule (only that rule). Cached by the narrative scanner's tweet cache."""
+    try:
+        import narrative_scan as N
+        c = N._cache(); urls = [t.get('twitter')]
+        d = json.loads(subprocess.run(['curl', '-s', '-m', '10', f'https://api.dexscreener.com/tokens/v1/solana/{mint}'], capture_output=True, text=True).stdout or '[]')
+        for p in d if isinstance(d, list) else []:
+            urls += [s.get('url') for s in ((p.get('info') or {}).get('socials') or [])]
+        urls += re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', json.dumps(t))
+        best = max([(N.tweet(u, c) or {}).get('views', 0) for u in dict.fromkeys(filter(None, urls))][:4] or [0])
+        json.dump(c, open(N.CACHE, 'w'))
+        return best
+    except Exception:
+        return 0
+
+
 def short_lesson(S, kind, feat):
     """(verdict, size multiplier) from the short-term trader's own closed trades (decisions.learn_short, refreshed each
     scan): 'avoid' skips the entry, 'favour' sizes it 1.5x. Needs >= 8 trades over >= 4 coins and >= 2 days."""
@@ -310,6 +327,9 @@ def fast_watch(S):
                                   (f"top holders {a.get('topHoldersPercentage') or 0:.0f}%", (a.get('topHoldersPercentage') or 100) > FAST['max_top']),
                                   (f"organic {t.get('organicScoreLabel')}", t.get('organicScoreLabel') not in ('high', 'medium')),
                                   (f"creator launched {a.get('devMints')} tokens", (a.get('devMints') or 0) > 50)) if bad]
+        if fails and all(f.startswith('creator launched') for f in fails) and viral_views(m, t) >= 1_000_000:
+            event(S, f"serial-launcher check overridden for {sym}: linked X post has {viral_views(m, t):,.0f} views (owner rule: > 1M)")
+            fails = []
         if fails:
             event(S, f'skip {why}: ' + ', '.join(fails))
             if len(SH or {}) < 150:        # measure the safety checks: would the blocked theme coins have paid?

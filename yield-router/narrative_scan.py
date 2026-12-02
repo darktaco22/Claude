@@ -306,6 +306,7 @@ def checks(t, now, L=None):
 
 
 CACHE = os.path.join(OUT, 'narrative_cache.json')
+VIRAL_OVERRIDE = 1_000_000   # owner 12-02: "allow viral posts over 1M views to override the serial launcher rule" (only that rule)
 
 
 def _cache():
@@ -318,11 +319,11 @@ def tweet(url, cache):
     m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)', url or '')
     if not m: return None
     tid = m.group(2)
-    if tid not in cache['tweets']:
+    if tid not in cache['tweets'] or (cache['tweets'][tid] and 'views' not in cache['tweets'][tid]):
         d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
         t = (d or {}).get('tweet') if isinstance(d, dict) else None
         cache['tweets'][tid] = dict(author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
-                                    retweets=t.get('retweets') or 0, created=t.get('created_at')) if t else None
+                                    retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at')) if t else None
         time.sleep(0.3)
     return cache['tweets'][tid]
 
@@ -456,7 +457,7 @@ def scan(n_topics=15, n_memes=10):
         tp['learned'] = learned
     for mint, (t, x, tw, story) in stories.items():
         links = link_topics(story, tops)
-        viral = tw and (tw.get('likes') or 0) >= 5000
+        viral = tw and ((tw.get('likes') or 0) >= 5000 or (tw.get('views') or 0) >= VIRAL_OVERRIDE)
         s24 = t.get('stats24h') or {}
         age_d = 0
         fp = (t.get('firstPool') or {}).get('createdAt')
@@ -466,6 +467,8 @@ def scan(n_topics=15, n_memes=10):
         seen.add(mint)
         tp = links[0][0] if links else dict(topic=('viral X post' if viral else 'revival'), score=6, negative=bool(tw and NEG.search(tw.get('text') or '')))
         c, age_h = checks(t, now)
+        if (tw or {}).get('views', 0) >= VIRAL_OVERRIDE:   # owner 12-02: a viral post over 1M views overrides the serial-launcher rule
+            for k in [k for k in c if k.startswith('creator launched')]: c[k] = True
         c['topic news not negative'] = not tp.get('negative')
         s1 = t.get('stats1h') or {}
         picks.append(dict(mint=mint, sym=t.get('symbol'), name=t.get('name'), topic=tp['topic'], topic_score=tp['score'], viral_meme=tp.get('viral_meme', False), posts=tp.get('posts', 0),

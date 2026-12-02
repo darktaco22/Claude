@@ -11,7 +11,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   news finder and the coin-to-theme matching is the top priority, every day.
 - Coins rarely use exact names: match by meaning (Claudia -> Claude, GTA -> Grand Theft Auto, ALFRED -> Michael Caine),
   spin-offs of the coin of the day (SI Claudia), abbreviations. Generic words (memes, coin, official) never match alone.
-- Keep the safety checks (owner likes them): mint/freeze off, no serial launchers (> 50 tokens), organic buyers,
+- Keep the safety checks (owner likes them): mint/freeze off, no serial launchers (> 50 tokens; waived for a linked
+  X post over 1M views, owner 12-02), organic buyers,
   holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
 - Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
 - Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 + ~$750 weekly, sizes as % of the
@@ -70,6 +71,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Owner 12-02: "don't forget memes, pop culture references, and entertainment": trend_pulse.culture_feeds adds YouTube
   trending (kworb), Spotify US daily chart (kworb), entertainment headlines (Google News Entertainment, TMZ, Variety,
   Deadline, Billboard, Rolling Stone, IGN) and Know Your Meme to the pulse and the full scan (family 'entertainment').
+- Owner 12-02: "Allow viral posts over 1M views to override the serial launcher rule." If any X post the coin links
+  (its X field, DexScreener socials, or its description) has >= 1M views, the 'creator launched > N tokens' check is
+  waived (narrative_scan.VIRAL_OVERRIDE; live_paper.viral_views in the fast watch). Only that check: mint/freeze,
+  liquidity, top holders, organic and price-impact checks still apply. (Jellykit 12-02: 16.4M views, 2,472 launches.)
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
