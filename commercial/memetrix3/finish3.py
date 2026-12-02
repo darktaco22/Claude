@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Finish THE MEMETRIX III sequences 1+2 from the final frames: picture + sound, graded and letterboxed.
+
+    python3 finish3.py FRAMES_ROOT OUT.mp4        (FRAMES_ROOT/{opening,raid,roof,sword}/f#####.jpg, every film frame)
+
+Picture: the four sequences back to back at 24 fps, upscaled 1280x720 -> 1920x1080 (lanczos), a filmic grade (gentle
+S-curve, cool shadows / warm highlights, a touch of saturation), soft bloom, vignette, fine grain, 2.39:1 letterbox.
+Sound (48 kHz): sfx3.opening / raid / roof / sword beds and hits per sequence, the dialogue at its cues (the expressive
+takes in pack/vo), soft-clipped. Refuses to run if any film frame is missing.
+"""
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import soundfile as sf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sfx3  # noqa: E402
+
+SEQS = [('opening', sfx3.opening), ('raid', sfx3.raid), ('roof', sfx3.roof), ('sword', sfx3.sword)]
+FPS = 24
+SR = 48000
+
+GRADE = ','.join([
+    'scale=1920:1080:flags=lanczos',
+    'format=gbrp',                                                   # grade in RGB (a screen blend on YUV chroma = magenta)
+    "curves=master='0/0 0.25/0.21 0.5/0.5 0.75/0.79 1/1'",          # gentle S-curve
+    'colorbalance=rs=-0.03:bs=0.04:rh=0.03:bh=-0.03',               # cool shadows, warm highlights
+    'eq=saturation=1.08',
+    'format=gbrp',                                                   # (eq hands back YUV: RGB again for the bloom)
+    "split[a][b];[b]gblur=sigma=18,curves=master='0/0 0.6/0.15 1/0.55'[g];[a][g]blend=all_mode=screen:all_opacity=0.35",
+    'vignette=angle=PI/5',
+    'noise=alls=5:allf=t',
+    'drawbox=x=0:y=0:w=iw:h=(ih-iw/2.39)/2:color=black:t=fill',     # 2.39:1 letterbox
+    'drawbox=x=0:y=ih-(ih-iw/2.39)/2:w=iw:h=(ih-iw/2.39)/2:color=black:t=fill',
+    'format=yuv420p',
+])
+
+
+def main():
+    root, out = sys.argv[1:3]
+    tmp = os.path.join(os.path.dirname(os.path.abspath(out)), '_finish3')
+    os.makedirs(tmp, exist_ok=True)
+    for f in os.listdir(tmp):
+        os.remove(os.path.join(tmp, f))
+    files, audio_parts, t0 = [], [], 0.0
+    for name, fx in SEQS:
+        E = json.load(open(os.path.join(HERE, 'edl_%s.json' % name)))
+        n = len(E['frames'])
+        want = [os.path.join(root, name, 'f%05d.jpg' % k) for k in range(n)]
+        missing = [p for p in want if not os.path.exists(p)]
+        if missing:
+            sys.exit('%s: %d of %d frames missing (first %s)' % (name, len(missing), n, missing[0]))
+        files += want
+        a = fx(E, SR)
+        for c in E.get('cues', []):                                   # dialogue at its cue
+            k = next(i for i, (si, u, t) in enumerate(E['frames']) if t >= c['t'])
+            v, r = sf.read(os.path.join(HERE, 'pack', 'vo', c['id'] + '.wav'), dtype='float32')
+            if v.ndim > 1:
+                v = v.mean(axis=1)
+            v = np.interp(np.linspace(0, len(v) - 1, int(len(v) * SR / r)), np.arange(len(v)), v).astype(np.float32)
+            s0 = int(k / FPS * SR)
+            if s0 + len(v) > len(a):
+                a = np.concatenate([a, np.zeros(s0 + len(v) - len(a), np.float32)])
+            a[s0:s0 + len(v)] += 1.3 * v
+        audio_parts.append((t0, a))
+        t0 += n / FPS
+        print('%-8s %4d frames  %.1f s' % (name, n, n / FPS))
+    for i, f in enumerate(files):
+        os.symlink(os.path.abspath(f), os.path.join(tmp, 'a%05d.jpg' % i))
+    dur = len(files) / FPS
+    mix = np.zeros(int(dur * SR) + SR, np.float32)
+    for t, a in audio_parts:
+        s0 = int(t * SR)
+        n = min(len(a), len(mix) - s0)
+        mix[s0:s0 + n] += a[:n]
+    mix = np.tanh(mix * 0.95).astype(np.float32)
+    wav = os.path.join(tmp, 'mix.wav')
+    sf.write(wav, mix, SR)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'a%05d.jpg'),
+                    '-i', wav, '-filter_complex', '[0:v]' + GRADE + '[v]', '-map', '[v]', '-map', '1:a',
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
+                    '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
+    print('FINISHED', out, '%.1f s' % dur)
+
+
+if __name__ == '__main__':
+    main()
