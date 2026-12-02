@@ -1335,3 +1335,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   return it to every 3h. live_paper.self_audit runs audit.py every 15 min and logs each new HIGH/MED issue as an
   'audit ...' event (deduped by text, 24h memory); the trade watcher now also wakes on 'audit'. Tested: logs the
   known 06:00 MED once, nothing on the repeat run.
+- 14:10 follow-up: the operator was sitting on $793 idle cash (earning only lending) because the buggy 12:00 lock
+  re-fire also paused the risky parts until 18:00, and the cash it freed arrived after that hour's redeploy step.
+  The pause came from the bug, so fix_1202c lifts it. Dry run: next hour redeploys (SOL-HYPE attention LP + SOL
+  short, SOL-HYPE hedged LP, a JUP support long), cash $0.

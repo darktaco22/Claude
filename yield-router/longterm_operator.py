@@ -108,6 +108,7 @@ def run(state, lend_apy):
         O['farm_attention']['skip'] = {}; O['fix_1202'] = True     # BRK.Bx ban from the 12-02 02:00 exit bug
     if not O.get('fix_1202c'):
         O['peak'] = value(O); O['fix_1202c'] = True     # reset the stale 06:00 peak (see the lock below)
+        if O.get('derisk_until') == 1796234400: O['derisk_until'] = 0   # the 12:00 pause came from that re-fire bug: lift it
     if not O.get('fix_1202b'):     # 12-02 06:00 profit lock dropped the BRK.Bx-SOL SOL-short margin ($66.15 at 04:00, SOL flat
         O['cash'] += 65.50; O['fix_1202b'] = True; O['days']['2026-12-02'] = O['days'].get('2026-12-02', 0) + 65.50   # 72.4 -> 72.4 by 06:00) less the short's close cost: credit it back
     hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
