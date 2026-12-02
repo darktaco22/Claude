@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (55): opening camera fixes verified in test frames: Michi's line is a side two-shot; Mensa's is a
+  close profile from his left (the measured head is at (3.43,-1.18,1.24) on a 1.7 m body: earlier tries put the
+  camera inside him, then behind the desk lamp). Opening re-packed and pushed to claude/mx3-bundle (34f0e78);
+  film frames 111-345 re-render on r3/r4/r5/r7/r8 (47 each) - replace those in /root/mx3_full/opening when
+  they land. Still waiting on sword 255-269 (r6).
 - 2026-12-02 (54, autopilot 21:10): all ranges done except sword 255-269 (r6, 8/15). Collected: opening 424,
   raid 472, roof 226, sword 289/304. Opening fixes in progress: the m30 shot is now a side two-shot (old camera
   stood 1.3 m behind Michi); Mensa's shot moves to a close three-quarter front on his face (from behind, his
