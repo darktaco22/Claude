@@ -4,10 +4,12 @@ contact, hit reactions, the 3-pass review.
 
     arm = bears.build_bear('bear1', chars_blend_rig='giga_rig', scale=1.3)
 
-Body: metaball capsules and ellipsoids placed on the bones (belly, chest, thick limbs, paws, a snouted head, round
-ears) fused into one smooth surface, converted to a mesh and skinned with automatic weights. Fur: a brown shader
-with noise-driven colour variation and a fine bump. Gear (parented to bones, so it moves rigidly): a helmet with a
-glowing red visor band reading SELL, a chest vest, shoulder pads. The rig faces -Y like every Mixamo rig here.
+Body: a grizzly's masses (belly, chest, shoulder hump, thick neck, broad skull with cheeks, long muzzle, round ears,
+heavy forearms, flat paws) as fused metaballs, converted to a mesh and skinned with automatic weights; particle fur
+(Principled Hair, silver-tipped), glossy nose and eyes, claws. Armour: plates fitted to the body by ray casts
+(breast/back plates, abdominal lames, belt, layered pauldrons, rerebraces, vambraces, tassets, knee cops, greaves,
+a skull-cap helmet) each riding rigidly on its bone, gunmetal with worn edges and red-painted accents, a glowing
+SELL eye-slit visor and a red crash-arrow emblem. The rig faces -Y like every Mixamo rig here.
 """
 import math
 import os
@@ -16,6 +18,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 PRE = 'mixamorig:'
+FUR_K = 0.02      # strand length per unit H (the emit velocity is the length)
 RK = 1.7            # metaball radii describe the field, not the skin: inflate so the visible body is bulky
 TEX3 = os.path.join(os.environ.get('W', os.path.expanduser('~/mx_work')), 'tex3')
 
@@ -106,9 +109,9 @@ def _ellipsoid(mb, c, r, sx, sy, sz, stiff=2.0):
     return el
 
 
-def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll=None):
-    """Copy a humanoid rig, scale it up, fuse a bear body around its bones, skin it, add the riot gear.
-    Returns the armature object."""
+def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll=None, fur=True):
+    """Copy a humanoid rig, scale it up, sculpt a grizzly around its bones (metaballs -> mesh), skin it, give it eyes,
+    nose, claws, particle fur, and a suit of fitted armour plates. Returns the armature object."""
     src = bpy.data.objects[chars_rig]
     arm = src.copy()
     arm.data = src.data.copy()
@@ -121,38 +124,44 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     bpy.context.view_layer.update()
     P = lambda bn: _bone(arm, bn)
     hips, _ = P('Hips')
+    sp1h, _ = P('Spine1')
     sp2h, sp2t = P('Spine2')
     neck, _ = P('Neck')
     head, head_t = P('Head')
-    H = head.z - arm.location.z                                  # the head bone's height (~1.9 m): proportions unit
-    hc = head + Vector((0, 0, 0.085 * H))                        # centre of the skull (raised: a distinct head)
-    # --- the body, as fused metaballs (built at the armature's rest pose, world space)
+    H = head.z - arm.location.z                                  # proportions unit (the head bone's height)
+    hc = head + Vector((0, 0.01 * H, 0.075 * H))                 # skull centre
+    # --- the body: a grizzly's masses as fused metaballs (rest pose, world space)
     mbd = bpy.data.metaballs.new(name + '_mb')
-    mbd.resolution = mbd.render_resolution = 0.035 * scale
-    mbd.threshold = 0.35                                          # low: neighbouring parts fuse into one body
+    mbd.resolution = mbd.render_resolution = 0.03 * scale
+    mbd.threshold = 0.35
     mb = bpy.data.objects.new(name + '_mb', mbd)
     bpy.context.scene.collection.objects.link(mb)
-    belly = hips.lerp(sp2h, 0.45) + Vector((0, -0.06 * H, 0))
-    _ellipsoid(mbd, belly, 0.17 * H, 1.0, 0.85, 1.15)            # the big belly
-    _ellipsoid(mbd, sp2h.lerp(sp2t, 0.5), 0.15 * H, 1.35, 0.85, 1.0)   # chest and shoulder mass
-    _capsule(mbd, neck, neck.lerp(hc, 0.6), 0.055 * H)           # neck (slimmer than the skull: a readable head)
-    _ellipsoid(mbd, hc, 0.078 * H, 1.05, 1.0, 0.95)                # head
-    _ellipsoid(mbd, hc + Vector((0, -0.15 * H, -0.045 * H)), 0.04 * H, 0.85, 1.7, 0.75)    # snout
+    E = lambda c, r, sx, sy, sz: _ellipsoid(mbd, c, r, sx, sy, sz)
+    E(hips.lerp(sp2h, 0.35) + Vector((0, -0.02 * H, 0)), 0.15 * H, 1.05, 0.95, 1.15)      # belly / pelvis
+    E(sp2h.lerp(sp2t, 0.5), 0.14 * H, 1.3, 0.95, 1.0)                                      # chest
+    E(sp2t + Vector((0, 0.07 * H, 0.01 * H)), 0.085 * H, 1.5, 0.9, 0.85)                  # the shoulder hump
+    _capsule(mbd, neck + Vector((0, 0.01 * H, 0)), hc + Vector((0, 0.02 * H, -0.03 * H)), 0.07 * H)   # thick neck
+    E(hc, 0.07 * H, 1.15, 1.0, 0.92)                                                       # broad skull
     for sd in (-1, 1):
-        _ellipsoid(mbd, hc + Vector((sd * 0.07 * H, 0.01 * H, 0.075 * H)), 0.03 * H, 1.0, 0.6, 1.0)   # ears
+        E(hc + Vector((sd * 0.045 * H, -0.035 * H, -0.025 * H)), 0.038 * H, 1.0, 1.0, 0.95)    # cheeks
+        E(hc + Vector((sd * 0.078 * H, 0.01 * H, 0.062 * H)), 0.026 * H, 1.0, 0.55, 1.0)      # round ears (out past the helmet)
+    m0, m1 = hc + Vector((0, -0.05 * H, -0.02 * H)), hc + Vector((0, -0.17 * H, -0.052 * H))
+    _capsule(mbd, m0, m1, 0.038 * H)                                                       # the long muzzle
+    E(m1 + Vector((0, 0.005 * H, -0.004 * H)), 0.03 * H, 1.1, 1.0, 0.95)
+    E(hc + Vector((0, -0.04 * H, 0.025 * H)), 0.035 * H, 1.5, 0.8, 0.6)                   # brow
     for sd in ('Left', 'Right'):
         a0, _ = P(sd + 'Arm')
         a1, _ = P(sd + 'ForeArm')
         a2, a3 = P(sd + 'Hand')
-        _capsule(mbd, a0, a1, 0.055 * H)
-        _capsule(mbd, a1, a2, 0.047 * H)
-        _ellipsoid(mbd, a2.lerp(a3, 0.6), 0.042 * H, 1.1, 0.9, 1.0)   # paw
+        _capsule(mbd, a0, a1, 0.058 * H)
+        _capsule(mbd, a1, a2, 0.055 * H)                                                   # heavy forearms
+        E(a2.lerp(a3, 0.55), 0.048 * H, 1.15, 0.85, 1.05)                                  # paw
         l0, _ = P(sd + 'UpLeg')
         l1, _ = P(sd + 'Leg')
         l2, l3 = P(sd + 'Foot')
-        _capsule(mbd, l0, l1, 0.07 * H)
-        _capsule(mbd, l1, l2, 0.055 * H)
-        _ellipsoid(mbd, l2.lerp(l3, 0.5) + Vector((0, 0, -0.01 * H)), 0.045 * H, 0.9, 1.5, 0.6)   # big hind paw
+        _capsule(mbd, l0, l1, 0.075 * H)
+        _capsule(mbd, l1, l2, 0.06 * H)
+        E(l2.lerp(l3, 0.5) + Vector((0, 0, -0.012 * H)), 0.05 * H, 0.95, 1.6, 0.5)       # long flat hind paw
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(mb.evaluated_get(dg))
@@ -161,39 +170,528 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     (coll or bpy.context.scene.collection).objects.link(body)
     for p in me.polygons:
         p.use_smooth = True
-    body.data.materials.append(fur_material())
-    snout = hc + Vector((0, -0.17 * H, -0.045 * H))
-    mz = me.attributes.new('muzzle', 'FLOAT', 'POINT')
-    for i, v in enumerate(me.vertices):
-        d = ((v.co - snout) * Vector((1.0, 0.7, 1.0))).length / (0.075 * H)
-        mz.data[i].value = max(0.0, min(1.0, 1.6 - 1.6 * d)) ** 1.5
-    # dark nose and claws: a few extra pieces, rigid on their bones
-    bpy.context.view_layer.objects.active = None
-    for ob in bpy.context.selected_objects:
-        ob.select_set(False)
+    body.data.materials.append(skin_material())
+    nose_tip = max((body.matrix_world @ v.co for v in me.vertices
+                    if abs(v.co.x - m1.x) < 0.03 * H and abs((body.matrix_world @ v.co).z - m1.z) < 0.04 * H),
+                   key=lambda p: -p.y, default=m1 + Vector((0, -0.03 * H, 0)))
+    # fur density: everywhere but the nose pad and the lips (painted before the join, so armour gets none)
+    fg = body.vertex_groups.new(name='fur')
+    mzv = [0.0] * len(me.vertices)
+    lg = body.vertex_groups.new(name='fur_len')
+    for v in me.vertices:
+        p = body.matrix_world @ v.co
+        d = (p - nose_tip).length / (0.06 * H)
+        fg.add([v.index], max(0.0, min(1.0, d - 0.3)), 'REPLACE')
+        # short fur on the face (muzzle, eyes, ears), full length from the neck ruff down
+        dh = (p - hc).length / (0.13 * H)
+        lw = max(0.25, min(1.0, 0.25 + 0.75 * (dh - 0.8) / 0.6))
+        dm = _seg_dist(p, m0, m1) / (0.06 * H)                     # the muzzle: velvet-short, tan
+        lw = min(lw, max(0.08, min(1.0, (dm - 0.7) * 1.2)))
+        lg.add([v.index], lw, 'REPLACE')
+        mzv[v.index] = max(0.0, min(1.0, 1.4 - dm)) ** 1.3
+    me.attributes.new('muzzle', 'FLOAT', 'POINT').data.foreach_set('value', mzv)   # (after the weights: they move it)
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
     body.select_set(True)
     arm.select_set(True)
     bpy.context.view_layer.objects.active = arm
-    bpy.ops.object.parent_set(type='ARMATURE_AUTO')               # automatic skin weights
-    # the skull's real size on the skin (the field radius is not the surface): gear is fitted to it
-    sk = [body.matrix_world @ v.co for v in me.vertices if (body.matrix_world @ v.co - hc).length < 0.2 * H]
-    cran = [p for p in sk if p.y > hc.y - 0.06 * H and p.z > hc.z - 0.02 * H]     # the cranium, not the snout
-    skull_r = max(((p - hc) * Vector((1, 1, 0))).length for p in cran) if cran else 0.1 * H
-    nose_tip = min(sk, key=lambda p: p.y) if sk else hc + Vector((0, -0.15 * H, 0))
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022 * H, location=nose_tip + Vector((0, 0.008 * H, 0.004 * H)))
-    nose = bpy.context.object
-    nose.name = name + '_nose'
-    nose.scale = (1.3, 0.9, 0.8)
-    nose.data.materials.append(_mat('bear_nose', (0.01, 0.01, 0.01), rough=0.15))
-    for col in list(nose.users_collection):
-        col.objects.unlink(nose)
-    (coll or bpy.context.scene.collection).objects.link(nose)
-    _on_bone(nose, arm, 'Head')
+    bpy.ops.object.parent_set(type='ARMATURE_AUTO')
+    from mathutils.bvhtree import BVHTree
+    bpy.context.view_layer.update()
+    bvh = BVHTree.FromPolygons([body.matrix_world @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    _face(body, arm, name, H, hc, nose_tip, bvh, coll)
     _claws(body, arm, name, H, coll)
-    _vest(body, arm, name, H, hips, neck, coll)
-    _gear(arm, name, H, coll, hc=hc, skull_r=skull_r)
+    _armour(body, arm, name, H, hc, bvh, coll)
+    if fur:
+        _thin_under_plates(body, arm, H)
+        _fur(body, H)
     arm.data.pose_position = 'POSE'
     return arm
+
+
+def _seg_dist(p, a, b):
+    ab = b - a
+    t = max(0.0, min(1.0, (p - a).dot(ab) / max(1e-9, ab.dot(ab))))
+    return (p - (a + ab * t)).length
+
+
+def skin_material():
+    """Under the fur: dark brown skin (shows at the roots and through gaps), the muzzle a little lighter."""
+    m = bpy.data.materials.get('bear_skin')
+    if m:
+        return m
+    m = fur_material('bear_skin', base=(0.03, 0.017, 0.01))
+    return m
+
+
+def hair_material():
+    m = bpy.data.materials.get('bear_hair')
+    if m:
+        return m
+    m = bpy.data.materials.new('bear_hair')
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != 'OUTPUT_MATERIAL':
+            nt.nodes.remove(n)
+    h = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
+    h.parametrization = 'MELANIN'
+    h.inputs['Melanin'].default_value = 0.82                 # grizzly brown
+    h.inputs['Melanin Redness'].default_value = 0.55
+    h.inputs['Roughness'].default_value = 0.42
+    h.inputs['Radial Roughness'].default_value = 0.6
+    h.inputs['Random Color'].default_value = 0.25
+    h.inputs['Random Roughness'].default_value = 0.3
+    info = nt.nodes.new('ShaderNodeHairInfo')                 # silver-tipped ("grizzled") ends
+    ramp = nt.nodes.new('ShaderNodeMapRange')
+    ramp.inputs['From Min'].default_value = 0.55
+    ramp.inputs['To Min'].default_value = 0.86
+    ramp.inputs['To Max'].default_value = 0.6
+    nt.links.new(info.outputs['Intercept'], ramp.inputs['Value'])
+    nt.links.new(ramp.outputs['Result'], h.inputs['Melanin'])
+    nt.links.new(h.outputs['BSDF'], nt.nodes['Material Output'].inputs['Surface'])
+    return m
+
+
+def _fur(body, H):
+    """Particle hair: ~3-6 cm guard hair with clumps, longer on the hump and shoulders, skinned with the body (the
+    particle modifier sits after the armature)."""
+    body.data.materials.append(hair_material())
+    ps = body.modifiers.new('fur', 'PARTICLE_SYSTEM').particle_system
+    st = ps.settings
+    st.type = 'HAIR'
+    st.count = 16000
+    st.use_advanced_hair = True
+    st.material = len(body.data.materials)
+    st.child_type = 'SIMPLE'                                  # children stay round their parent: no fur under plates
+    st.child_radius = 0.012 * H
+    st.child_roundness = 0.6
+    st.child_percent = 6
+    st.rendered_child_count = 25
+    st.clump_factor = 0.45
+    st.clump_shape = 0.2
+    st.roughness_1 = 0.004 * H
+    st.roughness_endpoint = 0.003 * H
+    st.child_length = 1.0
+    st.root_radius = 0.0016 * H
+    st.tip_radius = 0.0
+    st.radius_scale = 1.0
+    st.display_step = 3
+    st.render_step = 4
+    st.use_hair_bspline = True
+    st.factor_random = 0.3 * FUR_K * H
+    # advanced hair: the strand length is the emit velocity (normal + align + random), ~5 cm on a 2 m bear
+    st.normal_factor = FUR_K * H
+    st.object_align_factor = (0.0, 0.0, -0.5 * FUR_K * H)    # lie down a little (gravity), not porcupine quills
+    ps.vertex_group_density = 'fur'
+    ps.vertex_group_length = 'fur_len'
+    st.distribution = 'RAND'
+    return ps
+
+
+def _thin_under_plates(body, arm, H):
+    """No fur poking through armour: where a plate sits over the skin (a ray along the normal meets it within the
+    stand-off), the fur weight (density and length) drops to a stubble."""
+    from mathutils.bvhtree import BVHTree
+    vs, fs = [], []
+    for ob in arm.children:
+        if ob.type != 'MESH' or ob is body or ob.parent_type != 'BONE':
+            continue
+        n0 = len(vs)
+        vs += [ob.matrix_world @ v.co for v in ob.data.vertices]
+        fs += [tuple(n0 + i for i in p.vertices) for p in ob.data.polygons]
+    if not fs:
+        return
+    bvh = BVHTree.FromPolygons(vs, fs)
+    g = body.vertex_groups['fur']
+    mw = body.matrix_world
+    nm = mw.to_3x3().inverted().transposed()
+    for v in body.data.vertices:
+        p = mw @ v.co
+        n = (nm @ v.normal).normalized()
+        hit = bvh.ray_cast(p, n, 0.09 * H)
+        if hit[0] is not None:
+            g.add([v.index], 0.0, 'REPLACE')
+            body.vertex_groups['fur_len'].add([v.index], 0.0, 'REPLACE')
+
+
+def _face(body, arm, name, H, hc, nose_tip, bvh, coll):
+    """Glossy black nose pad, small dark eyes set into the skin under the brow."""
+    c = coll or bpy.context.scene.collection
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.024 * H, location=nose_tip + Vector((0, 0.01 * H, 0.004 * H)),
+                                         segments=24, ring_count=12)
+    nose = bpy.context.object
+    nose.name = name + '_nose'
+    nose.scale = (1.35, 0.85, 0.85)
+    nose.data.materials.append(_mat('bear_nose', (0.008, 0.007, 0.007), rough=0.18))
+    for p in nose.data.polygons:
+        p.use_smooth = True
+    _move(nose, c)
+    _on_bone(nose, arm, 'Head')
+    eye_m = _mat('bear_eye', (0.01, 0.006, 0.004), rough=0.05)
+    for sd in (-1, 1):
+        o = hc + Vector((sd * 0.03 * H, -0.02 * H, 0.008 * H))
+        d = Vector((sd * 0.35, -1.0, 0.05)).normalized()
+        hit = bvh.ray_cast(o, d, 0.3 * H)
+        at = hit[0] if hit[0] is not None else o + d * 0.07 * H
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.011 * H, location=at - d * 0.004 * H, segments=16, ring_count=8)
+        e = bpy.context.object
+        e.name = '%s_eye%d' % (name, sd)
+        e.data.materials.append(eye_m)
+        for p in e.data.polygons:
+            p.use_smooth = True
+        _move(e, c)
+        _on_bone(e, arm, 'Head')
+
+
+def _move(ob, coll):
+    for col in list(ob.users_collection):
+        col.objects.unlink(ob)
+    coll.objects.link(ob)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Armour: plates fitted to the body. Each plate is a grid around a bone axis whose radius at every point comes from a
+# ray cast out of the axis onto the skin (plus a stand-off over the fur), smoothed, given thickness and rolled
+# edges; it rides rigidly on one bone, and the gaps between neighbouring plates are what make it read as armour.
+
+def armour_material(name='bear_armour', paint=(0.045, 0.05, 0.055), metal=0.75):
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    # edge wear: bare steel where the plate is convex (pointiness), broken up by noise
+    wear_n = nt.nodes.new('ShaderNodeTexNoise')
+    wear_n.inputs['Scale'].default_value = 40.0
+    wear_n.inputs['Detail'].default_value = 6.0
+    nt.links.new(tc.outputs['Object'], wear_n.inputs['Vector'])
+    add = nt.nodes.new('ShaderNodeMath')
+    add.operation = 'MULTIPLY_ADD'
+    nt.links.new(wear_n.outputs['Fac'], add.inputs[0])          # pointiness + a little noise: only rims wear
+    add.inputs[1].default_value = 0.08
+    nt.links.new(geo.outputs['Pointiness'], add.inputs[2])
+    wear = nt.nodes.new('ShaderNodeMapRange')
+    wear.inputs['From Min'].default_value = 0.58
+    wear.inputs['From Max'].default_value = 0.66
+    nt.links.new(add.outputs[0], wear.inputs['Value'])
+    col = nt.nodes.new('ShaderNodeMix')
+    col.data_type = 'RGBA'
+    col.inputs['A'].default_value = (*paint, 1)
+    col.inputs['B'].default_value = (0.55, 0.55, 0.56, 1)
+    nt.links.new(wear.outputs['Result'], col.inputs['Factor'])
+    nt.links.new(col.outputs['Result'], b.inputs['Base Color'])
+    rough = nt.nodes.new('ShaderNodeMapRange')               # paint is satin, scuffs rougher, bare edges bright
+    rough.inputs['To Min'].default_value = 0.38
+    rough.inputs['To Max'].default_value = 0.22
+    nt.links.new(wear.outputs['Result'], rough.inputs['Value'])
+    scuff = nt.nodes.new('ShaderNodeTexNoise')
+    scuff.inputs['Scale'].default_value = 180.0
+    nt.links.new(tc.outputs['Object'], scuff.inputs['Vector'])
+    radd = nt.nodes.new('ShaderNodeMath')
+    radd.operation = 'MULTIPLY_ADD'
+    nt.links.new(scuff.outputs['Fac'], radd.inputs[0])
+    radd.inputs[1].default_value = 0.25
+    nt.links.new(rough.outputs['Result'], radd.inputs[2])
+    nt.links.new(radd.outputs[0], b.inputs['Roughness'])
+    b.inputs['Metallic'].default_value = metal
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.08
+    nt.links.new(scuff.outputs['Fac'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Coat Weight'].default_value = 0.3
+    return m
+
+
+def _frame(axis, ref):
+    a = axis.normalized()
+    f = ref - a * ref.dot(a)
+    if f.length < 1e-4:
+        f = Vector((0, 0, 1)) - a * a.z
+    f.normalize()
+    return a, f, a.cross(f)                                     # axis, 'front' (angle 0), side (angle +90)
+
+
+def _shell(name, bvh, a, b, t0, t1, ang0, ang1, off, ref, thick, coll, nu=28, nv=10, smooth=4, cap=None,
+           rmax=None):
+    """A plate around the axis a->b between t0..t1 (fraction of the axis) and angles ang0..ang1 (degrees from `ref`),
+    standing `off` off the skin. cap=(centre) makes the rays fan from one point (helmets)."""
+    ax, fr, sd = _frame(b - a, ref)
+    L = (b - a).length
+    R = []
+    for j in range(nv):
+        t = t0 + (t1 - t0) * j / (nv - 1)
+        row = []
+        for i in range(nu):
+            th = math.radians(ang0 + (ang1 - ang0) * i / (nu - 1))
+            d = fr * math.cos(th) + sd * math.sin(th)
+            o = a + ax * (t * L)
+            hit = bvh.ray_cast(o, d, 2.0)
+            r = (hit[3] if hit[0] is not None else (row[-1] if row else 0.1))
+            if rmax is not None:
+                r = min(r, rmax)
+            row.append([o, d, r])
+        R.append(row)
+    for _ in range(smooth):                                      # smooth the radii: plates are stiff, skin isn't
+        new = [[c[2] for c in row] for row in R]
+        for j in range(nv):
+            for i in range(nu):
+                nb = [R[j][i][2]]
+                for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    if 0 <= j + dj < nv and 0 <= i + di < nu:
+                        nb.append(R[j + dj][i + di][2])
+                new[j][i] = max(R[j][i][2], sum(nb) / len(nb))  # never sink into the skin
+        for j in range(nv):
+            for i in range(nu):
+                R[j][i][2] = new[j][i]
+    verts = [tuple(c[0] + c[1] * (c[2] + off)) for row in R for c in row]
+    faces = [(j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i)
+             for j in range(nv - 1) for i in range(nu - 1)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    for p in me.polygons:
+        p.use_smooth = True
+    so = ob.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness, so.offset, so.use_even_offset = thick, 1.0, True
+    bv = ob.modifiers.new('edge', 'BEVEL')
+    bv.width, bv.segments, bv.limit_method = thick * 0.45, 3, 'ANGLE'
+    ss = ob.modifiers.new('ss', 'SUBSURF')
+    ss.levels = ss.render_levels = 1
+    _apply_all(ob)
+    return ob
+
+
+def _cap(name, bvh, o, up, pol0, pol1, off, thick, coll, nu=36, nv=6, az=None):
+    """A domed band (polar pol0..pol1 degrees from `up`) fitted around point o: rays fan out from o onto the skin."""
+    fr = (Vector((0, -1, 0)) - up * up.dot(Vector((0, -1, 0)))).normalized()
+    sd = up.cross(fr)
+    full = az is None
+    a0, a1 = (-180.0, 180.0) if full else az
+    rows = []
+    for j in range(nv):
+        pol = math.radians(pol0 + (pol1 - pol0) * j / (nv - 1))
+        row = []
+        n = nu if full else nu
+        for i in range(n):
+            t = math.radians(a0 + (a1 - a0) * i / (n if full else n - 1))
+            d = up * math.cos(pol) + (fr * math.cos(t) + sd * math.sin(t)) * math.sin(pol)
+            hit = bvh.ray_cast(o, d, 0.6)
+            row.append((d, hit[3] if hit[0] is not None else None))
+        rows.append(row)
+    rad = [r for row in rows for d, r in row if r is not None]
+    rmed = sorted(rad)[len(rad) // 2] if rad else 0.1
+    verts = []
+    for row in rows:
+        for d, r in row:
+            r = min(r if r is not None else rmed, rmed * 1.25)
+            verts.append(tuple(o + d * (r + off)))
+    faces = []
+    for j in range(nv - 1):
+        for i in range(nu if full else nu - 1):
+            i2 = (i + 1) % nu
+            faces.append((j * nu + i, j * nu + i2, (j + 1) * nu + i2, (j + 1) * nu + i))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    coll.objects.link(ob)
+    for p in me.polygons:
+        p.use_smooth = True
+    so = ob.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness, so.offset, so.use_even_offset = thick, 1.0, True
+    bv = ob.modifiers.new('edge', 'BEVEL')
+    bv.width, bv.segments, bv.limit_method = thick * 0.45, 3, 'ANGLE'
+    ss = ob.modifiers.new('ss', 'SUBSURF')
+    ss.levels = ss.render_levels = 1
+    _apply_all(ob)
+    return ob
+
+
+def _apply_all(ob):
+    vl = bpy.context.view_layer
+    for o in bpy.context.selected_objects:
+        o.select_set(False)
+    ob.select_set(True)
+    vl.objects.active = ob
+    for m in list(ob.modifiers):
+        bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def _armour(body, arm, name, H, hc, bvh, coll):
+    c = coll or bpy.context.scene.collection
+    steel = armour_material()
+    red = armour_material('bear_armour_red', paint=(0.32, 0.012, 0.01), metal=0.35)
+    P = lambda bn: _bone(arm, bn)
+    hips, _ = P('Hips')
+    sp1, _ = P('Spine1')
+    sp2h, sp2t = P('Spine2')
+    neck, _ = P('Neck')
+    off = 0.03 * H                                               # stand-off over the fur
+    th = 0.012 * H
+    FRONT, BACK, UP = Vector((0, -1, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
+    plates = []
+
+    def add(ob, bone, mat):
+        ob.data.materials.append(mat)
+        _on_bone(ob, arm, bone)
+        plates.append(ob)
+    # cuirass: breastplate and backplate (gaps at the flanks), on the chest bone
+    torso_a, torso_b = hips, neck
+    add(_shell(name + '_breast', bvh, torso_a, torso_b, 0.5, 0.8, -78, 78, off, FRONT, th, c), 'Spine2', steel)
+    add(_shell(name + '_back', bvh, torso_a, torso_b, 0.5, 0.9, 102, 258, off, FRONT, th, c), 'Spine2', steel)
+    # three abdominal lames (overlapping bands that let the belly bend), the middle one painted red
+    for k, (t0, t1, bone) in enumerate(((0.36, 0.49, 'Spine1'), (0.24, 0.37, 'Spine'), (0.12, 0.25, 'Spine'))):
+        add(_shell('%s_lame%d' % (name, k), bvh, torso_a, torso_b, t0, t1, -70, 70, off + 0.006 * H * k, FRONT, th,
+                   c, nv=5), bone, red if k == 1 else steel)
+    # belt ring
+    add(_shell(name + '_belt', bvh, torso_a, torso_b, 0.05, 0.12, -178, 178, off + 0.012 * H, FRONT, th * 1.2, c,
+               nu=40, nv=4), 'Hips', steel)
+    for sd, s in (('Left', 1), ('Right', -1)):
+        a0, a1 = P(sd + 'Arm')
+        f0, f1 = P(sd + 'ForeArm')
+        u0, u1 = P(sd + 'UpLeg')
+        l0, l1 = P(sd + 'Leg')
+        sh_ax0 = a0 - (a1 - a0) * 0.25                          # pauldrons start over the shoulder joint
+        # pauldron: three overlapping domed lames over the shoulder joint, the crown one red
+        up = (Vector((0, 0, 1)) + (a1 - a0).normalized() * 0.35).normalized()
+        for k, (p0, p1) in enumerate(((0, 38), (32, 60), (54, 82))):
+            add(_cap('%s_pauldron%s%d' % (name, sd, k), bvh, a0 + (a1 - a0) * 0.12, up, p0, p1,
+                     off + 0.012 * H * (2 - k), th, c), sd + 'Arm', red if k == 0 else steel)
+        # rerebrace on the upper arm (outer side), vambrace round the forearm
+        add(_shell('%s_rere%s' % (name, sd), bvh, a0, a1, 0.55, 0.9, -80, 80, off, Vector((s, 0, 0)), th, c, nv=6),
+            sd + 'Arm', steel)
+        add(_shell('%s_vamb%s' % (name, sd), bvh, f0, f1, 0.2, 0.85, -150, 150, off, Vector((s, 0, 0)), th, c,
+                   nv=8), sd + 'ForeArm', steel)
+        # tasset over the thigh front, knee cop, greave down the shin
+        add(_shell('%s_tasset%s' % (name, sd), bvh, u0, u1, 0.08, 0.55, -75, 75, off, FRONT, th, c, nv=7),
+            sd + 'UpLeg', steel)
+        add(_shell('%s_knee%s' % (name, sd), bvh, l0, l1, -0.04, 0.13, -60, 60, off + 0.008 * H, FRONT, th * 1.3, c,
+                   nv=5), sd + 'Leg', red)                      # on the shin's own axis: it rides the shin
+        add(_shell('%s_greave%s' % (name, sd), bvh, l0, l1, 0.18, 0.82, -95, 95, off, FRONT, th, c, nv=8),
+            sd + 'Leg', steel)
+    _helmet(arm, name, H, hc, bvh, c, steel, red)
+    _emblem(arm, name, H, bvh, torso_a, torso_b, c)
+    return plates
+
+
+def _helmet(arm, name, H, hc, bvh, c, steel, red):
+    """A skull cap with a brow ridge fitted to the cranium (the ears stay out: the fit radius is capped at the
+    skull's), and a glowing red eye-slit visor reading SELL across the eyes; the muzzle stays bare."""
+    # spherical fit: polar rows from the crown down to the brow, all the way round except the face
+    o = hc + Vector((0, 0.01 * H, -0.01 * H))
+    rows, nu = 9, 40
+    rs = []
+    for j in range(rows):
+        pol = math.radians(5 + 95 * j / (rows - 1))
+        for i in range(nu):
+            az = math.radians(-180 + 360 * i / nu)
+            d = Vector((math.sin(pol) * math.sin(az), -math.sin(pol) * math.cos(az), math.cos(pol)))
+            hit = bvh.ray_cast(o, d, 0.4 * H)
+            rs.append(hit[3] if hit[0] is not None else 0.08 * H)
+    rs_sorted = sorted(rs)
+    rcap = rs_sorted[len(rs_sorted) // 2] * 1.08                  # the cranium; ears and muzzle stick out past it
+    verts, faces = [], []
+    grid = []
+    for j in range(rows):
+        pol = math.radians(5 + 95 * j / (rows - 1))
+        row = []
+        for i in range(nu):
+            az = math.radians(-180 + 360 * i / nu)
+            front = abs(az) < math.radians(62)
+            if front and pol > math.radians(68):                # face opening below the brow
+                row.append(None)
+                continue
+            d = Vector((math.sin(pol) * math.sin(az), -math.sin(pol) * math.cos(az), math.cos(pol)))
+            hit = bvh.ray_cast(o, d, 0.4 * H)
+            r = min(hit[3] if hit[0] is not None else rcap, rcap) + 0.022 * H
+            row.append(len(verts))
+            verts.append(tuple(o + d * r))
+        grid.append(row)
+    top = len(verts)
+    r0 = [(Vector(verts[k]) - o).length for k in grid[0] if k is not None]
+    verts.append(tuple(o + Vector((0, 0, sum(r0) / len(r0)))))       # the crown at the first ring's radius: no spike
+    for i in range(nu):
+        if grid[0][i] is not None and grid[0][(i + 1) % nu] is not None:
+            faces.append((top, grid[0][i], grid[0][(i + 1) % nu]))
+    for j in range(rows - 1):
+        for i in range(nu):
+            q = (grid[j][i], grid[j][(i + 1) % nu], grid[j + 1][(i + 1) % nu], grid[j + 1][i])
+            if None not in q:
+                faces.append(q)
+    me = bpy.data.meshes.new(name + '_helmet')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    helm = bpy.data.objects.new(name + '_helmet', me)
+    c.objects.link(helm)
+    for p in me.polygons:
+        p.use_smooth = True
+    so = helm.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness, so.offset = 0.014 * H, 1.0
+    bv = helm.modifiers.new('edge', 'BEVEL')
+    bv.width, bv.segments, bv.limit_method = 0.006 * H, 3, 'ANGLE'
+    ss = helm.modifiers.new('ss', 'SUBSURF')
+    ss.levels = ss.render_levels = 2
+    _apply_all(helm)
+    helm.data.materials.append(steel)
+    _on_bone(helm, arm, 'Head')
+    # the visor: a curved glowing strip across the eyes, standing just in front of the brow line
+    nu2, pol0, pol1 = 24, math.radians(70), math.radians(84)
+    verts, faces = [], []
+    for j, pol in enumerate((pol0, pol1)):
+        for i in range(nu2):
+            az = math.radians(-60 + 120 * i / (nu2 - 1))
+            d = Vector((math.sin(pol) * math.sin(az), -math.sin(pol) * math.cos(az), math.cos(pol)))
+            hit = bvh.ray_cast(o, d, 0.4 * H)
+            r = (hit[3] if hit[0] is not None else rcap) + 0.016 * H
+            verts.append(tuple(o + d * r))
+    for i in range(nu2 - 1):
+        faces.append((i, i + 1, nu2 + i + 1, nu2 + i))
+    me = bpy.data.meshes.new(name + '_visor')
+    me.from_pydata(verts, [], faces)
+    me.update()
+    uv = me.uv_layers.new(name='UVMap')
+    for p in me.polygons:
+        p.use_smooth = True
+        for li in p.loop_indices:
+            vi = me.loops[li].vertex_index
+            uv.data[li].uv = (1.0 - (vi % nu2) / (nu2 - 1), vi // nu2)      # reads left to right from the front
+    vis = bpy.data.objects.new(name + '_visor', me)
+    c.objects.link(vis)
+    so = vis.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness = 0.006 * H
+    _apply_all(vis)
+    vis.data.materials.append(_sell_visor())
+    _on_bone(vis, arm, 'Head')
+
+
+def _emblem(arm, name, H, bvh, a, b, c):
+    """A glowing red down-arrow (the market crashing) on the breastplate."""
+    ax, fr, sd = _frame(b - a, Vector((0, -1, 0)))
+    L = (b - a).length
+    o = a + ax * (0.78 * L)
+    hit = bvh.ray_cast(o, fr, 2.0)
+    r = (hit[3] if hit[0] is not None else 0.2 * H) + 0.03 * H + 0.013 * H
+    p0 = o + fr * r
+    w, h = 0.05 * H, 0.08 * H
+    shape = [(-0.35, 0.5), (0.35, 0.5), (0.35, 0.0), (0.75, 0.0), (0.0, -0.5), (-0.75, 0.0), (-0.35, 0.0)]
+    verts = [tuple(p0 + sd * (x * w) + ax * (y * h)) for x, y in shape]
+    me = bpy.data.meshes.new(name + '_emblem')
+    me.from_pydata(verts, [], [tuple(range(len(shape)))])
+    me.update()
+    em = bpy.data.objects.new(name + '_emblem', me)
+    c.objects.link(em)
+    so = em.modifiers.new('thick', 'SOLIDIFY')
+    so.thickness = 0.004 * H
+    _apply_all(em)
+    em.data.materials.append(_mat('sell_red_glow', (0.3, 0.0, 0.0), rough=0.3, emit=(1.0, 0.03, 0.02), strength=6.0))
+    _on_bone(em, arm, 'Spine2')
 
 
 def _claws(body, arm, name, H, coll):
@@ -223,42 +721,6 @@ def _claws(body, arm, name, H, coll):
                     col.objects.unlink(c)
                 (coll or bpy.context.scene.collection).objects.link(c)
                 _on_bone(c, arm, sd + bone)
-
-
-def _vest(body, arm, name, H, hips, neck, coll):
-    """A tactical vest cut from the bear's own skin (torso band, arms and legs removed), pushed out and thickened: it
-    hugs the body and deforms with it, unlike a rigid box."""
-    z0, z1 = hips.z + 0.06 * H, neck.z - 0.1 * H          # collar well below the snout
-    vest = body.copy()
-    vest.data = body.data.copy()
-    vest.name = name + '_vest'
-    (coll or bpy.context.scene.collection).objects.link(vest)
-    import bmesh
-    bm = bmesh.new()
-    bm.from_mesh(vest.data)
-    # clean cuts: planes below the neck, above the legs, and inside each shoulder (the arms stay bare)
-    inv = vest.matrix_world.inverted()
-    la, _ = _bone(arm, 'LeftArm')
-    ra, _ = _bone(arm, 'RightArm')
-    cx, xs = (la.x + ra.x) / 2, abs(la.x - ra.x) / 2 * 0.95
-    for co, no in (((0, 0, z1), (0, 0, 1)), ((0, 0, z0), (0, 0, -1)), ((cx + xs, 0, 0), (1, 0, 0)),
-                   ((cx - xs, 0, 0), (-1, 0, 0))):
-        pc = inv @ Vector(co)
-        pn = (inv.to_3x3() @ Vector(no)).normalized()
-        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=pc, plane_no=pn,
-                               clear_outer=True)
-    bm.to_mesh(vest.data)
-    bm.free()
-    vest.data.materials.clear()
-    vest.data.materials.append(_mat('riot_pad', (0.06, 0.065, 0.07), rough=0.55, metal=0.2))
-    # the copy keeps the armature modifier and weights; offset off the fur, then give it thickness and soft edges
-    d = vest.modifiers.new('off', 'DISPLACE')
-    d.strength, d.mid_level = 0.03 * H, 0.0
-    so = vest.modifiers.new('thick', 'SOLIDIFY')
-    so.thickness, so.offset = 0.025 * H, 1.0
-    bv = vest.modifiers.new('round', 'BEVEL')
-    bv.width, bv.segments, bv.limit_method = 0.006 * H, 2, 'ANGLE'
-    return vest
 
 
 def _on_bone(ob, arm, bone):
@@ -303,70 +765,6 @@ def _sell_visor():
         b.inputs['Emission Color'].default_value = (1.0, 0.04, 0.02, 1)
     b.inputs['Emission Strength'].default_value = 3.5
     return m
-
-
-def _gear(arm, name, H, coll, hc=None, skull_r=None):
-    """Riot helmet with the glowing SELL visor band, a chest vest, shoulder pads: rigid, on their bones."""
-    c = coll or bpy.context.scene.collection
-    shell = _mat('riot_black', (0.025, 0.027, 0.03), rough=0.35, metal=0.4)
-    pad = _mat('riot_pad', (0.06, 0.065, 0.07), rough=0.55, metal=0.2)
-    head, head_t = _bone(arm, 'Head')
-    # helmet: a dome over the top of the head, ear holes left open by keeping it compact
-    hc = hc if hc is not None else head + Vector((0, 0, 0.085 * H))
-    R = (skull_r or 0.1 * H) + 0.02                               # just outside the fur
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=R, location=hc + Vector((0, 0.01 * H, 0.02 * H)),
-                                         segments=32, ring_count=16)
-    helm = bpy.context.object
-    helm.name = name + '_helmet'
-    helm.scale = (1.0, 1.05, 0.78)
-    bm = helm.modifiers.new('cut', 'BOOLEAN')
-    bpy.ops.mesh.primitive_cube_add(size=1, location=hc + Vector((0, 0, -R * 0.75)))
-    cutter = bpy.context.object
-    cutter.scale = (3 * R, 3 * R, 1.6 * R)
-    bm.object = cutter
-    bpy.context.view_layer.objects.active = helm
-    bpy.ops.object.modifier_apply(modifier='cut')
-    bpy.data.objects.remove(cutter)
-    helm.data.materials.append(shell)
-    for p in helm.data.polygons:
-        p.use_smooth = True
-    for col in list(helm.users_collection):
-        col.objects.unlink(helm)
-    c.objects.link(helm)
-    _on_bone(helm, arm, 'Head')
-    # visor band across the eyes: a curved strip in front of the face
-    bpy.ops.mesh.primitive_cylinder_add(radius=R + 0.004, depth=0.035 * H, vertices=48,
-                                        location=hc + Vector((0, 0.0, 0.015 * H)))
-    vis = bpy.context.object
-    vis.name = name + '_visor'
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='DESELECT')
-    bpy.ops.object.mode_set(mode='OBJECT')
-    for v in vis.data.vertices:                                   # keep only the front half (faces -Y)
-        v.select = v.co.y > 0.01 * H
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.delete(type='VERT')
-    bpy.ops.object.mode_set(mode='OBJECT')
-    vis.data.uv_layers.new(name='UVMap') if not vis.data.uv_layers else None
-    vis.data.materials.append(_sell_visor())
-    for col in list(vis.users_collection):
-        col.objects.unlink(vis)
-    c.objects.link(vis)
-    _on_bone(vis, arm, 'Head')
-    # shoulder pads
-    for sd in ('Left', 'Right'):
-        a0, a1 = _bone(arm, sd + 'Arm')
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.065 * H, location=a0 + (a1 - a0) * 0.15 + Vector((0, 0, 0.03 * H)))
-        sp = bpy.context.object
-        sp.name = name + '_pad' + sd
-        sp.scale = (1.0, 1.0, 0.55)
-        sp.data.materials.append(shell)
-        for p in sp.data.polygons:
-            p.use_smooth = True
-        for col in list(sp.users_collection):
-            col.objects.unlink(sp)
-        c.objects.link(sp)
-        _on_bone(sp, arm, sd + 'Arm')
 
 
 # ---------------------------------------------------------------------------------------------------------------
