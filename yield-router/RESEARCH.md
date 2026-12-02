@@ -1623,3 +1623,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Today's evening fixes reviewed: decimals never guessed (LINK/ZEC $0 sales), news-check exclusions (FONE), 2h re-buy
   after stop-losses, viral second-run buys, lead watch / trend watch, stock tokens out of the leader slot. No new money
   bugs found; dry runs pass. Tracker last ran 17:59 (watchdog re-dispatches at 70 min).
+- 18:50 trend-watch bug: bought Mr. Mmmmm ($47) at -32% in 5 min on a +217% hour; its topic was 'viral X post', which
+  also bypassed the viral watch's shadow mode. Now the minute watch needs the coin rising NOW (5m > 0, 1h <= +300%) and
+  never takes viral-post picks (those belong to the viral watch). Sold at market: -$1.42.

@@ -323,7 +323,8 @@ def lead_watch(S):
         if not t or m in S['positions'] or m in recent: continue
         s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
         c5, c1, nb = s5.get('priceChange') or 0, s1.get('priceChange') or 0, s5.get('numNetBuyers') or 0
-        if not ((c5 >= LEAD['min_5m'] or c1 >= LEAD['min_1h']) and nb > 0): continue
+        if not ((c5 >= LEAD['min_5m'] or c1 >= LEAD['min_1h']) and c5 > 0 and nb > 0 and c1 <= 300): continue   # rising NOW, not a
+        # spike already dumping (12-02: Mr. Mmmmm bought at -32% in 5 min on a +217% hour)
         mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         fails = safety_fails(t, t.get('audit') or {}, low)
         why = (f"{'top story' if w['rank'] <= 3 else 'trend watch'} #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
@@ -746,7 +747,7 @@ def scan_fetch():
         # (scans are ~20 min apart). Every passing coin on any trending topic is now watched every minute too.
         have = {w['mint'] for w in watch}
         rank = {t['topic']: i for i, t in enumerate(nar['topics'][:40], 1)}
-        for p in sorted([p for p in nar['picks'] if p['ok'] and p['topic'] not in ('revival',) and p['mint'] not in have],
+        for p in sorted([p for p in nar['picks'] if p['ok'] and p['topic'] not in ('revival', 'viral X post') and p['mint'] not in have],   # viral: viral watch (shadow mode)
                         key=lambda p: rank.get(p['topic'], 99))[:15]:
             watch.append(dict(mint=p['mint'], sym=p['sym'], topic=p['topic'], rank=rank.get(p['topic'], 99), strength=p.get('strength', 2),
                               why=p.get('strength_why') or f"passes every check, linked to '{p['topic']}'"))
