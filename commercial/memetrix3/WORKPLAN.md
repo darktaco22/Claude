@@ -79,8 +79,12 @@ the checks below. Never ask the user to review intermediate work.
   joined into one skinned mesh so meet/shatter/slice_bot work unchanged (tested: 26 shards, clean slice). BearBot
   drives it with mocap in place (run loop, guard idle, a haymaker/hook/jab-cross/uppercut lunge whose strike frame
   lands on the lunge time). Every old model name now imports a bear (bots.USE_BEARS); diving birds became pouncing
-  bears from the floor/roof. Known: face reads weakly under the helmet; no claws yet. NEXT: check raid/roof BEAT
-  first-contact reports, contact close-ups, re-review, re-render animatics.
+  bears from the floor/roof. Then: all three fights rebuilt with bears - first contact roof 0.000-0.076 m (9/9),
+  raid 0.000-0.115 m (5/5 + cart + 3 crane bears), sword 0.000 m (6/6); impact close-ups checked (no body-first
+  touches; sword bears read as leaps onto the blade). Fighters' motion is unchanged, so their review.py results
+  stand. Face fix: the inflated skull swallowed the snout -> smaller skull, snout pushed out, tan 'muzzle'
+  attribute in the fur shader, vest collar lowered, helmet fitted to the cranium only (ears show). Rebuilding the
+  three scenes and rendering 25 % animatics into /root/mx3_anim_b. NEXT: review those, stitch, claws.
 
 - 2026-12-02 (22, autopilot 00:10): Swordcat cuts fixed: all six were "body touched first" (0.24-1.26 m) because
   the fencing clips hold the blade at 1.0-1.7 m and walking bots passed under it into his legs -> every bot pounces

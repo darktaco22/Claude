@@ -54,7 +54,14 @@ def fur_material(name='bear_fur', base=(0.075, 0.04, 0.022)):
     ramp.color_ramp.elements[0].color = (base[0] * 0.55, base[1] * 0.55, base[2] * 0.55, 1)
     ramp.color_ramp.elements[1].color = (base[0] * 1.6, base[1] * 1.5, base[2] * 1.4, 1)
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
-    nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    attr = nt.nodes.new('ShaderNodeAttribute')                   # 'muzzle': the lighter tan snout (build_bear)
+    attr.attribute_name = 'muzzle'
+    tan = nt.nodes.new('ShaderNodeMix')
+    tan.data_type = 'RGBA'
+    tan.inputs['B'].default_value = (0.32, 0.2, 0.11, 1)
+    nt.links.new(attr.outputs['Fac'], tan.inputs['Factor'])
+    nt.links.new(ramp.outputs['Color'], tan.inputs['A'])
+    nt.links.new(tan.outputs['Result'], b.inputs['Base Color'])
     streak = nt.nodes.new('ShaderNodeTexWave')                  # fur strands: fine streaky bump
     streak.wave_type = 'BANDS'
     streak.bands_direction = 'Z'
@@ -128,8 +135,8 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     _ellipsoid(mbd, belly, 0.17 * H, 1.0, 0.85, 1.15)            # the big belly
     _ellipsoid(mbd, sp2h.lerp(sp2t, 0.5), 0.15 * H, 1.35, 0.85, 1.0)   # chest and shoulder mass
     _capsule(mbd, neck, neck.lerp(hc, 0.6), 0.055 * H)           # neck (slimmer than the skull: a readable head)
-    _ellipsoid(mbd, hc, 0.095 * H, 1.05, 1.0, 0.95)                # head
-    _ellipsoid(mbd, hc + Vector((0, -0.115 * H, -0.035 * H)), 0.045 * H, 0.8, 1.6, 0.72)    # snout
+    _ellipsoid(mbd, hc, 0.078 * H, 1.05, 1.0, 0.95)                # head
+    _ellipsoid(mbd, hc + Vector((0, -0.15 * H, -0.045 * H)), 0.04 * H, 0.85, 1.7, 0.75)    # snout
     for sd in (-1, 1):
         _ellipsoid(mbd, hc + Vector((sd * 0.07 * H, 0.01 * H, 0.075 * H)), 0.03 * H, 1.0, 0.6, 1.0)   # ears
     for sd in ('Left', 'Right'):
@@ -154,6 +161,11 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     for p in me.polygons:
         p.use_smooth = True
     body.data.materials.append(fur_material())
+    snout = hc + Vector((0, -0.17 * H, -0.045 * H))
+    mz = me.attributes.new('muzzle', 'FLOAT', 'POINT')
+    for i, v in enumerate(me.vertices):
+        d = ((v.co - snout) * Vector((1.0, 0.7, 1.0))).length / (0.075 * H)
+        mz.data[i].value = max(0.0, min(1.0, 1.6 - 1.6 * d)) ** 1.5
     # dark nose and claws: a few extra pieces, rigid on their bones
     bpy.context.view_layer.objects.active = None
     for ob in bpy.context.selected_objects:
@@ -164,7 +176,8 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
     bpy.ops.object.parent_set(type='ARMATURE_AUTO')               # automatic skin weights
     # the skull's real size on the skin (the field radius is not the surface): gear is fitted to it
     sk = [body.matrix_world @ v.co for v in me.vertices if (body.matrix_world @ v.co - hc).length < 0.2 * H]
-    skull_r = max(((p - hc) * Vector((1, 1, 0))).length for p in sk) if sk else 0.1 * H
+    cran = [p for p in sk if p.y > hc.y - 0.06 * H and p.z > hc.z - 0.02 * H]     # the cranium, not the snout
+    skull_r = max(((p - hc) * Vector((1, 1, 0))).length for p in cran) if cran else 0.1 * H
     nose_tip = min(sk, key=lambda p: p.y) if sk else hc + Vector((0, -0.15 * H, 0))
     bpy.ops.mesh.primitive_uv_sphere_add(radius=0.022 * H, location=nose_tip + Vector((0, 0.008 * H, 0.004 * H)))
     nose = bpy.context.object
@@ -183,7 +196,7 @@ def build_bear(name='bear', chars_rig='giga_rig', scale=1.3, loc=(0, 0, 0), coll
 def _vest(body, arm, name, H, hips, neck, coll):
     """A tactical vest cut from the bear's own skin (torso band, arms and legs removed), pushed out and thickened: it
     hugs the body and deforms with it, unlike a rigid box."""
-    z0, z1 = hips.z + 0.06 * H, neck.z - 0.035 * H
+    z0, z1 = hips.z + 0.06 * H, neck.z - 0.1 * H          # collar well below the snout
     vest = body.copy()
     vest.data = body.data.copy()
     vest.name = name + '_vest'
