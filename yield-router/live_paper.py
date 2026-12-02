@@ -384,7 +384,9 @@ def news_hits(name, hours=72):
                            capture_output=True, text=True).stdout
         items = re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>', x, re.S)
         import email.utils
-        spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener', re.I)
+        spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener'
+                          r'|price history|historical data|\bcharts?\b|live price|price today|market cap|/usd|\busd\)|to usd|traders union|coincodex|coinlore'
+                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy', re.I)   # 12-02: FONE 'Price History' pages
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
         fresh = [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
                  and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]

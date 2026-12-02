@@ -1603,3 +1603,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Books: operator $989.13 (-$14.28); 5-min farm $700.15 (+$5.96); carry $1,002.19; unhedged $1,023.31 (+$23.31),
   trend_lp $999.38, spread3 $999.54, fast_switch $994.44; research twin $997.23.
 - Shadows: 31 finished; rising-in-1h signals +63.6% avg (n=18), name-linked -35.7% (n=17): no segment qualifies yet.
+- 18:40 false news link: the coin-first news check bought apeonfone (FONE, $38) on "3 news articles" that were crypto
+  price-history pages (Traders Union 'FONE/USD Price History'). The exclusion list now covers price history / historical
+  data / charts / live price / market cap / '/USD' pages, exchanges (Binance, Bitget, MEXC, KuCoin, Gate, Bybit, OKX),
+  wallet / swap / staking / how-to-buy pages. apeonfone now 0; Fiona 13, Groktimus 16, Spotify Wrapped 89 unchanged.
+  FONE sold at market as a wrong news match: +$0.97.
