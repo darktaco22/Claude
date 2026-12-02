@@ -1,7 +1,15 @@
 {
- "updated": 1796216428,
+ "updated": 1796217637,
  "buckets": {},
  "vehicle": {
+  "MET": {
+   "LP (unhedged)": {
+    "n": 1,
+    "avg": -0.0004
+   },
+   "ready": false,
+   "best": null
+  },
   "BRK.Bx": {
    "LP (unhedged)": {
     "n": 3,
@@ -32,18 +40,18 @@
   }
  },
  "holds": {
+  ">8h": {
+   "n": 3,
+   "avg": -0.0028
+  },
+  "2-8h": {
+   "n": 4,
+   "avg": 0.0007
+  },
   "<2h": {
    "n": 4,
    "avg": 0.0079
-  },
-  "2-8h": {
-   "n": 3,
-   "avg": 0.001
-  },
-  ">8h": {
-   "n": 1,
-   "avg": -0.0063
   }
  },
- "decisions": 8
+ "decisions": 11
 }
