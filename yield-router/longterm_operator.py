@@ -105,6 +105,8 @@ def run(state, lend_apy):
     if O['last_t'] == now: return notes
     if not O.get('fix_1202'):
         O['farm_attention']['skip'] = {}; O['fix_1202'] = True     # BRK.Bx ban from the 12-02 02:00 exit bug
+    if not O.get('fix_1202b'):     # 12-02 06:00 profit lock dropped the BRK.Bx-SOL SOL-short margin ($66.15 at 04:00, SOL flat
+        O['cash'] += 65.50; O['fix_1202b'] = True; O['days']['2026-12-02'] = O['days'].get('2026-12-02', 0) + 65.50   # 72.4 -> 72.4 by 06:00) less the short's close cost: credit it back
     hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
     v0 = value(O)
     HC, P = CB.candidates(lend_apy); UC = CV.unhedged_candidates(); sol = CV._sol()
@@ -190,7 +192,9 @@ def run(state, lend_apy):
             O['cash'] += z['margin'] + pnl; O['zones'].remove(z)
             O['closed'] = (O['closed'] + [dict(coin=z['coin'], side=z['side'], pnl=round(pnl, 2), t=now, why='profit lock')])[-100:]
         for h in list(O['farm_attention']['holds']):
-            O['farm_attention']['holds'].remove(h); O['cash'] += h['lp'] * (1 - CB.POOL_COST)
+            # LP plus the SOL-short margin, less exit costs (audit 12-02 07:48: the margin, ~$66, was dropped here)
+            O['farm_attention']['holds'].remove(h)
+            O['cash'] += (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
         O['cash'] += O['farm_attention']['cash']; O['farm_attention']['cash'] = 0.0
         O['derisk_until'] = now + 6 * 3600
         notes.append(f"[operator] profit lock: value ${value(O):,.2f} fell under ${lock:,.2f} (half of the best ${gain:.2f} gain); "

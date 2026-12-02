@@ -1230,3 +1230,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Short-term: 0 trades today, 7 open, none past its stop. Shadows: 0 finished yet. No qualifying segment rule.
 - Runners: SLOP, geeg missed (see the 05:03 lab; SLOP now links via the AI wave). No change this cycle: not enough
   new evidence.
+
+## 2026-12-02 audit 07:48
+- HIGH: operator day -$70.78; MED: value -7.4% at 06:00. Root cause: the 06:00 run (GitHub skipped 05:00, so 2h at
+  once) saw the book dip under the profit lock ($1,002.93 = half of the $5.86 best gain) and closed the BRK.Bx-SOL
+  attention farm, but the lock's close credited only `lp * (1 - POOL_COST)` and dropped the SOL-short margin
+  ($66.15 at 04:00; SOL flat 72.4 -> 72.4, so ~unchanged). A paper accounting loss, not a market loss.
+- Fix: the lock closes LP + margin less pool and both taker costs (same as carry_variants' own exits). One-off credit
+  of $65.50 back to the operator (fix_1202b), also added to the 12-02 day P&L. Dry run: book $995.46, day -$4.53
+  (real: lock exit costs + JUP/NVDA marks + SOL). Forced-lock test: a $666 hedged hold now costs $3.5 to close, not $69.
+- Searched for other exits ignoring the margin: none.
+- The lock fired on a $3 dip from a $5.86 peak, so the farm left a pool still paying ~470% APR; the 6h pause runs to
+  12:00. Not changed here (rule, not bug): flagged for the improvement cycle (a $2 gain floor is too twitchy for a
+  $700 hedged LP whose hourly marks swing +-$5 on SOL noise).
+- Watchdogs: live_paper running; tracker ran 07:27.
