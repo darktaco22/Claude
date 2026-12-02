@@ -1711,3 +1711,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   sweep and launch watch are aimed at exactly this; the lab's next scoreboard measures them.
 
 - audit 21:55: no new code bugs. (a) The 5-min farm profit lock fired at +$2.36 vs a best of +$10.89 because ANT fell through the half-line ($5.45) inside one 5-min step: +$8.69 -> ~+$3.9 before $1.5 exit costs. That is gap risk between checks, not a logic error. (b) The operator HIGH (day -$16.31) is real trading plus the 06:00 glitch (credited): 01:00 $1,005.86 -> 15:00 $984 (hedged ANT/ZEC farm, zone and trend longs) -> $993.10 now; nothing mis-booked. (c) Fixed earlier this cycle: top-story sizing (-$12.43), STEADY / Wrapped false links. The trader is running and the tracker last ran 21:15.
+- 22:00: the one-coin-per-name check now compares symbols with letters and digits only ('$warren$' == 'WARREN' == 'Warren'); several Warren copies (launches + sweep) were on the watch at once.
