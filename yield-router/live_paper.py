@@ -34,9 +34,16 @@ def get(url):
 
 _dec = {}
 def decimals(mint):
+    """Token decimals; None if unknown. Never guessed or cached on failure (audit 12-02 18:30: a rate-limited lookup fell
+    back to 6 and was cached for LINK (9): every sell quote was for 1/1000 of the position, it marked -100% and the stop
+    sold it for $0; the same likely hit ZEC at 13:41)."""
     if mint not in _dec:
         d = get(f'https://lite-api.jup.ag/tokens/v2/search?query={mint}')
-        _dec[mint] = d[0]['decimals'] if isinstance(d, list) and d else 6
+        if isinstance(d, list) and d and isinstance(d[0], dict) and d[0].get('decimals') is not None: _dec[mint] = int(d[0]['decimals'])
+        else:
+            p = get(f'https://lite-api.jup.ag/price/v3?ids={mint}')
+            if isinstance(p, dict) and isinstance(p.get(mint), dict) and p[mint].get('decimals') is not None: _dec[mint] = int(p[mint]['decimals'])
+            else: return None
     return _dec[mint]
 
 
@@ -47,9 +54,11 @@ def quote(in_mint, out_mint, amount_raw):
 
 def buy_fill(mint, usd):
     """Units received for `usd` USDC, effective price, and price impact (real Jupiter route)."""
+    dm = decimals(mint)
+    if dm is None: return None
     q = quote(USDC, mint, usd * 1e6)
     if not q: return None
-    units = int(q['outAmount']) / 10 ** decimals(mint)
+    units = int(q['outAmount']) / 10 ** dm
     return dict(units=units, price=usd / units, impact=float(q.get('priceImpactPct') or 0))
 
 
@@ -57,7 +66,9 @@ def sell_value(mint, units, basis=50.0):
     """USDC received for selling `units` (real Jupiter route). A quote worth more than 2x the cost is checked against
     Jupiter's price feed: a sell can't get more than the market price, so a quote far above it is a bad route (WEN 12-01:
     +860% for ~20 readings on a coin down 2% that day) and the price-feed value is used instead."""
-    q = quote(mint, USDC, units * 10 ** decimals(mint))
+    dm = decimals(mint)
+    if dm is None: return (None, None)                 # unknown decimals: skip this reading, never guess
+    q = quote(mint, USDC, units * 10 ** dm)
     if not q: return (None, None)
     usd, imp = int(q['outAmount']) / 1e6, float(q.get('priceImpactPct') or 0)
     if usd < 0.6 * basis:          # a big loss must be confirmed too (audit 12-02 13:48: ZEC sold at $0.44 on one bad route
@@ -68,7 +79,8 @@ def sell_value(mint, units, basis=50.0):
                 u2 = int(q2['outAmount']) / 1e6 if q2 else 0
                 if u2 < 0.5 * px * units: return (None, None)   # still broken: skip this reading (no route counts as a miss)
                 usd, imp = u2, float(q2.get('priceImpactPct') or 0)
-        except Exception: pass     # no price feed (fresh coin): trust the route, as before
+        except Exception:          # no price feed reply: a quote under 10% of cost is not trusted on its own (skip this reading)
+            if usd < 0.1 * basis: return (None, None)
     if usd > 2 * basis:
         try:
             px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)[mint]['usdPrice']

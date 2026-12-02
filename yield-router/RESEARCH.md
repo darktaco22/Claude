@@ -1589,3 +1589,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   lead watch), 7 not rising at the moment of the ~20-min scan and missed when they rose later. Plus the BRK.Bx leader bug.
 - Fix: every passing trend-linked coin (up to 15) joins the 60 s lead watch (kind 'trend watch', normal size); top-3
   stories' strongest-narrative coins stay 'top story' (5%, x1.5 at 3/3). Scan forced at restart.
+
+## 2026-12-02 improvement cycle 18:33
+- BUG (money): LINK sold 18:30 'stop-loss -100%' for $0 (-$49.25) while LINK traded $8.93 vs $8.90 entry. Root cause:
+  live_paper.decimals() fell back to 6 on a failed / rate-limited token lookup and CACHED it (LINK has 9): every sell
+  quote was for 1/1000 of the position (~$0.05), marking -100%. The same very likely caused ZEC's $0.44 sale at 13:41
+  (both soon after a restart, when the decimals cache is empty). Fix: decimals never guessed or cached on failure
+  (falls back to the price API's decimals, else the reading is skipped); a quote under 10% of cost is ignored when the
+  price feed cannot confirm it. LINK restored (bad trade removed). audit.py flags any -90% sale whose coin still trades
+  within 30% of entry. Tested: LINK 9 decimals, $49.09 quote; with the API down both calls return None.
+- Trades since 15:33: FOLD re-buy 15:40 (fixed: 24h no-rebuy) stopped -$10.02; GROKTIMUS -$10.71; Warren second-wave
+  buy 18:22 ($38, now -13.7%); viral watch now shadow-only. Short-term $899.74 before the LINK fix (~$949 after).
+- Books: operator $989.13 (-$14.28); 5-min farm $700.15 (+$5.96); carry $1,002.19; unhedged $1,023.31 (+$23.31),
+  trend_lp $999.38, spread3 $999.54, fast_switch $994.44; research twin $997.23.
+- Shadows: 31 finished; rising-in-1h signals +63.6% avg (n=18), name-linked -35.7% (n=17): no segment qualifies yet.

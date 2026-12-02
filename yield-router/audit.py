@@ -41,6 +41,14 @@ def short_term():
         pct = t['pnl'] / 50
         if pct < -0.40: flag('HIGH', 'short', f"{t['sym']} closed {t['pnl']:+.2f} ({t['reason']}): loss far past the stop (slippage or slow exit?)")
         if pct > 3: flag('MED', 'short', f"{t['sym']} closed {t['pnl']:+.2f}: verify the sell price was real")
+    for t in day:                              # a near-total loss on a coin that is actually fine = a bad-quote sale (ZEC 13:41, LINK 18:30)
+        if t['pnl'] / 50 < -0.9 and t.get('mint'):
+            try:
+                import subprocess
+                px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f"https://lite-api.jup.ag/price/v3?ids={t['mint']}"], capture_output=True, text=True).stdout)[t['mint']]['usdPrice']
+                ent = float(re.search(r'at ([\d.e-]+)', next((e for e in S.get('events', []) if f"BUY " in e and f" {t['sym']} " in e), '') or 'at 0').group(1))
+                if ent and px > 0.7 * ent: flag('HIGH', 'short', f"{t['sym']} sold {t['pnl']:+.2f} ({t['reason']}) but trades at {px / ent - 1:+.0%} vs entry: bad quote sale, restore it")
+            except Exception: pass
     rebuys = {}
     for t in day: rebuys[t['mint']] = rebuys.get(t['mint'], 0) + 1
     for m, n in rebuys.items():
