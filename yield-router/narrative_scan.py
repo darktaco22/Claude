@@ -412,10 +412,13 @@ def scan(n_topics=15, n_memes=10):
     def terms(tp):
         """Search the topic, and for a long meme name also its key word ('snow leopard paws at you' -> 'leopard')."""
         out = [tp['topic']]
+        if len(tp['topic'].split()) >= 2:     # 'warren buffett' -> also 'warren' and 'buffett' (12-02: after the topic merged into
+            out += [w for w in re.findall(r'[a-z]{5,}', tp['topic'])          # 'warren buffett', 'Warren Currency' ($3M, +2,317%)
+                    if w not in STOP and w not in COMMON and w not in ('memes', 'controversy', 'scandal')][:2]   # stopped showing up)
         if tp.get('viral_meme') and len(tp['topic'].split()) >= 3:
             key = max((w for w in re.findall(r'[a-z]{5,}', tp['topic']) if w not in STOP and w not in ('memes', 'controversy', 'scandal')), key=len, default=None)
             if key: out.append(key)
-        return out
+        return list(dict.fromkeys(out))
     for tp in tops:
         for t in [x for q in terms(tp) for x in search(q)]:
             if t['id'] in seen or (t.get('symbol') or '').upper() in MAJORS: continue

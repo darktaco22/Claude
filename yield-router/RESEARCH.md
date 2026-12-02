@@ -1414,3 +1414,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   while the operator's 5-min farm keeps min(1h, 4h): a live A/B. Keep the winner after >= 3 story spikes.
 - Books today: operator -$7.67 (handover to the 5-min farm still pending), 5-min farm -$2.72 (ANT-USDC since 13:27),
   research twin -$10.84. Trades since 11:00: SIB half +$6.27, ZEC bad-quote sale (reversed by the 13:48 audit), FOLD buy.
+
+## 2026-12-02 16:50 why Warren (Warren Currency, +2,317%) wasn't bought (owner asked)
+- Launched 12-01 23:17 on letsbonk.fun while 'warren buffett' was the #1 topic. Our scans saw it 3 times:
+  23:19 (2 min old, $45k, topic 'warren'): failed age >= 15 min, holders >= 75, top holders <= 55% (too new: correct).
+  03:30 ($3.05M, $272k liquidity, 5,941 holders, organic 82) and 05:24 ($1.66M): failed ONLY the serial-launcher check
+  (creator wallet: 5,301 launches); by 03:30 most of the run was done (it then fell to ~$0.55M).
+- The best window (23:40-03:00) it was invisible: after 23:19 the topic list merged 'warren' into 'warren buffett', and
+  searching the whole phrase never returns 'Warren Currency' (41 results, all Buffett copies). Fix: multi-word topics
+  also search their distinctive words ('warren', 'buffett'). The post-mortem had the same blind spot (needed every topic
+  word in the name): now a distinctive word of a 2+ word topic in the coin's own name counts; Warren now matches,
+  no new matches among the other runners.
+- Even found, the serial-launcher rule would have blocked it (its linked post: 52k views, so no 1M override). Pattern:
+  today's three biggest runners all came from mass-launch creator wallets (Warren 5,301 on letsbonk.fun, SLOP 7,794
+  and Jellykit 2,472 on pump.fun). Near-miss shadows now measure such coins; the owner decides on any rule change.
