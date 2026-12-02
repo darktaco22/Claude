@@ -1192,3 +1192,10 @@ stop checks ignored the current price (only last-hour candles) -> included; gap 
 Negative-tone stories still lead for pools (fees come from trading either way). Dry runs: Buffett is the lead story
 (pool BRK.Bx-SOL, already held: no change); simulated NVIDIA story score 30 -> NVDA perp long; story gone + price -7% ->
 stopped at -5% ($-10.35); price -14% -> rotation short NVDA. audit.py now checks trend positions too.
+
+## 12-02 03:45 Fix: switch logic scored an off-list held pool as worthless
+Fast farm 03:40 switched out of BRK.Bx-SOL (~2,200% APR) into ANT-USDC (152%): the held pool had dropped under the $300k
+TVL list floor again, and the switch comparison used `by` (the list only), so the held pool scored -9. The earlier fix
+covered exits only. Now every held pool missing from the list is scored on its own pool data (held_cand) before both
+exits and switches. Test: farm holding BRK with BRK removed from the list -> holds BRK. Affects the operator, carry
+experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs plus the fee gap while in ANT.

@@ -182,8 +182,12 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     # exits
     C = HC if V['hedged'] else UC
     by = {c['pool']: c for c in C}
+    for h in B['holds']:                 # held pools off the list are scored on their own data (switches and exits alike)
+        if h['pool'] not in by:
+            hc = held_cand(h, C)
+            if hc: by[h['pool']] = hc
     for h in list(B['holds']):
-        hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool']) or held_cand(h, C)
+        hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool'])
         why = None; ban = 3 * 3600                    # a weak hour only pauses a pool; stops and take-profits pause it a day
         h['missing'] = 0 if c else h.get('missing', 0) + (1 if hours else 0)
         if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"; ban = 86400
