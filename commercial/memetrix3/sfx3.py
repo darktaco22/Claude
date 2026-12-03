@@ -336,3 +336,82 @@ def capitulation(E, sr=48000):
     if 'key' in H:
         put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['key'] + 0.1), sr, 0.5)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def _pitch(a, k):
+    """Resample a clip k times higher (k < 1: lower and longer)."""
+    x = np.arange(0, len(a) - 1, k)
+    return np.interp(x, np.arange(len(a)), a).astype(np.float32)
+
+
+def _chirp(sr, rng):
+    d = rng.uniform(0.03, 0.08)
+    t = np.arange(int(d * sr)) / sr
+    f0, f1 = rng.uniform(1800, 3200), rng.uniform(2600, 4600)
+    ph = 2 * np.pi * (f0 * t + (f1 - f0) * t * t / (2 * d))
+    return (np.sin(ph) * np.sin(np.pi * t / d) ** 2).astype(np.float32)
+
+
+def dogfight(E, sr=48000):
+    """The Sky Docks: high wind; the key's shimmer, the ring powering up, the engines catching and droning (prop
+    beat rising with speed), the wind rushing as the ship gathers way; the swarm's chittering; laser bolts (every
+    shot in the EDL), glassy bursts for the kills; swooshes as birds strafe the deck; the roll (a long swoosh and a
+    swell of wind); a low drone as the Exchange comes into view."""
+    fps = float(E.get('fps', 24))
+    dur = len(E['frames']) / fps + 1.0
+    n = int(dur * sr)
+    tr = np.zeros(n, np.float32)
+    rng = np.random.default_rng(55)
+    H = E.get('hits', {})
+    # scene time under every film sample (cuts keep scene time running forward)
+    st = np.array([f[2] for f in E['frames']] + [E['frames'][-1][2] + 1.0 / fps], np.float64)
+    ts = np.interp(np.arange(n) / sr * fps, np.arange(len(st)), st)
+    go, eng, roll = H.get('go', 3.0), H.get('engines', 2.5), H.get('roll', 16.0)
+    speed = np.where(ts > go, 1.0 - np.exp(-(ts - go) / 2.2), 0.0)
+    # wind: brown noise, louder and brighter with speed, a swell through the roll
+    w = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+    w -= np.convolve(w, np.ones(2400) / 2400, mode='same')
+    w /= np.abs(w).max() + 1e-9
+    hi = rng.standard_normal(n).astype(np.float32)
+    hi -= np.convolve(hi, np.ones(9) / 9, mode='same')
+    hi /= np.abs(hi).max() + 1e-9
+    swell = np.exp(-((ts - roll - 1.2) / 1.1) ** 2)
+    tr += (0.12 + 0.25 * speed + 0.2 * swell) * w + (0.02 + 0.08 * speed ** 2 + 0.06 * swell) * hi
+    # engines: a low saw-ish drone, the props' blade beat rising with speed
+    on = np.clip((ts - eng) / 0.4, 0, 1)
+    rps = np.where(ts > eng, 1.2 + 13.0 * np.clip((ts - eng) / 1.0, 0, 1), 0.0)
+    ph_b = 2 * np.pi * np.cumsum(3 * rps) / sr
+    f_e = 42.0 + 18.0 * speed
+    ph_e = 2 * np.pi * np.cumsum(f_e) / sr
+    drone = sum(np.sin(k * ph_e) / k for k in range(1, 7)).astype(np.float32)
+    tr += 0.22 * on * drone * (0.65 + 0.35 * np.sin(ph_b) ** 2)
+    if 'engines' in H:
+        put(tr, explosion(sr, 1.4, seed=5), film_time(E, eng), sr, 0.35)
+    if 'turn' in H:
+        put(tr, load('MECHLock_DoorUnlockKey_OS_01', sr), film_time(E, H['turn']), sr, 0.35)
+        put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['turn'] + 0.1), sr, 0.45)
+    if 'ring' in H:
+        put(tr, _pitch(load('UIMisc_Powerup_OS_01', sr), 0.5), film_time(E, H['ring']), sr, 0.5)
+        put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_02', sr), film_time(E, H['ring']), sr, 0.25)
+    # the swarm: chirps, thick from the swarm to the roll, thinning as they fall behind
+    sw = H.get('swarm', 4.3)
+    for k in range(900):
+        t = rng.uniform(sw, roll + 3.0)
+        dens = min(1.0, (t - sw) / 1.5) * (1.0 if t < roll else max(0.0, 1 - (t - roll) / 3.0))
+        if rng.random() < dens:
+            put(tr, _chirp(sr, rng), film_time(E, t), sr, rng.uniform(0.02, 0.07))
+    # the gun and the kills
+    for i, t in enumerate(E.get('shots_fired', [])):
+        put(tr, load('LASRGun_LaserShootUI_OS_0%d' % (1 + i % 2), sr), film_time(E, t), sr, 0.3)
+    for t in E.get('kills', []):
+        tk = t + 2.0 / 30
+        put(tr, load('GLASBrk_WindowPaneSmallBreak_OS_01', sr), film_time(E, tk), sr, 0.3)
+        put(tr, load('FGHTImpt_PunchRegular_OS_0%d' % rng.integers(1, 7), sr), film_time(E, tk), sr, 0.2)
+    if 'strafe' in H:
+        for k in range(7):
+            put(tr, load('SWSH_Swoosh_OS_0%d' % (1 + k % 6), sr), film_time(E, H['strafe'] - 0.1 + k * 0.17), sr,
+                0.3)
+    put(tr, _pitch(load('SWSH_Swoosh_OS_03', sr), 0.45), film_time(E, roll + 0.2), sr, 0.55)
+    if 'clear' in H:
+        put(tr, load('DSGNDron_DroneCreepy_OS_01', sr), film_time(E, H['clear'] + 0.3), sr, 0.4)
+    return np.tanh(tr * 0.9).astype(np.float32)
