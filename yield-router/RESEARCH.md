@@ -2027,3 +2027,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   bug: the -0.5% safety exit is measured from entry, so the +$6 gained on 12-02 was given back before it fired.
   Rule question for evidence (not changed): measure the safety exit from the peak since entry, or extend the owner's
   daily profit lock (12-02, "every pool book") to carry_book.py, which it does not cover today.
+- 12:52 one-off main-loop 'error: KeyError: 0' (no traceback was kept: the handler logged only the last line; that loop's
+  position checks were skipped once, the next 30 s loop ran normally). The handler now names file:line and prints the
+  full traceback to the trader output, so a repeat is traceable. Trader restarted 12:54.
