@@ -1925,3 +1925,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   items. No errors in the last 300 events or the new trader output. No code changes since 06:36.
 - 09:05 PqSC 3vtDFGUG (ours, stopped -$8.66) +429% 6h. Mint-verified stop-then-run: VAULT, PQC kQ7v, PqSC. Sold-early-then-run:
   PQCWALLET (+$10.48, then +1,403%).
+- 09:15 for the trend lab: TESLA SI (Tesla Super Intelligence) +1,588% 6h, never seen by trend watch or launch watch; linked
+  to the AI wave only at the sweep. Check why the AI-wave aliases (superintelligence, AGI) didn't catch its name earlier.
