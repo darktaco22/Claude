@@ -2051,7 +2051,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   in cash on the day lock (owner rule) until 00:00 UTC.
 - Change: none (nothing measured beat the current rules).
 
-## 12-03 14:25 owner: "Skip, only fresh and new stories" (crowd-phase gate)
+## 12-03 14:05 owner: "Skip, only fresh and new stories" (crowd-phase gate)
 - Evidence: birth (< 2h) 9 trades +$40.45, 67% won; rising (2-6h) 1 trade -$8.12; crowd (6-24h) 13 trades over 8 coins,
   0 won, -$151.86.
 - Built: live_paper.stale_story / FRESH: no meme buy once its topic is >= 6h old (crowd and late), checked at the signal
@@ -2059,4 +2059,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   its 72h post-age rule; unknown topic age allowed. Skips are logged once per coin per hour and shadow-traded (tag
   stale_story, room up to 200 shadows; the normal cap of 150 was full, which is why only 14 lesson_blocked shadows
   exist). Test on the saved state: quantum 8.8h -> skip, warren buffett 25h -> skip, qustream (new) -> allowed, NIO ->
-  allowed. Open positions are unaffected. Trader restarted 14:26.
+  allowed. Open positions are unaffected. Trader restarted 14:06.
