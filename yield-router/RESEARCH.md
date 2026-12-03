@@ -1875,3 +1875,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 06:50 fast_replay today (10 runners): with the theme gate +$23.61, without +$342.17 on $50 each. The no-gate figure is two open
   coins (Saviour +$202.69, QST +$101.66, both still open, unrealised); misses with the gate: Saviour, Wow, Jellykit (no theme match
   at the time). Owner's rule stays (theme-only); the misses are linker/source work, not a reason to drop the gate.
+
+## 12-03 audit 06:49
+- Watchdogs: trader running (restarted 06:36 for the gaming feed); tracker ran 06:31. No errors in the last 300 events,
+  the trader output or status.md.
+- audit.py: the 6 known items plus 2 churn flags. Jellykit (3 trades, by design). Warren (F48FcVZS): 3 trades, -$8.12, -$15.02
+  and -$17.42 (-$40.56). Each re-buy came after the 2h no-rebuy window (4h and 3.4h after the stop) on a fresh top-story signal,
+  so this is the rule working as written, not a bug. It is the same evidence as the crowd-phase proposal (the last two buys were
+  in the crowd phase) and dip-rule candidate (b), a longer wait after a stop. Left for the owner and the improvement cycle.
+- Code since 05:49: narrative_scan.extra_feeds() gaming feeds. Each feed goes through SS.get (cached, errors return ''), at most
+  25 titles each, and has its own family, so it can't crash a scan or count as press twice. Clean.
