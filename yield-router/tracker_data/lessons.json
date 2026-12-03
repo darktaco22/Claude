@@ -1,22 +1,22 @@
 {
- "updated": 1796275376,
+ "updated": 1796279805,
  "buckets": {
   "spike|story": {
-   "n": 10,
-   "avg": -0.0001,
-   "won": 0.4,
-   "pools": 3,
-   "days": 2,
-   "usd": 4.97,
-   "verdict": "learning"
-  },
-  "fading|story": {
-   "n": 6,
-   "avg": 0.002,
-   "won": 0.33,
+   "n": 11,
+   "avg": -0.0024,
+   "won": 0.36,
    "pools": 4,
    "days": 2,
-   "usd": 7.91,
+   "usd": -21.22,
+   "verdict": "avoid"
+  },
+  "fading|story": {
+   "n": 7,
+   "avg": 0.0021,
+   "won": 0.43,
+   "pools": 4,
+   "days": 2,
+   "usd": 10.06,
    "verdict": "learning"
   },
   "fading|no story": {
@@ -38,12 +38,12 @@
    "verdict": "learning"
   },
   "spike|no story": {
-   "n": 1,
-   "avg": -0.0041,
+   "n": 2,
+   "avg": -0.0035,
    "won": 0.0,
-   "pools": 1,
-   "days": 1,
-   "usd": -4.07,
+   "pools": 2,
+   "days": 2,
+   "usd": -7.06,
    "verdict": "learning"
   }
  },
@@ -54,16 +54,16 @@
     "avg": -0.0016
    },
    "LP (unhedged)": {
-    "n": 1,
-    "avg": -0.0064
+    "n": 2,
+    "avg": -0.0047
    },
    "ready": false,
    "best": null
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 15,
-    "avg": 0.0056
+    "n": 16,
+    "avg": 0.0054
    },
    "ready": false,
    "best": null
@@ -72,6 +72,14 @@
    "LP (unhedged)": {
     "n": 1,
     "avg": -0.0004
+   },
+   "ready": false,
+   "best": null
+  },
+  "HYPE": {
+   "LP (unhedged)": {
+    "n": 1,
+    "avg": -0.0256
    },
    "ready": false,
    "best": null
@@ -107,17 +115,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 17,
-   "avg": -0.0004
+   "n": 19,
+   "avg": -0.0019
   },
   ">8h": {
    "n": 7,
    "avg": 0.0056
   },
   "2-8h": {
-   "n": 11,
-   "avg": 0.0046
+   "n": 12,
+   "avg": 0.0045
   }
  },
- "decisions": 35
+ "decisions": 38
 }
