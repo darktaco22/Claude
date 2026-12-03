@@ -56,7 +56,7 @@ def short_term():
     for t in day: rebuys[t['mint']] = rebuys.get(t['mint'], 0) + 1
     for m, n in rebuys.items():
         if n >= 3: flag('MED', 'short', f"{m[:8]} traded {n} times in 24h (churn)")
-    ev = [e for e in S.get('events', [])[-300:] if re.search(r'error|Traceback', e)
+    ev = [e for e in S.get('events', [])[-300:] if re.search(r'error: |Traceback', e)   # real error lines ('scan error: ...'), not coin names (Quantum_errorguy, 12-03)
           and not re.match(r'\S+ \S+ audit (HIGH|MED)', e)]   # not the self-audit's own reports (12-03: it counted itself)
     if ev: flag('MED' if len(ev) < 5 else 'HIGH', 'short', f"{len(ev)} errors in recent events, last: {ev[-1][:140]}")
     if S.get('last_scan') and NOW - S['last_scan'] > 45 * 60: flag('HIGH', 'short', f"last full scan {(NOW - S['last_scan']) / 60:.0f} min ago (topics and coin search going stale)")
