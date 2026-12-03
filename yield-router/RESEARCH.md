@@ -2114,3 +2114,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   a meaning link the linker missed), SQLANA B2hc... (+1,472% in 6h; logged unlinked 16:45). Next trend lab: topic
   related-term aliases for meaning links (quantum -> STARK/Starknet, lattice, QRL, post-quantum). GROKAMI closed +$88.15
   (evergreen AI, at-the-signal entry): the trader's best trade.
+- 18:20 owner: "All the descriptions have 'quantum' in them on pump.fun but you can't see that." Checked: on-chain metadata
+  (public RPC getAsset) says 'Launched on discord.gg/uxento' (SWOLF) and '-' (SQLANA); pump.fun's own description is
+  only on its site (coin API 404s, and these two were not pump.fun launches). Plan for the 20:03 lab: topic related-term
+  aliases for meaning links, and the linked X account's bio/posts for unlinked runners; keep only if SWOLF/SQLANA link
+  and the false-link rate holds.
