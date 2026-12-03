@@ -1,44 +1,44 @@
 {
- "t": 1796295143,
+ "t": 1796296073,
  "market": {
   "BTC": {
-   "px": 53079.0,
-   "prev": 59628.0,
-   "funding": -3.83,
+   "px": 53017.0,
+   "prev": 59774.0,
+   "funding": -3.68,
    "support": 55906.0,
-   "vs_support": -0.0506,
+   "vs_support": -0.0517,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1526.6,
-   "prev": 1665.0,
+   "px": 1521.2,
+   "prev": 1671.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 64.895,
-   "prev": 72.251,
-   "funding": -10.06,
+   "px": 64.39,
+   "prev": 72.409,
+   "funding": 5.31,
    "support": 64.6472,
-   "vs_support": 0.0038,
+   "vs_support": -0.004,
    "next": 49.3514
   },
   "fng": 13,
   "realized": 52965,
   "realized_date": "2026-11-29",
-  "mvrv": 1.002
+  "mvrv": 1.001
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.002 (BTC $53,079 vs realized $52,965)"
+   "MVRV 1.001 (BTC $53,017 vs realized $52,965)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -3.8%/yr"
+   "BTC funding -3.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -10.1%/yr"
+   false,
+   "SOL funding +5.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    true,
-   "SOL $64.89 vs support $64.65 (+0.4%)"
+   "SOL $64.39 vs support $64.65 (-0.4%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $53,079.00 vs support $55,906.00 (-5.1%), next support $40,629.00 (-23%)"
+   "BTC $53,017.00 vs support $55,906.00 (-5.2%), next support $40,629.00 (-23%)"
   ]
  },
  "news": {
@@ -77,6 +77,23 @@
    "fng": 13,
    "on": [
     "SOL funding capitulation (< -5%/yr)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796296073,
+   "mvrv": 1.001,
+   "btc": 53017.0,
+   "sol": 64.39,
+   "fund_btc": -3.68,
+   "fund_sol": 5.31,
+   "fng": 13,
+   "on": [
     "SOL at or under its near support",
     "BTC at or under its near support"
    ],
