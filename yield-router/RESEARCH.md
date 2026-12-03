@@ -1837,3 +1837,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - After the 05:10 'quantum' fix: QI +$19.53 (15 min), Post-Quantum Cat -$9.99 (stop in 9 min), then PqSC, QEPE and BNKR bought
   05:40-05:45 ($87, all three trend-watch slots on one story, each $35-40k mcap, narrative 1/3). Slots are per kind, not per story.
   Candidate (needs evidence/replay): max 2 open positions per topic across all kinds.
+
+## 12-03 audit 05:49
+- Watchdogs: trader running; tracker ran 05:19. Backups 05:05. audit.py: same 6 known items.
+- Code since 04:48: narrative_scan.phrases() hyphen parts (trend lab 05:04). Reviewed: callers are headline/post/feed text only (coin
+  names are not split); 28 common hyphen suffix words (based, related, backed, powered, driven, record, level, term...) are all
+  dropped by STOP/COMMON, so no noise topics from them. No errors in the last 300 events. Clean. Story concentration is a rule
+  question, left for the 06:33 cycle.
