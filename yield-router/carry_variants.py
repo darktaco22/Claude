@@ -202,7 +202,10 @@ def record(B, name, h, cash_out, why, now, c=None, topics=None):
                                                feat_out=features(c, topics, now) if c else {})])[-300:]
 
 def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, sol_c=None):
-    v0 = B['val']
+    # the value NOW, not the last stored mark: cash moved in or out between steps (operator sweeping idle cash into its
+    # hedged farm, zone trades taking it back) is not a day gain or loss. 12-03: a sweep counted as +$169 'today', so the
+    # day lock fired once the zone trades took cash back, sold the farm (costs) and kept it out all day.
+    v0 = B['cash'] + B.get('banked', 0) + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
     # mark holdings
     for h in list(B['holds']):
         if not hours: break

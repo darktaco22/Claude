@@ -108,6 +108,8 @@ def run(state, lend_apy):
     if O['last_t'] == now: return notes
     if not O.get('fix_1202'):
         O['farm_attention']['skip'] = {}; O['fix_1202'] = True     # BRK.Bx ban from the 12-02 02:00 exit bug
+    if not O.get('fix_1203'):                          # 12-03: the hedged farm's day peak (+$169) was a cash sweep counted as gain
+        FH_ = O['farm_hedged']; FH_['day_peak'] = {}; O['fix_1203'] = True   # (carry_variants.step v0 fix); unblock its entries
     if not O.get('fix_1202c'):
         O['peak'] = value(O); O['fix_1202c'] = True     # reset the stale 06:00 peak (see the lock below)
         if O.get('derisk_until') == 1796234400: O['derisk_until'] = 0   # the 12:00 pause came from that re-fire bug: lift it

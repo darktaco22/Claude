@@ -2072,3 +2072,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   are still skipped before the A/B. Trader restarted.
 - 15:05 owner on the unhedged carry experiment (+$33.33 12-02, +$39.55 12-03, $1,072.88): "keep collecting data on it
   before making changes". No capital moved; report it each cycle.
+
+## 12-03 improvement cycle 15:34
+- Trades since 12:34: Warren +$9.04, Huss +$7.30 (both late-story dip entries bought before the fresh rule),
+  GROKTIMUS -$6.12 (24h limit). Open 9 incl. 486, QST, KNOTS and AI (signal entries), NIO (14:17). Trader $855.88.
+- BUG (long-term, cost: one round trip of pool + hedge costs and a hedged farm kept empty all day): carry_variants.step
+  counted the day gain from the last STORED value, so cash the operator swept into its hedged farm between steps
+  (longterm_operator line 197) looked like a +$169 gain. When zone trades took cash back (13:00), the day lock saw
+  "below half the best gain", sold ANT-USDC + SOL-HYPE an hour after entry and blocked entries for the day. Fix: v0 =
+  value at the start of the step; one-off reset of the farm's bogus day peak (O['fix_1203']). Dry run LO.run on a copy
+  of state.json: clean, book $950.09 -> $946.16 (market marks only), day peak {}. Also affects every book using step()
+  (5-min farms, experiments) whenever capital moves in; live_paper restarted for the 5-min farms.
+- Operator $950.08 (-$38 today, real moves, not bugs): NVDA trend long stopped -$16.38 (12:00); ZEC short stopped
+  -$14.41 (ZEC squeezed 705 -> 902, +28% in 3h). Zone trades now 7 closed, 1 won, about -$25: shorting broken supports
+  during a capitulation is losing. Rule question for the owner with more data (not changed here).
+- Crowd phases: birth 9 / +$40.45; rising 1 / -$8.12; crowd 14 / 1 won / -$142.82; late 1 / +$7.30 (Huss). Fresh rule on.
+- Evergreen themes (owner): buys whose topic has no first-seen time are tagged feat['evergreen'] and counted in
+  learn_short 'entries' (engagement capture: next step). Entry A/B: no closed trades yet.

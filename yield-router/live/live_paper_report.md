@@ -1,24 +1,25 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 40.3 h. Updated 12-03 12:34 UTC.
+Started 12-01 20:14 UTC, running 43.3 h. Updated 12-03 15:34 UTC.
 
-**Value $853.27** (P&L -146.73 net of $0 deposits): working $559.01, banked $147.79, 5 open, lending interest $0.18. Closed trades 48, won 17 (35%), realized $-134.09.
-Market: SOL $67.72 vs 20-day avg $71.97 (DOWN); memecoins trending in 48h: 1 (kBONK)
-Last scan: 24 legit coins, market cold; 912 narrative coins, 11 pass. Topics: michael caine, quantum, jensen, jensen huang, nvidia, warren buffett, zcash, ethereum, apple, microsoft
+**Value $855.88** (P&L -144.12 net of $0 deposits): working $404.23, banked $164.13, 9 open, lending interest $0.19. Closed trades 51, won 19 (37%), realized $-123.87.
+Market: SOL $63.35 vs 20-day avg $71.80 (DOWN); memecoins trending in 48h: 2 (BOME, kBONK)
+Last scan: 24 legit coins, market cold; 957 narrative coins, 8 pass. Topics: quantum, michael caine, cloudflare, jensen, jensen huang, zcash, trump, nvidia, warren, warren buffett
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| GROKTIMUS | viral | 12-02 14:24 | $39 | -7.7% | viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,334 |
-| paws | narrative | 12-03 06:21 | $31 | -4.0% | topic 'snow leopard paws at you' (name) [dip entry: -20% from its peak |
-| MUTTS | trend watch | 12-03 08:28 | $29 | -9.2% | trend watch #16 'o algo keys': O Algo O Algo (MUTTS) narrative 2/3 (pa |
-| INFINITE | narrative | 12-03 09:40 | $29 | +7.6% | topic 'fortnite pirate shop token' (name) [dip entry: -21% from its pe |
-| SLOP | trend watch | 12-03 10:42 | $28 | -17.5% | trend watch #5 'AI wave (artificial intelligence)': SlopCoin (SLOP) na |
+| paws | narrative | 12-03 06:21 | $31 | -5.0% | topic 'snow leopard paws at you' (name) [dip entry: -20% from its peak |
+| MUTTS | trend watch | 12-03 08:28 | $29 | -12.4% | trend watch #16 'o algo keys': O Algo O Algo (MUTTS) narrative 2/3 (pa |
+| INFINITE | narrative | 12-03 09:40 | $29 | +11.6% | topic 'fortnite pirate shop token' (name) [dip entry: -21% from its pe |
+| SLOP | trend watch | 12-03 10:42 | $28 | -17.0% | trend watch #5 'AI wave (artificial intelligence)': SlopCoin (SLOP) na |
+| 486 | narrative | 12-03 13:27 | $29 | +6.9% | topic 'quantum' (meaning (0.6): Post-quantum security infrastructure a |
+| QST | narrative | 12-03 13:57 | $28 | +1.0% | topic 'qustream' (name stem matches 'qustream') [dip entry: -23% from  |
+| NIO | nio | 12-03 14:17 | $44 | -11.1% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($66. |
+| KNOTS | fast | 12-03 14:29 | $44 | -6.8% | fast theme 'knot diffie–hellman': KNOTS (KNOTS) +8% in 5m, +-7% in 1h, |
+| AI | trend watch | 12-03 14:59 | $43 | -11.0% | trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) na |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| Warren | top story | 0.84h | $-15.02 | stop-loss -21% |
-| AICOIN | trend watch | 0.75h | $-11.92 | stop-loss -26% |
-| BUFFETT | top story | 2.19h | $-9.33 | stop-loss -20% |
 | SM | trend watch | 0.12h | $+10.93 | trailing stop +32% |
 | UNCRUSTABLES | second wave | 0.13h | $+4.99 | trailing stop +15% |
 | BUFFETT | trend watch | 0.01h | $-17.81 | stop-loss -49% |
@@ -46,66 +47,69 @@ Last scan: 24 legit coins, market cold; 912 narrative coins, 11 pass. Topics: mi
 | Huss | trend watch | 2.12h | $-8.70 | stop-loss -30% |
 | NIO | nio | 0.58h | $+12.54 | trailing stop +23% |
 | Singularity | trend watch | 2.58h | $+7.54 | trailing stop +26% |
+| Warren | narrative | 1.65h | $+9.04 | trailing stop +29% |
+| GROKTIMUS | viral | 24.0h | $-6.12 | time limit 24h |
+| Huss | trend watch | 1.08h | $+7.30 | trailing stop +20% |
 
 ## Events
 
-- 12-03 12:34 launch watch: Post Quantum Cum (PQC) launched 87 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Solana (PQS) launched 87 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Poodle (QPOO) launched 86 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: DEV WANTS TO PUSH A BILLION (OG QUANTUM) launched 84 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: DEV WANTS TO PUSH A BILLION (OG QUANTUM) launched 84 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post quantum Saylor (PqSaylor) launched 83 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Schrodinger's Quantum Cat (QCAT) launched 82 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post quantum Saylor (PqSaylor) launched 82 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Cum (PQC) launched 81 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: DEV WANTS TO GO A BILLION (OG QUANTUM) launched 81 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: DEV WANTS TO GO A BILLION (OG QUANTUM) launched 81 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Qubit Inu (QINU) launched 76 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: LATTICE SWAPS - QUANTUM SECURE (LATTICE) launched 73 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QUANTUM (QTM) launched 71 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QUANTUM (BUY) launched 71 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Pepe ($pqPEPE) launched 71 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Security (QUANTUM) launched 69 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Inu (QI) launched 69 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Inu (QI) launched 68 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Bitcoin (QBTC) launched 68 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Schrodinger's Quantum Cat (QCAT) launched 67 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QUANTUMCOIN (QUANTUM) launched 65 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Inu (QI) launched 62 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Proof (QPROOF) launched 58 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum (QTM) launched 58 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: READDDDD (QUANTUM) launched 58 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Inu (QI) launched 58 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post quantum Saylor (PqSaylor) launched 58 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Sentinel (QST) launched 57 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Schrodinger's Quantum Cat (QCAT) launched 57 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Resistant Yoyo Coin (YOYO) launched 57 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Cat (QC) launched 55 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Inu (QI) launched 53 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Resistant Yoyo Coin (YOYO) launched 53 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post-Quantum Solana (PQSOL) launched 52 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Resistant Yoyo Coin (YOYO) launched 51 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum dog (Quantumdog) launched 50 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum dog (Quantumdog) launched 50 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum-Day (Q-DAY) launched 49 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Sentinel (QSENT) launched 49 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Glow (qGlow) launched 48 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QUANTUM (QI) launched 47 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Solana Quantum (SQNT) launched 46 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: the pad is making quantum too (qGlow) launched 45 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: the pad is making quantum too (qGlow) launched 45 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Turning Machine (QTM) launched 44 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Bitcoin (PQBTC) launched 43 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Bitcoin (PQBTC) launched 43 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QUANTUM CAT (QUANTUMCAT) launched 35 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Doge (QDOGE) launched 35 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: QuantumCoin (QUANTUM) launched 33 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Post Quantum Desk (PQD) launched 33 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Cat (QCAT) launched 32 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: Quantum Dog (SCRIBBLE) launched 23 min ago, named after #2 'quantum'
-- 12-03 12:34 launch watch: TRADE POST QUANTUM (SHORPROOF) launched 17 min ago, named after #2 'quantum'
-- 12-03 12:34 skip trend watch #2 'quantum': Post Quantum Cleavage (PQC) narrative 1/3 (named after trending topic 'quantum'); +18.1% 5m, +85% 1h, mcap $23,881: lessons say trend watch buys lose
-- 12-03 12:34 skip trend watch #2 'quantum': PROJECT 486 (486) narrative 1/3 (linker: Bio cites post-quantum security infrastructure, matc); +1.8% 5m, +21% 1h, mcap $40,765: lessons say trend watch buys lose
-- 12-03 12:34 skip trend watch #3 'warren buffett': Buffett Coin (Buffett) narrative 1/3 (named after trending topic 'warren buffett'); +2.0% 5m, +16% 1h, mcap $170,602: organic buys 1h $0 (need $3,412, >= sells $0), creator holds 29% of supply
-- 12-03 12:34 skip trend watch #12 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +10.3% 5m, +72% 1h, mcap $34,875: top holders 61%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-03 12:34 skip trend watch #1 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Site sells wallets built to resist quantum computers); +19.4% 5m, +48% 1h, mcap $203,353: liquidity $17,193 < $20,335
+- 12-03 15:22 pulse: new topic 'sealsq' (apewisdom, mentions 4x in 24h; rising)
+- 12-03 15:22 pulse: new topic 'tribute michael' (entertainment news, google news; rising)
+- 12-03 15:22 pulse: new topic 'vin diesel' (entertainment news, google news; rising)
+- 12-03 15:22 pulse: new topic 'supreme court' (entertainment news, google news; noise)
+- 12-03 15:23 skip trend watch #1 'quantum': Quantum Cat (QC) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +2.2% 5m, +43% 1h, mcap $22,519: organic buys 1h $751 (need $1,500, >= sells $201)
+- 12-03 15:23 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +28.4% 5m, +-37% 1h, mcap $113,289: lessons say trend watch buys lose
+- 12-03 15:23 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +32.8% 5m, +40% 1h, mcap $46,792: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:23 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +1.8% 5m, +89% 1h, mcap $672,412: top holders 57%, organic buys 1h $0 (need $13,448, >= sells $0), creator holds 32% of supply
+- 12-03 15:23 skip trend watch #1 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant bunker dev fees ride the quantum-s); +13.4% 5m, +-48% 1h, mcap $23,486: lessons say trend watch buys lose
+- 12-03 15:23 skip trend watch #1 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +17.8% 5m, +35% 1h, mcap $76,804: lessons say trend watch buys lose
+- 12-03 15:24 skip trend watch #1 'quantum': Quantum Cat (QC) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +9.0% 5m, +49% 1h, mcap $23,580: organic buys 1h $751 (need $1,500, >= sells $201)
+- 12-03 15:24 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +9.0% 5m, +-46% 1h, mcap $104,842: lessons say trend watch buys lose
+- 12-03 15:24 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +36.5% 5m, +56% 1h, mcap $51,492: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:24 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +2.4% 5m, +91% 1h, mcap $676,020: top holders 57%, organic buys 1h $0 (need $13,520, >= sells $0), creator holds 32% of supply
+- 12-03 15:24 skip trend watch #1 'quantum': Quantumglow (qGlow) narrative 1/3 (named after trending topic 'quantum'); +4.8% 5m, +-2% 1h, mcap $2,280: liquidity $522 < $5,000
+- 12-03 15:24 skip trend watch #1 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant bunker dev fees ride the quantum-s); +6.4% 5m, +-52% 1h, mcap $23,518: lessons say trend watch buys lose
+- 12-03 15:24 skip trend watch #1 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +7.0% 5m, +19% 1h, mcap $69,538: lessons say trend watch buys lose
+- 12-03 15:26 skip trend watch #1 'quantum': Quantum Cat (QC) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +1.2% 5m, +49% 1h, mcap $23,511: organic buys 1h $751 (need $1,500, >= sells $201)
+- 12-03 15:26 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +6.6% 5m, +-44% 1h, mcap $111,045: lessons say trend watch buys lose
+- 12-03 15:26 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +3.9% 5m, +-67% 1h, mcap $21,153: liquidity $4,912 < $5,000
+- 12-03 15:26 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +42.6% 5m, +72% 1h, mcap $58,338: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:26 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +1.2% 5m, +90% 1h, mcap $676,153: top holders 57%, organic buys 1h $0 (need $13,523, >= sells $0), creator holds 32% of supply
+- 12-03 15:26 skip trend watch #1 'quantum': Quantumglow (qGlow) narrative 1/3 (named after trending topic 'quantum'); +4.8% 5m, +-2% 1h, mcap $2,280: liquidity $520 < $5,000
+- 12-03 15:26 skip trend watch #1 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +7.8% 5m, +16% 1h, mcap $70,173: lessons say trend watch buys lose
+- 12-03 15:26 pulse: new topic 'los angeles' (entertainment news, google news; noise)
+- 12-03 15:27 skip trend watch #1 'quantum': Quantum Cat (QC) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +1.7% 5m, +51% 1h, mcap $23,897: organic buys 1h $767 (need $1,500, >= sells $201)
+- 12-03 15:27 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +-68% 1h, mcap $21,464: liquidity $4,928 < $5,000
+- 12-03 15:27 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +28.8% 5m, +78% 1h, mcap $59,667: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:27 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +1.7% 5m, +89% 1h, mcap $680,998: top holders 57%, organic buys 1h $0 (need $13,620, >= sells $0), creator holds 32% of supply
+- 12-03 15:27 skip trend watch #1 'quantum': Quantumglow (qGlow) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +-0% 1h, mcap $2,267: liquidity $517 < $5,000
+- 12-03 15:29 skip top story #1 'quantum': Post-Quantum Cat (PQC) narrative 2/3 (Named after 'post-quantum', the statement's key term; cat is); +7.3% 5m, +-38% 1h, mcap $173,266: lessons say top story buys lose
+- 12-03 15:29 skip trend watch #1 'quantum': Quantum Cat (QC) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +2.5% 5m, +52% 1h, mcap $24,024: organic buys 1h $767 (need $1,500, >= sells $201)
+- 12-03 15:29 skip trend watch #5 'AI wave (artificial intelligence)': BUTTHOLE (BUTTHOLE) narrative 1/3 (linker: Joke about the Claude AI logo, riding the AI wave (0); +0.2% 5m, +103% 1h, mcap $71,626: trend watch slots full
+- 12-03 15:29 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +14.1% 5m, +-33% 1h, mcap $117,048: lessons say trend watch buys lose
+- 12-03 15:29 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +-63% 1h, mcap $21,568: lessons say trend watch buys lose
+- 12-03 15:29 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +34.3% 5m, +96% 1h, mcap $67,182: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:29 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +0.5% 5m, +84% 1h, mcap $680,430: top holders 57%, organic buys 1h $0 (need $13,609, >= sells $0), creator holds 32% of supply
+- 12-03 15:30 launch watch: Cloudflare ATH (CFATH) launched 11 min ago, named after #3 'cloudflare'
+- 12-03 15:30 skip top story #1 'quantum': Post-Quantum Cat (PQC) narrative 2/3 (Named after 'post-quantum', the statement's key term; cat is); +7.9% 5m, +-30% 1h, mcap $173,610: lessons say top story buys lose
+- 12-03 15:30 skip top story #1 'quantum': Quantum Inu (QI) narrative 2/3 (Named for quantum and launched on Musk's crypto-upgrade post); +5.8% 5m, +-53% 1h, mcap $173,898: lessons say top story buys lose
+- 12-03 15:30 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +13.7% 5m, +-30% 1h, mcap $123,687: lessons say trend watch buys lose
+- 12-03 15:30 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +8.6% 5m, +-66% 1h, mcap $22,621: lessons say trend watch buys lose
+- 12-03 15:30 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +31.2% 5m, +103% 1h, mcap $71,542: organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-03 15:30 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +1.4% 5m, +86% 1h, mcap $688,839: top holders 57%, organic buys 1h $0 (need $13,777, >= sells $0), creator holds 32% of supply
+- 12-03 15:30 skip trend watch #1 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant bunker dev fees ride the quantum-s); +19.7% 5m, +-56% 1h, mcap $27,478: lessons say trend watch buys lose
+- 12-03 15:32 runner sweep: linked PQC +29% 6h (named after trending topic 'pqc.market')
+- 12-03 15:33 skip top story #1 'quantum': Post-Quantum Cat (PQC) narrative 2/3 (Named after 'post-quantum', the statement's key term; cat is); +10.3% 5m, +-34% 1h, mcap $174,585: lessons say top story buys lose
+- 12-03 15:33 skip top story #1 'quantum': Quantum Inu (QI) narrative 2/3 (Named for quantum and launched on Musk's crypto-upgrade post); +61.3% 5m, +-45% 1h, mcap $220,252: lessons say top story buys lose
+- 12-03 15:33 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +22.4% 5m, +-12% 1h, mcap $134,535: lessons say trend watch buys lose
+- 12-03 15:33 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +23.2% 5m, +-60% 1h, mcap $25,427: lessons say trend watch buys lose
+- 12-03 15:33 skip trend watch #5 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +36.3% 5m, +146% 1h, mcap $86,548: organic buys 1h $9 (need $1,731, >= sells $0)
+- 12-03 15:33 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +2.4% 5m, +80% 1h, mcap $696,315: top holders 57%, organic buys 1h $0 (need $13,926, >= sells $0), creator holds 32% of supply
+- 12-03 15:33 skip trend watch #1 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant bunker dev fees ride the quantum-s); +30.9% 5m, +-55% 1h, mcap $28,268: lessons say trend watch buys lose
+- 12-03 15:34 skip viral X post: Warren Buffett (BUFFETT) linked post by @WatcherGuru 2,852,333 views / 49,550 likes "BREAKING: Berkshire Hathaway announces Billionaire Warren Bu"; +4% 5m, +4% 1h, mcap $1,698: liquidity $397 < $5,000, momentum (5m +4%, net buyers 0, 1h +4%)
+- 12-03 15:34 skip top story #1 'quantum': Post-Quantum Cat (PQC) narrative 2/3 (Named after 'post-quantum', the statement's key term; cat is); +4.3% 5m, +-33% 1h, mcap $177,872: lessons say top story buys lose
+- 12-03 15:34 skip top story #1 'quantum': Quantum Inu (QI) narrative 2/3 (Named for quantum and launched on Musk's crypto-upgrade post); +30.1% 5m, +-48% 1h, mcap $209,147: lessons say top story buys lose
+- 12-03 15:34 skip trend watch #1 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +16.0% 5m, +-0% 1h, mcap $138,160: lessons say trend watch buys lose
+- 12-03 15:34 skip trend watch #2 'quantum': Post Quantum Inu (PQI) narrative 1/3 (named after trending topic 'quantum'); +25.8% 5m, +-52% 1h, mcap $27,142: lessons say trend watch buys lose
+- 12-03 15:34 skip trend watch #5 'warren buffett': Buffett Inu (BUFFETTINU) narrative 1/3 (named after trending topic 'warren buffett'); +2.5% 5m, +77% 1h, mcap $699,832: liquidity $69,319 < $69,983, top holders 63%, organic buys 1h $0 (need $13,997, >= sells $0), creator holds 38% of supply
+- 12-03 15:34 skip trend watch #1 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant bunker dev fees ride the quantum-s); +25.2% 5m, +-51% 1h, mcap $27,327: lessons say trend watch buys lose
