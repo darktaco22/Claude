@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (66): DELIVERED previews/memetrix3_seq1-2_with_finale.mp4 (70.7 s, 1080p, 89 MB, -17.8 dB mean):
+  opening, raid, roof, Swordcat + the Ursazilla finale (271 frames on r1/r2/r4/r6/r7). Known: the giant's silhouette
+  is faint at 300 m in the reveal; no dust plume when it falls. NEXT: Neon Shrine (sequence 3), with rain.
 - 2026-12-03 (65, autopilot 03:10): ursa 247/271 collected in /root/mx3_full/ursa; missing 90-108 (r1 90-99, r2
   100-108, started ~25 min ago) and 212-216 (r6 49/54). Then WITH_URSA=1 finish3 -> seq 1-2 + finale.
 - 2026-12-03 (64, autopilot 02:10): ursa 155/271 (r1 40/55, r2 15/35 after the rebalance to 55-89 with r1 taking
