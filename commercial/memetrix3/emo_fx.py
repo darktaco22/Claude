@@ -57,6 +57,17 @@ def comms(a, sr, noise=0.008, seed=5):
     return (y + rng.standard_normal(len(y)).astype(np.float32) * noise).astype(np.float32)
 
 
+def double(a, sr, depth=0.012, rate=0.35, low=0.8):
+    """Two voices at once: the line plus a detuned, slowly drifting copy (chorus) pitched down by resampling
+    and cut to the original length - the broadcast 'second voice' of Jeanwhale."""
+    n = len(a)
+    x = np.interp(np.arange(n) * low, np.arange(n), a)                     # an octave-ish lower, same length
+    t = np.arange(n) / sr
+    d = (depth * sr) * (1 + np.sin(2 * np.pi * rate * t))
+    y = np.interp(np.clip(np.arange(n) - d, 0, n - 1), np.arange(n), x)
+    return (0.65 * a + 0.55 * y).astype(np.float32)
+
+
 def _join(*parts, gap=0.0, sr=24000):
     out = []
     for p in parts:
@@ -77,6 +88,9 @@ EMOTIONS = {
     'scared':    (0.80, 0.45, ['breath_in', 'tremble']),
     'happy':     (0.65, 0.50, []),
     'sad':       (0.40, 0.30, ['breath_out']),
+    'reverent':  (0.35, 0.35, []),
+    'curious':   (0.55, 0.45, []),
+    'menace':    (0.70, 0.30, ['double', 'comms']),
 }
 
 
@@ -90,6 +104,8 @@ def perform(a, sr, emotion):
         a = tremble(a, sr, rate=5.0, depth=0.06, pitch=0.002)
     if 'shout' in chain:
         a = shout(a)
+    if 'double' in chain:
+        a = double(a, sr)
     pre = [breath(sr, 'in', 0.4, 0.05)] if 'breath_in' in chain else []
     pre += [breath(sr, 'pant', level=0.07)] if 'pant' in chain else []
     post = [breath(sr, 'out', 0.6, 0.05, seed=2)] if 'breath_out' in chain else []
