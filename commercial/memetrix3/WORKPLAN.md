@@ -85,6 +85,59 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (61): ursa: the visor hit now films from the train roof (70 mm): the hunched giant, Anon's green
+  streak into the visor, red burst and shards - works. The giant vanished after the hit because bots.shatter hid
+  the shattered mesh's whole hierarchy -> shatter(whole=False) hides only the visor. Final wide aimed along its
+  fall; test frames rendering.
+- 2026-12-02 (60): ursa test frames with atmosphere: the roof-fight fog swallowed the giant (90-300 m off) in the
+  reveal, flight and final shots; Anon's bag blocked half the reveal; the 2e6 W flash washed the hit to pink; a tower
+  blocked the final wide. Fixes: fog 0.0055 -> 0.0018 in this scene, reveal cam (1.7,-4,2.4), flash 3e5, final
+  wide from the 12 m corridor (-10.5, 55, 3). Re-testing.
+- 2026-12-02 (59, autopilot 23:10): back on Ursazilla: rebuilding scene3_ursa with the atmosphere (night sky, fog,
+  mist wisps, beacons, searchlights) and rendering 25 % test frames of all six shots.
+- 2026-12-02 (58): FINAL seq 1-2 delivered: previews/memetrix3_seq1-2_final.mp4 (59.4 s, 1080p from 720p/32
+  renders, grade + bloom + grain + 2.39 letterbox, sfx3 + expressive VO; 75 MB; audio -18 dB mean / -1.6 peak),
+  opening shots 111-345 re-rendered with the fixed Michi/Mensa cameras. Cleanup for the user (this session can't
+  delete branches): claude/mx3-bundle, claude/mx3-r1..r8, claude/mx3-voices; worker sessions (tag mx3-render).
+  NEXT: Ursazilla + candle flight (scene3_ursa.py, test frames pending), then the Neon Shrine.
+- 2026-12-02 (57, autopilot 22:10): opening re-render running on r3/r4/r5/r7/r8 (pulled the new EDL 27 min ago;
+  first slices due). Then finish3 -> final, review, send.
+- 2026-12-02 (56): every frame in (sword 255-269 from r6). finish3 dry run with the old opening shots: 59.4 s
+  1080p, 4.5 min to finish; flows end to end, consistent grade, audio mean -18 dB / peak -1.6 dB. 276 MB -> bitrate
+  capped (crf 20, maxrate 10M) for <100 MB. Waiting on opening 111-345 (r3/r4/r5/r7/r8) then the final finish.
+- 2026-12-02 (55): opening camera fixes verified in test frames: Michi's line is a side two-shot; Mensa's is a
+  close profile from his left (the measured head is at (3.43,-1.18,1.24) on a 1.7 m body: earlier tries put the
+  camera inside him, then behind the desk lamp). Opening re-packed and pushed to claude/mx3-bundle (34f0e78);
+  film frames 111-345 re-render on r3/r4/r5/r7/r8 (47 each) - replace those in /root/mx3_full/opening when
+  they land. Still waiting on sword 255-269 (r6).
+- 2026-12-02 (54, autopilot 21:10): all ranges done except sword 255-269 (r6, 8/15). Collected: opening 424,
+  raid 472, roof 226, sword 289/304. Opening fixes in progress: the m30 shot is now a side two-shot (old camera
+  stood 1.3 m behind Michi); Mensa's shot moves to a close three-quarter front on his face (from behind, his
+  quadruped body read as a head on a table); test frames rendering. Then finish3.py -> the cut.
+- 2026-12-02 (53, autopilot 20:10): opening (424) and raid r3/r5 collected into /root/mx3_full. r1/r2 now on
+  roof tails, r5 on sword 130-151 + 255-269, r8 shortened to 0-129, local to 152-254. Final opening reviewed: renders
+  fine, but two old framing faults show at full quality: Michi's head fills half the frame in the m30 over-the-
+  shoulder shots, and Mensa's four-legged rig reads as a head on a desk. Fix after the cut (re-render opening only).
+- 2026-12-02 (52, autopilot 19:10): 5 h in: opening 376/424, raid 404/472, roof 136/226, sword 96+75/304.
+  Rebalanced: local sword now 152-269 (relaunched), r3 -> sword 270-303 after raid, r1 -> roof 95-112 and r2 ->
+  roof 200-225 after the opening, r6 -> roof 0-94, r7 -> roof 113-199 (messages sent). Finish: collect
+  frames3/<seq> from r1..r8 + /root/mx3_full/sword, finish3.py.
+- 2026-12-02 (51, autopilot 18:10): 4 h in: opening 294/424, raid 313/472, roof 112/226, sword 76+59/304.
+  Rebalance plan when workers report done: r3 (raid, ~1 h left) -> sword 260-303 (local then stops at 259); r1 ->
+  roof 95-112 (r6 stops at 94); r2 -> roof 200-225 (r7 stops at 199). Ranges render in order, so tails are safe.
+- 2026-12-02 (50, autopilot 17:11): render 3 h in: opening 187/424, raid 200/472, roof 72/226, sword 91/304.
+  finish3.py written (4 sequences at 24 fps, 720p -> 1080p lanczos, S-curve, split-tone, bloom, vignette, grain,
+  2.39 letterbox; sfx3 beds/hits + expressive VO at cues; refuses missing frames). Grade test caught a magenta
+  cast: ffmpeg's screen blend ran on YUV chroma (eq hands back YUV) -> format=gbrp before curves and the bloom.
+- 2026-12-02 (49, autopilot 16:11): render ~2 h in: opening 68+58/424, raid 56+37+38/472, roof 26+23/226, sword
+  31 (r8) + 27 (local)/304. Roof (~16 frames/h per worker) and the local sword range are the long poles: when the
+  opening workers finish, give them the unrendered tails of roof/sword (render3 skips existing frames only per
+  machine, so split by K ranges, not by sharing).
+- 2026-12-02 (48, autopilot 15:11): workers' first launch failed (render3_worker.sh ran `git archive` inside
+  commercial/memetrix3: archive from a subdirectory only takes that subdirectory) -> extracted from the repo root;
+  all 8 relaunched and pushing: after ~30 min r1 24, r2 19, r3 20, r4 12, r5 13, r6 9, r7 8, r8 10 frames; local
+  sword 12. Spot-check of worker frames: farm sun shafts in haze, armoured bears, the train in fog - all right.
+  ETA ~4-6.5 h (roof slowest).
 - 2026-12-02 (47): FINAL RENDER RUNNING. Voices: the worker's Chatterbox takes merged (all 7, emotion per line).
   The atmosphere build silently failed for opening/raid (dust motes used a 4.2-missing setting; Blender exits 0 on
   script errors) -> fixed, rebuilt, builds now must print SAVED with no Traceback. Final-frame test from the

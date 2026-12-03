@@ -168,3 +168,28 @@ def sword(E, sr=48000):
         put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_0%d' % rng.randint(1, 3), sr), film_time(E, t + 0.02), sr, 0.5)
         put(tr, load('METLImpt_MetalObjDrop_OS_0%d' % rng.randint(1, 2), sr), film_time(E, t + 0.7), sr, 0.5)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def ursa(E, sr=48000):
+    """Ursazilla and the candle flight: the train's bed under a rising drone, the paw slamming the guideway (a sub
+    boom + metal), Anon's jump and the candle igniting (a rising whoosh), the visor bursting into glass, then the giant's
+    slow fall (a long rumble) as the train blasts through."""
+    tr = _bed(E, sr, wind_gain=0.45)
+    H = E['hits']
+    put(tr, load('DSGNDron_DroneCreepy_OS_02', sr), 0.0, sr, 0.5)
+    t = film_time(E, H['slam'])
+    put(tr, explosion(sr, 1.6, 21) * 0.8, t, sr, 1.0)
+    put(tr, load('METLImpt_MetalHitSurface_OS_01', sr), t, sr, 1.0)
+    put(tr, load('METLImpt_MetalHitSurface_OS_02', sr), t + 0.04 if t is not None else None, sr, 0.8)
+    t = film_time(E, H['jump'])
+    put(tr, load('SWSH_Swoosh_OS_03', sr), t, sr, 0.9)
+    for k in range(4):                                     # the candle catching and roaring up
+        put(tr, load('SWSH_Swoosh_OS_0%d' % (4 + k % 3), sr), film_time(E, H['jump'] + 0.3 + 0.18 * k), sr, 0.6)
+    t = film_time(E, H['hit'])
+    put(tr, load('GLASBrk_WindowPaneSmallBreak_OS_01', sr), t, sr, 1.0)
+    put(tr, load('GLASBrk_GlassBottleBreak_OS_01', sr), t, sr, 1.0)
+    put(tr, explosion(sr, 2.0, 22) * 0.7, t, sr, 1.0)
+    put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_01', sr), t, sr, 0.8)
+    fall = explosion(sr, 4.5, 23)                          # the collapse: a long low rumble
+    put(tr, fall * 0.9, film_time(E, H['hit'] + 1.2), sr, 1.0)
+    return np.tanh(tr * 0.9).astype(np.float32)
