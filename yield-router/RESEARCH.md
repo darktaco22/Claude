@@ -2030,3 +2030,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 12:52 one-off main-loop 'error: KeyError: 0' (no traceback was kept: the handler logged only the last line; that loop's
   position checks were skipped once, the next 30 s loop ran normally). The handler now names file:line and prints the
   full traceback to the trader output, so a repeat is traceable. Trader restarted 12:54.
+
+## 12-03 audit 13:49
+- Clean. Trader running (restarted 12:54); tracker ran 12:42. audit.py: 8 items, all known (12-02 operator day, NIO x3 =
+  owner rule, two 3x coins from 12-02, the 09:00 lock credit, the two day-lock churn rows fixed 09:33, and the single
+  12:52 KeyError, not repeated since; the main-loop handler now logs file:line if it recurs).
+- Code since 11:49: launch_watch launch_seen (bounded to 3h, also caches linker rejections), main-loop error location,
+  audit no longer counts its own reports (that was the 13:21 '2 errors'). No money bugs.
