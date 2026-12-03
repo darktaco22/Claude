@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (63, autopilot 01:11): ursa final ~10 frames / 30 min per worker (8-11 of 54 each), ETA ~2.5 h. Spot
+  frames right: the silhouette down the track, the candle streak at the hunched giant, the train past the fall.
 - 2026-12-03 (62, autopilot 00:11): final wide verified (the giant topples behind the towers as the train passes).
   sfx3.ursa (drone, slam boom + metal, candle whooshes, visor glass burst, collapse rumble); animatic3_seq2 and
   finish3 (WITH_URSA=1) include the finale. The 25 % preview ran 3 min/frame here (giant fur + fog), so it was
