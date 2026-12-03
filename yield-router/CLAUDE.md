@@ -201,7 +201,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   OWNER 12-03 ("Skip, only fresh and new stories"): live_paper.FRESH / stale_story: no meme buy once its topic is >= 6h old
   (crowd and late phases), checked at the signal and again at the dip fill. NIO exempt (fresh SOL drop is its trigger);
   viral-post buys keep their own 72h post-age rule; unknown topic age is allowed. Every skipped signal is shadow-traded
-  (tag stale_story) so the rule keeps being measured. Ideas queued for shadow tests: exhaustion after three straight strong
+  (tag stale_story) so the rule keeps being measured.
+  OWNER 12-03 ("At the signal has too few trades to count it out ... give it more chances"): fresh-story meme signals
+  alternate entries (S['entry_ab']): one buys at the signal, the next waits for the 20%-under-peak dip; feat['entry'];
+  decisions.learn_short 'entries' table (from 12-03 14:30). Report it at each cycle; propose the winner to the owner. Ideas queued for shadow tests: exhaustion after three straight strong
   5-min rises; pump shorts after euphoria (already running).
 
 ## Running pieces

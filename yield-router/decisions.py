@@ -191,7 +191,13 @@ def learn_short(trades):
     for k, xs in H.items():
         r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
         phases[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2), coins=len({x.get('mint') for x in xs}))
-    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, trades=len(trades))
+    E = defaultdict(list)                        # owner 12-03: entry A/B on fresh stories (at the signal vs the 20%-under-peak dip)
+    for t in trades:
+        e = (t.get('feat') or {}).get('entry') or ('dip' if 'dip entry' in (t.get('why') or '') else None)
+        if e and t.get('t_in', 0) >= 1796307000: E[e].append(t)   # from the A/B start (12-03 14:30 UTC)
+    entries = {k: dict(n=len(xs), won=round(sum(x['pnl'] > 0 for x in xs) / len(xs), 2), usd=round(sum(x['pnl'] for x in xs), 2))
+               for k, xs in E.items()}
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'

@@ -177,7 +177,9 @@ def _shadow_stale(S, kind, mint, sym, tags, h):
 
 
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
-    """Meme kinds wait for a dip (DIP); others buy now."""
+    """Meme kinds wait for a dip (DIP); others buy now. Owner 12-03 ("At the signal has too few trades to count it out ...
+    give it more chances"): fresh-story signals alternate, one buys at the signal, the next waits for the dip, so both entry
+    methods build a comparable record (feat['entry'] = 'signal' / 'dip')."""
     h = stale_story(S, kind, feat)
     if h is not None:
         k_ = f'{mint}:{int(now() // 3600)}'
@@ -187,6 +189,10 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
         S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
         return
     if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):
+        S['entry_ab'] = S.get('entry_ab', 0) + 1
+        if S['entry_ab'] % 2:                          # A/B: every other fresh signal buys now
+            return _open_now(S, kind, mint, sym, usd, why + ' [entry A/B: at the signal]', tags, dict(feat or {}, entry='signal'))
+        feat = dict(feat or {}, entry='dip')
         P = S.setdefault('pending', {})
         if mint in P or mint in S['positions'] or sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
         px = _price(mint)

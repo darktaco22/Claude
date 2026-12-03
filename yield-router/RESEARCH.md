@@ -2066,3 +2066,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   1 won (Warren +$9.03), -$142.82; signal entry + fresh 2 trades, -$7.15. The late losers were dip entries too, so the
   entry method does not explain them; story age does. Keep the fresh-story rule; the stale_story shadows test entry
   variants (signal, 10%/20% under the peak, trails) on the skipped late signals.
+- 14:35 owner: "At the signal has too few trades to count it out. Maybe we should give it more chances ... over 6hr needs
+  skipped". Built: fresh-story signals alternate entries (S['entry_ab'] odd = buy at the signal, even = 20%-under-peak
+  dip); feat['entry'] on every buy; decisions.learn_short 'entries' table counts trades from 14:30. Stale (6h+) signals
+  are still skipped before the A/B. Trader restarted.
