@@ -66,7 +66,12 @@ for k, (si, u, t) in enumerate(E['frames']):
         sys.exit(3)
     f = t * E['scene_fps'] + 1
     sc.frame_set(int(f), subframe=f - int(f))
-    cine.place(cam, E['shots'][si]['cam'], u, t, where, sc)
+    cs = E['shots'][si]['cam']
+    if cs.get('object'):                        # a camera keyed in the scene (parented to a moving ship, rolling)
+        sc.camera = bpy.data.objects[cs['object']]
+    else:
+        sc.camera = cam
+        cine.place(cam, cs, u, t, where, sc)
     sc.render.filepath = path
     bpy.ops.render.render(write_still=True)
     n += 1
