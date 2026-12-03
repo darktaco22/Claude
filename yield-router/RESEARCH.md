@@ -1888,3 +1888,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 07:30 for the trend lab: Tardigrade +1,137% 6h missed. The linker tied it to the Live Science 'quantum entangled tardigrade'
   story only at the sweep; 'tardigrade' was never a topic and the coin was never watched. Science-news side stories of a
   live wave aren't covered (Live Science / phys.org / ScienceAlert RSS are candidate sources).
+
+## 12-03 audit 07:48
+- Clean. Trader running; tracker ran 07:44. audit.py: the same 8 items as 06:49, all explained (6 known; Jellykit and Warren
+  re-buys are the rules as written). No errors in the last 300 events or the trader output. No code changes since 06:49.
