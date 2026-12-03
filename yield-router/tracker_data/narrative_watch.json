@@ -1,31 +1,9 @@
 {
- "t": 1796231544,
- "day": "2026-12-02",
- "watch": {
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
-   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-   "sym": "neet",
-   "name": "NotInEmploymentEducationTraining",
-   "age_d": 585,
-   "mcap": 22532540,
-   "holders": 35774,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 216,
-   "from_high": -0.55,
-   "score": 4.0,
-   "vs_sol_90": 0.03,
-   "vs_sol_180": -0.12,
-   "vs_sol_life": -0.01,
-   "dd_vs_sol": 1.45,
-   "holders_30d": null
-  }
- },
- "checked": 1,
- "streak": {
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
- },
+ "t": 1796306327,
+ "day": "2026-12-03",
+ "watch": {},
+ "checked": 0,
+ "streak": {},
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
