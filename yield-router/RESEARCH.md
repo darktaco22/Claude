@@ -1892,3 +1892,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 12-03 audit 07:48
 - Clean. Trader running; tracker ran 07:44. audit.py: the same 8 items as 06:49, all explained (6 known; Jellykit and Warren
   re-buys are the rules as written). No errors in the last 300 events or the trader output. No code changes since 06:49.
+- 08:05 quantum misses, skip reasons 06:00-08:00: QI, PQB and Post-Quantum Cat were skipped "lessons say trend watch buys lose"
+  (the learner's kind/cap bucket was 'avoid' then; both trend-watch buckets read 'learning' now), and Q-Cat, QI, PQB and PQC
+  were skipped on liquidity under the floor (kept). The learner pools crowd-phase losers (Buffett, Omni) with birth-phase winners
+  (quantum) in one bucket, so a losing late story can block a young winning one. For the improvement cycle: split the learner
+  buckets by crowd phase (it fits the crowd-phase proposal), shadow-test first.
