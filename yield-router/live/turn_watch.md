@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-03 14:34 UTC)
+# Turnaround watch (updated 2026-12-03 14:49 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- not yet: BTC under its realized price (MVRV < 1): MVRV 1.012 (BTC $53,440 vs realized $52,799)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.992 (BTC $52,363 vs realized $52,799)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 13
-- not yet: SOL at or under its near support: SOL $66.60 vs support $64.65 (+3.0%)
-- FIRING: BTC at or under its near support: BTC $53,440.40 vs support $55,906.00 (-4.4%), next support $40,629.00 (-24%)
+- not yet: SOL at or under its near support: SOL $65.95 vs support $64.65 (+2.0%)
+- FIRING: BTC at or under its near support: BTC $52,363.00 vs support $55,906.00 (-6.3%), next support $40,629.00 (-22%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -17,11 +17,11 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 4
   - The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion
-  - google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says ‘Rip Up Your Charts’
   - google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario
+  - google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says ‘Rip Up Your Charts’
   - google news: Bitcoin Price Forecast: BTC slips to a new yearly low as crypto liquidations exceed $1.80 billion
 - **Dip buying**: 2
-  - google news: Bitcoin is down nearly 60% from its peak. Is it time to buy the dip or wait?
   - google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?
+  - google news: Bitcoin is down nearly 60% from its peak. Is it time to buy the dip or wait?
 - **Short squeeze / relief**: 0
 - **Bottom talk**: 0
