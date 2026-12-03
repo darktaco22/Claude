@@ -1982,3 +1982,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $40,629). Not yet: MVRV 1.003 (BTC ~0.3% above its realized price), BTC funding -3.8%/yr, F&G 13. News: capitulation 1
   ('$960M liquidated in an hour as BTC plummets to $52K'), dip buying 1-2 ('$190M in ETF inflows'), no Fed-pivot or
   inflation-cooling headlines yet. Stage 1 of the bottom plan (capitulation) fires on MVRV < 1 or BTC 30-day funding < -5%.
+
+## 12-03 11:04 trend lab
+- Scoreboard row 11:10. No miss today came from a topic we lacked; the quantum misses are learner gates (now measured by the
+  lesson_blocked shadows, 10:07), the liquidity floor and the organic-buys rule (both kept). False-link check: 7 links on 40
+  top-traded non-runners, all defensible.
+- Considered (from the 08:03 lab): letting the fast farm re-enter after its day lock. Not changed: since 04:24 the lock kept the
+  fast farm in cash through the BTC/SOL -10% drop, where an unhedged LP takes most of the price fall; today's evidence favours
+  the lock. Revisit with a replay on a normal day.
+- No code changed this lab (the 11:00 turnaround watch was the owner's request, recorded separately).
