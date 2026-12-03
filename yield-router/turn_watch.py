@@ -123,6 +123,11 @@ def run(force=False):
     try: old = json.load(open(OUT))
     except Exception: old = {}
     if not force and time.time() - old.get('t', 0) < EVERY: return []
+    sp = os.path.join(HERE, 'data', 'supports.json')       # data/ is not in git: refresh the support map once a day here
+    if not os.path.exists(sp) or time.time() - os.path.getmtime(sp) > 20 * 3600:
+        try:
+            import subprocess, sys; subprocess.run([sys.executable, os.path.join(HERE, 'support_levels.py')], cwd=HERE, timeout=300, capture_output=True)
+        except Exception: pass
     m = market(); T = triggers(m); H = news(headlines())
     notes = []
     for k, (on, txt) in T.items():
