@@ -1992,3 +1992,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the lock. Revisit with a replay on a normal day.
 - No code changed this lab (the 11:00 turnaround watch was the owner's request, recorded separately).
 - 11:20 fast_replay today: total on $50 each: with theme gate $+21.03, without $+4.46
+- 11:09 for the trend lab: BlackBear +421% 6h on 'The Black Bear' news (47 articles in 72h, 3 North Carolina men charged); linked only at the sweep. Check whether the story reached our topics earlier.
