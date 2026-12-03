@@ -85,6 +85,8 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (65, autopilot 03:10): ursa 247/271 collected in /root/mx3_full/ursa; missing 90-108 (r1 90-99, r2
+  100-108, started ~25 min ago) and 212-216 (r6 49/54). Then WITH_URSA=1 finish3 -> seq 1-2 + finale.
 - 2026-12-03 (64, autopilot 02:10): ursa 155/271 (r1 40/55, r2 15/35 after the rebalance to 55-89 with r1 taking
   90-108, r4 31/54, r6 32/54, r7 37/54). ETA ~1-1.5 h.
 - 2026-12-03 (63, autopilot 01:11): ursa final ~10 frames / 30 min per worker (8-11 of 54 each), ETA ~2.5 h. Spot
