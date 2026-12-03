@@ -201,7 +201,7 @@ if __name__ == '__main__':
         txt, best = segment_report(); print(txt); print('\nqualifying segment rules:', best or 'none yet'); sys.exit()
     print(report(tag=sys.argv[1] if len(sys.argv) > 1 else None))
     rows = [json.loads(l) for l in open(RESULTS)] if os.path.exists(RESULTS) else []
-    for t in ('chg1h_up', 'chg24h_under_150', 'link_name', 'link_mention', 'revival', 'passed', 'near_miss'):
+    for t in ('chg1h_up', 'chg24h_under_150', 'link_name', 'link_mention', 'revival', 'passed', 'near_miss', 'lesson_blocked'):
         sub = [r for r in rows if r['tags'].get(t)]
         if sub:
             a = [r['results']['live: -25 / half +25 / +50 / 24h'][0] for r in sub]

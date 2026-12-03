@@ -546,7 +546,14 @@ def lead_watch(S):
                     strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
         kind = 'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'   # top-story size only for >= 2/3 narratives
         v, mult = short_lesson(S, kind, feat)
-        if v == 'avoid': event(S, f'skip {why}: lessons say {kind} buys lose'); continue
+        if v == 'avoid':
+            event(S, f'skip {why}: lessons say {kind} buys lose')
+            try:                                       # measure what the learner's skips miss (12-03: q/acc +8,499%, Qoomer
+                import shadow                          # +1,658%, QI, PQB skipped by the coin-age lesson while the story was young)
+                if SH is not None and m not in SH and len(SH) < 150:
+                    shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, lesson_blocked=True)), buy_fill(m, 50))
+            except Exception: pass
+            continue
         if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue
         frac = LEAD['frac'] * (LEAD['strong_mult'] if w['strength'] >= 3 else 1) if kind == 'top story' else R['nar_frac']
         open_pos(S, kind, m, w['sym'], size(S, frac * mult), why, feat=feat)

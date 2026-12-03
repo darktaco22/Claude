@@ -1955,3 +1955,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviewed the 09:33 code: shadow runner variants join open shadows (119 of 120 have them), keep a shadow open up to 48h (path
   capped at 2000 points, the no-route rule already allows 49h); carry_variants entry check uses dk/dpk/v0/val defined earlier in
   step(). No errors in the last 300 events or the new trader output.
+- 10:06 q/acc +8,499% 6h (quantum, launched ~07:30): skipped 3x "lessons say trend watch buys lose" (coin-age 1-6h 'avoid',
+  driven by crowd-phase losers) and 2x on the liquidity floor (kept). Qoomer +1,658% (now linked to quantum) also skipped by the
+  lesson. **Change (measurement only):** lead_watch now starts a shadow (tag lesson_blocked=True, with the crowd-phase tag) for
+  every coin the learner skips (cap 150 shadows), so `python3 shadow.py lesson_blocked` shows what those skips cost or save.
+  If lesson-blocked birth-phase coins beat the live rule over >= 20 signals, propose exempting birth-phase topics from the
+  coin-age / state lessons. Trader restarted 10:10.
+- Huss (topic 18.7h, crowd) stopped -$8.70: crowd phase now 13 trades, 0 won, about -$152. NIO 09:28 +$12.54 (rule: 3 trades,
+  about +$18.90 net).
