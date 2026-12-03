@@ -1808,3 +1808,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since 02:49: backup.py (atomic writes, hourly gzip backups: first written 03:35, restore tested), topic_age_h on buys,
   crowd-phase tag on shadows. Reviewed: no money path changed; a fresh start can't overwrite history (unreadable state without a
   good backup stops the trader). No errors in the last 300 events. Clean.
+
+## 12-03 audit 04:48
+- Watchdogs: trader running; tracker ran 03:47 (61 min, no dispatch). Backups refreshed 04:35. audit.py: the same 6 known items.
+- No code changes since 03:48; no errors in the last 300 events. Trades checked: Pump Wrapped stop -31% and VAULT stop -33% filled
+  at their -30% stop within one 30 s check (no gap); fast farm research twin day-locked 04:24 (+$0.91 kept vs +$7.23 best), as designed. Clean.
