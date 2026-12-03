@@ -41,7 +41,7 @@ T_HAND = T_W40 + VO['w40']['dur'] + 1.0                   # hand on the shoulder
 T_DRAIN = T_HAND + 0.1                                    # grey spreads from the hand
 T_SELL = T_DRAIN + 1.0                                    # the thumb presses SELL
 T_J40 = T_SELL + 0.5
-T_DOORS = T_J40 + 1.7                                     # doors open up and down the street
+T_DOORS = T_J40 + 0.6                                     # doors open up and down the street
 T_RISE = T_J40 + VO['j40']['dur'] + 0.2                   # Wojak gets up and goes with them
 T_WIDE = T_J40 + VO['j40']['dur'] + 0.1
 T_TOSHI = T_WIDE + 0.4                                    # Toshi walks up
@@ -70,12 +70,12 @@ info = street3.build_street(mode='dawn', f0=1, f1=int(T1 * FPS) + 30)
 c = info['c']
 BENCH = info['bench']
 SEAT_Z = BENCH.z + 0.45 * street3.BENCH_SQUASH
-WOJ_AT = Vector((BENCH.x - 0.05, BENCH.y - 0.6, 0))
-ANON_AT = Vector((BENCH.x - 0.05, BENCH.y + 0.62, 0))
+WOJ_AT = Vector((BENCH.x - 0.05, BENCH.y - 0.82, 0))     # at the south end: JeanWhale stands just past it
+ANON_AT = Vector((BENCH.x - 0.05, BENCH.y + 0.45, 0))
 FACE_ROAD = choreo.dir_yaw(Vector((-1, 0, 0)))
 FACE_DOWN = choreo.dir_yaw(Vector((0, -1, 0)))           # down the street, to the Exchange
 MH = info['manhole']
-JW_STAND = Vector((BENCH.x - 0.2, WOJ_AT.y - 0.8, 0))     # beside the bench, south of Wojak, facing him
+JW_STAND = Vector((BENCH.x - 0.02, WOJ_AT.y - 0.46, 0))     # beside the bench, south of Wojak, facing him
 TOSHI_AT = Vector((BENCH.x - 0.8, ANON_AT.y + 1.3, 0))
 
 
@@ -312,7 +312,7 @@ def drain(m, at, t0, speed=1.6, name=None):
     b.inputs['Emission Color'].default_value = (0.75, 0.85, 1.0, 1)
     k = nt.nodes.new('ShaderNodeMath')
     k.operation = 'MULTIPLY'
-    k.inputs[1].default_value = 0.7
+    k.inputs[1].default_value = 0.2
     nt.links.new(bell.outputs[0], k.inputs[0])
     nt.links.new(k.outputs[0], b.inputs['Emission Strength'])
 
@@ -327,7 +327,7 @@ grey_src.name = 'wojak_grey'
 drain(grey_src, Vector((0, 0, 0)), -100.0)                 # grey from the start
 rng = random.Random(4)
 k_walk = clip_travel(wojak, 'walk')
-doors = [(k, p) for k, ps in info['doors'].items() for p in ps if -75.0 < p.y < 24.0 and abs(p.y - BENCH.y) > 5.0]
+doors = [(k, p) for k, ps in info['doors'].items() for p in ps if -48.0 < p.y < 14.0 and abs(p.y - BENCH.y) > 5.0]
 rng.shuffle(doors)
 crowd = []
 for i in range(N_GREY):
@@ -395,7 +395,8 @@ for o in (bow, bit):
     o.parent = key
 sc.frame_set(int(T_KEY * FPS))
 th = toshi.pose.bones[choreo.PRE + 'RightHand']
-_parent_bone(key, toshi, 'RightHand', Matrix.Translation(toshi.matrix_world @ th.tail + Vector((0, 0, 0.05))))
+_parent_bone(key, toshi, 'RightHand', Matrix.Translation(toshi.matrix_world @ th.tail + Vector((0, 0, 0.1))) @
+             Matrix.Scale(2.6, 4))
 kt = bpy.data.objects.new('toshi_key_target', None)
 c.objects.link(kt)
 sc.frame_set(int((T_KEY + 0.6) * FPS))
