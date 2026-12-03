@@ -1,15 +1,25 @@
 {
- "t": 1796270745.8001945,
+ "t": 1796281728.1790397,
  "events": [
   {
+   "topic": "Jensen Huang Senate testimony",
+   "event": "Nvidia CEO testifies before Senate Banking Committee",
+   "date": "2026-12-03"
+  },
+  {
+   "topic": "Dolores Huerta celebration",
+   "event": "Daylong life celebration in Bakersfield",
+   "date": "2026-12-04"
+  },
+  {
    "topic": "Fiona the hippo",
-   "event": "Celebration of life at Washington Park, Cincinnati",
+   "event": "Celebration of life at Cincinnati park, 11 a.m.",
    "date": "2026-12-05"
   },
   {
-   "topic": "Jensen Huang Senate testimony",
-   "event": "Senate hearing on Nvidia chip exports",
-   "date": "2026-12-03"
+   "topic": "Zoe Fest",
+   "event": "Zoe Hyman celebration of life, Charleston, 5-10 p.m.",
+   "date": "2026-12-13"
   }
  ]
 }
