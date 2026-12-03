@@ -212,6 +212,8 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
                                 tp1=R['tp1'], frac=0.5, tp2=R['tp2'], trail=R['runner_trail'] if kind == 'runner' else None)
     p = S['positions'][mint]
     p['feat'] = dict(feat or {}, kind=kind, cap_tier=(feat or {}).get('cap_tier') or (tags or {}).get('cap_tier'), hour=time.gmtime().tm_hour)
+    tp_ = p['feat'].get('topic'); tf_ = (S.get('topic_first') or {}).get(tp_)   # Homma (owner 12-03): where in the crowd's attention
+    if tf_: p['feat']['topic_age_h'] = round((now() - tf_) / 3600, 1)            # cycle we buy: hours since the topic first appeared
     rule = segment_rule(tags) if kind == 'narrative' and tags else None
     if rule:
         sg, name, V = rule

@@ -1779,3 +1779,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Watchdogs: trader running; tracker ran 02:29 (status.md now shows the funding-gap hedge as Off: 01:49 fix confirmed).
 - New MED: Jellykit traded 3 times in 24h (viral 15:03 -$10.14 stop, second wave 18:52 -$7.95 stop, second wave 23:43 +$5.78; net -$12.31). Root cause: owner-directed re-buy rule (blocked_rebuy: 2h after a stop-loss, each path's own trigger must fire); every re-entry was 3h+ after the stop. Working as designed, not a bug; flag kept so repeated re-buys stay visible.
 - Other items known. No code changes since 01:49 apart from that display fix; no errors in the last 300 events. Clean.
+
+## 12-03 03:15 Homma: the crowd's attention cycle (owner: "study Munehisa Homma... the human brain goes through cycles just like the market")
+- Homma (Sakata, Dojima rice exchange, 1700s): prices are moved by the emotions of the crowd as much as by supply; the same
+  cycle repeats (calm, rising interest, crowd euphoria, fear, rest); act early in the cycle, be wary when everyone already
+  agrees; information speed wins (he used relays to get Dojima prices ahead of others); after a strong run the market rests.
+- Our evidence already points the same way: late entries lose (viral posts over 24h old, coins 6-24h old 0/8 -$80, the top-story
+  buys into copies that had already run), while the dip rule ("after a run, wait for the rest") and the runner sweep's early finds pay.
+- Added (measurement only): every buy records topic_age_h (hours since the topic first appeared in our finder); decisions.learn_short
+  has a 'phases' table: birth (< 2h) / rising (2-6h) / crowd (6-24h) / late (> 1 day). Backfilled 8 past trades whose topic is still
+  in topic_first. First read (10 trades incl. 2 open-time estimates): birth 3 trades +$16.81 (2/3 won), rising 1 -$8.12,
+  crowd 6 -$78.82 (0/6). Too few to act on; enforce only with the usual bar (>= 8 trades, 4 coins, 2 days) and owner OK.
+- Next ideas from Homma to test as shadows, evidence first: (1) a crowd-phase gate (only birth/rising topics); (2) exhaustion:
+  skip a buy after three straight strong 5-min rises (Sakata's 'three soldiers' late in a run); (3) contrarian: the pump-short
+  sleeve already shorts the fade after euphoria.

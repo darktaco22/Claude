@@ -183,7 +183,15 @@ def learn_short(trades):
         enough = len(xs) >= 8 and len({x.get('mint') for x in xs}) >= 4 and len({DAY(x['t_out']) for x in xs}) >= 2
         events[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2),
                          verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
-    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, trades=len(trades))
+    H = defaultdict(list)                        # Homma (owner 12-03): the crowd's attention cycle. Hours since the topic first appeared
+    for t in trades:                             # at the buy: birth / rising / crowd / late. Measured only; no skips until proven.
+        h = (t.get('feat') or {}).get('topic_age_h')
+        if h is not None: H['birth (under 2h)' if h < 2 else 'rising (2-6h)' if h < 6 else 'crowd (6-24h)' if h < 24 else 'late (over 1 day)'].append(t)
+    phases = {}
+    for k, xs in H.items():
+        r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+        phases[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2), coins=len({x.get('mint') for x in xs}))
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'
