@@ -125,7 +125,7 @@ shots = [dict(s, cam=dict(s['cam'], subject=s['subject'])) for s in SHOTS]
 frames = shots_raid.film_frames(shots)
 cues = [dict(id='j30', t=T_J30)]
 json.dump(dict(fps=24, scene_fps=30, shots=shots, frames=frames, tracks=tracks, eyes=dict(cine.EYES), frame_scale=1.0,
-               cues=cues, hits={k: v for k, v in H.items()}), open(EDL, 'w'))
+               cues=cues, hits=dict(H, holo_off=T_OFF, holo_on=T_ON, bite=stair.T_BITE)), open(EDL, 'w'))
 print('EDL', EDL, 'film frames', len(frames), '(%.1f s)' % (len(frames) / 24))
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)
 print('SAVED', OUT)
