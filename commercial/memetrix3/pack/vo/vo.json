@@ -47,5 +47,40 @@
   "who": "slerf",
   "emotion": "exhausted",
   "engine": "chatterbox"
+ },
+ "a30": {
+  "dur": 2.98,
+  "sub": "They say you've held through every cycle.",
+  "who": "anon",
+  "emotion": "reverent",
+  "engine": "chatterbox"
+ },
+ "g30": {
+  "dur": 0.84,
+  "sub": "Yes.",
+  "who": "giga",
+  "emotion": "calm",
+  "engine": "chatterbox"
+ },
+ "a31": {
+  "dur": 0.58,
+  "sub": "How?",
+  "who": "anon",
+  "emotion": "curious",
+  "engine": "chatterbox"
+ },
+ "g31": {
+  "dur": 1.72,
+  "sub": "Never... alone.",
+  "who": "giga",
+  "emotion": "calm",
+  "engine": "chatterbox"
+ },
+ "j30": {
+  "dur": 2.1,
+  "sub": "Look outside, Anon.",
+  "who": "jean",
+  "emotion": "menace",
+  "engine": "chatterbox"
  }
 }
