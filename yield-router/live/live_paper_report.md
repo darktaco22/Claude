@@ -1,20 +1,22 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 34.4 h. Updated 12-03 06:36 UTC.
+Started 12-01 20:14 UTC, running 37.4 h. Updated 12-03 09:36 UTC.
 
-**Value $851.47** (P&L -148.53 net of $0 deposits): working $662.60, banked $117.29, 2 open, lending interest $0.16. Closed trades 43, won 14 (33%), realized $-146.87.
-Market: SOL $70.50 vs 20-day avg $72.11 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)
-Last scan: 19 legit coins, market cold; 858 narrative coins, 7 pass. Topics: jensen huang, warren buffett, nvidia, binance, chi mcbride, trump, anthropic, quantum, california, openai
+**Value $840.79** (P&L -159.21 net of $0 deposits): working $525.64, banked $127.70, 6 open, lending interest $0.17. Closed trades 45, won 15 (33%), realized $-145.47.
+Market: SOL $67.72 vs 20-day avg $71.97 (DOWN); memecoins trending in 48h: 1 (kBONK)
+Last scan: 17 legit coins, market cold; 954 narrative coins, 6 pass. Topics: warren buffett, michael caine, quantum, anthropic, jensen, nvidia, trump, jensen huang, apple, microsoft
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| GROKTIMUS | viral | 12-02 14:24 | $39 | +3.8% | viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,334 |
-| paws | narrative | 12-03 06:21 | $31 | -2.0% | topic 'snow leopard paws at you' (name) [dip entry: -20% from its peak |
+| GROKTIMUS | viral | 12-02 14:24 | $39 | -8.5% | viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,334 |
+| paws | narrative | 12-03 06:21 | $31 | -6.3% | topic 'snow leopard paws at you' (name) [dip entry: -20% from its peak |
+| Huss | trend watch | 12-03 07:52 | $28 | -13.4% | trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, |
+| MUTTS | trend watch | 12-03 08:28 | $29 | -0.8% | trend watch #16 'o algo keys': O Algo O Algo (MUTTS) narrative 2/3 (pa |
+| Singularity | trend watch | 12-03 08:47 | $29 | -0.3% | trend watch #5 'AI wave (artificial intelligence)': Singularity (Singu |
+| NIO | nio | 12-03 09:28 | $42 | -3.5% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($66. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| BUFFETT | top story | 0.38h | $-12.43 | stop-loss -26% |
-| CLAUDIA | narrative | 24.03h | $-6.35 | time limit 24h |
 | ishoespeed | trend watch | 0.86h | $+9.52 | trailing stop +15% |
 | NIO | nio | 0.79h | $-7.14 | stop-loss -16% |
 | SAPLING | fast | 24.0h | $-2.43 | time limit 24h |
@@ -43,66 +45,68 @@ Last scan: 19 legit coins, market cold; 858 narrative coins, 7 pass. Topics: jen
 | BUFFETT | top story | 0.28h | $-8.85 | stop-loss -30% |
 | PQCWALLET | trend watch | 0.02h | $+10.48 | trailing stop +28% |
 | Warren | top story | 3.78h | $-17.42 | stop-loss -40% |
+| PQC | trend watch | 0.29h | $+10.40 | trailing stop +39% |
+| QST | narrative | 1.32h | $-9.00 | stop-loss -32% |
 
 ## Events
 
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 40 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 39 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 38 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 37 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 37 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Doomer (QOOMER) launched 36 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: The Quantum Bear (QTARD) launched 35 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post-Quantum Chad (PQC) launched 35 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Cat Simulator (Milton) launched 34 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Language Model (QLM) launched 33 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Language Model (QLM) launched 32 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum-Proof Coin (QPC) launched 32 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Pad (QPAD) launched 31 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Coin (QCoin) launched 31 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post-Quantum Coin (PQC) launched 31 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum LMAO (QLMAO) launched 30 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Ant (QUANT) launched 30 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: qubit (QUBIT) launched 30 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Glow (QGLOW) launched 30 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: quantum ruined (ruined) launched 30 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Cat (LEYTHO) launched 29 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Glow (QGLOW) launched 28 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: The Quantum Avatar (Bily) launched 27 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: The 74317 Quantum Cult (74317) launched 27 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum-Nigga Its Over (NIO) launched 27 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Bit (QuBit) launched 26 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Fox (GALLITO) launched 25 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Dog (qDog) launched 25 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum BuffCat (QBC) launched 24 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Language Model (QLM) launched 24 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Pepe (QEPE) launched 23 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum Claudia (CLAUDIA) launched 22 min ago, named after #7 'anthropic'
-- 12-03 06:35 launch watch: Quantum Backrooms (QBRM) launched 21 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum Bullshit (PQB) launched 21 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Profitable Quantum Cheeks (PQC) launched 21 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Meme Generator (QMG) launched 21 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Bitcoin Post-Quantum (BPQ) launched 20 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum God (KEEN) launched 19 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Meme Generator (QMG) launched 19 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: AI for QUANTUM (5O1424) launched 18 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: AssTitsAiElonBitcoinChinaTek420 (QUANTUM) launched 17 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Flip (ALIVE) launched 17 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Perfect Coin (MS70) launched 17 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Inu (QI) launched 16 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Stocks (QUONKS) launched 16 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum Swap Engine (LATTICE) launched 15 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Super-Duper Quantum Computer (SDQC) launched 13 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum-Proof Coin (QPC) launched 12 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Neegy (QNEEGY) launched 12 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum Cockroach (PQC) launched 12 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Quantum Trollface (JEANKA) launched 12 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post Quantum Condom (QUANDOM) launched 11 min ago, named after #8 'quantum'
-- 12-03 06:35 launch watch: Post-Quantum Claudia  (CLAUDIA) launched 10 min ago, named after #7 'anthropic'
-- 12-03 06:35 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +6.8% 5m, +-12% 1h, mcap $1,521,730: liquidity $44,492
-- 12-03 06:35 skip trend watch #6 'quantum': Quantum Language Model (QLM) narrative 1/3 (named after trending topic 'quantum'); +11.0% 5m, +268% 1h, mcap $70,990: organic buys 1h $3 (need $1,500, >= sells $4)
-- 12-03 06:35 skip trend watch #6 'quantum': SoQuBit (pSOQ) narrative 1/3 (linker: Post-quantum blockchain; name plays on 'Qu' and 'Bit); +49.6% 5m, +27% 1h, mcap $175,235: organic buys 1h $353 (need $3,505, >= sells $235)
-- 12-03 06:35 skip trend watch #5 'new year': 2027 (2027) narrative 1/3 (linker: Named for the upcoming year 2027, a New Year calenda); +8.8% 5m, +60% 1h, mcap $157,142: liquidity $13,595 < $15,714
-- 12-03 06:36 live paper session start (value $851.47)
-- 12-03 06:36 pulse: new topic 'florence pugh' (entertainment news, google news; rising)
-- 12-03 06:36 pulse: new topic 'supreme court' (entertainment news, google news; fading)
+- 12-03 09:35 launch watch: Quantum Dick (dika) launched 49 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Giga (q/giga) launched 46 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (Q/MAYHEM) launched 44 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Solana Qubit (SOLQ) launched 44 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (q/mayhem) launched 43 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Proof Solana (Winternitz) launched 42 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem Coin (q/mayhem) launched 42 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 41 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 39 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 39 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 36 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 35 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 35 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 34 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 34 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post-Quantum Security (PQCsol) launched 33 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 33 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 33 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 31 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post Quantum Coochie (PQC) launched 30 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/pump) launched 30 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Pump Quantum (p/quantum) launched 29 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump (q/p) launched 29 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: OG Quantum Computer (BRAIN) launched 27 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post Quantum (P/Q) launched 27 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Kinetiq Quantum Inu (KQI) launched 27 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post Quantum (P/Q) launched 26 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post-quantum SOL (PQCSOL) launched 26 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post Quantum (p/q) launched 24 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (Q/M) launched 24 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Wrapped Quantum Coin (WQC) launched 23 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (Q/M) launched 23 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (Q/M) launched 22 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Wrapped Quantum Coin (WQC) launched 22 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (Q/M) launched 21 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Mayhem Quantum (mQ) launched 20 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Mayhem Quantum (mQ) launched 19 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (QM) launched 18 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: QUANTUM TWINS (TWINS) launched 18 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (qM) launched 18 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (qM) launched 17 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Mayhem (qM) launched 17 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post-quantum Third Eye (PQEYE) launched 16 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post-Quantum Cat (PQC) launched 16 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: quANTum (quANTum) launched 16 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Pump Mayhem (Q/PM) launched 16 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Accelerationism (Qacc) launched 16 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Muse (QMUSE) launched 15 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Gold Quantum (GLD/QTM) launched 15 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Post-Quantum Chad (PQC) launched 14 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: quantum proof diamond paws (QPDP) launched 14 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Gold Quantum (GLD/QTM) launched 14 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Gold Quantum (GLD/QTM) launched 13 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Gold Quantum (GLD/QTM) launched 12 min ago, named after #3 'quantum'
+- 12-03 09:35 launch watch: Quantum Gold (qtm/gld) launched 10 min ago, named after #3 'quantum'
+- 12-03 09:35 skip trend watch #3 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +3.5% 5m, +-11% 1h, mcap $56,960: lessons say trend watch buys lose
+- 12-03 09:35 skip trend watch #3 'quantum': Post Quantum Shitcoin (PqSC) narrative 1/3 (named after trending topic 'quantum'); +7.2% 5m, +24% 1h, mcap $20,358: lessons say trend watch buys lose
+- 12-03 09:35 skip trend watch #4 'quantum': PROJECT 486 (486) narrative 1/3 (linker: Bio cites post-quantum security and a quantum-resili); +4.2% 5m, +73% 1h, mcap $42,273: lessons say trend watch buys lose
+- 12-03 09:35 skip trend watch #5 'quantum': Quantum Inu (QI) narrative 1/3 (named after trending topic 'quantum'); +11.0% 5m, +16% 1h, mcap $134,034: lessons say trend watch buys lose
+- 12-03 09:35 skip trend watch #5 'quantum': Quantus-Cat (Q-Cat) narrative 1/3 (named after trending topic 'quantum'); +14.5% 5m, +-47% 1h, mcap $20,235: lessons say trend watch buys lose

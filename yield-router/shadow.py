@@ -30,7 +30,12 @@ VARIANTS = {
     'buy 20% under the peak, trail 10%': dict(stop=-0.20, t1=0.25, frac=0.5, t2=None, trail=0.10, max_h=24, peak_dip=0.20, wait_h=12),
     # the viral watch's live rule (12-02): -25% stop, half at +25%, rest trails 12%, 24h
     'viral rule: -25 / half +25 / trail 12%': dict(stop=-0.25, t1=0.25, frac=0.5, t2=None, trail=0.12, max_h=24),
+    # 12-03 stop-then-run (VAULT, PQC +12,523% and PqSC +429% after our stops; PQCWALLET +1,403% after we sold at +48%):
+    # the live rule, but a quarter stays as a runner: out at -60%, or 30% under its best once it has doubled, or 48h
+    'live + 1/4 runner after a stop':    dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, runner=0.25, runner_on='stop'),
+    'live + 1/4 runner after any exit':  dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, runner=0.25, runner_on='any'),
 }
+RUNNER = dict(stop=-0.60, trail=0.30, arm=1.0, max_h=48)
 
 
 def cap_tier(mcap):
@@ -105,19 +110,29 @@ def _step(V, x, ret, age_h):
     base = x['base'] or 1.0
     r = (1 + ret) / base - 1                                       # return vs this variant's entry
     x['peak'] = max(x['peak'], r)
+    if x['state'] == 'runner':                                     # the kept quarter (12-03)
+        rp = x['rpeak'] = max(x.get('rpeak', r), r)
+        if r <= RUNNER['stop'] or (rp >= RUNNER['arm'] and 1 + r <= (1 + rp) * (1 - RUNNER['trail'])) or age_h >= RUNNER['max_h']:
+            x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] += ', runner out'
+        return
+    def end(why):                                                  # an exit; a runner variant keeps its quarter going
+        if V.get('runner') and x['left'] > V['runner'] + 1e-9 and (V['runner_on'] == 'any' or why == 'stop') and age_h < RUNNER['max_h']:
+            x['realized'] += (x['left'] - V['runner']) * r; x['left'] = V['runner']; x['state'] = 'runner'; x['rpeak'] = r; x['exit'] = why
+        else:
+            x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] = why
     if not x['half'] and r >= V['t1']:
         x['realized'] += V['frac'] * r; x['left'] -= V['frac']; x['half'] = True
         if x['left'] <= 1e-9: x['result'] = x['realized'] - FEE; x['exit'] = f'all at +{V["t1"] * 100:.0f}%'; return
     if x['half']:
         stop = max(0.0, x['peak'] - V['trail'] * (1 + x['peak'])) if V['trail'] else 0.0   # trail off the peak, never below entry
         if r <= stop:
-            x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] = 'trail' if V['trail'] else 'stop at entry'; return
+            end('trail' if V['trail'] else 'stop at entry'); return
         if V['t2'] and r >= V['t2']:
-            x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] = 'second target'; return
+            end('second target'); return
     elif r <= V['stop']:
-        x['result'] = x['left'] * r - FEE; x['exit'] = 'stop'; return
+        end('stop'); return
     if age_h >= V['max_h']:
-        x['result'] = x['realized'] + x['left'] * r - FEE; x['exit'] = 'time'
+        end('time')
 
 
 def replay(s):

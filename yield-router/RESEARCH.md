@@ -1927,3 +1927,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   PQCWALLET (+$10.48, then +1,403%).
 - 09:15 for the trend lab: TESLA SI (Tesla Super Intelligence) +1,588% 6h, never seen by trend watch or launch watch; linked
   to the AI wave only at the sweep. Check why the AI-wave aliases (superintelligence, AGI) didn't catch its name earlier.
+
+## 12-03 09:33 improvement cycle
+- Trades since 06:33: PQCWALLET +$10.48, PQC (pqc.market) +$10.40, Warren -$17.42, QST -$9.00; bought paws, Huss, MUTTS
+  (O Algo Keys meme, state 'noise'), Singularity (AI wave), NIO (SOL -1% in 15 min). Trader $847.73 at 08:26.
+- Crowd phases unchanged: birth 9 trades +$40.45 (67% won); rising 1 -$8.12; crowd 12 trades / 8 coins, 0 won, -$143.16.
+  Proposal (skip or 1/3 size in the crowd phase) still waiting for the owner.
+- **New shadow variants (measurement only, no live change):** 'live + 1/4 runner after a stop' and 'live + 1/4 runner after
+  any exit' (shadow.py): a quarter stays as a runner, out at -60%, or 30% under its best once it has doubled, or 48h. Evidence
+  (mint-verified): VAULT, PQC kQ7v (+12,523% after our -37% stop) and PqSC (+429%) ran after stops; PQCWALLET +1,403% after our
+  +48%/+28% exits. Harness: stop-then-+4,000% path +477% vs -30% live; straight dump -40% vs -30%; winner +130% vs +45% (any
+  exit). Judged by shadow.py segments (>= 20 signals, both halves, not one coin).
+- **Bug fixed (long-term, carry_variants.step):** a switch could push a book's day under half its best, and the day lock then
+  sold the new pool in the same step (trend_lp 06:00: HYPE-SOL out at -$26.19, SOL-HYPE in and out at -$2.99; the fast farm's
+  PUMP-SOL -$4.07 on 12-02 was the same pattern). Entries now stop when the day P&L at that point (val - v0) would trip the lock.
+  Dry run on a copy of state.json: all variants run, values move only by marks. Saves ~$3-4 per occurrence.
+- TESLA SI (+1,588%) checked: launched 05:30, now $1,257 mcap / $73 liquidity: a rug our floors would block. Not a case for
+  adding wave words to launch watch (waves aren't in its top-10 topic list; noted, not changed).
+- Long-term (08:00): coin books $1,090.19; operator $992.95 (-$5.46/day); carry book $995.96 (-$3.13/day vs +$1); unhedged
+  $1,064.09 (+$49.62, best book); trend_lp $994.60 (-$4.18 after the HYPE drop); spread3 $1,004.21; fast_switch $992.32;
+  BRK.Bx attention LP $1,042.99 (+4.3%, best +7.9%; Buffett still the #1 topic so no take-profit; lock at +4.0% is close).
+- Trader restarted 09:38 (shadow + carry_variants).

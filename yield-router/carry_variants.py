@@ -300,6 +300,9 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
             B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now, by.get(worst['pool']), topics)
             notes.append(f"[carry {name}] switched out of {worst['name']}"); worst = None
+        if V.get('day_lock', True):          # 12-03: a switch (or an exit above) can push the day under half its best; the lock
+            dn = (B.get('days') or {}).get(dk, 0) + val() - v0      # below would then sell the new pool in the same step and the
+            if max(dpk, dn) >= 5 and dn < 0.5 * max(dpk, dn): break  # costs are paid twice (trend_lp SOL-HYPE -2.99 at 06:00)
         usd = B['cash'] / (V['n'] - len(B['holds']))
         if usd < 10: break
         v = usd * (1 - CB.POOL_COST - (CB.TAKER if V['hedged'] else 0)); B['cash'] -= usd
