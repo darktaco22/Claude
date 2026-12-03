@@ -1,10 +1,15 @@
 {
- "t": 1796259471.1919055,
+ "t": 1796270745.8001945,
  "events": [
   {
-   "topic": "Fiona the Hippo",
+   "topic": "Fiona the hippo",
    "event": "Celebration of life at Washington Park, Cincinnati",
    "date": "2026-12-05"
+  },
+  {
+   "topic": "Jensen Huang Senate testimony",
+   "event": "Senate hearing on Nvidia chip exports",
+   "date": "2026-12-03"
   }
  ]
 }
