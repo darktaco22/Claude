@@ -1763,3 +1763,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Missed runners 24h: 96 unique unlinked; the biggest are fresh pools with $20-300M "mcap" and identical 1h/6h moves (oil-fund cluster: National Oil Fund, Federal Oil Dividend Fund, Oil Trust Fund, Exxon Energy Network; 0-1 news hits each), SpaceX (0 news), Presspad, Terminus. No trending story found for any; none fixable today.
 - Sweep links since 23:30: BFT's Legacy, SM (bought +$10.93), BUFFETT (bought -$17.81), Jimmy (false, fixed 00:20), Anthropic, GROKIA, TWIN (Spotify Wrapped audio twin), BUFFVAULT.
 - Display bug to fix later: status.md 'Funding-gap hedge' shows start $0 and +$405.99/day.
+
+## 12-03 audit 01:49
+- Watchdogs: trader running; tracker ran 01:22, no dispatch. audit.py: same 5 known items; the new short_trades staleness check is quiet (copy fresh).
+- Code since last audit: the journal refresh (decisions.short_term each scan) and its audit check; no money path.
+- Fixed (display only, $0): status.md 'Funding-gap hedge' showed "start $0, +$405.99/day" because gap_hedge_capital is 0 (off) and the formula divided a leftover $998 equity by run days. Now says it is off.

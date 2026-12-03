@@ -346,8 +346,9 @@ def write_outputs(state, snap):
              '## Watchlist', '',
              *plan_engine.watch_lines(), '',
              '## Funding-gap hedge', '',
-             f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
-             + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. ")
+             ("Off (plan.json gap_hedge_capital = 0); the equity below is left over from before the 12-01 restart. " if CFG['capital'] < 1 else
+              f"**Equity ${state['equity']:.2f}** (start ${CFG['capital']:.0f}), "
+              + (f"avg **${(state['equity'] - CFG['capital']) / run_days:+.2f}/day**. " if run_days >= 1 else "avg $/day shown after the first full day. "))
              + f"Liquidations {state['liqs']}, margin moves {state['transfers']}, switches {state['switches']}.", '',
              '### Positions', '', '| Token | Short on | Notional/leg | Opened |', '|---|---|---|---|']
     for s, p in state['positions'].items():
