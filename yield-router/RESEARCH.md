@@ -1912,3 +1912,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   HYPE-USDC 2.1x). Candidate: after a lock, measure the rest of the day from the locked value (fresh +$5 peak), so it can farm
   new spikes while the banked gain stays protected. Not changed: needs a replay on the pool fee history first.
 - No code changed this lab; no false-link check needed. Trader not restarted.
+- 08:20 fast_replay today (7 runners with candles in the window): with the theme gate +$78.12, without +$116.05 on $50 each;
+  2 missed with the gate (no theme match at the time). The gap narrowed from +$23.61 vs +$342.17 at 06:50 as the quantum
+  coins entered the window.
