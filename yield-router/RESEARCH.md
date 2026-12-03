@@ -1774,3 +1774,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pool side: SPCX-USDC fees 5.4x its 24h pace (unhedged_candidates f1/f30 are daily-normalised; my first read of 129x was wrong). Spike-ranked 126% APR < ANT-USDC 334%, so no switch is correct.
 - Omni -$12.31 and BUFFETT -$17.81: both stops filled through one-minute crashes (-42% 02:09, -60% wicks 00:38); stops can't fill at -30% in those. Dip buys since the 23:30 rule change: 3/5 won, +$3.27.
 - fast_replay.py today timed out at 600 s (not re-run).
+
+## 12-03 audit 02:49
+- Watchdogs: trader running; tracker ran 02:29 (status.md now shows the funding-gap hedge as Off: 01:49 fix confirmed).
+- New MED: Jellykit traded 3 times in 24h (viral 15:03 -$10.14 stop, second wave 18:52 -$7.95 stop, second wave 23:43 +$5.78; net -$12.31). Root cause: owner-directed re-buy rule (blocked_rebuy: 2h after a stop-loss, each path's own trigger must fire); every re-entry was 3h+ after the stop. Working as designed, not a bug; flag kept so repeated re-buys stay visible.
+- Other items known. No code changes since 01:49 apart from that display fix; no errors in the last 300 events. Clean.
