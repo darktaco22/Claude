@@ -192,6 +192,14 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Top-story size needs narrative >= 2/3; one coin per name (normalised symbols). Fast farm: no entry on a day-locked day (churn).
 - decisions.short_term() runs each scan so the hourly journal sees current short-term trades (12-03: it was 12h stale).
 
+## Owner 12-03: Homma / crowd attention cycle
+- "The more we understand what gains attention, the better we understand the demand. Buy the supply and the demand will be in
+  our favour." Study of Munehisa Homma: crowd emotion moves in repeating cycles; act early, be wary when everyone already agrees.
+- Every buy records topic_age_h; decisions.learn_short 'phases' (birth < 2h / rising 2-6h / crowd 6-24h / late > 1 day).
+  Measured only. When a phase reaches >= 8 trades, 4 coins, 2 days and is clearly losing (or winning), propose a crowd-phase
+  gate (skip / size up) to the owner with the numbers. Ideas queued for shadow tests: exhaustion after three straight strong
+  5-min rises; pump shorts after euphoria (already running).
+
 ## Running pieces
 - live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch).
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
