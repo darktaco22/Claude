@@ -132,17 +132,19 @@ def rain(c, centre, size=(60, 60), top=25.0, count=60000, fall=11.0, f0=1, f1=60
     return em
 
 
-def city_ring(c, z_street, rng, n=90, r0=90.0, r1=260.0, red_at=None, red_frames=90):
+def city_ring(c, z_street, rng, n=80, r0=110.0, r1=280.0, red_at=None, red_frames=90):
     """Window towers ringing the hill. From frame red_at, every facade's lit windows turn red, block by block."""
     towers = []
-    for k in range(n):
+    k = 0
+    while len(towers) < n:
         a = rng.uniform(0, 2 * math.pi)
-        if -0.9 < math.sin(a) < 0.25 and math.cos(a) > -0.2 and k % 3:  # keep the view down the stair open-ish
-            a += math.pi * 0.6
         r = rng.uniform(r0, r1)
+        x, y = r * math.cos(a), r * math.sin(a)
+        if y < -40 and abs(x) < 70 + (-y - 40) * 0.5:              # an open avenue in front of the stair (cameras)
+            continue
         w, d, h = rng.uniform(12, 30), rng.uniform(12, 30), rng.uniform(25, 110)
-        towers.append(sets3.box('shrine_tower%d' % k, (w, d, h), (r * math.cos(a), r * math.sin(a), z_street + h / 2),
-                                sets3.facade_material(k), c))
+        towers.append(sets3.box('shrine_tower%d' % k, (w, d, h), (x, y, z_street + h / 2), sets3.facade_material(k), c))
+        k += 1
     if red_at is not None:
         for k in range(4):                                         # tint the four facade materials over red_frames
             m = sets3.facade_material(k)
@@ -174,18 +176,37 @@ def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
     bpy.context.view_layer.update()
     lo, hi = _bbox(ms)
     info['precinct'] = (lo, hi)
-    # the stair: FLIGHTS staircase pieces down the front (-y), each 10.2 m run / 4.5 m drop, with landings
-    y = lo.y
-    for k in range(FLIGHTS):
-        z_top = -STEP_RISE * k
-        pm('TempleBaseStaircase_Art', (0, y - STEP_RUN / 2, z_top - STEP_RISE), rot_z=math.pi, c=c)
-        for sd in (-1, 1):                                        # neon ads and posts climbing with it
-            pm('ElectricPost0%d_Art' % (1 + k % 2), (sd * 6.5, y - 3.0, z_top - STEP_RISE), rot_z=0, c=c)
-            ad, ams = pm('Ad0%d_Art' % (1 + (2 * k + (sd > 0)) % 6), (sd * 8.5, y - 7.0, z_top - STEP_RISE + 1.0),
-                         rot_z=math.pi / 2 * sd, c=c)
-            _neon_boost(ams, 8.0)
-        y -= STEP_RUN
-    info['stair'] = dict(top=(0, lo.y, 0), foot=(0, y, -STEP_RISE * FLIGHTS), run=STEP_RUN, rise=STEP_RISE)
+    # the hill: a stone plinth under the plaza, and a straight stair down its front (-y) to the street, its step
+    # noses edged with neon (alternating magenta / cyan), posts and ads standing beside it every few metres
+    drop = STEP_RISE * FLIGHTS
+    stone = sets3.mat('shrine_stone', (0.07, 0.065, 0.075), rough=0.55, noise=0.5, noise_scale=3.0)
+    sets3.box('shrine_plinth', (hi.x - lo.x + 4, hi.y - lo.y + 4, drop), ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, -drop / 2 - 0.05),
+              stone, c)
+    rise, run = 0.18, 0.32
+    n_steps = int(round(drop / rise))
+    neon = [sets3.mat('step_neon_m', (0, 0, 0), emit=(1.0, 0.15, 0.7), strength=12.0),
+            sets3.mat('step_neon_c', (0, 0, 0), emit=(0.1, 0.9, 1.0), strength=12.0)]
+    W = 7.0
+    for k in range(n_steps):
+        z = -rise * (k + 1)
+        y = lo.y - 2 - run * k
+        sets3.box('step%d' % k, (W, run, rise), (0, y - run / 2, z + rise / 2), stone, c)
+        if k % 2 == 0:
+            sets3.box('step_edge%d' % k, (W, 0.03, 0.025), (0, y - run + 0.015, z + rise + 0.012), neon[(k // 2) % 2], c)
+    y_foot = lo.y - 2 - run * n_steps
+    for sd in (-1, 1):                                            # side walls
+        sets3.box('stair_wall%d' % sd, (0.6, lo.y - 2 - y_foot, 1.0), (sd * (W / 2 + 0.3), (lo.y - 2 + y_foot) / 2, -drop / 2),
+                  stone, c, rot=(math.atan2(drop, lo.y - 2 - y_foot), 0, 0))
+    for k in range(6):                                            # posts and ads climbing beside it
+        u = (k + 0.5) / 6
+        y = lo.y - 2 - (lo.y - 2 - y_foot) * u
+        z = -drop * u
+        for sd in (-1, 1):
+            pm('ElectricPost0%d_Art' % (1 + k % 2), (sd * (W / 2 + 1.5), y, z), c=c)
+            if k % 2 == 0:
+                ad, ams = pm('Ad0%d_Art' % (1 + (k + (sd > 0)) % 4), (sd * (W / 2 + 3.2), y - 2.0, z + 0.5), c=c)
+                _neon_boost(ams, 8.0)
+    info['stair'] = dict(top=(0, lo.y - 2, 0), foot=(0, y_foot, -drop), rise=rise, run=run, width=W)
     z_street = -STEP_RISE * FLIGHTS
     # the glitch floor in front of the shrine door (top of the stair): flickering, tiles hop on random frames
     gf, gms = pm('GlitchFloor_Art', (0, lo.y + 6.0, 0.02), c=c)

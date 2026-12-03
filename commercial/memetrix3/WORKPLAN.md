@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (69, autopilot 06:10): shrine3.py built. Establishing shot reads (pagoda on its rise in the rain, the
+  window city, beacons). Fixed: towers ringed the cameras (now r 110-280 with an open avenue down the stair); the
+  pack's TempleBaseStaircase pieces floated and the ads lay sideways -> a stone plinth under the plaza and a
+  procedural 100-step stair (0.18/0.32) with neon step edges, side walls, posts + upright ads. Re-rendering.
 - 2026-12-03 (68, autopilot 05:10): shrine look (probe/shrine_look.py): Cyber_Surroundings_01 = one mesh, 80x80 m,
   16 materials, one emissive (Glow02). Bug: atmos.night_sky's city-glow band also filled everything below the
   horizon (bright orange floor; hidden on the maglev by the street) -> clamped to z > -0.02. With a wet ground
