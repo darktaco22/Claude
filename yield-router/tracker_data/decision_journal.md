@@ -1,4 +1,4 @@
-# Decision journal (updated 12-03 11:32 UTC)
+# Decision journal (updated 12-03 12:47 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,15 +6,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged | +32.07 |
-| operator (all) | +10.48 |
-| experiment spread3 | +4.55 |
+| experiment unhedged | +20.39 |
+| operator (all) | +8.90 |
+| experiment spread3 | +5.76 |
 | operator attention (5 min) | +1.89 |
 | short-term (closed trades) | +1.07 |
-| fast farm (5 min) | +0.96 |
-| experiment fast_switch | -0.65 |
-| carry book | -13.38 |
-| experiment trend_lp | -14.55 |
+| fast farm (5 min) | +0.97 |
+| experiment fast_switch | +0.31 |
+| experiment trend_lp | -14.54 |
+| carry book | -16.74 |
 
 ## Today's closed decisions, best first
 
@@ -54,32 +54,34 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 - -9.64  short-term: Huss (narrative) (exit: stop-loss -20%)
 - -9.99  short-term: PQC (trend watch) (exit: stop-loss -37%)
 - -12.31  short-term: Omni (trend watch) (exit: stop-loss -43%)
+- -16.38  operator trades: trend long xyz:NVDA (exit: stop)
 - -17.42  short-term: Warren (top story) (exit: stop-loss -40%)
 - -17.81  short-term: BUFFETT (trend watch) (exit: stop-loss -49%)
 - -26.19  experiment trend_lp: HYPE-SOL LP (unhedged) held 1.0h, fees +0.29 (exit: switched to SOL-HYPE)
 
 ## Open now (unrealized, best first)
 
-- +17.11  experiment unhedged: ANT-USDC for 6.5h, fees so far +9.23
-- +14.12  operator trades: zone short ZEC
-- +5.15  experiment spread3: ANT-USDC for 34.5h, fees so far +5.31
-- +5.01  experiment fast_switch: ANT-USDC for 6.5h, fees so far +6.99
-- +4.47  experiment spread3: ANT-USDC for 20.5h, fees so far +5.23
-- +1.70  experiment spread3: SOL-HYPE for 34.5h, fees so far +1.71
-- -10.75  operator trades: trend long xyz:NVDA
+- +18.50  operator trades: zone short ZEC
+- +5.98  experiment fast_switch: ANT-USDC for 7.8h, fees so far +8.01
+- +5.44  experiment unhedged: ANT-USDC for 7.8h, fees so far +10.58
+- +5.28  experiment spread3: ANT-USDC for 35.8h, fees so far +5.42
+- +4.82  experiment spread3: ANT-USDC for 21.8h, fees so far +5.58
+- +2.43  experiment spread3: SOL-HYPE for 35.8h, fees so far +2.44
+- -0.17  operator hedged: ANT-USDC for 0.8h
+- -0.17  operator hedged: SOL-HYPE for 0.8h
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 2 | +65.40 | +32.70 | 2/2 | +32.07 |
+| experiment unhedged | 2 | +53.72 | +26.86 | 2/2 | +20.39 |
 | operator attention (5 min) | 2 | +7.54 | +3.77 | 2/2 | +1.89 |
-| experiment spread3 | 2 | +6.24 | +3.12 | 2/2 | +1.69 |
-| fast farm (5 min) | 2 | -0.72 | -0.36 | 1/2 | -1.68 |
-| experiment fast_switch | 2 | -3.77 | -1.89 | 0/2 | -3.12 |
-| experiment trend_lp | 2 | -5.39 | -2.70 | 1/2 | -14.55 |
-| carry book | 2 | -7.40 | -3.70 | 1/2 | -13.38 |
-| operator (all) | 2 | -15.43 | -7.71 | 1/2 | -25.91 |
+| experiment spread3 | 2 | +7.45 | +3.72 | 2/2 | +1.69 |
+| fast farm (5 min) | 2 | -0.71 | -0.35 | 1/2 | -1.68 |
+| experiment fast_switch | 2 | -2.81 | -1.41 | 1/2 | -3.12 |
+| experiment trend_lp | 2 | -5.38 | -2.69 | 1/2 | -14.54 |
+| carry book | 2 | -10.76 | -5.38 | 1/2 | -16.74 |
+| operator (all) | 2 | -17.01 | -8.50 | 1/2 | -25.91 |
 | short-term (closed trades) | 3 | -134.09 | -44.70 | 2/3 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
