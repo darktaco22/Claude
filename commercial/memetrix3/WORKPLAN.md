@@ -85,6 +85,26 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-02 (61): ursa: the visor hit now films from the train roof (70 mm): the hunched giant, Anon's green
+  streak into the visor, red burst and shards - works. The giant vanished after the hit because bots.shatter hid
+  the shattered mesh's whole hierarchy -> shatter(whole=False) hides only the visor. Final wide aimed along its
+  fall; test frames rendering.
+- 2026-12-02 (60): ursa test frames with atmosphere: the roof-fight fog swallowed the giant (90-300 m off) in the
+  reveal, flight and final shots; Anon's bag blocked half the reveal; the 2e6 W flash washed the hit to pink; a tower
+  blocked the final wide. Fixes: fog 0.0055 -> 0.0018 in this scene, reveal cam (1.7,-4,2.4), flash 3e5, final
+  wide from the 12 m corridor (-10.5, 55, 3). Re-testing.
+- 2026-12-02 (59, autopilot 23:10): back on Ursazilla: rebuilding scene3_ursa with the atmosphere (night sky, fog,
+  mist wisps, beacons, searchlights) and rendering 25 % test frames of all six shots.
+- 2026-12-02 (58): FINAL seq 1-2 delivered: previews/memetrix3_seq1-2_final.mp4 (59.4 s, 1080p from 720p/32
+  renders, grade + bloom + grain + 2.39 letterbox, sfx3 + expressive VO; 75 MB; audio -18 dB mean / -1.6 peak),
+  opening shots 111-345 re-rendered with the fixed Michi/Mensa cameras. Cleanup for the user (this session can't
+  delete branches): claude/mx3-bundle, claude/mx3-r1..r8, claude/mx3-voices; worker sessions (tag mx3-render).
+  NEXT: Ursazilla + candle flight (scene3_ursa.py, test frames pending), then the Neon Shrine.
+- 2026-12-02 (57, autopilot 22:10): opening re-render running on r3/r4/r5/r7/r8 (pulled the new EDL 27 min ago;
+  first slices due). Then finish3 -> final, review, send.
+- 2026-12-02 (56): every frame in (sword 255-269 from r6). finish3 dry run with the old opening shots: 59.4 s
+  1080p, 4.5 min to finish; flows end to end, consistent grade, audio mean -18 dB / peak -1.6 dB. 276 MB -> bitrate
+  capped (crf 20, maxrate 10M) for <100 MB. Waiting on opening 111-345 (r3/r4/r5/r7/r8) then the final finish.
 - 2026-12-02 (55): opening camera fixes verified in test frames: Michi's line is a side two-shot; Mensa's is a
   close profile from his left (the measured head is at (3.43,-1.18,1.24) on a 1.7 m body: earlier tries put the
   camera inside him, then behind the desk lamp). Opening re-packed and pushed to claude/mx3-bundle (34f0e78);
