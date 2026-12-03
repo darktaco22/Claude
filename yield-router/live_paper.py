@@ -188,7 +188,8 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
             _shadow_stale(S, kind, mint, sym, tags, h)
         S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
         return
-    if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):
+    if mint in S['positions'] or mint in (S.get('pending') or {}): return   # one position per coin (12-03 BUTTHOLE: a pending dip
+    if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):        # signal and an at-the-signal buy of the same coin)
         S['entry_ab'] = S.get('entry_ab', 0) + 1
         if S['entry_ab'] % 2:                          # A/B: every other fresh signal buys now
             return _open_now(S, kind, mint, sym, usd, why + ' [entry A/B: at the signal]', tags, dict(feat or {}, entry='signal'))
@@ -239,6 +240,8 @@ def dip_watch(S):
 
 def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
+    if mint in S['positions']:                     # never overwrite a held position (its stake would vanish from the books)
+        event(S, f'skip {kind} {sym}: already held'); return
     h = stale_story(S, kind, feat)                 # a dip fill hours after the signal: the story may have aged past fresh
     if h is not None:
         event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old at the fill (owner: only fresh stories)")

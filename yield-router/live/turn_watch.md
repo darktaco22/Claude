@@ -1,26 +1,25 @@
-# Turnaround watch (updated 2026-12-03 15:53 UTC)
+# Turnaround watch (updated 2026-12-03 16:25 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- not yet: BTC under its realized price (MVRV < 1): MVRV 1.034 (BTC $54,597 vs realized $52,799)
+- not yet: BTC under its realized price (MVRV < 1): MVRV 1.029 (BTC $54,336 vs realized $52,799)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 13
-- not yet: SOL at or under its near support: SOL $67.80 vs support $64.65 (+4.9%)
-- FIRING: BTC at or under its near support: BTC $54,597.00 vs support $55,906.00 (-2.3%), next support $40,629.00 (-26%)
+- not yet: SOL at or under its near support: SOL $68.80 vs support $64.65 (+6.4%)
+- FIRING: BTC at or under its near support: BTC $54,336.00 vs support $55,906.00 (-2.8%), next support $40,629.00 (-25%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 1
   - google news: Bitcoin Prices Fall After Quantum Computing Warnings
-- **Capitulation**: 4
+- **Capitulation**: 3
   - The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion
   - google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says ‘Rip Up Your Charts’
   - google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario
-  - google news: Strategy Leads Crypto Bloodbath -- Bitcoin Suffers Its Steepest Sell-Off in Months
 - **Dip buying**: 1
   - google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?
 - **Short squeeze / relief**: 1

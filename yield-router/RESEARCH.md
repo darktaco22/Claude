@@ -2089,3 +2089,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Crowd phases: birth 9 / +$40.45; rising 1 / -$8.12; crowd 14 / 1 won / -$142.82; late 1 / +$7.30 (Huss). Fresh rule on.
 - Evergreen themes (owner): buys whose topic has no first-seen time are tagged feat['evergreen'] and counted in
   learn_short 'entries' (engagement capture: next step). Entry A/B: no closed trades yet.
+- 16:24 BUG (entry A/B, added 14:35): BUTTHOLE's 16:01 signal went to the dip queue (even turn), the 16:02 signal was an
+  odd turn and bought at once, and the queued dip filled at 16:24: a second buy of the same coin, and _open_now would
+  have overwritten the first position (its $44 stake gone from the books). The trader was stopped before that loop
+  saved, so the state kept only the 16:02 buy ($0 impact; I briefly merged a phantom second stake and undid it).
+  Fix: open_pos returns when the coin is held or already queued; _open_now never overwrites a held position. Restarted.
