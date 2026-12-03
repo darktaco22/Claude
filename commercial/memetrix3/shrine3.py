@@ -401,6 +401,48 @@ def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
     mesh.data.materials.append(hm)
     mesh.visible_shadow = False
     rig.animation_data_clear()
+    # his shades (the textures are a photo scan without them): two lenses and a bridge on the head bone, fitted to
+    # the face by ray casts at the eye line (probe: eyes at z 1.465, x -0.056 / +0.048 on the 1.68 m rig), glowing
+    # white from switch-on (the frost of the possession)
+    bpy.context.view_layer.update()
+    ez, ex = 1.465, (-0.056, 0.048)
+    mwi = mesh.matrix_world.inverted()
+    ys = []
+    for x in ex:
+        hit, loc, *_ = mesh.ray_cast(mwi @ Vector((x, -2.0, ez)), Vector((0, 1, 0)))
+        ys.append((mesh.matrix_world @ loc).y if hit else -0.16)
+    yf = min(ys) - 0.014
+    gm = bpy.data.materials.new('jeanwhale_glasses')
+    gm.use_nodes = True
+    b = gm.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.02, 0.02, 0.02, 1)
+    b.inputs['Emission Color'].default_value = (1, 1, 1, 1)
+    for f, v in ((f0, 0.0), (on_at + 6, 0.0), (on_at + 7, 25.0)):
+        b.inputs['Emission Strength'].default_value = v
+        b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+    for fc in gm.node_tree.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
+    import bmesh
+    bm = bmesh.new()
+    for cx, sx, sz in ((ex[0], 0.06, 0.04), (ex[1], 0.06, 0.04), ((ex[0] + ex[1]) / 2, 0.05, 0.008)):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(sx, 0.012, sz), verts=r['verts'])
+        bmesh.ops.translate(bm, vec=(cx, yf, ez + (0.012 if sz < 0.01 else 0.0)), verts=r['verts'])
+    me = bpy.data.meshes.new('jeanwhale_shades')
+    bm.to_mesh(me)
+    bm.free()
+    shades = bpy.data.objects.new('jeanwhale_shades', me)
+    c.objects.link(shades)
+    me.materials.append(gm)
+    shades.parent = rig
+    shades.parent_type = 'BONE'
+    shades.parent_bone = choreo.PRE + 'Head'
+    bpy.context.view_layer.update()
+    shades.matrix_world = __import__('mathutils').Matrix.Identity(4)
+    for f, hide in ((0, True), (on_at + 5, True), (on_at + 6, False)):   # nothing to see before the broadcast
+        shades.hide_render = hide
+        shades.keyframe_insert('hide_render', frame=f)
     J = choreo.Fighter(rig, 'jeanwhale')
     J.play(0.0, 'stand_idle', at=(0.0, 0.0), face=yaw, speed=0.5)
     J.then('stand_idle', speed=0.5)
@@ -410,37 +452,4 @@ def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
     k = height / max(1e-6, max(zs) - min(zs))
     rig.scale = rig.scale * k
     rig.location = Vector(at)
-    # the glasses: the faces of his head that are near-black in his texture (the black shades) get their own
-    # material, glowing white from switch-on (the frost of the possession)
-    import numpy as np
-    gm = bpy.data.materials.new('jeanwhale_glasses')
-    gm.use_nodes = True
-    b = gm.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (1, 1, 1, 1)
-    b.inputs['Emission Color'].default_value = (1, 1, 1, 1)
-    for f, v in ((f0, 0.0), (on_at + 6, 0.0), (on_at + 7, 30.0)):
-        b.inputs['Emission Strength'].default_value = v
-        b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
-    for fc in gm.node_tree.animation_data.action.fcurves:
-        for kp in fc.keyframe_points:
-            kp.interpolation = 'CONSTANT'
-    mesh.data.materials.append(gm)
-    n = 0
-    if img is not None:
-        W_, H_ = img.size
-        px = np.array(img.pixels[:], dtype=np.float32).reshape(H_, W_, 4)
-        me = mesh.data
-        zs = [v.co.z for v in me.vertices]
-        z0, z1 = min(zs), max(zs)
-        uvl = me.uv_layers.active.data
-        for poly in me.polygons:
-            if poly.center.z < z1 - 0.13 * (z1 - z0):
-                continue
-            u = sum(uvl[li].uv.x for li in poly.loop_indices) / poly.loop_total
-            v = sum(uvl[li].uv.y for li in poly.loop_indices) / poly.loop_total
-            r, g, bl, _ = px[min(H_ - 1, max(0, int(v % 1.0 * H_))), min(W_ - 1, max(0, int(u % 1.0 * W_)))]
-            if 0.3 * r + 0.59 * g + 0.11 * bl < 0.06:
-                poly.material_index = 1
-                n += 1
-    print('JEANWHALE glasses faces', n)
-    return rig, mesh, n
+    return rig, mesh, shades

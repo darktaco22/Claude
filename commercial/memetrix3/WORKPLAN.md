@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (75, autopilot 11:11): end shot of the shrine verified (the city turns red far to near: every tower's
+  own facade tinted, from its stored distance - box() bakes the position into the mesh). Stair fight written:
+  fights/stair.py (Giga's haymaker + keyed 40-step tumble, Moodeng's bite on a bear's shin until Giga's cross
+  shatters it, Anon/Michi back to back, 5 bears) + scene3_stairfight.py (hologram ad panel, JeanWhale 10 m hologram
+  with modelled shades - his texture is a photo scan without them; j30 cue). Contact report caught: Giga's fist at
+  2.2-2.4 m over the bears' heads (they now leap into it), Anon's facing backwards (dir_yaw: use targets), front_kick
+  foot by the hips (roundhouse). Appending from chars.blend inside a chars.blend scene segfaults: use bear_src.blend.
+  Re-review + rebuild running. NEXT: contacts all < 0.15 m, test frames of all 8 shots, workers render.
 - 2026-12-03 (74, autopilot 10:10): scene3_shrine.py (19.5 s, a30-g31): Giga was missing from every shot (an
   object scale on a Fighter rig also scales its placement: he stood 16 m down the stair) -> scale applied into rig
   and mesh data. He couldn't walk (only the boxer's shuffle): new choreo move 'walk' (CMU 07_01, fetched into

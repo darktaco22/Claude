@@ -51,7 +51,7 @@ c = bpy.data.collections.get('SET_neon_shrine')
 PANEL_AT = (-14.0, -36.6, 0.0)
 panel = shrine3.holo_panel(c, PANEL_AT, yaw=-1.5708, f0=1, f1=f_end, off_at=int(T_OFF * FPS) + 1,
                            image=next((i for i in bpy.data.images if 'Ad0' in i.name), None))
-jw, jw_mesh, lenses = shrine3.jeanwhale_holo(c, (PANEL_AT[0] + 0.6, PANEL_AT[1], 0.0), height=10.0,
+jw, jw_mesh, shades = shrine3.jeanwhale_holo(c, (PANEL_AT[0] + 0.6, PANEL_AT[1], 0.0), height=10.0,
                                              yaw=choreo.dir_yaw(Vector((1, 0, 0))), on_at=int(T_ON * FPS) + 1,
                                              f0=1, f1=f_end)
 print('STAIR beats', {k: round(v, 2) for k, v in H.items()}, 'last %.2f, JeanWhale on %.2f, j30 %.2f, end %.2f' % (
@@ -88,11 +88,11 @@ SHOTS = [
       look_at=(mid.x, mid.y, 1.4), lens=32, fstop=4.0),                          # back to back against the ad
     S('giga', h_cross - 0.45, h_cross + 0.7, cam_at=(1.9, -38.2, 1.5), look_at=(-1.3, -41.2, 1.4), lens=28, fstop=4.0,
       slow=[(h_cross, 0.4, 0.15)], hold=[h_cross]),                              # the cross: it shatters
-    S('michi', h_cross + 0.7, H['anon front kick (last)'] - 0.6, cam_at=(mid.x + 5.0, mid.y + 2.6, 0.7),
+    S('michi', h_cross + 0.7, H['anon kick (last)'] - 0.6, cam_at=(mid.x + 5.0, mid.y + 2.6, 0.7),
       look_at=(mid.x - 0.4, mid.y, 1.3), lens=28, fstop=4.0),                    # the pair, the spin kick
-    S('anon', H['anon front kick (last)'] - 0.6, T_OFF - 0.1, cam_at=(A.x + 1.6, A.y - 2.6, 1.1),
+    S('anon', H['anon kick (last)'] - 0.6, T_OFF - 0.1, cam_at=(A.x + 1.6, A.y - 2.6, 1.1),
       look_at=(A.x - 1.6, A.y, 1.2), lens=35, fstop=2.8,
-      slow=[(H['anon front kick (last)'], 0.4, 0.15)]),                          # the last bear falls
+      slow=[(H['anon kick (last)'], 0.4, 0.15)]),                          # the last bear falls
     S('anon', T_OFF - 0.1, T_END, cam_at=(mid.x + 8.5, mid.y + 0.6, 1.0), cam_at1=(mid.x + 7.6, mid.y + 0.5, 1.4),
       look_at=(PANEL_AT[0], PANEL_AT[1], 5.0), lens=24, fstop=8.0),             # the broadcast: JeanWhale
 ]

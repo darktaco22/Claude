@@ -72,7 +72,8 @@ def build():
     G = choreo.Fighter(giga, 'giga')
     BEATS.clear()
     SPECIAL.clear()
-    west, east = math.pi / 2, -math.pi / 2              # dir_yaw: facing -x / +x
+    west, east = face(ANON_AT, (-12.0, ANON_AT[1])), face(MICHI_AT, (0.0, MICHI_AT[1]))   # (by target: dir_yaw's
+    # angle convention is easy to get backwards)
     # Giga: the haymaker at the stair head, then the cross into the bear Moodeng is chewing on
     G.play(0.0, 'guard', at=GIGA_AT, face=face(GIGA_AT, (0.0, -50.0)))
     s = G.play(0.6, 'haymaker', face=face(GIGA_AT, (0.0, -50.0)))
@@ -87,9 +88,9 @@ def build():
     BEATS.append(('anon', s, 'RightHand', [on_stair(-2.5, -49.0), on_stair(-2.8, -42.4), (-7.5, -39.5, 0)], 'anon jab-cross'))
     s = A.play(5.3, 'roundhouse', face=face(ANON_AT, (-9.0, -39.5)))
     BEATS.append(('anon', s, 'RightFoot', [on_stair(-3.0, -48.0), on_stair(-3.1, -42.4), (-8.5, -41.5, 0)], 'anon roundhouse'))
-    s = A.play(7.9, 'front_kick', face=face(ANON_AT, (-9.0, -35.0)))
+    s = A.play(7.9, 'roundhouse', face=face(ANON_AT, (-9.0, -35.0)))    # (front_kick's foot stayed by his hips)
     BEATS.append(('anon', s, 'RightFoot', [on_stair(-2.0, -50.0), on_stair(-2.6, -42.4), (-9.0, -40.0, 0), (-12.0, -36.0, 0)],
-                  'anon front kick (last)'))
+                  'anon kick (last)'))
     A.then('guard')
     M.play(0.0, 'guard', at=MICHI_AT, face=east)
     s = M.play(4.6, 'high_kick', face=face(MICHI_AT, (-1.5, -33.5)))
@@ -158,7 +159,8 @@ def post(fighters, coll=None, report=True):
     b.lunge(fr / 30.0 - 0.1)
     b.recoil(fr / 30.0, 1.5)
     b.bake(0.0, fr / 30.0 + 0.4)
-    bots.meet(root, mesh, tip, fr, Vector((0.0, -42.05, 0.0)), shatter_on_hit=False, others=gbody,
+    # Giga's fist is at 2.2-2.4 m, over a 1.95 m bear's head: it leaps up into the punch
+    bots.meet(root, mesh, tip, fr, Vector((0.0, -42.05, 0.0)), arc=0.6, shatter_on_hit=False, others=gbody,
               via=[on_stair(0.3, -52.0), on_stair(0.1, -45.0)], speed=4.5)
     gap = bots.meet.last_gap
     tumble(root, fr, seed=1)
@@ -185,7 +187,7 @@ def post(fighters, coll=None, report=True):
     f_lunge = fr - 8
     f_run = bots.run_to(root, mesh, [on_stair(-1.0, -51.0), on_stair(-1.2, -43.0)], hold, f_arrive, f_lunge,
                         speed=4.0, face_to=(hips.x, hips.y))
-    sh = bots.meet(root, mesh, tip, fr, hold, t_travel=8 / 30.0, others=gbody, power=5.0, seed=5, coll=coll)
+    sh = bots.meet(root, mesh, tip, fr, hold, arc=0.5, t_travel=8 / 30.0, others=gbody, power=5.0, seed=5, coll=coll)
     gap = bots.meet.last_gap
     for ob in [root] + list(root.children_recursive):     # meet() hides it before its lunge: it has been here since
         ob.hide_render = False
