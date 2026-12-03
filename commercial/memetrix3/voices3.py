@@ -20,6 +20,7 @@ VOICES = {
     'mensa': ('am_fenrir', 'en-us', 1.1),
     'jean': ('am_michael', 'en-us', 0.82),
     'swordcat': ('af_kore', 'en-us', 0.9),        # two words, low and level
+    'giga': ('am_onyx', 'en-us', 0.78),           # a mountain: deep, slow, one word at a time
 }
 
 LINES = [  # id, speaker, text as spoken, speed factor, caption
@@ -33,6 +34,12 @@ LINES = [  # id, speaker, text as spoken, speed factor, caption
     ('w30', 'swordcat', 'Still. / Here.', 0.85, 'Still. Here.'),
     ('m31', 'mensa', 'Slerf. / Faster.', 1.05, 'Slerf. Faster.'),
     ('s31', 'slerf', 'This... / IS... / faster.', 0.8, '...This... IS... faster.'),
+    # --- 3. the Neon Shrine
+    ('a30', 'anon', "They say you've held through every cycle.", 0.95, None),
+    ('g30', 'giga', 'Yes.', 0.8, None),
+    ('a31', 'anon', 'How?', 0.95, None),
+    ('g31', 'giga', 'Never... / alone.', 0.75, 'Never... alone.'),
+    ('j30', 'jean', 'Look outside, / Anon.', 0.85, 'Look outside, Anon.'),
 ]
 
 
@@ -47,6 +54,11 @@ PERFORMANCE = {
     'w30': ('calm', 'Still. Here.', 'Swordcat, low and level, unshakeable'),
     'm31': ('panic', 'Slerf! Faster!', 'Mensa on the laptop link as the giant blocks the track'),
     's31': ('exhausted', 'This... IS... faster!', 'Slerf straining at the controls, out of breath'),
+    'a30': ('reverent', "They say you've held... through every cycle.", 'Anon at the top of the stairs, quiet, in awe'),
+    'g30': ('calm', 'Yes.', 'Giga opens one eye; one word, unhurried'),
+    'a31': ('curious', 'How?', 'Anon leans in, needing to know'),
+    'g31': ('calm', 'Never... alone.', 'Giga looks down at the city going red; a long beat, then the truth'),
+    'j30': ('menace', 'Look outside, Anon.', 'Jeanwhale on every screen, two voices at once, gloating'),
 }
 
 
