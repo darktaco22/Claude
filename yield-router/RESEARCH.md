@@ -1745,3 +1745,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   still there, no exit due).
 - Matching fixes tonight: 'dies' / death words generic (Callout or he dies -> actor dies). shadow segments: no qualifying rule yet. No other change:
   not enough evidence.
+
+## 12-03 00:45 BUFFETT instant stop (-$17.81)
+- Dip entry at 00:39 on a copycat 'warren buffett' coin (narrative 1/3, 6h -95%, 1h -78%), stopped 46 s later at -49%.
+- Not a bad quote: 1-min candles show the pool whipsawing 5e-5 to 2.2e-4 with -60% wicks every few minutes (00:23, 00:36, 00:38). Liquidity was under the floor for 6 straight checks, then passed by a hair.
+- Past trades bucketed by 1h change at entry: c1 < -50% has 1 trade (this one); -50..-20%: 1 trade, loss. Too few for a rule. Watch item: if the next c1 <= -50% trend-watch entry also loses, skip entries whose 1h change is <= -50% (a coin in freefall, not a dip).
