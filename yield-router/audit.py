@@ -24,6 +24,9 @@ def short_term():
     S = load('live/live_paper.json')
     if not S: return
     if S['working'] < -0.01: flag('HIGH', 'short', f"negative working cash ${S['working']:.2f}")
+    T = load('live/short_trades.json') or []          # the hourly journal reads this copy (12-03: 12h stale, -13 shown vs -136 real)
+    done = [t for t in S.get('trades', []) if NOW - t['t_out'] > 3600]
+    if done and len(T) < min(len(done), 500): flag('MED', 'short', f"live/short_trades.json has {len(T)} trades vs {len(done)} closed over 1h ago: journal stale")
     seen = {}
     for m, p in S['positions'].items():
         age = (NOW - p['t']) / 3600; r = p.get('last_ret')

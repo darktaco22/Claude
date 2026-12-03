@@ -13,3 +13,9 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson so far: the money came from being IN a story pool during its first hour of news trading, then leaving.
   Holding pools after the spike (ZEC, ANT) mostly gave back price moves bigger than the fees. One day, one story:
   not yet a rule; watch whether the next news spike repeats it.
+
+## 2026-12-02 (daily review 12-03 01:25)
+- Best: experiment unhedged ANT-USDC LP +$33.33 on the day (Anthropic story pool fees, held ~9h); experiment trend_lp +$9.16; operator 5-min attention farm +$8.35 (ANT-USDC); short-term ishoespeed +$9.52 (runner sweep found it on the IShowSpeed viral story, 0.9h, trailing stop).
+- Worst: short-term Warren top story -$15.02 (late entry, -21% stop in 0.8h), Huss narrative -$13.40, FOLD narrative -$13.16; operator day -$25.91 (JUP zone stop -$10.44, NVDA trend long).
+- Lesson: fees from LPs on the lead story's pool (ANT) paid every book that held them; short-term meme buys lost (20 trades, 3 won, -$136.29). Coin age 6-24h: 8 trades, 0 won, -$80; the learner now skips that age on every buy path (8 trades / 4 coins / 2 days met).
+- Enough evidence for more money? No kind yet: ANT LP is one story on one day. Top story 0/3, viral 0/3 (shadow mode), narrative 1/5, second wave 1/4.

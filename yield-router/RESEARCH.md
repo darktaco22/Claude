@@ -1756,3 +1756,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: 5 items, all known and explained earlier (12-02 operator loss day and 06:00/09:00 jumps, JUP zone stop, PUMP-SOL churn already fixed by the `locked` gate at 23:xx).
 - Code since last audit: only the GENERIC death words (theme_linker), no money path. Events: no errors. 6 open positions, none past its time limit (LINK/SIB at 24h exit on the next step), no stuck sells.
 - BUFFETT -$17.81 checked: real whipsaw, not a bad quote (see 00:45 entry). Clean.
+
+## 12-03 daily review 01:25
+- Bug: tracker_data/decision_journal showed short-term 12-02 at -$13.40; real -$136.29. live/short_trades.json (the Action's copy) was last written 12-02 13:01 because only local decisions.py runs refreshed it. Fix: live_paper refreshes it each scan; audit.py flags it when it lags the closed trades by > 1h.
+- Coin age 6-24h now 'avoid' (0/8, -$80) and skipped on every buy path; none of the 3 pending dip signals are in that bucket.
+- Missed runners 24h: 96 unique unlinked; the biggest are fresh pools with $20-300M "mcap" and identical 1h/6h moves (oil-fund cluster: National Oil Fund, Federal Oil Dividend Fund, Oil Trust Fund, Exxon Energy Network; 0-1 news hits each), SpaceX (0 news), Presspad, Terminus. No trending story found for any; none fixable today.
+- Sweep links since 23:30: BFT's Legacy, SM (bought +$10.93), BUFFETT (bought -$17.81), Jimmy (false, fixed 00:20), Anthropic, GROKIA, TWIN (Spotify Wrapped audio twin), BUFFVAULT.
+- Display bug to fix later: status.md 'Funding-gap hedge' shows start $0 and +$405.99/day.

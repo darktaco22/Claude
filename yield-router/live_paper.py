@@ -1059,6 +1059,7 @@ def scan(S, pre=None):
     try:
         import decisions; S['short_lessons'] = decisions.learn_short(S['trades'])
         S['viral_lessons'] = decisions.learn_viral(S['trades'], SH)      # viral watch learner (owner 12-02)
+        decisions.short_term()                         # refresh live/short_trades.json: the hourly journal reads it (12-03: it was 12h stale)
     except Exception:
         event(S, 'short lessons error: ' + traceback.format_exc().strip().splitlines()[-1])
     S['bear_topics'] = [t['topic'] for t in nar['topics'][:40] if t.get('negative') and (t.get('score') or 0) >= 10 and BEAR_WORDS.search(t['topic'])]
