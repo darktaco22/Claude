@@ -85,6 +85,12 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (68, autopilot 05:10): shrine look (probe/shrine_look.py): Cyber_Surroundings_01 = one mesh, 80x80 m,
+  16 materials, one emissive (Glow02). Bug: atmos.night_sky's city-glow band also filled everything below the
+  horizon (bright orange floor; hidden on the maglev by the street) -> clamped to z > -0.02. With a wet ground
+  plane (roughness 0.12) it reads as night: dusk band, reflections, neon strips under the eaves. NEXT:
+  sets3.build_neon_shrine: the stair (TempleBaseStaircase runs), neon ads lit, electric posts + wires, glitch
+  floor, rain (particle streaks + puddle ripples), knee mist, city below; then cameras for the dialogue.
 - 2026-12-03 (67, autopilot 04:10): sequence 3 (Neon Shrine) started. tomb-chaser-2 inventory (34 glbs): the
   pack's Cyber_Surroundings_01 is a whole pagoda environment (80x80x62 m: tiered red/teal pagoda on a temple base,
   courtyard, posts) -> the hero set; plus TempleBaseStaircase (8x10x4.5), ads (neon panels 5-10 m), electric posts
