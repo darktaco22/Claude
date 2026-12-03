@@ -1991,3 +1991,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fast farm in cash through the BTC/SOL -10% drop, where an unhedged LP takes most of the price fall; today's evidence favours
   the lock. Revisit with a replay on a normal day.
 - No code changed this lab (the 11:00 turnaround watch was the owner's request, recorded separately).
+- 11:20 fast_replay today: total on $50 each: with theme gate $+21.03, without $+4.46
