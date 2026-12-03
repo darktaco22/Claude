@@ -134,7 +134,7 @@ foot = Vector(info['stair']['foot'])
 SHOTS = [
     S('anon', 0.0, T_A30 - 0.3, cam_at=(14.0, foot.y - 30.0, foot.z + 4.0), look_at=(0.0, top.y + 8.0, 10.0), lens=28,
       fstop=8.0),                                                                  # the shrine up its neon stair
-    S('anon', T_A30 - 0.3, T_G30 - 0.2, cam_at=(ANON_AT.x + 1.5, ANON_AT.y - 2.6, 1.75),
+    S('anon', T_A30 - 0.3, T_G30 - 0.2, cam_at=(ANON_AT.x + 2.3, ANON_AT.y - 1.9, 1.7),
       look_at=(SEAT.x, SEAT.y, 1.3), lens=45, fstop=2.8),                         # over Anon: Giga, still, meditating
     S('giga', T_G30 - 0.2, T_A31 - 0.15, cam_at=(SEAT.x - 1.2, SEAT.y - 3.4, 1.6), look_at=(SEAT.x, SEAT.y, 1.55),
       lens=50, fstop=2.0),                                                         # "Yes."
@@ -142,9 +142,24 @@ SHOTS = [
       look_at=(ANON_AT.x, ANON_AT.y, 1.25), lens=50, fstop=2.0),                  # "How?"
     S('giga', T_STAND + 0.2, T_EDGE + 0.4, cam_at=(5.5, top.y + 4.0, 1.2), look_at=(0.0, top.y + 6.0, 1.8), lens=24,
       fstop=4.0),                                                                  # he rises; he's enormous
-    S('giga', T_EDGE + 0.4, T1 - 0.1, cam_at=(1.5, EDGE.y + 5.5, 3.4), look_at=(0.0, EDGE.y - 60.0, -12.0), lens=28,
+    S('giga', T_EDGE + 0.4, T1 - 0.1, cam_at=(1.2, EDGE.y + 6.5, 3.3), look_at=(-2.0, EDGE.y - 160.0, 6.0), lens=26,
       fstop=8.0),                                                                  # behind him: the city going red
 ]
+# the last shot looks out over the city: thin the city fog there (0.004 hid everything past the stair foot)
+f_out = int((T_EDGE + 0.4) * FPS) + 1
+for m in bpy.data.materials:
+    if 'fog' not in m.name or not m.node_tree:
+        continue
+    for n in m.node_tree.nodes:
+        if n.type == 'MATH' and n.operation == 'MULTIPLY' and abs(n.inputs[1].default_value - 0.004) < 1e-7:
+            sk = n.inputs[1]
+            sk.keyframe_insert('default_value', frame=f_out - 1)
+            sk.default_value = 0.0014
+            sk.keyframe_insert('default_value', frame=f_out)
+            for fc in m.node_tree.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = 'CONSTANT'
+            print('SHRINE city fog thinned from frame', f_out, 'in', m.name)
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'giga': 2.5})
 cine.FRAME_SCALE = 1.0
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080

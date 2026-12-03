@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (74, autopilot 10:10): scene3_shrine.py (19.5 s, a30-g31): Giga was missing from every shot (an
+  object scale on a Fighter rig also scales its placement: he stood 16 m down the stair) -> scale applied into rig
+  and mesh data. He couldn't walk (only the boxer's shuffle): new choreo move 'walk' (CMU 07_01, fetched into
+  ext3/mocap; explicit face= on every then() or the yaw flips); ledge moved to top+9.3 so two walks end 0.6 m from
+  the edge. OTS and close-up cameras re-aimed; glitch floor x2.5 -> x0.9 (white star). Last shot: city fog keyed
+  0.004 -> 0.0014 for that shot and the city ring now keeps a far skyline past the camera avenue (it was empty to
+  the horizon). Intermittent Embree segfault (rtcSetSharedGeometryBuffer) traced to motion blur on the rain
+  particles -> rain motion blur off. NEXT: confirm the end shot reads red, j30 on the holograms, the stair fight.
 - 2026-12-03 (73): cast probe: every chars.blend rig is normalised to 1.68 m -> Giga x1.6 (2.7 m, he's 'enormous'),
   Moodeng x0.3 (a baby hippo for his knee). Knee mist 0.09 -> 0.022 (it whited out the plaza), glitch floor neon
   x10 -> x2.5. Plaza placement reads: Giga at the door, the crew at the top of the stair. NEXT: scene3_shrine.py

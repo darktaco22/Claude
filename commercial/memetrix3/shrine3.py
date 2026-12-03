@@ -112,6 +112,10 @@ def rain(c, centre, size=(60, 60), top=25.0, count=60000, fall=11.0, f0=1, f1=60
     db.inputs['Emission Strength'].default_value = 0.4
     drop.data.materials.append(dm)
     drop.hide_render = True
+    # no motion blur on the rain: particles are born and die every frame, and Embree's motion BVH segfaults on the
+    # changing instance set now and then (the drops are modelled as streaks already)
+    em.cycles.use_motion_blur = False
+    drop.cycles.use_motion_blur = False
     drop.location = (0, 0, -500)
     ps = em.modifiers.new('rain', 'PARTICLE_SYSTEM').particle_system
     st = ps.settings
@@ -140,8 +144,8 @@ def city_ring(c, z_street, rng, n=80, r0=110.0, r1=280.0, red_at=None, red_frame
         a = rng.uniform(0, 2 * math.pi)
         r = rng.uniform(r0, r1)
         x, y = r * math.cos(a), r * math.sin(a)
-        if y < -40 and abs(x) < 70 + (-y - 40) * 0.5:              # an open avenue in front of the stair (cameras)
-            continue
+        if -195 < y < -40 and abs(x) < 70 + (-y - 40) * 0.5:       # an open avenue in front of the stair (cameras);
+            continue                                               # past it, the far skyline Giga looks out on
         w, d, h = rng.uniform(12, 30), rng.uniform(12, 30), rng.uniform(25, 110)
         towers.append(sets3.box('shrine_tower%d' % k, (w, d, h), (x, y, z_street + h / 2), sets3.facade_material(k), c))
         k += 1
