@@ -1,44 +1,44 @@
 {
- "t": 1796298955,
+ "t": 1796299921,
  "market": {
   "BTC": {
-   "px": 52582.0,
-   "prev": 60015.0,
-   "funding": -3.59,
+   "px": 51810.0,
+   "prev": 60050.0,
+   "funding": -3.0,
    "support": 55906.0,
-   "vs_support": -0.0595,
+   "vs_support": -0.0733,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1523.5,
-   "prev": 1681.3,
+   "px": 1498.0,
+   "prev": 1683.7,
    "funding": 10.95
   },
   "SOL": {
-   "px": 64.339,
-   "prev": 72.523,
-   "funding": 10.95,
+   "px": 63.108,
+   "prev": 72.599,
+   "funding": 2.4,
    "support": 64.6472,
-   "vs_support": -0.0048,
+   "vs_support": -0.0238,
    "next": 49.3514
   },
   "fng": 13,
   "realized": 52965,
   "realized_date": "2026-11-29",
-  "mvrv": 0.993
+  "mvrv": 0.978
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.993 (BTC $52,582 vs realized $52,965)"
+   "MVRV 0.978 (BTC $51,810 vs realized $52,965)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -3.6%/yr"
+   "BTC funding -3.0%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +2.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    true,
-   "SOL $64.34 vs support $64.65 (-0.5%)"
+   "SOL $63.11 vs support $64.65 (-2.4%), next support $49.35 (-22%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $52,582.00 vs support $55,906.00 (-5.9%), next support $40,629.00 (-23%)"
+   "BTC $51,810.00 vs support $55,906.00 (-7.3%), next support $40,629.00 (-22%)"
   ]
  },
  "news": {
@@ -59,9 +59,7 @@
   "Capitulation": [
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019"
   ],
-  "Dip buying": [
-   "google news: Why is Bitcoin price down today despite $190M in ETF inflows?"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin Whale Transactions Hit 10-Month High as Santiment Sees Early Signs of Recovery"
   ],
@@ -170,6 +168,24 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796299921,
+   "mvrv": 0.978,
+   "btc": 51810.0,
+   "sol": 63.108,
+   "fund_btc": -3.0,
+   "fund_sol": 2.4,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 1,
     "Short squeeze / relief": 1
    }
   }
