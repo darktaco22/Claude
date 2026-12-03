@@ -1802,3 +1802,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   much faster shadow stream measures the Homma phase gate (none of the 41 finished shadows had a usable topic age).
 - No finder change this cycle: the 02:03 lab found the misses are stories outside our feeds; sweep finds since: VAULT (GameStop
   Game Informer Vault, 7 articles), AUDIOTWIN (Spotify Wrapped), BAPLE (Buffett), GORK/GROKLET/AI/AGI (AI wave).
+
+## 12-03 audit 03:48
+- Watchdogs: trader running; tracker ran 03:47. audit.py: the same 6 known items (Jellykit re-buys by design, see 02:49).
+- Code since 02:49: backup.py (atomic writes, hourly gzip backups: first written 03:35, restore tested), topic_age_h on buys,
+  crowd-phase tag on shadows. Reviewed: no money path changed; a fresh start can't overwrite history (unreadable state without a
+  good backup stops the trader). No errors in the last 300 events. Clean.
