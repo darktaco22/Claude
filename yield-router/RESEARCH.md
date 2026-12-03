@@ -1733,3 +1733,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change: DIP stop −0.30, size ×⅔, so the $ at risk per stop-out is unchanged. Open BUFFETT / Huss keep −20% (bought at full size). n=6 is small:
   re-check after the next 20 real dip buys, and go back to −20% if the wider stop does worse.
 - audit 23:55: no code bugs. Operator day -$25.33: JUP zone long stopped at 0.2286 (2x, ~$200 notional, -5.2%) = -$10.44, math checked. Also the NVDA trend long (-2%), earlier hedged-farm losses, and the 06:00 glitch (credited). The zone MED (-$10.22 over 5 trades) is that one JUP stop plus 4 profit-lock closes of -$0.09 to +$0.49. Fast-farm churn already fixed at 22:10. Trader running (worst loop 58s); tracker ran 23:18.
+
+- 12-03 00:15: false link 'Callout or he dies' (Jimmy) -> topic 'actor dies' via the stem 'dies'. dies / died / dead / death / dying / rip are now GENERIC (a death story still links through the person's name: 'RIP Warren Buffett' -> warren buffett). Dropped from the watch before any buy. Super Model (SM, first linker-sweep find, first trade on the new dip rule) closed +$10.93 in 7 min.
