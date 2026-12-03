@@ -1,44 +1,44 @@
 {
- "t": 1796299921,
+ "t": 1796300885,
  "market": {
   "BTC": {
-   "px": 51810.0,
-   "prev": 60050.0,
-   "funding": -3.0,
+   "px": 51881.0,
+   "prev": 59943.0,
+   "funding": 0.81,
    "support": 55906.0,
-   "vs_support": -0.0733,
+   "vs_support": -0.072,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1498.0,
-   "prev": 1683.7,
+   "px": 1509.6,
+   "prev": 1681.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 63.108,
-   "prev": 72.599,
-   "funding": 2.4,
+   "px": 63.132,
+   "prev": 72.424,
+   "funding": 0.86,
    "support": 64.6472,
-   "vs_support": -0.0238,
+   "vs_support": -0.0234,
    "next": 49.3514
   },
   "fng": 13,
   "realized": 52965,
   "realized_date": "2026-11-29",
-  "mvrv": 0.978
+  "mvrv": 0.98
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.978 (BTC $51,810 vs realized $52,965)"
+   "MVRV 0.980 (BTC $51,881 vs realized $52,965)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -3.0%/yr"
+   "BTC funding +0.8%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.4%/yr"
+   "SOL funding +0.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,18 +46,20 @@
   ],
   "SOL at or under its near support": [
    true,
-   "SOL $63.11 vs support $64.65 (-2.4%), next support $49.35 (-22%)"
+   "SOL $63.13 vs support $64.65 (-2.3%), next support $49.35 (-22%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $51,810.00 vs support $55,906.00 (-7.3%), next support $40,629.00 (-22%)"
+   "BTC $51,881.00 vs support $55,906.00 (-7.2%), next support $40,629.00 (-22%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019"
+   "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
+   "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
+   "google news: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
@@ -186,6 +188,24 @@
    ],
    "news": {
     "Capitulation": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796300885,
+   "mvrv": 0.98,
+   "btc": 51881.0,
+   "sol": 63.132,
+   "fund_btc": 0.81,
+   "fund_sol": 0.86,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 3,
     "Short squeeze / relief": 1
    }
   }
