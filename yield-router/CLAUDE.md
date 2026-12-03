@@ -232,3 +232,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   >= 3 decisions. Thin data never changes a decision.
 - Key tools: fast_replay.py (replay the fast watch on runners), theme_linker.py, narrative_scan.py, runner_postmortem.py,
   shadow.py (`segments`, `blocked`), blind_test.py (no-tool decision tests), longterm_allocator.py, rotation_backtest.py.
+- Owner 12-03 on evergreen themes (Elon, AI, gaming, memes, animals, Toly, Alon, pump.fun): "can pump randomly. It really
+  just depends on the attention associated to it. View count, likes, repost, etc." They have no topic age, so the 6h
+  fresh-story rule does not apply. TODO (next cycle): record the trigger's engagement (views, likes, reposts, article
+  count, post/article age) on every evergreen buy and shadow; learner scores evergreen buys by attention level.
+  Measurement only; propose a threshold to the owner when the data shows one.
