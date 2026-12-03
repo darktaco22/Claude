@@ -1813,3 +1813,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Watchdogs: trader running; tracker ran 03:47 (61 min, no dispatch). Backups refreshed 04:35. audit.py: the same 6 known items.
 - No code changes since 03:48; no errors in the last 300 events. Trades checked: Pump Wrapped stop -31% and VAULT stop -33% filled
   at their -30% stop within one 30 s check (no gap); fast farm research twin day-locked 04:24 (+$0.91 kept vs +$7.23 best), as designed. Clean.
+
+## 12-03 05:00 note for the next improvement cycle: dip buys falling through
+- Real dip buys since the 23:30 rule change (-30% stop, 2/3 size): TWIN +17.47, Super Model +10.93, UNCRUSTABLES +4.99,
+  BUFFETT -17.81, Omni -12.31, Omni re-buy -9.42 (5 min after entry), VAULT -9.61 (7 min), Pump Wrapped -9.02; net -24.78, 3/8 won.
+  Warren open. Several stops hit within minutes: the "20% under the peak" fill often lands mid-fall, not at a dip.
+- Re-buys after a stop (2h rule): Omni -9.42, Jellykit -7.95 then +5.78.
+- To test with replays / shadows before changing (needs evidence): (a) fill only when the price has stopped falling (e.g. last
+  1-2 checks flat or up) after reaching 20% under the peak; (b) a deeper re-entry bar or longer wait after a stop-loss on the same coin;
+  (c) the crowd-phase split of these buys. The planned full review is at 20 real dip buys (now 9).
