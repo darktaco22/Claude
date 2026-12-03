@@ -1963,3 +1963,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   coin-age / state lessons. Trader restarted 10:10.
 - Huss (topic 18.7h, crowd) stopped -$8.70: crowd phase now 13 trades, 0 won, about -$152. NIO 09:28 +$12.54 (rule: 3 trades,
   about +$18.90 net).
+
+## 12-03 audit 10:48
+- Clean. Trader running (restarted 10:07 for the lesson_blocked shadows; 5 recorded so far); tracker ran 09:58. audit.py: 9
+  items, one new: 7SL2VnfY traded 3 times in 24h = NIO, the owner's SOL-down coin, bought on 3 separate SOL drops (-$7.14,
+  +$13.50, +$12.54): the rule as designed, not churn. Others as before. No errors in the last 300 events or trader output.
+- Code since 09:48: lead_watch shadows learner skips (try/except, cap 150, SH checked). Reviewed: no live-trading effect.
