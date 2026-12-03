@@ -1,81 +1,42 @@
-# Decision journal (updated 12-02 23:22 UTC)
+# Decision journal (updated 12-03 00:08 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-02): $ per book
+## Today (2026-12-03): $ per book
 
 | Book | $ today |
 |---|---|
-| experiment unhedged | +34.34 |
-| experiment trend_lp | +10.16 |
-| operator attention (5 min) | +9.53 |
-| carry book | +5.48 |
-| experiment spread3 | +1.38 |
-| fast farm (5 min) | -1.69 |
-| experiment fast_switch | -3.42 |
-| short-term (closed trades) | -13.40 |
-| operator (all) | -25.33 |
+| (none yet) | |
 
 ## Today's closed decisions, best first
 
-- +32.08  fast farm (5 min): ANT-USDC LP (unhedged) held 4.2h, fees +1.68 (exit: switched to ANT-USDC)
-- +17.32  experiment unhedged: BRK.Bx-SOL LP (unhedged) held 1.3h (exit: closed (rebuilt from hourly state))
-- +17.32  experiment trend_lp: BRK.Bx-SOL LP (unhedged) held 1.3h (exit: closed (rebuilt from hourly state))
-- +15.15  operator attention (5 min): ANT-USDC LP (unhedged) held 1.7h, fees +0.81 (exit: switched to ANT-USDC)
-- +10.69  experiment unhedged: ANT-USDC LP (unhedged) held 13.0h, fees +7.14 (exit: switched to ANT-USDC)
-- +9.47  fast farm (5 min): ANT-USDC LP (unhedged) held 4.7h, fees +3.39 (exit: day profit lock (day +$3.87 vs best +$10.89))
-- +3.96  operator attention: BRK.Bx-SOL LP + SOL short held 3.8h, fees +1.75 (exit: closed (rebuilt from hourly state, approx: last hourly mark))
-- +1.46  experiment trend_lp: ANT-USDC LP (unhedged) held 1.0h, fees +4.46 (exit: switched to ANT-USDC)
-- +0.49  operator trades: zone long JUP (exit: profit lock)
-- -0.09  operator trades: zone short ETH (exit: profit lock)
-- -0.09  operator trades: zone long ZEC (exit: profit lock)
-- -0.09  operator trades: zone long JUP (exit: profit lock)
-- -0.31  operator hedged: SOL-HYPE LP + hedge held 2.6h, fees +0.02 (exit: closed (rebuilt from hourly state, approx: last hourly mark))
-- -0.37  experiment trend_lp: MET-SOL LP (unhedged) held 3.0h, fees +0.14 (exit: switched to SOL-HYPE)
-- -0.39  experiment spread3: ZEC-USDC LP + hedge held 12.0h, fees +0.39 (exit: switched to ANT-SOL)
-- -0.67  operator attention: BRK.Bx-SOL LP (unhedged) held 1.3h (exit: closed (rebuilt from hourly state, approx: last hourly mark))
-- -0.68  operator attention: ANT-USDC LP (unhedged) held 1.6h (exit: closed (rebuilt from hourly state, approx: last hourly mark))
-- -0.79  experiment fast_switch: ANT-USDC LP + hedge held 1.0h, fees +3.57 (exit: switched to ANT-USDC)
-- -0.95  operator hedged: ZEC-USDC LP + hedge held 5.1h, fees +0.18 (exit: closed (rebuilt from hourly state, approx: last hourly mark))
-- -0.97  experiment fast_switch: ANT-USDC LP + hedge held 12.0h, fees +1.59 (exit: switched to SOL-HYPE)
-- -1.37  experiment spread3: ANT-SOL LP + hedge held 1.0h, fees +0.09 (exit: switched to SPCX-SOL)
-- -1.37  experiment spread3: SPCX-SOL LP + hedge held 1.0h, fees +0.07 (exit: switched to ANT-USDC)
-- -1.78  operator attention (5 min): ANT-USDC LP (unhedged) held 7.4h, fees +6.32 (exit: switched to ANT-USDC)
-- -2.04  operator attention: SOL-HYPE LP + SOL short held 1.0h (exit: handed to the 5-minute farm)
-- -4.07  fast farm (5 min): PUMP-SOL LP + SOL short held 0.0h (exit: day profit lock (day +$0.68 vs best +$10.89))
-- -4.19  experiment fast_switch: SOL-HYPE LP + hedge held 1.0h, fees +0.13 (exit: switched to ANT-USDC)
-- -6.41  experiment trend_lp: ZEC-USDC LP (unhedged) held 8.7h, fees +1.13 (exit: closed (rebuilt from hourly state))
-- -6.45  experiment trend_lp: SOL-HYPE LP (unhedged) held 1.0h, fees +0.17 (exit: switched to ANT-USDC)
-- -7.60  fast farm (5 min): ANT-USDC LP (unhedged) held 0.3h, fees +0.36 (exit: switched to ANT-USDC)
-- -10.44  operator trades: zone long JUP (exit: stop)
-- -13.40  short-term: Huss (narrative) (exit: stop-loss -27%)
-- -15.22  fast farm (5 min): ANT-USDC LP (unhedged) held 0.8h, fees +4.03 (exit: switched to ANT-USDC)
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +9.36  experiment unhedged: ANT-USDC for 8.4h, fees so far +8.50
-- +9.14  experiment trend_lp: ANT-USDC for 8.4h, fees so far +8.30
-- +4.48  experiment fast_switch: ANT-USDC for 8.4h, fees so far +6.58
-- +4.12  experiment spread3: ANT-USDC for 22.4h, fees so far +4.22
-- +1.49  experiment spread3: ANT-USDC for 8.4h, fees so far +2.19
-- +0.87  experiment spread3: SOL-HYPE for 22.4h, fees so far +0.84
-- +0.00  operator trades: zone short ZEC
-- -3.84  operator attention (5 min): ANT-USDC for 0.8h, fees so far +0.74
-- -6.53  operator trades: trend long xyz:NVDA
+- +8.34  experiment unhedged: ANT-USDC for 9.1h, fees so far +8.93
+- +8.15  experiment trend_lp: ANT-USDC for 9.1h, fees so far +8.72
+- +4.78  experiment fast_switch: ANT-USDC for 9.1h, fees so far +6.91
+- +4.28  experiment spread3: ANT-USDC for 23.1h, fees so far +4.40
+- +1.59  experiment spread3: ANT-USDC for 9.1h, fees so far +2.30
+- +0.90  experiment spread3: SOL-HYPE for 23.1h, fees so far +0.89
+- -0.06  operator trades: zone short ZEC
+- -5.02  operator attention (5 min): ANT-USDC for 1.6h, fees so far +1.31
+- -7.04  operator trades: trend long xyz:NVDA
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 1 | +34.34 | +34.34 | 1/1 | +34.34 |
-| experiment trend_lp | 1 | +10.16 | +10.16 | 1/1 | +10.16 |
-| operator attention (5 min) | 1 | +9.53 | +9.53 | 1/1 | +9.53 |
-| carry book | 1 | +5.48 | +5.48 | 1/1 | +5.48 |
-| experiment spread3 | 1 | +1.38 | +1.38 | 1/1 | +1.38 |
+| experiment unhedged | 1 | +33.33 | +33.33 | 1/1 | +33.33 |
+| experiment trend_lp | 1 | +9.16 | +9.16 | 1/1 | +9.16 |
+| operator attention (5 min) | 1 | +8.35 | +8.35 | 1/1 | +8.35 |
+| carry book | 1 | +5.98 | +5.98 | 1/1 | +5.98 |
+| experiment spread3 | 1 | +1.69 | +1.69 | 1/1 | +1.69 |
 | fast farm (5 min) | 1 | -1.69 | -1.69 | 0/1 | -1.69 |
-| experiment fast_switch | 1 | -3.42 | -3.42 | 0/1 | -3.42 |
+| experiment fast_switch | 1 | -3.12 | -3.12 | 0/1 | -3.12 |
 | short-term (closed trades) | 2 | -12.27 | -6.13 | 1/2 | -13.40 |
-| operator (all) | 1 | -25.33 | -25.33 | 0/1 | -25.33 |
+| operator (all) | 1 | -25.91 | -25.91 | 0/1 | -25.91 |
 
 ## Which kinds of decision pay (all closed decisions)
 
