@@ -148,10 +148,13 @@ def city_ring(c, z_street, rng, n=80, r0=110.0, r1=280.0, red_at=None, red_frame
             continue                                               # past it, the far skyline Giga looks out on
         w, d, h = rng.uniform(12, 30), rng.uniform(12, 30), rng.uniform(25, 110)
         towers.append(sets3.box('shrine_tower%d' % k, (w, d, h), (x, y, z_street + h / 2), sets3.facade_material(k), c))
+        towers[-1]['r'] = r                                        # (box() bakes the position into the mesh)
         k += 1
     if red_at is not None:
-        for k in range(4):                                         # tint the four facade materials over red_frames
-            m = sets3.facade_material(k)
+        # every tower has its own facade material: tint each one, the far blocks first, the red sweeping in towards
+        # the shrine over red_frames (each block takes a third of that to turn)
+        for t in towers:
+            m = t.active_material
             nt = m.node_tree
             b = nt.nodes['Principled BSDF']
             tx = next(n for n in nt.nodes if n.type == 'TEX_IMAGE')
@@ -161,7 +164,9 @@ def city_ring(c, z_street, rng, n=80, r0=110.0, r1=280.0, red_at=None, red_frame
             mix.inputs['B'].default_value = (1.0, 0.08, 0.05, 1)
             nt.links.new(tx.outputs['Color'], mix.inputs['A'])
             nt.links.new(mix.outputs['Result'], b.inputs['Emission Color'])
-            for f, v in ((red_at, 0.0), (red_at + red_frames, 1.0)):
+            far = (t['r'] - r0) / (r1 - r0)                          # 0 near .. 1 far
+            s0 = red_at + int((1.0 - far) * red_frames * 0.67)
+            for f, v in ((s0, 0.0), (s0 + red_frames // 3, 1.0)):
                 mix.inputs['Factor'].default_value = v
                 mix.inputs['Factor'].keyframe_insert('default_value', frame=f)
     return towers
