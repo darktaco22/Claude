@@ -1948,3 +1948,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $1,064.09 (+$49.62, best book); trend_lp $994.60 (-$4.18 after the HYPE drop); spread3 $1,004.21; fast_switch $992.32;
   BRK.Bx attention LP $1,042.99 (+4.3%, best +7.9%; Buffett still the #1 topic so no take-profit; lock at +4.0% is close).
 - Trader restarted 09:38 (shadow + carry_variants).
+
+## 12-03 audit 09:48
+- Clean. Trader running (restarted 09:38); tracker ran 08:38 (70 min, under the 75-min dispatch line). audit.py: the same 8 items;
+  the two day-lock churn flags (trend_lp SOL-HYPE, fast farm PUMP-SOL) are the bug fixed at 09:33 and will age out.
+- Reviewed the 09:33 code: shadow runner variants join open shadows (119 of 120 have them), keep a shadow open up to 48h (path
+  capped at 2000 points, the no-route rule already allows 49h); carry_variants entry check uses dk/dpk/v0/val defined earlier in
+  step(). No errors in the last 300 events or the new trader output.
