@@ -498,17 +498,21 @@ def launch_watch(S):
             w = [x for x in words(a) if x not in LAUNCH_SKIP]
             if w and (len(w) > 1 or len(w[0]) >= 4): keys.append((i + 1, tp, w))
     LW = {m: v for m, v in (S.get('launch_matches') or {}).items() if t0 - v['t'] < LAUNCH['max_age_m'] * 60}
+    # every launch already matched (kept or dropped by the 3-per-topic cap): 12-03 the cap dropped older quantum launches,
+    # which were then re-matched and re-logged every minute (448 events) and kept flipping in and out of the watch
+    seen = {m: t for m, t in (S.get('launch_seen') or {}).items() if t0 - t < LAUNCH['max_age_m'] * 60}
     for m, v in snap['new'].items():
         age = (t0 - v['t']) / 60
-        if m in LW or not (LAUNCH['min_age_m'] <= age <= LAUNCH['max_age_m']): continue
+        if m in LW or m in seen or not (LAUNCH['min_age_m'] <= age <= LAUNCH['max_age_m']): continue
         nw = set(words(v['name'])) | set(words(v['sym'])); flat = ''.join(words(v['name'])) + ' ' + ''.join(words(v['sym']))
         for rank, tp, w in keys:
             if all(x in nw for x in w) or (len(w) > 1 and ''.join(w) in flat):
                 if not set(w) & set(words(tp)):        # alias-only (no topic word in the name): the linker must confirm it,
                     try:                               # like the scan does ('Wrapped Coin' != Spotify Wrapped, 12-02)
                         import theme_linker
-                        if not theme_linker.link([dict(mint=m, sym=v['sym'], name=v['name'])], [tp]).get(m): break
+                        if not theme_linker.link([dict(mint=m, sym=v['sym'], name=v['name'])], [tp]).get(m): seen[m] = t0; break
                     except Exception: break
+                seen[m] = t0
                 LW[m] = dict(t=t0, mint=m, sym=v['sym'] or v['name'][:12], topic=tp, rank=rank, strength=1,
                              why=f"new pump.fun launch '{v['name']}' named after '{' '.join(w)}'")
                 event(S, f"launch watch: {v['name']} ({v['sym']}) launched {age:.0f} min ago, named after #{rank} '{tp}'")
@@ -516,7 +520,7 @@ def launch_watch(S):
     keep, per = {}, {}
     for m, v in sorted(LW.items(), key=lambda kv: (kv[1]['rank'], -kv[1]['t'])):   # max 3 per topic (12-02: Buffett copies filled the list)
         if per.get(v['topic'], 0) < 3 and len(keep) < LAUNCH['max_watch']: keep[m] = v; per[v['topic']] = per.get(v['topic'], 0) + 1
-    S['launch_matches'] = keep
+    S['launch_matches'] = keep; S['launch_seen'] = seen
 
 
 def lead_watch(S):

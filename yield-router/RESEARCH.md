@@ -2005,3 +2005,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since 10:48: turn_watch.py and live_paper.turn_watch_tick. Watch-and-report only (no orders, no state the traders
   read), runs in a daemon thread with try/except, history capped at 300. live/turn_watch.json already shows the 12-02
   realized price (MVRV 0.999), so no restart needed. No errors in the last 300 events or trader output.
+
+## 12-03 improvement cycle 12:34
+- Trades since 09:33: none closed; 5 open (GROKTIMUS, paws, MUTTS, INFINITE +11%, SLOP -17%). Trader $854.38 (-$145.62).
+  Tracker ran 11:29 (no dispatch).
+- Bug fixed (live_paper.launch_watch): the 3-per-topic cap dropped older quantum launches from launch_matches, and the
+  next minute they matched again: 448 repeat events and older launches flipping in and out of the lead watch. Now
+  every matched launch (and every alias-only launch the linker rejects, which also re-asked the model each minute) is
+  remembered in S['launch_seen'] for 3h. $ impact: none directly (noise, wasted linker calls). Trader restarted.
+- Crowd phases unchanged: birth 9 trades +$40.45 (67% won); rising 1 -$8.12; crowd 13 trades, 8 coins, 0 won,
+  -$151.86. Proposal (skip or 1/3 size in the crowd phase) still awaits the owner's OK.
+- Learner blocks: ages 1-6h (9, -$44.45) and 6-24h (9, -$74.48) avoid; trend state 'confirmed' (11, 0 won,
+  -$132.62). The quantum runners they blocked (QI +273%, q/acc +7,345%, PQC +174%, QUANT +130%, Anthropic +1,347% in
+  6h) have 0 finished lesson_blocked shadows yet, so no change: too little evidence.
+- Shadow segments: no qualifying rule.
+- Long-term: coin books $1,087.33 from $1,100; operator $989.55 (12-03 +$10.48, $1 met); carry experiments: unhedged
+  $1,065.40 (+$46.16/day), spread3 +$4.40/day, fast_switch -$2.66/day, trend_lp -$3.80/day. BRK.Bx attention LP is
+  closed (out at $1,028.32 since the 09:00 profit lock).
+- Carry book $992.60, day -$13.38: the hedged ANT-USDC LP lost about $4 in each of three 2-hour steps as ANT fell
+  (half-hedge gamma loss larger than the -12% hedging-loss estimate), then switched to SOL-HYPE at 10:00. Not a code
+  bug: the -0.5% safety exit is measured from entry, so the +$6 gained on 12-02 was given back before it fired.
+  Rule question for evidence (not changed): measure the safety exit from the peak since entry, or extend the owner's
+  daily profit lock (12-02, "every pool book") to carry_book.py, which it does not cover today.
