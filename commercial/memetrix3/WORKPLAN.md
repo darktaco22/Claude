@@ -85,6 +85,12 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (79): sequence 4 verified in test frames: the Exchange shows at the end of the street (camera clip
+  fixed), the hand lands on Wojak's shoulder (he now sits at the south end of the bench: JeanWhale's straight arm
+  was 25 cm short from past the armrest), the crowd comes out of doors within 50 m, the key is 2.6x (a speck at
+  life size). Decision: the crowd mostly walks the sidewalks in the wide; readable, left as is. Bundled
+  capitulation.blend (111 MB) onto claude/mx3-bundle; render workers r9-r12 dispatched (518 film frames, 720p/32).
+  NEXT: sequence 5, the Sky Docks dogfight (set + airships), while the workers render; stitch 3+4 when done.
 - 2026-12-03 (78, autopilot 14:11): all 25 remaining lines voiced (cold open, 4-7, post-credits; new voices wojak,
   toshi, whale, mom); the voices worker's Chatterbox takes merged (37 lines). Sequence 4 started: street3.py (the
   modular facade kit assembled into 3 m bays, dawn sky, steam, THE EXCHANGE) + scene3_capitulation.py + sfx. Test
