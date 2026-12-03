@@ -1919,3 +1919,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   PQCWALLET 742zTjjB (sold +48%/+28% within 2 min, +$10.48) is +1,403% 6h. The QI/Q-Cat/BUFFETT runners in the sweep are
   other mints with the same names. Unlinked runner: Qoomer (QOOMER) +959% 6h / +1,369% 1h, mcap $28k: possible quantum play,
   for the trend lab. Main evidence for the 09:33 runner-share shadow test.
+
+## 12-03 audit 08:48
+- Clean. Trader running (relaunched 08:26 after its normal 2h chunk, exit 3); tracker ran 08:38. audit.py: the same 8 explained
+  items. No errors in the last 300 events or the new trader output. No code changes since 06:36.
