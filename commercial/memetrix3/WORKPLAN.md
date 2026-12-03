@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (71, autopilot 07:11): shrine VO: a30/g30/a31/g31/j30 (Kokoro) + Giga's voice (am_onyx, slow), new
+  emotions reverent/curious/menace and emo_fx.double (Jeanwhale's detuned second voice, under the comms filter);
+  the voice worker is re-performing them with Chatterbox. Plan for scene3_shrine.py: dialogue on the flat plaza (the
+  choreo grounding holds), the climb in wides (step-level feet not visible), the stair fight on the plaza with bears
+  charging up the stair and Giga's punch sending one tumbling down the steps on a keyed path; review.py on it.
 - 2026-12-03 (70): shrine stair verified: the up-stair view (neon step edges climbing to the pagoda, posts and
   ads, rain) is the sequence's hero angle; establishing shot shows the stair up the plinth. Rain drops lengthened
   (0.6 m x 2.5 mm) to read as streaks. NEXT: VO a30/g30/a31/g31/j30 (expressive), place the crew + Giga/Moodeng,
