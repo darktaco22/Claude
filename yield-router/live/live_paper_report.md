@@ -1,19 +1,17 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 28.3 h. Updated 12-03 00:33 UTC.
+Started 12-01 20:14 UTC, running 31.3 h. Updated 12-03 03:34 UTC.
 
-**Value $881.27** (P&L -118.73 net of $0 deposits): working $615.79, banked $36.22, 6 open, lending interest $0.14. Closed trades 23, won 6 (26%), realized $-119.24.
-Market: SOL $72.13 vs 20-day avg $72.23 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)
-Last scan: 16 legit coins, market cold; 932 narrative coins, 3 pass. Topics: trump, warren buffett, nvidia, supreme court, openai, huang, chi mcbride, anthropic, binance, boston public
+**Value $874.35** (P&L -125.65 net of $0 deposits): working $656.72, banked $61.87, 4 open, lending interest $0.15. Closed trades 30, won 9 (30%), realized $-119.67.
+Market: SOL $70.50 vs 20-day avg $72.11 (DOWN); memecoins trending in 48h: 3 (BOME, TRUMP, kBONK)
+Last scan: 15 legit coins, market cold; 858 narrative coins, 3 pass. Topics: warren buffett, chi mcbride, berkshire hathaway, michael caine, nvidia, jensen huang, supreme court, kalshi, anthropic, binance
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SIB | narrative | 12-02 01:15 | $25 (half sold) | +10.0% | topic 'viral X post' (viral linked X post) |
-| ZEC | narrative | 12-02 03:08 | $49 | -4.5% | topic 'zcash' (name) |
-| GROKTIMUS | viral | 12-02 14:24 | $39 | -5.7% | viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,334 |
-| LINK | narrative | 12-02 00:51 | $49 | -0.8% | topic 'chainlink' (name) |
-| Huss | narrative | 12-02 22:42 | $47 | -4.1% | topic 'huss' (name) [dip entry: -21% from its peak, +11% vs the signal |
-| Jellykit | second wave | 12-02 23:43 | $24 | +1.5% | second run of a mega-viral coin: viral X post: Jellykit (Jellykit) lin |
+| GROKTIMUS | viral | 12-02 14:24 | $39 | +9.5% | viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,334 |
+| Huss | narrative | 12-02 22:42 | $47 | -13.0% | topic 'huss' (name) [dip entry: -21% from its peak, +11% vs the signal |
+| Warren | top story | 12-03 02:31 | $44 | +8.6% | top story #2 'warren buffett': Warren Currency (Warren) narrative 3/3  |
+| PUMP | trend watch | 12-03 02:49 | $29 | -18.3% | trend watch #14 'spotify': Pump Wrapped (PUMP) narrative 1/3 (linker:  |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -40,68 +38,73 @@ Last scan: 16 legit coins, market cold; 932 narrative coins, 3 pass. Topics: tru
 | BUFFETT | top story | 2.19h | $-9.33 | stop-loss -20% |
 | SM | trend watch | 0.12h | $+10.93 | trailing stop +32% |
 | UNCRUSTABLES | second wave | 0.13h | $+4.99 | trailing stop +15% |
+| BUFFETT | trend watch | 0.01h | $-17.81 | stop-loss -49% |
+| LINK | narrative | 24.02h | $-0.49 | time limit 24h |
+| SIB | narrative | 24.03h | $+8.65 | time limit 24h |
+| TWIN | trend watch | 0.13h | $+17.47 | trailing stop +57% |
+| Omni | trend watch | 0.31h | $-12.31 | stop-loss -43% |
+| Jellykit | second wave | 2.81h | $+5.78 | trailing stop +18% |
+| ZEC | narrative | 24.03h | $-1.72 | time limit 24h |
 
 ## Events
 
-- 12-02 23:58 launch watch: Anthropic | Official Team (Anthropic) launched 16 min ago, named after #5 'anthropic'
-- 12-02 23:58 launch watch: Anthropic | Official Team (Anthropic) launched 16 min ago, named after #5 'anthropic'
-- 12-02 23:58 launch watch: Anthropic | Official Team (Anthropic) launched 16 min ago, named after #5 'anthropic'
-- 12-02 23:58 launch watch: Anthropic | Official Team (Anthropic) launched 15 min ago, named after #5 'anthropic'
-- 12-02 23:58 launch watch: Anthropic | Official Team (Anthropic) launched 14 min ago, named after #5 'anthropic'
-- 12-02 23:58 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +18.9% 5m, +-69% 1h, mcap $171,335: liquidity $14,602 < $17,133
-- 12-02 23:59 live paper session start (value $868.68)
-- 12-03 00:00 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +20.2% 5m, +-71% 1h, mcap $172,558: liquidity $14,763 < $17,256
-- 12-03 00:00 BUY trend watch SM $29 at 2.20838e-05 (impact 2.97%) - trend watch #5 'AI wave (artificial intelligence)': Super Model (SM) narrative 1/3 (linker: Site riffs on AI-to-SI and LLM culture, and mentions); +23.7% 5m, +229% 1h, mcap $24,766 [dip entry: -20% from its peak, -20% vs the signal]
-- 12-03 00:01 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +43.6% 5m, +-72% 1h, mcap $175,561: liquidity $14,803 < $17,556
-- 12-03 00:02 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +1.8% 5m, +34% 1h, mcap $32,367: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:02 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +10.5% 5m, +-72% 1h, mcap $179,217: liquidity $14,969 < $17,922
-- 12-03 00:03 runner sweep: linked BUFFETT +550% 6h (named after trending topic 'warren buffett')
-- 12-03 00:03 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +1.8% 5m, +22% 1h, mcap $32,367: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:03 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +14.6% 5m, +-63% 1h, mcap $195,695: liquidity $15,811 < $19,570
-- 12-03 00:04 SELL half SM (+43% first target): $20.86 back, P&L $+6.31 banked
-- 12-03 00:05 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +1.8% 5m, +15% 1h, mcap $32,367: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:06 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +1.8% 5m, +6% 1h, mcap $32,367: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:07 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +0.5% 5m, +19% 1h, mcap $32,532: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:07 SELL all SM (trailing stop +32%): $19.17 back, P&L $+4.62 banked
-- 12-03 00:08 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +0.5% 5m, +12% 1h, mcap $32,532: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:10 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +9.3% 5m, +61% 1h, mcap $76,062: organic buys 1h $14 (need $1,521, >= sells $15)
-- 12-03 00:11 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +14.5% 5m, +66% 1h, mcap $78,146: organic buys 1h $14 (need $1,563, >= sells $15)
-- 12-03 00:12 scan #77: 16 legit coins, market cold; 932 narrative coins, 3 pass. Topics: trump, warren buffett, nvidia, supreme court, openai, huang
-- 12-03 00:12 lead watch (2 coins): Omni (hyperliquid #13, narrative 2/3), Huss (huss #19, narrative 2/3)
-- 12-03 00:12 [carry operator attention 5m] day profit lock: up $5.65 today vs a best of $16.61; sold to cash, new entries paused 1h
-- 12-03 00:13 pulse: new topic 'salesforce' (apewisdom, stocktwits, yahoo trending, mentions 74x in 24h; fading)
-- 12-03 00:13 pulse: new topic 'snowflake' (apewisdom, stocktwits, yahoo trending, mentions 6x in 24h; rising)
-- 12-03 00:13 pulse: new topic 'taylor swift' (entertainment news, google news; fading)
-- 12-03 00:13 pulse: new topic 'public actor' (entertainment news, google news; fading)
-- 12-03 00:13 pulse: new topic 'mcbride hawaii' (entertainment news, google news; rising)
-- 12-03 00:13 pulse: new topic 'actor dies' (entertainment news, google news; rising)
-- 12-03 00:13 runner sweep: linked Jimmy +229% 6h (named after trending topic 'actor dies'); Anthropic +1320% 6h (named after trending topic 'anthropic')
-- 12-03 00:13 skip trend watch #31 'actor dies': Callout or he dies (Jimmy) narrative 1/3 (named after trending topic 'actor dies'); +272.3% 5m, +272% 1h, mcap $38,637: organic buys 1h $111 (need $1,500, >= sells $15)
-- 12-03 00:13 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +14.8% 5m, +73% 1h, mcap $81,695: organic buys 1h $14 (need $1,634, >= sells $15)
-- 12-03 00:13 live paper session start (value $878.59)
-- 12-03 00:14 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +11.6% 5m, +77% 1h, mcap $83,252: organic buys 1h $14 (need $1,665, >= sells $15)
-- 12-03 00:14 BUY second wave UNCRUSTABLES $23 at 3.41658e-05 (impact 1.27%) - second run of a mega-viral coin: viral X post: Uncrustables (UNCRUSTABLES) linked post by @Dexerto 5,694,686 views / 49,285 likes "Uncrustables could soon disappear from stores as the company"; +39% 5m, +35% 1h, mcap $33,856 [dip entry: -24% from its peak, -5% vs the signal]
-- 12-03 00:15 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +11.3% 5m, +82% 1h, mcap $85,576: organic buys 1h $14 (need $1,712, >= sells $15)
-- 12-03 00:17 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +11.3% 5m, +87% 1h, mcap $87,897: organic buys 1h $14 (need $1,758, >= sells $15)
-- 12-03 00:17 pulse: new topic 'michael caine' (entertainment news, google news; fading)
-- 12-03 00:18 skip trend watch #1 'warren buffett': Buffett's $160B Legacy (BFT's Legacy) narrative 1/3 (named after trending topic 'warren buffett'); +9.5% 5m, +91% 1h, mcap $90,136: organic buys 1h $14 (need $1,803, >= sells $15)
-- 12-03 00:18 skip trend watch #5 'news: captain x': Captain X (DRAKE) narrative 1/3 (17 news articles in 72h on 'Captain X': Fortnite Event Tease); +1.4% 5m, +13% 1h, mcap $32,213: organic buys 1h $25 (need $1,500, >= sells $0)
-- 12-03 00:21 SELL half UNCRUSTABLES (+29% first target): $14.96 back, P&L $+3.34 banked
-- 12-03 00:22 skip viral X post: fat starving black (Danielle) linked post by @EndWokeness 265,393 views / 6,034 likes ""SNAP user Danielle Grant is starving"
-
-No, this is not an A"; +227% 5m, +232% 1h, mcap $17,904: organic buys 1h $338 (need $1,500, >= sells $104)
-- 12-03 00:22 SELL all UNCRUSTABLES (trailing stop +15%): $13.28 back, P&L $+1.65 banked
-- 12-03 00:24 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +37.3% 5m, +-44% 1h, mcap $154,900: liquidity $13,905 < $15,490
-- 12-03 00:26 skip viral X post: The Nvidia Spy (Alice) linked post by @WatcherGuru 3,655,827 views / 21,294 likes "JUST IN: 🇺🇸🇨🇳 US intelligence finds Nvidia $NVDA CEO Jensen "; +17% 5m, +35% 1h, mcap $9,988: organic buys 1h $0 (need $1,500, >= sells $0), post is 26 days old (not news now)
-- 12-03 00:26 launch watch: JEN HUANG (HUANGRY) launched 11 min ago, named after #6 'huang'
-- 12-03 00:26 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +68.0% 5m, +-33% 1h, mcap $166,189: liquidity $14,564 < $16,619
-- 12-03 00:27 launch watch: Anthropic | Official Team (Anthropic) launched 10 min ago, named after #8 'anthropic'
-- 12-03 00:27 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +68.9% 5m, +-65% 1h, mcap $136,330: liquidity $12,982 < $13,633
-- 12-03 00:28 launch watch: Anthropic | Official Team (Anthropic) launched 11 min ago, named after #8 'anthropic'
-- 12-03 00:28 WATCH dip trend watch BUFFETT: signal at 0.000118107, buy at or under 9.44853e-05 (20% under its peak) within 12h - trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +71.
-- 12-03 00:29 launch watch: Anthropic | Official Team (Anthropic) launched 13 min ago, named after #8 'anthropic'
-- 12-03 00:31 launch watch: Anthropic | Official Team (Anthropic) launched 14 min ago, named after #8 'anthropic'
-- 12-03 00:32 launch watch: Anthropic | Official Team (Anthropic) launched 15 min ago, named after #8 'anthropic'
-- 12-03 00:32 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +4.0% 5m, +-74% 1h, mcap $146,372: liquidity $13,519 < $14,637
-- 12-03 00:33 launch watch: Anthropic | Official Team (Anthropic) launched 16 min ago, named after #8 'anthropic'
-- 12-03 00:33 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +58.3% 5m, +-58% 1h, mcap $181,668: liquidity $15,205 < $18,167
+- 12-03 03:12 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +0.7% 5m, +18% 1h, mcap $245,794: liquidity $19,253 < $24,579
+- 12-03 03:12 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +1.9% 5m, +32% 1h, mcap $70,403: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:13 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +0.7% 5m, +13% 1h, mcap $253,391: liquidity $19,756 < $25,339
+- 12-03 03:13 skip trend watch #2 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +40.9% 5m, +30% 1h, mcap $48,651: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:13 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +2.4% 5m, +36% 1h, mcap $72,001: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:14 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +15.2% 5m, +15% 1h, mcap $262,924: liquidity $19,815 < $26,292
+- 12-03 03:14 skip trend watch #2 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +34.9% 5m, +36% 1h, mcap $52,822: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:14 skip trend watch #5 'AI wave (artificial intelligence)': artificial gooner intelligence (AGI) narrative 1/3 (linker: AGI abbreviation and 'artificial intelligence' name ); +5.6% 5m, +-28% 1h, mcap $24,947: lessons say trend watch buys lose
+- 12-03 03:14 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +1.2% 5m, +35% 1h, mcap $71,759: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:15 pulse: new topic 'michael caine' (bluesky, entertainment news; fading)
+- 12-03 03:16 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +11.1% 5m, +13% 1h, mcap $260,961: liquidity $19,771 < $26,096
+- 12-03 03:16 skip trend watch #2 'warren buffett': Warren Currency (Warren) narrative 1/3 (named after trending topic 'warren buffett'); +37.7% 5m, +49% 1h, mcap $58,233: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:16 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +1.5% 5m, +35% 1h, mcap $72,303: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:18 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +3.6% 5m, +14% 1h, mcap $262,532: liquidity $19,722 < $26,253
+- 12-03 03:18 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +2.0% 5m, +37% 1h, mcap $73,268: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:19 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +3.6% 5m, +14% 1h, mcap $262,532: liquidity $19,722 < $26,253
+- 12-03 03:19 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +3.6% 5m, +106% 1h, mcap $1,690,205: liquidity $47,586
+- 12-03 03:19 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +1.7% 5m, +35% 1h, mcap $72,987: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:20 scan #85: 15 legit coins, market cold; 858 narrative coins, 3 pass. Topics: warren buffett, chi mcbride, berkshire hathaway, michael caine, nvidia, jensen huang
+- 12-03 03:20 lead watch (2 coins): Warren (warren buffett #1, narrative 3/3), Omni (hyperliquid #12, narrative 2/3)
+- 12-03 03:20 runner sweep: linked AUDIOTWIN +884% 6h (3 news articles in 72h on 'Find My Audio Twin (Official)': How do I fi)
+- 12-03 03:21 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +3.7% 5m, +41% 1h, mcap $74,797: top holders 69%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:22 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +11.0% 5m, +-48% 1h, mcap $6,204: liquidity $2,897 < $5,000
+- 12-03 03:22 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +3.0% 5m, +38% 1h, mcap $75,414: top holders 68%, organic buys 1h $0 (need $1,508, >= sells $0)
+- 12-03 03:23 pulse: new topic 'salesforce' (apewisdom, stocktwits, yahoo trending, mentions 79x in 24h; fading)
+- 12-03 03:23 pulse: new topic 'snowflake' (apewisdom, stocktwits, yahoo trending, mentions 6x in 24h; rising)
+- 12-03 03:23 pulse: new topic 'actor chi' (bluesky, entertainment news; rising)
+- 12-03 03:23 pulse: new topic 'taylor swift' (entertainment news, google news; fading)
+- 12-03 03:23 pulse: new topic 'hawaii five-0' (entertainment news, google news; fading)
+- 12-03 03:23 pulse: new topic 'boston public' (entertainment news, google news; fading)
+- 12-03 03:23 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +5.0% 5m, +-55% 1h, mcap $6,016: liquidity $2,840 < $5,000
+- 12-03 03:23 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +2.0% 5m, +37% 1h, mcap $74,935: top holders 68%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-03 03:25 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +11.6% 5m, +-62% 1h, mcap $6,196: liquidity $2,843 < $5,000
+- 12-03 03:25 skip trend watch #5 'AI wave (artificial intelligence)': gork (GORK) narrative 1/3 (linker: Grok chatbot parody; AI chatbot meme riding the AI w); +5.9% 5m, +-39% 1h, mcap $11,406: liquidity $2,876 < $5,000
+- 12-03 03:25 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +0.9% 5m, +61% 1h, mcap $1,691,645: liquidity $47,619
+- 12-03 03:25 skip trend watch #5 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +2.9% 5m, +38% 1h, mcap $76,365: top holders 68%, organic buys 1h $0 (need $1,527, >= sells $0)
+- 12-03 03:26 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +3.1% 5m, +21% 1h, mcap $1,612,015: liquidity $46,451
+- 12-03 03:27 launch watch: Catjak Anthropic (CATJAK) launched 11 min ago, named after #9 'anthropic'
+- 12-03 03:27 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +8.3% 5m, +-54% 1h, mcap $6,513: liquidity $2,937 < $5,000
+- 12-03 03:29 launch watch: Catjak Anthropic (CATJAK) launched 12 min ago, named after #9 'anthropic'
+- 12-03 03:29 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +8.3% 5m, +-56% 1h, mcap $6,513: liquidity $2,937 < $5,000
+- 12-03 03:30 launch watch: Catjak Anthropic (CATJAK) launched 13 min ago, named after #9 'anthropic'
+- 12-03 03:30 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +5.6% 5m, +-58% 1h, mcap $6,542: liquidity $2,943 < $5,000
+- 12-03 03:31 runner sweep: linked VAULT +855% 6h (7 news articles in 72h on 'The Game Informer Vault': GameStop is aucti); BUFFETT +562% 6h (named after trending topic 'warren buffett')
+- 12-03 03:31 launch watch: Catjak Anthropic (CATJAK) launched 14 min ago, named after #9 'anthropic'
+- 12-03 03:31 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +64.7% 5m, +188% 1h, mcap $38,476: organic buys 1h $7 (need $1,500, >= sells $0)
+- 12-03 03:31 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +3.1% 5m, +-56% 1h, mcap $6,206: liquidity $2,889 < $5,000
+- 12-03 03:31 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +0.5% 5m, +5% 1h, mcap $244,179: liquidity $19,024 < $24,418
+- 12-03 03:32 launch watch: Catjak Anthropic (CATJAK) launched 16 min ago, named after #9 'anthropic'
+- 12-03 03:32 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +35.3% 5m, +221% 1h, mcap $42,858: organic buys 1h $14 (need $1,500, >= sells $0)
+- 12-03 03:32 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +3.7% 5m, +-56% 1h, mcap $6,512: liquidity $2,934 < $5,000
+- 12-03 03:32 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +7.5% 5m, +60% 1h, mcap $1,657,893: liquidity $47,125
+- 12-03 03:33 pulse: new topic 'avengers doomsday' (bluesky, entertainment news, youtube trending; noise)
+- 12-03 03:33 launch watch: Catjak Anthropic (CATJAK) launched 17 min ago, named after #9 'anthropic'
+- 12-03 03:33 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +37.5% 5m, +236% 1h, mcap $44,823: organic buys 1h $14 (need $1,500, >= sells $0)
+- 12-03 03:33 skip trend watch #5 'AI wave (artificial intelligence)': Amazon Inu (AI) narrative 1/3 (linker: Ticker AI; Amazon AI chip launch competing with Nvid); +3.0% 5m, +5% 1h, mcap $243,222: liquidity $19,013 < $24,322
+- 12-03 03:33 skip trend watch #5 'si claudia': Santa Claudia (S-CLAUDIA) narrative 1/3 (named after trending topic 'si claudia'); +4.3% 5m, +51% 1h, mcap $1,619,562: liquidity $46,815
+- 12-03 03:34 launch watch: Catjak Anthropic (CATJAK) launched 18 min ago, named after #9 'anthropic'
+- 12-03 03:34 skip trend watch #1 'warren buffett': BuffettCoin (BUFFETT) narrative 1/3 (named after trending topic 'warren buffett'); +45.8% 5m, +290% 1h, mcap $51,993: organic buys 1h $14 (need $1,500, >= sells $0)
+- 12-03 03:34 skip trend watch #5 'AI wave (artificial intelligence)': Groklet (GROKLET) narrative 1/3 (linker: Grok is an AI chatbot, part of the AI wave (0.60)); +3.0% 5m, +-58% 1h, mcap $6,738: liquidity $2,991 < $5,000

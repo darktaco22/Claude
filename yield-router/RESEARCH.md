@@ -1793,3 +1793,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Next ideas from Homma to test as shadows, evidence first: (1) a crowd-phase gate (only birth/rising topics); (2) exhaustion:
   skip a buy after three straight strong 5-min rises (Sakata's 'three soldiers' late in a run); (3) contrarian: the pump-short
   sleeve already shorts the fade after euphoria.
+
+## 12-03 improvement cycle 03:34
+- Trades since 00:33: BUFFETT -17.81, LINK -0.49, SIB +8.65, TWIN +17.47, Omni -12.31, Jellykit +5.78, ZEC -1.72 (net -0.43). Open: GROKTIMUS +9.5%, Warren +9.5%, Huss -13%, Pump Wrapped -18%.
+- Long-term: coin books $1,097.74; operator $976.64 (5-min farm in ANT-USDC); carry $1,002.51 (+2.41/day, meets $1); experiments unhedged +37.14/day, trend_lp +13.82, spread3 +2.07, fast_switch -6.63. BRK.Bx attention LP $1,069.59 (fees $78), pool still trading 91.8x its TVL a day: attention present, no exit yet.
+- Crowd phases (real trades): birth 3 trades +$16.81, rising 1 -$8.12, crowd 6 -$78.82 (0/6). Not enough for a gate.
+- Built: shadows now carry the crowd phase too (shadow.TOPIC_FIRST from live_paper; tags.topic_age_h; segments 'phase:...'), so the
+  much faster shadow stream measures the Homma phase gate (none of the 41 finished shadows had a usable topic age).
+- No finder change this cycle: the 02:03 lab found the misses are stories outside our feeds; sweep finds since: VAULT (GameStop
+  Game Informer Vault, 7 articles), AUDIOTWIN (Spotify Wrapped), BAPLE (Buffett), GORK/GROKLET/AI/AGI (AI wave).

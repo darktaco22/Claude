@@ -1065,6 +1065,7 @@ def scan(S, pre=None):
     TF = S.setdefault('topic_first', {})                # when each topic first appeared: 'as soon as it sees news' (owner 12-02)
     for t in S['topic_scores']: TF.setdefault(t['topic'], now())
     for k in [k for k, v in TF.items() if now() - v > 3 * 86400]: del TF[k]
+    import shadow as _sh; _sh.TOPIC_FIRST = TF                # crowd-phase tag on every new shadow (12-03)
     try:
         import decisions; S['short_lessons'] = decisions.learn_short(S['trades'])
         S['viral_lessons'] = decisions.learn_viral(S['trades'], SH)      # viral watch learner (owner 12-02)

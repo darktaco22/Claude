@@ -49,7 +49,9 @@ def news_tier(topic, score, viral_meme=False):
 
 def segments(tags):
     """Every segment a signal belongs to; rules can be set per segment (plan.json flow_chaser.narrative_rules)."""
-    return [f"{k}:{tags[f]}" for k, f in (('cap', 'cap_tier'), ('news', 'news_tier')) if tags.get(f)]   # early shadows have no tiers
+    out = [f"{k}:{tags[f]}" for k, f in (('cap', 'cap_tier'), ('news', 'news_tier')) if tags.get(f)]   # early shadows have no tiers
+    if tags.get('topic_age_h') is not None: out.append(f"phase:{phase(tags['topic_age_h'])}")          # crowd phase (12-03)
+    return out
 
 
 def load():
@@ -64,6 +66,13 @@ def save(S):
     os.makedirs(OUT, exist_ok=True); import backup; backup.write_json(STATE, S, indent=0)   # atomic (12-03)
 
 
+TOPIC_FIRST = {}          # set by live_paper each loop: topic -> first seen (for the crowd-phase tag)
+
+
+def phase(h):
+    return None if h is None else 'birth (<2h)' if h < 2 else 'rising (2-6h)' if h < 6 else 'crowd (6-24h)' if h < 24 else 'late (>1 day)'
+
+
 def _new_var(V):
     return dict(state='wait' if V.get('dip') or V.get('peak_dip') else 'open', base=None, wpeak=0.0, realized=0.0, left=1.0, peak=0.0, half=False, result=None, exit=None)
 
@@ -71,6 +80,8 @@ def _new_var(V):
 def add(S, key, info, buy_fill):
     """Start a shadow for signal `key` (mint). info: sym, kind, tags. buy_fill: dict(units, price) from a Jupiter quote."""
     if key in S or not buy_fill: return
+    tg = info.get('tags') or {}; tf = TOPIC_FIRST.get(tg.get('topic'))   # Homma crowd phase (owner 12-03): hours since the topic appeared
+    if tf and 'topic_age_h' not in tg: info = dict(info, tags=dict(tg, topic_age_h=round((time.time() - tf) / 3600, 1)))
     S[key] = dict(info, t=time.time(), units=buy_fill['units'], entry=buy_fill['price'], path=[],
                   v={n: _new_var(V) for n, V in VARIANTS.items()})
 
