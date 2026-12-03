@@ -2060,3 +2060,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   stale_story, room up to 200 shadows; the normal cap of 150 was full, which is why only 14 lesson_blocked shadows
   exist). Test on the saved state: quantum 8.8h -> skip, warren buffett 25h -> skip, qustream (new) -> allowed, NIO ->
   allowed. Open positions are unaffected. Trader restarted 14:06.
+
+## 12-03 14:30 entry method vs story age (owner: "it could be the entry method as well")
+- Closed trades with a topic age: dip entry + fresh (< 6h) 8 trades, 5 won, +$39.48; dip entry + late (6h+) 14 trades,
+  1 won (Warren +$9.03), -$142.82; signal entry + fresh 2 trades, -$7.15. The late losers were dip entries too, so the
+  entry method does not explain them; story age does. Keep the fresh-story rule; the stale_story shadows test entry
+  variants (signal, 10%/20% under the peak, trails) on the skipped late signals.
