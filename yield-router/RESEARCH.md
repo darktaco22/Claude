@@ -2119,3 +2119,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   only on its site (coin API 404s, and these two were not pump.fun launches). Plan for the 20:03 lab: topic related-term
   aliases for meaning links, and the linked X account's bio/posts for unlinked runners; keep only if SWOLF/SQLANA link
   and the false-link rate holds.
+
+## 12-03 improvement cycle 18:34 (minimal: owner at 99% of the weekly limit)
+- Watchdogs only; trader running, tracker checked. No changes. Planned work stays queued in CLAUDE.md (related terms, X bio,
+  theme stacking, evergreen engagement).
