@@ -197,7 +197,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   our favour." Study of Munehisa Homma: crowd emotion moves in repeating cycles; act early, be wary when everyone already agrees.
 - Every buy records topic_age_h; decisions.learn_short 'phases' (birth < 2h / rising 2-6h / crowd 6-24h / late > 1 day).
   Measured only. When a phase reaches >= 8 trades, 4 coins, 2 days and is clearly losing (or winning), propose a crowd-phase
-  gate (skip / size up) to the owner with the numbers. Ideas queued for shadow tests: exhaustion after three straight strong
+  gate (skip / size up) to the owner with the numbers.
+  OWNER 12-03 ("Skip, only fresh and new stories"): live_paper.FRESH / stale_story: no meme buy once its topic is >= 6h old
+  (crowd and late phases), checked at the signal and again at the dip fill. NIO exempt (fresh SOL drop is its trigger);
+  viral-post buys keep their own 72h post-age rule; unknown topic age is allowed. Every skipped signal is shadow-traded
+  (tag stale_story) so the rule keeps being measured. Ideas queued for shadow tests: exhaustion after three straight strong
   5-min rises; pump shorts after euphoria (already running).
 
 ## Running pieces

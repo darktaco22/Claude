@@ -153,8 +153,39 @@ DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'n
 # -30% stop +5%, 35%-under-peak entry -1%, wait-for-5%-bounce -75%. Stop -30% at 2/3 size = the same $ at risk per trade.
 
 
+FRESH = dict(max_topic_h=6, exempt=('nio',))   # owner 12-03 ("Skip, only fresh and new stories"): no buys once the story is 6h+ old
+
+
+def stale_story(S, kind, feat):
+    """Hours since the buy's topic first appeared when it is past the fresh window (crowd 6-24h / late > 1 day), else None.
+    Evidence (12-03): birth < 2h 9 trades +$40.45 (67% won); crowd 6-24h 13 trades over 8 coins, 0 won, -$151.86.
+    NIO is exempt (its trigger is a fresh SOL drop, not the age of the 'SOL falling' topic). Unknown topic age = allowed."""
+    tp_ = (feat or {}).get('topic')
+    if kind in FRESH['exempt'] or tp_ == 'viral X post': return None   # viral buys judge freshness by the post's age (72h rule)
+    tf_ = (S.get('topic_first') or {}).get(tp_)
+    h = (now() - tf_) / 3600 if tf_ else None
+    return h if h is not None and h >= FRESH['max_topic_h'] else None
+
+
+def _shadow_stale(S, kind, mint, sym, tags, h):
+    """Keep measuring what the fresh-story rule skips (its own shadow tag, room up to 200 shadows)."""
+    try:
+        import shadow
+        if SH is not None and mint not in SH and len(SH) < 200:
+            shadow.add(SH, mint, dict(sym=sym, kind=kind, tags=dict(tags or {}, stale_story=True, topic_age_h=round(h, 1))), buy_fill(mint, 50))
+    except Exception: pass
+
+
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     """Meme kinds wait for a dip (DIP); others buy now."""
+    h = stale_story(S, kind, feat)
+    if h is not None:
+        k_ = f'{mint}:{int(now() // 3600)}'
+        if k_ not in S.setdefault('stale_seen', {}):
+            event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: only fresh stories, under {FRESH['max_topic_h']}h)")
+            _shadow_stale(S, kind, mint, sym, tags, h)
+        S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
+        return
     if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):
         P = S.setdefault('pending', {})
         if mint in P or mint in S['positions'] or sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
@@ -202,6 +233,10 @@ def dip_watch(S):
 
 def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
+    h = stale_story(S, kind, feat)                 # a dip fill hours after the signal: the story may have aged past fresh
+    if h is not None:
+        event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old at the fill (owner: only fresh stories)")
+        _shadow_stale(S, kind, mint, sym, tags, h); return
     f = buy_fill(mint, usd)
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
     if f['impact'] > R['max_impact']: event(S, f'skip {sym}: price impact {f["impact"] * 100:.1f}% for ${usd:.0f} (too thin)'); return
