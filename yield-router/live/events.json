@@ -1,10 +1,20 @@
 {
- "t": 1796303943.2780552,
+ "t": 1796315245.4312592,
  "events": [
   {
    "topic": "Jensen Huang Senate hearing",
    "event": "Nvidia CEO testifies at Senate Banking Committee hearing",
    "date": "2026-12-03"
+  },
+  {
+   "topic": "Fiona the hippo",
+   "event": "Fiona celebration of life at Washington Park, 11 a.m.",
+   "date": "2026-12-05"
+  },
+  {
+   "topic": "Government funding deadline",
+   "event": "Federal funding expires; shutdown deadline before holidays",
+   "date": "2026-12-11"
   }
  ]
 }
