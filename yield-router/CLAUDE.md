@@ -237,3 +237,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   fresh-story rule does not apply. TODO (next cycle): record the trigger's engagement (views, likes, reposts, article
   count, post/article age) on every evergreen buy and shadow; learner scores evergreen buys by attention level.
   Measurement only; propose a threshold to the owner when the data shows one.
+- Owner 12-03 (GROKAMI +$88.15): "The mix of Elon and AI evergreen mixed with the quantum news today is a perfect recipe for
+  attention." Theme stacking: a coin that rides several attention streams at once (evergreen person/wave + today's fresh
+  story) draws more buyers. TODO (next lab): record how many topics a coin links to (evergreen and fresh, e.g. Grok = Elon
+  + AI) on every buy and shadow, learner table 'stack' (1 / 2 / 3+ themes, with or without a fresh story); propose sizing
+  up stacked coins to the owner once the data shows it.
