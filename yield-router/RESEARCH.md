@@ -1897,3 +1897,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   were skipped on liquidity under the floor (kept). The learner pools crowd-phase losers (Buffett, Omni) with birth-phase winners
   (quantum) in one bucket, so a losing late story can block a young winning one. For the improvement cycle: split the learner
   buckets by crowd phase (it fits the crowd-phase proposal), shadow-test first.
+
+## 12-03 08:03 trend lab
+- Scoreboard row 08:10. Biggest cause of quantum misses 07:00-08:00 is the learner gates (55 skips), then organic buys < sells
+  (41) and the liquidity floor (58, kept). Cross-tab of the gates by crowd phase: coin age 1-6h = crowd 5 trades 0 won -$53.17 /
+  birth 3 trades 1 won -$0.80; state 'confirmed' = crowd/rising only (11 trades, 0 won, -$132.62). The 'avoid' verdicts are
+  driven by crowd-phase stories, but young stories have only 3 trades, so exempting birth-phase topics isn't supported yet.
+  Not changed; revisit at >= 8 birth-phase trades (the crowd-phase proposal covers the same ground).
+- Tried: science feeds for the Tardigrade miss. Live Science (feeds.xml, 50 items), ScienceAlert, phys.org, ScienceDaily answer;
+  none carries 'tardigrade' now (the coin's own text cites an older Live Science story). Not added: it wouldn't have caught it.
+- Found (rule, for the owner/improvement cycle): the fast farm's day lock (carry_variants.step) blocks all entries for the rest of
+  the trading day once the day falls under half its peak (the 12-02 22:03 fix to stop instant lock-sells). Today it locked at
+  04:24 (day +$0.94 vs best +$7.23), so the farm is in cash while 10 of 23 pools spike (cbBTC-USDC 2.9x, ZEC-SOL 3.0x,
+  HYPE-USDC 2.1x). Candidate: after a lock, measure the rest of the day from the locked value (fresh +$5 peak), so it can farm
+  new spikes while the banked gain stays protected. Not changed: needs a replay on the pool fee history first.
+- No code changed this lab; no false-link check needed. Trader not restarted.
