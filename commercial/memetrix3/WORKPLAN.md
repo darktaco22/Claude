@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (73): cast probe: every chars.blend rig is normalised to 1.68 m -> Giga x1.6 (2.7 m, he's 'enormous'),
+  Moodeng x0.3 (a baby hippo for his knee). Knee mist 0.09 -> 0.022 (it whited out the plaza), glitch floor neon
+  x10 -> x2.5. Plaza placement reads: Giga at the door, the crew at the top of the stair. NEXT: scene3_shrine.py
+  (Giga seated on a ledge with Moodeng on his knee, the climb, a30-g31 dialogue shots, the red city, j30 on the
+  holograms), then the stair fight.
 - 2026-12-03 (72, autopilot 08:10): expressive shrine voices merged (12 lines in all now Chatterbox + emo_fx).
   g31's pause came out short: stretch the beat in the edit. Cast placement probe on the plaza running (heights of
   giga / moodeng vs the cats, Giga at the door facing the stair, the crew arriving).

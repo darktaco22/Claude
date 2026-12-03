@@ -210,7 +210,7 @@ def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
     z_street = -STEP_RISE * FLIGHTS
     # the glitch floor in front of the shrine door (top of the stair): flickering, tiles hop on random frames
     gf, gms = pm('GlitchFloor_Art', (0, lo.y + 6.0, 0.02), c=c)
-    _neon_boost(gms, 10.0)
+    _neon_boost(gms, 2.5)
     for f in range(f0, f1 + 1, 3):
         on = rng.random() < 0.22
         gf.location.z = 0.02 + (rng.uniform(0.05, 0.25) if on else 0.0)
@@ -228,8 +228,8 @@ def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
     atmos.night_sky(w, strength=0.35, glow=(0.9, 0.2, 0.55), glow_strength=1.0)   # magenta-cyan city glow
     atmos.height_fog((0, 0, z_street + 60), (600, 600, 140), z_street, density=0.004, falloff=35.0, ground=4.0,
                      colour=(0.75, 0.7, 0.9), drift=(1.5, 0.5, 0.0), coll=c)
-    atmos.height_fog((0, lo.y + 10, 0.6), (60, 50, 1.6), -0.2, density=0.09, falloff=0.5, ground=3.0,
-                     colour=(0.85, 0.85, 0.95), drift=(0.6, 0.2, 0.0), patch=0.6, coll=c, name='knee_mist')
+    atmos.height_fog((0, lo.y + 10, 0.6), (60, 50, 1.6), -0.2, density=0.022, falloff=0.45, ground=3.0,
+                     colour=(0.6, 0.62, 0.72), drift=(0.6, 0.2, 0.0), patch=0.6, coll=c, name='knee_mist')
     if rain_on:
         info['rain'] = rain(c, (0, lo.y, 0), size=(70, 90), f0=f0, f1=f1)
     info['beacons'] = atmos.aviation_lights(info['towers'], coll=c)
