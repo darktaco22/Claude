@@ -62,6 +62,9 @@ def phrases(text):
     for a, b in zip(words, words[1:]):
         if a[0].isupper() and b[0].isupper() and a.lower() not in STOP and b.lower() not in STOP:
             out.append(f'{a.lower()} {b.lower()}')
+    for w in words:                      # trend lab 12-03: sentence-case headlines hide the story in hyphenated words
+        if '-' in w:                     # ('post-quantum', 'quantum-safe', 'quantum-resistant' -> 'quantum'; NSA story missed)
+            out += [x for x in w.lower().strip("'-").split('-') if len(x) >= 5 and x not in STOP and x not in COMMON]
     return set(out)
 
 

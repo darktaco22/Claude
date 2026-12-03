@@ -1822,3 +1822,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - To test with replays / shadows before changing (needs evidence): (a) fill only when the price has stopped falling (e.g. last
   1-2 checks flat or up) after reaching 20% under the peak; (b) a deeper re-entry bar or longer wait after a stop-loss on the same coin;
   (c) the crowd-phase split of these buys. The planned full review is at 20 real dip buys (now 9).
+
+## 12-03 trend lab 05:04: hyphenated headline words (NSA post-quantum story)
+- Missed since 02:20: Quantum Ant +1,928%, Post-Quantum Cat +1,362% and +875%, Encrypted Cat +1,231%, Sentry. Story: NSA urges an
+  immediate move to post-quantum encryption (WSJ, CNBC, Reuters; Anthropic backs it). 4 headlines were in our own news feed.
+- Root cause: narrative_scan.phrases() keeps Capitalised words only; sentence-case headlines wrote 'post-quantum', 'quantum-safe',
+  'quantum-resistant', so no form reached 3 mentions ('nsa' is under the 4-letter minimum).
+- Fix: phrases() also emits the parts of hyphenated words (>= 5 letters, not STOP/COMMON). On today's 69 headlines: topics with
+  >= 3 mentions 7 -> 9 (adds quantum 4, trump 3; both real). Replay: theme_of links Quantum Ant and both Post-Quantum Cats;
+  BONECAT, MrBeast, Sentry, Encrypted Cat stay unlinked (the last two would need the linker by meaning). Kept; trader restarted.
+- Also missed: MrBeast / BeastMr (+1,100%, MrBeast testified in court over his burger venture; 18 articles in a day). Not fixed this run.
