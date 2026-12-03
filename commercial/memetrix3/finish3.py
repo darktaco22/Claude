@@ -21,6 +21,8 @@ sys.path.insert(0, HERE)
 import sfx3  # noqa: E402
 
 SEQS = [('opening', sfx3.opening), ('raid', sfx3.raid), ('roof', sfx3.roof), ('sword', sfx3.sword)]
+if os.environ.get('WITH_URSA'):
+    SEQS.append(('ursa', sfx3.ursa))
 FPS = 24
 SR = 48000
 
@@ -82,7 +84,7 @@ def main():
     sf.write(wav, mix, SR)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'a%05d.jpg'),
                     '-i', wav, '-filter_complex', '[0:v]' + GRADE + '[v]', '-map', '[v]', '-map', '1:a',
-                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('FINISHED', out, '%.1f s' % dur)
 
