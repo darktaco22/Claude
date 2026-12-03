@@ -81,7 +81,8 @@ MOVES = {
     'run': ('09_01', 0, 34, None, None),             # one run cycle (~2 strides), repeat with then()
     'wake_sit_up': ('139_18', 30, 108, None, None),  # lying on the back, then sits up (the start of getup_back)
     'lie_back': ('139_18', 0, 40, None, None),       # lying still on the back (Slerf in the hammock)
-    'stand_idle': ('56_07', 0, 90, None, None),      # standing calmly, small weight shifts (watching the screens)
+    'stand_idle': ('56_07', 0, 90, None, None),
+    'walk': ('07_01', 0, 76, None, None),          # a plain straight walk (~3.4 m for a 1.8 m actor), repeat with then()      # standing calmly, small weight shifts (watching the screens)
     # weapons (Swordcat)
     'sword_a': ('02_07', 0, 180, None, 'RightHand'),
     'sword_b': ('02_08', 0, 180, None, 'RightHand'),
