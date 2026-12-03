@@ -1,36 +1,36 @@
 {
- "t": 1796309375,
+ "t": 1796310307,
  "market": {
   "BTC": {
-   "px": 52363.0,
-   "prev": 59529.0,
+   "px": 52878.0,
+   "prev": 59308.0,
    "funding": 10.95,
    "support": 55906.0,
-   "vs_support": -0.0634,
+   "vs_support": -0.0542,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1555.7,
-   "prev": 1666.8,
+   "px": 1573.68,
+   "prev": 1661.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 65.955,
-   "prev": 71.995,
+   "px": 66.3802,
+   "prev": 71.845,
    "funding": 10.95,
    "support": 64.6472,
-   "vs_support": 0.0202,
+   "vs_support": 0.0268,
    "next": 64.6472
   },
   "fng": 13,
   "realized": 52799,
   "realized_date": "2026-12-02",
-  "mvrv": 0.992
+  "mvrv": 1.001
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.992 (BTC $52,363 vs realized $52,799)"
+   false,
+   "MVRV 1.001 (BTC $52,878 vs realized $52,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $65.95 vs support $64.65 (+2.0%)"
+   "SOL $66.38 vs support $64.65 (+2.7%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $52,363.00 vs support $55,906.00 (-6.3%), next support $40,629.00 (-22%)"
+   "BTC $52,878.00 vs support $55,906.00 (-5.4%), next support $40,629.00 (-23%)"
   ]
  },
  "news": {
@@ -58,15 +58,15 @@
   "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
-   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario",
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
-   "google news: Bitcoin Price Forecast: BTC slips to a new yearly low as crypto liquidations exceed $1.80 billion"
+   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario"
   ],
   "Dip buying": [
-   "google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?",
-   "google news: Bitcoin is down nearly 60% from its peak. Is it time to buy the dip or wait?"
+   "google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?"
   ],
-  "Short squeeze / relief": [],
+  "Short squeeze / relief": [
+   "google news: How Long Did Bitcoin Take to Recover From Its Last 3 Bear Market Lows?"
+  ],
   "Bottom talk": []
  },
  "history": [
@@ -363,6 +363,23 @@
    "news": {
     "Capitulation": 4,
     "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796310307,
+   "mvrv": 1.001,
+   "btc": 52878.0,
+   "sol": 66.3802,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
