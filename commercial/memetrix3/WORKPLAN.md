@@ -85,6 +85,82 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (77, autopilot 13:12): stair fight test frames checked twice more: cross camera raised (Giga's head was
+  cut), the pair shot moved north of them (a bear crossed the lens), glitch floor x0.35 (its white outline glared).
+  Freed 850 MB (Blender .blend1 backups of my own builds). shrine.blend + stairfight.blend packed onto
+  claude/mx3-bundle; workers dispatched at 720p/32: r1-r4 shrine 0-468, r5-r8 stairfight 0-347. NEXT: sfx for both
+  (sfx3.shrine / sfx3.stairfight), stitch, then sequence 4 Capitulation Street.
+- 2026-12-03 (76, autopilot 12:11): stair fight: all 7 blows connect (<= 0.12 m): Anon's bears charge down the line
+  of the blow, and his kicks (foot 0.4 m from the hips: big head, short legs) became hook + haymaker; re-reviewed
+  3 passes (5 small pops/slides left, cape-hidden). First test render was OOM-killed at 14 GB (7 furred bears with
+  motion blur): hair children 25 -> 12, no deformation blur on bears, camera culling on bears and shards -> peak
+  2.5 GB. Test frames found: a bear running through the cross-shot camera (black frame), a post blocking the
+  haymaker, JeanWhale's 'off' hologram leaving grey stripes, his head out of the final frame. Cameras re-placed with
+  probe/stair_cams.py (bear clearance + line of sight), JeanWhale hidden until he switches on. NEXT: check the
+  re-render, then the workers.
+- 2026-12-03 (75, autopilot 11:11): end shot of the shrine verified (the city turns red far to near: every tower's
+  own facade tinted, from its stored distance - box() bakes the position into the mesh). Stair fight written:
+  fights/stair.py (Giga's haymaker + keyed 40-step tumble, Moodeng's bite on a bear's shin until Giga's cross
+  shatters it, Anon/Michi back to back, 5 bears) + scene3_stairfight.py (hologram ad panel, JeanWhale 10 m hologram
+  with modelled shades - his texture is a photo scan without them; j30 cue). Contact report caught: Giga's fist at
+  2.2-2.4 m over the bears' heads (they now leap into it), Anon's facing backwards (dir_yaw: use targets), front_kick
+  foot by the hips (roundhouse). Appending from chars.blend inside a chars.blend scene segfaults: use bear_src.blend.
+  Re-review + rebuild running. NEXT: contacts all < 0.15 m, test frames of all 8 shots, workers render.
+- 2026-12-03 (74, autopilot 10:10): scene3_shrine.py (19.5 s, a30-g31): Giga was missing from every shot (an
+  object scale on a Fighter rig also scales its placement: he stood 16 m down the stair) -> scale applied into rig
+  and mesh data. He couldn't walk (only the boxer's shuffle): new choreo move 'walk' (CMU 07_01, fetched into
+  ext3/mocap; explicit face= on every then() or the yaw flips); ledge moved to top+9.3 so two walks end 0.6 m from
+  the edge. OTS and close-up cameras re-aimed; glitch floor x2.5 -> x0.9 (white star). Last shot: city fog keyed
+  0.004 -> 0.0014 for that shot and the city ring now keeps a far skyline past the camera avenue (it was empty to
+  the horizon). Intermittent Embree segfault (rtcSetSharedGeometryBuffer) traced to motion blur on the rain
+  particles -> rain motion blur off. NEXT: confirm the end shot reads red, j30 on the holograms, the stair fight.
+- 2026-12-03 (73): cast probe: every chars.blend rig is normalised to 1.68 m -> Giga x1.6 (2.7 m, he's 'enormous'),
+  Moodeng x0.3 (a baby hippo for his knee). Knee mist 0.09 -> 0.022 (it whited out the plaza), glitch floor neon
+  x10 -> x2.5. Plaza placement reads: Giga at the door, the crew at the top of the stair. NEXT: scene3_shrine.py
+  (Giga seated on a ledge with Moodeng on his knee, the climb, a30-g31 dialogue shots, the red city, j30 on the
+  holograms), then the stair fight.
+- 2026-12-03 (72, autopilot 08:10): expressive shrine voices merged (12 lines in all now Chatterbox + emo_fx).
+  g31's pause came out short: stretch the beat in the edit. Cast placement probe on the plaza running (heights of
+  giga / moodeng vs the cats, Giga at the door facing the stair, the crew arriving).
+- 2026-12-03 (71, autopilot 07:11): shrine VO: a30/g30/a31/g31/j30 (Kokoro) + Giga's voice (am_onyx, slow), new
+  emotions reverent/curious/menace and emo_fx.double (Jeanwhale's detuned second voice, under the comms filter);
+  the voice worker is re-performing them with Chatterbox. Plan for scene3_shrine.py: dialogue on the flat plaza (the
+  choreo grounding holds), the climb in wides (step-level feet not visible), the stair fight on the plaza with bears
+  charging up the stair and Giga's punch sending one tumbling down the steps on a keyed path; review.py on it.
+- 2026-12-03 (70): shrine stair verified: the up-stair view (neon step edges climbing to the pagoda, posts and
+  ads, rain) is the sequence's hero angle; establishing shot shows the stair up the plinth. Rain drops lengthened
+  (0.6 m x 2.5 mm) to read as streaks. NEXT: VO a30/g30/a31/g31/j30 (expressive), place the crew + Giga/Moodeng,
+  dialogue cameras, then the stair fight.
+- 2026-12-03 (69, autopilot 06:10): shrine3.py built. Establishing shot reads (pagoda on its rise in the rain, the
+  window city, beacons). Fixed: towers ringed the cameras (now r 110-280 with an open avenue down the stair); the
+  pack's TempleBaseStaircase pieces floated and the ads lay sideways -> a stone plinth under the plaza and a
+  procedural 100-step stair (0.18/0.32) with neon step edges, side walls, posts + upright ads. Re-rendering.
+- 2026-12-03 (68, autopilot 05:10): shrine look (probe/shrine_look.py): Cyber_Surroundings_01 = one mesh, 80x80 m,
+  16 materials, one emissive (Glow02). Bug: atmos.night_sky's city-glow band also filled everything below the
+  horizon (bright orange floor; hidden on the maglev by the street) -> clamped to z > -0.02. With a wet ground
+  plane (roughness 0.12) it reads as night: dusk band, reflections, neon strips under the eaves. NEXT:
+  sets3.build_neon_shrine: the stair (TempleBaseStaircase runs), neon ads lit, electric posts + wires, glitch
+  floor, rain (particle streaks + puddle ripples), knee mist, city below; then cameras for the dialogue.
+- 2026-12-03 (67, autopilot 04:10): sequence 3 (Neon Shrine) started. tomb-chaser-2 inventory (34 glbs): the
+  pack's Cyber_Surroundings_01 is a whole pagoda environment (80x80x62 m: tiered red/teal pagoda on a temple base,
+  courtyard, posts) -> the hero set; plus TempleBaseStaircase (8x10x4.5), ads (neon panels 5-10 m), electric posts
+  and wires, GlitchFloor/GlitchRoof, Mist cards. Rigs on hand: giga, moodeng, whale (Jeanwhale). Plan:
+  sets3.build_neon_shrine (pagoda at the top of a long glowing stair, rain, knee mist, city below turning red),
+  VO a30/g30/a31/g31/j30, the stair fight via review.py. NEXT: night look render of the hero set.
+- 2026-12-03 (66): DELIVERED previews/memetrix3_seq1-2_with_finale.mp4 (70.7 s, 1080p, 89 MB, -17.8 dB mean):
+  opening, raid, roof, Swordcat + the Ursazilla finale (271 frames on r1/r2/r4/r6/r7). Known: the giant's silhouette
+  is faint at 300 m in the reveal; no dust plume when it falls. NEXT: Neon Shrine (sequence 3), with rain.
+- 2026-12-03 (65, autopilot 03:10): ursa 247/271 collected in /root/mx3_full/ursa; missing 90-108 (r1 90-99, r2
+  100-108, started ~25 min ago) and 212-216 (r6 49/54). Then WITH_URSA=1 finish3 -> seq 1-2 + finale.
+- 2026-12-03 (64, autopilot 02:10): ursa 155/271 (r1 40/55, r2 15/35 after the rebalance to 55-89 with r1 taking
+  90-108, r4 31/54, r6 32/54, r7 37/54). ETA ~1-1.5 h.
+- 2026-12-03 (63, autopilot 01:11): ursa final ~10 frames / 30 min per worker (8-11 of 54 each), ETA ~2.5 h. Spot
+  frames right: the silhouette down the track, the candle streak at the hunched giant, the train past the fall.
+- 2026-12-03 (62, autopilot 00:11): final wide verified (the giant topples behind the towers as the train passes).
+  sfx3.ursa (drone, slam boom + metal, candle whooshes, visor glass burst, collapse rumble); animatic3_seq2 and
+  finish3 (WITH_URSA=1) include the finale. The 25 % preview ran 3 min/frame here (giant fur + fog), so it was
+  dropped: ursa packed into claude/mx3-bundle (4811f47) and rendering final on r1/r2/r4/r6/r7 (0-54 ... 217-270).
+  Then: finish3 WITH_URSA=1 -> seq 1-2 with the finale.
 - 2026-12-02 (61): ursa: the visor hit now films from the train roof (70 mm): the hunched giant, Anon's green
   streak into the visor, red burst and shards - works. The giant vanished after the hit because bots.shatter hid
   the shattered mesh's whole hierarchy -> shatter(whole=False) hides only the visor. Final wide aimed along its
