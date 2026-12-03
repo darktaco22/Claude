@@ -1923,3 +1923,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 12-03 audit 08:48
 - Clean. Trader running (relaunched 08:26 after its normal 2h chunk, exit 3); tracker ran 08:38. audit.py: the same 8 explained
   items. No errors in the last 300 events or the new trader output. No code changes since 06:36.
+- 09:05 PqSC 3vtDFGUG (ours, stopped -$8.66) +429% 6h. Mint-verified stop-then-run: VAULT, PQC kQ7v, PqSC. Sold-early-then-run:
+  PQCWALLET (+$10.48, then +1,403%).
