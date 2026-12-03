@@ -2103,3 +2103,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   most of these late re-buys. MED zone trades -$41.23 over 3 trades: real stops (rule question queued for the owner).
 - Code since 13:49 reviewed: fresh-story gate, entry A/B (its duplicate-buy hole fixed 16:27), step() day baseline,
   evergreen tag. No errors in the trader output since the restart.
+
+## 12-03 trend lab 17:04
+- Watchdogs fine (trader running, tracker 16:50). Every runner since 14:10 was linked (quantum, AI, a dire-wolf news coin);
+  misses are safety (184) and learner (103) skips plus the owner's fresh-story rule. No finder change this round.
+- Long-term: the unhedged ANT-USDC experiment is at $1,095.09, +$58.52/day today (pool trading 2.4x its 24h pace).
+  Owner 15:05: keep measuring before moving capital.
