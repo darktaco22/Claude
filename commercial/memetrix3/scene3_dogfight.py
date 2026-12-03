@@ -149,6 +149,9 @@ for ex in moored['exhaust']:
     ex.hide_render = True
 EXCHANGE = Vector((0.0, 2300.0, 40.0))
 street3.exchange(c, at=EXCHANGE)
+for nm, k in (('exchange_red', 4.0), ('exchange_windows', 3.0)):    # red enough to read through 2 km of haze
+    b = bpy.data.materials[nm].node_tree.nodes['Principled BSDF']
+    b.inputs['Emission Strength'].default_value *= k
 bpy.context.view_layer.update()
 
 # ------------------------------------------------------------------------------------------- the flight path
@@ -367,7 +370,7 @@ for o in world['rings'][0][1]:
 rl = bpy.data.lights.new('ring_glow', 'POINT')
 rl.color = pink
 rl.shadow_soft_size = 8.0
-for t, e in ((0.0, 0.0), (T_RING, 0.0), (T_RING + 0.12, 4e5), (T_RING + 0.6, 1.5e5)):
+for t, e in ((0.0, 0.0), (T_RING, 0.0), (T_RING + 0.12, 3e5), (T_RING + 0.6, 5e4)):
     rl.energy = e
     rl.keyframe_insert('energy', frame=fr(t))
 rlo = bpy.data.objects.new('ring_glow', rl)
@@ -419,7 +422,7 @@ for i in range(N_BIRDS):
     side = -1 if rng.random() < 0.5 else 1
     ox = side * rng.uniform(6.5, 26.0)
     oy0, oy1 = rng.uniform(-50, -14), rng.uniform(-18, 26)
-    oz = rng.uniform(-6, 14)
+    oz = rng.uniform(-4, 9)
     w = [rng.uniform(0.7, 1.7) for _ in range(3)]
     ph = [rng.uniform(0, 6.28) for _ in range(3)]
     strafe = None
@@ -471,7 +474,7 @@ PIVOT = Vector((GUN.x, GUN.y, gun.location.z + 0.75))
 
 def aim_for(f, p):
     d = (ship_inv(f) @ p) - PIVOT
-    return math.atan2(-d.x, d.y), max(math.radians(-12), min(math.radians(55), math.atan2(d.z, d.xy.length)))
+    return math.atan2(-d.x, d.y), max(math.radians(-12), min(math.radians(35), math.atan2(d.z, d.xy.length)))
 
 
 kills = []
@@ -645,13 +648,14 @@ def ship_pos(f):
 
 
 dz_t = toshi.location.z
-th_head = Vector((TOSHI_AT.x, TOSHI_AT.y, dz_t + 1.5))
+th_head = head.copy()                                     # Toshi's head as the key goes up (ship at rest)
+t_cam = th_head + fwd.normalized() * 2.3 + Vector((0.35, 0, -0.2))
 dz_s = slerf.location.z
 SH = [
     # 1. Toshi raises her key (from in front of her, low)
-    ('toshi', 0.0, 1.5, local_cam('cam_toshi', root, (-0.95, 2.55, 1.3), (-1.0, 2.45, 1.35),
-                                  th_head + Vector((0, 0, 0.15)), th_head + Vector((0, 0, 0.3)), 0.0, 1.5, 40, 2.8,
-                                  1.75)),
+    ('toshi', 0.0, 1.5, local_cam('cam_toshi', root, t_cam, t_cam - fwd.normalized() * 0.25,
+                                  th_head + Vector((0, 0, 0.05)), th_head + Vector((0, 0, 0.15)), 0.0, 1.5, 35, 2.8,
+                                  2.2)),
     # 2. over her shoulder: the key turns; the ring ahead lights up pink; the engines fire
     ('toshi', 1.5, 3.0, local_cam('cam_toshi_ots', root, (-2.15, -0.6, 1.95), (-2.1, -0.4, 2.0),
                                   (rx, RING_Y, rz + 4.2), (rx, RING_Y, rz + 4.2), 1.5, 3.0, 32, 8.0, 3.0)),
@@ -659,11 +663,11 @@ SH = [
     ('ship', 3.0, 5.0, world_cam('cam_dock', 3.0, 5.0, 30, lambda f: Vector((-13.0, -21.0, 3.5)),
                                  lambda f: ship_pos(f) + Vector((0, 4.0, 3.5)), 11.0, 30.0)),
     # 4. the chase: through the ring, the swarm pours in past the lens
-    ('ship', 5.0, 7.5, world_cam('cam_chase', 5.0, 7.5, 28, lambda f: ship_pos(f) + Vector((10.0, -34.0, 6.0)),
+    ('ship', 5.0, 7.5, world_cam('cam_chase', 5.0, 7.5, 28, lambda f: ship_pos(f) + Vector((4.0, -30.0, 4.5)),
                                  lambda f: ship_pos(f) + Vector((0, 10.0, 4.0)), 11.0, 35.0)),
     # 5. on the gun with Mensa: the turret swings, the tracers go out, the birds burst
-    ('mensa', 7.5, 10.0, local_cam('cam_gun', gun, (1.1, -3.6, 2.0), (1.0, -3.4, 2.05), (0, 9.0, 1.0),
-                                   (0, 9.0, 1.1), 7.5, 10.0, 26, 8.0, 2.5)),
+    ('mensa', 7.5, 10.0, local_cam('cam_gun', gun, (1.5, -3.3, 2.7), (1.4, -3.1, 2.75), (0, 10.0, 1.2),
+                                   (0, 10.0, 1.3), 7.5, 10.0, 26, 8.0, 2.5)),
     # 6. the deck: Swordcat and Giga on the rails; birds come over the deck; they duck
     ('swordcat', 10.0, 11.5, local_cam('cam_rail', root, (0.4, -4.55, 1.45), (0.4, -4.45, 1.5), (0.0, 2.0, 1.7),
                                        (0.0, 2.0, 1.8), 10.0, 11.5, 20, 8.0, 3.0)),
@@ -671,16 +675,16 @@ SH = [
     ('ship', 11.5, 13.1, world_cam('cam_high', 11.5, 13.1, 28, lambda f: ship_pos(f) + Vector((-15.0, -12.0, 17.0)),
                                    lambda f: ship_pos(f) + Vector((0, 10.0, 0.0)), 11.0, 25.0)),
     # 8. Slerf at the wheel: "...Barrel... roll..."
-    ('slerf', 13.1, T_ROLL - 0.3, local_cam('cam_slerf', root, (0.7, -4.5, dz_s + 1.55), (0.6, -4.6, dz_s + 1.55),
+    ('slerf', 13.1, T_ROLL - 0.3, local_cam('cam_slerf', root, (0.9, -3.5, dz_s + 1.75), (0.8, -3.7, dz_s + 1.75),
                                              (0, SLERF_AT.y, dz_s + 1.45), (0, SLERF_AT.y, dz_s + 1.45), 13.1,
-                                             T_ROLL - 0.3, 40, 2.8, 1.6)),
+                                             T_ROLL - 0.3, 32, 2.8, 2.7)),
     # 9. the roll: the camera rides the ship, the world turns over
     ('ship', T_ROLL - 0.3, T_CLEAR + 0.2, local_cam('cam_roll', root, (0.0, -24.0, 7.0), (0.0, -22.0, 6.5),
                                                     (0, 6.0, 4.0), (0, 6.0, 4.0), T_ROLL - 0.3, T_CLEAR + 0.2, 26,
                                                     11.0, 28.0)),
     # 10. clear of the islands: over the bow, THE EXCHANGE red through the clouds ahead
-    ('ship', T_CLEAR + 0.2, T1, local_cam('cam_exchange', root, (2.3, 3.2, 2.5), (1.9, 5.0, 2.6), (0, 300.0, 18.0),
-                                          (0, 300.0, 20.0), T_CLEAR + 0.2, T1, 28, 11.0, 40.0)),
+    ('ship', T_CLEAR + 0.2, T1, local_cam('cam_exchange', root, (0.0, 2.4, 3.0), (0.0, 3.6, 3.1), (0, 300.0, 22.0),
+                                          (0, 300.0, 24.0), T_CLEAR + 0.2, T1, 28, 11.0, 40.0)),
 ]
 
 # ------------------------------------------------------------------------------------------------- render

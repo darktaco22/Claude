@@ -463,11 +463,12 @@ def build_sky_docks(seed=21, course=600.0, f0=1, f1=900):
     hx2, _ = pm('Aero_Ground_Hexagons_01_Art', (-19.0, 16.0, -0.6), 0.3, 1.0, c)
     st, _ = pm('Aero_Station_01_Art', (-38.0, 6.0, -5.0), 0.4, 1.4, c)
     rings = []
-    # the rings stand upright in the pack (axis along y). The pink one straddles the lane: the ship flies through it
-    for k, (nm, at, s) in enumerate((('Aero_Station_PinkRing_Art', (0, 60, 6), 2.2),
+    # rings stood up with their axis along y. The pink one straddles the lane: the ship flies through it
+    for k, (nm, at, s) in enumerate((('Aero_Station_PinkRing_Art', (0, 60, 6), 3.6),   # the hole fits the ship
                                      ('Aero_Station_YellowRing_Art', (38, 120, 22), 2.4),
                                      ('Aero_Station_Ring_Art', (-36, 215, 6), 2.6))):
         r, ms = pm(nm, at, 0.0, s, c)
+        r.rotation_euler.x = math.pi / 2                         # the pack's rings lie flat: stand them up
         rings.append((r, ms))
     for k in range(3):
         pm('Aero_Lampost_01', (-16 - k * 5, -6.0 + k * 7.0, -0.6), 0.0, 0.45, c)

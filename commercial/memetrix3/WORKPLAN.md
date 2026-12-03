@@ -85,6 +85,17 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (81): sequence 5 built: scene3_dogfight.py (22.1 s, 531 film frames, 10 shots). Toshi raises and
+  turns her key, the pink ring lights up, the engines fire; the ship flies out through the ring with 140 triangle
+  birds pouring after it (procedural chase offsets + swirl, 14 strafe the deck); Mensa (four-legged: the rig's own
+  game 'ready' loop, on the turret mount) swings the gun: 22 kills, green bolts every 2-3 frames, bots.shatter red
+  shards; Swordcat and Giga hold the rails (hand IK) and duck; Slerf's hands on the wheel (IK, turning with it);
+  s50, then a 360 corkscrew roll with the camera riding the ship; the Exchange ahead. Every shot has its own keyed
+  camera; render3.py uses a shot's 'object' camera (old EDLs unaffected). Look fixes: the pack's rings lie flat
+  (stood up; the pink ring 3.6x so the ship and the chase camera fit the hole), tree canopies were the 'wall'
+  material (green now), pads/station off the hull, a clear island lane, binnacle ahead of the wheel, gun pitch
+  capped 35, cameras re-framed (Toshi from her measured head, gun, Slerf, no strut in the Exchange shot), Exchange
+  red x4 to read through 2 km of haze. r3 relaunched after an intermittent Embree segfault (shrine f354).
 - 2026-12-03 (80, autopilot 18:11): the account hit its 5-hour usage limit at 16:41 (resets 18:10): every worker's
   render reached exit 3 while no turn could run, so all twelve stopped (shown as 'failed'); this session's wakes at
   16:11/17:11 were lost too. Relaunched all 12; r9-r12 had no branch on origin (told to check/push). Progress so
