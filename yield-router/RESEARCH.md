@@ -2094,3 +2094,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   have overwritten the first position (its $44 stake gone from the books). The trader was stopped before that loop
   saved, so the state kept only the 16:02 buy ($0 impact; I briefly merged a phantom second stake and undid it).
   Fix: open_pos returns when the coin is held or already queued; _open_now never overwrites a held position. Restarted.
+
+## 12-03 audit 16:48
+- No new bugs. Trader running (restarted 16:27 after the duplicate-buy fix); tracker ran 15:39. audit.py 8 items:
+  HIGH operator 12-03 -$32.81 = NVDA trend stop -$16.38, ZEC short stop -$14.41 (ZEC +28% squeeze) and the hedged-farm
+  lock churn fixed at 15:34 (fix_1203 confirmed in the 16:00 state: day peak reset). MED Warren x4 / Huss x3 / NIO x4:
+  owner's 2h re-buy-after-stop rule (Warren -$40.56 over three stops, then +$9.04); the fresh-story rule now blocks
+  most of these late re-buys. MED zone trades -$41.23 over 3 trades: real stops (rule question queued for the owner).
+- Code since 13:49 reviewed: fresh-story gate, entry A/B (its duplicate-buy hole fixed 16:27), step() day baseline,
+  evergreen tag. No errors in the trader output since the restart.
