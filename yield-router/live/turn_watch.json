@@ -1,36 +1,36 @@
 {
- "t": 1796310307,
+ "t": 1796311258,
  "market": {
   "BTC": {
-   "px": 52878.0,
-   "prev": 59308.0,
+   "px": 53714.2,
+   "prev": 59449.0,
    "funding": 10.95,
    "support": 55906.0,
-   "vs_support": -0.0542,
+   "vs_support": -0.0392,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1573.68,
-   "prev": 1661.4,
+   "px": 1600.4,
+   "prev": 1664.9,
    "funding": 10.95
   },
   "SOL": {
-   "px": 66.3802,
-   "prev": 71.845,
+   "px": 67.043,
+   "prev": 71.866,
    "funding": 10.95,
    "support": 64.6472,
-   "vs_support": 0.0268,
+   "vs_support": 0.0371,
    "next": 64.6472
   },
   "fng": 13,
   "realized": 52799,
   "realized_date": "2026-12-02",
-  "mvrv": 1.001
+  "mvrv": 1.017
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.001 (BTC $52,878 vs realized $52,799)"
+   "MVRV 1.017 (BTC $53,714 vs realized $52,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,20 +46,23 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $66.38 vs support $64.65 (+2.7%)"
+   "SOL $67.04 vs support $64.65 (+3.7%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $52,878.00 vs support $55,906.00 (-5.4%), next support $40,629.00 (-23%)"
+   "BTC $53,714.20 vs support $55,906.00 (-3.9%), next support $40,629.00 (-24%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Bitcoin Prices Fall After Quantum Computing Warnings"
+  ],
   "Capitulation": [
    "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
-   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario"
+   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario",
+   "google news: Strategy Leads Crypto Bloodbath -- Bitcoin Suffers Its Steepest Sell-Off in Months"
   ],
   "Dip buying": [
    "google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?"
@@ -378,6 +381,24 @@
    ],
    "news": {
     "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796311258,
+   "mvrv": 1.017,
+   "btc": 53714.2,
+   "sol": 67.043,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
     "Dip buying": 1,
     "Short squeeze / relief": 1
    }

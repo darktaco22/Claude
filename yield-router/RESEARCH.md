@@ -2070,3 +2070,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   skipped". Built: fresh-story signals alternate entries (S['entry_ab'] odd = buy at the signal, even = 20%-under-peak
   dip); feat['entry'] on every buy; decisions.learn_short 'entries' table counts trades from 14:30. Stale (6h+) signals
   are still skipped before the A/B. Trader restarted.
+- 15:05 owner on the unhedged carry experiment (+$33.33 12-02, +$39.55 12-03, $1,072.88): "keep collecting data on it
+  before making changes". No capital moved; report it each cycle.
