@@ -1872,3 +1872,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (+19.06), spread3 $1,002.72, fast_switch $989.28. BRK.Bx attention LP $1,073.02 (+7.3%, best +7.9%); Buffett story 21 vs peak
   22, pool trading fading (4h/24h 0.05): story still there, so no take-profit; profit lock fires at +4.0%. Correct.
 - Segments: no rule QUALIFIES. Tracker ran 06:31. Trader restarted 06:36 for the gaming feed.
+- 06:50 fast_replay today (10 runners): with the theme gate +$23.61, without +$342.17 on $50 each. The no-gate figure is two open
+  coins (Saviour +$202.69, QST +$101.66, both still open, unrealised); misses with the gate: Saviour, Wow, Jellykit (no theme match
+  at the time). Owner's rule stays (theme-only); the misses are linker/source work, not a reason to drop the gate.
