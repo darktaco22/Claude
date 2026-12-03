@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (76, autopilot 12:11): stair fight: all 7 blows connect (<= 0.12 m): Anon's bears charge down the line
+  of the blow, and his kicks (foot 0.4 m from the hips: big head, short legs) became hook + haymaker; re-reviewed
+  3 passes (5 small pops/slides left, cape-hidden). First test render was OOM-killed at 14 GB (7 furred bears with
+  motion blur): hair children 25 -> 12, no deformation blur on bears, camera culling on bears and shards -> peak
+  2.5 GB. Test frames found: a bear running through the cross-shot camera (black frame), a post blocking the
+  haymaker, JeanWhale's 'off' hologram leaving grey stripes, his head out of the final frame. Cameras re-placed with
+  probe/stair_cams.py (bear clearance + line of sight), JeanWhale hidden until he switches on. NEXT: check the
+  re-render, then the workers.
 - 2026-12-03 (75, autopilot 11:11): end shot of the shrine verified (the city turns red far to near: every tower's
   own facade tinted, from its stored distance - box() bakes the position into the mesh). Stair fight written:
   fights/stair.py (Giga's haymaker + keyed 40-step tumble, Moodeng's bite on a bear's shin until Giga's cross

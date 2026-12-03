@@ -400,6 +400,9 @@ def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
     mesh.data.materials.clear()
     mesh.data.materials.append(hm)
     mesh.visible_shadow = False
+    for f, hide in ((0, True), (on_at - 1, True), (on_at, False)):     # (an emission of 0 still left grey stripes)
+        mesh.hide_render = hide
+        mesh.keyframe_insert('hide_render', frame=f)
     rig.animation_data_clear()
     # his shades (the textures are a photo scan without them): two lenses and a bridge on the head bone, fitted to
     # the face by ray casts at the eye line (probe: eyes at z 1.465, x -0.056 / +0.048 on the 1.68 m rig), glowing

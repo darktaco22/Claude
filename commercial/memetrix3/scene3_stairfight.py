@@ -58,6 +58,27 @@ print('STAIR beats', {k: round(v, 2) for k, v in H.items()}, 'last %.2f, JeanWha
     T_LAST, T_ON, T_J30, T_END))
 
 sc = bpy.context.scene
+# memory: up to seven furred bears at once (16000 strands x 25 children each, with motion blur) ran a 16 GB machine
+# out of memory at the BVH build. Here: 12 children, no deformation blur on the bears (their roots still blur), and
+# camera culling for every bear part and shard (the bears down the stair and behind the camera are dropped).
+for ps in {p.settings for o in bpy.data.objects for p in getattr(o, 'particle_systems', [])}:
+    if ps.type == 'HAIR':
+        ps.rendered_child_count = min(ps.rendered_child_count, 12)
+        ps.render_step = min(ps.render_step, 3)
+sc.cycles.use_camera_cull = True
+sc.cycles.camera_cull_margin = 0.15
+n_cull = 0
+for o in bpy.data.objects:
+    anc, is_bear = o, False
+    while anc is not None:
+        is_bear = is_bear or bool(anc.get('bear'))
+        anc = anc.parent
+    if is_bear or 'shard' in o.name.lower():
+        o.cycles.use_camera_cull = True
+        if o.type == 'MESH':
+            o.cycles.use_deform_motion = False
+        n_cull += 1
+print('STAIR memory: hair children <= 12, camera cull on %d bear/shard objects' % n_cull)
 sc.frame_start, sc.frame_end = 1, int(T_END * FPS) + 1
 sc.render.fps = FPS
 sc.render.engine = 'CYCLES'
@@ -77,24 +98,25 @@ S = shots_raid.S
 A, M = Vector(stair.ANON_AT), Vector(stair.MICHI_AT)
 mid = (A + M) / 2
 h_hay, h_cross = H['giga haymaker'], H['giga cross']
+# cameras checked with probe/stair_cams.py: no bear within ~1 m of the lens, nothing between it and the subject
 SHOTS = [
     S('giga', 0.0, h_hay - 0.55, cam_at=(1.6, -40.9, 2.9), cam_at1=(1.4, -41.1, 2.7), look_at=(0.0, -50.0, -3.5),
       lens=28, fstop=5.6),                                                       # the red horde climbing the stair
-    S('giga', h_hay - 0.55, h_hay + 2.2, cam_at=(7.5, -45.5, 0.8), look_at=(0.0, -45.0, -0.8), lens=24, fstop=8.0,
+    S('giga', h_hay - 0.55, h_hay + 2.2, cam_at=(4.3, -47.5, -0.4), look_at=(0.0, -43.5, 0.4), lens=22, fstop=8.0,
       slow=[(h_hay, 0.35, 0.18)], hold=[h_hay]),                                 # the haymaker; forty steps down
     S('giga', h_hay + 2.2, stair.T_BITE + 1.0, cam_at=(-3.4, -38.6, 0.45), look_at=(-1.4, -41.2, 0.55), lens=32,
       fstop=2.8),                                                                # Moodeng clamps on
     S('anon', stair.T_BITE + 1.0, h_cross - 0.45, cam_at=(mid.x + 7.5, mid.y - 1.2, 0.9),
       look_at=(mid.x, mid.y, 1.4), lens=32, fstop=4.0),                          # back to back against the ad
-    S('giga', h_cross - 0.45, h_cross + 0.7, cam_at=(1.9, -38.2, 1.5), look_at=(-1.3, -41.2, 1.4), lens=28, fstop=4.0,
+    S('giga', h_cross - 0.45, h_cross + 0.7, cam_at=(-3.3, -38.6, 3.0), look_at=(-1.2, -41.0, 1.3), lens=28, fstop=4.0,
       slow=[(h_cross, 0.4, 0.15)], hold=[h_cross]),                              # the cross: it shatters
     S('michi', h_cross + 0.7, H['anon kick (last)'] - 0.6, cam_at=(mid.x + 5.0, mid.y + 2.6, 0.7),
       look_at=(mid.x - 0.4, mid.y, 1.3), lens=28, fstop=4.0),                    # the pair, the spin kick
     S('anon', H['anon kick (last)'] - 0.6, T_OFF - 0.1, cam_at=(A.x + 1.6, A.y - 2.6, 1.1),
       look_at=(A.x - 1.6, A.y, 1.2), lens=35, fstop=2.8,
       slow=[(H['anon kick (last)'], 0.4, 0.15)]),                          # the last bear falls
-    S('anon', T_OFF - 0.1, T_END, cam_at=(mid.x + 8.5, mid.y + 0.6, 1.0), cam_at1=(mid.x + 7.6, mid.y + 0.5, 1.4),
-      look_at=(PANEL_AT[0], PANEL_AT[1], 5.0), lens=24, fstop=8.0),             # the broadcast: JeanWhale
+    S('anon', T_OFF - 0.1, T_END, cam_at=(mid.x + 8.5, mid.y + 0.6, 0.6), cam_at1=(mid.x + 7.8, mid.y + 0.5, 0.8),
+      look_at=(PANEL_AT[0], PANEL_AT[1], 6.2), lens=18, fstop=8.0),             # the broadcast: JeanWhale
 ]
 cine.EYES.update({'anon': 1.24, 'michi': 1.30, 'giga': 2.5})
 cine.FRAME_SCALE = 1.0
