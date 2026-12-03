@@ -84,128 +84,178 @@
   "engine": "chatterbox"
  },
  "j00": {
-  "dur": 2.756,
+  "dur": 2.04,
   "sub": "Hello... again.",
-  "who": "jean"
+  "who": "jean",
+  "emotion": "menace",
+  "engine": "chatterbox"
  },
  "w40": {
-  "dur": 5.736,
+  "dur": 6.74,
   "sub": "Everyone's selling. I held through all of it. I just want it to stop hurting.",
-  "who": "wojak"
+  "who": "wojak",
+  "emotion": "sad",
+  "engine": "chatterbox"
  },
  "j40": {
-  "dur": 4.355,
+  "dur": 2.48,
   "sub": "See? It doesn't hurt... at all.",
-  "who": "jean"
+  "who": "jean",
+  "emotion": "menace",
+  "engine": "chatterbox"
  },
  "t40": {
-  "dur": 0.91,
+  "dur": 1.48,
   "sub": "I know a way up.",
-  "who": "toshi"
+  "who": "toshi",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "s50": {
-  "dur": 3.064,
+  "dur": 3.02,
   "sub": "...Barrel... roll...",
-  "who": "slerf"
+  "who": "slerf",
+  "emotion": "drowsy",
+  "engine": "chatterbox"
  },
  "j60": {
-  "dur": 6.814,
+  "dur": 7.4,
   "sub": "Every cycle ends the same way. Not with a crash. With a shrug.",
-  "who": "jean"
+  "who": "jean",
+  "emotion": "menace",
+  "engine": "chatterbox"
  },
  "j61": {
-  "dur": 2.424,
+  "dur": 2.08,
   "sub": "You can't out-hold a whale.",
-  "who": "jean"
+  "who": "jean",
+  "emotion": "menace",
+  "engine": "chatterbox"
  },
  "a60": {
-  "dur": 7.256,
+  "dur": 7.04,
   "sub": "He's right. Nobody holds forever. But we don't need forever. We need one more candle. All of us. Together.",
-  "who": "anon"
+  "who": "anon",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60a": {
-  "dur": 0.8,
+  "dur": 1.66,
   "sub": "We're buying.",
-  "who": "anon"
+  "who": "anon",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60m": {
-  "dur": 0.906,
+  "dur": 1.6,
   "sub": "We're buying.",
-  "who": "michi"
+  "who": "michi",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60n": {
-  "dur": 0.685,
+  "dur": 1.6,
   "sub": "We're buying.",
-  "who": "mensa"
+  "who": "mensa",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60g": {
-  "dur": 1.23,
+  "dur": 1.6,
   "sub": "We're buying.",
-  "who": "giga"
+  "who": "giga",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60w": {
-  "dur": 0.873,
+  "dur": 1.9,
   "sub": "We're buying.",
-  "who": "wojak"
+  "who": "wojak",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60t": {
-  "dur": 0.696,
+  "dur": 1.82,
   "sub": "We're buying.",
-  "who": "toshi"
+  "who": "toshi",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "e60s": {
-  "dur": 1.521,
+  "dur": 1.58,
   "sub": "We're buying.",
-  "who": "slerf"
+  "who": "slerf",
+  "emotion": "excited",
+  "engine": "chatterbox"
  },
  "p60": {
-  "dur": 0.918,
+  "dur": 1.14,
   "sub": "...Me?",
-  "who": "jean"
+  "who": "jean",
+  "emotion": "scared",
+  "engine": "chatterbox"
  },
  "a61": {
-  "dur": 0.78,
+  "dur": 1.5,
   "sub": "Just you.",
-  "who": "anon"
+  "who": "anon",
+  "emotion": "tender",
+  "engine": "chatterbox"
  },
  "h70": {
-  "dur": 2.491,
+  "dur": 2.58,
   "sub": "One small cat.",
-  "who": "whale"
+  "who": "whale",
+  "emotion": "menace",
+  "engine": "chatterbox"
  },
  "a70": {
-  "dur": 0.914,
+  "dur": 1.52,
   "sub": "Never alone.",
-  "who": "anon"
+  "who": "anon",
+  "emotion": "calm",
+  "engine": "chatterbox"
  },
  "w70": {
-  "dur": 0.991,
+  "dur": 1.52,
   "sub": "Is it over?",
-  "who": "wojak"
+  "who": "wojak",
+  "emotion": "curious",
+  "engine": "chatterbox"
  },
  "g70": {
-  "dur": 0.901,
+  "dur": 1.02,
   "sub": "No.",
-  "who": "giga"
+  "who": "giga",
+  "emotion": "calm",
+  "engine": "chatterbox"
  },
  "s70": {
-  "dur": 1.146,
+  "dur": 1.4,
   "sub": "...Good.",
-  "who": "slerf"
+  "who": "slerf",
+  "emotion": "happy",
+  "engine": "chatterbox"
  },
  "a71": {
-  "dur": 0.838,
+  "dur": 0.92,
   "sub": "Bought the dip.",
-  "who": "anon"
+  "who": "anon",
+  "emotion": "happy",
+  "engine": "chatterbox"
  },
  "m70": {
   "dur": 0.98,
   "sub": "Bought the dip.",
-  "who": "michi"
+  "who": "michi",
+  "emotion": "happy",
+  "engine": "chatterbox"
  },
  "o70": {
-  "dur": 3.888,
+  "dur": 4.52,
   "sub": "ANON! WHY DOES MY BANK SAY I BOUGHT FOUR THOUSAND DOLLARS OF \"MOODENG\"?",
-  "who": "mom"
+  "who": "mom",
+  "emotion": "alarm",
+  "engine": "chatterbox"
  }
 }
