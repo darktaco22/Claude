@@ -1768,3 +1768,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Watchdogs: trader running; tracker ran 01:22, no dispatch. audit.py: same 5 known items; the new short_trades staleness check is quiet (copy fresh).
 - Code since last audit: the journal refresh (decisions.short_term each scan) and its audit check; no money path.
 - Fixed (display only, $0): status.md 'Funding-gap hedge' showed "start $0, +$405.99/day" because gap_hedge_capital is 0 (off) and the formula divided a leftover $998 equity by run days. Now says it is off.
+
+## 12-03 trend lab 02:03
+- Tried: lowering news_hits' one-word concentration (30%) to catch SpaceX (+2,287%, real Tesla-merger story: top word 'tesla' in 24% of 89 headlines). Measured shares: spacex 0.24, pepe 0.22, useless 0.23, bonk 0.25 (top=1), steady 0.18. Margin too thin; not changed. Also noted the rule already passes blackout 0.38, terminus 0.40, shiba 0.37 today (the sweep still needs 2+ core words or social terms for those).
+- Pool side: SPCX-USDC fees 5.4x its 24h pace (unhedged_candidates f1/f30 are daily-normalised; my first read of 129x was wrong). Spike-ranked 126% APR < ANT-USDC 334%, so no switch is correct.
+- Omni -$12.31 and BUFFETT -$17.81: both stops filled through one-minute crashes (-42% 02:09, -60% wicks 00:38); stops can't fill at -30% in those. Dip buys since the 23:30 rule change: 3/5 won, +$3.27.
+- fast_replay.py today timed out at 600 s (not re-run).
