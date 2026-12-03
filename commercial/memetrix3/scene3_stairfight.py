@@ -108,10 +108,10 @@ SHOTS = [
       fstop=2.8),                                                                # Moodeng clamps on
     S('anon', stair.T_BITE + 1.0, h_cross - 0.45, cam_at=(mid.x + 7.5, mid.y - 1.2, 0.9),
       look_at=(mid.x, mid.y, 1.4), lens=32, fstop=4.0),                          # back to back against the ad
-    S('giga', h_cross - 0.45, h_cross + 0.7, cam_at=(-3.3, -38.6, 3.0), look_at=(-1.2, -41.0, 1.3), lens=28, fstop=4.0,
+    S('giga', h_cross - 0.45, h_cross + 0.7, cam_at=(-4.3, -37.6, 4.2), look_at=(-0.9, -40.9, 1.6), lens=28, fstop=4.0,
       slow=[(h_cross, 0.4, 0.15)], hold=[h_cross]),                              # the cross: it shatters
-    S('michi', h_cross + 0.7, H['anon kick (last)'] - 0.6, cam_at=(mid.x + 5.0, mid.y + 2.6, 0.7),
-      look_at=(mid.x - 0.4, mid.y, 1.3), lens=28, fstop=4.0),                    # the pair, the spin kick
+    S('michi', h_cross + 0.7, H['anon kick (last)'] - 0.6, cam_at=(mid.x, mid.y + 5.6, 1.2),
+      look_at=(mid.x, mid.y, 1.2), lens=28, fstop=4.0),                    # the pair, the spin kick
     S('anon', H['anon kick (last)'] - 0.6, T_OFF - 0.1, cam_at=(A.x + 1.6, A.y - 2.6, 1.1),
       look_at=(A.x - 1.6, A.y, 1.2), lens=35, fstop=2.8,
       slow=[(H['anon kick (last)'], 0.4, 0.15)]),                          # the last bear falls
