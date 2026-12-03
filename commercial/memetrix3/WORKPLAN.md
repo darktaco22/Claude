@@ -85,6 +85,12 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (67, autopilot 04:10): sequence 3 (Neon Shrine) started. tomb-chaser-2 inventory (34 glbs): the
+  pack's Cyber_Surroundings_01 is a whole pagoda environment (80x80x62 m: tiered red/teal pagoda on a temple base,
+  courtyard, posts) -> the hero set; plus TempleBaseStaircase (8x10x4.5), ads (neon panels 5-10 m), electric posts
+  and wires, GlitchFloor/GlitchRoof, Mist cards. Rigs on hand: giga, moodeng, whale (Jeanwhale). Plan:
+  sets3.build_neon_shrine (pagoda at the top of a long glowing stair, rain, knee mist, city below turning red),
+  VO a30/g30/a31/g31/j30, the stair fight via review.py. NEXT: night look render of the hero set.
 - 2026-12-03 (66): DELIVERED previews/memetrix3_seq1-2_with_finale.mp4 (70.7 s, 1080p, 89 MB, -17.8 dB mean):
   opening, raid, roof, Swordcat + the Ursazilla finale (271 frames on r1/r2/r4/r6/r7). Known: the giant's silhouette
   is faint at 300 m in the reveal; no dust plume when it falls. NEXT: Neon Shrine (sequence 3), with rain.
