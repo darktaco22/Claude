@@ -404,29 +404,48 @@ def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
         mesh.hide_render = hide
         mesh.keyframe_insert('hide_render', frame=f)
     rig.animation_data_clear()
-    # his shades (the textures are a photo scan without them): two lenses and a bridge on the head bone, fitted to
-    # the face by ray casts at the eye line (probe: eyes at z 1.465, x -0.056 / +0.048 on the 1.68 m rig), glowing
-    # white from switch-on (the frost of the possession)
+    shades = jean_shades(rig, mesh, c, glow_at=on_at + 7, f0=f0, glow=25.0)
+    for f, hide in ((0, True), (on_at + 5, True), (on_at + 6, False)):   # nothing to see before the broadcast
+        shades.hide_render = hide
+        shades.keyframe_insert('hide_render', frame=f)
+    J = choreo.Fighter(rig, 'jeanwhale')
+    J.play(0.0, 'stand_idle', at=(0.0, 0.0), face=yaw, speed=0.5)
+    J.then('stand_idle', speed=0.5)
+    rig.animation_data_create()
+    rig.animation_data.action = J.bake(0.0, (f1 - 1) / 30.0)       # (bake does not assign the action)
     bpy.context.view_layer.update()
+    zs = [(mesh.matrix_world @ Vector(v)).z for v in mesh.bound_box]
+    k = height / max(1e-6, max(zs) - min(zs))
+    rig.scale = rig.scale * k
+    rig.location = Vector(at)
+    return rig, mesh, shades
+
+
+def jean_shades(rig, mesh, c, glow_at, f0=1, glow=25.0):
+    """Jeanphil's black shades (the textures are a photo scan without them): two lenses and a bridge on the head
+    bone, fitted to the face by ray casts at the eye line (probe: eyes at z 1.465, x -0.056 / +0.048 on the 1.68 m
+    rig, in rest space), black until glow_at, then glowing white (the frost of the possession)."""
+    import bmesh
+    import choreo
+    from mathutils import Matrix
     ez, ex = 1.465, (-0.056, 0.048)
-    mwi = mesh.matrix_world.inverted()
     ys = []
-    for x in ex:
-        hit, loc, *_ = mesh.ray_cast(mwi @ Vector((x, -2.0, ez)), Vector((0, 1, 0)))
-        ys.append((mesh.matrix_world @ loc).y if hit else -0.16)
+    for x in ex:                                          # mesh space = the rig's rest space
+        hit, loc, *_ = mesh.ray_cast(Vector((x, -2.0, ez)), Vector((0, 1, 0)))
+        ys.append(loc.y if hit else -0.16)
     yf = min(ys) - 0.014
     gm = bpy.data.materials.new('jeanwhale_glasses')
     gm.use_nodes = True
     b = gm.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.02, 0.02, 0.02, 1)
+    b.inputs['Roughness'].default_value = 0.08
     b.inputs['Emission Color'].default_value = (1, 1, 1, 1)
-    for f, v in ((f0, 0.0), (on_at + 6, 0.0), (on_at + 7, 25.0)):
+    for f, v in ((f0, 0.0), (glow_at - 1, 0.0), (glow_at, glow)):
         b.inputs['Emission Strength'].default_value = v
         b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
     for fc in gm.node_tree.animation_data.action.fcurves:
         for kp in fc.keyframe_points:
             kp.interpolation = 'CONSTANT'
-    import bmesh
     bm = bmesh.new()
     for cx, sx, sz in ((ex[0], 0.06, 0.04), (ex[1], 0.06, 0.04), ((ex[0] + ex[1]) / 2, 0.05, 0.008)):
         r = bmesh.ops.create_cube(bm, size=1.0)
@@ -442,17 +461,6 @@ def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
     shades.parent_type = 'BONE'
     shades.parent_bone = choreo.PRE + 'Head'
     bpy.context.view_layer.update()
-    shades.matrix_world = __import__('mathutils').Matrix.Identity(4)
-    for f, hide in ((0, True), (on_at + 5, True), (on_at + 6, False)):   # nothing to see before the broadcast
-        shades.hide_render = hide
-        shades.keyframe_insert('hide_render', frame=f)
-    J = choreo.Fighter(rig, 'jeanwhale')
-    J.play(0.0, 'stand_idle', at=(0.0, 0.0), face=yaw, speed=0.5)
-    J.then('stand_idle', speed=0.5)
-    J.bake(0.0, (f1 - 1) / 30.0)
-    bpy.context.view_layer.update()
-    zs = [(mesh.matrix_world @ Vector(v)).z for v in mesh.bound_box]
-    k = height / max(1e-6, max(zs) - min(zs))
-    rig.scale = rig.scale * k
-    rig.location = Vector(at)
-    return rig, mesh, shades
+    pb = rig.pose.bones[choreo.PRE + 'Head']             # rest space -> where the head is now
+    shades.matrix_world = rig.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()
+    return shades

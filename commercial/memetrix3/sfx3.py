@@ -279,3 +279,60 @@ def stairfight(E, sr=48000):
         put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['holo_on']), sr, 0.5)
         put(tr, load('DSGNDron_DroneCreepy_OS_02', sr), film_time(E, H['holo_on']), sr, 0.6)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def _steps(sr, n, rate, seed=0, gain=1.0, heavy=False):
+    """n footsteps at `rate` per second on pavement: short low-passed noise thumps with a gritty scuff."""
+    rng = np.random.default_rng(seed)
+    L = int(sr / rate * n) + sr
+    a = np.zeros(L, np.float32)
+    for k in range(n):
+        s = int(k * sr / rate + rng.uniform(-0.02, 0.02) * sr)
+        m = int(0.09 * sr)
+        x = rng.standard_normal(m).astype(np.float32)
+        x = np.convolve(x, np.ones(30 if heavy else 14) / (30 if heavy else 14), mode='same')
+        x *= np.exp(-np.arange(m) / (0.018 * sr)).astype(np.float32)
+        a[s:s + m] += x * rng.uniform(0.7, 1.0)
+    return gain * a / (np.abs(a).max() + 1e-9)
+
+
+def capitulation(E, sr=48000):
+    """Capitulation Street at dawn: a cold wind and the far city, the steam hissing out of the manhole; Anon's
+    running steps and the bench; JeanWhale's slow heavy steps; the grey frost (a creepy drone); SELL (a UI confirm
+    and a low impact); doors and a crowd of shuffling feet; Toshi's key (a power-up shimmer)."""
+    dur = len(E['frames']) / float(E.get('fps', 24)) + 1.0
+    n = int(dur * sr)
+    tr = np.zeros(n, np.float32)
+    rng = np.random.default_rng(21)
+    city = load('AMBUrbn_CityAmerican_LOOP_01', sr)
+    for k in range(int(dur / (len(city) / sr)) + 1):
+        put(tr, city, k * len(city) / sr, sr, 0.12)
+    w = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+    w -= np.convolve(w, np.ones(3000) / 3000, mode='same')
+    w /= np.abs(w).max() + 1e-9
+    t = np.arange(n) / sr
+    tr += 0.22 * w * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t))
+    hiss = rng.standard_normal(n).astype(np.float32)
+    hiss -= np.convolve(hiss, np.ones(5) / 5, mode='same')
+    hiss /= np.abs(hiss).max() + 1e-9
+    tr += 0.05 * hiss * (0.7 + 0.3 * np.sin(2 * np.pi * 0.4 * t))       # the steam
+    H = E.get('hits', {})
+    if 'sit' in H:
+        put(tr, _steps(sr, 6, 5.0, seed=1, gain=0.5), film_time(E, H['sit'] - 1.3), sr)
+        put(tr, load('METLImpt_MetalObjDrop_OS_01', sr), film_time(E, H['sit']), sr, 0.25)
+    if 'hand' in H:
+        put(tr, _steps(sr, 5, 1.6, seed=2, gain=0.45, heavy=True), film_time(E, H['hand'] - 3.4), sr)
+        put(tr, load('DSGNDron_DroneCreepy_OS_02', sr), film_time(E, H['hand']), sr, 0.6)
+        put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_01', sr), film_time(E, H['hand']), sr, 0.35)
+    if 'sell' in H:
+        put(tr, load('UIClick_ScifiHightechConfirm_OS_01', sr), film_time(E, H['sell']), sr, 0.55)
+        put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_03', sr), film_time(E, H['sell'] + 0.05), sr, 0.5)
+    if 'doors' in H:
+        for k in range(6):
+            put(tr, load('MECHLock_DoorUnlockKey_OS_01', sr), film_time(E, H['doors'] + k * 0.45 + rng.uniform(0, 0.3)),
+                sr, 0.12 / (1 + k * 0.3))
+        for k in range(8):                                               # the crowd's shuffling feet
+            put(tr, _steps(sr, 14, 1.8, seed=10 + k, gain=0.18), film_time(E, H['doors'] + 0.6 + k * 0.35), sr)
+    if 'key' in H:
+        put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['key'] + 0.1), sr, 0.5)
+    return np.tanh(tr * 0.9).astype(np.float32)
