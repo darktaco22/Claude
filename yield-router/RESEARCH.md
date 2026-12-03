@@ -2109,3 +2109,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   misses are safety (184) and learner (103) skips plus the owner's fresh-story rule. No finder change this round.
 - Long-term: the unhedged ANT-USDC experiment is at $1,095.09, +$58.52/day today (pool trading 2.4x its 24h pace).
   Owner 15:05: keep measuring before moving capital.
+- 18:10 owner pasted 4 mints: QI (+797% 24h; we made +$19.53 at 05:26, later learner-blocked), pqc.market PQC (+1,111%;
+  +$10.40 at 06:58, later learner-blocked), Starknet Wolf SWOLF (+2,862%; never linked: STARK proofs = quantum-resistant,
+  a meaning link the linker missed), SQLANA B2hc... (+1,472% in 6h; logged unlinked 16:45). Next trend lab: topic
+  related-term aliases for meaning links (quantum -> STARK/Starknet, lattice, QRL, post-quantum). GROKAMI closed +$88.15
+  (evergreen AI, at-the-signal entry): the trader's best trade.
