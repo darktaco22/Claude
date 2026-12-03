@@ -1832,3 +1832,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   >= 3 mentions 7 -> 9 (adds quantum 4, trump 3; both real). Replay: theme_of links Quantum Ant and both Post-Quantum Cats;
   BONECAT, MrBeast, Sentry, Encrypted Cat stay unlinked (the last two would need the linker by meaning). Kept; trader restarted.
 - Also missed: MrBeast / BeastMr (+1,100%, MrBeast testified in court over his burger venture; 18 articles in a day). Not fixed this run.
+
+## 12-03 05:46 note for the 06:33 cycle: story concentration
+- After the 05:10 'quantum' fix: QI +$19.53 (15 min), Post-Quantum Cat -$9.99 (stop in 9 min), then PqSC, QEPE and BNKR bought
+  05:40-05:45 ($87, all three trend-watch slots on one story, each $35-40k mcap, narrative 1/3). Slots are per kind, not per story.
+  Candidate (needs evidence/replay): max 2 open positions per topic across all kinds.
