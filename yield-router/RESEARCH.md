@@ -1844,3 +1844,31 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   names are not split); 28 common hyphen suffix words (based, related, backed, powered, driven, record, level, term...) are all
   dropped by STOP/COMMON, so no noise topics from them. No errors in the last 300 events. Clean. Story concentration is a rule
   question, left for the 06:33 cycle.
+
+## 12-03 06:34 improvement cycle
+- Trades since 03:34: QI +19.53, BNKR +6.26, QEPE +5.64, PqSC -8.66, PQC -9.99, PQCWALLET +10.48 (half at +48% in 1 min, rest
+  trailed out at +28%), BUFFETT top story -8.85, Warren top story -17.42; paws (snow leopard meme) dip buy open. Trader $851.47.
+- **Crowd-phase table (Homma, topic_age_h at buy):** birth <2h 9 trades / 9 coins, 67% won, +$40.45 (avg +$4.49); rising 2-6h
+  1 trade -$8.12; **crowd 6-24h 12 trades / 7 coins / 2 days (12-02, 12-03), 0 won, -$143.16 (avg -$11.93), every one a stop-loss**;
+  late >1 day: none. The crowd row meets the evidence bar (>= 8 trades, >= 4 coins, 2 days, < 35% won). Not driven by one story:
+  without the Buffett story it is still 0/6 (AICOIN, Omni x2, PUMP, Huss, PQC). Caveats: 9 of 12 ages are backfilled; PQC's age
+  was measured from 'anthropic' (it linked there), not 'quantum' (0.4h), so the quantum story's age was really birth.
+  **Proposal for the owner (not enforced):** skip trend-watch / top-story / narrative buys when the topic is 6-24h old (crowd
+  phase), or buy them at 1/3 size. Expected effect on the 22 tagged trades: -$143 avoided, +$0 of wins given up.
+- **Stop-then-run:** the sweep later linked PQC +6,695% 6h (we stopped -37% at 05:23) and VAULT +3,661% 6h (stopped -33% 04:29).
+  Both were thin new coins where the first dip after our entry was a shake-out. Candidate to shadow-test (not live): on a stop-loss
+  of a coin whose topic is in the birth phase, keep a 1/4 runner with a -60% stop. Needs the shadow book to show it pays over
+  >= 20 signals; huge outliers (the shadow 'pullback' rows read +$154k on one coin) must not drive the verdict.
+- **Missed runner: Rockstar +1,114% 6h** (21 articles, Rockstar co-founder's new game / GTA). Cause: no gaming source; the
+  topic wasn't tracked until the sweep. **Fix:** narrative_scan.extra_feeds() now reads IGN, GameSpot, PC Gamer, Eurogamer and
+  GamesRadar headlines (feed 'gaming news', family 'gaming'). Test: 120 headlines; 'rockstar' now ranked #32 (was absent),
+  'avengers doomsday' #12; top 10 nearly unchanged (gaming mentions add a little to jensen/nvidia/quantum/apple). Kotaku 301,
+  Polygon flaky: left out. VAULT (Game Informer Vault) is the same blind spot.
+- S-CLAUDIA (+367%): seen and skipped on liquidity $43k (floor kept). QCAT launches (quantum) were in launch watch but never
+  rising at the 60 s check. Story concentration (max 2 per topic): today the quantum story netted +$23 over 6 trades, so a cap
+  would have cut winners too; no change.
+- Long-term (status 05:00): coin books $1,094.56; operator $990.00 (-$10.00; attention farm $704.33, +$10.14 in ANT-USDC; zone
+  trades 5, won 1, -$10.22); carry book $998.95 (-$0.90/day vs +$1 target); unhedged $1,046.71 (+40.04), trend_lp $1,022.23
+  (+19.06), spread3 $1,002.72, fast_switch $989.28. BRK.Bx attention LP $1,073.02 (+7.3%, best +7.9%); Buffett story 21 vs peak
+  22, pool trading fading (4h/24h 0.05): story still there, so no take-profit; profit lock fires at +4.0%. Correct.
+- Segments: no rule QUALIFIES. Tracker ran 06:31. Trader restarted 06:36 for the gaming feed.

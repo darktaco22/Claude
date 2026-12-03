@@ -84,7 +84,7 @@ FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'w
           'mastodon': 'social', 'tiktok': 'social', 'lemmy': 'forum', 'coinmarketcap search': 'markets', 'runner words': 'markets',
           'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors',   # investors: trend_pulse.py (12-02)
           'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment',
-          'wikipedia spike': 'search', 'scheduled event': 'calendar'}   # trend_pulse.wiki_spikes / events (12-02)
+          'wikipedia spike': 'search', 'scheduled event': 'calendar', 'gaming news': 'gaming'}   # gaming: 12-03 (Rockstar, Game Informer Vault)   # trend_pulse.wiki_spikes / events (12-02)
 
 
 def extra_feeds():
@@ -115,6 +115,12 @@ def extra_feeds():
     x = SS.get('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en', js=False) or ''
     for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:40]:
         yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0]
+    # Gaming press (12-03: Rockstar +1114% and VAULT, GameStop's Game Informer Vault, ran on gaming news we didn't read)
+    for url in ('https://www.ign.com/rss/articles/feed', 'https://www.gamespot.com/feeds/news/', 'https://www.pcgamer.com/rss/',
+                'https://www.eurogamer.net/feed', 'https://www.gamesradar.com/feeds.xml'):
+        x = SS.get(url, js=False) or ''
+        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
+            yield 'gaming news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip()
 
 
 def viral_feeds():
