@@ -23,6 +23,8 @@ import sfx3  # noqa: E402
 SEQS = [('opening', sfx3.opening), ('raid', sfx3.raid), ('roof', sfx3.roof), ('sword', sfx3.sword)]
 if os.environ.get('WITH_URSA'):
     SEQS.append(('ursa', sfx3.ursa))
+if os.environ.get('WITH_SHRINE'):                                     # sequence 3: the legend + the stair fight
+    SEQS += [('shrine', sfx3.shrine), ('stairfight', sfx3.stairfight)]
 FPS = 24
 SR = 48000
 

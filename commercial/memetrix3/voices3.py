@@ -21,6 +21,10 @@ VOICES = {
     'jean': ('am_michael', 'en-us', 0.82),
     'swordcat': ('af_kore', 'en-us', 0.9),        # two words, low and level
     'giga': ('am_onyx', 'en-us', 0.78),           # a mountain: deep, slow, one word at a time
+    'wojak': ('am_eric', 'en-us', 0.92),          # tired, flat, a man who held too long
+    'toshi': ('af_bella', 'en-us', 1.0),
+    'whale': ('bm_lewis', 'en-gb', 0.72),         # the Whale himself, out of hiding: vast and slow
+    'mom': ('af_sarah', 'en-us', 1.08),
 }
 
 LINES = [  # id, speaker, text as spoken, speed factor, caption
@@ -40,6 +44,42 @@ LINES = [  # id, speaker, text as spoken, speed factor, caption
     ('a31', 'anon', 'How?', 0.95, None),
     ('g31', 'giga', 'Never... / alone.', 0.75, 'Never... alone.'),
     ('j30', 'jean', 'Look outside, / Anon.', 0.85, 'Look outside, Anon.'),
+    # --- 0. cold open
+    ('j00', 'jean', 'Hello... / again.', 0.8, 'Hello... again.'),
+    # --- 4. Capitulation Street
+    ('w40', 'wojak', "Everyone's selling. / I held through all of it. / I just want it to stop hurting.", 0.9,
+     "Everyone's selling. I held through all of it. I just want it to stop hurting."),
+    ('j40', 'jean', "See? / It doesn't hurt... / at all.", 0.85, "See? It doesn't hurt... at all."),
+    ('t40', 'toshi', 'I know a way up.', 1.0, None),
+    # --- 5. the dogfight
+    ('s50', 'slerf', 'Barrel... / roll...', 0.8, '...Barrel... roll...'),
+    # --- 6. the Sell Wall
+    ('j60', 'jean', 'Every cycle ends the same way. / Not with a crash. / With a shrug.', 0.85,
+     'Every cycle ends the same way. Not with a crash. With a shrug.'),
+    ('j61', 'jean', "You can't out-hold a whale.", 0.85, None),
+    ('a60', 'anon', "He's right. Nobody holds forever. / But we don't need forever. / We need one more candle. / "
+                    "All of us. / Together.", 0.95,
+     "He's right. Nobody holds forever. But we don't need forever. We need one more candle. All of us. Together."),
+    ('e60a', 'anon', "We're buying.", 1.0, None),           # "EVERYONE": one take per voice, layered in the mix
+    ('e60m', 'michi', "We're buying.", 1.0, None),
+    ('e60n', 'mensa', "We're buying.", 1.0, None),
+    ('e60g', 'giga', "We're buying.", 0.9, None),
+    ('e60w', 'wojak', "We're buying.", 1.0, None),
+    ('e60t', 'toshi', "We're buying.", 1.0, None),
+    ('e60s', 'slerf', "We're buying.", 0.9, None),
+    ('p60', 'jean', 'Me?', 0.85, '...Me?'),
+    ('a61', 'anon', 'Just you.', 0.95, None),
+    # --- 7. the Crystal Desert
+    ('h70', 'whale', 'One small cat.', 0.8, None),
+    ('a70', 'anon', 'Never alone.', 0.95, None),
+    ('w70', 'wojak', 'Is it over?', 0.95, None),
+    ('g70', 'giga', 'No.', 0.8, None),
+    ('s70', 'slerf', 'Good.', 0.75, '...Good.'),
+    ('a71', 'anon', 'Bought the dip.', 1.0, None),          # with Michi, together
+    ('m70', 'michi', 'Bought the dip.', 1.0, None),
+    # --- post-credits
+    ('o70', 'mom', 'ANON! / Why does my bank say I bought four thousand dollars of Moodeng?', 1.1,
+     'ANON! WHY DOES MY BANK SAY I BOUGHT FOUR THOUSAND DOLLARS OF "MOODENG"?'),
 ]
 
 
@@ -59,6 +99,35 @@ PERFORMANCE = {
     'a31': ('curious', 'How?', 'Anon leans in, needing to know'),
     'g31': ('calm', 'Never... alone.', 'Giga looks down at the city going red; a long beat, then the truth'),
     'j30': ('menace', 'Look outside, Anon.', 'Jeanwhale on every screen, two voices at once, gloating'),
+    'j00': ('menace', 'Hello... again.', 'Jeanwhale under the street lamp, glasses frosting white: quiet, amused'),
+    'w40': ('sad', "Everyone's selling. I held through all of it... I just want it to stop hurting.",
+            'Wojak on the bench at dawn, not looking up, worn out, close to tears'),
+    'j40': ('menace', "See? It doesn't hurt... at all.", 'Jeanwhale, hand on his shoulder, soft and soothing: poison'),
+    't40': ('excited', 'I know a way up.', 'Toshi holds up her key: a spark of hope, determined'),
+    's50': ('drowsy', 'Barrel... roll...', 'Slerf at the wheel, utterly calm while the ship rolls'),
+    'j60': ('menace', 'Every cycle ends the same way. Not with a crash... With a shrug.',
+            'Jeanwhale on top of the Sell Wall, bored, certain'),
+    'j61': ('menace', "You can't out-hold a whale.", 'Jeanwhale standing over Anon after the blow, mocking'),
+    'a60': ('excited', "He's right. Nobody holds forever. But we don't need forever. We need one more candle! All of "
+                       "us. Together!", 'Anon getting up, turning to the grey crowd: quiet, then rising to a rallying cry'),
+    'e60a': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60m': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60n': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60g': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60w': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60t': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'e60s': ('excited', "We're buying!", 'the whole crowd, together, a roar'),
+    'p60': ('scared', '...Me?', 'Jeanphil freed, on his knees, his own voice: small, dazed'),
+    'a61': ('tender', 'Just you.', 'Anon offers a paw up, warm'),
+    'h70': ('menace', 'One small cat.', 'the Whale towering over Anon in the desert, amused contempt'),
+    'a70': ('calm', 'Never alone.', 'Anon, steady, the crowd coming over the dune behind him'),
+    'w70': ('curious', 'Is it over?', 'Wojak in colour again, hopeful, a little afraid'),
+    'g70': ('calm', 'No.', 'Giga, one word, smiling'),
+    's70': ('happy', '...Good.', 'Slerf, slowly, contentedly'),
+    'a71': ('happy', 'Bought the dip.', 'Anon and Michi together, grinning'),
+    'm70': ('happy', 'Bought the dip.', 'Anon and Michi together, grinning'),
+    'o70': ('alarm', "ANON! WHY does my bank say I bought FOUR THOUSAND DOLLARS of Moodeng?!",
+            'Mom far away upstairs, shouting, furious'),
 }
 
 

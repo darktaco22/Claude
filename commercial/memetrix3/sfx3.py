@@ -193,3 +193,89 @@ def ursa(E, sr=48000):
     fall = explosion(sr, 4.5, 23)                          # the collapse: a long low rumble
     put(tr, fall * 0.9, film_time(E, H['hit'] + 1.2), sr, 1.0)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def _rain_bed(E, sr, rain_gain=0.55, seed=11):
+    """Sequence 3 bed: the rain (filtered noise + random droplet ticks), the far city, the neon buzz (mains hum and
+    its harmonics, flickering), a low drone."""
+    dur = len(E['frames']) / float(E.get('fps', 24)) + 1.0
+    n = int(dur * sr)
+    tr = np.zeros(n, np.float32)
+    rng = np.random.default_rng(seed)
+    hiss = rng.standard_normal(n).astype(np.float32)
+    hiss -= np.convolve(hiss, np.ones(9) / 9, mode='same')           # high-passed: a wash, not a roar
+    hiss /= np.abs(hiss).max() + 1e-9
+    tr += rain_gain * 0.5 * hiss
+    drops = np.zeros(n, np.float32)
+    for s in rng.integers(0, n - 400, int(dur * 90)):                # droplets on stone and neon tubes
+        k = np.exp(-np.arange(300) / 40.0).astype(np.float32) * np.sin(np.arange(300) * rng.uniform(0.6, 1.4))
+        drops[s:s + 300] += k * rng.uniform(0.1, 0.5)
+    tr += rain_gain * 0.35 * drops
+    city = load('AMBUrbn_CityAmerican_LOOP_01', sr)
+    for k in range(int(dur / (len(city) / sr)) + 1):
+        put(tr, city, k * len(city) / sr, sr, 0.15)
+    t = np.arange(n) / sr
+    hum = sum(np.sin(2 * np.pi * 60 * h * t) / h for h in (1, 2, 3, 5)).astype(np.float32)
+    flick = (rng.random(int(dur * 30) + 2) > 0.06).astype(np.float32)[(t * 30).astype(int)]
+    tr += 0.035 * hum * flick
+    put(tr, load('DSGNDron_DroneCreepy_OS_01', sr), 0.0, sr, 0.25)
+    return tr
+
+
+def shrine(E, sr=48000):
+    """The legend: rain and neon, Giga rising (a deep effort), the city turning red (a creeping drone and a far
+    alarm), then the held beat before 'Never... alone.'"""
+    tr = _rain_bed(E, sr)
+    H = E.get('hits', {})
+    if 'stand' in H:
+        put(tr, load('CREAHmn_GiantEffort_OS_01', sr), film_time(E, H['stand'] + 0.2), sr, 0.45)
+    if 'red' in H:
+        put(tr, load('DSGNDron_DroneCreepy_OS_02', sr), film_time(E, H['red']), sr, 0.7)
+        put(tr, load('UIAlert_ScifiHightechError_OS_01', sr), film_time(E, H['red'] + 0.8), sr, 0.12)
+    return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def _growl(sr, dur=1.6, seed=0):
+    """Moodeng's angry little growl: low-passed noise, amplitude-shaken at ~25 Hz."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * sr)
+    a = rng.standard_normal(n).astype(np.float32)
+    a = np.convolve(a, np.ones(60) / 60, mode='same')
+    t = np.arange(n) / sr
+    a *= (0.6 + 0.4 * np.sin(2 * np.pi * 25 * t)) * np.minimum(1, t / 0.05) * np.exp(-t / dur * 1.5)
+    return (a / (np.abs(a).max() + 1e-9)).astype(np.float32)
+
+
+def stairfight(E, sr=48000):
+    """The stair fight: rain bed; every blow (swoosh, punch, armour, the bear shattering); the haymaker's bear
+    thudding down forty steps; Moodeng's growl and the bite; the hologram glitching out and JeanWhale's broadcast
+    switching on."""
+    tr = _rain_bed(E, sr, rain_gain=0.45, seed=12)
+    H = E.get('hits', {})
+    rng = random.Random(13)
+    for nm, t in H.items():
+        if nm.startswith(('holo', 'bite')):
+            continue
+        hay = 'haymaker' in nm and 'giga' in nm
+        put(tr, load('SWSH_Swoosh_OS_0%d' % rng.randint(1, 6), sr), film_time(E, t - 0.2), sr, 0.8)
+        put(tr, load('FGHTImpt_PunchHardest_OS_01' if 'giga' in nm else 'FGHTImpt_PunchHarder_OS_0%d' % rng.randint(1, 4),
+                     sr), film_time(E, t), sr, 1.1 if 'giga' in nm else 0.9)
+        put(tr, load('METLImpt_MetalHitSurface_OS_0%d' % rng.randint(1, 3), sr), film_time(E, t + 0.01), sr, 0.6)
+        if hay:                                                    # down the stair: thuds on the steps, fading
+            for k in range(7):
+                tk = t + 0.4 + k * 0.32
+                put(tr, load('FGHTImpt_Kick_OS_0%d' % (1 + k % 5), sr), film_time(E, tk), sr, 0.8 * (0.85 ** k))
+                put(tr, load('METLImpt_MetalObjDrop_OS_0%d' % (1 + k % 2), sr), film_time(E, tk + 0.02), sr,
+                    0.4 * (0.85 ** k))
+        else:
+            put(tr, load('GLASBrk_GlassBottleBreak_OS_01', sr), film_time(E, t + 0.03), sr, 0.55)
+    if 'bite' in H:
+        put(tr, _growl(sr, 1.2, 1), film_time(E, H['bite'] - 0.6), sr, 0.35)
+        put(tr, load('FGHTImpt_PunchRegular_OS_0%d' % rng.randint(1, 6), sr), film_time(E, H['bite']), sr, 0.7)
+        put(tr, _growl(sr, 2.4, 2), film_time(E, H['bite'] + 0.1), sr, 0.4)
+    if 'holo_off' in H:
+        put(tr, load('UIAlert_ScifiHightechError_OS_01', sr), film_time(E, H['holo_off']), sr, 0.5)
+    if 'holo_on' in H:
+        put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['holo_on']), sr, 0.5)
+        put(tr, load('DSGNDron_DroneCreepy_OS_02', sr), film_time(E, H['holo_on']), sr, 0.6)
+    return np.tanh(tr * 0.9).astype(np.float32)

@@ -82,5 +82,130 @@
   "who": "jean",
   "emotion": "menace",
   "engine": "chatterbox"
+ },
+ "j00": {
+  "dur": 2.756,
+  "sub": "Hello... again.",
+  "who": "jean"
+ },
+ "w40": {
+  "dur": 5.736,
+  "sub": "Everyone's selling. I held through all of it. I just want it to stop hurting.",
+  "who": "wojak"
+ },
+ "j40": {
+  "dur": 4.355,
+  "sub": "See? It doesn't hurt... at all.",
+  "who": "jean"
+ },
+ "t40": {
+  "dur": 0.91,
+  "sub": "I know a way up.",
+  "who": "toshi"
+ },
+ "s50": {
+  "dur": 3.064,
+  "sub": "...Barrel... roll...",
+  "who": "slerf"
+ },
+ "j60": {
+  "dur": 6.814,
+  "sub": "Every cycle ends the same way. Not with a crash. With a shrug.",
+  "who": "jean"
+ },
+ "j61": {
+  "dur": 2.424,
+  "sub": "You can't out-hold a whale.",
+  "who": "jean"
+ },
+ "a60": {
+  "dur": 7.256,
+  "sub": "He's right. Nobody holds forever. But we don't need forever. We need one more candle. All of us. Together.",
+  "who": "anon"
+ },
+ "e60a": {
+  "dur": 0.8,
+  "sub": "We're buying.",
+  "who": "anon"
+ },
+ "e60m": {
+  "dur": 0.906,
+  "sub": "We're buying.",
+  "who": "michi"
+ },
+ "e60n": {
+  "dur": 0.685,
+  "sub": "We're buying.",
+  "who": "mensa"
+ },
+ "e60g": {
+  "dur": 1.23,
+  "sub": "We're buying.",
+  "who": "giga"
+ },
+ "e60w": {
+  "dur": 0.873,
+  "sub": "We're buying.",
+  "who": "wojak"
+ },
+ "e60t": {
+  "dur": 0.696,
+  "sub": "We're buying.",
+  "who": "toshi"
+ },
+ "e60s": {
+  "dur": 1.521,
+  "sub": "We're buying.",
+  "who": "slerf"
+ },
+ "p60": {
+  "dur": 0.918,
+  "sub": "...Me?",
+  "who": "jean"
+ },
+ "a61": {
+  "dur": 0.78,
+  "sub": "Just you.",
+  "who": "anon"
+ },
+ "h70": {
+  "dur": 2.491,
+  "sub": "One small cat.",
+  "who": "whale"
+ },
+ "a70": {
+  "dur": 0.914,
+  "sub": "Never alone.",
+  "who": "anon"
+ },
+ "w70": {
+  "dur": 0.991,
+  "sub": "Is it over?",
+  "who": "wojak"
+ },
+ "g70": {
+  "dur": 0.901,
+  "sub": "No.",
+  "who": "giga"
+ },
+ "s70": {
+  "dur": 1.146,
+  "sub": "...Good.",
+  "who": "slerf"
+ },
+ "a71": {
+  "dur": 0.838,
+  "sub": "Bought the dip.",
+  "who": "anon"
+ },
+ "m70": {
+  "dur": 0.98,
+  "sub": "Bought the dip.",
+  "who": "michi"
+ },
+ "o70": {
+  "dur": 3.888,
+  "sub": "ANON! WHY DOES MY BANK SAY I BOUGHT FOUR THOUSAND DOLLARS OF \"MOODENG\"?",
+  "who": "mom"
  }
 }

@@ -85,6 +85,43 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (77, autopilot 13:12): stair fight test frames checked twice more: cross camera raised (Giga's head was
+  cut), the pair shot moved north of them (a bear crossed the lens), glitch floor x0.35 (its white outline glared).
+  Freed 850 MB (Blender .blend1 backups of my own builds). shrine.blend + stairfight.blend packed onto
+  claude/mx3-bundle; workers dispatched at 720p/32: r1-r4 shrine 0-468, r5-r8 stairfight 0-347. NEXT: sfx for both
+  (sfx3.shrine / sfx3.stairfight), stitch, then sequence 4 Capitulation Street.
+- 2026-12-03 (76, autopilot 12:11): stair fight: all 7 blows connect (<= 0.12 m): Anon's bears charge down the line
+  of the blow, and his kicks (foot 0.4 m from the hips: big head, short legs) became hook + haymaker; re-reviewed
+  3 passes (5 small pops/slides left, cape-hidden). First test render was OOM-killed at 14 GB (7 furred bears with
+  motion blur): hair children 25 -> 12, no deformation blur on bears, camera culling on bears and shards -> peak
+  2.5 GB. Test frames found: a bear running through the cross-shot camera (black frame), a post blocking the
+  haymaker, JeanWhale's 'off' hologram leaving grey stripes, his head out of the final frame. Cameras re-placed with
+  probe/stair_cams.py (bear clearance + line of sight), JeanWhale hidden until he switches on. NEXT: check the
+  re-render, then the workers.
+- 2026-12-03 (75, autopilot 11:11): end shot of the shrine verified (the city turns red far to near: every tower's
+  own facade tinted, from its stored distance - box() bakes the position into the mesh). Stair fight written:
+  fights/stair.py (Giga's haymaker + keyed 40-step tumble, Moodeng's bite on a bear's shin until Giga's cross
+  shatters it, Anon/Michi back to back, 5 bears) + scene3_stairfight.py (hologram ad panel, JeanWhale 10 m hologram
+  with modelled shades - his texture is a photo scan without them; j30 cue). Contact report caught: Giga's fist at
+  2.2-2.4 m over the bears' heads (they now leap into it), Anon's facing backwards (dir_yaw: use targets), front_kick
+  foot by the hips (roundhouse). Appending from chars.blend inside a chars.blend scene segfaults: use bear_src.blend.
+  Re-review + rebuild running. NEXT: contacts all < 0.15 m, test frames of all 8 shots, workers render.
+- 2026-12-03 (74, autopilot 10:10): scene3_shrine.py (19.5 s, a30-g31): Giga was missing from every shot (an
+  object scale on a Fighter rig also scales its placement: he stood 16 m down the stair) -> scale applied into rig
+  and mesh data. He couldn't walk (only the boxer's shuffle): new choreo move 'walk' (CMU 07_01, fetched into
+  ext3/mocap; explicit face= on every then() or the yaw flips); ledge moved to top+9.3 so two walks end 0.6 m from
+  the edge. OTS and close-up cameras re-aimed; glitch floor x2.5 -> x0.9 (white star). Last shot: city fog keyed
+  0.004 -> 0.0014 for that shot and the city ring now keeps a far skyline past the camera avenue (it was empty to
+  the horizon). Intermittent Embree segfault (rtcSetSharedGeometryBuffer) traced to motion blur on the rain
+  particles -> rain motion blur off. NEXT: confirm the end shot reads red, j30 on the holograms, the stair fight.
+- 2026-12-03 (73): cast probe: every chars.blend rig is normalised to 1.68 m -> Giga x1.6 (2.7 m, he's 'enormous'),
+  Moodeng x0.3 (a baby hippo for his knee). Knee mist 0.09 -> 0.022 (it whited out the plaza), glitch floor neon
+  x10 -> x2.5. Plaza placement reads: Giga at the door, the crew at the top of the stair. NEXT: scene3_shrine.py
+  (Giga seated on a ledge with Moodeng on his knee, the climb, a30-g31 dialogue shots, the red city, j30 on the
+  holograms), then the stair fight.
+- 2026-12-03 (72, autopilot 08:10): expressive shrine voices merged (12 lines in all now Chatterbox + emo_fx).
+  g31's pause came out short: stretch the beat in the edit. Cast placement probe on the plaza running (heights of
+  giga / moodeng vs the cats, Giga at the door facing the stair, the crew arriving).
 - 2026-12-03 (71, autopilot 07:11): shrine VO: a30/g30/a31/g31/j30 (Kokoro) + Giga's voice (am_onyx, slow), new
   emotions reverent/curious/menace and emo_fx.double (Jeanwhale's detuned second voice, under the comms filter);
   the voice worker is re-performing them with Chatterbox. Plan for scene3_shrine.py: dialogue on the flat plaza (the
