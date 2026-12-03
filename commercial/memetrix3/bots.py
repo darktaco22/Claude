@@ -312,7 +312,8 @@ def _shard_rim_material():
     return m
 
 
-def shatter(mesh, frame, impact, direction, n=26, power=4.0, coll=None, seed=0, floor=0.0, life=1.4, fps=30):
+def shatter(mesh, frame, impact, direction, n=26, power=4.0, coll=None, seed=0, floor=0.0, life=1.4, fps=30,
+            whole=True):
     """Burst a Liquidator into red-rimmed polygon shards at `frame`.
 
     The deformed mesh at that frame is split into `n` Voronoi clusters of faces; each becomes its own object
@@ -414,11 +415,11 @@ def shatter(mesh, frame, impact, direction, n=26, power=4.0, coll=None, seed=0, 
         ob.keyframe_insert('hide_render', frame=frame + nfr + 1)
         ob.keyframe_insert('hide_viewport', frame=frame + nfr + 1)
         shards.append(ob)
-    # hide the bot itself from the burst on
+    # hide the bot itself from the burst on (whole=False: only this mesh - a part breaking off a body that stays)
     root = mesh
     while root.parent is not None:
         root = root.parent
-    bot_objs = [root] + list(root.children_recursive)
+    bot_objs = ([root] + list(root.children_recursive)) if whole else [mesh]
     for ob in bot_objs:
         for path in ('hide_render', 'hide_viewport'):
             setattr(ob, path, False)

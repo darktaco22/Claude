@@ -15,6 +15,7 @@ import sfx3  # noqa: E402
 
 roof_dir, sword_dir, out = sys.argv[1:4]
 every = int(sys.argv[4]) if len(sys.argv) > 4 else 2
+ursa_dir = sys.argv[5] if len(sys.argv) > 5 else None      # optional: the Ursazilla finale after Swordcat
 fps = 24.0 / every
 sr = 48000
 tmp = os.path.join(os.path.dirname(os.path.abspath(out)), '_anim2_list')
@@ -23,7 +24,10 @@ for f in os.listdir(tmp):
     os.remove(os.path.join(tmp, f))
 parts = []
 files = []
-for d, edl, fx in ((roof_dir, 'edl_roof.json', sfx3.roof), (sword_dir, 'edl_sword.json', sfx3.sword)):
+SEQ2 = [(roof_dir, 'edl_roof.json', sfx3.roof), (sword_dir, 'edl_sword.json', sfx3.sword)]
+if ursa_dir:
+    SEQ2.append((ursa_dir, 'edl_ursa.json', sfx3.ursa))
+for d, edl, fx in SEQ2:
     E = json.load(open(os.path.join(HERE, edl)))
     fs = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith('.jpg')]
     parts.append((len(files) / fps, E, fx(E, sr)))
