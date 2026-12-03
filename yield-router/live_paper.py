@@ -91,12 +91,19 @@ def sell_value(mint, units, basis=50.0):
 
 def load():
     try: return json.load(open(STATE))
-    except Exception:
-        return dict(started=now(), working=R['capital'], banked=0.0, positions={}, trades=[], scans=0, last_scan=0, events=[])
+    except Exception: pass
+    import backup                                      # missing / half-written state: restore the hourly backup, never restart from zero (12-03)
+    if backup.restore('live_paper.json'):
+        try: return json.load(open(STATE))
+        except Exception: pass
+    if os.path.exists(STATE): raise SystemExit('live_paper.json unreadable and no good backup: fix it by hand, not starting from zero')
+    return dict(started=now(), working=R['capital'], banked=0.0, positions={}, trades=[], scans=0, last_scan=0, events=[])
 
 
 def save(S):
-    os.makedirs(OUT, exist_ok=True); json.dump(S, open(STATE, 'w'), indent=1)
+    os.makedirs(OUT, exist_ok=True); import backup; backup.write_json(STATE, S, indent=1)   # atomic (12-03)
+    try: backup.backup()                               # hourly gzip copy in live/backup/ (committed)
+    except Exception: pass
 
 
 def event(S, msg):

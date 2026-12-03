@@ -171,6 +171,27 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Evidence before money: a new rule must beat the current one (shadow segments: >= 20 signals, both halves; long-term:
   54 start dates in longterm_allocator.py) before it trades. Be honest about results, including losses and my mistakes.
 
+## Never lose progress (owner 12-03: "make sure none of it is lost in the future")
+- Everything that matters is in git on claude/exciting-ramanujan-n6kenn: code, rules (this file), evidence (RESEARCH.md),
+  lessons (live/what_worked.md, tracker_data/lessons.json, decision journal), scoreboards. Commit and push after every change.
+- The trader's working state (live/live_paper.json: positions, trades, learner data, viral stories; live/shadow.json;
+  live/live_paper_log.md; live/theme_links.json) is not in git (changes every 30 s). backup.py writes it atomically and copies it
+  gzip-compressed to live/backup/ every hour (committed with live/). A missing or half-written state file is restored from there
+  automatically; the trader refuses to start from $1,000 over an unreadable file. By hand: `python3 backup.py restore`.
+- A new session: git fetch + merge, `python3 backup.py restore` if live/live_paper.json is missing, then launch
+  `python3 live_paper.py` with run_in_background + timeout 7200000 and a Monitor on its output (BUY|SELL|error|RELAUNCH|Traceback).
+  Scheduled tasks (bug audit, trend lab, improvement cycle, daily review) live on the account, not in the container.
+
+## Added 12-02 night / 12-03 (finder speed; details in RESEARCH.md)
+- pump_stream.py: PumpPortal websocket (new pump.fun launches + graduations, 6h). launch_watch: launches 10-180 min old named after
+  a top-10 topic (alias-only names need theme_linker confirmation). runner_sweep (every 10 min): every coin running on GeckoTerminal
+  6h trending / pump.fun hot / Jupiter 1h trending is linked (topic stems, viral story memory, news about its name or its X search
+  terms, then theme_linker in the background) or logged to live/missed_runners.jsonl. Found ishoespeed (+$9.52), TWIN (+$17.47).
+- Story memory (viral_stories, 24h) links coins to viral posts we already saw. news_hits: one-word names need one shared story
+  (another word in >= 30% of headlines). Death words and 'wrapped' are generic in theme_linker.
+- Top-story size needs narrative >= 2/3; one coin per name (normalised symbols). Fast farm: no entry on a day-locked day (churn).
+- decisions.short_term() runs each scan so the hourly journal sees current short-term trades (12-03: it was 12h stale).
+
 ## Running pieces
 - live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch).
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.

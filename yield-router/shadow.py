@@ -54,11 +54,14 @@ def segments(tags):
 
 def load():
     try: return json.load(open(STATE))
+    except Exception: pass
+    import backup                                      # restore the hourly backup instead of losing the open shadows (12-03)
+    try: return json.load(open(STATE)) if backup.restore('shadow.json') else {}
     except Exception: return {}
 
 
 def save(S):
-    os.makedirs(OUT, exist_ok=True); json.dump(S, open(STATE, 'w'), indent=0)
+    os.makedirs(OUT, exist_ok=True); import backup; backup.write_json(STATE, S, indent=0)   # atomic (12-03)
 
 
 def _new_var(V):
