@@ -96,7 +96,7 @@ def rain(c, centre, size=(60, 60), top=25.0, count=60000, fall=11.0, f0=1, f1=60
         u.objects.unlink(em)
     c.objects.link(em)
     em.show_instancer_for_render = False
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.004, depth=0.28, vertices=4)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.0025, depth=0.6, vertices=4)       # long and thin: reads as streaks
     drop = bpy.context.object
     drop.name = name + '_drop'
     for u in list(drop.users_collection):

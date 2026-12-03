@@ -85,6 +85,10 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (70): shrine stair verified: the up-stair view (neon step edges climbing to the pagoda, posts and
+  ads, rain) is the sequence's hero angle; establishing shot shows the stair up the plinth. Rain drops lengthened
+  (0.6 m x 2.5 mm) to read as streaks. NEXT: VO a30/g30/a31/g31/j30 (expressive), place the crew + Giga/Moodeng,
+  dialogue cameras, then the stair fight.
 - 2026-12-03 (69, autopilot 06:10): shrine3.py built. Establishing shot reads (pagoda on its rise in the rain, the
   window city, beacons). Fixed: towers ringed the cameras (now r 110-280 with an open avenue down the stair); the
   pack's TempleBaseStaircase pieces floated and the ads lay sideways -> a stone plinth under the plaza and a
