@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (82): sound for sequence 5 (sfx3.dogfight; finish3 WITH_DOGFIGHT). dogfight.blend bundled (d64595e5).
+  r7 finished stairfight 174-260 and took dogfight 0-132. Remaining dogfight slices for the next free workers:
+  133-265, 266-398, 399-530 (workers must check out render3.py + edl_dogfight.json from the main branch first).
 - 2026-12-03 (81): sequence 5 built: scene3_dogfight.py (22.1 s, 531 film frames, 10 shots). Toshi raises and
   turns her key, the pink ring lights up, the engines fire; the ship flies out through the ring with 140 triangle
   birds pouring after it (procedural chase offsets + swirl, 14 strafe the deck); Mensa (four-legged: the rig's own
