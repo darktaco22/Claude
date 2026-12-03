@@ -1,36 +1,36 @@
 {
- "t": 1796306546,
+ "t": 1796307517,
  "market": {
   "BTC": {
-   "px": 52759.0,
-   "prev": 59832.0,
+   "px": 52976.0,
+   "prev": 59345.0,
    "funding": 10.95,
    "support": 55906.0,
-   "vs_support": -0.0563,
+   "vs_support": -0.0524,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1561.2,
-   "prev": 1678.5,
+   "px": 1569.1,
+   "prev": 1660.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 66.011,
-   "prev": 72.463,
+   "px": 66.267,
+   "prev": 71.921,
    "funding": 10.95,
    "support": 64.6472,
-   "vs_support": 0.0211,
+   "vs_support": 0.0251,
    "next": 64.6472
   },
   "fng": 13,
   "realized": 52799,
   "realized_date": "2026-12-02",
-  "mvrv": 0.999
+  "mvrv": 1.003
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.999 (BTC $52,759 vs realized $52,799)"
+   false,
+   "MVRV 1.003 (BTC $52,976 vs realized $52,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $66.01 vs support $64.65 (+2.1%)"
+   "SOL $66.27 vs support $64.65 (+2.5%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $52,759.00 vs support $55,906.00 (-5.6%), next support $40,629.00 (-23%)"
+   "BTC $52,976.00 vs support $55,906.00 (-5.2%), next support $40,629.00 (-23%)"
   ]
  },
  "news": {
@@ -60,6 +60,7 @@
    "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
    "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario",
+   "google news: Bitcoin Price Forecast: BTC slips to a new yearly low as crypto liquidations exceed $1.80 billion",
    "google news: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion"
   ],
   "Dip buying": [],
@@ -312,6 +313,21 @@
    ],
    "news": {
     "Capitulation": 4
+   }
+  },
+  {
+   "t": 1796307517,
+   "mvrv": 1.003,
+   "btc": 52976.0,
+   "sol": 66.267,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 5
    }
   }
  ]
