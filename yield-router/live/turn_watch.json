@@ -1,36 +1,36 @@
 {
- "t": 1796305614,
+ "t": 1796306546,
  "market": {
   "BTC": {
-   "px": 51974.0,
-   "prev": 59907.0,
+   "px": 52759.0,
+   "prev": 59832.0,
    "funding": 10.95,
    "support": 55906.0,
-   "vs_support": -0.0703,
+   "vs_support": -0.0563,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1540.4,
-   "prev": 1680.3,
+   "px": 1561.2,
+   "prev": 1678.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 64.356,
-   "prev": 72.446,
-   "funding": 7.23,
+   "px": 66.011,
+   "prev": 72.463,
+   "funding": 10.95,
    "support": 64.6472,
-   "vs_support": -0.0045,
-   "next": 49.3514
+   "vs_support": 0.0211,
+   "next": 64.6472
   },
   "fng": 13,
   "realized": 52799,
   "realized_date": "2026-12-02",
-  "mvrv": 0.984
+  "mvrv": 0.999
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.984 (BTC $51,974 vs realized $52,799)"
+   "MVRV 0.999 (BTC $52,759 vs realized $52,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,19 +38,19 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.2%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 13"
   ],
   "SOL at or under its near support": [
-   true,
-   "SOL $64.36 vs support $64.65 (-0.4%)"
+   false,
+   "SOL $66.01 vs support $64.65 (+2.1%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $51,974.00 vs support $55,906.00 (-7.0%), next support $40,629.00 (-22%)"
+   "BTC $52,759.00 vs support $55,906.00 (-5.6%), next support $40,629.00 (-23%)"
   ]
  },
  "news": {
@@ -59,12 +59,11 @@
   "Capitulation": [
    "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
+   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario",
    "google news: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion"
   ],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: Bitcoin Whale Transactions Hit 10-Month High as Santiment Sees Early Signs of Recovery"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
@@ -297,6 +296,22 @@
    "news": {
     "Capitulation": 3,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796306546,
+   "mvrv": 0.999,
+   "btc": 52759.0,
+   "sol": 66.011,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 4
    }
   }
  ]

@@ -2037,3 +2037,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   12:52 KeyError, not repeated since; the main-loop handler now logs file:line if it recurs).
 - Code since 11:49: launch_watch launch_seen (bounded to 3h, also caches linker rejections), main-loop error location,
   audit no longer counts its own reports (that was the 13:21 '2 errors'). No money bugs.
+
+## 12-03 trend lab 14:04
+- Watchdogs fine (trader running, tracker 13:54). Correction to my 13:26 note: Rockstar Games (+1,728%) was NOT a finder miss.
+  The fast watch linked it at 07:05 ('news: rockstar games', 21 articles) and the rug checks blocked it (top holders 60%,
+  organic buys $0). The block stays.
+- Skip tally 11:00-14:00: learner 'trend watch buys lose' 224 (PQC, QUANT, QI...), liquidity floors 152 (OPEQ, q/acc),
+  top holders / organic 128, learner 'top story' 39. Every runner's theme was in our topics, so there was no finder or
+  linker miss to fix this round.
+- lesson_blocked shadows (13 signals, all still open): live rule avg -11% (3 wins: PQC +47%, PqSC +60%, QI +54%), dip
+  rule avg +4%. Under the 20-signal bar and mixed, so the learner block stays. Re-check at the next cycles.
+- Pools: the 1h fee spikes are crash volume across SOL/BTC/HYPE/ZEC pools, not story attention. Both 5-min farms sit
+  in cash on the day lock (owner rule) until 00:00 UTC.
+- Change: none (nothing measured beat the current rules).
