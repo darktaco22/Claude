@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (80, autopilot 18:11): the account hit its 5-hour usage limit at 16:41 (resets 18:10): every worker's
+  render reached exit 3 while no turn could run, so all twelve stopped (shown as 'failed'); this session's wakes at
+  16:11/17:11 were lost too. Relaunched all 12; r9-r12 had no branch on origin (told to check/push). Progress so
+  far: shrine 240/469, stairfight 262/348. Lesson: twelve workers + this session share one limit; keep worker
+  turns tiny. Sequence 5 started: docks3.py (procedural sky-pirate airship: hull, planked deck, rails, wheel,
+  twin deck gun, nacelles + props + exhaust, envelope on struts; floating islands; docks from aero-system;
+  golden-hour sky, cloud sea, cumulus beside the course). First look: good; fixed deck view inside the cumulus,
+  the moored hull inside the dock island, lampposts on the ship, black tree leaves.
 - 2026-12-03 (79): sequence 4 verified in test frames: the Exchange shows at the end of the street (camera clip
   fixed), the hand lands on Wojak's shoulder (he now sits at the south end of the bench: JeanWhale's straight arm
   was 25 cm short from past the armrest), the crowd comes out of doors within 50 m, the key is 2.6x (a speck at
