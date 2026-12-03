@@ -85,6 +85,17 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (78, autopilot 14:11): all 25 remaining lines voiced (cold open, 4-7, post-credits; new voices wojak,
+  toshi, whale, mom); the voices worker's Chatterbox takes merged (37 lines). Sequence 4 started: street3.py (the
+  modular facade kit assembled into 3 m bays, dawn sky, steam, THE EXCHANGE) + scene3_capitulation.py + sfx. Test
+  frames found and fixed: everything pink (Exchange light 6e9 -> 1.2e8), cloud deck read as a ceiling (now a band
+  at the horizon), steam a solid pillar, bench facing the wall, sitters floating (ground() + seat offset counted
+  the sidewalk twice), the 20 grey Wojaks frozen at the bench (Fighter.bake does not assign its action: also fixed
+  in shrine3.jeanwhale_holo; the stair fight holo stands still, left as rendered), Anon's run 1.35 m/s (travel now
+  from measured clip length), Toshi visible from the start (hidden until her entrance), camera clip 100 m (the
+  Exchange 1.9 km away; film_cam made in the scene with clip_end 6 km), JeanWhale pushed 0.7 m off his mark by
+  solve()'s spacing (baked alone now). r2 segfaulted once in Embree on shrine frame 149; it renders fine here:
+  told to rerun. NEXT: verify the hand on the shoulder + Exchange, look at every shot, dispatch sequence 4 renders.
 - 2026-12-03 (77, autopilot 13:12): stair fight test frames checked twice more: cross camera raised (Giga's head was
   cut), the pair shot moved north of them (a bear crossed the lens), glitch floor x0.35 (its white outline glared).
   Freed 850 MB (Blender .blend1 backups of my own builds). shrine.blend + stairfight.blend packed onto

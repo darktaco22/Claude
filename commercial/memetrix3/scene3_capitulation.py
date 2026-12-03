@@ -75,7 +75,7 @@ ANON_AT = Vector((BENCH.x - 0.05, BENCH.y + 0.62, 0))
 FACE_ROAD = choreo.dir_yaw(Vector((-1, 0, 0)))
 FACE_DOWN = choreo.dir_yaw(Vector((0, -1, 0)))           # down the street, to the Exchange
 MH = info['manhole']
-JW_STAND = Vector((BENCH.x - 0.45, WOJ_AT.y - 0.95, 0))   # beside the bench, south of Wojak, facing him
+JW_STAND = Vector((BENCH.x - 0.2, WOJ_AT.y - 0.8, 0))     # beside the bench, south of Wojak, facing him
 TOSHI_AT = Vector((BENCH.x - 0.8, ANON_AT.y + 1.3, 0))
 
 
@@ -111,9 +111,15 @@ Wj.then('walk', face=FACE_DOWN, blend=0.3, speed=0.85)
 Wj.then('walk', face=FACE_DOWN, blend=0.3, speed=0.85)
 # JeanWhale: still, inside the steam column, then two slow strides out to Wojak's side, and stands there
 J.play(0.0, 'stand_idle', at=(MH.x, MH.y), face=yaw_to(MH, JW_STAND), speed=0.5)
-J.play(T_JW, 'walk', face=yaw_to(MH, JW_STAND), blend=0.5, speed=0.9,
-       travel=(JW_STAND - Vector((MH.x, MH.y, 0))).length / clip_travel(jean, 'walk', 0.9))
-J.then('stand_idle', face=yaw_to(JW_STAND, WOJ_AT), blend=0.5, speed=0.5)
+sj = J.play(T_JW, 'walk', face=yaw_to(MH, JW_STAND), blend=0.5, speed=0.9,
+            travel=(JW_STAND - Vector((MH.x, MH.y, 0))).length / clip_travel(jean, 'walk', 0.9))
+for _ in range(4):                                         # re-measure: the walk must end on his mark
+    p0, p1 = J.where(sj.t)[1], J.where(sj.t1 - 1e-3)[1]
+    got, want = (p1 - p0).xy.length, (JW_STAND.xy - p0.xy).length
+    sj.travel *= want / max(0.2, got)
+print('CAPIT jeanwhale walk ends %s (mark %s)' % (tuple(round(v, 2) for v in J.where(sj.t1 - 1e-3)[1].xy),
+                                                  tuple(JW_STAND.xy)))
+J.play(sj.t1 - 0.5, 'stand_idle', at=(JW_STAND.x, JW_STAND.y), face=yaw_to(JW_STAND, WOJ_AT), blend=0.5, speed=0.5)
 J.then('stand_idle', speed=0.5)
 J.then('stand_idle', speed=0.5)
 # Toshi: off frame up the sidewalk until the wide, then walks up beside Anon and holds up her key
@@ -122,8 +128,12 @@ T.play(T_TOSHI, 'walk', face=FACE_DOWN, blend=0.4, travel=5.0 / clip_travel(tosh
 T.then('stand_idle', face=FACE_DOWN, blend=0.5)
 T.then('stand_idle')
 F = [A, Wj, J, T]
-choreo.solve(F, 0.0, T1, report=False, radius={'anon': 0.25, 'wojak': 0.25, 'jeanwhale': 0.25, 'toshi': 0.25},
-             head_r={'anon': 0.22, 'wojak': 0.2, 'jeanwhale': 0.2, 'toshi': 0.2})
+# JeanWhale is baked on his own: the solver's spacing pushed him 0.7 m off his mark beside Wojak (his hand then could
+# not reach the shoulder); nobody fights here, so there is nothing for it to resolve for him
+choreo.solve([A, Wj, T], 0.0, T1, report=False, radius={'anon': 0.25, 'wojak': 0.25, 'toshi': 0.25},
+             head_r={'anon': 0.22, 'wojak': 0.2, 'toshi': 0.2})
+jean.animation_data_create()
+jean.animation_data.action = J.bake(0.0, T1)
 
 
 def ground(rig, f0, f1, step=1):
@@ -302,7 +312,7 @@ def drain(m, at, t0, speed=1.6, name=None):
     b.inputs['Emission Color'].default_value = (0.75, 0.85, 1.0, 1)
     k = nt.nodes.new('ShaderNodeMath')
     k.operation = 'MULTIPLY'
-    k.inputs[1].default_value = 3.0
+    k.inputs[1].default_value = 0.7
     nt.links.new(bell.outputs[0], k.inputs[0])
     nt.links.new(k.outputs[0], b.inputs['Emission Strength'])
 
@@ -316,6 +326,7 @@ grey_src = woj_mat.copy()
 grey_src.name = 'wojak_grey'
 drain(grey_src, Vector((0, 0, 0)), -100.0)                 # grey from the start
 rng = random.Random(4)
+k_walk = clip_travel(wojak, 'walk')
 doors = [(k, p) for k, ps in info['doors'].items() for p in ps if -75.0 < p.y < 24.0 and abs(p.y - BENCH.y) > 5.0]
 rng.shuffle(doors)
 crowd = []
@@ -340,7 +351,8 @@ for i in range(N_GREY):
     t0 = T_DOORS + delay
     out = Vector((side * (street3.ROAD - 1.5 - rng.uniform(0, 2.5)), door.y - rng.uniform(2.0, 4.0), 0))
     G.play(0.0, 'stand_idle', at=(door.x + side * 0.9, door.y), face=yaw_to(door, out), speed=0.5)
-    G.play(t0, 'walk', face=yaw_to(door, out), blend=0.4, speed=rng.uniform(0.85, 1.0))
+    G.play(t0, 'walk', face=yaw_to(door, out), blend=0.4, speed=rng.uniform(0.85, 1.0),
+           travel=min(1.4, (out - door).xy.length / k_walk))              # off the sidewalk, into the road
     for _ in range(4):
         G.then('walk', face=FACE_DOWN + rng.uniform(-0.06, 0.06), blend=0.3, speed=rng.uniform(0.85, 1.0))
     rig.animation_data_create()
@@ -411,7 +423,16 @@ klo = bpy.data.objects.new('toshi_key_glow', kl)
 c.objects.link(klo)
 klo.parent = key
 
+# Toshi is not in the street until she walks up (she stood in the opening wide)
+for o in [o for o in toshi.children_recursive if o.type == 'MESH'] + [key, bow, bit]:
+    keyed_hide(o, ((1, True), (int((T_TOSHI - 0.1) * FPS), True), (int((T_TOSHI - 0.1) * FPS) + 1, False)))
+
 # ------------------------------------------------------------------------------------------------- render
+# the film camera, made here: the Exchange is 1.9 km away (a new camera clips at 100 m)
+cam = bpy.data.objects.new('film_cam', bpy.data.cameras.new('film_cam'))
+sc.collection.objects.link(cam)
+cam.data.clip_start, cam.data.clip_end = 0.05, 6000.0
+sc.camera = cam
 sc.frame_start, sc.frame_end = 1, f_end
 sc.render.fps = FPS
 sc.render.engine = 'CYCLES'
