@@ -1,0 +1,172 @@
+{
+ "fight": "fights/stair.py",
+ "tune": {
+  "smooth": {
+   "guard/RightToeBase": 1.0,
+   "bounce/RightUpLeg": 2.0,
+   "spin_kick/RightLeg": 2.0
+  },
+  "blend_min": {
+   "guard": 0.22,
+   "bounce": 0.22,
+   "spin_kick": 0.22
+  },
+  "travel": {},
+  "step_at": 0.13,
+  "ground_margin": 0.0,
+  "contact_margin": 0.008,
+  "mesh_margin": 0.015,
+  "mesh_iters": 3,
+  "radius_scale": 1.0
+ },
+ "passes": [
+  {
+   "pass_": 1,
+   "level": 1,
+   "design_errors": [],
+   "issues": {
+    "pop": 3
+   },
+   "total": 3,
+   "strike_gaps": [],
+   "bad_gaps": [],
+   "worst_frames": [
+    57,
+    96,
+    206
+   ],
+   "sheet": "/root/mx3_review/stair/pass1_worst.jpg",
+   "remedies": [
+    "smooth RightLeg in spin_kick (+1 frame), blend >= 0.22 s",
+    "smooth RightToeBase in guard (+1 frame), blend >= 0.22 s",
+    "smooth RightUpLeg in bounce (+1 frame), blend >= 0.22 s"
+   ],
+   "samples": [
+    [
+     "57",
+     "giga",
+     "pop-RightToeBase",
+     "26",
+     "guard"
+    ],
+    [
+     "96",
+     "michi",
+     "pop-RightUpLeg",
+     "33",
+     "bounce"
+    ],
+    [
+     "206",
+     "michi",
+     "pop-RightLeg",
+     "45",
+     "spin_kick"
+    ]
+   ]
+  },
+  {
+   "pass_": 2,
+   "level": 2,
+   "design_errors": [],
+   "issues": {
+    "slide": 1,
+    "pop": 2
+   },
+   "total": 3,
+   "strike_gaps": [],
+   "bad_gaps": [],
+   "worst_frames": [
+    36,
+    96,
+    207
+   ],
+   "sheet": "/root/mx3_review/stair/pass2_worst.jpg",
+   "remedies": [
+    "feet step sooner (0.13 m)",
+    "smooth RightLeg in spin_kick (+1 frame), blend >= 0.22 s",
+    "smooth RightUpLeg in bounce (+1 frame), blend >= 0.22 s"
+   ],
+   "samples": [
+    [
+     "36",
+     "michi",
+     "slide-R",
+     "0.039",
+     "guard"
+    ],
+    [
+     "96",
+     "michi",
+     "pop-RightUpLeg",
+     "34",
+     "bounce"
+    ],
+    [
+     "207",
+     "michi",
+     "pop-RightLeg",
+     "50",
+     "spin_kick"
+    ]
+   ]
+  },
+  {
+   "pass_": 3,
+   "level": 3,
+   "design_errors": [],
+   "issues": {
+    "slide": 1,
+    "pop": 4
+   },
+   "total": 5,
+   "strike_gaps": [],
+   "bad_gaps": [],
+   "worst_frames": [
+    36,
+    45,
+    61,
+    141
+   ],
+   "sheet": "/root/mx3_review/stair/pass3_worst.jpg",
+   "remedies": [],
+   "samples": [
+    [
+     "36",
+     "michi",
+     "slide-R",
+     "0.039",
+     "guard"
+    ],
+    [
+     "45",
+     "michi",
+     "pop-RightUpLeg",
+     "25",
+     "bounce"
+    ],
+    [
+     "61",
+     "giga",
+     "pop-LeftToeBase",
+     "21",
+     "guard"
+    ],
+    [
+     "141",
+     "michi",
+     "pop-RightLeg",
+     "22",
+     "high_kick"
+    ],
+    [
+     "142",
+     "michi",
+     "pop-RightToeBase",
+     "20",
+     "high_kick"
+    ]
+   ]
+  }
+ ]
+}

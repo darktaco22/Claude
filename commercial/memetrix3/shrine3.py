@@ -255,3 +255,192 @@ def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
     atmos.tune(sc)
     info['z_street'] = z_street
     return info
+
+
+# --- holograms (the stair fight's giant ad, and the JeanWhale broadcast) -----------------------------------------
+
+def holo_material(name, image=None, tint=(0.25, 0.9, 1.0), strength=6.0, alpha=0.6, lines=90.0, f0=1, f1=600,
+                  seed=0, on_at=None):
+    """A hologram: the image's luminance (or flat) as tinted emission, horizontal scanlines (world z), a bright
+    rim (fresnel), see-through; brightness flickers on random frames. on_at: dark before that frame, then a
+    glitchy switch-on over 8 frames."""
+    rng = random.Random(seed)
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes['Principled BSDF'])
+    out = nt.nodes['Material Output']
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (*tint, 1)
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    # luminance of the image (or 1)
+    lum_out = None
+    if image is not None:
+        tx = nt.nodes.new('ShaderNodeTexImage')
+        tx.image = image
+        uv = nt.nodes.new('ShaderNodeTexCoord')
+        nt.links.new(uv.outputs['UV'], tx.inputs['Vector'])
+        bw = nt.nodes.new('ShaderNodeRGBToBW')
+        nt.links.new(tx.outputs['Color'], bw.inputs['Color'])
+        lift = nt.nodes.new('ShaderNodeMapRange')                   # keep the darks faintly visible
+        lift.inputs['To Min'].default_value = 0.18
+        nt.links.new(bw.outputs['Val'], lift.inputs['Value'])
+        lum_out = lift.outputs['Result']
+    # scanlines on world height
+    geo = nt.nodes.new('ShaderNodeNewGeometry')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(geo.outputs['Position'], sep.inputs['Vector'])
+    t = atmos._frame_value(nt, scale=1.0 / 30.0)
+    roll = nt.nodes.new('ShaderNodeMath')                          # the lines roll upwards
+    roll.operation = 'MULTIPLY_ADD'
+    roll.inputs[1].default_value = -0.4
+    nt.links.new(t.outputs[0], roll.inputs[0])
+    nt.links.new(sep.outputs['Z'], roll.inputs[2])
+    sc_ = nt.nodes.new('ShaderNodeMath')
+    sc_.operation = 'MULTIPLY'
+    sc_.inputs[1].default_value = lines
+    nt.links.new(roll.outputs[0], sc_.inputs[0])
+    sn = nt.nodes.new('ShaderNodeMath')
+    sn.operation = 'SINE'
+    nt.links.new(sc_.outputs[0], sn.inputs[0])
+    band = nt.nodes.new('ShaderNodeMapRange')
+    band.inputs['From Min'].default_value = -1.0
+    band.inputs['To Min'].default_value = 0.45
+    nt.links.new(sn.outputs[0], band.inputs['Value'])
+    # rim
+    fr = nt.nodes.new('ShaderNodeLayerWeight')
+    fr.inputs['Blend'].default_value = 0.35
+    rim = nt.nodes.new('ShaderNodeMath')
+    rim.operation = 'MULTIPLY_ADD'
+    rim.inputs[1].default_value = 1.6
+    rim.inputs[2].default_value = 1.0
+    nt.links.new(fr.outputs['Facing'], rim.inputs[0])
+    k = nt.nodes.new('ShaderNodeMath')
+    k.operation = 'MULTIPLY'
+    nt.links.new(band.outputs['Result'], k.inputs[0])
+    nt.links.new(rim.outputs[0], k.inputs[1])
+    if lum_out is not None:
+        k2 = nt.nodes.new('ShaderNodeMath')
+        k2.operation = 'MULTIPLY'
+        nt.links.new(k.outputs[0], k2.inputs[0])
+        nt.links.new(lum_out, k2.inputs[1])
+        k = k2
+    st = nt.nodes.new('ShaderNodeMath')                              # x flicker strength (keyed)
+    st.operation = 'MULTIPLY'
+    st.inputs[1].default_value = strength
+    nt.links.new(k.outputs[0], st.inputs[0])
+    nt.links.new(st.outputs[0], em.inputs['Strength'])
+    a = nt.nodes.new('ShaderNodeMath')                               # opacity follows the lines too
+    a.operation = 'MULTIPLY'
+    a.inputs[1].default_value = alpha
+    nt.links.new(band.outputs['Result'], a.inputs[0])
+    nt.links.new(a.outputs[0], mix.inputs['Fac'])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    sock = st.inputs[1]
+    for f in range(f0, f1 + 1):
+        v = strength
+        if on_at is not None and f < on_at:
+            v = 0.0
+        elif on_at is not None and f < on_at + 8:
+            v = strength * rng.choice((0.0, 0.3, 1.4, 0.6, 2.0))
+        elif rng.random() < 0.07:
+            v = strength * rng.uniform(0.15, 0.6)
+        sock.default_value = v
+        sock.keyframe_insert('default_value', frame=f)
+    for fc in nt.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
+    return m
+
+
+def holo_panel(c, centre, size=(11.0, 13.0), yaw=0.0, image=None, f0=1, f1=600, off_at=None, seed=3):
+    """A giant free-standing hologram screen (a vertical plane, a thin glowing frame), facing -y turned by yaw.
+    off_at: it glitches out there (the broadcast cuts in)."""
+    w, h = size
+    bpy.ops.mesh.primitive_plane_add(size=1.0)
+    ob = sets3.link(bpy.context.object, c)
+    ob.name = 'holo_panel'
+    ob.scale = (w, h, 1)
+    ob.rotation_euler = (math.pi / 2, 0, yaw)
+    ob.location = Vector(centre) + Vector((0, 0, h / 2 + 0.5))
+    m = holo_material('holo_panel', image, tint=(1.0, 0.25, 0.75), strength=4.0, alpha=0.55, lines=60.0,
+                      f0=f0, f1=f1, seed=seed)
+    if off_at is not None:
+        fcs = m.node_tree.animation_data.action.fcurves
+        for fc in fcs:
+            for kp in fc.keyframe_points:
+                if kp.co.x >= off_at + 6:
+                    kp.co.y = 0.0
+                elif kp.co.x >= off_at:
+                    kp.co.y *= (0.0, 2.5, 0.2, 1.8, 0.0, 0.6)[int(kp.co.x - off_at)]
+    ob.data.materials.append(m)
+    ob.visible_shadow = False
+    return ob
+
+
+def jeanwhale_holo(c, at, height=10.0, yaw=0.0, on_at=1, f0=1, f1=600,
+                   chars=os.path.join(os.environ.get('W', os.path.expanduser('~/mx_work')), 'bear_src.blend')):
+    # (a copy of chars.blend: appending from the file the scene was opened from segfaults)
+    """JeanWhale on the broadcast: Jeanphil appended from chars.blend, scaled to `height`, standing still (a slow
+    idle), every surface turned to a cyan hologram, his glasses two glowing white bars. Switches on at on_at."""
+    import choreo
+    with bpy.data.libraries.load(chars, link=False) as (src, dst):
+        dst.objects = [n for n in src.objects if n in ('jeanphil_rig', 'jeanphil')]
+    rig = next(o for o in dst.objects if o.type == 'ARMATURE')
+    for o in dst.objects:
+        c.objects.link(o)
+    mesh = next(o for o in dst.objects if o.type == 'MESH')
+    img = next((n.image for m in mesh.data.materials if m and m.use_nodes for n in m.node_tree.nodes
+                if n.type == 'TEX_IMAGE' and n.image), None)
+    hm = holo_material('jeanwhale_holo', img, tint=(0.3, 0.95, 1.0), strength=5.0, alpha=0.7, lines=7.0,
+                       f0=f0, f1=f1, seed=9, on_at=on_at)
+    mesh.data.materials.clear()
+    mesh.data.materials.append(hm)
+    mesh.visible_shadow = False
+    rig.animation_data_clear()
+    J = choreo.Fighter(rig, 'jeanwhale')
+    J.play(0.0, 'stand_idle', at=(0.0, 0.0), face=yaw, speed=0.5)
+    J.then('stand_idle', speed=0.5)
+    J.bake(0.0, (f1 - 1) / 30.0)
+    bpy.context.view_layer.update()
+    zs = [(mesh.matrix_world @ Vector(v)).z for v in mesh.bound_box]
+    k = height / max(1e-6, max(zs) - min(zs))
+    rig.scale = rig.scale * k
+    rig.location = Vector(at)
+    # the glasses: the faces of his head that are near-black in his texture (the black shades) get their own
+    # material, glowing white from switch-on (the frost of the possession)
+    import numpy as np
+    gm = bpy.data.materials.new('jeanwhale_glasses')
+    gm.use_nodes = True
+    b = gm.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (1, 1, 1, 1)
+    b.inputs['Emission Color'].default_value = (1, 1, 1, 1)
+    for f, v in ((f0, 0.0), (on_at + 6, 0.0), (on_at + 7, 30.0)):
+        b.inputs['Emission Strength'].default_value = v
+        b.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
+    for fc in gm.node_tree.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
+    mesh.data.materials.append(gm)
+    n = 0
+    if img is not None:
+        W_, H_ = img.size
+        px = np.array(img.pixels[:], dtype=np.float32).reshape(H_, W_, 4)
+        me = mesh.data
+        zs = [v.co.z for v in me.vertices]
+        z0, z1 = min(zs), max(zs)
+        uvl = me.uv_layers.active.data
+        for poly in me.polygons:
+            if poly.center.z < z1 - 0.13 * (z1 - z0):
+                continue
+            u = sum(uvl[li].uv.x for li in poly.loop_indices) / poly.loop_total
+            v = sum(uvl[li].uv.y for li in poly.loop_indices) / poly.loop_total
+            r, g, bl, _ = px[min(H_ - 1, max(0, int(v % 1.0 * H_))), min(W_ - 1, max(0, int(u % 1.0 * W_)))]
+            if 0.3 * r + 0.59 * g + 0.11 * bl < 0.06:
+                poly.material_index = 1
+                n += 1
+    print('JEANWHALE glasses faces', n)
+    return rig, mesh, n
