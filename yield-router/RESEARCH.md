@@ -1993,3 +1993,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - No code changed this lab (the 11:00 turnaround watch was the owner's request, recorded separately).
 - 11:20 fast_replay today: total on $50 each: with theme gate $+21.03, without $+4.46
 - 11:09 for the trend lab: BlackBear +421% 6h on 'The Black Bear' news (47 articles in 72h, 3 North Carolina men charged); linked only at the sweep. Check whether the story reached our topics earlier.
+- 11:39 turn watch: BTC under its realized price (MVRV < 1). Fix: turn_watch now takes the newest bottom_now.json (the
+  tracker's daily tracker_data/ copy, 12-02: realized $52,799, not the 11-29 data/ copy's $52,965); at 11:45 MVRV 0.999 (BTC
+  $52,738), BTC funding swinging -3.4 to -8.9 to -4.7%/yr. The bottom plan's stage 1 fires from the tracker's daily CoinMetrics
+  reading (plan_engine.stage_update: MVRV < 1 or 30-day funding < -5%), so it needs a daily close under the realized price.

@@ -64,7 +64,11 @@ def market():
         d = json.loads(_get('https://api.alternative.me/fng/?limit=1'))['data'][0]; m['fng'] = int(d['value'])
     except Exception: pass
     try:
-        b = json.load(open(os.path.join(HERE, 'data', 'bottom_now.json')))
+        bs = []                                        # the tracker's daily copy (tracker_data/) is usually the newest
+        for f in (os.path.join(HERE, 'tracker_data', 'bottom_now.json'), os.path.join(HERE, 'data', 'bottom_now.json')):
+            try: bs.append(json.load(open(f)))
+            except Exception: pass
+        b = max(bs, key=lambda x: x['date'])
         m['realized'] = round(b['price'] / b['readings']['mvrv']); m['realized_date'] = b['date']
         if 'BTC' in m: m['mvrv'] = round(m['BTC']['px'] / m['realized'], 3)
     except Exception: pass
