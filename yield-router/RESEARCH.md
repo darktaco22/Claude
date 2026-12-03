@@ -1750,3 +1750,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Dip entry at 00:39 on a copycat 'warren buffett' coin (narrative 1/3, 6h -95%, 1h -78%), stopped 46 s later at -49%.
 - Not a bad quote: 1-min candles show the pool whipsawing 5e-5 to 2.2e-4 with -60% wicks every few minutes (00:23, 00:36, 00:38). Liquidity was under the floor for 6 straight checks, then passed by a hair.
 - Past trades bucketed by 1h change at entry: c1 < -50% has 1 trade (this one); -50..-20%: 1 trade, loss. Too few for a rule. Watch item: if the next c1 <= -50% trend-watch entry also loses, skip entries whose 1h change is <= -50% (a coin in freefall, not a dip).
+
+## 12-03 audit 00:48
+- Watchdogs: live_paper running; tracker workflow ran 00:02 (46 min ago), no dispatch.
+- audit.py: 5 items, all known and explained earlier (12-02 operator loss day and 06:00/09:00 jumps, JUP zone stop, PUMP-SOL churn already fixed by the `locked` gate at 23:xx).
+- Code since last audit: only the GENERIC death words (theme_linker), no money path. Events: no errors. 6 open positions, none past its time limit (LINK/SIB at 24h exit on the next step), no stuck sells.
+- BUFFETT -$17.81 checked: real whipsaw, not a bad quote (see 00:45 entry). Clean.
