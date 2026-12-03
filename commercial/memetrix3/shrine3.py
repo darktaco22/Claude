@@ -210,7 +210,7 @@ def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
     z_street = -STEP_RISE * FLIGHTS
     # the glitch floor in front of the shrine door (top of the stair): flickering, tiles hop on random frames
     gf, gms = pm('GlitchFloor_Art', (0, lo.y + 6.0, 0.02), c=c)
-    _neon_boost(gms, 2.5)
+    _neon_boost(gms, 0.9)                                           # (2.5 blew out to a white star)
     for f in range(f0, f1 + 1, 3):
         on = rng.random() < 0.22
         gf.location.z = 0.02 + (rng.uniform(0.05, 0.25) if on else 0.0)

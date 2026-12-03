@@ -50,15 +50,23 @@ for a in keep:
     a.animation_data_clear()
 anon, michi, giga, moodeng = keep
 giga.scale = giga.scale * 1.6
+# apply the scale into the rig and mesh data: the fight engine works in armature space, so an object-level scale
+# would also scale his placement (x1.6 -> he stood 16 m down the stair)
+for o in bpy.context.selected_objects:
+    o.select_set(False)
+for o in [giga] + [c for c in giga.children_recursive if c.type in ('MESH', 'ARMATURE')]:
+    o.select_set(True)
+bpy.context.view_layer.objects.active = giga
+bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
 moodeng.scale = moodeng.scale * 0.3
 
 import shrine3  # noqa: E402
 info = shrine3.build_neon_shrine(f0=1, f1=int(T1 * FPS) + 30, red_at=int(T_RED * FPS) + 1)
 lo, hi = info['precinct']
 top = Vector(info['stair']['top'])
-SEAT = Vector((0.0, top.y + 12.0, 0.0))                   # the ledge by the pagoda door
+SEAT = Vector((0.0, top.y + 9.3, 0.0))                    # the ledge by the pagoda door
 EDGE = Vector((0.0, top.y + 0.8, 0.0))                     # the stair head
-ANON_AT, MICHI_AT = Vector((0.5, top.y + 6.5, 0)), Vector((-1.1, top.y + 5.6, 0))
+ANON_AT, MICHI_AT = Vector((1.3, top.y + 5.2, 0)), Vector((-1.5, top.y + 4.4, 0))
 
 
 def yaw_to(a, b):
@@ -75,11 +83,13 @@ A.then('stand_idle')
 M.play(0.0, 'guard', at=(MICHI_AT.x, MICHI_AT.y), face=yaw_to(MICHI_AT, SEAT))
 for _ in range(5):
     M.then('bounce', speed=0.5)
-G.play(0.0, 'sit_chin', at=(SEAT.x, SEAT.y), face=yaw_to(SEAT, ANON_AT), speed=0.5)
-G.then('sit_chin', speed=0.5)
-G.play(T_STAND, 'wake_sit_up', face=yaw_to(SEAT, ANON_AT), speed=0.8)  # he rises
-G.play(T_STAND + 1.4, 'advance_long', face=yaw_to(SEAT, EDGE), speed=0.6)
-G.then('stand_idle')
+G.play(0.0, 'sit_chin', at=(SEAT.x, SEAT.y), face=yaw_to(SEAT, ANON_AT), speed=0.5)   # 14 s, past T_STAND
+G.play(T_STAND, 'walk', face=yaw_to(SEAT, EDGE), blend=0.9)            # he rises (a slow blend up off the ledge) and walks
+for _ in range(6):
+    if G.where(G.segs[-1].t1)[1].y < EDGE.y + 3.0:
+        break
+    G.then('walk', blend=0.25, face=yaw_to(SEAT, EDGE))
+G.then('stand_idle', blend=0.5, face=yaw_to(SEAT, EDGE))
 F = [A, M, G]
 choreo.solve(F, 0.0, T1, report=False, radius={'anon': 0.3, 'michi': 0.28, 'giga': 0.55},
              head_r={'anon': 0.24, 'michi': 0.22, 'giga': 0.3})
@@ -124,9 +134,9 @@ foot = Vector(info['stair']['foot'])
 SHOTS = [
     S('anon', 0.0, T_A30 - 0.3, cam_at=(14.0, foot.y - 30.0, foot.z + 4.0), look_at=(0.0, top.y + 8.0, 10.0), lens=28,
       fstop=8.0),                                                                  # the shrine up its neon stair
-    S('anon', T_A30 - 0.3, T_G30 - 0.2, cam_at=(ANON_AT.x + 0.9, ANON_AT.y - 1.6, 1.5),
-      look_at=(SEAT.x, SEAT.y, 1.6), lens=40, fstop=2.8),                         # over Anon: Giga, still, meditating
-    S('giga', T_G30 - 0.2, T_A31 - 0.15, cam_at=(SEAT.x - 1.2, SEAT.y - 3.4, 1.9), look_at=(SEAT.x, SEAT.y, 2.2),
+    S('anon', T_A30 - 0.3, T_G30 - 0.2, cam_at=(ANON_AT.x + 1.5, ANON_AT.y - 2.6, 1.75),
+      look_at=(SEAT.x, SEAT.y, 1.3), lens=45, fstop=2.8),                         # over Anon: Giga, still, meditating
+    S('giga', T_G30 - 0.2, T_A31 - 0.15, cam_at=(SEAT.x - 1.2, SEAT.y - 3.4, 1.6), look_at=(SEAT.x, SEAT.y, 1.55),
       lens=50, fstop=2.0),                                                         # "Yes."
     S('anon', T_A31 - 0.15, T_STAND + 0.2, cam_at=(ANON_AT.x - 1.0, ANON_AT.y + 2.4, 1.4),
       look_at=(ANON_AT.x, ANON_AT.y, 1.25), lens=50, fstop=2.0),                  # "How?"
