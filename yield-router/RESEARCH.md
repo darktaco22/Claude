@@ -1735,3 +1735,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit 23:55: no code bugs. Operator day -$25.33: JUP zone long stopped at 0.2286 (2x, ~$200 notional, -5.2%) = -$10.44, math checked. Also the NVDA trend long (-2%), earlier hedged-farm losses, and the 06:00 glitch (credited). The zone MED (-$10.22 over 5 trades) is that one JUP stop plus 4 profit-lock closes of -$0.09 to +$0.49. Fast-farm churn already fixed at 22:10. Trader running (worst loop 58s); tracker ran 23:18.
 
 - 12-03 00:15: false link 'Callout or he dies' (Jimmy) -> topic 'actor dies' via the stem 'dies'. dies / died / dead / death / dying / rip are now GENERIC (a death story still links through the person's name: 'RIP Warren Buffett' -> warren buffett). Dropped from the watch before any buy. Super Model (SM, first linker-sweep find, first trade on the new dip rule) closed +$10.93 in 7 min.
+
+## 2026-12-03 00:40 — improvement cycle
+- Short-term $881.54 (banked $36.22). Since 21:45: NIO −7.14, CLAUDIA −6.35 (24h), SAPLING −2.43 (24h), Warren −15.02, AICOIN −11.92,
+  BUFFETT −9.33 (old −20% dip stop); new dip rule (−30% stop at ⅔ size, 23:30): Super Model +10.93, UNCRUSTABLES +4.99 (2/2). Open: SIB, ZEC,
+  GROKTIMUS, LINK, Huss, Jellykit.
+- Long-term: coin books $1,099.90 / $1,100; operator $979.89 (−$20.11 since start; JUP zone stop −$10.44, NVDA trend long, hedged farm);
+  carry book $1,005.98 (+$5.98 in 1.0 day, target met); BRK.Bx attention LP $1,067.25, still held (fees $77.60, 135x volume/TVL: attention is
+  still there, no exit due).
+- Matching fixes tonight: 'dies' / death words generic (Callout or he dies -> actor dies). shadow segments: no qualifying rule yet. No other change:
+  not enough evidence.
