@@ -1885,3 +1885,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   in the crowd phase) and dip-rule candidate (b), a longer wait after a stop. Left for the owner and the improvement cycle.
 - Code since 05:49: narrative_scan.extra_feeds() gaming feeds. Each feed goes through SS.get (cached, errors return ''), at most
   25 titles each, and has its own family, so it can't crash a scan or count as press twice. Clean.
+- 07:30 for the trend lab: Tardigrade +1,137% 6h missed. The linker tied it to the Live Science 'quantum entangled tardigrade'
+  story only at the sweep; 'tardigrade' was never a topic and the coin was never watched. Science-news side stories of a
+  live wave aren't covered (Live Science / phys.org / ScienceAlert RSS are candidate sources).
