@@ -85,6 +85,9 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (72, autopilot 08:10): expressive shrine voices merged (12 lines in all now Chatterbox + emo_fx).
+  g31's pause came out short: stretch the beat in the edit. Cast placement probe on the plaza running (heights of
+  giga / moodeng vs the cats, Giga at the door facing the stair, the crew arriving).
 - 2026-12-03 (71, autopilot 07:11): shrine VO: a30/g30/a31/g31/j30 (Kokoro) + Giga's voice (am_onyx, slow), new
   emotions reverent/curious/menace and emo_fx.double (Jeanwhale's detuned second voice, under the comms filter);
   the voice worker is re-performing them with Chatterbox. Plan for scene3_shrine.py: dialogue on the flat plaza (the
