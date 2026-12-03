@@ -560,6 +560,24 @@ def lead_watch(S):
         if m in S['positions']: S['positions'][m].update(stop=LEAD['stop'], trail=LEAD['trail'], max_h=LEAD['max_h'], tp2=None)
 
 
+TURN = dict(th=None, notes=[], err=None, t=0)
+
+
+def turn_watch_tick(S):
+    """turn_watch.run in a thread (its feeds can take a minute; the stops must not wait), its notes logged here."""
+    if TURN['th'] is not None and not TURN['th'].is_alive():
+        for n_ in TURN['notes']: event(S, n_)
+        if TURN['err']: event(S, f"turn watch error: {TURN['err']}")
+        TURN.update(th=None, notes=[], err=None)
+    if TURN['th'] is None and now() - TURN['t'] >= 60:
+        TURN['t'] = now()
+        def _go():
+            try:
+                import turn_watch; TURN['notes'] = turn_watch.run()
+            except Exception as e: TURN['err'] = str(e)[:200]
+        TURN['th'] = threading.Thread(target=_go, daemon=True); TURN['th'].start()
+
+
 def short_lesson(S, kind, feat):
     """(verdict, size multiplier) from the short-term trader's own closed trades (decisions.learn_short, refreshed each
     scan): 'avoid' skips the entry, 'favour' sizes it 1.5x. Needs >= 8 trades over >= 4 coins and >= 2 days."""
@@ -1216,6 +1234,7 @@ def main():
             timed('nio', nio_watch, S)                       # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
             timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
+            turn_watch_tick(S)                               # every 15 min: bear-market turnaround watch (owner 12-03)
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
             timed('runner sweep', runner_sweep, S)           # every 10 min: explain every coin running on the trending lists

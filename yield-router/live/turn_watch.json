@@ -1,0 +1,89 @@
+{
+ "t": 1796295143,
+ "market": {
+  "BTC": {
+   "px": 53079.0,
+   "prev": 59628.0,
+   "funding": -3.83,
+   "support": 55906.0,
+   "vs_support": -0.0506,
+   "next": 40629.0
+  },
+  "ETH": {
+   "px": 1526.6,
+   "prev": 1665.0,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 64.895,
+   "prev": 72.251,
+   "funding": -10.06,
+   "support": 64.6472,
+   "vs_support": 0.0038,
+   "next": 49.3514
+  },
+  "fng": 13,
+  "realized": 52965,
+  "realized_date": "2026-11-29",
+  "mvrv": 1.002
+ },
+ "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   false,
+   "MVRV 1.002 (BTC $53,079 vs realized $52,965)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding -3.8%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   true,
+   "SOL funding -10.1%/yr"
+  ],
+  "Extreme fear (F&G <= 10)": [
+   false,
+   "Fear & Greed 13"
+  ],
+  "SOL at or under its near support": [
+   true,
+   "SOL $64.89 vs support $64.65 (+0.4%)"
+  ],
+  "BTC at or under its near support": [
+   true,
+   "BTC $53,079.00 vs support $55,906.00 (-5.1%), next support $40,629.00 (-23%)"
+  ]
+ },
+ "news": {
+  "Fed pivot": [],
+  "Inflation cooling": [],
+  "Capitulation": [
+   "google news: Why Is Bitcoin Down Today? Price Falls 5.8% to $56,344 as Whale Selling and Liquidations Weigh"
+  ],
+  "Dip buying": [
+   "google news: Why is Bitcoin price down today despite $190M in ETF inflows?",
+   "google news: Bitcoin Holders Accumulate Most Since December 2022, but Price Only Holds Steady"
+  ],
+  "Short squeeze / relief": [],
+  "Bottom talk": []
+ },
+ "history": [
+  {
+   "t": 1796295143,
+   "mvrv": 1.002,
+   "btc": 53079.0,
+   "sol": 64.895,
+   "fund_btc": -3.83,
+   "fund_sol": -10.06,
+   "fng": 13,
+   "on": [
+    "SOL funding capitulation (< -5%/yr)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2
+   }
+  }
+ ]
+}

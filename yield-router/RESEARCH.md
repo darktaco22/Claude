@@ -1969,3 +1969,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   items, one new: 7SL2VnfY traded 3 times in 24h = NIO, the owner's SOL-down coin, bought on 3 separate SOL drops (-$7.14,
   +$13.50, +$12.54): the rule as designed, not churn. Others as before. No errors in the last 300 events or trader output.
 - Code since 09:48: lead_watch shadows learner skips (try/except, cap 150, SH checked). Reviewed: no live-trading effect.
+
+## 12-03 11:00 owner: "SOL, BTC and ETH are dropping ... watch the news closely for bull run signals that match previous bear market turnarounds"
+- Prices 10:50: BTC $53,063 (-10.9% 24h), SOL $64.89 (-10.1%), ETH $1,528 (-8.1%); F&G 13 (extreme fear).
+- **New: turn_watch.py** (every 15 min in a live_paper thread; watching only, the 3-stage bottom plan is unchanged). Market
+  triggers from past bottoms (bottom_signals.py): MVRV < 1 (realized price from the last CoinMetrics reading: $52,965), BTC/SOL
+  funding < -5%/yr (live Hyperliquid), F&G <= 10, SOL/BTC at or under near support (data/supports.json, refreshed 10:51).
+  News: crypto RSS + Google News business + bitcoin search, matched to what preceded the 2018/2020/2022 turns: Fed pivot,
+  inflation cooling, capitulation, dip buying, short squeeze / relief, bottom talk; hedged wording ('rebound fades', 'until
+  inflation eases', 'recovery hurdles') is dropped. Output live/turn_watch.md; firing triggers and new categories post events.
+- First readings: FIRING SOL funding -10.1%/yr, SOL at its $64.65 support (+0.4%), BTC 5% under its $55,906 support (next
+  $40,629). Not yet: MVRV 1.003 (BTC ~0.3% above its realized price), BTC funding -3.8%/yr, F&G 13. News: capitulation 1
+  ('$960M liquidated in an hour as BTC plummets to $52K'), dip buying 1-2 ('$190M in ETF inflows'), no Fed-pivot or
+  inflation-cooling headlines yet. Stage 1 of the bottom plan (capitulation) fires on MVRV < 1 or BTC 30-day funding < -5%.
