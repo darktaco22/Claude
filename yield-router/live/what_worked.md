@@ -19,3 +19,12 @@ consistently bring in money." A decision kind earns more money only after severa
 - Worst: short-term Warren top story -$15.02 (late entry, -21% stop in 0.8h), Huss narrative -$13.40, FOLD narrative -$13.16; operator day -$25.91 (JUP zone stop -$10.44, NVDA trend long).
 - Lesson: fees from LPs on the lead story's pool (ANT) paid every book that held them; short-term meme buys lost (20 trades, 3 won, -$136.29). Coin age 6-24h: 8 trades, 0 won, -$80; the learner now skips that age on every buy path (8 trades / 4 coins / 2 days met).
 - Enough evidence for more money? No kind yet: ANT LP is one story on one day. Top story 0/3, viral 0/3 (shadow mode), narrative 1/5, second wave 1/4.
+
+## Highlight 12-03: GROKAMI +$88.15 (best short-term trade so far; owner: "you found grokami before I did")
+- 17:39 trend watch bought $44 AT THE SIGNAL (entry A/B, owner's idea of 14:35): AI-themed anime coin on the evergreen
+  'AI wave' topic (linker), +13% in 1h, $41.8k mcap, every rug check passed.
+- 18:03 half sold at +265% (+$58.89), 18:04 rest on the trailing stop at +135% (+$29.26). Held 25 minutes.
+- Why it worked: evergreen theme + a fresh attention spike (owner 12-03: evergreen coins pump on current attention), found
+  by the 60 s trend watch before the run, bought at once instead of waiting for a 20% dip (it never dipped first).
+- What it teaches: the at-the-signal side of the entry A/B now leads (GROKAMI +$88.15 vs AI -$9.11, BUTTHOLE -$8.80,
+  NIO -$6.68). Keep the A/B running to 20+ trades per side before deciding.
