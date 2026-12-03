@@ -242,7 +242,7 @@ def build_airship(name='airship', c=None, engines_on=1):
         pts = [Vector(me.vertices[i * (cols + 1) + j].co) for i in range(1, rows)]
         _tube(name + '_stripe', [(p.x * 1.02, p.y, p.z) for p in pts], 0.07, red, c, root)
     # the wheel: a pedestal and a spoked wheel facing the bow
-    sets3.box(name + '_binnacle', (0.5, 0.4, 1.0), (WHEEL_AT.x, WHEEL_AT.y - 0.25, 0.5), iron, c).parent = root
+    sets3.box(name + '_binnacle', (0.5, 0.4, 1.0), (WHEEL_AT.x, WHEEL_AT.y + 0.32, 0.5), iron, c)   # forward of the wheel: the helmsman stands aft.parent = root
     wheel = bpy.data.objects.new(name + '_wheel', None)
     c.objects.link(wheel)
     wheel.parent = root
@@ -459,15 +459,15 @@ def build_sky_docks(seed=21, course=600.0, f0=1, f1=900):
     c = sets3.coll('SET_sky_docks')
     # the docks: a big island under the moored ship's port side, hexagon platforms, the station, the rings
     isl = [island('dock_island', (-36, 2, -9), 24, 40, c, seed=1)]          # port side, clear of the moored hull
-    hx, _ = pm('Aero_Ground_Hexagons_02_Art', (-9.0, 0.0, -0.6), 0.0, 1.0, c)
-    hx2, _ = pm('Aero_Ground_Hexagons_01_Art', (-9.0, 16.0, -0.6), 0.3, 1.0, c)
-    st, _ = pm('Aero_Station_01_Art', (-26.0, 6.0, -5.0), 0.4, 1.4, c)
+    hx, _ = pm('Aero_Ground_Hexagons_02_Art', (-19.0, 0.0, -0.6), 0.0, 1.0, c)   # pads clear of the hull (beam 5.2)
+    hx2, _ = pm('Aero_Ground_Hexagons_01_Art', (-19.0, 16.0, -0.6), 0.3, 1.0, c)
+    st, _ = pm('Aero_Station_01_Art', (-38.0, 6.0, -5.0), 0.4, 1.4, c)
     rings = []
-    for k, (nm, at, s) in enumerate((('Aero_Station_PinkRing_Art', (-14, 34, 14), 2.2),
-                                     ('Aero_Station_YellowRing_Art', (16, 70, 18), 2.4),
-                                     ('Aero_Station_Ring_Art', (-6, 130, 10), 2.6))):
-        r, ms = pm(nm, at, rng.uniform(0, 3), s, c)
-        r.rotation_euler.x = math.pi / 2                         # stand the rings up: the ship flies through
+    # the rings stand upright in the pack (axis along y). The pink one straddles the lane: the ship flies through it
+    for k, (nm, at, s) in enumerate((('Aero_Station_PinkRing_Art', (0, 60, 6), 2.2),
+                                     ('Aero_Station_YellowRing_Art', (38, 120, 22), 2.4),
+                                     ('Aero_Station_Ring_Art', (-36, 215, 6), 2.6))):
+        r, ms = pm(nm, at, 0.0, s, c)
         rings.append((r, ms))
     for k in range(3):
         pm('Aero_Lampost_01', (-16 - k * 5, -6.0 + k * 7.0, -0.6), 0.0, 0.45, c)
@@ -477,14 +477,14 @@ def build_sky_docks(seed=21, course=600.0, f0=1, f1=900):
         for side in (-1, 1):
             if rng.random() < 0.75:
                 r = rng.uniform(8, 26)
-                x = side * rng.uniform(22, 60) + rng.uniform(-6, 6)
+                x = side * (r + rng.uniform(16, 42))             # a clear lane down the middle for the ship
                 z = rng.uniform(-30, 25)
                 isl.append(island('island_%d' % len(isl), (x, y + rng.uniform(-15, 15), z), r, r * rng.uniform(1.3, 2.2), c,
                                   seed=len(isl) + seed))
         y += rng.uniform(45, 70)
     tree, tms = pm('Tree_01_Art', (0, 0, -500), 0.0, 1.0, c)
     for m in {m for o in tms for m in o.data.materials if m}:        # (the pack's leaves render black here)
-        if 'Leaves' in m.name and m.use_nodes:
+        if ('Leaves' in m.name or 'Wall' in m.name) and m.use_nodes:   # the canopy is the 'wall' material
             b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
             for lk in list(b.inputs['Base Color'].links):
                 m.node_tree.links.remove(lk)
