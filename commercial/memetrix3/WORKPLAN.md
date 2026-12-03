@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (62, autopilot 00:11): final wide verified (the giant topples behind the towers as the train passes).
+  sfx3.ursa (drone, slam boom + metal, candle whooshes, visor glass burst, collapse rumble); animatic3_seq2 and
+  finish3 (WITH_URSA=1) include the finale. The 25 % preview ran 3 min/frame here (giant fur + fog), so it was
+  dropped: ursa packed into claude/mx3-bundle (4811f47) and rendering final on r1/r2/r4/r6/r7 (0-54 ... 217-270).
+  Then: finish3 WITH_URSA=1 -> seq 1-2 with the finale.
 - 2026-12-02 (61): ursa: the visor hit now films from the train roof (70 mm): the hunched giant, Anon's green
   streak into the visor, red burst and shards - works. The giant vanished after the hit because bots.shatter hid
   the shattered mesh's whole hierarchy -> shatter(whole=False) hides only the visor. Final wide aimed along its
