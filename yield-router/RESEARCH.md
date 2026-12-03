@@ -1997,3 +1997,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   tracker's daily tracker_data/ copy, 12-02: realized $52,799, not the 11-29 data/ copy's $52,965); at 11:45 MVRV 0.999 (BTC
   $52,738), BTC funding swinging -3.4 to -8.9 to -4.7%/yr. The bottom plan's stage 1 fires from the tracker's daily CoinMetrics
   reading (plan_engine.stage_update: MVRV < 1 or 30-day funding < -5%), so it needs a daily close under the realized price.
+
+## 12-03 audit 11:49
+- Clean. Trader running (one process, since 10:52); tracker ran 11:29 (21 min, no dispatch). audit.py: 8 items, all known:
+  operator 12-02 -$25.91 (lock-exit costs + marks, explained 12-02), NIO x3 = owner's SOL-down rule, day-lock churn rows
+  are the 12-03 entries fixed in carry_variants (no entry on a day-locked day), +7.0% at 09:00 = the 12-02 lock credit.
+- Code since 10:48: turn_watch.py and live_paper.turn_watch_tick. Watch-and-report only (no orders, no state the traders
+  read), runs in a daemon thread with try/except, history capped at 300. live/turn_watch.json already shows the 12-02
+  realized price (MVRV 0.999), so no restart needed. No errors in the last 300 events or trader output.
