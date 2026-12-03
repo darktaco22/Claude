@@ -1915,3 +1915,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 08:20 fast_replay today (7 runners with candles in the window): with the theme gate +$78.12, without +$116.05 on $50 each;
   2 missed with the gate (no theme match at the time). The gap narrowed from +$23.61 vs +$342.17 at 06:50 as the quantum
   coins entered the window.
+- 08:22 stop-then-run, verified by mint: PQC kQ7vLoHA (our trend-watch buy, stopped -37% at 05:32, -$9.99) is now +12,523% 6h;
+  PQCWALLET 742zTjjB (sold +48%/+28% within 2 min, +$10.48) is +1,403% 6h. The QI/Q-Cat/BUFFETT runners in the sweep are
+  other mints with the same names. Unlinked runner: Qoomer (QOOMER) +959% 6h / +1,369% 1h, mcap $28k: possible quantum play,
+  for the trend lab. Main evidence for the 09:33 runner-share shadow test.
