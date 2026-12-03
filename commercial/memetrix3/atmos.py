@@ -73,10 +73,18 @@ def night_sky(world, hdri='dikhololo_night', strength=0.6, glow=(1.0, 0.42, 0.22
     band.inputs['To Min'].default_value = 1.0
     band.inputs['To Max'].default_value = 0.0
     nt.links.new(sep.outputs['Z'], band.inputs['Value'])
+    above = nt.nodes.new('ShaderNodeMath')                       # only above the horizon (below it: dark ground)
+    above.operation = 'GREATER_THAN'
+    above.inputs[1].default_value = -0.02
+    nt.links.new(sep.outputs['Z'], above.inputs[0])
+    bandc = nt.nodes.new('ShaderNodeMath')
+    bandc.operation = 'MULTIPLY'
+    nt.links.new(band.outputs['Result'], bandc.inputs[0])
+    nt.links.new(above.outputs[0], bandc.inputs[1])
     pw = nt.nodes.new('ShaderNodeMath')
     pw.operation = 'POWER'
     pw.inputs[1].default_value = 1.8
-    nt.links.new(band.outputs['Result'], pw.inputs[0])
+    nt.links.new(bandc.outputs[0], pw.inputs[0])
     ramp = nt.nodes.new('ShaderNodeValToRGB')                    # magenta high, sodium orange at the horizon
     ramp.color_ramp.elements[0].color = (0.25, 0.06, 0.22, 1)
     ramp.color_ramp.elements[1].color = (*glow, 1)
@@ -442,6 +450,6 @@ def dust_motes(centre, size, count=4000, coll=None, seed=2, name='dust_motes'):
     st.particle_size = 1.0
     st.size_random = 0.7
     st.use_rotations = False
-    st.use_render_emitter = False                                # the box itself never renders
+    em.show_instancer_for_render = False                         # the box itself never renders
     ps.seed = seed
     return em

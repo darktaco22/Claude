@@ -1,0 +1,248 @@
+"""The Neon Shrine (sequence 3): a neonwave pagoda at the top of a long glowing stair, night and rain.
+
+    import shrine3
+    info = shrine3.build_neon_shrine(f0=1, f1=600, red_at=None)
+
+Built from Polygonal Mind's tomb-chaser-2 pack (CC0): Cyber_Surroundings_01 (the whole pagoda precinct, 80x80 m) on a
+hill; a 4-flight TempleBaseStaircase run down the front to the street; neon ads and electric posts (with sagging wires)
+along the stair; the glitch floor in front of the shrine door (tiles that jump and flicker); a city of window towers
+ringing the hill below (sets3.facade_material) whose windows can turn red from frame `red_at`; atmos night sky,
+knee-height mist, rain streaks, wet ground. The plaza is z = 0; the stair foot at z = -FLIGHTS * 4.5.
+"""
+import math
+import os
+import random
+
+import bpy
+from mathutils import Vector
+
+import atmos
+import sets3
+
+PM = os.path.join(os.environ.get('W', os.path.expanduser('~/mx_work')), 'ext3', 'pm', 'tomb-chaser-2')
+FLIGHTS = 4
+STEP_RUN, STEP_RISE = 10.2, 4.5
+
+
+def pm(name, loc, rot_z=0.0, scale=1.0, c=None):
+    """Import a tomb-chaser-2 glb under one empty at loc (its own origin), turned rot_z."""
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(PM, name + '.glb'))
+    new = [o for o in bpy.data.objects if o not in before]
+    root = bpy.data.objects.new(name + '_root', None)
+    (c or bpy.context.scene.collection).objects.link(root)
+    for o in new:
+        if o.parent is None:
+            o.parent = root
+        if c is not None:
+            for u in list(o.users_collection):
+                u.objects.unlink(o)
+            c.objects.link(o)
+    root.location, root.rotation_euler.z, root.scale = loc, rot_z, (scale,) * 3
+    bpy.context.view_layer.update()
+    return root, [o for o in new if o.type == 'MESH']
+
+
+def _bbox(meshes):
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    return (Vector([min(p[i] for p in pts) for i in range(3)]), Vector([max(p[i] for p in pts) for i in range(3)]))
+
+
+def _neon_boost(meshes, k=6.0):
+    for m in {m for o in meshes for m in o.data.materials if m and m.use_nodes}:
+        for n in m.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED' and n.inputs['Emission Strength'].default_value > 0:
+                n.inputs['Emission Strength'].default_value *= k
+
+
+def wet_ground(c, size=900, z=0.0, name='wet_street'):
+    """Black wet asphalt with rain ripples (animated voronoi rings in the bump) and puddle patches (low roughness)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (0.018, 0.018, 0.022, 1)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    pud = nt.nodes.new('ShaderNodeTexNoise')                      # puddles: mirror-like, the rest damp
+    pud.inputs['Scale'].default_value = 0.08
+    nt.links.new(tc.outputs['Object'], pud.inputs['Vector'])
+    r = nt.nodes.new('ShaderNodeMapRange')
+    r.inputs['From Min'].default_value, r.inputs['From Max'].default_value = 0.45, 0.6
+    r.inputs['To Min'].default_value, r.inputs['To Max'].default_value = 0.35, 0.04
+    nt.links.new(pud.outputs['Fac'], r.inputs['Value'])
+    nt.links.new(r.outputs['Result'], b.inputs['Roughness'])
+    vor = nt.nodes.new('ShaderNodeTexVoronoi')                     # ripples: expanding rings, re-seeded by time
+    vor.voronoi_dimensions = '4D'
+    vor.feature = 'DISTANCE_TO_EDGE'
+    vor.inputs['Scale'].default_value = 3.0
+    nt.links.new(tc.outputs['Object'], vor.inputs['Vector'])
+    t = atmos._frame_value(nt, scale=1.0 / 30.0 * 2.5)
+    nt.links.new(t.outputs[0], vor.inputs['W'])
+    bump = nt.nodes.new('ShaderNodeBump')
+    bump.inputs['Strength'].default_value = 0.15
+    nt.links.new(vor.outputs['Distance'], bump.inputs['Height'])
+    nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+    return sets3.plane(name, (size, size), (0, 0, z), (0, 0, 0), m, c)
+
+
+def rain(c, centre, size=(60, 60), top=25.0, count=60000, fall=11.0, f0=1, f1=600, seed=3, name='rain'):
+    """Rain streaks: thin bright drops falling at `fall` m/s from a sheet `top` m up (motion blur draws the streak),
+    over a size-metre area around centre. Particles, so the whole storm is one object."""
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(centre[0], centre[1], centre[2] + top))
+    em = bpy.context.object
+    em.name = name + '_sheet'
+    em.scale = (size[0], size[1], 1)
+    for u in list(em.users_collection):
+        u.objects.unlink(em)
+    c.objects.link(em)
+    em.show_instancer_for_render = False
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.0025, depth=0.6, vertices=4)       # long and thin: reads as streaks
+    drop = bpy.context.object
+    drop.name = name + '_drop'
+    for u in list(drop.users_collection):
+        u.objects.unlink(drop)
+    c.objects.link(drop)
+    dm = bpy.data.materials.new(name + '_drop')
+    dm.use_nodes = True
+    db = dm.node_tree.nodes['Principled BSDF']
+    db.inputs['Base Color'].default_value = (0.8, 0.85, 0.95, 1)
+    db.inputs['Transmission Weight'].default_value = 0.7
+    db.inputs['Roughness'].default_value = 0.05
+    db.inputs['Emission Color'].default_value = (0.6, 0.7, 1.0, 1)
+    db.inputs['Emission Strength'].default_value = 0.4
+    drop.data.materials.append(dm)
+    drop.hide_render = True
+    drop.location = (0, 0, -500)
+    ps = em.modifiers.new('rain', 'PARTICLE_SYSTEM').particle_system
+    st = ps.settings
+    st.count = count
+    st.frame_start, st.frame_end = f0 - int(top / fall * 30) - 5, f1
+    st.lifetime = int((top + 5) / fall * 30)
+    st.emit_from = 'FACE'
+    st.normal_factor = 0.0
+    st.object_align_factor = (0.4, 0.0, -fall)                 # a little wind
+    st.effector_weights.gravity = 0.0
+    st.render_type = 'OBJECT'
+    st.instance_object = drop
+    st.use_rotations = True
+    st.rotation_mode = 'VEL'
+    st.particle_size = 1.0
+    st.size_random = 0.5
+    ps.seed = seed
+    return em
+
+
+def city_ring(c, z_street, rng, n=80, r0=110.0, r1=280.0, red_at=None, red_frames=90):
+    """Window towers ringing the hill. From frame red_at, every facade's lit windows turn red, block by block."""
+    towers = []
+    k = 0
+    while len(towers) < n:
+        a = rng.uniform(0, 2 * math.pi)
+        r = rng.uniform(r0, r1)
+        x, y = r * math.cos(a), r * math.sin(a)
+        if y < -40 and abs(x) < 70 + (-y - 40) * 0.5:              # an open avenue in front of the stair (cameras)
+            continue
+        w, d, h = rng.uniform(12, 30), rng.uniform(12, 30), rng.uniform(25, 110)
+        towers.append(sets3.box('shrine_tower%d' % k, (w, d, h), (x, y, z_street + h / 2), sets3.facade_material(k), c))
+        k += 1
+    if red_at is not None:
+        for k in range(4):                                         # tint the four facade materials over red_frames
+            m = sets3.facade_material(k)
+            nt = m.node_tree
+            b = nt.nodes['Principled BSDF']
+            tx = next(n for n in nt.nodes if n.type == 'TEX_IMAGE')
+            mix = nt.nodes.new('ShaderNodeMix')
+            mix.data_type = 'RGBA'
+            mix.blend_type = 'MULTIPLY'
+            mix.inputs['B'].default_value = (1.0, 0.08, 0.05, 1)
+            nt.links.new(tx.outputs['Color'], mix.inputs['A'])
+            nt.links.new(mix.outputs['Result'], b.inputs['Emission Color'])
+            for f, v in ((red_at, 0.0), (red_at + red_frames, 1.0)):
+                mix.inputs['Factor'].default_value = v
+                mix.inputs['Factor'].keyframe_insert('default_value', frame=f)
+    return towers
+
+
+def build_neon_shrine(f0=1, f1=600, red_at=None, seed=5, rain_on=True):
+    rng = random.Random(seed)
+    c = sets3.coll('SET_neon_shrine')
+    sc = bpy.context.scene
+    info = {}
+    # the precinct: plaza at z = 0
+    root, ms = pm('Cyber_Surroundings_01', (0, 0, 0), c=c)
+    lo, hi = _bbox(ms)
+    root.location.z -= lo.z + 2.1                                 # its plaza sits 2.1 m above the mesh bottom
+    _neon_boost(ms, 6.0)
+    bpy.context.view_layer.update()
+    lo, hi = _bbox(ms)
+    info['precinct'] = (lo, hi)
+    # the hill: a stone plinth under the plaza, and a straight stair down its front (-y) to the street, its step
+    # noses edged with neon (alternating magenta / cyan), posts and ads standing beside it every few metres
+    drop = STEP_RISE * FLIGHTS
+    stone = sets3.mat('shrine_stone', (0.07, 0.065, 0.075), rough=0.55, noise=0.5, noise_scale=3.0)
+    sets3.box('shrine_plinth', (hi.x - lo.x + 4, hi.y - lo.y + 4, drop), ((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, -drop / 2 - 0.05),
+              stone, c)
+    rise, run = 0.18, 0.32
+    n_steps = int(round(drop / rise))
+    neon = [sets3.mat('step_neon_m', (0, 0, 0), emit=(1.0, 0.15, 0.7), strength=12.0),
+            sets3.mat('step_neon_c', (0, 0, 0), emit=(0.1, 0.9, 1.0), strength=12.0)]
+    W = 7.0
+    for k in range(n_steps):
+        z = -rise * (k + 1)
+        y = lo.y - 2 - run * k
+        sets3.box('step%d' % k, (W, run, rise), (0, y - run / 2, z + rise / 2), stone, c)
+        if k % 2 == 0:
+            sets3.box('step_edge%d' % k, (W, 0.03, 0.025), (0, y - run + 0.015, z + rise + 0.012), neon[(k // 2) % 2], c)
+    y_foot = lo.y - 2 - run * n_steps
+    for sd in (-1, 1):                                            # side walls
+        sets3.box('stair_wall%d' % sd, (0.6, lo.y - 2 - y_foot, 1.0), (sd * (W / 2 + 0.3), (lo.y - 2 + y_foot) / 2, -drop / 2),
+                  stone, c, rot=(math.atan2(drop, lo.y - 2 - y_foot), 0, 0))
+    for k in range(6):                                            # posts and ads climbing beside it
+        u = (k + 0.5) / 6
+        y = lo.y - 2 - (lo.y - 2 - y_foot) * u
+        z = -drop * u
+        for sd in (-1, 1):
+            pm('ElectricPost0%d_Art' % (1 + k % 2), (sd * (W / 2 + 1.5), y, z), c=c)
+            if k % 2 == 0:
+                ad, ams = pm('Ad0%d_Art' % (1 + (k + (sd > 0)) % 4), (sd * (W / 2 + 3.2), y - 2.0, z + 0.5), c=c)
+                _neon_boost(ams, 8.0)
+    info['stair'] = dict(top=(0, lo.y - 2, 0), foot=(0, y_foot, -drop), rise=rise, run=run, width=W)
+    z_street = -STEP_RISE * FLIGHTS
+    # the glitch floor in front of the shrine door (top of the stair): flickering, tiles hop on random frames
+    gf, gms = pm('GlitchFloor_Art', (0, lo.y + 6.0, 0.02), c=c)
+    _neon_boost(gms, 10.0)
+    for f in range(f0, f1 + 1, 3):
+        on = rng.random() < 0.22
+        gf.location.z = 0.02 + (rng.uniform(0.05, 0.25) if on else 0.0)
+        gf.location.x = rng.uniform(-0.3, 0.3) if on else 0.0
+        gf.keyframe_insert('location', frame=f)
+    for fc in gf.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'CONSTANT'
+    info['glitch_floor'] = gf
+    # street, city, sky, mist, rain
+    wet_ground(c, z=z_street)
+    info['towers'] = city_ring(c, z_street, rng, red_at=red_at)
+    w = sc.world or bpy.data.worlds.new('shrine_world')
+    sc.world = w
+    atmos.night_sky(w, strength=0.35, glow=(0.9, 0.2, 0.55), glow_strength=1.0)   # magenta-cyan city glow
+    atmos.height_fog((0, 0, z_street + 60), (600, 600, 140), z_street, density=0.004, falloff=35.0, ground=4.0,
+                     colour=(0.75, 0.7, 0.9), drift=(1.5, 0.5, 0.0), coll=c)
+    atmos.height_fog((0, lo.y + 10, 0.6), (60, 50, 1.6), -0.2, density=0.09, falloff=0.5, ground=3.0,
+                     colour=(0.85, 0.85, 0.95), drift=(0.6, 0.2, 0.0), patch=0.6, coll=c, name='knee_mist')
+    if rain_on:
+        info['rain'] = rain(c, (0, lo.y, 0), size=(70, 90), f0=f0, f1=f1)
+    info['beacons'] = atmos.aviation_lights(info['towers'], coll=c)
+    # key lights: magenta and cyan neon spill from the ads, a cool moon
+    for loc, col, e in (((-9, lo.y - 4, 4), (1.0, 0.2, 0.7), 900), ((9, lo.y - 4, 4), (0.2, 0.9, 1.0), 900)):
+        bpy.ops.object.light_add(type='AREA', location=loc)
+        L = sets3.link(bpy.context.object, c)
+        L.data.energy, L.data.color, L.data.size = e, col, 4.0
+        L.rotation_euler = (Vector((0, lo.y + 4, 1)) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    bpy.ops.object.light_add(type='SUN')
+    moon = sets3.link(bpy.context.object, c)
+    moon.data.energy, moon.data.color = 0.12, (0.6, 0.7, 1.0)
+    moon.rotation_euler = (0.9, 0.2, 0.6)
+    atmos.tune(sc)
+    info['z_street'] = z_street
+    return info
