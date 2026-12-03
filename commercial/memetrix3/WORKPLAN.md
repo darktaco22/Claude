@@ -85,6 +85,11 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-03 (77, autopilot 13:12): stair fight test frames checked twice more: cross camera raised (Giga's head was
+  cut), the pair shot moved north of them (a bear crossed the lens), glitch floor x0.35 (its white outline glared).
+  Freed 850 MB (Blender .blend1 backups of my own builds). shrine.blend + stairfight.blend packed onto
+  claude/mx3-bundle; workers dispatched at 720p/32: r1-r4 shrine 0-468, r5-r8 stairfight 0-347. NEXT: sfx for both
+  (sfx3.shrine / sfx3.stairfight), stitch, then sequence 4 Capitulation Street.
 - 2026-12-03 (76, autopilot 12:11): stair fight: all 7 blows connect (<= 0.12 m): Anon's bears charge down the line
   of the blow, and his kicks (foot 0.4 m from the hips: big head, short legs) became hook + haymaker; re-reviewed
   3 passes (5 small pops/slides left, cape-hidden). First test render was OOM-killed at 14 GB (7 furred bears with
