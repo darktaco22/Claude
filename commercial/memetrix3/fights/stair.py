@@ -86,10 +86,10 @@ def build():
     A.play(0.0, 'guard', at=ANON_AT, face=west)
     s = A.play(3.9, 'jab_cross', face=west)
     BEATS.append(('anon', s, 'RightHand', [on_stair(-2.5, -49.0), on_stair(-2.8, -42.4), (-7.5, -39.5, 0)], 'anon jab-cross'))
-    s = A.play(5.3, 'roundhouse', face=face(ANON_AT, (-9.0, -39.5)))
-    BEATS.append(('anon', s, 'RightFoot', [on_stair(-3.0, -48.0), on_stair(-3.1, -42.4), (-8.5, -41.5, 0)], 'anon roundhouse'))
-    s = A.play(7.9, 'roundhouse', face=face(ANON_AT, (-9.0, -35.0)))    # (front_kick's foot stayed by his hips)
-    BEATS.append(('anon', s, 'RightFoot', [on_stair(-2.0, -50.0), on_stair(-2.6, -42.4), (-9.0, -40.0, 0), (-12.0, -36.0, 0)],
+    s = A.play(5.3, 'hook', face=face(ANON_AT, (-9.0, -39.5)))       # (his roundhouse foot reaches 0.4 m: hands)
+    BEATS.append(('anon', s, 'RightHand', [on_stair(-3.0, -48.0), on_stair(-3.1, -42.4), (-8.5, -41.5, 0)], 'anon hook'))
+    s = A.play(7.9, 'haymaker', face=face(ANON_AT, (-9.0, -35.0)))      # (his kicks stay by his hips)
+    BEATS.append(('anon', s, 'RightHand', [on_stair(-2.0, -50.0), on_stair(-2.6, -42.4), (-9.0, -40.0, 0), (-12.0, -36.0, 0)],
                   'anon kick (last)'))
     A.then('guard')
     M.play(0.0, 'guard', at=MICHI_AT, face=east)
@@ -208,6 +208,11 @@ def post(fighters, coll=None, report=True):
         tip = choreo.tip_world(F.arm, limb, fr)
         body = [o for o in F.arm.children_recursive if o.type == 'MESH' and not o.hide_render]
         start = Vector(path[-1])
+        if fn == 'anon':                                  # Anon's reach is short (a big head on a small body): his
+            hp = F.arm.matrix_world @ F.arm.pose.bones[choreo.PRE + 'Hips'].head      # bears charge straight down
+            od = Vector((tip.x - hp.x, tip.y - hp.y, 0))                               # the line of the blow, or
+            if od.length > 1e-3:                                                       # they brush him first
+                start = Vector((tip.x, tip.y, 0.0)) + od.normalized() * 4.5
         arm, mesh = bots.import_bot(('003_Hexabear_Art', '011_Rectashark_Art', '026_Tribird_Art')[k % 3],
                                     tuple(start), 0.0, coll=coll)
         root = _root(arm)
