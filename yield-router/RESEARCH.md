@@ -2150,3 +2150,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Entry A/B (since 12-03 14:30): signal 5 / 40% / +$82.60 (GROKAMI-driven); dip 1 / −$22.73 (TOYS, outage gap). Too thin.
 - Lesson-blocked shadows (13, mostly quantum): live rule avg −8.0%, median −26%, 31% won → the 'trend watch buys lose' block is right for the live rule; dip rule avg −0.8%, median +6.8%, 54% won — not enough to buy. Keep block.
 - Long-term: operator $958.19 (−16.19/d), carry book $1,005.92 (+2.29/d), unhedged $1,093.89 (+36.35/d, in lending), fast_switch $1,025.59 (+9.91), spread3 $1,019.84 (+7.68), trend_lp $948.26 (−20.03), allocator $1,000.47 vs live SOL $398.99. No change: not enough evidence.
+
+### 12-04 16:48 audit: clean
+- Trader running, tracker ran 16:36. audit.py: the same 2 known HIGH (TOYS outage gap, operator 12-03). No error events; only code change in 24h is the audit regex. Stops fired at their levels (GROKSIE −24.5% on a −25% stop, PumpMas −20.7%). Since 15:33: NIO +$12.93 (half +35%, rest trail), GROKSIE −11.76, PumpMas −9.92.
