@@ -2143,3 +2143,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Story: @TheBigCandela's reply "so did Jesus" (to a "you have 12 followers" insult), posted 12-02 16:57, 25.0M views / 609k likes. Coin minted 12-04 00:33, pool 05:32, ran ~+4,900% in 6h — all inside the trader's 15h outage (12-03 20:05 → 12-04 11:05). First seen 11:05 at restart, already run; now $376k mcap, flat 6h, −10% 1h.
 - Second gap even if running: the coin links a commentary post (35k views) that names the phrase and links an X search, not the 25M-view original, so the viral watch's views check (≥1M on the linked post) fails and no topic carried the phrase. Idea for the next lab: when a linked post quotes a phrase equal to the coin's name, look that phrase up as a story (news/X-search signals) instead of judging only the linked post's own views. Measure on Jesus, Jellykit, Fiona before keeping.
 - Not bought now: story ~45h old (owner's 6h fresh-story rule).
+
+### 12-04 15:33 cycle
+- Trades since 12:33: QST −7.62 (24h), SAPLING rest +13.58 (trail, +47%); bought CLAUDIA $72 (fast, 'santa claudia'), PumpMas $48 (christmas). Tracker ran 15:17.
+- Phases: birth 11 / 64% won / +$52.81; rising 1 −8.12; crowd 18 / 17% / −$139.94 (fresh-story gate since 12-03 holds up); late 1 +7.30.
+- Entry A/B (since 12-03 14:30): signal 5 / 40% / +$82.60 (GROKAMI-driven); dip 1 / −$22.73 (TOYS, outage gap). Too thin.
+- Lesson-blocked shadows (13, mostly quantum): live rule avg −8.0%, median −26%, 31% won → the 'trend watch buys lose' block is right for the live rule; dip rule avg −0.8%, median +6.8%, 54% won — not enough to buy. Keep block.
+- Long-term: operator $958.19 (−16.19/d), carry book $1,005.92 (+2.29/d), unhedged $1,093.89 (+36.35/d, in lending), fast_switch $1,025.59 (+9.91), spread3 $1,019.84 (+7.68), trend_lp $948.26 (−20.03), allocator $1,000.47 vs live SOL $398.99. No change: not enough evidence.
