@@ -2157,3 +2157,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### 12-04 17:05 trend lab: quoted-viral shadow
 - Gap (So Did Jesus): the viral watch judges only the linked post's own views. Measured on 150 cached low-view linked posts: 11 quote or reply to a ≥1M-view post (Willow 19M, Anthropic joint statement 48M, Elon reply 2.8M, but also random GIFs 8.8M) — borrowed audiences, can't buy on that alone.
 - Change: narrative_scan.tweet stores quote views/text and the reply parent; live_paper.quoted_viral shadow-trades such coins (kind viral, tag quoted_viral, chain_views, via). No buys, no rule change. Would not have caught Jesus (its post linked an X search, not the original) — that one needs X search we don't have. Review the quoted_viral shadows after ≥20.
+
+## 2026-12-04 18:33 improvement cycle
+- Trader running (one restart). Tracker's last run was 18:07, so no dispatch needed. Audit: only the known TOYS and 12-03 operator flags.
+- Since 17:06: EMMA hit the −30% stop (−$14.37). Two coins got quoted-viral shadows (CRY, s/acc). Short-term value is $917.07.
+- Crowd phases have not changed: birth 11 trades, 64% won, +$52.81; crowd 18 trades, 17% won, −$139.94. There is enough data to propose a gate, but the owner has not approved one, so nothing is enforced.
+- Missed runner HANUKKOIN (+1,668%) went unlinked because Hanukkah (Dec 4–12, 2026) was missing from the calendar. Added 'hanukkah' to the December entry of theme_linker.CALENDAR. That topic reaches the meaning-based linker only; the stem match does not cover it.
+- Long-term: operator $963.74 (−$13.39/day); carry book $1,013.14 (+$4.85/day); unhedged $1,093.91 (+$34.67/day); fast_switch $1,030.57; spread3 $1,020.56; trend_lp $979.33; allocator $1,000.50 vs live SOL $399.48. BRK.Bx is out at $1,028.46.

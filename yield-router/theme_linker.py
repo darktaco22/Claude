@@ -135,7 +135,7 @@ Reply with ONLY a JSON object mapping each coin's ticker to either null or
 
 CALENDAR = {1: ['new year'], 2: ['valentine', 'super bowl'], 3: ['st patrick'], 4: ['easter', '4/20'], 5: ['memorial day'],
             6: ['summer'], 7: ['fourth of july'], 9: ['back to school'], 10: ['halloween'], 11: ['thanksgiving', 'black friday', 'christmas'],
-            12: ['christmas', 'new year', 'santa']}
+            12: ['christmas', 'new year', 'santa', 'hanukkah']}
 
 
 WAVES = {'AI wave (artificial intelligence)': 'anthropic claude openai chatgpt gpt nvidia jensen huang gemini grok altman deepseek copilot llm agents',

@@ -1,26 +1,19 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 67.3 h. Updated 12-04 15:33 UTC.
+Started 12-01 20:14 UTC, running 70.3 h. Updated 12-04 18:34 UTC.
 
-**Value $952.09** (P&L -47.91 net of $0 deposits): working $366.89, banked $316.54, 5 open, lending interest $0.22. Closed trades 65, won 25 (38%), realized $-41.36.
-Market: SOL $67.10 vs 20-day avg $71.32 (DOWN); memecoins trending in 48h: 1 (ZEC)
-Last scan: 22 legit coins, market cold; 910 narrative coins, 5 pass. Topics: trump, quantum, nvidia, huang, jensen, jensen huang, openai, satoshi, anthropic, chris hemsworth
+**Value $915.16** (P&L -84.84 net of $0 deposits): working $418.31, banked $329.48, 3 open, lending interest $0.23. Closed trades 70, won 26 (37%), realized $-72.20.
+Market: SOL $64.30 vs 20-day avg $71.20 (DOWN); memecoins trending in 48h: 1 (ZEC)
+Last scan: 18 legit coins, market cold; 1028 narrative coins, 9 pass. Topics: satoshi, jensen huang, chris hemsworth, nvidia, quantum, trump, avengers doomsday, openai, everything, bitcoin
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| three | lowcap | 12-04 11:52 | $57 | -4.7% | low-cap news 'AI wave (artificial intelligence)': three.ws [3D AI agen |
-| NIO | nio | 12-04 11:56 | $47 | +17.4% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($67. |
-| EMMA | trend watch | 12-04 11:58 | $47 | -5.7% | trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news  |
-| CLAUDIA | fast | 12-04 14:27 | $72 | -1.6% | fast theme 'santa claudia': Claudia (CLAUDIA) +9% in 5m, +3% in 1h, mc |
-| PumpMas | trend watch | 12-04 15:04 | $48 | -9.3% | trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: B |
+| three | lowcap | 12-04 11:52 | $57 | -4.5% | low-cap news 'AI wave (artificial intelligence)': three.ws [3D AI agen |
+| CLAUDIA | fast | 12-04 14:27 | $72 | -9.9% | fast theme 'santa claudia': Claudia (CLAUDIA) +9% in 5m, +3% in 1h, mc |
+| SWOLF | trend watch | 12-04 18:05 | $48 | +1.8% | trend watch #5 'starknet wolf': Starknet Wolf (SWOLF) narrative 1/3 (n |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| NIO | nio | 0.37h | $+13.50 | trailing stop +35% |
-| QI | narrative | 0.26h | $+19.53 | trailing stop +102% |
-| PqSC | trend watch | 0.22h | $-8.66 | stop-loss -30% |
-| QEPE | trend watch | 0.15h | $+5.64 | trailing stop +13% |
-| BNKR | trend watch | 0.19h | $+6.26 | trailing stop +16% |
 | BUFFETT | top story | 0.28h | $-8.85 | stop-loss -30% |
 | PQCWALLET | trend watch | 0.02h | $+10.48 | trailing stop +28% |
 | Warren | top story | 3.78h | $-17.42 | stop-loss -40% |
@@ -46,66 +39,71 @@ Last scan: 22 legit coins, market cold; 910 narrative coins, 5 pass. Topics: tru
 | INFINITE | narrative | 25.41h | $+0.67 | time limit 25h |
 | QST | narrative | 24.03h | $-7.62 | time limit 24h |
 | SAPLING | lowcap | 19.07h | $+21.14 | trailing stop +47% |
+| GROKSIE | trend watch | 0.35h | $-11.76 | stop-loss -25% |
+| NIO | nio | 4.08h | $+12.92 | trailing stop +20% |
+| PumpMas | trend watch | 1.0h | $-9.92 | stop-loss -20% |
+| EMMA | trend watch | 6.52h | $-14.37 | stop-loss -30% |
+| NIO | nio | 0.55h | $-7.71 | stop-loss -16% |
 
 ## Events
 
-- 12-04 15:14 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +4.1% 5m, +-1% 1h, mcap $109,076: lessons say trend watch buys lose
-- 12-04 15:14 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +0.8% 5m, +11% 1h, mcap $54,121: lessons say trend watch buys lose
-- 12-04 15:15 skip viral X post: fish + duck (fuck) linked post by @SigmaMeme__ 324,299 views / 20,745 likes ""; +49% 5m, +46% 1h, mcap $42,086: post is 7 days old (not news now)
-- 12-04 15:15 skip trend watch #7 'satoshi': We are all Satoshi (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +35.9% 5m, +-31% 1h, mcap $19,184: liquidity $4,398 < $5,000
-- 12-04 15:15 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +8.1% 5m, +1% 1h, mcap $109,375: lessons say trend watch buys lose
-- 12-04 15:16 skip trend watch #7 'satoshi': We are all Satoshi (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +14.1% 5m, +-30% 1h, mcap $17,758: liquidity $4,363 < $5,000
-- 12-04 15:16 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +6.7% 5m, +0% 1h, mcap $109,104: lessons say trend watch buys lose
-- 12-04 15:16 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +1.6% 5m, +9% 1h, mcap $52,822: lessons say trend watch buys lose
-- 12-04 15:19 skip trend watch #19 'huss': Huss (Huss) narrative 1/3 (named after trending topic 'huss'); +4.7% 5m, +27% 1h, mcap $16,783: liquidity $4,660 < $5,000
-- 12-04 15:19 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +10.5% 5m, +-7% 1h, mcap $38,684: lessons say trend watch buys lose
-- 12-04 15:19 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +3.6% 5m, +-5% 1h, mcap $112,993: lessons say trend watch buys lose
-- 12-04 15:20 scan #140: 22 legit coins, market cold; 910 narrative coins, 5 pass. Topics: trump, quantum, nvidia, huang, jensen, jensen huang
-- 12-04 15:20 lead watch (3 coins): MUTTS (o algo keys #16, narrative 2/3), Huss (huss #19, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
-- 12-04 15:20 skip trend watch #5 'AI wave (artificial intelligence)': Groksie (GROKSIE) narrative 1/3 (linker: AI influencer and singer, an AI culture coin riding ); +13.3% 5m, +277% 1h, mcap $157,868: liquidity $14,642 < $15,787, organic buys 1h $1,229 (need $3,157, >= sells $409)
-- 12-04 15:20 skip trend watch #19 'huss': Huss (Huss) narrative 1/3 (named after trending topic 'huss'); +4.5% 5m, +25% 1h, mcap $16,589: liquidity $4,631 < $5,000
-- 12-04 15:20 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +14.9% 5m, +-4% 1h, mcap $40,256: lessons say trend watch buys lose
-- 12-04 15:20 WATCH dip trend watch SWOLF: signal at 8.39394e-05, buy at or under 6.71515e-05 (20% under its peak) within 12h - trend watch #5 'starknet wolf': Starknet Wolf (SWOLF) narrative 1/3 (named after trending topic 'starknet wolf'); +4.4% 
-- 12-04 15:20 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +28.8% 5m, +45% 1h, mcap $68,012: lessons say trend watch buys lose
-- 12-04 15:21 skip trend watch #5 'AI wave (artificial intelligence)': Groksie (GROKSIE) narrative 1/3 (linker: AI influencer and singer, an AI culture coin riding ); +12.9% 5m, +212% 1h, mcap $137,462: organic buys 1h $1,422 (need $2,749, >= sells $409)
-- 12-04 15:21 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +12.4% 5m, +-1% 1h, mcap $40,424: lessons say trend watch buys lose
-- 12-04 15:21 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +7.5% 5m, +6% 1h, mcap $115,393: lessons say trend watch buys lose
-- 12-04 15:21 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +27.2% 5m, +47% 1h, mcap $65,030: lessons say trend watch buys lose
-- 12-04 15:23 runner sweep: linked HUSS +134% 6h (named after trending topic 'huss')
-- 12-04 15:23 skip trend watch HUSS: story 'huss' is 50h old (owner: only fresh stories, under 6h)
-- 12-04 15:23 skip trend watch #5 'AI wave (artificial intelligence)': Groksie (GROKSIE) narrative 1/3 (linker: AI influencer and singer, an AI culture coin riding ); +11.7% 5m, +211% 1h, mcap $137,083: organic buys 1h $1,422 (need $2,742, >= sells $579)
-- 12-04 15:23 skip trend watch #9 'anthropic': BUTTHOLE (BUTTHOLE) narrative 1/3 (linker: Launch post mocks the Claude logo as a butthole (0.9); +4.1% 5m, +-17% 1h, mcap $31,273: lessons say trend watch buys lose
-- 12-04 15:23 skip trend watch #3 'quantum': Aequor (AEQUOR) narrative 1/3 (linker: Post-quantum launchpad and chain; rides the quantum ); +5.7% 5m, +-56% 1h, mcap $16,886: liquidity $4,922 < $5,000, top holders 37%
-- 12-04 15:23 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +10.0% 5m, +-4% 1h, mcap $40,424: lessons say trend watch buys lose
-- 12-04 15:23 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +4.2% 5m, +4% 1h, mcap $118,777: lessons say trend watch buys lose
-- 12-04 15:23 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +24.6% 5m, +47% 1h, mcap $63,680: lessons say trend watch buys lose
-- 12-04 15:24 pulse: new topic 'john bolton' (google news, x trends; rising)
-- 12-04 15:24 pulse: new topic 'don toliver' (entertainment news, x trends; fading)
-- 12-04 15:24 pulse: new topic 'supreme court' (entertainment news, google news; noise)
-- 12-04 15:24 skip trend watch #19 'huss': Huss (Huss) narrative 1/3 (named after trending topic 'huss'); +6.6% 5m, +37% 1h, mcap $17,912: liquidity $4,824 < $5,000
-- 12-04 15:24 skip trend watch #9 'anthropic': BUTTHOLE (BUTTHOLE) narrative 1/3 (linker: Launch post mocks the Claude logo as a butthole (0.9); +4.1% 5m, +-17% 1h, mcap $31,273: lessons say trend watch buys lose
-- 12-04 15:24 skip trend watch #3 'quantum': Aequor (AEQUOR) narrative 1/3 (linker: Post-quantum launchpad and chain; rides the quantum ); +42.3% 5m, +-61% 1h, mcap $17,419: liquidity $4,758 < $5,000, top holders 37%
-- 12-04 15:24 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +3.3% 5m, +-5% 1h, mcap $39,943: lessons say trend watch buys lose
-- 12-04 15:24 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +9.8% 5m, +8% 1h, mcap $122,572: lessons say trend watch buys lose
-- 12-04 15:24 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +16.4% 5m, +52% 1h, mcap $62,289: lessons say trend watch buys lose
-- 12-04 15:25 skip trend watch #19 'huss': Huss (Huss) narrative 1/3 (named after trending topic 'huss'); +10.7% 5m, +18% 1h, mcap $17,846: liquidity $4,822 < $5,000
-- 12-04 15:25 skip trend watch #3 'quantum': Aequor (AEQUOR) narrative 1/3 (linker: Post-quantum launchpad and chain; rides the quantum ); +8.0% 5m, +-61% 1h, mcap $17,515: liquidity $4,751 < $5,000, top holders 37%
-- 12-04 15:25 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +9.7% 5m, +12% 1h, mcap $122,358: lessons say trend watch buys lose
-- 12-04 15:26 skip trend watch #19 'huss': Huss (Huss) narrative 1/3 (named after trending topic 'huss'); +19.6% 5m, +34% 1h, mcap $18,090: liquidity $4,928 < $5,000
-- 12-04 15:26 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +5.0% 5m, +11% 1h, mcap $121,056: lessons say trend watch buys lose
-- 12-04 15:28 skip trend watch #3 'quantum': Aequor (AEQUOR) narrative 1/3 (linker: Post-quantum launchpad and chain; rides the quantum ); +4.4% 5m, +-54% 1h, mcap $18,219: liquidity $4,854 < $5,000, top holders 37%
-- 12-04 15:28 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +1.5% 5m, +11% 1h, mcap $120,338: lessons say trend watch buys lose
-- 12-04 15:28 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +1.9% 5m, +51% 1h, mcap $62,349: lessons say trend watch buys lose
-- 12-04 15:29 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +4.7% 5m, +3% 1h, mcap $41,823: lessons say trend watch buys lose
-- 12-04 15:29 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +0.6% 5m, +15% 1h, mcap $123,423: lessons say trend watch buys lose
-- 12-04 15:29 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +1.9% 5m, +53% 1h, mcap $63,017: lessons say trend watch buys lose
-- 12-04 15:31 skip viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,310,431 views / 5,383 likes "It’s probably not the overall meta, but I will try Trample. "; +6% 5m, +3% 1h, mcap $40,780: post is 5 days old (not news now)
-- 12-04 15:31 skip trend watch #3 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe vault rides post-qua); +4.7% 5m, +3% 1h, mcap $41,823: lessons say trend watch buys lose
-- 12-04 15:31 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +3.8% 5m, +18% 1h, mcap $124,648: lessons say trend watch buys lose
-- 12-04 15:32 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +1.9% 5m, +7% 1h, mcap $123,470: lessons say trend watch buys lose
-- 12-04 15:32 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +3.8% 5m, +60% 1h, mcap $65,543: lessons say trend watch buys lose
-- 12-04 15:33 pulse: new topic 'nick reiner' (entertainment news, google news; noise)
-- 12-04 15:33 runner sweep: linked SQI +-37% 6h (named after trending topic 'quantum')
-- 12-04 15:33 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +23.1% 5m, +93% 1h, mcap $101,410: lessons say trend watch buys lose
-- 12-04 15:33 skip trend watch #1 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Bio says the cat saves Bitcoin from quantum; matches); +3.0% 5m, +8% 1h, mcap $125,508: lessons say trend watch buys lose
-- 12-04 15:33 skip trend watch #1 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum Solana wallet; name puns on Falcon-512 ); +7.2% 5m, +45% 1h, mcap $66,748: lessons say trend watch buys lose
+- 12-04 18:17 launch watch: Official Satoshi Nakamoto (Satoshi) launched 10 min ago, named after #5 'satoshi'
+- 12-04 18:17 skip top story #2 'quantum': Quantum Inu (QI) narrative 2/3 (Named directly on the quantum topic; no money or finance tie); +9.5% 5m, +-11% 1h, mcap $1,030,096: lessons say top story buys lose
+- 12-04 18:17 skip trend watch #9 'bitcoin': Green Bitcoin (gBTC) narrative 1/3 (new pump.fun launch 'Green Bitcoin' named after 'bitcoin'); +30.3% 5m, +32% 1h, mcap $7,984: liquidity $4,020 < $5,000
+- 12-04 18:17 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +2.0% 5m, +55% 1h, mcap $41,161: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:17 skip trend watch #14 'google': Google | Official Team (Gemini) narrative 1/3 (named after trending topic 'google'); +10.8% 5m, +13% 1h, mcap $52,329: top holders 48%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-04 18:18 launch watch: Official Satoshi Nakamoto (Satoshi) launched 11 min ago, named after #5 'satoshi'
+- 12-04 18:18 launch watch: Official Satoshi Nakamoto (Satoshi) launched 11 min ago, named after #5 'satoshi'
+- 12-04 18:18 skip trend watch #9 'bitcoin': Green Bitcoin (gBTC) narrative 1/3 (new pump.fun launch 'Green Bitcoin' named after 'bitcoin'); +51.4% 5m, +50% 1h, mcap $9,107: liquidity $4,310 < $5,000
+- 12-04 18:18 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +2.2% 5m, +55% 1h, mcap $41,399: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:18 skip trend watch #14 'google': Google | Official Team (Gemini) narrative 1/3 (named after trending topic 'google'); +19.0% 5m, +19% 1h, mcap $56,535: top holders 49%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-04 18:19 runner sweep: linked BITCOPE +189% 6h (linker: Bitcoin in the name and the Bitcoin-narrative launch post (0.8)
+- 12-04 18:20 skip top story #2 'quantum': Quantum Inu (QI) narrative 2/3 (Named directly on the quantum topic; no money or finance tie); +5.3% 5m, +-10% 1h, mcap $1,026,350: lessons say top story buys lose
+- 12-04 18:20 skip trend watch #9 'bitcoin': Green Bitcoin (gBTC) narrative 1/3 (new pump.fun launch 'Green Bitcoin' named after 'bitcoin'); +32.2% 5m, +66% 1h, mcap $10,042: liquidity $4,532 < $5,000
+- 12-04 18:20 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Bitcoin in the name and the Bitcoin-narrative launch); +81.2% 5m, +180% 1h, mcap $46,213: lessons say trend watch buys lose
+- 12-04 18:20 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.8% 5m, +56% 1h, mcap $41,525: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:20 skip trend watch #14 'google': Google | Official Team (Gemini) narrative 1/3 (named after trending topic 'google'); +22.8% 5m, +22% 1h, mcap $59,166: top holders 49%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-04 18:21 launch watch: 49K Bitcoin (49K) launched 10 min ago, named after #9 'bitcoin'
+- 12-04 18:21 skip trend watch #2 'quantum': Falcon-512  (FALCON) narrative 1/3 (linker: Falcon is a post-quantum signature scheme; Solana qu); +7.7% 5m, +133% 1h, mcap $45,064: organic buys 1h $375 (need $1,500, >= sells $90)
+- 12-04 18:21 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +2.4% 5m, +56% 1h, mcap $41,464: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:21 skip trend watch #14 'google': Google | Official Team (Gemini) narrative 1/3 (named after trending topic 'google'); +27.5% 5m, +28% 1h, mcap $64,308: top holders 49%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-04 18:23 launch watch: Official Satoshi Nakamoto (Satoshi) launched 11 min ago, named after #5 'satoshi'
+- 12-04 18:23 launch watch: Official Satoshi Nakamoto (Satoshi) launched 11 min ago, named after #5 'satoshi'
+- 12-04 18:23 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.1% 5m, +57% 1h, mcap $41,784: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:23 skip trend watch #14 'google': Google | Official Team (Gemini) narrative 1/3 (named after trending topic 'google'); +34.4% 5m, +39% 1h, mcap $71,189: top holders 49%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-04 18:23 skip trend watch #5 'AI wave (artificial intelligence)': Left to Solve (Solve) narrative 1/3 (linker: AI agents attacking open math problems is AI culture); +3.5% 5m, +-6% 1h, mcap $68,519: lessons say trend watch buys lose
+- 12-04 18:24 scan #148: 18 legit coins, market cold; 1028 narrative coins, 9 pass. Topics: satoshi, jensen huang, chris hemsworth, nvidia, quantum, trump
+- 12-04 18:24 lead watch (5 coins): QI (quantum #5, narrative 2/3), ZEC (zcash #15, narrative 2/3), MUTTS (o algo keys #16, narrative 2/3), Huss (huss #19, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
+- 12-04 18:24 shadow only (quoted viral) Cry More (CRY): linked post quotes a 5,086,350-view post "Whoever made this, thank you. We’ll take it from h"; mcap $33,264
+- 12-04 18:24 shadow only (quoted viral) Singularity Accelerationism (s/acc): linked post quotes a 5,262,147-view post "Welcome to the Singularity"; mcap $6,475
+- 12-04 18:24 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.1% 5m, +57% 1h, mcap $41,917: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:24 skip trend watch #5 'AI wave (artificial intelligence)': Left to Solve (Solve) narrative 1/3 (linker: AI agents attacking open math problems is AI culture); +3.5% 5m, +-6% 1h, mcap $68,519: lessons say trend watch buys lose
+- 12-04 18:26 skip trend watch #4 'satoshi': Official Satoshi Nakamoto (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +25.2% 5m, +8% 1h, mcap $8,048: liquidity $3,378 < $5,000
+- 12-04 18:26 skip trend watch #2 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +-20% 1h, mcap $14,435: liquidity $3,015 < $5,000, top holders 46%, creator holds 16% of supply
+- 12-04 18:26 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.3% 5m, +58% 1h, mcap $42,150: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:26 skip trend watch #5 'AI wave (artificial intelligence)': Left to Solve (Solve) narrative 1/3 (linker: AI agents attacking open math problems is AI culture); +3.5% 5m, +-6% 1h, mcap $68,519: lessons say trend watch buys lose
+- 12-04 18:27 launch watch: 50K Bitcoin (50K) launched 11 min ago, named after #10 'bitcoin'
+- 12-04 18:27 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.0% 5m, +58% 1h, mcap $42,119: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:28 pulse: new topic 'sandisk' (apewisdom, mentions 4x in 24h; rising)
+- 12-04 18:28 pulse: new topic 'john bolton' (google news, x trends; fading)
+- 12-04 18:28 pulse: new topic 'wayne airport' (bluesky, entertainment news; rising)
+- 12-04 18:28 pulse: new topic 'taylor swift' (entertainment news, google news; noise)
+- 12-04 18:28 pulse: new topic 'jaime pressly' (entertainment news, google news; rising)
+- 12-04 18:28 skip trend watch #4 'satoshi': Official Satoshi Nakamoto (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +3.6% 5m, +-6% 1h, mcap $7,013: liquidity $3,166 < $5,000
+- 12-04 18:28 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +0.3% 5m, +58% 1h, mcap $42,062: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:29 runner sweep: linked PQC +48% 6h (named after trending topic 'quantum'); HUSS +123% 6h (named after trending topic 'huss')
+- 12-04 18:30 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +3.2% 5m, +6% 1h, mcap $135,614: lessons say trend watch buys lose
+- 12-04 18:30 skip trend watch #5 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +12.0% 5m, +64% 1h, mcap $20,500: lessons say trend watch buys lose
+- 12-04 18:30 skip trend watch #19 'huss': HUSS (HUSS) narrative 1/3 (named after trending topic 'huss'); +1.8% 5m, +9% 1h, mcap $108,778: lessons say trend watch buys lose
+- 12-04 18:30 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.1% 5m, +60% 1h, mcap $42,524: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:30 SELL all EMMA (stop-loss -30%): $33.11 back, P&L $-14.37
+- 12-04 18:31 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.1% 5m, +60% 1h, mcap $42,661: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:32 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +6.7% 5m, +15% 1h, mcap $145,880: lessons say trend watch buys lose
+- 12-04 18:32 skip trend watch #19 'huss': HUSS (HUSS) narrative 1/3 (named after trending topic 'huss'); +0.6% 5m, +9% 1h, mcap $110,833: lessons say trend watch buys lose
+- 12-04 18:32 skip trend watch #4 'satoshi': Official Satoshi Nakamoto (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +5.8% 5m, +5% 1h, mcap $7,815: liquidity $3,389 < $5,000
+- 12-04 18:32 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +1.8% 5m, +61% 1h, mcap $42,876: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:33 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +14.9% 5m, +20% 1h, mcap $152,411: lessons say trend watch buys lose
+- 12-04 18:33 skip trend watch #4 'satoshi': Official Satoshi Nakamoto (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +17.6% 5m, +11% 1h, mcap $8,272: liquidity $3,578 < $5,000
+- 12-04 18:33 skip trend watch #5 'warren buffett': Buffett Vault (BUFFVAULT) narrative 1/3 (named after trending topic 'warren buffett'); +2.2% 5m, +62% 1h, mcap $43,209: organic buys 1h $6 (need $1,500, >= sells $7)
+- 12-04 18:33 skip trend watch #2 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum signature scheme (0.80)); +8.8% 5m, +87% 1h, mcap $62,687: lessons say trend watch buys lose
+- 12-04 18:34 SELL all NIO (stop-loss -16%): $38.98 back, P&L $-7.71
