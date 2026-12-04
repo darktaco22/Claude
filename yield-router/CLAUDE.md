@@ -207,6 +207,14 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   decisions.learn_short 'entries' table (from 12-03 14:30). Report it at each cycle; propose the winner to the owner. Ideas queued for shadow tests: exhaustion after three straight strong
   5-min rises; pump shorts after euphoria (already running).
 
+## Owner 12-04: keep these as they are
+- "Ok on 6-24": the 6h fresh-story gate (FRESH) is confirmed. Review it once 20 stale_story shadows have finished.
+- SOL long-term trading: "Don't change how your trading sol, I like it." Do NOT change the SOL book (hedge, ladder
+  levels 67.66/50/40/25.85, reserve) or the operator's support-break SOL shorts unless the owner asks.
+- ZEC: "I like zec ... I also like that system you have in place already." Keep the ZEC book as it is (weight 0.15, ladder,
+  hedge, ZEC carry experiment). Do not change its weight without the owner's OK.
+- Real money: on hold until there is more data (see the 12-04 RESEARCH notes). Don't build an executor unless asked.
+
 ## Running pieces
 - live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch).
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
