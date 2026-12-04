@@ -1,15 +1,56 @@
 {
- "t": 1796423924,
+ "t": 1796424935,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 45996.0,
+   "prev": 53734.0,
+   "funding": 10.95,
+   "support": 49137.7647,
+   "vs_support": -0.0639,
+   "next": 40629.0
+  },
+  "ETH": {
+   "px": 1405.2,
+   "prev": 1633.0,
+   "funding": 0.83
+  },
+  "SOL": {
+   "px": 56.455,
+   "prev": 69.845,
+   "funding": -24.2,
+   "support": 64.4195,
+   "vs_support": -0.1236,
+   "next": 48.1362
+  },
   "fng": 6,
   "realized": 52426,
-  "realized_date": "2026-12-03"
+  "realized_date": "2026-12-03",
+  "mvrv": 0.877
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.877 (BTC $45,996 vs realized $52,426)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   true,
+   "SOL funding -24.2%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 6"
+  ],
+  "SOL at or under its near support": [
+   true,
+   "SOL $56.45 vs support $64.42 (-12.4%), next support $48.14 (-15%)"
+  ],
+  "BTC at or under its near support": [
+   true,
+   "BTC $45,996.00 vs support $49,137.76 (-6.4%), next support $40,629.00 (-12%)"
   ]
  },
  "news": {
@@ -18,14 +59,10 @@
   "Capitulation": [
    "Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
    "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
-   "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019",
-   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan",
-   "google news: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels"
+   "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019"
   ],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: What Bitcoin Needs for a 2027 Rebound"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
@@ -1478,6 +1515,25 @@
    "news": {
     "Capitulation": 5,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796424935,
+   "mvrv": 0.877,
+   "btc": 45996.0,
+   "sol": 56.455,
+   "fund_btc": 10.95,
+   "fund_sol": -24.2,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 3
    }
   }
  ]

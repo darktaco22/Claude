@@ -2186,3 +2186,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-04 audit 22:48
 - Clean. The trader is running and the tracker ran at 21:57. No errors in the last 300 events or in status.md, and the audit shows only the 2 known, explained HIGH flags.
 - Reviewed the last 24h of code. The 21:33 runner_sweep fix is working live: Ajax was linked by the linker at 21:54, and misses are now logged only after the linker rejects a coin. A rejected or failed linker batch logs those coins as misses, and none can be linked twice, because the miss write checks SM. The quoted-viral shadow and the Hanukkah calendar entry never buy. $ impact: none.
+
+## 2026-12-04 23:03 trend lab
+- Watchdogs: everything is running (tracker 23:00). First clean miss count since the sweep fix (21:40 to 23:03): 15 runners linked vs 12 true misses, so about 56% of runners are now linked. The 12 misses share no story (OBLOCK, Jeff, mutthew prunce, Aureus, TENDIES and others), so no source or linker change this cycle.
+- Trades: BUY DOPE (lowcap news 'quantum pepe', dip entry), BUY OFFCUT (AI wave). SELL CLAUDIA −$16.79 (stop −23%). NIO sold half at +27% (+$5.93), then the rest at +17% (+$3.87).
