@@ -1,4 +1,4 @@
-# Decision journal (updated 12-04 09:23 UTC)
+# Decision journal (updated 12-04 11:08 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,43 +6,44 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator (all) | +6.13 |
-| experiment fast_switch | +5.93 |
-| experiment spread3 | +2.72 |
-| carry book | -3.58 |
-| experiment unhedged | -12.23 |
-| experiment trend_lp | -27.48 |
+| operator (all) | +8.24 |
+| experiment fast_switch | +7.01 |
+| experiment spread3 | +3.54 |
+| carry book | -2.49 |
+| experiment unhedged | -12.22 |
+| experiment trend_lp | -28.29 |
 
 ## Today's closed decisions, best first
 
 - +45.55  experiment unhedged: ANT-USDC LP (unhedged) held 22.0h, fees +30.68 (exit: day profit lock (day +$-10.62 vs best +$14.98))
 - -0.19  experiment spread3: ZEC-USDC LP + hedge held 13.0h, fees +1.28 (exit: switched to cbBTC-USDC)
+- -7.79  experiment trend_lp: MU-USDC LP (unhedged) held 8.0h, fees +0.94 (exit: fees fading (4h rate under half the 24h rate))
 - -19.06  experiment trend_lp: SPCX-SOL LP (unhedged) held 2.0h, fees +0.15 (exit: switched to MU-USDC)
 
 ## Open now (unrealized, best first)
 
-- +24.06  experiment fast_switch: ANT-USDC for 28.4h, fees so far +26.52
-- +10.96  experiment spread3: ANT-USDC for 42.4h, fees so far +11.92
-- +5.26  experiment spread3: SOL-HYPE for 56.4h, fees so far +5.09
-- +3.86  operator trades: zone short BTC
-- -0.20  experiment spread3: cbBTC-USDC for 4.4h, fees so far +0.46
-- -1.82  operator trades: zone long ETH
-- -5.51  operator trades: zone short SOL
-- -8.44  experiment trend_lp: MU-USDC for 6.4h, fees so far +0.78
+- +25.14  experiment fast_switch: ANT-USDC for 30.1h, fees so far +27.62
+- +11.36  experiment spread3: ANT-USDC for 44.1h, fees so far +12.29
+- +5.49  experiment spread3: SOL-HYPE for 58.1h, fees so far +5.31
+- +3.29  operator trades: zone short BTC
+- +0.06  operator trades: zone long ETH
+- +0.00  experiment spread3: cbBTC-USDC for 6.1h, fees so far +0.65
+- -1.45  experiment trend_lp: SOL-HYPE for 0.1h
+- -4.71  operator trades: zone short SOL
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 3 | +93.87 | +31.29 | 2/3 | -12.23 |
-| experiment spread3 | 3 | +15.28 | +5.09 | 3/3 | +1.69 |
-| experiment fast_switch | 3 | +15.27 | +5.09 | 2/3 | -3.12 |
+| experiment unhedged | 3 | +93.88 | +31.29 | 2/3 | -12.22 |
+| experiment fast_switch | 3 | +16.35 | +5.45 | 2/3 | -3.12 |
+| experiment spread3 | 3 | +16.10 | +5.37 | 3/3 | +1.69 |
 | operator attention (5 min) | 2 | +7.57 | +3.79 | 2/2 | +1.92 |
-| carry book | 3 | +0.97 | +0.32 | 1/3 | -3.58 |
+| carry book | 3 | +2.06 | +0.69 | 1/3 | -2.49 |
 | fast farm (5 min) | 2 | -0.68 | -0.34 | 1/2 | -1.68 |
-| experiment trend_lp | 3 | -32.82 | -10.94 | 1/3 | -27.48 |
+| experiment trend_lp | 3 | -33.63 | -11.21 | 1/3 | -28.29 |
 | short-term (closed trades) | 3 | -41.64 | -13.88 | 2/3 | -136.29 |
-| operator (all) | 3 | -54.03 | -18.01 | 1/3 | -34.25 |
+| operator (all) | 3 | -51.92 | -17.31 | 1/3 | -34.25 |
 
 ## Which kinds of decision pay (all closed decisions)
 
@@ -51,11 +52,11 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | short-term: (trend watch), exit 'trailing stop +135%' | 1 | 1/1 | +88.15 | +88.15 |
 | experiment unhedged: LP (unhedged), exit 'day profit lock' | 1 | 1/1 | +45.55 | +45.55 |
 | experiment unhedged: LP (unhedged), exit 'switched' | 3 | 3/3 | +33.99 | +11.33 |
-| experiment trend_lp: LP (unhedged), exit 'fees fading' | 2 | 2/2 | +22.76 | +11.38 |
 | short-term: (narrative), exit 'trailing stop +102%' | 1 | 1/1 | +19.53 | +19.53 |
 | short-term: (trend watch), exit 'trailing stop +58%' | 1 | 1/1 | +19.09 | +19.09 |
 | short-term: (trend watch), exit 'trailing stop +57%' | 1 | 1/1 | +17.47 | +17.47 |
 | experiment unhedged: LP (unhedged), exit 'closed' | 1 | 1/1 | +17.32 | +17.32 |
+| experiment trend_lp: LP (unhedged), exit 'fees fading' | 3 | 2/3 | +14.97 | +4.99 |
 | short-term: (nio), exit 'trailing stop +35%' | 1 | 1/1 | +13.50 | +13.50 |
 | operator attention: LP (unhedged), exit 'switched' | 3 | 1/3 | +13.08 | +4.36 |
 | short-term: (nio), exit 'trailing stop +23%' | 1 | 1/1 | +12.54 | +12.54 |
@@ -76,14 +77,14 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Lessons the long-term books act on (tracker_data/lessons.json)
 
-42 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
+43 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
 fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.
 
 | Entry conditions | n | avg return | won | pools | days | $ | verdict |
 |---|---|---|---|---|---|---|---|
 | fading|story | 9 | +0.64% | 44% | 5 | 3 | +55.42 | learning |
 | steady|story | 4 | +0.28% | 75% | 2 | 1 | +11.83 | learning |
-| spike|no story | 2 | -0.35% | 0% | 2 | 2 | -7.06 | learning |
+| spike|no story | 3 | -0.50% | 0% | 3 | 3 | -14.85 | learning |
 | fading|no story | 2 | -1.17% | 0% | 1 | 2 | -20.43 | learning |
 | spike|story | 11 | -0.24% | 36% | 4 | 2 | -21.22 | avoid |
 
@@ -94,11 +95,12 @@ Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 de
 - MET: LP (unhedged) 1x avg -0.04% (learning)
 - HYPE: LP (unhedged) 1x avg -2.56% (learning)
 - SPCX: LP (unhedged) 1x avg -1.92% (learning)
+- MU: LP (unhedged) 1x avg -0.80% (learning)
 - PUMP: LP + SOL short 1x avg -0.41% (learning)
 - BRK.Bx: LP (unhedged) 3x avg +1.11%, LP + SOL short 1x avg +0.57% (learning)
 - ZEC: LP (unhedged) 1x avg -0.63% (learning)
 
-Return by time held: 2-8h 13x avg +0.26%, <2h 19x avg -0.19%, >8h 10x avg +0.96%
+Return by time held: 2-8h 13x avg +0.26%, <2h 19x avg -0.19%, >8h 11x avg +0.80%
 
 ## Short-term lessons (kind x market cap x news freshness; the live trader acts on these)
 
