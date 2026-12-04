@@ -484,13 +484,17 @@ def runner_sweep(S):
     # its answer is applied at the next sweep, 10 min later.
     L = _SWEEP_LINK.pop('res', None) or {}
     pend = {m: (t, row) for m, t, row in (_SWEEP_LINK.pop('todo', None) or [])}
+    late_miss = []
     for m, (t, row) in pend.items():
         if m in L and m not in S['positions']:
             tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
             SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
             found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
+        elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
+                                                      # missed, then linked 10 min later by this step)
+    queued = set()
     if unl and S.get('topics40') and not (_SWEEP_LINK.get('th') and _SWEEP_LINK['th'].is_alive()):
-        batch = unl[:15]; tops = list(S['topics40'])
+        batch = unl[:15]; tops = list(S['topics40']); queued = {m for m, t, r in batch}
         def _go(b=batch, tp=tops):
             try:
                 import theme_linker
@@ -504,8 +508,13 @@ def runner_sweep(S):
                 tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
                 SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
                 found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
+    rows = list(late_miss)
     for m, t, row in unl:
-        if m not in SM:
+        if m in queued or m in SM: continue
+        if S.get('topics40'): seen.pop(m, None)       # not sent to the linker this sweep (batch full or still busy): retry next sweep
+        else: rows.append(row)                        # (it used to be marked seen and never linked)
+    for row in rows:
+        if row['mint'] not in SM:
             try:
                 fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'missed_runners.jsonl')
                 with open(fn, 'a') as f: f.write(json.dumps(row) + '\n')
