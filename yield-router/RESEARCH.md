@@ -2128,3 +2128,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - live_paper.py was down 12-03 20:05 → 12-04 11:05 (15 h): its chunk ended (exit 3) while the session worker restarted, so nobody relaunched it. Relaunched; value $962.20 at start.
 - Tracker run was 1h45m old: dispatched. audit.py: paws / MUTTS / INFINITE past the 24h limit only because the trader was off (the 24h exit runs on its next pass); operator 12-03 −$34.25 already explained (NVDA stop, ZEC short stop, hedged churn fixed 12-03).
 - 16 queued cycles (labs, improvement cycles, audits, daily review) were skipped, not run, to save the owner's usage.
+
+### 12-04 12:33 cycle (minimal; owner near usage limit)
+- Trader up since 11:05, tracker ran 12:12. Outage exits at 11:05: MUTTS −3.48, paws −2.67, INFINITE +0.67 (24h limit), TOYS −22.73 (stop −48%: price gapped while the trader was off, not a code fault). SAPLING half +7.56. New buys: three (AI wave, lowcap), NIO (SOL −1.1%/15m), EMMA (Emma AI news).
+- No rule changes; full evidence pass skipped to save usage.

@@ -1,73 +1,66 @@
 {
- "t": 1796328293,
+ "t": 1796387195,
  "market": {
   "BTC": {
-   "px": 51304.0,
-   "prev": 59782.0,
-   "funding": 8.07,
-   "support": 55906.0,
-   "vs_support": -0.0823,
-   "next": 40629.0
+   "px": 51938.0,
+   "prev": 51843.0,
+   "funding": 9.73,
+   "support": 49137.7647,
+   "vs_support": 0.057,
+   "next": 49137.7647
   },
   "ETH": {
-   "px": 1569.4,
-   "prev": 1677.3,
+   "px": 1582.7,
+   "prev": 1508.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 66.49,
-   "prev": 72.729,
+   "px": 66.691,
+   "prev": 63.13,
    "funding": 10.95,
-   "support": 64.6472,
-   "vs_support": 0.0285,
-   "next": 64.6472
+   "support": 64.4195,
+   "vs_support": 0.0353,
+   "next": 64.4195
   },
-  "fng": 13,
-  "realized": 52799,
-  "realized_date": "2026-12-02",
-  "mvrv": 0.972
+  "fng": 6,
+  "realized": 52426,
+  "realized_date": "2026-12-03",
+  "mvrv": 0.991
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.972 (BTC $51,304 vs realized $52,799)"
+   "MVRV 0.991 (BTC $51,938 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +8.1%/yr"
+   "BTC funding +9.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
    "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
-   false,
-   "Fear & Greed 13"
+   true,
+   "Fear & Greed 6"
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $66.49 vs support $64.65 (+2.9%)"
+   "SOL $66.69 vs support $64.42 (+3.5%)"
   ],
   "BTC at or under its near support": [
-   true,
-   "BTC $51,304.00 vs support $55,906.00 (-8.2%), next support $40,629.00 (-21%)"
+   false,
+   "BTC $51,938.00 vs support $49,137.76 (+5.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Bitcoin Prices Fall After Quantum Computing Warnings"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
-   "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
-   "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
-   "google news: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
-   "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario"
+   "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019",
+   "google news: Bitcoin ETFs shed $716 million as volume spikes amid 'largest capitulation day ever'"
   ],
-  "Dip buying": [
-   "google news: Bitcoin Hasn't Traded This Low Since July. Is It Time to Buy the Dip on Bitcoin?",
-   "google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
@@ -723,6 +716,102 @@
     "Inflation cooling": 1,
     "Capitulation": 4,
     "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796382377,
+   "mvrv": 0.976,
+   "btc": 51184.0,
+   "sol": 66.832,
+   "fund_btc": 2.39,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1
+   }
+  },
+  {
+   "t": 1796383346,
+   "mvrv": 0.98,
+   "btc": 51374.0,
+   "sol": 67.252,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1
+   }
+  },
+  {
+   "t": 1796384308,
+   "mvrv": 0.977,
+   "btc": 51201.6,
+   "sol": 67.203,
+   "fund_btc": 10.71,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3
+   }
+  },
+  {
+   "t": 1796385295,
+   "mvrv": 0.977,
+   "btc": 51230.0,
+   "sol": 67.117,
+   "fund_btc": 8.29,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3
+   }
+  },
+  {
+   "t": 1796386256,
+   "mvrv": 0.974,
+   "btc": 51060.0,
+   "sol": 66.427,
+   "fund_btc": -0.25,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2
+   }
+  },
+  {
+   "t": 1796387195,
+   "mvrv": 0.991,
+   "btc": 51938.0,
+   "sol": 66.691,
+   "fund_btc": 9.73,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2
    }
   }
  ]
