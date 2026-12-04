@@ -1,4 +1,4 @@
-# Decision journal (updated 12-04 16:40 UTC)
+# Decision journal (updated 12-04 17:16 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,15 +6,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment fast_switch | +18.42 |
-| operator (all) | +15.61 |
-| experiment spread3 | +6.59 |
-| carry book | +3.72 |
+| experiment fast_switch | +20.04 |
+| operator (all) | +15.18 |
+| experiment spread3 | +7.32 |
+| carry book | +6.16 |
 | operator attention (5 min) | -1.06 |
 | fast farm (5 min) | -1.49 |
-| experiment unhedged | -12.20 |
+| experiment unhedged | -12.19 |
+| experiment trend_lp | -15.12 |
 | short-term (closed trades) | -23.45 |
-| experiment trend_lp | -28.68 |
 
 ## Today's closed decisions, best first
 
@@ -40,28 +40,28 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +36.55  experiment fast_switch: ANT-USDC for 35.7h, fees so far +38.97
-- +16.26  experiment trend_lp: ANT-USDC for 2.7h, fees so far +7.21
-- +15.04  experiment spread3: ANT-USDC for 49.7h, fees so far +16.18
-- +4.55  operator trades: zone short BTC
-- +2.58  operator trades: zone short SOL
-- +0.56  experiment spread3: cbBTC-USDC for 11.7h, fees so far +1.22
-- -0.66  experiment spread3: ANT-USDC for 0.7h
-- -1.13  operator trades: zone long ETH
+- +38.17  experiment fast_switch: ANT-USDC for 36.3h, fees so far +40.64
+- +29.82  experiment trend_lp: ANT-USDC for 3.3h, fees so far +9.11
+- +15.54  experiment spread3: ANT-USDC for 50.3h, fees so far +16.75
+- +5.10  operator trades: zone short BTC
+- +2.09  operator trades: zone short SOL
+- +0.64  experiment spread3: cbBTC-USDC for 12.3h, fees so far +1.30
+- -0.50  experiment spread3: ANT-USDC for 1.3h, fees so far +0.19
+- -1.60  operator trades: zone long ETH
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 3 | +93.90 | +31.30 | 2/3 | -12.20 |
-| experiment fast_switch | 3 | +27.76 | +9.25 | 2/3 | -3.12 |
-| experiment spread3 | 3 | +19.15 | +6.38 | 3/3 | +1.69 |
-| carry book | 3 | +8.27 | +2.76 | 2/3 | -1.43 |
+| experiment unhedged | 3 | +93.91 | +31.30 | 2/3 | -12.19 |
+| experiment fast_switch | 3 | +29.38 | +9.79 | 2/3 | -3.12 |
+| experiment spread3 | 3 | +19.88 | +6.63 | 3/3 | +1.69 |
+| carry book | 3 | +10.71 | +3.57 | 2/3 | -1.43 |
 | operator attention (5 min) | 3 | +6.52 | +2.17 | 2/3 | -1.06 |
 | fast farm (5 min) | 3 | -2.16 | -0.72 | 1/3 | -1.68 |
-| experiment trend_lp | 3 | -34.02 | -11.34 | 1/3 | -28.68 |
+| experiment trend_lp | 3 | -20.46 | -6.82 | 1/3 | -15.12 |
 | short-term (closed trades) | 4 | -50.12 | -12.53 | 2/4 | -136.29 |
-| operator (all) | 3 | -44.55 | -14.85 | 1/3 | -34.25 |
+| operator (all) | 3 | -44.98 | -14.99 | 1/3 | -34.25 |
 
 ## Which kinds of decision pay (all closed decisions)
 
