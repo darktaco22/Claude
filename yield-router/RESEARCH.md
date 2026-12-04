@@ -2170,3 +2170,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Watchdogs: the trader is running and the tracker last ran at 19:15, so nothing needed doing. No errors in the last 300 events or in status.md.
 - New MED "7SL2VnfY traded 3 times in 24h (churn)" is NIO, the owner's SOL-down coin, which buys again on each fast SOL drop by design. Over 7 trades it nets +$32.40. audit.py's churn check now skips kind 'nio'. That is a false alarm removed, not a rule change.
 - The 2 HIGH flags (TOYS outage stop, operator 12-03) are the ones explained earlier. Code changed in the last 24h (quoted-viral shadow, Hanukkah calendar) adds no money risk: the shadow never buys, and the calendar change adds one topic.
+
+## 2026-12-04 20:03 trend lab
+- Watchdogs: everything is running (tracker 19:15). In the last 4h, 83 runners were logged as unlinked. The biggest single cluster is Hanukkah, which starts tonight (Hanukkat, HANUKKOIN, Hanukkah coin).
+- Proof for the 18:34 calendar fix: running theme_linker.link on today's topics plus the calendar links all 3 Hanukkah runners (0.90-0.95). Before the fix the count was 0/3. Rabbi and ACR are not linked. Tesla official links to 'elon musk' (0.7). Kept.
+- Still open: the fast stem matcher (theme_of) does not use calendar topics, and the 'hanukka' stem would not prefix-match 'hanukkat'/'hanukkoin' anyway. So calendar coins are caught only by the slower meaning-based linker. A possible next step is a 5-letter prefix stem for calendar words, but its false-link rate has to be measured first.
+- Long-term today: operator +$24.02 and carry book +$10.20, both above the $1 target and below the $50 stretch.

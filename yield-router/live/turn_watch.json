@@ -1,36 +1,36 @@
 {
- "t": 1796413497,
+ "t": 1796414414,
  "market": {
   "BTC": {
-   "px": 49176.0,
-   "prev": 51749.0,
+   "px": 48776.3,
+   "prev": 51334.0,
    "funding": 10.95,
    "support": 49137.7647,
-   "vs_support": 0.0008,
+   "vs_support": -0.0074,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1551.55,
-   "prev": 1576.6,
+   "px": 1549.1,
+   "prev": 1569.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 62.702,
-   "prev": 66.464,
+   "px": 62.116,
+   "prev": 66.46,
    "funding": 10.95,
    "support": 64.4195,
-   "vs_support": -0.0267,
+   "vs_support": -0.0358,
    "next": 48.1362
   },
   "fng": 6,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.938
+  "mvrv": 0.93
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.938 (BTC $49,176 vs realized $52,426)"
+   "MVRV 0.930 (BTC $48,776 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    true,
-   "SOL $62.70 vs support $64.42 (-2.7%), next support $48.14 (-23%)"
+   "SOL $62.12 vs support $64.42 (-3.6%), next support $48.14 (-23%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $49,176.00 vs support $49,137.76 (+0.1%)"
+   "BTC $48,776.30 vs support $49,137.76 (-0.7%)"
   ]
  },
  "news": {
@@ -64,7 +64,9 @@
   "Dip buying": [
    "google news: XRP ETF inflows defy crypto's quantum scare"
   ],
-  "Short squeeze / relief": [],
+  "Short squeeze / relief": [
+   "google news: What Bitcoin Needs for a 2027 Rebound"
+  ],
   "Bottom talk": []
  },
  "history": [
@@ -1311,6 +1313,26 @@
    "news": {
     "Capitulation": 3,
     "Dip buying": 1
+   }
+  },
+  {
+   "t": 1796414414,
+   "mvrv": 0.93,
+   "btc": 48776.3,
+   "sol": 62.116,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)",
+    "SOL at or under its near support",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
