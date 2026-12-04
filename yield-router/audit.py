@@ -53,7 +53,9 @@ def short_term():
                 if ent and px > 0.7 * ent: flag('HIGH', 'short', f"{t['sym']} sold {t['pnl']:+.2f} ({t['reason']}) but trades at {px / ent - 1:+.0%} vs entry: bad quote sale, restore it")
             except Exception: pass
     rebuys = {}
-    for t in day: rebuys[t['mint']] = rebuys.get(t['mint'], 0) + 1
+    for t in day:
+        if t.get('kind') == 'nio': continue        # NIO re-buys on every fast SOL drop by design (owner's SOL-down coin), not churn
+        rebuys[t['mint']] = rebuys.get(t['mint'], 0) + 1
     for m, n in rebuys.items():
         if n >= 3: flag('MED', 'short', f"{m[:8]} traded {n} times in 24h (churn)")
     ev = [e for e in S.get('events', [])[-300:] if re.search(r'error: |Traceback', e)   # real error lines ('scan error: ...'), not coin names (Quantum_errorguy, 12-03)

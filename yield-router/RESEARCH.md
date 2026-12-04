@@ -2165,3 +2165,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Missed runner HANUKKOIN (+1,668%) went unlinked because Hanukkah (Dec 4–12, 2026) was missing from the calendar. Added 'hanukkah' to the December entry of theme_linker.CALENDAR. That topic reaches the meaning-based linker only; the stem match does not cover it.
 - Long-term: operator $963.74 (−$13.39/day); carry book $1,013.14 (+$4.85/day); unhedged $1,093.91 (+$34.67/day); fast_switch $1,030.57; spread3 $1,020.56; trend_lp $979.33; allocator $1,000.50 vs live SOL $399.48. BRK.Bx is out at $1,028.46.
 - 18:50 owner: "Ok on 6-24". The fresh-story gate has been live since 12-03 14:06 (FRESH max_topic_h=6), and every 6h+ buy in the phase table came before it. Since then the gate has skipped 9 buys (for example Huss, story 53h old), and 6 stale_story shadows are still open with none finished. The gate stays as it is. Review it after 20 stale_story shadows finish.
+
+## 2026-12-04 audit 19:48
+- Watchdogs: the trader is running and the tracker last ran at 19:15, so nothing needed doing. No errors in the last 300 events or in status.md.
+- New MED "7SL2VnfY traded 3 times in 24h (churn)" is NIO, the owner's SOL-down coin, which buys again on each fast SOL drop by design. Over 7 trades it nets +$32.40. audit.py's churn check now skips kind 'nio'. That is a false alarm removed, not a rule change.
+- The 2 HIGH flags (TOYS outage stop, operator 12-03) are the ones explained earlier. Code changed in the last 24h (quoted-viral shadow, Hanukkah calendar) adds no money risk: the shadow never buys, and the calendar change adds one topic.
