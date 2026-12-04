@@ -1,36 +1,36 @@
 {
- "t": 1796392825,
+ "t": 1796394709,
  "market": {
   "BTC": {
-   "px": 51986.0,
-   "prev": 52499.0,
+   "px": 51953.0,
+   "prev": 52869.0,
    "funding": 10.95,
    "support": 49137.7647,
-   "vs_support": 0.058,
+   "vs_support": 0.0573,
    "next": 49137.7647
   },
   "ETH": {
-   "px": 1581.5,
-   "prev": 1548.3,
+   "px": 1590.5,
+   "prev": 1567.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 66.0247,
-   "prev": 65.327,
+   "px": 65.77,
+   "prev": 66.109,
    "funding": 10.95,
    "support": 64.4195,
-   "vs_support": 0.0249,
+   "vs_support": 0.021,
    "next": 64.4195
   },
   "fng": 6,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.992
+  "mvrv": 0.991
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.992 (BTC $51,986 vs realized $52,426)"
+   "MVRV 0.991 (BTC $51,953 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $66.02 vs support $64.42 (+2.5%)"
+   "SOL $65.77 vs support $64.42 (+2.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,986.00 vs support $49,137.76 (+5.8%)"
+   "BTC $51,953.00 vs support $49,137.76 (+5.7%)"
   ]
  },
  "news": {
@@ -58,11 +58,13 @@
   "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019",
+   "google news: Bitcoin flirts with breaking $50,000 mark after 'largest capitulation' ever",
    "google news: Bitcoin ETFs shed $716 million as volume spikes amid 'largest capitulation day ever'"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin Prices Rebound After AI Security Scare as Industry Says \u2018No Immediate\u2019 Risk"
+   "google news: Bitcoin Prices Rebound After AI Security Scare as Industry Says \u2018No Immediate\u2019 Risk",
+   "google news: What Bitcoin Needs for a 2027 Rebound"
   ],
   "Bottom talk": []
  },
@@ -912,6 +914,40 @@
    "news": {
     "Capitulation": 2,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796393748,
+   "mvrv": 0.988,
+   "btc": 51791.5,
+   "sol": 65.4889,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796394709,
+   "mvrv": 0.991,
+   "btc": 51953.0,
+   "sol": 65.77,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
    }
   }
  ]
