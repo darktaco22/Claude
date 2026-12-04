@@ -204,7 +204,7 @@
      "short": 2.45482867960288,
      "margin": 75.40075322331651,
      "hedge": 1.0,
-     "last_px": 66.841,
+     "last_px": 66.909,
      "liqs": 0,
      "moves": 1
     },
@@ -262,7 +262,7 @@
      "short": 0.06737527603771133,
      "margin": 26.520819233202907,
      "hedge": 1.0,
-     "last_px": 910.75,
+     "last_px": 909.37,
      "liqs": 0,
      "moves": 2
     },
@@ -320,7 +320,7 @@
      "short": 15065.409733377119,
      "margin": 20.195255457554616,
      "hedge": 1.0,
-     "last_px": 0.002578,
+     "last_px": 0.002577,
      "liqs": 0,
      "moves": 1
     },
@@ -353,7 +353,7 @@
      "short": 182.2239613787508,
      "margin": 17.67541772362937,
      "hedge": 1.0,
-     "last_px": 0.22594,
+     "last_px": 0.22598,
      "liqs": 0,
      "moves": 1
     },
@@ -916,6 +916,17 @@
     99.36,
     99.25,
     149.11
+   ],
+   [
+    1796382000,
+    1093.52,
+    98.88,
+    149.23,
+    98.74,
+    399.15,
+    99.35,
+    99.24,
+    148.94
    ]
   ],
   "events": [
@@ -1006,13 +1017,13 @@
   ],
   "_view": {
    "spot": {
-    "SOL": 66.71,
-    "NEET": 0.01987,
-    "ZEC": 912.45,
-    "USELESS": 0.08061,
+    "SOL": 66.84,
+    "NEET": 0.01978,
+    "ZEC": 904.75,
+    "USELESS": 0.0804,
     "PUMP": 0.002572,
-    "JUP": 0.2266,
-    "STONK": 0.05378
+    "JUP": 0.2255,
+    "STONK": 0.05363
    },
    "rate": {
     "apy": 0.0380024,
@@ -1020,22 +1031,22 @@
     "ts": 1796361800.7529764
    },
    "vals": {
-    "SOL": 398.9413502710713,
-    "NEET": 149.25829678937902,
-    "ZEC": 149.10561365898474,
-    "USELESS": 99.2536997271605,
-    "PUMP": 98.75727833302926,
-    "JUP": 98.89428926632851,
-    "STONK": 99.36112445957416
+    "SOL": 399.1471683148894,
+    "NEET": 149.2257364320637,
+    "ZEC": 148.93796968515403,
+    "USELESS": 99.2418471847876,
+    "PUMP": 98.74221292329588,
+    "JUP": 98.87645476799355,
+    "STONK": 99.34784694761244
    },
-   "total": 1093.5716525055275,
+   "total": 1093.5192362557966,
    "gap": 0.0
   }
  },
  "flow": {
   "started": 1796054400,
   "last_t": 1796382000,
-  "working": 868.1167288368376,
+  "working": 818.1167288368376,
   "banked": 62.8849108382821,
   "positions": {
    "3giek4YMpTKQn214YoNL31Xf5cE7o8ePP7Ekg6W6pump": {
@@ -1066,7 +1077,20 @@
     "ratios": [
      0.54
     ],
-    "peak": 0.0
+    "peak": 0.0028813961854978754
+   },
+   "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4": {
+    "sym": "Warren",
+    "t": 1796382000,
+    "entry": 0.019502696343191243,
+    "usd": 50,
+    "kind": "narrative",
+    "topic": "warren buffett",
+    "stop": -0.25,
+    "max_h": 24,
+    "ratios": [
+     2.79
+    ]
    }
   },
   "trades": [
@@ -1499,68 +1523,72 @@
    [
     1796382000,
     1007.46
+   ],
+   [
+    1796382000,
+    1008.3
    ]
   ],
   "_view": {
    "n_legit": 17,
    "n_consistent": 3,
-   "pos_val": 76.45825733175117,
+   "pos_val": 127.29815081500593,
    "top": [
     [
      "KLED",
-     4.364446347930778,
-     8.783050746262784,
-     7.040148781982432,
+     4.438213715761308,
+     8.783045806178139,
+     7.087837091643058,
      0
     ],
     [
      "SI",
-     12.41287692728207,
-     2.5834611680362425,
-     1.2232363397509918,
+     13.552837865229458,
+     2.606015517759979,
+     1.2223182399449088,
      0
     ],
     [
      "PUMP",
-     18.28217429305282,
-     2.016618422146267,
-     1.3050942543435011,
+     17.767300943736192,
+     2.1092861503775326,
+     1.3033007422152811,
      1
     ],
     [
      "MASK",
-     2.787679667031198,
-     3.534328445258408,
-     0.9980620210099512,
+     2.563364757918023,
+     3.3708807809901518,
+     0.9939328022443568,
+     0
+    ],
+    [
+     "CLAUDIA",
+     5.198546132837012,
+     0.7178861561878469,
+     1.0325781822987012,
      0
     ],
     [
      "CATE",
-     3.0545875529506756,
-     2.7954732642547615,
-     0.7484318512607729,
+     2.2276983915959443,
+     2.3480175600723463,
+     0.7499511147064166,
      1
     ],
     [
-     "CLAUDIA",
-     6.986245409148037,
-     0.7226422733255116,
-     1.0301397107415469,
-     0
-    ],
-    [
      "Bonk",
-     2.070449404427122,
-     1.6876562515166427,
-     0.7493635756794732,
+     2.138037174990932,
+     1.731212054391555,
+     0.8256615048118566,
      0
     ],
     [
-     "PYTH",
-     2.9885564274080205,
-     0.8644008617358895,
-     0.645720830088064,
-     0
+     "USELESS",
+     1.9741710687079173,
+     1.4575029636742418,
+     0.8359939228110385,
+     1
     ]
    ],
    "social": [
@@ -1614,7 +1642,7 @@
      "geckoterminal 1h, geckoterminal 6h"
     ],
     [
-     null,
+     "STONK",
      2,
      0,
      0,
@@ -1629,8 +1657,8 @@
     ],
     [
      "quantum",
-     16.5,
-     "4chan /biz/, hacker news, news, telegram, wikipedia"
+     17.0,
+     "4chan /biz/, google news, hacker news, news, telegram, wikipedia"
     ],
     [
      "openai",
@@ -1668,13 +1696,21 @@
      "google news, wikipedia, wikipedia spike"
     ],
     [
-     "nvidia",
+     "buffett",
      11.5,
-     "apewisdom, google news, news, telegram"
+     "4chan /biz/, google news, wikipedia"
     ]
    ],
-   "nar_ok": [],
-   "nar_found": 213
+   "nar_ok": [
+    [
+     "Warren",
+     "warren buffett",
+     59.9,
+     6274,
+     2.7912731358372365
+    ]
+   ],
+   "nar_found": 231
   },
   "market": "SOL $67.10 vs 20-day avg $71.32 (DOWN); memecoins trending in 48h: 1 (ZEC)"
  },
@@ -1698,7 +1734,7 @@
    "lend": 0.399987579497389
   },
   "last_t": 1796382000,
-  "last_px": 66.841,
+  "last_px": 66.909,
   "day": "2026-12-04",
   "log": [
    {
@@ -3406,9 +3442,10 @@
   },
   {
    "topic": "quantum",
-   "score": 16.5,
+   "score": 17.0,
    "sources": [
     "4chan /biz/",
+    "google news",
     "hacker news",
     "news",
     "telegram",
@@ -3416,7 +3453,7 @@
    ],
    "negative": true,
    "tone": "6 positive / 7 negative words",
-   "mentions": 35
+   "mentions": 36
   },
   {
    "topic": "openai",
@@ -3469,7 +3506,7 @@
    ],
    "negative": true,
    "tone": "1 positive / 2 negative words",
-   "mentions": 8
+   "mentions": 9
   },
   {
    "topic": "resistant",
@@ -3506,19 +3543,6 @@
    "negative": false,
    "tone": "0 positive / 0 negative words",
    "mentions": 7
-  },
-  {
-   "topic": "nvidia",
-   "score": 11.5,
-   "sources": [
-    "apewisdom",
-    "google news",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "3 positive / 2 negative words",
-   "mentions": 6
   },
   {
    "topic": "buffett",
@@ -3579,6 +3603,18 @@
    "negative": false,
    "tone": "0 positive / 0 negative words",
    "mentions": 6
+  },
+  {
+   "topic": "nvidia",
+   "score": 10.5,
+   "sources": [
+    "apewisdom",
+    "news",
+    "telegram"
+   ],
+   "negative": false,
+   "tone": "3 positive / 2 negative words",
+   "mentions": 5
   },
   {
    "topic": "o algo keys",
