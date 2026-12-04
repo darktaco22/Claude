@@ -2132,3 +2132,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### 12-04 12:33 cycle (minimal; owner near usage limit)
 - Trader up since 11:05, tracker ran 12:12. Outage exits at 11:05: MUTTS −3.48, paws −2.67, INFINITE +0.67 (24h limit), TOYS −22.73 (stop −48%: price gapped while the trader was off, not a code fault). SAPLING half +7.56. New buys: three (AI wave, lowcap), NIO (SOL −1.1%/15m), EMMA (Emma AI news).
 - No rule changes; full evidence pass skipped to save usage.
+
+### 12-04 13:48 audit: clean
+- Trader running, tracker ran 13:29. audit.py: 2 HIGH, both known: TOYS −48% stop (price gapped during the 15h outage, sold at restart), operator 12-03 −$34.25 (NVDA/ZEC stops + hedged churn, fixed 12-03). No error events in the last 300; the 24h code changes were reviewed when made (12-03). No new fixes.
