@@ -2138,3 +2138,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 12-04 14:05 trend lab (trimmed)
 - Finder/linker side fine: 12 runners linked since 11:05, incl. meaning links from bios (OPCAT, BPAD, FALQ, AEQUOR — the SWOLF/SQLANA gap from 12-03 is narrowing without alias changes). Main reason linked runners aren't bought: learner block 'lessons say trend watch buys lose' (143 skips today), all shadow-traded as lesson_blocked. Next full cycle: compare lesson_blocked shadow results vs the block (both halves) before proposing anything. No code change.
+
+### 12-04 14:25 owner-flagged runner: "So Did Jesus" (Jesus, 4nudep46...pump)
+- Story: @TheBigCandela's reply "so did Jesus" (to a "you have 12 followers" insult), posted 12-02 16:57, 25.0M views / 609k likes. Coin minted 12-04 00:33, pool 05:32, ran ~+4,900% in 6h — all inside the trader's 15h outage (12-03 20:05 → 12-04 11:05). First seen 11:05 at restart, already run; now $376k mcap, flat 6h, −10% 1h.
+- Second gap even if running: the coin links a commentary post (35k views) that names the phrase and links an X search, not the 25M-view original, so the viral watch's views check (≥1M on the linked post) fails and no topic carried the phrase. Idea for the next lab: when a linked post quotes a phrase equal to the coin's name, look that phrase up as a story (news/X-search signals) instead of judging only the linked post's own views. Measure on Jesus, Jellykit, Fiona before keeping.
+- Not bought now: story ~45h old (owner's 6h fresh-story rule).
