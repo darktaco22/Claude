@@ -1,100 +1,47 @@
-# Decision journal (updated 12-03 22:54 UTC)
+# Decision journal (updated 12-04 01:29 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-03): $ per book
+## Today (2026-12-04): $ per book
 
 | Book | $ today |
 |---|---|
-| short-term (closed trades) | +93.52 |
-| experiment unhedged | +72.77 |
-| experiment fast_switch | +12.46 |
-| experiment spread3 | +10.87 |
-| operator attention (5 min) | +1.92 |
-| fast farm (5 min) | +1.00 |
-| carry book | -1.43 |
-| experiment trend_lp | -14.50 |
-| operator (all) | -34.25 |
+| experiment unhedged | +14.98 |
+| experiment fast_switch | +1.64 |
+| operator (all) | +1.09 |
+| experiment spread3 | +1.06 |
+| experiment trend_lp | -1.48 |
+| carry book | -2.82 |
 
 ## Today's closed decisions, best first
 
-- +88.15  short-term: GROKAMI (trend watch) (exit: trailing stop +135%)
-- +19.53  short-term: QI (narrative) (exit: trailing stop +102%)
-- +19.09  short-term: SLOP (trend watch) (exit: trailing stop +58%)
-- +17.63  experiment unhedged: ANT-USDC LP (unhedged) held 10.0h, fees +9.40 (exit: switched to ANT-USDC)
-- +17.47  short-term: TWIN (trend watch) (exit: trailing stop +57%)
-- +17.22  experiment trend_lp: ANT-USDC LP (unhedged) held 10.0h, fees +9.18 (exit: fees fading (4h rate under half the 24h rate))
-- +13.50  short-term: NIO (nio) (exit: trailing stop +35%)
-- +12.54  short-term: NIO (nio) (exit: trailing stop +23%)
-- +10.93  short-term: SM (trend watch) (exit: trailing stop +32%)
-- +10.48  short-term: PQCWALLET (trend watch) (exit: trailing stop +28%)
-- +10.40  short-term: PQC (trend watch) (exit: trailing stop +39%)
-- +9.04  short-term: Warren (narrative) (exit: trailing stop +29%)
-- +8.65  short-term: SIB (narrative) (exit: time limit 24h)
-- +8.36  short-term: 486 (narrative) (exit: trailing stop +25%)
-- +7.54  short-term: Singularity (trend watch) (exit: trailing stop +26%)
-- +7.30  short-term: Huss (trend watch) (exit: trailing stop +20%)
-- +6.26  short-term: BNKR (trend watch) (exit: trailing stop +16%)
-- +5.78  short-term: Jellykit (second wave) (exit: trailing stop +18%)
-- +5.67  experiment unhedged: ANT-USDC LP (unhedged) held 4.0h, fees +0.99 (exit: switched to ANT-USDC)
-- +5.64  short-term: QEPE (trend watch) (exit: trailing stop +13%)
-- +5.54  experiment trend_lp: ANT-USDC LP (unhedged) held 4.0h, fees +0.97 (exit: fees fading (4h rate under half the 24h rate))
-- +4.99  short-term: UNCRUSTABLES (second wave) (exit: trailing stop +15%)
-- +4.52  experiment spread3: ANT-USDC LP + hedge held 39.0h, fees +5.62 (exit: switched to ZEC-USDC)
-- +2.77  experiment fast_switch: ANT-USDC LP + hedge held 10.0h, fees +7.27 (exit: switched to ANT-USDC)
-- +2.15  operator attention (5 min): ANT-USDC LP (unhedged) held 3.8h, fees +1.03 (exit: day profit lock (day +$2.92 vs best +$6.42))
-- +0.91  fast farm (5 min): SOL-HYPE LP + SOL short held 3.4h, fees +0.37 (exit: day profit lock (day +$3.30 vs best +$7.23))
-- -0.29  operator attention (5 min): ANT-USDC LP (unhedged) held 0.4h, fees +0.07 (exit: switched to ANT-USDC)
-- -0.49  short-term: LINK (narrative) (exit: time limit 24h)
-- -1.72  short-term: ZEC (narrative) (exit: time limit 24h)
-- -2.99  experiment trend_lp: SOL-HYPE LP (unhedged) held 0.0h (exit: day profit lock (day +$-13.08 vs best +$15.69))
-- -3.66  experiment fast_switch: ANT-USDC LP + hedge held 4.0h, fees +0.75 (exit: switched to ANT-USDC)
-- -6.12  short-term: GROKTIMUS (viral) (exit: time limit 24h)
-- -6.68  short-term: NIO (nio) (exit: stop-loss -15%)
-- -7.72  operator attention (5 min): ANT-USDC LP (unhedged) held 1.6h, fees +1.41 (exit: day profit lock (day +$6.70 vs best +$16.61))
-- -8.66  short-term: PqSC (trend watch) (exit: stop-loss -30%)
-- -8.70  short-term: Huss (trend watch) (exit: stop-loss -30%)
-- -8.78  short-term: KNOTS (fast) (exit: stop-loss -20%)
-- -8.80  short-term: BUTTHOLE (trend watch) (exit: stop-loss -20%)
-- -8.85  short-term: BUFFETT (top story) (exit: stop-loss -30%)
-- -9.00  short-term: QST (narrative) (exit: stop-loss -32%)
-- -9.02  short-term: PUMP (trend watch) (exit: stop-loss -31%)
-- -9.11  short-term: AI (trend watch) (exit: stop-loss -21%)
-- -9.42  short-term: Omni (trend watch) (exit: stop-loss -33%)
-- -9.61  short-term: VAULT (trend watch) (exit: stop-loss -33%)
-- -9.64  short-term: Huss (narrative) (exit: stop-loss -20%)
-- -9.99  short-term: PQC (trend watch) (exit: stop-loss -37%)
-- -12.31  short-term: Omni (trend watch) (exit: stop-loss -43%)
-- -14.41  operator trades: zone short ZEC (exit: stop)
-- -16.38  operator trades: trend long xyz:NVDA (exit: stop)
-- -17.42  short-term: Warren (top story) (exit: stop-loss -40%)
-- -17.81  short-term: BUFFETT (trend watch) (exit: stop-loss -49%)
-- -26.19  experiment trend_lp: HYPE-SOL LP (unhedged) held 1.0h, fees +0.29 (exit: switched to SOL-HYPE)
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +57.81  experiment unhedged: ANT-USDC for 17.9h, fees so far +26.84
-- +18.13  experiment fast_switch: ANT-USDC for 17.9h, fees so far +20.32
-- +8.94  experiment spread3: ANT-USDC for 31.9h, fees so far +9.80
-- +7.21  operator trades: zone long ETH
-- +4.18  experiment spread3: SOL-HYPE for 45.9h, fees so far +4.00
-- +0.01  experiment spread3: ZEC-USDC for 6.9h, fees so far +0.80
-- -3.33  operator trades: zone short BTC
-- -13.49  operator trades: zone short SOL
+- +72.79  experiment unhedged: ANT-USDC for 20.5h, fees so far +29.14
+- +19.77  experiment fast_switch: ANT-USDC for 20.5h, fees so far +22.06
+- +9.54  experiment spread3: ANT-USDC for 34.5h, fees so far +10.39
+- +5.11  operator trades: zone long ETH
+- +4.41  experiment spread3: SOL-HYPE for 48.5h, fees so far +4.26
+- +0.24  experiment spread3: ZEC-USDC for 9.5h, fees so far +1.03
+- -1.49  experiment trend_lp: SPCX-SOL for 0.5h
+- -1.88  operator trades: zone short BTC
+- -11.73  operator trades: zone short SOL
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 2 | +106.10 | +53.05 | 2/2 | +33.33 |
-| experiment spread3 | 2 | +12.56 | +6.28 | 2/2 | +1.69 |
-| experiment fast_switch | 2 | +9.34 | +4.67 | 1/2 | -3.12 |
+| experiment unhedged | 3 | +121.08 | +40.36 | 3/3 | +14.98 |
+| experiment spread3 | 3 | +13.62 | +4.54 | 3/3 | +1.06 |
 | operator attention (5 min) | 2 | +7.57 | +3.79 | 2/2 | +1.92 |
-| carry book | 2 | +4.55 | +2.28 | 1/2 | -1.43 |
+| experiment fast_switch | 3 | +10.98 | +3.66 | 2/3 | -3.12 |
+| carry book | 3 | +1.73 | +0.58 | 1/3 | -2.82 |
 | fast farm (5 min) | 2 | -0.68 | -0.34 | 1/2 | -1.68 |
-| experiment trend_lp | 2 | -5.34 | -2.67 | 1/2 | -14.50 |
+| experiment trend_lp | 3 | -6.82 | -2.27 | 1/3 | -14.50 |
 | short-term (closed trades) | 3 | -41.64 | -13.88 | 2/3 | -136.29 |
-| operator (all) | 2 | -60.16 | -30.08 | 0/2 | -34.25 |
+| operator (all) | 3 | -59.07 | -19.69 | 1/3 | -34.25 |
 
 ## Which kinds of decision pay (all closed decisions)
 
