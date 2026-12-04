@@ -830,6 +830,30 @@ STORY_SKIP = {'breaking', 'just', 'announced', 'official', 'news', 'update', 'vi
               'about', 'after', 'over', 'into', 'could', 'soon', 'company', 'stores', 'people', 'world', 'first', 'today', 'brand', 'own'}
 
 
+def quoted_viral(S, m, t, posts):
+    """12-04 (owner flagged So Did Jesus: the coin linked a 35k-view post ABOUT the 25M-view post): a linked post that quotes or
+    replies to a >= 1M-view post. 11 of 150 cached low-view linked posts do (Willow 19M, Anthropic statement 48M, random GIFs 8.8M),
+    so it can be a borrowed audience: SHADOW ONLY (tag quoted_viral), never a buy, until the shadows show it pays."""
+    import narrative_scan as N
+    c = N._cache(); best = None
+    for w in posts:
+        cv, via, txt = w.get('quote_views') or 0, 'quotes', w.get('quote_text')
+        if w.get('parent'):
+            pw = N.tweet(w['parent'], c) or {}
+            if (pw.get('views') or 0) > cv: cv, via, txt = pw.get('views') or 0, 'replies to', pw.get('text')
+        if cv >= VIRAL['min_views'] and (not best or cv > best[0]): best = (cv, via, txt)
+    try: json.dump(c, open(N.CACHE, 'w'))
+    except Exception: pass
+    if not best: return
+    sym = t.get('symbol') or '?'; mc = t.get('mcap') or 0
+    try:
+        import shadow
+        if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(quoted_viral=True, via=best[1], chain_views=best[0], mcap=mc,
+                                                                                    c1=round(((t.get('stats1h') or {}).get('priceChange') or 0), 1))), buy_fill(m, 50))
+    except Exception: pass
+    event(S, f"shadow only (quoted viral) {t.get('name')} ({sym}): linked post {best[1]} a {best[0]:,.0f}-view post \"{(best[2] or '')[:50]}\"; mcap ${mc:,.0f}")
+
+
 def social_terms(m):
     """Search words a coin points at instead of a post (12-02 ishoespeed: socials = x.com/search?q=ishowspeed, tiktok search)."""
     d = _json_get(f'https://api.dexscreener.com/tokens/v1/solana/{m}'); out = []
@@ -918,7 +942,8 @@ def viral_watch(S):
         elif not best:                                 # no post linked: named after a viral story we saw? (12-02 ishoespeed / IShowSpeed brand post)
             best = story_match(S, m, t)
             if best: best = dict(best, text=f"[named after] {best['text']}")
-        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']): continue
+        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']):
+            quoted_viral(S, m, t, posts); continue
         sym = t.get('symbol') or '?'; a = t.get('audit') or {}; mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
         c5, c1, nb = s5.get('priceChange') or 0, s1.get('priceChange') or 0, s5.get('numNetBuyers') or 0

@@ -352,11 +352,14 @@ def tweet(url, cache):
     m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)', url or '')
     if not m: return None
     tid = m.group(2)
-    if tid not in cache['tweets'] or (cache['tweets'][tid] and 'views' not in cache['tweets'][tid]):
+    if tid not in cache['tweets'] or (cache['tweets'][tid] and 'quote_views' not in cache['tweets'][tid]):
         d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
         t = (d or {}).get('tweet') if isinstance(d, dict) else None
         cache['tweets'][tid] = dict(author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
-                                    retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at')) if t else None
+                                    retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at'),
+                                    quote_views=(t.get('quote') or {}).get('views') or 0, quote_text=((t.get('quote') or {}).get('text') or '')[:120],
+                                    quote_author=((t.get('quote') or {}).get('author') or {}).get('screen_name'),
+                                    parent=f"https://x.com/{t['replying_to']}/status/{t['replying_to_status']}" if t.get('replying_to') and t.get('replying_to_status') else None) if t else None
         time.sleep(0.3)
     return cache['tweets'][tid]
 

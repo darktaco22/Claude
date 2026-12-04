@@ -2153,3 +2153,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 12-04 16:48 audit: clean
 - Trader running, tracker ran 16:36. audit.py: the same 2 known HIGH (TOYS outage gap, operator 12-03). No error events; only code change in 24h is the audit regex. Stops fired at their levels (GROKSIE −24.5% on a −25% stop, PumpMas −20.7%). Since 15:33: NIO +$12.93 (half +35%, rest trail), GROKSIE −11.76, PumpMas −9.92.
+
+### 12-04 17:05 trend lab: quoted-viral shadow
+- Gap (So Did Jesus): the viral watch judges only the linked post's own views. Measured on 150 cached low-view linked posts: 11 quote or reply to a ≥1M-view post (Willow 19M, Anthropic joint statement 48M, Elon reply 2.8M, but also random GIFs 8.8M) — borrowed audiences, can't buy on that alone.
+- Change: narrative_scan.tweet stores quote views/text and the reply parent; live_paper.quoted_viral shadow-trades such coins (kind viral, tag quoted_viral, chain_views, via). No buys, no rule change. Would not have caught Jesus (its post linked an X search, not the original) — that one needs X search we don't have. Review the quoted_viral shadows after ≥20.
