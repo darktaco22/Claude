@@ -1,36 +1,36 @@
 {
- "t": 1796389997,
+ "t": 1796390945,
  "market": {
   "BTC": {
-   "px": 51879.0,
-   "prev": 52267.0,
+   "px": 52078.0,
+   "prev": 51870.0,
    "funding": 10.95,
    "support": 49137.7647,
-   "vs_support": 0.0558,
+   "vs_support": 0.0598,
    "next": 49137.7647
   },
   "ETH": {
-   "px": 1574.6,
-   "prev": 1530.2,
+   "px": 1580.8,
+   "prev": 1529.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 65.798,
-   "prev": 64.054,
+   "px": 65.915,
+   "prev": 63.835,
    "funding": 10.95,
    "support": 64.4195,
-   "vs_support": 0.0214,
+   "vs_support": 0.0232,
    "next": 64.4195
   },
   "fng": 6,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.99
+  "mvrv": 0.993
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.990 (BTC $51,879 vs realized $52,426)"
+   "MVRV 0.993 (BTC $52,078 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $65.80 vs support $64.42 (+2.1%)"
+   "SOL $65.92 vs support $64.42 (+2.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,879.00 vs support $49,137.76 (+5.6%)"
+   "BTC $52,078.00 vs support $49,137.76 (+6.0%)"
   ]
  },
  "news": {
@@ -61,7 +61,9 @@
    "google news: Bitcoin ETFs shed $716 million as volume spikes amid 'largest capitulation day ever'"
   ],
   "Dip buying": [],
-  "Short squeeze / relief": [],
+  "Short squeeze / relief": [
+   "google news: Bitcoin Prices Rebound After AI Security Scare as Industry Says \u2018No Immediate\u2019 Risk"
+  ],
   "Bottom talk": []
  },
  "history": [
@@ -860,6 +862,23 @@
    ],
    "news": {
     "Capitulation": 2
+   }
+  },
+  {
+   "t": 1796390945,
+   "mvrv": 0.993,
+   "btc": 52078.0,
+   "sol": 65.915,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 1
    }
   }
  ]
