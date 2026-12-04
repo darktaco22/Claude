@@ -1,30 +1,10 @@
 {
- "t": 1796393421.5336523,
+ "t": 1796404373.3996294,
  "events": [
   {
-   "topic": "Fiona the Hippo",
-   "event": "Celebration of life at Washington Park, Cincinnati, 11 a.m.",
+   "topic": "Fiona the hippo",
+   "event": "Public celebration of life in Cincinnati's Washington Park",
    "date": "2026-12-05"
-  },
-  {
-   "topic": "John Bolton",
-   "event": "Sentencing hearing",
-   "date": "2026-12-04"
-  },
-  {
-   "topic": "Trump Defense Forum",
-   "event": "Trump remarks at Reagan National Defense Forum",
-   "date": "2026-12-04"
-  },
-  {
-   "topic": "Howard Lutnick",
-   "event": "Testifies under oath before Senate Banking Committee",
-   "date": "2026-12-17"
-  },
-  {
-   "topic": "Avengers: Doomsday",
-   "event": "Marvel film opens in theaters",
-   "date": "2026-12-18"
   }
  ]
 }
