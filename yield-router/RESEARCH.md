@@ -2135,3 +2135,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 12-04 13:48 audit: clean
 - Trader running, tracker ran 13:29. audit.py: 2 HIGH, both known: TOYS −48% stop (price gapped during the 15h outage, sold at restart), operator 12-03 −$34.25 (NVDA/ZEC stops + hedged churn, fixed 12-03). No error events in the last 300; the 24h code changes were reviewed when made (12-03). No new fixes.
+
+### 12-04 14:05 trend lab (trimmed)
+- Finder/linker side fine: 12 runners linked since 11:05, incl. meaning links from bios (OPCAT, BPAD, FALQ, AEQUOR — the SWOLF/SQLANA gap from 12-03 is narrowing without alias changes). Main reason linked runners aren't bought: learner block 'lessons say trend watch buys lose' (143 skips today), all shadow-traded as lesson_blocked. Next full cycle: compare lesson_blocked shadow results vs the block (both halves) before proposing anything. No code change.
