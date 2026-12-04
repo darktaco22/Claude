@@ -1,40 +1,40 @@
 {
- "t": 1796322633,
+ "t": 1796328293,
  "market": {
   "BTC": {
-   "px": 51858.0,
-   "prev": 59423.0,
-   "funding": 7.04,
+   "px": 51304.0,
+   "prev": 59782.0,
+   "funding": 8.07,
    "support": 55906.0,
-   "vs_support": -0.0724,
+   "vs_support": -0.0823,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1579.8,
-   "prev": 1664.6,
+   "px": 1569.4,
+   "prev": 1677.3,
    "funding": 10.95
   },
   "SOL": {
-   "px": 66.802,
-   "prev": 71.992,
+   "px": 66.49,
+   "prev": 72.729,
    "funding": 10.95,
    "support": 64.6472,
-   "vs_support": 0.0333,
+   "vs_support": 0.0285,
    "next": 64.6472
   },
   "fng": 13,
   "realized": 52799,
   "realized_date": "2026-12-02",
-  "mvrv": 0.982
+  "mvrv": 0.972
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.982 (BTC $51,858 vs realized $52,799)"
+   "MVRV 0.972 (BTC $51,304 vs realized $52,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.0%/yr"
+   "BTC funding +8.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $66.80 vs support $64.65 (+3.3%)"
+   "SOL $66.49 vs support $64.65 (+2.9%)"
   ],
   "BTC at or under its near support": [
    true,
-   "BTC $51,858.00 vs support $55,906.00 (-7.2%), next support $40,629.00 (-22%)"
+   "BTC $51,304.00 vs support $55,906.00 (-8.2%), next support $40,629.00 (-21%)"
   ]
  },
  "news": {
@@ -61,10 +61,12 @@
   "Capitulation": [
    "The Block: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
    "google news: Bitcoin Crashes Below $54K To Two-Year Low, $1.8B In Crypto Liquidations Hit Traders: Arthur Hayes Says \u2018Rip Up Your Charts\u2019",
+   "google news: Bitcoin plunges 15% amid renewed cryptography warnings as liquidations top $2 billion",
    "google news: Bitcoin bloodbath: Crypto is crashing after urgent warning stirs fears of an encryption nightmare scenario"
   ],
   "Dip buying": [
-   "google news: Bitcoin Hasn't Traded This Low Since July. Is It Time to Buy the Dip on Bitcoin?"
+   "google news: Bitcoin Hasn't Traded This Low Since July. Is It Time to Buy the Dip on Bitcoin?",
+   "google news: Bitcoin Just Hit Its Lowest Level Since 2024. Should You Buy the Dip?"
   ],
   "Short squeeze / relief": [],
   "Bottom talk": []
@@ -614,6 +616,113 @@
     "Inflation cooling": 1,
     "Capitulation": 3,
     "Dip buying": 1
+   }
+  },
+  {
+   "t": 1796323577,
+   "mvrv": 0.985,
+   "btc": 52030.0,
+   "sol": 67.331,
+   "fund_btc": 10.49,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 3,
+    "Dip buying": 1
+   }
+  },
+  {
+   "t": 1796324530,
+   "mvrv": 0.982,
+   "btc": 51842.0,
+   "sol": 67.201,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Dip buying": 1
+   }
+  },
+  {
+   "t": 1796325436,
+   "mvrv": 0.978,
+   "btc": 51631.7,
+   "sol": 67.261,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796326367,
+   "mvrv": 0.97,
+   "btc": 51231.0,
+   "sol": 66.294,
+   "fund_btc": 4.98,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 3,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796327326,
+   "mvrv": 0.976,
+   "btc": 51555.2,
+   "sol": 66.716,
+   "fund_btc": 5.12,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796328293,
+   "mvrv": 0.972,
+   "btc": 51304.0,
+   "sol": 66.49,
+   "fund_btc": 8.07,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC at or under its near support"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Dip buying": 2
    }
   }
  ]

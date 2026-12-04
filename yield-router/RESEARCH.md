@@ -2123,3 +2123,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 12-03 improvement cycle 18:34 (minimal: owner at 99% of the weekly limit)
 - Watchdogs only; trader running, tracker checked. No changes. Planned work stays queued in CLAUDE.md (related terms, X bio,
   theme stacking, evergreen engagement).
+
+### 12-04 11:05 watchdog (minimal; owner near usage limit)
+- live_paper.py was down 12-03 20:05 → 12-04 11:05 (15 h): its chunk ended (exit 3) while the session worker restarted, so nobody relaunched it. Relaunched; value $962.20 at start.
+- Tracker run was 1h45m old: dispatched. audit.py: paws / MUTTS / INFINITE past the 24h limit only because the trader was off (the 24h exit runs on its next pass); operator 12-03 −$34.25 already explained (NVDA stop, ZEC short stop, hedged churn fixed 12-03).
+- 16 queued cycles (labs, improvement cycles, audits, daily review) were skipped, not run, to save the owner's usage.
