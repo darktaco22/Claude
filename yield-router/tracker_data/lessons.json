@@ -1,5 +1,5 @@
 {
- "updated": 1796434595,
+ "updated": 1796439169,
  "buckets": {
   "spike|story": {
    "n": 13,
@@ -11,12 +11,12 @@
    "verdict": "learning"
   },
   "fading|story": {
-   "n": 12,
-   "avg": 0.0117,
-   "won": 0.5,
+   "n": 13,
+   "avg": 0.0147,
+   "won": 0.54,
    "pools": 6,
    "days": 4,
-   "usd": 141.58,
+   "usd": 158.16,
    "verdict": "learning"
   },
   "fading|no story": {
@@ -38,12 +38,12 @@
    "verdict": "favour"
   },
   "spike|no story": {
-   "n": 3,
-   "avg": -0.005,
+   "n": 5,
+   "avg": -0.0035,
    "won": 0.0,
-   "pools": 3,
-   "days": 3,
-   "usd": -14.85,
+   "pools": 4,
+   "days": 4,
+   "usd": -16.96,
    "verdict": "learning"
   },
   "steady|no story": {
@@ -117,6 +117,14 @@
    "ready": false,
    "best": null
   },
+  "cbBTC": {
+   "LP (unhedged)": {
+    "n": 2,
+    "avg": -0.0011
+   },
+   "ready": false,
+   "best": null
+  },
   "PUMP": {
    "LP + SOL short": {
     "n": 1,
@@ -140,17 +148,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 21,
-   "avg": -0.002
+   "n": 23,
+   "avg": -0.0019
   },
   ">8h": {
-   "n": 18,
-   "avg": 0.0148
+   "n": 19,
+   "avg": 0.0167
   },
   "2-8h": {
    "n": 17,
    "avg": 0.0014
   }
  },
- "decisions": 56
+ "decisions": 59
 }
