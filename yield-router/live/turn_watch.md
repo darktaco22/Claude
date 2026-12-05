@@ -1,20 +1,21 @@
-# Turnaround watch (updated 2026-12-05 17:01 UTC)
+# Turnaround watch (updated 2026-12-05 17:16 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.829 (BTC $43,452 vs realized $52,426)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.819 (BTC $42,939 vs realized $52,426)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +7.5%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 9
-- not yet: SOL at or under its near support: SOL $55.72 vs support $50.38 (+10.6%)
-- not yet: BTC at or under its near support: BTC $43,452.00 vs support $40,629.00 (+7.0%)
+- not yet: SOL at or under its near support: SOL $55.16 vs support $50.38 (+9.5%)
+- not yet: BTC at or under its near support: BTC $42,939.00 vs support $40,629.00 (+5.7%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
-- **Inflation cooling**: 0
+- **Inflation cooling**: 1
+  - google news: Home prices are expected to fall in 11 major markets next year
 - **Capitulation**: 4
   - Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels
   - The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion
