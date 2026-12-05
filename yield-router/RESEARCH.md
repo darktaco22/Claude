@@ -2400,3 +2400,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-05 audit 22:48
 - MED: fast stops still waited up to 60s; runner sweep (31s) had no stop check during its Jupiter search batches and per-coin linking. Fix: _guard_tick() per batch and per coin. Restarted. Impact ~$1-2 per late stop.
 - Measurement bias found: fast/lowcap callers set topic_age_h from topic_first.get(topic, now()), so topics not in topic_first got age 0 and landed in "birth". 10 of the 21 birth trades are exactly 0h (net -$17.43); real birth (11 trades) is about +$26. buy() now drops the default age when the topic has no first-seen time (evergreen). No trading rule touched.
+
+## 2026-12-05 23:03 lab
+- No new runners; trades: BUY LIANG (justice), PsyopAnime (AI wave), NIO (SOL drop); SELL DOPE +$1.53. Operator -$0.60, carry book -$11.41 today (both under $1). No change.
