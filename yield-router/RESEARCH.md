@@ -2325,3 +2325,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   finished late signals yet (12 stale shadows open, most 27-63h).
 - Change: FRESH skips only 6 <= topic age < 24h; > 24h buys allowed as a test (other gates, safety checks and the learner's
   kind lessons unchanged). Caveat: evergreen topics (bitcoin, trump) also count as 'late'; watch that in the phase table.
+
+## 2026-12-05 audit 10:48
+- MED: fast-kind stops waited up to 66s (target 30s). Root cause: guard() only ran between steps, and viral watch alone took 33s
+  (one X-post lookup per coin, up to per_cycle coins). Fix: the loop publishes guard as GUARD['fn'] and viral_watch calls
+  _guard_tick() before each coin, so stops are checked inside the step too (guard still rate-limits itself to one check per 25s).
+  Impact: stop fills past the stop cost ~$78 over 12-03..05 before guard(); this removes the remaining 30-60s gaps.
+- HIGH TOYS: the known 12-04 case (ages out of the 24h window). No errors in the last 300 events. Code changed in 24h: the
+  late-story test (owner) and the segment-report fix; no money bugs found. Trader restarted 10:5x.

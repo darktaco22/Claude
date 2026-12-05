@@ -353,6 +353,13 @@ CREATOR_MAX = 10.0
 # Owner 12-05 later: "Don't make the rule permanent. Let's just test all these." -> live A/B: each new position (NIO exempt) takes
 # the next arm in turn: no flat exit / flat after 1h / 2h / 4h / 8h (feat['flat_h'], 0 = off); decisions.learn_short scores the arms.
 GUARD = dict(t=0.0)
+
+
+def _guard_tick():
+    """Run the main loop's fast stop checks from inside a slow step (no-op until the loop has set GUARD['fn'])."""
+    try:
+        if GUARD.get('fn'): GUARD['fn']()
+    except Exception: pass
 FLAT = dict(arms=(0, 1, 2, 4, 8), peak=0.10, now=0.05, exempt=('nio',))
 
 
@@ -963,6 +970,7 @@ def viral_watch(S):
             and ((t.get('stats1h') or {}).get('priceChange') or 0) > 0]
     todo.sort(key=lambda x: (x[0] not in seen, -((x[1].get('stats1h') or {}).get('priceChange') or 0)))   # known viral coins on a fresh run first
     for m, t in todo[:VIRAL['per_cycle']]:
+        _guard_tick()                                     # audit 12-05 10:48: viral watch alone took 33s; stops checked mid-step
         seen[m] = t0
         posts = linked_posts(m, t)
         best = max(posts, key=lambda w: (w.get('views') or 0, w.get('likes') or 0), default=None)
@@ -1338,6 +1346,7 @@ def main():
                 GUARD['t'] = time.time(); T['stop check gap'] = round(max(T.get('stop check gap', 0), gap), 1)
                 for k_ in ('nio', 'fast', 'lowcap', 'viral', 'second wave', 'top story', 'trend watch'):
                     if any(p_['kind'] == k_ for p_ in S['positions'].values()): check_positions(S, rows, only=k_)
+            GUARD['fn'] = guard
             timed('fast watch', fast_watch, S)               # every FAST_SEC: theme coins move in minutes
             timed('nio', nio_watch, S)                       # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
