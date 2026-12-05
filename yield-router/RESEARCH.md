@@ -2213,3 +2213,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 12-04 by book: short-term −$77.78 (closed), operator +$18.18, carry book +$17.53, fast_switch +$25.27, spread3 +$9.42, trend_lp +$1.68 (two SOL-quoted pool losses offset), unhedged −$12.16 on the day (its ANT exit realized +$45.55).
 - Trend finder: Hanukkah calendar added; runner sweep miss-logging fixed and batch overflow retried; first clean count 15 linked / 12 missed (misses share no story).
 - Ideas for the owner: (1) trend_lp/unhedged: skip SOL-quoted pools, or add the SOL short hedge, when SOL is down >5% in 24h; (2) operator: no long zone trades when SOL is down >5% in 24h; (3) short-term trend-watch buys went 0/6 on 12-04: shadow a stricter variant (narrative 2/3+) before changing anything.
+
+## 2026-12-05 audit 01:48
+- Clean. The trader is running, the tracker ran at 01:32, and there are no errors in the events or in status.md. Only the explained TOYS HIGH flag remains (the operator's 12-03 flag aged out).
+- New code checked live: unhedged and unhedged_park both left lending at 01:00 into ZEC-USDC, as expected once the day lock cleared. The twin is building its 24h book history (6 books), park_hist is capped at 25h, and park errors are caught and noted. No change. $ impact: none.
