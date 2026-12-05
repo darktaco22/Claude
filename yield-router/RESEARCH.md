@@ -2373,3 +2373,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-05 audit 16:48
 - Clean: audit.py no issues (stop-check gap check passes since the 13:48 timed() guard fix). No .py changes since 13:48 audit. Trader up (relaunched 15:4x on exit 3), tracker ran 16:05.
+
+## 2026-12-05 17:03 lab
+- No new runners since 14:03; quantum wave now linked (Zpepe). Trades: BUY Zpepe, BUY LINK. Operator +$24.10 today, carry book -$5.98. Pool spikes and false-link rate not re-measured (lean). No change.
