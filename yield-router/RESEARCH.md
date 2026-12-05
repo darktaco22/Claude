@@ -2241,3 +2241,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Crowd phases unchanged (crowd 6-24h already gated). Trend watch strict split: 6 skips, -$55.42 (needs 8).
 - Missed today 34; biggest is the Shkreli P=NP cluster (P=NIS +25,900%, B=LLS +1,853%): queued for the 05:03 trend lab.
 - Fixed this hour (separate commit): plan tracker junk ZEC quote guard. No other change: not enough new evidence.
+
+## 12-05 ~04:00 — hold-time learner (owner: "if it's not going anywhere it should probably sell before the attention span runs short")
+- decisions.learn_short now returns 'holds': closed trades by hold time. Under 1h: 39 trades, 41% won, +$5.44. 1-3h: 14, -$20.39.
+  3-8h: 7, -$32.54. 8-24h: 4, -$31.78. Time limit: 11, -$19.29. Median hold: winners 0.6h, losers 1.0h. Held >1h: 36 trades, -$104.
+- shadow.py: 'live + sell if flat after 1/2/4/8h' (sell when it never reached +10% and is under +5% at that age). Replayed on 98 open
+  shadows with 8h+ of path: live -$204.52; flat 1h -$81.23; flat 2h -$86.51; flat 4h -$109.37; flat 8h -$171.75. Flat 2h beats live
+  in both halves (+$18.16 vs -$5.37; -$104.67 vs -$199.16); better on 36 coins, worse on 14 (SMOOVE, SAPLING late runners); +$100.5
+  without the best coin. Finished shadows now keep a thinned path for later studies.
+- Proposed to the owner: switch the live rule to "sell if flat after 2h". Not enforced yet.

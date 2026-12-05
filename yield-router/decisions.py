@@ -8,7 +8,7 @@ Reads every book's saved state and writes:
 Run hourly by tracker.py (long-term books) and by the scheduled cycles (they also refresh live/short_trades.json from
 the git-ignored live trader state). Usage: python3 decisions.py [backfill]
 """
-import json, os, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -203,7 +203,21 @@ def learn_short(trades):
             E['trend watch: strict keeps (2/3+)' if st >= 2 else 'trend watch: strict skips (under 2/3)'].append(t)
     entries = {k: dict(n=len(xs), won=round(sum(x['pnl'] > 0 for x in xs) / len(xs), 2), usd=round(sum(x['pnl'] for x in xs), 2))
                for k, xs in E.items()}
-    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, trades=len(trades))
+    HB = defaultdict(list)                       # owner 12-05: hold times. How long a coin was held, by result and exit reason, so
+    for t in trades:                             # flat coins can be sold before the attention fades (shadow 'sell if flat' variants)
+        h = t.get('hours')
+        if h is None: continue
+        HB['under 1h' if h < 1 else '1-3h' if h < 3 else '3-8h' if h < 8 else '8-24h' if h < 23.9 else 'time limit (24h+)'].append(t)
+    holds = {}
+    for k, xs in HB.items():
+        r = [x['pnl'] for x in xs]; why = defaultdict(int)
+        for x in xs: why[re.sub(r'[ +\-]?\d.*', '', x.get('reason') or '?').strip() or '?'] += 1
+        holds[k] = dict(n=len(xs), won=round(sum(v > 0 for v in r) / len(r), 2), usd=round(sum(r), 2), avg_usd=round(sum(r) / len(r), 2),
+                        exits=dict(sorted(why.items(), key=lambda kv: -kv[1])[:4]))
+    W = [t['hours'] for t in trades if t.get('hours') is not None and t['pnl'] > 0]; Lo = [t['hours'] for t in trades if t.get('hours') is not None and t['pnl'] <= 0]
+    med = lambda v: round(sorted(v)[len(v) // 2], 2) if v else None
+    holds['_median hours'] = dict(winners=med(W), losers=med(Lo))
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, holds=holds, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'

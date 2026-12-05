@@ -34,6 +34,12 @@ VARIANTS = {
     # the live rule, but a quarter stays as a runner: out at -60%, or 30% under its best once it has doubled, or 48h
     'live + 1/4 runner after a stop':    dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, runner=0.25, runner_on='stop'),
     'live + 1/4 runner after any exit':  dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, runner=0.25, runner_on='any'),
+    # owner 12-05: "if it's not going anywhere it should probably sell before the attention span runs short and price falls".
+    # Live rule, plus: after N hours, if it never reached +10% and is under +5% now, sell (flat / fading coin).
+    'live + sell if flat after 1h':      dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, stale_h=1, stale_peak=0.10, stale_band=0.05),
+    'live + sell if flat after 2h':      dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, stale_h=2, stale_peak=0.10, stale_band=0.05),
+    'live + sell if flat after 4h':      dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, stale_h=4, stale_peak=0.10, stale_band=0.05),
+    'live + sell if flat after 8h':      dict(stop=-0.25, t1=0.25, frac=0.5, t2=0.50, trail=None, max_h=24, stale_h=8, stale_peak=0.10, stale_band=0.05),
 }
 RUNNER = dict(stop=-0.60, trail=0.30, arm=1.0, max_h=48)
 
@@ -131,6 +137,8 @@ def _step(V, x, ret, age_h):
             end('second target'); return
     elif r <= V['stop']:
         end('stop'); return
+    elif V.get('stale_h') and age_h >= V['stale_h'] and x['peak'] < V['stale_peak'] and r < V['stale_band']:
+        end(f"flat after {V['stale_h']}h"); return
     if age_h >= V['max_h']:
         end('time')
 
@@ -160,7 +168,8 @@ def update(S, sell_value):
             os.makedirs(OUT, exist_ok=True)
             with open(RESULTS, 'a') as f:
                 f.write(json.dumps(dict(key=key, sym=s['sym'], kind=s['kind'], t=s['t'], tags=s.get('tags', {}),
-                                        results={n: [round(x['result'], 4), x['exit']] for n, x in s['v'].items()})) + '\n')
+                                        results={n: [round(x['result'], 4), x['exit']] for n, x in s['v'].items()},
+                                        path=s['path'][::max(1, len(s['path']) // 150)])) + '\n')   # kept for hold-time studies (12-05)
             del S[key]
 
 
