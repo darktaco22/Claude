@@ -2190,3 +2190,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-04 23:03 trend lab
 - Watchdogs: everything is running (tracker 23:00). First clean miss count since the sweep fix (21:40 to 23:03): 15 runners linked vs 12 true misses, so about 56% of runners are now linked. The 12 misses share no story (OBLOCK, Jeff, mutthew prunce, Aureus, TENDIES and others), so no source or linker change this cycle.
 - Trades: BUY DOPE (lowcap news 'quantum pepe', dip entry), BUY OFFCUT (AI wave). SELL CLAUDIA −$16.79 (stop −23%). NIO sold half at +27% (+$5.93), then the rest at +17% (+$3.87).
+
+## 2026-12-05 00:33 improvement cycle
+- Trader running, tracker ran at 23:59, audit shows only the 2 known flags. Since 21:34: LIANG −$10.92 (signal entry on the Justin Bieber topic, stopped at −25% after 9 min), CLAUDIA −$16.79 (stop), NIO +$9.80 (trailing), SWOLF −$14.34 (dip entry, −30% stop). Net −$32.25. Value $872.27. Open: three, DOPE, OFFCUT, KNOTS.
+- Entry A/B: signal 9 trades / 22% won / +$33.21; dip 3 / 0% / −$51.44. The dip side is losing, but 3 trades is too few to call. Proposal to the owner deferred until each side has 8+ trades.
+- Phases: birth 14 / 50% / +$10.73 (down from +$52.81 after today's stops); crowd unchanged (gated).
+- Long-term: operator $962.02 (+$18.18 on 12-04); carry book $1,022.08 (+$17.53 on 12-04, +$7.46/day); unhedged $1,093.94; fast_switch $1,034.62; spread3 $1,021.97; allocator $1,000.49 vs live SOL $395.44. Berkshire: the BRK.Bx book left at $1,028.49 on the attention exit. Had it stayed in, it would be $882.19 now (BRK.Bx fell from $570 to $503), so the exit saved about $146.
+- No change: not enough evidence.
