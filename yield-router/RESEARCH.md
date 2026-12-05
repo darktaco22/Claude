@@ -2230,3 +2230,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - decisions.learn_short: trend-watch strict split. Since 12-04 all 6 trend-watch buys were narrative 1/3: 1 won, -$55.42.
 - Trader restarted (bvkq3tmu4). Carry/operator changes take effect at the tracker's next hourly run.
 - 12-05 owner: "Only long when sol is positive too." Operator non-SOL zone longs now need SOL's 24h change > 0 (was > -5%).
+- 12-05 03:00 bug: plan tracker priced ZEC at $13,449,827 (one junk DexScreener quote); long-term total showed $131,496. No trade
+  fired on it (ZEC ladder/hedge unchanged; hedge marks on Hyperliquid). Fix: plan_engine.spot_prices drops pairs >50% off the coin's
+  pair median and uses the perp price when DEX is >25% from it; one-time removal of the bad history row (fix_1205).

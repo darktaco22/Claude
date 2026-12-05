@@ -68,7 +68,10 @@ def lending_rate():
     return r if r.get('apy') else dict(apy=0.05, n=0)
 
 
-def spot_prices(plan):
+def spot_prices(plan, hl=None):
+    """Best-liquidity DexScreener price per coin, guarded against junk quotes (12-05 03:00: ZEC read $13,449,827 and the
+    long-term total showed $131,496): a pair must agree within 50% with the median of the coin's pairs, and a coin with a
+    perp uses the Hyperliquid price when the DEX price is more than 25% away from it."""
     mints = {s: c['mint'] for s, c in plan['coins'].items()}
     out = {}
     items = list(mints.items())
@@ -78,12 +81,20 @@ def spot_prices(plan):
             pairs = curl_json('https://api.dexscreener.com/tokens/v1/solana/' + ','.join(chunk.values()))
         except Exception as e:
             print('dexscreener:', e, file=sys.stderr); continue
-        best = {}
+        allp = {}
         for p in pairs:
             a = p['baseToken']['address']; liq = (p.get('liquidity') or {}).get('usd', 0)
-            if a in chunk.values() and p.get('priceUsd') and liq > best.get(a, (0, 0))[0]:
-                best[a] = (liq, float(p['priceUsd']))
-        out.update({s: best[m][1] for s, m in chunk.items() if m in best})
+            if a in chunk.values() and p.get('priceUsd'): allp.setdefault(a, []).append((liq, float(p['priceUsd'])))
+        for s_, m in chunk.items():
+            if m not in allp: continue
+            med = statistics.median(x[1] for x in allp[m])
+            ok = [x for x in allp[m] if 0.5 * med <= x[1] <= 1.5 * med] or allp[m]
+            out[s_] = max(ok)[1]
+    for s_, c in plan['coins'].items():
+        k = c.get('perp'); h = (hl or {}).get(k) if k else None
+        if s_ in out and h and h.get('px') and abs(out[s_] / h['px'] - 1) > 0.25:
+            print(f"spot_prices: {s_} DEX {out[s_]:.6g} vs perp {h['px']:.6g}: using the perp", file=sys.stderr)
+            out[s_] = h['px'] / c.get('perp_scale', 1)
     return out
 
 
@@ -252,7 +263,7 @@ def book_value(B, sym, cfg, hl, spot):
 
 def run(state, snap, gap_equity):
     plan = load_plan(); notes = []
-    hl = snap.get('hl', {}); spot = spot_prices(plan); rate = lending_rate()
+    hl = snap.get('hl', {}); spot = spot_prices(plan, hl); rate = lending_rate()
     P = state.get('plan')
     if P and plan.get('reset_tag') and P.get('reset_tag') != plan['reset_tag']:    # plan restarted (e.g. new capital): archive the old books
         state.setdefault('plan_archive', {})[P.get('reset_tag') or 'before 2026-12-01 ($1,000 per coin)'] = dict(
@@ -260,6 +271,9 @@ def run(state, snap, gap_equity):
         P = None; notes.append(f"plan restarted: {plan['reset_tag']}")
     if not P or 'books' not in P:
         P = state['plan'] = dict(started=snap['t'], last_t=snap['t'], fired={}, books={}, hist=[], events=[], reset_tag=plan.get('reset_tag'))
+    if not P.get('fix_1205'):                         # 12-05 03:00: junk ZEC quote ($13.4M) put a $131,496 total in the history
+        P['hist'] = [h for h in P.get('hist', []) if h[1] < 20 * sum(c.get('capital', plan.get('capital_per_coin', 0)) for c in plan['coins'].values())]
+        P['fix_1205'] = True
     hours = max(0, min(6, (snap['t'] - P['last_t']) // 3600)); P['last_t'] = snap['t']
     _CARRY['ret'] = (state.get('carry_book') or {}).get('last_ret')   # set by carry_book.run on the previous hour
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
