@@ -265,6 +265,6 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Stricter trend watch (narrative 2/3+) is shadowed only: decisions.learn_short entries split 'strict keeps' / 'strict skips'.
   Backfilled from 12-04: strict would have skipped all 6 trend-watch buys (-$55.42). Propose enforcing once n >= 8 over 2+ days.
 
-## Owner 12-05: "Yes turn on sell if flat after 2h"
-live_paper.FLAT: any position (NIO exempt) that never reached +10% and is under +5% after 2h is sold. Keep the shadow variants
-running ('live + sell if flat after 1/2/4/8h') to re-check the timing; shadows' 'live' rule does not include it.
+## Owner 12-05: flat exits are a TEST, not a rule ("Don't make the rule permanent. Let's just test all these.")
+live_paper.FLAT arms (0=off, 1, 2, 4, 8h) rotate across new positions (NIO exempt); decisions.learn_short entries 'flat exit: ...'
+scores them. Propose a winner to the owner only with enough trades per arm; shadow variants keep running too.

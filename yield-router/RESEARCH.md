@@ -2251,3 +2251,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   without the best coin. Finished shadows now keep a thinned path for later studies.
 - Proposed to the owner: switch the live rule to "sell if flat after 2h". Not enforced yet.
 - 12-05 ~03:55 owner: turn it on. live_paper.FLAT live (NIO exempt); sold at once: three, OFFCUT, KNOTS, ACT.
+- 12-05 ~04:05 owner: "Don't make the rule permanent. Let's just test all these." FLAT is now a live 5-arm A/B (off/1/2/4/8h) by rotation; learner scores arms (the 4 sold at 03:46 count in the 2h arm).

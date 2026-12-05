@@ -217,6 +217,11 @@ def learn_short(trades):
     W = [t['hours'] for t in trades if t.get('hours') is not None and t['pnl'] > 0]; Lo = [t['hours'] for t in trades if t.get('hours') is not None and t['pnl'] <= 0]
     med = lambda v: round(sorted(v)[len(v) // 2], 2) if v else None
     holds['_median hours'] = dict(winners=med(W), losers=med(Lo))
+    for t in trades:                             # owner 12-05: live A/B of flat exits (0 = off, else sell if flat after N hours)
+        fh = (t.get('feat') or {}).get('flat_h', 2 if (t.get('reason') or '').startswith('flat after 2h') else None)   # the 4 sold 03:46 under the 2h rule
+        if fh is not None: E[f"flat exit: {'off' if not fh else f'after {fh}h'}"].append(t)
+    entries = {k: dict(n=len(xs), won=round(sum(x['pnl'] > 0 for x in xs) / len(xs), 2), usd=round(sum(x['pnl'] for x in xs), 2))
+               for k, xs in E.items()}
     return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, holds=holds, trades=len(trades))
 
 

@@ -256,6 +256,7 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
                                 tp1=R['tp1'], frac=0.5, tp2=R['tp2'], trail=R['runner_trail'] if kind == 'runner' else None)
     p = S['positions'][mint]
     p['feat'] = dict(feat or {}, kind=kind, cap_tier=(feat or {}).get('cap_tier') or (tags or {}).get('cap_tier'), hour=time.gmtime().tm_hour)
+    if kind not in FLAT['exempt']: flat_arm(S, p)
     tp_ = p['feat'].get('topic'); tf_ = (S.get('topic_first') or {}).get(tp_)   # Homma (owner 12-03): where in the crowd's attention
     if tf_: p['feat']['topic_age_h'] = round((now() - tf_) / 3600, 1)            # cycle we buy: hours since the topic first appeared
     elif tp_: p['feat']['evergreen'] = True       # owner 12-03: evergreen themes (Elon, AI, gaming...) live on current attention, not age
@@ -309,8 +310,8 @@ def check_positions(S, flow_rows=None, only=None):
                   else f'stop-loss {ret * 100:.0f}%' if ret <= stop
                   else f'+{ret * 100:.0f}% second target' if not trail and tp2 and ret >= tp2
                   else f'time limit {age_h:.0f}h' if age_h >= p['max_h']
-                  else f"flat after {FLAT['after_h']:.0f}h ({ret * 100:+.0f}%, best {p['peak'] * 100:+.0f}%)" if (
-                      p['kind'] not in FLAT['exempt'] and not p['half'] and age_h >= FLAT['after_h'] and p['peak'] < FLAT['peak'] and ret < FLAT['now'])
+                  else f"flat after {p['feat'].get('flat_h') or 0:.0f}h ({ret * 100:+.0f}%, best {p['peak'] * 100:+.0f}%)" if (
+                      p['kind'] not in FLAT['exempt'] and flat_arm(S, p) and not p['half'] and age_h >= p['feat']['flat_h'] and p['peak'] < FLAT['peak'] and ret < FLAT['now'])
                   else None)
         if not reason and p['kind'] == 'runner' and flow_rows is not None and age_h >= 1 and not p['half']:
             r = flow_rows.get(mint)
@@ -349,7 +350,17 @@ CREATOR_MAX = 10.0
 # Owner 12-05 ("yes turn on sell if flat after 2h"): a coin that never reached +10% and is under +5% after 2h is sold before the
 # attention fades. Evidence: held >1h 36 trades -$104 (winners' median hold 0.6h); shadow replay on 98 paths: live -$204.52 vs
 # flat-2h -$86.51, better in both halves, 36 coins better / 14 worse. NIO keeps its own rules (owner's SOL-down coin).
-FLAT = dict(after_h=2.0, peak=0.10, now=0.05, exempt=('nio',))
+# Owner 12-05 later: "Don't make the rule permanent. Let's just test all these." -> live A/B: each new position (NIO exempt) takes
+# the next arm in turn: no flat exit / flat after 1h / 2h / 4h / 8h (feat['flat_h'], 0 = off); decisions.learn_short scores the arms.
+FLAT = dict(arms=(0, 1, 2, 4, 8), peak=0.10, now=0.05, exempt=('nio',))
+
+
+def flat_arm(S, p):
+    """This position's flat-exit arm in hours (0 = no flat exit), assigned in rotation on first use."""
+    f = p.setdefault('feat', {})
+    if 'flat_h' not in f:
+        S['flat_ab'] = S.get('flat_ab', -1) + 1; f['flat_h'] = FLAT['arms'][S['flat_ab'] % len(FLAT['arms'])]
+    return f['flat_h']
 SH = None
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
