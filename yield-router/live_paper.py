@@ -352,6 +352,7 @@ CREATOR_MAX = 10.0
 # flat-2h -$86.51, better in both halves, 36 coins better / 14 worse. NIO keeps its own rules (owner's SOL-down coin).
 # Owner 12-05 later: "Don't make the rule permanent. Let's just test all these." -> live A/B: each new position (NIO exempt) takes
 # the next arm in turn: no flat exit / flat after 1h / 2h / 4h / 8h (feat['flat_h'], 0 = off); decisions.learn_short scores the arms.
+GUARD = dict(t=0.0)
 FLAT = dict(arms=(0, 1, 2, 4, 8), peak=0.10, now=0.05, exempt=('nio',))
 
 
@@ -1331,15 +1332,25 @@ def main():
                 job = None
             elif job is not None and now() - job['t0'] > 900:
                 event(S, 'scan error: still running after 15 min (left to finish)'); job['t0'] = now()
+            def guard(force=False):                          # 12-05 owner asked about lag: slow steps (launch watch 58s, viral 37s,
+                if not force and time.time() - GUARD['t'] < 25: return   # pulse 34s, runner sweep 32s) delayed the 30 s stop checks;
+                gap = time.time() - GUARD['t'] if GUARD['t'] else 0       # stop-loss fills averaged several points past the stop
+                GUARD['t'] = time.time(); T['stop check gap'] = round(max(T.get('stop check gap', 0), gap), 1)
+                for k_ in ('nio', 'fast', 'lowcap', 'viral', 'second wave', 'top story', 'trend watch'):
+                    if any(p_['kind'] == k_ for p_ in S['positions'].values()): check_positions(S, rows, only=k_)
             timed('fast watch', fast_watch, S)               # every FAST_SEC: theme coins move in minutes
             timed('nio', nio_watch, S)                       # every FAST_SEC: SOL drop / bearish news -> NIO
             tracker_watchdog(S)                              # every 10 min: re-dispatch the hourly tracker GitHub skipped
             timed('self audit', self_audit, S)               # every 15 min: money-leak checks on both traders
             turn_watch_tick(S)                               # every 15 min: bear-market turnaround watch (owner 12-03)
             timed('pulse', trend_pulse, S)                   # every 4 min: new topics from the fast sources
+            guard()
             timed('viral watch', viral_watch, S)             # every 60 s: coins whose linked X post went viral
+            guard()
             timed('runner sweep', runner_sweep, S)           # every 10 min: explain every coin running on the trending lists
+            guard()
             timed('launch watch', launch_watch, S)           # every 60 s: new pump.fun launches named after a top-10 topic
+            guard()
             timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
             timed('dip watch', dip_watch, S)                 # every 30 s: buy pending signals 20% under their peak
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
@@ -1349,13 +1360,7 @@ def main():
                     for n_ in fast_farm.run_operator(S['topic_scores']): event(S, n_)   # the operator's attention farm, every 5 min
                 except Exception:
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
-            if NIO['mint'] in S['positions']: check_positions(S, rows, only='nio')
-            if any(p['kind'] == 'fast' for p in S['positions'].values()): check_positions(S, rows, only='fast')
-            if any(p['kind'] == 'lowcap' for p in S['positions'].values()): check_positions(S, rows, only='lowcap')   # low caps swing fast: 30 s checks
-            if any(p['kind'] == 'viral' for p in S['positions'].values()): check_positions(S, rows, only='viral')
-            if any(p['kind'] == 'second wave' for p in S['positions'].values()): check_positions(S, rows, only='second wave')
-            if any(p['kind'] == 'top story' for p in S['positions'].values()): check_positions(S, rows, only='top story')
-            if any(p['kind'] == 'trend watch' for p in S['positions'].values()): check_positions(S, rows, only='trend watch')
+            guard(force=True)                                # every loop: fast-moving kinds' stops (low caps swing fast: 30 s checks)
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
                 shadow.update(SH, sell_value); shadow.save(SH)

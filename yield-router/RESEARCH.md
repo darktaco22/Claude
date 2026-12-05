@@ -2252,3 +2252,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Proposed to the owner: switch the live rule to "sell if flat after 2h". Not enforced yet.
 - 12-05 ~03:55 owner: turn it on. live_paper.FLAT live (NIO exempt); sold at once: three, OFFCUT, KNOTS, ACT.
 - 12-05 ~04:05 owner: "Don't make the rule permanent. Let's just test all these." FLAT is now a live 5-arm A/B (off/1/2/4/8h) by rotation; learner scores arms (the 4 sold at 03:46 count in the 2h arm).
+
+## 12-05 ~04:00 — lag check (owner asked whether running everything slows trades)
+- Machine: load 0.05 on 4 cores, 0.6 of 16 GB used; the trader is one process (~0.5% CPU). My scheduled cycles run separately.
+- Loop: target 30 s, max 79.5 s in the last hour. Blocking steps: launch watch 58 s, scan apply 40 s, viral watch 37 s, pulse 34 s,
+  runner sweep 32 s. Fast-kind stops were checked only after all of them, so gaps reached ~110 s.
+- Cost estimate: of 37 stop-loss exits, 14 filled more than 5 points past their stop (worst BUFFETT -49, TOYS -48, Omni -43 vs -20
+  stops), ~$78 beyond the stops. Part is memecoins gapping down between quotes, part is the wait.
+- Fix: guard() re-checks fast-moving positions (nio, fast, lowcap, viral, second wave, top story, trend watch) after each slow step
+  when 25 s have passed; loop_stats 'stop check gap' records the longest wait. First reading after restart: fine, no errors.
