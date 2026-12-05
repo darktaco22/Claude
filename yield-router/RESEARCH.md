@@ -2197,3 +2197,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Phases: birth 14 / 50% / +$10.73 (down from +$52.81 after today's stops); crowd unchanged (gated).
 - Long-term: operator $962.02 (+$18.18 on 12-04); carry book $1,022.08 (+$17.53 on 12-04, +$7.46/day); unhedged $1,093.94; fast_switch $1,034.62; spread3 $1,021.97; allocator $1,000.49 vs live SOL $395.44. Berkshire: the BRK.Bx book left at $1,028.49 on the attention exit. Had it stayed in, it would be $882.19 now (BRK.Bx fell from $570 to $503), so the exit saved about $146.
 - No change: not enough evidence.
+
+## 2026-12-05 01:00 owner idea: park the unhedged book's idle cash
+- Owner: when unhedged cashes out, put the cash into the operator on bearish days, otherwise into the next best gainer.
+- Built as a twin, carry_variants 'unhedged_park', cloned from unhedged ($1,093.94, in cash), so unhedged's own data stays clean (owner 12-04: keep collecting data on it). When the twin is all cash, its cash follows another book's hourly return instead of lending:
+  - the operator when SOL is down at least 3% over 24h;
+  - otherwise the other book (carry book, spread3, fast_switch, trend_lp) that gained most over the last 24h.
+- 0.1% paper cost each time it moves to a different book. It needs 12h of book history (24h of SOL prices for the bearish test) before it parks anywhere.
+- Mock test (26 hours, SOL −5%): parked with trend_lp at hour 13, then with the operator once SOL was −4.6% over 24h.
+- Caveat for the owner: the operator lost on 12-02 (−$25.91) and on 12-03 (−$34.25, SOL −2.7%), and gained on 12-04 (+$18.18). One good bearish day so far.

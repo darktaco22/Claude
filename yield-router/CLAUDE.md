@@ -213,6 +213,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   levels 67.66/50/40/25.85, reserve) or the operator's support-break SOL shorts unless the owner asks.
 - ZEC: "I like zec ... I also like that system you have in place already." Keep the ZEC book as it is (weight 0.15, ladder,
   hedge, ZEC carry experiment). Do not change its weight without the owner's OK.
+- Unhedged parking (owner 12-05): "Once the unhedged cashes out it can put it into something like operator on bearish days
+  ... next best gainer besides operator" on quiet days. Built as the twin carry_variants 'unhedged_park' (cloned from
+  unhedged on 12-05) so the original unhedged keeps its clean data. Compare the two before changing unhedged itself.
 - Real money: on hold until there is more data (see the 12-04 RESEARCH notes). Don't build an executor unless asked.
 
 ## Running pieces

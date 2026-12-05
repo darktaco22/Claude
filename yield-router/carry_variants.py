@@ -11,6 +11,7 @@ Each holding: LP value x sqrt(token move x quote move) + real pool fees x our sh
 Hyperliquid (real funding). Moving costs 0.15% pool + 0.045% perp.
 """
 import re, os, json, math, time
+import copy
 import carry_book as CB
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -19,7 +20,14 @@ VARIANTS = {
     'fast_switch': dict(hedged=True, n=1, switch=0.15, stop=None),
     'unhedged': dict(hedged=False, n=1, switch=0.50, stop=0.10),
     'trend_lp': dict(hedged=False, n=1, switch=0.50, stop=0.10, rising=True),
+    # owner 12-05: "Once the unhedged cashes out it can put it into something like operator on bearish days like today ...
+    # if it cashes out by rule on days sol is not moving much it could use the next best gainer besides operator".
+    # Twin of unhedged (cloned from it on 12-05, same rules) whose idle cash follows another book's hourly return instead
+    # of lending: the operator when SOL is down >= PARK_BEAR over 24h, else the best other book over the last 24h.
+    'unhedged_park': dict(hedged=False, n=1, switch=0.50, stop=0.10, park=True),
 }
+PARK_BEAR = -0.03                 # SOL 24h change at or below this = bearish day -> park with the operator
+PARK_COST = 0.001                 # paper cost each time the parked cash moves to a different book
 
 
 _LAST = {}
@@ -239,7 +247,9 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
                 if not h['center'] / (1 + bs) ** k <= r <= h['center'] * (1 + bs) ** k:
                     h['lp'] *= 1 - CB.POOL_COST; h['center'] = r; h['recentres'] = h.get('recentres', 0) + 1
                     notes.append(f"[carry {name}] {h['name']} left its {k}-bin range ({bs:.2%} bins): re-centred on the new price")
-    if hours: B['cash'] *= (1 + lend_apy / 8760) ** hours; B['banked'] = B.get('banked', 0) * (1 + lend_apy / 8760) ** hours
+    pr = B.pop('_park_ret', None)
+    if pr is not None: B['cash'] *= 1 + pr                # parked cash followed another book this hour (owner 12-05)
+    if hours: B['cash'] *= (1 + (0 if pr is not None else lend_apy) / 8760) ** hours; B['banked'] = B.get('banked', 0) * (1 + lend_apy / 8760) ** hours
     B['bank_on'] = bool(V.get('bank')); B['dip_on'] = V.get('dip_reentry')
     val = lambda: B['cash'] + B.get('banked', 0) + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])
     B['val'] = val()
@@ -353,14 +363,65 @@ def run(state, lend_apy):
     HC, P = CB.candidates(lend_apy); UC = unhedged_candidates(); sol = _sol()
     topics = state.get('last_topics') or []
     sol_c = max((c for c in UC_all() if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
+    if 'unhedged_park' not in S and 'unhedged' in S:     # start as an exact copy of unhedged so the two compare from here on
+        S['unhedged_park'] = dict(copy.deepcopy(S['unhedged']), cloned=S['unhedged'].get('last_t'), cloned_val=S['unhedged'].get('val'))
     for name, V in VARIANTS.items():
         B = S.setdefault(name, dict(start=now, val=CB.CAP, cash=CB.CAP, holds=[], last_t=None, skip={}, days={}))
         if B['last_t'] == now: continue
+        if V.get('park'):
+            try: park_ret(state, B, now, sol, notes, name)
+            except Exception as e: notes.append(f'[carry {name}] park error: {e}')
         hours = min(6, (now - B['last_t']) // 3600) if B['last_t'] else 0
         try: step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
         except Exception as e: notes.append(f'[carry {name}] error: {e}')
         B['last_t'] = now
+        if V.get('park'):
+            try: park_pick(state, B, now, sol, notes, name)
+            except Exception as e: notes.append(f'[carry {name}] park error: {e}')
     return notes
+
+
+def park_vals(state):
+    """Current value of every book the parked cash may follow."""
+    import longterm_operator as LO
+    v = {}
+    try: v['operator'] = LO.value(state['lt_operator'])
+    except Exception: pass
+    if (state.get('carry_book') or {}).get('val'): v['carry book'] = state['carry_book']['val']
+    for n, B in (state.get('carry_variants') or {}).items():
+        if n not in ('unhedged', 'unhedged_park') and B.get('val'): v[n] = B['val']
+    return v
+
+
+def park_ret(state, B, now, sol, notes, name):
+    """Before the step: the hour's return of the book the cash was parked in (set by park_pick an hour earlier)."""
+    pk = B.get('park')
+    if not pk: return
+    cur = park_vals(state).get(pk['book'])
+    if cur and pk.get('ref'): B['_park_ret'] = cur / pk['ref'] - 1
+    B['park'] = None
+
+
+def park_pick(state, B, now, sol, notes, name):
+    """After the step: if the book is all cash, park it for the next hour with the operator on bearish days, else
+    with the other book that gained most over the last 24h."""
+    vals = park_vals(state)
+    H = B.setdefault('park_hist', {})
+    for k, v in vals.items(): H.setdefault(k, []).append([now, v]); H[k] = [x for x in H[k] if now - x[0] <= 25 * 3600]
+    if sol: B.setdefault('sol_hist', []).append([now, sol]); B['sol_hist'] = [x for x in B['sol_hist'] if now - x[0] <= 25 * 3600]
+    if B['holds'] or B['cash'] < 10: B['park_last'] = None; return
+    old = [x for x in B.get('sol_hist', []) if now - x[0] >= 23 * 3600]
+    sol24 = (sol / old[0][1] - 1) if sol and old else None
+    if sol24 is not None and sol24 <= PARK_BEAR and 'operator' in vals:
+        book, why = 'operator', f'SOL {sol24:+.1%} in 24h (bearish)'
+    else:
+        gain = {k: h[-1][1] / h[0][1] - 1 for k, h in H.items() if k != 'operator' and k in vals and len(h) >= 2 and now - h[0][0] >= 12 * 3600}
+        if not gain: return                                # not enough history yet: stay in lending
+        book = max(gain, key=gain.get); why = f"best other book over 24h ({gain[book]:+.2%}), SOL {'n/a' if sol24 is None else f'{sol24:+.1%}'}"
+    if B.get('park_last') != book:
+        B['cash'] *= 1 - PARK_COST
+        notes.append(f'[carry {name}] parked ${B["cash"]:,.2f} cash with the {book}: {why}')
+    B['park'] = dict(book=book, ref=vals[book], t=now, why=why); B['park_last'] = book
 
 
 def lines(state):
@@ -371,6 +432,7 @@ def lines(state):
         days = max(1 / 24, ((B['last_t'] or B['start']) - B['start']) / 86400); pnl = B['val'] - CB.CAP
         met = sum(1 for v in B['days'].values() if v >= 1); L.append(
             f"| {name} | ${B['val']:,.2f} | {('%+.2f' % (pnl / days)) if days >= 1 else 'n/a (<1 day)'} | {met}/{len(B['days'])} | "
-            f"{', '.join(h['name'] + (' (%+.1f%%, story %s/%s, pool 4h/24h %s, SOL 4h/24h %s)' % ((h['lp'] + h.get('margin', 0)) / h['entry'] * 100 - 100, (h.get('attention') or {}).get('topic'), (h.get('attention') or {}).get('topic_peak'), (h.get('attention') or {}).get('pool_4h_vs_24h'), (h.get('attention') or {}).get('sol_4h_vs_24h')) if h.get('attention') else '') for h in B['holds']) or 'lending'} |")
+            f"{', '.join(h['name'] + (' (%+.1f%%, story %s/%s, pool 4h/24h %s, SOL 4h/24h %s)' % ((h['lp'] + h.get('margin', 0)) / h['entry'] * 100 - 100, (h.get('attention') or {}).get('topic'), (h.get('attention') or {}).get('topic_peak'), (h.get('attention') or {}).get('pool_4h_vs_24h'), (h.get('attention') or {}).get('sol_4h_vs_24h')) if h.get('attention') else '') for h in B['holds']) or (('parked with ' + B['park']['book']) if B.get('park') else 'lending')} |")
     return L + ['', 'spread3: hedged, best 3 pools. fast_switch: hedged, switches at +15 pts, no safety exit. '
-                    'unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising.']
+                    'unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising. '
+                    'unhedged_park (owner 12-05): copy of unhedged from 12-05; when it is all cash, the cash follows the operator on bearish days (SOL -3% in 24h), else the best other book of the last 24h.']
