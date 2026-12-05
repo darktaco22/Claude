@@ -144,7 +144,12 @@ def run(state, lend_apy):
     best = C[0] if C and C[0]['net'] >= 3 * lend_apy else None
     cur = next((c for c in C if h and c['pool'] == h['pool']), None)
     cur_net = cur['net'] if cur else (lend_apy if not h else -1)
-    if best and (not h or best['pool'] != h['pool']) and best['net'] - cur_net >= SWITCH_PTS:
+    # 12-05 churn: cbBTC-USDC -> cbBTC-SOL -> cbBTC-USDC in 2 hours cost $8.25 (each move ~0.44% = $4.4) on a noisy 4h fee pace.
+    # A move out of a pool now needs (a) the gain to repay the move within 2 days and (b) the same leader on two hourly checks.
+    need = SWITCH_PTS if not h else max(SWITCH_PTS, (2 * POOL_COST + 3 * TAKER) * 365 / 2)
+    lead_ok = not h or B.get('lead') == (best and best['pool'])
+    B['lead'] = best and best['pool'] if best and h and best['pool'] != h['pool'] else None
+    if best and (not h or best['pool'] != h['pool']) and best['net'] - cur_net >= need and lead_ok:
         if h: B['val'] *= 1 - POOL_COST - 2 * TAKER
         v = B['val'] * (1 - POOL_COST - TAKER)
         px, pq = P[best['perp']]['px'], (P[best['qperp']]['px'] if best['qperp'] else 1.0)
@@ -174,7 +179,7 @@ def lines(state):
     L = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({pnl:+.2f} over {days:.1f} days{', %+.2f/day' % (pnl / days) if days >= 1 else ''}; target +${TARGET_DAY:.2f}/day, never down). "
          f"Now: {('%s LP + hedge (fees $%.2f, funding $%+.2f, expected %.0f%% APR)' % (h['name'], h['fees'], h['funding'], h['exp'] * 100)) if h else 'USDC lending'}.",
          'Rule: hold the market-neutral pool (fees + funding - hedging loss) that pays most among legitimate-business pools with a perp hedge, '
-         'else USDC lending; switch at +30 points APR; safety exit at -0.5%.', '']
+         'else USDC lending; switch at +30 points APR (out of a held pool: repaid within 2 days and the same leader 2 hours running); safety exit at -0.5%.', '']
     if B.get('days'):
         L += ['| Day | P&L | Target met |', '|---|---|---|'] + [f"| {d} | ${v:+.2f} | {'yes' if v >= TARGET_DAY else 'no'} |" for d, v in sorted(B['days'].items())[-7:]] + ['']
     if B.get('top'):

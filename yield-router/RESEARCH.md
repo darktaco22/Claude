@@ -2403,3 +2403,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-05 23:03 lab
 - No new runners; trades: BUY LIANG (justice), PsyopAnime (AI wave), NIO (SOL drop); SELL DOPE +$1.53. Operator -$0.60, carry book -$11.41 today (both under $1). No change.
+- Also fixed carry-book churn: 21:00 cbBTC-USDC -> cbBTC-SOL -> 22:00 back cost $8.25 (2 moves x ~0.44%); the +30-point APR switch rule was far below the move cost on a noisy 4h fee pace. Switching out of a held pool now needs the gain to repay the move within 2 days (~79 points) and the same leader on two hourly checks. Harness: +67 points no switch; +167 points switches on the 2nd hour. Dry run on state copy: holds cbBTC-USDC.

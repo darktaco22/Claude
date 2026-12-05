@@ -1,36 +1,36 @@
 {
- "t": 1796510922,
+ "t": 1796511897,
  "market": {
   "BTC": {
-   "px": 43309.0,
-   "prev": 47425.0,
+   "px": 42919.0,
+   "prev": 46020.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.066,
+   "vs_support": 0.0564,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1328.7,
-   "prev": 1472.6,
-   "funding": 10.95
+   "px": 1319.0,
+   "prev": 1407.4,
+   "funding": -7.73
   },
   "SOL": {
-   "px": 56.556,
-   "prev": 60.174,
-   "funding": 9.35,
+   "px": 56.1441,
+   "prev": 56.463,
+   "funding": 6.24,
    "support": 50.3834,
-   "vs_support": 0.1225,
+   "vs_support": 0.1143,
    "next": 50.3834
   },
   "fng": 9,
   "realized": 52059,
   "realized_date": "2026-12-04",
-  "mvrv": 0.832
+  "mvrv": 0.824
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.832 (BTC $43,309 vs realized $52,059)"
+   "MVRV 0.824 (BTC $42,919 vs realized $52,059)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +9.3%/yr"
+   "SOL funding +6.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.56 vs support $50.38 (+12.2%)"
+   "SOL $56.14 vs support $50.38 (+11.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,309.00 vs support $40,629.00 (+6.6%)"
+   "BTC $42,919.00 vs support $40,629.00 (+5.6%)"
   ]
  },
  "news": {
@@ -58,8 +58,9 @@
   "Inflation cooling": [],
   "Capitulation": [
    "google news: Crypto collapse wipes out $200 billion in a day",
-   "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
+   "google news: Over $9 billion in crypto liquidations hit longs hardest as Bitcoin leads the sell-off",
    "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion",
+   "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
    "google news: Bitcoin sell-off sets record losses, liquidations"
   ],
   "Dip buying": [],
@@ -3226,6 +3227,23 @@
    ],
    "news": {
     "Capitulation": 4,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796511897,
+   "mvrv": 0.824,
+   "btc": 42919.0,
+   "sol": 56.1441,
+   "fund_btc": 10.95,
+   "fund_sol": 6.24,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 5,
     "Short squeeze / relief": 3
    }
   }
