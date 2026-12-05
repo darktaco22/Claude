@@ -1,36 +1,36 @@
 {
- "t": 1796473123,
+ "t": 1796475097,
  "market": {
   "BTC": {
-   "px": 42777.0,
-   "prev": 51308.0,
+   "px": 41757.0,
+   "prev": 51981.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0529,
+   "vs_support": 0.0278,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1356.8,
-   "prev": 1572.3,
+   "px": 1306.9,
+   "prev": 1580.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 55.903,
-   "prev": 66.558,
-   "funding": 10.95,
+   "px": 54.3571,
+   "prev": 66.094,
+   "funding": 7.26,
    "support": 50.3834,
-   "vs_support": 0.1096,
+   "vs_support": 0.0789,
    "next": 50.3834
   },
   "fng": 9,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.816
+  "mvrv": 0.796
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.816 (BTC $42,777 vs realized $52,426)"
+   "MVRV 0.796 (BTC $41,757 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +7.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.90 vs support $50.38 (+11.0%)"
+   "SOL $54.36 vs support $50.38 (+7.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $42,777.00 vs support $40,629.00 (+5.3%)"
+   "BTC $41,757.00 vs support $40,629.00 (+2.8%)"
   ]
  },
  "news": {
@@ -59,11 +59,10 @@
    "google news: Home prices are expected to fall in 11 major markets next year"
   ],
   "Capitulation": [
-   "Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
    "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
+   "google news: Crypto collapse wipes out $200 billion in a day",
    "google news: Crypto Market Today, Dec. 4: Bitcoin Crashes Below $50,000 for the First Time Since 2024 as Quantum Fears Deepen Crypto Winter",
-   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan",
-   "google news: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels"
+   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
@@ -2494,6 +2493,44 @@
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 5,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796474108,
+   "mvrv": 0.804,
+   "btc": 42156.0,
+   "sol": 55.101,
+   "fund_btc": 10.95,
+   "fund_sol": 8.47,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 6,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796475097,
+   "mvrv": 0.796,
+   "btc": 41757.0,
+   "sol": 54.3571,
+   "fund_btc": 10.95,
+   "fund_sol": 7.26,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
    }
