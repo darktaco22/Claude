@@ -2387,3 +2387,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-05 audit 19:48
 - MED: fast stops waited up to 64s (viral watch 33.6s). Root cause: the 6 list fetches (4 Jupiter lists, pump.fun live, DexScreener boosts, Jupiter search; 15s timeouts) ran before the per-coin loop with no stop check. Fix: _guard_tick() before each fetch. Restarted trader. $ impact: a fast coin falling 30s past its stop can lose a few % of a $43 position (~$1-2 per event).
 - Note: phase table misses some trades (Zpepe, Warren, SLOP have no topic_age_h on trend-watch/narrative buys), so it undercounts; not a money leak, fix in a cycle.
+
+## 2026-12-05 20:03 lab
+- Runner report unchanged; no fix candidate. Tracker 77 min old: dispatched. Operator +$5.32 today, carry book -$4.23. No change.
