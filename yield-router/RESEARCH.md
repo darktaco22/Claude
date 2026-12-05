@@ -2363,3 +2363,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Since 11:03: Satoshi linked (+1,547%); 12 misses with no shared fresh story. Biggest: USAR "United States Asset Reserve"
   +5,783% (no profile text, no news for "asset reserve"; like ACR "American Crypto Reserve" earlier: a recurring US-reserve
   meme with no current story). No change: nothing to add or prove. Operator +$19.58 today (first $1 day since 12-04).
+
+## 2026-12-05 15:33 improvement cycle
+- Trader up, no errors; tracker ran 14:53. New trade: BUY Zpepe $43 (trend watch, 'quantum pepe', quantum/Satoshi-freeze wave). Quantum cluster names now hit the topic list (QRL launch, QTC/FEPE skipped on holder/liquidity rules).
+- Phases: birth 20 trades -$1.23 / rising 1 -$8.12 / crowd 18 (12 coins) 17% won -$139.94 / late 3, 33% won -$2.80 (test continues).
+- Operator +$14.93 today (meets $1); carry book +4.10/day avg. BRK.Bx attention LP already out.
+- Shadow segments: same two entry-timing rules qualify (left to owner). Postmortem blind spots (SLOP, Jellykit, Warren, Jesus) are older runners with no topic; no fix this cycle.
+- No change: not enough new evidence.
