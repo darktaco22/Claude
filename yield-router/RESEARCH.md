@@ -2383,3 +2383,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Operator $964.31, today +$2.44 (SOL/JUP shorts gave back on SOL bounce to $56.60; market move, no bug). Carry book $1,017.14 (+4.67/day), today -$4.94. Allocator $1,000.62 vs live SOL $392.51. BRK.Bx out, no new take-profit.
 - Segments: micro "pullback 10%" still qualifies; small-cap rule dropped out; new mid-cap "20% under peak, trail 10%" qualifies. Left to owner (not applied).
 - No change: not enough evidence.
+
+## 2026-12-05 audit 19:48
+- MED: fast stops waited up to 64s (viral watch 33.6s). Root cause: the 6 list fetches (4 Jupiter lists, pump.fun live, DexScreener boosts, Jupiter search; 15s timeouts) ran before the per-coin loop with no stop check. Fix: _guard_tick() before each fetch. Restarted trader. $ impact: a fast coin falling 30s past its stop can lose a few % of a $43 position (~$1-2 per event).
+- Note: phase table misses some trades (Zpepe, Warren, SLOP have no topic_age_h on trend-watch/narrative buys), so it undercounts; not a money leak, fix in a cycle.

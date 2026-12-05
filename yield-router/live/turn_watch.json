@@ -1,36 +1,36 @@
 {
- "t": 1796497683,
+ "t": 1796499597,
  "market": {
   "BTC": {
-   "px": 43342.0,
-   "prev": 49659.0,
+   "px": 43122.0,
+   "prev": 49163.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0668,
+   "vs_support": 0.0614,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1324.23,
-   "prev": 1563.1,
+   "px": 1314.1,
+   "prev": 1551.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 55.864,
-   "prev": 63.185,
+   "px": 55.798,
+   "prev": 62.689,
    "funding": 10.95,
    "support": 50.3834,
-   "vs_support": 0.1088,
+   "vs_support": 0.1075,
    "next": 50.3834
   },
   "fng": 9,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.827
+  "mvrv": 0.823
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.827 (BTC $43,342 vs realized $52,426)"
+   "MVRV 0.823 (BTC $43,122 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.86 vs support $50.38 (+10.9%)"
+   "SOL $55.80 vs support $50.38 (+10.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,342.00 vs support $40,629.00 (+6.7%)"
+   "BTC $43,122.00 vs support $40,629.00 (+6.1%)"
   ]
  },
  "news": {
@@ -60,11 +60,9 @@
   ],
   "Capitulation": [
    "Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
-   "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
    "google news: Crypto collapse wipes out $200 billion in a day",
    "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
-   "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion",
-   "google news: Trump family's crypto token falls below 2 cents as venture tries to avoid loan liquidation"
+   "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
@@ -2978,6 +2976,44 @@
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 6,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796498633,
+   "mvrv": 0.824,
+   "btc": 43197.0,
+   "sol": 55.63,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 5,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796499597,
+   "mvrv": 0.823,
+   "btc": 43122.0,
+   "sol": 55.798,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
     "Short squeeze / relief": 3,
     "Bottom talk": 1
    }

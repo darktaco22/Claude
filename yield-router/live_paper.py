@@ -945,12 +945,15 @@ def viral_watch(S):
     for k in [k for k, v in seen.items() if t0 - v > 6 * 3600]: del seen[k]
     toks = {}
     for l in ('toptrending/5m', 'toptrending/1h', 'toptraded/1h', 'toporganicscore/1h'):
+        _guard_tick()   # audit 19:48: the list fetches before the loop took ~30s
         d = _json_get(f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100', 15)
         for t in d if isinstance(d, list) else []:
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
     extra = []
+    _guard_tick()
     d = _json_get('https://frontend-api-v3.pump.fun/coins/currently-live?limit=60&offset=0&includeNsfw=false')
     extra += [x.get('mint') for x in (d if isinstance(d, list) else []) if isinstance(x, dict)]
+    _guard_tick()
     d = _json_get('https://api.dexscreener.com/token-boosts/top/v1')
     extra += [x.get('tokenAddress') for x in (d if isinstance(d, list) else []) if isinstance(x, dict) and x.get('chainId') == 'solana']
     try:
@@ -958,6 +961,7 @@ def viral_watch(S):
     except Exception: pass
     extra = [m for m in dict.fromkeys(filter(None, extra)) if m not in toks and m not in seen][:80]
     if extra:
+        _guard_tick()
         d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(extra), 15)
         for t in d if isinstance(d, list) else []:
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
