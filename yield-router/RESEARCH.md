@@ -2376,3 +2376,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-05 17:03 lab
 - No new runners since 14:03; quantum wave now linked (Zpepe). Trades: BUY Zpepe, BUY LINK. Operator +$24.10 today, carry book -$5.98. Pool spikes and false-link rate not re-measured (lean). No change.
+
+## 2026-12-05 18:33 improvement cycle
+- Trader up, tracker ran 18:31. Sells since 15:33: INFINITE +$10.20 (trail), Huss +$7.56 (trail, late-phase test), Zpepe -$8.79 (stop). Bought LINK 17:01 (chainlink news).
+- Phases: birth 21/52% won +$8.97; rising 1 -$8.12; crowd 18 (12 coins) 17% won -$139.94; late 4, 50% won +$4.76.
+- Operator $964.31, today +$2.44 (SOL/JUP shorts gave back on SOL bounce to $56.60; market move, no bug). Carry book $1,017.14 (+4.67/day), today -$4.94. Allocator $1,000.62 vs live SOL $392.51. BRK.Bx out, no new take-profit.
+- Segments: micro "pullback 10%" still qualifies; small-cap rule dropped out; new mid-cap "20% under peak, trail 10%" qualifies. Left to owner (not applied).
+- No change: not enough evidence.

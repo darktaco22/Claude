@@ -1,29 +1,19 @@
 {
- "t": 1796481798.5546744,
+ "t": 1796492749.851847,
  "events": [
   {
    "topic": "Fiona the hippo",
-   "event": "Cincinnati celebration of life at Washington Park, 11 a.m.",
+   "event": "Cincinnati Zoo celebration of life for Fiona",
    "date": "2026-12-05"
-  },
-  {
-   "topic": "Man Utd vs Coventry",
-   "event": "Premier League match at Old Trafford, delayed by protest",
-   "date": "2026-12-05"
-  },
-  {
-   "topic": "Chelsea vs Liverpool",
-   "event": "Premier League clash at Stamford Bridge",
-   "date": "2026-12-06"
-  },
-  {
-   "topic": "Dune: Part Three",
-   "event": "Theatrical release of final Dune installment",
-   "date": "2026-12-18"
   },
   {
    "topic": "Avengers: Doomsday",
-   "event": "Theatrical release, same weekend as Dune 3",
+   "event": "Avengers: Doomsday theatrical release",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Dune: Part 3",
+   "event": "Dune: Part 3 theatrical release (Dunesday)",
    "date": "2026-12-18"
   }
  ]
