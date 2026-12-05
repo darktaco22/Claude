@@ -1367,7 +1367,9 @@ def main():
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
             T['loop'] = round(time.time() - L0, 1)
             LS = S.setdefault('loop_stats', {})             # rolling max per step, for the self-audit
-            for k, v in T.items(): LS[k] = dict(last=v, max=max(v, (LS.get(k) or {}).get('max', 0) if now() - (LS.get(k) or {}).get('t', 0) < 3600 else 0), t=now())
+            for k, v in T.items():                          # max over the last hour (12-05 audit: 't' moved every loop, so old peaks never expired)
+                o = LS.get(k) or {}; keep = now() - o.get('max_t', 0) < 3600 and o.get('max', 0) > v
+                LS[k] = dict(last=v, max=o['max'] if keep else v, max_t=o['max_t'] if keep else now(), t=now())
             if T['loop'] > 90: event(S, f"slow loop {T['loop']:.0f}s: " + ', '.join(f'{k} {v:.0f}s' for k, v in sorted(T.items(), key=lambda kv: -kv[1])[:4]))
         except Exception:                                    # name the file and line, so a one-off is traceable (12-03 'KeyError: 0')
             tb = traceback.extract_tb(sys.exc_info()[2]); w = f' at {os.path.basename(tb[-1].filename)}:{tb[-1].lineno} {tb[-1].name}' if tb else ''

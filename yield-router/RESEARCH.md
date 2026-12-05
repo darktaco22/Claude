@@ -2261,3 +2261,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   stops), ~$78 beyond the stops. Part is memecoins gapping down between quotes, part is the wait.
 - Fix: guard() re-checks fast-moving positions (nio, fast, lowcap, viral, second wave, top story, trend watch) after each slow step
   when 25 s have passed; loop_stats 'stop check gap' records the longest wait. First reading after restart: fine, no errors.
+
+## audit 04:48
+- Watchdogs fine (trader up, tracker ran 04:12). Tracker total back to $1,085.75 (price guard worked; the bad 03:00 row is gone).
+- HIGH TOYS -48% stop fill (12-04 11:05): root cause slow stop checks, fixed 04:00 with guard(). Will age out of the 24h window.
+- Bug: loop_stats maxima never expired ('t' moved every loop), so "last hour" peaks were really since-forever. Fixed with max_t.
+- New audit checks: stop-check gap > 60 s (MED, names the slowest steps); plan total jumping >1.5x / <0.67x in an hour (HIGH).
+- Open: a 66 s stop-check gap was seen after the guard, so one step still blocks ~60 s on its own; the fixed stats will name it.
+  $ impact: none new tonight; the stop lag cost ~$78 historically.

@@ -66,6 +66,10 @@ def short_term():
     if (LS.get('loop') or {}).get('max', 0) > 120:
         slow = sorted(((k, v.get('max', 0)) for k, v in LS.items() if k != 'loop'), key=lambda kv: -kv[1])[:3]
         flag('MED', 'short', f"watch loop took up to {LS['loop']['max']:.0f}s in the last hour (fast watch due every 30s); slowest: {slow}")
+    g = (LS.get('stop check gap') or {}).get('max', 0)  # 12-05: fast positions' stops waited behind slow steps (BUFFETT -49%, TOYS -48%)
+    if g > 60:
+        slow = sorted(((k, v.get('max', 0)) for k, v in LS.items() if k not in ('loop', 'stop check gap')), key=lambda kv: -kv[1])[:3]
+        flag('MED', 'short', f"fast positions' stops waited up to {g:.0f}s between checks (target 30s); slowest single steps: {slow}")
     last = (S.get('events') or [''])[-1][:11]
     try:
         lt = time.mktime(time.strptime(time.strftime('%Y-') + last, '%Y-%m-%d %H:%M')) - time.timezone
@@ -89,6 +93,10 @@ def farm(book, B, cap=1000.0):
 
 def long_term():
     st = load('tracker_data/state.json')
+    H = ((st or {}).get('plan') or {}).get('hist') or []       # 12-05 03:00: one junk ZEC quote made the plan total $131,496
+    for a, b in zip(H[-25:], H[-24:]):
+        if a[1] > 0 and not 0.67 < b[1] / a[1] < 1.5:
+            flag('HIGH', 'plan', f"plan total jumped {a[1]:,.2f} -> {b[1]:,.2f} in one hour at {time.strftime('%m-%d %H:%M', time.gmtime(b[0]))} (bad price?)")
     if not st: return
     O = st.get('lt_operator')
     if O:
