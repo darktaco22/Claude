@@ -2233,3 +2233,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 12-05 03:00 bug: plan tracker priced ZEC at $13,449,827 (one junk DexScreener quote); long-term total showed $131,496. No trade
   fired on it (ZEC ladder/hedge unchanged; hedge marks on Hyperliquid). Fix: plan_engine.spot_prices drops pairs >50% off the coin's
   pair median and uses the perp price when DEX is >25% from it; one-time removal of the bad history row (fix_1205).
+
+## 12-05 03:33 improvement cycle (lean)
+- Trader running (1 process, restarted 03:11); tracker ran 03:07, no dispatch. No new buys/sells since 02:03. Value $878.66.
+- Long-term: operator 12-05 +$0.72 (zone shorts SOL 65.21->56.14, ETH, JUP open); carry book -$0.36 today (+7.04/day avg);
+  unhedged/unhedged_park $1,074.17 (identical, ZEC-USDC; park needs >=12h history); trend_lp $982.46. BRK.Bx: no position.
+- Crowd phases unchanged (crowd 6-24h already gated). Trend watch strict split: 6 skips, -$55.42 (needs 8).
+- Missed today 34; biggest is the Shkreli P=NP cluster (P=NIS +25,900%, B=LLS +1,853%): queued for the 05:03 trend lab.
+- Fixed this hour (separate commit): plan tracker junk ZEC quote guard. No other change: not enough new evidence.

@@ -1,21 +1,23 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 76.3 h. Updated 12-05 00:33 UTC.
+Started 12-01 20:14 UTC, running 79.3 h. Updated 12-05 03:33 UTC.
 
-**Value $872.27** (P&L -127.73 net of $0 deposits): working $383.39, banked $339.30, 4 open, lending interest $0.25. Closed trades 74, won 27 (36%), realized $-104.45.
+**Value $878.66** (P&L -121.34 net of $0 deposits): working $267.22, banked $345.20, 7 open, lending interest $0.26. Closed trades 75, won 28 (37%), realized $-98.56.
 Market: SOL $56.49 vs 20-day avg $71.09 (DOWN); memecoins trending in 48h: 1 (ZEC)
-Last scan: 23 legit coins, market cold; 981 narrative coins, 7 pass. Topics: satoshi, bitcoin, nvidia, quantum, coinbase, ripple, anthropic, circle, trump, hyperliquid
+Last scan: 18 legit coins, market cold; 851 narrative coins, 6 pass. Topics: john wayne, bitcoin, nvidia, avengers doomsday, openai, huang, jensen huang, everything, john bolton, satoshi
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| three | lowcap | 12-04 11:52 | $57 | -20.8% | low-cap news 'AI wave (artificial intelligence)': three.ws [3D AI agen |
-| DOPE | lowcap | 12-04 22:49 | $38 | -0.8% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
-| OFFCUT | trend watch | 12-04 22:50 | $30 | -19.3% | trend watch #5 'AI wave (artificial intelligence)': Offcut (OFFCUT) na |
-| KNOTS | fast | 12-04 23:33 | $44 | -2.9% | fast theme 'knot diffie–hellman': KNOTS (KNOTS) +9% in 5m, +-7% in 1h, |
+| three | lowcap | 12-04 11:52 | $57 | -24.8% | low-cap news 'AI wave (artificial intelligence)': three.ws [3D AI agen |
+| DOPE | lowcap | 12-04 22:49 | $38 | +7.6% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
+| OFFCUT | trend watch | 12-04 22:50 | $30 | -24.2% | trend watch #5 'AI wave (artificial intelligence)': Offcut (OFFCUT) na |
+| KNOTS | fast | 12-04 23:33 | $44 | -0.9% | fast theme 'knot diffie–hellman': KNOTS (KNOTS) +9% in 5m, +-7% in 1h, |
+| ACT | fast | 12-05 01:08 | $43 | +0.2% | fast theme 'AI wave (artificial intelligence)': Act I : The AI Prophec |
+| NIO | nio | 12-05 02:42 | $44 | +1.1% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.8% in 15 min ($56. |
+| GROKSIE | trend watch | 12-05 03:09 | $29 | -0.8% | trend watch #5 'AI wave (artificial intelligence)': Groksie (GROKSIE)  |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| QST | narrative | 1.32h | $-9.00 | stop-loss -32% |
 | Huss | trend watch | 2.12h | $-8.70 | stop-loss -30% |
 | NIO | nio | 0.58h | $+12.54 | trailing stop +23% |
 | Singularity | trend watch | 2.58h | $+7.54 | trailing stop +26% |
@@ -45,66 +47,67 @@ Last scan: 23 legit coins, market cold; 981 narrative coins, 7 pass. Topics: sat
 | CLAUDIA | fast | 8.35h | $-16.79 | stop-loss -23% |
 | NIO | nio | 0.34h | $+9.80 | trailing stop +17% |
 | SWOLF | trend watch | 5.07h | $-14.34 | stop-loss -30% |
+| HILLHOUSE | trend watch | 0.6h | $+5.89 | trailing stop +15% |
 
 ## Events
 
-- 12-05 00:18 skip viral X post: Absolute Pain Everyday (APE) linked post by @1hiijl 2,022,534 views / 41,409 likes ""; +33% 5m, +340% 1h, mcap $18,939: momentum (5m +33%, net buyers 45, 1h +340%)
-- 12-05 00:18 launch watch: Quantum Dogecoin (QDOGE) launched 10 min ago, named after #4 'quantum'
-- 12-05 00:18 skip trend watch #2 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +87% 1h, mcap $53,883: lessons say trend watch buys lose
-- 12-05 00:18 skip trend watch #3 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum cryptographic signature); +4.3% 5m, +-26% 1h, mcap $41,097: lessons say trend watch buys lose
-- 12-05 00:19 skip viral X post: Absolute Pain Everyday (APE) linked post by @1hiijl 2,022,534 views / 41,409 likes ""; +9% 5m, +272% 1h, mcap $16,010: viral lessons: these conditions lose
-- 12-05 00:19 launch watch: Quantum Dogecoin (QDOGE) launched 11 min ago, named after #4 'quantum'
-- 12-05 00:19 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +29% 1h, mcap $121,870: liquidity $11,126 < $12,187
-- 12-05 00:21 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +24% 1h, mcap $123,491: liquidity $11,242 < $12,349
-- 12-05 00:21 pulse: new topic 'jensen huang' (bluesky, google news; fading)
-- 12-05 00:22 skip viral X post: Pois (Pois) linked post by @abyglebops 8,713,836 views / 291,032 likes "this image has been my little joke for like a week"; +10% 5m, +32% 1h, mcap $2,090,677: post is 436 days old (not news now)
-- 12-05 00:22 skip trend watch #5 'omni': OMNI (OMNI) narrative 1/3 (named after trending topic 'omni'); +4.9% 5m, +35% 1h, mcap $154,930: organic buys 1h $5 (need $3,099, >= sells $0)
-- 12-05 00:22 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +24% 1h, mcap $123,491: liquidity $11,254 < $12,349
-- 12-05 00:23 skip viral X post: Tom1990_0101 (Tom) linked post by @Tom1990_0101 3,337,922 views / 7,930 likes "The entire crypto space will crash next Saturday, and 99% of"; +-5% 5m, +43% 1h, mcap $185,477: liquidity $15,139 < $18,548, momentum (5m -5%, net buyers 51, 1h +43%), post is 4 days old (not news now)
-- 12-05 00:23 skip trend watch #4 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +8.1% 5m, +-8% 1h, mcap $851,245: lessons say trend watch buys lose
-- 12-05 00:23 skip trend watch #5 'omni': OMNI (OMNI) narrative 1/3 (named after trending topic 'omni'); +3.7% 5m, +31% 1h, mcap $153,282: organic buys 1h $5 (need $3,066, >= sells $0)
-- 12-05 00:23 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +6.7% 5m, +22% 1h, mcap $126,440: liquidity $11,382 < $12,644
-- 12-05 00:23 skip trend watch #3 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +8.9% 5m, +22% 1h, mcap $20,838: liquidity $4,408 < $5,000
-- 12-05 00:24 skip trend watch #4 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.5% 5m, +-8% 1h, mcap $855,380: lessons say trend watch buys lose
-- 12-05 00:24 skip trend watch #5 'omni': OMNI (OMNI) narrative 1/3 (named after trending topic 'omni'); +0.2% 5m, +32% 1h, mcap $154,491: organic buys 1h $5 (need $3,090, >= sells $0)
-- 12-05 00:24 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +35% 1h, mcap $123,616: liquidity $11,360 < $12,362
-- 12-05 00:24 skip trend watch #3 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum cryptographic signature); +7.4% 5m, +-26% 1h, mcap $41,417: lessons say trend watch buys lose
-- 12-05 00:24 skip trend watch #3 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +12.5% 5m, +21% 1h, mcap $21,049: liquidity $4,455 < $5,000
-- 12-05 00:25 skip viral X post: Quantum Accelerationism (q/acc) linked post by @AnthropicAI 49,172,577 views / 87,656 likes "Joint statement from Amazon, Anthropic, Apple, Cloudflare, G"; +77% 5m, +53% 1h, mcap $32,882: viral lessons: these conditions lose
-- 12-05 00:25 skip trend watch #4 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +6.7% 5m, +-8% 1h, mcap $861,533: lessons say trend watch buys lose
-- 12-05 00:25 skip trend watch #2 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +26% 1h, mcap $44,565: lessons say trend watch buys lose
-- 12-05 00:25 skip trend watch #5 'omni': OMNI (OMNI) narrative 1/3 (named after trending topic 'omni'); +0.2% 5m, +32% 1h, mcap $154,491: organic buys 1h $5 (need $3,090, >= sells $0)
-- 12-05 00:25 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +0.1% 5m, +22% 1h, mcap $123,625: liquidity $11,345 < $12,362
-- 12-05 00:25 skip trend watch #3 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum cryptographic signature); +12.2% 5m, +-31% 1h, mcap $39,117: lessons say trend watch buys lose
-- 12-05 00:25 skip trend watch #3 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +12.5% 5m, +21% 1h, mcap $21,049: liquidity $4,455 < $5,000
-- 12-05 00:25 skip trend watch #7 'bitcoin': betcuin (btc) narrative 1/3 (linker: Misspelled pun on Bitcoin: 'betcuin' with a joke-sty); +10.3% 5m, +-41% 1h, mcap $21,164: lessons say trend watch buys lose
-- 12-05 00:26 pulse: new topic 'avengers doomsday' (bluesky, entertainment news, youtube trending; fading)
-- 12-05 00:26 pulse: new topic 'jie cai' (google news, x trends; noise)
-- 12-05 00:26 pulse: new topic 'cai liang' (google news, x trends; noise)
-- 12-05 00:26 pulse: new topic 'jacky jie' (google news, x trends; noise)
-- 12-05 00:27 launch watch: Quantum Pepe 84 (QUAPEP) launched 10 min ago, named after #4 'quantum'
-- 12-05 00:27 skip trend watch #4 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +4.3% 5m, +-11% 1h, mcap $868,766: lessons say trend watch buys lose
-- 12-05 00:27 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +6.2% 5m, +18% 1h, mcap $132,210: liquidity $11,781 < $13,221
-- 12-05 00:27 skip trend watch #3 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum cryptographic signature); +6.1% 5m, +-25% 1h, mcap $38,855: lessons say trend watch buys lose
-- 12-05 00:27 skip trend watch #5 'news: p=bqp': P=BQP (P=BQP) narrative 1/3 (7 news articles in 72h on 'P=BQP': What is P=BQP? What Marti); +4.9% 5m, +-58% 1h, mcap $19,234: liquidity $3,667 < $5,000
-- 12-05 00:27 skip trend watch #3 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +12.4% 5m, +14% 1h, mcap $19,978: liquidity $4,306 < $5,000
-- 12-05 00:27 skip trend watch #7 'bitcoin': betcuin (btc) narrative 1/3 (linker: Misspelled pun on Bitcoin: 'betcuin' with a joke-sty); +10.3% 5m, +-41% 1h, mcap $21,164: lessons say trend watch buys lose
-- 12-05 00:28 skip trend watch #2 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +0.4% 5m, +11% 1h, mcap $43,236: lessons say trend watch buys lose
-- 12-05 00:28 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +14% 1h, mcap $127,886: liquidity $11,562 < $12,789
-- 12-05 00:28 skip trend watch SWAN: story 'news: the black swan' is 10h old (owner: only fresh stories, under 6h)
-- 12-05 00:28 skip trend watch #3 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum cryptographic signature); +11.5% 5m, +-15% 1h, mcap $39,517: lessons say trend watch buys lose
-- 12-05 00:30 runner sweep: linked SpaceX +1522% 6h (linker: Coin name is SpaceX, which is named in the Elon/X/SpaceX wave )
-- 12-05 00:30 launch watch: Quantum Inu (QI) launched 10 min ago, named after #4 'quantum'
-- 12-05 00:30 skip trend watch #2 'quantum': Qoomer (QOOMER) narrative 1/3 (linker: Meme character fears quantum cracking crypto, per 4c); +3.5% 5m, +10% 1h, mcap $14,584: liquidity $4,486 < $5,000
-- 12-05 00:30 skip trend watch #2 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +2.3% 5m, +10% 1h, mcap $129,674: liquidity $11,570 < $12,967
-- 12-05 00:30 skip trend watch #3 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name and launch post riff on Bitcoin; 'Bit' plus ora); +4.3% 5m, +-52% 1h, mcap $21,185: liquidity $4,619 < $5,000
-- 12-05 00:30 skip trend watch #5 'news: p=bqp': P=BQP (P=BQP) narrative 1/3 (7 news articles in 72h on 'P=BQP': What is P=BQP? What Marti); +6.1% 5m, +-24% 1h, mcap $19,720: liquidity $3,705 < $5,000
-- 12-05 00:31 launch watch: Quantum Grok (QROK) launched 11 min ago, named after #4 'quantum'
-- 12-05 00:31 skip trend watch #4 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.7% 5m, +-11% 1h, mcap $881,775: lessons say trend watch buys lose
-- 12-05 00:31 skip trend watch #2 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +32% 1h, mcap $43,612: lessons say trend watch buys lose
-- 12-05 00:31 skip trend watch #2 'quantum': Qoomer (QOOMER) narrative 1/3 (linker: Meme character fears quantum cracking crypto, per 4c); +3.5% 5m, +10% 1h, mcap $14,584: liquidity $4,486 < $5,000
-- 12-05 00:31 skip trend watch #3 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name and launch post riff on Bitcoin; 'Bit' plus ora); +4.2% 5m, +-49% 1h, mcap $21,766: liquidity $4,716 < $5,000
-- 12-05 00:31 skip trend watch #5 'news: p=bqp': P=BQP (P=BQP) narrative 1/3 (7 news articles in 72h on 'P=BQP': What is P=BQP? What Marti); +3.4% 5m, +-15% 1h, mcap $19,119: liquidity $3,678 < $5,000
-- 12-05 00:33 skip trend watch #2 'quantum': Qoomer (QOOMER) narrative 1/3 (linker: Meme character fears quantum cracking crypto, per 4c); +3.5% 5m, +10% 1h, mcap $14,584: liquidity $4,486 < $5,000
-- 12-05 00:33 skip trend watch #5 'omni': OMNI (OMNI) narrative 1/3 (named after trending topic 'omni'); +1.7% 5m, +31% 1h, mcap $146,000: organic buys 1h $5 (need $2,920, >= sells $0)
-- 12-05 00:33 skip trend watch #7 'bitcoin': betcuin (btc) narrative 1/3 (linker: Misspelled pun on Bitcoin: 'betcuin' with a joke-sty); +6.4% 5m, +-11% 1h, mcap $17,155: lessons say trend watch buys lose
+- 12-05 03:19 skip trend watch #1 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +17.8% 5m, +176% 1h, mcap $22,358: liquidity $4,021 < $5,000, creator holds 10% of supply
+- 12-05 03:19 skip trend watch #1 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +4.7% 5m, +-3% 1h, mcap $20,344: liquidity $4,342 < $5,000
+- 12-05 03:20 coin of the day: 'brohowthefuckdobitcoinswork' (theme 'quantum') is now a topic for 48h
+- 12-05 03:20 scan #171: 18 legit coins, market cold; 851 narrative coins, 6 pass. Topics: john wayne, bitcoin, nvidia, avengers doomsday, openai, huang
+- 12-05 03:20 lead watch (6 coins): QI (quantum #13, narrative 2/3), ZEC (zcash #15, narrative 2/3), Huss (huss #19, narrative 2/3), SMOOVE ("smoove off" ai song #20, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3), paws (snow leopard paws at you #23, narrative 2/3)
+- 12-05 03:20 skip trend watch #1 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (new pump.fun launch 'Practical Quantum Safe Bitcoin' named a); +3.1% 5m, +-93% 1h, mcap $1,064: liquidity $84 < $5,000, organic buys 1h $3 (need $1,500, >= sells $0)
+- 12-05 03:20 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +21.4% 5m, +40% 1h, mcap $336,191: liquidity $18,210 < $33,619, organic buys 1h $376 (need $6,724, >= sells $27)
+- 12-05 03:20 skip trend watch #1 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +3.1% 5m, +-93% 1h, mcap $1,064: liquidity $84 < $5,000, organic buys 1h $3 (need $1,500, >= sells $0)
+- 12-05 03:20 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +0.4% 5m, +30% 1h, mcap $39,585: lessons say trend watch buys lose
+- 12-05 03:20 skip trend watch #1 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +25.3% 5m, +115% 1h, mcap $22,633: liquidity $4,122 < $5,000, creator holds 10% of supply
+- 12-05 03:20 skip trend watch #15 'musk': The Orange Bull (ELON) narrative 1/3 (linker: Ticker and name echo Elon Musk, who's trending on Bi); +4.6% 5m, +-28% 1h, mcap $16,521: lessons say trend watch buys lose
+- 12-05 03:20 skip trend watch #1 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +4.7% 5m, +-3% 1h, mcap $20,344: liquidity $4,342 < $5,000
+- 12-05 03:21 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +42.9% 5m, +84% 1h, mcap $439,572: liquidity $20,929 < $43,957, organic buys 1h $376 (need $8,791, >= sells $27)
+- 12-05 03:21 skip trend watch #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bhtfdbw) narrative 1/3 (linker: Name spells out 'do bitcoins work', a bitcoin in-jok); +10.0% 5m, +40% 1h, mcap $7,181: liquidity $1,968 < $5,000
+- 12-05 03:21 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +0.4% 5m, +30% 1h, mcap $39,585: lessons say trend watch buys lose
+- 12-05 03:21 skip trend watch #1 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +37.4% 5m, +128% 1h, mcap $22,478: liquidity $3,947 < $5,000, creator holds 10% of supply
+- 12-05 03:21 skip trend watch #1 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +2.1% 5m, +7% 1h, mcap $20,684: liquidity $4,400 < $5,000
+- 12-05 03:21 pulse: new topic 'ethereum' (apewisdom, stocktwits, mentions 122x in 24h; fading)
+- 12-05 03:21 pulse: new topic 'oracle' (apewisdom, mentions 16x in 24h; rising)
+- 12-05 03:21 pulse: new topic 'wayne airport' (entertainment news, google news; fading)
+- 12-05 03:22 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +82.1% 5m, +151% 1h, mcap $600,793: liquidity $24,650 < $60,079, organic buys 1h $397 (need $12,016, >= sells $315)
+- 12-05 03:22 skip trend watch #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bhtfdbw) narrative 1/3 (linker: Name spells out 'do bitcoins work', a bitcoin in-jok); +6.2% 5m, +66% 1h, mcap $7,208: liquidity $1,970 < $5,000
+- 12-05 03:22 skip trend watch #1 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +2.1% 5m, +7% 1h, mcap $20,684: liquidity $4,400 < $5,000
+- 12-05 03:23 launch watch: Practical Quantum Safe Bitcoin (PQSB) launched 11 min ago, named after #2 'bitcoin'
+- 12-05 03:23 skip trend watch #13 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.6% 5m, +-12% 1h, mcap $605,735: lessons say trend watch buys lose
+- 12-05 03:23 skip trend watch SMOOVE: story '"smoove off" ai song' is 62h old (owner: only fresh stories, under 6h)
+- 12-05 03:23 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +57.3% 5m, +130% 1h, mcap $550,377: liquidity $23,570 < $55,038, organic buys 1h $397 (need $11,008, >= sells $315)
+- 12-05 03:23 skip trend watch #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bhtfdbw) narrative 1/3 (linker: Name spells out 'do bitcoins work', a bitcoin in-jok); +1.1% 5m, +45% 1h, mcap $7,208: liquidity $1,970 < $5,000
+- 12-05 03:25 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +193.4% 5m, +270% 1h, mcap $886,877: liquidity $30,292 < $88,688, organic buys 1h $442 (need $17,738, >= sells $315)
+- 12-05 03:25 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +0.4% 5m, +22% 1h, mcap $39,283: lessons say trend watch buys lose
+- 12-05 03:26 pulse: new topic 'microstrategy tokenized stock ftx' (apewisdom, mentions 50x in 24h; rising)
+- 12-05 03:26 runner sweep: linked PQC +106% 6h (named after trending topic 'quantum'); DOOMO +1182% 6h (linker: Bear market mascot; today's crash headlines match the bear mar)
+- 12-05 03:26 skip viral X post: The Fold (FOLD) linked post by @glumlot_ 10,615,945 views / 14,504 likes "The Everhalls"; +13% 5m, +30% 1h, mcap $33,045: post is 5 days old (not news now)
+- 12-05 03:26 skip trend watch #5 'crypto crash / market fear': Doomo The Bear (DOOMO) narrative 1/3 (linker: Bear market mascot; today's crash headlines match th); +10.4% 5m, +200% 1h, mcap $29,247: liquidity $4,610 < $5,000
+- 12-05 03:26 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +1.4% 5m, +15% 1h, mcap $39,664: lessons say trend watch buys lose
+- 12-05 03:26 skip trend watch #9 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Qubit is a quantum computing unit; quantum topic is ); +2.9% 5m, +5% 1h, mcap $32,263: lessons say trend watch buys lose
+- 12-05 03:28 skip trend watch #9 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +62.2% 5m, +231% 1h, mcap $792,850: liquidity $30,618 < $79,285, organic buys 1h $442 (need $15,857, >= sells $315)
+- 12-05 03:28 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +1.9% 5m, +15% 1h, mcap $39,863: lessons say trend watch buys lose
+- 12-05 03:28 skip trend watch #9 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Qubit is a quantum computing unit; quantum topic is ); +2.9% 5m, +5% 1h, mcap $32,263: lessons say trend watch buys lose
+- 12-05 03:28 skip trend watch #15 'musk': The Orange Bull (ELON) narrative 1/3 (linker: Ticker and name echo Elon Musk, who's trending on Bi); +17.0% 5m, +4% 1h, mcap $19,243: lessons say trend watch buys lose
+- 12-05 03:29 skip viral X post: Trump $1 Coin (1) linked post by @Polymarket 1,709,137 views / 7,627 likes "JUST IN: U.S. Treasury official encourages Americans to buy "; +2% 5m, +7% 1h, mcap $95,151: organic buys 1h $0 (need $1,903, >= sells $0), post is 50 days old (not news now)
+- 12-05 03:31 skip trend watch #15 'zcash': Zcash (ZEC) narrative 2/3 (passes every check, linked to 'zcash'); +0.5% 5m, +6% 1h, mcap $90,025,871: mint authority on
+- 12-05 03:31 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +4.7% 5m, +-2% 1h, mcap $99,858: lessons say trend watch buys lose
+- 12-05 03:31 skip trend watch #13 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +5.0% 5m, +118% 1h, mcap $26,189: lessons say trend watch buys lose
+- 12-05 03:31 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +5.2% 5m, +17% 1h, mcap $41,722: lessons say trend watch buys lose
+- 12-05 03:31 skip trend watch #9 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Qubit is a quantum computing unit; quantum topic is ); +2.9% 5m, +5% 1h, mcap $32,263: lessons say trend watch buys lose
+- 12-05 03:31 skip trend watch #9 'quantum': Quantum Jesus (QESUS) narrative 1/3 (named after trending topic 'quantum'); +27.3% 5m, +77% 1h, mcap $125,967: liquidity $11,369 < $12,597, organic buys 1h $324 (need $2,519, >= sells $15)
+- 12-05 03:31 skip trend watch #15 'musk': The Orange Bull (ELON) narrative 1/3 (linker: Ticker and name echo Elon Musk, who's trending on Bi); +15.1% 5m, +15% 1h, mcap $18,563: lessons say trend watch buys lose
+- 12-05 03:32 skip trend watch #15 'zcash': Zcash (ZEC) narrative 2/3 (passes every check, linked to 'zcash'); +0.5% 5m, +6% 1h, mcap $89,834,090: mint authority on
+- 12-05 03:32 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +4.7% 5m, +3% 1h, mcap $99,858: lessons say trend watch buys lose
+- 12-05 03:32 skip trend watch #13 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +4.2% 5m, +115% 1h, mcap $25,786: lessons say trend watch buys lose
+- 12-05 03:32 skip trend watch #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bhtfdbw) narrative 1/3 (linker: Name spells out 'do bitcoins work', a bitcoin in-jok); +6.1% 5m, +-55% 1h, mcap $5,891: liquidity $1,607 < $5,000
+- 12-05 03:32 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +3.0% 5m, +14% 1h, mcap $41,235: lessons say trend watch buys lose
+- 12-05 03:33 launch watch: John Wayne (JOHNWAYNE) launched 10 min ago, named after #1 'john wayne'
+- 12-05 03:33 skip trend watch #15 'zcash': Zcash (ZEC) narrative 2/3 (passes every check, linked to 'zcash'); +0.8% 5m, +7% 1h, mcap $89,873,850: mint authority on
+- 12-05 03:33 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +2.2% 5m, +6% 1h, mcap $102,518: lessons say trend watch buys lose
+- 12-05 03:33 skip trend watch #13 'quantum': Post Quantum Charizard (PQC) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +124% 1h, mcap $25,440: lessons say trend watch buys lose
+- 12-05 03:33 skip trend watch #5 'crypto crash / market fear': Doomo The Bear (DOOMO) narrative 1/3 (linker: Bear market mascot; today's crash headlines match th); +19.4% 5m, +177% 1h, mcap $27,119: liquidity $4,446 < $5,000
+- 12-05 03:33 skip trend watch #5 'news: emma ai': Emma AI (EMMA) narrative 1/3 (12 news articles in 72h on 'Emma AI': Meet The Woman Behind ); +3.6% 5m, +14% 1h, mcap $41,305: lessons say trend watch buys lose
+- 12-05 03:33 skip trend watch #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 1/3 (linker: Name is a meme-style riff on 'how do bitcoins work' ); +3.1% 5m, +-64% 1h, mcap $141,333: lessons say trend watch buys lose
