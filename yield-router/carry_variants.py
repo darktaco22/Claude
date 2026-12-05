@@ -22,11 +22,12 @@ VARIANTS = {
     'trend_lp': dict(hedged=False, n=1, switch=0.50, stop=0.10, rising=True),
     # owner 12-05: "Once the unhedged cashes out it can put it into something like operator on bearish days like today ...
     # if it cashes out by rule on days sol is not moving much it could use the next best gainer besides operator".
-    # Twin of unhedged (cloned from it on 12-05, same rules) whose idle cash follows another book's hourly return instead
-    # of lending: the operator when SOL is down >= PARK_BEAR over 24h, else the best other book over the last 24h.
+    # Owner 12-05 (refined): only the paper book that looks best that day (most gain over 24h), with a profit lock.
+    # Twin of unhedged (cloned from it on 12-05, same rules) whose idle cash follows that book's hourly return instead
+    # of lending (park_pick).
     'unhedged_park': dict(hedged=False, n=1, switch=0.50, stop=0.10, park=True),
 }
-PARK_BEAR = -0.03                 # SOL 24h change at or below this = bearish day -> park with the operator
+PARK_STOP = 0.01                  # parked cash leaves the book at -1% from where it parked
 PARK_COST = 0.001                 # paper cost each time the parked cash moves to a different book
 
 
@@ -382,47 +383,61 @@ def run(state, lend_apy):
 
 
 def park_vals(state):
-    """Current value of every book the parked cash may follow."""
+    """Current value of every paper book the parked cash may follow (owner 12-05: compare all the paper books)."""
     import longterm_operator as LO
     v = {}
     try: v['operator'] = LO.value(state['lt_operator'])
     except Exception: pass
     if (state.get('carry_book') or {}).get('val'): v['carry book'] = state['carry_book']['val']
+    if (state.get('allocator') or {}).get('val'): v['allocator'] = state['allocator']['val']
     for n, B in (state.get('carry_variants') or {}).items():
         if n not in ('unhedged', 'unhedged_park') and B.get('val'): v[n] = B['val']
     return v
 
 
 def park_ret(state, B, now, sol, notes, name):
-    """Before the step: the hour's return of the book the cash was parked in (set by park_pick an hour earlier)."""
+    """Before the step: the hour's return of the book the cash is parked in."""
     pk = B.get('park')
     if not pk: return
     cur = park_vals(state).get(pk['book'])
-    if cur and pk.get('ref'): B['_park_ret'] = cur / pk['ref'] - 1
-    B['park'] = None
+    if cur and pk.get('ref'): B['_park_ret'] = cur / pk['ref'] - 1; pk['ref'] = cur
 
 
 def park_pick(state, B, now, sol, notes, name):
-    """After the step: if the book is all cash, park it for the next hour with the operator on bearish days, else
-    with the other book that gained most over the last 24h."""
+    """After the step. Owner 12-05: "Only the book that looks best for that day. Compare all the paper books and see which
+    has the most gains and put it into that. Keep a rule ... that keeps profit for whatever book it's placed in, so the
+    profit only goes up and we never lose it once it's gained."
+    - One book per day: the paper book with the biggest gain over the last 24h, chosen when the cash first parks that day.
+    - Profit lock: once the parked cash is up, any hour that ends below its best value takes it out to lending (keeping
+      the gain) for the rest of the day; also out at -1% from where it parked (PARK_STOP)."""
     vals = park_vals(state)
     H = B.setdefault('park_hist', {})
     for k, v in vals.items(): H.setdefault(k, []).append([now, v]); H[k] = [x for x in H[k] if now - x[0] <= 25 * 3600]
-    if sol: B.setdefault('sol_hist', []).append([now, sol]); B['sol_hist'] = [x for x in B['sol_hist'] if now - x[0] <= 25 * 3600]
-    if B['holds'] or B['cash'] < 10: B['park_last'] = None; return
-    old = [x for x in B.get('sol_hist', []) if now - x[0] >= 23 * 3600]
-    sol24 = (sol / old[0][1] - 1) if sol and old else None
-    if sol24 is not None and sol24 <= PARK_BEAR and 'operator' in vals:
-        book, why = 'operator', f'SOL {sol24:+.1%} in 24h (bearish)'
+    day = time.strftime('%Y-%m-%d', time.gmtime(now))
+    pk = B.get('park')
+    if pk:                                                 # parked last hour: profit lock / stop
+        c = B['cash']; pk['peak'] = max(pk.get('peak', pk['entry']), c)
+        why = None
+        if pk['peak'] > pk['entry'] and c < pk['peak']: why = f"profit lock (best +${pk['peak'] - pk['entry']:.2f}, kept +${c - pk['entry']:.2f})"
+        elif c < pk['entry'] * (1 - PARK_STOP): why = f"down {1 - c / pk['entry']:.1%} since parking"
+        if why or B['holds']:
+            if why:
+                B['park_done'] = day; notes.append(f"[carry {name}] unparked from the {pk['book']}: {why}; lending for the rest of the day")
+                B.setdefault('park_log', []).append(dict(t=now, book=pk['book'], entry=round(pk['entry'], 2), out=round(c, 2), why=why)); B['park_log'] = B['park_log'][-60:]
+            B['park'] = None
+            return
+        if B.get('park_day', [None])[0] == day: return    # same day: stay with the day's book
+        B['park'] = None                                   # new day: pick the day's best book again (below)
+    if B['holds'] or B['cash'] < 10 or B.get('park_done') == day: return
+    gain = {k: h[-1][1] / h[0][1] - 1 for k, h in H.items() if k in vals and len(h) >= 2 and now - h[0][0] >= 12 * 3600}
+    if not gain: return                                    # not enough history yet: stay in lending
+    if B.get('park_day', [None])[0] == day: book = B['park_day'][1]   # one book per day
     else:
-        gain = {k: h[-1][1] / h[0][1] - 1 for k, h in H.items() if k != 'operator' and k in vals and len(h) >= 2 and now - h[0][0] >= 12 * 3600}
-        if not gain: return                                # not enough history yet: stay in lending
-        book = max(gain, key=gain.get); why = f"best other book over 24h ({gain[book]:+.2%}), SOL {'n/a' if sol24 is None else f'{sol24:+.1%}'}"
-    if B.get('park_last') != book:
-        B['cash'] *= 1 - PARK_COST
-        notes.append(f'[carry {name}] parked ${B["cash"]:,.2f} cash with the {book}: {why}')
-    B['park'] = dict(book=book, ref=vals[book], t=now, why=why); B['park_last'] = book
-
+        book = max(gain, key=gain.get); B['park_day'] = [day, book]
+    if gain.get(book, 0) <= 0: return                      # the best book lost money over 24h: stay in lending
+    if not pk or pk['book'] != book: B['cash'] *= 1 - PARK_COST
+    notes.append(f"[carry {name}] parked ${B['cash']:,.2f} with the {book} (best paper book over 24h, {gain[book]:+.2%})")
+    B['park'] = dict(book=book, ref=vals[book], t=now, entry=B['cash'], peak=B['cash'])
 
 def lines(state):
     S = state.get('carry_variants') or {}
@@ -435,4 +450,4 @@ def lines(state):
             f"{', '.join(h['name'] + (' (%+.1f%%, story %s/%s, pool 4h/24h %s, SOL 4h/24h %s)' % ((h['lp'] + h.get('margin', 0)) / h['entry'] * 100 - 100, (h.get('attention') or {}).get('topic'), (h.get('attention') or {}).get('topic_peak'), (h.get('attention') or {}).get('pool_4h_vs_24h'), (h.get('attention') or {}).get('sol_4h_vs_24h')) if h.get('attention') else '') for h in B['holds']) or (('parked with ' + B['park']['book']) if B.get('park') else 'lending')} |")
     return L + ['', 'spread3: hedged, best 3 pools. fast_switch: hedged, switches at +15 pts, no safety exit. '
                     'unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising. '
-                    'unhedged_park (owner 12-05): copy of unhedged from 12-05; when it is all cash, the cash follows the operator on bearish days (SOL -3% in 24h), else the best other book of the last 24h.']
+                    'unhedged_park (owner 12-05): copy of unhedged from 12-05; when it is all cash, the cash follows the paper book with the most gain over 24h (one book a day), out to lending as soon as it gives back any gain (profit lock) or is down 1%.']
