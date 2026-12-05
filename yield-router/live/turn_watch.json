@@ -1,25 +1,25 @@
 {
- "t": 1796484399,
+ "t": 1796489138,
  "market": {
   "BTC": {
-   "px": 42865.9,
-   "prev": 50882.0,
+   "px": 42861.0,
+   "prev": 50621.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0551,
+   "vs_support": 0.0549,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1310.1,
-   "prev": 1555.2,
+   "px": 1297.0,
+   "prev": 1551.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 55.364,
-   "prev": 64.292,
-   "funding": 6.41,
+   "px": 54.97,
+   "prev": 64.221,
+   "funding": 10.95,
    "support": 50.3834,
-   "vs_support": 0.0989,
+   "vs_support": 0.091,
    "next": 50.3834
   },
   "fng": 9,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.818 (BTC $42,866 vs realized $52,426)"
+   "MVRV 0.818 (BTC $42,861 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.4%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.36 vs support $50.38 (+9.9%)"
+   "SOL $54.97 vs support $50.38 (+9.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $42,865.90 vs support $40,629.00 (+5.5%)"
+   "BTC $42,861.00 vs support $40,629.00 (+5.5%)"
   ]
  },
  "news": {
@@ -62,16 +62,13 @@
    "Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
    "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
    "google news: Crypto collapse wipes out $200 billion in a day",
-   "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
-   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan"
+   "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Elon Musk agrees Bitcoin can recover from crash"
   ],
-  "Bottom talk": [
-   "google news: Bitcoin Market Bottom Analysis After 15% Drop"
-  ]
+  "Bottom talk": []
  },
  "history": [
   {
@@ -2723,6 +2720,96 @@
     "Capitulation": 5,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796485319,
+   "mvrv": 0.81,
+   "btc": 42475.0,
+   "sol": 54.6389,
+   "fund_btc": 10.95,
+   "fund_sol": 5.89,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 5,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796486272,
+   "mvrv": 0.808,
+   "btc": 42347.0,
+   "sol": 54.292,
+   "fund_btc": 10.95,
+   "fund_sol": 5.13,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796487225,
+   "mvrv": 0.803,
+   "btc": 42101.0,
+   "sol": 53.849,
+   "fund_btc": 10.95,
+   "fund_sol": 10.39,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796488172,
+   "mvrv": 0.81,
+   "btc": 42447.0,
+   "sol": 54.32,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796489138,
+   "mvrv": 0.818,
+   "btc": 42861.0,
+   "sol": 54.97,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Short squeeze / relief": 1
    }
   }
  ]

@@ -2370,3 +2370,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Operator +$14.93 today (meets $1); carry book +4.10/day avg. BRK.Bx attention LP already out.
 - Shadow segments: same two entry-timing rules qualify (left to owner). Postmortem blind spots (SLOP, Jellykit, Warren, Jesus) are older runners with no topic; no fix this cycle.
 - No change: not enough new evidence.
+
+## 2026-12-05 audit 16:48
+- Clean: audit.py no issues (stop-check gap check passes since the 13:48 timed() guard fix). No .py changes since 13:48 audit. Trader up (relaunched 15:4x on exit 3), tracker ran 16:05.
