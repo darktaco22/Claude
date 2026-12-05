@@ -268,3 +268,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 ## Owner 12-05: flat exits are a TEST, not a rule ("Don't make the rule permanent. Let's just test all these.")
 live_paper.FLAT arms (0=off, 1, 2, 4, 8h) rotate across new positions (NIO exempt); decisions.learn_short entries 'flat exit: ...'
 scores them. Propose a winner to the owner only with enough trades per arm; shadow variants keep running too.
+
+## Owner 12-05: keep collecting data; a trader learner comes later
+"I want to keep this running and collecting data. After enough has been collected I will add a learner for the traders like we
+have for the trend finder." Keep the A/B tests (entry signal/dip, flat exits 0/1/2/4/8h, strict trend watch, FRESH shadows,
+SOL-crash rules) running unchanged and logging; don't pick winners without the owner. Every closed trade keeps feat (arm tags,
+topic age, hold hours, exit reason) and finished shadows keep a thinned price path, so the future learner has its training data.
