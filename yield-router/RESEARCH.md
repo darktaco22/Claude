@@ -2358,3 +2358,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Fix: timed() calls _guard_tick() after every step (guard still limits itself to one check per 25s). Trader restarted.
 - No errors in the last 300 events or status.md; tracker ran 13:41. Code changed in 24h (headlines per topic, late-story test,
   guard ticks) reviewed: no money bugs. Impact: removes the remaining 30-60s stop delays on fast kinds.
+
+## 2026-12-05 14:03 trend lab
+- Since 11:03: Satoshi linked (+1,547%); 12 misses with no shared fresh story. Biggest: USAR "United States Asset Reserve"
+  +5,783% (no profile text, no news for "asset reserve"; like ACR "American Crypto Reserve" earlier: a recurring US-reserve
+  meme with no current story). No change: nothing to add or prove. Operator +$19.58 today (first $1 day since 12-04).
