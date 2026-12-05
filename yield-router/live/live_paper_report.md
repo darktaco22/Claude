@@ -1,24 +1,19 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 94.3 h. Updated 12-05 18:33 UTC.
+Started 12-01 20:14 UTC, running 97.3 h. Updated 12-05 21:33 UTC.
 
-**Value $854.03** (P&L -145.97 net of $0 deposits): working $295.00, banked $369.06, 5 open, lending interest $0.30. Closed trades 90, won 33 (37%), realized $-135.37.
+**Value $870.95** (P&L -129.05 net of $0 deposits): working $359.63, banked $377.80, 3 open, lending interest $0.31. Closed trades 93, won 35 (38%), realized $-133.48.
 Market: SOL $55.73 vs 20-day avg $70.54 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 19 legit coins, market cold; 984 narrative coins, 5 pass. Topics: bitcoin, openai, zcash, nvidia, warren buffett, quantum, trump, nidal hasan, binance, coinbase
+Last scan: 16 legit coins, market cold; 860 narrative coins, 4 pass. Topics: nidal hasan, starknet, nvidia, bitcoin, quantum, satoshi, zcash, coinbase, hyperliquid, openai
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| DOPE | lowcap | 12-04 22:49 | $38 | -3.8% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
-| VAULT | trend watch | 12-05 09:54 | $29 | -13.8% | trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAUL |
-| CLAUDIA | fast | 12-05 13:09 | $42 | +10.3% | fast theme 'AI wave (artificial intelligence)': Claudia [AI popstar ch |
-| NIO | nio | 12-05 14:44 | $43 | -11.5% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($56. |
-| LINK | narrative | 12-05 17:01 | $43 | +0.8% | topic 'chainlink' (mentions 'chainlink') [entry A/B: at the signal] |
+| DOPE | lowcap | 12-04 22:49 | $38 | +3.9% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
+| CLAUDIA | fast | 12-05 13:09 | $42 | +17.7% | fast theme 'AI wave (artificial intelligence)': Claudia [AI popstar ch |
+| QI | narrative | 12-05 20:47 | $43 | +0.9% | topic 'quantum' (mentions 'quantum') [entry A/B: at the signal] |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| TOYS | trend watch | 15.31h | $-22.73 | stop-loss -48% |
-| paws | narrative | 28.73h | $-2.67 | time limit 29h |
-| INFINITE | narrative | 25.41h | $+0.67 | time limit 25h |
 | QST | narrative | 24.03h | $-7.62 | time limit 24h |
 | SAPLING | lowcap | 19.07h | $+21.14 | trailing stop +47% |
 | GROKSIE | trend watch | 0.35h | $-11.76 | stop-loss -25% |
@@ -46,66 +41,69 @@ Last scan: 19 legit coins, market cold; 984 narrative coins, 5 pass. Topics: bit
 | INFINITE | narrative | 0.44h | $+10.20 | trailing stop +41% |
 | Huss | narrative | 2.53h | $+7.56 | trailing stop +20% |
 | Zpepe | trend watch | 0.29h | $-8.79 | stop-loss -20% |
+| VAULT | trend watch | 10.25h | $+8.39 | trailing stop +22% |
+| NIO | nio | 5.81h | $-6.84 | stop-loss -16% |
+| LINK | narrative | 4.01h | $+0.34 | flat after 4h (+1%, best +3%) |
 
 ## Events
 
-- 12-05 18:18 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +0.6% 5m, +38% 1h, mcap $147,154: liquidity $13,119 < $14,715, organic buys 1h $2,108 (need $2,943, >= sells $127)
-- 12-05 18:18 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +10% 1h, mcap $273,272: liquidity $16,530 < $27,327, top holders 45%, creator holds 16% of supply
-- 12-05 18:19 skip top story #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 2/3 (Bitcoin-native meme inscribed on Bitcoin, quantum-security a); +1.8% 5m, +10% 1h, mcap $164,275: lessons say top story buys lose
-- 12-05 18:19 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.5% 5m, +153% 1h, mcap $42,906: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:19 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +0.6% 5m, +38% 1h, mcap $147,154: liquidity $13,119 < $14,715, organic buys 1h $2,108 (need $2,943, >= sells $127)
-- 12-05 18:19 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +8.5% 5m, +13% 1h, mcap $282,801: liquidity $16,672 < $28,280, top holders 45%, creator holds 16% of supply
-- 12-05 18:20 skip viral X post: Nvidia - Backpack Securities (NVDA) linked post by @WatcherGuru 532,820 views / 6,900 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +-0% 5m, +1% 1h, mcap $2,681,254: mint authority on, freeze authority on, momentum (5m -0%, net buyers 3, 1h +1%), post is 4 days old (not news now)
-- 12-05 18:20 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +158% 1h, mcap $43,817: top holders 61%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:20 skip trend watch #5 'santa': SANTA (SANTA) narrative 1/3 (linker: Coin named SANTA, matching the Santa calendar topic ); +4.7% 5m, +1% 1h, mcap $377,104: liquidity $9,494 < $37,710
-- 12-05 18:20 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +12.3% 5m, +9% 1h, mcap $285,789: liquidity $16,920 < $28,579, top holders 45%, creator holds 16% of supply
-- 12-05 18:21 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +7.3% 5m, +162% 1h, mcap $44,431: top holders 61%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:21 skip trend watch #5 'santa': SANTA (SANTA) narrative 1/3 (linker: Coin named SANTA, matching the Santa calendar topic ); +3.9% 5m, +-0% 1h, mcap $373,989: liquidity $9,490 < $37,399
-- 12-05 18:21 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +12.0% 5m, +11% 1h, mcap $290,319: liquidity $16,959 < $29,032, top holders 45%, creator holds 16% of supply
-- 12-05 18:23 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +6.2% 5m, +171% 1h, mcap $46,020: top holders 61%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:23 skip trend watch #1 'bitcoin': Laura Sats (LAURA) narrative 1/3 (linker: Sats name, Bitcoin-native launchpad, Saylor launch p); +5.4% 5m, +-78% 1h, mcap $6,895: liquidity $2,134 < $5,000
-- 12-05 18:23 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +3.4% 5m, +4% 1h, mcap $148,150: liquidity $13,143 < $14,815, organic buys 1h $0 (need $2,963, >= sells $127)
-- 12-05 18:23 skip trend watch #5 'santa': SANTA (SANTA) narrative 1/3 (linker: Coin named SANTA, matching the Santa calendar topic ); +3.9% 5m, +-0% 1h, mcap $373,989: liquidity $9,397 < $37,399
-- 12-05 18:23 skip trend watch #2 'bitcoin': BITCOIN CTO (BTCTO) narrative 1/3 (named after trending topic 'bitcoin'); +4.8% 5m, +-61% 1h, mcap $14,618: liquidity $3,186 < $5,000
-- 12-05 18:23 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +4.8% 5m, +3% 1h, mcap $291,543: liquidity $16,978 < $29,154, top holders 45%, creator holds 16% of supply
-- 12-05 18:24 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +6.2% 5m, +165% 1h, mcap $46,392: top holders 61%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:24 skip trend watch #1 'bitcoin': Laura Sats (LAURA) narrative 1/3 (linker: Sats name, Bitcoin-native launchpad, Saylor launch p); +13.6% 5m, +-78% 1h, mcap $7,104: liquidity $2,232 < $5,000
-- 12-05 18:24 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +3.4% 5m, +4% 1h, mcap $148,150: liquidity $13,143 < $14,815, organic buys 1h $0 (need $2,963, >= sells $127)
-- 12-05 18:24 skip trend watch #5 'santa': SANTA (SANTA) narrative 1/3 (linker: Coin named SANTA, matching the Santa calendar topic ); +3.9% 5m, +-0% 1h, mcap $373,989: liquidity $9,397 < $37,399
-- 12-05 18:24 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +17% 1h, mcap $295,725: liquidity $17,046 < $29,572, top holders 45%, creator holds 16% of supply
-- 12-05 18:24 skip trend watch #10 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +4.4% 5m, +-24% 1h, mcap $31,373: lessons say trend watch buys lose
-- 12-05 18:26 pulse: new topic 'tim sweeney' (google news, x trends; rising)
-- 12-05 18:26 pulse: new topic 'jensen huang's' (bluesky, entertainment news; rising)
-- 12-05 18:26 pulse: new topic 'whitney purvis' (entertainment news, google news; noise)
-- 12-05 18:26 skip viral X post: Nidal Hasan (Nidal) linked post by @PeteHegseth 4,508,820 views / 55,558 likes "Correct."; +22% 5m, +30% 1h, mcap $33,307: top holders 40%, organic buys 1h $0 (need $1,500, >= sells $7), post is 58 days old (not news now)
-- 12-05 18:26 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +7.2% 5m, +170% 1h, mcap $47,389: top holders 60%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:26 skip trend watch #1 'bitcoin': Laura Sats (LAURA) narrative 1/3 (linker: Sats name, Bitcoin-native launchpad, Saylor launch p); +20.3% 5m, +-80% 1h, mcap $7,229: liquidity $2,212 < $5,000
-- 12-05 18:26 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +3.4% 5m, +-1% 1h, mcap $148,150: liquidity $13,143 < $14,815, organic buys 1h $0 (need $2,963, >= sells $127)
-- 12-05 18:26 skip trend watch #5 'santa': SANTA (SANTA) narrative 1/3 (linker: Coin named SANTA, matching the Santa calendar topic ); +3.9% 5m, +-0% 1h, mcap $373,989: liquidity $9,397 < $37,399
-- 12-05 18:26 skip trend watch #2 'bitcoin': BITCOIN CTO (BTCTO) narrative 1/3 (named after trending topic 'bitcoin'); +13.0% 5m, +-57% 1h, mcap $16,169: liquidity $3,420 < $5,000
-- 12-05 18:26 skip trend watch #10 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +3.1% 5m, +-29% 1h, mcap $31,411: lessons say trend watch buys lose
-- 12-05 18:27 skip viral X post: Amazon Inu (AI) linked post by @WatcherGuru 532,820 views / 6,900 likes "JUST IN: Amazon $AMZN to launch AI chip to compete with Nvid"; +1% 5m, +5% 1h, mcap $47,678: post is 4 days old (not news now)
-- 12-05 18:27 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +8.0% 5m, +176% 1h, mcap $48,322: top holders 60%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:27 skip trend watch #1 'bitcoin': Laura Sats (LAURA) narrative 1/3 (linker: Sats name, Bitcoin-native launchpad, Saylor launch p); +39.6% 5m, +-80% 1h, mcap $7,164: liquidity $2,284 < $5,000
-- 12-05 18:27 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +3.4% 5m, +-1% 1h, mcap $148,150: liquidity $13,143 < $14,815, organic buys 1h $0 (need $2,963, >= sells $127)
-- 12-05 18:27 skip trend watch #2 'bitcoin': BITCOIN CTO (BTCTO) narrative 1/3 (named after trending topic 'bitcoin'); +7.9% 5m, +-59% 1h, mcap $15,555: liquidity $3,326 < $5,000
-- 12-05 18:27 skip trend watch #9 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +3.9% 5m, +4% 1h, mcap $294,315: liquidity $17,155 < $29,431, top holders 45%, creator holds 16% of supply
-- 12-05 18:27 skip trend watch #10 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +7.3% 5m, +-31% 1h, mcap $32,254: lessons say trend watch buys lose
-- 12-05 18:29 skip viral X post: Polymarket PreStocks (POLYMARKET) linked post by @Polymarket 1,527,788 views / 2,844 likes "[named after] JUST IN: Leopold Aschenbrenner declares the Mo"; +2% 5m, +36% 1h, mcap $546,004: mint authority on, freeze authority on, top holders 44%, post is 7 days old (not news now)
-- 12-05 18:29 skip viral X post: Pois (Pois) linked post by @abyglebops 8,713,836 views / 291,032 likes "this image has been my little joke for like a week"; +10% 5m, +11% 1h, mcap $2,059,058: post is 437 days old (not news now)
-- 12-05 18:29 runner sweep: linked PQC +65% 6h (named after trending topic 'quantum'); BUFFVAULT +722% 6h (named after trending topic 'warren buffett')
-- 12-05 18:29 launch watch: Quantum inu (QINU) launched 12 min ago, named after #6 'quantum'
-- 12-05 18:29 skip top story #1 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 2/3 (Named for Bitcoin and the quantum-threat debate, but nothing); +0.5% 5m, +30% 1h, mcap $326,999: liquidity $18,218 < $32,700
-- 12-05 18:29 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +7.2% 5m, +178% 1h, mcap $48,774: top holders 60%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:29 skip trend watch #5 'AI wave (artificial intelligence)': Apogee (APOGEE) narrative 1/3 (linker: Multi-model AI chat app; rides the AI wave. (0.60)); +3.4% 5m, +-1% 1h, mcap $148,150: liquidity $13,143 < $14,815, organic buys 1h $0 (need $2,963, >= sells $127)
-- 12-05 18:29 skip trend watch #2 'bitcoin': BITCOIN CTO (BTCTO) narrative 1/3 (named after trending topic 'bitcoin'); +12.5% 5m, +-58% 1h, mcap $15,596: liquidity $3,339 < $5,000
-- 12-05 18:30 pulse: new topic 'involuntary manslaughter' (entertainment news, google news; noise)
-- 12-05 18:30 skip viral X post: Anime Bitcoin (ABTC) linked post by @elonmusk 0 views / 17,344 likes "@Bitcoin How much for some anime Bitcoin?"; +0% 5m, +1% 1h, mcap $11,419: organic buys 1h $0 (need $1,500, >= sells $0), post is 2409 days old (not news now)
-- 12-05 18:30 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +180% 1h, mcap $49,103: top holders 59%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:30 skip trend watch #2 'bitcoin': BITCOIN CTO (BTCTO) narrative 1/3 (named after trending topic 'bitcoin'); +11.2% 5m, +-57% 1h, mcap $16,027: liquidity $3,350 < $5,000
-- 12-05 18:31 tracker watchdog: last run 73 min ago, dispatched
-- 12-05 18:31 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +4.3% 5m, +179% 1h, mcap $49,629: top holders 59%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-05 18:32 scan #211: 19 legit coins, market cold; 984 narrative coins, 5 pass. Topics: bitcoin, openai, zcash, nvidia, warren buffett, quantum
-- 12-05 18:32 lead watch (7 coins): bro (bitcoin #1, narrative 2/3), QBTC (bitcoin #1, narrative 2/3), ZEC (zcash #3, narrative 3/3), Warren (warren buffett #5, narrative 2/3), BNB (binance #9, narrative 2/3), Huss (huss #19, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
-- 12-05 18:32 skip trend watch #6 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +0.2% 5m, +15% 1h, mcap $30,178: lessons say trend watch buys lose
-- 12-05 18:32 skip trend watch #7 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +4.6% 5m, +187% 1h, mcap $50,962: top holders 59%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-05 21:17 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.6% 5m, +12% 1h, mcap $109,621: organic buys 1h $0 (need $2,192, >= sells $0), creator holds 100% of supply
+- 12-05 21:17 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +58% 1h, mcap $195,835: liquidity $13,749 < $19,584, organic buys 1h $117 (need $3,917, >= sells $108)
+- 12-05 21:17 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +13.6% 5m, +3% 1h, mcap $14,766: liquidity $2,905 < $5,000
+- 12-05 21:19 tracker watchdog: last run 75 min ago, dispatched
+- 12-05 21:19 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.9% 5m, +12% 1h, mcap $109,845: organic buys 1h $0 (need $2,197, >= sells $0), creator holds 100% of supply
+- 12-05 21:19 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +5.1% 5m, +48% 1h, mcap $199,589: liquidity $13,712 < $19,959, organic buys 1h $117 (need $3,992, >= sells $108)
+- 12-05 21:19 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +15.2% 5m, +-7% 1h, mcap $14,818: liquidity $2,931 < $5,000
+- 12-05 21:20 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +12% 1h, mcap $110,568: organic buys 1h $0 (need $2,211, >= sells $0), creator holds 100% of supply
+- 12-05 21:20 skip trend watch #8 'quantum': Post-Quantum Lightning Network (PQLN) narrative 1/3 (named after trending topic 'quantum'); +3.9% 5m, +-21% 1h, mcap $23,087: liquidity $4,384 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-05 21:20 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +3.7% 5m, +-18% 1h, mcap $30,067: lessons say trend watch buys lose
+- 12-05 21:21 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +12% 1h, mcap $110,764: organic buys 1h $0 (need $2,215, >= sells $0), creator holds 100% of supply
+- 12-05 21:21 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +6.4% 5m, +-38% 1h, mcap $246,537: liquidity $15,821 < $24,654
+- 12-05 21:21 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +66% 1h, mcap $194,797: liquidity $13,564 < $19,480, organic buys 1h $88 (need $3,896, >= sells $108)
+- 12-05 21:21 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +4.6% 5m, +-0% 1h, mcap $15,444: liquidity $3,039 < $5,000
+- 12-05 21:21 skip trend watch #6 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +6.0% 5m, +-45% 1h, mcap $1,067,019: liquidity $35,601
+- 12-05 21:23 skip top story #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 2/3 (Bitcoin-native meme inscribed on Bitcoin, quantum-security a); +7.8% 5m, +-35% 1h, mcap $48,412: lessons say top story buys lose
+- 12-05 21:23 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +12% 1h, mcap $110,990: organic buys 1h $0 (need $2,220, >= sells $0), creator holds 100% of supply
+- 12-05 21:23 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +5.4% 5m, +-38% 1h, mcap $239,811: liquidity $15,706 < $23,981
+- 12-05 21:23 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +13.8% 5m, +10% 1h, mcap $16,367: liquidity $3,180 < $5,000
+- 12-05 21:23 skip trend watch #6 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +-45% 1h, mcap $1,083,866: liquidity $35,937
+- 12-05 21:24 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +12% 1h, mcap $111,422: organic buys 1h $0 (need $2,228, >= sells $0), creator holds 100% of supply
+- 12-05 21:24 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +5.5% 5m, +-40% 1h, mcap $239,107: liquidity $15,725 < $23,911
+- 12-05 21:24 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +9.7% 5m, +9% 1h, mcap $16,169: liquidity $3,123 < $5,000
+- 12-05 21:24 skip trend watch #8 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe pitch matches the qu); +4.8% 5m, +-13% 1h, mcap $20,340: liquidity $4,810 < $5,000
+- 12-05 21:24 skip trend watch #6 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +4.9% 5m, +-44% 1h, mcap $1,093,508: liquidity $36,085
+- 12-05 21:25 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +12% 1h, mcap $111,760: organic buys 1h $0 (need $2,235, >= sells $0), creator holds 100% of supply
+- 12-05 21:25 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +25% 1h, mcap $200,203: liquidity $13,726 < $20,020, organic buys 1h $85 (need $4,004, >= sells $78)
+- 12-05 21:25 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +19.9% 5m, +11% 1h, mcap $17,991: liquidity $3,362 < $5,000
+- 12-05 21:25 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +11.4% 5m, +-7% 1h, mcap $33,503: lessons say trend watch buys lose
+- 12-05 21:25 skip trend watch #8 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe pitch matches the qu); +4.8% 5m, +-13% 1h, mcap $20,340: liquidity $4,810 < $5,000
+- 12-05 21:25 skip trend watch #6 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +-43% 1h, mcap $1,088,938: liquidity $36,221
+- 12-05 21:27 skip top story #1 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 2/3 (Named for Bitcoin's 21M cap and orange meme; direct but no s); +5.8% 5m, +-25% 1h, mcap $65,539: lessons say top story buys lose
+- 12-05 21:27 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +12% 1h, mcap $111,966: organic buys 1h $0 (need $2,239, >= sells $0), creator holds 100% of supply
+- 12-05 21:27 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +10.1% 5m, +8% 1h, mcap $17,414: liquidity $3,262 < $5,000
+- 12-05 21:27 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +13.4% 5m, +-2% 1h, mcap $34,366: lessons say trend watch buys lose
+- 12-05 21:27 skip trend watch #8 'quantum': BunkerPad (BPAD) narrative 1/3 (linker: Quantum-resistant, quantum-safe pitch matches the qu); +4.8% 5m, +-13% 1h, mcap $20,340: liquidity $4,810 < $5,000
+- 12-05 21:27 skip trend watch #6 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +5.0% 5m, +-42% 1h, mcap $1,113,814: liquidity $36,521
+- 12-05 21:27 runner sweep: linked LIANG +154% 6h (named after trending topic 'justice'); NVIDIA +1053% 6h (named after trending topic 'nvidia')
+- 12-05 21:28 skip top story #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 2/3 (Bitcoin-native meme inscribed on Bitcoin, quantum-security a); +3.4% 5m, +-31% 1h, mcap $50,897: lessons say top story buys lose
+- 12-05 21:28 WATCH dip trend watch LIANG: signal at 8.36309e-05, buy at or under 6.69047e-05 (20% under its peak) within 12h - trend watch #31 'justice': Justice for Liang Jie Cai (LIANG) narrative 1/3 (named after trending topic 'justice'); +25.7
+- 12-05 21:28 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +11% 1h, mcap $112,116: organic buys 1h $0 (need $2,242, >= sells $0), creator holds 100% of supply
+- 12-05 21:28 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +75% 1h, mcap $192,866: liquidity $13,506 < $19,287, organic buys 1h $85 (need $3,857, >= sells $72)
+- 12-05 21:28 skip trend watch #8 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +10.1% 5m, +8% 1h, mcap $17,414: liquidity $3,262 < $5,000
+- 12-05 21:28 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +16.3% 5m, +-3% 1h, mcap $34,485: lessons say trend watch buys lose
+- 12-05 21:29 skip top story #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 2/3 (Bitcoin-native meme inscribed on Bitcoin, quantum-security a); +11.1% 5m, +-32% 1h, mcap $49,573: lessons say top story buys lose
+- 12-05 21:29 skip top story #1 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 2/3 (Named for Bitcoin's 21M cap and orange meme; direct but no s); +10.5% 5m, +-25% 1h, mcap $64,556: lessons say top story buys lose
+- 12-05 21:29 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +11% 1h, mcap $112,385: organic buys 1h $0 (need $2,248, >= sells $0), creator holds 100% of supply
+- 12-05 21:29 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +59% 1h, mcap $196,368: liquidity $13,643 < $19,637, organic buys 1h $85 (need $3,927, >= sells $72)
+- 12-05 21:29 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +15.3% 5m, +-1% 1h, mcap $35,277: lessons say trend watch buys lose
+- 12-05 21:31 launch watch: OpenAI | Official Team (Open AI) launched 11 min ago, named after #3 'openai'
+- 12-05 21:31 launch watch: OpenAI | Official Team (Open AI) launched 10 min ago, named after #3 'openai'
+- 12-05 21:31 launch watch: OpenAI | Official Team (Open AI) launched 10 min ago, named after #3 'openai'
+- 12-05 21:31 skip top story #1 'bitcoin': brohowtheFUCKDOBITCOINSWORK (bro) narrative 2/3 (Bitcoin-native meme inscribed on Bitcoin, quantum-security a); +8.2% 5m, +-36% 1h, mcap $47,971: lessons say top story buys lose
+- 12-05 21:31 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +12% 1h, mcap $112,619: organic buys 1h $0 (need $2,252, >= sells $0), creator holds 100% of supply
+- 12-05 21:31 skip trend watch #8 'quantum': Quantum Accelerationism (q/acc) narrative 1/3 (named after trending topic 'quantum'); +14.4% 5m, +-1% 1h, mcap $35,485: lessons say trend watch buys lose
+- 12-05 21:32 skip trend watch #10 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +11% 1h, mcap $112,700: organic buys 1h $0 (need $2,254, >= sells $0), creator holds 100% of supply
+- 12-05 21:32 skip trend watch #8 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +2.4% 5m, +36% 1h, mcap $194,107: liquidity $13,641 < $19,411, organic buys 1h $85 (need $3,882, >= sells $72)
+- 12-05 21:33 coin of the day: 'quantum resistant bitcoin' (theme 'bitcoin') is now a topic for 48h
+- 12-05 21:33 scan #219: 16 legit coins, market cold; 860 narrative coins, 4 pass. Topics: nidal hasan, starknet, nvidia, bitcoin, quantum, satoshi
+- 12-05 21:33 lead watch (5 coins): SWOLF (starknet #2, narrative 2/3), ZEC (zcash #7, narrative 2/3), LINK (chainlink #12, narrative 2/3), INFINITE (fortnite #14, narrative 2/3), Huss (huss #19, narrative 2/3)

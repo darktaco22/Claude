@@ -258,6 +258,9 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     p['feat'] = dict(feat or {}, kind=kind, cap_tier=(feat or {}).get('cap_tier') or (tags or {}).get('cap_tier'), hour=time.gmtime().tm_hour)
     if kind not in FLAT['exempt']: flat_arm(S, p)
     tp_ = p['feat'].get('topic'); tf_ = (S.get('topic_first') or {}).get(tp_)   # Homma (owner 12-03): where in the crowd's attention
+    if tp_ and not tf_:      # trend-watch sub-phrases ('quantum pepe', 'starknet wolf') are not topics themselves: age them by the
+        tw_ = set(re.findall(r'[a-z0-9]+', tp_.lower()))  # oldest listed topic whose words they contain ('quantum'); 12-05 cycle: 5 of the last 12 buys had no age
+        tf_ = min([v for k, v in (S.get('topic_first') or {}).items() if 0 < len(set(re.findall(r'[a-z0-9]+', k.lower()))) and set(re.findall(r'[a-z0-9]+', k.lower())) <= tw_], default=None)
     if tf_: p['feat']['topic_age_h'] = round((now() - tf_) / 3600, 1)            # cycle we buy: hours since the topic first appeared
     elif tp_: p['feat']['evergreen'] = True       # owner 12-03: evergreen themes (Elon, AI, gaming...) live on current attention, not age
     rule = segment_rule(tags) if kind == 'narrative' and tags else None

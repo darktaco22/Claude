@@ -1,20 +1,25 @@
 {
- "t": 1796492749.851847,
+ "t": 1796504941.7148647,
  "events": [
   {
-   "topic": "Fiona the hippo",
-   "event": "Cincinnati Zoo celebration of life for Fiona",
+   "topic": "Fiona Celebration of Life",
+   "event": "Cincinnati Zoo public celebration of life for Fiona the hippo",
+   "date": "2026-12-05"
+  },
+  {
+   "topic": "SEC Championship Game",
+   "event": "Texas vs. Georgia SEC title game, CFP seeding at stake",
    "date": "2026-12-05"
   },
   {
    "topic": "Avengers: Doomsday",
    "event": "Avengers: Doomsday theatrical release",
-   "date": "2026-12-18"
+   "date": "2026-12-19"
   },
   {
    "topic": "Dune: Part 3",
-   "event": "Dune: Part 3 theatrical release (Dunesday)",
-   "date": "2026-12-18"
+   "event": "Dune: Part 3 theatrical release, competing with Avengers",
+   "date": "2026-12-19"
   }
  ]
 }

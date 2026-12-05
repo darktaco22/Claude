@@ -2390,3 +2390,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-05 20:03 lab
 - Runner report unchanged; no fix candidate. Tracker 77 min old: dispatched. Operator +$5.32 today, carry book -$4.23. No change.
+
+## 2026-12-05 21:33 improvement cycle
+- Trades since 18:33: SELL VAULT +$3.23 (trail), NIO -$6.84 (stop), LINK +$0.34 (flat 4h); BUY QI $43 (quantum).
+- Measurement fix: trend-watch buys use sub-phrases (quantum pepe, starknet wolf) that are not in topic_first, so they had no topic_age_h and were marked evergreen; 5 of the last 12 buys were missing from the phase table. Now aged by the oldest listed topic whose words they contain (quantum pepe -> quantum). Only measurement, no trading change. Applies to new buys.
+- Operator $961.38 (today -$0.49); carry book $1,014.85 (+3.87/day, today -$7.23, now cbBTC-SOL LP); allocator $1,000.66 vs live SOL $391.79. BRK.Bx still out.
+- Segments: micro "pullback 10%" and mid "20% under peak, trail 10%" qualify; left to owner.
