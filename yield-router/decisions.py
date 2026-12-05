@@ -197,6 +197,10 @@ def learn_short(trades):
         if e and t.get('t_in', 0) >= 1796307000: E[e].append(t)   # from the A/B start (12-03 14:30 UTC)
     EV = [t for t in trades if (t.get('feat') or {}).get('evergreen')]   # owner 12-03: evergreen-theme buys, by result
     if EV: E['evergreen theme (any entry)'] = EV
+    for t in trades:                             # owner OK 12-05: shadow a stricter trend watch (narrative 2/3+ only); 12-04 trend-watch
+        if t.get('kind') == 'trend watch' and t.get('t_in', 0) >= 1796342400:   # buys went 0 for 6. From 12-04 00:00 UTC; measured only
+            st = (t.get('feat') or {}).get('strength') or 0
+            E['trend watch: strict keeps (2/3+)' if st >= 2 else 'trend watch: strict skips (under 2/3)'].append(t)
     entries = {k: dict(n=len(xs), won=round(sum(x['pnl'] > 0 for x in xs) / len(xs), 2), usd=round(sum(x['pnl'] for x in xs), 2))
                for k, xs in E.items()}
     return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, trades=len(trades))

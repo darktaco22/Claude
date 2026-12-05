@@ -256,3 +256,10 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   story) draws more buyers. TODO (next lab): record how many topics a coin links to (evergreen and fresh, e.g. Grok = Elon
   + AI) on every buy and shadow, learner table 'stack' (1 / 2 / 3+ themes, with or without a fresh story); propose sizing
   up stacked coins to the owner once the data shows it.
+
+## Owner 12-05: three SOL-crash-day rules approved ("I like all three ideas")
+- Unhedged LP books (trend_lp, fast/spread variants, unhedged_park, operator attention farm) take no new SOL-paired pool when SOL is
+  down >5% in 24h (carry_variants.SOL_DROP / sol_24h). The original 'unhedged' is exempt to keep its clean data.
+- Operator zone trades: no new longs when SOL is down >5% in 24h. SOL's own zone trades are exempt (owner: don't change SOL).
+- Stricter trend watch (narrative 2/3+) is shadowed only: decisions.learn_short entries split 'strict keeps' / 'strict skips'.
+  Backfilled from 12-04: strict would have skipped all 6 trend-watch buys (-$55.42). Propose enforcing once n >= 8 over 2+ days.

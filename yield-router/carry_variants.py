@@ -108,6 +108,27 @@ def _usd(pl, flip, quote, sol):
     return p * q, q
 
 
+SOL_DROP = 0.05   # owner OK 12-05: no new unhedged SOL-paired LP when SOL is down more than 5% in 24h (12-04: trend_lp -$37 on
+                  # SPCX-SOL and SOL-HYPE as SOL fell). The original 'unhedged' keeps its clean data (owner 12-04).
+_SOL24 = {}
+
+
+def sol_24h():
+    """SOL's 24h change from Hyperliquid hourly candles (cached per hour); None if unavailable."""
+    h = int(time.time()) // 3600
+    if h not in _SOL24:
+        end = int(time.time() * 1000)
+        d = CB._curl('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": "SOL", "interval": "1h",
+                                                          "startTime": end - 26 * 3600 * 1000, "endTime": end}})
+        try: _SOL24.clear(); _SOL24[h] = float(d[-1]['c']) / float(d[-25]['c']) - 1
+        except Exception: return None
+    return _SOL24[h]
+
+
+def sol_paired(c):
+    return c.get('quote') == 'SOL' or 'SOL' in c['name'].split('-')
+
+
 def _sol():
     import attention_lp; s = CB._pool(attention_lp.SOL_POOL)
     return float(s['current_price']) if s and s.get('current_price') else None
@@ -282,10 +303,12 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     dk = time.strftime('%Y-%m-%d', time.gmtime(now - 3600)); dpk = (B.get('day_peak') or {}).get(dk, 0)
     locked = V.get('day_lock', True) and dpk >= 5 and (B.get('days') or {}).get(dk, 0) < 0.5 * dpk   # the day lock would fire at once:
     # no entry (12-02 22:03: the fast farm re-entered PUMP-SOL after the 1h pause and the lock sold it the same step, costs twice)
+    sol_dn = not V['hedged'] and name != 'unhedged' and (sol_24h() or 0) < -SOL_DROP
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
-            and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))] \
+            and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
+            and not (sol_dn and sol_paired(c))] \
         if not V.get('block') and not locked and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
     for k in [k for k, r in RE.items() if now - r['t'] > 12 * 3600]: del RE[k]   # no dip within 12h: normal rules again

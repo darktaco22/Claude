@@ -140,8 +140,12 @@ def run(state, lend_apy):
             notes.append(f"[operator] {z['side']} {z['coin']} closed at {'target' if hit == z['tp'] else 'stop'} {hit:.6g}: ${pnl:+.2f}")
     # 3. new zone setups (10% of the book each, at most 3 open)
     held = {z['coin'] for z in O['zones']}
+    sol24 = CV.sol_24h()
     for s in ([] if O.get('derisk_until', 0) > now else zone_setups(P, load_supports(), held)):
         if len(O['zones']) >= ZONE['max_open']: break
+        if s['side'] == 'long' and s['coin'] != 'SOL' and sol24 is not None and sol24 < -CV.SOL_DROP:   # owner OK 12-05: no longs while
+            notes.append(f"[operator] skipped long {s['coin']} ({s['why']}): SOL {sol24:+.1%} in 24h")   # SOL is down >5% in 24h
+            continue                                   # (12-04 ETH long -$18.63); SOL's own trades unchanged (owner 12-04)
         margin = ZONE['frac'] * value(O)
         if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
         if O['cash'] < margin * 0.5: break

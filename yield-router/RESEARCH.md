@@ -2222,3 +2222,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Since 23:03: 14 runners linked, 34 true misses. The new SOL low (−18% in 24h, "Bitcoin's market cap falls under $1 trillion") produced crash-fear coins (PANIC 'Global Crypto Fear' +1,067%). Another cluster is the Martin Shkreli P=NP / P=BQP story (SHKRELI +616%, P=NIS, P=NP). Only P=BQP was linked, via news.
 - CHANGE (kept): theme_linker.crash_topics adds the topic 'crypto crash / market fear' when 2+ of today's topics carry crypto crash or fear headlines. Replay on the 42 missed runners: PANIC links at 0.85 (before: 0.6 to the generic crypto wave, which flips run to run). The without-run also linked Poop to nvidia at 0.6, a noise link at the threshold. False links: 40 top-traded non-runners, 11 linked, all defensible (cbBTC, HYPE, NVDAx, TRUMP, DJT, quantum coins), none to the crash topic. Trader restarted 02:10.
 - Next: the Shkreli cluster needs 'martin shkreli' as a topic. It is in news results but not in topics40. Check which feed carries it.
+
+## 12-05 ~02:40 — owner approved the three daily-review ideas
+- carry_variants: sol_24h() (Hyperliquid 1h candles, cached hourly) + SOL_DROP=0.05; unhedged variants except 'unhedged' skip
+  SOL-paired pool entries while SOL is down >5% in 24h. Mock: trend_lp picks ZEC-USDC over SPCX-SOL; unhedged unchanged. SOL now -17.4%.
+- longterm_operator: non-SOL zone longs skipped (logged) on SOL-down days; shorts and SOL trades unchanged.
+- decisions.learn_short: trend-watch strict split. Since 12-04 all 6 trend-watch buys were narrative 1/3: 1 won, -$55.42.
+- Trader restarted (bvkq3tmu4). Carry/operator changes take effect at the tracker's next hourly run.
