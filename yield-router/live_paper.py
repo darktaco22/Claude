@@ -308,14 +308,16 @@ def check_positions(S, flow_rows=None, only=None):
         reason = ((f'trailing stop {ret * 100:+.0f}%' if trail else 'stop at entry') if p['half'] and ret <= stop
                   else f'stop-loss {ret * 100:.0f}%' if ret <= stop
                   else f'+{ret * 100:.0f}% second target' if not trail and tp2 and ret >= tp2
-                  else f'time limit {age_h:.0f}h' if age_h >= p['max_h'] else None)
+                  else f'time limit {age_h:.0f}h' if age_h >= p['max_h']
+                  else f"flat after {FLAT['after_h']:.0f}h ({ret * 100:+.0f}%, best {p['peak'] * 100:+.0f}%)" if (
+                      p['kind'] not in FLAT['exempt'] and not p['half'] and age_h >= FLAT['after_h'] and p['peak'] < FLAT['peak'] and ret < FLAT['now'])
+                  else None)
         if not reason and p['kind'] == 'runner' and flow_rows is not None and age_h >= 1 and not p['half']:
             r = flow_rows.get(mint)
             if r is None or (r['flow']['1h']['ratio'] < 0.85 and r['flow']['6h']['ratio'] < 1.0): reason = 'organic buying faded'
         if reason: close_part(S, mint, 1.0, val, reason)
 
 
-SH = None
 
 
 def add_shadows(S, nar):
@@ -344,6 +346,11 @@ STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
 # (today's top runners: Warren 5,301, SLOP 7,794, Jellykit 2,472, all holding 0%); what can dump on us is supply the
 # creator still holds. Every buy path: creator holds <= 10% of supply (Jupiter devBalancePercentage; missing = 0%).
 CREATOR_MAX = 10.0
+# Owner 12-05 ("yes turn on sell if flat after 2h"): a coin that never reached +10% and is under +5% after 2h is sold before the
+# attention fades. Evidence: held >1h 36 trades -$104 (winners' median hold 0.6h); shadow replay on 98 paths: live -$204.52 vs
+# flat-2h -$86.51, better in both halves, 36 coins better / 14 worse. NIO keeps its own rules (owner's SOL-down coin).
+FLAT = dict(after_h=2.0, peak=0.10, now=0.05, exempt=('nio',))
+SH = None
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
 # something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic

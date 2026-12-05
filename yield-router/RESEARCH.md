@@ -2250,3 +2250,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   in both halves (+$18.16 vs -$5.37; -$104.67 vs -$199.16); better on 36 coins, worse on 14 (SMOOVE, SAPLING late runners); +$100.5
   without the best coin. Finished shadows now keep a thinned path for later studies.
 - Proposed to the owner: switch the live rule to "sell if flat after 2h". Not enforced yet.
+- 12-05 ~03:55 owner: turn it on. live_paper.FLAT live (NIO exempt); sold at once: three, OFFCUT, KNOTS, ACT.
