@@ -2217,3 +2217,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-05 audit 01:48
 - Clean. The trader is running, the tracker ran at 01:32, and there are no errors in the events or in status.md. Only the explained TOYS HIGH flag remains (the operator's 12-03 flag aged out).
 - New code checked live: unhedged and unhedged_park both left lending at 01:00 into ZEC-USDC, as expected once the day lock cleared. The twin is building its 24h book history (6 books), park_hist is capped at 25h, and park errors are caught and noted. No change. $ impact: none.
+
+## 2026-12-05 02:03 trend lab
+- Since 23:03: 14 runners linked, 34 true misses. The new SOL low (−18% in 24h, "Bitcoin's market cap falls under $1 trillion") produced crash-fear coins (PANIC 'Global Crypto Fear' +1,067%). Another cluster is the Martin Shkreli P=NP / P=BQP story (SHKRELI +616%, P=NIS, P=NP). Only P=BQP was linked, via news.
+- CHANGE (kept): theme_linker.crash_topics adds the topic 'crypto crash / market fear' when 2+ of today's topics carry crypto crash or fear headlines. Replay on the 42 missed runners: PANIC links at 0.85 (before: 0.6 to the generic crypto wave, which flips run to run). The without-run also linked Poop to nvidia at 0.6, a noise link at the threshold. False links: 40 top-traded non-runners, 11 linked, all defensible (cbBTC, HYPE, NVDAx, TRUMP, DJT, quantum coins), none to the crash topic. Trader restarted 02:10.
+- Next: the Shkreli cluster needs 'martin shkreli' as a topic. It is in news results but not in topics40. Check which feed carries it.

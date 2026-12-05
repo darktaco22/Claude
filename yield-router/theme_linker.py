@@ -241,6 +241,18 @@ def wave_topics(topics):
     return [dict(topic=w, sources=['wave of today\'s topics']) for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
 
 
+CRASH = re.compile(r'\b(crash\w*|plung\w*|liquidat\w*|falls? (?:under|below)|fears?|panic\w*|capitulat\w*|bloodbath|sell-?off|tumbl\w*)\b', re.I)
+CRYPTO = re.compile(r'\b(bitcoin|btc|crypto\w*|solana|sol|ethereum|eth|altcoins?|memecoins?)\b', re.I)
+
+
+def crash_topics(topics):
+    """12-05 lab: on a crash day (SOL -18% in 24h, 'Bitcoin's market cap falls under $1 trillion ... Liquidations',
+    'Crypto Security Fears Mount') the market fear itself is a story: PANIC 'Global Crypto Fear' ran +1,067% unlinked.
+    Becomes a topic when 2+ of today's topics carry crypto crash / fear headlines."""
+    n = sum(1 for t in topics if isinstance(t, dict) and CRASH.search(t.get('example') or '') and CRYPTO.search(t.get('example') or ''))
+    return [dict(topic='crypto crash / market fear', sources=['crash headlines in today\'s topics'])] if n >= 2 else []
+
+
 def calendar_topics(t=None):
     """Seasonal themes for this month and the next (coins launch ahead of the holiday)."""
     m = time.gmtime(t or time.time()).tm_mon
@@ -255,7 +267,7 @@ def _load():
 def link(coins, topics, min_conf=0.6):
     """coins: [dict(mint, sym, name)], topics: [dict(topic, sources, example)] or [str]. Returns {mint: (topic, conf, why)}."""
     C = _load(); out = {}; todo = []
-    topics = list(topics[:40]) + wave_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
+    topics = list(topics[:40]) + wave_topics(topics[:40]) + crash_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
     tkey = hashlib.sha1(json.dumps(sorted(t['topic'] if isinstance(t, dict) else t for t in topics)).encode()).hexdigest()[:10]
     for c in coins:
         k = f"{c['mint']}:{tkey}"
