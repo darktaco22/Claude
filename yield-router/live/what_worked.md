@@ -28,3 +28,9 @@ consistently bring in money." A decision kind earns more money only after severa
   by the 60 s trend watch before the run, bought at once instead of waiting for a 20% dip (it never dipped first).
 - What it teaches: the at-the-signal side of the entry A/B now leads (GROKAMI +$88.15 vs AI -$9.11, BUTTHOLE -$8.80,
   NIO -$6.68). Keep the A/B running to 20+ trades per side before deciding.
+
+## 2026-12-04 (UTC), written 12-05 01:24
+- Best: unhedged ANT-USDC LP +$45.55 (22h, $30.68 of it fees on the Anthropic story; the day profit lock sold before more giveback). Short-term SAPLING +$21.14 (news, trailing +47%, 19h). NIO +$12.92 and +$9.80 (SOL-down coin, trailing stops). Operator BTC short +$8.59 (support break, target hit).
+- Worst: TOYS −$22.73 (christmas dip entry, −48% stop during the trader outage). trend_lp SPCX-SOL −$19.06 and SOL-HYPE −$18.10 (unhedged SOL-quoted pools held 2–3h while SOL fell). Operator ETH long −$18.63 (stop: a long zone trade on a market-wide crash day). CLAUDIA −$16.79, EMMA −$14.37, SWOLF −$14.34 (trend-watch / fast buys stopped out).
+- Lesson: on a SOL crash day the hedged and fee books held up (spread3 +$9.42, fast_switch +$25.27, carry book +$17.53, operator +$18.18). Unhedged SOL-quoted pools and long trades lost. Short-term trend-watch buys lost 6 of 6.
+- Consistency so far: spread3 up 4/4 days (only book never down). NIO is 5/8 wins, +$42.20 (3 trading days). Not enough days yet to give any kind more money.

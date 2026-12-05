@@ -2207,3 +2207,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Mock test (26 hours, SOL −5%): parked with trend_lp at hour 13, then with the operator once SOL was −4.6% over 24h.
 - Caveat for the owner: the operator lost on 12-02 (−$25.91) and on 12-03 (−$34.25, SOL −2.7%), and gained on 12-04 (+$18.18). One good bearish day so far.
 - 01:20 refined (owner): no SOL-bearish rule. The twin parks with the one paper book that gained most over 24h (operator, carry book, allocator, spread3, fast_switch, trend_lp), chosen once per day, and only if that book's 24h gain is positive. Profit lock: once parked and up, any hour ending below the best value moves the cash to lending for the rest of the day; it also exits at −1% from where it parked. Marks are hourly, so one hour's give-back can still happen before the lock fires. Mock test: parked with the operator, locked +$25.37 (best +$27.62), re-parked the next day.
+
+## 2026-12-05 01:24 daily review
+- Actions: 8/8 recent runs succeeded. Trader running. decisions.py refreshed. The unhedged_park twin appears in the journal with unhedged's cloned history (expected).
+- 12-04 by book: short-term −$77.78 (closed), operator +$18.18, carry book +$17.53, fast_switch +$25.27, spread3 +$9.42, trend_lp +$1.68 (two SOL-quoted pool losses offset), unhedged −$12.16 on the day (its ANT exit realized +$45.55).
+- Trend finder: Hanukkah calendar added; runner sweep miss-logging fixed and batch overflow retried; first clean count 15 linked / 12 missed (misses share no story).
+- Ideas for the owner: (1) trend_lp/unhedged: skip SOL-quoted pools, or add the SOL short hedge, when SOL is down >5% in 24h; (2) operator: no long zone trades when SOL is down >5% in 24h; (3) short-term trend-watch buys went 0/6 on 12-04: shadow a stricter variant (narrative 2/3+) before changing anything.
