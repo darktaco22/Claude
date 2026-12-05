@@ -2300,3 +2300,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ETH and JUP zone shorts marked against us (ETH 1390 -> 1410, JUP 0.1856 -> 0.1925); SOL short still in profit. Stops intact.
 - Stop-check gap max over the last hour 53.9s (under the 60s flag): the guard() fix holds. Code changed in 24h (segment-report
   fix, flat A/B, SOL filters) reviewed earlier: no money risk. Clean.
+
+## 2026-12-05 08:03 trend lab
+- Since 05:03: 1 runner linked (BUICED +1,034%, Buffett pun), 16 missed. Checked the two that looked like stories: LIANG ("Justice for
+  Liang Jie Cai", NYC subway attack victim, news 12-04 20:22) and ACR (American Crypto Reserve, coin-review articles only). LIANG
+  ran 11h after the story (past the 6h fresh rule); ACR has no news. Others: Safemoon revival, more P= joke coins (story 12h old).
+- No change: no single fresh story behind the misses, so nothing to add or prove. Buy: CLAUDIA fast 'santa claudia' 06:53.
