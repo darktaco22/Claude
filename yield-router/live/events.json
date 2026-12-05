@@ -1,15 +1,10 @@
 {
- "t": 1796426614.607339,
+ "t": 1796437973.050967,
  "events": [
   {
-   "topic": "Fiona the Hippo",
-   "event": "Celebration of life at Washington Park, Cincinnati, 11 a.m.",
+   "topic": "Fiona the hippo",
+   "event": "Celebration of life at Washington Park, 11 a.m.",
    "date": "2026-12-05"
-  },
-  {
-   "topic": "Jensen Huang testimony",
-   "event": "Closed-door House Intelligence Committee hearing",
-   "date": "2026-12-10"
   }
  ]
 }
