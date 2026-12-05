@@ -2333,3 +2333,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Impact: stop fills past the stop cost ~$78 over 12-03..05 before guard(); this removes the remaining 30-60s gaps.
 - HIGH TOYS: the known 12-04 case (ages out of the 24h window). No errors in the last 300 events. Code changed in 24h: the
   late-story test (owner) and the segment-report fix; no money bugs found. Trader restarted 10:5x.
+
+## 2026-12-05 11:03 trend lab: more headlines per topic for the linker
+- Biggest miss since 08:03: No Freeze (+4,011%) / Freeze (+493%) on the "freeze Satoshi's coins against quantum theft" debate
+  (Saylor 12-04, Tether/Strive replies). Topics had bitcoin/quantum/satoshi but the linker saw only one example headline each.
+- Change: narrative_scan.topics() keeps up to 4 distinct news headlines per topic ('heads'); live_paper.topics40 carries them;
+  theme_linker shows them next to each topic.
+- Test (same 40 topics, before/after): 47 missed runners from the last 8h linked 4 -> 6 (both No Freeze mints -> 'satoshi'),
+  40 top-traded non-runners 11 -> 11 links (identical set: cbBTC, ZEC, HYPE, SPCX, NVDAx, TRUMP, TBTC... real tokens of the topic).
+  Kept. Trader restarted 11:3x. Trades since 08:03: SELL CLAUDIA -$5.49 (flat after 4h arm), BUY ZEC narrative $42 (late-story test).

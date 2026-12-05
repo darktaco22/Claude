@@ -276,8 +276,9 @@ def link(coins, topics, min_conf=0.6):
         else: todo.append(c)
     if not todo: return out
     os.makedirs(ROOM, exist_ok=True)
-    tl = '\n'.join(f"- {t['topic']} ({', '.join(t.get('sources', [])[:4])}){': ' + t['example'][:80] if t.get('example') else ''}" if isinstance(t, dict) else f'- {t}'
-                   for t in topics)
+    tl = '\n'.join(f"- {t['topic']} ({', '.join(t.get('sources', [])[:4])}){': ' + t['example'][:80] if t.get('example') else ''}"
+                   + ''.join(f" | {h[:90]}" for h in (t.get('heads') or [])[:4] if h != t.get('example'))   # 12-05: other headlines carry sub-stories
+                   if isinstance(t, dict) else f'- {t}' for t in topics)
     names = {t['topic'] if isinstance(t, dict) else t for t in topics}
     for i in range(0, len(todo), 15):
         batch = todo[i:i + 15]

@@ -1188,7 +1188,7 @@ def scan(S, pre=None):
             event(S, 'leaders error: ' + traceback.format_exc().strip().splitlines()[-1])
     lead_topics = [v['name'] for v in S['leaders'].values()]          # coins of the day: spin-offs ('SI Claudia') match them
     S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]] + lead_topics)
-    S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', '')) for t in nar['topics'][:40]]
+    S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', ''), heads=t.get('heads', [])[:4]) for t in nar['topics'][:40]]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
     S['sched'] = {t['topic']: t['event']['date'] for t in nar['topics'][:40] if t.get('event')}   # topics with an event in 72h

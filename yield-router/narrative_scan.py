@@ -206,14 +206,16 @@ def learned():
 
 
 def topics():
-    src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0])
+    src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0]); news_heads = collections.defaultdict(list)
     ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
     def mood(p, text):
         tone[p][0] += len(NEG.findall(text)); tone[p][1] += len(POS.findall(text))
         for w in re.findall(r"[a-z][a-z0-9\-]{3,}", text.lower()):
             if w not in STOP and w not in p.split(): ctx[p][w] += 1
     for s, title, full in SS.news_items():
-        for p in phrases(title): src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, full)
+        for p in phrases(title):
+            src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, full)
+            if title[:110] not in news_heads[p] and len(news_heads[p]) < 4: news_heads[p].append(title[:110])   # 12-05: sub-stories (bitcoin -> 'freeze Satoshi's coins') for the linker
     for ch, post in SS.telegram_posts():
         for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
     for feed, text in extra_feeds():
@@ -294,7 +296,7 @@ def topics():
         neg, pos = tone[p]
         if len(fams) >= 2 or count[p] >= 3 or 'know your meme' in s or 'runner words' in s:   # a newly confirmed meme counts on its own
             related = [w for w, k in ctx[p].most_common(12) if w not in COMMON_CTX][:6]
-            ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''), posts=posts[p],
+            ranked.append(dict(topic=p, score=round(score, 1), sources=sorted(s), families=sorted(fams), mentions=count[p], example=example.get(p, ''), heads=news_heads.get(p, [])[:4], posts=posts[p],
                                viral_meme='know your meme' in s or posts[p] >= 1e5, velocity=round(velocity[p], 1),
                                negative=neg > pos, tone=f'{pos} positive / {neg} negative words', related=related))
     try:                                   # scheduled events in the next 72h (trend_pulse.events, 12-02): boost or add their topic
