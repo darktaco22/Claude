@@ -1324,7 +1324,9 @@ def main():
         try:
             deposit(S); T = {}; L0 = time.time()
             def timed(name, fn, *a):
-                t1 = time.time(); r = fn(*a); T[name] = round(time.time() - t1, 1); return r
+                t1 = time.time(); r = fn(*a); T[name] = round(time.time() - t1, 1)
+                _guard_tick()                                # audit 13:48: 66s gaps from several 5-15s steps in a row; stops after every step (rate-limited to 25s)
+                return r
             if now() - S['last_scan'] >= SCAN_MIN * 60 and job is None:   # start a scan in the background
                 job = dict(res=None, err=None)
                 def _run(j=job):

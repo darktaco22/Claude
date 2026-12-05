@@ -2351,3 +2351,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fast_switch +$10.33, spread3 +$6.24, trend_lp -$7.39. ZEC story back to 11.5/11.5; unhedged -2.4% (no take-profit).
 - Misses since 11:03: more P= joke coins (P=NP story 16h old, blocked as crowd phase anyway), PARK, LPASS: no shared story.
 - Segments: same two entry-timing rules qualify; owner decides. No change: not enough evidence.
+
+## 2026-12-05 audit 13:48
+- MED: stop gap 66s again (12:59, right after the 12:58 relaunch). Root cause: the guard ran only around viral/runner/launch
+  watch; scan apply (12.5s), fast watch (8.5s), pulse and the other steps before them run back to back with no stop check.
+  Fix: timed() calls _guard_tick() after every step (guard still limits itself to one check per 25s). Trader restarted.
+- No errors in the last 300 events or status.md; tracker ran 13:41. Code changed in 24h (headlines per topic, late-story test,
+  guard ticks) reviewed: no money bugs. Impact: removes the remaining 30-60s stop delays on fast kinds.
