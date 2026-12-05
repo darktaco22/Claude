@@ -1,36 +1,36 @@
 {
- "t": 1796506265,
+ "t": 1796510922,
  "market": {
   "BTC": {
-   "px": 43629.0,
-   "prev": 48016.0,
+   "px": 43309.0,
+   "prev": 47425.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0738,
+   "vs_support": 0.066,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1336.5,
-   "prev": 1507.3,
+   "px": 1328.7,
+   "prev": 1472.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 56.913,
-   "prev": 61.314,
-   "funding": 10.95,
+   "px": 56.556,
+   "prev": 60.174,
+   "funding": 9.35,
    "support": 50.3834,
-   "vs_support": 0.1296,
+   "vs_support": 0.1225,
    "next": 50.3834
   },
   "fng": 9,
-  "realized": 52426,
-  "realized_date": "2026-12-03",
+  "realized": 52059,
+  "realized_date": "2026-12-04",
   "mvrv": 0.832
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.832 (BTC $43,629 vs realized $52,426)"
+   "MVRV 0.832 (BTC $43,309 vs realized $52,059)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,18 +46,17 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.91 vs support $50.38 (+13.0%)"
+   "SOL $56.56 vs support $50.38 (+12.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,629.00 vs support $40,629.00 (+7.4%)"
+   "BTC $43,309.00 vs support $40,629.00 (+6.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "Decrypt: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels",
    "google news: Crypto collapse wipes out $200 billion in a day",
    "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
    "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion",
@@ -66,11 +65,10 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
-   "google news: Elon Musk agrees Bitcoin can recover from crash"
+   "google news: Elon Musk agrees Bitcoin can recover from crash",
+   "google news: Solana or Ethereum: Which Crypto Could Recover Faster After a 70% Crash?"
   ],
-  "Bottom talk": [
-   "google news: Bitcoin Market Bottom Analysis After 15% Drop"
-  ]
+  "Bottom talk": []
  },
  "history": [
   {
@@ -3143,6 +3141,92 @@
     "Capitulation": 5,
     "Short squeeze / relief": 2,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796507198,
+   "mvrv": 0.842,
+   "btc": 43809.0,
+   "sol": 57.321,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 5,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796508131,
+   "mvrv": 0.841,
+   "btc": 43775.0,
+   "sol": 57.272,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 5,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796509043,
+   "mvrv": 0.837,
+   "btc": 43595.0,
+   "sol": 56.83,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796510004,
+   "mvrv": 0.838,
+   "btc": 43621.0,
+   "sol": 56.833,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796510922,
+   "mvrv": 0.832,
+   "btc": 43309.0,
+   "sol": 56.556,
+   "fund_btc": 10.95,
+   "fund_sol": 9.35,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 3
    }
   }
  ]

@@ -262,7 +262,7 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
         tw_ = set(re.findall(r'[a-z0-9]+', tp_.lower()))  # oldest listed topic whose words they contain ('quantum'); 12-05 cycle: 5 of the last 12 buys had no age
         tf_ = min([v for k, v in (S.get('topic_first') or {}).items() if 0 < len(set(re.findall(r'[a-z0-9]+', k.lower()))) and set(re.findall(r'[a-z0-9]+', k.lower())) <= tw_], default=None)
     if tf_: p['feat']['topic_age_h'] = round((now() - tf_) / 3600, 1)            # cycle we buy: hours since the topic first appeared
-    elif tp_: p['feat']['evergreen'] = True       # owner 12-03: evergreen themes (Elon, AI, gaming...) live on current attention, not age
+    elif tp_: p['feat'].pop('topic_age_h', None); p['feat']['evergreen'] = True   # audit 22:48: callers default a missing topic to age 0 ('birth'); owner 12-03: evergreen themes (Elon, AI, gaming...) live on current attention, not age
     rule = segment_rule(tags) if kind == 'narrative' and tags else None
     if rule:
         sg, name, V = rule
@@ -475,6 +475,7 @@ def runner_sweep(S):
     toks = {t['id']: t for t in (d if isinstance(d, list) else []) if isinstance(t, dict) and t.get('id')}
     miss = [m for m in dict.fromkeys(cand) if m not in toks]
     for i in range(0, len(miss), 50):
+        _guard_tick()   # audit 22:48: runner sweep took 31s with no stop check
         d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(miss[i:i + 50]), 15)
         for t in d if isinstance(d, list) else []:
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
@@ -484,6 +485,7 @@ def runner_sweep(S):
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
     st = S.get('fast_stems') or {}; found = []; unl = []
     for m, t in toks.items():
+        _guard_tick()
         s6, s1 = (t.get('stats6h') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         name, sym = t.get('name') or '', t.get('symbol') or ''
         if m in seen or m in SM or m in S['positions'] or (t.get('mcap') or 0) < SWEEP['min_mcap']: continue

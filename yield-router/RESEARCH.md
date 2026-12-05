@@ -2396,3 +2396,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Measurement fix: trend-watch buys use sub-phrases (quantum pepe, starknet wolf) that are not in topic_first, so they had no topic_age_h and were marked evergreen; 5 of the last 12 buys were missing from the phase table. Now aged by the oldest listed topic whose words they contain (quantum pepe -> quantum). Only measurement, no trading change. Applies to new buys.
 - Operator $961.38 (today -$0.49); carry book $1,014.85 (+3.87/day, today -$7.23, now cbBTC-SOL LP); allocator $1,000.66 vs live SOL $391.79. BRK.Bx still out.
 - Segments: micro "pullback 10%" and mid "20% under peak, trail 10%" qualify; left to owner.
+
+## 2026-12-05 audit 22:48
+- MED: fast stops still waited up to 60s; runner sweep (31s) had no stop check during its Jupiter search batches and per-coin linking. Fix: _guard_tick() per batch and per coin. Restarted. Impact ~$1-2 per late stop.
+- Measurement bias found: fast/lowcap callers set topic_age_h from topic_first.get(topic, now()), so topics not in topic_first got age 0 and landed in "birth". 10 of the 21 birth trades are exactly 0h (net -$17.43); real birth (11 trades) is about +$26. buy() now drops the default age when the topic has no first-seen time (evergreen). No trading rule touched.
