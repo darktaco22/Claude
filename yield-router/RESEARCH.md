@@ -2292,3 +2292,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   rules in the owner's entry signal vs dip test; not set in plan.json (owner 12-05: keep tests running, owner picks winners).
 - Long-term: operator $952.33 (12-05 -$9.48), carry book $1,014.56 (12-05 -$7.51); best experiment unhedged/unhedged_park +$23.91/day.
 - Post-mortem blind spots unchanged (Jellykit, Jesus, Warren, VIDA...); Pois skipped correctly (linked X post is 437 days old).
+
+## 2026-12-05 audit 07:48
+- Trader running (relaunched 06:39 after its 2h chunk); tracker ran 07:20. No errors in the last 300 events or status.md.
+- HIGH TOYS -48% stop fill: the known 12-04 slow-stop case (fixed by guard() at 04:00), still inside the 24h window.
+- HIGH operator 12-05 -$10.81: market moves, not a bug. NVDA trend long stopped at 01:00 (-$7.19, opened before the SOL>0 rule);
+  ETH and JUP zone shorts marked against us (ETH 1390 -> 1410, JUP 0.1856 -> 0.1925); SOL short still in profit. Stops intact.
+- Stop-check gap max over the last hour 53.9s (under the 60s flag): the guard() fix holds. Code changed in 24h (segment-report
+  fix, flat A/B, SOL filters) reviewed earlier: no money risk. Clean.
