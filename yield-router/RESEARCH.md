@@ -2342,3 +2342,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Test (same 40 topics, before/after): 47 missed runners from the last 8h linked 4 -> 6 (both No Freeze mints -> 'satoshi'),
   40 top-traded non-runners 11 -> 11 links (identical set: cbBTC, ZEC, HYPE, SPCX, NVDAx, TRUMP, TBTC... real tokens of the topic).
   Kept. Trader restarted 11:3x. Trades since 08:03: SELL CLAUDIA -$5.49 (flat after 4h arm), BUY ZEC narrative $42 (late-story test).
+
+## 2026-12-05 12:33 improvement cycle
+- Trades since 09:33: SELL CLAUDIA -$5.49 (flat 4h arm); BUY ZEC narrative $42 (late-story test, topic 70h); BUY Warren (late,
+  Buffett) -> SELL flat after 1h -$7.39; BUY SWOLF and VAULT (trend watch). Open: DOPE, NIO, SWOLF, VAULT, ZEC.
+- Phases: birth 20 -$1.23 (50%), rising 1, crowd 18 -$139.94 (skipped by rule), late 2 -$0.09 (test just started).
+- Long-term: operator $962.06 (today +$0.22), carry book $1,012.02 (today -$10.06), unhedged/park $1,065.73 +$19.24/day,
+  fast_switch +$10.33, spread3 +$6.24, trend_lp -$7.39. ZEC story back to 11.5/11.5; unhedged -2.4% (no take-profit).
+- Misses since 11:03: more P= joke coins (P=NP story 16h old, blocked as crowd phase anyway), PARK, LPASS: no shared story.
+- Segments: same two entry-timing rules qualify; owner decides. No change: not enough evidence.

@@ -1,25 +1,10 @@
 {
- "t": 1796459793.0384672,
+ "t": 1796470663.0496724,
  "events": [
   {
    "topic": "Fiona the hippo",
-   "event": "Public celebration of life in Washington Park, Cincinnati",
+   "event": "Celebration of life at Washington Park, Cincinnati",
    "date": "2026-12-05"
-  },
-  {
-   "topic": "SpaceX Boca Chica meeting",
-   "event": "Meeting on sale of Boca Chica State Park to SpaceX",
-   "date": "2026-12-11"
-  },
-  {
-   "topic": "Avengers: Doomsday",
-   "event": "Film hits theaters",
-   "date": "2026-12-18"
-  },
-  {
-   "topic": "Dune: Part Three",
-   "event": "Film releases, competing with Avengers: Doomsday for IMAX",
-   "date": "2026-12-18"
   }
  ]
 }
