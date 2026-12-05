@@ -198,7 +198,16 @@ def segment_report(path=RESULTS, min_n=20):
         out.append(f"{sg}  (n={len(sub)})")
         for n in VARIANTS:
             a, b = avg(A, n), avg(B, n)
-            ok = len(sub) >= min_n and n != live and a > avg(A, live) and b > avg(B, live)
+            # 12-05 fix: judge each rule only on signals that carry it (rules added later had an empty first half
+            # scored as 0% and 'beat' a losing live rule), compare with the live rule on those same signals,
+            # and drop the single best coin so one runner can't carry it
+            own = [r for r in sub if n in r['results'] and live in r['results']]
+            hh = len(own) // 2; oA, oB = own[:hh], own[hh:]
+            ok = (n != live and len(own) >= min_n and avg(oA, n) > avg(oA, live) and avg(oB, n) > avg(oB, live))
+            if ok:
+                gain = {}
+                for r in own: gain[r['sym']] = gain.get(r['sym'], 0) + r['results'][n][0] - r['results'][live][0]
+                ok = sum(gain.values()) - max(gain.values()) > 0
             if ok and (sg not in best or a + b > best[sg][1]): best[sg] = (n, a + b)
             out.append(f"   {n:38} avg {avg(sub, n) * 100:+6.1f}%   halves {a * 100:+6.1f}% / {b * 100:+6.1f}%" + ('   QUALIFIES' if ok else ''))
     return '\n'.join(out), {k: v[0] for k, v in best.items()}

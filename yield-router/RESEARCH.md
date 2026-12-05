@@ -2280,3 +2280,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Proof: linked 131 missed runners since 12-04 18:00 with and without the sub-stories: 20 links both ways, no gain, no new false
   links. The P=NP riffs (B=LLS, i=nu, Pcoin) carry no text to link on, and the story is 9h old now (past FRESH 6h).
 - Not wired into the live scan (rule: keep only what catches more). Next lab: run drill_down while a story is young and compare.
+
+## 2026-12-05 06:33 improvement cycle
+- Trades since 03:33: GROKSIE trend watch 03:49 -> flat after 1h -$0.24; TAO narrative 04:05 -> flat after 2h +$0.38. Open: DOPE (lowcap), NIO.
+- Crowd phases: birth n=19 +$4.26 (53% won); rising n=1; crowd (6-24h) n=18 -$139.94 (17% won, 12 coins), already blocked by the
+  owner's 6h fresh-story rule; late n=1.
+- Bug fixed in shadow.segment_report: rules added later (flat-exit arms) had an empty first half scored as 0% and "beat" the losing
+  live rule, so all four flat arms showed QUALIFIES on micro caps. Each rule is now judged only on signals that carry it, against
+  the live rule on those same signals, and must still win with its best coin removed (the task's "not one coin" rule was not coded).
+- After the fix: micro caps 'pullback 10% then live rule' and small caps 'buy 20% under the peak' qualify. These are entry-timing
+  rules in the owner's entry signal vs dip test; not set in plan.json (owner 12-05: keep tests running, owner picks winners).
+- Long-term: operator $952.33 (12-05 -$9.48), carry book $1,014.56 (12-05 -$7.51); best experiment unhedged/unhedged_park +$23.91/day.
+- Post-mortem blind spots unchanged (Jellykit, Jesus, Warren, VIDA...); Pois skipped correctly (linked X post is 437 days old).
