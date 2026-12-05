@@ -2229,3 +2229,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - longterm_operator: non-SOL zone longs skipped (logged) on SOL-down days; shorts and SOL trades unchanged.
 - decisions.learn_short: trend-watch strict split. Since 12-04 all 6 trend-watch buys were narrative 1/3: 1 won, -$55.42.
 - Trader restarted (bvkq3tmu4). Carry/operator changes take effect at the tracker's next hourly run.
+- 12-05 owner: "Only long when sol is positive too." Operator non-SOL zone longs now need SOL's 24h change > 0 (was > -5%).
