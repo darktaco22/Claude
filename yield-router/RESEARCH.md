@@ -2269,3 +2269,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - New audit checks: stop-check gap > 60 s (MED, names the slowest steps); plan total jumping >1.5x / <0.67x in an hour (HIGH).
 - Open: a 66 s stop-check gap was seen after the guard, so one step still blocks ~60 s on its own; the fixed stats will name it.
   $ impact: none new tonight; the stop lag cost ~$78 historically.
+
+## 12-05 05:03 trend lab — topic drill-down (tried, not wired in)
+- Miss: Shkreli's 'OpenAI revealed P=BQP' claim (12-04 20:05, Crypto Briefing, Yahoo, TradingView, Digg...) never became a topic;
+  our 49 general news items, Google News crypto/tech searches, Cointelegraph and Decrypt did not carry it. A Google News search
+  on our own topic 'openai' did (4 Shkreli, 10 BQP headlines).
+- Built narrative_scan.drill_down(parents): top-8 topics -> Google News 12h search -> names carried by 3+ publishers, capitalised
+  inside sentence-case headlines (drops 'delays', 'testimony'), not common words; first_t = earliest headline (fresh clock).
+  Output now: waltz (Mike Waltz press secretary, 1.6h), billie (Holiday pardon), bqp, alice huang, lutnick, nsa, ipo...
+- Proof: linked 131 missed runners since 12-04 18:00 with and without the sub-stories: 20 links both ways, no gain, no new false
+  links. The P=NP riffs (B=LLS, i=nu, Pcoin) carry no text to link on, and the story is 9h old now (past FRESH 6h).
+- Not wired into the live scan (rule: keep only what catches more). Next lab: run drill_down while a story is young and compare.

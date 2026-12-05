@@ -13,7 +13,7 @@
      Jupiter organic score >= 30; >= 15 organic buyers in 6h; organic buys >= sells (1h or 6h).
 Usage: python3 narrative_scan.py   (prints topics and qualifying coins; snapshot -> tracker_data/narrative_snapshots.jsonl)
 """
-import json, os, re, sys, time, collections, datetime as dt, html
+import json, os, re, sys, time, collections, datetime as dt, html, urllib.parse
 import social_scan as SS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -121,6 +121,42 @@ def extra_feeds():
         x = SS.get(url, js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
             yield 'gaming news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip()
+
+
+PUBLISHERS = set('yahoo times post journal reuters bloomberg cnbc cnn bbc guardian forbes fortune barron barrons wsj fool motley axios politico verge wired tribune herald gazette daily weekly magazine coindesk cointelegraph decrypt'.split())
+
+
+def drill_down(parents, n=8, per=5, min_pubs=3):
+    """Trend lab 12-05: the story INSIDE a trending topic. Our feeds had 'openai' and 'quantum', but not Martin Shkreli's
+    'OpenAI revealed P=BQP' claim (12-04 20:05, a dozen outlets), and the P=NP joke coins ran unlinked (P=NIS +25,900%,
+    B=LLS, Polynomial Coin, i=nu). For the top-n topics, Google News search (last 12h) -> names / terms carried by 3+
+    publishers that are not common words. first_t = the earliest of those headlines, so the fresh-story clock starts at
+    the story, not when we found it."""
+    import email.utils
+    out, seen = [], set(parents)
+    for parent in parents[:n]:
+        try:
+            x = SS.get('https://news.google.com/rss/search?q=%22' + urllib.parse.quote(parent) + '%22+when:12h&hl=en-US&gl=US&ceid=US:en', js=False) or ''
+        except Exception:
+            continue
+        pubs = collections.defaultdict(set); ex = {}; first = {}; named = set()
+        for t, d, src in re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>.*?<source[^>]*>(.*?)</source>', x, re.S):
+            t = html.unescape(t).rsplit(' - ', 1)[0]
+            ws_ = re.findall(r"[A-Za-z][A-Za-z0-9'=\-]+", t)
+            if ws_ and sum(w[0].isupper() for w in ws_[1:]) <= 0.4 * max(1, len(ws_) - 1):   # sentence-case headline: its capitalised
+                named |= {re.sub(r"['’]s$", '', w.lower()) for w in ws_[1:] if w[0].isupper()}   # words are names ('Shkreli'), not 'Delays'
+            try: ts = email.utils.parsedate_to_datetime(d).timestamp()
+            except Exception: ts = time.time()
+            for ph in phrases(t):
+                ws = ph.split()
+                if ph in parent or parent in ph or any(w in STOP or w in COMMON or w in PUBLISHERS for w in ws) or len(ph) < 3: continue
+                pubs[ph].add(src); ex.setdefault(ph, t); first[ph] = min(first.get(ph, ts), ts)
+        best = sorted((p_ for p_ in pubs if len(pubs[p_]) >= min_pubs and p_ not in seen and all(w in named for w in p_.split())), key=lambda p_: -len(pubs[p_]))
+        best = [p_ for p_ in best if not any(p_ != q and p_ in q.split() for q in best)][:per]   # 'martin shkreli' over 'shkreli'
+        for p_ in best:
+            seen.add(p_); out.append(dict(topic=p_, sources=[f"news drill-down of '{parent}'"], example=ex[p_][:110], first_t=first[p_]))
+        time.sleep(1)
+    return out
 
 
 def viral_feeds():

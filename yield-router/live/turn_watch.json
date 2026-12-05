@@ -1,56 +1,15 @@
 {
- "t": 1796445795,
+ "t": 1796446704,
  "market": {
-  "BTC": {
-   "px": 44592.0,
-   "prev": 51865.0,
-   "funding": 10.95,
-   "support": 49137.7647,
-   "vs_support": -0.0925,
-   "next": 40629.0
-  },
-  "ETH": {
-   "px": 1404.2,
-   "prev": 1581.3,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 57.013,
-   "prev": 67.741,
-   "funding": 4.74,
-   "support": 64.4195,
-   "vs_support": -0.115,
-   "next": 48.1362
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 9,
   "realized": 52426,
-  "realized_date": "2026-12-03",
-  "mvrv": 0.851
+  "realized_date": "2026-12-03"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.851 (BTC $44,592 vs realized $52,426)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +4.7%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 9"
-  ],
-  "SOL at or under its near support": [
-   true,
-   "SOL $57.01 vs support $64.42 (-11.5%), next support $48.14 (-16%)"
-  ],
-  "BTC at or under its near support": [
-   true,
-   "BTC $44,592.00 vs support $49,137.76 (-9.2%), next support $40,629.00 (-9%)"
   ]
  },
  "news": {
@@ -63,7 +22,6 @@
    "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
    "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019",
    "google news: Crypto Market Today, Dec. 4: Bitcoin Crashes Below $50,000 for the First Time Since 2024 as Quantum Fears Deepen Crypto Winter",
-   "google news: Bitcoin Price Sinks to $41,666 as $3.62B in Liquidations Shake Markets",
    "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan",
    "google news: Trump Media Could Get Rekt as Bitcoin Breaches Estimated Loan Liquidation Levels"
   ],
@@ -1962,6 +1920,22 @@
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 7
+   }
+  },
+  {
+   "t": 1796446704,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 9,
+   "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 6
    }
   }
  ]
