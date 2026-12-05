@@ -153,7 +153,7 @@ DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'n
 # -30% stop +5%, 35%-under-peak entry -1%, wait-for-5%-bounce -75%. Stop -30% at 2/3 size = the same $ at risk per trade.
 
 
-FRESH = dict(max_topic_h=6, exempt=('nio',))   # owner 12-03 ("Skip, only fresh and new stories"): no buys once the story is 6h+ old
+FRESH = dict(max_topic_h=6, late_h=24, exempt=('nio',))   # owner 12-05 ("Most rise in the first 2 hrs or after 24hrs"): only the 6-24h crowd phase is skipped; stories back after a day are a TEST (phase table 'late')
 
 
 def stale_story(S, kind, feat):
@@ -164,7 +164,7 @@ def stale_story(S, kind, feat):
     if kind in FRESH['exempt'] or tp_ == 'viral X post': return None   # viral buys judge freshness by the post's age (72h rule)
     tf_ = (S.get('topic_first') or {}).get(tp_)
     h = (now() - tf_) / 3600 if tf_ else None
-    return h if h is not None and h >= FRESH['max_topic_h'] else None
+    return h if h is not None and FRESH['max_topic_h'] <= h < FRESH['late_h'] else None
 
 
 def _shadow_stale(S, kind, mint, sym, tags, h):
@@ -184,7 +184,7 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if h is not None:
         k_ = f'{mint}:{int(now() // 3600)}'
         if k_ not in S.setdefault('stale_seen', {}):
-            event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: only fresh stories, under {FRESH['max_topic_h']}h)")
+            event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: no buys in the {FRESH['max_topic_h']}-{FRESH['late_h']}h crowd phase)")
             _shadow_stale(S, kind, mint, sym, tags, h)
         S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
         return

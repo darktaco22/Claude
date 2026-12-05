@@ -2318,3 +2318,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   so the linker linked Planck (quantum) but not NO/FREEZE. drill_down on bitcoin/quantum did not surface 'freeze' (lower-case word,
   filtered as not a name). The story is >12h old, so the 6h fresh rule would have blocked these buys anyway. No change.
 - Segments: the two entry-timing rules still qualify (micro pullback 10%, small buy 20% under peak); left to the owner.
+
+## 2026-12-05 owner: late stories allowed (test)
+- Owner: "Most rise in the first 2 hrs or after 24hrs". Evidence: birth 19 trades +$4.26, crowd 6-24h 18 trades -$139.94 (17% won),
+  late only 1 trade (+$7.30); misses include late revivals (Warren +2,317% on a 69h Buffett story, Safemoon). Shadows have no
+  finished late signals yet (12 stale shadows open, most 27-63h).
+- Change: FRESH skips only 6 <= topic age < 24h; > 24h buys allowed as a test (other gates, safety checks and the learner's
+  kind lessons unchanged). Caveat: evergreen topics (bitcoin, trump) also count as 'late'; watch that in the phase table.

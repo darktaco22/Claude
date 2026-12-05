@@ -274,3 +274,7 @@ scores them. Propose a winner to the owner only with enough trades per arm; shad
 have for the trend finder." Keep the A/B tests (entry signal/dip, flat exits 0/1/2/4/8h, strict trend watch, FRESH shadows,
 SOL-crash rules) running unchanged and logging; don't pick winners without the owner. Every closed trade keeps feat (arm tags,
 topic age, hold hours, exit reason) and finished shadows keep a thinned price path, so the future learner has its training data.
+
+
+## Owner 12-05: "Most rise in the first 2 hrs or after 24hrs"
+The fresh-story rule now skips only the 6-24h crowd phase (live_paper.FRESH late_h=24). Buys on stories older than a day are allowed as a TEST, measured in the phase table ('late (over 1 day)'). Not permanent; review with the owner when the late phase has enough trades.
