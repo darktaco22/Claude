@@ -1,15 +1,16 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 82.3 h. Updated 12-05 06:33 UTC.
+Started 12-01 20:14 UTC, running 85.3 h. Updated 12-05 09:34 UTC.
 
-**Value $880.81** (P&L -119.19 net of $0 deposits): working $449.79, banked $345.85, 2 open, lending interest $0.27. Closed trades 81, won 30 (37%), realized $-118.15.
+**Value $868.65** (P&L -131.35 net of $0 deposits): working $405.65, banked $345.86, 3 open, lending interest $0.28. Closed trades 81, won 30 (37%), realized $-118.15.
 Market: SOL $56.93 vs 20-day avg $70.92 (DOWN); memecoins trending in 48h: 1 (ZEC)
-Last scan: 15 legit coins, market cold; 821 narrative coins, 6 pass. Topics: john wayne, bitcoin, nvidia, elon, huang, openai, jensen huang, everything, john bolton, hawks
+Last scan: 13 legit coins, market cold; 864 narrative coins, 4 pass. Topics: john wayne, bitcoin, openai, nvidia, huang, jensen huang, john bolton, warren buffett, trump, quantum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| DOPE | lowcap | 12-04 22:49 | $38 | +4.3% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
-| NIO | nio | 12-05 02:42 | $44 | +3.8% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.8% in 15 min ($56. |
+| DOPE | lowcap | 12-04 22:49 | $38 | -0.2% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +6% in 5m, +-7% in 1h, m |
+| NIO | nio | 12-05 02:42 | $44 | -10.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.8% in 15 min ($56. |
+| CLAUDIA | fast | 12-05 06:53 | $44 | -10.0% | fast theme 'santa claudia': Claudia (CLAUDIA) +8% in 5m, +10% in 1h, m |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -46,63 +47,65 @@ Last scan: 15 legit coins, market cold; 821 narrative coins, 6 pass. Topics: joh
 
 ## Events
 
-- 12-05 06:15 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +3.5% 5m, +8% 1h, mcap $8,619: lessons say trend watch buys lose
-- 12-05 06:15 skip trend watch #10 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum signature scheme. (0.60); +6.7% 5m, +-12% 1h, mcap $32,340: lessons say trend watch buys lose
-- 12-05 06:15 skip trend watch #5 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +7.6% 5m, +10% 1h, mcap $59,669: lessons say trend watch buys lose
-- 12-05 06:17 skip trend watch #2 'trump': America is Great Again (Great Amer) narrative 1/3 (linker: 'America is Great Again' is a MAGA-slogan play on Tr); +3.4% 5m, +-13% 1h, mcap $103,774: organic buys 1h $0 (need $2,075, >= sells $0)
-- 12-05 06:17 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +25.1% 5m, +-19% 1h, mcap $10,370: lessons say trend watch buys lose
-- 12-05 06:17 [turn watch] BOTTOM SIGNAL: SOL funding capitulation (< -5%/yr): SOL funding -7.5%/yr
-- 12-05 06:17 [turn watch] news signal: Inflation cooling (1): google news: Home prices are expected to fall in 11 major markets next year
-- 12-05 06:18 skip trend watch SMOOVE: story '"smoove off" ai song' is 65h old (owner: only fresh stories, under 6h)
-- 12-05 06:18 skip trend watch #2 'trump': America is Great Again (Great Amer) narrative 1/3 (linker: 'America is Great Again' is a MAGA-slogan play on Tr); +3.2% 5m, +-14% 1h, mcap $104,426: organic buys 1h $0 (need $2,089, >= sells $0)
-- 12-05 06:18 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +25.1% 5m, +-19% 1h, mcap $10,370: lessons say trend watch buys lose
-- 12-05 06:19 skip trend watch #11 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +6.4% 5m, +-5% 1h, mcap $2,511,276: lessons say trend watch buys lose
-- 12-05 06:19 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +22.2% 5m, +-56% 1h, mcap $10,534: lessons say trend watch buys lose
-- 12-05 06:19 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (bro) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +5.4% 5m, +-29% 1h, mcap $262,783: lessons say trend watch buys lose
-- 12-05 06:21 scan #179: 15 legit coins, market cold; 821 narrative coins, 6 pass. Topics: john wayne, bitcoin, nvidia, elon, huang, openai
-- 12-05 06:21 lead watch (5 coins): ZEC (zcash #14, narrative 2/3), JUP (jupiter incident 2011 #17, narrative 2/3), Huss (huss #19, narrative 2/3), SMOOVE ("smoove off" ai song #20, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
-- 12-05 06:21 pulse: new topic 'oracle' (apewisdom, stocktwits, mentions 8x in 24h; rising)
-- 12-05 06:21 pulse: new topic 'ethereum' (apewisdom, stocktwits, mentions 9x in 24h; rising)
-- 12-05 06:21 pulse: new topic 'ecc' (apewisdom, mentions 61x in 24h; rising)
-- 12-05 06:21 pulse: new topic 'microstrategy tokenized stock ftx' (apewisdom, mentions 58x in 24h; rising)
-- 12-05 06:21 pulse: new topic 'mike waltz' (entertainment news, x trends; fading)
-- 12-05 06:21 pulse: new topic 'national forest' (entertainment news, x trends; rising)
-- 12-05 06:21 pulse: new topic 'michael waltz' (entertainment news, google news; rising)
-- 12-05 06:22 launch watch: DOGE OF GOVERMENT ERRORS (DOGE) launched 37 min ago, named after #4 'elon'
-- 12-05 06:22 launch watch: Doge of Government Errors (DOGE) launched 37 min ago, named after #4 'elon'
-- 12-05 06:22 launch watch: Department of Government Errors (DOGE) launched 35 min ago, named after #4 'elon'
-- 12-05 06:22 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name puns on Bitcoin; orange Pepe is the Bit, plus '); +0.0% 5m, +45% 1h, mcap $21,584: liquidity $4,804 < $5,000
-- 12-05 06:22 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +26.5% 5m, +64% 1h, mcap $61,623: lessons say trend watch buys lose
-- 12-05 06:23 launch watch: Fuck Bitcoin (FUCKBTC) launched 11 min ago, named after #2 'bitcoin'
-- 12-05 06:23 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name puns on Bitcoin; orange Pepe is the Bit, plus '); +0.0% 5m, +45% 1h, mcap $21,584: liquidity $4,804 < $5,000
-- 12-05 06:23 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +26.8% 5m, +52% 1h, mcap $59,637: lessons say trend watch buys lose
-- 12-05 06:24 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +4.6% 5m, +-43% 1h, mcap $10,973: lessons say trend watch buys lose
-- 12-05 06:24 skip trend watch #5 'starknet wolf': Starknet Wolf (SWOLF) narrative 1/3 (named after trending topic 'starknet wolf'); +2.8% 5m, +7% 1h, mcap $103,850: lessons say trend watch buys lose
-- 12-05 06:24 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +36.3% 5m, +50% 1h, mcap $62,840: lessons say trend watch buys lose
-- 12-05 06:26 pulse: new topic 'san bernardino' (entertainment news, google news; rising)
-- 12-05 06:26 pulse: new topic 'bernardino national' (entertainment news, google news; rising)
-- 12-05 06:26 skip trend watch #11 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +6.8% 5m, +-13% 1h, mcap $2,424,749: lessons say trend watch buys lose
-- 12-05 06:26 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +5.6% 5m, +-40% 1h, mcap $11,088: lessons say trend watch buys lose
-- 12-05 06:26 skip trend watch #5 'starknet wolf': Starknet Wolf (SWOLF) narrative 1/3 (named after trending topic 'starknet wolf'); +2.8% 5m, +7% 1h, mcap $103,850: lessons say trend watch buys lose
-- 12-05 06:26 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +23.5% 5m, +41% 1h, mcap $56,874: lessons say trend watch buys lose
-- 12-05 06:27 skip viral X post: Pois (Pois) linked post by @abyglebops 8,713,836 views / 291,032 likes "this image has been my little joke for like a week"; +8% 5m, +1% 1h, mcap $1,667,556: post is 437 days old (not news now)
-- 12-05 06:27 skip trend watch #11 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +12.3% 5m, +-20% 1h, mcap $2,500,302: lessons say trend watch buys lose
-- 12-05 06:27 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +6.2% 5m, +-37% 1h, mcap $11,088: lessons say trend watch buys lose
-- 12-05 06:27 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +3.2% 5m, +31% 1h, mcap $61,908: lessons say trend watch buys lose
-- 12-05 06:28 skip trend watch #11 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +11.5% 5m, +-12% 1h, mcap $2,562,455: lessons say trend watch buys lose
-- 12-05 06:28 skip trend watch #9 'bitcoin': Shitcoin (SHITCOIN) narrative 1/3 (linker: Riffs on Bitcoin falling; name is 'BTC = Shitcoin'. ); +4.2% 5m, +-46% 1h, mcap $11,110: lessons say trend watch buys lose
-- 12-05 06:28 skip trend watch #10 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum signature scheme. (0.60); +3.3% 5m, +-24% 1h, mcap $30,596: lessons say trend watch buys lose
-- 12-05 06:28 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (bro) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +6.0% 5m, +-38% 1h, mcap $212,808: lessons say trend watch buys lose
-- 12-05 06:30 skip trend watch #11 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +4.1% 5m, +-9% 1h, mcap $2,508,564: lessons say trend watch buys lose
-- 12-05 06:30 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name puns on Bitcoin; orange Pepe is the Bit, plus '); +9.5% 5m, +23% 1h, mcap $23,273: lessons say trend watch buys lose
-- 12-05 06:30 skip trend watch #15 'elon': The Orange Bull (ELON) narrative 1/3 (named after trending topic 'elon'); +3.5% 5m, +-27% 1h, mcap $16,512: lessons say trend watch buys lose
-- 12-05 06:31 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name puns on Bitcoin; orange Pepe is the Bit, plus '); +9.5% 5m, +23% 1h, mcap $23,273: lessons say trend watch buys lose
-- 12-05 06:31 skip trend watch #15 'elon': The Orange Bull (ELON) narrative 1/3 (named after trending topic 'elon'); +4.1% 5m, +-26% 1h, mcap $16,603: lessons say trend watch buys lose
-- 12-05 06:31 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (bro) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +12.1% 5m, +-33% 1h, mcap $234,180: lessons say trend watch buys lose
-- 12-05 06:33 runner sweep: linked SQI +71% 6h (named after trending topic 'quantum')
-- 12-05 06:33 skip trend watch #12 'quantum': SUPER QUANTUM INU (SQI) narrative 1/3 (named after trending topic 'quantum'); +14.9% 5m, +107% 1h, mcap $217,318: liquidity $15,751 < $21,732
-- 12-05 06:33 skip trend watch #2 'trump': America is Great Again (Great Amer) narrative 1/3 (linker: 'America is Great Again' is a MAGA-slogan play on Tr); +3.3% 5m, +-14% 1h, mcap $101,557: organic buys 1h $0 (need $2,031, >= sells $0)
-- 12-05 06:33 skip trend watch #9 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name puns on Bitcoin; orange Pepe is the Bit, plus '); +12.5% 5m, +20% 1h, mcap $23,625: lessons say trend watch buys lose
-- 12-05 06:33 skip trend watch #10 'quantum': Falcon-512 (FALCON) narrative 1/3 (linker: Falcon-512 is a post-quantum signature scheme. (0.60); +3.0% 5m, +-8% 1h, mcap $31,099: lessons say trend watch buys lose
-- 12-05 06:33 skip trend watch #15 'elon': The Orange Bull (ELON) narrative 1/3 (named after trending topic 'elon'); +4.4% 5m, +-25% 1h, mcap $16,691: lessons say trend watch buys lose
-- 12-05 06:33 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (bro) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +6.3% 5m, +-31% 1h, mcap $245,390: lessons say trend watch buys lose
+- 12-05 09:19 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +12.0% 5m, +131% 1h, mcap $74,894: top holders 36%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-05 09:19 skip trend watch #2 'bitcoin': Etchy (ETCHY) narrative 1/3 (linker: Bitcoin-native launchpad; trades from BTC wallet, ca); +3.8% 5m, +-3% 1h, mcap $691,351: liquidity $45,633 < $69,135, top holders 42%
+- 12-05 09:19 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +9.9% 5m, +-55% 1h, mcap $627,858: liquidity $25,342 < $62,786
+- 12-05 09:21 shadow only (quoted viral) SpaceXSI (SXSI): linked post replies to a 8,040,043-view post "SpaceX is a super intelligence company"; mcap $10,303
+- 12-05 09:22 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +6.1% 5m, +54% 1h, mcap $176,258: top holders 52%, organic buys 1h $0 (need $3,525, >= sells $0), creator holds 41% of supply
+- 12-05 09:22 skip trend watch #2 'bitcoin': The Frozen Bull (Satoshi) narrative 1/3 (linker: Satoshi is Bitcoin's creator; Bitcoin trending today); +36.3% 5m, +156% 1h, mcap $22,766: organic buys 1h $123 (need $1,500, >= sells $333)
+- 12-05 09:22 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +18.5% 5m, +126% 1h, mcap $80,647: top holders 37%, organic buys 1h $0 (need $1,613, >= sells $0)
+- 12-05 09:22 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +9.2% 5m, +-17% 1h, mcap $66,338: lessons say trend watch buys lose
+- 12-05 09:22 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +17.5% 5m, +-44% 1h, mcap $661,287: liquidity $26,032 < $66,129
+- 12-05 09:23 scan #187: 13 legit coins, market cold; 864 narrative coins, 4 pass. Topics: john wayne, bitcoin, openai, nvidia, huang, jensen huang
+- 12-05 09:23 lead watch (4 coins): Warren (warren buffett #8, narrative 2/3), Huss (huss #19, narrative 2/3), SMOOVE ("smoove off" ai song #20, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
+- 12-05 09:23 pulse: new topic 'ethereum' (apewisdom, stocktwits, mentions 9x in 24h; rising)
+- 12-05 09:23 pulse: new topic 'oracle' (apewisdom, mentions 5x in 24h; rising)
+- 12-05 09:23 pulse: new topic 'ecc' (apewisdom, mentions 74x in 24h; rising)
+- 12-05 09:23 pulse: new topic 'safe haven' (apewisdom, mentions 9x in 24h; rising)
+- 12-05 09:23 pulse: new topic 'microstrategy tokenized stock ftx' (apewisdom, mentions 60x in 24h; rising)
+- 12-05 09:23 pulse: new topic 'michael waltz' (entertainment news, google news; noise)
+- 12-05 09:23 pulse: new topic 'san bernardino' (entertainment news, google news; noise)
+- 12-05 09:23 pulse: new topic 'bernardino national' (entertainment news, google news; noise)
+- 12-05 09:24 skip viral X post: PUMP SQUADS (SQUADS) linked post by @Pumpfun 1,335,349 views / 3,048 likes "Introducing the $2,500,000 SQUADS COMPETITION!
+
+The TOP 3 Sq"; +2% 5m, +2% 1h, mcap $2,359: organic buys 1h $0 (need $1,500, >= sells $0), post is 43 days old (not news now)
+- 12-05 09:24 launch watch: Mega Quantum (MEGA) launched 16 min ago, named after #10 'quantum'
+- 12-05 09:24 launch watch: Post-Quantum Cryptography (PQC) launched 10 min ago, named after #10 'quantum'
+- 12-05 09:24 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +6.2% 5m, +55% 1h, mcap $178,059: top holders 52%, organic buys 1h $0 (need $3,561, >= sells $0), creator holds 41% of supply
+- 12-05 09:24 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +8.9% 5m, +107% 1h, mcap $80,983: top holders 37%, organic buys 1h $0 (need $1,620, >= sells $0)
+- 12-05 09:24 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +10.1% 5m, +-14% 1h, mcap $66,841: lessons say trend watch buys lose
+- 12-05 09:25 shadow only (quoted viral) Plan ₿ (PlanB): linked post quotes a 2,385,439-view post "SATOSHI NAKAMOTO ALREADY PREPARED BITCOIN FOR THIS"; mcap $39,620
+- 12-05 09:25 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +5.9% 5m, +62% 1h, mcap $181,585: top holders 52%, organic buys 1h $0 (need $3,632, >= sells $0), creator holds 41% of supply
+- 12-05 09:25 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +11.4% 5m, +115% 1h, mcap $84,500: liquidity $8,437 < $8,450, top holders 37%, organic buys 1h $0 (need $1,690, >= sells $0)
+- 12-05 09:25 skip trend watch #10 'quantum': Quantum Aura (QAURA) narrative 1/3 (named after trending topic 'quantum'); +3.8% 5m, +-19% 1h, mcap $2,874,622: lessons say trend watch buys lose
+- 12-05 09:25 skip trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSWORK (BRO) narrative 1/3 (named after trending topic 'brohowthefuckdobitcoinswork'); +4.1% 5m, +-12% 1h, mcap $66,841: lessons say trend watch buys lose
+- 12-05 09:26 skip viral X post: Erebor Bank (Erebor) linked post by @PalmerLuckey 191,206 views / 5,223 likes "In light of all the AI freakouts, I should note Erebor Bank "; +-4% 5m, +35% 1h, mcap $42,204: momentum (5m -4%, net buyers 15, 1h +35%)
+- 12-05 09:26 launch watch: Satoshi inu (SI) launched 11 min ago, named after #2 'bitcoin'
+- 12-05 09:26 launch watch: Post Quantum Clit (PQC) launched 11 min ago, named after #10 'quantum'
+- 12-05 09:26 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +4.7% 5m, +63% 1h, mcap $183,770: top holders 53%, organic buys 1h $0 (need $3,675, >= sells $0), creator holds 41% of supply
+- 12-05 09:26 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +13.2% 5m, +129% 1h, mcap $88,678: liquidity $8,608 < $8,868, top holders 37%, organic buys 1h $0 (need $1,774, >= sells $0)
+- 12-05 09:26 skip trend watch #2 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name splits into 'bit' and 'cope'; orange Pepe 'Bit'); +2.6% 5m, +41% 1h, mcap $35,215: lessons say trend watch buys lose
+- 12-05 09:27 [turn watch] news signal: Short squeeze / relief (1): google news: Elon Musk agrees Bitcoin can recover from crash
+- 12-05 09:28 launch watch: NVIDIA AI (NVIDIA AI) launched 10 min ago, named after #4 'nvidia'
+- 12-05 09:28 skip trend watch #2 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +10.9% 5m, +12% 1h, mcap $34,028: lessons say trend watch buys lose
+- 12-05 09:28 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +5.4% 5m, +67% 1h, mcap $187,483: top holders 53%, organic buys 1h $0 (need $3,750, >= sells $0), creator holds 41% of supply
+- 12-05 09:28 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +13.1% 5m, +131% 1h, mcap $91,509: liquidity $8,773 < $9,151, top holders 37%, organic buys 1h $0 (need $1,830, >= sells $0)
+- 12-05 09:28 skip trend watch #2 'bitcoin': Quantum Resistant Bitcoin (QBTC) narrative 1/3 (named after trending topic 'bitcoin'); +7.7% 5m, +-27% 1h, mcap $613,768: liquidity $25,043 < $61,377
+- 12-05 09:28 runner sweep: linked Satoshi +533% 6h (linker: Named after Satoshi Nakamoto, Bitcoin's pseudonymous creator ()
+- 12-05 09:29 launch watch: Post-Quantum Cryptography (PQC) launched 11 min ago, named after #10 'quantum'
+- 12-05 09:29 skip trend watch #2 'bitcoin': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'bitcoin'); +9.5% 5m, +13% 1h, mcap $35,229: lessons say trend watch buys lose
+- 12-05 09:29 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +6.5% 5m, +71% 1h, mcap $190,234: top holders 52%, organic buys 1h $0 (need $3,805, >= sells $0), creator holds 41% of supply
+- 12-05 09:29 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +12.1% 5m, +127% 1h, mcap $92,894: liquidity $8,848 < $9,289, top holders 37%, organic buys 1h $0 (need $1,858, >= sells $0)
+- 12-05 09:29 skip trend watch #2 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name splits into 'bit' and 'cope'; orange Pepe 'Bit'); +0.3% 5m, +28% 1h, mcap $34,243: lessons say trend watch buys lose
+- 12-05 09:31 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +4.4% 5m, +73% 1h, mcap $191,852: top holders 53%, organic buys 1h $0 (need $3,837, >= sells $0), creator holds 41% of supply
+- 12-05 09:31 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +7.1% 5m, +111% 1h, mcap $92,755: liquidity $8,930 < $9,275, top holders 37%, organic buys 1h $0 (need $1,855, >= sells $0)
+- 12-05 09:32 launch watch: Quantum Fart Entanglement (QFE) launched 10 min ago, named after #10 'quantum'
+- 12-05 09:32 launch watch: Post-Quantum Support Program (POST-QUANTUM) launched 10 min ago, named after #10 'quantum'
+- 12-05 09:32 launch watch: NVIDIA AI (NVIDIA AI) launched 10 min ago, named after #4 'nvidia'
+- 12-05 09:32 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +3.6% 5m, +74% 1h, mcap $192,832: top holders 53%, organic buys 1h $0 (need $3,857, >= sells $0), creator holds 41% of supply
+- 12-05 09:32 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +10.2% 5m, +120% 1h, mcap $97,733: liquidity $9,170 < $9,773, top holders 37%, organic buys 1h $0 (need $1,955, >= sells $0)
+- 12-05 09:34 launch watch: Quantum Resistant Ledger (QRL) launched 11 min ago, named after #10 'quantum'
+- 12-05 09:34 launch watch: NVIDIA AI (NVIDIA AI) launched 10 min ago, named after #4 'nvidia'
+- 12-05 09:34 skip trend watch #5 'elon': Elon Coin (ELON) narrative 1/3 (named after trending topic 'elon'); +2.5% 5m, +75% 1h, mcap $194,197: top holders 53%, organic buys 1h $0 (need $3,884, >= sells $0), creator holds 41% of supply
+- 12-05 09:34 skip trend watch #11 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +7.8% 5m, +119% 1h, mcap $98,428: liquidity $9,136 < $9,843, top holders 38%, organic buys 1h $0 (need $1,969, >= sells $0)
+- 12-05 09:34 skip trend watch #2 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Name splits into 'bit' and 'cope'; orange Pepe 'Bit'); +2.8% 5m, +30% 1h, mcap $33,510: lessons say trend watch buys lose

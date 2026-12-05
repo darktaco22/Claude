@@ -2306,3 +2306,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Liang Jie Cai", NYC subway attack victim, news 12-04 20:22) and ACR (American Crypto Reserve, coin-review articles only). LIANG
   ran 11h after the story (past the 6h fresh rule); ACR has no news. Others: Safemoon revival, more P= joke coins (story 12h old).
 - No change: no single fresh story behind the misses, so nothing to add or prove. Buy: CLAUDIA fast 'santa claudia' 06:53.
+
+## 2026-12-05 09:33 improvement cycle
+- Trades since 06:33: BUY CLAUDIA 06:53 (fast 'santa claudia', $44). Open: DOPE, NIO, CLAUDIA. Trader relaunched 08:29 (exit 3).
+- Crowd phases unchanged (birth 19 +$4.26 / rising 1 / crowd 18 -$139.94, blocked by the 6h rule / late 1).
+- Long-term: operator $954.90 (today -$6.92), carry book (today -$6.38), unhedged/unhedged_park $1,070.52 +$21.16/day,
+  fast_switch +$10.27, spread3 +$6.03, trend_lp -$6.26. ZEC story score has fallen to 0/11.5 and the pool pace to 0.53, but
+  unhedged is -2.0% (no gain to take; take-profit needs +3%). BRK.Bx attention LP already out.
+- Misses since 08:03: a "Freeze" cluster (No Freeze +4,011%, Freeze +493%) on the debate over freezing Satoshi's coins against
+  quantum theft (Saylor 12-04 20:30, Tether/Strive replies overnight). Our topics only had 'bitcoin'/'quantum' with other headlines,
+  so the linker linked Planck (quantum) but not NO/FREEZE. drill_down on bitcoin/quantum did not surface 'freeze' (lower-case word,
+  filtered as not a name). The story is >12h old, so the 6h fresh rule would have blocked these buys anyway. No change.
+- Segments: the two entry-timing rules still qualify (micro pullback 10%, small buy 20% under peak); left to the owner.

@@ -1,36 +1,36 @@
 {
- "t": 1796458947,
+ "t": 1796462813,
  "market": {
   "BTC": {
-   "px": 44959.0,
-   "prev": 50159.0,
+   "px": 44698.5,
+   "prev": 50866.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1066,
+   "vs_support": 0.1002,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1409.0,
-   "prev": 1536.0,
+   "px": 1395.05,
+   "prev": 1546.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.708,
-   "prev": 66.139,
-   "funding": 4.85,
+   "px": 57.007,
+   "prev": 66.853,
+   "funding": 10.95,
    "support": 50.3834,
-   "vs_support": 0.1454,
+   "vs_support": 0.1315,
    "next": 50.3834
   },
   "fng": 9,
   "realized": 52426,
   "realized_date": "2026-12-03",
-  "mvrv": 0.858
+  "mvrv": 0.853
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.858 (BTC $44,959 vs realized $52,426)"
+   "MVRV 0.853 (BTC $44,698 vs realized $52,426)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +4.8%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.71 vs support $50.38 (+14.5%)"
+   "SOL $57.01 vs support $50.38 (+13.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,959.00 vs support $40,629.00 (+10.7%)"
+   "BTC $44,698.50 vs support $40,629.00 (+10.0%)"
   ]
  },
  "news": {
@@ -63,11 +63,12 @@
    "The Block: Bitcoin falls under $49,000 for the first time since February 2024 as liquidations top $1 billion",
    "The Block: Bitcoin ETFs shed $716 million as volume spikes amid \u2018largest capitulation day ever\u2019",
    "google news: Crypto Market Today, Dec. 4: Bitcoin Crashes Below $50,000 for the First Time Since 2024 as Quantum Fears Deepen Crypto Winter",
-   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan",
-   "google news: Bitcoin ETFs Wipe Out All Their Gains Since Launch"
+   "google news: BTC news: Bitcoin\u2019s plunge raises liquidation risk for Trump Media\u2019s $200 million loan"
   ],
   "Dip buying": [],
-  "Short squeeze / relief": [],
+  "Short squeeze / relief": [
+   "google news: Elon Musk agrees Bitcoin can recover from crash"
+  ],
   "Bottom talk": []
  },
  "history": [
@@ -2218,6 +2219,77 @@
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 6
+   }
+  },
+  {
+   "t": 1796459929,
+   "mvrv": 0.862,
+   "btc": 45208.0,
+   "sol": 57.721,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 5,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796460899,
+   "mvrv": 0.863,
+   "btc": 45236.0,
+   "sol": 57.718,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 5,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796461859,
+   "mvrv": 0.859,
+   "btc": 45049.9,
+   "sol": 57.168,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 3
+   }
+  },
+  {
+   "t": 1796462813,
+   "mvrv": 0.853,
+   "btc": 44698.5,
+   "sol": 57.007,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 5,
+    "Short squeeze / relief": 1
    }
   }
  ]
