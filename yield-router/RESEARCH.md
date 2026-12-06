@@ -2427,3 +2427,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-06 owner: coin age
 - Owner chose (a): let the data decide ("We just need to find profit"). No coin-age override; the learner keeps gating on coin age.
+
+## 2026-12-06 02:03 lab
+- Quiet: no new runners or trades since 00:26. Owner approvals went live at 02:10. No change.
