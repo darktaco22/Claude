@@ -2525,3 +2525,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 2026-12-06 20:03 lab
 - XMONEY root cause found: narrative_scan.phrases() keeps only 3+ letter words, and 'money' is a stopword, so 'X Money' could never become a drill-down phrase. Tried: 'X <Capitalised>' pairs (X only; B/D/etc. made junk like 'b bitcoin', 'd study'). Replay with a 48h window: 'x money' still not found, because only 2 outlets in the 'elon musk' Google News results (capped at 100 items) carried it and the drill-down needs 3. No gain shown, so REVERTED. Next idea if it recurs: a 2-publisher threshold for phrases that match a coin's ticker exactly (needs its own false-link check).
+
+### 2026-12-06 21:33 cycle
+- Trades since 18:33: QST dip re-entry 19:22; HKR ('hokori') 19:36 → half +$11.31 (20:44), rest trailing +$5.59 (21:19) = +$16.90; BRO re-bought 20:27 ('brohowthefuckdobitcoinswork' topic), open.
+- Today: trend_lp +$49.55 (just under the $50 stretch), carry book +$0.67, spread3 −$5.73, fast_switch −$8.83, unhedged −$12.95, unhedged_park −$13.50, operator −$41.04. Zone shadow: 2 open, none closed yet. Berkshire still out. Tracker 21:31.
+- Phases unchanged (crowd 6-24h: 18 trades, 17% won, −$139.94; gate proposal awaits the owner). No change: not enough new evidence.

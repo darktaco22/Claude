@@ -1,18 +1,19 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 118.3 h. Updated 12-06 18:33 UTC.
+Started 12-01 20:14 UTC, running 121.3 h. Updated 12-06 21:33 UTC.
 
-**Value $862.64** (P&L -137.36 net of $0 deposits): working $384.68, banked $435.17, 1 open, lending interest $0.37. Closed trades 107, won 42 (39%), realized $-130.85.
+**Value $879.51** (P&L -120.49 net of $0 deposits): working $297.40, banked $452.08, 3 open, lending interest $0.37. Closed trades 108, won 43 (40%), realized $-113.95.
 Market: SOL $61.79 vs 20-day avg $69.87 (DOWN); memecoins trending in 48h: 1 (BOME)
-Last scan: 13 legit coins, market cold; 976 narrative coins, 8 pass. Topics: jensen huang, nvidia, warren buffett, marlyne barrett, openai, quantum, amanda seyfried, football playoff, college football, steam
+Last scan: 12 legit coins, market cold; 834 narrative coins, 7 pass. Topics: nvidia, jensen huang, warren buffett, grand theft, browns, trump, saints, quantum, zcash, amanda seyfried
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-06 12:47 | $44 | -2.3% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($62. |
+| NIO | nio | 12-06 12:47 | $44 | -4.4% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($62. |
+| QST | fast | 12-06 19:22 | $44 | -5.6% | fast theme 'qustream': QuStream (QST) +13% in 5m, +21% in 1h, mcap $3, |
+| BRO | trend watch | 12-06 20:27 | $43 | +8.1% | trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSW |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| three | lowcap | 15.9h | $-12.32 | flat after 2h (-22%, best +0%) |
 | OFFCUT | trend watch | 4.95h | $-6.99 | flat after 2h (-23%, best +0%) |
 | GROKSIE | trend watch | 1.01h | $-0.24 | flat after 1h (-1%, best +2%) |
 | TAO | narrative | 2.0h | $+0.38 | flat after 2h (+1%, best +3%) |
@@ -42,68 +43,67 @@ Last scan: 13 legit coins, market cold; 976 narrative coins, 8 pass. Topics: jen
 | Blep | trend watch | 0.27h | $-9.49 | stop-loss -21% |
 | ELEPHANT | trend watch | 0.08h | $-12.86 | stop-loss -44% |
 | DOPE | lowcap | 12.66h | $+10.54 | trailing stop +15% |
+| HKR | trend watch | 1.72h | $+16.90 | trailing stop +17% |
 
 ## Events
 
-- 12-06 18:09 skip trend watch #5 'crypto market wave': Global Crypto Fear (PANIC) narrative 1/3 (linker: Crypto fear sentiment matches the crypto market wave); +6.6% 5m, +40% 1h, mcap $76,541: organic buys 1h $0 (need $1,531, >= sells $0)
-- 12-06 18:11 skip narrative Huss: story 'huss' is 29h old (owner: no buys on stories 6h+ old)
-- 12-06 18:11 scan #273: 13 legit coins, market cold; 976 narrative coins, 8 pass. Topics: jensen huang, nvidia, warren buffett, marlyne barrett, openai, quantum
-- 12-06 18:11 lead watch (6 coins): Warren (warren buffett #3, narrative 3/3), PBTC (bitcoin #12, narrative 2/3), JUP (jupiter incident 2011 #17, narrative 2/3), Huss (huss #19, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3), MEMESTONK (anakin skywalker gen z male rage memes #25, narrative 2/3)
-- 12-06 18:11 launch watch: Quantum Inu (QINU) launched 11 min ago, named after #6 'quantum'
-- 12-06 18:11 skip trend watch #5 'viral story: @elonmusk': Demon Gates (SLUSH) narrative 1/3 (named after @elonmusk's viral post (3,730,146 views) "USAID ); +3.4% 5m, +0% 1h, mcap $95,383: liquidity $9,429 < $9,538, organic buys 1h $0 (need $1,908, >= sells $0)
-- 12-06 18:12 pulse: new topic 'jesse eisenberg' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'sen chuck' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'kate mckinnon' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'bowen yang' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'girls elizabeth' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'mamma mia' (entertainment news, google news; noise)
-- 12-06 18:12 pulse: new topic 'snl amanda' (entertainment news, google news; noise)
-- 12-06 18:13 launch watch: Quantum Life Agents (QLIFE) launched 11 min ago, named after #6 'quantum'
-- 12-06 18:13 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +10.0% 5m, +107% 1h, mcap $164,769: liquidity $12,846 < $16,477, organic buys 1h $309 (need $3,295, >= sells $128)
-- 12-06 18:14 launch watch: JH (JensenHuan) launched 11 min ago, named after #1 'jensen huang'
-- 12-06 18:14 launch watch: Quantum Nexus Terminal (QNEXT) launched 11 min ago, named after #6 'quantum'
-- 12-06 18:14 skip trend watch #1 'jensen huang': JH (JensenHuan) narrative 1/3 (new pump.fun launch 'JH' named after 'jen sen'); +43.9% 5m, +125% 1h, mcap $3,931: top holders 50%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-06 18:15 skip viral X post: Nigel (Nigel) linked post by @prestonjbyrne 1,380,724 views / 19,674 likes "The UK's censorship agency, Ofcom, issued 4chan with a giant"; +39% 5m, +53% 1h, mcap $29,269: organic buys 1h $0 (need $1,500, >= sells $0), post is 262 days old (not news now)
-- 12-06 18:17 skip viral X post: Tung Tung Tung Ecstacy (TTTX) linked post by @solrapture 1,728,344 views / 58,933 likes "New Tung Tung Tung Sahur pressed Ecstasy pill found in San F"; +-28% 5m, +233% 1h, mcap $13,754: organic buys 1h $7 (need $1,500, >= sells $52), momentum (5m -28%, net buyers 5, 1h +233%)
-- 12-06 18:17 skip trend watch #13 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 1/3 (named after trending topic 'bitcoin'); +1.6% 5m, +22% 1h, mcap $58,529: lessons say trend watch buys lose
-- 12-06 18:18 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +3.4% 5m, +1% 1h, mcap $104,350: lessons say trend watch buys lose
-- 12-06 18:18 skip trend watch #13 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 1/3 (named after trending topic 'bitcoin'); +1.2% 5m, +24% 1h, mcap $59,439: lessons say trend watch buys lose
-- 12-06 18:19 SELL all DOPE (trailing stop +15%): $30.19 back, P&L $+3.80 banked
-- 12-06 18:19 shadow only (quoted viral) Free Willy (Orion): linked post quotes a 3,053,766-view post "Photographer Eric Austin Yee captures a killer wha"; mcap $54,244
-- 12-06 18:19 launch watch: Post-Quantum Inu (PQINU) launched 10 min ago, named after #6 'quantum'
-- 12-06 18:19 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +3.4% 5m, +1% 1h, mcap $104,350: lessons say trend watch buys lose
-- 12-06 18:19 skip trend watch #13 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 1/3 (named after trending topic 'bitcoin'); +5.5% 5m, +29% 1h, mcap $61,563: lessons say trend watch buys lose
-- 12-06 18:20 shadow only (quoted viral) jobcat (jobcat): linked post quotes a 3,744,994-view post "Artık her şey için bu gifi kullanıcam"; mcap $15,061
-- 12-06 18:20 runner sweep: linked Qubits +27% 6h (linker: Qubit name is a quantum term; quantum-themed coin trending (0.)
-- 12-06 18:20 skip trend watch #7 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +4.4% 5m, +-22% 1h, mcap $2,240,597: organic low
-- 12-06 18:20 skip trend watch #13 'bitcoin': Retarded Bitcoin (BITGOIN) narrative 1/3 (named after trending topic 'bitcoin'); +13.2% 5m, +28% 1h, mcap $60,986: lessons say trend watch buys lose
-- 12-06 18:22 skip viral X post: Nvidia - Backpack Securities (NVDA) linked post by @WatcherGuru 536,733 views / 6,898 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +-0% 5m, +0% 1h, mcap $2,763,482: mint authority on, freeze authority on, momentum (5m -0%, net buyers 2, 1h +0%), post is 5 days old (not news now)
-- 12-06 18:22 launch watch: Entangled Tapir (QTAPIR) launched 11 min ago, named after #6 'quantum'
-- 12-06 18:22 skip trend watch #6 'quantum': Qubit Labs (Qubits) narrative 1/3 (linker: Qubit name is a quantum term; quantum-themed coin tr); +3.6% 5m, +42% 1h, mcap $24,865: organic buys 1h $500 (need $1,500, >= sells $0)
-- 12-06 18:22 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +157.3% 5m, +128% 1h, mcap $180,732: liquidity $13,556 < $18,073, organic buys 1h $310 (need $3,615, >= sells $144)
-- 12-06 18:22 skip trend watch #7 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +8.9% 5m, +-15% 1h, mcap $2,295,136: organic low
-- 12-06 18:24 skip viral X post: Jellykit (Jellykit) linked post by @AbhinavXJ 65,165,530 views / 245,901 likes "college students thank me later 
-
-https://jellykit.site"; +2% 5m, +1% 1h, mcap $74,448: post is 7 days old (not news now)
-- 12-06 18:24 skip trend watch #6 'quantum': Qubit Labs (Qubits) narrative 1/3 (linker: Qubit name is a quantum term; quantum-themed coin tr); +10.5% 5m, +52% 1h, mcap $26,512: organic buys 1h $500 (need $1,500, >= sells $0)
-- 12-06 18:24 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +476.5% 5m, +142% 1h, mcap $192,346: liquidity $14,023 < $19,235, organic buys 1h $310 (need $3,847, >= sells $144)
-- 12-06 18:24 skip trend watch #7 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +4.9% 5m, +-15% 1h, mcap $2,298,376: organic low
-- 12-06 18:25 skip trend watch #6 'quantum': Qubit Labs (Qubits) narrative 1/3 (linker: Qubit name is a quantum term; quantum-themed coin tr); +6.2% 5m, +46% 1h, mcap $25,491: organic buys 1h $500 (need $1,500, >= sells $185)
-- 12-06 18:25 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +683.7% 5m, +161% 1h, mcap $207,519: liquidity $14,960 < $20,752, organic buys 1h $310 (need $4,150, >= sells $144)
-- 12-06 18:25 skip trend watch #7 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +7.7% 5m, +-14% 1h, mcap $2,380,952: organic low
-- 12-06 18:26 skip trend watch #6 'quantum': Qubit Labs (Qubits) narrative 1/3 (linker: Qubit name is a quantum term; quantum-themed coin tr); +6.2% 5m, +46% 1h, mcap $25,491: organic buys 1h $500 (need $1,500, >= sells $185)
-- 12-06 18:26 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +217.3% 5m, +236% 1h, mcap $266,984: liquidity $16,746 < $26,698, organic buys 1h $310 (need $5,340, >= sells $144)
-- 12-06 18:26 skip trend watch #7 'quantum': Quantum Intelligence (QI) narrative 1/3 (named after trending topic 'quantum'); +4.8% 5m, +-14% 1h, mcap $2,379,399: organic low
-- 12-06 18:28 skip trend watch #6 'quantum': Qubit Labs (Qubits) narrative 1/3 (linker: Qubit name is a quantum term; quantum-themed coin tr); +6.2% 5m, +46% 1h, mcap $25,491: organic buys 1h $500 (need $1,500, >= sells $185)
-- 12-06 18:28 skip trend watch #4 'quantum': Post-Quantum Cat (PQC) narrative 1/3 (named after trending topic 'quantum'); +94.6% 5m, +237% 1h, mcap $267,322: liquidity $16,771 < $26,732, organic buys 1h $310 (need $5,346, >= sells $144)
-- 12-06 18:28 skip trend watch #5 'viral story: @elonmusk': Demon Gates (SLUSH) narrative 1/3 (named after @elonmusk's viral post (3,730,146 views) "USAID ); +3.4% 5m, +1% 1h, mcap $94,366: liquidity $9,365 < $9,437, organic buys 1h $0 (need $1,887, >= sells $0)
-- 12-06 18:30 skip trend watch #7 'quantum': Quantum Troll (QROLL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +30% 1h, mcap $601,203: liquidity $25,529 < $60,120, organic buys 1h $205 (need $12,024, >= sells $0)
-- 12-06 18:30 skip trend watch #5 'viral story: @elonmusk': Demon Gates (SLUSH) narrative 1/3 (named after @elonmusk's viral post (3,730,146 views) "USAID ); +3.7% 5m, +2% 1h, mcap $94,425: liquidity $9,352 < $9,443, organic buys 1h $0 (need $1,889, >= sells $0)
-- 12-06 18:31 runner sweep: linked Elon TRUE +1850% 6h (named after trending topic 'bitcoin'); SC +204% 6h (linker: Named from Nvidia AI training dataset text mentioning 'SuperCo)
-- 12-06 18:31 launch watch: Qubit Ibis (QIBIS) launched 10 min ago, named after #6 'quantum'
-- 12-06 18:31 skip trend watch #2 'nvidia': SuperCoin (SC) narrative 1/3 (linker: Named from Nvidia AI training dataset text mentionin); +3.8% 5m, +25% 1h, mcap $26,192: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-06 18:31 skip trend watch #7 'quantum': Quantum Troll (QROLL) narrative 1/3 (named after trending topic 'quantum'); +1.8% 5m, +22% 1h, mcap $586,995: liquidity $25,358 < $58,699, organic buys 1h $205 (need $11,740, >= sells $0)
-- 12-06 18:31 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +7.5% 5m, +-15% 1h, mcap $19,842: liquidity $3,926 < $5,000, creator holds 10% of supply
-- 12-06 18:33 skip trend watch #2 'nvidia': SuperCoin (SC) narrative 1/3 (linker: Named from Nvidia AI training dataset text mentionin); +4.2% 5m, +26% 1h, mcap $26,289: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-06 18:33 skip trend watch #7 'quantum': Quantum Troll (QROLL) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +17% 1h, mcap $584,853: liquidity $25,311 < $58,485, organic buys 1h $205 (need $11,697, >= sells $0)
-- 12-06 18:33 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +5.2% 5m, +-17% 1h, mcap $19,417: liquidity $3,905 < $5,000, creator holds 10% of supply
+- 12-06 21:19 pulse: new topic 'snl amanda' (entertainment news, google news; noise)
+- 12-06 21:20 [turn watch] BOTTOM SIGNAL: SOL funding capitulation (< -5%/yr): SOL funding -6.0%/yr
+- 12-06 21:20 launch watch: Entangled Stoat (QSTOAT) launched 11 min ago, named after #8 'quantum'
+- 12-06 21:20 skip top story #3 'warren buffett': Warren Currency (Warren) narrative 3/3 (Buffett's own words promised a 'Warren currency' after his d); +5.1% 5m, +-0% 1h, mcap $200,867: lessons say top story buys lose
+- 12-06 21:20 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +14.6% 5m, +55% 1h, mcap $157,658: liquidity $15,280 < $15,766
+- 12-06 21:20 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +4.6% 5m, +71% 1h, mcap $57,901: organic buys 1h $39 (need $1,500, >= sells $25)
+- 12-06 21:20 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +3.5% 5m, +-10% 1h, mcap $356,625: liquidity $29,295 < $35,663
+- 12-06 21:20 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +10.2% 5m, +-2% 1h, mcap $26,510: lessons say trend watch buys lose
+- 12-06 21:20 skip trend watch #7 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +4.9% 5m, +16% 1h, mcap $761,337: liquidity $29,629 < $76,134
+- 12-06 21:21 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +20.7% 5m, +63% 1h, mcap $163,075: liquidity $15,558 < $16,307
+- 12-06 21:21 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +4.4% 5m, +65% 1h, mcap $58,479: organic buys 1h $39 (need $1,500, >= sells $25)
+- 12-06 21:21 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +2.6% 5m, +28% 1h, mcap $240,089: lessons say trend watch buys lose
+- 12-06 21:21 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +4.8% 5m, +-11% 1h, mcap $361,263: liquidity $29,669 < $36,126
+- 12-06 21:21 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +7.9% 5m, +5% 1h, mcap $26,060: lessons say trend watch buys lose
+- 12-06 21:23 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +46.7% 5m, +105% 1h, mcap $206,882: liquidity $17,509 < $20,688
+- 12-06 21:23 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +6.2% 5m, +65% 1h, mcap $60,141: organic buys 1h $26 (need $1,500, >= sells $25)
+- 12-06 21:23 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +4.8% 5m, +-11% 1h, mcap $361,263: liquidity $29,669 < $36,126
+- 12-06 21:23 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +4.8% 5m, +1% 1h, mcap $25,461: lessons say trend watch buys lose
+- 12-06 21:23 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +9.4% 5m, +10% 1h, mcap $37,381: lessons say trend watch buys lose
+- 12-06 21:24 launch watch: GTA 6 Intel (GTA 6) launched 10 min ago, named after #4 'grand theft'
+- 12-06 21:24 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +10.7% 5m, +256% 1h, mcap $30,049: lessons say trend watch buys lose
+- 12-06 21:24 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +32.2% 5m, +85% 1h, mcap $184,592: liquidity $16,482 < $18,459
+- 12-06 21:24 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +6.5% 5m, +60% 1h, mcap $60,931: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:24 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +28.6% 5m, +19% 1h, mcap $258,168: lessons say trend watch buys lose
+- 12-06 21:24 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +9.7% 5m, +-18% 1h, mcap $376,854: liquidity $30,212 < $37,685
+- 12-06 21:24 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +11.4% 5m, +11% 1h, mcap $37,851: lessons say trend watch buys lose
+- 12-06 21:25 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +20.6% 5m, +91% 1h, mcap $190,185: liquidity $16,710 < $19,018
+- 12-06 21:25 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +5.6% 5m, +55% 1h, mcap $61,101: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:25 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +10.5% 5m, +29% 1h, mcap $262,805: lessons say trend watch buys lose
+- 12-06 21:25 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +7.7% 5m, +-17% 1h, mcap $369,850: liquidity $30,008 < $36,985
+- 12-06 21:25 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +2.4% 5m, +5% 1h, mcap $26,257: lessons say trend watch buys lose
+- 12-06 21:25 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +9.7% 5m, +16% 1h, mcap $38,942: lessons say trend watch buys lose
+- 12-06 21:26 launch watch: Cosmic GTA 6 Intel (GTA6) launched 11 min ago, named after #4 'grand theft'
+- 12-06 21:26 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +1.9% 5m, +262% 1h, mcap $34,936: lessons say trend watch buys lose
+- 12-06 21:26 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +14.1% 5m, +91% 1h, mcap $190,168: liquidity $16,857 < $19,017
+- 12-06 21:26 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +3.1% 5m, +44% 1h, mcap $60,523: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:26 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +25.2% 5m, +28% 1h, mcap $300,741: lessons say trend watch buys lose
+- 12-06 21:26 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +0.5% 5m, +7% 1h, mcap $26,257: lessons say trend watch buys lose
+- 12-06 21:26 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +9.7% 5m, +16% 1h, mcap $38,942: lessons say trend watch buys lose
+- 12-06 21:29 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +16.1% 5m, +137% 1h, mcap $34,892: lessons say trend watch buys lose
+- 12-06 21:29 skip trend watch #8 'quantum': OPEQ (OPEQ) narrative 1/3 (linker: Quantum-resistant wallet; ties to trending quantum a); +2.6% 5m, +82% 1h, mcap $187,349: liquidity $16,557 < $18,735
+- 12-06 21:29 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +3.1% 5m, +36% 1h, mcap $63,044: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:29 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +4.4% 5m, +14% 1h, mcap $264,802: lessons say trend watch buys lose
+- 12-06 21:29 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +10% 1h, mcap $38,128: lessons say trend watch buys lose
+- 12-06 21:30 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +39.4% 5m, +243% 1h, mcap $43,209: lessons say trend watch buys lose
+- 12-06 21:30 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +4.5% 5m, +30% 1h, mcap $63,976: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:30 skip trend watch #11 'michael': Laura Sats (LAURA) narrative 1/3 (linker: Bio riffs on Michael Saylor's Strategy and its bitco); +10.7% 5m, +26% 1h, mcap $293,732: lessons say trend watch buys lose
+- 12-06 21:30 skip trend watch #7 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +22.4% 5m, +19% 1h, mcap $874,522: liquidity $32,056 < $87,452
+- 12-06 21:30 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +10% 1h, mcap $38,128: lessons say trend watch buys lose
+- 12-06 21:31 tracker watchdog: last run 72 min ago, dispatched
+- 12-06 21:32 launch watch: Qubit Cats (QC) launched 10 min ago, named after #8 'quantum'
+- 12-06 21:32 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +14.1% 5m, +206% 1h, mcap $37,894: lessons say trend watch buys lose
+- 12-06 21:32 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +3.7% 5m, +27% 1h, mcap $63,817: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:32 skip trend watch #7 'quantum': OP_CAT (OPCAT) narrative 1/3 (linker: Launch post says OP_CAT could quantum-proof Bitcoin ); +4.4% 5m, +-2% 1h, mcap $375,673: liquidity $30,228 < $37,567
+- 12-06 21:32 skip trend watch #7 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +25.6% 5m, +20% 1h, mcap $891,452: liquidity $32,196 < $89,145
+- 12-06 21:33 launch watch: Quantum Cat (QCAT) launched 11 min ago, named after #8 'quantum'
+- 12-06 21:33 skip trend watch #12 'anthropic': AI decelerationism (ai/dec) narrative 1/3 (linker: Post blames AI companies for AI-found cryptography w); +5.2% 5m, +117% 1h, mcap $37,298: lessons say trend watch buys lose
+- 12-06 21:33 skip trend watch #5 'news: google gemini': Google Gemini (Gemini) narrative 1/3 (23 news articles in 72h on 'Google Gemini': Google cofounder); +4.2% 5m, +22% 1h, mcap $65,141: organic buys 1h $13 (need $1,500, >= sells $25)
+- 12-06 21:33 skip trend watch #7 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +32.1% 5m, +22% 1h, mcap $910,642: liquidity $32,747 < $91,064
+- 12-06 21:33 skip trend watch #7 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.5% 5m, +16% 1h, mcap $39,153: lessons say trend watch buys lose
