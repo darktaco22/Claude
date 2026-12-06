@@ -85,6 +85,16 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-06 (86): a 5-hour usage limit stopped everything 16:04-19:10. Before it: r1 dogfight 232-265 done,
+  r3 shrine done, r6 stairfight done; shrine r2 101/118; capitulation 100-123 of ~130 per slice; dogfight r7
+  120/133, r8 57, r5 66, r4 45. Relaunched the unfinished nine; r1 takes dogfight 480-530 (r4 capped 479), r3 takes
+  350-398 (r5 capped 349). LESSON: 12 workers burn the 5-hour budget in ~2 h; keep worker turns minimal.
+  6b: the re-review with Swordcat at the wall is clean at full strictness (gaps < 2 mm), so the radius_scale
+  exception in (85) is gone: sellwall_review.json is the plain 3-pass result. Animatic 1 of 6b: the edit ran
+  time backwards (Giga's catch is at 2.8 s, the cut at 4.9 s), Swordcat shot framed only his legs, Moodeng as big as
+  Anon, everyone flat red. Fixed: shots in beat order (asserted), bite moved before the hook, Moodeng 0.24,
+  Swordcat framed on the blade tip, a cool area key from the door side in exchange3 (all Exchange scenes).
+  NEXT: check animatic 2 of 6b, then 6c (a60 speech, BUY, the colour wave, the green wall).
 - 2026-12-06 (85): seq 6a scene3_sellwall.py built + animatic checked (walk marks within 0.15 m, presses 3.2-11.4 s,
   reframed shots 2-5 after the first sheet: JeanWhale was a speck, presses were all wall). 6b started:
   fights/sellwall.py (the charge; Swordcat's one stroke; Giga holds a leaning section; Anon's hook, the Whale's

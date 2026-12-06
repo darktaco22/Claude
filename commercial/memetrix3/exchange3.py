@@ -336,6 +336,16 @@ def build_exchange(seed=6, f0=1, f1=900):
             c.objects.link(o)
             o.location = (side * (HALF_X - 2.0), -HALF_Y + 7 + k * 14, ROOF_Z - 1.0)
             o.rotation_euler = (0, side * math.radians(35), 0)
+    # a cool key from the door side onto the floor in front of the wall: the cast reads against the red
+    K = bpy.data.lights.new('ex_key', 'AREA')
+    K.shape = 'DISK'
+    K.size = 6.0
+    K.energy = 2500.0
+    K.color = (0.8, 0.88, 1.0)
+    ko = bpy.data.objects.new('ex_key', K)
+    c.objects.link(ko)
+    ko.location = (0.0, WALL_CENTRE.y - 9.0, 7.5)
+    ko.rotation_euler = (Vector((0.0, WALL_CENTRE.y - 0.5, 1.2)) - ko.location).to_track_quat('-Z', 'Y').to_euler()
     L = bpy.data.lights.new('ex_dome_light', 'SPOT')
     L.energy = 6.0e5
     L.spot_size = math.radians(42)

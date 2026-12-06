@@ -153,7 +153,7 @@ for i in range(26):
 
 # ------------------------------------------------------------------------------------- Moodeng's bite
 ank = at_t(J.arm, 'LeftFoot', B['bite'])
-moo.scale = (0.42,) * 3                                     # a baby hippo: knee high to the Whale
+moo.scale = (0.24,) * 3                                     # a baby hippo: knee high to the Whale (rig is 1.69 m)
 moo.rotation_mode = 'XYZ'
 bite_at = Vector((ank.x - 0.1, ank.y - 0.55, 0.0))
 run_from = Vector((-2.2, bite_at.y - 6.5, 0.0))
@@ -252,21 +252,29 @@ jw_head = at_t(J.arm, 'Head', T_J61 + 0.5)
 an_lie = at_t(A.arm, 'Hips', T_J61)
 brick_at = halves[0].matrix_world.translation.copy() if halves else tip
 gh = at_t(G.arm, 'Head', t_hold)
+t_bite, t_hook = B['bite'], B['hook']
+order = [('hold', t_hold), ('bite', t_bite), ('hook', t_hook), ('cut', T_CUT), ('hay', t_hay)]
+assert [k for k, _ in order] == [k for k, _ in sorted(order, key=lambda kv: kv[1])], 'beats out of order: %s' % order
+hk_mid = (at_t(A.arm, 'Hips', t_hook) + at_t(J.arm, 'Hips', t_hook)) / 2
+c1, c2, c3, c4, c5 = t_hold - 0.7, t_bite - 0.35, t_hook - 0.25, T_CUT - 0.3, t_hay - 0.35
 SHOTS = [
-    shots_raid.S('anon', 0.0, t_a - 0.5, cam_at=(0.0, FRONT_Y - 12.5, 0.55), cam_at1=(0.0, FRONT_Y - 10.5, 0.6),
-                       look_at=(0.0, FRONT_Y, 2.2), lens=24, fstop=5.6),      # the charge, from the floor
-    shots_raid.S('swordcat', t_a - 0.5, T_CUT + 0.6, cam_at=(brick_at.x - 2.4, FRONT_Y - 2.6, 1.3),
-                 look_at=(brick_at.x + 0.3, FRONT_Y, brick_at.z), lens=32, fstop=2.8,
-                 slow=[(T_CUT, 0.25, 0.3)], hold=[T_CUT]),                  # one stroke: the brick comes apart
-    shots_raid.S('giga', T_CUT + 0.6, t_hold + 0.6, cam_at=(gx + 2.6, FRONT_Y - 3.2, 0.9),
-                 cam_at1=(gx + 2.4, FRONT_Y - 3.0, 0.8), look_at=(gx, FRONT_Y - 0.3, 2.6), lens=24, fstop=4.0),
-    shots_raid.S('moodeng', t_hold + 0.6, B['bite'] + 0.9, cam_at=(ank.x + 1.3, ank.y - 1.3, 0.3),
-                 look_at=(ank.x, ank.y - 0.2, 0.25), lens=35, fstop=2.8),   # the bite, at floor level
-    shots_raid.S('anon', B['bite'] + 0.9, t_hay + 1.0, cam_at=(3.2, (fist.y + an_lie.y) / 2, 1.35),
-                 look_at=(0.0, (fist.y + an_lie.y) / 2, 1.2), lens=28, fstop=4.0,
-                 slow=[(t_hay + 0.25, 0.3, 0.6)], hold=[t_hay]),           # the hook; the haymaker; the slide
-    shots_raid.S('jeanwhale', t_hay + 1.0, T1, cam_at=(jw_head.x - 1.1, jw_head.y - 2.6, jw_head.z - 0.1),
-                 look_at=(jw_head.x, jw_head.y, jw_head.z - 0.05), lens=45, fstop=2.8),   # "You can't out-hold..."
+    shots_raid.S('anon', 0.0, c1, cam_at=(0.0, FRONT_Y - 12.5, 0.55), cam_at1=(0.0, FRONT_Y - 10.5, 0.6),
+                 look_at=(0.0, FRONT_Y, 2.2), lens=24, fstop=5.6),           # the charge, from the floor
+    shots_raid.S('giga', c1, c2, cam_at=(gx + 2.4, FRONT_Y - 2.8, 1.0), cam_at1=(gx + 2.2, FRONT_Y - 2.6, 0.9),
+                 look_at=(gx, FRONT_Y - 0.3, 2.3), lens=22, fstop=4.0,
+                 slow=[(t_hold, 0.4, 0.25)]),                                # the wall leans; he catches it
+    shots_raid.S('moodeng', c2, c3, cam_at=(ank.x + 1.1, ank.y - 1.4, 0.35), look_at=(ank.x, ank.y - 0.25, 0.3),
+                 lens=32, fstop=2.8, slow=[(t_bite, 0.5, 0.2)]),            # the bite, at floor level
+    shots_raid.S('anon', c3, c4, cam_at=(2.8, hk_mid.y, 1.35), look_at=(0.0, hk_mid.y, 1.3), lens=35, fstop=2.8,
+                 slow=[(t_hook, 0.35, 0.15)], hold=[t_hook]),               # the hook lands; he hardly moves
+    shots_raid.S('swordcat', c4, c5, cam_at=(tip.x - 2.2, tip.y - 2.6, 1.5),
+                 look_at=(tip.x + 0.2, tip.y, tip.z - 0.1), lens=30, fstop=2.8,
+                 slow=[(T_CUT, 0.25, 0.25)], hold=[T_CUT]),                 # one stroke: the brick comes apart
+    shots_raid.S('anon', c5, T_J61 - 0.2, cam_at=(3.4, hk_mid.y - 0.3, 1.3), cam_at1=(3.6, hk_mid.y - 1.2, 1.2),
+                 look_at=(0.0, hk_mid.y - 0.9, 1.0), lens=24, fstop=4.0,
+                 slow=[(t_hay + 0.3, 0.3, 0.6)], hold=[t_hay]),            # the haymaker; the shockwave; the slide
+    shots_raid.S('jeanwhale', T_J61 - 0.2, T1, cam_at=(jw_head.x - 1.1, jw_head.y - 2.6, jw_head.z - 0.1),
+                 look_at=(jw_head.x, jw_head.y, jw_head.z - 0.2), lens=40, fstop=2.8),   # "You can't out-hold..."
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55, 'moodeng': 0.4})
 cine.FRAME_SCALE = 1.0

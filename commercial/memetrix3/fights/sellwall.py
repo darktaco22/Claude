@@ -86,7 +86,7 @@ def build():
     t_sword = t_s + 0.05
     t_giga = t_g + 0.1
     t_hook = t_a + 0.45
-    t_bite = t_hook + 0.35
+    t_bite = t_hook - 0.35                                    # (the scene's Moodeng: just before the hook)
     t_hay = t_hook + 1.1
     t_getup = t_hay + 3.05
     # Swordcat: one stroke (sword_b's first peak), then back to guard
