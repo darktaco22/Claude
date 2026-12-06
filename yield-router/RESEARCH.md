@@ -2530,3 +2530,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trades since 18:33: QST dip re-entry 19:22; HKR ('hokori') 19:36 → half +$11.31 (20:44), rest trailing +$5.59 (21:19) = +$16.90; BRO re-bought 20:27 ('brohowthefuckdobitcoinswork' topic), open.
 - Today: trend_lp +$49.55 (just under the $50 stretch), carry book +$0.67, spread3 −$5.73, fast_switch −$8.83, unhedged −$12.95, unhedged_park −$13.50, operator −$41.04. Zone shadow: 2 open, none closed yet. Berkshire still out. Tracker 21:31.
 - Phases unchanged (crowd 6-24h: 18 trades, 17% won, −$139.94; gate proposal awaits the owner). No change: not enough new evidence.
+
+### 2026-12-06 audit 22:48
+- MED stop-check gap 63s: the pulse step (34s, 7 feeds fetched in a row) had no mid-step stop check, unlike viral watch and runner sweep. Fix: trend_pulse.collect/pulse take a tick called when the feed changes; live_paper passes _guard_tick (rate-limited to one check per 25s). Trader restarted. Impact: fewer fills past the stop on fast coins (ELEPHANT gapped to −44% today; worth a few $ per fast stop).
+- Other flags known: operator −$40.97 day / zone −$31.52 (fixed stops, zone paused); NVDA churn (fixed 16:48, ages out). Tracker 22:43.

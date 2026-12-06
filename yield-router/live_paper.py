@@ -450,7 +450,7 @@ def trend_pulse(S):
     try:
         import trend_pulse as TP
         known = {x['topic'] for x in S['topics40']}
-        new = TP.label(TP.pulse(known), t)
+        new = TP.label(TP.pulse(known, _guard_tick), t)
         for x in new:
             S['topics40'].append(dict(topic=x['topic'], sources=x['sources'], example=x['example']))
             S['topic_scores'].append(dict(topic=x['topic'], score=x['score']))

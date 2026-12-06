@@ -117,20 +117,23 @@ def phrases_of(feed, text):
     return ps
 
 
-def collect(feeds):
-    """{phrase: dict(feeds, fams, weight, velocity, example)}"""
+def collect(feeds, tick=None):
+    """{phrase: dict(feeds, fams, weight, velocity, example)}. tick: called when the feed changes (the live trader's
+    stop checks; audit 12-06 22:48: the pulse took 34s with no stop check)."""
     out = collections.defaultdict(lambda: dict(feeds=set(), fams=set(), weight=0.0, velocity=0.0, example=''))
+    last = None
     for feed, text, w, v in feeds:
+        if tick and feed != last: tick(); last = feed
         for p in phrases_of(feed, text):
             o = out[p]; o['feeds'].add(feed); o['fams'].add(FAM.get(feed, 'social')); o['weight'] = max(o['weight'], w)
             o['velocity'] = max(o['velocity'], v); o['example'] = o['example'] or f'{feed}: {text[:90]}'
     return out
 
 
-def pulse(known):
+def pulse(known, tick=None):
     """New topics since the last full scan. known: set of current topic strings. Returns [topic dicts]."""
     new = []
-    for p, o in collect(fast_feeds()).items():
+    for p, o in collect(fast_feeds(), tick).items():
         if p in known or any(p in k.split() or k in p for k in known if len(k) >= 5): continue
         if re.search(r'\b(etf|trust|fund|index|s&p|spdr|invesco|ishares)\b', p): continue     # funds are not stories
         hot = o['velocity'] >= 3 and o['weight'] >= 50
