@@ -2460,3 +2460,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 08:03 lab
 - Question from the 07:48 audit: is the learner's "avoid" (mostly coin-age 1-6h / 6-24h) costing us runners like ZEPE ('quantum pepe', +101% in 5m)? Shadow results of the 43 lesson-blocked signals (35 coins), live rule: avg -17.0%, median -28.1%, 26% won, halves -14.8% / -19.0%. With a 10% pullback entry: avg -4.8%. The skips save money, so the lesson is kept and there is no change.
 - No trades since 06:33. Long-term today: trend_lp +17.65; the operator is -15.79 (ETH short, fixed for new trades); about -$15 net, under $1 and far from $50.
+
+## 2026-12-06 09:33 cycle
+- No trades since 06:33. 3 positions open. Phase table unchanged (birth 24/54%/+$19.68; crowd 18/17%/-$139.94).
+- Long-term today: trend_lp +29.54, carry -2.43, spread3 -1.66, unhedged -4.86, fast_switch -7.51, operator -15.99 ($936.03, ETH/JUP shorts from before the 04:48 fix). Allocator $1,010.86 vs live SOL book $395.16 (day 6 of 28 before any merge). Berkshire still out.
+- No change: not enough evidence.

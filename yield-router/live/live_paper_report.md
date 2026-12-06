@@ -1,16 +1,16 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 106.3 h. Updated 12-06 06:33 UTC.
+Started 12-01 20:14 UTC, running 109.3 h. Updated 12-06 09:33 UTC.
 
-**Value $876.87** (P&L -123.13 net of $0 deposits): working $344.25, banked $411.46, 3 open, lending interest $0.33. Closed trades 100, won 39 (39%), realized $-126.00.
+**Value $874.89** (P&L -125.11 net of $0 deposits): working $344.25, banked $411.47, 3 open, lending interest $0.34. Closed trades 100, won 39 (39%), realized $-126.00.
 Market: SOL $58.65 vs 20-day avg $70.17 (DOWN); memecoins trending in 48h: 1 (BOME)
-Last scan: 9 legit coins, market cold; 904 narrative coins, 6 pass. Topics: mike waltz, openai, zcash, jensen huang, nvidia, marlyne barrett, quantum, ucla, nidal hasan, satoshi
+Last scan: 9 legit coins, market cold; 933 narrative coins, 5 pass. Topics: mike waltz, jensen huang, iran, marlyne barrett, quantum, nidal hasan, openai, satoshi, michael, trump
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| QI | narrative | 12-05 20:47 | $22 (half sold) | +18.2% | topic 'quantum' (mentions 'quantum') [entry A/B: at the signal] |
-| NIO | nio | 12-05 22:16 | $44 | +0.4% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($57. |
-| DOPE | lowcap | 12-06 05:39 | $53 | -2.6% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +4% in 5m, +3% in 1h, mc |
+| QI | narrative | 12-05 20:47 | $22 (half sold) | +24.1% | topic 'quantum' (mentions 'quantum') [entry A/B: at the signal] |
+| NIO | nio | 12-05 22:16 | $44 | -4.9% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($57. |
+| DOPE | lowcap | 12-06 05:39 | $53 | -4.4% | low-cap news 'quantum pepe': Doge Pepe (DOPE) +4% in 5m, +3% in 1h, mc |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -47,63 +47,65 @@ Last scan: 9 legit coins, market cold; 904 narrative coins, 6 pass. Topics: mike
 
 ## Events
 
-- 12-06 06:17 launch watch: Quantum Resistant Bitcoin (qrBTC) launched 11 min ago, named after #8 'quantum'
-- 12-06 06:17 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +18% 1h, mcap $113,620: organic buys 1h $0 (need $2,272, >= sells $0)
-- 12-06 06:17 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +14% 1h, mcap $278,706: liquidity $17,175 < $27,871
-- 12-06 06:17 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +6% 1h, mcap $30,692: lessons say trend watch buys lose
-- 12-06 06:17 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +4.2% 5m, +17% 1h, mcap $33,787: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:18 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +17% 1h, mcap $113,555: organic buys 1h $0 (need $2,271, >= sells $0)
-- 12-06 06:18 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +15% 1h, mcap $276,908: liquidity $16,995 < $27,691
-- 12-06 06:18 skip trend watch #5 'quantum pepe': Pepe Doge (POGE) narrative 1/3 (named after trending topic 'quantum pepe'); +0.6% 5m, +273% 1h, mcap $59,926: organic buys 1h $93 (need $1,500, >= sells $0)
-- 12-06 06:18 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +2.8% 5m, +7% 1h, mcap $31,026: lessons say trend watch buys lose
-- 12-06 06:18 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +2.3% 5m, +14% 1h, mcap $32,467: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:20 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +17% 1h, mcap $113,903: organic buys 1h $0 (need $2,278, >= sells $0)
-- 12-06 06:20 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +17.0% 5m, +-27% 1h, mcap $55,565: lessons say trend watch buys lose
-- 12-06 06:20 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +3.6% 5m, +18% 1h, mcap $285,440: liquidity $17,250 < $28,544
-- 12-06 06:20 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +2.7% 5m, +14% 1h, mcap $32,976: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:21 skip viral X post: Nvidia - Backpack Securities (NVDA) linked post by @WatcherGuru 532,820 views / 6,900 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +-0% 5m, +0% 1h, mcap $2,696,291: mint authority on, freeze authority on, momentum (5m -0%, net buyers 2, 1h +0%), post is 4 days old (not news now)
-- 12-06 06:21 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.6% 5m, +17% 1h, mcap $114,118: organic buys 1h $0 (need $2,282, >= sells $0)
-- 12-06 06:21 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +19.5% 5m, +-24% 1h, mcap $55,613: lessons say trend watch buys lose
-- 12-06 06:21 skip trend watch #6 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +19% 1h, mcap $221,100: liquidity $15,236 < $22,110
-- 12-06 06:21 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +1.8% 5m, +15% 1h, mcap $281,205: liquidity $17,235 < $28,121
-- 12-06 06:22 SELL all BRO (stop-loss -20%): $35.40 back, P&L $-8.94
-- 12-06 06:23 scan #242: 9 legit coins, market cold; 904 narrative coins, 6 pass. Topics: mike waltz, openai, zcash, jensen huang, nvidia, marlyne barrett
-- 12-06 06:23 lead watch (4 coins): ZEC (zcash #3, narrative 3/3), JUP (jupiter incident 2011 #17, narrative 2/3), SMOOVE ("smoove off" ai song #20, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
-- 12-06 06:23 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +17% 1h, mcap $114,537: organic buys 1h $0 (need $2,291, >= sells $0)
-- 12-06 06:23 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +17.0% 5m, +-21% 1h, mcap $55,501: lessons say trend watch buys lose
-- 12-06 06:23 skip trend watch #6 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +19% 1h, mcap $221,007: liquidity $15,219 < $22,101
-- 12-06 06:23 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +2.0% 5m, +16% 1h, mcap $283,920: liquidity $17,247 < $28,392
-- 12-06 06:23 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +16.2% 5m, +17% 1h, mcap $34,605: lessons say trend watch buys lose
-- 12-06 06:23 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +0.5% 5m, +11% 1h, mcap $32,668: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:23 [operator attention 5m] rotated out of JUP-SOL into the bigger story 'zcash' (ZEC-USDC)
-- 12-06 06:24 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +16% 1h, mcap $114,829: organic buys 1h $0 (need $2,297, >= sells $0)
-- 12-06 06:24 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +17.0% 5m, +-21% 1h, mcap $56,322: lessons say trend watch buys lose
-- 12-06 06:24 skip trend watch #6 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +0.5% 5m, +10% 1h, mcap $225,765: liquidity $15,210 < $22,576
-- 12-06 06:24 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +16.2% 5m, +17% 1h, mcap $34,605: lessons say trend watch buys lose
-- 12-06 06:24 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +2.6% 5m, +13% 1h, mcap $33,818: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:25 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +16% 1h, mcap $115,010: organic buys 1h $0 (need $2,300, >= sells $0)
-- 12-06 06:25 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +16.2% 5m, +17% 1h, mcap $34,605: lessons say trend watch buys lose
-- 12-06 06:25 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +3.2% 5m, +12% 1h, mcap $33,938: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:26 pulse: new topic 'kate mckinnon' (entertainment news, x trends; rising)
-- 12-06 06:26 pulse: new topic 'firing squad' (entertainment news, google news; noise)
-- 12-06 06:27 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +16% 1h, mcap $115,502: organic buys 1h $0 (need $2,310, >= sells $0)
-- 12-06 06:27 skip trend watch #6 'quantum': Quantum X Money (QXM) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +18% 1h, mcap $285,682: liquidity $17,270 < $28,568
-- 12-06 06:27 skip trend watch #5 'quantum pepe': Pepe Doge (POGE) narrative 1/3 (named after trending topic 'quantum pepe'); +13.8% 5m, +216% 1h, mcap $50,785: organic buys 1h $98 (need $1,500, >= sells $0)
-- 12-06 06:27 skip trend watch #6 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +15.8% 5m, +16% 1h, mcap $35,441: lessons say trend watch buys lose
-- 12-06 06:27 skip trend watch #5 'claudia': Claudia Replay (CLDREPLAY) narrative 1/3 (named after trending topic 'claudia'); +2.7% 5m, +15% 1h, mcap $34,378: organic buys 1h $0 (need $1,500, >= sells $7)
-- 12-06 06:28 runner sweep: linked BOYSCLUB +262% 6h (6 news articles in 72h on 'The Boys Club': Asos adds Dime, Aelfric Ede); HKR +1771% 6h (linker: Named 'Quantum Launchpad' on its site and X bio; quantum-safe )
-- 12-06 06:28 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +38.4% 5m, +236% 1h, mcap $31,340: liquidity $4,902 < $5,000, top holders 57%, organic buys 1h $1,105 (need $1,500, >= sells $196), creator holds 41% of supply
-- 12-06 06:28 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +17.6% 5m, +48% 1h, mcap $116,457: lessons say trend watch buys lose
-- 12-06 06:28 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +16% 1h, mcap $116,050: organic buys 1h $0 (need $2,321, >= sells $0)
-- 12-06 06:28 skip trend watch #5 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +16.9% 5m, +-68% 1h, mcap $1,426: liquidity $220 < $5,000, organic buys 1h $12 (need $1,500, >= sells $15)
-- 12-06 06:28 skip trend watch #5 'quantum pepe': Pepe Doge (POGE) narrative 1/3 (named after trending topic 'quantum pepe'); +3.3% 5m, +210% 1h, mcap $49,778: organic buys 1h $98 (need $1,500, >= sells $0)
-- 12-06 06:29 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +40.5% 5m, +299% 1h, mcap $37,054: top holders 56%, organic buys 1h $1,105 (need $1,500, >= sells $196), creator holds 41% of supply
-- 12-06 06:29 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +13.6% 5m, +31% 1h, mcap $114,135: lessons say trend watch buys lose
-- 12-06 06:29 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +16% 1h, mcap $116,379: organic buys 1h $0 (need $2,328, >= sells $0)
-- 12-06 06:29 skip trend watch #5 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +17.3% 5m, +-69% 1h, mcap $1,397: liquidity $220 < $5,000, organic buys 1h $12 (need $1,500, >= sells $15)
-- 12-06 06:31 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +4.1% 5m, +33% 1h, mcap $111,005: lessons say trend watch buys lose
-- 12-06 06:31 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.9% 5m, +16% 1h, mcap $116,374: organic buys 1h $0 (need $2,327, >= sells $0)
-- 12-06 06:31 skip trend watch #5 'quantum pepe': Pepe Doge (POGE) narrative 1/3 (named after trending topic 'quantum pepe'); +9.2% 5m, +216% 1h, mcap $50,753: organic buys 1h $98 (need $1,500, >= sells $0)
-- 12-06 06:32 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +6.3% 5m, +29% 1h, mcap $112,257: lessons say trend watch buys lose
-- 12-06 06:32 skip trend watch #8 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +16% 1h, mcap $116,993: organic buys 1h $0 (need $2,340, >= sells $0), creator holds 15% of supply
-- 12-06 06:32 skip trend watch #5 'quantum pepe': Pepe Doge (POGE) narrative 1/3 (named after trending topic 'quantum pepe'); +6.4% 5m, +229% 1h, mcap $52,803: organic buys 1h $98 (need $1,500, >= sells $0)
+- 12-06 09:13 skip trend watch #8 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +8.1% 5m, +47% 1h, mcap $955,977: liquidity $32,103 < $95,598
+- 12-06 09:14 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +2.3% 5m, +20% 1h, mcap $94,633: organic buys 1h $0 (need $1,893, >= sells $0), creator holds 100% of supply
+- 12-06 09:14 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +6.7% 5m, +2% 1h, mcap $40,432: lessons say trend watch buys lose
+- 12-06 09:14 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +4.1% 5m, +9% 1h, mcap $175,395: liquidity $14,811 < $17,539
+- 12-06 09:14 skip trend watch #8 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +5.0% 5m, +44% 1h, mcap $942,708: liquidity $32,065 < $94,271
+- 12-06 09:15 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +20% 1h, mcap $94,331: organic buys 1h $0 (need $1,887, >= sells $0), creator holds 100% of supply
+- 12-06 09:15 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +5.4% 5m, +-1% 1h, mcap $39,909: lessons say trend watch buys lose
+- 12-06 09:15 skip trend watch #5 'quantum pepe': Anonymous Pepe (ZEPE) narrative 1/3 (named after trending topic 'quantum pepe'); +8.9% 5m, +-84% 1h, mcap $8,027: lessons say trend watch buys lose
+- 12-06 09:15 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +31.0% 5m, +38% 1h, mcap $58,779: top holders 58%
+- 12-06 09:15 skip trend watch #7 'quantum': HOKORI (HKR) narrative 1/3 (linker: Named 'Quantum Launchpad' on its site and X bio; qua); +0.3% 5m, +6% 1h, mcap $170,780: liquidity $14,811 < $17,078
+- 12-06 09:17 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +21% 1h, mcap $95,418: organic buys 1h $0 (need $1,908, >= sells $0), creator holds 100% of supply
+- 12-06 09:17 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +13.3% 5m, +2% 1h, mcap $42,930: lessons say trend watch buys lose
+- 12-06 09:17 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +33.4% 5m, +43% 1h, mcap $57,887: top holders 58%
+- 12-06 09:18 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +2.7% 5m, +23% 1h, mcap $97,019: organic buys 1h $0 (need $1,940, >= sells $0), creator holds 100% of supply
+- 12-06 09:18 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +5.2% 5m, +10% 1h, mcap $43,331: lessons say trend watch buys lose
+- 12-06 09:18 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +25.3% 5m, +33% 1h, mcap $57,385: top holders 58%
+- 12-06 09:19 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +3.3% 5m, +23% 1h, mcap $97,114: organic buys 1h $0 (need $1,942, >= sells $0), creator holds 100% of supply
+- 12-06 09:19 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +6.4% 5m, +11% 1h, mcap $43,844: lessons say trend watch buys lose
+- 12-06 09:19 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +31.9% 5m, +24% 1h, mcap $58,811: top holders 58%
+- 12-06 09:21 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +2.9% 5m, +22% 1h, mcap $97,458: organic buys 1h $0 (need $1,949, >= sells $0), creator holds 100% of supply
+- 12-06 09:21 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +10.1% 5m, +11% 1h, mcap $43,927: lessons say trend watch buys lose
+- 12-06 09:21 skip trend watch #8 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +33% 1h, mcap $894,893: liquidity $31,036 < $89,489
+- 12-06 09:22 shadow only (quoted viral) The Runner (Rabbit): linked post quotes a 6,709,500-view post "🚨VEJA: Coelho escapa de predadores em fuga impress"; mcap $15,908
+- 12-06 09:22 launch watch: Quantum Dash (Qdash) launched 10 min ago, named after #6 'quantum'
+- 12-06 09:22 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +22% 1h, mcap $97,669: organic buys 1h $0 (need $1,953, >= sells $0), creator holds 100% of supply
+- 12-06 09:22 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +10.1% 5m, +11% 1h, mcap $43,927: lessons say trend watch buys lose
+- 12-06 09:22 skip trend watch #5 'quantum pepe': Anonymous Pepe (ZEPE) narrative 1/3 (named after trending topic 'quantum pepe'); +3.6% 5m, +-84% 1h, mcap $7,410: liquidity $4,885 < $5,000
+- 12-06 09:22 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +0.7% 5m, +22% 1h, mcap $58,453: top holders 58%
+- 12-06 09:24 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +0.2% 5m, +21% 1h, mcap $97,312: organic buys 1h $0 (need $1,946, >= sells $0), creator holds 100% of supply
+- 12-06 09:24 skip trend watch #7 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +10.1% 5m, +11% 1h, mcap $43,927: lessons say trend watch buys lose
+- 12-06 09:24 skip trend watch #5 'quantum pepe': Anonymous Pepe (ZEPE) narrative 1/3 (named after trending topic 'quantum pepe'); +4.7% 5m, +-84% 1h, mcap $7,425: liquidity $4,833 < $5,000
+- 12-06 09:25 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +0.9% 5m, +22% 1h, mcap $98,129: organic buys 1h $0 (need $1,963, >= sells $0), creator holds 100% of supply
+- 12-06 09:26 scan #250: 9 legit coins, market cold; 933 narrative coins, 5 pass. Topics: mike waltz, jensen huang, iran, marlyne barrett, quantum, nidal hasan
+- 12-06 09:26 lead watch (3 coins): ZEC (zcash #12, narrative 2/3), Huss (huss #19, narrative 2/3), INFINITE (fortnite pirate shop token #22, narrative 2/3)
+- 12-06 09:26 skip viral X post: ふわもこ (Fluffball) linked post by @aws_official 1,109,370 views / 22,822 likes "＼ キタイワトビペンギンの赤ちゃんの成長記録🐧／
+【12月4日撮影 37日齢】
+2026年10月28日に誕生したキタイワ"; +6% 5m, +3% 1h, mcap $16,932: liquidity $3,526 < $5,000
+- 12-06 09:26 launch watch: Official Barron Trump (Barron) launched 45 min ago, named after #10 'trump'
+- 12-06 09:26 launch watch: Official Barron Trump (Barron) launched 29 min ago, named after #10 'trump'
+- 12-06 09:26 launch watch: The Quantum Proposal (SIP-360) launched 11 min ago, named after #5 'quantum'
+- 12-06 09:26 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +22% 1h, mcap $98,598: organic buys 1h $0 (need $1,972, >= sells $0), creator holds 100% of supply
+- 12-06 09:26 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +9.0% 5m, +53% 1h, mcap $62,752: top holders 58%
+- 12-06 09:28 pulse: new topic 'kate mckinnon' (entertainment news, x trends; noise)
+- 12-06 09:28 pulse: new topic 'snl quite' (entertainment news, google news; noise)
+- 12-06 09:28 pulse: new topic 'hosting snl' (entertainment news, google news; noise)
+- 12-06 09:28 pulse: new topic 'times because' (entertainment news, google news; noise)
+- 12-06 09:28 pulse: new topic 'biggest fears' (entertainment news, google news; noise)
+- 12-06 09:28 pulse: new topic 'huang testimony' (entertainment news, google news; rising)
+- 12-06 09:28 launch watch: Quantum Protection Model (Quantdom) launched 11 min ago, named after #5 'quantum'
+- 12-06 09:28 launch watch: Quantum Protection Model (Condom) launched 11 min ago, named after #5 'quantum'
+- 12-06 09:28 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +22% 1h, mcap $98,301: organic buys 1h $0 (need $1,966, >= sells $0), creator holds 100% of supply
+- 12-06 09:28 skip trend watch #5 'quantum pepe': Anonymous Pepe (ZEPE) narrative 1/3 (named after trending topic 'quantum pepe'); +3.3% 5m, +-38% 1h, mcap $7,454: liquidity $4,874 < $5,000
+- 12-06 09:29 launch watch: Quantum Bagged (BAGGED) launched 11 min ago, named after #5 'quantum'
+- 12-06 09:29 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +22% 1h, mcap $98,781: organic buys 1h $0 (need $1,976, >= sells $0), creator holds 100% of supply
+- 12-06 09:29 skip trend watch #5 'quantum pepe': Anonymous Pepe (ZEPE) narrative 1/3 (named after trending topic 'quantum pepe'); +3.5% 5m, +-41% 1h, mcap $7,800: liquidity $4,973 < $5,000
+- 12-06 09:29 skip trend watch #5 'news: the boys club': The Boys Club (BOYSCLUB) narrative 1/3 (6 news articles in 72h on 'The Boys Club': Asos adds Dime, A); +1.9% 5m, +23% 1h, mcap $57,985: top holders 58%
+- 12-06 09:30 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +0.5% 5m, +20% 1h, mcap $98,906: organic buys 1h $0 (need $1,978, >= sells $0), creator holds 100% of supply
+- 12-06 09:30 skip trend watch #8 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +0.2% 5m, +35% 1h, mcap $870,510: liquidity $30,556 < $87,051
+- 12-06 09:31 shadow only (quoted viral) Tweetcraft (TWEETCRAFT): linked post quotes a 18,189,692-view post "I put the entire game of Minecraft inside twitter."; mcap $7,316
+- 12-06 09:31 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +0.4% 5m, +20% 1h, mcap $99,228: organic buys 1h $0 (need $1,985, >= sells $0), creator holds 100% of supply
+- 12-06 09:33 skip trend watch #6 'quantum': Quantus (QTC) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +19% 1h, mcap $99,472: organic buys 1h $0 (need $1,989, >= sells $0), creator holds 100% of supply
+- 12-06 09:33 skip trend watch #8 'quantum': Quantum Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +38% 1h, mcap $864,594: liquidity $30,628 < $86,459
