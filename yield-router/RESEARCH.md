@@ -2417,3 +2417,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 audit 01:48
 - Stop-check gap MED gone (runner-sweep fix holds).
 - MED: fast farm entered NVDA-USDC at 01:37 and its day profit lock sold it the same step (-$2.95). Root cause: the pre-entry lock guard (carry_variants.step) ignored the entry cost and the exit cost the lock would charge; with the day at ~+$2.6 vs a best of $5.11 the entry cost alone pushed it under half. Fix: guard subtracts the planned entry round-trip cost (2x pool cost + 3x taker). Applies to all carry experiments with the day lock. Trader restarted. Impact ~$3 per event (3 events since 12-02).
+
+## 2026-12-06 02:10 owner approvals applied
+- Entry rules live (narrative buys): micro = wait 10% pullback from signal (6h), mid = 20% under peak (12h) + trail 10%. New seg_entry_rule + per-rule dip_watch; plan.json narrative_rules set.
+- Operator zone + rotation shorts only while SOL 24h < 0 (SOL itself unchanged).
+- Unhedged experiments trend_lp / unhedged_park pause when SOL < -5% 24h (exit SOL pools without SOL short, no entries); dry run with SOL -8%: trend_lp left SOL-USDC. unhedged stays control.
+- spread3 size-up: check at 12-08 week review.
+- Owner: "after 24hrs" = coin age. Late-story test off (stories 6h+ skipped again). Coin-age data contradicts (under 1h -39% n=30, 1-6h 0/9 won, 6-24h +8%); learner already avoids young coins; asked owner before any override.

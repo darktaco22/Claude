@@ -146,6 +146,9 @@ def run(state, lend_apy):
         if s['side'] == 'long' and s['coin'] != 'SOL' and sol24 is not None and sol24 <= 0:   # owner 12-05: "only long when sol is
             notes.append(f"[operator] skipped long {s['coin']} ({s['why']}): SOL {sol24:+.1%} in 24h")   # positive" (12-04 ETH long -$18.63);
             continue                                   # SOL's own trades unchanged (owner 12-04: don't change SOL)
+        if s['side'] == 'short' and s['coin'] != 'SOL' and sol24 is not None and sol24 >= 0:   # owner 12-06 approved: shorts only
+            notes.append(f"[operator] skipped short {s['coin']} ({s['why']}): SOL {sol24:+.1%} in 24h")   # when SOL is falling (12-05:
+            continue                                   # ETH/JUP shorts lost while SOL rose)
         margin = ZONE['frac'] * value(O)
         if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
         if O['cash'] < margin * 0.5: break
@@ -307,7 +310,8 @@ def trend_step(O, topics, UC, P, now, hours, notes):
         perp = w.get('coin') if w.get('coin') in P else None
         if not perp or any(z['coin'] == perp for z in T): continue
         px = P[perp]['px']; sc = CV.topic_score(topics, perp)
-        if px < w['px'] * (1 - TREND['short_drop']) and sc < 0.5 * w.get('score_peak', 0):
+        s24 = CV.sol_24h()                             # owner 12-06: shorts only while SOL is falling
+        if px < w['px'] * (1 - TREND['short_drop']) and sc < 0.5 * w.get('score_peak', 0) and (perp == 'SOL' or s24 is None or s24 < 0):
             open_pos(O, perp, 'short', px, TREND['short_frac'], px * (1 + TREND['short_stop']), px * (1 - TREND['short_tp']), now, 'rotation',
                      f"rotated out of {k}; price {px / w['px'] - 1:+.1%} since and story score {sc:.0f} vs peak {w.get('score_peak', 0):.0f}", notes)
             del W[k]

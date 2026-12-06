@@ -282,11 +282,15 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         if h['pool'] not in by:
             hc = held_cand(h, C)
             if hc: by[h['pool']] = hc
+    # owner 12-06 approved: pause the unhedged experiments while SOL is falling (> 5% down in 24h): leave SOL-paired pools and
+    # take no new entries; the original 'unhedged' stays the untouched control (owner 12-04)
+    sol_pause = not V['hedged'] and name in VARIANTS and name != 'unhedged' and (sol_24h() or 0) < -SOL_DROP
     for h in list(B['holds']):
         hv = h['lp'] + h.get('margin', 0); c = by.get(h['pool'])
         why = None; ban = 3 * 3600                    # a weak hour only pauses a pool; stops and take-profits pause it a day
         h['missing'] = 0 if c else h.get('missing', 0) + (1 if hours else 0)
         if V['stop'] and hv - h['entry'] < -V['stop'] * h['entry']: why = f"down {1 - hv / h['entry']:.1%} since entry"; ban = 86400
+        elif sol_pause and sol_paired(h) and not h.get('ssol'): why = f"SOL {sol_24h():+.1%} in 24h: unhedged SOL pools paused"
         elif V.get('fade') and fading(c):
             why = f"trading fading (last hour {c.get('f1', 0) / max(c['f24'], 1e-9):.0%} of the 24h pace)"; ban = 6 * 3600
         elif V.get('fade') and (why := give_back(h, hv / h['entry'] - 1)): ban = 6 * 3600
@@ -309,7 +313,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
             and not (sol_dn and sol_paired(c))] \
-        if not V.get('block') and not locked and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
+        if not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
     for k in [k for k, r in RE.items() if now - r['t'] > 12 * 3600]: del RE[k]   # no dip within 12h: normal rules again
     if RE and V.get('dip_reentry'):

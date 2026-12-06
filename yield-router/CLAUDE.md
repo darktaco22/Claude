@@ -276,5 +276,18 @@ SOL-crash rules) running unchanged and logging; don't pick winners without the o
 topic age, hold hours, exit reason) and finished shadows keep a thinned price path, so the future learner has its training data.
 
 
-## Owner 12-05: "Most rise in the first 2 hrs or after 24hrs"
-The fresh-story rule now skips only the 6-24h crowd phase (live_paper.FRESH late_h=24). Buys on stories older than a day are allowed as a TEST, measured in the phase table ('late (over 1 day)'). Not permanent; review with the owner when the late phase has enough trades.
+## Owner 12-05/12-06: "Most rise in the first 2 hrs or after 24hrs" = COIN age
+Owner 12-06: it meant the coin's age, not the story's. The late-story test is off: stories 6h+ are skipped again (FRESH late_h=None).
+Coin age: the short-term learner (decision_journal 'coin age') already gates on it and currently avoids coins under 6h old
+(under 1h: 30 trades -39%; 1-6h: 9 trades, 0 won) and older than 7 days; 6-24h old is the best bucket (+8%). That contradicts
+the owner's view; put to the owner 12-06. No live coin-age override until the owner answers.
+
+## Owner 12-06 approvals
+1. Entry rules per segment (plan.json flow_chaser.narrative_rules; live_paper.seg_entry_rule; narrative buys only): micro caps
+   wait for a 10% pullback from the signal (6h), mid caps buy 20% under the peak since the signal (12h) then trail 10%. Replaces
+   the entry A/B for those segments. Remove a rule if shadow.py segments stops qualifying it, and tell the owner.
+2. Operator shorts (zone + rotation) only while SOL's 24h change is negative; SOL's own trades unchanged.
+3. spread3 gets a bigger share of the long-term money once it has a full week of up days (check at the 12-08 week review;
+   only if it is still never down).
+4. Unhedged carry experiments (trend_lp, unhedged_park) pause while SOL is down > 5% in 24h: leave SOL-paired pools without a
+   SOL short, no new entries. 'unhedged' stays the untouched control (owner 12-04).

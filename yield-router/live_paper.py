@@ -117,13 +117,28 @@ def event(S, msg):
 def segment_rule(tags):
     """Rule set for a narrative coin's segment, if the improvement cycle has set one in plan.json
     (flow_chaser.narrative_rules: {"cap:mid ($1-10M)": "stop -35", ...}; names are shadow.VARIANTS keys).
-    Market-cap segment wins over news segment. Pullback-entry variants are not used live yet."""
+    Market-cap segment wins over news segment. Pullback-entry variants go through seg_entry_rule (owner 12-06)."""
     import shadow
     try: rules = json.load(open(os.path.join(HERE, 'plan.json')))['flow_chaser'].get('narrative_rules') or {}
     except Exception: rules = {}
     for sg in shadow.segments(tags):
         name = rules.get(sg)
         if name in shadow.VARIANTS and not shadow.VARIANTS[name].get('dip'): return sg, name, shadow.VARIANTS[name]
+    return None
+
+
+def seg_entry_rule(tags):
+    """Owner 12-06 approved the two entry rules that qualified in shadow.py segments: micro caps wait for a 10% pullback
+    from the signal, mid caps buy 20% under the peak since the signal (then trail 10%). Returns (segment, name, variant)
+    when the coin's segment has a dip/pullback rule in plan.json flow_chaser.narrative_rules, else None."""
+    import shadow
+    try: rules = json.load(open(os.path.join(HERE, 'plan.json')))['flow_chaser'].get('narrative_rules') or {}
+    except Exception: rules = {}
+    for sg in shadow.segments(tags):
+        name = rules.get(sg)
+        if name in shadow.VARIANTS:
+            V = shadow.VARIANTS[name]
+            return (sg, name, V) if (V.get('dip') or V.get('peak_dip')) else None
     return None
 
 
@@ -153,7 +168,7 @@ DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'n
 # -30% stop +5%, 35%-under-peak entry -1%, wait-for-5%-bounce -75%. Stop -30% at 2/3 size = the same $ at risk per trade.
 
 
-FRESH = dict(max_topic_h=6, late_h=24, exempt=('nio',))   # owner 12-05 ("Most rise in the first 2 hrs or after 24hrs"): only the 6-24h crowd phase is skipped; stories back after a day are a TEST (phase table 'late')
+FRESH = dict(max_topic_h=6, late_h=None, exempt=('nio',))   # owner 12-06: "after 24hrs" meant the COIN's age, not the story's: the 12-05 late-story test is off, stories 6h+ are skipped again (late_h None)
 
 
 def stale_story(S, kind, feat):
@@ -164,7 +179,7 @@ def stale_story(S, kind, feat):
     if kind in FRESH['exempt'] or tp_ == 'viral X post': return None   # viral buys judge freshness by the post's age (72h rule)
     tf_ = (S.get('topic_first') or {}).get(tp_)
     h = (now() - tf_) / 3600 if tf_ else None
-    return h if h is not None and FRESH['max_topic_h'] <= h < FRESH['late_h'] else None
+    return h if h is not None and FRESH['max_topic_h'] <= h < (FRESH['late_h'] or float('inf')) else None
 
 
 def _shadow_stale(S, kind, mint, sym, tags, h):
@@ -184,11 +199,21 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if h is not None:
         k_ = f'{mint}:{int(now() // 3600)}'
         if k_ not in S.setdefault('stale_seen', {}):
-            event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: no buys in the {FRESH['max_topic_h']}-{FRESH['late_h']}h crowd phase)")
+            event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: no buys on stories {FRESH['max_topic_h']}h+ old)")
             _shadow_stale(S, kind, mint, sym, tags, h)
         S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
         return
     if mint in S['positions'] or mint in (S.get('pending') or {}): return   # one position per coin (12-03 BUTTHOLE: a pending dip
+    er = seg_entry_rule(tags) if kind == 'narrative' and tags and not S.get('_filling') else None
+    if er:                                             # owner 12-06: the segment's approved entry replaces the entry A/B here
+        sg, name, V = er; P = S.setdefault('pending', {})
+        if sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
+        px = _price(mint)
+        if not px: return
+        P[mint] = dict(kind=kind, sym=sym, usd=usd, why=why, tags=tags, feat=dict(feat or {}, entry='rule'), t=now(), sig_px=px, peak=px, rule=name, seg=sg)
+        lvl = f"{V['dip']:.0%} under the signal" if V.get('dip') else f"{V['peak_dip']:.0%} under its peak"
+        event(S, f"WATCH {kind} {sym} (rule {sg}: {name}): signal at {px:.6g}, buy {lvl} within {V['wait_h']}h - {why[:120]}")
+        return
     if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):        # signal and an at-the-signal buy of the same coin)
         S['entry_ab'] = S.get('entry_ab', 0) + 1
         if S['entry_ab'] % 2:                          # A/B: every other fresh signal buys now
@@ -218,22 +243,30 @@ def dip_watch(S):
     S['dip_t'] = t0
     try: d = json.loads(subprocess.run(['curl', '-s', '-m', '12', 'https://lite-api.jup.ag/price/v3?ids=' + ','.join(P)], capture_output=True, text=True).stdout)
     except Exception: return
+    import shadow
     for m, p in list(P.items()):
-        if t0 - p['t'] > DIP['wait_h'] * 3600:
-            event(S, f"no dip in {DIP['wait_h']}h for {p['sym']} ({p['kind']}): peak {p['peak'] / p['sig_px'] - 1:+.0%} from the signal, skipped"); del P[m]; continue
+        V = shadow.VARIANTS.get(p.get('rule')) or {}     # owner 12-06: segment entry rule (pullback from the signal / under the peak)
+        wait_h = V.get('wait_h', DIP['wait_h'])
+        if t0 - p['t'] > wait_h * 3600:
+            event(S, f"no dip in {wait_h}h for {p['sym']} ({p['kind']}): peak {p['peak'] / p['sig_px'] - 1:+.0%} from the signal, skipped"); del P[m]; continue
         px = float((d.get(m) or {}).get('usdPrice') or 0) if isinstance(d, dict) else 0
         if not px: continue
         p['peak'] = max(p['peak'], px)
-        if px > p['peak'] * (1 - DIP['under']): continue
+        if V.get('dip'):
+            if px > p['sig_px'] * (1 - V['dip']): continue
+        elif px > p['peak'] * (1 - V.get('peak_dip', DIP['under'])): continue
         t = (_json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + m) or [None])[0]
         if not isinstance(t, dict): continue
         fails = safety_fails(t, t.get('audit') or {}, 0 < (t.get('mcap') or 0) < LOW['max_mcap'])
         if fails:
             event(S, f"dip on {p['sym']} but it no longer passes: {', '.join(fails)} - dropped"); del P[m]; continue
         S['_filling'] = True
-        try: _open_now(S, p['kind'], m, p['sym'], p['usd'] * DIP.get('size', 1.0), p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]", p['tags'], p['feat'])
+        tag = f" [rule {p['seg']}: {p['rule']}]" if V else ''
+        try: _open_now(S, p['kind'], m, p['sym'], p['usd'] * (1.0 if V else DIP.get('size', 1.0)), p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]{tag}", p['tags'], p['feat'])
         finally: S['_filling'] = False
-        if m in S['positions']:
+        if m in S['positions'] and V:
+            S['positions'][m].update(stop=V['stop'], tp1=V['t1'], frac=V['frac'], trail=V['trail'], tp2=V['t2'], max_h=V['max_h'], dip=True, rule=f"{p['seg']}: {p['rule']}")
+        elif m in S['positions']:
             S['positions'][m].update(stop=DIP['stop'], tp1=DIP['tp1'], frac=DIP['frac'], trail=DIP['trail'], tp2=None, max_h=DIP['max_h'], dip=True)
         del P[m]
 
