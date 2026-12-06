@@ -305,7 +305,10 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             B['skip'][h['pool']] = now + ban; notes.append(f"[carry {name}] left {h['name']}: {why}")
     # entries: fill up to n holdings with the best pools not held
     dk = time.strftime('%Y-%m-%d', time.gmtime(now - 3600)); dpk = (B.get('day_peak') or {}).get(dk, 0)
-    locked = V.get('day_lock', True) and dpk >= 5 and (B.get('days') or {}).get(dk, 0) < 0.5 * dpk   # the day lock would fire at once:
+    # audit 12-06: count the entry/switch costs too (01:37 the fast farm switched JUP-SOL -> NVDA-USDC with the day at +$3.5,
+    # the costs took it to +$1.26 < half the $5.11 peak and the lock sold NVDA the same step, -$2.95)
+    ecost = (B.get('cash', 0) + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])) * 2 * (CB.POOL_COST + CB.TAKER)
+    locked = V.get('day_lock', True) and dpk >= 5 and (B.get('days') or {}).get(dk, 0) - ecost < 0.5 * dpk   # the day lock would fire at once:
     # no entry (12-02 22:03: the fast farm re-entered PUMP-SOL after the 1h pause and the lock sold it the same step, costs twice)
     sol_dn = not V['hedged'] and name != 'unhedged' and (sol_24h() or 0) < -SOL_DROP
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
