@@ -37,11 +37,15 @@ def _front(m, at, t0, speed, back):
     dim.operation = 'MULTIPLY'
     dim.inputs[1].default_value = 0.75
     nt.links.new(bw.outputs['Val'], dim.inputs[0])
+    cold = nt.nodes.new('ShaderNodeVectorMath')            # a cold, ashen grey: it has to read as grey under red light
+    cold.operation = 'MULTIPLY'
+    cold.inputs[1].default_value = (0.62, 0.72, 0.9)
+    nt.links.new(dim.outputs[0], cold.inputs[0])
     mix = nt.nodes.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
     nt.links.new(mr.outputs['Result'], mix.inputs['Factor'])
     nt.links.new(lk.from_socket, mix.inputs['B' if back else 'A'])
-    nt.links.new(dim.outputs[0], mix.inputs['A' if back else 'B'])
+    nt.links.new(cold.outputs[0], mix.inputs['A' if back else 'B'])
     nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
     edge = nt.nodes.new('ShaderNodeMapRange')
     edge.inputs['From Min'].default_value = -0.04

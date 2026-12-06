@@ -85,6 +85,18 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-06 (87): workers: shrine all done (r1-r4), capitulation r9/r11/r12 done (r10 still going), dogfight r7
+  done. 6b animatic 2: Swordcat now from the side (brick + fight behind); j61 cropped his head and Anon's bag came
+  into frame -> camera moved to his left and up (re-checking). 6b prints everyone's end position for 6c.
+  6c scene3_sellwall_c.py (new, no fighting so no review.py): Anon walks to the grey crowd, a60; phone up to them,
+  SELL/HOLD swiped off, BUY, one green brick of light; Wojak 00's thumb shakes, BUY, colour back from the thumb
+  (colour3.restore); the wave outward (presses 14.0-16.5 s), 7x4 green bid wall, e60* layered, the wall pushes up
+  to JeanWhale (braced, block_high) and the Sell Wall trembles. 23.6 s. Animatic 1 problems: grey Wojaks read as
+  skin under the red wall glow (colour3 grey is now a cold ash tint; the red lights fade to 30% as the bids
+  stand); phones followed a Copy Location that never evaluated (sat at the origin: the insert and the Wojak close-up
+  framed nothing) -> phones parented to the hand bone, oriented at the hold; push shot was edge-on -> 3/4 angle.
+  Decision: 6c opens with Anon already up (6b ends mid-getup; the cut covers it); Moodeng is not in 6c.
+  NEXT: check 6c animatic 2 + 6b j61, then 6d (collapse into embers, smoke whale, p60/a61), then sound for seq 6.
 - 2026-12-06 (86): a 5-hour usage limit stopped everything 16:04-19:10. Before it: r1 dogfight 232-265 done,
   r3 shrine done, r6 stairfight done; shrine r2 101/118; capitulation 100-123 of ~130 per slice; dogfight r7
   120/133, r8 57, r5 66, r4 45. Relaunched the unfinished nine; r1 takes dogfight 480-530 (r4 capped 479), r3 takes

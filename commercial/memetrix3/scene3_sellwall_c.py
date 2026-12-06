@@ -215,15 +215,11 @@ def label(name, body, size, loc, parent):
     return ob
 
 
-def phone(rig, size, normal, sell_hold):
-    """A phone held in the right hand, screen (local -y) turned to `normal`. Returns (phone, sell/hold face, buy)."""
+def phone(rig, size, normal, sell_hold, t_hold, tilt):
+    """A phone in the right hand (parented to the bone), its screen (local -y) turned to `normal` (and tilted up by
+    `tilt` degrees) while the hand is up at t_hold. Returns (phone, sell/hold face, buy)."""
     w, h = size
     ph = sets3.box(rig.name + '_phone', (w, 0.012 * w / 0.1, h), (0, 0, 0), blk, c, bevel=0.004)
-    cl = ph.constraints.new('COPY_LOCATION')
-    cl.target = rig
-    cl.subtarget = choreo.PRE + 'RightHand'
-    cl.head_tail = 1.0
-    ph.rotation_euler = (math.radians(-12), 0, math.atan2(normal.x, -normal.y))
     d = 0.006 * w / 0.1
     buy = sets3.box(rig.name + '_scr_buy', (w * 0.9, 0.001, h * 0.92), (0, -d - 0.0006, 0), m_buy, c)
     buy.parent = ph
@@ -237,6 +233,15 @@ def phone(rig, size, normal, sell_hold):
             p = sets3.box(rig.name + '_scr_' + nm, (w * 0.9, 0.001, h * 0.45), (0, -d - 0.0026, z), m_, c)
             p.parent = face
             label(rig.name + '_txt_' + nm, nm.upper(), w * 0.3, (0, -d - 0.0036, z), face)
+    sc.frame_set(fr(t_hold))
+    hand = rig.pose.bones[choreo.PRE + 'RightHand']
+    at = rig.matrix_world @ (hand.head + (hand.tail - hand.head) * 0.6)
+    ph.parent = rig
+    ph.parent_type = 'BONE'
+    ph.parent_bone = hand.name
+    bpy.context.view_layer.update()
+    rot = Matrix.Rotation(math.atan2(normal.x, -normal.y), 4, 'Z') @ Matrix.Rotation(math.radians(-tilt), 4, 'X')
+    ph.matrix_world = Matrix.Translation(at) @ rot
     return ph, face, buy
 
 
@@ -274,7 +279,7 @@ fwd_a = Vector((0, -1, 0))
 right_a = Vector((fwd_a.y, -fwd_a.x, 0))
 a_tgt = a_hp + fwd_a * 0.3 + right_a * 0.08 + Vector((0, 0, (a_hd.z - a_hp.z) * 0.95))
 reach(anon, T_PH, T_BUY + 1.4, a_tgt, a_hp + right_a * 0.5 + Vector((0, 0, -0.2)))
-ph_a, face_a, buy_a = phone(anon, (0.1, 0.2), fwd_a, True)
+ph_a, face_a, buy_a = phone(anon, (0.1, 0.2), fwd_a, True, T_PH + 0.2, 10)
 # the swipe: SELL and HOLD slide off sideways and are gone; BUY was under them
 for t, x, s in ((0.0, 0.0, 1.0), (T_SWIPE, 0.0, 1.0), (T_SWIPE + 0.12, 0.05, 1.0), (T_SWIPE + 0.25, 0.16, 0.0)):
     face_a.location = (x, 0, 0)
@@ -297,8 +302,7 @@ for i, (rig, Wf) in enumerate(zip(rigs, crowd)):
     tgt = hp + f * 0.32 + rt * 0.05 + Vector((0, 0, (hd.z - hp.z) * 0.55))
     reach(rig, t_up, t_p + 1.6, tgt, hp + rt * 0.55 + Vector((0, 0, -0.25)),
           shake=(t_up + 0.2, t_p - 0.05) if i == 0 else None)
-    ph, _, _ = phone(rig, (0.075, 0.155), -f + Vector((0, 0, 0.6)), False)
-    ph.rotation_euler = (math.radians(-35), 0, math.atan2(-f.x, f.y))   # screen up toward his eyes
+    ph, _, _ = phone(rig, (0.075, 0.155), -f, False, t_up + 0.2, 35)   # screen up toward his eyes
     sc.frame_set(fr(t_p))
     thumb = ph.matrix_world.translation.copy()
     me = next(o for o in rig.children if o.type == 'MESH')
@@ -364,6 +368,12 @@ glo.rotation_euler = (math.pi / 2, 0, 0)                  # facing -y, toward th
 for t, e in ((0.0, 0.0), (T_B1, 0.0), (T_B1 + 0.3, 40.0), (fills[-1] + 0.3, 900.0), (T1 + 1.0, 900.0)):
     GL.energy = e
     GL.keyframe_insert('energy', frame=fr(t))
+# the red light over the nave gives way to the green as the wall of bids stands
+for o in [o for o in c.objects if o.type == 'LIGHT' and o.name.startswith(('ex_wall_glow', 'ex_red'))]:
+    e0 = o.data.energy
+    for t, k in ((0.0, 1.0), (T_WAVE, 1.0), (fills[-1] + 0.5, 0.3), (T1 + 1.0, 0.3)):
+        o.data.energy = e0 * k
+        o.data.keyframe_insert('energy', frame=fr(t))
 # the push: the green wall moves up the nave into the red side
 for t, y in ((0.0, Y_G0), (T_PUSH, Y_G0), (T_PUSH + 0.4, Y_G0 + 0.1), (T_PUSH1, Y_G1), (T1 + 1.0, Y_G1)):
     bid.location = (0.0, y, 0.0)
@@ -404,8 +414,10 @@ for f in range(1, f_end + 1):
 
 a_head = at_t(anon, 'Head', T_A60 + 2.0)
 ph_at = (sc.frame_set(fr(T_BUY)), ph_a.matrix_world.translation.copy())[1]
+print('SW_C phone at', tuple(round(v, 2) for v in ph_at))
 w0 = rigs[0]
 w0_head = at_t(w0, 'Head', T_W)
+print('SW_C wojak 0 head', tuple(round(v, 2) for v in w0_head))
 w0_ph = (sc.frame_set(fr(T_W)), bpy.data.objects[w0.name + '_phone'].matrix_world.translation.copy())[1]
 to_anon = Vector((ANON_AT.x - w0_head.x, ANON_AT.y - w0_head.y, 0)).normalized()
 b1 = bid.location + slots[0]
@@ -413,16 +425,16 @@ jw_head = at_t(jean, 'Head', T_PUSH1)
 y_mid = (Y_G1 + JW_END[1]) / 2
 c1, c2, c3 = T_A60 + 2.4, T_A60 + 5.2, T_PH - 0.1
 SHOTS = [
-    shots_raid.S('anon', 0.0, c1, cam_at=(ANON_AT.x + 0.4, ANON_AT.y - 8.0, 1.5),
-                 cam_at1=(ANON_AT.x + 0.3, ANON_AT.y - 7.2, 1.4), look_at=(ANON_AT.x, ANON_AT.y, 0.9),
+    shots_raid.S('anon', 0.0, c1, cam_at=(ANON_AT.x + 0.4, ANON_AT.y - 8.0, 2.4),
+                 cam_at1=(ANON_AT.x + 0.3, ANON_AT.y - 7.2, 2.2), look_at=(ANON_AT.x, ANON_AT.y, 0.9),
                  lens=35, fstop=4.0),                       # over the crowd: he walks to them, the Whale behind him
     shots_raid.S('anon', c1, c2, cam_at=(a_head.x + 0.5, a_head.y - 2.2, a_head.z - 0.15),
                  cam_at1=(a_head.x + 0.4, a_head.y - 1.9, a_head.z - 0.15),
                  look_at=(a_head.x, a_head.y, a_head.z - 0.1), lens=40, fstop=2.8),   # "Nobody holds forever."
     shots_raid.S('grey_wojak_00', c2, c3, cam_at=(ANON_AT.x + 0.45, ANON_AT.y + 0.9, 1.0),
                  look_at=(w0_head.x, w0_head.y, w0_head.z - 0.15), lens=32, fstop=4.0),   # the grey faces
-    shots_raid.S('anon', c3, T_B1 - 0.1, cam_at=(ph_at.x + 0.12, ph_at.y - 0.75, ph_at.z + 0.02),
-                 look_at=(ph_at.x, ph_at.y, ph_at.z), lens=50, fstop=2.8,
+    shots_raid.S('anon', c3, T_B1 - 0.1, cam_at=(ph_at.x + 0.06, ph_at.y - 0.5, ph_at.z + 0.04),
+                 look_at=(ph_at.x, ph_at.y, ph_at.z), lens=70, fstop=2.8,
                  slow=[(T_SWIPE + 0.12, 0.5, 0.2)]),        # SELL, HOLD, swiped away: BUY
     shots_raid.S('anon', T_B1 - 0.1, T_W_UP + 0.3, cam_at=(b1.x + 1.9, b1.y - 0.7, 0.45),
                  look_at=(b1.x, b1.y, b1.z + 0.1), lens=32, fstop=2.8,
@@ -437,8 +449,8 @@ SHOTS = [
                  lens=24, fstop=5.6),                       # the wave, grey to colour; the bricks stack
     shots_raid.S('anon', T_E60, T_PUSH, cam_at=(ANON_AT.x - 0.3, ANON_AT.y - 8.6, 0.9),
                  look_at=(0.0, Y_G0, 1.3), lens=28, fstop=5.6),   # "We're buying.": over the crowd at the wall
-    shots_raid.S('jeanwhale', T_PUSH, T1, cam_at=(-6.0, y_mid - 1.4, 1.6), cam_at1=(-5.4, y_mid - 0.9, 1.5),
-                 look_at=(0.0, y_mid - 0.2, 1.2), lens=28, fstop=4.0),   # the push: he braces; the red wall shakes
+    shots_raid.S('jeanwhale', T_PUSH, T1, cam_at=(-4.2, y_mid - 3.8, 1.9), cam_at1=(-3.8, y_mid - 3.3, 1.8),
+                 look_at=(0.3, y_mid, 1.1), lens=28, fstop=4.0),   # the push: he braces; the red wall shakes
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55})
 cine.EYES.update({r.name: 1.65 for r in rigs})
