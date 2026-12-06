@@ -1,15 +1,4 @@
 {
- "t": 1796527080.0426142,
- "events": [
-  {
-   "topic": "Dune Part Three",
-   "event": "Dune: Part Three film release in theaters",
-   "date": "2026-12-18"
-  },
-  {
-   "topic": "Avengers: Doomsday",
-   "event": "Avengers: Doomsday film release, same day as Dune 3",
-   "date": "2026-12-18"
-  }
- ]
+ "t": 1796538087.3551288,
+ "events": []
 }

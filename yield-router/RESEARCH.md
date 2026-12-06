@@ -2445,3 +2445,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 05:03 lab
 - Runner report unchanged since 02:03. Five new missed runners (pls, ACR, PumpCoin, Testicular, Space Cat) have no topic in any feed. They are random memes, so skipping them was correct and there is no source to add.
 - Long-term today: trend_lp +$23.98 leads; the operator is -$15.74 from the wide-stop ETH short (fixed in the 04:48 audit). No change this lab.
+
+## 2026-12-06 06:33 cycle
+- Trades since 03:33: BUY DOPE (low-cap news 'quantum pepe'); BRO stopped at -$8.94.
+- Segments: both owner-approved entry rules still qualify and lead their segments (micro pullback 10%: +17.2%, halves +2.0/+32.2; mid 20% under the peak, trail 10%: +2.9%, halves +5.1/+0.8). Kept.
+- Phase table: birth 24 trades / 54% won / +$19.68, crowd 18 / 17% / -$139.94 (owner: let the data decide).
+- Long-term today: trend_lp +19.61, carry -2.78, spread3 -1.89, fast_switch -7.95, unhedged -8.63, operator -15.59. Berkshire still out. No change: not enough evidence.
