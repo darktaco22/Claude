@@ -1,36 +1,36 @@
 {
- "t": 1796548791,
+ "t": 1796551592,
  "market": {
   "BTC": {
-   "px": 43933.0,
-   "prev": 45041.0,
+   "px": 44751.0,
+   "prev": 44777.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0813,
+   "vs_support": 0.1015,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1394.0,
-   "prev": 1406.8,
+   "px": 1412.6,
+   "prev": 1409.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.061,
-   "prev": 57.142,
-   "funding": 10.95,
+   "px": 59.5238,
+   "prev": 57.243,
+   "funding": 3.83,
    "support": 49.5355,
-   "vs_support": 0.1923,
+   "vs_support": 0.2016,
    "next": 49.5355
   },
   "fng": 8,
   "realized": 52059,
   "realized_date": "2026-12-04",
-  "mvrv": 0.844
+  "mvrv": 0.86
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.844 (BTC $43,933 vs realized $52,059)"
+   "MVRV 0.860 (BTC $44,751 vs realized $52,059)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +3.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.06 vs support $49.54 (+19.2%)"
+   "SOL $59.52 vs support $49.54 (+20.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,933.00 vs support $40,629.00 (+8.1%)"
+   "BTC $44,751.00 vs support $40,629.00 (+10.2%)"
   ]
  },
  "news": {
@@ -59,12 +59,12 @@
   "Capitulation": [
    "google news: Crypto collapse wipes out $200 billion in a day",
    "google news: Trump family's crypto token falls below 2 cents as venture tries to avoid loan liquidation",
-   "google news: Where the $9B in Crypto Liquidations Goes",
-   "google news: Bitcoin Sinks to $41,666 as $3.62B in Liquidations"
+   "google news: Where the $9B in Crypto Liquidations Goes"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat"
+   "google news: Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
+   "google news: Bitcoin Realized Losses Hit $5 Billion in a Single Day: Can BTC Recover?"
   ],
   "Bottom talk": []
  },
@@ -3903,6 +3903,57 @@
    "news": {
     "Capitulation": 4,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796549736,
+   "mvrv": 0.849,
+   "btc": 44197.0,
+   "sol": 59.072,
+   "fund_btc": 10.95,
+   "fund_sol": 9.41,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796550667,
+   "mvrv": 0.852,
+   "btc": 44373.0,
+   "sol": 59.1262,
+   "fund_btc": 10.95,
+   "fund_sol": 8.62,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796551592,
+   "mvrv": 0.86,
+   "btc": 44751.0,
+   "sol": 59.5238,
+   "fund_btc": 10.95,
+   "fund_sol": 3.83,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
    }
   }
  ]
