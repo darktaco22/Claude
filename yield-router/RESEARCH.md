@@ -2490,3 +2490,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Miss with a real story: XMONEY (+70% 1h, $253k). Google News has 4+ headlines today on "Musk's X Money is post-quantum ready". 'x money' never became a topic. 'elon musk', 'musk' and 'elon' exist as evergreen topics, but theme_linker.aliases() only runs for the top 12 topics (narrative_scan.py:540), so they have no aliases (X Money, xAI, Grok, SpaceX, Tesla...). The other misses (NOAF, G0TF, BNUT) have no story.
 - Candidate fix for the next cycle: give the evergreen Musk topics a fixed alias list (X Money, xAI, Grok, SpaceX, Starlink, Tesla, Optimus) that is passed to the linker whatever the topic's rank, then check false links on top-traded coins. Not built now: it can't be proven against today's replay within this lab.
 - No trades since NIO and three (13:22). Long-term today about -$29 net (trend_lp +38.24, operator -31.87 before the fix_1206 stop correction runs).
+
+## 2026-12-06 owner: pause operator zone trades
+- The owner approved it. ZONE['paused']=True: new zone setups (after the SOL gates) are recorded as shadow trades (lt_operator.zone_shadow, 2x, closed at stop/target or after 7 days) instead of opened. Open trades still run to their stops (ETH/JUP close at the fix_1206 stops on the next tracker run, about -$31.8 in the dry run; the SOL short stays with stop 69.45). status.md shows the shadow record.
+- Tested: dry run on a copy of state.json, plus a forced test setup that went to the shadow record instead of opening.

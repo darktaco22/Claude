@@ -292,3 +292,6 @@ override; the learner's coin-age verdicts stay in charge.
    only if it is still never down).
 4. Unhedged carry experiments (trend_lp, unhedged_park) pause while SOL is down > 5% in 24h: leave SOL-paired pools without a
    SOL short, no new entries. 'unhedged' stays the untouched control (owner 12-04).
+5. Operator zone trades PAUSED (owner 12-06 "Pause the operator zone trades"; 11 closed, 3 won, -$50.45). longterm_operator
+   ZONE['paused']=True: new setups go to a shadow record (lt_operator.zone_shadow / zone_shadow_closed, 2x, shown in status.md);
+   open trades run to their stop/target. Propose resuming only when the shadow record clearly wins.

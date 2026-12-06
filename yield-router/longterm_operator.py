@@ -37,7 +37,7 @@ TREND = dict(min_score=10, beat=1.2, frac=0.15, lev=2.0, stop=0.05, tp=0.12, tra
 ATT_V = dict(hedged=False, n=1, switch=0.5, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True,
              learn=True,   # learn: skip entry conditions the decision journal proved losing (carry_variants.lesson_ok)
              bank=True, dip_reentry=0.03)   # owner 12-02: bank gains (not redeployed); re-open a pool we took profit on after a 3% dip
-ZONE = dict(frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
+ZONE = dict(paused=True, frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
 ZONE_COINS = ['SOL', 'BTC', 'ETH', 'ZEC', 'JUP', 'PUMP', 'HYPE']
 
 
@@ -148,6 +148,20 @@ def run(state, lend_apy):
     # 3. new zone setups (10% of the book each, at most 3 open)
     held = {z['coin'] for z in O['zones']}
     sol24 = CV.sol_24h()
+    # owner 12-06 "Pause the operator zone trades" (11 closed, 3 won, -$50.45): new setups go to a shadow record
+    # (O['zone_shadow'], 2x like the live trades) until it shows they win; open trades run to their stop/target
+    ZS = O.setdefault('zone_shadow', []); ZSC = O.setdefault('zone_shadow_closed', [])
+    for z in list(ZS) if hours else []:
+        H = since(z['coin'], O['last_t']); sgn = 1 if z['side'] == 'long' else -1
+        if not H: continue
+        hi = max(c['h'] for c in H); lo = min(c['l'] for c in H)
+        hit = z['stop'] if (lo <= z['stop'] if sgn > 0 else hi >= z['stop']) else z['tp'] if (hi >= z['tp'] if sgn > 0 else lo <= z['tp']) else None
+        if hit is None and now - z['t'] > 7 * 86400: hit = H[-1]['c']
+        if hit is not None:
+            ZS.remove(z); ZSC.append(dict(coin=z['coin'], side=z['side'], t=z['t'], t_out=now, pct=round(sgn * (hit / z['entry'] - 1) * ZONE['lev'], 4),
+                                          why='stop' if hit == z['stop'] else 'target' if hit == z['tp'] else 'timeout'))
+    del ZSC[:-200]
+    if ZONE.get('paused'): held = held | {z['coin'] for z in ZS}
     for s in ([] if O.get('derisk_until', 0) > now else zone_setups(P, load_supports(), held)):
         if len(O['zones']) >= ZONE['max_open']: break
         if s['side'] == 'long' and s['coin'] != 'SOL' and sol24 is not None and sol24 <= 0:   # owner 12-05: "only long when sol is
@@ -156,6 +170,9 @@ def run(state, lend_apy):
         if s['side'] == 'short' and s['coin'] != 'SOL' and sol24 is not None and sol24 >= 0:   # owner 12-06 approved: shorts only
             notes.append(f"[operator] skipped short {s['coin']} ({s['why']}): SOL {sol24:+.1%} in 24h")   # when SOL is falling (12-05:
             continue                                   # ETH/JUP shorts lost while SOL rose)
+        if ZONE.get('paused'):
+            ZS.append(dict(coin=s['coin'], side=s['side'], entry=s['px'], stop=s['stop'], tp=s['tp'], t=now, why=s['why']))
+            notes.append(f"[operator] zone trades paused (owner 12-06): shadow {s['side']} {s['coin']} at {s['px']:.6g} ({s['why']})"); continue
         margin = ZONE['frac'] * value(O)
         if O['cash'] < margin: free_cash(O, margin - O['cash'], now, notes)
         if O['cash'] < margin * 0.5: break
@@ -406,5 +423,9 @@ def lines(state):
              + (f"; watching for rotation shorts: {', '.join(O['watch_out'])}" if O.get('watch_out') else ''))
     cl = O.get('closed') or []
     if cl: L.append(f"- Closed zone trades: {len(cl)}, won {sum(c['pnl'] > 0 for c in cl)}, total ${sum(c['pnl'] for c in cl):+.2f}")
+    if ZONE.get('paused'):
+        zs = O.get('zone_shadow_closed') or []
+        L.append(f"- Zone trades PAUSED (owner 12-06); shadow: {len(O.get('zone_shadow') or [])} open, {len(zs)} closed, "
+                 f"won {sum(z['pct'] > 0 for z in zs)}, avg {(sum(z['pct'] for z in zs) / len(zs) if zs else 0):+.1%} of margin")
     if O['days']: L += ['', '| Day | P&L | $1 met |', '|---|---|---|'] + [f"| {d} | ${x:+.2f} | {'yes' if x >= 1 else 'no'} |" for d, x in sorted(O['days'].items())[-7:]]
     return L
