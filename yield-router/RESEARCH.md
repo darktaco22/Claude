@@ -2456,3 +2456,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Clean, with no new issues. The operator's HIGH (-$15.79 today) is the wide-stop ETH breakdown short, already fixed for new trades at 04:48. The fast-farm NVDA MED is the 01:37 event (fixed 01:48), still inside the audit's 24h window.
 - No errors in the trader log. The tracker ran at 07:14. No watchdog action.
 - For the next improvement cycle: the 'trend watch buys lose' lesson skipped ZEPE ('quantum pepe', +101% in 5m) and QI's re-run. Check whether that lesson is still right.
+
+## 2026-12-06 08:03 lab
+- Question from the 07:48 audit: is the learner's "avoid" (mostly coin-age 1-6h / 6-24h) costing us runners like ZEPE ('quantum pepe', +101% in 5m)? Shadow results of the 43 lesson-blocked signals (35 coins), live rule: avg -17.0%, median -28.1%, 26% won, halves -14.8% / -19.0%. With a 10% pullback entry: avg -4.8%. The skips save money, so the lesson is kept and there is no change.
+- No trades since 06:33. Long-term today: trend_lp +17.65; the operator is -15.79 (ETH short, fixed for new trades); about -$15 net, under $1 and far from $50.
