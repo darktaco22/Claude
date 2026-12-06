@@ -2410,3 +2410,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 12-05 close: operator +$0.27 (missed $1), carry book -$11.16 (churn, fixed 23:03; no switch since). Operator $962.16, carry $1,010.92 (+2.79/day), allocator $1,000.67 vs live SOL $389.73, flow book $1,003.92. BRK.Bx still out.
 - Phases (birth includes 10 legacy 0h trades, fixed 22:48 for new buys): birth 23 +$8.86; rising 2 -$2.32; crowd 18 17% won -$139.94; late 5 60% won +$5.10.
 - Segments unchanged (micro pullback 10%, mid 20% under peak trail 10%), left to owner. No change.
+
+## 2026-12-06 01:24 daily review
+- Hourly Action: all runs success. decisions.py refreshed. 12-05: short-term 22 trades, 10 won, -$23.34; best INFINITE/VAULT/Huss, worst unhedged books, three, carry churn (fixed). AI-wave buys overall 13 trades +$65.62 (keep). spread3 5/5 days up. No rule change.

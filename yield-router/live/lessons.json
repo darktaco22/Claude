@@ -1,5 +1,5 @@
 {
- "updated": 1796433870,
+ "updated": 1796520272,
  "buckets": {
   "spike|story": {
    "n": 13,
@@ -11,39 +11,39 @@
    "verdict": "learning"
   },
   "fading|story": {
-   "n": 12,
-   "avg": 0.0117,
+   "n": 16,
+   "avg": 0.0118,
    "won": 0.5,
-   "pools": 6,
-   "days": 4,
-   "usd": 141.58,
+   "pools": 7,
+   "days": 5,
+   "usd": 161.72,
    "verdict": "learning"
   },
   "fading|no story": {
-   "n": 2,
-   "avg": -0.0117,
+   "n": 3,
+   "avg": -0.0086,
    "won": 0.0,
-   "pools": 1,
-   "days": 2,
-   "usd": -20.43,
+   "pools": 2,
+   "days": 3,
+   "usd": -21.29,
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 9,
-   "avg": 0.0015,
-   "won": 0.67,
+   "n": 10,
+   "avg": 0.0008,
+   "won": 0.6,
    "pools": 4,
-   "days": 2,
-   "usd": 14.86,
+   "days": 3,
+   "usd": 9.34,
    "verdict": "favour"
   },
   "spike|no story": {
-   "n": 3,
-   "avg": -0.005,
+   "n": 5,
+   "avg": -0.0035,
    "won": 0.0,
-   "pools": 3,
-   "days": 3,
-   "usd": -14.85,
+   "pools": 4,
+   "days": 4,
+   "usd": -16.96,
    "verdict": "learning"
   },
   "steady|no story": {
@@ -111,8 +111,16 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 3,
-    "avg": -0.0041
+    "n": 4,
+    "avg": -0.0044
+   },
+   "ready": false,
+   "best": null
+  },
+  "cbBTC": {
+   "LP (unhedged)": {
+    "n": 2,
+    "avg": -0.0011
    },
    "ready": false,
    "best": null
@@ -140,17 +148,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 21,
-   "avg": -0.002
+   "n": 23,
+   "avg": -0.0019
   },
   ">8h": {
-   "n": 18,
-   "avg": 0.0148
+   "n": 21,
+   "avg": 0.0151
   },
   "2-8h": {
-   "n": 17,
-   "avg": 0.0014
+   "n": 20,
+   "avg": 0.0007
   }
  },
- "decisions": 56
+ "decisions": 64
 }

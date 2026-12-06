@@ -34,3 +34,10 @@ consistently bring in money." A decision kind earns more money only after severa
 - Worst: TOYS −$22.73 (christmas dip entry, −48% stop during the trader outage). trend_lp SPCX-SOL −$19.06 and SOL-HYPE −$18.10 (unhedged SOL-quoted pools held 2–3h while SOL fell). Operator ETH long −$18.63 (stop: a long zone trade on a market-wide crash day). CLAUDIA −$16.79, EMMA −$14.37, SWOLF −$14.34 (trend-watch / fast buys stopped out).
 - Lesson: on a SOL crash day the hedged and fee books held up (spread3 +$9.42, fast_switch +$25.27, carry book +$17.53, operator +$18.18). Unhedged SOL-quoted pools and long trades lost. Short-term trend-watch buys lost 6 of 6.
 - Consistency so far: spread3 up 4/4 days (only book never down). NIO is 5/8 wins, +$42.20 (3 trading days). Not enough days yet to give any kind more money.
+
+## 2026-12-05 (UTC)
+- Best: INFINITE +$10.20 (narrative 'fortnite pirate shop token', dip entry 21% under peak, trailing stop at +41%); VAULT +$8.39 (trend watch on a GameStop viral post, trail +22%); Huss +$7.56 (story over a day old, dip entry, trail +20%). Long-term best: fast_switch +$6.36 (ZEC-USDC LP + hedge 24h, fees $10.85).
+- Worst: unhedged / unhedged_park -$12.51 each (unhedged pools on a SOL bounce); three -$12.32 (AI-wave low cap, fell 22% inside 2h, flat-exit arm); carry book -$11.16 (two pool switches in 2h, ~$8.25 in moving costs; fixed 23:03); SLOP -$9.49 (stop).
+- Short-term: 22 closed, 10 won, -$23.34. Operator +$0.27, spread3 +$3.50, fast farm -$1.73.
+- Lesson: the three winners all used the dip entry or a trailing stop on a named story; the losers were quick stops on spikes. Switching costs must be counted before moving (carry fix).
+- Consistency: spread3 up 5/5 days (+$25.82, never down); unhedged +$83 but 3/5 days; short-term up 2/5 days. Still not enough days to move more money to any kind.
