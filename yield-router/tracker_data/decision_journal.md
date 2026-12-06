@@ -1,4 +1,4 @@
-# Decision journal (updated 12-06 07:17 UTC)
+# Decision journal (updated 12-06 08:32 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment trend_lp | +17.65 |
+| experiment trend_lp | +29.54 |
 | short-term (closed trades) | +1.79 |
-| fast farm (5 min) | -0.18 |
-| experiment spread3 | -1.78 |
-| carry book | -2.60 |
-| experiment unhedged | -5.14 |
-| experiment unhedged_park | -5.14 |
+| fast farm (5 min) | -0.17 |
+| experiment spread3 | -1.66 |
+| carry book | -2.43 |
+| experiment unhedged | -4.86 |
+| experiment unhedged_park | -4.86 |
 | operator attention (5 min) | -6.67 |
-| experiment fast_switch | -7.72 |
-| operator (all) | -15.79 |
+| experiment fast_switch | -7.51 |
+| operator (all) | -15.99 |
 
 ## Today's closed decisions, best first
 
@@ -36,30 +36,30 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +19.31  operator trades: zone short SOL
-- +3.27  experiment spread3: ZEC-USDC for 31.3h, fees so far +4.17
-- -0.51  experiment spread3: SOL-USDC for 5.3h, fees so far +0.15
-- -0.65  experiment spread3: SOL-HYPE for 1.3h, fees so far +0.02
-- -1.38  experiment fast_switch: ZEC-USDC for 4.3h, fees so far +0.63
-- -3.48  experiment trend_lp: SOL-HYPE for 1.3h, fees so far +0.06
-- -6.46  operator trades: zone short JUP
-- -9.84  operator trades: zone short ETH
-- -17.65  experiment unhedged: ZEC-USDC for 30.3h, fees so far +16.23
-- -17.65  experiment unhedged_park: ZEC-USDC for 30.3h, fees so far +16.23
+- +18.17  operator trades: zone short SOL
+- +8.41  experiment trend_lp: SOL-HYPE for 2.5h, fees so far +0.16
+- +3.33  experiment spread3: ZEC-USDC for 32.5h, fees so far +4.23
+- -0.48  experiment spread3: SOL-USDC for 6.5h, fees so far +0.18
+- -0.62  experiment spread3: SOL-HYPE for 2.5h, fees so far +0.04
+- -1.17  experiment fast_switch: ZEC-USDC for 5.5h, fees so far +0.85
+- -5.01  operator trades: zone short JUP
+- -10.34  operator trades: zone short ETH
+- -17.38  experiment unhedged: ZEC-USDC for 31.5h, fees so far +16.51
+- -17.38  experiment unhedged_park: ZEC-USDC for 31.5h, fees so far +16.51
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 5 | +76.29 | +15.26 | 2/5 | -12.51 |
-| experiment unhedged_park | 5 | +76.29 | +15.26 | 2/5 | -12.51 |
-| experiment fast_switch | 5 | +33.25 | +6.65 | 3/5 | -7.72 |
-| experiment spread3 | 5 | +23.70 | +4.74 | 4/5 | -1.78 |
-| experiment trend_lp | 5 | +11.18 | +2.24 | 3/5 | -14.50 |
-| carry book | 5 | +8.32 | +1.66 | 2/5 | -11.16 |
+| experiment unhedged | 5 | +76.57 | +15.31 | 2/5 | -12.51 |
+| experiment unhedged_park | 5 | +76.57 | +15.31 | 2/5 | -12.51 |
+| experiment fast_switch | 5 | +33.46 | +6.69 | 3/5 | -7.51 |
+| experiment spread3 | 5 | +23.82 | +4.76 | 4/5 | -1.66 |
+| experiment trend_lp | 5 | +23.07 | +4.61 | 3/5 | -14.50 |
+| carry book | 5 | +8.49 | +1.70 | 2/5 | -11.16 |
 | operator attention (5 min) | 5 | -0.24 | -0.05 | 2/5 | -6.67 |
-| fast farm (5 min) | 5 | -4.02 | -0.80 | 1/5 | -1.73 |
-| operator (all) | 5 | -57.50 | -11.50 | 2/5 | -34.25 |
+| fast farm (5 min) | 5 | -4.01 | -0.80 | 1/5 | -1.73 |
+| operator (all) | 5 | -57.70 | -11.54 | 2/5 | -34.25 |
 | short-term (closed trades) | 6 | -126.00 | -21.00 | 3/6 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -158,35 +158,35 @@ Return by time held: 2-8h 23x avg +0.10%, <2h 27x avg -0.18%, >8h 23x avg +1.45%
 | 1-6h | 9 | -4.94 | 22% | -44.45 | avoid |
 | 7-30 days | 10 | -4.72 | 30% | -47.21 | avoid |
 
-## Viral watch lessons (167 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
+## Viral watch lessons (168 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
 
 | Condition | Value | n | avg return | won | verdict |
 |---|---|---|---|---|---|
 | views | 1-5M | 73 | -18.1% | 19% | avoid |
 | views | 5M+ | 30 | -9.9% | 33% | avoid |
-| views | under 1M (likes only) | 64 | -16.9% | 30% | avoid |
+| views | under 1M (likes only) | 65 | -16.6% | 31% | avoid |
 | post age | 6-24h | 29 | -25.2% | 31% | avoid |
 | post age | over 24h | 114 | -14.4% | 25% | avoid |
 | post age | under 6h | 4 | -1.7% | 25% | learning |
-| post age | unknown | 20 | -16.0% | 25% | avoid |
+| post age | unknown | 21 | -15.1% | 29% | avoid |
 | coin 1h move | +30-100% | 21 | -13.5% | 24% | avoid |
 | coin 1h move | over +100% | 43 | -28.4% | 30% | avoid |
-| coin 1h move | under +30% | 103 | -11.6% | 24% | avoid |
+| coin 1h move | under +30% | 104 | -11.5% | 25% | avoid |
 | market cap | large (>$10M) | 2 | -6.2% | 50% | learning |
 | market cap | micro (<$100k) | 124 | -17.4% | 24% | avoid |
 | market cap | mid ($1-10M) | 4 | -13.7% | 25% | learning |
 | market cap | small ($100k-1M) | 17 | -9.0% | 35% | learning |
-| market cap | unknown | 20 | -16.0% | 25% | avoid |
+| market cap | unknown | 21 | -15.1% | 29% | avoid |
 | creator wallet | mass launcher (> 50 launches) | 82 | -10.1% | 26% | avoid |
-| creator wallet | normal | 85 | -22.0% | 26% | avoid |
+| creator wallet | normal | 86 | -21.7% | 27% | avoid |
 | momentum at signal | dipping | 32 | -12.7% | 16% | avoid |
-| momentum at signal | rising | 135 | -17.0% | 28% | avoid |
+| momentum at signal | rising | 136 | -16.8% | 29% | avoid |
 | coin age | 1-6h | 9 | -51.8% | 0% | avoid |
 | coin age | 1-7 days | 25 | -3.2% | 40% | learning |
 | coin age | 6-24h | 15 | +8.2% | 40% | learning |
 | coin age | 7-30 days | 18 | -8.6% | 28% | avoid |
 | coin age | over 30 days (old coin) | 39 | -14.0% | 18% | avoid |
 | coin age | under 1h | 31 | -37.0% | 26% | avoid |
-| coin age | unknown | 30 | -14.3% | 23% | avoid |
+| coin age | unknown | 31 | -13.7% | 26% | avoid |
 
 A decision kind needs several winning days across different stories before it gets more money (evidence first).
