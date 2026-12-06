@@ -2451,3 +2451,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Segments: both owner-approved entry rules still qualify and lead their segments (micro pullback 10%: +17.2%, halves +2.0/+32.2; mid 20% under the peak, trail 10%: +2.9%, halves +5.1/+0.8). Kept.
 - Phase table: birth 24 trades / 54% won / +$19.68, crowd 18 / 17% / -$139.94 (owner: let the data decide).
 - Long-term today: trend_lp +19.61, carry -2.78, spread3 -1.89, fast_switch -7.95, unhedged -8.63, operator -15.59. Berkshire still out. No change: not enough evidence.
+
+## 2026-12-06 audit 07:48
+- Clean, with no new issues. The operator's HIGH (-$15.79 today) is the wide-stop ETH breakdown short, already fixed for new trades at 04:48. The fast-farm NVDA MED is the 01:37 event (fixed 01:48), still inside the audit's 24h window.
+- No errors in the trader log. The tracker ran at 07:14. No watchdog action.
+- For the next improvement cycle: the 'trend watch buys lose' lesson skipped ZEPE ('quantum pepe', +101% in 5m) and QI's re-run. Check whether that lesson is still right.
