@@ -2534,3 +2534,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### 2026-12-06 audit 22:48
 - MED stop-check gap 63s: the pulse step (34s, 7 feeds fetched in a row) had no mid-step stop check, unlike viral watch and runner sweep. Fix: trend_pulse.collect/pulse take a tick called when the feed changes; live_paper passes _guard_tick (rate-limited to one check per 25s). Trader restarted. Impact: fewer fills past the stop on fast coins (ELEPHANT gapped to −44% today; worth a few $ per fast stop).
 - Other flags known: operator −$40.97 day / zone −$31.52 (fixed stops, zone paused); NVDA churn (fixed 16:48, ages out). Tracker 22:43.
+
+### 2026-12-06 23:03 lab
+- 21 runners, 3 topic-matched; no new fixable miss found (blind spots have no topic in any feed). Scoreboard row added; no change.
