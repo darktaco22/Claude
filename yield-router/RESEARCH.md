@@ -2519,3 +2519,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Bug: dip_watch crashed with KeyError: 0 when Jupiter's search answered with an error dict instead of a list (the whole dip step was lost that pass). Fix: only index a non-empty list. Trader restarted.
 - Phases: birth 25 trades / 52% won / +$6.82; rising 2 / −$2.32; crowd 18 / 17% / −$139.94; late 7 / 57% / +$11.18. The crowd-phase gate proposal still stands (owner's call).
 - Carry variants today: trend_lp +$37.73, spread3 −$4.58, fast_switch −$4.66, unhedged −$12.96, unhedged_park −$13.51 (overall per day: unhedged +$14.67, unhedged_park +$14.32, fast_switch +$7.78, trend_lp +$6.70, spread3 +$4.48). Unhedged is losing a third day, all from the 13:00 day-lock exit of ZEC-USDC (−$25.50); it has been in lending since. Operator −$40.98 today. Berkshire still out. No rule change.
+
+### 2026-12-06 audit 19:48
+- Clean. Flags are known: operator −$39.82 day and zone −$31.52 (wide breakdown-short stops, fixed by fix_1206, zone trades paused); NVDA churn is the 01:37 case fixed at 16:48 (flag ages out in 24h). No new errors since the 18:33 dip_watch fix. Tracker ran 19:06.
