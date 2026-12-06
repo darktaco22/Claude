@@ -1,36 +1,36 @@
 {
- "t": 1796511897,
+ "t": 1796516593,
  "market": {
   "BTC": {
-   "px": 42919.0,
-   "prev": 46020.0,
+   "px": 43173.0,
+   "prev": 45237.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.0564,
+   "vs_support": 0.0626,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1319.0,
-   "prev": 1407.4,
-   "funding": -7.73
+   "px": 1334.24,
+   "prev": 1418.0,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 56.1441,
-   "prev": 56.463,
-   "funding": 6.24,
+   "px": 56.972,
+   "prev": 56.991,
+   "funding": 10.95,
    "support": 50.3834,
-   "vs_support": 0.1143,
+   "vs_support": 0.1308,
    "next": 50.3834
   },
-  "fng": 9,
+  "fng": 8,
   "realized": 52059,
   "realized_date": "2026-12-04",
-  "mvrv": 0.824
+  "mvrv": 0.829
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.824 (BTC $42,919 vs realized $52,059)"
+   "MVRV 0.829 (BTC $43,173 vs realized $52,059)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,19 +38,19 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.2%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
-   "Fear & Greed 9"
+   "Fear & Greed 8"
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.14 vs support $50.38 (+11.4%)"
+   "SOL $56.97 vs support $50.38 (+13.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $42,919.00 vs support $40,629.00 (+5.6%)"
+   "BTC $43,173.00 vs support $40,629.00 (+6.3%)"
   ]
  },
  "news": {
@@ -59,15 +59,15 @@
   "Capitulation": [
    "google news: Crypto collapse wipes out $200 billion in a day",
    "google news: Over $9 billion in crypto liquidations hit longs hardest as Bitcoin leads the sell-off",
-   "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion",
    "google news: Bitcoin drops below $42,000 as two days of crypto liquidations top $7 billion",
-   "google news: Bitcoin sell-off sets record losses, liquidations"
+   "google news: Crypto Fear and Greed Index Has Hit an All-Time Low as Liquidations Hit $4 Billion"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
+   "google news: Bitcoin Price Could Rebound Quickly Under One Condition, Says Tyler Winklevoss",
    "google news: Elon Musk agrees Bitcoin can recover from crash",
-   "google news: Solana or Ethereum: Which Crypto Could Recover Faster After a 70% Crash?"
+   "google news: Bitcoin and Ether Rebound as Crypto Longs Take a Hit"
   ],
   "Bottom talk": []
  },
@@ -3245,6 +3245,91 @@
    "news": {
     "Capitulation": 5,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796512817,
+   "mvrv": 0.824,
+   "btc": 42871.0,
+   "sol": 56.189,
+   "fund_btc": 10.95,
+   "fund_sol": 4.0,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796513750,
+   "mvrv": 0.821,
+   "btc": 42715.0,
+   "sol": 55.953,
+   "fund_btc": 10.95,
+   "fund_sol": 1.57,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 5,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796514653,
+   "mvrv": 0.825,
+   "btc": 42951.0,
+   "sol": 56.398,
+   "fund_btc": 10.95,
+   "fund_sol": 3.39,
+   "fng": 9,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 5,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796515610,
+   "mvrv": 0.83,
+   "btc": 43234.3,
+   "sol": 56.73,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796516593,
+   "mvrv": 0.829,
+   "btc": 43173.0,
+   "sol": 56.972,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 4,
+    "Short squeeze / relief": 4
    }
   }
  ]

@@ -2404,3 +2404,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-05 23:03 lab
 - No new runners; trades: BUY LIANG (justice), PsyopAnime (AI wave), NIO (SOL drop); SELL DOPE +$1.53. Operator -$0.60, carry book -$11.41 today (both under $1). No change.
 - Also fixed carry-book churn: 21:00 cbBTC-USDC -> cbBTC-SOL -> 22:00 back cost $8.25 (2 moves x ~0.44%); the +30-point APR switch rule was far below the move cost on a noisy 4h fee pace. Switching out of a held pool now needs the gain to repay the move within 2 days (~79 points) and the same leader on two hourly checks. Harness: +67 points no switch; +167 points switches on the 2nd hour. Dry run on state copy: holds cbBTC-USDC.
+
+## 2026-12-06 00:33 improvement cycle
+- Trades since 21:33: SELL PsyopAnime -$1.64 (flat 1h), LIANG +$5.81 (half at +27%, rest trail), DOPE +$1.53 (24h); BUY BITCOPE $44 (trend watch, bitcoin), NIO 22:16.
+- 12-05 close: operator +$0.27 (missed $1), carry book -$11.16 (churn, fixed 23:03; no switch since). Operator $962.16, carry $1,010.92 (+2.79/day), allocator $1,000.67 vs live SOL $389.73, flow book $1,003.92. BRK.Bx still out.
+- Phases (birth includes 10 legacy 0h trades, fixed 22:48 for new buys): birth 23 +$8.86; rising 2 -$2.32; crowd 18 17% won -$139.94; late 5 60% won +$5.10.
+- Segments unchanged (micro pullback 10%, mid 20% under peak trail 10%), left to owner. No change.
