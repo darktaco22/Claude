@@ -2441,3 +2441,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - HIGH operator day -$17.74. Root cause: zone_setups shorted breakdowns against max(broke), the FARTHEST broken support, with no "near the level" check. The ETH short entered at 1294 had its stop at 1536.7+3% = 1582.8 (+22%) and a 6% target, so a small bounce cost ~$10. Fix: use the nearest broken level and only short when price is within brk+near (3.5%) of it, mirroring the long side. Tested on live candles: no bad setups now (ZEC/HYPE longs only). Open ETH/JUP shorts keep their stops (not force-closed).
 - MED fast farm NVDA churn: event at 01:37, before the 01:48 fix; no recurrence.
 - Watchdog: the tracker's last run was 03:24 (84 min ago), so I dispatched it. Trader restarted (fast_farm imports the operator).
+
+## 2026-12-06 05:03 lab
+- Runner report unchanged since 02:03. Five new missed runners (pls, ACR, PumpCoin, Testicular, Space Cat) have no topic in any feed. They are random memes, so skipping them was correct and there is no source to add.
+- Long-term today: trend_lp +$23.98 leads; the operator is -$15.74 from the wide-stop ETH short (fixed in the 04:48 audit). No change this lab.
