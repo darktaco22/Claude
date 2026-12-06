@@ -234,8 +234,13 @@ def phone(rig, size, normal, sell_hold, t_hold, tilt):
             p.parent = face
             label(rig.name + '_txt_' + nm, nm.upper(), w * 0.3, (0, -d - 0.0036, z), face)
     sc.frame_set(fr(t_hold))
-    hand = rig.pose.bones[choreo.PRE + 'RightHand']
-    at = rig.matrix_world @ (hand.head + (hand.tail - hand.head) * 0.6)
+    hand = rig.pose.bones.get(choreo.PRE + 'RightHand')
+    if hand:
+        at = rig.matrix_world @ (hand.head + (hand.tail - hand.head) * 0.6)
+    else:                                                  # Anon's paw is the end of his forearm
+        hand = rig.pose.bones[choreo.PRE + 'RightForeArm']
+        ax = (hand.tail - hand.head).normalized()
+        at = rig.matrix_world @ (hand.tail + ax * 0.1) + normal.normalized() * 0.07   # held out past the paw
     ph.parent = rig
     ph.parent_type = 'BONE'
     ph.parent_bone = hand.name
@@ -371,7 +376,8 @@ for t, e in ((0.0, 0.0), (T_B1, 0.0), (T_B1 + 0.3, 40.0), (fills[-1] + 0.3, 900.
 # the red light over the nave gives way to the green as the wall of bids stands
 for o in [o for o in c.objects if o.type == 'LIGHT' and o.name.startswith(('ex_wall_glow', 'ex_red'))]:
     e0 = o.data.energy
-    for t, k in ((0.0, 1.0), (T_WAVE, 1.0), (fills[-1] + 0.5, 0.3), (T1 + 1.0, 0.3)):
+    k0 = 0.2 if o.name.startswith('ex_wall_glow') else 1.0     # the glow over the nave would paint the grey crowd pink
+    for t, k in ((0.0, k0), (T_WAVE, k0), (fills[-1] + 0.5, 0.3 * k0), (T1 + 1.0, 0.3 * k0)):
         o.data.energy = e0 * k
         o.data.keyframe_insert('energy', frame=fr(t))
 # the push: the green wall moves up the nave into the red side
@@ -433,24 +439,23 @@ SHOTS = [
                  look_at=(a_head.x, a_head.y, a_head.z - 0.1), lens=40, fstop=2.8),   # "Nobody holds forever."
     shots_raid.S('grey_wojak_00', c2, c3, cam_at=(ANON_AT.x + 0.45, ANON_AT.y + 0.9, 1.0),
                  look_at=(w0_head.x, w0_head.y, w0_head.z - 0.15), lens=32, fstop=4.0),   # the grey faces
-    shots_raid.S('anon', c3, T_B1 - 0.1, cam_at=(ph_at.x + 0.06, ph_at.y - 0.5, ph_at.z + 0.04),
-                 look_at=(ph_at.x, ph_at.y, ph_at.z), lens=70, fstop=2.8,
+    shots_raid.S('anon', c3, T_B1 - 0.1, cam_at=(ph_at.x + 0.12, ph_at.y - 0.9, ph_at.z + 0.05),
+                 look_at=(ph_at.x, ph_at.y, ph_at.z), lens=85, fstop=2.8,
                  slow=[(T_SWIPE + 0.12, 0.5, 0.2)]),        # SELL, HOLD, swiped away: BUY
     shots_raid.S('anon', T_B1 - 0.1, T_W_UP + 0.3, cam_at=(b1.x + 1.9, b1.y - 0.7, 0.45),
                  look_at=(b1.x, b1.y, b1.z + 0.1), lens=32, fstop=2.8,
                  slow=[(T_B1 + 0.15, 0.5, 0.2)]),           # one green brick, out of light
     shots_raid.S('grey_wojak_00', T_W_UP + 0.3, T_WAVE - 0.2,
-                 cam_at=(w0_head.x + to_anon.x * 1.25 + 0.3, w0_head.y + to_anon.y * 1.25, w0_head.z - 0.15),
-                 look_at=(w0_ph.x * 0.4 + w0_head.x * 0.6, w0_ph.y * 0.4 + w0_head.y * 0.6,
-                          w0_ph.z * 0.4 + w0_head.z * 0.6), lens=40, fstop=2.8,
+                 cam_at=(w0_head.x + to_anon.x * 1.5 + 0.35, w0_head.y + to_anon.y * 1.5, w0_head.z + 0.05),
+                 look_at=(w0_head.x, w0_head.y, (w0_head.z + w0_ph.z) / 2 + 0.05), lens=32, fstop=2.8,
                  slow=[(T_W + 0.3, 0.6, 0.4)]),             # his thumb shakes; BUY; the colour comes back
     shots_raid.S('grey_wojak_00', T_WAVE - 0.2, T_E60, cam_at=(ANON_AT.x + 7.0, ANON_AT.y - 3.6, 3.3),
                  cam_at1=(ANON_AT.x + 6.4, ANON_AT.y - 3.0, 3.0), look_at=(ANON_AT.x, ANON_AT.y - 1.6, 0.9),
                  lens=24, fstop=5.6),                       # the wave, grey to colour; the bricks stack
     shots_raid.S('anon', T_E60, T_PUSH, cam_at=(ANON_AT.x - 0.3, ANON_AT.y - 8.6, 0.9),
                  look_at=(0.0, Y_G0, 1.3), lens=28, fstop=5.6),   # "We're buying.": over the crowd at the wall
-    shots_raid.S('jeanwhale', T_PUSH, T1, cam_at=(-4.2, y_mid - 3.8, 1.9), cam_at1=(-3.8, y_mid - 3.3, 1.8),
-                 look_at=(0.3, y_mid, 1.1), lens=28, fstop=4.0),   # the push: he braces; the red wall shakes
+    shots_raid.S('jeanwhale', T_PUSH, T1, cam_at=(-3.6, y_mid + 0.4, 2.6), cam_at1=(-3.3, y_mid + 0.2, 2.4),
+                 look_at=(0.2, y_mid, 1.0), lens=28, fstop=4.0),   # the push: he braces; the red wall shakes
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55})
 cine.EYES.update({r.name: 1.65 for r in rigs})
