@@ -2465,3 +2465,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - No trades since 06:33. 3 positions open. Phase table unchanged (birth 24/54%/+$19.68; crowd 18/17%/-$139.94).
 - Long-term today: trend_lp +29.54, carry -2.43, spread3 -1.66, unhedged -4.86, fast_switch -7.51, operator -15.99 ($936.03, ETH/JUP shorts from before the 04:48 fix). Allocator $1,010.86 vs live SOL book $395.16 (day 6 of 28 before any merge). Berkshire still out.
 - No change: not enough evidence.
+
+## 2026-12-06 audit 10:48
+- No new bugs. HIGH operator -$20.01: still the pre-fix ETH short (1294 -> 1410, stop 1583) and JUP short; no new zone trades since the 04:48 fix. MED stop gaps up to 66s: likely the 2-hour relaunch gaps (06:39, ~08:40, ~10:40), not a slow step (worst step 13.1s). MED NVDA churn: the 01:37 event, already fixed.
+- Tracker ran 10:09; trader running. No watchdog action.
