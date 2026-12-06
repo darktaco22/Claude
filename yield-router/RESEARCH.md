@@ -2494,3 +2494,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 owner: pause operator zone trades
 - The owner approved it. ZONE['paused']=True: new zone setups (after the SOL gates) are recorded as shadow trades (lt_operator.zone_shadow, 2x, closed at stop/target or after 7 days) instead of opened. Open trades still run to their stops (ETH/JUP close at the fix_1206 stops on the next tracker run, about -$31.8 in the dry run; the SOL short stays with stop 69.45). status.md shows the shadow record.
 - Tested: dry run on a copy of state.json, plus a forced test setup that went to the shadow record instead of opening.
+
+## 2026-12-06 owner question: did the viral finder catch FOLD (The Fold)?
+- Yes, many times since 12-02. The coin's X field links @glumlot_'s post "The Everhalls" (7M views on 12-02, 12.6M now). It was bought on 12-02 at 15:40 and stopped at -$13.16. Since 12-03 every sighting is skipped as "post is N days old (not news now)" (max_post_age_h=72). Today at 07:47 (+89% 1h, $121k) age was the only block; FOLD is now $208k.
+- The age block also stops the 12-02 second-wave rule for mega-viral coins (>=5M views, +150% 24h, +30% 1h) on posts older than 3 days. Evidence: old-post viral shadows 61, avg -11.5%, median -13.3%, 26% won, so the age rule is right in general. Old-post mega-viral runs: only 2 (FOLD, Pois), avg -28.7%; blocked by age alone: 1 (FOLD +38.8%). Live second waves overall: 5 trades, 2 won, -$13.18.
+- No change: one example is not evidence. The shadows keep measuring; revisit when old-post mega-viral runs reach about 10 signals.
