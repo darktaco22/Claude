@@ -2510,3 +2510,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - HIGH operator −$40.62 day: known cause (wide breakdown-short stops, fixed by fix_1206; zone trades paused by the owner). No new action.
 - MED churn: at 01:37 the 5-min farm switched JUP-SOL → NVDA-USDC with the day at about +$3.5 vs a $5.11 peak; the switch costs took the day to +$1.26 (< half the peak), so the day lock sold NVDA in the same step (−$2.95). Root cause: the 12-02 entry guard compared the day before costs. Fix (carry_variants.py): the guard subtracts the round-trip cost (2 × (pool cost + taker) of book value, ~$3.9 per $1k) before comparing with half the peak. Applies to every carry variant and the fast farm. Dry run clean; trader restarted. Impact: about $2–4 per prevented churn.
 - MED stop-check gap 64s (viral watch step 35s): known, watch.
+
+### 2026-12-06 17:03 lab
+- 14 runners, 2 topic-matched. Blind spots Jesus/Warren came from small posts (below the viral watch's 1M views / 5k likes floors); not a matching bug. No change; scoreboard row added.
