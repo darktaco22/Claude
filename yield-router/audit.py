@@ -123,6 +123,7 @@ def long_term():
         for z in O['zones'] + O.get('trend', []):
             sgn = 1 if z['side'] == 'long' else -1
             if sgn * (z['px'] - z['stop']) < 0: flag('HIGH', 'operator', f"{z['side']} {z['coin']} price {z['px']:.6g} beyond stop {z['stop']:.6g}, still open")
+            if abs(z['stop'] / z['entry'] - 1) > 0.10: flag('MED', 'operator', f"{z['side']} {z['coin']} stop {z['stop']:.6g} is {abs(z['stop'] / z['entry'] - 1):.0%} from entry {z['entry']:.6g} (12-06: wide breakdown-short stops)")
         L = O['log'][-24:]
         for a, b in zip(L, L[1:]):
             if a['val'] and abs(b['val'] / a['val'] - 1) > 0.03:

@@ -19,7 +19,7 @@ One paper book ($1,000), run hourly by tracker.py. Every hour it re-decides thre
 Capital: zones take what their trades need; free cash goes to the farms (attention first when one qualifies); lending
 holds only parked profits, or everything when nothing pays 3x lending.
 """
-import json, math, os, time
+import json, math, os, re, time
 import carry_book as CB, carry_variants as CV
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -116,6 +116,12 @@ def run(state, lend_apy):
         if O.get('derisk_until') == 1796234400: O['derisk_until'] = 0   # the 12:00 pause came from that re-fire bug: lift it
     if not O.get('fix_1202b'):     # 12-02 06:00 profit lock dropped the BRK.Bx-SOL SOL-short margin ($66.15 at 04:00, SOL flat
         O['cash'] += 65.50; O['fix_1202b'] = True; O['days']['2026-12-02'] = O['days'].get('2026-12-02', 0) + 65.50   # 72.4 -> 72.4 by 06:00) less the short's close cost: credit it back
+    if not O.get('fix_1206'):     # audit 12-06 13:48: breakdown shorts opened by the max(broke) bug (fixed 04:48) kept stops ~22%
+        for z in O['zones']:      # past entry (ETH 1294 -> stop 1583); give them the stop the fixed rule allows (entry + brk+near+stop)
+            m_ = re.search(r'broke support ([0-9.e+-]+)', z.get('why', ''))
+            if z['side'] == 'short' and m_ and z['entry'] < float(m_.group(1)) * (1 - ZONE['brk'] - ZONE['near']):
+                z['stop'] = min(z['stop'], z['entry'] * (1 + ZONE['brk'] + ZONE['near'] + ZONE['stop']))
+        O['fix_1206'] = True
     hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
     v0 = value(O)
     HC, P = CB.candidates(lend_apy); UC = CV.unhedged_candidates(); sol = CV._sol()

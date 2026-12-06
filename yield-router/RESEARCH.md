@@ -2480,3 +2480,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Operator $924.46 (-28.56 today). The zone trades are the drain: 11 closed, 3 won, -$50.45, plus open ETH (-8.9%) and JUP (-10.8%) shorts from the pre-fix wide-stop rule (SOL short +8%). The attention farm also turned from +7.36 to -2.72 after moving ZEC -> SOL-USDC. Proposal for the owner: pause new operator zone trades until a shadow record shows they win. Not enforced.
 - Carry book $1,009.18 (+2.08/day). Experiments overall per day: unhedged +17.31, fast_switch +7.75, trend_lp +7.50, spread3 +5.14. Allocator $1,015.62 vs live SOL $396.89. Pump-short $474.71. Berkshire still out.
 - No change: not enough evidence for a rule change without the owner.
+
+## 2026-12-06 audit 13:48
+- HIGH operator -$39.15 today. Root cause: the breakdown shorts opened by the max(broke) bug (fixed for new trades at 04:48) kept their ~22-25% stops while ETH (1294 -> 1442) and JUP (0.186 -> 0.210) rallied, at 2x on $65 margins.
+- Fix: a one-time fix_1206 in longterm_operator.run gives those shorts the stop the fixed rule allows (entry x 1.065) when their entry was more than 3.5% under the broken level. Dry run on a copy of state.json: JUP closes at -$15.74 and ETH at -$11.83 (about -$27.6 realized, vs up to about -$45 more at the old stops). The SOL short (+6%) stop tightens from 71.16 to 69.45.
+- audit.py now flags any operator zone/trend stop more than 10% from entry (MED). The fix takes effect at the tracker's next hourly run. Trader restarted (fast_farm imports the operator).
