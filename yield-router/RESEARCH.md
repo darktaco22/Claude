@@ -2436,3 +2436,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - First live use of the owner's segment entry rule worked (QST). Fixed: the [rule ...] tag printed twice in dip-entry buy messages (cosmetic). Trader restarted.
 - Phase table: birth 23 / 52% / +$8.86; rising 2 / -$2.32; crowd 18 / 17% / -$139.94; late 6 / 50% / -$5.08. Crowd gate already proposed; owner chose (a) let the data decide.
 - Operator $945.36 (-13 since 01:00): old zone shorts on ETH/JUP moving against us (opened before the SOL-down short gate); stops in place, left alone. Carry book $1,011.93 (+2.92/day).
+
+## 2026-12-06 audit 04:48
+- HIGH operator day -$17.74. Root cause: zone_setups shorted breakdowns against max(broke), the FARTHEST broken support, with no "near the level" check. The ETH short entered at 1294 had its stop at 1536.7+3% = 1582.8 (+22%) and a 6% target, so a small bounce cost ~$10. Fix: use the nearest broken level and only short when price is within brk+near (3.5%) of it, mirroring the long side. Tested on live candles: no bad setups now (ZEC/HYPE longs only). Open ETH/JUP shorts keep their stops (not force-closed).
+- MED fast farm NVDA churn: event at 01:37, before the 01:48 fix; no recurrence.
+- Watchdog: the tracker's last run was 03:24 (84 min ago), so I dispatched it. Trader restarted (fast_farm imports the operator).

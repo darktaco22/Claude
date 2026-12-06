@@ -81,8 +81,9 @@ def zone_setups(P, supports, held):
             out.append(dict(coin=coin, side='long', px=px, stop=s0 * (1 - ZONE['stop']), tp=tp,
                             why=f"{(px / s0 - 1) * 100:.1f}% above support {s0:.6g}, last hour green; target {tp:.6g}"))
         broke = [s for s in sup if last['c'] < s * (1 - ZONE['brk']) and day_ago > s]
-        if broke:
-            lvl = max(broke); nxt = max([s for s in sup if s < px * 0.99] or [px * (1 - ZONE['min_tp'])])
+        lvl = min(broke) if broke else None   # audit 12-06: was max(broke) = the FARTHEST broken level (ETH short 1294 with stop at 1536+3% = +22%, target -6%)
+        if broke and px >= lvl * (1 - ZONE['brk'] - ZONE['near']):   # only short a fresh break near the level (stop ~3% past it, like the long side's 'near')
+            nxt = max([s for s in sup if s < px * 0.99] or [px * (1 - ZONE['min_tp'])])
             out.append(dict(coin=coin, side='short', px=px, stop=lvl * (1 + ZONE['stop']), tp=min(nxt, px * (1 - ZONE['min_tp'])),
                             why=f"broke support {lvl:.6g} (held a day ago)"))
         elif r0 and px >= r0 * (1 - ZONE['rej']) and not green:
