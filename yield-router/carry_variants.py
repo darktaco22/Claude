@@ -339,6 +339,9 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             notes.append(f"[carry {name}] switched out of {worst['name']}"); worst = None
         if V.get('day_lock', True):          # 12-03: a switch (or an exit above) can push the day under half its best; the lock
             dn = (B.get('days') or {}).get(dk, 0) + val() - v0      # below would then sell the new pool in the same step and the
+            # audit 12-06 01:48: count the entry and the lock's exit cost too (NVDA-USDC entered at day +$2.6 vs best $5.11,
+            # the entry cost took it under half and the lock sold it at once, -$2.95)
+            dn -= B['cash'] / max(1, V['n'] - len(B['holds'])) * (2 * CB.POOL_COST + 3 * CB.TAKER)
             if max(dpk, dn) >= 5 and dn < 0.5 * max(dpk, dn): break  # costs are paid twice (trend_lp SOL-HYPE -2.99 at 06:00)
         usd = B['cash'] / (V['n'] - len(B['holds']))
         if usd < 10: break

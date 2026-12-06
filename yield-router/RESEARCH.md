@@ -2413,3 +2413,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-06 01:24 daily review
 - Hourly Action: all runs success. decisions.py refreshed. 12-05: short-term 22 trades, 10 won, -$23.34; best INFINITE/VAULT/Huss, worst unhedged books, three, carry churn (fixed). AI-wave buys overall 13 trades +$65.62 (keep). spread3 5/5 days up. No rule change.
+
+## 2026-12-06 audit 01:48
+- Stop-check gap MED gone (runner-sweep fix holds).
+- MED: fast farm entered NVDA-USDC at 01:37 and its day profit lock sold it the same step (-$2.95). Root cause: the pre-entry lock guard (carry_variants.step) ignored the entry cost and the exit cost the lock would charge; with the day at ~+$2.6 vs a best of $5.11 the entry cost alone pushed it under half. Fix: guard subtracts the planned entry round-trip cost (2x pool cost + 3x taker). Applies to all carry experiments with the day lock. Trader restarted. Impact ~$3 per event (3 events since 12-02).
