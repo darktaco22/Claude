@@ -280,7 +280,7 @@ def at_t(rig, bone, t):
 
 jw_head = at_t(jean, 'Head', T_J60 + 1.0)
 p0 = press[0]
-p3 = press[3]
+p3 = press[6]                                              # presses inside shot 4
 w0_head = at_t(p0[0], 'Head', p0[2])
 w3_head = at_t(p3[0], 'Head', p3[2])
 print('SELLWALL jeanwhale head', tuple(round(v, 2) for v in jw_head))
@@ -289,17 +289,17 @@ t_a = press[1][2] + 0.6
 t_b = T_J60 + 3.6
 t_c = T_J60 + 5.2
 SHOTS = [
-    S('jeanwhale', 0.0, 2.6, cam_at=(0.0, -24.0, 2.2), cam_at1=(0.0, -21.5, 2.6),
-      look_at=(0.0, WC.y, 4.6), lens=22, fstop=8.0),                         # the hall; the wall; the line going up
-    S(p0[0].name, 2.6, t_a, cam_at=(w0_head.x - 2.4, FRONT_Y - 3.2, 1.45), cam_at1=(w0_head.x - 2.1, FRONT_Y - 2.9, 1.6),
-      look_at=(w0_head.x + 0.2, FRONT_Y, 2.6), lens=28, fstop=2.8),         # the phone to the wall; clunk above
-    S('jeanwhale', t_a, t_b, cam_at=(1.6, FRONT_Y - 2.2, 1.1), look_at=(jw_head.x, jw_head.y, jw_head.z - 0.2),
-      lens=24, fstop=4.0),                                                   # low, up the wall to him: "Every cycle..."
-    S(p3[0].name, t_b, t_c, cam_at=(w3_head.x + 2.6, FRONT_Y - 2.8, 2.2), cam_at1=(w3_head.x + 2.3, FRONT_Y - 2.6, 2.6),
-      look_at=(w3_head.x - 0.3, FRONT_Y, 3.6), lens=32, fstop=2.8),         # another grey press; another brick
+    S('jeanwhale', 0.0, 2.6, cam_at=(0.0, -15.0, 1.8), cam_at1=(0.0, -13.0, 2.1),
+      look_at=(0.0, WC.y, 3.4), lens=24, fstop=8.0),                         # the hall; the wall; the line going up
+    S(p0[0].name, 2.6, t_a, cam_at=(w0_head.x - 3.2, FRONT_Y - 6.2, 1.6), cam_at1=(w0_head.x - 2.8, FRONT_Y - 5.6, 1.9),
+      look_at=(w0_head.x + 0.3, FRONT_Y, 3.3), lens=30, fstop=4.0),         # the phone to the wall; the brick lands
+    S('jeanwhale', t_a, t_b, cam_at=(1.4, FRONT_Y - 10.5, 1.3), cam_at1=(1.2, FRONT_Y - 9.8, 1.35),
+      look_at=(jw_head.x, jw_head.y, jw_head.z - 0.45), lens=85, fstop=4.0),  # up at him on his wall: "Every cycle..."
+    S(p3[0].name, t_b, t_c, cam_at=(w3_head.x + 3.2, FRONT_Y - 6.0, 2.0), cam_at1=(w3_head.x + 2.8, FRONT_Y - 5.4, 2.4),
+      look_at=(w3_head.x - 0.3, FRONT_Y, 3.4), lens=30, fstop=4.0),         # another grey press; another brick
     S('jeanwhale', t_c, T1, cam_at=(jw_head.x + 0.9, jw_head.y - 3.4, jw_head.z + 0.1),
-      cam_at1=(jw_head.x + 0.7, jw_head.y - 3.0, jw_head.z + 0.05), look_at=(jw_head.x, jw_head.y, jw_head.z - 0.1),
-      lens=45, fstop=2.8),                                                   # "With a shrug."
+      cam_at1=(jw_head.x + 0.7, jw_head.y - 3.0, jw_head.z + 0.05), look_at=(jw_head.x, jw_head.y, jw_head.z - 0.4),
+      lens=40, fstop=2.8),                                                   # "With a shrug."
 ]
 cine.EYES.update({'jeanwhale': 1.55})
 cine.EYES.update({r.name: 1.45 for r in rigs})

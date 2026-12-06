@@ -85,6 +85,16 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-06 (85): seq 6a scene3_sellwall.py built + animatic checked (walk marks within 0.15 m, presses 3.2-11.4 s,
+  reframed shots 2-5 after the first sheet: JeanWhale was a speck, presses were all wall). 6b started:
+  fights/sellwall.py (the charge; Swordcat's one stroke; Giga holds a leaning section; Anon's hook, the Whale's
+  haymaker, fall/slide, get-up) through review.py x5: jab removed (out of reach, hips popping), blows retargeted
+  (jaw, high chest), beats timed from the measured arrivals. DECISION: sellwall_review.json uses the 3-pass knobs
+  with radius_scale 1.0 (1.1 pushed the hook 16 cm out of range; pass 1 at 1.0 had gaps < 1 cm, 1 overlap).
+  scene3_sellwall_b.py: brick cut by bots.slice_bot, leaning section measured to Giga's palms, Moodeng's bite via
+  NLA (one strip per track; chars.blend can't be library-loaded into itself, segfault), shockwave ring + wall ripple.
+  Workers: r4 -> dogfight 399-530, r1 -> dogfight 232-265 (r8 capped at 231).
+  NEXT: review re-run with Swordcat 0.55 m nearer the wall, rebuild 6b, animatic, check the cut/hold/bite/slide.
 - 2026-12-06 (84): the weekly usage limit stopped this session and all 12 workers from 2026-12-03 20:04 to
   2026-12-06 14:00 UTC; nothing ran for ~66 h. Relaunched r1-r12 (r4, whose shrine slice is done, takes dogfight
   399-530). Exchange look 3 was still salmon: the cause was the kit's Accent panels (walls and ceiling) emitting red

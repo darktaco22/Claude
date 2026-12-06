@@ -1,0 +1,596 @@
+{
+ "fight": "fights/sellwall.py",
+ "tune": {
+  "smooth": {
+   "run/RightToeBase": 2.0,
+   "hook/LeftToeBase": 2.0,
+   "sword_b/RightHand": 2.0,
+   "getup_back/RightForeArm": 2.0,
+   "guard/LeftUpLeg": 1.0,
+   "guard/LeftLeg": 1.0,
+   "haymaker/RightHand": 1.0,
+   "haymaker/RightForeArm": 1.0,
+   "fall_back/LeftToeBase": 1.0,
+   "guard/RightHandIndex3": 1.0
+  },
+  "blend_min": {
+   "run": 0.22,
+   "hook": 0.3,
+   "sword_b": 0.3,
+   "getup_back": 0.22,
+   "guard": 0.22,
+   "haymaker": 0.22,
+   "fall_back": 0.3
+  },
+  "travel": {},
+  "step_at": 0.1,
+  "ground_margin": 0.02,
+  "contact_margin": 0.008,
+  "mesh_margin": 0.035,
+  "mesh_iters": 5,
+  "radius_scale": 1.0
+ },
+ "passes": [
+  {
+   "pass_": 1,
+   "level": 1,
+   "design_errors": [],
+   "issues": {
+    "pop": 11,
+    "slide": 1,
+    "floor": 1,
+    "overlap": 1
+   },
+   "total": 14,
+   "strike_gaps": [
+    -0.004,
+    -0.004
+   ],
+   "bad_gaps": [],
+   "worst_frames": [
+    8,
+    73,
+    89,
+    125,
+    217
+   ],
+   "sheet": "/root/mx3_review_sw/pass1_worst.jpg",
+   "remedies": [
+    "feet step sooner (0.13 m)",
+    "longer blend into hook (hips jump)",
+    "longer blend into sword_b (hips jump)",
+    "more spacing: mesh passes 4, mesh margin 0.025, capsules x1.05",
+    "smooth LeftToeBase in hook (+1 frame), blend >= 0.22 s",
+    "smooth RightForeArm in getup_back (+1 frame), blend >= 0.22 s",
+    "smooth RightHand in sword_b (+1 frame), blend >= 0.22 s",
+    "smooth RightToeBase in run (+1 frame), blend >= 0.22 s",
+    "soles 0.01 m higher"
+   ],
+   "samples": [
+    [
+     "5",
+     "swordcat",
+     "pop-RightToeBase",
+     "53",
+     "run"
+    ],
+    [
+     "8",
+     "giga",
+     "pop-RightToeBase",
+     "54",
+     "run"
+    ],
+    [
+     "72",
+     "giga",
+     "slide-R",
+     "0.046",
+     "guard"
+    ],
+    [
+     "73",
+     "giga",
+     "floor",
+     "-0.037"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-hips",
+     "0.35",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-hips",
+     "0.68",
+     "sword_b"
+    ],
+    [
+     "90",
+     "anon",
+     "pop-hips",
+     "0.54",
+     "hook"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-LeftToeBase",
+     "48",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-RightHand",
+     "114",
+     "sword_b"
+    ],
+    [
+     "91",
+     "anon",
+     "pop-hips",
+     "0.72",
+     "hook"
+    ],
+    [
+     "92",
+     "anon",
+     "pop-hips",
+     "0.61",
+     "hook"
+    ],
+    [
+     "93",
+     "anon",
+     "pop-hips",
+     "0.25",
+     "hook"
+    ],
+    [
+     "125",
+     "anon/jeanwhale",
+     "overlap",
+     "(20, 0.074)"
+    ],
+    [
+     "217",
+     "anon",
+     "pop-RightForeArm",
+     "105",
+     "getup_back"
+    ]
+   ]
+  },
+  {
+   "pass_": 2,
+   "level": 2,
+   "design_errors": [],
+   "issues": {
+    "pop": 24,
+    "slide": 1,
+    "floor": 1,
+    "overlap": 1,
+    "facing": 5
+   },
+   "total": 32,
+   "strike_gaps": [
+    0.15,
+    0.012
+   ],
+   "bad_gaps": [
+    0.15,
+    0.012
+   ],
+   "worst_frames": [
+    8,
+    73,
+    89,
+    127,
+    137,
+    216
+   ],
+   "sheet": "/root/mx3_review_sw/pass2_worst.jpg",
+   "remedies": [
+    "feet step sooner (0.10 m)",
+    "lie_back now tracks the opponent",
+    "longer blend into fall_back (hips jump)",
+    "longer blend into hook (hips jump)",
+    "longer blend into sword_b (hips jump)",
+    "more spacing: mesh passes 5, mesh margin 0.035, capsules x1.10",
+    "smooth LeftLeg in guard (+1 frame), blend >= 0.22 s",
+    "smooth LeftToeBase in fall_back (+1 frame), blend >= 0.22 s",
+    "smooth LeftToeBase in hook (+1 frame), blend >= 0.22 s",
+    "smooth LeftUpLeg in guard (+1 frame), blend >= 0.22 s",
+    "smooth RightForeArm in getup_back (+1 frame), blend >= 0.22 s",
+    "smooth RightForeArm in haymaker (+1 frame), blend >= 0.22 s",
+    "smooth RightHand in haymaker (+1 frame), blend >= 0.22 s",
+    "smooth RightHand in sword_b (+1 frame), blend >= 0.22 s",
+    "smooth RightHandIndex3 in guard (+1 frame), blend >= 0.22 s",
+    "smooth RightToeBase in run (+1 frame), blend >= 0.22 s",
+    "soles 0.02 m higher"
+   ],
+   "samples": [
+    [
+     "5",
+     "swordcat",
+     "pop-RightToeBase",
+     "51",
+     "run"
+    ],
+    [
+     "8",
+     "giga",
+     "pop-RightToeBase",
+     "51",
+     "run"
+    ],
+    [
+     "72",
+     "giga",
+     "slide-R",
+     "0.046",
+     "guard"
+    ],
+    [
+     "73",
+     "giga",
+     "floor",
+     "-0.037"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-hips",
+     "0.37",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-hips",
+     "0.68",
+     "sword_b"
+    ],
+    [
+     "90",
+     "anon",
+     "pop-hips",
+     "0.46",
+     "hook"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-LeftToeBase",
+     "47",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-RightHand",
+     "114",
+     "sword_b"
+    ],
+    [
+     "91",
+     "anon",
+     "pop-hips",
+     "0.76",
+     "hook"
+    ],
+    [
+     "92",
+     "anon",
+     "pop-hips",
+     "0.95",
+     "hook"
+    ],
+    [
+     "93",
+     "anon",
+     "pop-hips",
+     "1.03",
+     "hook"
+    ],
+    [
+     "93",
+     "anon/jeanwhale",
+     "overlap",
+     "(339, 0.168)"
+    ],
+    [
+     "94",
+     "anon",
+     "pop-hips",
+     "0.99",
+     "hook"
+    ],
+    [
+     "95",
+     "anon",
+     "pop-hips",
+     "0.89",
+     "hook"
+    ],
+    [
+     "94",
+     "jeanwhale",
+     "pop-LeftUpLeg",
+     "58",
+     "guard"
+    ],
+    [
+     "96",
+     "anon",
+     "pop-hips",
+     "0.7",
+     "hook"
+    ],
+    [
+     "97",
+     "anon",
+     "pop-hips",
+     "0.4",
+     "hook"
+    ],
+    [
+     "97",
+     "jeanwhale",
+     "pop-LeftLeg",
+     "24",
+     "guard"
+    ],
+    [
+     "119",
+     "jeanwhale",
+     "pop-RightHand",
+     "31",
+     "haymaker"
+    ],
+    [
+     "120",
+     "jeanwhale",
+     "pop-RightForeArm",
+     "25",
+     "haymaker"
+    ],
+    [
+     "121",
+     "jeanwhale",
+     "pop-RightHand",
+     "30",
+     "haymaker"
+    ],
+    [
+     "126",
+     "jeanwhale",
+     "facing",
+     "153",
+     "guard"
+    ],
+    [
+     "125",
+     "jeanwhale",
+     "pop-RightForeArm",
+     "22",
+     "haymaker"
+    ],
+    [
+     "127",
+     "anon",
+     "pop-hips",
+     "3.56",
+     "fall_back"
+    ]
+   ]
+  },
+  {
+   "pass_": 3,
+   "level": 3,
+   "design_errors": [],
+   "issues": {
+    "pop": 30,
+    "floor": 5,
+    "overlap": 1,
+    "facing": 4
+   },
+   "total": 40,
+   "strike_gaps": [
+    0.159,
+    0.047
+   ],
+   "bad_gaps": [
+    0.159,
+    0.047
+   ],
+   "worst_frames": [
+    8,
+    77,
+    89,
+    127,
+    137,
+    166,
+    217
+   ],
+   "sheet": "/root/mx3_review_sw/pass3_worst.jpg",
+   "remedies": [],
+   "samples": [
+    [
+     "5",
+     "swordcat",
+     "pop-RightToeBase",
+     "51",
+     "run"
+    ],
+    [
+     "8",
+     "giga",
+     "pop-RightToeBase",
+     "51",
+     "run"
+    ],
+    [
+     "72",
+     "giga",
+     "floor",
+     "-0.021"
+    ],
+    [
+     "75",
+     "giga",
+     "floor",
+     "-0.022"
+    ],
+    [
+     "76",
+     "giga",
+     "floor",
+     "-0.035"
+    ],
+    [
+     "77",
+     "giga",
+     "floor",
+     "-0.039"
+    ],
+    [
+     "78",
+     "giga",
+     "floor",
+     "-0.025"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-hips",
+     "0.37",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-hips",
+     "0.68",
+     "sword_b"
+    ],
+    [
+     "90",
+     "anon",
+     "pop-hips",
+     "0.46",
+     "hook"
+    ],
+    [
+     "89",
+     "anon",
+     "pop-LeftToeBase",
+     "47",
+     "hook"
+    ],
+    [
+     "89",
+     "swordcat",
+     "pop-RightHand",
+     "114",
+     "sword_b"
+    ],
+    [
+     "91",
+     "anon",
+     "pop-hips",
+     "0.75",
+     "hook"
+    ],
+    [
+     "92",
+     "anon",
+     "pop-hips",
+     "0.94",
+     "hook"
+    ],
+    [
+     "93",
+     "anon",
+     "pop-hips",
+     "1.02",
+     "hook"
+    ],
+    [
+     "93",
+     "anon/jeanwhale",
+     "overlap",
+     "(337, 0.158)"
+    ],
+    [
+     "94",
+     "anon",
+     "pop-hips",
+     "0.98",
+     "hook"
+    ],
+    [
+     "95",
+     "anon",
+     "pop-hips",
+     "0.89",
+     "hook"
+    ],
+    [
+     "94",
+     "jeanwhale",
+     "pop-RightFoot",
+     "59",
+     "guard"
+    ],
+    [
+     "96",
+     "anon",
+     "pop-hips",
+     "0.7",
+     "hook"
+    ],
+    [
+     "97",
+     "anon",
+     "pop-hips",
+     "0.4",
+     "hook"
+    ],
+    [
+     "119",
+     "jeanwhale",
+     "pop-RightHandIndex1",
+     "35",
+     "haymaker"
+    ],
+    [
+     "121",
+     "jeanwhale",
+     "pop-RightHandIndex3",
+     "56",
+     "haymaker"
+    ],
+    [
+     "126",
+     "anon",
+     "pop-hips",
+     "0.19",
+     "guard"
+    ],
+    [
+     "125",
+     "jeanwhale",
+     "pop-RightForeArm",
+     "44",
+     "haymaker"
+    ]
+   ]
+  }
+ ],
+ "note": "tune = the 3-pass final knobs, except radius_scale 1.0: at 1.1 (pass 3) the spacing pushes Anon 16 cm out of hook range; pass 1 at 1.0 had 1 overlap and gaps < 1 cm"
+}
