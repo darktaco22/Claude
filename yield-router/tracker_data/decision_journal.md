@@ -1,4 +1,4 @@
-# Decision journal (updated 12-06 20:22 UTC)
+# Decision journal (updated 12-06 21:36 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment trend_lp | +49.55 |
+| experiment trend_lp | +35.18 |
 | operator attention (5 min) | +8.24 |
-| carry book | +0.67 |
+| carry book | +0.80 |
 | fast farm (5 min) | -0.09 |
 | short-term (closed trades) | -3.06 |
-| experiment spread3 | -5.73 |
-| experiment fast_switch | -8.83 |
+| experiment spread3 | -7.12 |
 | experiment unhedged | -12.95 |
-| experiment unhedged_park | -13.50 |
-| operator (all) | -41.04 |
+| experiment fast_switch | -13.31 |
+| experiment unhedged_park | -13.49 |
+| operator (all) | -40.97 |
 
 ## Today's closed decisions, best first
 
@@ -35,6 +35,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 - +1.42  operator attention (5 min): SOL-USDC LP (unhedged) held 1.3h, fees +0.32 (exit: switched to MET-SOL)
 - +0.02  experiment spread3: cbBTC-SOL LP + hedge held 13.0h, fees +1.49 (exit: switched to SOL-USDC)
 - -0.20  operator hedged: cbBTC-USDC LP + hedge held 3.0h, fees +0.01 (exit: switched to SPCX-SOL)
+- -0.21  operator hedged: SPCX-SOL LP + hedge held 1.0h (exit: switched to SOL-HYPE)
 - -0.45  operator trades: trend long xyz:NVDA (exit: rotated to 'binance')
 - -0.48  experiment fast_switch: ZEC-USDC LP + hedge held 17.0h, fees +3.95 (exit: switched to SPCX-SOL)
 - -1.25  experiment spread3: SOL-USDC LP + hedge held 8.0h, fees +0.23 (exit: switched to SOL-USDC)
@@ -42,10 +43,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 - -1.40  experiment spread3: SOL-USDC LP + hedge held 3.0h, fees +0.09 (exit: switched to MET-SOL)
 - -1.40  short-term: NIO (nio) (exit: time limit 12h)
 - -1.42  experiment spread3: MET-SOL LP + hedge held 4.0h, fees +0.24 (exit: switched to cbBTC-USDC)
+- -1.46  experiment spread3: SPCX-SOL LP + hedge held 1.0h, fees +0.01 (exit: switched to HYPE-USDC)
 - -2.95  fast farm (5 min): NVDA-USDC LP (unhedged) held 0.0h (exit: day profit lock (day +$1.26 vs best +$5.11))
 - -2.98  operator attention (5 min): SPCX-SOL LP + SOL short held 1.8h, fees +0.08 (exit: switched to SOL-USDC)
 - -4.09  operator attention (5 min): ZEC-USDC LP (unhedged) held 4.0h, fees +0.77 (exit: trading fading (last hour 23% of the 24h pace))
 - -4.26  experiment fast_switch: cbBTC-USDC LP + hedge held 2.0h, fees +0.33 (exit: switched to ZEC-USDC)
+- -4.48  experiment fast_switch: SPCX-SOL LP + hedge held 1.0h, fees +0.03 (exit: switched to SOL-HYPE)
 - -6.17  operator attention (5 min): JUP-SOL LP + SOL short held 0.6h (exit: rotated to 'zcash')
 - -8.94  short-term: BRO (trend watch) (exit: stop-loss -20%)
 - -9.49  short-term: Blep (trend watch) (exit: stop-loss -21%)
@@ -60,28 +63,28 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +10.27  experiment trend_lp: ZEC-USDC for 3.4h, fees so far +0.42
-- +9.75  operator trades: zone short SOL
-- +4.35  experiment spread3: ZEC-USDC for 44.4h, fees so far +5.21
-- -0.07  experiment spread3: SOL-HYPE for 14.4h, fees so far +0.55
-- -0.08  operator hedged: ZEC-USDC for 3.4h, fees so far +0.02
-- -0.09  operator hedged: SPCX-SOL for 0.4h
-- -0.66  experiment spread3: SPCX-SOL for 0.4h
-- -2.02  experiment fast_switch: SPCX-SOL for 0.4h
+- +10.02  operator trades: zone short SOL
+- +4.37  experiment spread3: ZEC-USDC for 45.6h, fees so far +5.24
+- -0.03  experiment spread3: SOL-HYPE for 15.6h, fees so far +0.59
+- -0.07  operator hedged: ZEC-USDC for 4.6h, fees so far +0.02
+- -0.09  operator hedged: SOL-HYPE for 0.6h
+- -0.65  experiment spread3: HYPE-USDC for 0.6h
+- -2.01  experiment fast_switch: SOL-HYPE for 0.6h
+- -4.10  experiment trend_lp: ZEC-USDC for 4.6h, fees so far +0.54
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
 | experiment unhedged | 5 | +68.48 | +13.70 | 2/5 | -12.95 |
-| experiment unhedged_park | 5 | +67.93 | +13.59 | 2/5 | -13.50 |
-| experiment trend_lp | 5 | +43.08 | +8.62 | 3/5 | -14.50 |
-| experiment fast_switch | 5 | +32.14 | +6.43 | 3/5 | -8.83 |
-| experiment spread3 | 5 | +19.75 | +3.95 | 4/5 | -5.73 |
+| experiment unhedged_park | 5 | +67.94 | +13.59 | 2/5 | -13.49 |
+| experiment trend_lp | 5 | +28.71 | +5.74 | 3/5 | -14.50 |
+| experiment fast_switch | 5 | +27.66 | +5.53 | 3/5 | -13.31 |
+| experiment spread3 | 5 | +18.36 | +3.67 | 4/5 | -7.12 |
 | operator attention (5 min) | 5 | +14.67 | +2.93 | 3/5 | -1.02 |
-| carry book | 5 | +11.59 | +2.32 | 3/5 | -11.16 |
+| carry book | 5 | +11.72 | +2.34 | 3/5 | -11.16 |
 | fast farm (5 min) | 5 | -3.93 | -0.79 | 1/5 | -1.73 |
-| operator (all) | 5 | -82.75 | -16.55 | 2/5 | -41.04 |
+| operator (all) | 5 | -82.68 | -16.54 | 2/5 | -40.97 |
 | short-term (closed trades) | 6 | -130.85 | -21.81 | 2/6 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -90,17 +93,17 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 |---|---|---|---|---|
 | short-term: (trend watch), exit 'trailing stop +135%' | 1 | 1/1 | +88.15 | +88.15 |
 | experiment trend_lp: LP (unhedged), exit 'fees fading' | 7 | 4/7 | +68.53 | +9.79 |
-| experiment fast_switch: LP + hedge, exit 'switched' | 9 | 3/9 | +36.10 | +4.01 |
 | experiment unhedged: LP (unhedged), exit 'switched' | 3 | 3/3 | +33.99 | +11.33 |
 | experiment unhedged_park: LP (unhedged), exit 'switched' | 3 | 3/3 | +33.99 | +11.33 |
+| experiment fast_switch: LP + hedge, exit 'switched' | 10 | 3/10 | +31.62 | +3.16 |
 | short-term: (lowcap), exit 'trailing stop +47%' | 1 | 1/1 | +21.14 | +21.14 |
 | experiment unhedged: LP (unhedged), exit 'day profit lock' | 2 | 1/2 | +20.05 | +10.02 |
 | experiment unhedged_park: LP (unhedged), exit 'day profit lock' | 2 | 1/2 | +20.05 | +10.02 |
 | short-term: (narrative), exit 'trailing stop +102%' | 1 | 1/1 | +19.53 | +19.53 |
 | short-term: (trend watch), exit 'trailing stop +58%' | 1 | 1/1 | +19.09 | +19.09 |
-| experiment spread3: LP + hedge, exit 'switched' | 17 | 5/17 | +18.08 | +1.06 |
 | short-term: (trend watch), exit 'trailing stop +57%' | 1 | 1/1 | +17.47 | +17.47 |
 | experiment unhedged: LP (unhedged), exit 'closed' | 1 | 1/1 | +17.32 | +17.32 |
+| experiment spread3: LP + hedge, exit 'switched' | 18 | 5/18 | +16.62 | +0.92 |
 | operator attention: LP + SOL short, exit 'day profit lock' | 1 | 1/1 | +16.43 | +16.43 |
 | operator trades: zone short, exit 'target' | 2 | 2/2 | +16.38 | +8.19 |
 | short-term: (narrative), exit '+50% second target' | 1 | 1/1 | +16.26 | +16.26 |
@@ -116,7 +119,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Lessons the long-term books act on (tracker_data/lessons.json)
 
-87 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
+90 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
 fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.
 
 | Entry conditions | n | avg return | won | pools | days | $ | verdict |
@@ -125,7 +128,7 @@ fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks thos
 | spike|story | 14 | +0.29% | 43% | 5 | 4 | +44.28 | learning |
 | steady|no story | 4 | +0.76% | 75% | 3 | 2 | +31.41 | learning |
 | spike|no story | 9 | -0.08% | 22% | 7 | 5 | -13.82 | avoid |
-| fading|no story | 11 | -0.32% | 18% | 6 | 4 | -26.03 | avoid |
+| fading|no story | 14 | -0.34% | 14% | 6 | 4 | -32.18 | avoid |
 | steady|story | 16 | -0.30% | 50% | 5 | 4 | -47.24 | learning |
 
 Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 decisions):
@@ -143,7 +146,7 @@ Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 de
 - NVDA: LP (unhedged) 1x avg -0.30% (learning)
 - BRK.Bx: LP (unhedged) 3x avg +1.11%, LP + SOL short 1x avg +0.57% (learning)
 
-Return by time held: 2-8h 29x avg +0.05%, <2h 31x avg -0.06%, >8h 27x avg +1.05%
+Return by time held: 2-8h 29x avg +0.05%, <2h 34x avg -0.09%, >8h 27x avg +1.05%
 
 ## Short-term lessons (kind x market cap x news freshness; the live trader acts on these)
 
