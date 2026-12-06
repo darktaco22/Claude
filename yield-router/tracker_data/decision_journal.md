@@ -1,4 +1,4 @@
-# Decision journal (updated 12-06 08:32 UTC)
+# Decision journal (updated 12-06 08:54 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -13,8 +13,8 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | carry book | -2.43 |
 | experiment unhedged | -4.86 |
 | experiment unhedged_park | -4.86 |
-| operator attention (5 min) | -6.67 |
 | experiment fast_switch | -7.51 |
+| operator attention (5 min) | -8.49 |
 | operator (all) | -15.99 |
 
 ## Today's closed decisions, best first
@@ -37,15 +37,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +18.17  operator trades: zone short SOL
-- +8.41  experiment trend_lp: SOL-HYPE for 2.5h, fees so far +0.16
-- +3.33  experiment spread3: ZEC-USDC for 32.5h, fees so far +4.23
-- -0.48  experiment spread3: SOL-USDC for 6.5h, fees so far +0.18
-- -0.62  experiment spread3: SOL-HYPE for 2.5h, fees so far +0.04
-- -1.17  experiment fast_switch: ZEC-USDC for 5.5h, fees so far +0.85
+- +8.41  experiment trend_lp: SOL-HYPE for 2.9h, fees so far +0.16
+- +3.33  experiment spread3: ZEC-USDC for 32.9h, fees so far +4.23
+- -0.48  experiment spread3: SOL-USDC for 6.9h, fees so far +0.18
+- -0.62  experiment spread3: SOL-HYPE for 2.9h, fees so far +0.04
+- -1.17  experiment fast_switch: ZEC-USDC for 5.9h, fees so far +0.85
+- -1.83  operator attention (5 min): SPCX-SOL for 0.7h, fees so far +0.02
 - -5.01  operator trades: zone short JUP
 - -10.34  operator trades: zone short ETH
-- -17.38  experiment unhedged: ZEC-USDC for 31.5h, fees so far +16.51
-- -17.38  experiment unhedged_park: ZEC-USDC for 31.5h, fees so far +16.51
+- -17.38  experiment unhedged: ZEC-USDC for 31.9h, fees so far +16.51
+- -17.38  experiment unhedged_park: ZEC-USDC for 31.9h, fees so far +16.51
 
 ## Consistency by book (all days so far)
 
@@ -57,7 +58,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment spread3 | 5 | +23.82 | +4.76 | 4/5 | -1.66 |
 | experiment trend_lp | 5 | +23.07 | +4.61 | 3/5 | -14.50 |
 | carry book | 5 | +8.49 | +1.70 | 2/5 | -11.16 |
-| operator attention (5 min) | 5 | -0.24 | -0.05 | 2/5 | -6.67 |
+| operator attention (5 min) | 5 | -2.06 | -0.41 | 2/5 | -8.49 |
 | fast farm (5 min) | 5 | -4.01 | -0.80 | 1/5 | -1.73 |
 | operator (all) | 5 | -57.70 | -11.54 | 2/5 | -34.25 |
 | short-term (closed trades) | 6 | -126.00 | -21.00 | 3/6 | -136.29 |
