@@ -2522,3 +2522,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 2026-12-06 audit 19:48
 - Clean. Flags are known: operator −$39.82 day and zone −$31.52 (wide breakdown-short stops, fixed by fix_1206, zone trades paused); NVDA churn is the 01:37 case fixed at 16:48 (flag ages out in 24h). No new errors since the 18:33 dip_watch fix. Tracker ran 19:06.
+
+### 2026-12-06 20:03 lab
+- XMONEY root cause found: narrative_scan.phrases() keeps only 3+ letter words, and 'money' is a stopword, so 'X Money' could never become a drill-down phrase. Tried: 'X <Capitalised>' pairs (X only; B/D/etc. made junk like 'b bitcoin', 'd study'). Replay with a 48h window: 'x money' still not found, because only 2 outlets in the 'elon musk' Google News results (capped at 100 items) carried it and the drill-down needs 3. No gain shown, so REVERTED. Next idea if it recurs: a 2-publisher threshold for phrases that match a coin's ticker exactly (needs its own false-link check).
