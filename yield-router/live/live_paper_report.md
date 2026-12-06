@@ -1,21 +1,21 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 100.3 h. Updated 12-06 00:33 UTC.
+Started 12-01 20:14 UTC, running 103.3 h. Updated 12-06 03:33 UTC.
 
-**Value $879.09** (P&L -120.91 net of $0 deposits): working $308.13, banked $385.14, 4 open, lending interest $0.31. Closed trades 96, won 37 (39%), realized $-127.79.
+**Value $895.14** (P&L -104.86 net of $0 deposits): working $318.34, banked $402.08, 5 open, lending interest $0.32. Closed trades 97, won 37 (38%), realized $-137.97.
 Market: SOL $56.15 vs 20-day avg $70.35 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 13 legit coins, market cold; 909 narrative coins, 6 pass. Topics: anthropic, openai, starknet, nvidia, texas georgia, trump, quantum, satoshi, zcash, binance
+Last scan: 13 legit coins, market cold; 779 narrative coins, 6 pass. Topics: mike waltz, nidal hasan, fortnite, marlyne barrett, quantum, anthropic, openai, satoshi, zcash, pistons
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| CLAUDIA | fast | 12-05 13:09 | $42 | +14.9% | fast theme 'AI wave (artificial intelligence)': Claudia [AI popstar ch |
-| QI | narrative | 12-05 20:47 | $43 | +8.0% | topic 'quantum' (mentions 'quantum') [entry A/B: at the signal] |
-| NIO | nio | 12-05 22:16 | $44 | +8.6% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($57. |
-| BITCOPE | trend watch | 12-06 00:26 | $44 | -3.6% | trend watch #6 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Bit |
+| CLAUDIA | fast | 12-05 13:09 | $21 (half sold) | +40.4% | fast theme 'AI wave (artificial intelligence)': Claudia [AI popstar ch |
+| QI | narrative | 12-05 20:47 | $22 (half sold) | +23.1% | topic 'quantum' (mentions 'quantum') [entry A/B: at the signal] |
+| NIO | nio | 12-05 22:16 | $44 | -1.3% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($57. |
+| QST | narrative | 12-06 02:43 | $22 (half sold) | +23.5% | topic 'qustream' (name stem matches 'qustream') [dip entry: -31% from  |
+| BRO | trend watch | 12-06 03:05 | $44 | +7.2% | trend watch #5 'brohowthefuckdobitcoinswork': brohowtheFUCKDOBITCOINSW |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| NIO | nio | 4.08h | $+12.92 | trailing stop +20% |
 | PumpMas | trend watch | 1.0h | $-9.92 | stop-loss -20% |
 | EMMA | trend watch | 6.52h | $-14.37 | stop-loss -30% |
 | NIO | nio | 0.55h | $-7.71 | stop-loss -16% |
@@ -45,66 +45,69 @@ Last scan: 13 legit coins, market cold; 909 narrative coins, 6 pass. Topics: ant
 | DOPE | lowcap | 24.02h | $+1.53 | time limit 24h |
 | PsyopAnime | lowcap | 1.0h | $-1.64 | flat after 1h (-5%, best +0%) |
 | LIANG | trend watch | 1.12h | $+5.80 | trailing stop +13% |
+| BITCOPE | trend watch | 2.75h | $-10.18 | stop-loss -28% |
 
 ## Events
 
-- 12-06 00:18 pulse: new topic 'luigi mangione' (entertainment news, google news; noise)
-- 12-06 00:18 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +9.6% 5m, +134% 1h, mcap $84,550: lessons say trend watch buys lose
-- 12-06 00:18 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +28% 1h, mcap $221,630: top holders 55%, organic buys 1h $0 (need $4,433, >= sells $0), creator holds 50% of supply
-- 12-06 00:20 launch watch: satoshi (satoshi) launched 11 min ago, named after #8 'satoshi'
-- 12-06 00:20 skip trend watch #5 'viral story: @solana': The Solana Bull (TOLY) narrative 1/3 (named after @solana's viral post (1,703,839 views) "NEW: Sol); +15.7% 5m, +165% 1h, mcap $74,119: top holders 80%, organic buys 1h $482 (need $1,500, >= sells $110)
-- 12-06 00:20 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +11.9% 5m, +117% 1h, mcap $85,524: lessons say trend watch buys lose
-- 12-06 00:20 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.6% 5m, +29% 1h, mcap $222,820: top holders 55%, organic buys 1h $0 (need $4,456, >= sells $0), creator holds 50% of supply
-- 12-06 00:20 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +8.8% 5m, +82% 1h, mcap $32,945: liquidity $4,902 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:21 skip viral X post: Nvidia - Backpack Securities (NVDA) linked post by @WatcherGuru 532,820 views / 6,900 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +0% 5m, +0% 1h, mcap $2,684,406: mint authority on, freeze authority on, post is 4 days old (not news now)
-- 12-06 00:21 skip trend watch #5 'viral story: @solana': The Solana Bull (TOLY) narrative 1/3 (named after @solana's viral post (1,703,839 views) "NEW: Sol); +0.8% 5m, +110% 1h, mcap $58,733: top holders 79%, organic buys 1h $482 (need $1,500, >= sells $620)
-- 12-06 00:21 skip trend watch #5 'viral story: @solana': The Solana Bull (TOLY) narrative 1/3 (named after @solana's viral post (1,703,839 views) "NEW: Sol); +6.0% 5m, +-22% 1h, mcap $3,519: liquidity $1,673 < $5,000
-- 12-06 00:21 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +13.7% 5m, +106% 1h, mcap $84,461: lessons say trend watch buys lose
-- 12-06 00:21 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.9% 5m, +29% 1h, mcap $225,068: top holders 56%, organic buys 1h $0 (need $4,501, >= sells $0), creator holds 50% of supply
-- 12-06 00:21 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +8.3% 5m, +74% 1h, mcap $32,406: liquidity $4,904 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:22 launch watch: The Quantum Bull (MERT) launched 11 min ago, named after #7 'quantum'
-- 12-06 00:22 launch watch: Quantum Withdrawal Slip (QSLIP) launched 10 min ago, named after #7 'quantum'
-- 12-06 00:22 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +10.8% 5m, +94% 1h, mcap $83,632: lessons say trend watch buys lose
-- 12-06 00:22 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +3.1% 5m, +29% 1h, mcap $226,322: top holders 55%, organic buys 1h $0 (need $4,526, >= sells $0), creator holds 50% of supply
-- 12-06 00:22 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +11.2% 5m, +68% 1h, mcap $33,237: liquidity $4,980 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:22 skip trend watch #8 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +4.1% 5m, +-37% 1h, mcap $132,095: liquidity $11,205 < $13,209, top holders 39%, creator holds 16% of supply
-- 12-06 00:23 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +6.6% 5m, +72% 1h, mcap $2,444,645: lessons say trend watch buys lose
-- 12-06 00:23 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.9% 5m, +30% 1h, mcap $227,307: top holders 56%, organic buys 1h $0 (need $4,546, >= sells $0), creator holds 50% of supply
-- 12-06 00:23 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +9.0% 5m, +61% 1h, mcap $33,228: liquidity $4,956 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:23 skip trend watch #8 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +9.8% 5m, +-31% 1h, mcap $141,861: liquidity $11,746 < $14,186, top holders 39%, creator holds 16% of supply
-- 12-06 00:25 skip viral X post: The Solana Bull (TOLY) linked post by @solana 1,703,839 views / 8,391 likes "[named after] NEW: Solana protocol developers will bring pos"; +-25% 5m, +94% 1h, mcap $54,295: top holders 79%, organic buys 1h $482 (need $1,500, >= sells $623), momentum (5m -25%, net buyers 7, 1h +94%)
-- 12-06 00:25 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +2.8% 5m, +62% 1h, mcap $2,391,252: lessons say trend watch buys lose
-- 12-06 00:25 skip trend watch #11 'quantum': Post-Quantum Lightning Network (PQLN) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +-54% 1h, mcap $19,384: liquidity $3,958 < $5,000, organic buys 1h $146 (need $1,500, >= sells $141)
-- 12-06 00:25 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.8% 5m, +31% 1h, mcap $229,046: top holders 56%, organic buys 1h $0 (need $4,581, >= sells $0), creator holds 50% of supply
-- 12-06 00:25 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +2.6% 5m, +51% 1h, mcap $33,651: liquidity $4,977 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:25 skip trend watch #8 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +8.1% 5m, +-31% 1h, mcap $140,410: liquidity $11,694 < $14,041, top holders 39%, creator holds 16% of supply
-- 12-06 00:26 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +11.9% 5m, +39% 1h, mcap $2,595,934: lessons say trend watch buys lose
-- 12-06 00:26 skip trend watch #11 'quantum': Post-Quantum Lightning Network (PQLN) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +-54% 1h, mcap $19,384: liquidity $3,958 < $5,000, organic buys 1h $146 (need $1,500, >= sells $141)
-- 12-06 00:26 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.1% 5m, +32% 1h, mcap $230,006: top holders 55%, organic buys 1h $0 (need $4,600, >= sells $0), creator holds 50% of supply
-- 12-06 00:26 skip trend watch #3 'anthropic': Anthropic Owes Me (AOM) narrative 1/3 (named after trending topic 'anthropic'); +3.5% 5m, +50% 1h, mcap $33,532: liquidity $4,965 < $5,000, organic buys 1h $41 (need $1,500, >= sells $1)
-- 12-06 00:26 skip trend watch #8 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +5.9% 5m, +-25% 1h, mcap $139,626: liquidity $11,672 < $13,963, top holders 39%, creator holds 16% of supply
-- 12-06 00:26 BUY trend watch BITCOPE $44 at 3.05658e-05 (impact 0.70%) - trend watch #6 'bitcoin': Bitcope (BITCOPE) narrative 1/3 (linker: Bitcoin pun ('Bit' plus 'cope'), with an orange Pepe); +6.0% 5m, +-25% 1h, mcap $29,123 [entry A/B: at the signal]
-- 12-06 00:28 launch watch: QUANTUM BITCH  ($QBITCH) launched 10 min ago, named after #7 'quantum'
-- 12-06 00:28 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +6.1% 5m, +13% 1h, mcap $2,546,745: lessons say trend watch buys lose
-- 12-06 00:28 skip trend watch #5 'liang': Justice For Jacky Liang (JACKY) narrative 1/3 (named after trending topic 'liang'); +6.5% 5m, +-36% 1h, mcap $12,017: liquidity $2,568 < $5,000
-- 12-06 00:28 skip trend watch #11 'quantum': Post-Quantum Lightning Network (PQLN) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +-54% 1h, mcap $19,384: liquidity $3,958 < $5,000, organic buys 1h $146 (need $1,500, >= sells $141)
-- 12-06 00:28 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +32% 1h, mcap $231,693: top holders 56%, organic buys 1h $0 (need $4,634, >= sells $0), creator holds 50% of supply
-- 12-06 00:28 skip trend watch #8 'quantum': Pump Quantum Fepe (FEPE) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +-25% 1h, mcap $142,419: liquidity $11,666 < $14,242, top holders 39%, creator holds 16% of supply
-- 12-06 00:29 skip viral X post: Polymarket PreStocks (POLYMARKET) linked post by @Polymarket 1,709,137 views / 7,627 likes "[named after] JUST IN: U.S. Treasury official encourages Ame"; +-1% 5m, +2% 1h, mcap $539,576: mint authority on, freeze authority on, top holders 44%, momentum (5m -1%, net buyers 8, 1h +2%), post is 51 days old (not news now)
-- 12-06 00:29 launch watch: Quantum Goose Alerts (QGA) launched 10 min ago, named after #7 'quantum'
-- 12-06 00:29 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +1.5% 5m, +13% 1h, mcap $2,472,577: lessons say trend watch buys lose
-- 12-06 00:29 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +6.9% 5m, +92% 1h, mcap $74,753: lessons say trend watch buys lose
-- 12-06 00:29 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +2.8% 5m, +33% 1h, mcap $233,382: top holders 56%, organic buys 1h $0 (need $4,668, >= sells $0), creator holds 50% of supply
-- 12-06 00:30 launch watch: Quantum Resistant Bitcoin (QBTC) launched 11 min ago, named after #7 'quantum'
-- 12-06 00:30 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +1.8% 5m, +23% 1h, mcap $2,524,412: lessons say trend watch buys lose
-- 12-06 00:30 skip trend watch #5 'viral story: @solana': The Solana Bull (TOLY) narrative 1/3 (named after @solana's viral post (1,703,839 views) "NEW: Sol); +13.6% 5m, +-30% 1h, mcap $3,159: liquidity $1,251 < $5,000
-- 12-06 00:30 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +3.5% 5m, +114% 1h, mcap $74,141: lessons say trend watch buys lose
-- 12-06 00:30 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +33% 1h, mcap $233,100: top holders 56%, organic buys 1h $0 (need $4,662, >= sells $0), creator holds 50% of supply
-- 12-06 00:31 pulse: new topic 'avengers doomsday' (bluesky, youtube trending; noise)
-- 12-06 00:32 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +1.1% 5m, +118% 1h, mcap $74,788: lessons say trend watch buys lose
-- 12-06 00:32 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +33% 1h, mcap $234,779: top holders 56%, organic buys 1h $0 (need $4,696, >= sells $0), creator holds 50% of supply
-- 12-06 00:33 launch watch: THE QUANTUM PROOF BITCOIN (BITCOIN) launched 11 min ago, named after #7 'quantum'
-- 12-06 00:33 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +0.4% 5m, +16% 1h, mcap $2,466,424: lessons say trend watch buys lose
-- 12-06 00:33 skip trend watch #5 'liang': Justice For Jacky Liang (JACKY) narrative 1/3 (named after trending topic 'liang'); +21.8% 5m, +-14% 1h, mcap $13,911: liquidity $2,838 < $5,000
-- 12-06 00:33 skip trend watch #11 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: Name 'PQC' stands for post-quantum cryptography, mat); +3.6% 5m, +111% 1h, mcap $77,149: lessons say trend watch buys lose
-- 12-06 00:33 skip trend watch #8 'quantum': Pump Quantum FEPE (FEPE) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +34% 1h, mcap $236,529: top holders 56%, organic buys 1h $0 (need $4,731, >= sells $0), creator holds 50% of supply
+- 12-06 03:16 skip trend watch #5 'viral story: @elonmusk': Anime Bitcoin (ANIME) narrative 1/3 (named after @elonmusk's viral post (0 views) "@Bitcoin How m); +0.6% 5m, +13% 1h, mcap $50,026: organic buys 1h $15 (need $1,500, >= sells $0)
+- 12-06 03:16 skip trend watch #5 'quantum pepe': Anonymous Pepe (Zpepe) narrative 1/3 (named after trending topic 'quantum pepe'); +4.1% 5m, +-12% 1h, mcap $142,898: liquidity $12,277 < $14,290
+- 12-06 03:19 WATCH dip lowcap SLOPCORE: signal at 0.00017152, buy at or under 0.000137216 (20% under its peak) within 12h - low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made video art and music videos; AI slop culture] (SLOPCO
+- 12-06 03:19 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +1.3% 5m, +20% 1h, mcap $2,814,543: lessons say trend watch buys lose
+- 12-06 03:19 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +24.5% 5m, +55% 1h, mcap $101,495: liquidity $9,687 < $10,150
+- 12-06 03:19 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +6.7% 5m, +110% 1h, mcap $82,230: top holders 36%, organic buys 1h $0 (need $1,645, >= sells $0)
+- 12-06 03:19 skip trend watch #5 'viral story: @elonmusk': Anime Bitcoin (ANIME) narrative 1/3 (named after @elonmusk's viral post (0 views) "@Bitcoin How m); +0.6% 5m, +13% 1h, mcap $50,026: organic buys 1h $15 (need $1,500, >= sells $0)
+- 12-06 03:19 scan #234: 13 legit coins, market cold; 779 narrative coins, 6 pass. Topics: mike waltz, nidal hasan, fortnite, marlyne barrett, quantum, anthropic
+- 12-06 03:19 lead watch (5 coins): INFINITE (fortnite #3, narrative 2/3), Fortnite2 (fortnite #3, narrative 2/3), ZEC (zcash #9, narrative 2/3), SMOOVE ("smoove off" ai song #20, narrative 2/3), MEMESTONK (anakin skywalker gen z male rage memes #25, narrative 2/3)
+- 12-06 03:20 pulse: new topic 'san antonio' (bluesky, google news; noise)
+- 12-06 03:20 pulse: new topic 'charges dismissed' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'busfield breaks' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'abuse charges' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'sex abuse' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'timothy busfield' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'breaks silence' (entertainment news, google news; rising)
+- 12-06 03:20 pulse: new topic 'firing squad' (entertainment news, google news; noise)
+- 12-06 03:20 pulse: new topic 'hood shooter' (entertainment news, google news; noise)
+- 12-06 03:20 pulse: new topic 'executed firing' (entertainment news, google news; noise)
+- 12-06 03:20 skip viral X post: Asian Lives Matter (ALM) linked post by @EndWokeness 775,935 views / 45,861 likes "Thousands of Asians marched today for an "Asian Lives Matter"; +-52% 5m, +61% 1h, mcap $10,340: liquidity $2,675 < $5,000, organic buys 1h $253 (need $1,500, >= sells $289), momentum (5m -52%, net buyers 101, 1h +61%)
+- 12-06 03:20 shadow only (quoted viral) Rocket (ROCKET): linked post quotes a 109,547,202-view post "🚀"; mcap $49,552
+- 12-06 03:20 skip top story #3 'fortnite': Fortnite 2 (Fortnite2) narrative 2/3 (Named after the Fortnite 2 sequel talk; direct story play, n); +5.9% 5m, +-18% 1h, mcap $28,635: lessons say top story buys lose
+- 12-06 03:20 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +8.4% 5m, +57% 1h, mcap $100,106: liquidity $9,718 < $10,011
+- 12-06 03:20 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +3.4% 5m, +113% 1h, mcap $82,840: top holders 36%, organic buys 1h $0 (need $1,657, >= sells $0)
+- 12-06 03:21 runner sweep: linked qrBTC +1280% 6h (named after trending topic 'quantum'); QI +405% 6h (named after trending topic 'quantum')
+- 12-06 03:22 skip top story #3 'fortnite': Fortnite 2 (Fortnite2) narrative 2/3 (Named after the Fortnite 2 sequel talk; direct story play, n); +9.2% 5m, +-18% 1h, mcap $28,635: lessons say top story buys lose
+- 12-06 03:22 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +3.3% 5m, +116% 1h, mcap $83,228: top holders 35%, organic buys 1h $0 (need $1,665, >= sells $0)
+- 12-06 03:23 skip top story #3 'fortnite': Fortnite 2 (Fortnite2) narrative 2/3 (Named after the Fortnite 2 sequel talk; direct story play, n); +7.1% 5m, +-18% 1h, mcap $28,667: lessons say top story buys lose
+- 12-06 03:23 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +3.7% 5m, +115% 1h, mcap $83,648: organic buys 1h $0 (need $1,673, >= sells $0)
+- 12-06 03:24 tracker watchdog: last run 74 min ago, dispatched
+- 12-06 03:24 pulse: new topic 'luigi mangione' (entertainment news, google news; noise)
+- 12-06 03:24 launch watch: Quantum Cat (QCAT) launched 11 min ago, named after #5 'quantum'
+- 12-06 03:24 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +2.4% 5m, +62% 1h, mcap $105,114: liquidity $9,836 < $10,511
+- 12-06 03:24 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +1.4% 5m, +82% 1h, mcap $40,238: lessons say trend watch buys lose
+- 12-06 03:24 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +2.5% 5m, +115% 1h, mcap $84,655: organic buys 1h $0 (need $1,693, >= sells $0)
+- 12-06 03:25 skip viral X post: ふわもこ (Fluffball) linked post by @aws_official 1,035,854 views / 21,447 likes "＼ キタイワトビペンギンの赤ちゃんの成長記録🐧／
+【12月4日撮影 37日齢】
+2026年10月28日に誕生したキタイワ"; +6% 5m, +12% 1h, mcap $17,548: liquidity $3,653 < $5,000
+- 12-06 03:26 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +0.7% 5m, +56% 1h, mcap $101,240: liquidity $9,735 < $10,124
+- 12-06 03:26 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +18.8% 5m, +111% 1h, mcap $45,846: lessons say trend watch buys lose
+- 12-06 03:26 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +2.4% 5m, +113% 1h, mcap $84,966: organic buys 1h $0 (need $1,699, >= sells $0)
+- 12-06 03:26 skip trend watch #5 'quantum pepe': Anonymous Pepe (Zpepe) narrative 1/3 (named after trending topic 'quantum pepe'); +6.2% 5m, +-1% 1h, mcap $151,683: liquidity $12,657 < $15,168
+- 12-06 03:27 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +5.8% 5m, +66% 1h, mcap $108,402: liquidity $9,974 < $10,840
+- 12-06 03:27 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +14.6% 5m, +132% 1h, mcap $42,809: lessons say trend watch buys lose
+- 12-06 03:27 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +2.7% 5m, +111% 1h, mcap $85,479: organic buys 1h $0 (need $1,710, >= sells $0)
+- 12-06 03:28 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +3.5% 5m, +0% 1h, mcap $2,750,271: lessons say trend watch buys lose
+- 12-06 03:28 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +6.1% 5m, +58% 1h, mcap $107,200: liquidity $10,043 < $10,720
+- 12-06 03:28 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +19.7% 5m, +118% 1h, mcap $43,872: lessons say trend watch buys lose
+- 12-06 03:28 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +4.0% 5m, +114% 1h, mcap $86,963: organic buys 1h $0 (need $1,739, >= sells $0)
+- 12-06 03:28 skip trend watch #5 'quantum pepe': Anonymous Pepe (Zpepe) narrative 1/3 (named after trending topic 'quantum pepe'); +5.3% 5m, +-0% 1h, mcap $151,472: liquidity $12,686 < $15,147
+- 12-06 03:29 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +0.2% 5m, +53% 1h, mcap $104,891: liquidity $9,870 < $10,489
+- 12-06 03:29 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +15.0% 5m, +110% 1h, mcap $43,440: lessons say trend watch buys lose
+- 12-06 03:29 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +3.4% 5m, +114% 1h, mcap $87,508: organic buys 1h $0 (need $1,750, >= sells $0)
+- 12-06 03:29 skip trend watch #5 'quantum pepe': Anonymous Pepe (Zpepe) narrative 1/3 (named after trending topic 'quantum pepe'); +7.5% 5m, +-9% 1h, mcap $154,628: liquidity $12,874 < $15,463
+- 12-06 03:30 skip viral X post: Amazon Inu (AI) linked post by @WatcherGuru 532,820 views / 6,900 likes "JUST IN: Amazon $AMZN to launch AI chip to compete with Nvid"; +-0% 5m, +31% 1h, mcap $81,109: momentum (5m -0%, net buyers 2, 1h +31%), post is 4 days old (not news now)
+- 12-06 03:30 skip trend watch #25 'anakin skywalker gen z male rage memes': Memestonk (MEMESTONK) narrative 2/3 (passes every check, linked to 'anakin skywalker gen z male r); +4.4% 5m, +-0% 1h, mcap $2,853,058: lessons say trend watch buys lose
+- 12-06 03:30 skip trend watch #3 'quantum': Lean PQC (LPQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, matching ); +2.2% 5m, +51% 1h, mcap $103,585: liquidity $9,874 < $10,358
+- 12-06 03:30 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +10.0% 5m, +139% 1h, mcap $49,681: lessons say trend watch buys lose
+- 12-06 03:30 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +5.0% 5m, +111% 1h, mcap $89,232: liquidity $8,905 < $8,923, organic buys 1h $1 (need $1,785, >= sells $0)
+- 12-06 03:32 skip trend watch #5 'news: the little guy': the little guy (guy) narrative 1/3 (3 news articles in 72h on 'the little guy': ‘My little guy, ); +18.8% 5m, +111% 1h, mcap $48,915: lessons say trend watch buys lose
+- 12-06 03:32 skip trend watch #7 'satoshi': Satoshi Fake News (Satoshi) narrative 1/3 (named after trending topic 'satoshi'); +5.9% 5m, +118% 1h, mcap $91,456: liquidity $9,050 < $9,146, organic buys 1h $1 (need $1,829, >= sells $0)
+- 12-06 03:33 pulse: new topic 'ella langley' (google news, spotify; rising)

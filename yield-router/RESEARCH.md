@@ -2430,3 +2430,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-06 02:03 lab
 - Quiet: no new runners or trades since 00:26. Owner approvals went live at 02:10. No change.
+
+## 2026-12-06 03:33 cycle
+- Trades since 02:03: QI half sold +$5.41; QST bought by the new mid-cap rule (20% under peak) and half sold +$6.26 within 27 min; BRO bought (trend watch); BITCOPE stopped -$10.18.
+- First live use of the owner's segment entry rule worked (QST). Fixed: the [rule ...] tag printed twice in dip-entry buy messages (cosmetic). Trader restarted.
+- Phase table: birth 23 / 52% / +$8.86; rising 2 / -$2.32; crowd 18 / 17% / -$139.94; late 6 / 50% / -$5.08. Crowd gate already proposed; owner chose (a) let the data decide.
+- Operator $945.36 (-13 since 01:00): old zone shorts on ETH/JUP moving against us (opened before the SOL-down short gate); stops in place, left alone. Carry book $1,011.93 (+2.92/day).

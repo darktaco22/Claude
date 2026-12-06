@@ -261,7 +261,7 @@ def dip_watch(S):
         if fails:
             event(S, f"dip on {p['sym']} but it no longer passes: {', '.join(fails)} - dropped"); del P[m]; continue
         S['_filling'] = True
-        tag = f" [rule {p['seg']}: {p['rule']}]" if V else ''
+        tag = ''   # buy() already appends the [rule ...] tag via segment_rule
         try: _open_now(S, p['kind'], m, p['sym'], p['usd'] * (1.0 if V else DIP.get('size', 1.0)), p['why'] + f" [dip entry: {px / p['peak'] - 1:.0%} from its peak, {px / p['sig_px'] - 1:+.0%} vs the signal]{tag}", p['tags'], p['feat'])
         finally: S['_filling'] = False
         if m in S['positions'] and V:
