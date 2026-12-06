@@ -85,6 +85,20 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-06 (84): the weekly usage limit stopped this session and all 12 workers from 2026-12-03 20:04 to
+  2026-12-06 14:00 UTC; nothing ran for ~66 h. Relaunched r1-r12 (r4, whose shrine slice is done, takes dogfight
+  399-530). Exchange look 3 was still salmon: the cause was the kit's Accent panels (walls and ceiling) emitting red
+  at 2.5, not the light strips. Pass 4: Accent dark red at 0.35, red area lights 150, brick rims max 4.
+- 2026-12-03 (83, autopilot 19:11): workers: shrine 286/469 (r1-r4), stairfight r5/r7/r8 done, r6 at 54/87,
+  capitulation 185/518 (r9-r12). r7 dogfight 0-132, r8 133-265, r5 266-398; 399-530 to the next free worker.
+  Sequence 6 started: exchange3.py, the Exchange interior from the Quaternius sci-fi kit (pieces remapped to PBR
+  materials with grime noise): 40x56 m hall, 5 tiers (22 m, windows up top), nave of stacked columns, glass dome
+  on a red ring beam, scrolling hologram order books (procedural bars, bids green/asks red), props along the walls,
+  double doors, haze; THE SELL WALL = 217 bevelled brick objects (16x14 running bond, 6.3 m tall: JeanWhale's
+  stand), dark red glass with glowing rims. Look passes: 1 all salmon (red light + haze far too strong), 2 all
+  orange (the kit's light strips glow red on every panel), 3 cold-neon strips vs red accents (checking).
+  NEXT: scene3_sellwall.py: line of grey Wojaks adding bricks, j60/j61, the charge, fight via review.py, BUY wave,
+  rigid-body collapse into embers, smoke whale through the dome.
 - 2026-12-03 (82): sound for sequence 5 (sfx3.dogfight; finish3 WITH_DOGFIGHT). dogfight.blend bundled (d64595e5).
   r7 finished stairfight 174-260 and took dogfight 0-132. Remaining dogfight slices for the next free workers:
   133-265, 266-398, 399-530 (workers must check out render3.py + edl_dogfight.json from the main branch first).

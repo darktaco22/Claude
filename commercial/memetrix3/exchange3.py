@@ -43,10 +43,10 @@ def exchange_mats():
         Material=sets3.mat('ex_panel', (0.3, 0.31, 0.34)),
         DarkGrey=sets3.mat('ex_dark', (0.05, 0.05, 0.06), rough=0.5, metal=0.8, noise=0.3, noise_scale=4.0),
         Pipes=sets3.mat('ex_pipes', (0.12, 0.11, 0.11), rough=0.35, metal=0.9, noise=0.3),
-        Accent=sets3.mat('ex_accent', (0.5, 0.03, 0.02), rough=0.35, emit=(1.0, 0.07, 0.03), strength=2.5),
+        Accent=sets3.mat('ex_accent', (0.18, 0.02, 0.015), rough=0.35, metal=0.4, emit=(1.0, 0.07, 0.03), strength=0.35),
         DarkAccent=sets3.mat('ex_darkaccent', (0.2, 0.02, 0.02), rough=0.4, metal=0.5, noise=0.25),
         Black=sets3.mat('ex_black', (0.012, 0.012, 0.014), rough=0.6, noise=0.2),
-        Light=sets3.mat('ex_light', (1.0, 0.5, 0.4), emit=(1.0, 0.35, 0.25), strength=5.0),
+        Light=sets3.mat('ex_light', (0.8, 0.85, 1.0), emit=(0.75, 0.85, 1.0), strength=4.0),   # cold neon vs the red
     )
     g = sets3.mat('ex_glass', (0.05, 0.02, 0.02), rough=0.05, metal=0.0)
     b = g.node_tree.nodes['Principled BSDF']
@@ -136,7 +136,7 @@ def holo_mat(name, red=0.8, speed=0.004, seed=0):
     col.inputs['B'].default_value = (1.0, 0.08, 0.05, 1)
     nt.links.new(side.outputs[0], col.inputs['Factor'])
     em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Strength'].default_value = 3.0
+    em.inputs['Strength'].default_value = 9.0
     nt.links.new(col.outputs['Result'], em.inputs['Color'])
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
     mix = nt.nodes.new('ShaderNodeMixShader')
@@ -168,7 +168,7 @@ def brick_mat():
     ramp = nt.nodes.new('ShaderNodeMapRange')
     ramp.inputs['From Min'].default_value = 0.35
     ramp.inputs['From Max'].default_value = 0.95
-    ramp.inputs['To Min'].default_value = 0.08
+    ramp.inputs['To Min'].default_value = 0.25
     ramp.inputs['To Max'].default_value = 4.0
     nt.links.new(lw.outputs['Facing'], ramp.inputs['Value'])
     nt.links.new(ramp.outputs['Result'], b.inputs['Emission Strength'])
@@ -330,7 +330,7 @@ def build_exchange(seed=6, f0=1, f1=900):
             L = bpy.data.lights.new('ex_red', 'AREA')
             L.shape = 'RECTANGLE'
             L.size, L.size_y = 10.0, 0.4
-            L.energy = 500.0
+            L.energy = 150.0
             L.color = (1.0, 0.18, 0.1)
             o = bpy.data.objects.new('ex_red', L)
             c.objects.link(o)
