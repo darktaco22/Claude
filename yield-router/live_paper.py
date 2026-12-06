@@ -255,7 +255,8 @@ def dip_watch(S):
         if V.get('dip'):
             if px > p['sig_px'] * (1 - V['dip']): continue
         elif px > p['peak'] * (1 - V.get('peak_dip', DIP['under'])): continue
-        t = (_json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + m) or [None])[0]
+        r_ = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + m)   # audit 12-06: an error reply is a dict (KeyError: 0)
+        t = r_[0] if isinstance(r_, list) and r_ else None
         if not isinstance(t, dict): continue
         fails = safety_fails(t, t.get('audit') or {}, 0 < (t.get('mcap') or 0) < LOW['max_mcap'])
         if fails:

@@ -2513,3 +2513,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 2026-12-06 17:03 lab
 - 14 runners, 2 topic-matched. Blind spots Jesus/Warren came from small posts (below the viral watch's 1M views / 5k likes floors); not a matching bug. No change; scoreboard row added.
+
+### 2026-12-06 18:33 cycle
+- Trades since 15:33: Blep stop −$9.49; ELEPHANT ('White Elephant' news, dip entry at $30k mcap) bought 17:22, stopped 17:27 −$12.86 (gap through the stop); DOPE trailing stop +$3.80.
+- Bug: dip_watch crashed with KeyError: 0 when Jupiter's search answered with an error dict instead of a list (the whole dip step was lost that pass). Fix: only index a non-empty list. Trader restarted.
+- Phases: birth 25 trades / 52% won / +$6.82; rising 2 / −$2.32; crowd 18 / 17% / −$139.94; late 7 / 57% / +$11.18. The crowd-phase gate proposal still stands (owner's call).
+- Carry variants recovered today: unhedged +$14.67, unhedged_park +$14.32, fast_switch +$7.78, trend_lp +$6.70, spread3 +$4.48, so the unhedged three-day losing run is broken without a change. Operator −$40.98 today. Berkshire still out. No rule change.
