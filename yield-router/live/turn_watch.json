@@ -1,36 +1,36 @@
 {
- "t": 1796587254,
+ "t": 1796588211,
  "market": {
   "BTC": {
-   "px": 46701.0,
-   "prev": 43206.0,
+   "px": 46691.0,
+   "prev": 43308.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1494,
+   "vs_support": 0.1492,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1450.0,
-   "prev": 1312.3,
-   "funding": 3.56
+   "px": 1450.37,
+   "prev": 1315.6,
+   "funding": 1.31
   },
   "SOL": {
-   "px": 61.994,
-   "prev": 56.212,
-   "funding": 9.36,
+   "px": 62.1028,
+   "prev": 56.448,
+   "funding": 4.5,
    "support": 49.5355,
-   "vs_support": 0.2515,
+   "vs_support": 0.2537,
    "next": 49.5355
   },
   "fng": 8,
   "realized": 51799,
   "realized_date": "2026-12-05",
-  "mvrv": 0.902
+  "mvrv": 0.901
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.902 (BTC $46,701 vs realized $51,799)"
+   "MVRV 0.901 (BTC $46,691 vs realized $51,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +9.4%/yr"
+   "SOL funding +4.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.99 vs support $49.54 (+25.1%)"
+   "SOL $62.10 vs support $49.54 (+25.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,701.00 vs support $40,629.00 (+14.9%)"
+   "BTC $46,691.00 vs support $40,629.00 (+14.9%)"
   ]
  },
  "news": {
@@ -63,12 +63,11 @@
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000",
    "google news: Bitcoin Rebounds After AI Encryption Scare\u2014With a Boost From Elon Musk",
+   "google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000",
    "google news: 'The Price Will Rebound Quickly'\u2014Elon Musk Suddenly Flips On Bitcoin",
    "google news: Bitcoin rebounds after testing $40K (BTC-USD:Cryptocurrency)",
    "google news: Bitcoin price rebounds above $46K as Starknet surges 64%, Algorand jumps 15%: Market watch",
-   "google news: \u2018No Immediate Threat\u2019: Bitcoin Recovers to $45,000",
    "google news: Bitcoin Rebounds Above $47,000, Ether Rises Nearly 17%"
   ],
   "Bottom talk": [
@@ -4613,6 +4612,25 @@
     "Fed pivot": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 7,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796588211,
+   "mvrv": 0.901,
+   "btc": 46691.0,
+   "sol": 62.1028,
+   "fund_btc": 10.95,
+   "fund_sol": 4.5,
+   "fng": 8,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 6,
     "Bottom talk": 1
    }
   }
