@@ -1,4 +1,4 @@
-# Decision journal (updated 12-06 01:02 UTC)
+# Decision journal (updated 12-06 01:07 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -21,15 +21,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +23.47  operator trades: zone short SOL
-- +7.76  experiment trend_lp: SOL-USDC for 2.0h, fees so far +0.27
-- +5.74  experiment spread3: cbBTC-USDC for 44.0h, fees so far +7.16
-- +2.82  experiment spread3: ZEC-USDC for 25.0h, fees so far +3.72
-- +0.85  experiment spread3: cbBTC-SOL for 12.0h, fees so far +1.48
-- -2.03  experiment fast_switch: cbBTC-USDC for 0.0h
+- +7.76  experiment trend_lp: SOL-USDC for 2.1h, fees so far +0.27
+- +5.74  experiment spread3: cbBTC-USDC for 44.1h, fees so far +7.16
+- +2.82  experiment spread3: ZEC-USDC for 25.1h, fees so far +3.72
+- +0.85  experiment spread3: cbBTC-SOL for 12.1h, fees so far +1.48
+- -2.03  experiment fast_switch: cbBTC-USDC for 0.1h
 - -4.05  operator trades: zone short JUP
 - -4.11  operator trades: zone short ETH
-- -10.88  experiment unhedged: ZEC-USDC for 24.0h, fees so far +14.38
-- -10.88  experiment unhedged_park: ZEC-USDC for 24.0h, fees so far +14.38
+- -10.88  experiment unhedged: ZEC-USDC for 24.1h, fees so far +14.38
+- -10.88  experiment unhedged_park: ZEC-USDC for 24.1h, fees so far +14.38
 
 ## Consistency by book (all days so far)
 
