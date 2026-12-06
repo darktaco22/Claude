@@ -2469,3 +2469,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 audit 10:48
 - No new bugs. HIGH operator -$20.01: still the pre-fix ETH short (1294 -> 1410, stop 1583) and JUP short; no new zone trades since the 04:48 fix. MED stop gaps up to 66s: likely the 2-hour relaunch gaps (06:39, ~08:40, ~10:40), not a slow step (worst step 13.1s). MED NVDA churn: the 01:37 event, already fixed.
 - Tracker ran 10:09; trader running. No watchdog action.
+
+## 2026-12-06 11:03 lab
+- New missed runners (NUGGET, Picolas Cage, Dopameme, Suzy) are all micro caps under $25k with no topic, except Suzy at $413k. Probe: Nicolas Cage had 1 Google News item in 24h, so it wasn't a trend and there's nothing to add. No trades since 06:33.
+- Long-term today: trend_lp +41.13 (best day yet), unhedged -15.03, operator -20.01, fast_switch -7.18, spread3 -2.97, carry -2.07, about -$21 net. No change.
