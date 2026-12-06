@@ -2473,3 +2473,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-06 11:03 lab
 - New missed runners (NUGGET, Picolas Cage, Dopameme, Suzy) are all micro caps under $25k with no topic, except Suzy at $413k. Probe: Nicolas Cage had 1 Google News item in 24h, so it wasn't a trend and there's nothing to add. No trades since 06:33.
 - Long-term today: trend_lp +41.13 (best day yet), unhedged -15.03, operator -20.01, fast_switch -7.18, spread3 -2.97, carry -2.07, about -$21 net. No change.
+
+## 2026-12-06 12:33 cycle
+- Trades: QI rest sold at its second target, +$10.85 (QI total about +$16). JACKY (trend watch 'liang') was bought at 12:09 and stopped at 12:27 for -$10.18.
+- Phase table: birth 24/54%/+$19.68; rising 2/-$2.32; crowd 18/17%/-$139.94; late 7/57%/+$11.18.
+- Operator $924.46 (-28.56 today). The zone trades are the drain: 11 closed, 3 won, -$50.45, plus open ETH (-8.9%) and JUP (-10.8%) shorts from the pre-fix wide-stop rule (SOL short +8%). The attention farm also turned from +7.36 to -2.72 after moving ZEC -> SOL-USDC. Proposal for the owner: pause new operator zone trades until a shadow record shows they win. Not enforced.
+- Carry book $1,009.18 (+2.08/day). Experiments overall per day: unhedged +17.31, fast_switch +7.75, trend_lp +7.50, spread3 +5.14. Allocator $1,015.62 vs live SOL $396.89. Pump-short $474.71. Berkshire still out.
+- No change: not enough evidence for a rule change without the owner.
