@@ -280,7 +280,8 @@ topic age, hold hours, exit reason) and finished shadows keep a thinned price pa
 Owner 12-06: it meant the coin's age, not the story's. The late-story test is off: stories 6h+ are skipped again (FRESH late_h=None).
 Coin age: the short-term learner (decision_journal 'coin age') already gates on it and currently avoids coins under 6h old
 (under 1h: 30 trades -39%; 1-6h: 9 trades, 0 won) and older than 7 days; 6-24h old is the best bucket (+8%). That contradicts
-the owner's view; put to the owner 12-06. No live coin-age override until the owner answers.
+the owner's view; put to the owner 12-06. Owner 12-06 answer: (a) let the data decide ("We just need to find profit"): no coin-age
+override; the learner's coin-age verdicts stay in charge.
 
 ## Owner 12-06 approvals
 1. Entry rules per segment (plan.json flow_chaser.narrative_rules; live_paper.seg_entry_rule; narrative buys only): micro caps

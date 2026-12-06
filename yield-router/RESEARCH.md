@@ -2424,3 +2424,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Unhedged experiments trend_lp / unhedged_park pause when SOL < -5% 24h (exit SOL pools without SOL short, no entries); dry run with SOL -8%: trend_lp left SOL-USDC. unhedged stays control.
 - spread3 size-up: check at 12-08 week review.
 - Owner: "after 24hrs" = coin age. Late-story test off (stories 6h+ skipped again). Coin-age data contradicts (under 1h -39% n=30, 1-6h 0/9 won, 6-24h +8%); learner already avoids young coins; asked owner before any override.
+
+## 2026-12-06 owner: coin age
+- Owner chose (a): let the data decide ("We just need to find profit"). No coin-age override; the learner keeps gating on coin age.
