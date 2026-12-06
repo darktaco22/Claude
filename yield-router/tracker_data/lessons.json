@@ -1,5 +1,5 @@
 {
- "updated": 1796556353,
+ "updated": 1796560679,
  "buckets": {
   "spike|story": {
    "n": 14,
@@ -38,21 +38,21 @@
    "verdict": "learning"
   },
   "spike|no story": {
-   "n": 6,
-   "avg": -0.0036,
-   "won": 0.0,
-   "pools": 5,
+   "n": 8,
+   "avg": 0.0006,
+   "won": 0.25,
+   "pools": 7,
    "days": 5,
-   "usd": -19.94,
-   "verdict": "avoid"
+   "usd": -2.09,
+   "verdict": "learning"
   },
   "steady|no story": {
-   "n": 3,
-   "avg": 0.0069,
-   "won": 0.67,
-   "pools": 2,
+   "n": 4,
+   "avg": 0.0076,
+   "won": 0.75,
+   "pools": 3,
    "days": 2,
-   "usd": 21.53,
+   "usd": 31.41,
    "verdict": "learning"
   }
  },
@@ -63,8 +63,8 @@
     "avg": -0.0016
    },
    "LP (unhedged)": {
-    "n": 5,
-    "avg": 0.0023
+    "n": 7,
+    "avg": 0.0033
    },
    "ready": false,
    "best": null
@@ -81,6 +81,10 @@
    "LP (unhedged)": {
     "n": 1,
     "avg": -0.0004
+   },
+   "LP + SOL short": {
+    "n": 1,
+    "avg": 0.024
    },
    "ready": false,
    "best": null
@@ -168,8 +172,8 @@
  },
  "holds": {
   "<2h": {
-   "n": 28,
-   "avg": -0.0019
+   "n": 31,
+   "avg": -0.0006
   },
   ">8h": {
    "n": 24,
@@ -180,5 +184,5 @@
    "avg": 0.0018
   }
  },
- "decisions": 76
+ "decisions": 79
 }
