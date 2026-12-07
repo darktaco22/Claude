@@ -84,7 +84,11 @@ def run_operator(topics):
         cur = next((c for c in UC if c['pool'] == h['pool']), None) or CV.held_cand(h, UC) or {}
         if lead and lead['pool'] != h['pool'] and lead.get('net_now', lead['net']) >= 5 * LEND \
                 and lead.get('net_now', lead['net']) >= 0.5 * cur.get('net_now', cur.get('net', 0)) \
-                and CV.topic_score(topics, LO.tok(h['name'])) * LO.TREND['beat'] < L[1]:
+                and CV.topic_score(topics, LO.tok(h['name'])) * LO.TREND['beat'] < L[1] \
+                and (lead.get('net_now', lead['net']) - cur.get('net_now', cur.get('net', 0))) * LO.ATT_V.get('pay_h', 0) / 8760 \
+                >= 2 * CB.POOL_COST + (2 * CB.TAKER if h.get('ssol') or lead.get('quote') == 'SOL' else 0):
+            # audit 12-07 13:48: rotations skipped the pay_h payback rule: ZEC -> ANT 12:28, ANT -> NVDA 13:00 (32 min later),
+            # NVDA -> ANT 13:17; ~$12.5 lost in 50 min on ~$0.6 of fees. A rotation must now pay back its cost within pay_h hours too.
             out = (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('ssol') else 0))
             B['holds'].remove(h); B['cash'] += out; B['skip'][h['pool']] = now + 6 * 3600
             CV.record(B, 'operator attention 5m', h, out, f"rotated to '{L[0]}'", now, cur, topics)

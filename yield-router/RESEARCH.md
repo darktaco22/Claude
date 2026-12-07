@@ -2610,3 +2610,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 'news: a meme coin' still shows in trend-watch skips: a sweep link stored before the 11:03 news_hits fix (state in live_paper.json); it is blocked (liquidity) and will age out. New links use the fixed check.
 - Long-term: carry book +$2.64/day; unhedged +$11.88, unhedged_park +$10.76, fast_switch +$4.70, spread3 +$3.79, trend_lp +$3.55; operator $895.19 (attention farm holds ZEC-USDC, no switches since the 10:48 pay_h rule).
 - No change: not enough new evidence. Replay skipped (lean cycle).
+
+### Audit 12-07 13:48
+- MED churn, operator attention 5m: the lead-story rotation in fast_farm.run_operator skipped the 10:48 pay_h payback rule. It rotated ZEC -> ANT at 12:28 and ANT -> NVDA at 13:00, then switched NVDA -> ANT at 13:17 (NVDA's 1h fee pace read 0). That cost ~$12.5 in 50 min on ~$0.6 of fees. Fix: a rotation must now pay back its round-trip cost from the extra fee pace within pay_h (4h), like a switch. Dry run on a copy: holds ANT-USDC, no rotation. Trader restarted.
+- MED churn, fast farm (spike_rank A/B twin): switched 3 times in 6h, P&L -$25.11. These switches passed the payback rule on spike-hour fee paces; this is the A/B design, so it is left to the improvement cycle and the owner.
+- MED stop-check gap 67s returned (viral watch step 31.9s): open; check whether the gap recurs since this restart.
+- HIGH operator days (12-06 -$39.27, 12-07 -$12.18): the zone trades (paused) and the churn above.
