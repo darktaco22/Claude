@@ -32,6 +32,8 @@ if os.environ.get('WITH_DOGFIGHT'):                                    # sequenc
 if os.environ.get('WITH_SELLWALL'):                                   # sequence 6: the Sell Wall
     SEQS += [('sellwall', sfx3.sellwall), ('sellwall_b', sfx3.sellwall_b), ('sellwall_c', sfx3.sellwall_c),
              ('sellwall_d', sfx3.sellwall_d)]
+if os.environ.get('WITH_DESERT'):                                     # sequence 7: the Crystal Desert
+    SEQS.append(('desert', sfx3.desert))
 FPS = 24
 SR = 48000
 

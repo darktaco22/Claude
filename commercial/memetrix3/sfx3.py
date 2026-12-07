@@ -573,3 +573,62 @@ def sellwall_d(E, sr=48000):
         put(tr, _tone(sr, (261.6, 329.6, 392.0, 523.3), 4.0, attack=0.8, decay=3.0, seed=3),
             film_time(E, H['a61'] - 0.2), sr, 0.25)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+# --------------------------------------------------------------------------------- sequence 7: the Crystal Desert
+def _wind(sr, dur, seed=70, gain=0.25):
+    """Desert wind: brown noise through a slowly wandering low-pass, gusting."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * sr)
+    x = np.cumsum(rng.standard_normal(n)).astype(np.float32)
+    x -= np.convolve(x, np.ones(4801, np.float32) / 4801, mode='same')      # remove the drift
+    x /= (np.abs(x).max() + 1e-6)
+    t = np.arange(n) / sr
+    gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * t + 1.3) * np.sin(2 * np.pi * 0.047 * t)
+    return (x * gust * gain).astype(np.float32)
+
+
+def desert(E, sr=48000):
+    """7: wind over the dunes; the comet's roar coming down (a reversed boom + a long swoosh) and the impact (a deep
+    explosion, sand pattering back down); the Whale building up (a low shimmer); Anon's landing (a thud); the crowd's
+    footsteps in the sand over the ridge; the Whale's giant laugh; the green dust (a glittering rising chord) and the
+    crystals' glow; the last lines over the wind and a warm chord."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 1.0) * sr)
+    tr = _wind(sr, n / sr)
+    H = E.get('hits', {})
+    rng = random.Random(70)
+    if 'land' in H:
+        tl = H['land']
+        boom = explosion(sr, 2.0, seed=11)[::-1].copy()
+        put(tr, boom, film_time(E, tl - 1.95), sr, 0.35)
+        put(tr, _pitch(load('SWSH_Swoosh_OS_04', sr), 0.35), film_time(E, tl - 1.2), sr, 0.6)
+        put(tr, explosion(sr, 4.0, seed=12), film_time(E, tl), sr, 1.1)
+        put(tr, _pitch(load('DSGNImpt_ImpactCreepyReverb_OS_02', sr), 0.6), film_time(E, tl), sr, 0.5)
+        nrng = np.random.default_rng(71)
+        for k in range(40):                                           # sand falling back
+            put(tr, load('FGHTImpt_Kick_OS_0%d' % rng.randint(1, 5), sr)[:int(0.15 * sr)],
+                film_time(E, tl + 0.8 + nrng.exponential(0.7)), sr, rng.uniform(0.02, 0.07))
+    if 'solid' in H:
+        put(tr, _pitch(load('UIMisc_Powerup_OS_01', sr), 0.4), film_time(E, H['solid']), sr, 0.4)
+        put(tr, _tone(sr, (55.0, 82.4), 3.0, attack=1.5, decay=2.0, seed=7), film_time(E, H['solid']), sr, 0.5)
+    if 'aland' in H:
+        put(tr, load('FGHTImpt_PunchHarder_OS_03', sr), film_time(E, H['aland']), sr, 0.8)
+        put(tr, explosion(sr, 1.2, seed=13), film_time(E, H['aland']), sr, 0.25)
+    if 'crowd' in H:                                                   # many feet in the sand, coming over
+        for k in range(6):
+            put(tr, _steps(sr, 10, 2.2 + 0.3 * k, seed=20 + k, gain=0.16), film_time(E, H['crowd'] + 0.3 * k), sr)
+    if 'laugh' in H:
+        put(tr, _pitch(load('CREAHmn_GiantLaugh_OS_01', sr), 0.7), film_time(E, H['laugh'] + 0.1), sr, 0.8)
+    if 'dust' in H:
+        notes = (523.3, 659.3, 784.0, 1046.5, 1318.5)
+        for k in range(24):
+            put(tr, _tone(sr, (notes[k % 5] * (1 + rng.uniform(-0.01, 0.01)),), 0.6, attack=0.01, decay=0.25, seed=k),
+                film_time(E, H['dust'] + k * 0.09), sr, 0.07)
+        put(tr, _pitch(load('SWSH_Swoosh_OS_06', sr), 0.6), film_time(E, H['dust'] + 0.4), sr, 0.4)
+    if 'glow' in H:
+        put(tr, _tone(sr, (261.6, 329.6, 392.0, 523.3), 9.0, attack=2.5, decay=6.0, seed=8), film_time(E, H['glow']),
+            sr, 0.3)
+    if 'run' in H:
+        put(tr, _steps(sr, 12, 5.5, seed=30, gain=0.25), film_time(E, H['run']), sr)
+    return np.tanh(tr * 0.9).astype(np.float32)

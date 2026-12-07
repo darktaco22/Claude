@@ -610,3 +610,11 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (92): sellwall a-d packed onto claude/mx3-bundle (4e55a51). Render workers r13-r24 dispatched at 720p/32
   (new branches claude/mx3-r13..r24): r13-14 sellwall 0-307, r15-16 sellwall_b 0-323, r17-20 sellwall_c 0-565,
   r21-24 sellwall_d 0-532 (1731 film frames). NEXT while they render: glasses crack, sequence 7 (Crystal Desert).
+- 2026-12-07 (93, autopilot 03:10): sellwall workers r13-r24 rendering. Glasses crack in 6d dropped (decision: his
+  face is bowed down in every shot after the tear; it would not read, and 6d is already rendering). Sequence 7
+  started: desert3.py (crystal-crossroads ruins, Outliner_Mat toon hulls stripped (black shells in Cycles), glassy
+  pink/teal crystal material with a keyed green glow, displaced dunes + a ridge at y -18, sunrise sun low behind the
+  ridge, warm haze; dissolve(reverse=) for materialising) and scene3_desert.py (comet -> impact ring + sand, the
+  Whale rig 5x materialising, Anon's drop + half-kneel landing with the candle stub, 25 crowd members walking over
+  the crest + 70 far copies, the laugh (whale:emote), green dust particles + wind, crystals glow, Anon runs up).
+  sfx3.desert + finish3 WITH_DESERT. Animatic 1 rendering. Freed ~110 MB (old animatic frames + logs).
