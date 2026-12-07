@@ -654,3 +654,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (103): r15 done: sellwall_b 0-161, 162/162 on claude/mx3-r15 (304f2a3).
 - 2026-12-07 (104): r17 done: sellwall_c 0-141, 142/142 on claude/mx3-r17 (db0f124).
 - 2026-12-07 (105): r18 done: sellwall_c 142-283, 142/142 on claude/mx3-r18 (bd86d4a).
+- 2026-12-07 (106, autopilot 08:10): r15 r17 r18 r19 r23 done; the rest 60-90% (desert ~50%, coldopen ~63%).
+  Desert opening checked in final frames: no missing comet: frames 0-35 are the quiet establishing shot, the comet
+  streaks in at ~38 and hits at ~55 (white flash, rocks flying); the Whale materialises as a glowing outline inside
+  the dust at ~75. The dust is very thick there: check frames 85-115 once rendered (it must thin before the Whale
+  is fully formed; if not, finish3 can lift it with a local curve on those frames). NEXT: same.
