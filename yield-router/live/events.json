@@ -1,4 +1,20 @@
 {
- "t": 1796649599.2265687,
- "events": []
+ "t": 1796660761.6494474,
+ "events": [
+  {
+   "topic": "Bollor\u00e9 corruption trial",
+   "event": "Vincent Bollor\u00e9's Paris corruption trial begins",
+   "date": "2026-12-07"
+  },
+  {
+   "topic": "Xiaomi 18 launch",
+   "event": "Xiaomi 18 flagship launches in China",
+   "date": "2026-12-10"
+  },
+  {
+   "topic": "Anthropic stock unlock",
+   "event": "Newly unlocked Anthropic shares hit the market",
+   "date": "2026-12-15"
+  }
+ ]
 }

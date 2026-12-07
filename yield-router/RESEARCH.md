@@ -2626,3 +2626,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term: carry book $1,010.55 (+$1.89/day; today -$1.72, moved ZEC -> ANT-USDC hedged); operator $885.61 (today -$11.54, no new rotations since the 13:48 fix); unhedged +$11.53, unhedged_park +$7.08 (down ~$19 since 12:33 in ANT-USDC), fast_switch +$3.90, spread3 +$3.82, trend_lp +$3.45; SOL allocator $1,024.08 vs live SOL $398.11.
 - Crowd-phase table unchanged (no new buys).
 - Stop-check gap 66s again after the 13:52 restart: viral watch 34s then launch watch 32s, with no check inside launch watch (pump stream + theme_linker calls). Added stop checks before/after the pump stream read and before each linker call. Trader restarted.
+
+### Audit 12-07 16:48
+- Clean of new issues. The stop-check gap MED is gone after the 15:33 launch-watch checks. The operator churn MED is the 12:28-13:17 rotations already fixed at 13:48 (no switches since). The operator 12-07 HIGH cleared (day back above the threshold); 12-06 -$39.27 was zone trades (paused) plus churn, both handled. No errors in the last 300 events. Watchdogs fine (tracker 16:30).
