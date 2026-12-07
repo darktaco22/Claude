@@ -2585,3 +2585,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - QRL ('quantum', +563%) was linked from 06:47 and correctly skipped by safety (creator 17-45% of supply, no organic buys).
 - Idea considered: keep a topic's stems in the fast watch for ~12h after it drops from the top 25 ("topic memory"). Not built: on today's evidence it would have added 2 rugs and 1 open question; revisit if a dropped topic produces a coin that holds (track ExFuXF).
 - No change.
+
+## 2026-12-07 09:33 improvement cycle
+- Trades since 06:33: none (container restart ~08:30, trader relaunched). Open: QST, NIO. Value $888.96.
+- Bug: stop-check gap back to 67s (pulse 35s, viral watch 34s). Root cause: trend_pulse ticked only when a feed name changed in the yielded rows, so fetches of slow/empty feeds (StockTwits, Yahoo, ApeWisdom, kworb, 7 entertainment RSS, KYM, Google News) ran back-to-back without a stop check. Fix: trend_pulse._get wraps SS.get and runs the trader's tick before every fetch, only on the thread that set it (the scan thread also reads these feeds). Test: pulse() 30 ticks, 7 new topics, OK. live_paper restarted.
+- Phases: birth 27 (52%, +$3.65), rising 3 (33%, -$11.96; Lucy), crowd 18 (17%, -$139.94, pre-fix data), late 7 (57%, +$11.18). No proposal yet.
+- Long-term 12-07 so far: spread3 +$1.57 (only book over $1), unhedged -$0.75, fast_switch -$2.89, trend_lp -$4.02, unhedged_park -$5.77, operator -$8.56. SOL +4% 24h (no SOL-down pause). No Berkshire position.
+- Runners: same 21 in the rolling list; late links (GTAVI copycats, QRL) explained in lab 08:03. No finder change.

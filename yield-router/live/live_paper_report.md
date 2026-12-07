@@ -1,15 +1,15 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 130.3 h. Updated 12-07 06:33 UTC.
+Started 12-01 20:14 UTC, running 133.3 h. Updated 12-07 09:33 UTC.
 
-**Value $886.47** (P&L -113.53 net of $0 deposits): working $297.55, banked $507.21, 2 open, lending interest $0.40. Closed trades 116, won 47 (41%), realized $-100.68.
+**Value $888.92** (P&L -111.08 net of $0 deposits): working $297.55, banked $507.22, 2 open, lending interest $0.41. Closed trades 116, won 47 (41%), realized $-100.68.
 Market: SOL $61.37 vs 20-day avg $69.61 (DOWN); memecoins trending in 48h: 1 (BOME)
-Last scan: 10 legit coins, market cold; 739 narrative coins, 3 pass. Topics: chuck schumer, nvidia, jensen huang, quantum, marlyne barrett, steelers, texans, anthropic, tornado, openai
+Last scan: 16 legit coins, market cold; 744 narrative coins, 2 pass. Topics: chuck schumer, anthropic, huang, jensen huang, cash, nvidia, tornado, quantum, trump, openai
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| QST | fast | 12-06 19:22 | $44 | -23.4% | fast theme 'qustream': QuStream (QST) +13% in 5m, +21% in 1h, mcap $3, |
-| NIO | nio | 12-07 00:59 | $45 | +7.4% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($61. |
+| QST | fast | 12-06 19:22 | $44 | -24.8% | fast theme 'qustream': QuStream (QST) +13% in 5m, +21% in 1h, mcap $3, |
+| NIO | nio | 12-07 00:59 | $45 | +14.3% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($61. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -46,63 +46,63 @@ Last scan: 10 legit coins, market cold; 739 narrative coins, 3 pass. Topics: chu
 
 ## Events
 
-- 12-07 05:47 pulse: new topic 'assault investigation' (entertainment news, google news; noise)
-- 12-07 05:47 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +6.2% 5m, +79% 1h, mcap $68,164: top holders 65%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 05:48 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +4.0% 5m, +69% 1h, mcap $67,998: top holders 65%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 05:50 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +6.0% 5m, +64% 1h, mcap $70,401: top holders 65%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 05:51 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +5.5% 5m, +60% 1h, mcap $71,196: top holders 65%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 05:53 skip viral X post: The Fold (FOLD) linked post by @glumlot_ 12,656,369 views / 19,912 likes "The Everhalls"; +-1% 5m, +50% 1h, mcap $198,201: liquidity $17,363 < $19,820, momentum (5m -1%, net buyers 3, 1h +50%), post is 7 days old (not news now)
-- 12-07 05:56 runner sweep: linked LAURA +689% 6h (named after trending topic 'laura')
-- 12-07 05:58 launch watch: Jensen Marathon (JMAR) launched 11 min ago, named after #2 'nvidia'
-- 12-07 06:01 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +8.3% 5m, +-46% 1h, mcap $29,876: liquidity $4,799 < $5,000, top holders 52%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:03 skip viral X post: OpenAmika (Amika) linked post by @MekaHimeAI 200,407 views / 5,019 likes "We spent the last 11 months developing an AI waifu and she i"; +0% 5m, +0% 1h, mcap $22,561: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +0%, net buyers 0, 1h +0%), post is 32 days old (not news now)
-- 12-07 06:03 skip trend watch #5 'claudia': Claudia (CLAUDIA) narrative 1/3 (named after trending topic 'claudia'); +8.4% 5m, +-46% 1h, mcap $30,671: liquidity $4,873 < $5,000, top holders 52%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:03 skip trend watch #23 'snow leopard paws at you': Paws (PAWS) narrative 1/3 (named after trending topic 'snow leopard paws at you'); +3.1% 5m, +1% 1h, mcap $35,567: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:04 skip trend watch #23 'snow leopard paws at you': Paws (PAWS) narrative 1/3 (named after trending topic 'snow leopard paws at you'); +3.1% 5m, +1% 1h, mcap $35,567: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:05 scan #304: 12 legit coins, market cold; 754 narrative coins, 2 pass. Topics: chuck schumer, nvidia, marlyne barrett, jensen huang, steelers, texans
-- 12-07 06:06 pulse: new topic 'chicago med' (entertainment news, google news; noise)
-- 12-07 06:06 pulse: new topic 'film critics' (entertainment news, google news; noise)
-- 12-07 06:06 pulse: new topic 'los angeles' (entertainment news, google news; fading)
-- 12-07 06:06 pulse: new topic 'association awards' (entertainment news, google news; noise)
-- 12-07 06:06 pulse: new topic 'critics association' (entertainment news, google news; noise)
-- 12-07 06:06 pulse: new topic 'angeles film' (entertainment news, google news; noise)
-- 12-07 06:06 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +32.9% 5m, +105% 1h, mcap $37,664: top holders 46%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:06 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +6.1% 5m, +-7% 1h, mcap $32,265: organic buys 1h $37 (need $1,500, >= sells $37)
-- 12-07 06:06 skip trend watch #23 'snow leopard paws at you': Paws (PAWS) narrative 1/3 (named after trending topic 'snow leopard paws at you'); +3.1% 5m, +1% 1h, mcap $35,567: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:07 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +33.7% 5m, +112% 1h, mcap $39,200: top holders 47%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:07 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +5.2% 5m, +-7% 1h, mcap $31,984: organic buys 1h $37 (need $1,500, >= sells $37)
-- 12-07 06:07 skip trend watch #23 'snow leopard paws at you': Paws (PAWS) narrative 1/3 (named after trending topic 'snow leopard paws at you'); +3.1% 5m, +1% 1h, mcap $35,567: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-07 06:08 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +20.3% 5m, +120% 1h, mcap $40,771: top holders 47%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:08 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +5.6% 5m, +-7% 1h, mcap $32,106: organic buys 1h $37 (need $1,500, >= sells $37)
-- 12-07 06:09 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +27.8% 5m, +131% 1h, mcap $42,878: top holders 47%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:09 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +4.4% 5m, +-8% 1h, mcap $31,763: organic buys 1h $37 (need $1,500, >= sells $37)
-- 12-07 06:10 pulse: new topic 'gifted actor' (entertainment news, google news; noise)
-- 12-07 06:10 pulse: new topic 'truly gifted' (entertainment news, google news; noise)
-- 12-07 06:11 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +20.0% 5m, +140% 1h, mcap $44,563: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:12 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +20.2% 5m, +151% 1h, mcap $46,595: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:12 skip trend watch #5 'news: a christmas miracle': A Christmas Miracle (Miracle) narrative 1/3 (4 news articles in 72h on 'A Christmas Miracle': Punk band r); +3.4% 5m, +-66% 1h, mcap $2,010: liquidity $443 < $5,000
-- 12-07 06:14 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +15.4% 5m, +160% 1h, mcap $48,391: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:15 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +7.8% 5m, +162% 1h, mcap $48,328: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:16 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +13.1% 5m, +171% 1h, mcap $50,078: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:17 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +9.0% 5m, +180% 1h, mcap $51,613: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:19 skip viral X post: Kimchi (KIMCHI) linked post by @houseofdoge 1,446,583 views / 1,256 likes "Meet Kimchi, our #ChooseMyShibe winner, and her human @peeka"; +2% 5m, +2% 1h, mcap $17,977: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +2%, net buyers 0, 1h +2%), post is 292 days old (not news now)
-- 12-07 06:19 launch watch: Quantum Burnpad (BURNPAD) launched 12 min ago, named after #10 'quantum'
-- 12-07 06:19 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +13.6% 5m, +201% 1h, mcap $55,722: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:20 tracker watchdog: last run 73 min ago, dispatched
-- 12-07 06:21 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +14.3% 5m, +209% 1h, mcap $57,115: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:22 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +14.9% 5m, +219% 1h, mcap $58,738: top holders 48%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:23 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +17.1% 5m, +236% 1h, mcap $61,734: top holders 49%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:25 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +19.8% 5m, +280% 1h, mcap $68,576: top holders 49%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:26 skip trend watch #3 'jensen huang': Jensen Is Back (JENSEN) narrative 1/3 (named after trending topic 'jensen huang'); +20.6% 5m, +283% 1h, mcap $69,393: top holders 49%, organic buys 1h $20 (need $1,500, >= sells $16)
-- 12-07 06:28 scan #305: 10 legit coins, market cold; 739 narrative coins, 3 pass. Topics: chuck schumer, nvidia, jensen huang, quantum, marlyne barrett, steelers
-- 12-07 06:28 lead watch (1 coins): ZEC (zcash #11, narrative 2/3)
-- 12-07 06:30 SELL all Lucy (stop-loss -32%): $20.13 back, P&L $-9.64
-- 12-07 06:31 pulse: new topic 'gifted actor' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'chicago med' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'truly gifted' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'film critics' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'los angeles' (entertainment news, google news; fading)
-- 12-07 06:31 pulse: new topic 'association awards' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'critics association' (entertainment news, google news; noise)
-- 12-07 06:31 pulse: new topic 'angeles film' (entertainment news, google news; noise)
-- 12-07 06:32 skip viral X post: Nvidia - Backpack Securities (NVDA) linked post by @WatcherGuru 536,733 views / 6,898 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +0% 5m, +0% 1h, mcap $2,738,847: mint authority on, freeze authority on, post is 5 days old (not news now)
+- 12-07 09:09 skip narrative CLAUDIA: story 'anthropic' is 37h old (owner: no buys on stories 6h+ old)
+- 12-07 09:09 scan #312: 18 legit coins, market cold; 792 narrative coins, 3 pass. Topics: chuck schumer, anthropic, openai, jensen huang, nvidia, tornado
+- 12-07 09:09 lead watch (2 coins): ANTHROPIC (anthropic #2, narrative 2/3), CLAUDIA (anthropic #2, narrative 1/3)
+- 12-07 09:09 launch watch: Elon (ELON) launched 26 min ago, named after #10 'musk'
+- 12-07 09:09 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +32% 1h, mcap $779,888: liquidity $67,012 < $77,989, top holders 64%, organic buys 1h $0 (need $15,598, >= sells $12), creator holds 45% of supply
+- 12-07 09:09 skip trend watch #5 'laura': Forever Laura (LAURA) narrative 1/3 (named after trending topic 'laura'); +2.3% 5m, +15% 1h, mcap $4,623,103: lessons say trend watch buys lose
+- 12-07 09:11 launch watch: NVIDIA AI (NVIDIA AI) launched 11 min ago, named after #5 'nvidia'
+- 12-07 09:11 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.3% 5m, +31% 1h, mcap $779,872: liquidity $67,017 < $77,987, top holders 64%, organic buys 1h $0 (need $15,597, >= sells $12), creator holds 45% of supply
+- 12-07 09:11 skip trend watch #5 'laura': Forever Laura (LAURA) narrative 1/3 (named after trending topic 'laura'); +3.0% 5m, +16% 1h, mcap $4,590,912: lessons say trend watch buys lose
+- 12-07 09:12 pulse: new topic 'jen affleck' (entertainment news, google news; noise)
+- 12-07 09:12 pulse: new topic 'waffles shuts' (entertainment news, google news; noise)
+- 12-07 09:12 pulse: new topic 'angeles film' (entertainment news, google news; noise)
+- 12-07 09:12 pulse: new topic 'los angeles' (entertainment news, google news; fading)
+- 12-07 09:12 pulse: new topic 'critics association' (entertainment news, google news; noise)
+- 12-07 09:12 pulse: new topic 'film critics' (entertainment news, google news; noise)
+- 12-07 09:12 pulse: new topic 'association awards' (entertainment news, google news; noise)
+- 12-07 09:12 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.3% 5m, +30% 1h, mcap $779,950: liquidity $67,130 < $77,995, top holders 64%, organic buys 1h $0 (need $15,599, >= sells $12), creator holds 45% of supply
+- 12-07 09:13 runner sweep: linked NVIDIA AI +1191% 6h (named after trending topic 'nvidia')
+- 12-07 09:14 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +16.0% 5m, +257% 1h, mcap $37,412: organic buys 1h $905 (need $1,500, >= sells $1,077)
+- 12-07 09:14 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +2.1% 5m, +52% 1h, mcap $23,478: lessons say trend watch buys lose
+- 12-07 09:14 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +30% 1h, mcap $785,432: liquidity $67,380 < $78,543, top holders 64%, organic buys 1h $0 (need $15,709, >= sells $12), creator holds 45% of supply
+- 12-07 09:15 skip viral X post: Ecstasy Pill (ECSTASY) linked post by @monitoringmeme 571,340 views / 7,832 likes "New Peter Thiel Ecstasy pill found at Berghain in Berlin, Ge"; +6% 5m, +3% 1h, mcap $18,157: viral lessons: these conditions lose
+- 12-07 09:15 launch watch: Post-Quantum Super Inu (PQSI) launched 10 min ago, named after #7 'quantum'
+- 12-07 09:15 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +4.3% 5m, +159% 1h, mcap $50,248: organic buys 1h $22 (need $1,500, >= sells $16)
+- 12-07 09:15 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,199,462 views) "Its ); +2.8% 5m, +57% 1h, mcap $23,656: lessons say trend watch buys lose
+- 12-07 09:15 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +31% 1h, mcap $790,706: liquidity $67,724 < $79,071, top holders 64%, organic buys 1h $0 (need $15,814, >= sells $12), creator holds 45% of supply
+- 12-07 09:16 tracker watchdog: last run 76 min ago, dispatched
+- 12-07 09:16 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +29% 1h, mcap $786,362: liquidity $67,566 < $78,636, top holders 64%, organic buys 1h $0 (need $15,727, >= sells $12), creator holds 45% of supply
+- 12-07 09:18 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +1.7% 5m, +94% 1h, mcap $47,220: organic buys 1h $21 (need $1,500, >= sells $16)
+- 12-07 09:18 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.8% 5m, +30% 1h, mcap $792,542: liquidity $67,857 < $79,254, top holders 64%, organic buys 1h $0 (need $15,851, >= sells $12), creator holds 45% of supply
+- 12-07 09:19 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.5% 5m, +29% 1h, mcap $793,232: liquidity $67,986 < $79,323, top holders 64%, organic buys 1h $0 (need $15,865, >= sells $12), creator holds 45% of supply
+- 12-07 09:20 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.7% 5m, +28% 1h, mcap $796,292: liquidity $68,213 < $79,629, top holders 64%, organic buys 1h $0 (need $15,926, >= sells $12), creator holds 45% of supply
+- 12-07 09:22 shadow only (quoted viral) smugcat (smugcat): linked post quotes a 10,404,380-view post "This GIF is a perfect response to a silly text 😹"; mcap $2,514
+- 12-07 09:22 launch watch: Switch Quantum (SWITCH) launched 10 min ago, named after #7 'quantum'
+- 12-07 09:22 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +3.8% 5m, +23% 1h, mcap $48,610: organic buys 1h $12 (need $1,500, >= sells $15)
+- 12-07 09:22 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.0% 5m, +29% 1h, mcap $810,172: liquidity $68,882 < $81,017, top holders 64%, organic buys 1h $0 (need $16,203, >= sells $12), creator holds 45% of supply
+- 12-07 09:23 skip trend watch #2 'anthropic': Claudia (CLAUDIA) narrative 1/3 (Named after a Claude-adjacent AI character, not Anthropic's ); +3.6% 5m, +5% 1h, mcap $10,648,184: lessons say trend watch buys lose
+- 12-07 09:23 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.8% 5m, +29% 1h, mcap $816,397: liquidity $69,090 < $81,640, top holders 64%, organic buys 1h $0 (need $16,328, >= sells $12), creator holds 45% of supply
+- 12-07 09:24 launch watch: Quantum Wallet Guesser (Wallet) launched 11 min ago, named after #7 'quantum'
+- 12-07 09:24 skip trend watch #2 'anthropic': Claudia (CLAUDIA) narrative 1/3 (Named after a Claude-adjacent AI character, not Anthropic's ); +4.0% 5m, +6% 1h, mcap $10,745,304: lessons say trend watch buys lose
+- 12-07 09:24 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +30% 1h, mcap $820,677: liquidity $69,302 < $82,068, top holders 64%, organic buys 1h $0 (need $16,414, >= sells $12), creator holds 45% of supply
+- 12-07 09:26 skip trend watch #2 'anthropic': Claudia (CLAUDIA) narrative 1/3 (Named after a Claude-adjacent AI character, not Anthropic's ); +4.2% 5m, +6% 1h, mcap $10,706,017: lessons say trend watch buys lose
+- 12-07 09:26 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.5% 5m, +29% 1h, mcap $828,713: liquidity $69,672 < $82,871, top holders 64%, organic buys 1h $19 (need $16,574, >= sells $0), creator holds 45% of supply
+- 12-07 09:27 skip trend watch #2 'anthropic': Claudia (CLAUDIA) narrative 1/3 (Named after a Claude-adjacent AI character, not Anthropic's ); +3.7% 5m, +6% 1h, mcap $10,730,389: lessons say trend watch buys lose
+- 12-07 09:27 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.3% 5m, +27% 1h, mcap $829,163: liquidity $69,691 < $82,916, top holders 64%, organic buys 1h $19 (need $16,583, >= sells $0), creator holds 45% of supply
+- 12-07 09:28 skip viral X post: Smug Cat (Smug) linked post by @iAl3eez 5,078,916 views / 80,165 likes "اخيراً قدرت احفظ هذا الـ Gif راح استخدمه مليون مرة في الواتس"; +80% 5m, +929% 1h, mcap $30,602: liquidity $4,921 < $5,000, organic buys 1h $749 (need $1,500, >= sells $418), momentum (5m +80%, net buyers 283, 1h +929%)
+- 12-07 09:28 skip viral X post: im fine (IMFINE) linked post by @imnogue 375,456 views / 21,910 likes "im fine"; +104% 5m, +104% 1h, mcap $23,460: liquidity $4,036 < $5,000, organic buys 1h $70 (need $1,500, >= sells $0)
+- 12-07 09:29 skip trend watch #2 'anthropic': Claudia (CLAUDIA) narrative 1/3 (Named after a Claude-adjacent AI character, not Anthropic's ); +2.8% 5m, +8% 1h, mcap $10,888,051: lessons say trend watch buys lose
+- 12-07 09:29 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.2% 5m, +28% 1h, mcap $836,077: liquidity $70,050 < $83,608, top holders 64%, organic buys 1h $19 (need $16,722, >= sells $0), creator holds 45% of supply
+- 12-07 09:31 scan #313: 16 legit coins, market cold; 744 narrative coins, 2 pass. Topics: chuck schumer, anthropic, huang, jensen huang, cash, nvidia
+- 12-07 09:31 lead watch (1 coins): ANTHROPIC (anthropic #2, narrative 2/3)
+- 12-07 09:31 launch watch: Post-Quantum Solana (PQS) launched 11 min ago, named after #8 'quantum'
+- 12-07 09:31 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +7.4% 5m, +32% 1h, mcap $48,254: organic buys 1h $12 (need $1,500, >= sells $14)
+- 12-07 09:31 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +30% 1h, mcap $854,576: liquidity $70,905 < $85,458, top holders 64%, organic buys 1h $19 (need $17,092, >= sells $0), creator holds 45% of supply
+- 12-07 09:32 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +7.9% 5m, +20% 1h, mcap $45,768: organic buys 1h $12 (need $1,500, >= sells $14)
+- 12-07 09:32 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +29% 1h, mcap $857,892: liquidity $71,168 < $85,789, top holders 64%, organic buys 1h $19 (need $17,158, >= sells $0), creator holds 45% of supply
+- 12-07 09:33 runner sweep: linked SI +45% 6h (linker: Grok logo meaning; Grok chatbot is an AI-wave play (0.60))
+- 12-07 09:33 launch watch: Post-Quantum Solana (PQS) launched 11 min ago, named after #8 'quantum'
+- 12-07 09:33 skip trend watch #5 'santa': SANTA WADDLE (WADDLE) narrative 1/3 (linker: Name contains 'Santa', a calendar topic; seasonal pl); +0.9% 5m, +22% 1h, mcap $45,710: organic buys 1h $0 (need $1,500, >= sells $14)
+- 12-07 09:33 skip trend watch #5 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +29% 1h, mcap $863,477: liquidity $71,460 < $86,348, top holders 64%, organic buys 1h $19 (need $17,270, >= sells $0), creator holds 45% of supply

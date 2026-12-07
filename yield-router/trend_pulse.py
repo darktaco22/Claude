@@ -24,6 +24,7 @@ slight noise"; "whatever has the attention receives the volume").
 """
 import collections, html, json, os, re, time
 import social_scan as SS
+import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(HERE, 'live', 'topic_history.json')
@@ -40,19 +41,33 @@ def _name(title):
     return n.lower()
 
 
+_TICK = {}
+
+
+def _get(*a, **k):
+    """SS.get plus the live trader's stop check before each fetch (audit 12-07 09:33: stop checks only ran when a feed
+    yielded rows, so slow or empty feeds in a row left 67s gaps). Only on the thread that set the tick (the scan thread
+    also reads these feeds and must not touch the trader's state)."""
+    t = _TICK.get(threading.get_ident())
+    if t:
+        try: t()
+        except Exception: pass
+    return SS.get(*a, **k)
+
+
 def investor_feeds():
     """Yields (feed, text, weight, velocity). velocity = mentions now / 24h ago (ApeWisdom) or 0."""
     names = {}
-    d = SS.get('https://api.stocktwits.com/api/2/trending/symbols.json')
+    d = _get('https://api.stocktwits.com/api/2/trending/symbols.json')
     for s in ((d or {}).get('symbols') or [] if isinstance(d, dict) else [])[:30]:
         n = _name(s.get('title')); names[s.get('symbol', '').replace('.', '-')] = n
         if n: yield 'stocktwits', n, float(s.get('trending_score') or 0), 0.0
-    d = SS.get('https://query1.finance.yahoo.com/v1/finance/trending/US?count=25')
+    d = _get('https://query1.finance.yahoo.com/v1/finance/trending/US?count=25')
     for q in (((d or {}).get('finance') or {}).get('result') or [{}])[0].get('quotes', []) if isinstance(d, dict) else []:
         n = names.get(q.get('symbol', ''))
         if n: yield 'yahoo trending', n, 1.0, 0.0
     for kind in ('all-stocks', 'all-crypto'):
-        d = SS.get(f'https://apewisdom.io/api/v1.0/filter/{kind}/page/1')
+        d = _get(f'https://apewisdom.io/api/v1.0/filter/{kind}/page/1')
         for r in ((d or {}).get('results') or [] if isinstance(d, dict) else [])[:30]:
             m, m0 = float(r.get('mentions') or 0), float(r.get('mentions_24h_ago') or 0)
             n = _name(r.get('name')) or r.get('ticker', '').split('.')[0].lower()
@@ -67,21 +82,21 @@ def culture_feeds():
     """Memes, pop culture and entertainment (owner 12-02: "don't forget memes, pop culture references, and
     entertainment"): YouTube trending US (kworb), Spotify US daily chart (kworb), entertainment headlines (Google News
     Entertainment, TMZ, Variety, Deadline, Billboard, Rolling Stone, IGN), Know Your Meme. Yields (feed, text, w, v)."""
-    x = SS.get('https://kworb.net/youtube/trending/us.html', js=False) or ''
+    x = _get('https://kworb.net/youtube/trending/us.html', js=False) or ''
     for t in re.findall(r'<td class="text">(?:<div>)?<a[^>]*>([^<]+)</a>', x)[:40]:
         t = html.unescape(t); yield 'youtube trending', re.split(r'\s[|(\[]', t)[0], 0.0, 0.0
-    x = SS.get('https://kworb.net/spotify/country/us_daily.html', js=False) or ''
+    x = _get('https://kworb.net/spotify/country/us_daily.html', js=False) or ''
     for row in re.findall(r'<td class="text mp"><div>(.*?)</div>', x)[:30]:
         t = html.unescape(re.sub(r'<[^>]+>', '', row))            # 'Artist - Song'
         for part in t.split(' - ')[:2]: yield 'spotify', re.sub(r'\s*\(.*', '', part).strip(), 0.0, 0.0
     for url in ('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en', 'https://www.tmz.com/rss.xml',
                 'https://variety.com/feed/', 'https://deadline.com/feed/', 'https://www.billboard.com/feed/', 'https://www.rollingstone.com/feed/',
                 'https://www.ign.com/rss/articles/feed'):
-        x = SS.get(url, js=False) or ''
+        x = _get(url, js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
             yield 'entertainment news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
     for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
-        x = SS.get(url, js=False) or ''
+        x = _get(url, js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
             yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0.0, 0.0
 
@@ -89,16 +104,16 @@ def culture_feeds():
 def fast_feeds():
     """The quick sources for the pulse. Yields (feed, text, weight, velocity)."""
     yield from investor_feeds()
-    x = SS.get('https://trends24.in/united-states/', js=False) or ''
+    x = _get('https://trends24.in/united-states/', js=False) or ''
     for t in re.findall(r'class=trend-link[^>]*>([^<]+)<', x)[:30]: yield 'x trends', html.unescape(t), 0.0, 0.0
-    x = SS.get('https://getdaytrends.com/united-states/', js=False) or ''
+    x = _get('https://getdaytrends.com/united-states/', js=False) or ''
     for name in re.findall(r'<td class="main"><a[^>]*>(.*?)</a>', x)[:30]: yield 'x trends', html.unescape(name), 0.0, 0.0
-    d = SS.get('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends')
+    d = _get('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends')
     for t in ((d or {}).get('trends') or [] if isinstance(d, dict) else []):
         if t.get('status') != 'stale' and t.get('displayName'): yield 'bluesky', t['displayName'], float(t.get('postCount') or 0), 0.0
     yield from culture_feeds()
     for sec in ('', '/headlines/section/topic/BUSINESS', '/headlines/section/topic/TECHNOLOGY'):
-        x = SS.get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False) or ''
+        x = _get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
             yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
 
@@ -133,7 +148,10 @@ def collect(feeds, tick=None):
 def pulse(known, tick=None):
     """New topics since the last full scan. known: set of current topic strings. Returns [topic dicts]."""
     new = []
-    for p, o in collect(fast_feeds(), tick).items():
+    if tick: _TICK[threading.get_ident()] = tick
+    try: got = collect(fast_feeds(), tick)
+    finally: _TICK.pop(threading.get_ident(), None)
+    for p, o in got.items():
         if p in known or any(p in k.split() or k in p for k in known if len(k) >= 5): continue
         if re.search(r'\b(etf|trust|fund|index|s&p|spdr|invesco|ishares)\b', p): continue     # funds are not stories
         hot = o['velocity'] >= 3 and o['weight'] >= 50
