@@ -57,7 +57,9 @@ the checks below. Never ask the user to review intermediate work.
        r25-r28, coldopen r29-r31; relaunch any worker that stops), then cards3.py ROOT for title/closing/postcredits.
 2. [ ] Assemble the whole film: WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL=1
        WITH_DESERT=1 WITH_END=1 python3 finish3.py ROOT OUT.mp4; watch it end to end (contact sheets per
-       sequence, audio levels), fix what is wrong.
+       sequence, audio levels), fix what is wrong. DISK: this container has ~100 MB free and the new sequences
+       add ~250 MB of frames, so run the assembly in a fresh worker session (fetch every claude/mx3-rN frames3/,
+       the ext3 sounds via fetch_assets.py, cards3.py, finish3), pushing the mp4 in <90 MB parts to its branch.
 3. [x] Dogfight grade: the Sky Docks rendered flat magenta; finish3 SEQ_FIX maps it to golden hour.
 4. [ ] Polish if time allows: the cold-open frost front is blocky (max-norm lens rims); Jeanphil's shades are boxes.
 
