@@ -1,21 +1,22 @@
-# Turnaround watch (updated 2026-12-07 19:53 UTC)
+# Turnaround watch (updated 2026-12-07 20:09 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.924 (BTC $47,811 vs realized $51,760)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +6.2%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +3.0%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.922 (BTC $47,727 vs realized $51,760)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 6
-- not yet: SOL at or under its near support: SOL $59.77 vs support $53.53 (+11.7%)
-- not yet: BTC at or under its near support: BTC $47,811.00 vs support $40,629.00 (+17.7%)
+- not yet: SOL at or under its near support: SOL $59.64 vs support $53.53 (+11.4%)
+- not yet: BTC at or under its near support: BTC $47,727.00 vs support $40,629.00 (+17.5%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 1
-  - google news: FACT FOCUS: Trump claims there ‘is no real inflation,’ demands Fed cut rates
-- **Inflation cooling**: 0
+  - google news: Trump Says US Economy Needs ‘A Giant Rate Cut’ – But Markets See Another Fed Hike Coming This Week
+- **Inflation cooling**: 1
+  - google news: Oil Prices Pare Gains as Traders Weigh Renewed Middle East Supply Concerns
 - **Capitulation**: 1
   - google news: Dogecoin, Shiba Inu Must Get 'Wiped Out' for a Bitcoin Bottom, Bloomberg Analyst Says
 - **Dip buying**: 1
