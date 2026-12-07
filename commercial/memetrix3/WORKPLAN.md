@@ -653,3 +653,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (102): r19 done: sellwall_c 284-424, 141/141 on claude/mx3-r19 (5c145aa).
 - 2026-12-07 (103): r15 done: sellwall_b 0-161, 162/162 on claude/mx3-r15 (304f2a3).
 - 2026-12-07 (104): r17 done: sellwall_c 0-141, 142/142 on claude/mx3-r17 (db0f124).
+- 2026-12-07 (105): r18 done: sellwall_c 142-283, 142/142 on claude/mx3-r18 (bd86d4a).
