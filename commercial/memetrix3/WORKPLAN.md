@@ -618,3 +618,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   Whale rig 5x materialising, Anon's drop + half-kneel landing with the candle stub, 25 crowd members walking over
   the crest + 70 far copies, the laugh (whale:emote), green dust particles + wind, crystals glow, Anon runs up).
   sfx3.desert + finish3 WITH_DESERT. Animatic 1 rendering. Freed ~110 MB (old animatic frames + logs).
+- 2026-12-07 (94): sequence 7 animatics 2-4: cate dropped (stray verts stretch 24 m when posed: the black line
+  across shots), mensa off the ridge (his rig folds double in the walk/idle clips), cameras moved out of the ridge and
+  a crystal, "Never alone." framed on the face, crystal glow 2.2 -> 0.9, the crowd crests during the shots, a rising
+  sun disc + four big crystals flanking the crest, final wide aimed up at the line. Final-quality spot frames
+  rendering. NEXT: bundle desert.blend + workers (626 film frames); collect sellwall frames; cold open/closing.

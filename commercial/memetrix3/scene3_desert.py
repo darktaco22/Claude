@@ -107,7 +107,7 @@ def lift(rig, name):
 bpy.ops.wm.open_mainfile(filepath=os.path.join(W, 'chars.blend'))
 sc = bpy.context.scene
 FRONT = ('michi', 'giga', 'swordcat', 'wojak')
-CREW = ('slerf', 'mensa', 'toshi', 'moodeng')
+CREW = ('slerf', 'toshi', 'moodeng')                       # (mensa's rig folds over in the walk/idle clips)
 CROWD = ('pepe', 'popcat', 'pnut', 'chillguy', 'bonk', 'floki', 'pudgy', 'apu', 'goat', 'thisisfine', 'walter',
          'pippin', 'mitch', 'troll', 'lmao', 'dope')     # (cate: stray verts stretch 24 m when posed)
 names = ['zcat_rig', 'whale_rig'] + [n + '_rig' for n in FRONT + CREW + CROWD]
@@ -309,7 +309,7 @@ for t, e in ((0.0, 60.0), (T_DUST, 60.0), (T_DUST + 1.5, 0.0)):   # it goes out 
 fighters = {}
 spots = {}
 xs_front = {'michi': -0.75, 'giga': 1.3, 'swordcat': -2.2, 'wojak': 2.7}
-xs_crew = {'slerf': -3.8, 'mensa': 4.2, 'toshi': -5.3, 'moodeng': 0.55}
+xs_crew = {'slerf': -3.8, 'toshi': -5.3, 'moodeng': 0.55}
 pool = list(CROWD)
 rng.shuffle(pool)
 xs = dict(xs_front, **xs_crew)
@@ -472,8 +472,8 @@ SHOTS = [
                  cam_at1=(2.4, ANON_AT.y + 5.0, 1.5), look_at=(0.0, CREST, R.z + 1.2), lens=24, fstop=5.6),  # the crowd
     shots_raid.S('whale', T_LAUGH - 0.3, T_DUST + 2.6, cam_at=(6.0, ANON_AT.y + 1.0, 2.0),
                  look_at=(0.0, WHALE_AT.y, 6.0), lens=20, fstop=8.0),        # he laughs; he blows away
-    shots_raid.S('michi', T_DUST + 2.6, T1, cam_at=(3.0, -3.0, 1.1), cam_at1=(2.4, -5.0, 1.3),
-                 look_at=(0.0, CREST, R.z + 1.1), lens=24, fstop=8.0),       # the ridge against the sunrise
+    shots_raid.S('michi', T_DUST + 2.6, T1, cam_at=(2.0, -5.0, 0.8), cam_at1=(1.6, -6.4, 0.9),
+                 look_at=(0.5, CREST, R.z + 2.3), lens=26, fstop=8.0),       # the ridge against the sunrise
 ]
 cine.EYES.update({'anon': 1.24, 'whale': 7.0})
 cine.FRAME_SCALE = 1.0

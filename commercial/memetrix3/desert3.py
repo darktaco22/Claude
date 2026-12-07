@@ -24,7 +24,7 @@ import atmos
 
 PM = os.path.join(os.environ.get('W', os.path.expanduser('~/mx_work')), 'ext3', 'pm', 'crystal-crossroads')
 RIDGE_Y, RIDGE_Z = -18.0, 3.0
-SUN_DIR = Vector((0.25, -1.0, 0.075)).normalized()     # towards the sun: low (4 deg) behind the ridge
+SUN_DIR = Vector((0.1, -1.0, 0.06)).normalized()     # towards the sun: low (4 deg) behind the ridge
 _CACHE = {}
 
 
@@ -250,9 +250,28 @@ def build_crystal_desert(seed=31, glow_at=None, c=None):
     sun = bpy.data.objects.new('desert_sun', sun_d)
     c.objects.link(sun)
     sun.rotation_euler = (-SUN_DIR).to_track_quat('-Z', 'Y').to_euler()
-    disc = bpy.data.objects.new('sun_disc', None)                  # where the sun sits (the shots aim at it)
-    disc.location = SUN_DIR * 600.0
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=14.0, location=tuple(SUN_DIR * 600.0))   # the sun itself, rising
+    disc = bpy.context.object
+    disc.name = 'sun_disc'
+    for u in list(disc.users_collection):
+        u.objects.unlink(disc)
     c.objects.link(disc)
+    sm = bpy.data.materials.new('sun_disc')
+    sm.use_nodes = True
+    sn = sm.node_tree
+    sn.nodes.remove(sn.nodes['Principled BSDF'])
+    em = sn.nodes.new('ShaderNodeEmission')
+    em.inputs['Color'].default_value = (1.0, 0.72, 0.4, 1.0)
+    em.inputs['Strength'].default_value = 40.0
+    sn.links.new(em.outputs[0], sn.nodes['Material Output'].inputs['Surface'])
+    disc.data.materials.append(sm)
+    disc.visible_shadow = False
+    for x, s_, m in ((-9.5, 1.1, teal), (10.0, 1.3, pink), (-17.0, 1.6, pink), (18.5, 1.4, teal)):   # flanking the crest
+        y = RIDGE_Y - 3.5
+        o = place('Crystal_Cluster', (x, y, ground_z(ground, x, y) - 0.5), rot_z=rng.uniform(0, 6.28), scale=s_, c=c,
+                  tilt=(rng.uniform(-0.08, 0.08), rng.uniform(-0.08, 0.08)))
+        _set_mat(o, m)
+        crystals.append(o)
     fog = atmos.height_fog((0, 0, 20), (900, 900, 60), 0.0, density=0.0012, falloff=25.0, ground=3.0,
                            colour=(1.0, 0.8, 0.66), drift=(1.5, 0.0, 0.0), patch=0.25, coll=c, name='desert_haze')
     return dict(coll=c, ground=ground, crystals=crystals, sun=sun, disc=disc, fog=fog, pink=pink, teal=teal)
