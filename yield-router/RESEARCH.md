@@ -2550,3 +2550,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### 2026-12-07 audit 01:48
 - Clean (no code bug). MED churn: BRO bought 3 times in 24h (12-06 03:05, 20:27, 12-07 01:27), stopped out each time: −$8.94, −$12.07, −$9.54 = −$30.55. This is the owner's 12-02 rule (a coin is free again 2h after a stop-loss), so not changed here; candidate rule for the cycle/owner: after two stop-losses on the same coin in 24h, block it for 24h.
 - Topic-age fix verified live: LIANG bought 01:40 with topic_age_h 0.9 (before the fix it would have been 'evergreen'). Operator HIGH/zone MED are the known 12-06 causes (fixed, zone paused). Tracker 01:28.
+
+### 2026-12-07 02:03 lab
+- No new runners since 23:05; scoreboard row only, no change.
