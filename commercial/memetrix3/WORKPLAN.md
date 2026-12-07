@@ -53,7 +53,7 @@ the checks below. Never ask the user to review intermediate work.
 ## Backlog (top = next)
 
 (2026-12-07: items 1-7 of the original list are done; every sequence 0-7 is built. What remains:)
-1. [~] Collect final frames from the render workers into /root/mx3_full/<seq> (sellwall a-d r13-r24, desert
+1. [x] Collect final frames from the render workers into /root/mx3_full/<seq> (sellwall a-d r13-r24, desert
        r25-r28, coldopen r29-r31; relaunch any worker that stops), then cards3.py ROOT for title/closing/postcredits.
 2. [ ] Assemble the whole film: WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL=1
        WITH_DESERT=1 WITH_END=1 python3 finish3.py ROOT OUT.mp4; watch it end to end (contact sheets per
@@ -693,3 +693,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (123): r25 done: desert 0-156, 157/157 on claude/mx3-r25 (9f26d52).
 - 2026-12-07 (124): r27 done: desert 314-470, 157/157 on claude/mx3-r27. Only r26 (desert 157-313) left.
 - 2026-12-07 (125, autopilot 13:10): only r26 left (desert 157-313: 144/157, last push 12:46, ~35 min). NEXT: assembly worker r32 on its WORKER-DONE.
+- 2026-12-07 (126): r26 done (desert 157-313, 157/157, b51a173): ALL 19 render workers done; every sequence is rendered. Assembly worker r32 started (claude/mx3-r32, assemble3.sh). NEXT: on ASSEMBLY-DONE, check the contact sheets and the mp4 (audio levels, every cut).
