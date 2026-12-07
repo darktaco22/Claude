@@ -33,13 +33,14 @@ done < "$OUT/branches.txt"
 git fetch -q --depth=1 --filter=blob:none origin claude/mx3-bundle
 BSHA=$(git rev-parse FETCH_HEAD)
 if git cat-file -e "$BSHA:frames3" 2>/dev/null; then
-  for s in $(git ls-tree --name-only "$BSHA:frames3"); do
+  nfill=0
+  for s in $(git ls-tree --full-tree --name-only "$BSHA:frames3"); do     # (--full-tree: we run from a subdirectory)
     mkdir -p "$ROOT/$s"
-    git ls-tree --name-only "$BSHA:frames3/$s" | while read -r f; do
-      [ -f "$ROOT/$s/$f" ] || git cat-file blob "$BSHA:frames3/$s/$f" > "$ROOT/$s/$f"
+    for f in $(git ls-tree --full-tree --name-only "$BSHA:frames3/$s"); do
+      if [ ! -f "$ROOT/$s/$f" ]; then git cat-file blob "$BSHA:frames3/$s/$f" > "$ROOT/$s/$f"; nfill=$((nfill+1)); fi
     done
   done
-  echo "  gap frames from claude/mx3-bundle"
+  echo "  $nfill gap frames from claude/mx3-bundle"
 fi
 for d in "$ROOT"/*/; do echo "  $(basename "$d"): $(ls "$d" | wc -l)"; done
 
