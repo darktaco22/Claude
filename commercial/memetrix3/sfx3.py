@@ -287,7 +287,7 @@ def _steps(sr, n, rate, seed=0, gain=1.0, heavy=False):
     L = int(sr / rate * n) + sr
     a = np.zeros(L, np.float32)
     for k in range(n):
-        s = int(k * sr / rate + rng.uniform(-0.02, 0.02) * sr)
+        s = max(0, int(k * sr / rate + rng.uniform(-0.02, 0.02) * sr))
         m = int(0.09 * sr)
         x = rng.standard_normal(m).astype(np.float32)
         x = np.convolve(x, np.ones(30 if heavy else 14) / (30 if heavy else 14), mode='same')
