@@ -995,6 +995,7 @@ def viral_watch(S):
     _guard_tick()
     d = _json_get('https://api.dexscreener.com/token-boosts/top/v1')
     extra += [x.get('tokenAddress') for x in (d if isinstance(d, list) else []) if isinstance(x, dict) and x.get('chainId') == 'solana']
+    _guard_tick()   # audit 12-07 04:48: 65s stop-check gaps in viral watch; pump_hot fetch had no check before it
     try:
         import narrative_scan as N; extra = list(N.pump_hot().keys()) + extra     # hot pump.fun coins first (owner 12-02)
     except Exception: pass

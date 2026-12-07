@@ -2560,3 +2560,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 12-07 so far: operator -$4.35, trend_lp -$7.57, unhedged -$4.45, unhedged_park -$9.45, spread3 +$0.42, fast_switch +$0.36.
 - Runner blind spots unchanged (Jesus, Warren, LAURA, Blip: no topic). LAURA linked late by runner sweep ('laura sats'). qrBTC linked to 'quantum' but failed 'topic news not negative'.
 - No change: not enough new evidence.
+
+## 2026-12-07 audit 04:48
+- audit.py: HIGH operator 12-06 -$39.27 (known: wide breakdown stops fixed 13:48, zone trades paused); MED 7k7Nm2pV 3 trades in 24h (BRO, owner's 2h re-buy after stop; 2-stop block proposal pending owner); MED zone trades -$31.52 (paused, shadow only).
+- MED stop-check gap 65s, viral watch 34.5s: the pump_hot fetch inside viral_watch had no stop check before it. Added _guard_tick() there; live_paper restarted. Impact: stop fills a few % closer on fast positions (no $ figure).
+- Last-24h code diffs reviewed (cycle 00:33 topic_first, pulse tick, dip_watch, day-lock cost guard): no new bugs. No errors in the last 300 events. Tracker newest run 03:55, no dispatch.
