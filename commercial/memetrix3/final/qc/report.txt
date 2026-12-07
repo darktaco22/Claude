@@ -1,0 +1,181 @@
+THE MEMETRIX III: assembly QC, branch claude/mx3-r36, 2026-12-07
+================================================================
+Assembly commit 12275a3 ("mx3 final: memetrix3.mp4 (343M) in parts + contact sheets")
+mp4: 358,797,901 bytes (343 MB), 281.500 s, 1920x1080 H.264 at 24 fps, AAC mono 48 kHz, 6756 frames
+sha256: final/memetrix3.mp4.sha256 (4 parts, memetrix3.mp4.part00-03)
+
+Run notes
+- First run stopped at the finish step: ModuleNotFoundError: No module named 'soundfile' (missing from the
+  container). Installed it with pip install soundfile (0.14.0) and reran. No code changed.
+
+Cold open frost (frames 64-210)
+- Branch heads in final/branches.txt, oldest first, end with r35 (1796668927), r34 (1796669719), r33 (1796672399).
+  These are the three newest heads, so they are applied last.
+- frames3/coldopen on r33 = f00064-f00115 (50), r34 = f00113-f00161 (49), r35 = f00162-f00210 (49).
+  Frames 64-210 are fully covered by r33-r35. In the 113-115 overlap, r33's copy wins because r33 is applied last.
+  The only other branches with coldopen frames (r29, r30, r31) are older, so they are overwritten.
+
+Audio (ffmpeg ebur128, peak=true)
+- Integrated: -17.9 LUFS (threshold -28.8)
+- LRA: 12.5 LU (low -27.1, high -14.6 LUFS)
+- True peak: -1.8 dBTP
+- Max short-term: -13.4 LUFS at 127.1 s (Capitulation Street)
+- Flags: none. No short-term window above -10 LUFS, true peak below -1 dBTP.
+
+Short-term loudness every 2 s:
+   2.0 s  S -120.7 LUFS
+   4.0 s  S  -21.1 LUFS
+   6.0 s  S  -15.3 LUFS
+   8.0 s  S  -14.4 LUFS
+  10.0 s  S  -19.8 LUFS
+  12.0 s  S  -23.7 LUFS
+  14.0 s  S  -23.6 LUFS
+  16.0 s  S  -23.9 LUFS
+  18.0 s  S  -35.2 LUFS
+  20.0 s  S  -37.5 LUFS
+  22.0 s  S  -20.7 LUFS
+  24.0 s  S  -16.7 LUFS
+  26.0 s  S  -19.8 LUFS
+  28.0 s  S  -17.1 LUFS
+  30.0 s  S  -17.9 LUFS
+  32.0 s  S  -17.9 LUFS
+  34.0 s  S  -20.2 LUFS
+  36.0 s  S  -18.6 LUFS
+  38.0 s  S  -24.5 LUFS
+  40.0 s  S  -21.7 LUFS
+  42.0 s  S  -20.2 LUFS
+  44.0 s  S  -20.0 LUFS
+  46.0 s  S  -21.4 LUFS
+  48.0 s  S  -22.0 LUFS
+  50.0 s  S  -18.3 LUFS
+  52.0 s  S  -21.3 LUFS
+  54.0 s  S  -27.6 LUFS
+  56.0 s  S  -21.4 LUFS
+  58.0 s  S  -17.8 LUFS
+  60.0 s  S  -16.5 LUFS
+  62.0 s  S  -17.8 LUFS
+  64.0 s  S  -19.9 LUFS
+  66.0 s  S  -17.5 LUFS
+  68.0 s  S  -17.5 LUFS
+  70.0 s  S  -17.6 LUFS
+  72.0 s  S  -15.7 LUFS
+  74.0 s  S  -15.5 LUFS
+  76.0 s  S  -18.3 LUFS
+  78.0 s  S  -20.7 LUFS
+  80.0 s  S  -14.5 LUFS
+  82.0 s  S  -15.1 LUFS
+  84.0 s  S  -17.5 LUFS
+  86.0 s  S  -19.8 LUFS
+  88.0 s  S  -19.1 LUFS
+  90.0 s  S  -21.8 LUFS
+  92.0 s  S  -18.6 LUFS
+  94.0 s  S  -17.8 LUFS
+  96.0 s  S  -18.1 LUFS
+  98.0 s  S  -19.3 LUFS
+ 100.0 s  S  -19.9 LUFS
+ 102.0 s  S  -21.1 LUFS
+ 104.0 s  S  -17.5 LUFS
+ 106.0 s  S  -19.9 LUFS
+ 108.0 s  S  -19.5 LUFS
+ 110.0 s  S  -18.7 LUFS
+ 112.0 s  S  -18.2 LUFS
+ 114.0 s  S  -16.5 LUFS
+ 116.0 s  S  -20.2 LUFS
+ 118.0 s  S  -18.4 LUFS
+ 120.0 s  S  -14.8 LUFS
+ 122.0 s  S  -17.7 LUFS
+ 124.0 s  S  -28.4 LUFS
+ 126.0 s  S  -15.2 LUFS
+ 128.0 s  S  -14.7 LUFS
+ 130.0 s  S  -15.2 LUFS
+ 132.0 s  S  -20.9 LUFS
+ 134.0 s  S  -22.0 LUFS
+ 136.0 s  S  -14.8 LUFS
+ 138.0 s  S  -18.1 LUFS
+ 140.0 s  S  -21.8 LUFS
+ 142.0 s  S  -20.7 LUFS
+ 144.0 s  S  -21.8 LUFS
+ 146.0 s  S  -21.6 LUFS
+ 148.0 s  S  -20.4 LUFS
+ 150.0 s  S  -19.0 LUFS
+ 152.0 s  S  -16.5 LUFS
+ 154.0 s  S  -15.9 LUFS
+ 156.0 s  S  -15.7 LUFS
+ 158.0 s  S  -13.9 LUFS
+ 160.0 s  S  -16.8 LUFS
+ 162.0 s  S  -19.1 LUFS
+ 164.0 s  S  -19.5 LUFS
+ 166.0 s  S  -20.7 LUFS
+ 168.0 s  S  -27.3 LUFS
+ 170.0 s  S  -18.3 LUFS
+ 172.0 s  S  -17.8 LUFS
+ 174.0 s  S  -16.1 LUFS
+ 176.0 s  S  -15.0 LUFS
+ 178.0 s  S  -21.1 LUFS
+ 180.0 s  S  -25.3 LUFS
+ 182.0 s  S  -21.3 LUFS
+ 184.0 s  S  -23.6 LUFS
+ 186.0 s  S  -22.5 LUFS
+ 188.0 s  S  -22.5 LUFS
+ 190.0 s  S  -15.5 LUFS
+ 192.0 s  S  -20.0 LUFS
+ 194.0 s  S  -17.6 LUFS
+ 196.0 s  S  -14.7 LUFS
+ 198.0 s  S  -15.2 LUFS
+ 200.0 s  S  -19.1 LUFS
+ 202.0 s  S  -26.2 LUFS
+ 204.0 s  S  -27.6 LUFS
+ 206.0 s  S  -30.5 LUFS
+ 208.0 s  S  -25.0 LUFS
+ 210.0 s  S  -20.0 LUFS
+ 212.0 s  S  -13.5 LUFS
+ 214.0 s  S  -26.2 LUFS
+ 216.0 s  S  -20.5 LUFS
+ 218.0 s  S  -22.5 LUFS
+ 220.0 s  S  -27.1 LUFS
+ 222.0 s  S  -27.8 LUFS
+ 224.0 s  S  -28.0 LUFS
+ 226.0 s  S  -29.6 LUFS
+ 228.0 s  S  -30.9 LUFS
+ 230.0 s  S  -27.2 LUFS
+ 232.0 s  S  -20.6 LUFS
+ 234.0 s  S  -20.9 LUFS
+ 236.0 s  S  -21.6 LUFS
+ 238.0 s  S  -26.7 LUFS
+ 240.0 s  S  -22.8 LUFS
+ 242.0 s  S  -24.8 LUFS
+ 244.0 s  S  -18.6 LUFS
+ 246.0 s  S  -17.7 LUFS
+ 248.0 s  S  -19.5 LUFS
+ 250.0 s  S  -30.6 LUFS
+ 252.0 s  S  -20.2 LUFS
+ 254.0 s  S  -22.1 LUFS
+ 256.0 s  S  -16.6 LUFS
+ 258.0 s  S  -16.1 LUFS
+ 260.0 s  S  -18.4 LUFS
+ 262.0 s  S  -22.3 LUFS
+ 264.0 s  S  -30.8 LUFS
+ 266.0 s  S  -27.2 LUFS
+ 268.0 s  S  -27.0 LUFS
+ 270.0 s  S  -25.0 LUFS
+ 272.0 s  S  -24.8 LUFS
+ 274.0 s  S  -28.1 LUFS
+ 276.0 s  S  -32.8 LUFS
+ 278.0 s  S  -16.9 LUFS
+ 280.0 s  S  -14.0 LUFS
+
+Sequence cuts (contact sheet: final/qc/cuts.jpg, last | first frame of each boundary)
+coldopen 0-210 | title 211 | opening 379 | raid 803 | roof 1275 | sword 1501 | ursa 1805 | shrine 2076 |
+stairfight 2545 | capitulation 2894 | dogfight 3412 | sellwall 3943 | sellwall_b 4251 | sellwall_c 4575 |
+sellwall_d 5141 | desert 5674 | closing 6300 | postcredits 6588-6755
+All 17 cuts land on the expected frames. No missing or duplicated sequence.
+
+Black frames (blackdetect d=0.3 pix_th=0.06)
+- 8.792-9.875 s (1.08 s): the title card fading in from dark after the cold open. Intended.
+- 266.083-267.167 s (1.08 s): closing card ("NEW / GIGA / Held through every cycle"), sparse text on a near-black
+  starfield. Text covers under 2% of pixels, so the detector counts it as black. Not a defect.
+- 274.417-281.458 s (7.04 s): post-credits. cards3.postcredits() writes pure black frames under the o70 voice-over
+  line. Intended (a black screen with a voice line).
+Frozen frames (freezedetect n=0.003 d=1): none.
+
+Flags: no audio flags. All three black windows are intended. One environment note: soundfile was missing.
