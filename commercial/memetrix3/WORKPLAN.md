@@ -690,3 +690,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   sunrise warmth in the sky (geq). Tested the whole chain on 3 frames: each fix touches only its own frames.
   NEXT: start the assembly worker (assemble3.sh) when r25-r27 report.
 - 2026-12-07 (122, autopilot 12:10): desert r25 143/157, r26 133/157, r27 145/157 (all pushing within the last 25 min). Everything else rendered. NEXT: assembly worker r32 (assemble3.sh) when they report.
+- 2026-12-07 (123): r25 done: desert 0-156, 157/157 on claude/mx3-r25 (9f26d52).
