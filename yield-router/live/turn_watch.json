@@ -1,44 +1,44 @@
 {
- "t": 1796683553,
+ "t": 1796684466,
  "market": {
   "BTC": {
-   "px": 47944.0,
-   "prev": 45897.0,
-   "funding": 10.95,
+   "px": 47557.0,
+   "prev": 45796.0,
+   "funding": 7.53,
    "support": 40629.0,
-   "vs_support": 0.18,
+   "vs_support": 0.1705,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1458.9,
-   "prev": 1431.0,
-   "funding": 10.95
+   "px": 1449.9,
+   "prev": 1425.5,
+   "funding": 6.05
   },
   "SOL": {
-   "px": 59.432,
-   "prev": 60.775,
-   "funding": 10.95,
+   "px": 59.005,
+   "prev": 60.581,
+   "funding": 2.27,
    "support": 53.5325,
-   "vs_support": 0.1102,
+   "vs_support": 0.1022,
    "next": 53.5325
   },
   "fng": 6,
   "realized": 51760,
   "realized_date": "2026-12-06",
-  "mvrv": 0.926
+  "mvrv": 0.919
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.926 (BTC $47,944 vs realized $51,760)"
+   "MVRV 0.919 (BTC $47,557 vs realized $51,760)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +7.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +2.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,18 +46,20 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.43 vs support $53.53 (+11.0%)"
+   "SOL $59.01 vs support $53.53 (+10.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,944.00 vs support $40,629.00 (+18.0%)"
+   "BTC $47,557.00 vs support $40,629.00 (+17.1%)"
   ]
  },
  "news": {
   "Fed pivot": [
-   "google news: Trump Says US Economy Needs \u2018A Giant Rate Cut\u2019 \u2013 But Markets See Another Fed Hike Coming This Week"
+   "google news: Trump calls for \u2018giant\u2019 rate cut ahead of Federal Reserve meeting"
   ],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Consumers expect inflation to ease, but another concern is growing"
+  ],
   "Capitulation": [
    "google news: Dogecoin, Shiba Inu Must Get 'Wiped Out' for a Bitcoin Bottom, Bloomberg Analyst Says"
   ],
@@ -71,24 +73,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796400392,
-   "mvrv": 0.977,
-   "btc": 51211.0,
-   "sol": 64.399,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)",
-    "SOL at or under its near support"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796401306,
    "mvrv": 0.977,
@@ -5483,6 +5467,26 @@
    ],
    "news": {
     "Fed pivot": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796684466,
+   "mvrv": 0.919,
+   "btc": 47557.0,
+   "sol": 59.005,
+   "fund_btc": 7.53,
+   "fund_sol": 2.27,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 2

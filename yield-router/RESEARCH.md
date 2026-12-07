@@ -2653,3 +2653,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - MED stop-check gap 63s: runner sweep 31s (per-coin Google News lookups with no check between them) right after pulse 25s. Added a stop check before each news lookup. Trader restarted. $ impact: none seen (only NIO open, its stop not near).
 - Checked: SC (stopped -$9.49) is missing from the crowd-phase table because its topic 'AI wave' is evergreen (no topic age by design, audit 22:48 12-06). Not a bug.
 - Old 12-06 operator HIGH unchanged. Watchdogs fine (tracker 21:50).
+
+### Lab 12-07 23:03
+- False link: a coin named 'cyber attack' (ca, +77% 6h) was linked as 'news: cyber attack' on 28 headlines about unrelated hacks (a Greek tax site...). A phrase that is always in the news is not a story. It was not bought (organic-buy check).
+- Fix: news_hits' one-story test (the headlines must share a word beyond the name, in >= 30% of them) now applies to multi-word names too, not only single words. Test: cyber attack 0 (was 28); true links kept: Fiona the Hippo 40, Official Grand Theft Auto VI 31, Groktimus 2. KEPT; trader restarted.
+- Trades: NIO sold 22:38 +$10.25. QUANTANA linked to 'quantum' (post-quantum wallet coin): defensible.

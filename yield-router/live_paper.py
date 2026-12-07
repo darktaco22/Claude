@@ -757,10 +757,11 @@ def news_hits(name, hours=72):
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
         fresh = [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
                  and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
-        if ' ' not in q and len(fresh) >= 3:           # one word: the headlines must share ONE story (12-02 STEADY: 86 articles,
-            import collections                       # an obituary, rates, 'steady' anything = an English word, not a story)
+        if len(fresh) >= 3:                          # the headlines must share ONE story (12-02 STEADY: 86 articles, an obituary,
+            import collections                       # rates, 'steady' anything = an English word, not a story). Lab 12-07 23:03: also
+            # multi-word names: 'cyber attack' (ca) matched 28 unrelated hacks (a Greek tax site...); a phrase that is always in the news is no story
             cnt = collections.Counter(w for t in fresh for w in set(re.findall(r'[a-z]{4,}', re.sub(r'<[^>]+>', ' ', t.lower())))
-                                      if w != q and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
+                                      if w != q and w not in q.split() and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
             top = cnt.most_common(1)[0][1] if cnt else 0
             if top < max(2, 0.3 * len(fresh)): fresh = []
         r = (len(fresh), re.sub(r'<!\[CDATA\[|\]\]>', '', fresh[0])[:90] if fresh else '')
