@@ -1241,8 +1241,12 @@ def scan(S, pre=None):
     except Exception:
         event(S, 'trend states error: ' + traceback.format_exc().strip().splitlines()[-1])
     TF = S.setdefault('topic_first', {})                # when each topic first appeared: 'as soon as it sees news' (owner 12-02)
-    for t in S['topic_scores']: TF.setdefault(t['topic'], now())
-    for k in [k for k, v in TF.items() if now() - v > 3 * 86400]: del TF[k]
+    for t in S['topic_scores'] + S['topics40'] + (nar.get('watch') or []):
+        if isinstance(t, dict) and t.get('topic'): TF.setdefault(t['topic'], now())
+    # audit 12-07: trend-watch / coin-of-the-day topics were never recorded (6 of 7 buys on 12-06 had no age, so the phase table
+    # stalled), and a topic still trending after 3 days was deleted and re-added at age 0 ('quantum' counted as 'birth')
+    live_ = {t['topic'] for t in S['topic_scores'] + S['topics40']}
+    for k in [k for k, v in TF.items() if now() - v > 3 * 86400 and k not in live_]: del TF[k]
     import shadow as _sh; _sh.TOPIC_FIRST = TF                # crowd-phase tag on every new shadow (12-03)
     try:
         import decisions; S['short_lessons'] = decisions.learn_short(S['trades'])
@@ -1380,6 +1384,7 @@ def main():
                 if job['res']:
                     rows = timed('scan apply', scan, S, job['res']); S['scan_s'] = round(job['res']['t'] - job['t0'])
                     S['lead_watch'] = job['res'].get('watch') or []
+                    for w_ in S['lead_watch']: S.setdefault('topic_first', {}).setdefault(w_['topic'], now())   # audit 12-07
                     if S['lead_watch']: event(S, f"lead watch ({len(S['lead_watch'])} coins): " + ', '.join(f"{w['sym']} ({w['topic']} #{w['rank']}, narrative {w['strength']}/3)" for w in S['lead_watch'][:8]))
                 else: event(S, f"scan error: {job['err']}"); S['last_scan'] = now()
                 job = None

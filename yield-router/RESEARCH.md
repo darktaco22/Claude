@@ -2537,3 +2537,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 2026-12-06 23:03 lab
 - 21 runners, 3 topic-matched; no new fixable miss found (blind spots have no topic in any feed). Scoreboard row added; no change.
+
+### 2026-12-07 00:33 cycle
+- 12-06 final: trend_lp +$32.98, carry book +$1.35, spread3 −$6.64, fast_switch −$12.92, unhedged −$12.94, unhedged_park −$13.48, operator −$39.27. Allocator $1,024.76 vs live SOL $399.62. Berkshire out. Zone shadow: 3 open, 0 closed.
+- Trades since 21:33: LAURA (2nd buy 23:22) half +$21.24, rest +$13.31; earlier LAURA +$13.52; BRO −$12.07; s/acc −$10.58.
+- Bug (measurement): the crowd-phase table had not moved since the afternoon. 60 of 112 trades carry no topic_age_h: trend-watch / coin-of-the-day topics ('hokori', 'laura sats', 'blep') were never written to topic_first, so buys on them were tagged 'evergreen' and left out; and topic_first deleted entries older than 3 days even while still trending, so 'quantum' was re-added at age 0 (12-06 06:00) and its later buys counted as 'birth'. Fix: record every listed topic (top 40, topics40 incl. coins of the day, the lead-watch list) and keep entries past 3 days while still listed. Trader restarted. Caveat: the existing phase table under-counts and some 'birth' rows are really late-phase quantum buys; the crowd-gate proposal should wait for clean data.
