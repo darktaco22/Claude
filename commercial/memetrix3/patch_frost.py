@@ -14,10 +14,12 @@ dn, front = iced.inputs[0].links[0].from_socket, iced.inputs[1].links[0].from_so
 tc = next(n for n in N if n.type == 'TEX_COORD')
 
 
-def math(op, a, bb, clamp=False):
+def math(op, a, bb, cc=None, clamp=False):
     n = N.new('ShaderNodeMath')
     n.operation, n.use_clamp = op, clamp
-    for i, v in ((0, a), (1, bb)):
+    for i, v in ((0, a), (1, bb), (2, cc)):
+        if v is None:
+            continue
         if isinstance(v, (int, float)):
             n.inputs[i].default_value = v
         else:
