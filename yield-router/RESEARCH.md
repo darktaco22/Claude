@@ -2643,3 +2643,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### Lab 12-07 20:03
 - Only new runner link: QTC 'Quantus' (+1454% 6h, 'quantum', launched 19:34): it rugged to $1.1k mcap / $71 liquidity; never bought (correct). 'quantum' copies QSOL and QSHIELD were blocked by liquidity and organic-buy checks. No change.
+
+### Cycle 12-07 21:33
+- Trades since 06:30 (earlier cycle notes said none: the log grep for BUY/SELL missed them; read S['trades'] instead): NIO sold 12:59 at the 12h limit +$4.98; NIO bought again 14:31 on a fast SOL drop ($22.20, open); SC (AI wave, trend watch) bought 16:06, stopped 17:06 -$9.49; QST hit its 24h limit 19:22 -$9.55. Short-term $890.04.
+- Long-term: carry book $1,017.62 (+$3.02/day); operator $888.05; unhedged +$11.04, unhedged_park +$4.87, fast_switch +$4.45, spread3 +$3.44, trend_lp +$3.31; SOL allocator $1,014.61 vs live SOL $412.27. Crowd table unchanged (SC not yet counted or phase unknown).
+- Audit clean except the old 12-06 operator HIGH; stop-check gap stays fixed. No change.
