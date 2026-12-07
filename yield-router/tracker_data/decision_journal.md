@@ -1,80 +1,26 @@
-# Decision journal (updated 12-06 23:59 UTC)
+# Decision journal (updated 12-07 00:16 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-06): $ per book
+## Today (2026-12-07): $ per book
 
 | Book | $ today |
 |---|---|
-| experiment trend_lp | +34.78 |
-| operator attention (5 min) | +8.26 |
-| short-term (closed trades) | +4.71 |
-| carry book | +1.15 |
-| fast farm (5 min) | -0.07 |
-| experiment spread3 | -6.76 |
-| experiment unhedged | -12.94 |
-| experiment fast_switch | -12.99 |
-| experiment unhedged_park | -13.48 |
-| operator (all) | -38.83 |
+| (none yet) | |
 
 ## Today's closed decisions, best first
 
-- +19.99  experiment trend_lp: SOL-HYPE LP (unhedged) held 4.0h, fees +0.33 (exit: fees fading (4h rate under half the 24h rate))
-- +19.64  experiment trend_lp: SOL-USDC LP (unhedged) held 7.0h, fees +1.07 (exit: switched to SOL-HYPE)
-- +16.90  short-term: HKR (trend watch) (exit: trailing stop +17%)
-- +16.43  operator attention (5 min): MET-SOL LP + SOL short held 1.0h, fees +3.56 (exit: day profit lock (day +$9.89 vs best +$23.33))
-- +16.26  short-term: QI (narrative) (exit: +50% second target)
-- +13.52  short-term: LAURA (trend watch) (exit: trailing stop +24%)
-- +10.82  short-term: CLAUDIA (fast) (exit: trailing stop +26%)
-- +10.54  short-term: DOPE (lowcap) (exit: trailing stop +15%)
-- +10.09  short-term: QST (narrative) (exit: trailing stop +18%)
-- +9.88  experiment trend_lp: SOL-USDC LP (unhedged) held 1.0h, fees +0.11 (exit: switched to MET-SOL)
-- +6.30  experiment fast_switch: ZEC-USDC LP + hedge held 24.0h, fees +10.85 (exit: switched to cbBTC-USDC)
-- +5.16  experiment spread3: cbBTC-USDC LP + hedge held 49.0h, fees +7.33 (exit: switched to SOL-HYPE)
-- +2.74  fast farm (5 min): JUP-SOL LP + SOL short held 0.5h, fees +0.02 (exit: switched to NVDA-USDC)
-- +2.28  short-term: three (lowcap) (exit: flat after 2h (+4%, best +5%))
-- +1.94  operator attention (5 min): JUP-SOL LP + SOL short held 0.7h, fees +0.01 (exit: switched to ZEC-USDC)
-- +1.42  operator attention (5 min): SOL-USDC LP (unhedged) held 1.3h, fees +0.32 (exit: switched to MET-SOL)
-- +0.02  experiment spread3: cbBTC-SOL LP + hedge held 13.0h, fees +1.49 (exit: switched to SOL-USDC)
-- -0.20  operator hedged: cbBTC-USDC LP + hedge held 3.0h, fees +0.01 (exit: switched to SPCX-SOL)
-- -0.21  operator hedged: SPCX-SOL LP + hedge held 1.0h (exit: switched to SOL-HYPE)
-- -0.45  operator trades: trend long xyz:NVDA (exit: rotated to 'binance')
-- -0.48  experiment fast_switch: ZEC-USDC LP + hedge held 17.0h, fees +3.95 (exit: switched to SPCX-SOL)
-- -1.25  experiment spread3: SOL-USDC LP + hedge held 8.0h, fees +0.23 (exit: switched to SOL-USDC)
-- -1.39  experiment spread3: cbBTC-USDC LP + hedge held 3.0h, fees +0.08 (exit: switched to SPCX-SOL)
-- -1.40  experiment spread3: SOL-USDC LP + hedge held 3.0h, fees +0.09 (exit: switched to MET-SOL)
-- -1.40  short-term: NIO (nio) (exit: time limit 12h)
-- -1.42  experiment spread3: MET-SOL LP + hedge held 4.0h, fees +0.24 (exit: switched to cbBTC-USDC)
-- -1.46  experiment spread3: SPCX-SOL LP + hedge held 1.0h, fees +0.01 (exit: switched to HYPE-USDC)
-- -2.95  fast farm (5 min): NVDA-USDC LP (unhedged) held 0.0h (exit: day profit lock (day +$1.26 vs best +$5.11))
-- -2.98  operator attention (5 min): SPCX-SOL LP + SOL short held 1.8h, fees +0.08 (exit: switched to SOL-USDC)
-- -4.09  operator attention (5 min): ZEC-USDC LP (unhedged) held 4.0h, fees +0.77 (exit: trading fading (last hour 23% of the 24h pace))
-- -4.26  experiment fast_switch: cbBTC-USDC LP + hedge held 2.0h, fees +0.33 (exit: switched to ZEC-USDC)
-- -4.48  experiment fast_switch: SPCX-SOL LP + hedge held 1.0h, fees +0.03 (exit: switched to SOL-HYPE)
-- -6.17  operator attention (5 min): JUP-SOL LP + SOL short held 0.6h (exit: rotated to 'zcash')
-- -8.94  short-term: BRO (trend watch) (exit: stop-loss -20%)
-- -9.49  short-term: Blep (trend watch) (exit: stop-loss -21%)
-- -10.18  short-term: BITCOPE (trend watch) (exit: stop-loss -28%)
-- -10.18  short-term: JACKY (trend watch) (exit: stop-loss -23%)
-- -10.58  short-term: s/acc (trend watch) (exit: stop-loss -36%)
-- -11.73  experiment trend_lp: MET-SOL LP (unhedged) held 5.0h, fees +1.34 (exit: fees fading (4h rate under half the 24h rate))
-- -12.07  short-term: BRO (trend watch) (exit: stop-loss -28%)
-- -12.86  short-term: ELEPHANT (trend watch) (exit: stop-loss -44%)
-- -13.15  operator trades: zone short ETH (exit: stop)
-- -17.92  operator trades: zone short JUP (exit: stop)
-- -25.50  experiment unhedged: ZEC-USDC LP (unhedged) held 36.0h, fees +18.57 (exit: day profit lock (day +$-11.38 vs best +$14.97))
-- -25.50  experiment unhedged_park: ZEC-USDC LP (unhedged) held 36.0h, fees +18.57 (exit: day profit lock (day +$-11.38 vs best +$14.97))
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +12.12  operator trades: zone short SOL
-- +4.53  experiment spread3: ZEC-USDC for 48.0h, fees so far +5.40
-- +0.07  experiment spread3: SOL-HYPE for 18.0h, fees so far +0.70
-- -0.05  operator hedged: ZEC-USDC for 7.0h, fees so far +0.04
-- -0.08  operator hedged: SOL-HYPE for 3.0h, fees so far +0.01
-- -0.56  experiment spread3: HYPE-USDC for 3.0h, fees so far +0.09
-- -1.69  experiment fast_switch: SOL-HYPE for 3.0h, fees so far +0.30
-- -4.49  experiment trend_lp: ZEC-USDC for 7.0h, fees so far +1.17
+- +12.01  operator trades: zone short SOL
+- +4.59  experiment spread3: ZEC-USDC for 48.3h, fees so far +5.47
+- +0.10  experiment spread3: SOL-HYPE for 18.3h, fees so far +0.72
+- +0.00  operator trades: trend long xyz:NVDA
+- -0.53  experiment spread3: HYPE-USDC for 3.3h, fees so far +0.13
+- -1.62  experiment fast_switch: SOL-HYPE for 3.3h, fees so far +0.36
+- -6.29  experiment trend_lp: ZEC-USDC for 7.3h, fees so far +1.43
 
 ## Consistency by book (all days so far)
 
@@ -82,13 +28,13 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 |---|---|---|---|---|---|
 | experiment unhedged | 5 | +68.49 | +13.70 | 2/5 | -12.94 |
 | experiment unhedged_park | 5 | +67.95 | +13.59 | 2/5 | -13.48 |
-| experiment trend_lp | 5 | +28.31 | +5.66 | 3/5 | -14.50 |
-| experiment fast_switch | 5 | +27.98 | +5.60 | 3/5 | -12.99 |
-| experiment spread3 | 5 | +18.72 | +3.74 | 4/5 | -6.76 |
+| experiment fast_switch | 5 | +28.05 | +5.61 | 3/5 | -12.92 |
+| experiment trend_lp | 5 | +26.51 | +5.30 | 3/5 | -14.50 |
+| experiment spread3 | 5 | +18.84 | +3.77 | 4/5 | -6.64 |
 | operator attention (5 min) | 5 | +14.69 | +2.94 | 3/5 | -1.02 |
-| carry book | 5 | +12.07 | +2.41 | 3/5 | -11.16 |
+| carry book | 5 | +12.27 | +2.45 | 3/5 | -11.16 |
 | fast farm (5 min) | 5 | -3.91 | -0.78 | 1/5 | -1.73 |
-| operator (all) | 5 | -80.54 | -16.11 | 2/5 | -38.83 |
+| operator (all) | 5 | -80.98 | -16.20 | 2/5 | -39.27 |
 | short-term (closed trades) | 6 | -123.08 | -20.51 | 3/6 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
