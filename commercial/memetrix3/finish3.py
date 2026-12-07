@@ -92,7 +92,8 @@ def main():
             fixes.append("%s:enable='between(n,%d,%d)'" % (flt, len(files) + k0, len(files) + k1))
         files += want
         a = fx(E, SR)
-        for c in E.get('cues', []):                                   # dialogue at its cue
+        cues = E.get('cues', [])
+        for c in cues:                                                # dialogue at its cue
             k = next(i for i, (si, u, t) in enumerate(E['frames']) if t >= c['t'])
             v, r = sf.read(os.path.join(HERE, 'pack', 'vo', c['id'] + '.wav'), dtype='float32')
             if v.ndim > 1:
@@ -103,7 +104,8 @@ def main():
             s0 = int(k / FPS * SR)
             if s0 + len(v) > len(a):
                 a = np.concatenate([a, np.zeros(s0 + len(v) - len(a), np.float32)])
-            a[s0:s0 + len(v)] += 1.3 * v
+            crowd = sum(1 for d in cues if abs(d['t'] - c['t']) < 0.5)   # a shout of several voices at once
+            a[s0:s0 + len(v)] += 1.3 / np.sqrt(crowd) * v                 # sums to about one loud voice, not seven
         audio_parts.append((t0, a))
         t0 += n / FPS
         print('%-8s %4d frames  %.1f s' % (name, n, n / FPS))
@@ -120,6 +122,7 @@ def main():
     sf.write(wav, mix, SR)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'a%05d.jpg'),
                     '-i', wav, '-filter_complex', '[0:v]' + ''.join(f + ',' for f in fixes) + GRADE + '[v]', '-map', '[v]', '-map', '1:a',
+                    '-af', 'alimiter=limit=0.8:attack=5:release=60:level=0',     # true peak under -1 dBTP after AAC
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('FINISHED', out, '%.1f s' % dur)
