@@ -2616,3 +2616,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - MED churn, fast farm (spike_rank A/B twin): switched 3 times in 6h, P&L -$25.11. These switches passed the payback rule on spike-hour fee paces; this is the A/B design, so it is left to the improvement cycle and the owner.
 - MED stop-check gap 67s returned (viral watch step 31.9s): open; check whether the gap recurs since this restart.
 - HIGH operator days (12-06 -$39.27, 12-07 -$12.18): the zone trades (paused) and the churn above.
+
+### Lab 12-07 14:03
+- Question: is the learning gate ('lessons say trend watch buys lose') costing runners? It skipped Forever Laura 14 times today.
+- Shadow record (live exit rule): 63 lesson-blocked trend-watch signals over 49 coins averaged -13.1% (30% won); the 7 that were not blocked averaged +10.9% (57% won). The gate saves money. No change.
