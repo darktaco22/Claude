@@ -32,7 +32,7 @@ while true; do
   left=$(( LIMIT - ($(date +%s) - T0) )); [ $left -lt 240 ] && { echo RELAUNCH; exit 3; }
   slice=$(( left < 1800 ? left : 1800 ))
   K0=$K0 K1=$K1 RENDER_BUDGET=$slice SCALE=${SCALE:-67} SAMPLES=${SAMPLES:-32} \
-    "$BL" -b "$W/$SEQ.blend" -P render3.py -- edl_$SEQ.json "$OUT" > "$W/render_$SEQ.log" 2>&1
+    "$BL" -b "$W/$SEQ.blend" --python-exit-code 1 -P render3.py -- edl_$SEQ.json "$OUT" > "$W/render_$SEQ.log" 2>&1
   e=$?
   have=$(ls "$OUT" | python3 -c "import sys;print(len([l for l in sys.stdin if $K0<=int(l[1:6])<=$K1]))")
   git add -f "$OUT" && git commit -qm "mx3 render: $SEQ $K0-$K1 ($have/$total)" && \
