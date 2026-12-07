@@ -2629,3 +2629,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### Audit 12-07 16:48
 - Clean of new issues. The stop-check gap MED is gone after the 15:33 launch-watch checks. The operator churn MED is the 12:28-13:17 rotations already fixed at 13:48 (no switches since). The operator 12-07 HIGH cleared (day back above the threshold); 12-06 -$39.27 was zone trades (paused) plus churn, both handled. No errors in the last 300 events. Watchdogs fine (tracker 16:30).
+
+### Lab 12-07 17:03
+- No new runners/trades to explain since 14:03. Pool fee spikes: ANT-USDC, SOL-USDC, MU-USDC; both 5-min farms are already in ANT-USDC (the biggest). MU pays ~1/8 of ANT, correctly skipped. Day: fast farm -$56.14, operator 5m -$33.52, mostly the switching before the 10:48/13:48 fixes. No change.

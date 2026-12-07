@@ -1,25 +1,25 @@
 {
- "t": 1796661825,
+ "t": 1796662742,
  "market": {
   "BTC": {
-   "px": 47371.0,
-   "prev": 46715.0,
-   "funding": 5.64,
+   "px": 47385.0,
+   "prev": 46678.0,
+   "funding": 10.47,
    "support": 40629.0,
-   "vs_support": 0.1659,
+   "vs_support": 0.1663,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1452.5,
-   "prev": 1453.7,
-   "funding": -7.37
+   "px": 1447.2,
+   "prev": 1451.9,
+   "funding": -8.07
   },
   "SOL": {
-   "px": 60.221,
-   "prev": 62.647,
-   "funding": 2.06,
+   "px": 59.944,
+   "prev": 62.392,
+   "funding": 1.29,
    "support": 49.5355,
-   "vs_support": 0.2157,
+   "vs_support": 0.2101,
    "next": 49.5355
   },
   "fng": 6,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.915 (BTC $47,371 vs realized $51,760)"
+   "MVRV 0.915 (BTC $47,385 vs realized $51,760)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +5.6%/yr"
+   "BTC funding +10.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.1%/yr"
+   "SOL funding +1.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.22 vs support $49.54 (+21.6%)"
+   "SOL $59.94 vs support $49.54 (+21.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,371.00 vs support $40,629.00 (+16.6%)"
+   "BTC $47,385.00 vs support $40,629.00 (+16.6%)"
   ]
  },
  "news": {
@@ -66,31 +66,12 @@
   "Short squeeze / relief": [
    "Cointelegraph: BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
    "google news: Bitcoin rebounds past $48,000 as AI labs calm encryption panic, but choppy trading ahead",
-   "google news: Bitcoin\u2019s Rebound Remains Fragile as Traders Assess AI Risks",
    "google news: Coinbase Soars 7%, Circle Up 5% as Bitcoin Rebounds: Musk Sees \u201cPlenty of Time for Bitcoin\u201d",
-   "google news: Bitcoin takes 451 days on average to recover from 50% drops"
+   "google news: Bitcoin\u2019s Rebound Remains Fragile as Traders Assess AI Risks"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796325436,
-   "mvrv": 0.978,
-   "btc": 51631.7,
-   "sol": 67.261,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC at or under its near support"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 4,
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1796326367,
    "mvrv": 0.97,
@@ -5433,6 +5414,24 @@
     "Fed pivot": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1796662742,
+   "mvrv": 0.915,
+   "btc": 47385.0,
+   "sol": 59.944,
+   "fund_btc": 10.47,
+   "fund_sol": 1.29,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
