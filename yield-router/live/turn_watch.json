@@ -1,36 +1,36 @@
 {
- "t": 1796609848,
+ "t": 1796613538,
  "market": {
   "BTC": {
-   "px": 46814.0,
-   "prev": 43672.0,
+   "px": 47117.0,
+   "prev": 44080.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1522,
+   "vs_support": 0.1597,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1452.3,
-   "prev": 1361.3,
-   "funding": 10.95
+   "px": 1469.3,
+   "prev": 1381.1,
+   "funding": -0.84
   },
   "SOL": {
-   "px": 61.4778,
-   "prev": 58.957,
-   "funding": 10.95,
+   "px": 61.554,
+   "prev": 59.101,
+   "funding": 9.83,
    "support": 49.5355,
-   "vs_support": 0.2411,
+   "vs_support": 0.2426,
    "next": 49.5355
   },
   "fng": 6,
   "realized": 51799,
   "realized_date": "2026-12-05",
-  "mvrv": 0.904
+  "mvrv": 0.91
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.904 (BTC $46,814 vs realized $51,799)"
+   "MVRV 0.910 (BTC $47,117 vs realized $51,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,16 +46,16 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.48 vs support $49.54 (+24.1%)"
+   "SOL $61.55 vs support $49.54 (+24.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,814.00 vs support $40,629.00 (+15.2%)"
+   "BTC $47,117.00 vs support $40,629.00 (+16.0%)"
   ]
  },
  "news": {
   "Fed pivot": [
-   "google news: Trump calls for \u2018giant\u2019 rate cut ahead of Federal Reserve meeting",
+   "google news: Trump Says US Economy Needs \u2018A Giant Rate Cut\u2019 \u2013 But Markets See Another Fed Hike Coming This Week",
    "google news: Bitcoin Climbs 8% as Trump Calls for a \u201cGiant\u201d Rate Cut: Will the Fed Comply?",
    "google news: VARA Kept Its IREN Bet. Can the Bitcoin Miner\u2019s AI Cloud Pivot Pay Off?"
   ],
@@ -64,7 +64,10 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin Rebounds After AI Encryption Scare\u2014With a Boost From Elon Musk",
+   "google news: Bitcoin rebounds past $46,000 as AI labs calm encryption panic, but choppy trading ahead",
    "google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000",
+   "google news: On the Chain: Bitcoin rebounds above US$46,000 as AI encryption fears ease after brutal sell-off",
+   "google news: Bitcoin, Ethereum, XRP, Dogecoin Recover As Investors Grapple \u2018Extreme Fear\u2019: Analyst Says a BTC Retest o",
    "google news: 'The Price Will Rebound Quickly'\u2014Elon Musk Suddenly Flips On Bitcoin",
    "google news: Bitcoin Rebounds After 30.5% Slide in Less Than Three Days"
   ],
@@ -5043,6 +5046,75 @@
    "news": {
     "Fed pivot": 3,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796610773,
+   "mvrv": 0.906,
+   "btc": 46925.0,
+   "sol": 61.648,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 3,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1796611688,
+   "mvrv": 0.908,
+   "btc": 47010.4,
+   "sol": 61.482,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 3,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1796612593,
+   "mvrv": 0.916,
+   "btc": 47427.0,
+   "sol": 62.183,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 3,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1796613538,
+   "mvrv": 0.91,
+   "btc": 47117.0,
+   "sol": 61.554,
+   "fund_btc": 10.95,
+   "fund_sol": 9.83,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 3,
+    "Short squeeze / relief": 7
    }
   }
  ]

@@ -2553,3 +2553,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### 2026-12-07 02:03 lab
 - No new runners since 23:05; scoreboard row only, no change.
+
+## 2026-12-07 03:33 improvement cycle (lean)
+- Trader running (relaunched 02:25 after chunk budget); value $891.76, 4 open, 114 closed, 40% won. No closes since 02:25.
+- Tracker newest run 02:41 (<75 min), no dispatch. Phase table unchanged (birth 26 / rising 2 / crowd 18 at 17% won, -$139.94 / late 7); still contaminated by pre-fix missing ages, wait for clean data before proposing the crowd gate.
+- 12-07 so far: operator -$4.35, trend_lp -$7.57, unhedged -$4.45, unhedged_park -$9.45, spread3 +$0.42, fast_switch +$0.36.
+- Runner blind spots unchanged (Jesus, Warren, LAURA, Blip: no topic). LAURA linked late by runner sweep ('laura sats'). qrBTC linked to 'quantum' but failed 'topic news not negative'.
+- No change: not enough new evidence.
