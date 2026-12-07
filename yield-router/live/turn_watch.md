@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-07 03:18 UTC)
+# Turnaround watch (updated 2026-12-07 04:07 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.910 (BTC $47,117 vs realized $51,799)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.912 (BTC $47,227 vs realized $51,799)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +9.8%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +2.8%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 6
-- not yet: SOL at or under its near support: SOL $61.55 vs support $49.54 (+24.3%)
-- not yet: BTC at or under its near support: BTC $47,117.00 vs support $40,629.00 (+16.0%)
+- not yet: SOL at or under its near support: SOL $61.39 vs support $49.54 (+23.9%)
+- not yet: BTC at or under its near support: BTC $47,227.00 vs support $40,629.00 (+16.2%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -20,9 +20,9 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 0
 - **Dip buying**: 0
-- **Short squeeze / relief**: 7
+- **Short squeeze / relief**: 6
   - google news: Bitcoin Rebounds After AI Encryption Scare—With a Boost From Elon Musk
   - google news: Bitcoin rebounds past $46,000 as AI labs calm encryption panic, but choppy trading ahead
   - google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000
-  - google news: On the Chain: Bitcoin rebounds above US$46,000 as AI encryption fears ease after brutal sell-off
+  - google news: Bitcoin, Ethereum, XRP, Dogecoin Recover As Investors Grapple ‘Extreme Fear’: Analyst Says a BTC Retest o
 - **Bottom talk**: 0
