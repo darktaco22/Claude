@@ -682,3 +682,10 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   3:30). NEXT: when r25-r28 and r30 report, start the assembly worker (r32) with assemble3.sh.
 - 2026-12-07 (119): r28 done: desert 471-625, 155/155 on claude/mx3-r28.
 - 2026-12-07 (120): r30 done: coldopen 71-140, 70/70 on claude/mx3-r30 (d390a27; edit f7a7b1f2bd = the committed edl_coldopen.json). Cold open fully rendered. Left: desert r25-r27.
+- 2026-12-07 (121, autopilot 11:10): 16/19 done (cold open complete, r30's edit hash = the committed EDL). Left:
+  desert r25 125/157, r26 117, r27 128 (~1 h). Desert middle checked in final frames (Anon close-ups, the Whale's
+  laugh, his green dissolve, the crystals glowing after): clean. The final wide (film 414-625, 8.8 s, last shot
+  before the closing) was weak: the lower half flat murky dune in shadow, the sky pale. No re-render: finish3
+  SEQ_FIX now takes (filter, first, last) per sequence; desert 414-end gets a graduated foreground darkening and
+  sunrise warmth in the sky (geq). Tested the whole chain on 3 frames: each fix touches only its own frames.
+  NEXT: start the assembly worker (assemble3.sh) when r25-r27 report.

@@ -43,7 +43,13 @@ SR = 48000
 # per-sequence corrections, applied only on that sequence's frames before the common grade
 SEQ_FIX = {
     # the Sky Docks rendered flat magenta (aero-system palette + sky); the script wants golden hour: magenta -> gold
-    'dogfight': 'colorchannelmixer=rr=1.0:rg=0.05:rb=0:gr=0.28:gg=0.8:gb=0:br=0:bg=0.12:bb=0.55',
+    'dogfight': [('colorchannelmixer=rr=1.0:rg=0.05:rb=0:gr=0.28:gg=0.8:gb=0:br=0:bg=0.12:bb=0.55', 0, None)],
+    # the desert's final wide (film frames 414-625): half the frame was flat murky dune in shadow and the sky pale;
+    # a graduated darkening of the foreground and a sunrise warmth in the sky put the eye on the crest
+    'desert': [("format=gbrp,geq="
+                "r='r(X,Y)*(1-0.55*clip((Y/H-0.5)/0.4,0,1))*(1+0.16*clip((0.5-Y/H)/0.5,0,1))':"
+                "g='g(X,Y)*(1-0.55*clip((Y/H-0.5)/0.4,0,1))*(1+0.04*clip((0.5-Y/H)/0.5,0,1))':"
+                "b='b(X,Y)*(1-0.5*clip((Y/H-0.5)/0.4,0,1))*(1-0.12*clip((0.5-Y/H)/0.5,0,1))'", 414, None)],
 }
 # first frames that show characters in their rest pose (T-pose) before the mocap blends in: hold the first clean
 # frame over them (a still at the head of a cut; no re-render)
@@ -81,8 +87,9 @@ def main():
             sys.exit('%s: %d of %d frames missing (first %s)' % (name, len(missing), n, missing[0]))
         h = SEQ_HOLD.get(name, 0)
         want = [want[h]] * h + want[h:]
-        if name in SEQ_FIX:
-            fixes.append("%s:enable='between(n,%d,%d)'" % (SEQ_FIX[name], len(files), len(files) + n - 1))
+        for flt, k0, k1 in SEQ_FIX.get(name, []):                      # (filter, first, last sequence frame)
+            k1 = n - 1 if k1 is None else k1
+            fixes.append("%s:enable='between(n,%d,%d)'" % (flt, len(files) + k0, len(files) + k1))
         files += want
         a = fx(E, SR)
         for c in E.get('cues', []):                                   # dialogue at its cue
