@@ -681,3 +681,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   on its own claude/mx3-rN branch. Dry run: 18 sequences, 6756 film frames, 281.5 s (4:41; the script planned
   3:30). NEXT: when r25-r28 and r30 report, start the assembly worker (r32) with assemble3.sh.
 - 2026-12-07 (119): r28 done: desert 471-625, 155/155 on claude/mx3-r28.
+- 2026-12-07 (120): r30 done: coldopen 71-140, 70/70 on claude/mx3-r30 (d390a27; edit f7a7b1f2bd = the committed edl_coldopen.json). Cold open fully rendered. Left: desert r25-r27.
