@@ -207,47 +207,45 @@ for k, (r, lo) in enumerate(order):
 print('COLD lamps out from %.2f to %.2f (%d)' % (T_OUT, t_last, len(order)))
 
 # ------------------------------------------------------------------------------------------------- rain
-bpy.ops.mesh.primitive_plane_add(size=1.0, location=(STOP.x - 3.0, STOP.y + 3.0, 14.0))
-em_r = bpy.context.object
-em_r.name = 'rain_emitter'
-for u in list(em_r.users_collection):
-    u.objects.unlink(em_r)
-c.objects.link(em_r)
-em_r.scale = (26.0, 40.0, 1.0)
-em_r.hide_render = True
-bpy.ops.mesh.primitive_cylinder_add(vertices=4, radius=0.007, depth=0.7, location=(0, 0, -60))
-drop = bpy.context.object
-drop.name = 'rain_drop'
-for u in list(drop.users_collection):
-    u.objects.unlink(drop)
-c.objects.link(drop)
+# two stacked slabs of thin streaks falling at 9 m/s and looping (deterministic at any frame: workers jump around)
+import bmesh  # noqa: E402
 rm = bpy.data.materials.new('rain')
 rm.use_nodes = True
 rb = rm.node_tree.nodes['Principled BSDF']
 rb.inputs['Base Color'].default_value = (0.8, 0.85, 0.9, 1)
-rb.inputs['Roughness'].default_value = 0.05
-rb.inputs['Transmission Weight'].default_value = 0.8
-rb.inputs['Emission Color'].default_value = (0.7, 0.75, 0.85, 1)
-rb.inputs['Emission Strength'].default_value = 0.6
-drop.data.materials.append(rm)
-drop.hide_render = True
-ps_mod = em_r.modifiers.new('rain', 'PARTICLE_SYSTEM')
-ps = ps_mod.particle_system.settings
-ps.count = 60000
-ps.frame_start, ps.frame_end = -60, fr(T1) + 30
-ps.lifetime = 60
-ps.emit_from = 'FACE'
-ps.normal_factor = -11.0                                   # straight down, fast
-ps.factor_random = 0.3
-ps.effector_weights.gravity = 0.0
-ps.render_type = 'OBJECT'
-ps.instance_object = drop
-ps.particle_size = 1.0
-ps.size_random = 0.4
-ps.use_rotations = True
-ps.rotation_mode = 'VEL'
-ps.use_dynamic_rotation = False
-em_r.show_instancer_for_render = False
+rb.inputs['Emission Color'].default_value = (0.75, 0.8, 0.9, 1)
+rb.inputs['Emission Strength'].default_value = 0.3
+rb.inputs['Alpha'].default_value = 0.35
+rm.blend_method = 'BLEND'
+SLAB = 12.0
+rng = random.Random(7)
+bm = bmesh.new()
+for _ in range(5000):
+    x = rng.uniform(STOP.x - 14, STOP.x + 3)
+    y = rng.uniform(STOP.y - 12, STOP.y + 13)
+    z = rng.uniform(0, SLAB)
+    ln, w = rng.uniform(0.3, 0.55), 0.0028
+    vs = [bm.verts.new(v) for v in ((x - w, y, z), (x + w, y, z), (x + w, y, z + ln), (x - w, y, z + ln))]
+    bm.faces.new(vs)
+    vs = [bm.verts.new(v) for v in ((x, y - w, z), (x, y + w, z), (x, y + w, z + ln), (x, y - w, z + ln))]
+    bm.faces.new(vs)
+rain_me = bpy.data.meshes.new('rain')
+bm.to_mesh(rain_me)
+bm.free()
+rain_me.materials.append(rm)
+FALL = SLAB / 9.0 * FPS                                    # frames to fall one slab
+for k in range(2):
+    ob = bpy.data.objects.new('rain_%d' % k, rain_me)
+    c.objects.link(ob)
+    ob.visible_shadow = False
+    for f, z in ((1, SLAB * k), (1 + FALL, SLAB * (k - 1))):
+        ob.location = (0, 0, z)
+        ob.keyframe_insert('location', index=2, frame=f)
+    fc = ob.animation_data.action.fcurves[0]
+    for kp in fc.keyframe_points:
+        kp.interpolation = 'LINEAR'
+    fc.modifiers.new('CYCLES')                             # the slabs swap seamlessly at each wrap (same mesh)
+    ob.cycles.use_motion_blur = False                      # (a wrap inside the shutter would smear 12 m)
 sc.frame_set(1)
 
 # --------------------------------------------------------------------------------------------------- render
@@ -273,7 +271,7 @@ for f in ecu:
     lens += shades.matrix_world @ Vector((ex[0], yf, ez)) / len(ecu)
 print('COLD head', tuple(round(v, 3) for v in head), 'lens', tuple(round(v, 3) for v in lens))
 SHOTS = [
-    shots_raid.S('jeanwhale', 0.0, T_FROST - 0.3, cam_at=(STOP.x + 0.5, STOP.y + 4.6, 1.45),
+    shots_raid.S('jeanwhale', 0.2, T_FROST - 0.3, cam_at=(STOP.x + 0.5, STOP.y + 4.6, 1.45),
                  cam_at1=(STOP.x + 0.4, STOP.y + 3.8, 1.5), look_at=(STOP.x, STOP.y - 0.6, 1.45), lens=35, fstop=2.8),        # he walks up, stops under the lamp
     shots_raid.S('jeanwhale', T_FROST - 0.3, T_EYE - 0.2,
                  cam_at=(lens.x - 0.05, lens.y + 1.2, lens.z - 0.02), cam_at1=(lens.x - 0.03, lens.y + 0.6, lens.z),

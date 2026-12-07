@@ -632,3 +632,13 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   rlfja0), not the outcome branch, so render3_worker.sh's `git push origin HEAD` aimed at the main branch (rejected
   only because it had moved on). Told r14-r28 to `git branch -m claude/mx3-rN` (r13 did it itself: 22/154 pushed).
   render3_worker.sh now refuses to run unless on a claude/mx3-r* branch and pushes HEAD:<that branch>.
+- 2026-12-07 (97, autopilot 05:10): sequence 0 and the end, first pass. scene3_coldopen.py (street3 night: Jeanphil
+  walks 3 m and stops under the lamp at y 6; the shades frost white from each lens rim (noise-ragged front keyed
+  2.9-4.2 s); an almond Whale eye with a glint opens in the left lens; j00; 15 lamps clack off far -> near 0.13 s
+  apart (each gets an emissive bulb keyed off with its light); rain = two looping slabs of 9000 streaks (a particle
+  system would need a baked cache for workers that jump to any frame), 211 film frames). cards3.py: the 2D title
+  (168 frames), closing cards (288; returning cast, NEW cards for Wojak/Giga/Moodeng/Liquidators, NOBODY HOLDS
+  ALONE., asset credits incl. the CC BY line and CMU mocap) and the post-credits black with o70 (168). sfx3
+  coldopen/title/closing/postcredits + far_voice (Mom muffled upstairs); finish3 WITH_COLD / WITH_END. Animatics 1-2
+  checked: walk too long (stopped at 7.2 s), camera behind a hydrant, the eye a disc (scaled the wrong axis), the ECU
+  on his nose -> all fixed. NEXT: rain check, bundle coldopen.blend, a worker for its 211 frames; collect frames.
