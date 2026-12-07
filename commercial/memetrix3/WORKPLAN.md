@@ -661,3 +661,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   is fully formed; if not, finish3 can lift it with a local curve on those frames). NEXT: same.
 - 2026-12-07 (107): r16 done: sellwall_b 162-323, 162/162 on claude/mx3-r16 (63058fd). sellwall_b complete (r15+r16).
 - 2026-12-07 (108): r20 done: sellwall_c 425-565, 141/141 on claude/mx3-r20 (365805c). sellwall_c complete (r17-r20).
+- 2026-12-07 (109): r31 done: coldopen 141-210, 70/70 on claude/mx3-r31.
