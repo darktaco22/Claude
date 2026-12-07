@@ -668,3 +668,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   auto-mode classifier error (no verdict, not a denial) -> messaged it to relaunch. NEXT: desert dust frames
   85-115 check; when all are in, the assembly worker.
 - 2026-12-07 (111): r24 done: sellwall_d 400-532, 133/133 on claude/mx3-r24.
+- 2026-12-07 (112): r22 done: sellwall_d 134-266, 133/133 on claude/mx3-r22 (136826c).
