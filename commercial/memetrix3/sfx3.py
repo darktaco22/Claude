@@ -632,3 +632,117 @@ def desert(E, sr=48000):
     if 'run' in H:
         put(tr, _steps(sr, 12, 5.5, seed=30, gain=0.25), film_time(E, H['run']), sr)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+# --------------------------------------------------------------------------------------- 0: the cold open
+def _frost(sr, dur, seed=80):
+    """Ice growing over glass: a rising fizz of tiny glassy ticks with a high whine under it."""
+    rng = np.random.default_rng(seed)
+    n = int(dur * sr)
+    a = np.zeros(n, np.float32)
+    t = np.arange(n) / sr
+    for s in np.sort(rng.integers(0, n - 600, int(dur * 260))):
+        dens = (s / n) ** 0.6
+        if rng.random() > dens:
+            continue
+        m = 500
+        f = rng.uniform(4000, 9000)
+        k = np.sin(2 * np.pi * f * np.arange(m) / sr) * np.exp(-np.arange(m) / rng.uniform(40, 120))
+        a[s:s + m] += k.astype(np.float32) * rng.uniform(0.1, 0.45)
+    whine = np.sin(2 * np.pi * (2400 + 900 * t / dur) * t) * (t / dur) ** 2 * 0.05
+    return (a + whine).astype(np.float32)
+
+
+def _lamp_off(sr, rng):
+    """A street lamp dying: a relay clack and the sodium buzz cut short."""
+    clack = _pitch(load('METLImpt_MetalHitSurface_OS_0%d' % rng.randint(1, 3), sr), rng.uniform(1.3, 1.7))[:int(0.25 * sr)]
+    t = np.arange(int(0.07 * sr)) / sr
+    buzz = (np.sign(np.sin(2 * np.pi * 120 * t)) * 0.15).astype(np.float32)
+    out = np.zeros(len(clack) + len(buzz), np.float32)
+    out[:len(buzz)] += buzz
+    out[len(buzz):len(buzz) + len(clack)] += clack * 0.7
+    return out
+
+
+def coldopen(E, sr=48000):
+    """0: rain on the street at night, the far city, his footsteps up to the lamp; the frost crawling over the
+    glass; a deep creepy swell as the Whale's eye opens; the lamps clacking off one by one, closer and louder."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 1.0) * sr)
+    tr = _rain_bed(E, sr, rain_gain=0.5, seed=81)[:n]
+    tr = np.concatenate([tr, np.zeros(max(0, n - len(tr)), np.float32)])
+    H = E['hits']
+    rng = random.Random(81)
+    ts = film_time(E, 0.0)
+    nst = max(1, int(H['stop'] * 1.8))
+    put(tr, _steps(sr, nst, 1.8, seed=82, gain=0.35), ts, sr)
+    tf = film_time(E, H['frost'])
+    put(tr, _frost(sr, 1.6), tf, sr, 0.5)
+    put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_02', sr), film_time(E, H['eye']), sr, 0.55)
+    put(tr, _pitch(load('DSGNDron_DroneCreepy_OS_02', sr), 0.8), film_time(E, H['eye']) - 0.3, sr, 0.35)
+    for k in range(H['out_n']):
+        t = film_time(E, H['out'] + k * H['out_dt'])
+        put(tr, _lamp_off(sr, rng), t, sr, 0.18 + 0.5 * k / max(1, H['out_n'] - 1))
+    return tr
+
+
+def title(E, sr=48000):
+    """0, the 2D titles: a low drone; the chart ticking as it draws; a falling whoosh as it sinks; the title's
+    chrome shimmer; a low boom for each letter of CAPITULATION (the last one biggest)."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 1.0) * sr)
+    tr = np.zeros(n, np.float32)
+    H = E['hits']
+    put(tr, _pitch(load('DSGNDron_DroneCreepy_OS_01', sr), 0.7), 0.0, sr, 0.3)
+    for t in np.arange(H['draw0'], H['draw1'], 0.09):                # ticker clicks while it draws
+        c = _chirp(sr, random.Random(int(t * 100)))
+        put(tr, c, float(t), sr, 0.05 + (0.04 if t > H['peak'] else 0.0))
+    put(tr, _pitch(load('SWSH_Swoosh_OS_04', sr), 0.45), H['sink0'], sr, 0.6)
+    put(tr, _tone(sr, (98, 147, 196, 294), 3.0, attack=0.4, decay=1.4, seed=91), H['title'], sr, 0.35)
+    put(tr, _frost(sr, 0.8, seed=92), H['title'] + 0.4, sr, 0.15)
+    for i, t in enumerate(H['lands']):
+        last = i == len(H['lands']) - 1
+        b = explosion(sr, dur=2.0 if last else 0.9, seed=93 + i)
+        b = np.convolve(b, np.ones(60) / 60, mode='same').astype(np.float32)   # deep, no crackle
+        put(tr, b, t, sr, 0.55 if last else 0.32)
+    t = np.arange(n) / sr
+    tr *= np.clip((H['end'] + 0.2 - t) / 0.5, 0, 1).astype(np.float32)
+    return tr
+
+
+def closing(E, sr=48000):
+    """Closing: a warm slow chord bed, a soft swell on each new card, a lift on the tagline; out with the fade."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 1.0) * sr)
+    tr = np.zeros(n, np.float32)
+    H = E['hits']
+    for k, ch in enumerate([(110, 165, 220, 277), (98, 147, 196, 247), (123, 185, 247, 311)]):
+        put(tr, _tone(sr, ch, 5.0, attack=1.0, decay=3.0, seed=95 + k), k * H['new'][0] * 0.9, sr, 0.5)
+    for t in H['new']:
+        put(tr, _pitch(load('SWSH_Swoosh_OS_02', sr), 0.6), t - 0.1, sr, 0.18)
+    put(tr, _tone(sr, (131, 196, 262, 330, 392), 6.0, attack=0.3, decay=2.6, seed=99), H['tag'], sr, 0.7)
+    put(tr, _tone(sr, (110, 165, 220, 277), 6.0, attack=1.2, decay=3.0, seed=100), H['cred'], sr, 0.5)
+    t = np.arange(n) / sr
+    tr *= np.clip((H['end'] - t) / 1.0, 0, 1).astype(np.float32)
+    return tr
+
+
+def postcredits(E, sr=48000):
+    """Post-credits: a dark room. A fridge hum and a clock; Mom yells from upstairs (the cue, filtered far away)."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 0.5) * sr)
+    t = np.arange(n) / sr
+    tr = (0.012 * (np.sin(2 * np.pi * 60 * t) + 0.4 * np.sin(2 * np.pi * 120 * t))).astype(np.float32)
+    for k in np.arange(0.3, n / sr, 1.0):                             # a wall clock
+        put(tr, _chirp(sr, random.Random(int(k))) * 0.3, float(k), sr, 0.08)
+    return tr
+
+
+def far_voice(v, sr):
+    """A voice from upstairs: muffled through the floor (low-passed), a short room echo, quieter."""
+    k = int(sr / 1600)
+    m = np.convolve(v, np.ones(k) / k, mode='same').astype(np.float32)
+    out = np.concatenate([m, np.zeros(int(0.25 * sr), np.float32)])
+    d = int(0.06 * sr)
+    out[d:d + len(m)] += 0.35 * m
+    return 0.75 * out

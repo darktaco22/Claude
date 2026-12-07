@@ -34,6 +34,10 @@ if os.environ.get('WITH_SELLWALL'):                                   # sequence
              ('sellwall_d', sfx3.sellwall_d)]
 if os.environ.get('WITH_DESERT'):                                     # sequence 7: the Crystal Desert
     SEQS.append(('desert', sfx3.desert))
+if os.environ.get('WITH_COLD'):                                       # 0: the cold open + the 2D titles, up front
+    SEQS[:0] = [('coldopen', sfx3.coldopen), ('title', sfx3.title)]
+if os.environ.get('WITH_END'):                                        # the closing cards + the post-credits button
+    SEQS += [('closing', sfx3.closing), ('postcredits', sfx3.postcredits)]
 FPS = 24
 SR = 48000
 
@@ -75,6 +79,8 @@ def main():
             if v.ndim > 1:
                 v = v.mean(axis=1)
             v = np.interp(np.linspace(0, len(v) - 1, int(len(v) * SR / r)), np.arange(len(v)), v).astype(np.float32)
+            if c.get('far'):                                          # Mom, upstairs
+                v = sfx3.far_voice(v, SR)
             s0 = int(k / FPS * SR)
             if s0 + len(v) > len(a):
                 a = np.concatenate([a, np.zeros(s0 + len(v) - len(a), np.float32)])
