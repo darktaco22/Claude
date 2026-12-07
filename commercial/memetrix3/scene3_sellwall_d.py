@@ -200,7 +200,7 @@ J = choreo.Fighter(jean, 'jeanwhale')
 # Anon: turns to watch the wall go, then walks over to Jeanphil
 A.play(0.0, 'stand_idle', at=(ANON_AT.x, ANON_AT.y), face=FACE_DOOR, speed=0.8)
 A.play(0.4, 'stand_idle', at=(ANON_AT.x, ANON_AT.y), face=FACE_WALL, speed=0.8, blend=0.6)
-ANON_GOAL = Vector((JW_END[0] + 0.15, JW_END[1] - 0.95, 0))
+ANON_GOAL = Vector((JW_END[0] + 0.2, JW_END[1] - 1.5, 0))   # he is bowed forward: his head is 0.6 m out
 t_arr = sellwall.run_to(A, T_WALK, (ANON_AT.x, ANON_AT.y), ANON_GOAL, move='walk', settle='stand_idle',
                         face_end=face_to(ANON_GOAL, JW_END))
 idle_until(A, t_arr + 0.1, (ANON_GOAL.x, ANON_GOAL.y), face_to(ANON_GOAL, JW_END), speed=0.8)

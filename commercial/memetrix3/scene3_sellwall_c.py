@@ -469,7 +469,7 @@ cues = [dict(id='a60', t=T_A60)] + [dict(id=k, t=T_E60 + 0.05 * n) for n, k in
 hits = dict(phone=T_PH, swipe=T_SWIPE, buy=T_BUY, brick1=T_B1, wojak=T_W, wave=T_WAVE, e60=T_E60, push=T_PUSH,
             push1=T_PUSH1)
 json.dump(dict(fps=24, scene_fps=30, shots=shots, frames=frames, tracks=tracks, eyes=dict(cine.EYES), frame_scale=1.0,
-               cues=cues, hits=hits), open(EDL, 'w'))
+               cues=cues, hits=hits, bids=fills, presses=sorted(T_PRESS.values())), open(EDL, 'w'))
 print('SW_C times', {k: round(v, 2) for k, v in dict(hits, a60=T_A60, end=T1).items()})
 print('EDL', EDL, 'film frames', len(frames), '(%.1f s)' % (len(frames) / 24))
 bpy.ops.wm.save_as_mainfile(filepath=OUT, compress=True)

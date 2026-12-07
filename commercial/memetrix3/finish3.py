@@ -29,6 +29,9 @@ if os.environ.get('WITH_CAPIT'):                                      # sequence
     SEQS.append(('capitulation', sfx3.capitulation))
 if os.environ.get('WITH_DOGFIGHT'):                                    # sequence 5: the Sky Docks dogfight
     SEQS.append(('dogfight', sfx3.dogfight))
+if os.environ.get('WITH_SELLWALL'):                                   # sequence 6: the Sell Wall
+    SEQS += [('sellwall', sfx3.sellwall), ('sellwall_b', sfx3.sellwall_b), ('sellwall_c', sfx3.sellwall_c),
+             ('sellwall_d', sfx3.sellwall_d)]
 FPS = 24
 SR = 48000
 

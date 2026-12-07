@@ -594,3 +594,11 @@ the checks below. Never ask the user to review intermediate work.
 - 2026-12-01: Fight engine complete enough to move on (skin contact, angled blows, 3-pass review). Fetched farm,
   street, HDRI and Exchange assets (fixed UA/paths). Started the Server Farm set (sets3.py) and its look-dev
   renders. Set up this plan and the hourly autopilot.
+
+(90) 2026-12-07: Sound for sequence 6: sfx3.sellwall / sellwall_b / sellwall_c / sellwall_d (hall bed: machine-room
+tone + a 49 Hz red hum; brick clunks; the 6b blows, the haymaker as a bass shockwave ringing the wall; 6c phone clicks,
+a green chord per bid brick, a swell under the wave, the push groan; 6d the collapse rumble + 60 brick landings +
+ember crackle, the whale's reversed boom and song, the dome's glass, a quiet chord under a61). finish3 WITH_SELLWALL.
+6c EDL now carries 'bids' (fill times) and 'presses'. 6d ANON_GOAL 1.5 m from the bowed Jeanphil; 6b/6c/6d
+rebuilding, 6d animatic 4 rendering.
+NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).

@@ -415,3 +415,161 @@ def dogfight(E, sr=48000):
     if 'clear' in H:
         put(tr, load('DSGNDron_DroneCreepy_OS_01', sr), film_time(E, H['clear'] + 0.3), sr, 0.4)
     return np.tanh(tr * 0.9).astype(np.float32)
+
+
+# ------------------------------------------------------------------------------------- sequence 6: the Exchange
+def _tone(sr, freqs, dur, attack=0.05, decay=1.5, seed=0):
+    """A soft synth chord (sines with a little detune and a slow tremolo): the green, the bids."""
+    t = np.arange(int(dur * sr)) / sr
+    rng = np.random.default_rng(seed)
+    a = np.zeros(len(t), np.float32)
+    for f in freqs:
+        for d in (-0.6, 0.0, 0.6):
+            a += np.sin(2 * np.pi * (f + d) * t + rng.uniform(0, 6.28)).astype(np.float32)
+    env = np.minimum(1.0, t / attack) * np.exp(-t / decay)
+    return (a / (3 * len(freqs)) * env * (0.85 + 0.15 * np.sin(2 * np.pi * 4.5 * t))).astype(np.float32)
+
+
+def _exchange_bed(E, sr, hum=0.35, seed=60):
+    """The Exchange: the machine-room tone of the hall, a low red hum under it (the Sell Wall)."""
+    fps = float(E.get('fps', 24))
+    n = int((len(E['frames']) / fps + 1.0) * sr)
+    tr = np.zeros(n, np.float32)
+    room = load('AMBInd_RoomToneMachineRoom_LOOP_01', sr)
+    for s0 in range(0, n, len(room)):
+        k = min(len(room), n - s0)
+        tr[s0:s0 + k] += room[:k] * 0.45
+    t = np.arange(n) / sr
+    tr += (hum * 0.12 * (np.sin(2 * np.pi * 49 * t) + 0.5 * np.sin(2 * np.pi * 98 * t))
+           * (0.8 + 0.2 * np.sin(2 * np.pi * 0.3 * t))).astype(np.float32)
+    return tr
+
+
+def _clunk(sr, rng):
+    """A brick of light sliding home: a hollow low knock with a metallic ring."""
+    a = load('METLImpt_MetalObjDrop_OS_0%d' % rng.randint(1, 2), sr)
+    b = load('FGHTImpt_Kick_OS_0%d' % rng.randint(1, 5), sr)
+    a = _pitch(a, 0.7)
+    out = np.zeros(max(len(a), len(b)), np.float32)
+    out[:len(a)] += 0.6 * a
+    out[:len(b)] += b
+    return out
+
+
+def sellwall(E, sr=48000):
+    """6a: the hall; each grey Wojak's brick sliding home with a hollow clunk (the wall growing)."""
+    tr = _exchange_bed(E, sr)
+    rng = random.Random(61)
+    for t in E.get('hits', {}).get('bricks', []):
+        put(tr, _clunk(sr, rng), film_time(E, t), sr, 0.55)
+        put(tr, load('DSGNImpt_ImpactCreepyReverb_OS_0%d' % rng.randint(1, 3), sr), film_time(E, t), sr, 0.12)
+    return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def sellwall_b(E, sr=48000):
+    """6b: the charge (running feet), Giga's catch (grinding stone, his effort), Moodeng's bite, the hook, the blade
+    through a brick (glass), the Whale's haymaker: a bass shockwave that rings the whole wall."""
+    tr = _exchange_bed(E, sr)
+    H = E.get('hits', {})
+    rng = random.Random(62)
+    put(tr, _steps(sr, 14, 6.5, seed=3, gain=0.5), film_time(E, 0.2), sr)
+    if 'tip' in H:
+        put(tr, _pitch(load('DSGNImpt_ImpactCreepyReverb_OS_01', sr), 0.6), film_time(E, H['tip']), sr, 0.4)
+    if 'hold' in H:
+        put(tr, load('CREAHmn_GiantEffort_OS_01', sr), film_time(E, H['hold'] - 0.1), sr, 0.5)
+        put(tr, load('METLImpt_MetalHitSurface_OS_01', sr), film_time(E, H['hold']), sr, 0.4)
+    if 'bite' in H:
+        put(tr, _growl(sr, 1.0, 3), film_time(E, H['bite'] - 0.4), sr, 0.35)
+        put(tr, load('FGHTImpt_PunchRegular_OS_02', sr), film_time(E, H['bite']), sr, 0.6)
+    if 'hook' in H:
+        put(tr, load('SWSH_Swoosh_OS_02', sr), film_time(E, H['hook'] - 0.2), sr, 0.7)
+        put(tr, load('FGHTImpt_PunchHarder_OS_02', sr), film_time(E, H['hook']), sr, 0.9)
+    if 'cut' in H:
+        put(tr, load('SWSH_Swoosh_OS_05', sr), film_time(E, H['cut'] - 0.15), sr, 0.8)
+        put(tr, load('GLASBrk_GlassBottleBreak_OS_01', sr), film_time(E, H['cut']), sr, 0.6)
+        put(tr, load('METLImpt_MetalObjDrop_OS_01', sr), film_time(E, H['cut'] + 0.5), sr, 0.4)
+    if 'hay' in H:
+        put(tr, load('SWSH_Swoosh_OS_03', sr), film_time(E, H['hay'] - 0.25), sr, 0.8)
+        put(tr, load('FGHTImpt_PunchHardest_OS_01', sr), film_time(E, H['hay']), sr, 1.2)
+        put(tr, explosion(sr, 2.6, seed=6), film_time(E, H['hay']), sr, 0.7)   # the bass shockwave
+        for k in range(8):                                                      # the wall rings, brick by brick
+            put(tr, _clunk(sr, rng), film_time(E, H['hay'] + 0.12 + k * 0.07), sr, 0.25 * (0.85 ** k))
+        put(tr, _steps(sr, 3, 4.0, seed=4, gain=0.35, heavy=True), film_time(E, H['hay'] + 0.5), sr)  # the slide
+    return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def sellwall_c(E, sr=48000):
+    """6c: the speech over the hall's hum; the phone (a click, the swipe, BUY: a green chord), every brick of bids
+    forming with a soft rising chime, the chord swelling as the wave goes through the crowd; the push: the red wall
+    groaning."""
+    tr = _exchange_bed(E, sr, hum=0.25)
+    H = E.get('hits', {})
+    rng = random.Random(63)
+    if 'phone' in H:
+        put(tr, load('UIClick_ScifiHightechConfirm_OS_01', sr), film_time(E, H['phone'] + 0.2), sr, 0.25)
+    if 'swipe' in H:
+        put(tr, _pitch(load('SWSH_Swoosh_OS_01', sr), 1.8), film_time(E, H['swipe']), sr, 0.35)
+    if 'buy' in H:
+        put(tr, load('UIMisc_Powerup_OS_01', sr), film_time(E, H['buy']), sr, 0.4)
+        put(tr, _tone(sr, (261.6, 329.6, 392.0), 3.5, decay=2.0, seed=1), film_time(E, H['buy']), sr, 0.35)
+    notes = (392.0, 440.0, 523.3, 587.3, 659.3, 784.0)
+    for k, t in enumerate(E.get('bids', [])):
+        put(tr, _tone(sr, (notes[k % len(notes)],), 0.9, attack=0.02, decay=0.35, seed=k), film_time(E, t), sr,
+            0.22)
+        put(tr, _clunk(sr, rng), film_time(E, t + 0.05), sr, 0.18)
+    if 'wave' in H:                                   # the swell under the wave, to the shout
+        dur = H.get('e60', H['wave'] + 4) - H['wave'] + 2.0
+        put(tr, _tone(sr, (196.0, 261.6, 329.6, 392.0), dur, attack=dur * 0.7, decay=dur * 3, seed=2),
+            film_time(E, H['wave']), sr, 0.4)
+    if 'push' in H:
+        put(tr, _pitch(load('DSGNDron_DroneCreepy_OS_01', sr), 0.7), film_time(E, H['push']), sr, 0.45)
+        put(tr, explosion(sr, 3.0, seed=7), film_time(E, H['push'] + 0.4), sr, 0.25)
+    return np.tanh(tr * 0.9).astype(np.float32)
+
+
+def sellwall_d(E, sr=48000):
+    """6d: Giga's shove; the Sell Wall goes over (a long rumble, hundreds of bricks landing, glass and stone), the
+    embers crackling; the whale tearing out (a deep reversed boom, then its song, a low pitched-down giant voice);
+    the dome bursting (glass); then the hall goes quiet for p60 / a61, one green chord under "Just you"."""
+    fps = float(E.get('fps', 24))
+    tr = _exchange_bed(E, sr, hum=0.3)
+    n = len(tr)
+    H = E.get('hits', {})
+    rng = random.Random(64)
+    nrng = np.random.default_rng(64)
+    # the red hum dies with the wall: fade the bed after the collapse
+    tc = film_time(E, H.get('collapse', 1.0)) or 1.0
+    t = np.arange(n) / sr
+    tr *= np.clip(1.0 - (t - tc - 1.0) / 4.0, 0.25, 1.0).astype(np.float32)
+    if 'shove' in H:
+        put(tr, load('CREAHmn_GiantEffort_OS_01', sr), film_time(E, H['shove'] - 0.2), sr, 0.55)
+    if 'collapse' in H:
+        tc = H['collapse']
+        put(tr, explosion(sr, 4.5, seed=8), film_time(E, tc), sr, 0.8)
+        for k in range(60):                               # bricks landing, thick then thinning
+            tk = tc + 0.4 + nrng.exponential(1.1)
+            put(tr, load(('FGHTImpt_Kick_OS_0%d' % rng.randint(1, 5)) if rng.random() < 0.6 else
+                         ('METLImpt_MetalObjDrop_OS_0%d' % rng.randint(1, 2)), sr), film_time(E, tk), sr,
+                rng.uniform(0.08, 0.25))
+        for k in range(10):
+            put(tr, load('GLASBrk_WindowPaneSmallBreak_OS_01', sr), film_time(E, tc + 0.5 + k * 0.33), sr, 0.12)
+        cr = (nrng.random(int(5.0 * sr)) < 0.0015) * nrng.standard_normal(int(5.0 * sr))   # embers crackling
+        put(tr, cr.astype(np.float32) * np.exp(-np.arange(len(cr)) / sr / 3.0).astype(np.float32),
+            film_time(E, tc + 1.2), sr, 0.25)
+    if 'tear' in H:
+        boom = explosion(sr, 2.0, seed=9)[::-1].copy()
+        put(tr, boom, film_time(E, H['tear'] - 1.9), sr, 0.4)
+        put(tr, _pitch(load('CREAHmn_GiantLaugh_OS_02', sr), 0.55), film_time(E, H['tear'] + 0.2), sr, 0.35)
+        song = _pitch(load('DSGNDron_DroneCreepy_OS_02', sr), 0.6)
+        put(tr, song, film_time(E, H['tear'] + 1.5), sr, 0.4)
+    if 'dome' in H:
+        put(tr, load('GLASBrk_WindowPaneSmallBreak_OS_01', sr), film_time(E, H['dome']), sr, 0.8)
+        put(tr, load('GLASBrk_GlassBottleBreak_OS_01', sr), film_time(E, H['dome'] + 0.08), sr, 0.6)
+        put(tr, explosion(sr, 2.5, seed=10), film_time(E, H['dome']), sr, 0.45)
+        for k in range(12):
+            put(tr, load('GLASBrk_WindowPaneSmallBreak_OS_01', sr), film_time(E, H['dome'] + 1.2 + k * 0.15), sr,
+                0.08)
+    if 'a61' in H:
+        put(tr, _tone(sr, (261.6, 329.6, 392.0, 523.3), 4.0, attack=0.8, decay=3.0, seed=3),
+            film_time(E, H['a61'] - 0.2), sr, 0.25)
+    return np.tanh(tr * 0.9).astype(np.float32)
