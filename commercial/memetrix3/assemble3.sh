@@ -56,7 +56,7 @@ WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL
 
 echo "== deliver"
 D=final
-rm -rf "$D" && mkdir -p "$D/sheets"
+rm -rf "$D/sheets" "$D"/memetrix3.mp4.part* && mkdir -p "$D/sheets"     # (final/qc/ is kept: it holds the QC report)
 python3 - "$ROOT" "$D/sheets" <<'EOF'
 import json, os, sys
 from PIL import Image, ImageDraw
