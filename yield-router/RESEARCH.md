@@ -2620,3 +2620,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### Lab 12-07 14:03
 - Question: is the learning gate ('lessons say trend watch buys lose') costing runners? It skipped Forever Laura 14 times today.
 - Shadow record (live exit rule): 63 lesson-blocked trend-watch signals over 49 coins averaged -13.1% (30% won); the 7 that were not blocked averaged +10.9% (57% won). The gate saves money. No change.
+
+### Cycle 12-07 15:33
+- No trades since 06:30. Short-term $888.70. Tracker ran 15:18.
+- Long-term: carry book $1,010.55 (+$1.89/day; today -$1.72, moved ZEC -> ANT-USDC hedged); operator $885.61 (today -$11.54, no new rotations since the 13:48 fix); unhedged +$11.53, unhedged_park +$7.08 (down ~$19 since 12:33 in ANT-USDC), fast_switch +$3.90, spread3 +$3.82, trend_lp +$3.45; SOL allocator $1,024.08 vs live SOL $398.11.
+- Crowd-phase table unchanged (no new buys).
+- Stop-check gap 66s again after the 13:52 restart: viral watch 34s then launch watch 32s, with no check inside launch watch (pump stream + theme_linker calls). Added stop checks before/after the pump stream read and before each linker call. Trader restarted.

@@ -603,9 +603,11 @@ def launch_watch(S):
     t0 = now()
     if t0 - S.get('launch_t', 0) < LAUNCH['every']: return
     S['launch_t'] = t0
+    _guard_tick()   # audit 12-07 15:33: 66s stop-check gaps (viral watch 34s then launch watch 32s with no check inside)
     try:
         import pump_stream; pump_stream.start(); snap = pump_stream.snapshot()
     except Exception: return
+    _guard_tick()
     S['pump_stream'] = dict(connected=snap['connected'], msgs=snap['msgs'], new=len(snap['new']), graduated=len(snap['graduated']), t=t0)
     try: AL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'topic_aliases.json')))
     except Exception: AL = {}
@@ -627,6 +629,7 @@ def launch_watch(S):
         for rank, tp, w in keys:
             if all(x in nw for x in w) or (len(w) > 1 and ''.join(w) in flat):
                 if not set(w) & set(words(tp)):        # alias-only (no topic word in the name): the linker must confirm it,
+                    _guard_tick()                      # the linker call can take seconds
                     try:                               # like the scan does ('Wrapped Coin' != Spotify Wrapped, 12-02)
                         import theme_linker
                         if not theme_linker.link([dict(mint=m, sym=v['sym'], name=v['name'])], [tp]).get(m): seen[m] = t0; break
