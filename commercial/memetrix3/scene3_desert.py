@@ -192,6 +192,12 @@ mul.operation = 'MULTIPLY'
 nt.links.new(ramp.outputs['Result'], mul.inputs[0])
 nt.links.new(dk.outputs[0], mul.inputs[1])
 nt.links.new(mul.outputs[0], vol.inputs['Density'])
+vol.inputs['Emission Color'].default_value = (0.95, 0.97, 1.0, 1.0)     # it glows a little: a bright streak, not a
+em_k = nt.nodes.new('ShaderNodeMath')                                    # grey one (its shadowed side faces camera)
+em_k.operation = 'MULTIPLY'
+em_k.inputs[1].default_value = 1.6
+nt.links.new(mul.outputs[0], em_k.inputs[0])
+nt.links.new(em_k.outputs[0], vol.inputs['Emission Strength'])
 nt.links.new(vol.outputs[0], nt.nodes['Material Output'].inputs['Volume'])
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1.0)
 comet = bpy.context.object

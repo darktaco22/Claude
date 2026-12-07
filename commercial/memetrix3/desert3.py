@@ -211,7 +211,7 @@ def build_crystal_desert(seed=31, glow_at=None, c=None):
         p = (15.0 * math.sin(a) + 4, 15.0 * math.cos(a) * 0.9, 0.0)
         name = 'Column_Regular' if k % 3 != 1 else 'Column_SmallBroken_01'
         place(name, p, rot_z=rng.uniform(0, 6.28), scale=1.6, c=c, tilt=(rng.uniform(-0.04, 0.04), 0.0))
-    for p, r, s in (((-11.0, 14.0, 0.0), 0.5, 2.2), ((9.0, -14.0, 0.0), -0.3, 1.8), ((-30.0, 40.0, 0.0), 1.2, 3.5)):
+    for p, r, s in (((-11.0, 14.0, 0.0), 0.5, 2.2), ((14.0, -11.0, 0.0), -0.3, 1.8), ((-30.0, 40.0, 0.0), 1.2, 3.5)):
         place('Arc', p, rot_z=r, scale=s, c=c)
     place('Platform_Stairs_01', (-14.0, -4.0, -0.3), rot_z=1.7, scale=1.3, c=c)
     place('Platform_03', (20.0, 2.0, -0.4), rot_z=0.2, scale=1.4, c=c)
@@ -239,6 +239,8 @@ def build_crystal_desert(seed=31, glow_at=None, c=None):
     for k in range(14):                                            # sand drifts against the ruins
         a = rng.uniform(0, 6.28)
         r = rng.uniform(12, 30)
+        if r * math.cos(a) < 0 and abs(r * math.sin(a)) < 12:          # keep the final wide's foreground clear
+            continue
         place('Dune_Sand', (r * math.sin(a), r * math.cos(a), -0.15), rot_z=rng.uniform(0, 6.28),
               scale=rng.uniform(1.5, 3.0), c=c)
     # sky and sun: sunrise behind the ridge
