@@ -57,7 +57,7 @@ T_SOLID = T_LAND + 0.3                                     # the Whale builds up
 T_ALAND = 3.3                                              # Anon lands
 T_H70 = 5.0
 T_A70 = T_H70 + VO['h70']['dur'] + 0.7
-T_CROWD = T_A70 - 2.4                                      # the crowd starts up the back slope (unseen)
+T_CROWD = T_A70 - 1.2                                      # the crowd starts up the back slope: they crest during the next shots
 T_LAUGH = T_A70 + VO['a70']['dur'] + 2.4                    # after the long look
 T_DUST = T_LAUGH + 1.6
 T_GLOW = T_DUST + 0.6
@@ -109,7 +109,7 @@ sc = bpy.context.scene
 FRONT = ('michi', 'giga', 'swordcat', 'wojak')
 CREW = ('slerf', 'mensa', 'toshi', 'moodeng')
 CROWD = ('pepe', 'popcat', 'pnut', 'chillguy', 'bonk', 'floki', 'pudgy', 'apu', 'goat', 'thisisfine', 'walter',
-         'pippin', 'mitch', 'troll', 'lmao', 'cate', 'dope')
+         'pippin', 'mitch', 'troll', 'lmao', 'dope')     # (cate: stray verts stretch 24 m when posed)
 names = ['zcat_rig', 'whale_rig'] + [n + '_rig' for n in FRONT + CREW + CROWD]
 keep = [bpy.data.objects[n] for n in names]
 for ob in list(sc.objects):
@@ -458,22 +458,22 @@ mi_head = at_t(bpy.data.objects['michi_rig'], 'Head', T_M70)
 print('DESERT whale head', tuple(round(v, 2) for v in wh_head), 'anon head', tuple(round(v, 2) for v in an_head))
 R = Vector((0, CREST, gz(0, CREST)))
 SHOTS = [
-    shots_raid.S('whale', 0.0, T_ALAND - 0.6, cam_at=(7.0, -20.0, 1.2), cam_at1=(6.0, -19.0, 1.3),
-                 look_at=(0.0, 6.0, 7.0), lens=16, fstop=8.0, slow=[(T_LAND, 0.5, 0.4)]),   # the comet comes down
+    shots_raid.S('whale', 0.0, T_ALAND - 0.6, cam_at=(9.0, -5.0, 1.4), cam_at1=(8.6, -4.6, 1.5),
+                 look_at=(-2.0, 10.0, 9.0), lens=16, fstop=8.0, slow=[(T_LAND, 0.5, 0.4)]),   # the comet comes down
     shots_raid.S('anon', T_ALAND - 0.6, T_H70 - 0.2, cam_at=(1.8, ANON_AT.y + 3.0, 0.35),
                  look_at=(ANON_AT.x, ANON_AT.y, 0.75), lens=22, fstop=4.0,
                  slow=[(T_ALAND, 0.5, 0.25)]),                              # he lands, the Whale behind him
-    shots_raid.S('anon', T_H70 - 0.2, T_A70 - 0.2, cam_at=(1.6, ANON_AT.y - 2.6, 1.0),
-                 look_at=(wh_head.x, wh_head.y, wh_head.z - 1.0), lens=24, fstop=5.6),   # "One small cat."
+    shots_raid.S('anon', T_H70 - 0.2, T_A70 - 0.2, cam_at=(1.3, ANON_AT.y - 1.9, 0.7),
+                 look_at=(wh_head.x, wh_head.y, wh_head.z - 2.0), lens=20, fstop=5.6),   # "One small cat."
     shots_raid.S('anon', T_A70 - 0.2, T_A70 + VO['a70']['dur'] + 0.5,
-                 cam_at=(an_head.x + 0.35, an_head.y + 1.4, an_head.z - 0.1),
-                 look_at=(an_head.x, an_head.y, an_head.z - 0.12), lens=40, fstop=2.8),    # "Never alone."
+                 cam_at=(an_head.x + 0.4, an_head.y + 1.6, an_head.z + 0.15),
+                 look_at=(an_head.x, an_head.y, an_head.z + 0.22), lens=35, fstop=2.8),    # "Never alone."
     shots_raid.S('anon', T_A70 + VO['a70']['dur'] + 0.5, T_LAUGH - 0.3, cam_at=(2.6, ANON_AT.y + 5.5, 1.4),
                  cam_at1=(2.4, ANON_AT.y + 5.0, 1.5), look_at=(0.0, CREST, R.z + 1.2), lens=24, fstop=5.6),  # the crowd
     shots_raid.S('whale', T_LAUGH - 0.3, T_DUST + 2.6, cam_at=(6.0, ANON_AT.y + 1.0, 2.0),
                  look_at=(0.0, WHALE_AT.y, 6.0), lens=20, fstop=8.0),        # he laughs; he blows away
-    shots_raid.S('michi', T_DUST + 2.6, T1, cam_at=(9.0, 12.0, 1.6), cam_at1=(7.5, 9.0, 1.8),
-                 look_at=(0.0, CREST, R.z + 1.0), lens=22, fstop=8.0),       # the ridge against the sunrise
+    shots_raid.S('michi', T_DUST + 2.6, T1, cam_at=(3.0, -3.0, 1.1), cam_at1=(2.4, -5.0, 1.3),
+                 look_at=(0.0, CREST, R.z + 1.1), lens=24, fstop=8.0),       # the ridge against the sunrise
 ]
 cine.EYES.update({'anon': 1.24, 'whale': 7.0})
 cine.FRAME_SCALE = 1.0

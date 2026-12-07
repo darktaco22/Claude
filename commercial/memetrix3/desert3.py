@@ -138,7 +138,7 @@ def crystal_mat(name, colour, glow_at=None, glow_green=(0.05, 1.0, 0.2)):
     nt.links.new(k2.outputs[0], b.inputs['Emission Strength'])
     keys = [(1, 0.0, 0.25)]
     if glow_at:
-        keys += [(glow_at[0], 0.0, 0.25), (glow_at[1], 1.0, 2.2)]
+        keys += [(glow_at[0], 0.0, 0.25), (glow_at[1], 1.0, 0.9)]
     for f, g, e in keys:
         mix.inputs['Fac'].default_value = g
         mix.inputs['Fac'].keyframe_insert('default_value', frame=f)
