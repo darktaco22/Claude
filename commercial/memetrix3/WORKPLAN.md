@@ -692,3 +692,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (122, autopilot 12:10): desert r25 143/157, r26 133/157, r27 145/157 (all pushing within the last 25 min). Everything else rendered. NEXT: assembly worker r32 (assemble3.sh) when they report.
 - 2026-12-07 (123): r25 done: desert 0-156, 157/157 on claude/mx3-r25 (9f26d52).
 - 2026-12-07 (124): r27 done: desert 314-470, 157/157 on claude/mx3-r27. Only r26 (desert 157-313) left.
+- 2026-12-07 (125, autopilot 13:10): only r26 left (desert 157-313: 144/157, last push 12:46, ~35 min). NEXT: assembly worker r32 on its WORKER-DONE.
