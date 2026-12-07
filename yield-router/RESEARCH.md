@@ -2603,3 +2603,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-07 lab 11:03
 - False link: runner sweep linked MEME ('A Meme Coin', +211% 6h) to news because news_hits reduced the name to 'a meme' and 4 headlines contained 'a meme coin'. Fix: live_paper.news_hits also drops a/an/of/meme/memes/memecoin and returns 0 for an empty name (owner rule: generic words never match alone). Test: A Meme Coin 4 -> 0; Fiona the Hippo 47, Official Grand Theft Auto VI 31, Groktimus 2 unchanged. Kept; live_paper restarted.
 - Long-term turned up after SOL rose: unhedged +$9.09, trend_lp +$5.40, unhedged_park +$4.00, spread3 +$1.63; operator -$11.99 (churn fixed 10:48). No trades since 06:30.
+
+### Cycle 12-07 12:33
+- No trades since Lucy 06:30; trader up (restarted 11:03), tracker last ran 11:39 (no dispatch).
+- Crowd-phase table unchanged (crowd 18 trades, 17% won, -$139.94; pre-fix topic ages, no proposal yet).
+- 'news: a meme coin' still shows in trend-watch skips: a sweep link stored before the 11:03 news_hits fix (state in live_paper.json); it is blocked (liquidity) and will age out. New links use the fixed check.
+- Long-term: carry book +$2.64/day; unhedged +$11.88, unhedged_park +$10.76, fast_switch +$4.70, spread3 +$3.79, trend_lp +$3.55; operator $895.19 (attention farm holds ZEC-USDC, no switches since the 10:48 pay_h rule).
+- No change: not enough new evidence. Replay skipped (lean cycle).
