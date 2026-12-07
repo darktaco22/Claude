@@ -2632,3 +2632,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### Lab 12-07 17:03
 - No new runners/trades to explain since 14:03. Pool fee spikes: ANT-USDC, SOL-USDC, MU-USDC; both 5-min farms are already in ANT-USDC (the biggest). MU pays ~1/8 of ANT, correctly skipped. Day: fast farm -$56.14, operator 5m -$33.52, mostly the switching before the 10:48/13:48 fixes. No change.
+
+### Cycle 12-07 18:33
+- No trades since 06:30; short-term $874.50 (open positions drifting). Tracker ran 17:41.
+- Long-term: carry book $1,014.76 (+$2.60/day); operator $883.90; unhedged +$11.36, unhedged_park +$6.40, fast_switch +$4.22, spread3 +$3.63, trend_lp +$3.40; SOL allocator $1,018.08 vs live SOL $413.03. Crowd table unchanged.
+- Stop-check gap 75s: 'scan apply' took 27s, mostly the hourly theme_linker call on today's runners and the trend labeller, with no check inside. Added stop checks around both. Trader restarted.

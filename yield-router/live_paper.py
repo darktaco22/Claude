@@ -1229,7 +1229,9 @@ def scan(S, pre=None):
             run_ = [dict(mint=r['mint'], sym=r.get('sym') or '?', name=r.get('name') or '') for r in RP.todays_runners()][:30]
             tps = [dict(topic=t['topic'], sources=t.get('sources', [])) for t in nar['topics'][:40]]
             st0 = stems([t['topic'] for t in nar['topics'][:25]])
+            _guard_tick()   # audit 12-07 18:33: 75s stop-check gaps; scan apply took 27s (this linker call) with no check
             hits = TL.link([c for c in run_ if not theme_of(c['name'], c['sym'], st0)], tps)
+            _guard_tick()
             for c in run_:
                 th = theme_of(c['name'], c['sym'], st0) or (hits.get(c['mint']) or [None])[0]
                 if th and (c['name'] or c['sym']).strip().lower() not in S['leaders']: lead(S, c['sym'], c['name'] or c['sym'], th)
@@ -1243,7 +1245,9 @@ def scan(S, pre=None):
     S['sched'] = {t['topic']: t['event']['date'] for t in nar['topics'][:40] if t.get('event')}   # topics with an event in 72h
     try:                                                # real trend vs noise (owner 12-02): confirmed / rising / fading / noise
         import trend_pulse as TP
+        _guard_tick()
         S['topic_states'] = {t['topic']: t['state'] for t in TP.label([dict(t) for t in nar['topics'][:40]])}
+        _guard_tick()
     except Exception:
         event(S, 'trend states error: ' + traceback.format_exc().strip().splitlines()[-1])
     TF = S.setdefault('topic_first', {})                # when each topic first appeared: 'as soon as it sees news' (owner 12-02)
