@@ -674,3 +674,9 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (115): r21 done: sellwall_d 0-133, 134/134 on claude/mx3-r21 (abe6aed). sellwall_d complete (r21-r24).
 - 2026-12-07 (116): r13 done: sellwall 0-153, 154/154 on claude/mx3-r13 (31e2d4c). Sequence 6 (sellwall a-d) fully rendered.
 - 2026-12-07 (117): desert dust check closed: by frame 80 the dust has cleared (Anon's landing shot, low dutch angle, the candle's green glow on the sand reads well). No fix needed. Remaining: desert r25-r28 102-135/157, coldopen r30 52/70.
+- 2026-12-07 (118, autopilot 10:10): 14/19 workers done (sequence 6 complete). Left: desert r25-r28 (102-135/157),
+  coldopen r30 (52/70). assemble3.sh written for the fresh assembly session: frames3/ from every claude/mx3-r*
+  branch (oldest head first, newest render wins), fetch_assets sound (checked: the same 54 files as here), cards3
+  2D parts, finish3 with every flag, contact sheets per sequence + the mp4 in 90 MB parts committed under final/
+  on its own claude/mx3-rN branch. Dry run: 18 sequences, 6756 film frames, 281.5 s (4:41; the script planned
+  3:30). NEXT: when r25-r28 and r30 report, start the assembly worker (r32) with assemble3.sh.
