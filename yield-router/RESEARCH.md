@@ -2640,3 +2640,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ### Audit 12-07 19:48
 - Clean. The stop-check gap MED is gone after the 18:33 scan-apply checks; the operator churn MED has aged out (no switches since 13:17). Only the 12-06 operator -$39.27 HIGH remains (zone trades, paused, plus churn; both handled). No errors in the last 300 events. Watchdogs fine (tracker 18:54).
+
+### Lab 12-07 20:03
+- Only new runner link: QTC 'Quantus' (+1454% 6h, 'quantum', launched 19:34): it rugged to $1.1k mcap / $71 liquidity; never bought (correct). 'quantum' copies QSOL and QSHIELD were blocked by liquidity and organic-buy checks. No change.
