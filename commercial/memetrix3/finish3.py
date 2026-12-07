@@ -45,6 +45,9 @@ SEQ_FIX = {
     # the Sky Docks rendered flat magenta (aero-system palette + sky); the script wants golden hour: magenta -> gold
     'dogfight': 'colorchannelmixer=rr=1.0:rg=0.05:rb=0:gr=0.28:gg=0.8:gb=0:br=0:bg=0.12:bb=0.55',
 }
+# first frames that show characters in their rest pose (T-pose) before the mocap blends in: hold the first clean
+# frame over them (a still at the head of a cut; no re-render)
+SEQ_HOLD = {'sellwall_b': 6, 'sellwall_c': 3}
 
 GRADE = ','.join([
     'scale=1920:1080:flags=lanczos',
@@ -76,6 +79,8 @@ def main():
         missing = [p for p in want if not os.path.exists(p)]
         if missing:
             sys.exit('%s: %d of %d frames missing (first %s)' % (name, len(missing), n, missing[0]))
+        h = SEQ_HOLD.get(name, 0)
+        want = [want[h]] * h + want[h:]
         if name in SEQ_FIX:
             fixes.append("%s:enable='between(n,%d,%d)'" % (SEQ_FIX[name], len(files), len(files) + n - 1))
         files += want

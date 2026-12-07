@@ -644,3 +644,9 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   SEQ_FIX: a colorchannelmixer applied with enable='between(n,a,b)' to the dogfight's frames only (tested: only those
   frames change; magenta sky -> warm gold, station rings keep a little pink). NEXT: collect frames, assemble.
 - 2026-12-07 (100): r23 done: sellwall_d 267-399, 133/133 on claude/mx3-r23 (dfea25e).
+- 2026-12-07 (101, autopilot 07:10): workers: sellwall 50-85%, desert ~32%, coldopen ~45%; r23 done. Looked at 36
+  final frames pulled from the worker branches (gh api raw, no clone): coldopen, desert, sellwall a-d read clean
+  EXCEPT rest-pose T-poses at the head of two sequences: sellwall_b frames 0-5 (the grey runner, arms straight
+  out) and sellwall_c frames 0-2 (the grey crowd). No re-render: finish3 SEQ_HOLD holds the first clean frame over
+  them (6 and 3 frames at the head of a cut). Root cause for any future rebuild: those scenes start their mocap at
+  t=0 with a blend from rest; start the clips before 0 instead. NEXT: collect, assemble in a fresh worker session.
