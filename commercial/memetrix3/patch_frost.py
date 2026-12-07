@@ -28,18 +28,29 @@ def math(op, a, bb, cc=None, clamp=False):
 
 
 soft = math('DIVIDE', math('SUBTRACT', dn, front), 0.12, clamp=True)         # 0 at the front, 1 a little behind it
-vor = N.new('ShaderNodeTexVoronoi')                                           # ice crystals
+d = dn.node.inputs[2].links[0].from_socket                                   # lens distance, 1 at the rim
+inlens = math('LESS_THAN', d, 1.02)                                           # the bridge and arms stay black
+warp = N.new('ShaderNodeTexNoise')                                            # bend the crystal cells into feathers
+warp.inputs['Scale'].default_value = 140.0
+warp.inputs['Detail'].default_value = 3.0
+L.new(tc.outputs['Object'], warp.inputs['Vector'])
+wv = N.new('ShaderNodeMixRGB')
+wv.blend_type = 'LINEAR_LIGHT'
+wv.inputs['Fac'].default_value = 0.012
+L.new(tc.outputs['Object'], wv.inputs['Color1'])
+L.new(warp.outputs['Color'], wv.inputs['Color2'])
+vor = N.new('ShaderNodeTexVoronoi')                                           # ice crystals: fine, thin bright seams
 vor.feature = 'DISTANCE_TO_EDGE'
-vor.inputs['Scale'].default_value = 240.0
+vor.inputs['Scale'].default_value = 520.0
 vor.inputs['Randomness'].default_value = 1.0
-L.new(tc.outputs['Object'], vor.inputs['Vector'])
-edge = math('SUBTRACT', 1.0, math('DIVIDE', vor.outputs['Distance'], 0.09, clamp=True), clamp=True)
-fine = N.new('ShaderNodeTexNoise')
-fine.inputs['Scale'].default_value = 900.0
-fine.inputs['Detail'].default_value = 4.0
+L.new(wv.outputs[0], vor.inputs['Vector'])
+edge = math('SUBTRACT', 1.0, math('DIVIDE', vor.outputs['Distance'], 0.04, clamp=True), clamp=True)
+fine = N.new('ShaderNodeTexNoise')                                            # milky, uneven ice
+fine.inputs['Scale'].default_value = 260.0
+fine.inputs['Detail'].default_value = 6.0
 L.new(tc.outputs['Object'], fine.inputs['Vector'])
-shade = math('ADD', math('MULTIPLY_ADD', fine.outputs['Fac'], 0.5, 0.15), math('MULTIPLY', edge, 0.75))
-amt = math('MULTIPLY', soft, shade)                                           # how much frost at this point
+shade = math('ADD', math('MULTIPLY_ADD', fine.outputs['Fac'], 0.7, 0.1), math('MULTIPLY', edge, 0.35))
+amt = math('MULTIPLY', math('MULTIPLY', soft, shade), inlens)                 # how much frost at this point
 L.new(math('MULTIPLY', amt, 2.4), b.inputs['Emission Strength'])
 tint = N.new('ShaderNodeMixRGB')                                              # milky blue, crystal edges white
 tint.inputs['Color1'].default_value = (0.55, 0.72, 1.0, 1)
@@ -66,15 +77,15 @@ im = bpy.data.materials.new('whale_iris')
 im.use_nodes = True
 it = im.node_tree
 ib = it.nodes['Principled BSDF']
-ib.inputs['Base Color'].default_value = (0.05, 0.12, 0.25, 1)
-ib.inputs['Emission Color'].default_value = (0.25, 0.6, 1.0, 1)
+ib.inputs['Base Color'].default_value = (0.005, 0.01, 0.02, 1)               # dark and cold, not a cartoon eye
+ib.inputs['Emission Color'].default_value = (0.08, 0.3, 0.75, 1)
 itc = it.nodes.new('ShaderNodeTexCoord')
 vl = it.nodes.new('ShaderNodeVectorMath')
 vl.operation = 'LENGTH'
 it.links.new(itc.outputs['Object'], vl.inputs[0])
 rim = it.nodes.new('ShaderNodeMapRange')                                     # bright near the pupil, dark at the rim
 rim.inputs['From Min'].default_value, rim.inputs['From Max'].default_value = 0.35, 1.0
-rim.inputs['To Min'].default_value, rim.inputs['To Max'].default_value = 3.0, 0.4
+rim.inputs['To Min'].default_value, rim.inputs['To Max'].default_value = 2.2, 0.0
 it.links.new(vl.outputs['Value'], rim.inputs['Value'])
 it.links.new(rim.outputs['Result'], ib.inputs['Emission Strength'])
 iris.data.materials.clear()
