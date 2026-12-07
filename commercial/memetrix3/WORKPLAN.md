@@ -651,3 +651,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   them (6 and 3 frames at the head of a cut). Root cause for any future rebuild: those scenes start their mocap at
   t=0 with a blend from rest; start the clips before 0 instead. NEXT: collect, assemble in a fresh worker session.
 - 2026-12-07 (102): r19 done: sellwall_c 284-424, 141/141 on claude/mx3-r19 (5c145aa).
+- 2026-12-07 (103): r15 done: sellwall_b 0-161, 162/162 on claude/mx3-r15 (304f2a3).
