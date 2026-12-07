@@ -643,3 +643,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   renders, not the grade (script: golden hour). Re-rendering 531 frames = ~22 worker-hours, so finish3 gets
   SEQ_FIX: a colorchannelmixer applied with enable='between(n,a,b)' to the dogfight's frames only (tested: only those
   frames change; magenta sky -> warm gold, station rings keep a little pink). NEXT: collect frames, assemble.
+- 2026-12-07 (100): r23 done: sellwall_d 267-399, 133/133 on claude/mx3-r23 (dfea25e).
