@@ -45,6 +45,7 @@ fi
 for d in "$ROOT"/*/; do echo "  $(basename "$d"): $(ls "$d" | wc -l)"; done
 
 echo "== sounds"
+python3 -c "import soundfile" 2>/dev/null || pip install -q soundfile      # finish3 reads the voice wavs with it
 python3 fetch_assets.py sound
 
 echo "== 2D parts"

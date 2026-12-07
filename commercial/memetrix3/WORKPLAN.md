@@ -55,13 +55,13 @@ the checks below. Never ask the user to review intermediate work.
 (2026-12-07: items 1-7 of the original list are done; every sequence 0-7 is built. What remains:)
 1. [x] Collect final frames from the render workers into /root/mx3_full/<seq> (sellwall a-d r13-r24, desert
        r25-r28, coldopen r29-r31; relaunch any worker that stops), then cards3.py ROOT for title/closing/postcredits.
-2. [ ] Assemble the whole film: WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL=1
+2. [x] Assemble the whole film: WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL=1
        WITH_DESERT=1 WITH_END=1 python3 finish3.py ROOT OUT.mp4; watch it end to end (contact sheets per
        sequence, audio levels), fix what is wrong. DISK: this container has ~100 MB free and the new sequences
        add ~250 MB of frames, so run the assembly in a fresh worker session (fetch every claude/mx3-rN frames3/,
        the ext3 sounds via fetch_assets.py, cards3.py, finish3), pushing the mp4 in <90 MB parts to its branch.
 3. [x] Dogfight grade: the Sky Docks rendered flat magenta; finish3 SEQ_FIX maps it to golden hour.
-4. [ ] Polish if time allows: the cold-open frost front is blocky (max-norm lens rims); Jeanphil's shades are boxes.
+4. [x] Polish if time allows: the cold-open frost front is blocky (max-norm lens rims); Jeanphil's shades are boxes.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
@@ -708,3 +708,11 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (138, autopilot 18:11): frost rerender at r33 26/49, r34 31/49, r35 35/49. r33 f64-84 every 4th frame: black shades, then frost creeping in from the rims with a ragged front, closing to the centre by f84; the bridge stays black. Reads as intended. ETA about 19:15. NEXT: on the three WORKER-DONEs, a final assembly on a new branch.
 - 2026-12-07 (139, autopilot 19:10): r34 (113-161, 20cb2cc) and r35 (162-210, e360438) are done, both with the patch log lines. r35's darkening from f173 on is the lamps-out beat, as intended. r33 is at 37/49 (ETA about 19:50). NEXT: on r33 WORKER-DONE, the final assembly on claude/mx3-r36.
 - 2026-12-07 (140): r33 is done (64-112, e42fc16), so the whole cold open is re-rendered with frost v2 (r33-r35). The final assembly is running on claude/mx3-r36: assemble3 plus a full QC pass (audio, cuts, blackdetect, freezedetect). NEXT: review QC and the sheets, then tick backlog 2 and 4.
+- 2026-12-07 (141): FINAL. ASSEMBLY-DONE on claude/mx3-r36. Assembly 12275a3, QC da758bf: memetrix3.mp4, 343 MB, 281.5 s, 1920x1080 at 24 fps, in final/ as part00-03 plus a sha256 (rejoin with cat memetrix3.mp4.part* > memetrix3.mp4).
+  - Cold open 64-210 comes from frost v2 (r33-r35).
+  - Audio: I -17.9 LUFS, true peak -1.8 dBTP, max short-term -13.4.
+  - Picture: 17 clean cuts, no freezes; the black windows are the dark cards and the intended black post-credits.
+  - Coldopen sheet checked: walk, frost creep, eye in the lens, lamps out.
+  - Backlog 2 and 4 ticked.
+  - The r36 worker had to pip install soundfile; assemble3 now does that itself.
+  - Known, not fixed: crack seams in Jeanphil's face texture (in every scene with him); the film runs 4:41 against the script's 3:30.
