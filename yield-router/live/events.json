@@ -1,14 +1,19 @@
 {
- "t": 1796671855.8203979,
+ "t": 1796683107.5583847,
  "events": [
   {
-   "topic": "Lutnick Nvidia testimony",
-   "event": "Commerce Secretary Lutnick testifies at public hearing on Nvidia",
-   "date": "2026-12-17"
+   "topic": "Zoe Hyman celebration",
+   "event": "Zoe Fest celebration of life, Charleston, 5-10 p.m.",
+   "date": "2026-12-13"
   },
   {
-   "topic": "The Black List 2026",
-   "event": "The Black List 2026 list drops with Golden Globe presenters",
+   "topic": "Parental rights case",
+   "event": "Supreme Court oral arguments on Washington runaway youth law",
+   "date": "2026-12-07"
+  },
+  {
+   "topic": "Arizona voting laws",
+   "event": "Supreme Court arguments on Arizona proof-of-citizenship voting laws",
    "date": "2026-12-08"
   }
  ]

@@ -534,6 +534,7 @@ def runner_sweep(S):
             for q in [name] + social_terms(m):          # the coin's single-word name is no news link ('Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
                 if len(''.join(core)) < 4 or (q == name and len(core) < 2): continue   # 'Wrapped Inu' = 'wrapped' alone (12-02); its social search term is
+                _guard_tick()                            # audit 12-07 22:48: 63s gaps; each news lookup is a web call
                 n_news, head = news_hits(q)
                 if n_news >= 3:
                     topic = f"news: {q.lower()}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"
