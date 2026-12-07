@@ -667,3 +667,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   r30 (coldopen 71-140) stalled at 42/70 since 07:25: its run exited 3 and every relaunch hit a transient
   auto-mode classifier error (no verdict, not a denial) -> messaged it to relaunch. NEXT: desert dust frames
   85-115 check; when all are in, the assembly worker.
+- 2026-12-07 (111): r24 done: sellwall_d 400-532, 133/133 on claude/mx3-r24.
