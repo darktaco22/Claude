@@ -206,7 +206,7 @@
      "short": 1.8953291952190252,
      "margin": 64.59663832643213,
      "hedge": 0.666667,
-     "last_px": 59.467,
+     "last_px": 59.237,
      "liqs": 0,
      "moves": 4
     },
@@ -266,7 +266,7 @@
      "short": 0.05034005183769008,
      "margin": 23.82457681783343,
      "hedge": 0.666667,
-     "last_px": 739.79,
+     "last_px": 742.35,
      "liqs": 0,
      "moves": 3
     },
@@ -324,7 +324,7 @@
      "short": 12054.662440691893,
      "margin": 14.106385669250031,
      "hedge": 0.666667,
-     "last_px": 0.002329,
+     "last_px": 0.002328,
      "liqs": 0,
      "moves": 4
     },
@@ -357,7 +357,7 @@
      "short": 139.81085593788404,
      "margin": 12.934082034340562,
      "hedge": 0.666667,
-     "last_px": 0.20189,
+     "last_px": 0.20175,
      "liqs": 0,
      "moves": 4
     },
@@ -1756,6 +1756,17 @@
     119.62,
     121.23,
     155.66
+   ],
+   [
+    1796677200,
+    1204.78,
+    113.37,
+    169.68,
+    113.89,
+    411.45,
+    119.55,
+    120.99,
+    155.86
    ]
   ],
   "events": [
@@ -1886,13 +1897,13 @@
   ],
   "_view": {
    "spot": {
-    "SOL": 59.41,
-    "NEET": 0.01977,
-    "ZEC": 741.17,
-    "USELESS": 0.08063,
-    "PUMP": 0.002335,
-    "JUP": 0.2025,
-    "STONK": 0.04757
+    "SOL": 59.24,
+    "NEET": 0.01974,
+    "ZEC": 741.32,
+    "USELESS": 0.08012,
+    "PUMP": 0.00232,
+    "JUP": 0.2013,
+    "STONK": 0.04748
    },
    "rate": {
     "apy": 0.0351003,
@@ -1900,15 +1911,15 @@
     "ts": 1796678509.945059
    },
    "vals": {
-    "SOL": 412.27175103417756,
-    "NEET": 169.76075081723067,
-    "ZEC": 155.66310563810367,
-    "USELESS": 121.23353263429826,
-    "PUMP": 114.00644920166604,
-    "JUP": 113.48813402388855,
-    "STONK": 119.61698995760474
+    "SOL": 411.44507397598693,
+    "NEET": 169.67887286061978,
+    "ZEC": 155.86062031678074,
+    "USELESS": 120.99141212685777,
+    "PUMP": 113.89025989379883,
+    "JUP": 113.36574044780218,
+    "STONK": 119.54749476701701
    },
-   "total": 1206.0407133069696,
+   "total": 1204.7794743888633,
    "gap": 0.0
   },
   "fix_1205": true
@@ -1930,7 +1941,8 @@
     "max_h": 24,
     "ratios": [
      1.53
-    ]
+    ],
+    "peak": 0.0
    }
   },
   "trades": [
@@ -2781,77 +2793,109 @@
    [
     1796677200,
     895.63
+   ],
+   [
+    1796677200,
+    895.53
    ]
   ],
   "_view": {
    "n_legit": 10,
    "n_consistent": 2,
-   "pos_val": 50.0,
+   "pos_val": 49.90478127681245,
    "top": [
     [
      "ANSEM",
-     5.27035372339009,
-     2.930417919260468,
-     1.9214492208936411,
-     3
+     4.640910506954938,
+     3.233471062276319,
+     2.0717625008346596,
+     4
     ],
     [
      "MOODENG",
-     2.4240090987211045,
-     5.119668907836664,
-     11.134493819781794,
+     2.438627967577031,
+     3.7356289174349144,
+     11.743432233364999,
      0
     ],
     [
      "VINE",
-     1.298864458388445,
-     1.22061542751541,
+     1.5449079802612515,
+     1.1641640589073887,
      1.0506062210362475,
      0
     ],
     [
-     "JUP",
-     1.3465172239230325,
-     1.3052918533879732,
-     0.7995556940070191,
-     0
-    ],
-    [
-     "KMNO",
-     0.9190052049525966,
-     0.9353583111056798,
-     1.0151518910587398,
-     0
-    ],
-    [
-     "STONK",
-     0.6643502310051083,
-     0.6231353769161921,
-     0.9738292045852404,
+     "TROLL",
+     1.0441824764640397,
+     1.974506923085425,
+     1.2028550844801673,
      0
     ],
     [
      "CLAUDIA",
-     0.3504896085700404,
-     1.0920986142423104,
-     1.173799182395127,
+     1.3302718456038123,
+     1.117087852061183,
+     1.1915744294471409,
      2
     ],
     [
-     "SI",
-     0.233611805437492,
-     0.9632993452710089,
-     1.608063618209425,
+     "KLED",
+     0.4405555251928773,
+     3.500837404440854,
+     2.0866840045421142,
+     0
+    ],
+    [
+     "STONK",
+     0.9509813751451032,
+     0.6225592952542196,
+     0.9768247527672224,
+     0
+    ],
+    [
+     "JUP",
+     0.5726724525460589,
+     1.277104181271304,
+     0.8033997309544069,
      0
     ]
    ],
    "social": [
     [
-     "ANSEM",
+     "2027",
+     7,
      3,
+     3,
+     "pump.fun live"
+    ],
+    [
+     "ANSEM",
+     4,
      0,
      2,
-     "geckoterminal 1h"
+     "geckoterminal 1h, geckoterminal 6h"
+    ],
+    [
+     null,
+     2,
+     0,
+     0,
+     "geckoterminal 1h, geckoterminal 6h"
+    ],
+    [
+     null,
+     2,
+     0,
+     0,
+     "geckoterminal 1h, geckoterminal 6h"
+    ],
+    [
+     null,
+     2,
+     0,
+     0,
+     "geckoterminal 1h, geckoterminal 6h"
     ],
     [
      null,
@@ -2869,34 +2913,6 @@
     ],
     [
      "CLAUDIA",
-     2,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 6h"
-    ],
-    [
-     null,
-     2,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 6h"
-    ],
-    [
-     null,
-     2,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 6h"
-    ],
-    [
-     null,
-     2,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 6h"
-    ],
-    [
-     null,
      2,
      0,
      0,
@@ -2920,28 +2936,28 @@
      "apewisdom, gaming news, google news, news, telegram"
     ],
     [
-     "jensen huang",
+     "jensen",
      16.5,
-     "4chan /biz/, entertainment news, gaming news, google news, news, polymarket, telegram, wikipedia"
+     "4chan /biz/, gaming news, google news, news, polymarket, telegram, wikipedia"
     ],
     [
-     "trump",
+     "jensen huang",
      16.0,
-     "4chan /biz/, google news, google trends, telegram"
-    ],
-    [
-     "harry potter",
-     16.0,
-     "bluesky, entertainment news, gaming news, lemmy"
+     "4chan /biz/, entertainment news, gaming news, news, polymarket, telegram, wikipedia"
     ],
     [
      "michael",
-     14.5,
-     "4chan /biz/, news, telegram, wikipedia"
+     15.5,
+     "4chan /biz/, google news, news, telegram, wikipedia"
+    ],
+    [
+     "harry potter",
+     15.5,
+     "bluesky, entertainment news, gaming news, lemmy"
     ],
     [
      "golden globes",
-     12.5,
+     13.0,
      "entertainment news, gaming news, x trends"
     ],
     [
@@ -2955,16 +2971,8 @@
      "4chan /biz/, news, telegram"
     ]
    ],
-   "nar_ok": [
-    [
-     "JUP",
-     "jupiter incident 2011",
-     25035.8,
-     835233,
-     1.5308545628539598
-    ]
-   ],
-   "nar_found": 191
+   "nar_ok": [],
+   "nar_found": 163
   },
   "market": "SOL $59.52 vs 20-day avg $69.25 (DOWN); memecoins trending in 48h: 1 (BOME)",
   "fed": 120.14102619675863,
@@ -2980,7 +2988,7 @@
     "entry": 0.009812,
     "usd": 100.0,
     "funding": -0.54361848,
-    "last": 0.009116,
+    "last": 0.009145,
     "checked": 1796677200,
     "top": 0.01195,
     "pump": 1.03
@@ -3023,7 +3031,7 @@
    "lend": 0.26290962318163064
   },
   "last_t": 1796677200,
-  "last_px": 59.467,
+  "last_px": 59.237,
   "day": "2026-12-07",
   "log": [
    {
@@ -7157,11 +7165,10 @@
    "mentions": 12
   },
   {
-   "topic": "jensen huang",
+   "topic": "jensen",
    "score": 16.5,
    "sources": [
     "4chan /biz/",
-    "entertainment news",
     "gaming news",
     "google news",
     "news",
@@ -7171,24 +7178,41 @@
    ],
    "negative": true,
    "tone": "1 positive / 4 negative words",
-   "mentions": 13
+   "mentions": 9
   },
   {
-   "topic": "trump",
+   "topic": "jensen huang",
    "score": 16.0,
    "sources": [
     "4chan /biz/",
+    "entertainment news",
+    "gaming news",
+    "news",
+    "polymarket",
+    "telegram",
+    "wikipedia"
+   ],
+   "negative": true,
+   "tone": "1 positive / 4 negative words",
+   "mentions": 11
+  },
+  {
+   "topic": "michael",
+   "score": 15.5,
+   "sources": [
+    "4chan /biz/",
     "google news",
-    "google trends",
-    "telegram"
+    "news",
+    "telegram",
+    "wikipedia"
    ],
    "negative": false,
-   "tone": "1 positive / 0 negative words",
-   "mentions": 10
+   "tone": "0 positive / 0 negative words",
+   "mentions": 6
   },
   {
    "topic": "harry potter",
-   "score": 16.0,
+   "score": 15.5,
    "sources": [
     "bluesky",
     "entertainment news",
@@ -7197,24 +7221,11 @@
    ],
    "negative": false,
    "tone": "0 positive / 0 negative words",
-   "mentions": 13
-  },
-  {
-   "topic": "michael",
-   "score": 14.5,
-   "sources": [
-    "4chan /biz/",
-    "news",
-    "telegram",
-    "wikipedia"
-   ],
-   "negative": false,
-   "tone": "0 positive / 0 negative words",
-   "mentions": 5
+   "mentions": 7
   },
   {
    "topic": "golden globes",
-   "score": 12.5,
+   "score": 13.0,
    "sources": [
     "entertainment news",
     "gaming news",
@@ -7222,7 +7233,7 @@
    ],
    "negative": false,
    "tone": "0 positive / 0 negative words",
-   "mentions": 7
+   "mentions": 8
   },
   {
    "topic": "quantum",
@@ -7249,6 +7260,56 @@
    "mentions": 11
   },
   {
+   "topic": "everything",
+   "score": 12.0,
+   "sources": [
+    "4chan /biz/",
+    "gaming news",
+    "google trends",
+    "wikipedia"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 7
+  },
+  {
+   "topic": "golden globe",
+   "score": 12.0,
+   "sources": [
+    "entertainment news",
+    "gaming news",
+    "google news"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 8
+  },
+  {
+   "topic": "nidal hasan",
+   "score": 11.5,
+   "sources": [
+    "google news",
+    "wikipedia",
+    "wikipedia spike"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 6
+  },
+  {
+   "topic": "apple",
+   "score": 11.5,
+   "sources": [
+    "apewisdom",
+    "gaming news",
+    "google news",
+    "stocktwits"
+   ],
+   "negative": false,
+   "tone": "0 positive / 0 negative words",
+   "mentions": 6
+  },
+  {
    "topic": "anthropic",
    "score": 11.0,
    "sources": [
@@ -7259,55 +7320,6 @@
    "negative": false,
    "tone": "0 positive / 0 negative words",
    "mentions": 6
-  },
-  {
-   "topic": "saylor",
-   "score": 10.5,
-   "sources": [
-    "4chan /biz/",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "0 positive / 0 negative words",
-   "mentions": 5
-  },
-  {
-   "topic": "openai",
-   "score": 10.5,
-   "sources": [
-    "4chan /biz/",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "0 positive / 0 negative words",
-   "mentions": 5
-  },
-  {
-   "topic": "gamestop",
-   "score": 10.5,
-   "sources": [
-    "4chan /biz/",
-    "gaming news",
-    "stocktwits",
-    "yahoo trending"
-   ],
-   "negative": true,
-   "tone": "0 positive / 1 negative words",
-   "mentions": 4
-  },
-  {
-   "topic": "binance",
-   "score": 10.0,
-   "sources": [
-    "4chan /biz/",
-    "news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "0 positive / 0 negative words",
-   "mentions": 4
   },
   {
    "topic": "o algo keys",
@@ -7412,22 +7424,12 @@
  ],
  "news_short": {
   "started": 1796161199,
-  "cash": 26.43203631217405,
+  "cash": 117.76359630296933,
   "positions": {
-   "xyz:COIN": {
-    "t": 1796421600,
-    "entry": 91.151,
-    "last": 98.275,
-    "usd": 100.0,
-    "funding": 0.07094398,
-    "kind": "stock",
-    "topic": "coinbase",
-    "tone": "0 positive / 1 negative words"
-   },
    "BTC": {
     "t": 1796425200,
     "entry": 45574.0,
-    "last": 47412.0,
+    "last": 47775.3,
     "usd": 100.0,
     "funding": 0.07601764000000003,
     "kind": "crypto",
@@ -7437,7 +7439,7 @@
    "xyz:TSLA": {
     "t": 1796644800,
     "entry": 372.79,
-    "last": 366.38,
+    "last": 366.85,
     "usd": 100.0,
     "funding": 0.0006698400000000001,
     "kind": "stock",
@@ -7447,7 +7449,7 @@
    "xyz:SPCX": {
     "t": 1796662800,
     "entry": 128.21,
-    "last": 127.98,
+    "last": 127.84,
     "usd": 100.0,
     "funding": 0.0025,
     "kind": "stock",
@@ -7457,7 +7459,7 @@
    "xyz:NVDA": {
     "t": 1796673600,
     "entry": 130.18,
-    "last": 130.08,
+    "last": 130.38,
     "usd": 100.0,
     "funding": 0.0009724900000000001,
     "kind": "stock",
@@ -7492,6 +7494,15 @@
     "move": -0.0486,
     "pnl": 4.81,
     "why": "72h limit"
+   },
+   {
+    "asset": "xyz:COIN",
+    "topic": "coinbase",
+    "t_in": 1796421600,
+    "t_out": 1796677200,
+    "move": 0.0865,
+    "pnl": -8.67,
+    "why": "stop +8%"
    }
   ],
   "seen": {
