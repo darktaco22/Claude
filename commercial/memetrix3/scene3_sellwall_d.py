@@ -343,15 +343,22 @@ for o in [floor, pusher] + bricks:
     o.keyframe_insert('rigid_body.kinematic', frame=fr(T_COL))
 sc.frame_set(1)
 f_sim = fr(T_COL + 5.5)
-with bpy.context.temp_override(scene=sc):
-    for o in sc.objects:
-        o.select_set(o in bricks)
-    bpy.context.view_layer.objects.active = bricks[0]
-    bpy.ops.rigidbody.bake_to_keyframes(frame_start=fr(T_COL) - 1, frame_end=f_sim, step=1)
+rec = {b.name: [] for b in bricks}                       # step the sim frame by frame and record (the bake
+for f in range(1, f_sim + 1):                             # operator needs a UI context)
+    sc.frame_set(f)
+    for b in bricks:
+        rec[b.name].append(b.matrix_world.copy())
 bpy.ops.rigidbody.world_remove()
+for b in bricks:
+    b.animation_data_clear()
+    for f, M in enumerate(rec[b.name], start=1):
+        if f > 1 and f < fr(T_COL) - 2 and b not in section:
+            continue
+        b.matrix_world = M
+        b.keyframe_insert('location', frame=f)
+        b.keyframe_insert('rotation_euler', frame=f)
 for o in (floor, pusher):
     bpy.data.objects.remove(o)
-fallen = sum(1 for b in bricks if (sc.frame_set(f_sim) or True) and b.matrix_world.translation.z < 1.0)
 sc.frame_set(f_sim)
 print('SW_D collapse: %d bricks, %d below 1 m at %.1f s, furthest y %.1f' % (
     len(bricks), sum(1 for b in bricks if b.matrix_world.translation.z < 1.0), T_COL + 5.5,

@@ -447,7 +447,7 @@ SHOTS = [
                  slow=[(T_B1 + 0.15, 0.5, 0.2)]),           # one green brick, out of light
     shots_raid.S('grey_wojak_00', T_W_UP + 0.3, T_WAVE - 0.2,
                  cam_at=(w0_head.x + to_anon.x * 1.5 + 0.35, w0_head.y + to_anon.y * 1.5, w0_head.z + 0.05),
-                 look_at=(w0_head.x, w0_head.y, (w0_head.z + w0_ph.z) / 2 + 0.05), lens=32, fstop=2.8,
+                 look_at=(w0_head.x, w0_head.y, w0_head.z - 0.05), lens=28, fstop=2.8,
                  slow=[(T_W + 0.3, 0.6, 0.4)]),             # his thumb shakes; BUY; the colour comes back
     shots_raid.S('grey_wojak_00', T_WAVE - 0.2, T_E60, cam_at=(ANON_AT.x + 7.0, ANON_AT.y - 3.6, 3.3),
                  cam_at1=(ANON_AT.x + 6.4, ANON_AT.y - 3.0, 3.0), look_at=(ANON_AT.x, ANON_AT.y - 1.6, 0.9),

@@ -85,6 +85,20 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-07 (88): the session worker restarted overnight and r1/r3/r8/r10 hit the 5-hour limit; on the reset all
+  slices reported done: shrine 469/469, stairfight 348/349 (frame 348 rendering here), capitulation 518/518 (r10's
+  retry passed the Embree segfault at Fra 313), dogfight 531/531. Frames collected into /root/mx3_full; the
+  seq 1-5 cut (finish3 WITH_URSA/SHRINE/CAPIT/DOGFIGHT) is running. Disk: ~600 MB free (old animatic logs and the
+  seq12_v0 preview removed; deleting scene2.blend was refused, left alone).
+  6c animatic 3: phone insert reads (SELL/HOLD swiped, BUY), wave + green wall good, push shot shows JeanWhale
+  braced; Wojak close-up re-aimed at his face; the crowd still reads a bit warm in the reverse shot (minor).
+  6d scene3_sellwall_d.py (new): Giga's shove, a kinematic pusher sweeps the wall top-first, Bullet sim recorded
+  frame by frame and keyed (bake_to_keyframes needs a UI context in -b): 216/216 bricks down; bricks burn away
+  (dissolve on the shared brick material, Object Info random), ember particles; smoke whale (skin-modifier body,
+  noise Principled Volume, Curve modifier along a 141 m path out of Jeanphil, once round the hall, out through
+  the dome at 11.9 s; the top panes fly as shards); Jeanphil half-kneels (CMU 140_01 84-94), shades black again;
+  green wall dissolves to light; Anon walks over, p60 / a61 with a paw out (IK). 22.2 s.
+  NEXT: check the 6d animatic + the seq 1-5 cut; glasses crack; sound for seq 6; render workers for 6a-6d.
 - 2026-12-06 (87): workers: shrine all done (r1-r4), capitulation r9/r11/r12 done (r10 still going), dogfight r7
   done. 6b animatic 2: Swordcat now from the side (brick + fight behind); j61 cropped his head and Anon's bag came
   into frame -> camera moved to his left and up (re-checking). 6b prints everyone's end position for 6c.
