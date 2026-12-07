@@ -2575,3 +2575,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Phase table: birth 27 (52% won, +$3.65), rising 2, crowd 18 (17%, -$139.94), late 7 (57%, +$11.18). Crowd numbers still from pre-fix data; waiting for clean trades.
 - Long-term 12-07 so far: spread3 +$1.18 (only book over $1), fast_switch -$3.43, operator -$6.88, unhedged -$16.14, trend_lp -$18.76, unhedged_park -$21.05. SOL weak today; unhedged books follow it (already paused on SOL-down days per owner rule).
 - Runners: no new runners in the rolling 24h list (21, 3 topic-matched); runner sweep linked Miracle (+530%, 'A Christmas Miracle' news) late. No change: not enough evidence.
+
+## 2026-12-07 audit 07:48
+- Clean. audit.py: only the known operator items (12-06 -$39.27, cause fixed; zone trades paused, shadow 3 open). Stop-check gap stays cleared after the 04:48 fix. No errors in the last 300 events. Tracker ran 07:32.
+- Checked the owner's SOL-down pause for the unhedged experiments: SOL is +4.0% in 24h (pause needs < -5%), so it correctly did not fire; unhedged_park/trend_lp losses today (-$11.45/-$9.50 now) are from their single pool's price moves, not a missed pause.
