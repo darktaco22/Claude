@@ -623,3 +623,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   a crystal, "Never alone." framed on the face, crystal glow 2.2 -> 0.9, the crowd crests during the shots, a rising
   sun disc + four big crystals flanking the crest, final wide aimed up at the line. Final-quality spot frames
   rendering. NEXT: bundle desert.blend + workers (626 film frames); collect sellwall frames; cold open/closing.
+- 2026-12-07 (95, autopilot 04:10): sequence 7 final-quality spot frames checked (43 s/frame here): the comet read
+  as a grey smear (its shadowed side to camera) -> the smoke glows a little; the final wide's foreground cleared (no
+  drift / arch post). desert.blend packed onto claude/mx3-bundle (ae8094f, 73 MB part); render workers r25-r28
+  dispatched (desert 0-625). Sellwall workers r13-r24: still no push 80 min in (r13 asked for a status line).
+  NEXT: collect frames as they land; cold open + closing + post-credits.
