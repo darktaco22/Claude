@@ -662,3 +662,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
 - 2026-12-07 (107): r16 done: sellwall_b 162-323, 162/162 on claude/mx3-r16 (63058fd). sellwall_b complete (r15+r16).
 - 2026-12-07 (108): r20 done: sellwall_c 425-565, 141/141 on claude/mx3-r20 (365805c). sellwall_c complete (r17-r20).
 - 2026-12-07 (109): r31 done: coldopen 141-210, 70/70 on claude/mx3-r31.
+- 2026-12-07 (110, autopilot 09:10): done: r15-r20, r23, r31 (sellwall_b, sellwall_c complete). Running: sellwall
+  r13 116/154, r14 141/154; sellwall_d r21 125, r22 116, r24 131; desert r25-r28 83-111/157; coldopen r29 55/71.
+  r30 (coldopen 71-140) stalled at 42/70 since 07:25: its run exited 3 and every relaunch hit a transient
+  auto-mode classifier error (no verdict, not a denial) -> messaged it to relaunch. NEXT: desert dust frames
+  85-115 check; when all are in, the assembly worker.
