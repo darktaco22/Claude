@@ -642,3 +642,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   coldopen/title/closing/postcredits + far_voice (Mom muffled upstairs); finish3 WITH_COLD / WITH_END. Animatics 1-2
   checked: walk too long (stopped at 7.2 s), camera behind a hydrant, the eye a disc (scaled the wrong axis), the ECU
   on his nose -> all fixed. NEXT: rain check, bundle coldopen.blend, a worker for its 211 frames; collect frames.
+- 2026-12-07 (98): cold-open rain tuned over two spot checks (emission 1.2 = a white wall; 0.06 = invisible;
+  0.3 / alpha 0.35 reads as rain). coldopen.blend packed onto claude/mx3-bundle (0af0270; the local copy was
+  deleted to make room: rebuild with scene3_coldopen.py). Workers r29-r31 dispatched (coldopen 0-70, 71-140,
+  141-210; told to `git checkout -b claude/mx3-rN` first). The 2D parts need no workers: cards3.py writes them
+  straight into the frames root at assembly. NEXT: collect frames as workers finish; assemble WITH_COLD WITH_END.
