@@ -732,7 +732,9 @@ def news_hits(name, hours=72):
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
     the news FROM the coin catches them. Returns (count in the last `hours`, a headline)."""
     q = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).strip()
-    q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu'))
+    q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu', 'a', 'an', 'of', 'meme', 'memes', 'memecoin'))
+    # lab 12-07 11:03: 'A Meme Coin' became 'a meme' and matched 4 headlines about 'a meme coin' (generic words never match alone)
+    if not q: return 0, ''
     if len(q) < 6 and ' ' not in q: return 0, ''      # short single words collide with everyday news
     try:
         import narrative_scan as N

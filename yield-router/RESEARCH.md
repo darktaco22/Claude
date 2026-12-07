@@ -2599,3 +2599,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: new MED when a pool book makes >= 3 switches/rotations in 6h (fees vs P&L shown).
 - Impact: ~$14 of today's -$20.41 was switch cost.
 - Stop-check gap MED cleared after the 09:33 pulse fix. No errors in the last 300 events. Tracker ran 10:27.
+
+## 2026-12-07 lab 11:03
+- False link: runner sweep linked MEME ('A Meme Coin', +211% 6h) to news because news_hits reduced the name to 'a meme' and 4 headlines contained 'a meme coin'. Fix: live_paper.news_hits also drops a/an/of/meme/memes/memecoin and returns 0 for an empty name (owner rule: generic words never match alone). Test: A Meme Coin 4 -> 0; Fiona the Hippo 47, Official Grand Theft Auto VI 31, Groktimus 2 unchanged. Kept; live_paper restarted.
+- Long-term turned up after SOL rose: unhedged +$9.09, trend_lp +$5.40, unhedged_park +$4.00, spread3 +$1.63; operator -$11.99 (churn fixed 10:48). No trades since 06:30.
