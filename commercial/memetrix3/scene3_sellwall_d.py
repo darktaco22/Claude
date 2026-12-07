@@ -625,16 +625,16 @@ SHOTS = [
                  look_at=(0.3, WC.y, 3.2), lens=22, fstop=5.6,
                  slow=[(T_COL + 0.8, 0.35, 1.0)]),          # the shove; the wall goes over and burns
     shots_raid.S('jeanwhale', T_COL + 2.4, T_TEAR + 1.6,
-                 cam_at=(JW_END[0] + 2.9, JW_END[1] - 0.2, 1.6), look_at=(JW_END[0], JW_END[1] - 0.4, 1.4),
+                 cam_at=(JW_END[0] + 4.2, JW_END[1] - 0.05, 1.7), look_at=(JW_END[0], JW_END[1] - 0.4, 1.3),
                  lens=24, fstop=4.0, slow=[(T_TEAR + 0.3, 0.4, 0.5)]),   # the whale tears out of him
     shots_raid.S('anon', T_TEAR + 1.6, T_DOME - 1.4, cam_at=(1.5, -1.0, 0.6), cam_at1=(1.0, -1.6, 0.6),
                  look_at=(0.0, 1.0, 9.0), lens=14, fstop=8.0),     # under it, as it circles the hall
     shots_raid.S('anon', T_DOME - 1.4, T_DOME + 1.6, cam_at=(-4.0, -7.0, 1.4), look_at=(0.0, 0.0, ROOF_Z + 3.0),
                  lens=18, fstop=8.0, slow=[(T_DOME, 0.4, 0.4)]),  # out through the dome
     shots_raid.S('jeanwhale', T_DOME + 1.6, T_A61 - 0.6,
-                 cam_at=(jw_head.x - 1.3, jw_head.y - 0.95, jw_head.z),
+                 cam_at=(jw_head.x - 1.45, jw_head.y + 0.05, jw_head.z + 0.05),
                  look_at=(jw_head.x, jw_head.y, jw_head.z - 0.1), lens=40, fstop=2.8),   # "...Me?"
-    shots_raid.S('anon', T_A61 - 0.6, T1, cam_at=(mid.x + 2.9, mid.y + 0.7, 1.3), look_at=(mid.x, mid.y, 0.8),
+    shots_raid.S('anon', T_A61 - 0.6, T1, cam_at=(mid.x - 2.8, mid.y - 0.3, 1.25), look_at=(mid.x, mid.y, 0.8),
                  lens=28, fstop=2.8),                       # a paw held out: "Just you."
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55})

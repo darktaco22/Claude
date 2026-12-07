@@ -85,6 +85,14 @@ the checks below. Never ask the user to review intermediate work.
   visor, glowing crash-arrow emblem; no fur under plates. Mocap pose test OK. Also: Swordcat bears charge on foot
   (hop only for overhead cuts); raid framing uses bear eye heights. Rebuilding all three scenes + animatics in
   /root/mx3_anim_c. NEXT: check BEAT contacts with v2 bodies, review animatics, stitch, send.
+- 2026-12-07 (89): SEQ 1-5 CUT DELIVERED: memetrix3_seq1to5.mp4, 148.5 s (opening, raid, roof, sword, ursa, shrine,
+  stairfight, capitulation, dogfight), 1080p graded, sound -17 dB mean / -1.3 dB peak; sheet checked, no gaps or
+  black runs (stairfight frame 348 rendered here). finish3 crashed first in sfx3._steps (a jittered step before
+  the track start -> empty slice): clamped. Dogfight reads very magenta in the grade: left as is, review later.
+  6d animatic 2: collapse reads (the wall goes over backward, bricks burn), whale circling + dome burst good.
+  Fixed: shot 1 camera was inside the crowd (black frames); tear shot blocked by the green wall; p60 + two-shot
+  blocked by Anon / Giga -> cameras moved (re-checking in animatic 3).
+  NEXT: 6d animatic 3; sound for seq 6 (sfx3.sellwall a-d); bundle + workers for 6a-6d.
 - 2026-12-07 (88): the session worker restarted overnight and r1/r3/r8/r10 hit the 5-hour limit; on the reset all
   slices reported done: shrine 469/469, stairfight 348/349 (frame 348 rendering here), capitulation 518/518 (r10's
   retry passed the Embree segfault at Fra 313), dogfight 531/531. Frames collected into /root/mx3_full; the
