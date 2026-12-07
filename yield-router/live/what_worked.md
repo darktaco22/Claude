@@ -41,3 +41,10 @@ consistently bring in money." A decision kind earns more money only after severa
 - Short-term: 22 closed, 10 won, -$23.34. Operator +$0.27, spread3 +$3.50, fast farm -$1.73.
 - Lesson: the three winners all used the dip entry or a trailing stop on a named story; the losers were quick stops on spikes. Switching costs must be counted before moving (carry fix).
 - Consistency: spread3 up 5/5 days (+$25.82, never down); unhedged +$83 but 3/5 days; short-term up 2/5 days. Still not enough days to move more money to any kind.
+
+## 2026-12-06
+- Best: LAURA (trend watch, 'laura sats' topic, held 10 min) +$34.55 and +$13.52 earlier; trend_lp SOL-HYPE LP +$19.99 (exit on fading fees after 4h) and SOL-USDC LP +$19.64 (7h); HKR ('hokori', 1.7h) +$16.90.
+- Worst: unhedged + unhedged_park ZEC-USDC LP −$25.50 each (held 36h, sold by the day profit lock after ZEC fell); operator zone shorts JUP −$17.92, ETH −$13.15 (stops too wide, fixed 12-06; zone trades paused by the owner).
+- Short-term day: 16 closes, 8 won, +$39.26 (third up day of 6).
+- Consistency so far (5 days): spread3 up 4/5 (+$3.77/day); fast_switch and trend_lp 3/5; carry book 3/5 (+$2.45/day); unhedged books lead on total (+$13.7/day) but only 2/5 days up; operator −$16.20/day (2/5).
+- Lesson: trend-watch exits on trailing stops are the best short-term decision kind (all winners so far); LP 'fees fading' exits are the best long-term kind (4/7, +$68.53). Not enough days yet to give either more money.
