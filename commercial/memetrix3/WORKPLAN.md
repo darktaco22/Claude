@@ -52,25 +52,14 @@ the checks below. Never ask the user to review intermediate work.
 
 ## Backlog (top = next)
 
-1. [ ] Server Farm set (`sets3.build_server_farm`): look-dev renders, fix scale/placement/lighting issues,
-       red-alarm LED switch, floor hatch, camp corner with the crew placed (Anon on the bed, Michi in the chair).
-       Dress it densely (cable runs on the floor, mining rigs on shelves, energy-drink cans, pizza boxes, a
-       whiteboard with charts, warning signs, oil stains, scuffed paint, dust in the light shafts).
-2. [x] Liquidator bots in the farm: import, scale (~0.9-1.4 m), red sell-eye material, procedural walk/run
-       (bots.py), lunges; shatter effect (cell fracture or pre-split shards + rigid bodies) on hit.
-3. [x] Raid fight `fights/raid.py` (v1 done: 6 beats + crane; explosions/hatch run still to do in 5b): Anon vs bears/birds, Michi vs birds, crane drop, rack explosion,
-       run to the hatch. Review 3 passes; impact close-ups.
-4. [ ] Proportion-aware strike choice for big heads (rule above) in the test duel; re-review.
-5. [ ] scene3.py skeleton for sequence 1 (shots, cameras via cine.py, voices via voices.py): a full shot list
-       with varied coverage, motivated camera moves, speed ramps on impacts; animatic, then look renders.
-5b. [ ] Effects pass per sequence (fracture shards, sparks, rack explosion fire/smoke sim, dust, god rays), each
-       reviewed frame by frame.
-6. [ ] Maglev station + train roof fight (needs a procedural train), then Neon Shrine, Street, Sky Docks,
-       Exchange, Crystal Desert, in script order.
-2b. [~] Bear-market bears replace the geometric xyz bots everywhere (user, 2026-12-02: "Bears fit what's going on
-       right now"): bears.py (procedural bear on the humanoid rig, riot helmet, SELL visor, skin-cut vest), mocap
-       BearBot; bots.import_bot/Bot dispatch to them (USE_BEARS). Re-run raid/roof/sword builds + review, animatics.
-7. [~] Sound (seq 1 v1 done): real CC BY samples for hits, swishes, glass, metal; fight sounds from logged FIGHT events.
+(2026-12-07: items 1-7 of the original list are done; every sequence 0-7 is built. What remains:)
+1. [~] Collect final frames from the render workers into /root/mx3_full/<seq> (sellwall a-d r13-r24, desert
+       r25-r28, coldopen r29-r31; relaunch any worker that stops), then cards3.py ROOT for title/closing/postcredits.
+2. [ ] Assemble the whole film: WITH_COLD=1 WITH_URSA=1 WITH_SHRINE=1 WITH_CAPIT=1 WITH_DOGFIGHT=1 WITH_SELLWALL=1
+       WITH_DESERT=1 WITH_END=1 python3 finish3.py ROOT OUT.mp4; watch it end to end (contact sheets per
+       sequence, audio levels), fix what is wrong.
+3. [x] Dogfight grade: the Sky Docks rendered flat magenta; finish3 SEQ_FIX maps it to golden hour.
+4. [ ] Polish if time allows: the cold-open frost front is blocky (max-norm lens rims); Jeanphil's shades are boxes.
 
 ## Log (newest first; one short entry per work session or scheduled wake)
 
@@ -647,3 +636,8 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   deleted to make room: rebuild with scene3_coldopen.py). Workers r29-r31 dispatched (coldopen 0-70, 71-140,
   141-210; told to `git checkout -b claude/mx3-rN` first). The 2D parts need no workers: cards3.py writes them
   straight into the frames root at assembly. NEXT: collect frames as workers finish; assemble WITH_COLD WITH_END.
+- 2026-12-07 (99, autopilot 06:10): workers all pushing (sellwall 37-75%, desert ~22%, coldopen ~16%). Backlog
+  rewritten to what is actually left (collect, assemble, polish). Dogfight grade check: the magenta is in the raw
+  renders, not the grade (script: golden hour). Re-rendering 531 frames = ~22 worker-hours, so finish3 gets
+  SEQ_FIX: a colorchannelmixer applied with enable='between(n,a,b)' to the dogfight's frames only (tested: only those
+  frames change; magenta sky -> warm gold, station rings keep a little pink). NEXT: collect frames, assemble.

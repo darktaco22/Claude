@@ -40,6 +40,11 @@ if os.environ.get('WITH_END'):                                        # the clos
     SEQS += [('closing', sfx3.closing), ('postcredits', sfx3.postcredits)]
 FPS = 24
 SR = 48000
+# per-sequence corrections, applied only on that sequence's frames before the common grade
+SEQ_FIX = {
+    # the Sky Docks rendered flat magenta (aero-system palette + sky); the script wants golden hour: magenta -> gold
+    'dogfight': 'colorchannelmixer=rr=1.0:rg=0.05:rb=0:gr=0.28:gg=0.8:gb=0:br=0:bg=0.12:bb=0.55',
+}
 
 GRADE = ','.join([
     'scale=1920:1080:flags=lanczos',
@@ -63,7 +68,7 @@ def main():
     os.makedirs(tmp, exist_ok=True)
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))
-    files, audio_parts, t0 = [], [], 0.0
+    files, audio_parts, t0, fixes = [], [], 0.0, []
     for name, fx in SEQS:
         E = json.load(open(os.path.join(HERE, 'edl_%s.json' % name)))
         n = len(E['frames'])
@@ -71,6 +76,8 @@ def main():
         missing = [p for p in want if not os.path.exists(p)]
         if missing:
             sys.exit('%s: %d of %d frames missing (first %s)' % (name, len(missing), n, missing[0]))
+        if name in SEQ_FIX:
+            fixes.append("%s:enable='between(n,%d,%d)'" % (SEQ_FIX[name], len(files), len(files) + n - 1))
         files += want
         a = fx(E, SR)
         for c in E.get('cues', []):                                   # dialogue at its cue
@@ -100,7 +107,7 @@ def main():
     wav = os.path.join(tmp, 'mix.wav')
     sf.write(wav, mix, SR)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS), '-i', os.path.join(tmp, 'a%05d.jpg'),
-                    '-i', wav, '-filter_complex', '[0:v]' + GRADE + '[v]', '-map', '[v]', '-map', '1:a',
+                    '-i', wav, '-filter_complex', '[0:v]' + ''.join(f + ',' for f in fixes) + GRADE + '[v]', '-map', '[v]', '-map', '1:a',
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
                     '-c:a', 'aac', '-b:a', '192k', '-shortest', out], check=True)
     print('FINISHED', out, '%.1f s' % dur)
