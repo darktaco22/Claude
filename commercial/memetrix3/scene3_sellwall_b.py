@@ -273,8 +273,8 @@ SHOTS = [
     shots_raid.S('anon', c5, T_J61 - 0.2, cam_at=(3.4, hk_mid.y - 0.3, 1.3), cam_at1=(3.6, hk_mid.y - 1.2, 1.2),
                  look_at=(0.0, hk_mid.y - 0.9, 1.0), lens=24, fstop=4.0,
                  slow=[(t_hay + 0.3, 0.3, 0.6)], hold=[t_hay]),            # the haymaker; the shockwave; the slide
-    shots_raid.S('jeanwhale', T_J61 - 0.2, T1, cam_at=(jw_head.x - 2.4, jw_head.y - 0.9, jw_head.z + 0.15),
-                 look_at=(jw_head.x, jw_head.y, jw_head.z - 0.2), lens=40, fstop=2.8),   # "You can't out-hold..."
+    shots_raid.S('jeanwhale', T_J61 - 0.2, T1 - 1.0, cam_at=(jw_head.x - 2.4, jw_head.y - 0.9, jw_head.z + 0.15),
+                 look_at=(jw_head.x, jw_head.y, jw_head.z - 0.08), lens=40, fstop=2.8),   # "You can't out-hold..."
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55, 'moodeng': 0.4})
 cine.FRAME_SCALE = 1.0
