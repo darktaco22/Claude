@@ -39,6 +39,8 @@ sc.cycles.use_denoising = True
 sc.render.image_settings.file_format = 'JPEG'
 sc.render.image_settings.quality = 92
 every = int(os.environ.get('EVERY', '1'))
+if os.environ.get('PRE'):                        # a patch to the packed scene, run before rendering (e.g. a material fix)
+    exec(compile(open(os.environ['PRE']).read(), os.environ['PRE'], 'exec'))
 tracks = E['tracks']
 
 
