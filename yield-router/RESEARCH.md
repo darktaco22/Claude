@@ -2579,3 +2579,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-07 audit 07:48
 - Clean. audit.py: only the known operator items (12-06 -$39.27, cause fixed; zone trades paused, shadow 3 open). Stop-check gap stays cleared after the 04:48 fix. No errors in the last 300 events. Tracker ran 07:32.
 - Checked the owner's SOL-down pause for the unhedged experiments: SOL is +4.0% in 24h (pause needs < -5%), so it correctly did not fire; unhedged_park/trend_lp losses today (-$11.45/-$9.50 now) are from their single pool's price moves, not a missed pause.
+
+## 2026-12-07 lab 08:03
+- Traced the GTAVI "runners" (+1290-1735% 6h, linked by runner sweep with 33 GTA VI news articles): three different pump.fun copycats launched 12-07 04:28, 06:51, 07:36. 'grand theft' / 'theft auto' were in our top-25 topics only 12-06 17:47-22:51, so the stems (incl. '=gta' via chains/acronyms; theme_of('Official Grand Theft Auto VI','GTAVI') -> 'grand theft' verified) were gone when they launched. Two of the three are already -95% (liq ~$1.2k); the third (ExFuXF, mcap $50k, +96% 1h) is on the trend watch under the normal checks.
+- QRL ('quantum', +563%) was linked from 06:47 and correctly skipped by safety (creator 17-45% of supply, no organic buys).
+- Idea considered: keep a topic's stems in the fast watch for ~12h after it drops from the top 25 ("topic memory"). Not built: on today's evidence it would have added 2 rugs and 1 open question; revisit if a dropped topic produces a coin that holds (track ExFuXF).
+- No change.

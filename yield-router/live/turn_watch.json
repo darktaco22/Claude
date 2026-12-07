@@ -1,44 +1,44 @@
 {
- "t": 1796629637,
+ "t": 1796630554,
  "market": {
   "BTC": {
-   "px": 47800.0,
-   "prev": 43935.0,
-   "funding": 10.95,
+   "px": 48026.0,
+   "prev": 44015.0,
+   "funding": -8.65,
    "support": 40629.0,
-   "vs_support": 0.1765,
+   "vs_support": 0.1821,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1484.6,
-   "prev": 1396.6,
-   "funding": 7.6
+   "px": 1493.7,
+   "prev": 1401.3,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 61.625,
-   "prev": 58.981,
-   "funding": -3.41,
+   "px": 61.874,
+   "prev": 59.279,
+   "funding": 1.49,
    "support": 49.5355,
-   "vs_support": 0.2441,
+   "vs_support": 0.2491,
    "next": 49.5355
   },
   "fng": 6,
   "realized": 51799,
   "realized_date": "2026-12-05",
-  "mvrv": 0.923
+  "mvrv": 0.927
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.923 (BTC $47,800 vs realized $51,799)"
+   "MVRV 0.927 (BTC $48,026 vs realized $51,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
+   true,
+   "BTC funding -8.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -3.4%/yr"
+   "SOL funding +1.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,18 +46,17 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.62 vs support $49.54 (+24.4%)"
+   "SOL $61.87 vs support $49.54 (+24.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,800.00 vs support $40,629.00 (+17.6%)"
+   "BTC $48,026.00 vs support $40,629.00 (+18.2%)"
   ]
  },
  "news": {
   "Fed pivot": [
    "google news: Trump Says US Economy Needs \u2018A Giant Rate Cut\u2019 \u2013 But Markets See Another Fed Hike Coming This Week",
-   "google news: Bitcoin Climbs 8% as Trump Calls for a \u201cGiant\u201d Rate Cut: Will the Fed Comply?",
-   "google news: VARA Kept Its IREN Bet. Can the Bitcoin Miner\u2019s AI Cloud Pivot Pay Off?"
+   "google news: Bitcoin Climbs 8% as Trump Calls for a \u201cGiant\u201d Rate Cut: Will the Fed Comply?"
   ],
   "Inflation cooling": [],
   "Capitulation": [],
@@ -68,8 +67,7 @@
    "google news: Bitcoin rebounds 9% to $47,900 as quantum computing fears ease",
    "google news: Bitcoin\u2019s Rebound Remains Fragile as Traders Assess AI Risks",
    "google news: Bitcoin Rebounds 9% From Two-Year Low as AI Cryptography Fears Ease; Standard Chartered Cuts 2027 Target to $100K",
-   "google news: On the Chain: Bitcoin rebounds above US$46,000 as AI encryption fears ease after brutal sell-off",
-   "google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000"
+   "google news: On the Chain: Bitcoin rebounds above US$46,000 as AI encryption fears ease after brutal sell-off"
   ],
   "Bottom talk": []
  },
@@ -5406,6 +5404,24 @@
    "news": {
     "Fed pivot": 3,
     "Short squeeze / relief": 7
+   }
+  },
+  {
+   "t": 1796630554,
+   "mvrv": 0.927,
+   "btc": 48026.0,
+   "sol": 61.874,
+   "fund_btc": -8.65,
+   "fund_sol": 1.49,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Short squeeze / relief": 6
    }
   }
  ]
