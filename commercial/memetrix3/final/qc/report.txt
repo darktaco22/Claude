@@ -1,0 +1,210 @@
+== 1. AUDIO (ebur128, peak=true)
+Summary:
+
+  Integrated loudness:
+    I:         -17.5 LUFS
+    Threshold: -28.5 LUFS
+
+  Loudness range:
+    LRA:        12.5 LU
+    Threshold: -38.5 LUFS
+    LRA low:   -27.1 LUFS
+    LRA high:  -14.5 LUFS
+
+  True peak:
+    Peak:        0.2 dBFS
+
+short-term loudness (3 s window) every 2 s:
+  time_s   LUFS_S
+     2.0   -120.7  <-- QUIET (< -45)
+     4.0    -21.1
+     6.0    -15.2
+     8.0    -14.3
+    10.0    -19.8
+    12.0    -23.4
+    14.0    -23.7
+    16.0    -23.7
+    18.0    -34.7
+    20.0    -37.4
+    22.0    -20.9
+    24.0    -16.7
+    26.0    -19.3
+    28.0    -17.1
+    30.0    -17.9
+    32.0    -17.7
+    34.0    -20.0
+    36.0    -18.6
+    38.0    -24.1
+    40.0    -22.3
+    42.0    -20.2
+    44.0    -20.0
+    46.0    -21.4
+    48.0    -21.5
+    50.0    -18.2
+    52.0    -21.0
+    54.0    -27.6
+    56.0    -21.8
+    58.0    -18.0
+    60.0    -16.4
+    62.0    -17.8
+    64.0    -19.8
+    66.0    -17.5
+    68.0    -17.6
+    70.0    -17.6
+    72.0    -15.8
+    74.0    -15.6
+    76.0    -18.3
+    78.0    -20.6
+    80.0    -14.5
+    82.0    -15.1
+    84.0    -17.7
+    86.0    -19.9
+    88.0    -19.1
+    90.0    -21.6
+    92.0    -18.6
+    94.0    -17.6
+    96.0    -18.0
+    98.0    -19.0
+   100.0    -20.0
+   102.0    -21.2
+   104.0    -17.5
+   106.0    -19.4
+   108.0    -19.4
+   110.0    -18.7
+   112.0    -18.3
+   114.0    -16.6
+   116.0    -19.8
+   118.0    -19.0
+   120.0    -14.7
+   122.0    -16.9
+   124.0    -27.8
+   126.0    -15.6
+   128.0    -14.7
+   130.0    -15.0
+   132.0    -20.6
+   134.0    -22.0
+   136.0    -14.8
+   138.0    -18.0
+   140.0    -22.0
+   142.0    -20.6
+   144.0    -22.0
+   146.0    -21.6
+   148.0    -20.5
+   150.0    -19.2
+   152.0    -16.5
+   154.0    -15.9
+   156.0    -16.1
+   158.0    -13.8
+   160.0    -16.1
+   162.0    -19.1
+   164.0    -19.5
+   166.0    -20.5
+   168.0    -27.1
+   170.0    -18.3
+   172.0    -17.1
+   174.0    -16.0
+   176.0    -14.9
+   178.0    -20.7
+   180.0    -26.3
+   182.0    -21.3
+   184.0    -23.6
+   186.0    -22.4
+   188.0    -22.6
+   190.0    -15.5
+   192.0    -19.4
+   194.0    -17.6
+   196.0    -14.9
+   198.0    -15.1
+   200.0    -19.1
+   202.0    -26.4
+   204.0    -27.0
+   206.0    -30.9
+   208.0    -25.2
+   210.0    -21.0
+   212.0     -8.7  <-- LOUD (> -10)
+   214.0    -20.1
+   216.0    -20.8
+   218.0    -22.0
+   220.0    -26.8
+   222.0    -27.2
+   224.0    -27.8
+   226.0    -29.6
+   228.0    -30.9
+   230.0    -27.2
+   232.0    -22.7
+   234.0    -21.0
+   236.0    -21.6
+   238.0    -26.6
+   240.0    -22.9
+   242.0    -24.7
+   244.0    -18.7
+   246.0    -18.2
+   248.0    -19.5
+   250.0    -37.6
+   252.0    -20.3
+   254.0    -21.8
+   256.0    -16.6
+   258.0    -16.1
+   260.0    -18.0
+   262.0    -19.6
+   264.0    -31.2
+   266.0    -27.3
+   268.0    -27.0
+   270.0    -25.1
+   272.0    -24.8
+   274.0    -28.0
+   276.0    -32.5
+   278.0    -17.4
+   280.0    -14.1
+
+== 2. CUTS (sequence order and frame counts from finish3 log; total 6756 = video nb_frames)
+  coldopen      frames     0-  210  start    0.00s  len  8.79s
+  title         frames   211-  378  start    8.79s  len  7.00s
+  opening       frames   379-  802  start   15.79s  len 17.67s
+  raid          frames   803- 1274  start   33.46s  len 19.67s
+  roof          frames  1275- 1500  start   53.12s  len  9.42s
+  sword         frames  1501- 1804  start   62.54s  len 12.67s
+  ursa          frames  1805- 2075  start   75.21s  len 11.29s
+  shrine        frames  2076- 2544  start   86.50s  len 19.54s
+  stairfight    frames  2545- 2893  start  106.04s  len 14.54s
+  capitulation  frames  2894- 3411  start  120.58s  len 21.58s
+  dogfight      frames  3412- 3942  start  142.17s  len 22.12s
+  sellwall      frames  3943- 4250  start  164.29s  len 12.83s
+  sellwall_b    frames  4251- 4574  start  177.12s  len 13.50s
+  sellwall_c    frames  4575- 5140  start  190.62s  len 23.58s
+  sellwall_d    frames  5141- 5673  start  214.21s  len 22.21s
+  desert        frames  5674- 6299  start  236.42s  len 26.08s
+  closing       frames  6300- 6587  start  262.50s  len 12.00s
+  postcredits   frames  6588- 6755  start  274.50s  len  7.00s
+  cut contact sheet: final/qc/cuts.jpg (17 boundaries, last frame before | first frame after)
+
+== blackdetect d=0.3 pix_th=0.06
+     8.79-   9.88s  (1.08s)  in title
+   266.08- 267.17s  (1.08s)  in closing
+   274.42- 281.46s  (7.04s)  in closing
+== freezedetect n=0.003 d=1
+  none
+
+== FLAGGED
+  - audio 2s short-term -120.7 LUFS < -45
+  - audio 212s short-term -8.7 LUFS > -10
+  - audio true peak 0.2 dBTP > -1
+  - black 8.79-9.88s (title)
+  - black 266.08-267.17s (closing)
+  - black 274.42-281.46s (closing)
+
+== NOTES (worker r32)
+  - 2 s window at -120.7 LUFS: the 3 s short-term window has not filled yet at t=2 s (coldopen is silent at the very
+    start; the reading at 4 s is -21.1). Probably harmless, but the first ~1-2 s of coldopen are digital silence.
+  - 212 s at -8.7 LUFS: the last ~2 s of sellwall_c (ends 214.21 s), right before the cut to sellwall_d. A real
+    loudness spike against the -17.5 LUFS integrated level; worth checking the mix there.
+  - True peak +0.2 dBTP: above 0 dBTP, so it can clip on playback/transcode. Needs a true-peak limiter (or -1 dB
+    headroom) in finish3's mix.
+  - black 8.79-9.88 s: the start of the title card (fade in from black).
+  - black 266.08-267.17 s: inside closing (black gap between closing cards).
+  - black 274.42-281.46 s: the last 2 frames of closing plus the whole postcredits sequence. This is intended:
+    cards3.py postcredits() draws pure black frames under the o70 voice-over (cue at 1.2 s). Audio confirms
+    the VO is there (-17.4 / -14.1 LUFS at 278-280 s).
+  - freezedetect: no hits.
+  - Cuts sheet: all 17 boundaries checked by eye; every pair changes scene, no repeated or blank frames apart from the
+    title and post-credits black noted above.
