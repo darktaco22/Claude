@@ -1,22 +1,22 @@
 {
- "updated": 1796616003,
+ "updated": 1796620265,
  "buckets": {
   "spike|story": {
-   "n": 18,
-   "avg": 0.0011,
-   "won": 0.33,
-   "pools": 6,
+   "n": 21,
+   "avg": 0.0004,
+   "won": 0.29,
+   "pools": 7,
    "days": 5,
-   "usd": 26.81,
+   "usd": 17.48,
    "verdict": "learning"
   },
   "fading|no story": {
-   "n": 14,
+   "n": 15,
    "avg": -0.0034,
-   "won": 0.14,
-   "pools": 6,
-   "days": 4,
-   "usd": -32.18,
+   "won": 0.13,
+   "pools": 7,
+   "days": 5,
+   "usd": -35.36,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -29,12 +29,12 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 16,
+   "n": 17,
    "avg": -0.003,
-   "won": 0.5,
-   "pools": 5,
-   "days": 4,
-   "usd": -47.24,
+   "won": 0.47,
+   "pools": 6,
+   "days": 5,
+   "usd": -49.21,
    "verdict": "learning"
   },
   "spike|no story": {
@@ -47,12 +47,12 @@
    "verdict": "avoid"
   },
   "steady|no story": {
-   "n": 4,
-   "avg": 0.0076,
-   "won": 0.75,
-   "pools": 3,
-   "days": 2,
-   "usd": 31.41,
+   "n": 6,
+   "avg": 0.0037,
+   "won": 0.5,
+   "pools": 4,
+   "days": 3,
+   "usd": 24.89,
    "verdict": "learning"
   }
  },
@@ -71,8 +71,8 @@
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 26,
-    "avg": 0.0095
+    "n": 27,
+    "avg": 0.009
    },
    "ready": false,
    "best": null
@@ -99,8 +99,8 @@
   },
   "HYPE": {
    "LP (unhedged)": {
-    "n": 1,
-    "avg": -0.0256
+    "n": 3,
+    "avg": -0.0112
    },
    "ready": false,
    "best": null
@@ -111,8 +111,8 @@
     "avg": -0.0192
    },
    "LP + SOL short": {
-    "n": 1,
-    "avg": -0.0043
+    "n": 3,
+    "avg": -0.0044
    },
    "ready": false,
    "best": null
@@ -143,7 +143,7 @@
   },
   "NVDA": {
    "LP (unhedged)": {
-    "n": 3,
+    "n": 4,
     "avg": -0.0028
    },
    "ready": false,
@@ -172,17 +172,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 38,
-   "avg": -0.0014
+   "n": 44,
+   "avg": -0.0017
   },
   "2-8h": {
    "n": 29,
    "avg": 0.0005
   },
   ">8h": {
-   "n": 27,
-   "avg": 0.0105
+   "n": 28,
+   "avg": 0.01
   }
  },
- "decisions": 94
+ "decisions": 101
 }
