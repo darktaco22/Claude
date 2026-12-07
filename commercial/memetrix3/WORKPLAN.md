@@ -628,3 +628,7 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   drift / arch post). desert.blend packed onto claude/mx3-bundle (ae8094f, 73 MB part); render workers r25-r28
   dispatched (desert 0-625). Sellwall workers r13-r24: still no push 80 min in (r13 asked for a status line).
   NEXT: collect frames as they land; cold open + closing + post-credits.
+- 2026-12-07 (96): why the workers never pushed: create_session checks out source_revision (claude/eager-brown-
+  rlfja0), not the outcome branch, so render3_worker.sh's `git push origin HEAD` aimed at the main branch (rejected
+  only because it had moved on). Told r14-r28 to `git branch -m claude/mx3-rN` (r13 did it itself: 22/154 pushed).
+  render3_worker.sh now refuses to run unless on a claude/mx3-r* branch and pushes HEAD:<that branch>.

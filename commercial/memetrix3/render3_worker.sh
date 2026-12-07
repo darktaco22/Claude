@@ -10,6 +10,8 @@ HERE=$(cd "$(dirname "$0")" && pwd); cd "$HERE"
 BL=${BL:-/opt/blender/blender-4.2.3-linux-x64/blender}
 W=${W:-$HOME/mx3w}; mkdir -p "$W"
 T0=$(date +%s); LIMIT=6600
+BR=$(git branch --show-current)                    # frames go to the worker's own branch, never the main one
+case "$BR" in claude/mx3-r*) ;; *) echo "on branch '$BR', not claude/mx3-rN: run git branch -m claude/mx3-rN first"; exit 1;; esac
 if [ ! -x "$BL" ]; then
   mkdir -p /opt/blender && (cd /opt/blender && curl -sSL -o b.tar.xz \
     https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz && tar xf b.tar.xz && rm b.tar.xz)
@@ -34,7 +36,7 @@ while true; do
   e=$?
   have=$(ls "$OUT" | python3 -c "import sys;print(len([l for l in sys.stdin if $K0<=int(l[1:6])<=$K1]))")
   git add -f "$OUT" && git commit -qm "mx3 render: $SEQ $K0-$K1 ($have/$total)" && \
-    for i in 1 2 3 4; do git push -q -u origin HEAD && break; sleep $((2**i)); done
+    for i in 1 2 3 4; do git push -q -u origin "HEAD:$BR" && break; sleep $((2**i)); done
   echo "$SEQ $K0-$K1: $have/$total frames (render exit $e)"
   [ $e = 0 ] && [ "$have" -ge "$total" ] && { echo WORKER-DONE; exit 0; }
   [ $e != 0 ] && [ $e != 3 ] && { tail -20 "$W/render_$SEQ.log"; exit 1; }
