@@ -1,5 +1,5 @@
 {
- "updated": 1796639467,
+ "updated": 1796643790,
  "buckets": {
   "spike|story": {
    "n": 22,
@@ -37,6 +37,15 @@
    "usd": -49.21,
    "verdict": "learning"
   },
+  "steady|no story": {
+   "n": 10,
+   "avg": -0.0004,
+   "won": 0.3,
+   "pools": 5,
+   "days": 3,
+   "usd": -0.63,
+   "verdict": "avoid"
+  },
   "spike|no story": {
    "n": 9,
    "avg": -0.0008,
@@ -45,15 +54,6 @@
    "days": 5,
    "usd": -13.82,
    "verdict": "avoid"
-  },
-  "steady|no story": {
-   "n": 8,
-   "avg": 0.0016,
-   "won": 0.38,
-   "pools": 4,
-   "days": 3,
-   "usd": 17.07,
-   "verdict": "learning"
   }
  },
  "vehicle": {
@@ -79,8 +79,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 7,
-    "avg": -0.01
+    "n": 9,
+    "avg": -0.0097
    },
    "ready": false,
    "best": null
@@ -180,9 +180,9 @@
    "avg": 0.0002
   },
   ">8h": {
-   "n": 28,
-   "avg": 0.01
+   "n": 30,
+   "avg": 0.0087
   }
  },
- "decisions": 104
+ "decisions": 106
 }
