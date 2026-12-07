@@ -64,6 +64,7 @@ T_A61 = T_P60 + VO['p60']['dur'] + 0.9
 T1 = T_A61 + VO['a61']['dur'] + 1.6
 
 choreo.MOVES['kneel'] = ('140_01', 84, 94, None, None)   # down on the right knee (the half-kneel of a get-up)
+choreo.MOVES['stand_idle'] = ('56_07', 22, 72, None, None)  # the steady middle: the clip's ends swing the hips 35-50 deg
 
 
 def fr(t):
@@ -365,6 +366,8 @@ print('SW_D collapse: %d bricks, %d below 1 m at %.1f s, furthest y %.1f' % (
     max(b.matrix_world.translation.y for b in bricks)))
 # they burn away into embers, each at its own moment
 dissolve(exchange3.brick_mat(), T_COL + 0.9, 3.2, 1.4, (1.0, 0.35, 0.05, 1.0), strength=40.0)
+for o in [o for o in bpy.data.objects if o.name.startswith('sellbrick') and o.type == 'MESH']:
+    keyed_hide(o, ((1, False), (fr(T_COL + 0.9 + 3.2 + 1.4 + 0.3), True)))
 # the ember storm behind the wall
 em_mat = sets3.mat('ember', (0.0, 0.0, 0.0), emit=(1.0, 0.38, 0.08), strength=60.0)
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.025, location=(0, 0, -50))
@@ -405,6 +408,8 @@ for r in range(4):
                   bevel=0.03)
         k += 1
 dissolve(g_mat, T_GREEN, 1.4, 0.9, (0.4, 1.0, 0.5, 1.0), strength=25.0, scale=5.0)
+for o in [o for o in bpy.data.objects if o.name.startswith('bid_') and o.type == 'MESH']:
+    keyed_hide(o, ((1, False), (fr(T_GREEN + 1.4 + 0.9 + 0.3), True)))   # gone: the burnt-out shells rendered black
 GL = bpy.data.lights.new('bid_glow', 'AREA')
 GL.shape = 'RECTANGLE'
 GL.size, GL.size_y = 7 * BR.x, 4 * BR.z
@@ -634,8 +639,8 @@ SHOTS = [
     shots_raid.S('jeanwhale', T_DOME + 1.6, T_A61 - 0.6,
                  cam_at=(jw_head.x - 1.45, jw_head.y + 0.05, jw_head.z + 0.05),
                  look_at=(jw_head.x, jw_head.y, jw_head.z - 0.1), lens=40, fstop=2.8),   # "...Me?"
-    shots_raid.S('anon', T_A61 - 0.6, T1, cam_at=(mid.x - 2.8, mid.y - 0.3, 1.25), look_at=(mid.x, mid.y, 0.8),
-                 lens=28, fstop=2.8),                       # a paw held out: "Just you."
+    shots_raid.S('anon', T_A61 - 0.6, T1, cam_at=(mid.x + 2.9, mid.y + 0.6, 1.1), look_at=(mid.x, mid.y, 0.78),
+                 lens=20, fstop=2.8),   # 3/4 front, a paw held out: "Just you."
 ]
 cine.EYES.update({'anon': 1.24, 'swordcat': 1.4, 'giga': 1.45, 'jeanwhale': 1.55})
 cine.EYES.update({r.name: 1.65 for r in rigs})
