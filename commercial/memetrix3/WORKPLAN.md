@@ -602,3 +602,8 @@ ember crackle, the whale's reversed boom and song, the dome's glass, a quiet cho
 6c EDL now carries 'bids' (fill times) and 'presses'. 6d ANON_GOAL 1.5 m from the bowed Jeanphil; 6b/6c/6d
 rebuilding, 6d animatic 4 rendering.
 NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
+- 2026-12-07 (91, autopilot 02:10): 6d animatic 4 checked: Anon stood side-on to Jeanphil in the last shots
+  (stand_idle's clip ends swing the hips 35-50 deg; 6d now uses its steady middle, frames 22-72); the burnt-out
+  green/red bricks rendered as black shells in front of Jeanphil (now hidden once dissolved); two-shot moved to a
+  3/4 front (lens 20). 6a rebuilt (cold grey); bundling sellwall a-d onto claude/mx3-bundle, one commit each.
+  NEXT: dispatch render workers for 6a-6d (1665 film frames), then finish3 WITH_SELLWALL.
