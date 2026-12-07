@@ -2637,3 +2637,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - No trades since 06:30; short-term $874.50 (open positions drifting). Tracker ran 17:41.
 - Long-term: carry book $1,014.76 (+$2.60/day); operator $883.90; unhedged +$11.36, unhedged_park +$6.40, fast_switch +$4.22, spread3 +$3.63, trend_lp +$3.40; SOL allocator $1,018.08 vs live SOL $413.03. Crowd table unchanged.
 - Stop-check gap 75s: 'scan apply' took 27s, mostly the hourly theme_linker call on today's runners and the trend labeller, with no check inside. Added stop checks around both. Trader restarted.
+
+### Audit 12-07 19:48
+- Clean. The stop-check gap MED is gone after the 18:33 scan-apply checks; the operator churn MED has aged out (no switches since 13:17). Only the 12-06 operator -$39.27 HIGH remains (zone trades, paused, plus churn; both handled). No errors in the last 300 events. Watchdogs fine (tracker 18:54).
