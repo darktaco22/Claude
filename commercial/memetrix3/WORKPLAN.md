@@ -716,3 +716,4 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   - Backlog 2 and 4 ticked.
   - The r36 worker had to pip install soundfile; assemble3 now does that itself.
   - Known, not fixed: crack seams in Jeanphil's face texture (in every scene with him); the film runs 4:41 against the script's 3:30.
+- 2026-12-07 (142, autopilot 20:10): backlog empty and no jobs running. The final film is on claude/mx3-r36. Not starting either open item on my own: trimming the film to the script's 3:30 is the user's creative call, and fixing Jeanphil's face texture means re-rendering every scene he is in. Waiting for user direction.
