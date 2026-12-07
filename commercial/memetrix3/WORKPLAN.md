@@ -607,3 +607,6 @@ NEXT: check the 6d p60/two-shot; bundle 6a-6d for workers (finals).
   green/red bricks rendered as black shells in front of Jeanphil (now hidden once dissolved); two-shot moved to a
   3/4 front (lens 20). 6a rebuilt (cold grey); bundling sellwall a-d onto claude/mx3-bundle, one commit each.
   NEXT: dispatch render workers for 6a-6d (1665 film frames), then finish3 WITH_SELLWALL.
+- 2026-12-07 (92): sellwall a-d packed onto claude/mx3-bundle (4e55a51). Render workers r13-r24 dispatched at 720p/32
+  (new branches claude/mx3-r13..r24): r13-14 sellwall 0-307, r15-16 sellwall_b 0-323, r17-20 sellwall_c 0-565,
+  r21-24 sellwall_d 0-532 (1731 film frames). NEXT while they render: glasses crack, sequence 7 (Crystal Desert).
