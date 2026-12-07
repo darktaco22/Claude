@@ -28,6 +28,19 @@ while read -r ts b sha; do
     echo "  frames from $b"
   fi
 done < "$OUT/branches.txt"
+# frames rendered in the main session (sword 152-303, stairfight) sit on claude/mx3-bundle under frames3/; that
+# branch also holds the big scene bundles, so fetch it without blobs and let archive pull only the frames it reads
+git fetch -q --depth=1 --filter=blob:none origin claude/mx3-bundle
+BSHA=$(git rev-parse FETCH_HEAD)
+if git cat-file -e "$BSHA:frames3" 2>/dev/null; then
+  for s in $(git ls-tree --name-only "$BSHA:frames3"); do
+    mkdir -p "$ROOT/$s"
+    git ls-tree --name-only "$BSHA:frames3/$s" | while read -r f; do
+      [ -f "$ROOT/$s/$f" ] || git cat-file blob "$BSHA:frames3/$s/$f" > "$ROOT/$s/$f"
+    done
+  done
+  echo "  gap frames from claude/mx3-bundle"
+fi
 for d in "$ROOT"/*/; do echo "  $(basename "$d"): $(ls "$d" | wc -l)"; done
 
 echo "== sounds"
