@@ -1,36 +1,36 @@
 {
- "t": 1796606021,
+ "t": 1796607895,
  "market": {
   "BTC": {
-   "px": 46080.0,
-   "prev": 43263.0,
+   "px": 46172.0,
+   "prev": 43457.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1342,
+   "vs_support": 0.1364,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1424.9,
-   "prev": 1338.3,
-   "funding": 4.26
+   "px": 1431.6,
+   "prev": 1347.4,
+   "funding": 4.66
   },
   "SOL": {
-   "px": 60.572,
-   "prev": 57.652,
-   "funding": -4.43,
+   "px": 60.578,
+   "prev": 58.153,
+   "funding": 2.21,
    "support": 49.5355,
-   "vs_support": 0.2228,
+   "vs_support": 0.2229,
    "next": 49.5355
   },
   "fng": 6,
   "realized": 51799,
   "realized_date": "2026-12-05",
-  "mvrv": 0.89
+  "mvrv": 0.891
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.890 (BTC $46,080 vs realized $51,799)"
+   "MVRV 0.891 (BTC $46,172 vs realized $51,799)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -4.4%/yr"
+   "SOL funding +2.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,29 +46,19 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.57 vs support $49.54 (+22.3%)"
+   "SOL $60.58 vs support $49.54 (+22.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,080.00 vs support $40,629.00 (+13.4%)"
+   "BTC $46,172.00 vs support $40,629.00 (+13.6%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Trump demands \u2018giant\u2019 Fed rate cut, days before an expected hike",
-   "google news: Bitcoin Climbs 8% as Trump Calls for a \u201cGiant\u201d Rate Cut: Will the Fed Comply?"
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Crypto collapse wipes out $200 billion in a day"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: Bitcoin Rebounds After AI Encryption Scare\u2014With a Boost From Elon Musk",
-   "google news: Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000",
-   "google news: 'The Price Will Rebound Quickly'\u2014Elon Musk Suddenly Flips On Bitcoin",
-   "google news: Bitcoin Rebounds After 30.5% Slide in Less Than Three Days"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
@@ -4979,6 +4969,37 @@
     "Capitulation": 1,
     "Short squeeze / relief": 4
    }
+  },
+  {
+   "t": 1796606974,
+   "mvrv": 0.891,
+   "btc": 46128.0,
+   "sol": 60.566,
+   "fund_btc": 10.95,
+   "fund_sol": 1.03,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 3,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796607895,
+   "mvrv": 0.891,
+   "btc": 46172.0,
+   "sol": 60.578,
+   "fund_btc": 10.95,
+   "fund_sol": 2.21,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
   }
  ]
 }

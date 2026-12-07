@@ -2546,3 +2546,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ### 2026-12-07 01:24 daily review
 - Decision journal refreshed; 12-06 top/worst written to live/what_worked.md. Short-term +$39.26 (16 closes, 50% won). Actions all green (hourly runs succeeded).
 - Fixes in the last 24h: day-lock entry guard counts switch costs (16:48), dip_watch crash on Jupiter error replies (18:33), stop checks during the pulse step (22:48), topic first-seen record (00:33). Trend finder: 21 runners on 12-06, 3 topic-matched; misses were topics not in any feed (Jesus/Warren posts below the viral floors; X Money carried by only 2 outlets).
+
+### 2026-12-07 audit 01:48
+- Clean (no code bug). MED churn: BRO bought 3 times in 24h (12-06 03:05, 20:27, 12-07 01:27), stopped out each time: −$8.94, −$12.07, −$9.54 = −$30.55. This is the owner's 12-02 rule (a coin is free again 2h after a stop-loss), so not changed here; candidate rule for the cycle/owner: after two stop-losses on the same coin in 24h, block it for 24h.
+- Topic-age fix verified live: LIANG bought 01:40 with topic_age_h 0.9 (before the fix it would have been 'evergreen'). Operator HIGH/zone MED are the known 12-06 causes (fixed, zone paused). Tracker 01:28.
