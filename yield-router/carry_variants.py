@@ -340,6 +340,10 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             # a switch must beat the held pool by the switch margin AND by 30% (12-02: at 1,000s of % APR, +50 points is hour-to-hour
             # noise; the twin flipped between the two ANT-USDC pools 3 times in an hour at ~$1.5 a switch)
             if not worst or c.get(key, c['net']) - cur_k < V['switch'] or (cur_k > 0 and c.get(key, c['net']) < 1.3 * cur_k): break
+            # audit 12-07 10:48: the 5-min attention farm switched 7 times by 08:22 (held 11-73 min each), earning $0.83 in fees and
+            # paying ~$2 a switch: -$20.41. A switch must also pay back its own round-trip cost from the extra fee pace within pay_h hours.
+            sw_cost = 2 * CB.POOL_COST + (2 * CB.TAKER if V['hedged'] or worst.get('ssol') or c.get('quote') == 'SOL' else 0)
+            if V.get('pay_h') and (c.get(key, c['net']) - cur_k) * V['pay_h'] / 8760 < sw_cost: break
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
             B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now, by.get(worst['pool']), topics)

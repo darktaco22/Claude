@@ -2592,3 +2592,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Phases: birth 27 (52%, +$3.65), rising 3 (33%, -$11.96; Lucy), crowd 18 (17%, -$139.94, pre-fix data), late 7 (57%, +$11.18). No proposal yet.
 - Long-term 12-07 so far: spread3 +$1.57 (only book over $1), unhedged -$0.75, fast_switch -$2.89, trend_lp -$4.02, unhedged_park -$5.77, operator -$8.56. SOL +4% 24h (no SOL-down pause). No Berkshire position.
 - Runners: same 21 in the rolling list; late links (GTAVI copycats, QRL) explained in lab 08:03. No finder change.
+
+## 2026-12-07 audit 10:48
+- New HIGH: operator 12-07 -$11.99. Root cause: the 5-min attention farm (live/op_attention.json) switched pools 7 times 01:04-08:22 (NVDA -> ANT -> SPCX -> HYPE -> ANT -> NVDA -> HYPE -> ZEC), held 11-209 min each, earned $0.83 in fees and lost -$20.41 (round-trip costs ~$2 a switch plus price drift). The switch rule (+50 APR points and 1.3x) ignored the switch's own cost; quiet-hour paces of 70-200% APR flip on noise.
+- Fix (carry_variants.step, books with pay_h; set pay_h=4 in LO.ATT_V = operator attention farm + its fast-farm twin only, so the fast_switch / spread3 A/B experiments are untouched): a switch must also pay back its round-trip cost (2 x 0.15% pool, + 2 x 0.045% taker with a SOL short) from the extra fee pace within 4h, i.e. >= +657% APR unhedged / +854% with a SOL short. Real spikes (BRK.Bx-SOL at the Buffett peak ~15,000% APR) still switch. Dry-run of fast_farm.run_operator on a copy: holds ZEC-USDC, no switch. live_paper restarted.
+- audit.py: new MED when a pool book makes >= 3 switches/rotations in 6h (fees vs P&L shown).
+- Impact: ~$14 of today's -$20.41 was switch cost.
+- Stop-check gap MED cleared after the 09:33 pulse fix. No errors in the last 300 events. Tracker ran 10:27.
