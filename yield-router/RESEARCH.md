@@ -2568,3 +2568,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-07 lab 05:03
 - No new runners since 02:05; same 21 runners, 3 topic-matched. Nothing new to fix, so no change. Long-term 12-07 so far is net negative (spread3/fast_switch slightly up; trend_lp, unhedged, unhedged_park, operator down).
+
+## 2026-12-07 06:33 improvement cycle (lean)
+- Trades since 03:33: LIANG trailing stop +$6.37 (dip entry); Lucy ('ai-powered', dip entry) stop-loss -32% -$9.64. Open: QST, NIO.
+- audit.py: stop-check-gap MED cleared after the 04:48 fix (pump_hot tick). Lucy's -32% fill on a -20% stop is a price gap, not a check delay.
+- Phase table: birth 27 (52% won, +$3.65), rising 2, crowd 18 (17%, -$139.94), late 7 (57%, +$11.18). Crowd numbers still from pre-fix data; waiting for clean trades.
+- Long-term 12-07 so far: spread3 +$1.18 (only book over $1), fast_switch -$3.43, operator -$6.88, unhedged -$16.14, trend_lp -$18.76, unhedged_park -$21.05. SOL weak today; unhedged books follow it (already paused on SOL-down days per owner rule).
+- Runners: no new runners in the rolling 24h list (21, 3 topic-matched); runner sweep linked Miracle (+530%, 'A Christmas Miracle' news) late. No change: not enough evidence.
