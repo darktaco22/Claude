@@ -134,6 +134,47 @@ def age_bucket(h):
             '7-30 days' if h < 720 else 'over 30 days (old coin)')
 
 
+NARR_CATS = [   # owner 12-08: which narratives and stories bring the most profit (short-term trader)
+    ('AI / tech', r'\b(ai|a\.i|openai|anthropic|claude|grok|gpt|chatgpt|nvidia|jensen|huang|quantum|robot|agi|gemini|deepseek|tech)\b'),
+    ('Elon / Tesla / SpaceX', r'\b(elon|musk|tesla|spacex|doge|starship|xai)\b'),
+    ('politics', r'\b(trump|vance|biden|election|president|congress|senate|white house|government|maga|obama)\b'),
+    ('crypto / finance', r'\b(bitcoin|btc|sol|solana|coinbase|zcash|saylor|strategy|buffett|warren|berkshire|stock|fed|market|crypto|jupiter|pump|binance|etf)\b'),
+    ('calendar / holiday', r'\b(christmas|xmas|holiday|thanksgiving|halloween|new year|santa)\b'),
+    ('animals', r'\b(hippo|dog|cat|leopard|penguin|monkey|animal|zoo|bird|frog)\b'),
+    ('sports', r'\b(nfl|nba|seahawks|cowboys|football|soccer|super bowl|ufc)\b'),
+    ('games / film / music', r'\b(gta|grand theft|game|gaming|fortnite|avengers|movie|film|song|music|album|netflix|anime|gamestop|spotify)\b')]
+
+
+def narrative(topic, kind=None):
+    """Narrative type of a buy's story (owner 12-08), from its topic text and buy kind."""
+    t = (topic or '').lower()
+    if kind in ('viral', 'second wave') or t.startswith('viral story') or t.startswith('@'): return 'viral X post'
+    if kind == 'nio': return 'NIO (SOL falling)'
+    if t.startswith('news: '): return 'news about the coin'
+    for c, pat in NARR_CATS:
+        if re.search(pat, t): return c
+    return 'other' if t else 'no topic'
+
+
+def story_size(rank):
+    return None if rank is None else 'top 3 story' if rank <= 3 else 'story #4-10' if rank <= 10 else 'story #11+'
+
+
+def practice_by_narrative():
+    """Finished shadow (practice) signals by narrative and story size: the live rule's result on every signal, bought or not."""
+    import json as _j
+    G = dict(narr=defaultdict(list), size=defaultdict(list))
+    try:
+        for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'shadow_results.jsonl')):
+            x = _j.loads(l); tg = x.get('tags') or {}
+            live = next((v for k, v in (x.get('results') or {}).items() if k.startswith('live')), None)
+            if not live: continue
+            G['narr'][narrative(tg.get('topic') or (('@' + tg['author']) if tg.get('author') else None), x.get('kind'))].append(live[0])
+            if story_size(tg.get('rank')): G['size'][story_size(tg.get('rank'))].append(live[0])
+    except Exception: pass
+    return {d: {k: dict(n=len(v), avg=sum(v) / len(v), won=sum(r > 0 for r in v) / len(v)) for k, v in g.items()} for d, g in G.items()}
+
+
 def learn_short(trades):
     """Short-term lessons (owner 12-02: "apply the same learning to the short term trader"): closed trades grouped by
     kind (fast / lowcap / narrative / runner / nio) x market-cap tier x how fresh the news was (< 3h since the topic
@@ -222,7 +263,26 @@ def learn_short(trades):
         if fh is not None: E[f"flat exit: {'off' if not fh else f'after {fh}h'}"].append(t)
     entries = {k: dict(n=len(xs), won=round(sum(x['pnl'] > 0 for x in xs) / len(xs), 2), usd=round(sum(x['pnl'] for x in xs), 2))
                for k, xs in E.items()}
-    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, holds=holds, trades=len(trades))
+    NB, SB = defaultdict(list), defaultdict(list)   # owner 12-08: which narratives / how big a story pays; same evidence bar as above
+    for t in trades:
+        f = t.get('feat') or {}
+        NB[narrative(f.get('topic'), t.get('kind'))].append(t)
+        if story_size(f.get('rank')): SB[story_size(f.get('rank'))].append(t)
+    def table(G):
+        o = {}
+        for k, xs in G.items():
+            r = [x['pnl'] for x in xs]; won = sum(x > 0 for x in r) / len(r); avg = sum(r) / len(r)
+            coins = len({x.get('mint') for x in xs}); days = len({time.strftime('%Y-%m-%d', time.gmtime(x.get('t_out', 0))) for x in xs})
+            tc = defaultdict(int)
+            for i, x in enumerate(xs): tc[(x.get('feat') or {}).get('topic') or f'none{i}'] += 1
+            one_story = max(tc.values()) / len(xs)            # not driven by one story (12-08: 8 of 11 'crypto / finance' were Buffett copies)
+            enough = len(xs) >= 8 and coins >= 4 and days >= 2 and one_story <= 0.5
+            o[k] = dict(n=len(xs), avg_usd=round(avg, 2), won=round(won, 2), usd=round(sum(r), 2), coins=coins, days=days, one_story=round(one_story, 2),
+                        verdict='avoid' if enough and avg < 0 and won < 0.35 else 'favour' if enough and avg > 0 and won >= 0.55 else 'learning')
+        return o
+    narratives, sizes = table(NB), table(SB)
+    return dict(updated=int(time.time()), buckets=out, states=states, ages=ages, events=events, phases=phases, entries=entries, holds=holds,
+                narratives=narratives, sizes=sizes, trades=len(trades))
 
 
 VIRAL_RULE = 'viral rule: -25 / half +25 / trail 12%'
@@ -329,6 +389,21 @@ def write(now=None, st=None):
           for k, b in sorted(SL['buckets'].items(), key=lambda kv: -kv[1]['usd'])] or ['| none yet | | | | | | | |']
     L += ['', '## Short-term lessons by coin age at the buy', '', '| Coin age | n | avg $ | won | $ | verdict |', '|---|---|---|---|---|---|']
     L += [f"| {k} | {b['n']} | {b['avg_usd']:+.2f} | {b['won']:.0%} | {b['usd']:+.2f} | {b['verdict']} |" for k, b in SL.get('ages', {}).items()] or ['| none yet | | | | | |']
+    try:                                         # owner 12-08: narratives and story size, real trades (verdicts) + practice trades (shadows)
+        PR = practice_by_narrative()
+        L += ['', '## Short-term lessons by narrative (owner 12-08: which stories bring the most profit)', '',
+              '| Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |', '|---|---|---|---|---|---|---|---|']
+        for k, b in sorted(SL.get('narratives', {}).items(), key=lambda kv: -kv[1]['usd']):
+            p = PR['narr'].get(k) or {}
+            L.append(f"| {k} | {b['n']} | {b['won']:.0%} | {b['usd']:+.2f} | {b['verdict']} | {p.get('n', 0)} | "
+                     f"{p['avg']:+.1%} | {p['won']:.0%} |" if p else f"| {k} | {b['n']} | {b['won']:.0%} | {b['usd']:+.2f} | {b['verdict']} | 0 | | |")
+        L += ['', '| Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |', '|---|---|---|---|---|---|---|']
+        for k, b in SL.get('sizes', {}).items():
+            p = PR['size'].get(k) or {}
+            L.append(f"| {k} | {b['n']} | {b['won']:.0%} | {b['usd']:+.2f} | {b['verdict']} | {p.get('n', 0)} | "
+                     + (f"{p['avg']:+.1%} |" if p else " |"))
+    except Exception as e:
+        L += ['', f'Narrative lessons unavailable: {e}']
     try:
         VL = learn_viral([dict(c, kind=c.get('kindx'), t_out=c.get('t_out', c['t'])) for c in short])
         L += ['', f"## Viral watch lessons ({VL['samples']} outcomes: real viral buys + every viral find shadow-traded under the viral rule)", '',

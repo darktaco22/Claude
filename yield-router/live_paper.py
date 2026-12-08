@@ -726,6 +726,11 @@ def short_lesson(S, kind, feat):
     av = ((S.get('short_lessons') or {}).get('ages', {}).get(decisions.age_bucket(feat.get('coin_age_h'))) or {}).get('verdict')
     if av == 'avoid': v = 'avoid'
     elif av == 'favour' and v != 'avoid': v = 'favour'
+    SLx = S.get('short_lessons') or {}                 # owner 12-08: which narratives / story sizes pay (same evidence bar, not one story)
+    for tab, key in (('narratives', decisions.narrative(feat.get('topic'), kind)), ('sizes', decisions.story_size(feat.get('rank')))):
+        nv = ((SLx.get(tab) or {}).get(key) or {}).get('verdict') if key else None
+        if nv == 'avoid': v = 'avoid'
+        elif nv == 'favour' and v != 'avoid': v = 'favour'
     return v, 1.5 if v == 'favour' else 1.0
 
 
