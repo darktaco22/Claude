@@ -1,4 +1,4 @@
-# Decision journal (updated 12-08 07:38 UTC)
+# Decision journal (updated 12-08 07:44 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -38,14 +38,14 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +17.45  operator trades: zone short SOL
-- +4.83  experiment unhedged: ANT-USDC for 5.6h, fees so far +2.14
-- +4.66  experiment unhedged_park: ANT-USDC for 5.6h, fees so far +2.06
-- +3.48  experiment spread3: ANT-USDC for 17.6h, fees so far +4.13
-- +0.44  operator hedged: ANT-USDC for 17.6h, fees so far +0.52
-- -0.08  operator hedged: SOL-USDC for 0.6h
-- -0.36  experiment fast_switch: ANT-USDC for 5.6h, fees so far +1.63
-- -0.40  experiment spread3: ZEC-USDC for 5.6h, fees so far +0.26
-- -0.61  experiment spread3: SOL-USDC for 1.6h, fees so far +0.05
+- +4.83  experiment unhedged: ANT-USDC for 5.7h, fees so far +2.14
+- +4.66  experiment unhedged_park: ANT-USDC for 5.7h, fees so far +2.06
+- +3.48  experiment spread3: ANT-USDC for 17.7h, fees so far +4.13
+- +0.44  operator hedged: ANT-USDC for 17.7h, fees so far +0.52
+- -0.08  operator hedged: SOL-USDC for 0.7h
+- -0.36  experiment fast_switch: ANT-USDC for 5.7h, fees so far +1.63
+- -0.40  experiment spread3: ZEC-USDC for 5.7h, fees so far +0.26
+- -0.61  experiment spread3: SOL-USDC for 1.7h, fees so far +0.05
 
 ## Consistency by book (all days so far)
 
