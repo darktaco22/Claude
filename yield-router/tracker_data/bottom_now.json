@@ -1,13 +1,13 @@
 {
- "computed": 1796648172.3043737,
- "date": "2026-12-06",
- "price": 46334.5799772297,
+ "computed": 1796720532.5802174,
+ "date": "2026-12-07",
+ "price": 47682.1211546406,
  "signals": {
   "MVRV < 1": true,
   "Below 200-week avg": true,
   "Hash ribbon recovery": false,
   "Extreme fear (30d avg < 20)": true,
-  "Funding capitulation (< -5%/yr)": false,
+  "Funding capitulation (< -5%/yr)": true,
   "Stablecoin supply turns up": false,
   "Inflation falling (CPI 6m chg < -1)": false,
   "Fed: no hike for 3 months": false,
@@ -15,15 +15,15 @@
   "Reclaims 200-day avg after 90d+ below": false
  },
  "readings": {
-  "mvrv": 0.8951773060153326,
-  "ma200w": 68471.7009491576,
-  "ma200d": 70690.32264790758,
-  "fng30": 15.666666666666666,
-  "fund30": -4.15760257656206,
+  "mvrv": 0.9231353267223142,
+  "ma200w": 68489.51306067013,
+  "ma200d": 70540.75632282205,
+  "fng30": 15,
+  "fund30": -5.125614287875098,
   "cpi": 3.7172508442689933,
   "m2": 5.893417210020213,
   "fed": 4.0,
-  "drawdown": -0.6288020606852387,
-  "below_days_prev": 23
+  "drawdown": -0.618006570396074,
+  "below_days_prev": 24
  }
 }
