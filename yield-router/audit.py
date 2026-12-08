@@ -97,8 +97,11 @@ def farm(book, B, cap=1000.0):
 def long_term():
     st = load('tracker_data/state.json')
     H = ((st or {}).get('plan') or {}).get('hist') or []       # 12-05 03:00: one junk ZEC quote made the plan total $131,496
+    dep = [(e[0], float(m.group(1).replace(',', ''))) for e in (((st or {}).get('plan') or {}).get('events') or [])   # audit 12-08 22:48: the
+           for m in [re.search(r'weekly deposit \$([\d,.]+)', str(e[1]))] if m]                                    # $750 weekly deposit at 21:00 read as a bad price
     for a, b in zip(H[-25:], H[-24:]):
-        if a[1] > 0 and not 0.67 < b[1] / a[1] < 1.5:
+        added = sum(x for t, x in dep if a[0] < t <= b[0])
+        if a[1] > 0 and not 0.67 < (b[1] - added) / a[1] < 1.5:
             flag('HIGH', 'plan', f"plan total jumped {a[1]:,.2f} -> {b[1]:,.2f} in one hour at {time.strftime('%m-%d %H:%M', time.gmtime(b[0]))} (bad price?)")
     if not st: return
     O = st.get('lt_operator')

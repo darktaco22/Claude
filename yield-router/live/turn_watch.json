@@ -1,44 +1,44 @@
 {
- "t": 1796766614,
+ "t": 1796769442,
  "market": {
   "BTC": {
-   "px": 47479.0,
-   "prev": 47675.0,
-   "funding": 10.95,
+   "px": 47583.0,
+   "prev": 47917.0,
+   "funding": 1.51,
    "support": 40629.0,
-   "vs_support": 0.1686,
+   "vs_support": 0.1712,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1434.42,
-   "prev": 1450.2,
-   "funding": 2.31
+   "px": 1436.0,
+   "prev": 1457.7,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 59.91,
-   "prev": 59.286,
-   "funding": -4.32,
+   "px": 59.916,
+   "prev": 59.474,
+   "funding": 2.94,
    "support": 51.969,
-   "vs_support": 0.1528,
+   "vs_support": 0.1529,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51652,
   "realized_date": "2026-12-07",
-  "mvrv": 0.919
+  "mvrv": 0.921
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.919 (BTC $47,479 vs realized $51,652)"
+   "MVRV 0.921 (BTC $47,583 vs realized $51,652)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +1.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -4.3%/yr"
+   "SOL funding +2.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,83 +46,24 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.91 vs support $51.97 (+15.3%)"
+   "SOL $59.92 vs support $51.97 (+15.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,479.00 vs support $40,629.00 (+16.9%)"
+   "BTC $47,583.00 vs support $40,629.00 (+17.1%)"
   ]
  },
  "news": {
   "Fed pivot": [
-   "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows",
-   "google news: Trump Says the Housing Market Is \u2018Dead\u2019 Because of the Fed as He Calls for Rate Cuts"
+   "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows"
   ],
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: IBIT Stock Price Prediction: $120M Exits Amid ETF Rebound"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796483432,
-   "mvrv": 0.814,
-   "btc": 42679.0,
-   "sol": 54.894,
-   "fund_btc": 10.95,
-   "fund_sol": 1.32,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796484399,
-   "mvrv": 0.818,
-   "btc": 42865.9,
-   "sol": 55.364,
-   "fund_btc": 10.95,
-   "fund_sol": 6.41,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796485319,
-   "mvrv": 0.81,
-   "btc": 42475.0,
-   "sol": 54.6389,
-   "fund_btc": 10.95,
-   "fund_sol": 5.89,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796486272,
    "mvrv": 0.808,
@@ -5448,6 +5389,55 @@
    "news": {
     "Fed pivot": 2,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796767521,
+   "mvrv": 0.917,
+   "btc": 47347.0,
+   "sol": 59.815,
+   "fund_btc": 1.23,
+   "fund_sol": 7.22,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796768486,
+   "mvrv": 0.918,
+   "btc": 47434.0,
+   "sol": 59.899,
+   "fund_btc": 0.31,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2
+   }
+  },
+  {
+   "t": 1796769442,
+   "mvrv": 0.921,
+   "btc": 47583.0,
+   "sol": 59.916,
+   "fund_btc": 1.51,
+   "fund_sol": 2.94,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1
    }
   }
  ]

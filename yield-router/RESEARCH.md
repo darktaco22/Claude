@@ -2891,3 +2891,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   lock, hedged farm in ANT-USDC); unhedged_multi $1,007.40, unhedged_park $1,028.83, unhedged $1,062.00 (lending), fast_switch $1,028.07,
   spread3 $1,020.13, trend_lp $1,019.82; wallet $996.89, wallet_signals $995.97 (day 1). Best pool now ANT-USDC (1h fee pace 2.8x its
   30-day); the farms sit it out under the day lock (owner's rule). No Berkshire position.
+
+## 12-08 22:48 audit
+- audit.py: 1 HIGH, a false alarm: "plan total jumped 1,223.57 -> 1,970.75 at 21:00" was the $750 weekly deposit into the long-term books'
+  reserves. Root cause: the jump check compared raw totals. Fix: it subtracts the deposits logged in plan events for that hour (a junk
+  price, 1,223 -> 131,496, still flags HIGH: tested). $0 impact (alarm only).
+- Code since 19:48 (top-40 topic fill, shadow room): no bugs. Shadow fix working: 17 narrative + 8 other shadows added in 75 min (narrative
+  pick shadows had stopped since 12-02); 165 open; stop-check gap max 37.5 s (limit 60). Last 300 events: no errors. Trader running.
+- Tracker last ran 21:38 (71 min): no dispatch.
