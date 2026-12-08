@@ -1,5 +1,5 @@
 {
- "updated": 1796693798,
+ "updated": 1796698102,
  "buckets": {
   "spike|story": {
    "n": 28,
@@ -11,12 +11,12 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 20,
-   "avg": -0.0032,
-   "won": 0.15,
+   "n": 24,
+   "avg": -0.0024,
+   "won": 0.21,
    "pools": 10,
-   "days": 5,
-   "usd": -40.31,
+   "days": 6,
+   "usd": -31.02,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -71,8 +71,8 @@
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 32,
-    "avg": 0.0057
+    "n": 34,
+    "avg": 0.0058
    },
    "ready": false,
    "best": null
@@ -172,11 +172,11 @@
  },
  "holds": {
   "<2h": {
-   "n": 50,
-   "avg": -0.0022
+   "n": 53,
+   "avg": -0.0019
   },
   "2-8h": {
-   "n": 35,
+   "n": 36,
    "avg": -0.0007
   },
   ">8h": {
@@ -184,5 +184,5 @@
    "avg": 0.0051
   }
  },
- "decisions": 125
+ "decisions": 129
 }
