@@ -1,44 +1,44 @@
 {
- "t": 1796765680,
+ "t": 1796766614,
  "market": {
   "BTC": {
-   "px": 47422.0,
-   "prev": 47620.0,
-   "funding": 10.81,
+   "px": 47479.0,
+   "prev": 47675.0,
+   "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1672,
+   "vs_support": 0.1686,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1430.1,
-   "prev": 1453.8,
-   "funding": -0.14
+   "px": 1434.42,
+   "prev": 1450.2,
+   "funding": 2.31
   },
   "SOL": {
-   "px": 59.795,
-   "prev": 59.686,
-   "funding": -4.14,
+   "px": 59.91,
+   "prev": 59.286,
+   "funding": -4.32,
    "support": 51.969,
-   "vs_support": 0.1506,
+   "vs_support": 0.1528,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51652,
   "realized_date": "2026-12-07",
-  "mvrv": 0.918
+  "mvrv": 0.919
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.918 (BTC $47,422 vs realized $51,652)"
+   "MVRV 0.919 (BTC $47,479 vs realized $51,652)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.8%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -4.1%/yr"
+   "SOL funding -4.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.80 vs support $51.97 (+15.1%)"
+   "SOL $59.91 vs support $51.97 (+15.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,422.00 vs support $40,629.00 (+16.7%)"
+   "BTC $47,479.00 vs support $40,629.00 (+16.9%)"
   ]
  },
  "news": {
@@ -60,35 +60,13 @@
   ],
   "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [
-   "google news: CZ Says He Bought Bitcoin Daily Through the Crash. Here\u2019s What the Investment Would Have Returned",
-   "google news: Graham Stephan Bought Bitcoin After a $200 Billion Crypto Wipeout, Says AI Fears Are Overblown"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
    "google news: IBIT Stock Price Prediction: $120M Exits Amid ETF Rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796482494,
-   "mvrv": 0.819,
-   "btc": 42921.0,
-   "sol": 55.251,
-   "fund_btc": 10.95,
-   "fund_sol": 6.67,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796483432,
    "mvrv": 0.814,
@@ -5452,6 +5430,23 @@
    "news": {
     "Fed pivot": 2,
     "Dip buying": 2,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796766614,
+   "mvrv": 0.919,
+   "btc": 47479.0,
+   "sol": 59.91,
+   "fund_btc": 10.95,
+   "fund_sol": -4.32,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
     "Short squeeze / relief": 1
    }
   }
