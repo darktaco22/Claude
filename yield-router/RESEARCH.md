@@ -2773,3 +2773,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues. Trader running; tracker ran 13:48 on schedule (no dispatch). No errors in the last 300 events, the trader output or status.md.
 - Reviewed the code changed since the 10:48 audit (narrative_scan.phrases punctuation, live_paper breaking-news shadow, carry_variants unhedged_multi). Weighted entries, water-filled shares, top-up gating (no top-up during the day lock or a pause, >= $20 and >= 5% of the book) and the old equal top-up path (now skipped for weighted books) checked; the other books and the fast farm take the old code path unchanged.
 - Fixed (display only, $0): breaking-news shadows carry an author and no topic, so decisions.narrative() filed them under 'viral X post' in the practice table; they now have their own 'breaking news post' row. Trader restarted 13:49 ($850.18).
+
+## 12-08 14:03 trend lab
+- Misses since 12:00 checked one by one. 'starknet' ranks #56 (CoinGecko #5 + Telegram; its 4 Google News articles are crypto press, which news_hits filters on purpose). The 'Starknet' coin itself copied the real project's X account and website and fell to $1,172 market cap within the hour: an impersonation rug, so the skip was right. No change: letting crypto-press headlines link same-named coins would mostly link impersonations.
+- 'Coin of the day' topics (a runner's name as a topic for 48h) checked: 4 real trades, +$44.26 (LAURA x2, LIANG win, JACKY loss). Kept.
+- False links: 11/40 top-traded non-runners linked, all by the coin's own name; defensible.
+- No code change this lab.
