@@ -2744,3 +2744,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Misses since 11:03: yoshi, Satoshi Inu, URANUS, Apple (+2,041%), 跨境币, The Monkeypox (+652%), Pikku, MIM (linked later by the sweep). Apple's linked post is from October (old story); yoshi's is a caller's own shill. The Monkeypox launched 15 min after Kalshi's "BREAKING: Canada's largest city declares monkeypox outbreak" (26k views): the viral watch read the post but needs 1M views, and no topic existed yet.
 - CHANGE: breaking-news posts (fresh <= 2h BREAKING / JUST IN from a news account or >= 20k views) are shadow-traded as kind 'breaking' to measure whether these coins pay. Shadow only, kept out of the viral learner. Tested on the Kalshi post (True), a random account (False), a 3h-old post (False), no BREAKING prefix (False).
 - Fast replay (today's 8 runners): theme gate caught Marvin (Elon / X / SpaceX wave, still open +15%, +$7.32); ZOGE and LIANG had no theme match at the time; Poppy never met the +8%-in-5-min trigger; ETCHY, LAURA, PINO and SANTAHAT had no candle history. Without the gate +$122.40, but the replay only contains coins that ran (no losers of the same shape), so this is not evidence against the theme rule; owner rule stands.
+
+## 12-08 13:30 one-week review of the long-term books
+- Coin books (restarted 12-01 21:00 at real size, $1,100 + $120.14 fed from the runner book = $1,220.14): **$1,221.67 (+$1.53)** while every coin fell. Holding the same coins from day 1 would be $1,044.52, so the plan is **+$177 ahead of plain holding**.
+
+  | Book | Capital | Value | Gain | Hold instead | Lending |
+  |---|---|---|---|---|---|
+  | SOL (hedged 67%) | $417.16 | $414.40 | -$2.76 | $343.58 | $2.31 |
+  | NEET | $167.16 | $170.34 | +$3.18 | $143.75 | $2.40 |
+  | ZEC (hedged 67%) | $167.16 | $157.14 | -$10.02 | $149.24 | $1.06 |
+  | USELESS | $117.16 | $123.92 | +$6.76 | $105.92 | $1.66 |
+  | PUMP (hedged 67%) | $117.16 | $116.02 | -$1.15 | $98.39 | $0.73 |
+  | JUP (hedged 67%) | $117.16 | $113.65 | -$3.51 | $97.02 | $0.73 |
+  | STONK | $117.16 | $126.19 | +$9.02 | $106.62 | $1.55 |
+
+- Hedge P&L (shorts x fall since start, estimate): SOL ~+$24.5, ZEC ~+$4.6, PUMP ~+$5.7, JUP ~+$5.9 = ~+$41; the rest of the gap vs holding is the cash reserves ($543 not in the coins). Lending income $10.44 in the week.
+- Buys: 7 ladder buys 12-02/03 ($56: ZEC $8, SOL $20, PUMP/JUP/STONK/USELESS $5, NEET $8); stage 1 (capitulation) fired 12-05 20:00 and bought $182 at the lows: now +$18 (+10%; STONK +25%, USELESS +18%, PUMP +14%, JUP +9%, SOL +7%, NEET +3%, ZEC -8%). Stages 2/3 not fired; levels 2 armed for STONK and NEET (wait for attention).
+- All long-term books (14 at $1,000 scale + coin books, wallets excluded as they started today): $13,376.94 from $13,220.14 = **+$156.80** in about a week. Winners: unhedged +$75.44, ZEC attention LP hedged +$56.36, ANT attention LP hedged +$46.10, unhedged_park +$37.94, BRK.Bx LP +$28.82 (closed), carry book +$22.98, fast_switch +$21.27, SOL allocator +$20.08, trend_lp +$19.79, spread3 +$18.57. Losers: operator -$122.22, fast farm -$69.86.
+- Decisions (owner standing approval): coin books unchanged (hedge + reserve did their job; stage 2 waits for its signal; ZEC kept as the owner asked). Operator: the paused parts stay paused, review 12-12 as logged. Fast farm: 4h min-hold review 12-11. spread3: no manual share; the wallet's 7-day rule sizes it (it was up 4 of 7 days but earns +$2.87/day vs unhedged +$11.68). Queued for the 12-15 wallet review: add the hedged attention-LP books (ZEC +~$8.7/day, ANT +~$6.9/day) as wallet avenues.
