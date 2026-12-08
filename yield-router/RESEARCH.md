@@ -2728,3 +2728,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Crowd phases: birth 28 / -$5.42 / 50%; rising 3 / -$11.96; crowd 19 / -$127.95 / 21% (FRESH gate live); late 7 / +$11.18 / 57%.
 - Segments: phase:late newly QUALIFIES with 'pullback 10% then live rule' (+1.5% vs -5.4%, n=56), but cap rules come first, so it would only act on small caps; there it is worse (13 signals: -2.5% vs live -1.4%). Not set.
 - Missed since 08:00: GTA 7 VII +456%, BackPay +732%, Pois +873%, STEADY, PFP: no topic and no news hits (X-only / pure meme). No change: no free source.
+
+## 2026-12-08 10:48 audit
+- Clean: audit.py no issues; no .py changes since the 07:48 audit; last 300 events and status.md have no errors; trader output no errors. Open positions all within their time limits (CA 11.7h/24h, PsyopAnime 6.0h/24h, NIO 3.5h/12h, HANUKKOIN 0.8h/24h, bought ~10:00). Trader relaunched 09:39 after its 2h chunk (exit 3); tracker ran 10:10.
