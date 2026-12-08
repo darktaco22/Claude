@@ -492,13 +492,15 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
 
 
-NEWS_V = 2   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+NEWS_V = 3   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+# (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped)
 def _sweep_ok(S):
     """Cycle 12-08 00:33: CA 'cyber attack' was bought at 23:06, 3 min after the 23:03 news fix, from a sweep link saved
     before it. News links saved under older news_hits rules no longer count."""
     SM = S.get('sweep_matches') or {}
     bad = [m for m, v in SM.items() if str(v.get('topic', '')).startswith('news: ') and v.get('nv', 1) < NEWS_V]
-    for m in bad: del SM[m]
+    seen = S.get('sweep_seen') or {}
+    for m in bad: del SM[m]; seen.pop(m, None)       # audit 12-08 16:48: re-checked at the next sweep under the current rules
     return SM
 
 

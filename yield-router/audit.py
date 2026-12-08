@@ -154,7 +154,30 @@ def long_term():
     if cb.get('last_t') and NOW - cb['last_t'] > 2.5 * 3600: flag('HIGH', 'carry book', 'not updated for 2.5h')
 
 
+def news_rules():
+    """Audit 12-08 16:48: news_hits was tightened at 15:40 without bumping NEWS_V, so a link saved under the old rules
+    ('Memes Into Money' -> unrelated 'turning X into money' headlines) stayed buyable for 6h. news_rules.lock holds the
+    rules' fingerprint (comments ignored) and the version; after a change: bump NEWS_V, then rewrite the lock
+    (python3 audit.py --lock-news)."""
+    try:
+        import ast, hashlib
+        src = open(os.path.join(HERE, 'live_paper.py')).read(); tree = ast.parse(src)
+        f = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'news_hits')
+        nv = next(n.value.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'NEWS_V')
+        sha = hashlib.sha1(ast.dump(f).encode()).hexdigest()[:16]
+        if '--lock-news' in sys.argv:
+            json.dump(dict(nv=nv, sha=sha), open(os.path.join(HERE, 'news_rules.lock'), 'w')); print(f'news rules locked: v{nv} {sha}'); return
+        lk = json.load(open(os.path.join(HERE, 'news_rules.lock')))
+        if sha != lk['sha'] and nv == lk['nv']:
+            flag('MED', 'short', f"news_hits changed but NEWS_V is still {nv}: bump it (old sweep news links stay buyable for 6h), then python3 audit.py --lock-news")
+        elif sha != lk['sha']:
+            flag('MED', 'short', f"NEWS_V bumped to {nv}: run python3 audit.py --lock-news to record the new news rules")
+    except Exception as e: flag('MED', 'short', f'cannot check the news rules version: {e}')
+
+
 if __name__ == '__main__':
+    news_rules()
+    if '--lock-news' in sys.argv: sys.exit(0)
     short_term(); long_term()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')

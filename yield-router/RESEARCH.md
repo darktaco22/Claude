@@ -2796,3 +2796,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   02:54: the day lock (best +$6.43 / +$9.18 early, now under half) blocks entries for the rest of the day by design. No Berkshire position (BRK.Bx out).
 - fast_replay today: only 6 runners from the post-mortem list (no theme gate caught; no-gate +$6.15 on $50 each). Shadows: 490 finished; segment rules
   in plan.json still qualify (micro pullback 10%, mid 20% under peak + trail, large 20% under peak).
+
+## 12-08 16:48 audit
+- audit.py clean; no errors in the last 300 events; tracker ran 16:15. unhedged_multi: 4 pools, $994.00, no exits, no top-ups, no churn.
+- Bug (mine, 15:40): news_hits was tightened without bumping NEWS_V, so sweep links saved under the old rules stayed buyable for 6h:
+  two 'Memes Into Money' (MIM) mints linked to 'news: memes into money' (unrelated 'turning X into money' headlines) were on the
+  trend/lead watch until ~21:30. Not bought (liquidity under the floor each time), so $0 lost. Fix: NEWS_V 3; dropped links are also
+  removed from sweep_seen so valid ones (Charm, BADGER) are re-checked at the next 10-min sweep under the current rules.
+- New audit check (audit.news_rules): news_rules.lock holds the news_hits fingerprint (comments ignored) and NEWS_V; a changed
+  function with the same NEWS_V is a MED item. Tested both ways on a copy.
