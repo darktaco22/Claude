@@ -751,27 +751,39 @@ def news_hits(name, hours=72):
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
     the news FROM the coin catches them. Returns (count in the last `hours`, a headline)."""
     q = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).strip()
-    q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu', 'a', 'an', 'of', 'meme', 'memes', 'memecoin'))
+    q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu', 'a', 'an', 'of', 'meme', 'memes', 'memecoin')
+                 and len(w) > 1)                     # cycle 12-08 15:33: the 's' of "Jackson's" is no word
     # lab 12-07 11:03: 'A Meme Coin' became 'a meme' and matched 4 headlines about 'a meme coin' (generic words never match alone)
     if not q: return 0, ''
     if len(q) < 6 and ' ' not in q: return 0, ''      # short single words collide with everyday news
+    distinct = q.split()
     try:
         import narrative_scan as N
         if ' ' not in q and (q in N.COMMON or q in N.STOP or q in ('useless', 'nothing', 'everything', 'happy', 'money')): return 0, ''   # an English word, not a name
+        # cycle 12-08 15:33: 'Memes Into Money' became 'into money' and matched 'turning racing magic into money', 'data centres
+        # turning into money spinners'...: a name left with only everyday words is a phrase, not a story
+        distinct = [w for w in q.split() if w not in N.STOP and len(w) >= 3]
+        if not distinct: return 0, ''
     except Exception: pass
     c = NEWS_HITS.get(q)
     if c and now() - c[0] < 3600: return c[1], c[2]
     try:
-        x = subprocess.run(['curl', '-sL', '-m', '12', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=%22' + q.replace(' ', '+') + '%22&hl=en-US&gl=US&ceid=US:en'],
-                           capture_output=True, text=True).stdout
-        items = re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>', x, re.S)
+        def gnews(query):
+            x = subprocess.run(['curl', '-sL', '-m', '12', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=' + query + '&hl=en-US&gl=US&ceid=US:en'],
+                               capture_output=True, text=True).stdout
+            return re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>', x, re.S)
+        items = gnews('%22' + q.replace(' ', '+') + '%22')
         import email.utils
         spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener'
                           r'|price history|historical data|\bcharts?\b|live price|price today|market cap|/usd|\busd\)|to usd|traders union|coincodex|coinlore'
-                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy', re.I)   # 12-02: FONE 'Price History' pages
+                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
-        fresh = [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
-                 and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
+        keep = lambda items: [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
+                              and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
+        fresh = keep(items)
+        if len(fresh) < 3 and len(distinct) >= 2:    # cycle 12-08 15:33: the words can stand apart in headlines ("Michael Jackson's
+            fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
+            # "Jackson's Red Jacket" +2,505%): every word still has to be in the headline and the shared-story check below still applies
         if len(fresh) >= 3:                          # the headlines must share ONE story (12-02 STEADY: 86 articles, an obituary,
             import collections                       # rates, 'steady' anything = an English word, not a story). Lab 12-07 23:03: also
             # multi-word names: 'cyber attack' (ca) matched 28 unrelated hacks (a Greek tax site...); a phrase that is always in the news is no story

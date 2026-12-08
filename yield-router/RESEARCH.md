@@ -2779,3 +2779,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 'Coin of the day' topics (a runner's name as a topic for 48h) checked: 4 real trades, +$44.26 (LAURA x2, LIANG win, JACKY loss). Kept.
 - False links: 11/40 top-traded non-runners linked, all by the coin's own name; defensible.
 - No code change this lab.
+
+## 12-08 15:33 improvement cycle
+- Trades since 12:33: none new after HANUKKOIN (-$9.02, 12:48). Open: CA (trend watch, -15%), NIO (-9%, closes by 19:16). Short-term value $843.02.
+- Runner sweep 12:00-15:30: linked QTC, QRL, PQM (quantum), SPACEDOG (spacex), AGENT (AI), SATS, Charm (Meta Muse Charm news), PUMPMAS (Christmas pun),
+  MIM. 28 unlinked runners in 3h, mostly $20-70k generic names (FIGHT, Shitcoin, FUN). GTA 7 VII, Dolly, Anakin had topics that were 1 day+ old (stale anyway).
+- FIX (news_hits): 'Memes Into Money' -> 'into money' matched unrelated 'turning X into money' headlines (false link); 'Jackson's Red Jacket' (+2,505%)
+  missed the Thriller jacket auction ($13.3M, 80 articles) because the words stand apart in headlines. Everyday-word-only names get no news link; 2+
+  distinctive words are also searched word by word. Test set unchanged, 24 unrelated coins no new link. CHANGELOG 12-08 15:40.
+- Strict trend watch (narrative 2/3+) NOT enforced: the 'strict skips' table (30 trades, -$98) only covers 12-04 on; full history of real trend-watch
+  buys: strength 1 = 47 trades +$1.45, strength 2+ = 9 trades -$59.58. Strict would be worse. Keeps measuring.
+- Crowd phases: birth 28 trades -$5.42 (50% won), rising 4 -$20.84, crowd 19 -$127.95 (21% won; FRESH already skips), late 7 +$11.18.
+- Entry A/B: signal 37 trades -$13.51 (32% won), dip 19 -$47.17 (47% won). Not decided yet (dip n < 20).
+- Long-term: carry book +$6.76 today (+$3.84/day avg); unhedged went to lending at 15:00 (day profit lock, ANT -$10.03); unhedged_multi $991.27 after
+  2h (4 pools, -$1.50 entry cost + small price moves, behaving as designed); operator $881.03 (-$0.06 today). Both 5-min farms in lending since
+  02:54: the day lock (best +$6.43 / +$9.18 early, now under half) blocks entries for the rest of the day by design. No Berkshire position (BRK.Bx out).
+- fast_replay today: only 6 runners from the post-mortem list (no theme gate caught; no-gate +$6.15 on $50 each). Shadows: 490 finished; segment rules
+  in plan.json still qualify (micro pullback 10%, mid 20% under peak + trail, large 20% under peak).
