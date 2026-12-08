@@ -1,44 +1,44 @@
 {
- "t": 1796700705,
+ "t": 1796702561,
  "market": {
   "BTC": {
-   "px": 46915.0,
-   "prev": 46861.0,
+   "px": 47036.6,
+   "prev": 47186.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1547,
+   "vs_support": 0.1577,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1437.3,
-   "prev": 1464.0,
-   "funding": 8.81
+   "px": 1438.5,
+   "prev": 1468.0,
+   "funding": 9.22
   },
   "SOL": {
-   "px": 59.3975,
-   "prev": 61.277,
-   "funding": 10.48,
+   "px": 59.221,
+   "prev": 61.409,
+   "funding": -5.76,
    "support": 53.5325,
-   "vs_support": 0.1096,
+   "vs_support": 0.1063,
    "next": 53.5325
   },
   "fng": 7,
   "realized": 51760,
   "realized_date": "2026-12-06",
-  "mvrv": 0.906
+  "mvrv": 0.909
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.906 (BTC $46,915 vs realized $51,760)"
+   "MVRV 0.909 (BTC $47,037 vs realized $51,760)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
    "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.5%/yr"
+   true,
+   "SOL funding -5.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.40 vs support $53.53 (+11.0%)"
+   "SOL $59.22 vs support $53.53 (+10.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,915.00 vs support $40,629.00 (+15.5%)"
+   "BTC $47,036.60 vs support $40,629.00 (+15.8%)"
   ]
  },
  "news": {
@@ -61,53 +61,16 @@
    "google news: Consumers expect inflation to ease, but another concern is growing"
   ],
   "Capitulation": [],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: MicroStrategy Buys Bitcoin at Its Lowest Price Since 2024"
+  ],
   "Short squeeze / relief": [
-   "Cointelegraph: BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week"
+   "Cointelegraph: BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
+   "google news: Bitcoin\u2019s Rebound Remains Fragile as Traders Assess AI Risks"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796417204,
-   "mvrv": 0.915,
-   "btc": 47963.0,
-   "sol": 61.442,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)",
-    "SOL at or under its near support",
-    "BTC at or under its near support"
-   ],
-   "news": {
-    "Capitulation": 4,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1796418181,
-   "mvrv": 0.929,
-   "btc": 48699.0,
-   "sol": 62.311,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)",
-    "SOL at or under its near support",
-    "BTC at or under its near support"
-   ],
-   "news": {
-    "Capitulation": 4,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796419137,
    "mvrv": null,
@@ -5490,6 +5453,45 @@
     "Fed pivot": 1,
     "Inflation cooling": 1,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796701635,
+   "mvrv": 0.91,
+   "btc": 47119.0,
+   "sol": 59.434,
+   "fund_btc": 10.95,
+   "fund_sol": 7.76,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796702561,
+   "mvrv": 0.909,
+   "btc": 47036.6,
+   "sol": 59.221,
+   "fund_btc": 10.95,
+   "fund_sol": -5.76,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
    }
   }
  ]
