@@ -148,6 +148,7 @@ NARR_CATS = [   # owner 12-08: which narratives and stories bring the most profi
 def narrative(topic, kind=None):
     """Narrative type of a buy's story (owner 12-08), from its topic text and buy kind."""
     t = (topic or '').lower()
+    if kind == 'breaking': return 'breaking news post'      # audit 12-08 13:48: shadow-only breaking-news finds (author, no topic) were filed under 'viral X post'
     if kind in ('viral', 'second wave') or t.startswith('viral story') or t.startswith('@'): return 'viral X post'
     if kind == 'nio': return 'NIO (SOL falling)'
     if t.startswith('news: '): return 'news about the coin'
