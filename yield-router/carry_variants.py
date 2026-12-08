@@ -26,7 +26,33 @@ VARIANTS = {
     # Twin of unhedged (cloned from it on 12-05, same rules) whose idle cash follows that book's hourly return instead
     # of lending (park_pick).
     'unhedged_park': dict(hedged=False, n=1, switch=0.50, stop=0.10, park=True),
+    # owner 12-08: "Unhedged doesn't have to switch between a singular pool ... if multiple companies are getting attention,
+    # multiple positions should be made with percentages of the wallet's net worth ... switching only when one of them becomes
+    # a loser ... into an already active pool or a new one for whatever new is trending." Twin of unhedged (the control):
+    # up to 4 pools, one per token, each paying >= 50% APR with trading not fading (4h >= 60% of the 24h pace); shares by fee
+    # pace, max 50% each (the rest re-spread over the others, else lending). No voluntary switches: a pool leaves only on the
+    # unhedged exits (-10% stop, attention gone / profit lock, pays under 3x lending, SOL-falling pause); its cash goes to a
+    # new qualifying pool or tops up the held ones by the same shares.
+    'unhedged_multi': dict(hedged=False, n=4, switch=99.0, stop=0.10, weighted=True, wcap=0.5,
+                           entry_ok=lambda c: c['net'] >= 0.5 and c['f4'] >= FADE * c['f24']),
 }
+
+
+def shares(rates, cap):
+    """Shares proportional to fee pace, none above cap; what a capped pool can't take goes to the others (water-filling).
+    The total stays under 1 when every pool is capped (the rest earns lending)."""
+    W, free = {}, {k: max(0.0, r) for k, r in rates.items()}
+    left = 1.0
+    while free:
+        tot = sum(free.values())
+        if tot <= 0: break
+        over = {k for k, r in free.items() if r / tot * left > cap}
+        if not over:
+            W.update({k: r / tot * left for k, r in free.items()}); break
+        for k in over: W[k] = cap; free.pop(k)
+        left = 1.0 - sum(W.values())
+        if left <= 1e-9: break
+    return W
 PARK_STOP = 0.01                  # parked cash leaves the book at -1% from where it parked
 PARK_COST = 0.001                 # paper cost each time the parked cash moves to a different book
 
@@ -333,6 +359,15 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         pick = keep
     held = {h['pool'] for h in B['holds']}
     worst = min(B['holds'], key=lambda h: by.get(h['pool'], {}).get('net', -9), default=None)
+    rate_of = lambda pool: max(0.0, (by.get(pool) or {}).get(key, (by.get(pool) or {}).get('net', 0)) or 0)
+    if V.get('weighted'):                             # unhedged_multi: one pool per token, shares by fee pace (owner 12-08)
+        toks = {_tok(h['name']) for h in B['holds']}; new = []
+        for c in pick:
+            if c['pool'] in held or _tok(c['name']) in toks or len(B['holds']) + len(new) >= V['n']: continue
+            new.append(c); toks.add(_tok(c['name']))
+        pick = new
+        W = shares({**{h['pool']: rate_of(h['pool']) for h in B['holds']}, **{c['pool']: max(0.0, c.get(key, c['net'])) for c in new}}, V['wcap'])
+        tv0 = val()
     for c in pick:
         if c['pool'] in held: continue
         if len(B['holds']) >= V['n']:
@@ -359,7 +394,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             # the entry cost took it under half and the lock sold it at once, -$2.95)
             dn -= B['cash'] / max(1, V['n'] - len(B['holds'])) * (2 * CB.POOL_COST + 3 * CB.TAKER)
             if max(dpk, dn) >= 5 and dn < 0.5 * max(dpk, dn): break  # costs are paid twice (trend_lp SOL-HYPE -2.99 at 06:00)
-        usd = B['cash'] / (V['n'] - len(B['holds']))
+        usd = min(B['cash'], W.get(c['pool'], 0) * tv0) if V.get('weighted') else B['cash'] / (V['n'] - len(B['holds']))
         if usd < 10: break
         v = usd * (1 - CB.POOL_COST - (CB.TAKER if V['hedged'] else 0)); B['cash'] -= usd
         if V['hedged']:
@@ -376,7 +411,21 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP + SOL short' if h.get('ssol') else ' LP (unhedged)'}: "
                      f"{c.get(key, c['net']):.0%} APR expected")
         if len(B['holds']) >= V['n']: break
-    if B['holds'] and len(B['holds']) >= V['n'] and B['cash'] >= 20 and not V.get('block'):   # slots full: add spare cash to the holdings
+    gate = not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now
+    if V.get('weighted') and B['holds'] and gate and B['cash'] >= max(20, 0.05 * val()):
+        # cash from a loser's exit (or a cap) tops up the held pools toward their shares; no top-up while the day lock or a pause is on
+        tv = val(); Wh = shares({h['pool']: rate_of(h['pool']) for h in B['holds']}, V['wcap'])
+        room = {h['pool']: max(0.0, Wh.get(h['pool'], 0) * tv - (h['lp'] + h.get('margin', 0))) for h in B['holds']}
+        tot = min(B['cash'], sum(room.values()))
+        if tot >= max(20, 0.05 * tv):
+            sc = tot / sum(room.values()); added = []
+            for h in B['holds']:
+                a = room[h['pool']] * sc
+                if a < 1: continue
+                v = a * (1 - CB.POOL_COST); B['cash'] -= a; h['lp'] += v; h['entry'] += v; h['paid'] = h.get('paid', h['entry'] - v) + a
+                added.append(f"{h['name']} ${a:.0f}")
+            if added: notes.append(f"[carry {name}] topped up toward the shares: {', '.join(added)}")
+    elif not V.get('weighted') and B['holds'] and len(B['holds']) >= V['n'] and B['cash'] >= 20 and not V.get('block'):   # slots full: add spare cash to the holdings
         cost = CB.POOL_COST + (CB.TAKER if V['hedged'] else 0); add = B['cash'] / len(B['holds']); B['cash'] = 0.0
         for h in B['holds']:
             v = add * (1 - cost); h['entry'] += v; h['paid'] = h.get('paid', h['entry'] - v) + add
@@ -492,4 +541,5 @@ def lines(state):
             f"{', '.join(h['name'] + (' (%+.1f%%, story %s/%s, pool 4h/24h %s, SOL 4h/24h %s)' % ((h['lp'] + h.get('margin', 0)) / h['entry'] * 100 - 100, (h.get('attention') or {}).get('topic'), (h.get('attention') or {}).get('topic_peak'), (h.get('attention') or {}).get('pool_4h_vs_24h'), (h.get('attention') or {}).get('sol_4h_vs_24h')) if h.get('attention') else '') for h in B['holds']) or (('parked with ' + B['park']['book']) if B.get('park') else 'lending')} |")
     return L + ['', 'spread3: hedged, best 3 pools. fast_switch: hedged, switches at +15 pts, no safety exit. '
                     'unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising. '
+                    'unhedged_multi (owner 12-08): up to 4 attention pools at once (one per token, >= 50% APR, trading not fading), shares by fee pace (max 50% each); a pool leaves only as a loser (unhedged exits), its cash goes to a new trending pool or the held ones. '
                     'unhedged_park (owner 12-05): copy of unhedged from 12-05; when it is all cash, the cash follows the paper book with the most gain over 24h (one book a day), out to lending as soon as it gives back any gain (profit lock) or is down 1%.']
