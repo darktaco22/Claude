@@ -2671,3 +2671,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-08 audit 01:48
 - Clean: audit.py found no issues, the last 300 events and status.md have no errors, and the 24h code changes (stale sweep news-link purge, news one-story check, stop-check ticks) were already tested. Trader running after two container restarts; tracker ran 01:32.
+
+## 2026-12-08 lab 02:03
+- Scoreboard row only. Misses are X-only stories (Poppy, Pseudonymous, Bitcoiner: 0 news hits); no free source found yet, no change. Both 5-min farms moved to MU-USDC at 00:50; SKHY-USDC (2.2x) and SOL-USDC (1.7x) spiked but are not held. False-link sweep over the top 40 skipped (no linker change since 23:03).

@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 149.2 h. Updated 12-08 01:24 UTC.
+Started 12-01 20:14 UTC, running 149.8 h. Updated 12-08 02:03 UTC.
 
-**Value $878.52** (P&L -121.48 net of $0 deposits): working $300.25, banked $522.49, 1 open, lending interest $0.46. Closed trades 120, won 49 (41%), realized $-104.49.
+**Value $880.51** (P&L -119.49 net of $0 deposits): working $300.25, banked $522.49, 1 open, lending interest $0.46. Closed trades 120, won 49 (41%), realized $-104.49.
 Market: SOL $59.11 vs 20-day avg $69.16 (DOWN); memecoins trending in 48h: 1 (BOME)
-Last scan: 14 legit coins, market cold; 801 narrative coins, 2 pass. Topics: tesla, spacex, nvidia, jensen huang, trump, harry potter, quantum, avengers doomsday, coinbase, court
+Last scan: 13 legit coins, market cold; 848 narrative coins, 3 pass. Topics: tesla, spacex, jensen huang, trump, nvidia, harry potter, quantum, avengers doomsday, coinbase, seahawks
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| ca | trend watch | 12-07 23:06 | $67 | -16.4% | trend watch #5 'news: cyber attack': cyber attack (ca) narrative 1/3 ( |
+| ca | trend watch | 12-07 23:06 | $67 | -13.4% | trend watch #5 'news: cyber attack': cyber attack (ca) narrative 1/3 ( |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,44 +45,6 @@ Last scan: 14 legit coins, market cold; 801 narrative coins, 2 pass. Topics: tes
 
 ## Events
 
-- 12-08 00:59 scan #353: 12 legit coins, market cold; 815 narrative coins, 4 pass. Topics: tesla, spacex, nvidia, jensen huang, harry potter, quantum
-- 12-08 00:59 lead watch (1 coins): paws (snow leopard paws at you #24, narrative 2/3)
-- 12-08 00:59 skip viral X post: The Fold (FOLD) linked post by @glumlot_ 12,656,369 views / 19,912 likes "The Everhalls"; +5% 5m, +41% 1h, mcap $244,373: liquidity $19,186 < $24,437, post is 8 days old (not news now)
-- 12-08 01:00 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +22.8% 5m, +283% 1h, mcap $69,388: organic buys 1h $1,097 (need $1,500, >= sells $515)
-- 12-08 01:00 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +10.8% 5m, +275% 1h, mcap $72,534: top holders 47%
-- 12-08 01:00 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +5.2% 5m, +-3% 1h, mcap $16,027: liquidity $4,006 < $5,000
-- 12-08 01:00 skip viral X post: Solana Seeker Wallet (SEEKER) linked post by @solana 1,825,489 views / 8,746 likes "[named after] NEW: Solana protocol developers will bring pos"; +7% 5m, +4% 1h, mcap $1,865: liquidity $1,891 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +7%, net buyers 0, 1h +4%), post is 5 days old (not news now)
-- 12-08 01:01 runner sweep: linked Marvin +209% 6h (linker: Named after Elon Musk's Havanese dog Marvin, per the coin's ow)
-- 12-08 01:01 pulse: new topic 'micron' (apewisdom, stocktwits, yahoo trending, mentions 4x in 24h; rising)
-- 12-08 01:01 pulse: new topic 'amd' (apewisdom, mentions 3x in 24h; rising)
-- 12-08 01:01 pulse: new topic 'questioned jensen' (entertainment news, google news; rising)
-- 12-08 01:01 launch watch: Post-Quantum Payments (DILITHIUM) launched 12 min ago, named after #6 'quantum'
-- 12-08 01:01 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +4.0% 5m, +57% 1h, mcap $389,910: lessons say trend watch buys lose
-- 12-08 01:01 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +17.8% 5m, +262% 1h, mcap $65,491: organic buys 1h $1,126 (need $1,500, >= sells $553)
-- 12-08 01:01 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.2% 5m, +0% 1h, mcap $16,194: liquidity $4,053 < $5,000
-- 12-08 01:02 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +0.1% 5m, +56% 1h, mcap $388,712: lessons say trend watch buys lose
-- 12-08 01:02 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +17.8% 5m, +262% 1h, mcap $65,491: organic buys 1h $1,126 (need $1,500, >= sells $553)
-- 12-08 01:02 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +6.3% 5m, +-9% 1h, mcap $15,695: liquidity $4,014 < $5,000
-- 12-08 01:04 launch watch: Quantum Defense (QDEF) launched 11 min ago, named after #6 'quantum'
-- 12-08 01:04 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +19.1% 5m, +261% 1h, mcap $65,451: organic buys 1h $1,114 (need $1,500, >= sells $553)
-- 12-08 01:04 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +26.5% 5m, +281% 1h, mcap $79,012: top holders 48%
-- 12-08 01:05 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +4.0% 5m, +299% 1h, mcap $72,234: organic buys 1h $1,114 (need $1,500, >= sells $553)
-- 12-08 01:05 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +16.1% 5m, +284% 1h, mcap $80,396: top holders 48%
-- 12-08 01:05 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +10.0% 5m, +-3% 1h, mcap $17,810: liquidity $4,288 < $5,000
-- 12-08 01:06 pulse: new topic 'year-old grandson' (entertainment news, google news; rising)
-- 12-08 01:06 pulse: new topic 'terri runnels' (entertainment news, google news; rising)
-- 12-08 01:06 pulse: new topic 'rhodes year-old' (entertainment news, google news; rising)
-- 12-08 01:06 pulse: new topic 'dustin rhodes' (entertainment news, google news; rising)
-- 12-08 01:06 pulse: new topic 'grandson died' (entertainment news, google news; rising)
-- 12-08 01:06 skip viral X post: Tesla - Backpack Securities (TSLA) linked post by @WatcherGuru 553,654 views / 5,248 likes "[named after] JUST IN: Tesla $TSLA ends merger talks with Sp"; +0% 5m, +0% 1h, mcap $1,203,649: mint authority on, freeze authority on
-- 12-08 01:06 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +15.0% 5m, +2% 1h, mcap $18,163: liquidity $4,353 < $5,000
-- 12-08 01:07 [turn watch] news signal: Fed pivot (1): google news: Trump calls for ‘giant’ rate cut ahead of Federal Reserve meeting
-- 12-08 01:07 [turn watch] news signal: Inflation cooling (1): google news: Consumers expect inflation to ease, but another concern is growing
-- 12-08 01:07 skip trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral post (4,234,376 views) "For mo); +10.7% 5m, +221% 1h, mcap $72,289: organic buys 1h $1,114 (need $1,500, >= sells $569)
-- 12-08 01:07 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.7% 5m, +1% 1h, mcap $17,068: liquidity $4,343 < $5,000
-- 12-08 01:09 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.7% 5m, +1% 1h, mcap $17,488: liquidity $4,222 < $5,000
-- 12-08 01:09 live paper session start (value $879.55)
-- 12-08 01:11 pulse: new topic 'cindy crawford' (entertainment news, google news; fading)
 - 12-08 01:11 pulse: new topic 'presley gerber' (entertainment news, google news; noise)
 - 12-08 01:11 skip viral X post: The Game Informer Vault (VAULT) linked post by @gamestop 4,234,376 views / 12,810 likes "For more than three decades, Game Informer was at the center"; +-18% 5m, +62% 1h, mcap $59,884: organic buys 1h $1,143 (need $1,500, >= sells $539), momentum (5m -18%, net buyers 5, 1h +62%), post is 5 days old (not news now)
 - 12-08 01:11 skip viral X post: Trump $1 Coin (1) linked post by @Polymarket 1,709,272 views / 7,627 likes "JUST IN: U.S. Treasury official encourages Americans to buy "; +1% 5m, +1% 1h, mcap $92,391: organic buys 1h $0 (need $1,848, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 53 days old (not news now)
@@ -105,3 +67,41 @@ Last scan: 14 legit coins, market cold; 801 narrative coins, 2 pass. Topics: tes
 - 12-08 01:24 pulse: new topic 'micron' (apewisdom, stocktwits, mentions 4x in 24h; rising)
 - 12-08 01:24 pulse: new topic 'amd' (apewisdom, mentions 3x in 24h; rising)
 - 12-08 01:24 pulse: new topic 'questioned jensen' (entertainment news, google news; rising)
+- 12-08 01:25 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +2.7% 5m, +19% 1h, mcap $20,368: liquidity $4,776 < $5,000
+- 12-08 01:27 skip trend watch SATS: story 'laura sats' is 25h old (owner: no buys on stories 6h+ old)
+- 12-08 01:29 WATCH dip trend watch VAULT: signal at 5.90096e-05, buy at or under 4.72076e-05 (20% under its peak) within 12h - trend watch #5 'viral story: @gamestop': The Game Informer Vault (VAULT) narrative 1/3 (named after @gamestop's viral po
+- 12-08 01:31 runner sweep: linked QTC +436% 6h (named after trending topic 'quantum')
+- 12-08 01:32 tracker watchdog: last run 73 min ago, dispatched
+- 12-08 01:32 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +3.2% 5m, +-1% 1h, mcap $375,080: lessons say trend watch buys lose
+- 12-08 01:32 live paper session start (value $879.97)
+- 12-08 01:34 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +6.0% 5m, +-5% 1h, mcap $378,564: lessons say trend watch buys lose
+- 12-08 01:37 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +16.7% 5m, +45% 1h, mcap $61,589: top holders 45%
+- 12-08 01:38 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +17.1% 5m, +49% 1h, mcap $62,719: top holders 46%
+- 12-08 01:39 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +21.4% 5m, +48% 1h, mcap $60,280: top holders 46%
+- 12-08 01:40 shadow only (quoted viral) Universal High Income (UHI): linked post replies to a 1,443,636-view post "🇺🇸AI PIONEER PREDICTS UNIVERSAL BASIC INCOME  WILL"; mcap $9,383
+- 12-08 01:40 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +32.8% 5m, +61% 1h, mcap $62,427: top holders 46%
+- 12-08 01:41 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +3.2% 5m, +64% 1h, mcap $63,462: top holders 46%
+- 12-08 01:42 pulse: new topic 'cindy crawford' (entertainment news, google news; fading)
+- 12-08 01:42 pulse: new topic 'presley gerber' (entertainment news, google news; noise)
+- 12-08 01:42 skip viral X post: A Fork in the Road (FORK) linked post by @elonmusk 53,603,759 views / 224,008 likes "Two years ago, I commissioned an art piece: A Fork in the Ro"; +0% 5m, +0% 1h, mcap $942,135: liquidity $39,776 < $94,213, organic buys 1h $0 (need $18,843, >= sells $0), post is 730 days old (not news now)
+- 12-08 01:43 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +5.6% 5m, +75% 1h, mcap $65,393: top holders 46%
+- 12-08 01:44 shadow only (quoted viral) Elonmas (Elonmas): linked post quotes a 40,759,262-view post "Every child in America will receive two SpaceX sha"; mcap $43,989
+- 12-08 01:44 skip trend watch #5 'viral story: @solana': Solana Wrapped Anoncoin (solANON) narrative 1/3 (named after @solana's viral post (1,825,489 views) "NEW: Sol); +6.2% 5m, +73% 1h, mcap $63,996: top holders 46%
+- 12-08 01:45 skip viral X post: Gamestop xStock (GMEx) linked post by @gamestop 4,234,376 views / 12,810 likes "[named after] For more than three decades, Game Informer was"; +0% 5m, +0% 1h, mcap $18,574,018: mint authority on, freeze authority on, top holders 96%, post is 5 days old (not news now)
+- 12-08 01:46 skip narrative JUP: story 'jupiter incident 2011' is 60h old (owner: no buys on stories 6h+ old)
+- 12-08 01:46 scan #355: 13 legit coins, market cold; 848 narrative coins, 3 pass. Topics: tesla, spacex, jensen huang, trump, nvidia, harry potter
+- 12-08 01:46 lead watch (2 coins): JUP (jupiter incident 2011 #17, narrative 2/3), paws (snow leopard paws at you #24, narrative 2/3)
+- 12-08 01:46 pulse: new topic 'micron' (apewisdom, mentions 4x in 24h; rising)
+- 12-08 01:46 pulse: new topic 'amd' (apewisdom, mentions 3x in 24h; rising)
+- 12-08 01:46 pulse: new topic 'questioned jensen' (entertainment news, google news; rising)
+- 12-08 01:50 launch watch: SpaceX (SpaceX) launched 10 min ago, named after #2 'spacex'
+- 12-08 01:54 launch watch: SpaceX (SpaceX) launched 12 min ago, named after #2 'spacex'
+- 12-08 01:54 launch watch: SpaceX (SpaceX) launched 11 min ago, named after #2 'spacex'
+- 12-08 01:55 skip low-cap news 'monero': Monero Cat (LUKE) +4% in 5m, +6% in 1h, mcap $15,813: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-08 01:55 launch watch: SpaceX (SpaceX) launched 11 min ago, named after #2 'spacex'
+- 12-08 01:58 launch watch: Qubit Otter (QOTTER) launched 11 min ago, named after #7 'quantum'
+- 12-08 01:58 launch watch: SpaceX (SpaceX) launched 11 min ago, named after #2 'spacex'
+- 12-08 01:59 launch watch: SpaceX (SpaceX) launched 12 min ago, named after #2 'spacex'
+- 12-08 01:59 dip on FOLD but it no longer passes: liquidity $17,909 < $19,882 - dropped
+- 12-08 02:01 skip trend watch SATS: story 'laura sats' is 25h old (owner: no buys on stories 6h+ old)
+- 12-08 02:02 shadow only (quoted viral) The Sentient AI (NORA): linked post quotes a 24,037,813-view post "I Showed an AI Her Own Face in a Mirror"; mcap $39,349
