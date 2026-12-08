@@ -492,8 +492,9 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
 
 
-NEWS_V = 3   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
-# (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped)
+NEWS_V = 4   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+# (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
+#  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
     """Cycle 12-08 00:33: CA 'cyber attack' was bought at 23:06, 3 min after the 23:03 news fix, from a sweep link saved
     before it. News links saved under older news_hits rules no longer count."""
@@ -778,13 +779,13 @@ def news_hits(name, hours=72):
         import email.utils
         spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener'
                           r'|price history|historical data|\bcharts?\b|live price|price today|market cap|/usd|\busd\)|to usd|traders union|coincodex|coinlore'
-                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
+                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate|box office mojo', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
         keep = lambda items: [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
                               and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
         fresh = keep(items)
         if len(fresh) < 3 and len(distinct) >= 2:    # cycle 12-08 15:33: the words can stand apart in headlines ("Michael Jackson's
-            fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
+            _guard_tick(); fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
             # "Jackson's Red Jacket" +2,505%): every word still has to be in the headline and the shared-story check below still applies
         if len(fresh) >= 3:                          # the headlines must share ONE story (12-02 STEADY: 86 articles, an obituary,
             import collections                       # rates, 'steady' anything = an English word, not a story). Lab 12-07 23:03: also
@@ -793,6 +794,10 @@ def news_hits(name, hours=72):
                                       if w != q and w not in q.split() and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
             top = cnt.most_common(1)[0][1] if cnt else 0
             if top < max(2, 0.3 * len(fresh)): fresh = []
+        if len(fresh) >= 3:                          # lab 12-08 17:03: the headlines must be about the NAME, not a longer name that starts
+            ph = re.compile(r'(?<![A-Za-z])' + r'\W+'.join(re.escape(w) for w in q.split()) + r'\s+([A-Z][A-Za-z]{2,})(?![A-Za-z])', re.I)   # with it:
+            ext = collections.Counter(m.group(1).lower() for t in fresh for m in [ph.search(t)] if m and m.group(1)[0].isupper())   # 'Honey Badger'
+            if ext and ext.most_common(1)[0][1] >= max(3, 0.75 * len(fresh)): fresh = []   # -> 4/4 'Honey Badger Silver' (a TSXV miner)
         r = (len(fresh), re.sub(r'<!\[CDATA\[|\]\]>', '', fresh[0])[:90] if fresh else '')
     except Exception:
         r = (0, '')
@@ -945,11 +950,12 @@ def linked_posts(m, t):
     for p in d if isinstance(d, list) else []:
         urls += [x.get('url') for x in ((p.get('info') or {}).get('socials') or [])]
     if m.endswith('pump'):
-        pf = _json_get(f'https://frontend-api-v3.pump.fun/coins/{m}')
+        _guard_tick(); pf = _json_get(f'https://frontend-api-v3.pump.fun/coins/{m}')
         if isinstance(pf, dict): urls += [pf.get('twitter'), pf.get('website')] + re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', pf.get('description') or '')
     urls += re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', json.dumps(t))
     c = N._cache(); out = []
     for u in list(dict.fromkeys(u for u in urls if u and re.search(r'/status/\d+', u)))[:4]:
+        _guard_tick()                                     # lab 12-08 17:03: up to 6 web calls here; 66s stop-check gaps in viral watch
         w = N.tweet(u, c)
         if w: out.append(dict(w, url=u))
     try: json.dump(c, open(N.CACHE, 'w'))

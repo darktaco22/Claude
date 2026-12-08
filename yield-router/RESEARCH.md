@@ -2805,3 +2805,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   removed from sweep_seen so valid ones (Charm, BADGER) are re-checked at the next 10-min sweep under the current rules.
 - New audit check (audit.news_rules): news_rules.lock holds the news_hits fingerprint (comments ignored) and NEWS_V; a changed
   function with the same NEWS_V is a MED item. Tested both ways on a copy.
+
+## 12-08 17:03 trend lab
+- Scoreboard row 17:05. Misses since 14:00 are mostly unbuyable (bad-quote ACR, HONEY top holders 59%, 20-min pumps) or on topics 1 day+ old.
+- Coin-first news links have now traded 5 times in 3 days, all losses: ELEPHANT -$12.86, UEI -$9.07 / -$8.88, CA -$17.40 (false link),
+  Charm -$12.74 = -$60.95. The narrative learner ('news about the coin') judges it at 8 trades / 4 coins / 2 days.
+- FIX kept: news_hits rejects headlines that are about a longer name ('Honey Badger' -> 'Honey Badger Silver', TSXV miner; BADGER was linked
+  and on the trend watch) and Box Office Mojo pages. 9 recent news-linked names re-tested: only false ones drop. NEWS_V 4, lock updated.
+- Also: stop checks between web calls in linked_posts and between the two news searches (audit showed 66s stop-check gaps; viral watch 35.8s).
+- Follow-up for the next lab: theme_of / narrative_strength linked JUP, JLP and JupUSD to 'jupiter incident 2011' (a Know Your Meme page)
+  with narrative 2/3; established tokens whose name only shares a word with a non-crypto topic should not link. Avengers Doomsday and Grand
+  Theft Auto get 0 news hits (shared-story check), same as before this change: check why.
