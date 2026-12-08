@@ -2687,19 +2687,27 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fix (narrative_scan.topics): an everyday single word (common_words.txt) with no coin source and no scheduled event also needs one shared story: its most frequent other context word must appear >= max(2, 30% of its mentions) (the news_hits idea). Test on the live feeds: dropped only 'everything' (6 mentions, top shared word 1); 'michael' kept (Michael Saylor story); top 60 otherwise unchanged; no past trade or shadow used 'everything'. KEPT; trader restarted.
 - Also noted: JUP (Jupiter DEX) linked to the meme topic 'jupiter incident 2011' (name match on an established coin); harmless now (story 60h old, the 6h fresh-story gate skips it), left for the linker work.
 
-## 2026-12-08 05:40 owner standing approval + changes
+## 2026-12-08 05:08 owner standing approval + changes
 - Owner: "Yes to all of them ... keep trying to improve and make it more profitable automatically ... keep a log book". Recorded in CLAUDE.md; log book CHANGELOG.md.
 - Applied: (1) 5-min farms: 4h minimum hold before a voluntary switch/rotation, payback on the 24h fee pace (12-07 fast farm 7 switches, -$48.81 on $2.35 fees; losses were switching, not price falls, so this replaces the proposed falling-price exit); (2) operator trend longs and rotation shorts paused; (3) two stop-losses on one coin in 24h block it 24h (test: blocked after 2 stops, free after 1). Dry runs: LO.run on a copy of state.json and both farms on copies ran clean. Trader restarted.
 - Not changed: the 6-24h story gate was already live since 12-03 (my 05:00 note asking for it was wrong). Unhedged books already have a 10% per-position stop; the 12-07 unhedged_park loss (-$40) would not have hit a tighter one, so no change there. spread3 share: at the 12-08 week review.
 
-## 2026-12-08 06:10 wallet book (owner idea)
+## 2026-12-08 05:21 wallet book (owner idea)
 - Owner: spread one $1,000 wallet across the profitable avenues and move percentages daily by what works; fees?
 - Backtest 12-02..12-08 on each book's daily $ (per $1,000; move fee 0.4% per $ moved = pool exit+entry 0.15% each + perp fees): equal split +$5.6; 100% yesterday's best +$40.3 (fees $15.4; all from the 12-03 unhedged +$72 day); top-3 by last 3 days -$27.6; weights by last 3 days +$2.9; weights by all days so far +$10.6 (fees $5.7). Single books: unhedged +$69.9, carry +$19.8, trend_lp +$19.2, spread3/fast_switch +$18.5, fast farm -$69.9, op 5m -$36.8. Fees are small (about $1/day at most); the hard part is that the daily winner changes almost every day, so chasing it is noisy. unhedged_park (the 12-05 pick-the-best-book twin) +$27.5 vs unhedged +$69.9 shows the same.
 - Built wallet_book.py (hourly in the tracker, status section): units of each avenue's book, daily re-split by last-7-day average (cap 40%, losers 0, rest lending), 5-point minimum move, half of each day's gain banked. First split on today's data: unhedged 40%, carry 16%, trend_lp 15%, fast_switch 15%, spread3 15%. Review 12-15.
 
-## 2026-12-08 06:40 wallet: trend signals (owner "yes")
+## 2026-12-08 05:25 wallet: trend signals (owner "yes")
 - wallet_signals twin: share = 7-day record x signal (held pools' last-4h trading vs 24h pace, 0.5-2x; x1.25 when the token's story is in today's topics; 0.75 when the book sits in cash); probe share for a losing avenue whose pools spike 2x on a story; intraday re-split when a share is 10+ points off (max 3 a day). Control: wallet (record only). Test on a copy of state.json: control unhedged 40%, trend_lp 17%, carry 15%, fast_switch 14%, spread3 14%; signals unhedged 40%, trend_lp 22% (SOL-USDC trading 1.2x), carry 14%, fast_switch 13%, spread3 12% (ANT pools at 0.4-0.7x of their 24h pace). Review 12-15.
 
-## 2026-12-08 07:00 narratives and story size (owner: learn which stories pay)
+## 2026-12-08 05:30 narratives and story size (owner: learn which stories pay)
 - First look, 121 real trades + 465 practice (shadow) trades: AI/tech +$88.25 real (30 trades, 50% won; practice -11%); NIO +$43.32 (8/14); news about the coin +$7.00; viral X posts -$20.27 real, practice 229 at -12% (viral watch already shadow-only); other -$47.85; calendar -$54.93 (0/4, Christmas coins); crypto/finance -$81.70 (2/11, 8 of them Buffett copies). Story size: top-3 stories 0/6 -$80.86 (the same Buffett trades), #4-10 +$19.40 (44), #11+ -$32.75 (8, 25% won).
 - Built: decisions.narrative / story_size, learn_short tables narratives + sizes with the usual bar plus "not one story" (<= 50% of trades from one topic); live_paper.short_lesson applies them; decision journal shows real + practice per narrative. Only verdict now: stories #11+ skipped. Trader restarted.
+
+## 2026-12-08 06:33 improvement cycle
+- Trader running; no buys/sells since 03:33. Open: CA ($66.71), PsyopAnime ($53.79). Tracker ran 06:21; both wallets started ($1,000 each, first split shown in status.md).
+- Books: operator $878.72 (-$19.54/day); carry book $1,020.60 (+$3.32/day); spread3 $1,017.23 (+2.78/day, 4/7 days at $1); fast_switch $1,018.97 (+3.06); unhedged $1,076.05 (+12.25); unhedged_park $1,038.54 (+6.21); trend_lp $1,025.20 (+4.06); SOL allocator $1,018.58 vs live SOL book $413.07. BRK.Bx LP already out (lending).
+- Crowd phases (real trades): birth 27 / +$3.65 / 52% won; rising 3 / -$11.96; crowd 19 / -$127.95 / 21% won (already gated by FRESH 6h); late 7 / +$11.18 / 57%.
+- Runner post-mortem: most of today's big runners (Blip, LAURA, Jesus, Warren, AVA) were NO TOPIC blind spots; qrBTC had 'quantum' 48h ahead but failed the news check.
+- BUG fixed (shadow.py): no-route 'rug' price of ~0 let dip/peak-dip variants 'buy' at ~0 and book +9,700% to +97,000% when quotes returned (ZCAT, KLED, STONK, ANTHROPIC, PBTC, NVDAx, BITCOIN). Variants now skip entry at ret <= -90%, and a no-route hour ends the shadow. 17 results repaired (backup in the scratchpad).
+- With clean data, cap:large QUALIFIES with 'buy 20% under the peak, live rule' (+1.8% vs -22.1% live, both halves, 20 signals, not one coin): set in plan.json. Micro and mid rules unchanged and still qualify. Trader restarted. Logged in CHANGELOG.md.

@@ -100,6 +100,8 @@ def add(S, key, info, buy_fill):
 def _step(V, x, ret, age_h):
     """Advance one variant given the position's return vs the signal price (ret) at age_h hours."""
     if x['result'] is not None: return
+    if x['state'] == 'wait' and ret <= -0.9:                       # 12-08 fix: never 'buy' at a crash / no-route price of ~0
+        x['result'] = 0.0; x['exit'] = 'crashed before entry, skipped'; return   # (ZCAT, KLED, STONK showed +97,000%)
     if x['state'] == 'wait' and V.get('peak_dip'):
         x['wpeak'] = max(x.get('wpeak', 0.0), ret)                    # highest price since the signal (as a return)
         if (1 + ret) <= (1 + x['wpeak']) * (1 - V['peak_dip']):
@@ -159,6 +161,11 @@ def update(S, sell_value):
             s['misses'] = s.get('misses', 0) + 1
             if s['misses'] < 30 and age_h < 49: continue
             usd = 0.0                                              # no route for an hour: treat as rugged
+            for n, V in VARIANTS.items():                          # 12-08: rugged ends the shadow for every variant
+                x = s['v'].setdefault(n, _new_var(V))
+                if x['result'] is None:
+                    x['result'] = (0.0 if x['state'] == 'wait' else x['realized'] - x['left'] - FEE)
+                    x['exit'] = 'no route, rugged' + (' before entry' if x['state'] == 'wait' else '')
         else:
             s['misses'] = 0
         ret = usd / 50.0 - 1
