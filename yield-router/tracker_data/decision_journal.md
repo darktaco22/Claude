@@ -1,4 +1,4 @@
-# Decision journal (updated 12-08 11:27 UTC)
+# Decision journal (updated 12-08 12:39 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_park | +13.36 |
-| experiment unhedged | +11.85 |
+| experiment unhedged_park | +12.57 |
+| experiment unhedged | +11.03 |
 | fast farm (5 min) | +6.93 |
 | operator attention (5 min) | +4.86 |
-| carry book | +3.84 |
+| carry book | +4.48 |
 | short-term (closed trades) | +2.92 |
 | experiment trend_lp | +0.48 |
-| experiment spread3 | -0.78 |
-| operator (all) | -3.84 |
-| experiment fast_switch | -5.96 |
+| experiment spread3 | -0.33 |
+| operator (all) | -3.29 |
+| experiment fast_switch | -4.87 |
 
 ## Today's closed decisions, best first
 
@@ -38,30 +38,30 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +14.59  operator trades: zone short SOL
-- +4.25  experiment unhedged: ANT-USDC for 9.5h, fees so far +3.50
-- +4.10  experiment unhedged_park: ANT-USDC for 9.5h, fees so far +3.37
-- +3.81  experiment spread3: ANT-USDC for 21.5h, fees so far +4.47
-- +0.67  experiment fast_switch: ANT-USDC for 9.5h, fees so far +2.66
-- +0.48  operator hedged: ANT-USDC for 21.5h, fees so far +0.57
-- -0.06  operator hedged: SOL-USDC for 4.5h, fees so far +0.02
-- -0.20  experiment spread3: ZEC-USDC for 9.5h, fees so far +0.46
-- -0.42  experiment spread3: SOL-USDC for 5.5h, fees so far +0.24
+- +15.09  operator trades: zone short SOL
+- +4.15  experiment spread3: ANT-USDC for 22.7h, fees so far +4.83
+- +3.43  experiment unhedged: ANT-USDC for 10.7h, fees so far +4.93
+- +3.31  experiment unhedged_park: ANT-USDC for 10.7h, fees so far +4.76
+- +1.76  experiment fast_switch: ANT-USDC for 10.7h, fees so far +3.75
+- +0.53  operator hedged: ANT-USDC for 22.7h, fees so far +0.61
+- -0.05  operator hedged: SOL-USDC for 5.7h, fees so far +0.03
+- -0.14  experiment spread3: ZEC-USDC for 10.7h, fees so far +0.53
+- -0.38  experiment spread3: SOL-USDC for 6.7h, fees so far +0.28
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 7 | +76.26 | +10.89 | 3/7 | -12.94 |
-| experiment unhedged_park | 7 | +40.88 | +5.84 | 3/7 | -40.43 |
-| carry book | 7 | +22.34 | +3.19 | 5/7 | -11.16 |
-| experiment fast_switch | 7 | +20.18 | +2.88 | 3/7 | -12.92 |
+| experiment unhedged | 7 | +75.44 | +10.78 | 3/7 | -12.94 |
+| experiment unhedged_park | 7 | +40.09 | +5.73 | 3/7 | -40.43 |
+| carry book | 7 | +22.98 | +3.28 | 5/7 | -11.16 |
+| experiment fast_switch | 7 | +21.27 | +3.04 | 3/7 | -12.92 |
 | experiment trend_lp | 7 | +19.77 | +2.82 | 4/7 | -14.50 |
-| experiment spread3 | 7 | +18.12 | +2.59 | 5/7 | -6.64 |
+| experiment spread3 | 7 | +18.57 | +2.65 | 5/7 | -6.64 |
 | operator attention (5 min) | 7 | -25.48 | -3.64 | 4/7 | -45.03 |
 | fast farm (5 min) | 7 | -69.87 | -9.98 | 2/7 | -72.90 |
 | short-term (closed trades) | 8 | -101.57 | -12.70 | 4/8 | -136.29 |
-| operator (all) | 7 | -90.11 | -12.87 | 2/7 | -39.27 |
+| operator (all) | 7 | -89.56 | -12.79 | 2/7 | -39.27 |
 
 ## Which kinds of decision pay (all closed decisions)
 
