@@ -905,6 +905,24 @@ def _json_get(url, timeout=12):
     except Exception: return None
 
 
+# lab-cycle 12-08 12:33: coins launched on a breaking-news post (The Monkeypox, +652% in its first minutes, 15 min after
+# Kalshi's "BREAKING: Canada's largest city declares monkeypox outbreak", 26k views) never reach the 1M-view bar: the story
+# is too new to be viral yet. A fresh (<= 2h) BREAKING / JUST IN post from a news account (or >= 20k views) is a story being
+# born; SHADOW-traded only (tag breaking=True, 'python3 shadow.py' reports it) until the data shows these pay.
+NEWS_X = {'kalshi', 'polymarket', 'polymarketintel', 'watcherguru', 'unusual_whales', 'bnonews', 'disclosetv', 'visegrad24', 'deitaone',
+          'reuters', 'ap', 'cnn', 'bbcbreaking', 'spectatorindex', 'cointelegraph', 'coindesk', 'wublockchain', 'zerohedge',
+          'kobeissiletter', 'alx', 'marionawfal', 'firstsquawk', 'tier10k', 'collinrugg', 'dailyloud', 'popbase', 'pop_crave'}
+BREAKING_RE = re.compile(r'^\W*(BREAKING|JUST IN)\b')
+
+
+def breaking_post(w, t0):
+    if not w or not BREAKING_RE.match(w.get('text') or ''): return False
+    if (w.get('author') or '').lower() not in NEWS_X and (w.get('views') or 0) < 2e4: return False
+    try: age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(w['created']).timestamp()) / 3600
+    except Exception: return False
+    return 0 <= age <= 2
+
+
 def linked_posts(m, t):
     """Every X post the coin links, with likes / views / text (fxtwitter via the narrative scanner's cache)."""
     import narrative_scan as N
@@ -1047,7 +1065,8 @@ def viral_watch(S):
         elif not best:                                 # no post linked: named after a viral story we saw? (12-02 ishoespeed / IShowSpeed brand post)
             best = story_match(S, m, t)
             if best: best = dict(best, text=f"[named after] {best['text']}")
-        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']):
+        brk = not ((best or {}).get('views') or 0) >= VIRAL['min_views'] and not ((best or {}).get('likes') or 0) >= VIRAL['min_likes'] and breaking_post(best, t0)
+        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes'] or brk):
             quoted_viral(S, m, t, posts); continue
         sym = t.get('symbol') or '?'; a = t.get('audit') or {}; mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
@@ -1060,7 +1079,7 @@ def viral_watch(S):
         try: post_age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(best['created']).timestamp()) / 3600
         except Exception: post_age = None
         vf = dict(views=best.get('views'), likes=best.get('likes'), post_age_h=None if post_age is None else round(post_age, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
-                  c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'))
+                  c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'), breaking=brk)
         vlesson, vmult = viral_lesson(S, vf)
         if (dipping and vlesson != 'buy dips') or not (c1 < VIRAL['max_1h']):
             fails.append(f"momentum (5m {c5:+.0f}%, net buyers {nb}, 1h {c1:+.0f}%)")
@@ -1068,11 +1087,12 @@ def viral_watch(S):
         if vlesson == 'avoid' and not fails: fails.append('viral lessons: these conditions lose')
         try:
             import shadow
-            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
+            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='breaking' if brk else 'viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
         except Exception: pass
         if fails:
             if all(f.startswith('momentum') for f in fails): seen[m] = t0 - 6 * 3600 + 300   # only dipping: look again in 5 min
             event(S, f'skip {why}: ' + ', '.join(fails)); continue
+        if brk: event(S, f'shadow only (breaking-news post, measuring) {why}'); continue
         feat = dict(vf, fresh=True, topic='viral X post', organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
         verdict, mult = short_lesson(S, 'viral', feat); mult = min(1.5, mult * vmult)
         feat['post'] = best.get('url')
