@@ -2721,3 +2721,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trades since 05:05: UEI -$9.07 (link defensible: 'universal epic income' is Elon Musk's interview phrase, 4 articles; bought at +275% 1h, stopped in 28 min). NIO bought 07:16 on SOL -1.1%/15 min.
 - Tested the 'topic news not negative' gate after qrBTC (+915%, 'quantum') was blocked by it. narrative_snapshots: 50 coins blocked ONLY by it: median peak +3%, median 24h later -46%, 30/50 down 25%+ (Buffett, bitcoin and quantum copies). Coins passing every check: median peak +13%, median 24h later 0%, 20/81 peaked +50%. The gate filters losers; qrBTC is the exception. Kept, no change.
 - Biggest miss cause unchanged: NO TOPIC (X-only stories). No pool spikes; both 5-min farms in lending.
+
+## 2026-12-08 09:33 improvement cycle
+- No trades since the 08:03 lab (UEI -$9.07 at 07:08 already logged). Open: CA, PsyopAnime, NIO (07:16). Tracker 08:58.
+- Books: short-term $895.27; operator $878.28 (flat since the 05:08 pause; attention farm $664 in lending, hedged farm ANT-USDC + SOL-USDC, SOL short zone open); carry book $1,021.35 (+3.37/day); spread3 $1,017.76 (+2.80); fast_switch $1,019.66 (+3.10); unhedged $1,078.25 (+12.36); unhedged_park $1,040.66 (+6.42); trend_lp $1,019.77 (+3.12, now in lending); allocator $1,017.80 vs live SOL $413.44; wallet $1,000.17, wallet_signals $999.94.
+- Crowd phases: birth 28 / -$5.42 / 50%; rising 3 / -$11.96; crowd 19 / -$127.95 / 21% (FRESH gate live); late 7 / +$11.18 / 57%.
+- Segments: phase:late newly QUALIFIES with 'pullback 10% then live rule' (+1.5% vs -5.4%, n=56), but cap rules come first, so it would only act on small caps; there it is worse (13 signals: -2.5% vs live -1.4%). Not set.
+- Missed since 08:00: GTA 7 VII +456%, BackPay +732%, Pois +873%, STEADY, PFP: no topic and no news hits (X-only / pure meme). No change: no free source.
