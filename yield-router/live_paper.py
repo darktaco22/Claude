@@ -1413,7 +1413,7 @@ def main():
             elif job is not None and now() - job['t0'] > 900:
                 event(S, 'scan error: still running after 15 min (left to finish)'); job['t0'] = now()
             def guard(force=False):                          # 12-05 owner asked about lag: slow steps (launch watch 58s, viral 37s,
-                if not force and time.time() - GUARD['t'] < 25: return   # pulse 34s, runner sweep 32s) delayed the 30 s stop checks;
+                if not force and time.time() - GUARD['t'] < 12: return   # audit 12-08 04:48: was 25 s; 25 s + a 15-30 s web call gave 66 s gaps. pulse 34s, runner sweep 32s) delayed the 30 s stop checks;
                 gap = time.time() - GUARD['t'] if GUARD['t'] else 0       # stop-loss fills averaged several points past the stop
                 GUARD['t'] = time.time(); T['stop check gap'] = round(max(T.get('stop check gap', 0), gap), 1)
                 for k_ in ('nio', 'fast', 'lowcap', 'viral', 'second wave', 'top story', 'trend watch'):

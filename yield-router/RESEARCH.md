@@ -2678,3 +2678,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 2026-12-08 03:33 cycle
 - Trades: VAULT (The Game Informer Vault, linked to @gamestop's 4.2M-view post) bought by the trend watch about 02:30, half sold at +48% (+$6.98), rest on the trailing stop (+$5.02): +$11.99 in 50 min. CA still open. New links: DOOM (Avengers: Doomsday, defensible), QRL (quantum).
 - Books: operator $881.18, carry book $1,019.08 (+3.16/day), unhedged $1,070.40, unhedged_park $1,033.08, trend_lp $1,019.04, spread3 $1,017.93 (4/7 days up), fast_switch $1,017.52, SOL allocator $1,015.02 vs live SOL $411.68. Phases unchanged. No change: no new evidence; trader relaunched after a third container restart.
+
+## 2026-12-08 audit 04:48
+- MED: fast-position stops waited up to 66s (target 30s); viral watch 32s and runner sweep 31s. Root cause: the in-step stop checks were rate-limited to one per 25s, so 25s plus one 15-30s web call already passed 30s. Fix: rate limit 12s. Trader restarted. $ impact: no fast position was open, so none so far (it prevents stop fills slipping past the stop). Otherwise clean: no errors in the last 300 events or status.md.
