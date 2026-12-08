@@ -2658,3 +2658,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - False link: a coin named 'cyber attack' (ca, +77% 6h) was linked as 'news: cyber attack' on 28 headlines about unrelated hacks (a Greek tax site...). A phrase that is always in the news is not a story. It was not bought (organic-buy check).
 - Fix: news_hits' one-story test (the headlines must share a word beyond the name, in >= 30% of them) now applies to multi-word names too, not only single words. Test: cyber attack 0 (was 28); true links kept: Fiona the Hippo 40, Official Grand Theft Auto VI 31, Groktimus 2. KEPT; trader restarted.
 - Trades: NIO sold 22:38 +$10.25. QUANTANA linked to 'quantum' (post-quantum wallet coin): defensible.
+
+## 2026-12-08 00:33 cycle: stale news links survived the 23:03 fix
+- CA ('cyber attack') was bought at 23:06 ($67, now -11%): the 23:03 news fix stopped new false links, but the runner sweep kept the link it had saved before the fix and the fast watch bought from it (the same way 'a meme coin' lingered on 12-07).
+- Fix: sweep news links now carry the news-rule version (NEWS_V=2); links saved under older rules are dropped on load (`_sweep_ok`, used by the sweep and the watch list). Test: 15 saved links -> 14 (only 'news: cyber attack' dropped). The CA position is left to the normal exits. Trader restarted.
+- Crowd-phase table unchanged (birth 27 / 52% / +$3.65; rising 3 / 33% / -$11.96; crowd 18 / 17% / -$139.94; late 7 / 57% / +$11.18); the gate is still waiting for the owner.
+- Skipped this cycle to save usage: fast_replay, shadow segments.

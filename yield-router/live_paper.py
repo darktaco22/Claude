@@ -492,6 +492,16 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
 
 
+NEWS_V = 2   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+def _sweep_ok(S):
+    """Cycle 12-08 00:33: CA 'cyber attack' was bought at 23:06, 3 min after the 23:03 news fix, from a sweep link saved
+    before it. News links saved under older news_hits rules no longer count."""
+    SM = S.get('sweep_matches') or {}
+    bad = [m for m, v in SM.items() if str(v.get('topic', '')).startswith('news: ') and v.get('nv', 1) < NEWS_V]
+    for m in bad: del SM[m]
+    return SM
+
+
 def runner_sweep(S):
     """Owner 12-02 ("I need you to be able to find these coins before I have to show them to you", ishoespeed +367% in
     6h): every 10 min, every coin RUNNING on the trending lists (GeckoTerminal 6h trending, pump.fun hot, Jupiter 1h
@@ -515,7 +525,7 @@ def runner_sweep(S):
             if isinstance(t, dict) and t.get('id'): toks[t['id']] = t
     seen = S.setdefault('sweep_seen', {})
     for k in [k for k, v in seen.items() if t0 - v > SWEEP['recheck_h'] * 3600]: del seen[k]
-    SM = {m: v for m, v in (S.get('sweep_matches') or {}).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
+    SM = {m: v for m, v in _sweep_ok(S).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
     st = S.get('fast_stems') or {}; found = []; unl = []
     for m, t in toks.items():
@@ -542,7 +552,7 @@ def runner_sweep(S):
                     break
         row = dict(t=t0, mint=m, sym=sym, name=name, c6=round(s6), c1=round(s1), mcap=round(t.get('mcap') or 0), topic=topic, why=why)
         if topic:
-            SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why)
+            SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why, nv=NEWS_V)
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
         else: unl.append((m, t, row))
     # meaning-based link for the rest (12-02 lab: SlopCoin / AGI -> AI wave, STONKMAS -> christmas; 7 of 54 unexplained
@@ -648,7 +658,7 @@ def launch_watch(S):
 
 def lead_watch(S):
     t0 = now(); W = list(S.get('lead_watch') or [])
-    W += [v for m, v in list((S.get('launch_matches') or {}).items()) + list((S.get('sweep_matches') or {}).items()) if m not in {w['mint'] for w in W}]   # trend-named pump.fun launches
+    W += [v for m, v in list((S.get('launch_matches') or {}).items()) + list(_sweep_ok(S).items()) if m not in {w['mint'] for w in W}]   # trend-named pump.fun launches
     if not W or t0 - S.get('lead_t', 0) < LEAD['every']: return
     S['lead_t'] = t0
     d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + ','.join(w['mint'] for w in W), 15)
