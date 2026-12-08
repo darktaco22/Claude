@@ -1,36 +1,36 @@
 {
- "t": 1796694970,
+ "t": 1796695950,
  "market": {
   "BTC": {
-   "px": 46882.0,
-   "prev": 46591.0,
+   "px": 47116.0,
+   "prev": 46998.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1539,
+   "vs_support": 0.1597,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1429.8,
-   "prev": 1445.1,
+   "px": 1436.8,
+   "prev": 1456.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.095,
-   "prev": 61.04,
-   "funding": 5.79,
+   "px": 59.337,
+   "prev": 61.548,
+   "funding": 10.49,
    "support": 53.5325,
-   "vs_support": 0.1039,
+   "vs_support": 0.1084,
    "next": 53.5325
   },
   "fng": 7,
   "realized": 51760,
   "realized_date": "2026-12-06",
-  "mvrv": 0.906
+  "mvrv": 0.91
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.906 (BTC $46,882 vs realized $51,760)"
+   "MVRV 0.910 (BTC $47,116 vs realized $51,760)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +5.8%/yr"
+   "SOL funding +10.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.09 vs support $53.53 (+10.4%)"
+   "SOL $59.34 vs support $53.53 (+10.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,882.00 vs support $40,629.00 (+15.4%)"
+   "BTC $47,116.00 vs support $40,629.00 (+16.0%)"
   ]
  },
  "news": {
@@ -61,35 +61,13 @@
    "google news: Consumers expect inflation to ease, but another concern is growing"
   ],
   "Capitulation": [],
-  "Dip buying": [
-   "google news: MicroStrategy Buys Bitcoin at Its Lowest Price Since 2024"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
-   "Cointelegraph: BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
-   "google news: Bitcoin\u2019s Rebound Remains Fragile as Traders Assess AI Risks"
+   "Cointelegraph: BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796411610,
-   "mvrv": 0.945,
-   "btc": 49519.0,
-   "sol": 62.959,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)",
-    "SOL at or under its near support",
-    "BTC at or under its near support"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796412538,
    "mvrv": 0.944,
@@ -5497,6 +5475,24 @@
     "Inflation cooling": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796695950,
+   "mvrv": 0.91,
+   "btc": 47116.0,
+   "sol": 59.337,
+   "fund_btc": 10.95,
+   "fund_sol": 10.49,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
