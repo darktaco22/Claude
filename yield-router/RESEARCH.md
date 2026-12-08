@@ -2716,3 +2716,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues. Trader and tracker running (tracker 07:40). Wallet values checked against unit x book value: match (wallet $999.44, wallet_signals $999.23; trend_lp down 0.5% with SOL).
 - BUG: decisions.story_size used placeholder ranks (99 = topic not in the ranked list, 5 = coin-first news) as story ranks. A viral X post (Mmmmm, rank 99) was the 8th trade that tipped 'story #11+' to 'avoid' (live since 05:30, so #11+ coins were being skipped on 7 real trades). Fixed: placeholder ranks and news/viral/revival topics have no story size. #11+ back to 'learning' (7 trades, -$31.33); #4-10 39 trades +$32.88. $ impact: none realised (no #11+ signal was skipped in the 2h it was active); trader restarted.
 - Reviewed 24h changes (re-buy block, narrative lessons, farm min-hold, operator pause, wallet book, shadow rug fix): no other money bugs found.
+
+## 2026-12-08 08:03 trend lab
+- Trades since 05:05: UEI -$9.07 (link defensible: 'universal epic income' is Elon Musk's interview phrase, 4 articles; bought at +275% 1h, stopped in 28 min). NIO bought 07:16 on SOL -1.1%/15 min.
+- Tested the 'topic news not negative' gate after qrBTC (+915%, 'quantum') was blocked by it. narrative_snapshots: 50 coins blocked ONLY by it: median peak +3%, median 24h later -46%, 30/50 down 25%+ (Buffett, bitcoin and quantum copies). Coins passing every check: median peak +13%, median 24h later 0%, 20/81 peaked +50%. The gate filters losers; qrBTC is the exception. Kept, no change.
+- Biggest miss cause unchanged: NO TOPIC (X-only stories). No pool spikes; both 5-min farms in lending.
