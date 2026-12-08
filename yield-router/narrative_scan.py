@@ -205,7 +205,11 @@ def learned():
     except Exception: return {}
 
 
+DROPPED = []   # everyday words dropped by the one-story check (last topics() call; for the lab)
+
+
 def topics():
+    DROPPED.clear()
     src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0]); news_heads = collections.defaultdict(list)
     ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
     def mood(p, text):
@@ -286,6 +290,12 @@ def topics():
     for p, s in src.items():
         if len(p) < 4 or p.isdigit(): continue
         if ' ' not in p and (p in COMMON or p.replace("'", '') in COMMON or p.split("'")[0] in STOP) and len(s) < 4 and not (s & COIN_SRC): continue   # 'everything', 'leader': everyday words, not themes
+        if ' ' not in p and (p in COMMON or p.replace("'", '') in COMMON) and not (s & COIN_SRC) and 'scheduled event' not in s:
+            # lab 12-08 05:03: an everyday word on 4+ feeds is still no theme unless its texts share ONE story ('everything' #5 from
+            # 4 unrelated items: a Wikipedia page 'You Can See Everything', news...; 'michael' #10). Same idea as news_hits.
+            top = max((k for w, k in ctx[p].items() if w not in COMMON and w not in COMMON_CTX), default=0)
+            if top < max(2, 0.3 * count[p]):
+                DROPPED.append((p, count[p], top)); continue
         fams = {FAMILY.get(x, 'social') for x in s}
         # corroboration by independent families (one family = 0, three or more saturate), small bonus for extra feeds
         score = 4 * min(len(fams) - 1, 3) + 0.5 * (len(s) - len(fams)) + min(count[p], 8) / 2

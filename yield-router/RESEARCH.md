@@ -2681,3 +2681,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-08 audit 04:48
 - MED: fast-position stops waited up to 66s (target 30s); viral watch 32s and runner sweep 31s. Root cause: the in-step stop checks were rate-limited to one per 25s, so 25s plus one 15-30s web call already passed 30s. Fix: rate limit 12s. Trader restarted. $ impact: no fast position was open, so none so far (it prevents stop fills slipping past the stop). Otherwise clean: no errors in the last 300 events or status.md.
+
+## 2026-12-08 lab 05:03
+- Junk topic: 'everything' ranked #5 (score 15) from 4 unrelated items (Wikipedia page "You Can See Everything", gaming news, Google News, /biz/) and put PINO on the trend watch. Everyday words already needed 4+ sources; that is not enough.
+- Fix (narrative_scan.topics): an everyday single word (common_words.txt) with no coin source and no scheduled event also needs one shared story: its most frequent other context word must appear >= max(2, 30% of its mentions) (the news_hits idea). Test on the live feeds: dropped only 'everything' (6 mentions, top shared word 1); 'michael' kept (Michael Saylor story); top 60 otherwise unchanged; no past trade or shadow used 'everything'. KEPT; trader restarted.
+- Also noted: JUP (Jupiter DEX) linked to the meme topic 'jupiter incident 2011' (name match on an established coin); harmless now (story 60h old, the 6h fresh-story gate skips it), left for the linker work.

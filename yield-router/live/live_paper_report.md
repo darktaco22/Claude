@@ -1,14 +1,15 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 151.3 h. Updated 12-08 03:33 UTC.
+Started 12-01 20:14 UTC, running 152.8 h. Updated 12-08 05:05 UTC.
 
-**Value $890.85** (P&L -109.15 net of $0 deposits): working $300.20, banked $534.49, 1 open, lending interest $0.47. Closed trades 121, won 50 (41%), realized $-92.50.
+**Value $890.75** (P&L -109.25 net of $0 deposits): working $246.36, banked $534.49, 2 open, lending interest $0.47. Closed trades 121, won 50 (41%), realized $-92.50.
 Market: SOL $59.11 vs 20-day avg $69.16 (DOWN); memecoins trending in 48h: 1 (BOME)
-Last scan: 15 legit coins, market cold; 722 narrative coins, 3 pass. Topics: tesla, spacex, cowboys, huang, jensen huang, avengers doomsday, nvidia, michael, everything, seahawks
+Last scan: 9 legit coins, market cold; 823 narrative coins, 4 pass. Topics: tesla, spacex, jensen huang, nvidia, everything, michael, cowboys, seahawks, avengers doomsday, coinbase
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| ca | trend watch | 12-07 23:06 | $67 | -15.8% | trend watch #5 'news: cyber attack': cyber attack (ca) narrative 1/3 ( |
+| ca | trend watch | 12-07 23:06 | $67 | -9.6% | trend watch #5 'news: cyber attack': cyber attack (ca) narrative 1/3 ( |
+| PsyopAnime | lowcap | 12-08 04:47 | $54 | -7.8% | low-cap news 'AI wave (artificial intelligence)': PsyopAnime [AI-drive |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,66 +46,66 @@ Last scan: 15 legit coins, market cold; 722 narrative coins, 3 pass. Topics: tes
 
 ## Events
 
-- 12-08 03:03 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +25.6% 5m, +18% 1h, mcap $90,996: lessons say trend watch buys lose
-- 12-08 03:03 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +6.5% 5m, +-48% 1h, mcap $193,188: liquidity $14,124 < $19,319
-- 12-08 03:04 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +12.5% 5m, +29% 1h, mcap $95,192: lessons say trend watch buys lose
-- 12-08 03:04 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +22.2% 5m, +-36% 1h, mcap $222,623: liquidity $15,240 < $22,262
-- 12-08 03:05 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +61.7% 5m, +-46% 1h, mcap $229,465: liquidity $15,495 < $22,946
-- 12-08 03:07 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +21.4% 5m, +-49% 1h, mcap $223,983: liquidity $15,301 < $22,398
-- 12-08 03:07 skip viral X post: ESSKETITTT (ESSKETITTT) linked post by @lilpump 502,212 views / 7,190 likes "@JLunglhofer Fuck up boomer.
+- 12-08 04:40 pulse: new topic 'year-old grandson' (entertainment news, google news; noise)
+- 12-08 04:40 pulse: new topic 'grandson died' (entertainment news, google news; noise)
+- 12-08 04:40 pulse: new topic 'dustin rhodes' (entertainment news, google news; noise)
+- 12-08 04:40 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
+- 12-08 04:40 pulse: new topic 'rhodes year-old' (entertainment news, google news; noise)
+- 12-08 04:41 skip trend watch #5 'viral story: @PsyopAnime': PsyopAnime (PsyopAnime) narrative 1/3 (named after @PsyopAnime's viral post (3,685,588 views) "bro"); +11.7% 5m, +48% 1h, mcap $661,798: lessons say trend watch buys lose
+- 12-08 04:41 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +3.9% 5m, +-27% 1h, mcap $72,788: lessons say trend watch buys lose
+- 12-08 04:43 skip viral X post: elon-san (ELON-SAN) linked post by @PsyopAnime 3,685,588 views / 71,302 likes "bro"; +23% 5m, +129% 1h, mcap $4,254: organic buys 1h $2 (need $1,500, >= sells $0), post is 53 days old (not news now)
+- 12-08 04:43 skip trend watch #5 'viral story: @PsyopAnime': PsyopAnime (PsyopAnime) narrative 1/3 (named after @PsyopAnime's viral post (3,685,588 views) "bro"); +14.3% 5m, +49% 1h, mcap $666,753: lessons say trend watch buys lose
+- 12-08 04:44 skip trend watch #5 'viral story: @PsyopAnime': PsyopAnime (PsyopAnime) narrative 1/3 (named after @PsyopAnime's viral post (3,685,588 views) "bro"); +7.8% 5m, +57% 1h, mcap $693,783: lessons say trend watch buys lose
+- 12-08 04:44 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +6.1% 5m, +-82% 1h, mcap $40,103: lessons say trend watch buys lose
+- 12-08 04:45 launch watch: Official Barron Trump (Barron) launched 10 min ago, named after #6 'trump'
+- 12-08 04:45 skip trend watch #5 'viral story: @PsyopAnime': PsyopAnime (PsyopAnime) narrative 1/3 (named after @PsyopAnime's viral post (3,685,588 views) "bro"); +12.0% 5m, +64% 1h, mcap $721,851: lessons say trend watch buys lose
+- 12-08 04:46 runner sweep: linked SID +48% 6h (linker: AI research and product company; rides the AI wave (0.70))
+- 12-08 04:47 BUY lowcap PsyopAnime $54 at 0.000810807 (impact 0.69%) - low-cap news 'AI wave (artificial intelligence)': PsyopAnime [AI-driven anime studio fits the AI culture and AI-generated content wave] (PsyopAnime) +19% in 5m, +80% in 1h, mcap $791,298 [entry A/B: at the signal]
+- 12-08 04:48 live paper session start (value $896.36)
+- 12-08 04:50 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +12.9% 5m, +14% 1h, mcap $134,668: lessons say trend watch buys lose
+- 12-08 04:51 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +7.9% 5m, +12% 1h, mcap $128,696: lessons say trend watch buys lose
+- 12-08 04:51 skip trend watch #6 'trump': Official Barron Trump (Barron) narrative 1/3 (new pump.fun launch 'Official Barron Trump' named after 'tru); +5.3% 5m, +-39% 1h, mcap $1,870: liquidity $1,890 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-08 04:52 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +10.3% 5m, +14% 1h, mcap $131,498: lessons say trend watch buys lose
+- 12-08 04:52 skip trend watch #6 'trump': Official Barron Trump (Barron) narrative 1/3 (new pump.fun launch 'Official Barron Trump' named after 'tru); +5.3% 5m, +-39% 1h, mcap $1,870: liquidity $1,890 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-08 04:52 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +12.2% 5m, +-17% 1h, mcap $47,629: lessons say trend watch buys lose
+- 12-08 04:52 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +4.1% 5m, +5% 1h, mcap $341,411: lessons say trend watch buys lose
+- 12-08 04:54 coin of the day: 'psyopanime' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
+- 12-08 04:54 skip narrative Huss: story 'huss' is 63h old (owner: no buys on stories 6h+ old)
+- 12-08 04:54 scan #363: 9 legit coins, market cold; 823 narrative coins, 4 pass. Topics: tesla, spacex, jensen huang, nvidia, everything, michael
+- 12-08 04:54 lead watch (3 coins): ZEC (zcash #12, narrative 2/3), JUP (jupiter incident 2011 #17, narrative 2/3), Huss (huss #19, narrative 2/3)
+- 12-08 04:54 pulse: new topic 'mariah carey' (entertainment news, google news, spotify; rising)
+- 12-08 04:54 pulse: new topic 'bowl lxi' (entertainment news, google news; rising)
+- 12-08 04:54 pulse: new topic 'super bowl' (entertainment news, google news; rising)
+- 12-08 04:54 pulse: new topic 'john legend' (entertainment news, google news; rising)
+- 12-08 04:54 pulse: new topic 'lainey wilson' (entertainment news, google news; rising)
+- 12-08 04:54 pulse: new topic 'carey john' (entertainment news, google news; rising)
+- 12-08 04:54 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +8.8% 5m, +14% 1h, mcap $131,498: lessons say trend watch buys lose
+- 12-08 04:54 skip trend watch #6 'trump': Official Barron Trump (Barron) narrative 1/3 (new pump.fun launch 'Official Barron Trump' named after 'tru); +5.3% 5m, +-39% 1h, mcap $1,870: liquidity $1,890 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-08 04:54 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +13.4% 5m, +-18% 1h, mcap $47,161: lessons say trend watch buys lose
+- 12-08 04:54 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +4.1% 5m, +5% 1h, mcap $341,411: lessons say trend watch buys lose
+- 12-08 04:55 skip viral X post: 死ねにちわー (hello) linked post by @WE_LOVE_OMNK 3,827,236 views / 161,628 likes "死ねにちわー(育ちが最高潮)
 
-Clav is the next GCR
-And I wil"; +-4% 5m, +283% 1h, mcap $10,074: liquidity $4,379 < $5,000, organic buys 1h $313 (need $1,500, >= sells $229), momentum (5m -4%, net buyers 135, 1h +283%)
-- 12-08 03:08 launch watch: Post Quantum (PQ) launched 11 min ago, named after #8 'quantum'
-- 12-08 03:08 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +17.7% 5m, +-36% 1h, mcap $232,675: liquidity $15,692 < $23,267
-- 12-08 03:09 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +7.0% 5m, +-21% 1h, mcap $241,623: liquidity $15,897 < $24,162
-- 12-08 03:10 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +15.3% 5m, +42% 1h, mcap $105,292: lessons say trend watch buys lose
-- 12-08 03:12 launch watch: THE QUANTUM BULL (ANSEM) launched 11 min ago, named after #8 'quantum'
-- 12-08 03:12 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +28.0% 5m, +54% 1h, mcap $121,620: lessons say trend watch buys lose
-- 12-08 03:13 SELL half VAULT (+48% first target): $21.62 back, P&L $+6.98 banked
-- 12-08 03:13 runner sweep: linked DOOM +189% 6h (linker: Name echoes Avengers: Doomsday, trending in entertainment and )
-- 12-08 03:13 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +6.0% 5m, +86% 1h, mcap $48,444: top holders 40%
-- 12-08 03:13 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +16.4% 5m, +36% 1h, mcap $108,823: lessons say trend watch buys lose
-- 12-08 03:14 launch watch: ROAD TO DOOMSDAY (RTD) launched 11 min ago, named after #5 'avengers doomsday'
-- 12-08 03:14 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +6.6% 5m, +88% 1h, mcap $48,821: top holders 40%
-- 12-08 03:14 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +21.7% 5m, +41% 1h, mcap $112,155: lessons say trend watch buys lose
-- 12-08 03:14 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +8.0% 5m, +-30% 1h, mcap $251,394: liquidity $16,262 < $25,139
-- 12-08 03:16 pulse: new topic 'dustin rhodes' (entertainment news, google news; noise)
-- 12-08 03:16 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
-- 12-08 03:16 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +2.2% 5m, +84% 1h, mcap $47,861: top holders 40%
-- 12-08 03:16 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +5.2% 5m, +-43% 1h, mcap $232,532: liquidity $15,718 < $23,253
-- 12-08 03:17 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +0.3% 5m, +79% 1h, mcap $47,636: top holders 40%
-- 12-08 03:17 skip trend watch #2 'spacex': SpaceX Squirrel (Squirrel) narrative 1/3 (named after trending topic 'spacex'); +6.8% 5m, +-29% 1h, mcap $239,025: liquidity $15,842 < $23,902
-- 12-08 03:18 skip narrative PINO: story 'everything' is 8h old (owner: no buys on stories 6h+ old)
-- 12-08 03:18 scan #359: 15 legit coins, market cold; 722 narrative coins, 3 pass. Topics: tesla, spacex, cowboys, huang, jensen huang, avengers doomsday
-- 12-08 03:18 lead watch (2 coins): PINO (everything #9, narrative 2/3), JUP (jupiter incident 2011 #17, narrative 2/3)
-- 12-08 03:18 skip fast NIO: story 'theo von "it's over" memes' is 9h old (owner: no buys on stories 6h+ old)
-- 12-08 03:19 launch watch: The 8 figure Jacket (Thriller) launched 13 min ago, named after #8 'michael'
-- 12-08 03:19 skip trend watch #9 'everything': Pino (PINO) narrative 2/3 (passes every check, linked to 'everything'); +1.3% 5m, +40% 1h, mcap $615,511: liquidity $30,424 < $61,551
-- 12-08 03:19 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +2.1% 5m, +17% 1h, mcap $116,968: lessons say trend watch buys lose
-- 12-08 03:20 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +0.8% 5m, +16% 1h, mcap $115,317: lessons say trend watch buys lose
-- 12-08 03:20 SELL all VAULT (trailing stop +35%): $19.66 back, P&L $+5.02 banked
-- 12-08 03:21 shadow only (quoted viral) Quanticular (Quanticular): linked post quotes a 1,126,203-view post "Tattooed "crypto CEOs" tend to be larps, so let me"; mcap $30,659
-- 12-08 03:21 skip trend watch #9 'everything': Pino (PINO) narrative 2/3 (passes every check, linked to 'everything'); +2.0% 5m, +42% 1h, mcap $627,794: liquidity $30,456 < $62,779
-- 12-08 03:22 launch watch: ROAD TO DOOMSDAY (RTD) launched 11 min ago, named after #6 'avengers doomsday'
-- 12-08 03:22 skip trend watch #9 'everything': Pino (PINO) narrative 2/3 (passes every check, linked to 'everything'); +0.0% 5m, +41% 1h, mcap $627,794: liquidity $30,456 < $62,779
-- 12-08 03:23 skip viral X post: AVENGERS: DOOMSDAY (AVENGERS) linked post by @DiscussingFilm 1,507,090 views / 24,276 likes "The production company behind ‘AVENGERS: DOOMSDAY’ is called"; +1% 5m, +5% 1h, mcap $61,159: top holders 39%, organic buys 1h $0 (need $1,500, >= sells $0), post is 633 days old (not news now)
-- 12-08 03:23 skip trend watch #9 'everything': Pino (PINO) narrative 2/3 (passes every check, linked to 'everything'); +2.0% 5m, +16% 1h, mcap $627,794: liquidity $30,456 < $62,779
-- 12-08 03:24 runner sweep: linked QRL +106% 6h (named after trending topic 'quantum')
-- 12-08 03:24 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.1% 5m, +17% 1h, mcap $97,587: organic buys 1h $0 (need $1,952, >= sells $0)
-- 12-08 03:26 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.4% 5m, +16% 1h, mcap $97,244: organic buys 1h $0 (need $1,945, >= sells $0)
-- 12-08 03:27 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +16% 1h, mcap $98,051: organic buys 1h $0 (need $1,961, >= sells $0)
-- 12-08 03:29 skip viral X post: Abc Conjecture (ABC) linked post by @__alpoge__ 1,232,146 views / 8,254 likes "a couple days after grh an anonymous-for-now colleague and i"; +-15% 5m, +79% 1h, mcap $32,841: momentum (5m -15%, net buyers 22, 1h +79%)
-- 12-08 03:29 launch watch: SpaceXSI (SpaceX  SI) launched 12 min ago, named after #2 'spacex'
-- 12-08 03:29 launch watch: The 8 figure Jacket (Thriller) launched 11 min ago, named after #8 'michael'
-- 12-08 03:29 launch watch: SpaceXSI (SpaceX  SI) launched 11 min ago, named after #2 'spacex'
-- 12-08 03:29 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +0.9% 5m, +16% 1h, mcap $98,199: organic buys 1h $0 (need $1,964, >= sells $0)
-- 12-08 03:29 pulse: new topic 'beach boys' (entertainment news, google news; rising)
-- 12-08 03:29 pulse: new topic 'boys mike' (entertainment news, google news; rising)
-- 12-08 03:30 skip viral X post: Abc Conjecture (ABC) linked post by @__alpoge__ 1,232,146 views / 8,254 likes "a couple days after grh an anonymous-for-now colleague and i"; +-5% 5m, +101% 1h, mcap $32,689: momentum (5m -5%, net buyers 20, 1h +101%)
-- 12-08 03:30 launch watch: SpaceXSI (SpaceX  SI) launched 11 min ago, named after #2 'spacex'
-- 12-08 03:30 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +16% 1h, mcap $98,720: organic buys 1h $0 (need $1,974, >= sells $0)
-- 12-08 03:31 skip viral X post: Abc Conjecture (ABC) linked post by @__alpoge__ 1,232,146 views / 8,254 likes "a couple days after grh an anonymous-for-now colleague and i"; +3% 5m, +94% 1h, mcap $31,411: viral lessons: these conditions lose
-- 12-08 03:31 shadow only (quoted viral) Flying Tesla Roadster (FTR): linked post quotes a 30,442,925-view post "Timing is everything"; mcap $108,714
-- 12-08 03:31 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +15% 1h, mcap $98,995: organic buys 1h $0 (need $1,980, >= sells $0)
-- 12-08 03:32 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.0% 5m, +16% 1h, mcap $100,222: organic buys 1h $0 (need $2,004, >= sells $0)
+是非こちらへ来てください
+この先日本国憲法が通じませんので、殺させていただきます。"; +29% 5m, +51% 1h, mcap $35,112: post is 25 days old (not news now)
+- 12-08 04:55 skip viral X post: Amazon - Backpack Securities (AMZN) linked post by @WatcherGuru 536,733 views / 6,898 likes "[named after] JUST IN: Amazon $AMZN to launch AI chip to com"; +0% 5m, +1% 1h, mcap $307,422: mint authority on, freeze authority on, momentum (5m +0%, net buyers 1, 1h +1%), post is 6 days old (not news now)
+- 12-08 04:55 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +13.4% 5m, +-18% 1h, mcap $47,161: lessons say trend watch buys lose
+- 12-08 04:55 skip trend watch #15 'elon musk': Marvin The Martian (Marvin) narrative 1/3 (linker: Named after Elon Musk's Havanese dog Marvin, per the); +4.1% 5m, +5% 1h, mcap $341,411: lessons say trend watch buys lose
+- 12-08 04:56 shadow only (quoted viral) The Sentient AI (NORA): linked post quotes a 24,037,813-view post "I Showed an AI Her Own Face in a Mirror"; mcap $53,931
+- 12-08 04:56 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +3.6% 5m, +-14% 1h, mcap $46,840: lessons say trend watch buys lose
+- 12-08 04:58 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +3.6% 5m, +-14% 1h, mcap $46,840: lessons say trend watch buys lose
+- 12-08 04:58 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +4.4% 5m, +-14% 1h, mcap $69,332: lessons say trend watch buys lose
+- 12-08 04:58 skip viral X post: GameStop (GME) linked post by @gamestop 4,234,376 views / 12,810 likes "[named after] For more than three decades, Game Informer was"; +1% 5m, +1% 1h, mcap $1,613,615: momentum (5m +1%, net buyers 0, 1h +1%), post is 5 days old (not news now)
+- 12-08 04:59 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +2.2% 5m, +12% 1h, mcap $131,405: lessons say trend watch buys lose
+- 12-08 04:59 skip trend watch #11 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name puns on 'quantum', which is trending heavily ac); +3.6% 5m, +-14% 1h, mcap $46,840: lessons say trend watch buys lose
+- 12-08 04:59 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +4.4% 5m, +-14% 1h, mcap $69,332: lessons say trend watch buys lose
+- 12-08 05:00 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +4.2% 5m, +16% 1h, mcap $133,914: lessons say trend watch buys lose
+- 12-08 05:00 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +7.0% 5m, +-19% 1h, mcap $70,696: lessons say trend watch buys lose
+- 12-08 05:01 shadow only (quoted viral) イーロン・マスク (ElonSan): linked post quotes a 2,007,911-view post "@UnunuhoOhou 💯🇯🇵"; mcap $14,140
+- 12-08 05:01 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +4.2% 5m, +16% 1h, mcap $133,914: lessons say trend watch buys lose
+- 12-08 05:01 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +4.4% 5m, +-3% 1h, mcap $34,356: top holders 37%
+- 12-08 05:01 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +7.0% 5m, +-19% 1h, mcap $70,696: lessons say trend watch buys lose
+- 12-08 05:03 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +2.1% 5m, +16% 1h, mcap $134,140: lessons say trend watch buys lose
+- 12-08 05:03 skip trend watch #5 'avengers doomsday': DoomCoin (DOOM) narrative 1/3 (linker: Name echoes Avengers: Doomsday, trending in entertai); +4.4% 5m, +-3% 1h, mcap $34,356: top holders 37%
+- 12-08 05:04 shadow only (quoted viral) Justice for Liang Jie Cai (LIANG): linked post quotes a 1,361,363-view post "NYPD has now arrested a violent 17-year-old black "; mcap $203,982
+- 12-08 05:04 skip trend watch #19 'huss': Huss (Huss) narrative 2/3 (passes every check, linked to 'huss'); +2.1% 5m, +16% 1h, mcap $134,140: lessons say trend watch buys lose
+- 12-08 05:04 skip trend watch #5 'Elon / X / SpaceX wave': X Strategy (XStrategy) narrative 1/3 (linker: Elon Musk and 'X' Bitcoin treasury play riding the E); +3.8% 5m, +-22% 1h, mcap $71,996: lessons say trend watch buys lose
