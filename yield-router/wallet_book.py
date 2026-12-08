@@ -19,11 +19,19 @@ Backtest on the 7 days 12-02..12-08 (decision_days, $ per $1,000): weights by al
 100% in yesterday's best +$40.3 (fees $15.4, one lucky day); top-3 by last 3 days -$27.6; equal split +$5.6. The winner
 changes almost every day, so chasing yesterday is noisy; weights by the longer record moved least and lost least.
 Seven days is thin: this book exists to measure it live.
+
+Owner 12-08 ("Yes, add the trend finder signals to the split"): the twin 'wallet_signals' multiplies each avenue's record by
+what the trend finder sees NOW in the pools it holds: last-4h trading vs the 24h pace (0.5x-2x) and x1.25 when the token's
+story is in today's topics; an avenue sitting in cash counts 0.75x. A losing avenue whose pools are spiking on a story gets a
+small probe share. Signals also re-split during the day (a share off by 10+ points, at most 3 times a day). 'wallet' keeps
+the record-only rule as the control, so the effect of the signals is measured, not assumed.
 """
 import json, os, time, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOOK = 7; CAP = 0.40; MIN_MOVE = 0.05; MOVE_COST = 0.004; BANK = 0.5; START = 1000.0
+INTRA_MOVE = 0.10; INTRA_MAX = 3
+VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=True)}
 # avenue -> (decision_days book name, capital the $ figures are per)
 SEED = {'carry book': ('carry book', 1000), 'spread3': ('experiment spread3', 1000), 'fast_switch': ('experiment fast_switch', 1000),
         'unhedged': ('experiment unhedged', 1000), 'trend_lp': ('experiment trend_lp', 1000),
@@ -60,12 +68,52 @@ def _seed_returns():
     return out
 
 
-def split(rets, avenues):
-    """Weights from each avenue's average daily return over the last LOOK days (positive only, capped; rest to lending)."""
-    sc = {}
+def holdings(st):
+    """Pools each avenue holds now: avenue -> [(pool, name, $)] (empty = sitting in cash / lending)."""
+    cv = st.get('carry_variants') or {}; H = {}
+    cb = (st.get('carry_book') or {}).get('hold')
+    H['carry book'] = [(cb['pool'], cb['name'], cb.get('lp') or 1)] if isinstance(cb, dict) and cb.get('pool') else []
+    for n in ('spread3', 'fast_switch', 'unhedged', 'trend_lp'):
+        H[n] = [(h['pool'], h['name'], h.get('lp') or 1) for h in (cv.get(n) or {}).get('holds') or [] if h.get('pool')]
+    for a, f in (('fast farm', 'live/fast_farm.json'), ('operator 5m', 'live/op_attention.json')):
+        H[a] = [(h['pool'], h['name'], h.get('lp') or 1) for h in (_json(f) or {}).get('holds') or [] if h.get('pool')]
+    return H
+
+
+def signals(st):
+    """Trend-finder multiplier per avenue: held pools' last-4h trading vs their 24h pace (0.5-2x), x1.25 if the token's story
+    is in today's topics; 0.75 in cash; avenues without pools (SOL allocator) 1."""
+    import carry_variants as CV
+    topics = st.get('last_topics') or []; cache = {}; M = {}; why = {}
+    for a, hs in holdings(st).items():
+        if not hs: M[a] = 0.75; why[a] = 'in cash'; continue
+        tot = sum(x for *_, x in hs) or 1; m = 0.0; parts = []
+        for pool, name, usd in hs:
+            if pool not in cache:
+                try: cache[pool] = CV.held_cand(dict(pool=pool, name=name), [])
+                except Exception: cache[pool] = None
+            c = cache[pool]
+            pace = c['f4'] / c['f24'] if c and c.get('f24') else 1.0
+            try: sc = CV.topic_score(topics, CV._tok(name))
+            except Exception: sc = 0
+            m += min(2.0, max(0.5, pace)) * (1.25 if sc > 0 else 1.0) * usd / tot
+            parts.append(f"{name} trading {pace:.1f}x its 24h pace" + (f", story score {sc:.0f}" if sc > 0 else ''))
+        M[a] = m; why[a] = '; '.join(parts)
+    return M, why
+
+
+def split(rets, avenues, M=None):
+    """Weights from each avenue's average daily return over the last LOOK days (positive only, capped; rest to lending),
+    times the trend-finder multiplier M when given."""
+    sc = {}; rec = {}
     for a in avenues:
         r = [x for _, x in sorted((rets.get(a) or {}).items())][-LOOK:]
-        sc[a] = max(0.0, sum(r) / len(r)) if len(r) >= 2 else 0.0
+        rec[a] = sum(r) / len(r) if len(r) >= 2 else 0.0
+        sc[a] = max(0.0, rec[a]) * (M.get(a, 1.0) if M else 1.0)
+    if M:                                                     # probe: a losing avenue whose pools spike on a story
+        pos = sorted(x for x in sc.values() if x > 0)
+        for a in avenues:
+            if sc[a] == 0 and M.get(a, 0) >= 2.0 and pos: sc[a] = 0.5 * pos[len(pos) // 2]
     tot = sum(sc.values()); w = {a: 0.0 for a in avenues}
     if tot > 0:
         w = {a: sc[a] / tot for a in avenues}
@@ -82,11 +130,29 @@ def split(rets, avenues):
     return w, sc
 
 
-def run(st, lend_apy):
-    now = time.time(); day = time.strftime('%Y-%m-%d', time.gmtime(now))
-    W = st.setdefault('wallet', dict(start=now, cash=START, lend=0.0, banked=0.0, units={}, day=None, rets={}, snap={},
-                                     days={}, log=[], moved_cost=0.0))
-    V = values(st); notes = []
+def _resplit(W, V, w, inv, min_move, first):
+    """Move to the target shares (only slices off by min_move, or to 0); pay MOVE_COST per $ moved. Returns ($ moved, fee)."""
+    cur = {a: W['units'].get(a, 0) * V[a] / inv if inv > 0 else 0 for a in V}
+    cur['lending'] = (W['lend'] + W['cash']) / inv if inv > 0 else 1
+    tgt = {a: (w.get(a, 0) if abs(w.get(a, 0) - cur.get(a, 0)) >= min_move or w.get(a, 0) == 0 else cur.get(a, 0)) for a in V}
+    if sum(tgt.values()) > 1: tgt = {a: x / sum(tgt.values()) for a, x in tgt.items()}
+    lt = 1 - sum(tgt.values())
+    moved = 0.0 if first else (sum(abs(tgt[a] - cur.get(a, 0)) for a in V) + abs(lt - cur['lending'])) * inv / 2
+    cost = moved * MOVE_COST; inv -= cost; W['moved_cost'] = W.get('moved_cost', 0) + cost
+    W['units'] = {a: tgt[a] * inv / V[a] for a in V if tgt[a] > 0}
+    W['lend'] = inv - sum(u * V[a] for a, u in W['units'].items()); W['cash'] = 0.0
+    W['share'] = dict(tgt, lending=max(0.0, W['lend'] / inv) if inv > 0 else 1)
+    return moved, cost
+
+
+def _mix(W):
+    return ', '.join(f"{a} {x:.0%}" for a, x in sorted(W['share'].items(), key=lambda kv: -kv[1]) if x >= 0.005) or 'lending'
+
+
+def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
+    W = st.setdefault(key, dict(start=now, cash=START, lend=0.0, banked=0.0, units={}, day=None, rets={}, snap={},
+                                days={}, log=[], moved_cost=0.0))
+    notes = []; Ms = M if cfg['signals'] else None
     hrs = (now - W.get('last_t', now)) / 3600
     W['lend'] *= (1 + lend_apy) ** (hrs / 8760); W['banked'] *= (1 + lend_apy) ** (hrs / 8760); W['last_t'] = now
     def val():
@@ -97,43 +163,57 @@ def run(st, lend_apy):
             if W['snap'].get(a): R.setdefault(a, {})[W['day'] or day] = x / W['snap'][a] - 1
         W['rets'] = {a: dict(sorted(r.items())[-14:]) for a, r in R.items()}
         v0 = val(); gain = v0 - W.get('v_day', v0)
-        if gain > 0: bank = BANK * gain                      # keep half of the day's profit, never re-risked
-        else: bank = 0.0
-        w, sc = split(W['rets'], list(V))
-        inv = v0 - W['banked'] - bank
-        cur = {a: W['units'].get(a, 0) * V[a] / inv if inv > 0 else 0 for a in V}
-        cur['lending'] = (W['lend'] + W['cash']) / inv if inv > 0 else 1
-        tgt = {a: (w.get(a, 0) if abs(w.get(a, 0) - cur.get(a, 0)) >= MIN_MOVE or w.get(a, 0) == 0 else cur.get(a, 0)) for a in V}
-        if sum(tgt.values()) > 1: tgt = {a: x / sum(tgt.values()) for a, x in tgt.items()}
-        lt = 1 - sum(tgt.values())
-        moved = (sum(abs(tgt[a] - cur.get(a, 0)) for a in V) + abs(lt - cur['lending'])) * inv / 2 if W['day'] else 0.0   # first split is free
-        cost = moved * MOVE_COST
-        inv -= cost; W['moved_cost'] = W.get('moved_cost', 0) + cost
-        W['units'] = {a: tgt[a] * inv / V[a] for a in V if tgt[a] > 0}
-        W['lend'] = inv - sum(u * V[a] for a, u in W['units'].items()); W['cash'] = 0.0; W['banked'] += bank
+        bank = BANK * gain if gain > 0 else 0.0              # keep half of the day's profit, never re-risked
+        W['banked'] += bank
+        w, _ = split(W['rets'], list(V), Ms)
+        moved, cost = _resplit(W, V, w, v0 - W['banked'], MIN_MOVE, not W['day'])
         if W['day']: W['days'][W['day']] = round(gain, 2)
-        W['snap'] = dict(V); W['day'] = day; W['v_day'] = val()
-        mix = ', '.join(f"{a} {tgt[a]:.0%}" for a in sorted(tgt, key=lambda a: -tgt[a]) if tgt[a] > 0) or 'none'
-        msg = f"wallet re-split: {mix}, lending {W['lend'] / max(inv, 1e-9):.0%}; moved ${moved:.0f} (fees ${cost:.2f}); banked ${bank:.2f}"
+        W['snap'] = dict(V); W['day'] = day; W['v_day'] = val(); W['intra'] = 0
+        msg = f"{key} re-split: {_mix(W)}; moved ${moved:.0f} (fees ${cost:.2f}); banked ${bank:.2f}"
         W['log'] = (W['log'] + [f"{day} {msg}"])[-30:]; notes.append(msg)
+    elif Ms and W.get('intra', 0) < INTRA_MAX:                # signals: re-split during the day when a share is 10+ points off
+        inv = val() - W['banked']
+        w, _ = split(W['rets'], list(V), Ms)
+        cur = {a: W['units'].get(a, 0) * V[a] / inv for a in V} if inv > 0 else {}
+        if any(abs(w.get(a, 0) - cur.get(a, 0)) >= INTRA_MOVE for a in V):
+            moved, cost = _resplit(W, V, w, inv, INTRA_MOVE, False); W['intra'] = W.get('intra', 0) + 1
+            msg = f"{key} intraday re-split (trend signals): {_mix(W)}; moved ${moved:.0f} (fees ${cost:.2f})"
+            W['log'] = (W['log'] + [f"{time.strftime('%Y-%m-%d %H:%M', time.gmtime(now))} {msg}"])[-30:]; notes.append(msg)
+    if Ms: W['signals'] = {a: round(M.get(a, 1.0), 2) for a in V}; W['why'] = {a: why.get(a, '') for a in V}
     W['val'] = val()
     return notes
 
 
+def run(st, lend_apy):
+    now = time.time(); day = time.strftime('%Y-%m-%d', time.gmtime(now))
+    V = values(st)
+    try: M, why = signals(st)
+    except Exception: M, why = {}, {}
+    notes = []
+    for key, cfg in VARIANTS.items(): notes += _run_one(st, key, cfg, V, M, why, now, day, lend_apy)
+    return notes
+
+
 def lines(st):
-    W = st.get('wallet')
-    if not W: return ['Not started yet.']
-    V = values(st); v = W.get('val', START); d = max((time.time() - W['start']) / 86400, 1e-9)
-    inv = v - W['banked']
-    L = [f"**${v:,.2f}** from $1,000 ({v - START:+.2f}, {(v - START) / d:+.2f}/day over {d:.1f} days); banked ${W['banked']:.2f}; "
-         f"moving fees so far ${W.get('moved_cost', 0):.2f}.",
-         "One wallet spread across the avenues that are working (owner 12-08), re-split daily by each avenue's last-7-day record "
-         f"(max {CAP:.0%} each, losers 0, rest lending), half of each day's gain banked.", '',
-         '| Avenue | Share now | $ in it | Avg day (last 7) |', '|---|---|---|---|']
-    for a, u in sorted(W['units'].items(), key=lambda kv: -kv[1] * V.get(kv[0], 0)):
-        r = [x for _, x in sorted((W['rets'].get(a) or {}).items())][-LOOK:]
-        L.append(f"| {a} | {u * V.get(a, 0) / max(inv, 1e-9):.0%} | ${u * V.get(a, 0):,.2f} | {sum(r) / len(r) * 1000 if r else 0:+.2f} per $1,000 |")
-    L.append(f"| lending | {W['lend'] / max(inv, 1e-9):.0%} | ${W['lend']:,.2f} | |")
-    if W['days']: L.append('Days: ' + ', '.join(f"{k[5:]} {x:+.2f}" for k, x in sorted(W['days'].items())[-7:]))
-    L += [f"- {x}" for x in W['log'][-3:]]
+    if not st.get('wallet'): return ['Not started yet.']
+    V = values(st); L = []
+    for key in VARIANTS:
+        W = st.get(key)
+        if not W: continue
+        v = W.get('val', START); d = max((time.time() - W['start']) / 86400, 1e-9); inv = v - W['banked']
+        L += [f"**{key}: ${v:,.2f}** from $1,000 ({v - START:+.2f}, {(v - START) / d:+.2f}/day over {d:.1f} days); banked "
+              f"${W['banked']:.2f}; moving fees so far ${W.get('moved_cost', 0):.2f}. "
+              + ("Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics)." if VARIANTS[key]['signals']
+                 else "Split = 7-day record only (control)."), '',
+              '| Avenue | Share | $ in it | Avg day (last 7) | Trend signal |', '|---|---|---|---|---|']
+        for a, u in sorted(W['units'].items(), key=lambda kv: -kv[1] * V.get(kv[0], 0)):
+            r = [x for _, x in sorted((W['rets'].get(a) or {}).items())][-LOOK:]
+            sig = f"{W['signals'].get(a, 1):.2f}x: {W['why'].get(a, '')}" if W.get('signals') else ''
+            L.append(f"| {a} | {u * V.get(a, 0) / max(inv, 1e-9):.0%} | ${u * V.get(a, 0):,.2f} | "
+                     f"{sum(r) / len(r) * 1000 if r else 0:+.2f} per $1,000 | {sig} |")
+        L.append(f"| lending | {W['lend'] / max(inv, 1e-9):.0%} | ${W['lend']:,.2f} | | |")
+        if W['days']: L.append('Days: ' + ', '.join(f"{k[5:]} {x:+.2f}" for k, x in sorted(W['days'].items())[-7:]))
+        L += [f"- {x}" for x in W['log'][-3:]] + ['']
+    L.append("One wallet spread across the avenues that are working (owner 12-08): daily re-split, max 40% each, losers 0, "
+             "rest lending, slices of 5+ points only (0.4% fee per $ moved), half of each day's gain banked.")
     return L
