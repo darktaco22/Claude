@@ -1298,8 +1298,10 @@ def scan(S, pre=None):
         except Exception:
             event(S, 'leaders error: ' + traceback.format_exc().strip().splitlines()[-1])
     lead_topics = [v['name'] for v in S['leaders'].values()]          # coins of the day: spin-offs ('SI Claudia') match them
-    S['fast_stems'] = stems([t['topic'] for t in nar['topics'][:25]] + lead_topics)
-    S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', ''), heads=t.get('heads', [])[:4]) for t in nar['topics'][:40]]
+    link_tops = list(nar['topics'][:40]); have_ = {t['topic'] for t in link_tops}   # lab 12-08 20:03: scan() returns only 25 topics (15 news + 10 memes),
+    link_tops += [t for t in (nar.get('ranked') or []) if t['topic'] not in have_][:max(0, 40 - len(link_tops))]   # so news ranked 16-40 never linked
+    S['fast_stems'] = stems([t['topic'] for t in link_tops] + lead_topics)          # ('401k' #31: 3 coins +324-1,551%; 'elon musk' #24: Elon Gives Back)
+    S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', ''), heads=t.get('heads', [])[:4]) for t in link_tops]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]
     S['sched'] = {t['topic']: t['event']['date'] for t in nar['topics'][:40] if t.get('event')}   # topics with an event in 72h

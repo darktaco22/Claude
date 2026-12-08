@@ -665,7 +665,9 @@ def scan(n_topics=15, n_memes=10):
             if p is not lead and p['ok'] and tp not in ('revival', 'viral X post'):
                 p['ok'] = False; p['failed'] = p['failed'] + [f"not the leading coin on '{tp}' ({len(ps)} coins chase it; leader {lead['sym']})"]
     picks.sort(key=lambda p: (-p['ok'], -p['topic_score'], -(p['ratio1h'] or 0)))
-    snap = dict(t=int(time.time()), topics=tops, picks=picks)
+    snap = dict(t=int(time.time()), topics=tops, picks=picks,     # lab 12-08 20:03: the coin matchers link against the top 40 news topics,
+                ranked=[dict(topic=x['topic'], sources=x.get('sources', []), example=x.get('example', ''), heads=x.get('heads', [])[:4])   # not only
+                        for x in ALL_TOPICS[:60]])                # the 15 searched here ('401k' #31, 'elon musk' #24 were invisible)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, 'narrative_snapshots.jsonl'), 'a') as f:
         keep = ('mint', 'sym', 'topic', 'topic_score', 'viral_meme', 'posts', 'ok', 'price', 'via', 'link', 'chg1h', 'chg24h', 'liq', 'mcap', 'holders', 'organic',

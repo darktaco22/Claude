@@ -1,10 +1,10 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 167.6 h. Updated 12-08 19:49 UTC.
+Started 12-01 20:14 UTC, running 168.0 h. Updated 12-08 20:17 UTC.
 
-**Value $810.13** (P&L -189.87 net of $0 deposits): working $275.59, banked $534.54, 0 open, lending interest $0.52. Closed trades 129, won 50 (39%), realized $-183.46.
+**Value $1,560.13** (P&L -189.87 net of $750 deposits): working $1,025.59, banked $534.54, 0 open, lending interest $0.52. Closed trades 129, won 50 (39%), realized $-183.46.
 Market: SOL $60.67 vs 20-day avg $68.57 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 13 legit coins, market cold; 765 narrative coins, 2 pass. Topics: frank miller, nvidia, trump, barcelona, spacex, anthropic, quantum, avengers doomsday, microsoft, nano banana
+Last scan: 13 legit coins, market cold; 745 narrative coins, 3 pass. Topics: trump, frank miller, nvidia, microsoft, barcelona, spacex, nano banana, anthropic, zcash, quantum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
@@ -44,63 +44,63 @@ Last scan: 13 legit coins, market cold; 765 narrative coins, 2 pass. Topics: fra
 
 ## Events
 
-- 12-08 19:35 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +24.7% 5m, +-7% 1h, mcap $138,921: lessons say trend watch buys lose
-- 12-08 19:35 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +5.9% 5m, +-20% 1h, mcap $8,740: top holders 35%
-- 12-08 19:35 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +19% 1h, mcap $140,385: organic buys 1h $0 (need $2,808, >= sells $0), creator holds 25% of supply
-- 12-08 19:36 pulse: new topic 'knight returns' (google news, x trends; fading)
-- 12-08 19:36 pulse: new topic 'harry potter' (bluesky, youtube trending; noise)
-- 12-08 19:36 pulse: new topic 'carey hart' (entertainment news, google news; fading)
-- 12-08 19:36 pulse: new topic 'jesse eisenberg' (entertainment news, google news; rising)
-- 12-08 19:36 pulse: new topic 'pink files' (entertainment news, google news; noise)
-- 12-08 19:37 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +7.6% 5m, +87% 1h, mcap $110,218: liquidity $10,306 < $11,022, organic buys 1h $2 (need $2,204, >= sells $1)
-- 12-08 19:37 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +17.0% 5m, +-6% 1h, mcap $135,832: lessons say trend watch buys lose
-- 12-08 19:37 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +5.9% 5m, +-20% 1h, mcap $8,740: top holders 35%
-- 12-08 19:37 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +18% 1h, mcap $140,893: organic buys 1h $0 (need $2,818, >= sells $0), creator holds 25% of supply
-- 12-08 19:38 runner sweep: linked R.I.P FRANK +1416% 6h (named after @FrankMillerInk's viral post (1,292,083 views) "It is with)
-- 12-08 19:38 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +2.1% 5m, +63% 1h, mcap $105,657: liquidity $10,121 < $10,566, organic buys 1h $2 (need $2,113, >= sells $1)
-- 12-08 19:38 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +14.0% 5m, +-4% 1h, mcap $136,140: lessons say trend watch buys lose
-- 12-08 19:38 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +5.9% 5m, +-20% 1h, mcap $8,740: top holders 35%
-- 12-08 19:38 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +19% 1h, mcap $141,602: organic buys 1h $0 (need $2,832, >= sells $0), creator holds 25% of supply
-- 12-08 19:38 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +4.0% 5m, +0% 1h, mcap $61,788: lessons say trend watch buys lose
-- 12-08 19:39 launch watch: Post-Quantum Cat (PQC) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:39 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +12.0% 5m, +77% 1h, mcap $115,806: liquidity $10,541 < $11,581, organic buys 1h $2 (need $2,316, >= sells $1)
-- 12-08 19:39 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +19% 1h, mcap $142,440: organic buys 1h $0 (need $2,849, >= sells $0), creator holds 25% of supply
-- 12-08 19:39 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +5.9% 5m, +4% 1h, mcap $62,895: lessons say trend watch buys lose
-- 12-08 19:41 skip trend watch #8 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +4.6% 5m, +0% 1h, mcap $612,676: lessons say trend watch buys lose
-- 12-08 19:41 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +10.1% 5m, +77% 1h, mcap $121,129: liquidity $10,795 < $12,113, organic buys 1h $2 (need $2,423, >= sells $1)
-- 12-08 19:41 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.0% 5m, +20% 1h, mcap $143,486: organic buys 1h $0 (need $2,870, >= sells $0), creator holds 25% of supply
-- 12-08 19:41 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +5.9% 5m, +4% 1h, mcap $62,895: lessons say trend watch buys lose
-- 12-08 19:42 shadow only (quoted viral) leancoin (lean): linked post quotes a 2,376,992-view post "When I said "my lean cost more than your rent," I "; mcap $20,113
-- 12-08 19:42 launch watch: Nano Banana x SpaceX cult (BANANAS?) launched 10 min ago, named after #5 'spacex'
-- 12-08 19:42 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +14.5% 5m, +73% 1h, mcap $124,195: liquidity $10,912 < $12,420, organic buys 1h $2 (need $2,484, >= sells $1)
-- 12-08 19:42 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.2% 5m, +20% 1h, mcap $144,181: organic buys 1h $0 (need $2,884, >= sells $0), creator holds 25% of supply
-- 12-08 19:42 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +5.9% 5m, +4% 1h, mcap $62,895: lessons say trend watch buys lose
-- 12-08 19:43 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +8.6% 5m, +75% 1h, mcap $120,967: liquidity $10,907 < $12,097, organic buys 1h $2 (need $2,419, >= sells $1)
-- 12-08 19:43 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +20% 1h, mcap $144,646: organic buys 1h $0 (need $2,893, >= sells $0), creator holds 25% of supply
-- 12-08 19:43 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +5.9% 5m, +4% 1h, mcap $62,895: lessons say trend watch buys lose
-- 12-08 19:45 pulse: new topic 'james taylor' (entertainment news, google news; noise)
-- 12-08 19:45 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +6.4% 5m, +72% 1h, mcap $124,273: liquidity $10,970 < $12,427, organic buys 1h $2 (need $2,485, >= sells $1)
-- 12-08 19:45 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +20% 1h, mcap $145,228: organic buys 1h $0 (need $2,905, >= sells $0), creator holds 25% of supply
-- 12-08 19:46 launch watch: Post-Quantum Meme (PQM) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:46 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +10.8% 5m, +83% 1h, mcap $134,893: liquidity $11,480 < $13,489, organic buys 1h $2 (need $2,698, >= sells $1)
-- 12-08 19:46 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +20% 1h, mcap $145,851: organic buys 1h $0 (need $2,917, >= sells $0), creator holds 25% of supply
-- 12-08 19:48 skip viral X post: OPSEC Squirrel (OPSEC) linked post by @ottoeatsplywood 320,993 views / 25,780 likes "%appdata%"; +43% 5m, +36% 1h, mcap $47,034: organic buys 1h $1,174 (need $1,500, >= sells $11), post is 5 days old (not news now)
-- 12-08 19:48 launch watch: Post-Quantum Nigger (PQN) launched 11 min ago, named after #7 'quantum'
-- 12-08 19:48 launch watch: Post-Quantum Meme (PQM) launched 11 min ago, named after #7 'quantum'
-- 12-08 19:48 launch watch: SpaceX Kids (KIDS) launched 11 min ago, named after #5 'spacex'
-- 12-08 19:48 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +10.4% 5m, +82% 1h, mcap $134,689: liquidity $11,346 < $13,469, organic buys 1h $2 (need $2,694, >= sells $1)
-- 12-08 19:48 skip trend watch #5 'microsoft': Neuralese (NEURALESE) narrative 1/3 (linker: Launch post cites Microsoft warning AI agents talk i); +5.3% 5m, +-43% 1h, mcap $5,499: liquidity $2,594 < $5,000
-- 12-08 19:48 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.3% 5m, +21% 1h, mcap $139,115: lessons say trend watch buys lose
-- 12-08 19:48 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +20% 1h, mcap $146,427: organic buys 1h $0 (need $2,929, >= sells $0), creator holds 25% of supply
-- 12-08 19:49 pulse: new topic 'steven cheung' (entertainment news, x trends; rising)
-- 12-08 19:49 launch watch: Post-Quantum Meme (PQM) launched 11 min ago, named after #7 'quantum'
-- 12-08 19:49 launch watch: Post-Quantum Meme (PQM) launched 11 min ago, named after #7 'quantum'
-- 12-08 19:49 launch watch: Universal SpaceX Income (USI) launched 11 min ago, named after #5 'spacex'
-- 12-08 19:49 launch watch: Falconmaple (FALCON) launched 10 min ago, named after #5 'spacex'
-- 12-08 19:49 launch watch: Quantum Wave (QUAWAV) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:49 launch watch: Quantum X 15 (QUAX) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:49 launch watch: Quantum Bot (QUABOT) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:49 launch watch: Post-Quantum Token (PQT) launched 10 min ago, named after #7 'quantum'
-- 12-08 19:49 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +25.5% 5m, +124% 1h, mcap $145,245: liquidity $12,016 < $14,525, organic buys 1h $1 (need $2,905, >= sells $1)
-- 12-08 19:49 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +4.2% 5m, +23% 1h, mcap $141,040: lessons say trend watch buys lose
-- 12-08 19:49 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +20% 1h, mcap $146,830: organic buys 1h $0 (need $2,937, >= sells $0), creator holds 25% of supply
+- 12-08 20:06 skip trend watch #10 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.3% 5m, +0% 1h, mcap $510,503: lessons say trend watch buys lose
+- 12-08 20:06 skip trend watch #7 'quantum': Quantum Cat (QAT) narrative 1/3 (new pump.fun launch 'Quantum Cat' named after 'quantum'); +3.5% 5m, +-51% 1h, mcap $1,993: liquidity $1,951 < $5,000, organic buys 1h $137 (need $1,500, >= sells $212)
+- 12-08 20:06 skip trend watch #20 '"smoove off" ai song': Smooth Brain Capital (SMOOTH) narrative 1/3 (linker: Smooth coin rides the 'Smoove Off' AI song meme. (0.); +13.4% 5m, +31% 1h, mcap $130,830: liquidity $3,456 < $13,083
+- 12-08 20:06 skip trend watch #12 'quantum': Quantum Inu (QI) narrative 1/3 (named after trending topic 'quantum'); +9.9% 5m, +-41% 1h, mcap $14,305: liquidity $3,009 < $5,000
+- 12-08 20:06 skip trend watch #12 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Memecoin born from a quantum computer; direct quantu); +27.3% 5m, +-14% 1h, mcap $131,589: lessons say trend watch buys lose
+- 12-08 20:06 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +4.0% 5m, +220% 1h, mcap $155,354: liquidity $12,434 < $15,535, organic buys 1h $1 (need $3,107, >= sells $3)
+- 12-08 20:06 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +19% 1h, mcap $154,090: top holders 35%, organic buys 1h $0 (need $3,082, >= sells $0), creator holds 25% of supply
+- 12-08 20:06 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +4.0% 5m, +24% 1h, mcap $72,899: lessons say trend watch buys lose
+- 12-08 20:07 skip trend watch #10 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +4.9% 5m, +-0% 1h, mcap $517,057: lessons say trend watch buys lose
+- 12-08 20:07 skip trend watch #12 'quantum': Quantum Inu (QI) narrative 1/3 (named after trending topic 'quantum'); +23.0% 5m, +-42% 1h, mcap $13,731: liquidity $2,950 < $5,000
+- 12-08 20:07 skip trend watch #12 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Memecoin born from a quantum computer; direct quantu); +37.3% 5m, +-24% 1h, mcap $132,377: lessons say trend watch buys lose
+- 12-08 20:07 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +4.7% 5m, +224% 1h, mcap $158,765: liquidity $12,503 < $15,876, organic buys 1h $1 (need $3,175, >= sells $3)
+- 12-08 20:07 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +3.5% 5m, +23% 1h, mcap $147,980: lessons say trend watch buys lose
+- 12-08 20:07 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +19% 1h, mcap $154,622: top holders 35%, organic buys 1h $0 (need $3,092, >= sells $0), creator holds 25% of supply
+- 12-08 20:07 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +4.0% 5m, +24% 1h, mcap $72,899: lessons say trend watch buys lose
+- 12-08 20:09 runner sweep: linked TariffsDon +1772% 6h (linker: 'Don' nickname and tariff theme match Trump's signature policy)
+- 12-08 20:09 skip trend watch #10 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +5.2% 5m, +0% 1h, mcap $517,556: lessons say trend watch buys lose
+- 12-08 20:09 skip trend watch #20 '"smoove off" ai song': Smooth Brain Capital (SMOOTH) narrative 1/3 (linker: Smooth coin rides the 'Smoove Off' AI song meme. (0.); +5.1% 5m, +-70% 1h, mcap $139,747: liquidity $3,603 < $13,975
+- 12-08 20:09 skip trend watch #12 'quantum': Quantum Inu (QI) narrative 1/3 (named after trending topic 'quantum'); +10.9% 5m, +-36% 1h, mcap $14,804: liquidity $3,054 < $5,000
+- 12-08 20:09 skip trend watch #12 'quantum': QUBIT (QUBIT) narrative 1/3 (linker: Memecoin born from a quantum computer; direct quantu); +12.2% 5m, +-12% 1h, mcap $137,305: lessons say trend watch buys lose
+- 12-08 20:09 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +14.8% 5m, +201% 1h, mcap $166,244: liquidity $12,787 < $16,624, organic buys 1h $1 (need $3,325, >= sells $3)
+- 12-08 20:09 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +5.2% 5m, +19% 1h, mcap $141,876: lessons say trend watch buys lose
+- 12-08 20:09 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +3.8% 5m, +22% 1h, mcap $7,885: lessons say trend watch buys lose
+- 12-08 20:09 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +19% 1h, mcap $155,549: top holders 35%, organic buys 1h $0 (need $3,111, >= sells $0), creator holds 25% of supply
+- 12-08 20:10 launch watch: Rest In Peace Frank Miller (RIPMILLER) launched 11 min ago, named after #2 'frank miller'
+- 12-08 20:10 skip trend watch #20 '"smoove off" ai song': Smooth Brain Capital (SMOOTH) narrative 1/3 (linker: Smooth coin rides the 'Smoove Off' AI song meme. (0.); +19.0% 5m, +-87% 1h, mcap $154,559: liquidity $3,652 < $15,456
+- 12-08 20:10 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +9.2% 5m, +186% 1h, mcap $163,009: liquidity $12,697 < $16,301, organic buys 1h $1 (need $3,260, >= sells $3)
+- 12-08 20:10 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.0% 5m, +21% 1h, mcap $145,877: lessons say trend watch buys lose
+- 12-08 20:10 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +3.8% 5m, +22% 1h, mcap $7,885: lessons say trend watch buys lose
+- 12-08 20:10 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +20% 1h, mcap $156,376: top holders 35%, organic buys 1h $0 (need $3,128, >= sells $0), creator holds 25% of supply
+- 12-08 20:11 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +6.2% 5m, +187% 1h, mcap $164,958: liquidity $12,744 < $16,496, organic buys 1h $1 (need $3,299, >= sells $3)
+- 12-08 20:11 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +8.3% 5m, +22% 1h, mcap $142,370: lessons say trend watch buys lose
+- 12-08 20:11 skip trend watch #10 'quantum': SHRINCS (SHRINCS) narrative 1/3 (linker: SPHINCS-style post-quantum hash signature name match); +2.0% 5m, +21% 1h, mcap $7,885: lessons say trend watch buys lose
+- 12-08 20:11 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.0% 5m, +20% 1h, mcap $157,091: top holders 35%, organic buys 1h $0 (need $3,142, >= sells $0), creator holds 25% of supply
+- 12-08 20:12 skip trend watch #20 '"smoove off" ai song': Smooth Brain Capital (SMOOTH) narrative 1/3 (linker: Smooth coin rides the 'Smoove Off' AI song meme. (0.); +195.3% 5m, +-89% 1h, mcap $118,781: liquidity $3,273 < $11,878
+- 12-08 20:12 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +10.7% 5m, +164% 1h, mcap $174,829: liquidity $13,204 < $17,483, organic buys 1h $1 (need $3,497, >= sells $3)
+- 12-08 20:12 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +1.0% 5m, +28% 1h, mcap $147,825: lessons say trend watch buys lose
+- 12-08 20:12 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +2.1% 5m, +20% 1h, mcap $157,776: top holders 35%, organic buys 1h $0 (need $3,156, >= sells $0), creator holds 25% of supply
+- 12-08 20:12 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +1.7% 5m, +27% 1h, mcap $74,169: lessons say trend watch buys lose
+- 12-08 20:13 shadow only (quoted viral) leancoin (lean): linked post quotes a 2,376,992-view post "When I said "my lean cost more than your rent," I "; mcap $17,734
+- 12-08 20:13 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +12.3% 5m, +172% 1h, mcap $183,976: liquidity $13,568 < $18,398, organic buys 1h $1 (need $3,680, >= sells $3)
+- 12-08 20:13 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +3.9% 5m, +36% 1h, mcap $147,363: lessons say trend watch buys lose
+- 12-08 20:13 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +20% 1h, mcap $158,453: top holders 35%, organic buys 1h $0 (need $3,169, >= sells $0), creator holds 25% of supply
+- 12-08 20:13 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +7.7% 5m, +31% 1h, mcap $76,553: lessons say trend watch buys lose
+- 12-08 20:14 weekly deposit $750 (total deposited $750)
+- 12-08 20:14 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +10.5% 5m, +154% 1h, mcap $179,997: liquidity $13,520 < $18,000, organic buys 1h $1 (need $3,600, >= sells $3)
+- 12-08 20:14 skip trend watch #5 'microsoft': Neuralese (NEURALESE) narrative 1/3 (linker: Launch post cites Microsoft warning AI agents talk i); +11.8% 5m, +285% 1h, mcap $24,437: lessons say trend watch buys lose
+- 12-08 20:14 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +0.6% 5m, +35% 1h, mcap $146,758: lessons say trend watch buys lose
+- 12-08 20:14 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +19% 1h, mcap $158,340: top holders 35%, organic buys 1h $0 (need $3,167, >= sells $0), creator holds 25% of supply
+- 12-08 20:14 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +6.6% 5m, +28% 1h, mcap $77,222: lessons say trend watch buys lose
+- 12-08 20:15 pulse: new topic 'theft auto' (entertainment news, google news, youtube trending; fading)
+- 12-08 20:15 pulse: new topic 'grand theft' (entertainment news, google news, youtube trending; fading)
+- 12-08 20:16 shadow only (quoted viral) Universal High Income (UHI): linked post replies to a 1,443,636-view post "🇺🇸AI PIONEER PREDICTS UNIVERSAL BASIC INCOME  WILL"; mcap $11,770
+- 12-08 20:16 launch watch: Official Baby Trump (BABYTRUMP) launched 11 min ago, named after #1 'trump'
+- 12-08 20:16 skip trend watch #10 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.8% 5m, +5% 1h, mcap $521,282: lessons say trend watch buys lose
+- 12-08 20:16 skip trend watch #5 'viral story: @ieatoatsandhay': Horse on a Tree (TREEHORSE) narrative 1/3 (named after @ieatoatsandhay's viral post (204,124 views) "Fu); +7.1% 5m, +142% 1h, mcap $184,471: liquidity $13,613 < $18,447, organic buys 1h $1 (need $3,689, >= sells $3)
+- 12-08 20:16 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +4.6% 5m, +36% 1h, mcap $153,209: lessons say trend watch buys lose
+- 12-08 20:16 skip trend watch #11 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +20% 1h, mcap $159,266: top holders 35%, organic buys 1h $0 (need $3,185, >= sells $0), creator holds 25% of supply
+- 12-08 20:16 skip trend watch #5 'christmas': PumpMas (PumpMas) narrative 1/3 (linker: Named for Christmas; bio targets a 100M goal before ); +6.5% 5m, +28% 1h, mcap $77,083: lessons say trend watch buys lose
+- 12-08 20:16 live paper session start (value $1,560.13)

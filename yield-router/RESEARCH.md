@@ -2849,3 +2849,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Exits since 18:33: NIO stop -15% at 18:50 (-$6.64, held since 07:16); NEURALESE (second wave, 'microsoft') stop at -33% vs its -30% stop
   at 19:00 (-$10.99): a 3-point gap between 30 s checks on a $24k coin, ~$1 beyond the stop; not a bug. unhedged_multi state sane
   ($1,008.05, 4 pools, cash 0).
+
+## 12-08 20:03 trend lab
+- Scoreboard row 20:05. Missed since 17:00: 41 runners, none linkable to the topics we had then. Linker re-run now on all 161 missed today
+  with the live topic list: 0 new links among the 41.
+- Root cause found: narrative_scan.scan() returns 15 news topics + 10 meme slots = 25, but live_paper builds 'topics40' and the fast stems
+  from nar['topics'][:40] / [:25]: the matchers (fast watch, runner sweep, background linker, leaders) never saw news ranked 16-40.
+  topics() ranked '401k' #31 (news + Telegram: the DOL crypto-in-401(k) rule) and 'elon musk' #24, invisible to every coin matcher.
+- Fix: scan() also returns 'ranked' (top 60 of ALL_TOPICS); live_paper fills topics40 up to 40 with the next news topics and builds
+  fast_stems from all of them (the 25 searched topics and leaders unchanged; trend watch / lead watch still use the scan's 25).
+- Test (same linker, same moment): today's 161 missed runners linked 4 -> 14 (401k x3 'Buy and retire', 401K9 'Dog Invest' retirement site,
+  GTA 6 Intel, GTA 7 VII x2 -> grand theft auto, Elon Gives Back and Neuralink Jerkbot -> elon musk, ALM -> elon musk (its launch post is
+  an Elon post), hyENA -> ethena is the only doubtful one). 40 top-traded non-runners: 16 -> 17 links (HYPE -> hyperliquid, ENA -> ethena:
+  both the real token of the topic); the 2 false links (JUP, JLP -> 'jupiter incident 2011', KYM) are unchanged. KEPT; review 12-11.
+- Other: QI (Quantum Inu) passed every check at 18:38 on 'quantum' (narrative 2/3) but was skipped by the learner ('trend watch buys
+  lose': 32 trades -$128 for narrative under 2/3, 1 for 2/3+) and ran +1,081% in 6h. One coin; the learner verdict stays (its table is
+  mostly weak-narrative buys). Next: split the trend-watch lesson by narrative strength so a 2/3+ coin isn't blocked by 1/3 losses.
+- Weekly $750 deposit landed 20:14 (value $1,560.13; net of deposits about -$190).
