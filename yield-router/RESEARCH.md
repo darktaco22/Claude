@@ -2899,3 +2899,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since 19:48 (top-40 topic fill, shadow room): no bugs. Shadow fix working: 17 narrative + 8 other shadows added in 75 min (narrative
   pick shadows had stopped since 12-02); 165 open; stop-check gap max 37.5 s (limit 60). Last 300 events: no errors. Trader running.
 - Tracker last ran 21:38 (71 min): no dispatch.
+
+## 12-08 23:03 trend lab
+- Since 20:00: 30 runners missed, 17 linked by the 10-min sweep (6 quantum coins, MINAJ, $SUPERNOVA godzilla, TESLA XMAS, EU GAP 'SpaceX Beats EU',
+  ALM, $ALLIANCE avengers doomsday, NO DEAL 'Tesla-SpaceX merger'); the biggest linked ones fail safety (liquidity $106 / $4.6k, top holders 70%).
+  28 of the 30 misses have no story anywhere (0 news hits: MrBeast, Hearing Rumors, Goji, Tamtry...). Replay of 5: theme gate -$10, no gate +$21.91.
+- Tried: celebrity birthdays as a calendar source (MINAJ = Nicki Minaj's birthday, a copycat wave from 21:14). Wikipedia's births-today feed has
+  275 people for 12-08 (Minaj included) and needs a fame filter (Wikidata sitelinks); Wikimedia answered 429 (rate limit) on the second call,
+  so it can't be measured or run reliably now. Not built; retry with caching (one call a day) in a quieter hour.
+- Fixed: 401K9 'Dog Invest' (+4,434% 6h, 401(k) + K9 pun) was missed at 21:45 with '401k' in our topics: the code-word rule required no
+  character after the letter. Now a digit may follow. Test: of 1,592 missed-runner rows only 401K9 newly matches; on 200 top-traded / top-organic
+  coins 0 links change. KEPT (CHANGELOG 23:10). Trader restarted 23:05.
+- False links on those 200 coins: 48 stem links, all real (cbBTC/COINx -> coinbase, NVDA/NVDAx -> nvidia, DJT -> trump...) except the Jupiter
+  family (JUP, JLP, JupUSD, JupSOL -> KYM 'jupiter incident 2011'); next lab: a non-crypto meme title must not link established crypto projects
+  by one shared word.
+- Trades since 20:03: NEURALESE (trend watch, AI wave) bought 21:24, stopped 21:49 -$16.55. Today 10 closed, 1 won, -$95.52. No pool spikes;
+  both 5-min farms in lending all evening (day lock). Long-term books today +$22.62 (carry book +$12.20). Tracker ran 22:50: no dispatch.

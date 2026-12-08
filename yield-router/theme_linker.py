@@ -66,7 +66,7 @@ def stems(topics):
 
 def theme_of(name, sym, st):
     raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
-    exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3} | set(re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', f'{name} {sym}'.lower()))
+    exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3} | set(re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z])', f'{name} {sym}'.lower()))   # lab 12-08 23:03: '401K9' (401k + K9 dog pun)
     words = [w for w in re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())]
     for stem, topic in st.items():
         if stem.startswith('='):
