@@ -48,3 +48,9 @@ consistently bring in money." A decision kind earns more money only after severa
 - Short-term day: 16 closes, 8 won, +$39.26 (third up day of 6).
 - Consistency so far (5 days): spread3 up 4/5 (+$3.77/day); fast_switch and trend_lp 3/5; carry book 3/5 (+$2.45/day); unhedged books lead on total (+$13.7/day) but only 2/5 days up; operator −$16.20/day (2/5).
 - Lesson: trend-watch exits on trailing stops are the best short-term decision kind (all winners so far); LP 'fees fading' exits are the best long-term kind (4/7, +$68.53). Not enough days yet to give either more money.
+
+## 2026-12-07 (daily review 12-08 01:24)
+- Best: NIO sold on a +21% trailing stop (+$10.25, 8h, bought on a fast SOL drop); carry book +$6.23 (fees); LIANG trend watch +$6.37 (+15% trailing stop, 2h).
+- Worst: fast farm (5 min) -$64.64 and operator attention -$39.48 (both sat in ANT-USDC while fees faded; the price drop beat the fees); unhedged_park -$40.43 (unhedged LP in a falling pool).
+- Short-term: 8 closed, 4 won, -$15.96. Four stop/time losses of about -$9.5 each (BRO, Lucy, SC, QST) against three NIO wins.
+- Lesson: NIO (SOL-down coin) is the most consistent short-term kind (6 wins from 6 closed, all trailing stops). Not enough distinct days or stories yet to size it up. The 5-min farms lose on falling pools, a pattern across 6 days (fast farm up 1/6 days).

@@ -2664,3 +2664,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fix: sweep news links now carry the news-rule version (NEWS_V=2); links saved under older rules are dropped on load (`_sweep_ok`, used by the sweep and the watch list). Test: 15 saved links -> 14 (only 'news: cyber attack' dropped). The CA position is left to the normal exits. Trader restarted.
 - Crowd-phase table unchanged (birth 27 / 52% / +$3.65; rising 3 / 33% / -$11.96; crowd 18 / 17% / -$139.94; late 7 / 57% / +$11.18); the gate is still waiting for the owner.
 - Skipped this cycle to save usage: fast_replay, shadow segments.
+
+## 2026-12-08 01:24 daily review
+- 12-07: every book down except the carry book (+$6.23). The 5-min farms lost the most (fast farm -$64.64, operator attention -$39.48), both holding ANT-USDC while its price fell. Short-term -$15.96 (8 closed, 4 won). Actions: 21/21 hourly runs succeeded.
+- Trend finder: the runner sweep linked Marvin (Elon's dog, defensible); 276 unlinked runners logged in 24h (mostly fake-mcap tokens). Justice For Poppy (+7030% 6h), Pseudonymous and Bitcoiner have 0 news hits: stories carried only on X, a blind spot. No code change; the CA stale-link fix (00:33) is the only fix today.
