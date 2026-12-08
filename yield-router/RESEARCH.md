@@ -2816,3 +2816,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Follow-up for the next lab: theme_of / narrative_strength linked JUP, JLP and JupUSD to 'jupiter incident 2011' (a Know Your Meme page)
   with narrative 2/3; established tokens whose name only shares a word with a non-crypto topic should not link. Avengers Doomsday and Grand
   Theft Auto get 0 news hits (shared-story check), same as before this change: check why.
+
+## 12-08 18:33 improvement cycle
+- Trades since 16:49: NEURALESE bought 18:26 (second wave, 'microsoft' story: launch post cites Microsoft's warning that AI agents talk in
+  their own language; $33, dip entry 22% under its peak). NIO still open (07:16). Short-term value $821.22 (closed 127, won 39%).
+- Crowd phases: birth 30 trades 47% won -$35.56; rising 4, 25%, -$20.84; crowd 19, 21%, -$127.95; late 7, 57%, +$11.18. The 6h fresh-story
+  gate (owner 12-03/12-04) already skips crowd and late; nothing new to change.
+- Missed runners since 16:49 (sweep): mostly under $100k. Checked the named ones with the coin-first news search: Justice For Poppy (a
+  Kentucky fraternity accused of torturing an opossum; the headlines don't name Poppy), MoveMint, Talking John Dog, INSCRIBOOR, Thus: no
+  news story to link. Real blind spot: '401k' / 'Buy and retire' (three copies, +324% to +1,551% at 17:32). The Labor Department finalised
+  the rule allowing crypto in 401(k) plans; WatcherGuru + CoinDesk carried it on Telegram (3 posts) and CoinDesk RSS (1). phrases() keeps
+  only words that start with a letter, so '401(k)' was dropped and the story never became a topic.
+- Fix: phrases() turns 'NNN(x)' into 'NNNx'; theme_linker matches such words exactly. Test on the live feeds: '401k' ranks #33 of 212
+  (news + Telegram, 4 mentions), inside the fast watch's top 40; theme_of('Buy and retire', '401k') -> '401k'. Old vs new linker on 258
+  Jupiter top-list coins: no link changed (31 linked by stems in both). CHANGELOG 12-08 18:40, review 12-10.
+- Fast replay today: 3 runners with candle history (Shitcoin, Marvin, LIANG), none caught with the theme gate (Shitcoin: no topic at the
+  time; the others had no candles at their move). Without the gate they would have made +$131.53 on $50 each, which is the untethered
+  momentum the owner's rule excludes.
+- Segments: the plan.json rules (micro pullback 10%, mid 20% under peak + trail 10%, large 20% under peak) still qualify. Phase crowd/late
+  rules qualify too but those phases are skipped by the fresh-story gate.
+- Long-term (status 17:00): carry book $1,027.68 (+4.15/day), unhedged $1,061.99 (+9.30/day, in lending), fast_switch $1,026.47,
+  unhedged_park $1,026.35, trend_lp $1,019.81, spread3 $1,019.18, unhedged_multi $1,002.44 (ANT, ZEC, SOL pools); operator $880.21 (-0.89
+  today; 5-min attention farm in lending on the day lock); wallet $996.17, wallet_signals $994.89. No Berkshire position; lead story
+  'nvidia' (NVDA-USDC), trend longs paused. Tracker's newest run 17:27 (66 min): no dispatch.

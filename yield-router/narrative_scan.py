@@ -66,7 +66,8 @@ def phrases(text):
     for w in words:                      # trend lab 12-03: sentence-case headlines hide the story in hyphenated words
         if '-' in w:                     # ('post-quantum', 'quantum-safe', 'quantum-resistant' -> 'quantum'; NSA story missed)
             out += [x for x in w.lower().strip("'-").split('-') if len(x) >= 5 and x not in STOP and x not in COMMON]
-    return set(out)
+    out += [a + b for a, b in re.findall(r"(?<![\w$.])(\d{3})\(([a-z])\)", text)]   # cycle 12-08 18:33: '401(k)' -> '401k' (DOL crypto-in-401(k)
+    return set(out)                                                                  # rule: 3 Telegram posts + CoinDesk, '401k' coins +1,551%; digit-led words were dropped)
 
 
 def google_trends(geo='US'):

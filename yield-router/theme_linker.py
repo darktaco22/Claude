@@ -59,12 +59,14 @@ def stems(topics):
             out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     for a, t in acronyms(topics).items():
         out.setdefault('=' + a, t)                                # '=' marks an exact-word match
+    for t in topics:                                              # cycle 12-08 18:33: code-like topics ('401k') match the exact word
+        for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', t.lower()): out.setdefault('=' + w, t)
     return out
 
 
 def theme_of(name, sym, st):
     raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
-    exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3}
+    exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3} | set(re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', f'{name} {sym}'.lower()))
     words = [w for w in re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())]
     for stem, topic in st.items():
         if stem.startswith('='):
