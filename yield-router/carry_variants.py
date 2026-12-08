@@ -344,6 +344,11 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             # paying ~$2 a switch: -$20.41. A switch must also pay back its own round-trip cost from the extra fee pace within pay_h hours.
             sw_cost = 2 * CB.POOL_COST + (2 * CB.TAKER if V['hedged'] or worst.get('ssol') or c.get('quote') == 'SOL' else 0)
             if V.get('pay_h') and (c.get(key, c['net']) - cur_k) * V['pay_h'] / 8760 < sw_cost: break
+            # owner 12-08 (approved: stop the farm churn): 12-07 the fast farm switched 7 times in 11 h (held 20 min - 3 h), -$48.81 on
+            # $2.35 of fees: spike-hour paces never lasted. A voluntary switch now needs the held pool kept >= min_hold_h, and the payback
+            # is also judged on the new pool's 24h pace. Stops, fades and profit locks still exit at once.
+            if V.get('min_hold_h') and now - (worst.get('since') or 0) < V['min_hold_h'] * 3600: break
+            if V.get('pay_h') and (min(c.get(key, c['net']), c['net']) - min(cur_k, by.get(worst['pool'], {}).get('net', cur_k))) * V['pay_h'] / 8760 < sw_cost: break
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
             B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now, by.get(worst['pool']), topics)

@@ -85,6 +85,8 @@ def run_operator(topics):
         if lead and lead['pool'] != h['pool'] and lead.get('net_now', lead['net']) >= 5 * LEND \
                 and lead.get('net_now', lead['net']) >= 0.5 * cur.get('net_now', cur.get('net', 0)) \
                 and CV.topic_score(topics, LO.tok(h['name'])) * LO.TREND['beat'] < L[1] \
+                and now - (h.get('since') or 0) >= LO.ATT_V.get('min_hold_h', 0) * 3600 \
+                and min(lead.get('net_now', lead['net']), lead['net']) - cur.get('net', 0) > 0 \
                 and (lead.get('net_now', lead['net']) - cur.get('net_now', cur.get('net', 0))) * LO.ATT_V.get('pay_h', 0) / 8760 \
                 >= 2 * CB.POOL_COST + (2 * CB.TAKER if h.get('ssol') or lead.get('quote') == 'SOL' else 0):
             # audit 12-07 13:48: rotations skipped the pay_h payback rule: ZEC -> ANT 12:28, ANT -> NVDA 13:00 (32 min later),

@@ -32,9 +32,10 @@ LOCK = 0.5          # book profit lock: half of the best profit
 # trend rotation (owner 12-02): the most popular legitimate story gets a vehicle: its pool (attention farm), else a perp
 # long; a held story that a clearly bigger one overtakes is rotated out; an asset we rotated out of is shorted (perp)
 # if it then falls through our stop level while its story fades.
-TREND = dict(min_score=10, beat=1.2, frac=0.15, lev=2.0, stop=0.05, tp=0.12, trail_at=0.06, max_h=72,
+TREND = dict(paused=True,   # owner 12-08 'yes': trend longs and rotation shorts paused (operator -$119; zones paused 12-06)
+             min_score=10, beat=1.2, frac=0.15, lev=2.0, stop=0.05, tp=0.12, trail_at=0.06, max_h=72,
              short_frac=0.10, short_drop=0.05, short_stop=0.04, short_tp=0.08, short_h=48, watch_h=48)
-ATT_V = dict(hedged=False, n=1, switch=0.5, pay_h=4, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True,
+ATT_V = dict(hedged=False, n=1, switch=0.5, pay_h=4, min_hold_h=4, stop=0.08, rising=False, range=0.03, sol_hedge=True, fade=True, rank_now=True,
              learn=True,   # learn: skip entry conditions the decision journal proved losing (carry_variants.lesson_ok)
              bank=True, dip_reentry=0.03)   # owner 12-02: bank gains (not redeployed); re-open a pool we took profit on after a 3% dip
 ZONE = dict(paused=True, frac=0.10, lev=2.0, max_open=3, near=0.025, stop=0.03, min_tp=0.06, brk=0.01, rej=0.015)
@@ -335,7 +336,7 @@ def trend_step(O, topics, UC, P, now, hours, notes):
         if not perp or any(z['coin'] == perp for z in T): continue
         px = P[perp]['px']; sc = CV.topic_score(topics, perp)
         s24 = CV.sol_24h()                             # owner 12-06: shorts only while SOL is falling
-        if px < w['px'] * (1 - TREND['short_drop']) and sc < 0.5 * w.get('score_peak', 0) and (perp == 'SOL' or s24 is None or s24 < 0):
+        if not TREND.get('paused') and px < w['px'] * (1 - TREND['short_drop']) and sc < 0.5 * w.get('score_peak', 0) and (perp == 'SOL' or s24 is None or s24 < 0):
             open_pos(O, perp, 'short', px, TREND['short_frac'], px * (1 + TREND['short_stop']), px * (1 - TREND['short_tp']), now, 'rotation',
                      f"rotated out of {k}; price {px / w['px'] - 1:+.1%} since and story score {sc:.0f} vs peak {w.get('score_peak', 0):.0f}", notes)
             del W[k]
@@ -344,7 +345,7 @@ def trend_step(O, topics, UC, P, now, hours, notes):
     O['lead'] = dict(topic=L[0], score=L[1], pool=L[2]['name'] if L[2] else None, perp=L[3], negative=L[4]) if L else None
     farm_pools = {h['pool'] for h in O['farm_attention']['holds']}
     pool_pays = L and L[2] and L[2]['pool'] in farm_pools        # the farm already earns this story's fees
-    if L and L[3] and not L[4] and not pool_pays and not any(z['coin'] == L[3] for z in T) and not any(z['kind'] == 'trend' for z in T) \
+    if L and L[3] and not L[4] and not pool_pays and not TREND.get('paused') and not any(z['coin'] == L[3] for z in T) and not any(z['kind'] == 'trend' for z in T) \
             and now - W.get(L[3], {}).get('t', 0) > 6 * 3600:
         px = P[L[3]]['px']
         open_pos(O, L[3], 'long', px, TREND['frac'], px * (1 - TREND['stop']), px * (1 + TREND['tp']), now, 'trend',
@@ -418,6 +419,7 @@ def lines(state):
         f"{z['side']} {z['coin']} {z['entry']:.6g} -> {z['px']:.6g} (stop {z['stop']:.6g}, target {z['tp']:.6g}): {z['why']}" for z in O['zones']) or 'none open'))
     ld = O.get('lead')
     L.append(f"- Lead story: " + (f"'{ld['topic']}' (score {ld['score']:.0f}) -> " + (f"pool {ld['pool']}" if ld['pool'] else f"perp {ld['perp']}") if ld else 'none mapped to a legitimate asset'))
+    if TREND.get('paused'): L.append("- Trend longs and rotation shorts PAUSED (owner 12-08); open ones run to their stop/target")
     L.append(f"- Trend / rotation positions: " + ('; '.join(
         f"{t['kind']} {t['side']} {t['coin']} {t['entry']:.6g} -> {t['px']:.6g} (stop {t['stop']:.6g}, target {t['tp']:.6g})" for t in O.get('trend', [])) or 'none')
              + (f"; watching for rotation shorts: {', '.join(O['watch_out'])}" if O.get('watch_out') else ''))

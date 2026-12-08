@@ -12,7 +12,7 @@ Same rules as the runner book (flow_book.py), run at trading speed:
 State: live/live_paper.json; log: live/live_paper_log.md (own folder; the hourly Action owns tracker_data/).
 Stops cleanly before RENDER_BUDGET-style budget (LIVE_BUDGET seconds, default 6600) and exits 3 = run again.
 """
-import re, json, os, sys, time, math, subprocess, datetime as dt, traceback, threading
+import re, json, os, sys, time, math, subprocess, collections, datetime as dt, traceback, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')   # own folder: the hourly Action owns tracker_data/
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
@@ -785,11 +785,14 @@ def blocked_rebuy(S, t0):
     """Mints / symbols we may not buy again yet (owner 12-02, Jellykit's second run after our stop-out): after a STOP-LOSS a
     coin is free again after 2h (a fresh run still has to fire each path's own momentum trigger); after any other exit
     (wrong theme / news match, take-profit, time, rug) it stays blocked for 24h."""
-    out = set()
+    out = set(); stops = collections.Counter()
     for x in S['trades']:
         age = t0 - x['t_out']
+        if age < 24 * 3600 and str(x.get('reason', '')).startswith('stop-loss'): stops[x.get('mint')] += 1
         if age < 24 * 3600 and (age < 2 * 3600 or not str(x.get('reason', '')).startswith('stop-loss')):
             out.add(x.get('mint')); out.add((x.get('sym') or '').lower())
+    for x in S['trades']:            # owner 12-08 'yes': two stop-losses on one coin in 24h block it for 24h (BRO: 3 buys, 3 stops, -$30.55)
+        if stops[x.get('mint')] >= 2 and t0 - x['t_out'] < 24 * 3600: out.add(x.get('mint')); out.add((x.get('sym') or '').lower())
     return out
 
 

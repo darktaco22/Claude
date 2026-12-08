@@ -295,3 +295,20 @@ override; the learner's coin-age verdicts stay in charge.
 5. Operator zone trades PAUSED (owner 12-06 "Pause the operator zone trades"; 11 closed, 3 won, -$50.45). longterm_operator
    ZONE['paused']=True: new setups go to a shadow record (lt_operator.zone_shadow / zone_shadow_closed, 2x, shown in status.md);
    open trades run to their stop/target. Propose resuming only when the shadow record clearly wins.
+
+## Owner 12-08: standing approval, improve on your own
+"Yes to all of them. ... I would say yes to any proposition you have... so if you could just keep trying to improve and make it
+more profitable automatically it would save us both time. You can still keep a log book of what is changed and I can ask for
+updates. But clearly if a change isn't working, you should be able to tweak it yourself as well."
+- Decide and apply improvements yourself. Wherever a scheduled task or an older note says "propose to the owner", "don't enforce
+  without the owner's OK" or "owner agrees", this approval replaces it: decide on the evidence, apply, log, review.
+- Every change goes in CHANGELOG.md (date, what, why with numbers, how it is measured, review date). At the review: keep it, tweak
+  it, or revert it, and log the outcome. A change that is not working gets tweaked or reverted without asking.
+- Still evidence first: shadows / replays / dry runs before money, and the A/B tests keep running until they can pick a winner
+  (now picked by you, logged, instead of waiting for the owner).
+- Still fixed (the owner's hard rules, unchanged by this): paper only, real money on hold, never loosen rug/safety checks, only
+  trend-linked meme buys and legitimate businesses long-term. Keep SOL trading and the ZEC book as they are ("I like it");
+  changing those two needs the owner.
+- 12-08 changes applied under this approval: 5-min farms hold 4h before a voluntary switch/rotation and judge payback on the 24h
+  fee pace (12-07: 7 switches, -$48.81 on $2.35 fees); operator trend longs + rotation shorts paused; a coin stopped out twice in
+  24h is blocked for 24h; 'everything'-type topics need one shared story. spread3's bigger share is decided at the 12-08 week review.
