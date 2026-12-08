@@ -186,7 +186,7 @@ def _shadow_stale(S, kind, mint, sym, tags, h):
     """Keep measuring what the fresh-story rule skips (its own shadow tag, room up to 200 shadows)."""
     try:
         import shadow
-        if SH is not None and mint not in SH and len(SH) < 200:
+        if SH is not None and mint not in SH and shadow_room(kind, extra=50):
             shadow.add(SH, mint, dict(sym=sym, kind=kind, tags=dict(tags or {}, stale_story=True, topic_age_h=round(h, 1))), buy_fill(mint, 50))
     except Exception: pass
 
@@ -364,7 +364,7 @@ def add_shadows(S, nar):
     seen = S.setdefault('shadow_seen', {})
     for x in nar['picks']:
         near = not x['ok'] and len(x.get('failed') or []) == 1 and (x.get('liq') or 0) >= 4000
-        if not (x['ok'] or near) or x['mint'] in SH or now() - seen.get(x['mint'], 0) < 24 * 3600 or len(SH) >= 40: continue
+        if not (x['ok'] or near) or x['mint'] in SH or now() - seen.get(x['mint'], 0) < 24 * 3600 or not shadow_room('narrative'): continue
         if x['sym'].upper() in ('ZEC', 'CBBTC', 'WBTC'): continue
         link = x.get('link') or 'name'
         tags = dict(passed=x['ok'], near_miss=near, failed=(x.get('failed') or [None])[0], topic=x['topic'],
@@ -407,6 +407,14 @@ def flat_arm(S, p):
         S['flat_ab'] = S.get('flat_ab', -1) + 1; f['flat_h'] = FLAT['arms'][S['flat_ab'] % len(FLAT['arms'])]
     return f['flat_h']
 SH = None
+# Cycle 12-08 21:33: the shadow book sat at its 150 cap since 12-05 (viral finds hold ~90 slots for up to 48h), so other kinds were
+# added only when a slot freed: fast shadows fell 29 -> 7 a day, trend-watch / lesson-blocked shadows (QI 18:38) were often not
+# recorded, and narrative pick shadows (cap 40) stopped on 12-02. Viral finds get their own room; every other kind shares 150.
+SHADOW_CAP = dict(viral=100, other=150)
+def shadow_room(kind, extra=0):
+    if SH is None: return False
+    v = kind in ('viral', 'breaking')
+    return sum(1 for x in SH.values() if (x.get('kind') in ('viral', 'breaking')) == v) < SHADOW_CAP['viral' if v else 'other'] + extra
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
 # something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic
@@ -690,7 +698,7 @@ def lead_watch(S):
             event(S, f'skip {why}: lessons say {kind} buys lose')
             try:                                       # measure what the learner's skips miss (12-03: q/acc +8,499%, Qoomer
                 import shadow                          # +1,658%, QI, PQB skipped by the coin-age lesson while the story was young)
-                if SH is not None and m not in SH and len(SH) < 150:
+                if SH is not None and m not in SH and shadow_room(kind):
                     shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, lesson_blocked=True)), buy_fill(m, 50))
             except Exception: pass
             continue
@@ -855,7 +863,7 @@ def fast_watch(S):
             if n_news >= 3:
                 topic = f"news: {name.lower()}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
                 S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
-        if safe and len(SH or {}) < 150:       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
+        if safe and shadow_room('fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
                 import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
@@ -869,7 +877,7 @@ def fast_watch(S):
                                   (f"creator holds {a.get('devBalancePercentage') or 0:.0f}% of supply", (a.get('devBalancePercentage') or 0) > CREATOR_MAX)) if bad]
         if fails:
             event(S, f'skip {why}: ' + ', '.join(fails))
-            if len(SH or {}) < 150:        # measure the safety checks: would the blocked theme coins have paid?
+            if shadow_room('fast'):        # measure the safety checks: would the blocked theme coins have paid?
                 try:
                     import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=True, blocked=True, failed=fails, topic=topic,
                                                                                             c5=round(c5, 1), c1=round(c1, 1), mcap=t.get('mcap'),
@@ -985,7 +993,7 @@ def quoted_viral(S, m, t, posts):
     sym = t.get('symbol') or '?'; mc = t.get('mcap') or 0
     try:
         import shadow
-        if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(quoted_viral=True, via=best[1], chain_views=best[0], mcap=mc,
+        if shadow_room('viral'): shadow.add(SH, m, dict(sym=sym, kind='viral', tags=dict(quoted_viral=True, via=best[1], chain_views=best[0], mcap=mc,
                                                                                     c1=round(((t.get('stats1h') or {}).get('priceChange') or 0), 1))), buy_fill(m, 50))
     except Exception: pass
     event(S, f"shadow only (quoted viral) {t.get('name')} ({sym}): linked post {best[1]} a {best[0]:,.0f}-view post \"{(best[2] or '')[:50]}\"; mcap ${mc:,.0f}")
@@ -1107,7 +1115,7 @@ def viral_watch(S):
         if vlesson == 'avoid' and not fails: fails.append('viral lessons: these conditions lose')
         try:
             import shadow
-            if len(SH or {}) < 150: shadow.add(SH, m, dict(sym=sym, kind='breaking' if brk else 'viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
+            if shadow_room('viral'): shadow.add(SH, m, dict(sym=sym, kind='breaking' if brk else 'viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
         except Exception: pass
         if fails:
             if all(f.startswith('momentum') for f in fails): seen[m] = t0 - 6 * 3600 + 300   # only dipping: look again in 5 min
@@ -1204,7 +1212,7 @@ def nio_watch(S):
            else f"bearish news: '{new_bear[0]}'" if new_bear else None)
     if not why or NIO['mint'] in S['positions'] or t - seen['last'] < NIO['cool']: return
     seen['last'] = t
-    if SH is not None and len(SH) < 150:          # every trigger is also shadow-traded under all rule sets
+    if shadow_room('nio'):          # every trigger is also shadow-traded under all rule sets
         try:
             import shadow; shadow.add(SH, NIO['mint'], dict(sym='NIO', kind='nio', tags=dict(nio=True, themed=True, topic='SOL falling',
                                                                                               trigger='sol' if drop <= -NIO['drop'] else 'news')), buy_fill(NIO['mint'], 50))
@@ -1360,7 +1368,7 @@ def scan(S, pre=None):
         import shadow        # pass every check, link a live topic and are rising again, blocked only by the 24h anti-chase
         for x in nar['picks']:   # filter (chg24h < 150), are shadow-traded so the data can say whether second waves pay
             if (x['ok'] and x['topic'] not in ('revival',) and (x.get('chg1h') or 0) >= 15 and (x.get('chg24h') or 0) >= 150
-                    and x['mint'] not in SH and x['mint'] not in S['positions'] and len(SH) < 150):
+                    and x['mint'] not in SH and x['mint'] not in S['positions'] and shadow_room('second wave')):
                 shadow.add(SH, x['mint'], dict(sym=x['sym'], kind='second wave', tags=dict(second_wave=True, topic=x['topic'], chg1h=x.get('chg1h'),
                            chg24h=x.get('chg24h'), mcap=x.get('mcap'), cap_tier=shadow.cap_tier(x.get('mcap')), age_h=x.get('age_h'))), buy_fill(x['mint'], 50))
     except Exception: pass
@@ -1494,7 +1502,7 @@ def main():
             guard(force=True)                                # every loop: fast-moving kinds' stops (low caps swing fast: 30 s checks)
             if now() - last_c >= CHECK_SEC:
                 check_positions(S, rows)
-                shadow.update(SH, sell_value); shadow.save(SH)
+                shadow.update(SH, lambda m_, u_: (_guard_tick(), sell_value(m_, u_))[1]); shadow.save(SH)   # up to 250 quotes: keep stop checks going
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
             T['loop'] = round(time.time() - L0, 1)
             LS = S.setdefault('loop_stats', {})             # rolling max per step, for the self-audit

@@ -1,15 +1,20 @@
 {
- "t": 1796751294.291502,
+ "t": 1796762618.1065593,
  "events": [
   {
-   "topic": "Supreme Court voting case",
-   "event": "Supreme Court hears Arizona proof-of-citizenship voting law arguments",
+   "topic": "Champions League soccer",
+   "event": "Barcelona vs Manchester City, Matchday 6",
    "date": "2026-12-08"
   },
   {
-   "topic": "Trump golf course",
-   "event": "Federal judge hearing on blocking Washington golf course renovation",
+   "topic": "Champions League soccer",
+   "event": "Aston Villa vs Paris Saint-Germain, league phase",
    "date": "2026-12-08"
+  },
+  {
+   "topic": "Sara Duterte impeachment",
+   "event": "Impeachment trial verdict could conclude",
+   "date": "2026-12-16"
   }
  ]
 }

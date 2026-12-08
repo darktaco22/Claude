@@ -2866,3 +2866,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   lose': 32 trades -$128 for narrative under 2/3, 1 for 2/3+) and ran +1,081% in 6h. One coin; the learner verdict stays (its table is
   mostly weak-narrative buys). Next: split the trend-watch lesson by narrative strength so a 2/3+ coin isn't blocked by 1/3 losses.
 - Weekly $750 deposit landed 20:14 (value $1,560.13; net of deposits about -$190).
+
+## 12-08 21:33 improvement cycle
+- Trader running (restarted 21:37 with the fix below). Since 20:03: BUY trend watch NEURALESE $78 at 21:24 (AI wave via the linker, narrative
+  1/3, low cap; second entry after its 19:00 stop, allowed after 2h). No sells. Tracker ran 20:22 (71 min before the check): no dispatch.
+- Top-40 topics fix (20:10) verified live: topics40 now holds the ranked news ('spacex', 'elon musk', 'tesla', 'coinbase', 'claude', 'huang'...);
+  the sweep then linked Starknet (missed at 19:07, 'starknet' topic now present), EU GAP 'SpaceX Beats EU' -> spacex, Nvidia -> nvidia.
+- Runners since 20:03: sweep linked 17 (quantum x5: QBTC, QRL, PQC, QTC + QI earlier; TariffsDon -> trump; MINAJ; $SUPERNOVA -> godzilla;
+  TESLA XMAS -> Elon's Christmas post). The big ones were not buyable: TESLA XMAS mcap $1.2k / liquidity $106, $SUPERNOVA liquidity $4.6k and
+  top holders 70% (safety checks, correct). MINAJ: Nicki Minaj's 44th birthday (TMZ, Economic Times all day) was in none of our 189 topics;
+  a copycat wave of 'Official Nicki Minaj Coin' launched 21:14-21:31, the sweep linked the first one by coin-first news 9 min after launch, by
+  then +1,740% (the lead watch skips 1h > +300%). Celebrity birthdays are a calendar theme we lack; one case, noted, not built yet.
+- Bug that cost data, fixed: the shadow book sat at its 150 cap continuously since at least 12-05 (open count 143-152 at every 3h point),
+  91 slots held by viral finds for up to 48h. Other kinds were added only when a slot freed: fast shadows 29 -> 7 a day, trend watch 30 -> 10,
+  narrative pick shadows (own cap 40) stopped after 12-01. So the trend-watch lesson split by narrative strength (the QI idea) has only
+  9 blocked 2/3+ shadows (trend watch n=4 avg +8.6%, top story n=5 avg -16.8%) vs 84 blocked under 2/3 (avg -12.5%, the block is right
+  there): not enough to change the learner. Fix: viral/breaking get their own 100 slots, all other kinds share 150; narrative picks use the
+  shared room; stop checks run between the shadow quotes (250 quotes ~23 s every 2 min). CHANGELOG 21:40, review 12-10.
+- Crowd phases (all short-term buys): birth <2h 31 trades -$46.55 (45% won); rising 2-6h 4, -$20.84; crowd 6-24h 19, -$127.95 (21% won;
+  already skipped by the 6h fresh-story gate); late >1 day 7, +$11.18. No new gate.
+- A/B tests (no winner yet): entries signal 39 -$43.65 (31%) vs dip 20 -$58.16 (45%); flat exits off 9 +$15.49, 8h 8 +$2.45, 1h 9 -$2.64,
+  4h 8 -$23.02, 2h 13 -$71.66 (arms still < 20 trades each).
+- Long-term (status 20:00): carry book $1,030.16 (+$11.66 today); operator $878.64 (-$2.47 today; 5-min farm $664.11 in lending under the day
+  lock, hedged farm in ANT-USDC); unhedged_multi $1,007.40, unhedged_park $1,028.83, unhedged $1,062.00 (lending), fast_switch $1,028.07,
+  spread3 $1,020.13, trend_lp $1,019.82; wallet $996.89, wallet_signals $995.97 (day 1). Best pool now ANT-USDC (1h fee pace 2.8x its
+  30-day); the farms sit it out under the day lock (owner's rule). No Berkshire position.
