@@ -1,20 +1,15 @@
 {
- "t": 1796683107.5583847,
+ "t": 1796694278.263897,
  "events": [
   {
-   "topic": "Zoe Hyman celebration",
-   "event": "Zoe Fest celebration of life, Charleston, 5-10 p.m.",
+   "topic": "Zoe Hyman Celebration",
+   "event": "Zoe Fest celebration of life, Charleston, 5-10pm",
    "date": "2026-12-13"
   },
   {
-   "topic": "Parental rights case",
-   "event": "Supreme Court oral arguments on Washington runaway youth law",
-   "date": "2026-12-07"
-  },
-  {
-   "topic": "Arizona voting laws",
-   "event": "Supreme Court arguments on Arizona proof-of-citizenship voting laws",
-   "date": "2026-12-08"
+   "topic": "Billboard Hot 100",
+   "event": "Hot 100 Top 10 countdown chart dated",
+   "date": "2026-12-12"
   }
  ]
 }
