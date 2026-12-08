@@ -325,6 +325,8 @@ def write_outputs(state, snap):
              *__import__('longterm_operator').lines(state), '',
              '## LONG-TERM: carry book ($1/day target without price risk: best hedged pool or lending, paper)', '',
              *__import__('carry_book').lines(state), '',
+             '## LONG-TERM: wallet ($1,000 spread daily across the avenues that are working; paper)', '',
+             *__import__('wallet_book').lines(state), '',
              '## LONG-TERM: carry experiments ($1,000 paper each: riskier ways to earn pool fees)', '',
              *__import__('carry_variants').lines(state), '',
              '## LONG-TERM: attention LP (pool fees on trending assets, paper)', '',
@@ -423,6 +425,11 @@ def once():
         msg += ''.join('; ' + n for n in carry_variants.run(state, plan_engine.lending_rate()['apy']))
     except Exception as e:
         print('carry variants:', e, file=sys.stderr)
+    try:
+        import wallet_book              # owner 12-08: one $1,000 wallet spread daily across the avenues that are working
+        msg += ''.join('; ' + n for n in wallet_book.run(state, plan_engine.lending_rate()['apy']))
+    except Exception as e:
+        print('wallet:', e, file=sys.stderr)
     try:
         import decisions                # owner 12-02: note the most profitable decisions every day (tracker_data/decision_journal.md)
         decisions.write(st=state)
