@@ -56,10 +56,11 @@ MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSO
 def phrases(text):
     """Capitalized words and 2-word names from a headline/post, lowercased; numbers and stopwords dropped."""
     out = []
-    words = re.findall(r"[A-Za-z][A-Za-z0-9'\-]{2,}", text)
+    ms = list(re.finditer(r"[A-Za-z][A-Za-z0-9'\-]{2,}", text)); words = [m.group() for m in ms]
     caps = [w for w in words if w[0].isupper() and w.lower() not in STOP]
     out += [re.sub(r"['’]s$", '', w.lower()).strip("'-") for w in caps]
-    for a, b in zip(words, words[1:]):
+    for (a, b), (ma, mb) in zip(zip(words, words[1:]), zip(ms, ms[1:])):
+        if re.search(r'[,;.!?|\n]', text[ma.end():mb.start()]): continue   # lab 12-08 11:03: no pair across punctuation ('Mariah Carey, John Legend' made 'carey john')
         if a[0].isupper() and b[0].isupper() and a.lower() not in STOP and b.lower() not in STOP:
             out.append(f'{a.lower()} {b.lower()}')
     for w in words:                      # trend lab 12-03: sentence-case headlines hide the story in hyphenated words

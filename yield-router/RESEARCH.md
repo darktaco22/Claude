@@ -2731,3 +2731,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 
 ## 2026-12-08 10:48 audit
 - Clean: audit.py no issues; no .py changes since the 07:48 audit; last 300 events and status.md have no errors; trader output no errors. Open positions all within their time limits (CA 11.7h/24h, PsyopAnime 6.0h/24h, NIO 3.5h/12h, HANUKKOIN 0.8h/24h, bought ~10:00). Trader relaunched 09:39 after its 2h chunk (exit 3); tracker ran 10:10.
+
+## 2026-12-08 11:03 trend lab
+- Trades: none closed since 08:03; HANUKKOIN bought 09:58 ('hanukkah' calendar link). Misses since 08:00 all NO TOPIC with 0 news hits (Saturn, Pois, BackPay, Satoshicoin, Oatmeal, GTA 7 VII); ABR '+5,764% $86M' is fake (108 holders, organic 0).
+- Fixed junk topics: narrative_scan.phrases paired capitalised words across commas ('Mariah Carey, John Legend' -> 'carey john' in the top 40). Now no pair across , ; . ! ? | or a line break. First version (any punctuation) also dropped 'avengers doomsday' (colon, 63 snapshots) and "tesla's optimus" (curly apostrophe): narrowed. Final: 178 junk pairs gone from 2,178 cached texts, none ever a topic in 441 snapshots, nothing gained. Kept; trader restarted.

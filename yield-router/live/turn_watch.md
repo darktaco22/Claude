@@ -1,21 +1,24 @@
-# Turnaround watch (updated 2026-12-08 10:48 UTC)
+# Turnaround watch (updated 2026-12-08 11:04 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.917 (BTC $47,351 vs realized $51,652)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.922 (BTC $47,648 vs realized $51,652)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 7
-- not yet: SOL at or under its near support: SOL $59.68 vs support $53.53 (+11.5%)
-- not yet: BTC at or under its near support: BTC $47,351.00 vs support $40,629.00 (+16.5%)
+- not yet: SOL at or under its near support: SOL $60.08 vs support $53.53 (+12.2%)
+- not yet: BTC at or under its near support: BTC $47,648.00 vs support $40,629.00 (+17.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
-- **Fed pivot**: 0
-- **Inflation cooling**: 0
+- **Fed pivot**: 1
+  - google news: Trump Says the Housing Market Is ‘Dead’ Because of the Fed as He Calls for Rate Cuts
+- **Inflation cooling**: 1
+  - google news: Consumers expect inflation to ease, but another concern is growing
 - **Capitulation**: 0
-- **Dip buying**: 0
+- **Dip buying**: 1
+  - google news: MicroStrategy Buys Bitcoin at Its Lowest Price Since 2024
 - **Short squeeze / relief**: 0
 - **Bottom talk**: 0
