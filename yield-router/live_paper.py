@@ -727,7 +727,7 @@ def short_lesson(S, kind, feat):
     if av == 'avoid': v = 'avoid'
     elif av == 'favour' and v != 'avoid': v = 'favour'
     SLx = S.get('short_lessons') or {}                 # owner 12-08: which narratives / story sizes pay (same evidence bar, not one story)
-    for tab, key in (('narratives', decisions.narrative(feat.get('topic'), kind)), ('sizes', decisions.story_size(feat.get('rank')))):
+    for tab, key in (('narratives', decisions.narrative(feat.get('topic'), kind)), ('sizes', decisions.story_size(feat.get('rank'), feat.get('topic')))):
         nv = ((SLx.get(tab) or {}).get(key) or {}).get('verdict') if key else None
         if nv == 'avoid': v = 'avoid'
         elif nv == 'favour' and v != 'avoid': v = 'favour'

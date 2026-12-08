@@ -156,8 +156,12 @@ def narrative(topic, kind=None):
     return 'other' if t else 'no topic'
 
 
-def story_size(rank):
-    return None if rank is None else 'top 3 story' if rank <= 3 else 'story #4-10' if rank <= 10 else 'story #11+'
+def story_size(rank, topic=None):
+    # audit 12-08 07:48: 99 = 'not in the ranked list' and coin-first news / viral X post / revival carry a placeholder rank
+    # (99 or 5), not a story rank; counting them binned a viral X post as 'story #11+' and tipped that bucket to 'avoid'
+    tp = str(topic or '')
+    if rank is None or rank >= 99 or tp.startswith('news: ') or tp in ('viral X post', 'revival'): return None
+    return 'top 3 story' if rank <= 3 else 'story #4-10' if rank <= 10 else 'story #11+'
 
 
 def practice_by_narrative():
@@ -170,7 +174,7 @@ def practice_by_narrative():
             live = next((v for k, v in (x.get('results') or {}).items() if k.startswith('live')), None)
             if not live: continue
             G['narr'][narrative(tg.get('topic') or (('@' + tg['author']) if tg.get('author') else None), x.get('kind'))].append(live[0])
-            if story_size(tg.get('rank')): G['size'][story_size(tg.get('rank'))].append(live[0])
+            if story_size(tg.get('rank'), tg.get('topic')): G['size'][story_size(tg.get('rank'), tg.get('topic'))].append(live[0])
     except Exception: pass
     return {d: {k: dict(n=len(v), avg=sum(v) / len(v), won=sum(r > 0 for r in v) / len(v)) for k, v in g.items()} for d, g in G.items()}
 
@@ -267,7 +271,7 @@ def learn_short(trades):
     for t in trades:
         f = t.get('feat') or {}
         NB[narrative(f.get('topic'), t.get('kind'))].append(t)
-        if story_size(f.get('rank')): SB[story_size(f.get('rank'))].append(t)
+        if story_size(f.get('rank'), f.get('topic')): SB[story_size(f.get('rank'), f.get('topic'))].append(t)
     def table(G):
         o = {}
         for k, xs in G.items():

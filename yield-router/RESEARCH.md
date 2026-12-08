@@ -2711,3 +2711,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Runner post-mortem: most of today's big runners (Blip, LAURA, Jesus, Warren, AVA) were NO TOPIC blind spots; qrBTC had 'quantum' 48h ahead but failed the news check.
 - BUG fixed (shadow.py): no-route 'rug' price of ~0 let dip/peak-dip variants 'buy' at ~0 and book +9,700% to +97,000% when quotes returned (ZCAT, KLED, STONK, ANTHROPIC, PBTC, NVDAx, BITCOIN). Variants now skip entry at ret <= -90%, and a no-route hour ends the shadow. 17 results repaired (backup in the scratchpad).
 - With clean data, cap:large QUALIFIES with 'buy 20% under the peak, live rule' (+1.8% vs -22.1% live, both halves, 20 signals, not one coin): set in plan.json. Micro and mid rules unchanged and still qualify. Trader restarted. Logged in CHANGELOG.md.
+
+## 2026-12-08 07:48 audit
+- audit.py: no issues. Trader and tracker running (tracker 07:40). Wallet values checked against unit x book value: match (wallet $999.44, wallet_signals $999.23; trend_lp down 0.5% with SOL).
+- BUG: decisions.story_size used placeholder ranks (99 = topic not in the ranked list, 5 = coin-first news) as story ranks. A viral X post (Mmmmm, rank 99) was the 8th trade that tipped 'story #11+' to 'avoid' (live since 05:30, so #11+ coins were being skipped on 7 real trades). Fixed: placeholder ranks and news/viral/revival topics have no story size. #11+ back to 'learning' (7 trades, -$31.33); #4-10 39 trades +$32.88. $ impact: none realised (no #11+ signal was skipped in the 2h it was active); trader restarted.
+- Reviewed 24h changes (re-buy block, narrative lessons, farm min-hold, operator pause, wallet book, shadow rug fix): no other money bugs found.
