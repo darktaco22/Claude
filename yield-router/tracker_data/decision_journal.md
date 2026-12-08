@@ -1,89 +1,43 @@
-# Decision journal (updated 12-07 23:10 UTC)
+# Decision journal (updated 12-08 00:25 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-07): $ per book
+## Today (2026-12-08): $ per book
 
 | Book | $ today |
 |---|---|
-| carry book | +6.05 |
-| experiment spread3 | -0.00 |
-| experiment fast_switch | -1.89 |
-| experiment unhedged | -4.09 |
-| operator (all) | -6.22 |
-| experiment trend_lp | -7.22 |
-| short-term (closed trades) | -15.96 |
-| experiment unhedged_park | -37.69 |
-| operator attention (5 min) | -39.48 |
-| fast farm (5 min) | -64.64 |
+| (none yet) | |
 
 ## Today's closed decisions, best first
 
-- +10.25  short-term: NIO (nio) (exit: trailing stop +21%)
-- +6.37  short-term: LIANG (trend watch) (exit: trailing stop +15%)
-- +4.98  short-term: NIO (nio) (exit: time limit 12h)
-- +4.89  experiment spread3: ZEC-USDC LP + hedge held 71.0h, fees +6.79 (exit: switched to ANT-USDC)
-- +0.66  short-term: NIO (nio) (exit: time limit 12h)
-- +0.14  experiment spread3: SOL-HYPE LP + hedge held 35.0h, fees +1.63 (exit: switched to ANT-USDC)
-- -0.11  operator hedged: ZEC-USDC LP + hedge held 11.0h, fees +0.09 (exit: switched to ANT-USDC)
-- -0.17  operator hedged: SOL-HYPE LP + hedge held 2.0h, fees +0.01 (exit: switched to ANT-USDC)
-- -0.86  experiment spread3: HYPE-USDC LP + hedge held 17.0h, fees +0.79 (exit: switched to ANT-USDC)
-- -1.35  experiment spread3: ANT-USDC LP + hedge held 3.0h, fees +0.13 (exit: switched to SOL-HYPE)
-- -1.80  operator attention (5 min): NVDA-USDC LP (unhedged) held 1.2h, fees +0.26 (exit: switched to ANT-USDC)
-- -1.95  operator attention (5 min): NVDA-USDC LP (unhedged) held 0.3h, fees +0.01 (exit: switched to ANT-USDC)
-- -1.97  operator attention (5 min): NVDA-USDC LP (unhedged) held 0.4h, fees +0.04 (exit: switched to HYPE-USDC)
-- -2.01  operator attention (5 min): ANT-USDC LP (unhedged) held 0.2h, fees +0.01 (exit: rotated to 'nvidia')
-- -2.58  fast farm (5 min): NVDA-USDC LP (unhedged) held 1.0h, fees +0.37 (exit: switched to ANT-USDC)
-- -2.68  operator attention (5 min): HYPE-USDC LP (unhedged) held 0.4h, fees +0.02 (exit: switched to ANT-USDC)
-- -2.71  experiment fast_switch: ZEC-USDC LP + hedge held 10.0h, fees +1.83 (exit: switched to ANT-USDC)
-- -3.01  operator attention (5 min): SPCX-SOL LP + SOL short held 0.4h, fees +0.01 (exit: switched to HYPE-USDC)
-- -3.18  experiment fast_switch: SOL-HYPE LP + hedge held 8.0h, fees +1.25 (exit: switched to ZEC-USDC)
-- -3.56  operator attention (5 min): HYPE-USDC LP (unhedged) held 3.5h, fees +0.44 (exit: switched to ZEC-USDC)
-- -3.84  fast farm (5 min): HYPE-USDC LP (unhedged) held 0.4h, fees +0.02 (exit: switched to ANT-USDC)
-- -4.14  experiment unhedged: ZEC-USDC LP (unhedged) held 10.0h, fees +2.25 (exit: day profit lock (day +$-2.54 vs best +$9.09))
-- -4.26  fast farm (5 min): HYPE-USDC LP (unhedged) held 3.1h, fees +0.51 (exit: switched to ZEC-USDC)
-- -4.31  fast farm (5 min): SPCX-SOL LP + SOL short held 0.4h, fees +0.02 (exit: switched to HYPE-USDC)
-- -5.18  operator attention (5 min): ANT-USDC LP (unhedged) held 0.5h, fees +0.06 (exit: rotated to 'nvidia')
-- -5.38  operator attention (5 min): ANT-USDC LP (unhedged) held 1.2h, fees +0.05 (exit: switched to SPCX-SOL)
-- -5.41  operator attention (5 min): ZEC-USDC LP (unhedged) held 4.1h, fees +0.54 (exit: rotated to 'anthropic')
-- -7.48  fast farm (5 min): ANT-USDC LP (unhedged) held 1.0h, fees +0.18 (exit: switched to HYPE-USDC)
-- -7.71  fast farm (5 min): ANT-USDC LP (unhedged) held 1.5h, fees +0.08 (exit: switched to SPCX-SOL)
-- -9.31  fast farm (5 min): SPCX-USDC LP (unhedged) held 1.1h, fees +0.49 (exit: switched to ANT-USDC)
-- -9.49  short-term: SC (trend watch) (exit: stop-loss -21%)
-- -9.54  short-term: BRO (trend watch) (exit: stop-loss -21%)
-- -9.55  short-term: QST (fast) (exit: time limit 24h)
-- -9.64  short-term: Lucy (trend watch) (exit: stop-loss -32%)
-- -11.51  operator trades: trend long xyz:NVDA (exit: stop)
-- -11.54  fast farm (5 min): ZEC-USDC LP (unhedged) held 3.9h, fees +0.75 (exit: switched to SPCX-USDC)
-- -13.56  experiment trend_lp: ZEC-USDC LP (unhedged) held 18.0h, fees +3.86 (exit: day profit lock (day +$-5.74 vs best +$5.40))
-- -19.69  experiment unhedged_park: ZEC-USDC LP (unhedged) held 14.0h, fees +3.42 (exit: switched to ANT-USDC)
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +17.35  operator trades: zone short SOL
-- +2.56  experiment spread3: ANT-USDC for 9.2h, fees so far +3.32
-- +2.37  experiment fast_switch: ANT-USDC for 8.2h, fees so far +4.52
-- +0.32  operator hedged: ANT-USDC for 9.2h, fees so far +0.42
-- -0.08  operator hedged: ANT-USDC for 0.2h
-- -0.55  experiment spread3: SOL-HYPE for 3.2h, fees so far +0.11
-- -0.67  experiment spread3: ANT-USDC for 0.2h
-- -9.53  operator attention (5 min): ANT-USDC for 9.9h, fees so far +8.55
-- -12.98  experiment unhedged_park: ANT-USDC for 8.2h, fees so far +5.75
-- -13.62  fast farm (5 min): ANT-USDC for 9.9h, fees so far +12.20
+- +18.28  operator trades: zone short SOL
+- +2.54  experiment spread3: ANT-USDC for 10.4h, fees so far +3.33
+- +2.35  experiment fast_switch: ANT-USDC for 9.4h, fees so far +4.55
+- +0.32  operator hedged: ANT-USDC for 10.4h, fees so far +0.42
+- -0.08  operator hedged: ANT-USDC for 1.4h, fees so far +0.01
+- -0.53  experiment spread3: SOL-HYPE for 4.4h, fees so far +0.13
+- -0.61  experiment spread3: ANT-USDC for 1.4h, fees so far +0.06
+- -9.53  operator attention (5 min): ANT-USDC for 11.1h, fees so far +8.55
+- -13.62  fast farm (5 min): ANT-USDC for 11.1h, fees so far +12.20
+- -15.72  experiment unhedged_park: ANT-USDC for 9.4h, fees so far +5.78
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 6 | +64.40 | +10.73 | 2/6 | -12.94 |
-| experiment unhedged_park | 6 | +30.26 | +5.04 | 2/6 | -37.69 |
-| experiment fast_switch | 6 | +26.16 | +4.36 | 3/6 | -12.92 |
+| experiment unhedged | 6 | +64.41 | +10.73 | 2/6 | -12.94 |
+| experiment unhedged_park | 6 | +27.52 | +4.59 | 2/6 | -40.43 |
+| experiment fast_switch | 6 | +26.14 | +4.36 | 3/6 | -12.92 |
 | experiment trend_lp | 6 | +19.29 | +3.21 | 3/6 | -14.50 |
-| experiment spread3 | 6 | +18.84 | +3.14 | 4/6 | -6.64 |
-| carry book | 6 | +18.32 | +3.05 | 4/6 | -11.16 |
+| experiment spread3 | 6 | +18.90 | +3.15 | 5/6 | -6.64 |
+| carry book | 6 | +18.50 | +3.08 | 4/6 | -11.16 |
 | operator attention (5 min) | 6 | -24.79 | -4.13 | 3/6 | -39.48 |
 | fast farm (5 min) | 6 | -68.54 | -11.42 | 1/6 | -64.64 |
-| operator (all) | 6 | -87.20 | -14.53 | 2/6 | -39.27 |
+| operator (all) | 6 | -86.27 | -14.38 | 2/6 | -39.27 |
 | short-term (closed trades) | 7 | -104.49 | -14.93 | 3/7 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
