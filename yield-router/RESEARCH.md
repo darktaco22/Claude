@@ -2839,3 +2839,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged_park $1,026.35, trend_lp $1,019.81, spread3 $1,019.18, unhedged_multi $1,002.44 (ANT, ZEC, SOL pools); operator $880.21 (-0.89
   today; 5-min attention farm in lending on the day lock); wallet $996.17, wallet_signals $994.89. No Berkshire position; lead story
   'nvidia' (NVDA-USDC), trend longs paused. Tracker's newest run 17:27 (66 min): no dispatch.
+
+## 12-08 19:48 audit
+- Clean: audit.py no issues; trader running (restarted 18:38); tracker's newest run 18:40 (68 min), no dispatch. Stop-check gap max 48.9s
+  (under 60). No error events in the last 300; status.md has no errors.
+- Reviewed the code since the 16:48 audit (lab 17:09 news_hits longer-name rule + guard ticks; cycle 18:38 '401(k)' words): guard() only
+  runs stop checks (sells), and no caller of news_hits / linked_posts iterates positions while calling them, so the extra guard ticks
+  cannot change a dict mid-loop. The '401k' stems only add exact '=NNNx' words; no link changed on 258 top-list coins (cycle test).
+- Exits since 18:33: NIO stop -15% at 18:50 (-$6.64, held since 07:16); NEURALESE (second wave, 'microsoft') stop at -33% vs its -30% stop
+  at 19:00 (-$10.99): a 3-point gap between 30 s checks on a $24k coin, ~$1 beyond the stop; not a bug. unhedged_multi state sane
+  ($1,008.05, 4 pools, cash 0).

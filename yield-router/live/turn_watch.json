@@ -1,44 +1,44 @@
 {
- "t": 1796755123,
+ "t": 1796758954,
  "market": {
   "BTC": {
-   "px": 47522.0,
-   "prev": 47861.0,
-   "funding": 10.95,
+   "px": 47651.0,
+   "prev": 47746.0,
+   "funding": 4.19,
    "support": 40629.0,
-   "vs_support": 0.1697,
+   "vs_support": 0.1728,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1436.13,
-   "prev": 1467.8,
+   "px": 1438.5,
+   "prev": 1458.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.898,
-   "prev": 60.355,
-   "funding": -3.56,
+   "px": 60.2542,
+   "prev": 59.696,
+   "funding": -2.9,
    "support": 51.969,
-   "vs_support": 0.1718,
+   "vs_support": 0.1594,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51652,
   "realized_date": "2026-12-07",
-  "mvrv": 0.92
+  "mvrv": 0.923
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.920 (BTC $47,522 vs realized $51,652)"
+   "MVRV 0.923 (BTC $47,651 vs realized $51,652)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +4.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -3.6%/yr"
+   "SOL funding -2.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.90 vs support $51.97 (+17.2%)"
+   "SOL $60.25 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,522.00 vs support $40,629.00 (+17.0%)"
+   "BTC $47,651.00 vs support $40,629.00 (+17.3%)"
   ]
  },
  "news": {
@@ -61,89 +61,13 @@
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [
-   "google news: Graham Stephan Bought Bitcoin After a $200 Billion Crypto Wipeout, Says AI Fears Are Overblown",
-   "google news: CZ Says He Bought Bitcoin Daily Through the Crash. Here\u2019s What the Investment Would Have Returned"
+   "google news: CZ Says He Bought Bitcoin Daily Through the Crash. Here\u2019s What the Investment Would Have Returned",
+   "google news: Graham Stephan Bought Bitcoin After a $200 Billion Crypto Wipeout, Says AI Fears Are Overblown"
   ],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796472207,
-   "mvrv": 0.826,
-   "btc": 43285.0,
-   "sol": 56.245,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796473123,
-   "mvrv": 0.816,
-   "btc": 42777.0,
-   "sol": 55.903,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 5,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796474108,
-   "mvrv": 0.804,
-   "btc": 42156.0,
-   "sol": 55.101,
-   "fund_btc": 10.95,
-   "fund_sol": 8.47,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 6,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796475097,
-   "mvrv": 0.796,
-   "btc": 41757.0,
-   "sol": 54.3571,
-   "fund_btc": 10.95,
-   "fund_sol": 7.26,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 4,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796476011,
    "mvrv": 0.792,
@@ -5459,6 +5383,75 @@
    "sol": 60.898,
    "fund_btc": 10.95,
    "fund_sol": -3.56,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796756072,
+   "mvrv": 0.922,
+   "btc": 47629.0,
+   "sol": 60.683,
+   "fund_btc": 10.95,
+   "fund_sol": -3.65,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796757049,
+   "mvrv": 0.923,
+   "btc": 47663.4,
+   "sol": 60.505,
+   "fund_btc": 4.44,
+   "fund_sol": -6.9,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796758037,
+   "mvrv": 0.92,
+   "btc": 47513.0,
+   "sol": 60.3758,
+   "fund_btc": 2.77,
+   "fund_sol": -3.85,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1796758954,
+   "mvrv": 0.923,
+   "btc": 47651.0,
+   "sol": 60.2542,
+   "fund_btc": 4.19,
+   "fund_sol": -2.9,
    "fng": 7,
    "on": [
     "BTC under its realized price (MVRV < 1)",
