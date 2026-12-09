@@ -3137,3 +3137,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   watch, viral, fast and low-cap. A dip fill can't skip it, because open_pos refuses a coin that has an open position or a pending
   dip fill. NIO is exempt by design. The young-coin room counts apart from the shared and viral rooms, as intended. State keys stay
   bounded: viral_seen and fast/over seen are pruned at 6h, and the events list is capped at 500. $ impact: none.
+
+## 12-09 14:03 trend lab
+- Scoreboard: 90 unique runners at +100% or more today. No real buy caught one (replay: theme gate $0, no gate +$71.96). Since 11:00 the misses are
+  no-story memes (MIM, Pumpball, MAXX, P=NIS), UBF (United Bitcoin Fund, a crypto project's own launch at $11M), and JOSE (a viral post, shadowed
+  at 10:27). Re-linking all 90 runners against the current 58 topics links just 1 (SATOSHI, already linked at 04:07), so "topic present, coin not
+  linked" is about zero today. The sweep linked 8 (PQSB, PQC, TariffsDon, Kumar, QRL, Keyhole, ORANGE, AGENT). Kumar ('Tiger Kumar' news) was
+  0.5h old and up 731% in an hour when first seen (shadow only; live rule -35%). False links: 10 of 40 top-traded coins, all defensible.
+- Pools: SOL-wide fee spike (HYPE-SOL 4.1x its 24h pace, JUP-SOL 3.5x, PUMP-SOL 3.2x, SPCX-SOL 2.3x). Both farms have been in SPCX-SOL since
+  09:21; HYPE-SOL pays 0.79%/day of pool value vs 0.56%, which is under the switch payback. Today: 5-min farm -$11.15, twin -$14.66.
+- Fix: topics40 held 7 single-headline fragments at 14:03 ('allegedly found', 'scene prescription', 'prescription bottle', "aaron carter's",
+  'daughter breaks', 'breaks silence', 'lobster salad'). Root cause: one headline syndicated to 'entertainment news' and 'google news' counted as two
+  independent families (+4 score each). narrative_scan.topics now counts each headline once per phrase (story_key; short list entries such as
+  tickers stay separate signals).
+  Controlled test: the old rule makes 4 fragments, the new one 0; two different headlines still count as 2 families; ticker lists are unchanged.
+  The first live A/B looked like a big change (Microsoft #1 -> gone). It was an artifact: the second run in a process sees a different
+  common-word list. Run fairly (old first), the top 40 differs by 1 topic, with 25 duplicate counts skipped.
+  Kept as a scoring bug fix: no runner was gained or lost today; review on 12-12. The trader was restarted.

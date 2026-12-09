@@ -226,24 +226,42 @@ def learned():
 
 
 DROPPED = []   # everyday words dropped by the one-story check (last topics() call; for the lab)
+SAME_STORY = []   # (phrase, feed) skipped because that headline already counted for the phrase (last topics() call; for the lab)
+
+
+def story_key(text):
+    """A headline's identity across feeds: lowercase words, outlet suffix (' - Variety') and HTML dropped, first 12 words."""
+    t = re.sub(r'<[^>]+>', ' ', html.unescape(text or ''))
+    if ' - ' in t and len(t.rsplit(' - ', 1)[1]) <= 40: t = t.rsplit(' - ', 1)[0]
+    w = re.findall(r'[a-z0-9]+', t.lower())
+    return ' '.join(w[:12]) if len(w) >= 5 else ''       # a list entry ('Microsoft' on StockTwits, Yahoo, ApeWisdom) is each feed's own signal
 
 
 def topics():
     DROPPED.clear()
     src = collections.defaultdict(set); count = collections.Counter(); example = {}; tone = collections.defaultdict(lambda: [0, 0]); news_heads = collections.defaultdict(list)
     ctx = collections.defaultdict(collections.Counter)   # words that appear alongside each topic (for linking coins)
+    SAME_STORY.clear(); used = set()
+    def dup(p, feed, text):                              # lab 12-09 14:03: one headline syndicated to two feeds counted as two independent
+        k = (p, story_key(text))                         # families ('entertainment news' + 'google news'), so one Aaron Carter headline made
+        if not k[1] or k not in used: used.add(k); return False   # 4 top-40 topics ('allegedly found', 'scene prescription', ...)
+        SAME_STORY.append((p, feed)); return True
     def mood(p, text):
         tone[p][0] += len(NEG.findall(text)); tone[p][1] += len(POS.findall(text))
         for w in re.findall(r"[a-z][a-z0-9\-]{3,}", text.lower()):
             if w not in STOP and w not in p.split(): ctx[p][w] += 1
     for s, title, full in SS.news_items():
         for p in phrases(title):
+            if dup(p, 'news', title): continue
             src[p].add('news'); count[p] += 1; example.setdefault(p, title); mood(p, full)
             if title[:110] not in news_heads[p] and len(news_heads[p]) < 4: news_heads[p].append(title[:110])   # 12-05: sub-stories (bitcoin -> 'freeze Satoshi's coins') for the linker
     for ch, post in SS.telegram_posts():
-        for p in phrases(post[:400]): src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
+        for p in phrases(post[:400]):
+            if dup(p, 'telegram', post[:400]): continue
+            src[p].add('telegram'); count[p] += 1; example.setdefault(p, post[:120]); mood(p, post[:400])
     for feed, text in extra_feeds():
         for p in phrases(text):
+            if dup(p, feed, text): continue
             src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text[:90]}'); mood(p, text)
         if feed in ('wikipedia', 'urban dictionary') and len(text) >= 4:   # whole titles are topics too
             p = text.lower(); src[p].add(feed); count[p] += 1; example.setdefault(p, f'{feed}: {text}')
@@ -259,6 +277,7 @@ def topics():
             if text.startswith('#'):   # #CatsOfX -> 'cats of x' too
                 ps.add(re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text[1:]).lower())
             for p in ps:
+                if dup(p, feed, text): continue
                 src[p].add(feed); count[p] += 1 + (n >= 2e4) + (n >= 1e5); posts[p] = max(posts[p], n)
                 example.setdefault(p, f'{feed}: {text}' + (f' ({n:,.0f} posts)' if n else ''))
     except Exception as e:
@@ -269,6 +288,7 @@ def topics():
         for feed, text, w, v in TP.fast_feeds():
             if feed in ('bluesky', 'know your meme'): continue                                   # already counted above
             for p in TP.phrases_of(feed, text):
+                if dup(p, feed, text): continue
                 src[p].add(feed); count[p] += 1; velocity[p] = max(velocity[p], v if w >= 50 else 0)
                 example.setdefault(p, f'{feed}: {text[:90]}')
     except Exception as e:

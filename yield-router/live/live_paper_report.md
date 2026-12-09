@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 184.3 h. Updated 12-09 12:35 UTC.
+Started 12-01 20:14 UTC, running 186.0 h. Updated 12-09 14:13 UTC.
 
-**Value $1,539.60** (P&L -210.40 net of $750 deposits): working $945.14, banked $534.63, 1 open, lending interest $0.61. Closed trades 131, won 50 (38%), realized $-202.11.
-Market: SOL $59.48 vs 20-day avg $68.23 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 11 legit coins, market cold; 775 narrative coins, 4 pass. Topics: frank miller, cloudflare, gamestop, quantum, microsoft, nvidia, trump, anthropic, nano banana, claude
+**Value $1,539.18** (P&L -210.82 net of $750 deposits): working $945.14, banked $534.64, 1 open, lending interest $0.62. Closed trades 131, won 50 (38%), realized $-202.11.
+Market: SOL $61.77 vs 20-day avg $68.05 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 15 legit coins, market cold; 618 narrative coins, 6 pass. Topics: cloudflare, gamestop, trump, anthropic, frank miller, nvidia, christmas, quantum, hyperliquid, zcash
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SLOPCORE | lowcap | 12-09 12:14 | $62 | -3.0% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
+| SLOPCORE | lowcap | 12-09 12:14 | $62 | -3.7% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,66 +45,63 @@ Last scan: 11 legit coins, market cold; 775 narrative coins, 4 pass. Topics: fra
 
 ## Events
 
-- 12-09 12:19 lead watch (2 coins): QI (quantum #4, narrative 2/3), DOOMSDAY (avengers doomsday #12, narrative 2/3)
-- 12-09 12:19 [turn watch] news signal: Fed pivot (1): google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows
-- 12-09 12:19 skip trend watch #12 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +0.8% 5m, +7% 1h, mcap $902,840: lessons say trend watch buys lose
-- 12-09 12:19 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +7.4% 5m, +93% 1h, mcap $86,515: top holders 48%, organic buys 1h $0 (need $1,730, >= sells $0)
-- 12-09 12:19 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +4.4% 5m, +22% 1h, mcap $33,104: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 12:19 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +11.0% 5m, +30% 1h, mcap $97,196: lessons say trend watch buys lose
-- 12-09 12:20 shadow only, fast new: +5% 5m, +2% 1h, 373.2h old: Mogmas [Mogmas puns on Christmas (Xmas) and Santa; 'Merry Mogmas' theme] (Mogmas) on 'christmas'
-- 12-09 12:20 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +6.6% 5m, +89% 1h, mcap $87,591: top holders 48%, organic buys 1h $0 (need $1,752, >= sells $0)
-- 12-09 12:20 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +24.2% 5m, +55% 1h, mcap $42,039: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 12:20 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +9.6% 5m, +27% 1h, mcap $93,131: lessons say trend watch buys lose
-- 12-09 12:21 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +7.7% 5m, +92% 1h, mcap $88,789: top holders 48%, organic buys 1h $0 (need $1,776, >= sells $0)
-- 12-09 12:21 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +54.2% 5m, +87% 1h, mcap $50,805: organic buys 1h $1 (need $1,500, >= sells $0)
-- 12-09 12:21 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +4.5% 5m, +-1% 1h, mcap $35,914: lessons say trend watch buys lose
-- 12-09 12:21 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +9.3% 5m, +32% 1h, mcap $95,395: lessons say trend watch buys lose
-- 12-09 12:22 pulse: new topic 'lululemon athletica' (apewisdom, stocktwits, yahoo trending, mentions 6x in 24h; rising)
-- 12-09 12:22 pulse: new topic 'daughter breaks' (entertainment news, google news; noise)
-- 12-09 12:22 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
-- 12-09 12:22 pulse: new topic 'breaks silence' (entertainment news, google news; noise)
-- 12-09 12:22 runner sweep: linked Kumar +624% 6h (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar's Escape ); QRL +103% 6h (named after trending topic 'quantum')
-- 12-09 12:23 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +20% 1h, mcap $108,424: organic buys 1h $0 (need $2,168, >= sells $0)
-- 12-09 12:23 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +5.8% 5m, +92% 1h, mcap $89,820: top holders 48%, organic buys 1h $0 (need $1,796, >= sells $0)
-- 12-09 12:23 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +206.3% 5m, +275% 1h, mcap $101,766: liquidity $9,980 < $10,177, organic buys 1h $1 (need $2,035, >= sells $0)
-- 12-09 12:23 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +6.2% 5m, +27% 1h, mcap $93,096: lessons say trend watch buys lose
-- 12-09 12:23 skip trend watch #13 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +4.5% 5m, +-5% 1h, mcap $52,661: lessons say trend watch buys lose
-- 12-09 12:24 shadow only, fast over cap: +191% 5m, +731% 1h, 0.5h old: Tiger Kumar [5 news articles in 72h: Video | Tiger Kumar's Escape Raises Questions Over Shrinking Forest Habitats And Human-Ani] (Kumar) on 'news: tiger kumar'
-- 12-09 12:24 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +20% 1h, mcap $108,733: organic buys 1h $0 (need $2,175, >= sells $0)
-- 12-09 12:24 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +6.3% 5m, +90% 1h, mcap $90,857: top holders 48%, organic buys 1h $0 (need $1,817, >= sells $0)
-- 12-09 12:24 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +149.8% 5m, +213% 1h, mcap $84,958: organic buys 1h $1 (need $1,699, >= sells $0)
-- 12-09 12:24 skip trend watch #13 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +4.1% 5m, +-6% 1h, mcap $52,323: lessons say trend watch buys lose
-- 12-09 12:25 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +20% 1h, mcap $109,189: organic buys 1h $0 (need $2,184, >= sells $0)
-- 12-09 12:25 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +3.0% 5m, +85% 1h, mcap $90,583: top holders 48%, organic buys 1h $0 (need $1,812, >= sells $0)
-- 12-09 12:25 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +101.6% 5m, +209% 1h, mcap $83,900: organic buys 1h $1 (need $1,678, >= sells $0)
-- 12-09 12:27 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +20% 1h, mcap $109,854: organic buys 1h $0 (need $2,197, >= sells $0)
-- 12-09 12:27 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +4.9% 5m, +90% 1h, mcap $93,738: liquidity $9,306 < $9,374, top holders 48%, organic buys 1h $0 (need $1,875, >= sells $0)
-- 12-09 12:27 skip trend watch #4 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +4.1% 5m, +222% 1h, mcap $87,488: organic buys 1h $1 (need $1,750, >= sells $0)
-- 12-09 12:27 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +3.5% 5m, +12% 1h, mcap $38,800: lessons say trend watch buys lose
-- 12-09 12:27 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.0% 5m, +25% 1h, mcap $95,900: lessons say trend watch buys lose
-- 12-09 12:27 skip trend watch #13 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +3.9% 5m, +-4% 1h, mcap $53,375: lessons say trend watch buys lose
-- 12-09 12:29 skip viral X post: 死ねにちわー (hello) linked post by @WE_LOVE_OMNK 3,827,236 views / 161,628 likes "死ねにちわー(育ちが最高潮)
-
-是非こちらへ来てください
-この先日本国憲法が通じませんので、殺させていただきます。"; +9% 5m, +31% 1h, mcap $28,523: post is 27 days old (not news now)
-- 12-09 12:29 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +20% 1h, mcap $110,424: organic buys 1h $0 (need $2,208, >= sells $0)
-- 12-09 12:29 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +6.5% 5m, +89% 1h, mcap $95,127: liquidity $9,384 < $9,513, top holders 48%, organic buys 1h $0 (need $1,903, >= sells $0)
-- 12-09 12:29 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +3.5% 5m, +12% 1h, mcap $38,800: lessons say trend watch buys lose
-- 12-09 12:29 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +2.7% 5m, +22% 1h, mcap $95,463: lessons say trend watch buys lose
-- 12-09 12:30 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +20% 1h, mcap $110,637: organic buys 1h $0 (need $2,213, >= sells $0)
-- 12-09 12:30 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +5.0% 5m, +90% 1h, mcap $95,761: liquidity $9,416 < $9,576, top holders 48%, organic buys 1h $0 (need $1,915, >= sells $0)
-- 12-09 12:30 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +6.4% 5m, +-0% 1h, mcap $39,666: lessons say trend watch buys lose
-- 12-09 12:30 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +4.0% 5m, +28% 1h, mcap $98,832: lessons say trend watch buys lose
-- 12-09 12:31 launch watch: Bananas Tape Wall (BTW) launched 11 min ago, named after #9 'nano banana'
-- 12-09 12:31 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +19% 1h, mcap $110,879: organic buys 1h $0 (need $2,218, >= sells $0)
-- 12-09 12:31 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +4.4% 5m, +86% 1h, mcap $96,700: liquidity $9,468 < $9,670, top holders 48%, organic buys 1h $0 (need $1,934, >= sells $0)
-- 12-09 12:31 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +17.0% 5m, +48% 1h, mcap $112,177: lessons say trend watch buys lose
-- 12-09 12:33 skip viral X post: OpenAmika (Amika) linked post by @MekaHimeAI 200,407 views / 5,019 likes "We spent the last 11 months developing an AI waifu and she i"; +4% 5m, +4% 1h, mcap $16,389: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +4%, net buyers 0, 1h +4%), post is 34 days old (not news now)
-- 12-09 12:33 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +20% 1h, mcap $111,654: organic buys 1h $0 (need $2,233, >= sells $0)
-- 12-09 12:33 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +3.8% 5m, +87% 1h, mcap $97,448: liquidity $9,590 < $9,745, top holders 48%, organic buys 1h $0 (need $1,949, >= sells $0)
-- 12-09 12:33 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +11.5% 5m, +36% 1h, mcap $104,292: lessons say trend watch buys lose
-- 12-09 12:34 skip trend watch #4 'quantum': Quantum Resistant Ledger (QRL) narrative 1/3 (named after trending topic 'quantum'); +1.3% 5m, +19% 1h, mcap $111,847: organic buys 1h $0 (need $2,237, >= sells $0)
-- 12-09 12:34 skip trend watch #7 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname for Trump; tariff-themed, 'Tax the wo); +4.9% 5m, +90% 1h, mcap $99,910: liquidity $9,648 < $9,991, top holders 48%, organic buys 1h $0 (need $1,998, >= sells $0)
-- 12-09 12:34 skip trend watch #5 'news: shrincs': SHRINCS (SHRINCS) narrative 1/3 (16 news articles in 72h on 'SHRINCS': Bitcoin proposal adds ); +9.4% 5m, +-33% 1h, mcap $45,369: lessons say trend watch buys lose
-- 12-09 12:34 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +6.1% 5m, +34% 1h, mcap $101,255: lessons say trend watch buys lose
-- 12-09 12:34 dip on FOLD but it no longer passes: liquidity $30,969 < $32,907 - dropped
+- 12-09 13:56 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +0.4% 5m, +9% 1h, mcap $21,361: lessons say trend watch buys lose
+- 12-09 13:58 launch watch: Quantum Cat (QC) launched 12 min ago, named after #8 'quantum'
+- 12-09 13:58 launch watch: Jensen Quant (JENSEN) launched 11 min ago, named after #6 'nvidia'
+- 12-09 13:58 launch watch: Quantum Cat (QC) launched 11 min ago, named after #8 'quantum'
+- 12-09 13:58 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +0.5% 5m, +9% 1h, mcap $910,664: lessons say trend watch buys lose
+- 12-09 13:58 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +29.5% 5m, +-19% 1h, mcap $14,814: liquidity $3,082 < $5,000
+- 12-09 13:58 pulse: new topic 'daughter breaks' (entertainment news, google news; noise)
+- 12-09 13:58 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
+- 12-09 13:58 pulse: new topic 'breaks silence' (entertainment news, google news; noise)
+- 12-09 13:59 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +29.8% 5m, +-10% 1h, mcap $16,683: liquidity $3,327 < $5,000
+- 12-09 13:59 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +0.2% 5m, +13% 1h, mcap $21,191: lessons say trend watch buys lose
+- 12-09 14:00 shadow only, fast new: +4% 5m, +-6% 1h, 213.9h old: Delia [AI-made music video character; AI art culture rides AI wave.] (DELIA) on 'AI wave (artificial intelligence)'
+- 12-09 14:00 launch watch: Cat Qubit (qCat) launched 10 min ago, named after #8 'quantum'
+- 12-09 14:00 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +3.4% 5m, +8% 1h, mcap $920,326: lessons say trend watch buys lose
+- 12-09 14:00 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +48.4% 5m, +8% 1h, mcap $19,462: liquidity $3,689 < $5,000
+- 12-09 14:01 launch watch: Quantum Neko (QN) launched 10 min ago, named after #8 'quantum'
+- 12-09 14:01 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +1.8% 5m, +8% 1h, mcap $926,202: lessons say trend watch buys lose
+- 12-09 14:01 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +26.9% 5m, +-8% 1h, mcap $19,100: liquidity $3,736 < $5,000
+- 12-09 14:03 shadow only, fast new: +5% 5m, +-2% 1h, 69.3h old: QUANTUM SAFE BITCOIN (QBTC) on 'quantum'
+- 12-09 14:04 launch watch: Quantum Cat⁠ (QUANTUMCAT) launched 10 min ago, named after #8 'quantum'
+- 12-09 14:04 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +3.9% 5m, +8% 1h, mcap $919,586: lessons say trend watch buys lose
+- 12-09 14:04 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +20.6% 5m, +-6% 1h, mcap $20,114: liquidity $3,793 < $5,000
+- 12-09 14:04 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +2.3% 5m, +10% 1h, mcap $161,175: lessons say trend watch buys lose
+- 12-09 14:04 skip trend watch #5 'news: shrincs': SHRINCS (SHRINCS) narrative 1/3 (16 news articles in 72h on 'SHRINCS': Bitcoin proposal adds ); +4.5% 5m, +10% 1h, mcap $42,102: lessons say trend watch buys lose
+- 12-09 14:04 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +1.1% 5m, +15% 1h, mcap $20,838: lessons say trend watch buys lose
+- 12-09 14:05 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +4.1% 5m, +11% 1h, mcap $952,109: lessons say trend watch buys lose
+- 12-09 14:05 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +0.5% 5m, +9% 1h, mcap $157,421: lessons say trend watch buys lose
+- 12-09 14:05 skip trend watch #5 'news: shrincs': SHRINCS (SHRINCS) narrative 1/3 (16 news articles in 72h on 'SHRINCS': Bitcoin proposal adds ); +4.5% 5m, +10% 1h, mcap $42,102: lessons say trend watch buys lose
+- 12-09 14:05 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +3.6% 5m, +17% 1h, mcap $21,345: lessons say trend watch buys lose
+- 12-09 14:06 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +3.3% 5m, +9% 1h, mcap $933,387: lessons say trend watch buys lose
+- 12-09 14:06 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +0.7% 5m, +170% 1h, mcap $38,006: top holders 64%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:06 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +4.3% 5m, +-6% 1h, mcap $19,292: liquidity $3,667 < $5,000
+- 12-09 14:06 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +0.4% 5m, +7% 1h, mcap $160,366: lessons say trend watch buys lose
+- 12-09 14:06 skip trend watch #5 'news: shrincs': SHRINCS (SHRINCS) narrative 1/3 (16 news articles in 72h on 'SHRINCS': Bitcoin proposal adds ); +4.5% 5m, +10% 1h, mcap $42,102: lessons say trend watch buys lose
+- 12-09 14:06 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +3.6% 5m, +18% 1h, mcap $21,345: lessons say trend watch buys lose
+- 12-09 14:07 shadow only (quoted viral) The Dwarf Planet (TESSTNO-2): linked post quotes a 4,600,678-view post "Astronomers have found thousands of planets around"; mcap $25,583
+- 12-09 14:07 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +3.1% 5m, +9% 1h, mcap $930,308: lessons say trend watch buys lose
+- 12-09 14:07 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +1.7% 5m, +250% 1h, mcap $37,876: top holders 64%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:07 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +4.0% 5m, +14% 1h, mcap $38,095: lessons say trend watch buys lose
+- 12-09 14:07 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +0.4% 5m, +7% 1h, mcap $160,366: lessons say trend watch buys lose
+- 12-09 14:07 skip trend watch #5 'news: shrincs': SHRINCS (SHRINCS) narrative 1/3 (16 news articles in 72h on 'SHRINCS': Bitcoin proposal adds ); +4.5% 5m, +10% 1h, mcap $42,102: lessons say trend watch buys lose
+- 12-09 14:07 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +22.8% 5m, +46% 1h, mcap $25,583: lessons say trend watch buys lose
+- 12-09 14:08 shadow only, fast new: +8% 5m, +5% 1h, 136.4h old: OP_CAT [Launch post pitches OP_CAT for quantum-proofing Bitcoin coins, matching quantum security news] (OPCAT) on 'quantum'
+- 12-09 14:09 launch watch: Quantum Cat (QC) launched 11 min ago, named after #8 'quantum'
+- 12-09 14:09 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +1.1% 5m, +11% 1h, mcap $953,279: lessons say trend watch buys lose
+- 12-09 14:09 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +4.7% 5m, +266% 1h, mcap $39,443: top holders 63%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:09 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +1.7% 5m, +14% 1h, mcap $38,523: lessons say trend watch buys lose
+- 12-09 14:09 skip trend watch #4 'quantum': Keyhole (Keyhole) narrative 1/3 (linker: Messenger uses post-quantum encryption, matching qua); +8.7% 5m, +-30% 1h, mcap $12,223: liquidity $2,630 < $5,000
+- 12-09 14:09 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +18.5% 5m, +58% 1h, mcap $25,297: lessons say trend watch buys lose
+- 12-09 14:10 [turn watch] BOTTOM SIGNAL: SOL funding capitulation (< -5%/yr): SOL funding -7.7%/yr
+- 12-09 14:11 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +8.6% 5m, +278% 1h, mcap $40,739: top holders 63%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:11 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +1.1% 5m, +14% 1h, mcap $38,523: lessons say trend watch buys lose
+- 12-09 14:11 skip trend watch #4 'quantum': Keyhole (Keyhole) narrative 1/3 (linker: Messenger uses post-quantum encryption, matching qua); +11.5% 5m, +-30% 1h, mcap $12,223: liquidity $2,630 < $5,000
+- 12-09 14:11 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +19.6% 5m, +54% 1h, mcap $25,533: lessons say trend watch buys lose
+- 12-09 14:12 tracker watchdog: last run 73 min ago, dispatched
+- 12-09 14:12 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +8.3% 5m, +279% 1h, mcap $40,920: top holders 63%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:12 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +1.1% 5m, +14% 1h, mcap $38,523: lessons say trend watch buys lose
+- 12-09 14:12 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +5.3% 5m, +58% 1h, mcap $26,942: lessons say trend watch buys lose
+- 12-09 14:13 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents ride the AI wave; Claude and Anthropic tre); +6.6% 5m, +287% 1h, mcap $41,717: top holders 63%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 14:13 skip trend watch #5 'news: the dwarf planet': The Dwarf Planet (TESSTNO-2) narrative 1/3 (23 news articles in 72h on 'The Dwarf Planet': Using Claude ); +4.4% 5m, +57% 1h, mcap $26,802: lessons say trend watch buys lose
