@@ -872,7 +872,8 @@ def blocked_rebuy(S, t0):
 def fast_watch(S):
     st = S.get('fast_stems') or {}
     if not st: return
-    seen = S.setdefault('fast_seen', {})
+    seen = S['fast_seen'] = {k: v for k, v in (S.get('fast_seen') or {}).items() if now() - v < 6 * 3600}   # cycle 12-09: was never pruned
+    over_seen = S['fast_over_seen'] = {k: v for k, v in (S.get('fast_over_seen') or {}).items() if now() - v < 6 * 3600}
     n = sum(1 for p in S['positions'].values() if p['kind'] == 'fast')
     toks = {}
     for l in ('toptrending/5m', 'toptraded/5m', 'toporganicscore/5m'):
@@ -888,8 +889,15 @@ def fast_watch(S):
         c5, c1 = (t.get('stats5m') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         a = t.get('audit') or {}; nb = (t.get('stats5m') or {}).get('numNetBuyers') or 0
         low = 0 < (t.get('mcap') or 0) < LOW['max_mcap']
-        if c5 < (LOW['min_5m'] if low else FAST['min_5m']) or c1 > FAST['max_1h'] or nb <= 0: continue
-        seen[m] = now()
+        # cycle 12-09 09:33: a launch under 2h old above the +150% 1h cap is SHADOW-traded (kind 'fast over cap'), never bought: its '1h change'
+        # counts from the launch price, so every first-hour runner was skipped unseen ('The Dwarf Planet', Claude finds a dwarf planet,
+        # launched 09:03, +1,470% in its first hour; the linker links it to 'claude'). Measures whether such buys would pay.
+        over = c1 > FAST['max_1h'] and (coin_age_h(t) if coin_age_h(t) is not None else 99) < 2
+        if c5 < (LOW['min_5m'] if low else FAST['min_5m']) or (c1 > FAST['max_1h'] and not over) or nb <= 0: continue
+        if over:
+            if m in over_seen: continue
+            over_seen[m] = now()
+        else: seen[m] = now()
         low_fails = low_cap_checks(t, a) if low else None
         safe = (not low_fails) if low else (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
                 and (a.get('topHoldersPercentage') or 100) <= FAST['max_top'] and t.get('organicScoreLabel') in ('high', 'medium'))
@@ -906,10 +914,13 @@ def fast_watch(S):
                 S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
         if safe and shadow_room('fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
-                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast over cap' if over else 'fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
+        if over:                                       # shadow only (above)
+            if safe: event(S, f"shadow only, +{c1:.0f}% in 1h at {coin_age_h(t):.1f}h old: {name} ({sym}) on '{topic}'")
+            continue
         why = f"{'low-cap news' if low else 'fast theme'} '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
         fails = low_fails if low else [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),
                                   (f"liquidity ${t.get('liquidity') or 0:,.0f}", (t.get('liquidity') or 0) < FAST['min_liq']),

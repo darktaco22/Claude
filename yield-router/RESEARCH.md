@@ -3059,3 +3059,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   3 links, all real (PERIJOVE covid 97%, SHRINCS bitcoin 97%, Neuralese microsoft 79%); non-runners 0/19. Kept; NEWS_V 5; trader restarted.
   The fast watch's own name check stays as it was (its single-word news buys: SAPLING +$21.14, fone +$0.97, STEADY -$1.63).
 
+## 12-09 09:33 improvement cycle
+- Watchdogs: trader running, tracker 09:18. No short-term trades closed today; open SLOPCORE (lowcap, +0.8%); FOLD dip signal dropped at
+  the fill (liquidity under the floor), 'three' pending. Value $916 working.
+- Replay (fast_replay today): 0 caught; theme gate $0 vs no gate +$10.62. Sweep links since 08:00: Clownflare, SANTA (Degen Santa),
+  TESSTNO-2 'The Dwarf Planet' (news). Misses since 08:00: no-story memes (pigonputer, Fart Cam, Goji, Shitcoin...), Warren Currency copy, URANUS.
+- Crowd phases unchanged (no closed trades today): birth 31 trades 45% won -$46.55; rising 4, 25%, -$20.84; crowd 19, 21%, -$127.95
+  (gated since 12-03); late 7, 57%, +$11.18.
+- Long-term (09:00): coin books $1,982.29 (+$1.62/day); operator $865.88 (today -$1.90; its 5-min farm $650.73, today -$13.39 after four
+  'trading fading' exits, now SPCX-SOL); carry book $1,033.02 (+$4.50/day); experiments spread3 +2.55/day, fast_switch +4.12, unhedged +7.87,
+  trend_lp +1.75, unhedged_park +3.58, unhedged_multi new. BRK.Bx: no position (out since 12-02). Segment rules: all four still qualify; micro
+  'pullback 10%' is +5.7% overall but about -1% without 12-03 and negative on 12-05/12-07 (every variant is), kept, watch.
+- Finding: 'The Dwarf Planet' (launched 09:03 on 'Claude finds a dwarf planet candidate', news since 07:05) ran +1,470% in its first hour.
+  The linker already links it to 'claude' (tested: 0.85 from the launch post; adding fresh topic headlines changed nothing, reverted). Cause:
+  fast_watch drops any coin over +150% in 1h before checking it; a launch's 1h change counts from the launch price, so first-hour runners
+  were never linked or even shadowed.
+- Change: young launches (< 2h) over the cap are linked and shadow-traded as 'fast over cap' (never bought), to measure a young-launch rule.
+  fast_seen pruned to 6h (grew without bound). Harness test: young over-cap coin -> shadow only; older over-cap coin -> skipped as before;
+  normal coin -> buy path unchanged. Trader restarted. CHANGELOG 12-09 09:50.
+

@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 178.3 h. Updated 12-09 06:34 UTC.
+Started 12-01 20:14 UTC, running 181.4 h. Updated 12-09 09:37 UTC.
 
-**Value $1,538.95** (P&L -211.05 net of $750 deposits): working $916.33, banked $534.60, 1 open, lending interest $0.58. Closed trades 130, won 50 (38%), realized $-200.01.
-Market: SOL $59.80 vs 20-day avg $68.41 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 8 legit coins, market cold; 447 narrative coins, 3 pass. Topics: frank miller, cloudflare, gamestop, trump, christmas, nvidia, ulrich siegmund, celtics, quantum, anthropic
+**Value $1,545.31** (P&L -204.69 net of $750 deposits): working $916.33, banked $534.62, 1 open, lending interest $0.59. Closed trades 130, won 50 (38%), realized $-200.01.
+Market: SOL $59.48 vs 20-day avg $68.23 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 11 legit coins, market cold; 672 narrative coins, 3 pass. Topics: frank miller, cloudflare, gamestop, claude, trump, anthropic, nvidia, christmas, quantum, zcash
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SLOPCORE | lowcap | 12-09 03:09 | $93 | -5.0% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
+| SLOPCORE | lowcap | 12-09 03:09 | $93 | +1.9% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,63 +45,68 @@ Last scan: 8 legit coins, market cold; 447 narrative coins, 3 pass. Topics: fran
 
 ## Events
 
-- 12-09 06:10 skip trend watch #6 'quantum': quantumaxinu (max) narrative 1/3 (named after trending topic 'quantum'); +22.1% 5m, +17% 1h, mcap $10,641: liquidity $2,393 < $5,000
-- 12-09 06:11 skip viral X post: OpenAmika (Amika) linked post by @MekaHimeAI 200,407 views / 5,019 likes "We spent the last 11 months developing an AI waifu and she i"; +1% 5m, +1% 1h, mcap $14,977: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 34 days old (not news now)
-- 12-09 06:11 skip trend watch #6 'quantum': quantumaxinu (max) narrative 1/3 (named after trending topic 'quantum'); +36.7% 5m, +9% 1h, mcap $9,900: liquidity $2,259 < $5,000
-- 12-09 06:11 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +3.0% 5m, +-17% 1h, mcap $10,374: liquidity $2,541 < $5,000
-- 12-09 06:12 skip trend watch #8 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.9% 5m, +6% 1h, mcap $508,784: lessons say trend watch buys lose
-- 12-09 06:13 pulse: new topic 'scream isabel' (entertainment news, google news; noise)
-- 12-09 06:14 skip trend watch #8 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.9% 5m, +6% 1h, mcap $508,784: lessons say trend watch buys lose
-- 12-09 06:16 launch watch: Quantum House (QUANTHOUSE) launched 11 min ago, named after #8 'quantum'
-- 12-09 06:17 skip narrative QI: story 'quantum' is 72h old (owner: no buys on stories 6h+ old)
-- 12-09 06:17 scan #428: 8 legit coins, market cold; 447 narrative coins, 3 pass. Topics: frank miller, cloudflare, gamestop, trump, christmas, nvidia
-- 12-09 06:17 lead watch (1 coins): QI (quantum #9, narrative 2/3)
-- 12-09 06:17 pulse: new topic 'lululemon athletica' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
-- 12-09 06:17 pulse: new topic 'harry potter' (bluesky, youtube trending; noise)
-- 12-09 06:17 pulse: new topic 'breaks silence' (entertainment news, google news; rising)
-- 12-09 06:17 pulse: new topic 'daughter breaks' (entertainment news, google news; rising)
-- 12-09 06:17 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
-- 12-09 06:17 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.0% 5m, +8% 1h, mcap $512,759: lessons say trend watch buys lose
-- 12-09 06:17 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +7.7% 5m, +-4% 1h, mcap $43,484: lessons say trend watch buys lose
-- 12-09 06:19 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.1% 5m, +9% 1h, mcap $514,129: lessons say trend watch buys lose
-- 12-09 06:19 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +2.3% 5m, +28% 1h, mcap $82,621: lessons say trend watch buys lose
-- 12-09 06:19 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +5.4% 5m, +-6% 1h, mcap $43,332: lessons say trend watch buys lose
-- 12-09 06:20 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +2.1% 5m, +9% 1h, mcap $514,125: lessons say trend watch buys lose
-- 12-09 06:20 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +1.6% 5m, +28% 1h, mcap $82,088: lessons say trend watch buys lose
-- 12-09 06:20 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +7.5% 5m, +-10% 1h, mcap $42,703: lessons say trend watch buys lose
-- 12-09 06:22 pulse: new topic 'steven cheung' (entertainment news, google news; noise)
-- 12-09 06:22 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +0.3% 5m, +10% 1h, mcap $514,119: lessons say trend watch buys lose
-- 12-09 06:22 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +1.4% 5m, +28% 1h, mcap $82,088: lessons say trend watch buys lose
-- 12-09 06:22 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +6.5% 5m, +-35% 1h, mcap $10,782: liquidity $2,628 < $5,000
-- 12-09 06:22 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +4.5% 5m, +-12% 1h, mcap $42,167: lessons say trend watch buys lose
-- 12-09 06:23 skip viral X post: Polymarket PreStocks (POLYMARKET) linked post by @Polymarket 1,709,272 views / 7,627 likes "[named after] JUST IN: U.S. Treasury official encourages Ame"; +3% 5m, +0% 1h, mcap $413,297: mint authority on, freeze authority on, top holders 43%, post is 54 days old (not news now)
-- 12-09 06:23 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +0.0% 5m, +11% 1h, mcap $514,119: lessons say trend watch buys lose
-- 12-09 06:23 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +0.2% 5m, +26% 1h, mcap $82,201: lessons say trend watch buys lose
-- 12-09 06:23 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +20.8% 5m, +-30% 1h, mcap $10,949: liquidity $2,777 < $5,000
-- 12-09 06:24 runner sweep: linked RUMORS +248% 6h (linker: Launch post cites rumors of vulnerabilities in Cloudflare's sy)
-- 12-09 06:24 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +13.2% 5m, +179% 1h, mcap $51,882: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:24 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +7.1% 5m, +32% 1h, mcap $87,917: lessons say trend watch buys lose
-- 12-09 06:24 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +21.9% 5m, +-25% 1h, mcap $10,949: liquidity $2,671 < $5,000
-- 12-09 06:24 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +1.7% 5m, +17% 1h, mcap $14,701: liquidity $2,979 < $5,000
-- 12-09 06:26 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +13.0% 5m, +183% 1h, mcap $52,540: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:26 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +7.0% 5m, +36% 1h, mcap $88,386: lessons say trend watch buys lose
-- 12-09 06:26 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +21.9% 5m, +-25% 1h, mcap $10,949: liquidity $2,671 < $5,000
-- 12-09 06:26 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +1.7% 5m, +17% 1h, mcap $14,701: liquidity $2,979 < $5,000
-- 12-09 06:27 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +13.7% 5m, +188% 1h, mcap $53,522: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:27 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +7.2% 5m, +37% 1h, mcap $88,713: lessons say trend watch buys lose
-- 12-09 06:28 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.3% 5m, +10% 1h, mcap $508,966: lessons say trend watch buys lose
-- 12-09 06:28 skip trend watch #2 'cloudflare': Hearing Rumors (RUMORS) narrative 1/3 (linker: Launch post cites rumors of vulnerabilities in Cloud); +21.0% 5m, +-49% 1h, mcap $53,435: lessons say trend watch buys lose
-- 12-09 06:28 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +11.7% 5m, +183% 1h, mcap $53,112: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:28 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +7.0% 5m, +36% 1h, mcap $90,272: lessons say trend watch buys lose
-- 12-09 06:29 launch watch: Post-Quantum Cat (PQC) launched 11 min ago, named after #9 'quantum'
-- 12-09 06:29 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +1.3% 5m, +10% 1h, mcap $508,966: lessons say trend watch buys lose
-- 12-09 06:29 skip trend watch #2 'cloudflare': Hearing Rumors (RUMORS) narrative 1/3 (linker: Launch post cites rumors of vulnerabilities in Cloud); +15.2% 5m, +-49% 1h, mcap $54,356: lessons say trend watch buys lose
-- 12-09 06:29 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.3% 5m, +199% 1h, mcap $54,638: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:31 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +0.6% 5m, +8% 1h, mcap $505,372: lessons say trend watch buys lose
-- 12-09 06:31 skip trend watch #2 'cloudflare': Hearing Rumors (RUMORS) narrative 1/3 (linker: Launch post cites rumors of vulnerabilities in Cloud); +32.8% 5m, +-39% 1h, mcap $63,256: lessons say trend watch buys lose
-- 12-09 06:31 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.4% 5m, +204% 1h, mcap $54,994: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:31 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +3.6% 5m, +41% 1h, mcap $91,580: lessons say trend watch buys lose
-- 12-09 06:32 skip trend watch #2 'cloudflare': Hearing Rumors (RUMORS) narrative 1/3 (linker: Launch post cites rumors of vulnerabilities in Cloud); +8.3% 5m, +-49% 1h, mcap $52,599: lessons say trend watch buys lose
-- 12-09 06:32 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.7% 5m, +212% 1h, mcap $55,077: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 06:32 skip trend watch #5 'news: santa hat': Santa Hat (SANTAHAT) narrative 1/3 (4 news articles in 72h on 'Santa Hat': Girl in Santa Hat Wal); +2.2% 5m, +34% 1h, mcap $90,650: lessons say trend watch buys lose
-- 12-09 06:33 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.0% 5m, +114% 1h, mcap $56,185: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:15 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +3.4% 5m, +2% 1h, mcap $13,197: liquidity $3,513 < $5,000
+- 12-09 09:15 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +6.6% 5m, +-51% 1h, mcap $63,258: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:15 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +10.0% 5m, +-22% 1h, mcap $6,289: liquidity $1,813 < $5,000
+- 12-09 09:17 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +2.4% 5m, +77% 1h, mcap $51,874: lessons say trend watch buys lose
+- 12-09 09:17 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.7% 5m, +-50% 1h, mcap $64,084: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:17 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +10.0% 5m, +-22% 1h, mcap $6,289: liquidity $1,813 < $5,000
+- 12-09 09:18 tracker watchdog: last run 73 min ago, dispatched
+- 12-09 09:18 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +2.4% 5m, +77% 1h, mcap $51,874: lessons say trend watch buys lose
+- 12-09 09:18 skip trend watch #13 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +5.1% 5m, +23% 1h, mcap $53,856: lessons say trend watch buys lose
+- 12-09 09:18 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +2.1% 5m, +25% 1h, mcap $13,056: liquidity $3,517 < $5,000
+- 12-09 09:18 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +7.1% 5m, +-49% 1h, mcap $65,848: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:18 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +10.0% 5m, +-22% 1h, mcap $6,289: liquidity $1,813 < $5,000
+- 12-09 09:20 scan #436: 11 legit coins, market cold; 672 narrative coins, 3 pass. Topics: frank miller, cloudflare, gamestop, claude, trump, anthropic
+- 12-09 09:20 lead watch (2 coins): QI (quantum #9, narrative 2/3), ZEC (zcash #10, narrative 2/3)
+- 12-09 09:20 pulse: new topic 'lululemon athletica' (apewisdom, mentions 5x in 24h; rising)
+- 12-09 09:20 pulse: new topic 'breaks silence' (entertainment news, google news; noise)
+- 12-09 09:20 pulse: new topic 'daughter breaks' (entertainment news, google news; noise)
+- 12-09 09:20 pulse: new topic 'terri runnels' (entertainment news, google news; noise)
+- 12-09 09:20 skip trend watch #5 'santa': DEGEN SANTA (SANTA) narrative 1/3 (linker: Degen Santa coin is a Santa Claus play, seasonal cal); +0.4% 5m, +78% 1h, mcap $52,087: lessons say trend watch buys lose
+- 12-09 09:20 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.8% 5m, +-49% 1h, mcap $66,307: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:21 skip viral X post: Super Intelligence (SI) linked post by @elonmusk 1,733,183 views / 38,888 likes "[named after] What I mean by super intelligence and robotics"; +2% 5m, +3% 1h, mcap $115,514: organic buys 1h $0 (need $2,310, >= sells $0)
+- 12-09 09:21 shadow only (quoted viral) Anakin Skywalker (Anakin): linked post quotes a 2,515,130-view post "The White male experience"; mcap $49,451
+- 12-09 09:21 [carry fast farm] into SPCX-SOL LP + SOL short: 62% APR expected
+- 12-09 09:21 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.9% 5m, +-49% 1h, mcap $67,603: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:21 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +4.5% 5m, +-21% 1h, mcap $6,569: liquidity $1,847 < $5,000
+- 12-09 09:22 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.1% 5m, +-49% 1h, mcap $67,632: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:22 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +7.9% 5m, +-18% 1h, mcap $6,784: liquidity $1,891 < $5,000
+- 12-09 09:23 [carry operator attention 5m] into SPCX-SOL LP + SOL short: 62% APR expected
+- 12-09 09:24 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +3.7% 5m, +-49% 1h, mcap $68,448: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:24 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +5.7% 5m, +-13% 1h, mcap $6,784: liquidity $1,891 < $5,000
+- 12-09 09:26 skip viral X post: Artcoin (Artcoin) linked post by @Polymarket 1,528,894 views / 2,845 likes "JUST IN: Leopold Aschenbrenner declares the Mona Lisa may be"; +2% 5m, +4% 1h, mcap $11,282: organic buys 1h $0 (need $1,500, >= sells $0), post is 11 days old (not news now)
+- 12-09 09:26 runner sweep: linked TESSTNO-2 +1233% 6h (23 news articles in 72h on 'The Dwarf Planet': Using Claude to find a )
+- 12-09 09:26 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +2.8% 5m, +31% 1h, mcap $13,228: liquidity $3,549 < $5,000
+- 12-09 09:26 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +3.1% 5m, +-49% 1h, mcap $69,594: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:26 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +5.7% 5m, +-10% 1h, mcap $6,784: liquidity $1,891 < $5,000
+- 12-09 09:27 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +4.1% 5m, +24% 1h, mcap $13,392: liquidity $3,555 < $5,000
+- 12-09 09:27 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.7% 5m, +-48% 1h, mcap $71,388: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:27 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +5.7% 5m, +-10% 1h, mcap $6,784: liquidity $1,891 < $5,000
+- 12-09 09:28 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +5.5% 5m, +32% 1h, mcap $13,539: liquidity $3,607 < $5,000
+- 12-09 09:28 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.4% 5m, +-48% 1h, mcap $72,989: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:30 skip viral X post: TwoStrangers (TWO) linked post by @imadvay 12,826,119 views / 23,409 likes "Made a small site where you chat with one random stranger. T"; +36% 5m, +46% 1h, mcap $20,337: post is 5 days old (not news now)
+- 12-09 09:30 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +1.6% 5m, +41% 1h, mcap $13,525: liquidity $3,606 < $5,000
+- 12-09 09:30 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.4% 5m, +-48% 1h, mcap $72,592: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:31 skip viral X post: Wikie & Keijo (W&K) linked post by @LIyfctsAsL8ZF11 8,564,110 views / 14,328 likes "まだいるのか…
+なんだかなぁ…
+
+このまま病気になったり死んだりしたら、この人達はなんと思うのだろう？
+
+https:/"; +170% 5m, +765% 1h, mcap $20,459: organic buys 1h $949 (need $1,500, >= sells $510), momentum (5m +170%, net buyers 128, 1h +765%), post is 4 days old (not news now)
+- 12-09 09:31 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +2.5% 5m, +56% 1h, mcap $13,725: liquidity $3,606 < $5,000
+- 12-09 09:31 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.8% 5m, +-47% 1h, mcap $74,588: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-09 09:33 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +1.9% 5m, +51% 1h, mcap $13,794: liquidity $3,645 < $5,000
+- 12-09 09:33 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.3% 5m, +-47% 1h, mcap $75,160: top holders 62%, organic buys 1h $0 (need $1,503, >= sells $0)
+- 12-09 09:34 launch watch: PQC_Post-quantum cryptography (PQC) launched 11 min ago, named after #9 'quantum'
+- 12-09 09:34 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +1.7% 5m, +54% 1h, mcap $13,750: liquidity $3,654 < $5,000
+- 12-09 09:34 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +3.6% 5m, +-47% 1h, mcap $76,004: top holders 62%, organic buys 1h $0 (need $1,520, >= sells $0)
+- 12-09 09:35 shadow only (quoted viral) Whopper (Whopper): linked post quotes a 4,033,553-view post "Ele tem um hambúrguer tatuado no braço"; mcap $30,352
+- 12-09 09:35 skip trend watch #13 'satoshi': ₿ (₿) narrative 1/3 (linker: Launch post cites Satoshi-era Bitcoin cult; ₿ is Bit); +1.5% 5m, +43% 1h, mcap $13,734: liquidity $3,657 < $5,000
+- 12-09 09:35 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +4.7% 5m, +-47% 1h, mcap $77,970: top holders 62%, organic buys 1h $0 (need $1,559, >= sells $0)
+- 12-09 09:36 runner sweep: linked GTA 7 VII +858% 6h (3 news articles in 72h on 'GTA 7 VII': GTA VI Liberty City Postcard Sp); QTC +674% 6h (named after trending topic 'quantum')
+- 12-09 09:37 pulse: new topic 'taylor swift' (entertainment news, google news; noise)
+- 12-09 09:37 launch watch: Post Quantum Artificial Inu (PQAI) launched 11 min ago, named after #9 'quantum'
+- 12-09 09:37 skip trend watch #5 'news: gta 7 vii': GTA 7 VII (GTA 7 VII) narrative 1/3 (3 news articles in 72h on 'GTA 7 VII': GTA VI Liberty City P); +2.2% 5m, +47% 1h, mcap $467,895: top holders 62%, organic buys 1h $0 (need $9,358, >= sells $0), creator holds 34% of supply
+- 12-09 09:37 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.0% 5m, +-19% 1h, mcap $70,466: lessons say trend watch buys lose
+- 12-09 09:37 skip trend watch #6 'trump': Tax the world. (TariffsDon) narrative 1/3 (linker: 'Don' nickname and tariffs tie to Trump's trade poli); +5.3% 5m, +-45% 1h, mcap $79,510: top holders 62%, organic buys 1h $0 (need $1,590, >= sells $0)
