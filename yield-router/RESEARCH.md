@@ -3269,3 +3269,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code review of the 20:09 linker change (answer_topic: suffix / case / quotes, confidence parse) and the 21:38 changes (everyday-word
   mention links, viral time cap): no money bugs. No slow loop since 21:14; viral cap not needed yet (0 hits). Events: no other errors.
   $0 impact. Audit clean otherwise.
+
+## 12-09 23:03 trend lab
+- Scoreboard: 197 unique missed runner rows today (39 since 20:00). Sweep linked 8 since 20:00, 3 of them (Jackson @CNN, MERGE
+  @elonmusk, 杏香) through the 18:40 own-viral-post rule. Replay: theme gate +$22.35 (QNTS on 'quantum', which the live checks
+  blocked: top holders 86%, creator 18%), no gate +$79.89. No trades since the 21:33 cycle.
+- Misses since 20:00 have no story in our sources: USOV ($227M mcap on $0.5M liquidity), NOAF 'National Oil Asset Fund', UGR
+  'UNITED GOLD RESERVE' (Google News: nothing on sovereign / reserve tokens); Spotify Wrapped (0 headlines in 72h); Tung Tung
+  Sahur (1 Dexerto trademark story; the news rule needs 3).
+- Tried (measured, not built): make big no-story runners (+1,000% 6h, >= $1M) 'coins of the day' so their copies link. Since 12-06
+  that links 4-6 later runners, all same-name clones of the leader (G0TF, Blip, GORF, USOV), a rug pattern; AU79's own name is all
+  common words so UGR would not link anyway. Rejected.
+- Long-term: pool spikes NVDA-USDC 2.0x, HYPE-SOL 2.0x, SPCX-SOL 1.6x; the farms have held SPCX-SOL since 09:21 (in before its
+  spike); today op farm +$1.58, fast farm +$1.02, carry +$5.64, unhedged +$30.77, operator -$6.87. False links 15/40, all defensible.
