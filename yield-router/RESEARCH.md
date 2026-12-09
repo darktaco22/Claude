@@ -3031,4 +3031,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   pools for which fading(c) is true at entry (dry run LO.run on a state copy: ok). The learner already blocks the losing entry
   buckets (spike|story 28 decisions -$45.53, fading|no story, steady|no story, spike|no story: avoid); today's entries were in
   'fading|story' (27 decisions +$155.16, learning) and 'steady|story'.
+- Replay (fast_replay today, 5 runners): 0 caught live. AU79, OPCAT no theme; RUMORS, VCITY never +8% in 5 min; jim linked to the AI wave
+  only in the replay (live linker: no topic), +$0.79. Theme gate +$0.79 vs no gate +$73.55.
 - Change: carry_variants.step fade-entry guard (CHANGELOG 12-09 06:50). Trader restarted.
