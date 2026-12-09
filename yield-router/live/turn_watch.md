@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-09 13:35 UTC)
+# Turnaround watch (updated 2026-12-09 14:09 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.966 (BTC $49,703 vs realized $51,476)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +2.6%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.965 (BTC $49,682 vs realized $51,476)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +2.8%/yr
+- FIRING: SOL funding capitulation (< -5%/yr): SOL funding -7.7%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 5
-- not yet: SOL at or under its near support: SOL $62.35 vs support $51.97 (+20.0%)
-- not yet: BTC at or under its near support: BTC $49,703.00 vs support $40,761.75 (+21.9%)
+- not yet: SOL at or under its near support: SOL $62.07 vs support $51.97 (+19.4%)
+- not yet: BTC at or under its near support: BTC $49,682.00 vs support $40,761.75 (+21.9%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -18,6 +18,8 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 0
 - **Dip buying**: 0
-- **Short squeeze / relief**: 1
-  - google news: Betting markets see little chance of bitcoin recovery this month
+- **Short squeeze / relief**: 3
+  - The Block: Bitcoin likely hit cycle low in last week’s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision
+  - google news: Bitcoin likely hit cycle low in last week's selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision
+  - google news: Galaxy Digital Stock Gains as Bitcoin Bounces Back Above $49,000
 - **Bottom talk**: 0

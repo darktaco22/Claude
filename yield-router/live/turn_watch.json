@@ -1,44 +1,44 @@
 {
- "t": 1796823344,
+ "t": 1796825361,
  "market": {
   "BTC": {
-   "px": 49703.0,
-   "prev": 47677.0,
-   "funding": 10.95,
+   "px": 49682.0,
+   "prev": 47610.0,
+   "funding": 2.8,
    "support": 40761.75,
-   "vs_support": 0.2194,
+   "vs_support": 0.2188,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1476.5,
-   "prev": 1446.4,
-   "funding": 9.32
+   "px": 1477.3,
+   "prev": 1448.0,
+   "funding": 1.24
   },
   "SOL": {
-   "px": 62.347,
-   "prev": 60.008,
-   "funding": 2.57,
+   "px": 62.073,
+   "prev": 59.827,
+   "funding": -7.67,
    "support": 51.969,
-   "vs_support": 0.1997,
+   "vs_support": 0.1944,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.966
+  "mvrv": 0.965
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.966 (BTC $49,703 vs realized $51,476)"
+   "MVRV 0.965 (BTC $49,682 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +2.8%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +2.6%/yr"
+   true,
+   "SOL funding -7.7%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.35 vs support $51.97 (+20.0%)"
+   "SOL $62.07 vs support $51.97 (+19.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,703.00 vs support $40,761.75 (+21.9%)"
+   "BTC $49,682.00 vs support $40,761.75 (+21.9%)"
   ]
  },
  "news": {
@@ -61,45 +61,13 @@
   "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Betting markets see little chance of bitcoin recovery this month"
+   "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
+   "google news: Bitcoin likely hit cycle low in last week's selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
+   "google news: Galaxy Digital Stock Gains as Bitcoin Bounces Back Above $49,000"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796540347,
-   "mvrv": 0.84,
-   "btc": 43721.0,
-   "sol": 58.6138,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 5,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1796541250,
-   "mvrv": 0.84,
-   "btc": 43704.0,
-   "sol": 58.626,
-   "fund_btc": 10.95,
-   "fund_sol": 10.25,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796542175,
    "mvrv": 0.839,
@@ -5453,6 +5421,41 @@
    "news": {
     "Fed pivot": 1,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796824355,
+   "mvrv": 0.966,
+   "btc": 49714.0,
+   "sol": 62.144,
+   "fund_btc": 10.95,
+   "fund_sol": 1.13,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796825361,
+   "mvrv": 0.965,
+   "btc": 49682.0,
+   "sol": 62.073,
+   "fund_btc": 2.8,
+   "fund_sol": -7.67,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
