@@ -1,44 +1,44 @@
 {
- "t": 1796853509,
+ "t": 1796855443,
  "market": {
   "BTC": {
-   "px": 49966.0,
-   "prev": 47431.0,
-   "funding": 6.68,
+   "px": 50097.8,
+   "prev": 47419.0,
+   "funding": 10.36,
    "support": 40761.75,
-   "vs_support": 0.2258,
+   "vs_support": 0.229,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1502.2,
+   "px": 1503.9,
    "prev": 1432.5,
-   "funding": -10.4
+   "funding": -11.28
   },
   "SOL": {
-   "px": 61.94,
-   "prev": 59.866,
-   "funding": -11.44,
+   "px": 62.025,
+   "prev": 59.69,
+   "funding": -16.18,
    "support": 51.969,
-   "vs_support": 0.1919,
+   "vs_support": 0.1935,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.971
+  "mvrv": 0.973
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.971 (BTC $49,966 vs realized $51,476)"
+   "MVRV 0.973 (BTC $50,098 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +6.7%/yr"
+   "BTC funding +10.4%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -11.4%/yr"
+   "SOL funding -16.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.94 vs support $51.97 (+19.2%)"
+   "SOL $62.02 vs support $51.97 (+19.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,966.00 vs support $40,761.75 (+22.6%)"
+   "BTC $50,097.80 vs support $40,761.75 (+22.9%)"
   ]
  },
  "news": {
@@ -64,45 +64,13 @@
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings.",
+   "google news: Bitcoin Prices Surge As Markets Bounce Back From Cryptography Fears",
    "google news: Bitcoin Rebounds Past $50,000 as Crypto Giants Team Up Against Quantum Threats",
    "google news: Quantum Computing Study Cuts Bitcoin Key-Recovery Estimate to 21 Seconds"
   ],
-  "Bottom talk": [
-   "google news: K33 Says Bitcoin May Have Hit Market Bottom After Plunging to $41,000"
-  ]
+  "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796569473,
-   "mvrv": 0.88,
-   "btc": 45808.0,
-   "sol": 60.9,
-   "fund_btc": 10.95,
-   "fund_sol": -0.77,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 8
-   }
-  },
-  {
-   "t": 1796570406,
-   "mvrv": 0.888,
-   "btc": 46229.0,
-   "sol": 61.472,
-   "fund_btc": 10.95,
-   "fund_sol": 6.23,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {}
-  },
   {
    "t": 1796571356,
    "mvrv": 0.898,
@@ -5540,6 +5508,42 @@
     "Capitulation": 2,
     "Short squeeze / relief": 4,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796854508,
+   "mvrv": 0.974,
+   "btc": 50113.0,
+   "sol": 61.975,
+   "fund_btc": 10.95,
+   "fund_sol": -19.92,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1796855443,
+   "mvrv": 0.973,
+   "btc": 50097.8,
+   "sol": 62.025,
+   "fund_btc": 10.36,
+   "fund_sol": -16.18,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 5
    }
   }
  ]
