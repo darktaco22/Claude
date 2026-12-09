@@ -3045,3 +3045,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   entered after the fix and sold on 'trading fading' within 1h (tested with a fake decision). The ANT-USDC holds stay on the normal exit
   rules. Trader restarted. Est. impact: ~$5-9 per false entry pair avoided (both farms). CHANGELOG 12-09 07:55.
 
+## 12-09 08:03 trend lab
+- Scoreboard: 86 missed-runner rows today (30 since 05:00), none with a topic at the time. Replay (fast_replay today): 0 caught,
+  theme gate $0 vs no gate +$8.40. False links on 40 top-traded non-runners: 13/40, all defensible (xStocks, ZEC, HYPE, TRUMP, CLAUDIA).
+- Long-term: HYPE-SOL at 2.0x its 24h fee pace at 08:05, skipped by both 5-min farms (lesson spike|no story = avoid). Fast farm left
+  ANT-USDC 08:05 on fading (its 07:28 entry, the churn the 07:48 audit fixed). 12-09 so far: operator +$0.42 (5-min farm -$11.19 inside it),
+  carry +$1.04, spread3 +0.58, fast_switch +0.98, unhedged -0.56, trend_lp -7.02, unhedged_multi -2.36; fast-farm twin -$16.79.
+- Tried 1 (rejected, not applied): link famous names by news volume without one story (MrBeast +1,254%: 16 headlines, no word over 19%).
+  Also links caller, hacked, glitch, Saturn (runners) and Jupiter, comedian (non-runners).
+- Tried 2 (kept): the 10-min runner sweep skipped every single-word coin name for news (12-02 'Wrapped Inu' rule). PERIJOVE, the new COVID
+  variant, ran +611% on 12-07 with 21 headlines in the 72h before. Loose news check on 170 single-word runner names: 19 links, mostly false
+  (Minerva, Basalt, pippin funeral home, Oatmeal, Saturn, Uranus horoscopes). Strict (>= 10 headlines, >= 8 outlets, one word in >= 75%):
+  3 links, all real (PERIJOVE covid 97%, SHRINCS bitcoin 97%, Neuralese microsoft 79%); non-runners 0/19. Kept; NEWS_V 5; trader restarted.
+  The fast watch's own name check stays as it was (its single-word news buys: SAPLING +$21.14, fone +$0.97, STEADY -$1.63).
+
