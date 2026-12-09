@@ -1,44 +1,44 @@
 {
- "t": 1796834849,
+ "t": 1796835821,
  "market": {
   "BTC": {
-   "px": 50728.0,
-   "prev": 46473.0,
-   "funding": -5.96,
+   "px": 50766.0,
+   "prev": 46276.0,
+   "funding": -4.66,
    "support": 40761.75,
-   "vs_support": 0.2445,
+   "vs_support": 0.2454,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1512.2,
-   "prev": 1413.5,
-   "funding": -11.45
+   "px": 1509.6,
+   "prev": 1408.7,
+   "funding": -9.5
   },
   "SOL": {
-   "px": 62.277,
-   "prev": 59.108,
-   "funding": -16.91,
+   "px": 62.072,
+   "prev": 58.844,
+   "funding": -16.81,
    "support": 51.969,
-   "vs_support": 0.1983,
+   "vs_support": 0.1944,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.985
+  "mvrv": 0.986
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.985 (BTC $50,728 vs realized $51,476)"
+   "MVRV 0.986 (BTC $50,766 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   true,
-   "BTC funding -6.0%/yr"
+   false,
+   "BTC funding -4.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -16.9%/yr"
+   "SOL funding -16.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,23 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.28 vs support $51.97 (+19.8%)"
+   "SOL $62.07 vs support $51.97 (+19.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,728.00 vs support $40,761.75 (+24.4%)"
+   "BTC $50,766.00 vs support $40,761.75 (+24.5%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Bitcoin Recaptures $48K Ahead Of Fed Rate Decision: Analyst Cautions Kevin Warsh \u2018May Not Be Dovish Enough\u2019 To Bring Rate Hike Expectations "
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
    "google news: The Economist asks if bitcoin is dead. Its record says otherwise: Crypto Daily"
   ],
   "Dip buying": [
-   "google news: Why Is Bitcoin Going Up? $632M in ETF Inflows Help"
+   "google news: Why Is Bitcoin Going Up? $632M in ETF Inflows Help",
+   "google news: JUST IN: \ud83c\uddfa\ud83c\uddf8 U.S. Spot Bitcoin ETFs recorded $632 million in net inflows over the past two trading sessions, as BTC jumps back above $50,000."
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
@@ -75,23 +74,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796551592,
-   "mvrv": 0.86,
-   "btc": 44751.0,
-   "sol": 59.5238,
-   "fund_btc": 10.95,
-   "fund_sol": 3.83,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796552532,
    "mvrv": 0.866,
@@ -5488,6 +5470,26 @@
     "Fed pivot": 1,
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 4,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796835821,
+   "mvrv": 0.986,
+   "btc": 50766.0,
+   "sol": 62.072,
+   "fund_btc": -4.66,
+   "fund_sol": -16.81,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
     "Short squeeze / relief": 4,
     "Bottom talk": 1
    }

@@ -1,15 +1,15 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 187.4 h. Updated 12-09 15:36 UTC.
+Started 12-01 20:14 UTC, running 188.9 h. Updated 12-09 17:05 UTC.
 
-**Value $1,538.16** (P&L -211.84 net of $750 deposits): working $868.26, banked $534.65, 2 open, lending interest $0.63. Closed trades 131, won 50 (38%), realized $-202.11.
+**Value $1,541.78** (P&L -208.22 net of $750 deposits): working $868.26, banked $534.66, 2 open, lending interest $0.64. Closed trades 131, won 50 (38%), realized $-202.11.
 Market: SOL $61.77 vs 20-day avg $68.05 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 18 legit coins, market cold; 680 narrative coins, 6 pass. Topics: frank miller, gamestop, elon musk, anthropic, zcash, nvidia, cloudflare, hyperliquid, quantum, trump
+Last scan: 18 legit coins, market cold; 720 narrative coins, 8 pass. Topics: trump, avengers doomsday, anthropic, gamestop, claude, frank miller, nvidia, google, hyperliquid, quantum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SLOPCORE | lowcap | 12-09 12:14 | $62 | -8.2% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
-| NIO | nio | 12-09 15:18 | $77 | +2.4% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($63. |
+| SLOPCORE | lowcap | 12-09 12:14 | $62 | -3.4% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
+| NIO | nio | 12-09 15:18 | $77 | +3.2% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($63. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -46,63 +46,63 @@ Last scan: 18 legit coins, market cold; 680 narrative coins, 6 pass. Topics: fra
 
 ## Events
 
-- 12-09 15:23 skip trend watch #4 'quantum': Keyhole (Keyhole) narrative 1/3 (linker: Messenger uses post-quantum encryption, matching qua); +7.1% 5m, +45% 1h, mcap $15,958: liquidity $3,187 < $5,000
-- 12-09 15:23 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +0.1% 5m, +36% 1h, mcap $18,255: liquidity $3,527 < $5,000
-- 12-09 15:25 skip narrative Snowball: story 'fairytale ball' is 9h old (owner: no buys on stories 6h+ old)
-- 12-09 15:25 scan #452: 18 legit coins, market cold; 680 narrative coins, 6 pass. Topics: frank miller, gamestop, elon musk, anthropic, zcash, nvidia
-- 12-09 15:25 lead watch (4 coins): ZEC (zcash #5, narrative 2/3), QI (quantum #9, narrative 2/3), DOOMSDAY (avengers doomsday #11, narrative 2/3), Snowball (fairytale ball #20, narrative 2/3)
-- 12-09 15:25 tracker watchdog: last run 73 min ago, dispatched
-- 12-09 15:25 skip viral X post: Trump $1 Coin (1) linked post by @Polymarket 1,709,597 views / 7,621 likes "JUST IN: U.S. Treasury official encourages Americans to buy "; +2% 5m, +7% 1h, mcap $99,597: organic buys 1h $0 (need $1,992, >= sells $2), post is 55 days old (not news now)
-- 12-09 15:25 launch watch: Elon's Dog (DOG) launched 59 min ago, named after #3 'elon musk'
-- 12-09 15:25 launch watch: Elon's Dog (DOG) launched 58 min ago, named after #3 'elon musk'
-- 12-09 15:25 launch watch: SpaceX (SpaceX) launched 54 min ago, named after #3 'elon musk'
-- 12-09 15:25 launch watch: Encyclo Quantum (EQ) launched 10 min ago, named after #9 'quantum'
-- 12-09 15:25 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +6.2% 5m, +15% 1h, mcap $1,074,302: lessons say trend watch buys lose
-- 12-09 15:25 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +19.6% 5m, +44% 1h, mcap $14,743: liquidity $4,088 < $5,000
-- 12-09 15:25 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +4.7% 5m, +2% 1h, mcap $40,532: lessons say trend watch buys lose
-- 12-09 15:25 skip trend watch #4 'quantum': Keyhole (Keyhole) narrative 1/3 (linker: Messenger uses post-quantum encryption, matching qua); +7.1% 5m, +45% 1h, mcap $15,958: liquidity $3,187 < $5,000
-- 12-09 15:26 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +10.8% 5m, +27% 1h, mcap $13,981: liquidity $3,986 < $5,000
-- 12-09 15:26 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +2.8% 5m, +63% 1h, mcap $30,710: lessons say trend watch buys lose
-- 12-09 15:26 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +5.4% 5m, +2% 1h, mcap $40,806: lessons say trend watch buys lose
-- 12-09 15:26 skip trend watch #4 'quantum': Keyhole (Keyhole) narrative 1/3 (linker: Messenger uses post-quantum encryption, matching qua); +1.2% 5m, +33% 1h, mcap $15,079: liquidity $3,051 < $5,000
-- 12-09 15:27 pulse: new topic 'lululemon athletica' (apewisdom, stocktwits, yahoo trending, mentions 7x in 24h; rising)
-- 12-09 15:27 pulse: new topic 'alphabet (google)' (apewisdom, mentions 3x in 24h; rising)
-- 12-09 15:27 pulse: new topic 'scene prescription' (entertainment news, google news; noise)
-- 12-09 15:27 pulse: new topic 'allegedly found' (entertainment news, google news; noise)
-- 12-09 15:27 pulse: new topic 'prescription bottle' (entertainment news, google news; noise)
-- 12-09 15:27 pulse: new topic 'aaron carter's' (entertainment news, google news; noise)
-- 12-09 15:27 pulse: new topic 'warmest colour' (entertainment news, google news; rising)
-- 12-09 15:27 pulse: new topic 'colour reunion' (entertainment news, google news; rising)
-- 12-09 15:27 pulse: new topic 'campaign silence' (entertainment news, google news; rising)
-- 12-09 15:27 pulse: new topic 'psychological harassment' (entertainment news, google news; rising)
-- 12-09 15:27 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +18.2% 5m, +-6% 1h, mcap $14,341: liquidity $3,948 < $5,000
-- 12-09 15:27 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +3.1% 5m, +72% 1h, mcap $31,629: lessons say trend watch buys lose
-- 12-09 15:27 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +5.9% 5m, +2% 1h, mcap $41,423: lessons say trend watch buys lose
-- 12-09 15:28 [turn watch] news signal: Inflation cooling (1): google news: November home sales plunge nearly 15%, even as prices finally fall
-- 12-09 15:29 skip viral X post: Messy Lois (MESSYLOIS) linked post by @faeissuchadummy 1,107,647 views / 85,776 likes "lois looking a mess moodboard"; +190% 5m, +356% 1h, mcap $56,766: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +190%, net buyers 249, 1h +356%)
-- 12-09 15:29 skip trend watch #20 'fairytale ball': Snowball (Snowball) narrative 2/3 (passes every check, linked to 'fairytale ball'); +0.4% 5m, +7% 1h, mcap $78,166: lessons say trend watch buys lose
-- 12-09 15:29 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +15.4% 5m, +-22% 1h, mcap $16,634: liquidity $4,403 < $5,000
-- 12-09 15:29 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +0.7% 5m, +72% 1h, mcap $31,824: lessons say trend watch buys lose
-- 12-09 15:29 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +5.1% 5m, +3% 1h, mcap $42,226: lessons say trend watch buys lose
-- 12-09 15:29 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +5.7% 5m, +2% 1h, mcap $151,602: lessons say trend watch buys lose
-- 12-09 15:30 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +2.7% 5m, +10% 1h, mcap $1,054,653: lessons say trend watch buys lose
-- 12-09 15:30 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +28.8% 5m, +-31% 1h, mcap $18,722: liquidity $4,666 < $5,000
-- 12-09 15:30 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +6.7% 5m, +72% 1h, mcap $32,211: lessons say trend watch buys lose
-- 12-09 15:30 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +3.6% 5m, +2% 1h, mcap $42,276: lessons say trend watch buys lose
-- 12-09 15:30 skip trend watch #5 'laura sats': sats (SATS) narrative 1/3 (named after trending topic 'laura sats'); +6.7% 5m, +2% 1h, mcap $152,255: lessons say trend watch buys lose
-- 12-09 15:32 pulse: new topic 'exarchopoulos overcame' (entertainment news, google news; rising)
-- 12-09 15:32 pulse: new topic 'director psychological' (entertainment news, google news; rising)
-- 12-09 15:32 runner sweep: linked Rockstar +800% 6h (8 news articles in 72h on 'Rockstar Games': "I always felt there was a)
-- 12-09 15:32 skip trend watch #9 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +2.0% 5m, +5% 1h, mcap $492,900: lessons say trend watch buys lose
-- 12-09 15:32 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +2.8% 5m, +9% 1h, mcap $1,042,367: lessons say trend watch buys lose
-- 12-09 15:32 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +6.5% 5m, +-51% 1h, mcap $14,790: liquidity $4,161 < $5,000
-- 12-09 15:32 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +6.1% 5m, +-93% 1h, mcap $3,075: liquidity $1,461 < $5,000
-- 12-09 15:32 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +3.6% 5m, +2% 1h, mcap $42,464: lessons say trend watch buys lose
-- 12-09 15:33 skip trend watch #20 'fairytale ball': Snowball (Snowball) narrative 2/3 (passes every check, linked to 'fairytale ball'); +0.1% 5m, +8% 1h, mcap $78,277: lessons say trend watch buys lose
-- 12-09 15:33 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +4.6% 5m, +-95% 1h, mcap $3,023: liquidity $1,460 < $5,000
-- 12-09 15:33 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +3.8% 5m, +2% 1h, mcap $42,536: lessons say trend watch buys lose
-- 12-09 15:34 skip trend watch #20 'fairytale ball': Snowball (Snowball) narrative 2/3 (passes every check, linked to 'fairytale ball'); +1.5% 5m, +8% 1h, mcap $77,575: lessons say trend watch buys lose
-- 12-09 15:34 skip trend watch #5 'quantum': Penisqueefcoin (PQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, the quant); +1.7% 5m, +164% 1h, mcap $13,545: liquidity $3,005 < $5,000
-- 12-09 15:34 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +-94% 1h, mcap $2,876: liquidity $1,367 < $5,000
-- 12-09 15:35 shadow only, fast new: +5% 5m, +-3% 1h, 188.0h old: Amazon Inu [Ticker AI; launch post about Amazon's AI chip racing Nvidia] (AI) on 'AI wave (artificial intelligence)'
-- 12-09 15:36 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +0.0% 5m, +16% 1h, mcap $1,051,574: lessons say trend watch buys lose
+- 12-09 16:41 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +0.4% 5m, +24% 1h, mcap $54,093: lessons say trend watch buys lose
+- 12-09 16:42 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +4.1% 5m, +-15% 1h, mcap $5,412: liquidity $2,470 < $5,000
+- 12-09 16:42 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +3.2% 5m, +-15% 1h, mcap $24,154: lessons say trend watch buys lose
+- 12-09 16:42 skip trend watch #5 'news: tiger kumar': Tiger Kumar (Kumar) narrative 1/3 (5 news articles in 72h on 'Tiger Kumar': Video | Tiger Kumar); +26.5% 5m, +-6% 1h, mcap $15,361: liquidity $3,145 < $5,000
+- 12-09 16:44 skip viral X post: Goji (Goji) linked post by @AcervoCharts 11,717,832 views / 422,877 likes "Cão farejador encontra bananas e pistaches não declarados em"; +17% 5m, +27% 1h, mcap $32,219: viral lessons: these conditions lose
+- 12-09 16:44 runner sweep: linked NO DEAL +1610% 6h (8 news articles in 72h on 'Merger Failed': Why the Tesla-SpaceX Merger); SONIC4 +819% 6h (named after trending topic 'sonic 4')
+- 12-09 16:45 launch watch: Post-Quantum Cat (PQC) launched 11 min ago, named after #8 'quantum'
+- 12-09 16:47 launch watch: Noir Quantum (NOIR) launched 11 min ago, named after #8 'quantum'
+- 12-09 16:47 skip trend watch #5 '401k': 401K Coin (401K) narrative 1/3 (named after trending topic '401k'); +21.1% 5m, +144% 1h, mcap $10,159: liquidity $2,379 < $5,000, organic buys 1h $12 (need $1,500, >= sells $11)
+- 12-09 16:47 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +7.0% 5m, +-16% 1h, mcap $25,847: lessons say trend watch buys lose
+- 12-09 16:49 live paper session start (value $1,540.93)
+- 12-09 16:49 pulse: new topic 'mayor zohran' (entertainment news, google news; rising)
+- 12-09 16:49 pulse: new topic 'nyc mayor' (entertainment news, google news; rising)
+- 12-09 16:49 skip trend watch #5 '401k': 401K Coin (401K) narrative 1/3 (named after trending topic '401k'); +21.6% 5m, +144% 1h, mcap $10,159: liquidity $2,379 < $5,000, organic buys 1h $12 (need $1,500, >= sells $11)
+- 12-09 16:49 skip trend watch #5 'quantum': Penisqueefcoin (PQC) narrative 1/3 (linker: PQC abbreviates post-quantum cryptography, the quant); +3.3% 5m, +-64% 1h, mcap $2,170: liquidity $527 < $5,000
+- 12-09 16:49 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +5.1% 5m, +-18% 1h, mcap $25,302: lessons say trend watch buys lose
+- 12-09 16:51 shadow only, fast new: +10% 5m, +-20% 1h, 65.8h old: sats [Sats is short for satoshis, the unit named after the Bitcoin creator.] (SATS) on 'satoshi'
+- 12-09 16:52 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +5.4% 5m, +-31% 1h, mcap $4,849: liquidity $2,358 < $5,000
+- 12-09 16:54 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +17.6% 5m, +-35% 1h, mcap $680,667: lessons say trend watch buys lose
+- 12-09 16:54 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +8.9% 5m, +-5% 1h, mcap $2,275: liquidity $1,179 < $5,000
+- 12-09 16:55 skip narrative SWOLF: story 'starknet' is 21h old (owner: no buys on stories 6h+ old)
+- 12-09 16:55 scan #456: 18 legit coins, market cold; 720 narrative coins, 8 pass. Topics: trump, avengers doomsday, anthropic, gamestop, claude, frank miller
+- 12-09 16:55 lead watch (5 coins): DOOMSDAY (avengers doomsday #2, narrative 2/3), QI (quantum #10, narrative 2/3), ZEC (zcash #12, narrative 2/3), SWOLF (starknet #15, narrative 2/3), Snowball (jeolee a fairytale ball #20, narrative 2/3)
+- 12-09 16:55 skip top story #2 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (Named after the film's title; direct play on the release, bu); +10.6% 5m, +-36% 1h, mcap $690,237: lessons say top story buys lose
+- 12-09 16:55 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +5.2% 5m, +-8% 1h, mcap $2,198: liquidity $1,166 < $5,000
+- 12-09 16:55 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +11.1% 5m, +-24% 1h, mcap $55,242: lessons say trend watch buys lose
+- 12-09 16:57 skip viral X post: Nigel (Nigel) linked post by @prestonjbyrne 1,384,590 views / 19,815 likes "The UK's censorship agency, Ofcom, issued 4chan with a giant"; +2% 5m, +2% 1h, mcap $24,334: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +2%, net buyers 0, 1h +2%), post is 265 days old (not news now)
+- 12-09 16:57 skip top story #2 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (Named after the film's title; direct play on the release, bu); +5.1% 5m, +-36% 1h, mcap $685,769: lessons say top story buys lose
+- 12-09 16:57 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +5.3% 5m, +-10% 1h, mcap $2,198: liquidity $1,166 < $5,000
+- 12-09 16:57 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +12.1% 5m, +-12% 1h, mcap $54,036: lessons say trend watch buys lose
+- 12-09 16:58 pulse: new topic 'lululemon athletica' (apewisdom, stocktwits, yahoo trending, mentions 6x in 24h; rising)
+- 12-09 16:58 pulse: new topic 'kristen bell' (entertainment news, x trends; rising)
+- 12-09 16:58 pulse: new topic 'taylor swift' (entertainment news, google news; noise)
+- 12-09 16:58 shadow only (quoted viral) Cursed SpongeBob (CursedBob): linked post quotes a 2,573,057-view post "كبرت وصرت تشوف الجانب المظلم من أهلك"; mcap $51,733
+- 12-09 16:58 skip trend watch #14 'andrew tate': Rapist Coin (TATE) narrative 1/3 (named after trending topic 'andrew tate'); +15.4% 5m, +209% 1h, mcap $51,887: top holders 39%
+- 12-09 16:58 skip trend watch #6 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +3.8% 5m, +-11% 1h, mcap $5,034: liquidity $2,394 < $5,000
+- 12-09 16:58 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +10.8% 5m, +-12% 1h, mcap $25,652: lessons say trend watch buys lose
+- 12-09 16:58 skip trend watch #7 'quantum': Quantum Cat (QC) narrative 1/3 (named after trending topic 'quantum'); +5.3% 5m, +-10% 1h, mcap $2,198: liquidity $1,166 < $5,000
+- 12-09 16:58 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +18.5% 5m, +-2% 1h, mcap $55,400: lessons say trend watch buys lose
+- 12-09 16:59 shadow only, fast new: +5% 5m, +-6% 1h, 161.9h old: Justice for Liang Jie Cai [3 news articles in 72h: Washington Post. . New York politicians, community leaders and others marched across the B] (LIANG) on 'news: justice for liang jie cai'
+- 12-09 16:59 launch watch: Post-Quantum Cat (PQC) launched 10 min ago, named after #10 'quantum'
+- 12-09 16:59 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +14.9% 5m, +-9% 1h, mcap $26,459: lessons say trend watch buys lose
+- 12-09 16:59 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +11.4% 5m, +3% 1h, mcap $54,735: lessons say trend watch buys lose
+- 12-09 17:01 launch watch: Quantum Safe Token (QST) launched 10 min ago, named after #10 'quantum'
+- 12-09 17:01 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +10.7% 5m, +-8% 1h, mcap $25,501: lessons say trend watch buys lose
+- 12-09 17:01 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +4.3% 5m, +9% 1h, mcap $56,023: lessons say trend watch buys lose
+- 12-09 17:02 launch watch: Deepmind  (DEEPMIND) launched 11 min ago, named after #8 'google'
+- 12-09 17:02 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +10.7% 5m, +-8% 1h, mcap $25,501: lessons say trend watch buys lose
+- 12-09 17:02 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (7 news articles in 72h on 'Orange Man': Orange man missing a); +3.1% 5m, +-4% 1h, mcap $54,603: lessons say trend watch buys lose
+- 12-09 17:02 shadow only, fast new: +9% 5m, +16% 1h, 15.6h old: The Satoshi Files (SATOSHI) on 'satoshi'
+- 12-09 17:03 pulse: new topic 'microsoft' (apewisdom, stocktwits, yahoo trending, mentions 3x in 24h; fading)
+- 12-09 17:03 shadow only, fast new: +5% 5m, +-34% 1h, 688.6h old: Avengers Doomsday (DOOMSDAY) on 'avengers doomsday'
+- 12-09 17:03 launch watch: Post-Quantum Cat (PQC) launched 11 min ago, named after #10 'quantum'
+- 12-09 17:03 skip top story #2 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (Named after the film's title; direct play on the release, bu); +5.1% 5m, +-30% 1h, mcap $714,376: lessons say top story buys lose
+- 12-09 17:05 runner sweep: linked Anthropic +1608% 6h (named after trending topic 'anthropic')
+- 12-09 17:05 launch watch: Q-Day (QDAY) launched 11 min ago, named after #10 'quantum'
+- 12-09 17:05 launch watch: Trump Inu (TI) launched 11 min ago, named after #1 'trump'
+- 12-09 17:05 skip top story #2 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (Named after the film's title; direct play on the release, bu); +7.7% 5m, +-30% 1h, mcap $730,133: lessons say top story buys lose
+- 12-09 17:05 skip trend watch #3 'anthropic': Anthropic | Official Team (Anthropic) narrative 1/3 (named after trending topic 'anthropic'); +4.9% 5m, +42% 1h, mcap $28,210: liquidity $4,583 < $5,000, top holders 70%, organic buys 1h $5 (need $1,500, >= sells $0)
+- 12-09 17:05 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +12.1% 5m, +8% 1h, mcap $28,591: lessons say trend watch buys lose

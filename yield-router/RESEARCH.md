@@ -3187,3 +3187,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   topics40 (tested: catches the injected 'em 10' / 'says 1', passes 'gta 6'). Trader restarted. $ impact: none yet (prevented).
 - Also seen: 'Merger Failed (NO DEAL)' +1,610% (the Tesla-SpaceX merger story, Elon post 1.4M views) was linked by the sweep at 16:44
   through coin-first news; the viral watch shadowed it at 16:36 (+990% 1h, shadow mode).
+
+## 12-09 17:03 trend lab
+- Since 14:00, eight runners were linked by the sweep after they ran: NO DEAL (Tesla-SpaceX merger failed) +1,610%, SpaceX +889%,
+  Patchup +846%, SONIC4 +819%, Rockstar +800%, 401K +655%, TATE +292%, QC. The trader log shows why none was bought earlier:
+  - 401K was linked and watched, but its liquidity was $3k against the $5k floor, with $12 of organic buys. NO DEAL also failed liquidity.
+  - SONIC4 (the Sonic 4 trailer, 1.9M views) and NO DEAL were viral finds, and the viral watch is in shadow mode.
+  - Patchup and Rockstar are news-only links from the sweep.
+  - The GTA coins were fixed at 15:38; 'gta 6' is #13 in the live topics, and 'sonic 4' came from the same rule.
+  - TwoStrangers, ALM and P=NIS have no story.
+  fast_replay: theme gate $0, no gate -$20. Nothing here is fixable without loosening the safety floors (kept) or the viral shadow
+  rule (its 277 shadows average -10%).
+- Pools: ANT-USDC is at 2.2x its 24h pace and ANT-SOL 1.8x (about 1%/day of TVL in the last hour), while the farms' SPCX-SOL is fading
+  (0.67x, 0.20%/day). On the 24h pace ANT-USDC pays 0.17%/day more: about $1.1/day on the $660 book, against $2-3 to switch.
+  Payback is 2-3 days, so the farms hold (the 12-08 anti-churn rule is working as meant). Today: 5-min farm -$4.46, twin -$5.93.
+- False links: 17 of 40 top-traded, all defensible (TTWO -> gta 6 is Take-Two, GTA's publisher; STONK -> gamestop is the stonks meme).
+  TTWO (Take-Two xStock) has no Meteora pool among the 23 candidates, so there is nothing for the farms to farm on the GTA story.
+- No change this lab: the misses are safety floors, viral shadow mode or no story. The finder's fix today was the 15:38 GTA one.
