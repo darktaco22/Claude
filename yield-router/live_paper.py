@@ -427,6 +427,8 @@ SH = None
 SHADOW_CAP = dict(viral=100, other=150)
 def shadow_room(kind, extra=0):
     if SH is None: return False
+    if kind in ('fast new', 'fast over cap'):          # audit 12-09 10:48: young-coin measurement shadows get <= 40 open, inside the shared room
+        if sum(1 for x in SH.values() if x.get('kind') in ('fast new', 'fast over cap')) >= 40: return False
     v = kind in ('viral', 'breaking')
     return sum(1 for x in SH.values() if (x.get('kind') in ('viral', 'breaking')) == v) < SHADOW_CAP['viral' if v else 'other'] + extra
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
@@ -884,7 +886,12 @@ def fast_watch(S):
     for m, t in toks.items():
         name, sym = t.get('name') or '', t.get('symbol') or ''
         if m in S['positions'] or now() - seen.get(m, 0) < 6 * 3600 or any(w in name.lower() for w in STOCK_WORDS): continue
-        if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or t.get('isVerified') is None: continue
+        if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL'): continue
+        # audit 12-09 10:48: 'isVerified is None' skipped 87 of 207 listed coins: Jupiter omits the field on pump.fun coins, so the fast
+        # watch never saw a coin under ~a week old (youngest fast shadow or buy since 12-01: 161h). 'False' always passed, so this was a
+        # data-format filter, not a safety check. Those coins are now seen, linked and SHADOW-traded (kind 'fast new'), not bought,
+        # until their shadows show a buy rule (improvement cycle). Rug checks unchanged.
+        new_coin = t.get('isVerified') is None
         topic = theme_of(name, sym, st)
         c5, c1 = (t.get('stats5m') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
         a = t.get('audit') or {}; nb = (t.get('stats5m') or {}).get('numNetBuyers') or 0
@@ -894,32 +901,36 @@ def fast_watch(S):
         # launched 09:03, +1,470% in its first hour; the linker links it to 'claude'). Measures whether such buys would pay.
         over = c1 > FAST['max_1h'] and (coin_age_h(t) if coin_age_h(t) is not None else 99) < 2
         if c5 < (LOW['min_5m'] if low else FAST['min_5m']) or (c1 > FAST['max_1h'] and not over) or nb <= 0: continue
-        if over:
+        sh_only = 'fast over cap' if over else 'fast new' if new_coin else None
+        if sh_only:
             if m in over_seen: continue
             over_seen[m] = now()
         else: seen[m] = now()
         low_fails = low_cap_checks(t, a) if low else None
         safe = (not low_fails) if low else (a.get('mintAuthorityDisabled') and a.get('freezeAuthorityDisabled') and (t.get('liquidity') or 0) >= FAST['min_liq']
                 and (a.get('topHoldersPercentage') or 100) <= FAST['max_top'] and t.get('organicScoreLabel') in ('high', 'medium'))
-        if not topic and safe and S.get('topics40'):
+        lk = S['_sh_links'] = [x for x in (S.get('_sh_links') or []) if now() - x < 3600]
+        if not topic and safe and S.get('topics40') and (not sh_only or len(lk) < 20):   # shadow-only coins: <= 20 linker calls an hour
+            if sh_only: lk.append(now()); _guard_tick()
             try:
                 import theme_linker
                 hit = theme_linker.link([dict(mint=m, sym=sym, name=name)], S['topics40']).get(m)
                 if hit: topic = hit[0]; name = f"{name} [{hit[2]}]"
             except Exception: pass
         if not topic and safe:                         # the coin's own name in the news (>= 3 articles in 72h) = a news topic
+            if sh_only: _guard_tick()
             n_news, head = news_hits(name)
             if n_news >= 3:
                 topic = f"news: {name.lower()}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
                 S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
-        if safe and shadow_room('fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
+        if safe and shadow_room(sh_only or 'fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
-                import shadow; shadow.add(SH, m, dict(sym=sym, kind='fast over cap' if over else 'fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
+                import shadow; shadow.add(SH, m, dict(sym=sym, kind=sh_only or 'fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
-        if over:                                       # shadow only (above)
-            if safe: event(S, f"shadow only, +{c1:.0f}% in 1h at {coin_age_h(t):.1f}h old: {name} ({sym}) on '{topic}'")
+        if sh_only:                                    # shadow only (above)
+            if safe: event(S, f"shadow only, {sh_only}: +{c5:.0f}% 5m, +{c1:.0f}% 1h, {coin_age_h(t) if coin_age_h(t) is not None else -1:.1f}h old: {name} ({sym}) on '{topic}'")
             continue
         why = f"{'low-cap news' if low else 'fast theme'} '{topic}': {name} ({sym}) +{c5:.0f}% in 5m, +{c1:.0f}% in 1h, mcap ${t.get('mcap') or 0:,.0f}"
         fails = low_fails if low else [x for x, bad in (('mint authority on', not a.get('mintAuthorityDisabled')), ('freeze authority on', not a.get('freezeAuthorityDisabled')),

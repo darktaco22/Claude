@@ -3078,3 +3078,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fast_seen pruned to 6h (grew without bound). Harness test: young over-cap coin -> shadow only; older over-cap coin -> skipped as before;
   normal coin -> buy path unchanged. Trader restarted. CHANGELOG 12-09 09:50.
 
+## 12-09 10:48 audit
+- Watchdogs: trader running, tracker 10:31. audit.py clean; no errors in the last 300 events or status.md. Reviewed today's code
+  (fade-entry buffer, strict single-word news, over-cap shadows, fast_seen pruning): no money bugs.
+- Issue: the 09:33 over-cap shadow never fired (0 in 70 min). Root cause: fast_watch skipped every coin with no 'isVerified' field
+  (12-01 line), and Jupiter omits it on pump.fun coins: 87 of 207 listed coins, nearly every coin under a day old. 'False' passed, so it
+  was never a safety check. The fast watch (and its low-cap tier) has been blind to young coins since 12-01: youngest fast shadow or buy
+  in 8 days = 161h old. Today's young runners (jim, Clownflare, Goji, URANUS, SATOSHI, The Dwarf Planet) never reached it.
+- Fix: those coins are seen, linked and shadow-traded as 'fast new' (no real buys; under-1h coins lost -39% over 30 trades by 12-06 and
+  the age lessons avoid 1-6h / 6-24h), capped at 40 open shadows and 20 linker calls an hour, stop checks before their web calls. Real buy
+  path unchanged for listed coins. audit.py flags a day with no fast shadow under 48h old (from 23:00). Harness: field-less coin -> shadow;
+  isVerified False -> buys as before; no repeats. Trader restarted. $ impact: none directly (measurement); it opens the fast watch's main
+  target (young theme coins) to evidence. CHANGELOG 12-09 11:00.
+

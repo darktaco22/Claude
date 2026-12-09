@@ -24,6 +24,14 @@ def short_term():
     S = load('live/live_paper.json')
     if not S: return
     if S['working'] < -0.01: flag('HIGH', 'short', f"negative working cash ${S['working']:.2f}")
+    if NOW > 1796857200:                                 # audit 12-09 10:48 (+12h grace): the fast watch skipped every coin without Jupiter's
+        try:                                             # isVerified field (all young pump.fun coins); youngest fast shadow in 8 days was 161h old
+            rows = [json.loads(l) for l in open(os.path.join(HERE, 'live', 'shadow_results.jsonl')) if l.strip()][-3000:]
+            sh = list((load('live/shadow.json') or {}).values()) + [r for r in rows if NOW - r.get('t', 0) < 86400]
+            yng = [x for x in sh if str(x.get('kind', '')).startswith('fast') and NOW - x.get('t', 0) < 86400
+                   and isinstance(x.get('tags'), dict) and (x['tags'].get('coin_age_h') or 1e9) < 48]
+            if not yng: flag('MED', 'short', 'no fast-watch shadow of a coin under 48h old in 24h: is a list filter hiding young coins again?')
+        except Exception as e: flag('MED', 'short', f'cannot check young-coin fast shadows: {e}')
     T = load('live/short_trades.json') or []          # the hourly journal reads this copy (12-03: 12h stale, -13 shown vs -136 real)
     done = [t for t in S.get('trades', []) if NOW - t['t_out'] > 3600]
     if done and len(T) < min(len(done), 500): flag('MED', 'short', f"live/short_trades.json has {len(T)} trades vs {len(done)} closed over 1h ago: journal stale")
