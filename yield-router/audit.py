@@ -34,6 +34,14 @@ def short_term():
     for x in S.get('trades', []) + list(S['positions'].values()) + list((S.get('pending') or {}).values()):   # audit 12-09 19:48: a sweep link
         if 'links @' in str(x.get('why', '')) and x.get('kind') in ('trend watch', 'top story') and (x.get('t_in') or x.get('t') or 0) > 1796845500:
             flag('MED', 'short', f"{x.get('sym')} bought as {x.get('kind')} through its own viral post while the viral watch is in shadow mode")   # must stay shadow
+    try:                                                 # cycle 12-09 21:33: a 'mentions' link on a topic of everyday words only
+        import narrative_scan as NS2                     # ('the house' -> Justice For Poppy, bought 21:33, sold as a wrong match)
+        for x in S.get('trades', []) + list(S['positions'].values()):
+            m_ = re.search(r"mentions '([^']+)'", str(x.get('why', '')))
+            w_ = [w for w in m_.group(1).split() if len(w) >= 4] if m_ else []
+            if w_ and all(w in NS2.STOP for w in w_) and (x.get('t_in') or x.get('t') or 0) > 1796852000:
+                flag('MED', 'short', f"{x.get('sym')} bought on a mention of everyday words '{m_.group(1)}' (generic link)")
+    except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:

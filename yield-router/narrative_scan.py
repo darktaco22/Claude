@@ -584,7 +584,9 @@ def link_topics(text, tops):
     low = text.lower(); hits = []
     for tp in tops:
         words = [w for w in tp['topic'].split() if len(w) >= 4]
-        if words and all(re.search(rf'(?<![a-z]){re.escape(w)}', low) for w in words):
+        # cycle 12-09 21:33: a topic whose distinctive words are all everyday words ('the house' -> 'house', 'they', 'bitcoin')
+        # is no mention link: 'Justice For Poppy' (an opossum killed at a frat house) was bought on X trend 'The House'
+        if words and not all(w in STOP for w in words) and all(re.search(rf'(?<![a-z]){re.escape(w)}', low) for w in words):
             hits.append((tp, f"mentions '{tp['topic']}'")); continue
         rel = [w for w in tp.get('related', []) if re.search(rf'(?<![a-z]){re.escape(w)}', low)]
         if len(rel) >= 2: hits.append((tp, f"related words: {', '.join(rel[:3])}"))

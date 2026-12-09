@@ -3240,3 +3240,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Test: same model answers scored old vs new on 45 of today's missed runners and 40 top-traded non-runners: 3 = 3 and 10 = 10 links (the
   model wrote clean names in that run), so no false link added; the new check accepts every answer the old one did, plus the suffixed
   form. KEPT. My first test had cached 'no link' for FOMC and TOGI; those two cache rows were removed. Trader restarted.
+
+## 12-09 21:33 improvement cycle
+- Trades since 18:33: NEURALESE (narrative, AI wave 0.6) bought 20:34 $77, sold 21:35 by the 1h flat-exit test arm -$7.39; Poppy
+  bought 21:33 $77 on 'the house', sold 21:35 as a wrong theme match -$3.28 (below). Open: SLOPCORE, NIO (+11%); pending dip: Ghibli.
+  Short-term $1,534.53. Long-term: coin books $1,994.43 (+$3.04/day), carry book $1,037.01 (+$4.72/day), operator $870.23 (today
+  -$6.87; attention farm in SPCX-SOL, hedged farm ANT-USDC + ANT-SOL), experiments +$2.65 to +$11.03/day (unhedged best). Berkshire:
+  no BRK.Bx position (attention LP out since 12-02). Operator log: no churn (one hedged switch 10:00), value $860-874 all day.
+- Pools by fee per $ of TVL now: MU-USDC / ANT-USDC 0.44%/day, ZEC-USDC 0.40%, SPCX-SOL 0.30%: on the farm's $660 the difference is
+  under $1/day, below the re-centre/switch cost over 2 days, so the 4h-hold / 24h-payback rule correctly holds SPCX-SOL.
+- Segments: cap:large now 'qualifies' hold-24h-no-stop (-5.0%) while the plan rule 'buy 20% under the peak' is +1.5% (its second half
+  had no fills): kept the plan rule. Crowd phases unchanged (birth 31 / 45% won, rising 4, crowd 19 / 21%, late 7 / 57%): no gate.
+- Wrong link: 'Justice For Poppy' (Murray State opossum story) was linked to X trend 'The House' because narrative_scan.link_topics
+  needed only the topic's 4+-letter words ('house') in the coin's text: one everyday word, against the owner's rule. 309 such links in
+  snapshots since 11-30 ('bitcoin' 276 on 12-05, 'they', 'the house'); 1 real buy (Poppy). Fix: no mention link when all those words
+  are STOP words. Unit test: 'the house', 'bitcoin' no; 'andrew tate', 'fed rate decision', 'quantum' yes. Poppy sold -$3.28;
+  audit.py flags any new buy on an everyday-word mention.
+- Speed: from 20:20 the viral watch took 230-280 s a pass (12 coins x outside lookups timing out; fxtwitter answers in 0.3 s, so it is
+  the DexScreener / pump.fun lookups, not probed by hand). The whole loop ran every 5-8 min (fast watch due every 30 s). Fix: the
+  viral watch stops after 60 s of coin checks a pass; the rest go next minute. Trader restarted 21:38. Review 12-10.
+- Slow scan 20:49-21:16 (27 min, over the 15-min warning): it finished; the 21:15 audit HIGH 'last scan 60 min ago' was this.

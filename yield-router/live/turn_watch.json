@@ -1,36 +1,36 @@
 {
- "t": 1796849438,
+ "t": 1796851598,
  "market": {
   "BTC": {
-   "px": 49879.8,
-   "prev": 47481.0,
+   "px": 50167.0,
+   "prev": 47447.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.2237,
+   "vs_support": 0.2307,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1494.8,
-   "prev": 1433.6,
-   "funding": 2.71
+   "px": 1505.9,
+   "prev": 1432.1,
+   "funding": -5.45
   },
   "SOL": {
-   "px": 61.584,
-   "prev": 59.88,
-   "funding": -5.96,
+   "px": 61.866,
+   "prev": 59.94,
+   "funding": -8.18,
    "support": 51.969,
-   "vs_support": 0.185,
+   "vs_support": 0.1904,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.969
+  "mvrv": 0.975
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.969 (BTC $49,880 vs realized $51,476)"
+   "MVRV 0.975 (BTC $50,167 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -6.0%/yr"
+   "SOL funding -8.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.58 vs support $51.97 (+18.5%)"
+   "SOL $61.87 vs support $51.97 (+19.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,879.80 vs support $40,761.75 (+22.4%)"
+   "BTC $50,167.00 vs support $40,761.75 (+23.1%)"
   ]
  },
  "news": {
@@ -60,9 +60,7 @@
    "google news: The Economist asks if bitcoin is dead. Its record says otherwise: Crypto Daily",
    "google news: Dave Portnoy Buys the Bitcoin Dip: \u2018Every Time People Say Bitcoin is Dead, it Comes Back\u2019"
   ],
-  "Dip buying": [
-   "google news: Why Is Bitcoin Going Up? $632M in ETF Inflows Help"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Bitcoin Rebounds Past $50,000 as Crypto Giants Team Up Against Quantum Threats",
@@ -74,40 +72,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796565680,
-   "mvrv": 0.882,
-   "btc": 45914.0,
-   "sol": 60.642,
-   "fund_btc": 10.95,
-   "fund_sol": 0.41,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 8
-   }
-  },
-  {
-   "t": 1796566641,
-   "mvrv": 0.884,
-   "btc": 45998.0,
-   "sol": 60.745,
-   "fund_btc": 10.95,
-   "fund_sol": 4.39,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 8
-   }
-  },
   {
    "t": 1796567554,
    "mvrv": 0.892,
@@ -5533,6 +5497,43 @@
    "news": {
     "Capitulation": 2,
     "Dip buying": 1,
+    "Short squeeze / relief": 4,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796850662,
+   "mvrv": 0.976,
+   "btc": 50264.5,
+   "sol": 62.11,
+   "fund_btc": 10.95,
+   "fund_sol": -4.11,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 4,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796851598,
+   "mvrv": 0.975,
+   "btc": 50167.0,
+   "sol": 61.866,
+   "fund_btc": 10.95,
+   "fund_sol": -8.18,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
     "Short squeeze / relief": 4,
     "Bottom talk": 1
    }

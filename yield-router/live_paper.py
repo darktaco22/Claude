@@ -984,7 +984,7 @@ def fast_watch(S):
 # >= 1M-view post waives only the serial-launcher check, owner rule), still-rising momentum (5m up, net buyers, 1h
 # under +300%), the short-term lessons, own slots (3), 4% size, -25% stop, 12% trail. Every viral find is shadow-
 # traded too, so the decision journal learns whether these pay.
-VIRAL = dict(every=60, per_cycle=12, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
+VIRAL = dict(every=60, per_cycle=12, budget_s=60, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
              max_post_age_h=72,   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
              run_1h=30.0, run_views=5e6,   # mega-viral (>= 5M views) coins on a fresh run (+30% 1h) buy as second waves (owner 12-02)
              live=False)          # owner 12-02: shadow mode until it learns (0/4 real buys, all late entries): real buys only for
@@ -1164,7 +1164,11 @@ def viral_watch(S):
             and (t.get('symbol') or '').upper() not in ('SOL', 'USDC', 'USDT', 'WSOL')
             and ((t.get('stats1h') or {}).get('priceChange') or 0) > 0]
     todo.sort(key=lambda x: (x[0] not in seen, -((x[1].get('stats1h') or {}).get('priceChange') or 0)))   # known viral coins on a fresh run first
+    t_loop = now()
     for m, t in todo[:VIRAL['per_cycle']]:
+        if now() - t_loop > VIRAL['budget_s']:           # cycle 12-09 21:33: 20:20-21:14 the viral watch took 230-280s a pass (web calls
+            S['viral_budget_hits'] = S.get('viral_budget_hits', 0) + 1   # timing out), so the 30 s fast watch ran every 5-8 min.
+            break                                         # Coins not reached stay unseen and are looked at next minute.
         _guard_tick()                                     # audit 12-05 10:48: viral watch alone took 33s; stops checked mid-step
         seen[m] = t0
         posts = linked_posts(m, t)
