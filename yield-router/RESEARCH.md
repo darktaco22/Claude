@@ -2915,3 +2915,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   by one shared word.
 - Trades since 20:03: NEURALESE (trend watch, AI wave) bought 21:24, stopped 21:49 -$16.55. Today 10 closed, 1 won, -$95.52. No pool spikes;
   both 5-min farms in lending all evening (day lock). Long-term books today +$22.62 (carry book +$12.20). Tracker ran 22:50: no dispatch.
+
+## 12-09 00:33 improvement cycle
+- Trader restarted twice: container restart 23:48 (state intact, $1,543.55), then 00:45 with the change below. No trades since 21:40
+  (NEURALESE -$16.55). 12-08 final: short-term 10 closed, 1 won, -$95.52; long-term books +$18.24 (carry +13.08, unhedged_park +5.89,
+  fast_switch +2.62, unhedged_multi +1.61, trend_lp +0.53, spread3 -1.19, operator -1.91, unhedged -2.39); coin books +$15.66 net of the
+  $750 deposit. Tracker ran 00:03.
+- Why the short-term trader loses (owner asked 12-08 22:00): 130 trades, 50 won, -$200. 59 stop-losses -$645 (median fill -26% vs a -20%
+  stop: ~$150 lost to the gap) vs 37 trailing-stop wins +$494. By path: trend watch 59 trades -$104.82, top story 5 -$63.05, viral 4 -$36.99,
+  fast 10 -$29.24, second wave 6 -$24.17; NIO +$36.68, narrative +$16.93, low cap +$4.65.
+- Trend watch in detail: only 12-03 won (+$79.83, GROKAMI +$88); 12-04 on: 36 trades, 9 won, -$180.83. Narrative strength doesn't help
+  (2/3+: 9 trades, 1 won, -$59.58; 1/3: 50 trades -$45.24), nor entry (signal 23 -$50.20, dip 15 -$56.91: dip stops filled -30% to -48%),
+  nor source (scan-topic 27 -$71.72, sweep/launch-linked 32 -$33.10). Shadows (98): every variant negative in both halves; at the signal
+  -10.4%, 20% under the peak -3.9%. DECIDED (standing approval): trend-watch real buys only where a lesson favours them; the rest shadow-
+  traded (tw_paused); harness-tested (learning -> shadow, favour -> buy, top story unaffected). Review 12-12.
+- Checked and NOT changed: strict trend watch (2/3+) would keep the worse trades (above). Entry A/B (all kinds): signal 40 -$60.20 (30% won),
+  dip 20 -$58.16 (45% won); shadows favour 20%-under-peak for fast (+3.6% vs -5.4% at the signal, both halves, n=113) and second wave
+  (+12.8%, n=15): next candidate once the dip arm's stop gaps are understood.
+- Runners: 236 missed rows on 12-08. The 23:03 lab fix linked 401K9 (+1,489%) at 23:48; the linker found Clownflare (+2,474%, Cloudflare
+  pun) and Cloudfart; 'Universal epic income' coins (UEI, EPIC UBI +1,710%) via news. Crowd phases unchanged (birth 31 -$46.55 45% won;
+  rising 4 -$20.84; crowd 19 -$127.95 21% won, gated; late 7 +$11.18).
+- Long-term now: operator $879.21 (5-min farm $664.12 in lending), carry book $1,031.58 (+$4.54/day), unhedged $1,062.02, unhedged_park
+  $1,030.25, fast_switch $1,028.76, trend_lp $1,019.84, spread3 $1,017.70, unhedged_multi $1,001.61; wallets $996.34 / $995.83. No
+  pool spikes; no Berkshire position.

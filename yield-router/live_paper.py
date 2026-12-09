@@ -493,7 +493,11 @@ def viral_views(mint, t):
 # Jupiter's top lists or a 20-min scan) and bought on fresh momentum, first run or second: +3% in 5 min or +5% in 1h with
 # net buyers, normal rug checks for their size. Kind 'top story', 3 slots, 5% size (x1.5 for a 3/3 narrative), -20% stop,
 # 12% trail, 24h, 30 s checks; the learners track the kind.
-LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24)
+LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24,
+            tw_live=False)   # cycle 12-09 00:33: trend-watch real buys only where a lesson favours them; the rest are shadow-traded (tag
+                             # tw_paused). Real trend watch lost every day since 12-04 (36 trades, 9 won, -$180.83; 59 trades -$104.82 in all)
+                             # and its 98 finished shadows lose under every entry/exit variant in both halves (at the signal -10.4%, best
+                             # 20% under the peak -3.9%). Resume when its shadows show a variant or subset positive in both halves (>= 20).
 
 
 _SWEEP_LINK = {}
@@ -700,6 +704,14 @@ def lead_watch(S):
                 import shadow                          # +1,658%, QI, PQB skipped by the coin-age lesson while the story was young)
                 if SH is not None and m not in SH and shadow_room(kind):
                     shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, lesson_blocked=True)), buy_fill(m, 50))
+            except Exception: pass
+            continue
+        if kind == 'trend watch' and not LEAD['tw_live'] and v != 'favour':   # paused (see LEAD): measured, not bought
+            try:
+                import shadow
+                if SH is not None and m not in SH and shadow_room(kind):
+                    event(S, f'shadow only {why}: trend watch paused (12-09: -$181 over 36 trades since 12-04) unless a lesson favours it')
+                    shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, tw_paused=True)), buy_fill(m, 50))
             except Exception: pass
             continue
         if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue

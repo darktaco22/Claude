@@ -312,3 +312,6 @@ updates. But clearly if a change isn't working, you should be able to tweak it y
 - 12-08 changes applied under this approval: 5-min farms hold 4h before a voluntary switch/rotation and judge payback on the 24h
   fee pace (12-07: 7 switches, -$48.81 on $2.35 fees); operator trend longs + rotation shorts paused; a coin stopped out twice in
   24h is blocked for 24h; 'everything'-type topics need one shared story. spread3's bigger share is decided at the 12-08 week review.
+- 12-09 00:45 (under this approval): trend-watch real buys only when a short-term lesson favours them; the rest are shadow-traded
+  (tag tw_paused). It lost every day since 12-04 (36 trades -$181) and every shadow variant loses. Resume when its shadows show a
+  variant or subset positive in both halves (>= 20 signals). CHANGELOG 12-09 00:45.
