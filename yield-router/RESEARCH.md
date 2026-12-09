@@ -3017,3 +3017,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Chicago Bears Yuri era), which now reach the meme slots. Check: false links 13 -> 11 (JUP, JLP gone; stems 63 -> 44). The stale KYM
   topics never fed a caught runner (0 sweep links) and their 9 trades lost -$12.16 (Huss x5, MUTTS, paws, INFINITE x2), shadows -9.7%.
 - Left: SATS -> 'laura sats' (Polymarket dispute; 'sats' = satoshi) is borderline; watch it.
+
+## 12-09 06:33 improvement cycle
+- Trades since 03:33: none (SLOPCORE low-cap still open, -5%). Value $1,539. Container restarts at ~04:37 and ~05:40 stopped the trader;
+  relaunched each time from saved state. Tracker ran 05:40 (no dispatch).
+- Shadows 558 finished; segments unchanged (cap rules in plan.json match). Crowd phases unchanged (birth 31 -$46.55; rising 4 -$20.84;
+  crowd 19 -$127.95; late 7 +$11.18).
+- Long-term (05:00): coin books $1,971.18; operator $871.45 (12-09 +$0.54); carry book $1,032.52 (+$4.54/day); experiments unhedged
+  +$8.16/day, fast_switch +$4.14, unhedged_park +$3.77, spread3 +$2.54, trend_lp +$1.79 (lending). BRK.Bx: no position (out since 12-02).
+- Operator adjustment check: the 5-min attention farm made 3 entries today, all lost (-$9.87): ANT-USDC 01:00-01:07 -$1.96, ANT-USDC
+  01:07-01:38 -$1.88, ZEC-USDC 01:38-05:12 -$6.04, all exited 'trading fading'; fast-farm twin the same, -$14.11. The first was entered
+  with its last hour at 31% of the 24h pace, i.e. already meeting half of the fade exit, and sold 7 min later. Fix: fade books skip
+  pools for which fading(c) is true at entry (dry run LO.run on a state copy: ok). The learner already blocks the losing entry
+  buckets (spike|story 28 decisions -$45.53, fading|no story, steady|no story, spike|no story: avoid); today's entries were in
+  'fading|story' (27 decisions +$155.16, learning) and 'steady|story'.
+- Change: carry_variants.step fade-entry guard (CHANGELOG 12-09 06:50). Trader restarted.

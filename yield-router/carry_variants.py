@@ -341,6 +341,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
+            and not (V.get('fade') and fading(c))   # cycle 12-09 06:33: never enter a pool the fade exit would sell next step (ANT-USDC 01:00, out 01:07)
             and not (sol_dn and sol_paired(c))] \
         if not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
