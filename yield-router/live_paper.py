@@ -574,7 +574,7 @@ def runner_sweep(S):
         if topic: why = f"named after trending topic '{topic}'"
         if not topic:
             v = story_match(S, m, t)
-            if v: topic = f"viral story: @{v['author']}"; why = f"named after @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
+            if v: topic = f"viral story: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
             for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
@@ -1079,14 +1079,19 @@ def social_terms(m):
     return list(dict.fromkeys(filter(None, out)))
 
 
-def remember_story(S, post):
+def remember_story(S, post, mint=None):
     """Keep each viral post (>= the viral bar, <= 72h old) for 24h so copies named after it are linked later."""
     st = S.setdefault('viral_stories', {}); t0 = now()
     for k in [k for k, v in st.items() if t0 - v['t'] > 86400]: del st[k]
     h = re.sub(r'(hq|news|official|tv|updates?)$', '', (post.get('author') or '').lower())
     words = [w for w in re.findall(r'[a-z]{4,}', (post.get('text') or '').lower()) if w not in STORY_SKIP][:12]
-    st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, author=post.get('author'), text=(post.get('text') or '')[:120],
-                                        views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url')))
+    v = st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, author=post.get('author'), text=(post.get('text') or '')[:120],
+                                            views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url')))
+    # cycle 12-09 18:33: remember the coins that link this post themselves, so the runner sweep counts them as linked
+    # (TAXRICH +1694% linked @NYCMayor's 2.2M-view 'tax the rich' post, found by this watch at 18:19, logged missed at 18:20)
+    try: age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(post['created']).timestamp()) / 3600
+    except Exception: age = None
+    if mint and (age is None or age <= VIRAL['max_post_age_h']) and mint not in v.setdefault('mints', []): v['mints'] = (v['mints'] + [mint])[-20:]
 
 
 def story_match(S, m, t):
@@ -1095,6 +1100,8 @@ def story_match(S, m, t):
     flat = re.sub(r'[^a-z0-9]', '', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower())
     nw = set(re.findall(r'[a-z]{4,}', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower()))
     terms = None
+    for v in (S.get('viral_stories') or {}).values():
+        if m in (v.get('mints') or ()): return v       # the coin links this viral post itself (cycle 12-09 18:33)
     for v in sorted((S.get('viral_stories') or {}).values(), key=lambda v: -(v.get('views') or 0)):
         h = v.get('handle') or ''
         if len(h) >= 5:
@@ -1159,7 +1166,7 @@ def viral_watch(S):
         seen[m] = t0
         posts = linked_posts(m, t)
         best = max(posts, key=lambda w: (w.get('views') or 0, w.get('likes') or 0), default=None)
-        if best and ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']): remember_story(S, best)
+        if best and ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes']): remember_story(S, best, m)
         elif not best:                                 # no post linked: named after a viral story we saw? (12-02 ishoespeed / IShowSpeed brand post)
             best = story_match(S, m, t)
             if best: best = dict(best, text=f"[named after] {best['text']}")

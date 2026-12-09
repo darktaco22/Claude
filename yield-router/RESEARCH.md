@@ -3204,3 +3204,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - False links: 17 of 40 top-traded, all defensible (TTWO -> gta 6 is Take-Two, GTA's publisher; STONK -> gamestop is the stonks meme).
   TTWO (Take-Two xStock) has no Meteora pool among the 23 candidates, so there is nothing for the farms to farm on the GTA story.
 - No change this lab: the misses are safety floors, viral shadow mode or no story. The finder's fix today was the 15:38 GTA one.
+
+## 12-09 18:33 improvement cycle
+- Trades since 15:33: none. Open SLOPCORE (low cap) and NIO; dips pending: three, Ghibli. Short-term $1,539.78 (net of deposits -$210.22),
+  today 1 closed trade -$2.10. Coin books $1,992.38 (+$2.84/day); farms op_attention $661.92 / fast_farm $927.08, both SPCX-SOL.
+- Late runners since 17:00 were all linked in time and all blocked by the owner's safety checks (kept): Anthropic +1608% (liquidity
+  $4.6k < $5k, top holders 70%, organic $5), QBTC +2101% ('quantum'; top holders 71%, organic $0), Starknet +380% (organic $0),
+  SAH 'STOP ASIAN HATE' +533% (viral post shadow + trend watch; organic $61, then -89%, liquidity $1.6k), TAXRICH +1694% (@NYCMayor
+  'tax the rich' 2.2M views; liquidity $4.8k, top holders 68%). fast_replay: only ALM in its set (no theme match at the time).
+- Fix: the runner sweep did not know the viral watch's own finds. 57 of 978 sweep 'misses' since 12-06 were coins the viral watch
+  had already found; 7 linked a viral-bar post <= 72h old (TAXRICH found 18:19, logged missed 18:20). remember_story now keeps the
+  mints that link each viral post (post <= 72h) and story_match checks them first; the sweep logs 'links @author's viral post'.
+  Dry run on a copy of the state: TAXRICH -> @NYCMayor; 9-day-old post stores no mint; unrelated coin -> none. Safety unchanged.
+  CHANGELOG 12-09 18:40, review 12-12.
+- Crowd phases unchanged (birth 31 / -$46.55, rising 4 / -$20.84, crowd 19 / -$127.95, late 7 / +$11.18): no new gate.
