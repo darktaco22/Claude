@@ -1,14 +1,39 @@
 {
- "t": 1796818659.3253033,
+ "t": 1796829791.8310847,
  "events": [
   {
-   "topic": "Gus Genetti celebration",
-   "event": "Celebration of life at Genetti Hotel, Wilkes-Barre",
+   "topic": "Federal Reserve decision",
+   "event": "Fed interest rate decision announced",
    "date": "2026-12-09"
   },
   {
-   "topic": "Kida Kira Braveheart",
-   "event": "Celebration of life at Johnson Mortuary and Desert Lawn",
+   "topic": "Gus Genetti celebration",
+   "event": "Celebration of life at Genetti Hotel",
+   "date": "2026-12-09"
+  },
+  {
+   "topic": "US government funding vote",
+   "event": "House vote on spending bill averting shutdown",
+   "date": "2026-12-09"
+  },
+  {
+   "topic": "Bad Day streaming release",
+   "event": "Cameron Diaz's Bad Day releases on OTT",
+   "date": "2026-12-11"
+  },
+  {
+   "topic": "US government shutdown",
+   "event": "Funding lapse begins if no deal passes",
+   "date": "2026-12-12"
+  },
+  {
+   "topic": "Sara Duterte impeachment",
+   "event": "Impeachment trial verdict expected possibly",
+   "date": "2026-12-16"
+  },
+  {
+   "topic": "Kida Kira Braveheart service",
+   "event": "Celebration of life at Desert Lawn",
    "date": "2026-12-18"
   }
  ]

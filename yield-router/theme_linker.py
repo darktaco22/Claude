@@ -80,6 +80,9 @@ def stems(topics):
     for t in topics:                                              # lab 12-09 11:03: a multi-word topic's whole phrase always matches
         ph = ' '.join(re.findall(r'[a-z0-9]+', t.lower()))
         if ' ' in ph and len(ph) >= 6: out.setdefault('~' + ph, t)
+    for t in topics:                                              # cycle 12-09 15:33: a numbered title ('gta 6') matches its acronym exactly
+        m = re.fullmatch(r'([a-z]{3,5}) [0-9]{1,2}', t.lower().strip())   # ('$GTA6 Coin', 'GTAVI', 'GTA' -> 'gta 6')
+        if m: out.setdefault('=' + m.group(1), t)
     for t in topics:                                              # cycle 12-08 18:33: code-like topics ('401k') match the exact word
         for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', t.lower()): out.setdefault('=' + w, t)
     return out

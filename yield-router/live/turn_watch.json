@@ -1,44 +1,44 @@
 {
- "t": 1796829110,
+ "t": 1796830050,
  "market": {
   "BTC": {
-   "px": 50584.0,
-   "prev": 46723.0,
-   "funding": -14.44,
+   "px": 50741.0,
+   "prev": 46676.0,
+   "funding": -15.18,
    "support": 40761.75,
-   "vs_support": 0.241,
+   "vs_support": 0.2448,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1529.3,
-   "prev": 1418.3,
-   "funding": -0.31
+   "px": 1528.6,
+   "prev": 1415.2,
+   "funding": -5.44
   },
   "SOL": {
-   "px": 62.848,
-   "prev": 58.87,
-   "funding": -8.34,
+   "px": 62.635,
+   "prev": 58.714,
+   "funding": -9.92,
    "support": 51.969,
-   "vs_support": 0.2093,
+   "vs_support": 0.2052,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.983
+  "mvrv": 0.986
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.983 (BTC $50,584 vs realized $51,476)"
+   "MVRV 0.986 (BTC $50,741 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -14.4%/yr"
+   "BTC funding -15.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -8.3%/yr"
+   "SOL funding -9.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.85 vs support $51.97 (+20.9%)"
+   "SOL $62.63 vs support $51.97 (+20.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,584.00 vs support $40,761.75 (+24.1%)"
+   "BTC $50,741.00 vs support $40,761.75 (+24.5%)"
   ]
  },
  "news": {
@@ -58,35 +58,21 @@
    "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows",
    "google news: Bitcoin Recaptures $48K Ahead Of Fed Rate Decision: Analyst Cautions Kevin Warsh \u2018May Not Be Dovish Enough\u2019 To Bring Rate Hike Expectations "
   ],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: November home sales plunge nearly 15%, even as prices finally fall"
+  ],
   "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Quantum Computing Study Cuts Bitcoin Key-Recovery Estimate to 21 Seconds",
    "google news: Bitcoin likely hit cycle low in last week's selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
-   "google news: Galaxy Digital Stock Gains as Bitcoin Bounces Back Above $49,000"
+   "google news: Galaxy Digital Stock Gains as Bitcoin Bounces Back Above $49,000",
+   "google news: Bitcoin Rebounds Toward $50,000, Squeezing Short Sellers as Quantum Fears Ease"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796545953,
-   "mvrv": 0.844,
-   "btc": 43949.0,
-   "sol": 59.1273,
-   "fund_btc": 10.95,
-   "fund_sol": 9.16,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 5,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796546919,
    "mvrv": 0.846,
@@ -5460,6 +5446,26 @@
    "news": {
     "Fed pivot": 2,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796830050,
+   "mvrv": 0.986,
+   "btc": 50741.0,
+   "sol": 62.635,
+   "fund_btc": -15.18,
+   "fund_sol": -9.92,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Inflation cooling": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]

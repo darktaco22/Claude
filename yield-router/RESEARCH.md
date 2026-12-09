@@ -3154,3 +3154,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   The first live A/B looked like a big change (Microsoft #1 -> gone). It was an artifact: the second run in a process sees a different
   common-word list. Run fairly (old first), the top 40 differs by 1 topic, with 25 duplicate counts skipped.
   Kept as a scoring bug fix: no runner was gained or lost today; review on 12-12. The trader was restarted.
+
+## 12-09 15:33 improvement cycle
+- Trades since 12:33: NIO bought at 15:18 ($77; SOL -1.0% in 15 min, the owner's SOL-down rule). Open: SLOPCORE (low-cap, since 12:14) and NIO.
+  Waiting for a dip: three.ws and Ghiblification (low-cap, 'AI wave'). Today short-term closed 1 trade (-$2.10). Tracker ran 15:25.
+- Long-term (status 15:00): coin books $1,994.23 (+$3.11/day); operator $871.61 (today -$8.25; attention farm in SPCX-SOL + SOL short);
+  carry book $1,033.41 (today +$3.08, ANT-USDC hedged); experiments: unhedged +$11.17/day, unhedged_park +$6.92, trend_lp +$4.58,
+  fast_switch +$4.45, spread3 +$2.54, unhedged_multi +$31.99/day over 2 days. No Berkshire position; SOL $62.4, below its averages.
+- Crowd phases unchanged since 12:33 (no closed buys): birth n=31 -$46.55 45% won; rising n=4 -$20.84; crowd n=19 -$127.95 21% (skipped by
+  FRESH); late n=7 +$11.18 57%. No new gate.
+- Missed runners since 14:00: TwoStrangers +9,278% (no story; the Broadway show 'Two Strangers' tour news is from 12-08 and generic), JOSE
+  (viral, shadowed), Pumpball, BURNOUT, and the GTA coins. Sweep linked QC (+2,204%, 'quantum', 0.3h old: young shadow), PQC, BITCAT, Rockstar
+  (+800%, coin-first news at 15:32, late). fast_replay: theme gate $0; without a gate +$1,988.90, almost all TWO (no theme; owner rule).
+- Main find: GTA VI came out today (100 Google News stories in 24h, critic reviews, 16 gaming-press headlines, IGN / Variety pieces,
+  Wikipedia's 'Grand Theft Auto VI') and the finder had no GTA topic. Root cause: phrases() drops 3-letter words ('gta') and never reads
+  numbers or Roman numerals, so 'GTA 6', 'GTA VI' and 'Grand Theft Auto VI' never formed a topic or combined their sources.
+- Fix: narrative_scan.sequels turns an acronym or a 2-4 word Title-Case name followed by a number / Roman numeral into one topic ('gta 6';
+  ordinary text like 'Top 10', 'Windows 11', 'Stage 2' or 'PJ 2.1' is untouched in tests), and theme_linker.stems adds an exact acronym stem
+  ('=gta'). On today's feeds 'gta 6' ranks #12 (score 12; gaming, entertainment, search). All 5 GTA runners in the missed log link instantly
+  ($GTA6 Coin x2, GTA 6, GTAVI, GTA 7 VII). False-link check: 16 of 40 top-traded, all defensible (new: VCITY Vice City Estates, TTWO Take-Two;
+  the rest are tickers of topics in this hour's list). Trader restarted. CHANGELOG 12-09 15:45, review 12-12.

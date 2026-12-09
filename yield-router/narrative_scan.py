@@ -53,6 +53,22 @@ breaking exclusive update updates latest official officially new news report rep
 MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSOL', 'MSOL', 'JUPSOL', 'XBTC', 'ZBTC'}
 
 
+ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10, 'xi': 11, 'xii': 12, 'xiii': 13, 'xiv': 14, 'xv': 15}
+
+
+def sequels(text):
+    """Numbered titles as one topic: an acronym or a Title-Case name of 2-4 words followed by a number (1-2 digits) or a Roman
+    numeral -> '<initials> <n>' ('GTA 6', 'GTA VI', 'Grand Theft Auto VI' -> 'gta 6'; 'Final Fantasy VII' -> 'ff 7')."""
+    out = []
+    for m in re.finditer(r"(?<![\w$])((?:[A-Z][a-z]+\s){2,4}|[A-Z]{2,5}\s?)(\d{1,2}|[IVX]{1,4})(?![\w.])", text):
+        name, num = m.group(1).split(), m.group(2)
+        if num.isalpha() and num.lower() not in ROMAN: continue
+        if len(name) > 1 and any(w.lower() in STOP for w in name): continue
+        acr = name[0].lower() if len(name) == 1 else ''.join(w[0] for w in name).lower()
+        if len(acr) >= 2: out.append(f"{acr} {num if num.isdigit() else ROMAN[num.lower()]}")
+    return out
+
+
 def phrases(text):
     """Capitalized words and 2-word names from a headline/post, lowercased; numbers and stopwords dropped."""
     out = []
@@ -66,6 +82,8 @@ def phrases(text):
     for w in words:                      # trend lab 12-03: sentence-case headlines hide the story in hyphenated words
         if '-' in w:                     # ('post-quantum', 'quantum-safe', 'quantum-resistant' -> 'quantum'; NSA story missed)
             out += [x for x in w.lower().strip("'-").split('-') if len(x) >= 5 and x not in STOP and x not in COMMON]
+    out += sequels(text)                 # cycle 12-09 15:33: 'GTA 6', 'GTA VI', 'Grand Theft Auto VI' -> 'gta 6' (release day: 16 gaming
+                                         # headlines, IGN, Wikipedia #1 page; 'gta' is 3 letters and the number was dropped, so no topic)
     out += [a + b for a, b in re.findall(r"(?<![\w$.])(\d{3})\(([a-z])\)", text)]   # cycle 12-08 18:33: '401(k)' -> '401k' (DOL crypto-in-401(k)
     return set(out)                                                                  # rule: 3 Telegram posts + CoinDesk, '401k' coins +1,551%; digit-led words were dropped)
 
