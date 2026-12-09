@@ -3128,3 +3128,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   counted against the shared 'other' room (145/150), which starved fast / narrative / trend-watch shadows. Young coins now have
   their own room (60), unthemed ones are capped at 15, and themed young coins always get in. Tested on the live shadow book;
   trader restarted. CHANGELOG 12-09 12:40.
+
+## 12-09 13:48 audit
+- Clean. audit.py: no issues. The trader has run since 12:35 with no errors in the last 300 events, and status.md shows no errors.
+  The tracker last ran at 12:58, so no dispatch was needed.
+- Reviewed the code changed since the 10:48 audit: the 11:07 stems, the 12:15 re-buy block and the 12:36 young-coin shadow room.
+  Every buy path now applies blocked_rebuy: narrative and second wave (scan), runner (via the scan's candidates), lead / trend
+  watch, viral, fast and low-cap. A dip fill can't skip it, because open_pos refuses a coin that has an open position or a pending
+  dip fill. NIO is exempt by design. The young-coin room counts apart from the shared and viral rooms, as intended. State keys stay
+  bounded: viral_seen and fast/over seen are pruned at 6h, and the events list is capped at 500. $ impact: none.
