@@ -3260,3 +3260,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the DexScreener / pump.fun lookups, not probed by hand). The whole loop ran every 5-8 min (fast watch due every 30 s). Fix: the
   viral watch stops after 60 s of coin checks a pass; the rest go next minute. Trader restarted 21:38. Review 12-10.
 - Slow scan 20:49-21:16 (27 min, over the 15-min warning): it finished; the 21:15 audit HIGH 'last scan 60 min ago' was this.
+
+## 12-09 22:48 audit
+- Watchdogs: trader running; tracker ran 22:07. audit.py: 2 MED, both already handled: (1) Poppy 'the house' (the new 21:33 check
+  flagged the trade that was already sold as a wrong match; the check now skips trades closed as 'wrong ...'); (2) the 21:04 slow scan
+  (finished 21:16; same 20:20-21:15 window in which outside lookups were slow, while the scan was busy with DexScreener searches;
+  it runs on its own thread, and the viral watch is now capped at 60 s a pass).
+- Code review of the 20:09 linker change (answer_topic: suffix / case / quotes, confidence parse) and the 21:38 changes (everyday-word
+  mention links, viral time cap): no money bugs. No slow loop since 21:14; viral cap not needed yet (0 hits). Events: no other errors.
+  $0 impact. Audit clean otherwise.
