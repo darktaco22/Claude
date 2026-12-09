@@ -54,3 +54,15 @@ consistently bring in money." A decision kind earns more money only after severa
 - Worst: fast farm (5 min) -$64.64 and operator attention -$39.48 (both sat in ANT-USDC while fees faded; the price drop beat the fees); unhedged_park -$40.43 (unhedged LP in a falling pool).
 - Short-term: 8 closed, 4 won, -$15.96. Four stop/time losses of about -$9.5 each (BRO, Lucy, SC, QST) against three NIO wins.
 - Lesson: NIO (SOL-down coin) is the most consistent short-term kind (6 wins from 6 closed, all trailing stops). Not enough distinct days or stories yet to size it up. The 5-min farms lose on falling pools, a pattern across 6 days (fast farm up 1/6 days).
+
+## 2026-12-08 (daily review 12-09 01:24)
+- Best: VAULT trend watch +$11.99 (+35% trailing stop); unhedged and unhedged_park ANT-USDC LP +$7.60 / +$7.33 (1h on the ANT fee spike, then a
+  switch to the bigger ANT pool); fast farm MU-USDC LP +$2.79 (2.1h, left when fees fell under 3x lending).
+- Worst: short-term stop-losses ca -$17.40 (stop filled -26%), NEURALESE -$16.55, PsyopAnime -$16.22 (low cap, -30%); unhedged_park ANT-USDC
+  -$13.80 (held 10h, $5.96 fees did not cover the price drop).
+- Day: 31 closed decisions, -$123.57; short-term 10 closed, 1 won, -$95.52; long-term books +$18.24 (carry book +$13.08).
+- Consistency, last 7 days: carry book, fast_switch, spread3 up 5/7 (+$25.78, +$32.24, +$16.14); unhedged +$27.10 but up 1/7; operator 2/7
+  (-$62.48); 5-min farms 2/7 and 4/7 (both negative); short-term 2/7 (-$201).
+- Lesson: hedged fee books (carry, fast_switch, spread3) are the steady earners; unhedged books win big on a few days and give it back.
+  Trend watch lost every day since 12-04 (36 trades -$181): real buys paused 12-09 00:45 unless a lesson favours them (shadows continue).
+  spread3 week review: 2 down days of 8 (worst -$6.64, -$1.19 on 12-08), so no bigger share yet (needs a full week never down).

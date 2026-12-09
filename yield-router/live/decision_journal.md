@@ -1,46 +1,60 @@
-# Decision journal (updated 12-08 01:24 UTC)
+# Decision journal (updated 12-09 01:24 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-08): $ per book
+## Today (2026-12-09): $ per book
 
 | Book | $ today |
 |---|---|
-| fast farm (5 min) | +0.02 |
-| operator attention (5 min) | +0.01 |
+| experiment fast_switch | +0.36 |
+| carry book | +0.18 |
+| experiment spread3 | +0.12 |
+| experiment trend_lp | +0.00 |
+| experiment unhedged_multi | +0.00 |
+| operator (all) | -0.21 |
+| experiment unhedged_park | -1.37 |
+| experiment unhedged | -1.59 |
+| operator attention (5 min) | -2.89 |
+| fast farm (5 min) | -4.13 |
 
 ## Today's closed decisions, best first
 
-- -1.80  operator attention (5 min): SPCX-SOL LP + SOL short held 1.7h, fees +0.08 (exit: trading fading (last hour 27% of the 24h pace))
-- -2.91  fast farm (5 min): SPCX-SOL LP + SOL short held 1.7h, fees +0.11 (exit: trading fading (last hour 27% of the 24h pace))
+- +2.73  experiment unhedged_multi: ZEC-USDC LP (unhedged) held 11.0h, fees +0.34 (exit: day profit lock (day +$3.12 vs best +$8.05))
+- -0.10  experiment unhedged_multi: ANT-USDC LP (unhedged) held 11.0h, fees +4.55 (exit: day profit lock (day +$3.12 vs best +$8.05))
+- -0.48  experiment unhedged_multi: SOL-USDC LP (unhedged) held 11.0h, fees +0.38 (exit: day profit lock (day +$3.12 vs best +$8.05))
+- -0.55  experiment unhedged_multi: SOL-HYPE LP (unhedged) held 11.0h, fees +0.25 (exit: day profit lock (day +$3.12 vs best +$8.05))
+- -1.96  operator attention (5 min): ANT-USDC LP (unhedged) held 0.1h, fees +0.02 (exit: trading fading (last hour 33% of the 24h pace))
+- -2.80  fast farm (5 min): ANT-USDC LP (unhedged) held 0.1h, fees +0.03 (exit: trading fading (last hour 33% of the 24h pace))
 
 ## Open now (unrealized, best first)
 
-- +18.28  operator trades: zone short SOL
-- +2.54  experiment spread3: ANT-USDC for 11.4h, fees so far +3.33
-- +2.35  experiment fast_switch: ANT-USDC for 10.4h, fees so far +4.55
-- +0.32  operator hedged: ANT-USDC for 11.4h, fees so far +0.42
-- -0.08  operator hedged: ANT-USDC for 2.4h, fees so far +0.01
-- -0.53  experiment spread3: SOL-HYPE for 5.4h, fees so far +0.13
-- -0.61  experiment spread3: ANT-USDC for 2.4h, fees so far +0.06
-- -2.85  operator attention (5 min): MU-USDC for 0.6h, fees so far +0.01
-- -4.08  fast farm (5 min): MU-USDC for 0.6h, fees so far +0.02
-- -15.72  experiment unhedged_park: ANT-USDC for 10.4h, fees so far +5.78
+- +16.23  operator trades: zone short SOL
+- +9.61  experiment fast_switch: ANT-USDC for 23.4h, fees so far +11.65
+- +6.56  experiment spread3: ANT-USDC for 35.4h, fees so far +7.43
+- +0.83  operator hedged: ANT-USDC for 35.4h, fees so far +0.94
+- -0.07  operator hedged: SOL-HYPE for 3.4h, fees so far +0.01
+- -0.55  experiment spread3: SOL-HYPE for 4.4h, fees so far +0.11
+- -0.57  experiment spread3: SOL-USDC for 3.4h, fees so far +0.09
+- -0.93  operator attention (5 min): ANT-USDC for 0.3h, fees so far +0.02
+- -1.33  fast farm (5 min): ANT-USDC for 0.3h, fees so far +0.03
+- -1.55  experiment unhedged_park: ANT-USDC for 0.4h
+- -1.59  experiment unhedged: ANT-USDC for 0.4h
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 6 | +64.41 | +10.73 | 2/6 | -12.94 |
-| experiment unhedged_park | 6 | +27.52 | +4.59 | 2/6 | -40.43 |
-| experiment fast_switch | 6 | +26.14 | +4.36 | 3/6 | -12.92 |
-| experiment trend_lp | 6 | +19.29 | +3.21 | 3/6 | -14.50 |
-| experiment spread3 | 6 | +18.90 | +3.15 | 5/6 | -6.64 |
-| carry book | 6 | +18.50 | +3.08 | 4/6 | -11.16 |
-| operator attention (5 min) | 7 | -30.33 | -4.33 | 4/7 | -45.03 |
-| fast farm (5 min) | 7 | -76.78 | -10.97 | 2/7 | -72.90 |
-| operator (all) | 6 | -86.27 | -14.38 | 2/6 | -39.27 |
-| short-term (closed trades) | 7 | -104.49 | -14.93 | 3/7 | -136.29 |
+| experiment unhedged | 8 | +60.43 | +7.55 | 2/8 | -12.94 |
+| experiment unhedged_park | 8 | +32.04 | +4.00 | 3/8 | -40.43 |
+| carry book | 8 | +31.76 | +3.97 | 6/8 | -11.16 |
+| experiment fast_switch | 8 | +29.12 | +3.64 | 5/8 | -12.92 |
+| experiment trend_lp | 8 | +19.82 | +2.48 | 4/8 | -14.50 |
+| experiment spread3 | 8 | +17.83 | +2.23 | 6/8 | -6.64 |
+| experiment unhedged_multi | 2 | +1.61 | +0.81 | 1/2 | +0.00 |
+| operator attention (5 min) | 8 | -28.31 | -3.54 | 4/8 | -45.03 |
+| fast farm (5 min) | 8 | -73.92 | -9.24 | 2/8 | -72.90 |
+| operator (all) | 8 | -88.39 | -11.05 | 2/8 | -39.27 |
+| short-term (closed trades) | 8 | -200.01 | -25.00 | 3/8 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
 
@@ -48,14 +62,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 |---|---|---|---|---|
 | short-term: (trend watch), exit 'trailing stop +135%' | 1 | 1/1 | +88.15 | +88.15 |
 | experiment trend_lp: LP (unhedged), exit 'fees fading' | 7 | 4/7 | +68.53 | +9.79 |
+| experiment unhedged: LP (unhedged), exit 'switched' | 4 | 4/4 | +41.59 | +10.40 |
 | short-term: (trend watch), exit 'trailing stop +41%' | 1 | 1/1 | +34.55 | +34.55 |
-| experiment unhedged: LP (unhedged), exit 'switched' | 3 | 3/3 | +33.99 | +11.33 |
-| experiment fast_switch: LP + hedge, exit 'switched' | 12 | 3/12 | +25.73 | +2.14 |
 | short-term: (trend watch), exit 'trailing stop +15%' | 3 | 3/3 | +21.78 | +7.26 |
+| experiment fast_switch: LP + hedge, exit 'switched' | 14 | 4/14 | +21.45 | +1.53 |
 | short-term: (lowcap), exit 'trailing stop +47%' | 1 | 1/1 | +21.14 | +21.14 |
-| experiment unhedged_park: LP (unhedged), exit 'day profit lock' | 2 | 1/2 | +20.05 | +10.02 |
 | short-term: (narrative), exit 'trailing stop +102%' | 1 | 1/1 | +19.53 | +19.53 |
-| experiment spread3: LP + hedge, exit 'switched' | 22 | 7/22 | +19.44 | +0.88 |
 | short-term: (trend watch), exit 'trailing stop +58%' | 1 | 1/1 | +19.09 | +19.09 |
 | short-term: (trend watch), exit 'trailing stop +57%' | 1 | 1/1 | +17.47 | +17.47 |
 | experiment unhedged: LP (unhedged), exit 'closed' | 1 | 1/1 | +17.32 | +17.32 |
@@ -63,63 +75,65 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | operator attention: LP + SOL short, exit 'day profit lock' | 1 | 1/1 | +16.43 | +16.43 |
 | operator trades: zone short, exit 'target' | 2 | 2/2 | +16.38 | +8.19 |
 | short-term: (narrative), exit '+50% second target' | 1 | 1/1 | +16.26 | +16.26 |
-| experiment unhedged: LP (unhedged), exit 'day profit lock' | 3 | 1/3 | +15.91 | +5.30 |
 | short-term: (nio), exit 'trailing stop +24%' | 1 | 1/1 | +14.97 | +14.97 |
-| experiment unhedged_park: LP (unhedged), exit 'switched' | 4 | 3/4 | +14.30 | +3.57 |
+| experiment spread3: LP + hedge, exit 'switched' | 27 | 7/27 | +14.34 | +0.53 |
 | short-term: (trend watch), exit 'trailing stop +24%' | 1 | 1/1 | +13.52 | +13.52 |
 | short-term: (nio), exit 'trailing stop +35%' | 1 | 1/1 | +13.50 | +13.50 |
 | short-term: (nio), exit 'trailing stop +20%' | 1 | 1/1 | +12.92 | +12.92 |
 | short-term: (nio), exit 'trailing stop +23%' | 1 | 1/1 | +12.54 | +12.54 |
+| short-term: (trend watch), exit 'trailing stop +35%' | 1 | 1/1 | +11.99 | +11.99 |
 | short-term: (trend watch), exit 'trailing stop +13%' | 2 | 2/2 | +11.44 | +5.72 |
+| short-term: (trend watch), exit 'trailing stop +32%' | 1 | 1/1 | +10.93 | +10.93 |
+| experiment trend_lp: LP (unhedged), exit 'closed' | 2 | 1/2 | +10.91 | +5.46 |
 
 ## Lessons the long-term books act on (tracker_data/lessons.json)
 
-123 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
+148 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
 fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.
 
 | Entry conditions | n | avg return | won | pools | days | $ | verdict |
 |---|---|---|---|---|---|---|---|
-| fading|story | 21 | +0.93% | 43% | 8 | 7 | +161.31 | learning |
-| spike|no story | 9 | -0.08% | 22% | 7 | 5 | -13.82 | avoid |
-| steady|no story | 11 | -0.21% | 27% | 5 | 3 | -20.32 | avoid |
-| spike|story | 27 | -0.19% | 22% | 8 | 5 | -31.73 | avoid |
-| fading|no story | 20 | -0.32% | 15% | 10 | 5 | -40.31 | avoid |
-| steady|story | 19 | -0.37% | 42% | 6 | 5 | -66.16 | learning |
+| fading|story | 27 | +0.67% | 37% | 8 | 8 | +155.16 | learning |
+| spike|no story | 10 | -0.06% | 30% | 7 | 6 | -13.36 | avoid |
+| fading|no story | 32 | -0.20% | 19% | 10 | 7 | -31.88 | avoid |
+| steady|no story | 14 | -0.32% | 21% | 6 | 5 | -40.51 | avoid |
+| spike|story | 28 | -0.23% | 21% | 8 | 6 | -45.53 | avoid |
+| steady|story | 21 | -0.31% | 48% | 7 | 6 | -61.41 | learning |
 
 Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 decisions):
 
-- SOL: LP + SOL short 2x avg -0.16%, LP (unhedged) 7x avg +0.33% (learning)
-- ANT: LP (unhedged) 31x avg +0.63% (learning)
-- ZEC: LP (unhedged) 12x avg -1.05% (learning)
+- SOL: LP + SOL short 2x avg -0.16%, LP (unhedged) 10x avg +0.17% (learning)
+- ANT: LP (unhedged) 39x avg +0.44% (learning)
+- ZEC: LP (unhedged) 13x avg -0.86% (learning)
 - MET: LP (unhedged) 2x avg -0.58%, LP + SOL short 1x avg +2.40% (learning)
 - HYPE: LP (unhedged) 5x avg -0.87% (learning)
 - SPCX: LP (unhedged) 2x avg -1.45%, LP + SOL short 5x avg -0.38% (learning)
-- MU: LP (unhedged) 1x avg -0.80% (learning)
+- MU: LP (unhedged) 3x avg -0.06% (learning)
 - cbBTC: LP (unhedged) 2x avg -0.11% (learning)
 - JUP: LP + SOL short 3x avg -0.11% (learning)
 - NVDA: LP (unhedged) 5x avg -0.28% (learning)
 - PUMP: LP + SOL short 1x avg -0.41% (learning)
 - BRK.Bx: LP (unhedged) 3x avg +1.11%, LP + SOL short 1x avg +0.57% (learning)
 
-Return by time held: 2-8h 35x avg -0.07%, <2h 50x avg -0.22%, >8h 38x avg +0.58%
+Return by time held: 2-8h 44x avg -0.09%, <2h 55x avg -0.19%, >8h 49x avg +0.38%
 
 ## Short-term lessons (kind x market cap x news freshness; the live trader acts on these)
 
 | Bucket | n | avg $ | won | coins | days | $ | verdict |
 |---|---|---|---|---|---|---|---|
-| nio|None|older | 14 | +3.09 | 57% | 1 | 6 | +43.32 | learning |
-| lowcap|small ($100k-1M)|fresh | 8 | +2.61 | 62% | 6 | 4 | +20.87 | favour |
+| nio|None|older | 15 | +2.45 | 53% | 1 | 7 | +36.68 | learning |
 | narrative|small ($100k-1M)|fresh | 1 | +19.53 | 100% | 1 | 1 | +19.53 | learning |
 | narrative|small ($100k-1M)|older | 8 | +2.10 | 62% | 6 | 4 | +16.81 | favour |
+| lowcap|small ($100k-1M)|fresh | 9 | +0.52 | 56% | 6 | 5 | +4.65 | favour |
 | narrative|micro (<$100k)|older | 3 | +0.92 | 67% | 3 | 3 | +2.76 | learning |
 | fast|None|older | 3 | +0.32 | 67% | 3 | 2 | +0.97 | learning |
-| trend watch|micro (<$100k)|older | 42 | +0.02 | 38% | 35 | 6 | +0.64 | learning |
 | second wave|small ($100k-1M)|fresh | 2 | -1.08 | 50% | 1 | 2 | -2.17 | learning |
 | narrative|large (>$10M)|older | 1 | -2.71 | 0% | 1 | 1 | -2.71 | learning |
 | second wave|micro (<$100k)|fresh | 2 | -1.44 | 50% | 1 | 2 | -2.89 | learning |
 | narrative|mid ($1-10M)|fresh | 4 | -1.54 | 50% | 2 | 4 | -6.15 | learning |
 | second wave|mid ($1-10M)|older | 1 | -8.12 | 0% | 1 | 1 | -8.12 | learning |
 | viral|small ($100k-1M)|fresh | 1 | -10.14 | 0% | 1 | 1 | -10.14 | learning |
+| second wave|micro (<$100k)|older | 1 | -10.99 | 0% | 1 | 1 | -10.99 | learning |
 | narrative|None|older | 5 | -2.66 | 20% | 5 | 2 | -13.31 | learning |
 | top story|small ($100k-1M)|older | 1 | -17.42 | 0% | 1 | 1 | -17.42 | learning |
 | top story|micro (<$100k)|older | 2 | -9.09 | 0% | 1 | 2 | -18.18 | learning |
@@ -127,47 +141,69 @@ Return by time held: 2-8h 35x avg -0.07%, <2h 50x avg -0.22%, >8h 38x avg +0.58%
 | top story|mid ($1-10M)|older | 2 | -13.72 | 0% | 2 | 1 | -27.45 | learning |
 | fast|mid ($1-10M)|fresh | 7 | -4.32 | 29% | 4 | 5 | -30.21 | learning |
 | trend watch|small ($100k-1M)|older | 10 | -4.38 | 30% | 9 | 3 | -43.79 | avoid |
+| trend watch|micro (<$100k)|older | 49 | -1.25 | 35% | 40 | 7 | -61.03 | avoid |
 
 ## Short-term lessons by coin age at the buy
 
 | Coin age | n | avg $ | won | $ | verdict |
 |---|---|---|---|---|---|
 | 6-24h | 9 | -8.28 | 11% | -74.48 | avoid |
-| 1-7 days | 32 | -0.42 | 38% | -13.43 | learning |
-| over 30 days (old coin) | 33 | +2.96 | 61% | +97.53 | favour |
+| 1-7 days | 36 | -0.79 | 36% | -28.41 | learning |
+| over 30 days (old coin) | 38 | +0.62 | 53% | +23.63 | learning |
 | 1-6h | 9 | -4.94 | 22% | -44.45 | avoid |
 | 7-30 days | 10 | -4.72 | 30% | -47.21 | avoid |
 | under 1h | 2 | -11.72 | 0% | -23.44 | learning |
 
-## Viral watch lessons (268 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
+## Short-term lessons by narrative (owner 12-08: which stories bring the most profit)
+
+| Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
+|---|---|---|---|---|---|---|---|
+| AI / tech | 32 | 47% | +55.48 | learning | 66 | -11.2% | 30% |
+| NIO (SOL falling) | 15 | 53% | +36.68 | learning | 1 | +44.0% | 100% |
+| games / film / music | 3 | 67% | +1.85 | learning | 4 | -26.7% | 25% |
+| animals | 1 | 0% | -2.67 | learning | 2 | +30.9% | 100% |
+| no topic | 9 | 33% | -25.50 | avoid | 112 | -6.4% | 36% |
+| viral X post | 13 | 38% | -31.26 | learning | 280 | -9.3% | 36% |
+| news about the coin | 12 | 33% | -41.09 | avoid | 6 | -24.1% | 17% |
+| calendar / holiday | 4 | 0% | -54.93 | learning | 7 | -21.0% | 14% |
+| other | 30 | 37% | -56.87 | learning | 42 | +1.0% | 33% |
+| crypto / finance | 11 | 18% | -81.70 | learning | 23 | +22.4% | 35% |
+
+| Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
+|---|---|---|---|---|---|---|
+| top 3 story | 6 | 0% | -80.86 | learning | 33 | -9.6% |
+| story #4-10 | 41 | 39% | +7.31 | learning | 41 | -10.6% |
+| story #11+ | 7 | 29% | -31.33 | learning | 15 | -13.6% |
+
+## Viral watch lessons (335 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
 
 | Condition | Value | n | avg return | won | verdict |
 |---|---|---|---|---|---|
-| views | 1-5M | 106 | -17.4% | 22% | avoid |
-| views | 5M+ | 45 | -11.7% | 31% | avoid |
-| views | under 1M (likes only) | 117 | -11.9% | 34% | avoid |
-| post age | 6-24h | 36 | -19.8% | 33% | avoid |
-| post age | over 24h | 172 | -12.5% | 28% | avoid |
-| post age | under 6h | 13 | -39.5% | 8% | avoid |
-| post age | unknown | 47 | -8.3% | 34% | avoid |
-| coin 1h move | +30-100% | 38 | -13.4% | 26% | avoid |
-| coin 1h move | over +100% | 74 | -26.5% | 24% | avoid |
-| coin 1h move | under +30% | 156 | -8.3% | 31% | avoid |
-| market cap | large (>$10M) | 4 | -6.1% | 25% | learning |
-| market cap | micro (<$100k) | 186 | -17.0% | 26% | avoid |
-| market cap | mid ($1-10M) | 8 | -8.3% | 38% | learning |
-| market cap | small ($100k-1M) | 23 | -5.8% | 39% | learning |
-| market cap | unknown | 47 | -8.3% | 34% | avoid |
-| creator wallet | mass launcher (> 50 launches) | 113 | -11.4% | 26% | avoid |
-| creator wallet | normal | 155 | -16.0% | 31% | avoid |
-| momentum at signal | dipping | 52 | -11.8% | 23% | avoid |
-| momentum at signal | rising | 216 | -14.6% | 30% | avoid |
-| coin age | 1-6h | 12 | -42.2% | 8% | avoid |
-| coin age | 1-7 days | 31 | -1.7% | 42% | learning |
+| views | 1-5M | 133 | -17.5% | 21% | avoid |
+| views | 5M+ | 56 | -12.8% | 27% | avoid |
+| views | under 1M (likes only) | 146 | -10.0% | 37% | learning |
+| post age | 6-24h | 45 | -20.6% | 31% | avoid |
+| post age | over 24h | 209 | -12.7% | 27% | avoid |
+| post age | under 6h | 19 | -28.4% | 21% | avoid |
+| post age | unknown | 62 | -6.4% | 35% | learning |
+| coin 1h move | +30-100% | 48 | -11.3% | 31% | avoid |
+| coin 1h move | over +100% | 97 | -25.7% | 25% | avoid |
+| coin 1h move | under +30% | 190 | -7.8% | 31% | avoid |
+| market cap | large (>$10M) | 6 | -20.9% | 17% | learning |
+| market cap | micro (<$100k) | 230 | -16.4% | 26% | avoid |
+| market cap | mid ($1-10M) | 10 | -6.5% | 40% | learning |
+| market cap | small ($100k-1M) | 27 | -6.1% | 37% | learning |
+| market cap | unknown | 62 | -6.4% | 35% | learning |
+| creator wallet | mass launcher (> 50 launches) | 136 | -10.8% | 27% | avoid |
+| creator wallet | normal | 199 | -15.3% | 30% | avoid |
+| momentum at signal | dipping | 72 | -10.6% | 24% | avoid |
+| momentum at signal | rising | 263 | -14.2% | 30% | avoid |
+| coin age | 1-6h | 17 | -38.6% | 12% | avoid |
+| coin age | 1-7 days | 35 | -3.3% | 40% | learning |
 | coin age | 6-24h | 19 | -0.1% | 32% | avoid |
-| coin age | 7-30 days | 27 | -7.6% | 30% | avoid |
-| coin age | over 30 days (old coin) | 64 | -12.1% | 28% | avoid |
-| coin age | under 1h | 58 | -29.8% | 22% | avoid |
-| coin age | unknown | 57 | -8.8% | 32% | avoid |
+| coin age | 7-30 days | 35 | -8.8% | 29% | avoid |
+| coin age | over 30 days (old coin) | 79 | -10.0% | 29% | avoid |
+| coin age | under 1h | 78 | -27.4% | 23% | avoid |
+| coin age | unknown | 72 | -7.0% | 33% | avoid |
 
 A decision kind needs several winning days across different stories before it gets more money (evidence first).

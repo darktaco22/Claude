@@ -2938,3 +2938,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term now: operator $879.21 (5-min farm $664.12 in lending), carry book $1,031.58 (+$4.54/day), unhedged $1,062.02, unhedged_park
   $1,030.25, fast_switch $1,028.76, trend_lp $1,019.84, spread3 $1,017.70, unhedged_multi $1,001.61; wallets $996.34 / $995.83. No
   pool spikes; no Berkshire position.
+
+## 12-09 01:24 daily review
+- Action runs: last 30 all succeeded (latest 01:18). Trader running (restarted 00:45). decisions.py refreshed; what_worked.md 12-08 entry.
+- 12-08: 31 closed decisions -$123.57; best VAULT +$11.99, unhedged/unhedged_park ANT-USDC +$7.60/+$7.33; worst ca -$17.40, NEURALESE -$16.55,
+  PsyopAnime -$16.22, unhedged_park ANT-USDC -$13.80. Steady: carry book, fast_switch, spread3 up 5 of the last 7 days.
+- spread3 week review (owner 12-06 item 3): 2 down days of 8 (-$6.64, -$1.19 on 12-08): no bigger share; re-check after a full week up.
+- Trend finder: 236 missed on 12-08, 28 of the last 30 with no story anywhere; fixes today: top-40 topics (20:10), 401(k)-style words, 401K9
+  (linked 23:48). Topic quality: no feed errors; but 9 of the 10 meme slots are Know Your Meme entries first seen 12-05 (KYM's 'confirmed'
+  list changes slowly): stale slots, and the source of the JUP/JLP false link. They can't trigger buys (6h fresh-story gate). Next lab:
+  rank memes by freshness so new viral memes get those slots, and stop one-word links from old KYM titles to established crypto projects.
+- Fast-watch shadows: no theme n=90 -7.3% at the signal (+3.8% 20% under the peak); themed n=17 -3.7% (+1.9%); blocked by safety n=6 +18.1%.
+- Long-term: every coin book beats holding (SOL $714.59 vs $585.18, NEET $285.16 vs $246.09, ZEC $270.55 vs $252.18, USELESS $196.53 vs
+  $160.23); allocator $1,017.99 (paper) vs live SOL book $714.59; attention LP ANT: LP $1,073.35 > LP+hedge $1,051.28 > spot $1,030.38
+  (volume/TVL 3.2x, stays in); ZEC LP+hedge $1,059.17. Bugs: none (no module errors in logs or status).
