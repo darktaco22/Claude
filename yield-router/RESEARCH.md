@@ -2952,3 +2952,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term: every coin book beats holding (SOL $714.59 vs $585.18, NEET $285.16 vs $246.09, ZEC $270.55 vs $252.18, USELESS $196.53 vs
   $160.23); allocator $1,017.99 (paper) vs live SOL book $714.59; attention LP ANT: LP $1,073.35 > LP+hedge $1,051.28 > spot $1,030.38
   (volume/TVL 3.2x, stays in); ZEC LP+hedge $1,059.17. Bugs: none (no module errors in logs or status).
+
+## 12-09 01:48 audit
+- audit.py: 1 MED: one watch loop took 128 s at 01:07 (pulse 57 s, viral watch 34 s, launch watch 11.5 s, all web-heavy steps slow at the
+  same minute: an upstream/network slowdown, not a code path; typical loop 3 s). Stop checks kept running inside those steps (max gap 43 s,
+  limit 60), so no position went unguarded; the cost is one fast-watch pass ~100 s late. Same one-off at 21:01 and 21:46. No change.
+- Code since 22:45 (deposit-aware jump check, 401K9 code words, trend-watch pause): no bugs; the pause was harness-tested at 00:40.
+  Shadow book 179 (viral 99/100, others 80/150): the 21:40 room fix holds. Last 300 events and status.md: no errors.
+- Tracker ran 01:18 (30 min): no dispatch. Trader running. Audit clean otherwise; $0 impact.
