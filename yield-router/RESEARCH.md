@@ -2960,3 +2960,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since 22:45 (deposit-aware jump check, 401K9 code words, trend-watch pause): no bugs; the pause was harness-tested at 00:40.
   Shadow book 179 (viral 99/100, others 80/150): the 21:40 room fix holds. Last 300 events and status.md: no errors.
 - Tracker ran 01:18 (30 min): no dispatch. Trader running. Audit clean otherwise; $0 impact.
+
+## 12-09 02:03 trend lab
+- Since 00:00: 23 runners missed, 12 linked by the sweep (5 quantum coins, Jackson's Red Jacket, EPIC UBI, Cloudfart, $SUPERNOVA, ALM, SATOSHI,
+  TOYS). No trades (trend watch now shadow-only; none passed yet). No pool spikes; farms in lending. Long-term 12-09 so far about -$2.5.
+- Biggest miss: a Clavicular cluster (Clavicular Coin +1,449%, CLAV 'The Bitcoin Bull' +698%, Clavicular The Market Mover, looksmax.org).
+  Clavicular (looksmaxxing streamer) is in crypto news (Protos: Bitcoin 2027; 'Bitcoinmaxxing' price cycle) and news_hits('Clavicular')
+  finds 4 articles, but the runner sweep skips news checks for names with one distinctive word.
+- Tried: news-check one-word names in the sweep. On the 85 one-word names among 12-08/09 missed runners: 10 links, 4 false (Solvex =
+  a company profile page, Saturn and URANUS = astronomy stories, pippin = an obituary); 6 fair (Monkeypox outbreak, Starknet KRW listing,
+  Neuralese/Axios, SHRINCS Bitcoin proposal, PERIJOVE COVID variant, Satoshi). 40% false: NOT KEPT (no code changed). Google News also
+  answered the same query 4 then 0 mid-test, so per-name checks are noisy. The runner-words source (names shared by 2+ runners, refreshed
+  by the hourly post-mortem) should pick up 'clavicular' for the next copies.
+- Next: an exclusion for profile / obituary / science-desk headlines would let one-word names in without these false links; measure first.
