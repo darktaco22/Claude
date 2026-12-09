@@ -1,44 +1,44 @@
 {
- "t": 1796856404,
+ "t": 1796857352,
  "market": {
   "BTC": {
-   "px": 50256.0,
-   "prev": 47543.0,
-   "funding": 9.7,
+   "px": 50318.0,
+   "prev": 47547.0,
+   "funding": 1.93,
    "support": 40761.75,
-   "vs_support": 0.2329,
+   "vs_support": 0.2344,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1508.8,
-   "prev": 1435.1,
-   "funding": -10.47
+   "px": 1509.0,
+   "prev": 1434.7,
+   "funding": -8.73
   },
   "SOL": {
-   "px": 62.1705,
-   "prev": 59.981,
-   "funding": -12.78,
+   "px": 62.155,
+   "prev": 60.007,
+   "funding": -0.05,
    "support": 51.969,
-   "vs_support": 0.1963,
+   "vs_support": 0.196,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.976
+  "mvrv": 0.978
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.976 (BTC $50,256 vs realized $51,476)"
+   "MVRV 0.978 (BTC $50,318 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +9.7%/yr"
+   "BTC funding +1.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -12.8%/yr"
+   false,
+   "SOL funding -0.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.17 vs support $51.97 (+19.6%)"
+   "SOL $62.16 vs support $51.97 (+19.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,256.00 vs support $40,761.75 (+23.3%)"
+   "BTC $50,318.00 vs support $40,761.75 (+23.4%)"
   ]
  },
  "news": {
@@ -65,29 +65,11 @@
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings.",
    "google news: Bitcoin Prices Surge As Markets Bounce Back From Cryptography Fears",
-   "google news: Bitcoin Rebounds Past $50,000 as Crypto Giants Team Up Against Quantum Threats",
-   "google news: Quantum Computing Study Cuts Bitcoin Key-Recovery Estimate to 21 Seconds"
+   "google news: Bitcoin Rebounds Past $50,000 as Crypto Giants Team Up Against Quantum Threats"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796572316,
-   "mvrv": 0.894,
-   "btc": 46523.0,
-   "sol": 61.708,
-   "fund_btc": 10.95,
-   "fund_sol": 9.25,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 8
-   }
-  },
   {
    "t": 1796573243,
    "mvrv": 0.893,
@@ -5545,6 +5527,23 @@
    "news": {
     "Capitulation": 2,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1796857352,
+   "mvrv": 0.978,
+   "btc": 50318.0,
+   "sol": 62.155,
+   "fund_btc": 1.93,
+   "fund_sol": -0.05,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
