@@ -3226,3 +3226,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   shadow mode (owner rule). Fix: such links carry viral_own and the lead watch shadow-trades them (tag viral_own). $0 impact: no
   real buy happened (one link since 18:36, NO DEAL 19:03). audit.py now flags any real trend-watch / top-story buy whose reason
   is 'links @...' (tested with a planted trade on a copy of the state). Trader restarted.
+
+## 12-09 20:03 trend lab
+- Scoreboard: 163 unique missed runner rows today (36 since 17:00); the sweep linked 12 since 17:00, all real buys blocked by the safety
+  floors (liquidity < $5k, top holders 68-74%, organic ~$0) or shadow modes. Replay (TWO, RUMORS, LDR, ALM, UEI): theme gate +$14.16 vs
+  no gate +$34.27. Pool fees spiked around the Fed decision (MU-USDC 8.7x its 24h pace, SKHY-USDC 5.8x, cbBTC-USDC 4.7x, SOL-USDC 3.6x);
+  the farms stayed in SPCX-SOL by the 4h-hold / 24h-payback rule. Long-term today: experiments up to +$23, carry +$5.05, op farm +$0.10,
+  fast farm -$0.58, operator -$3.96.
+- Biggest fixable miss: FOMC Countdown +1,973% (19:03) while 'fed rate decision' (scheduled event, today) was a top-40 topic. Root cause:
+  asked directly, the linker model answered {"topic": "fed rate decision (scheduled event)", "confidence": 0.9}; link() kept only answers
+  written exactly as a topic name, so the link was thrown away and the coin logged missed. Fix: theme_linker.answer_topic strips one
+  trailing '(...)' / ': example' and ignores case (confidence parsing made safe too).
+- Test: same model answers scored old vs new on 45 of today's missed runners and 40 top-traded non-runners: 3 = 3 and 10 = 10 links (the
+  model wrote clean names in that run), so no false link added; the new check accepts every answer the old one did, plus the suffixed
+  form. KEPT. My first test had cached 'no link' for FOMC and TOGI; those two cache rows were removed. Trader restarted.

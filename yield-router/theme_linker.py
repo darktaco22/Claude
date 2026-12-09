@@ -293,6 +293,20 @@ def _load():
     except Exception: return {}
 
 
+def answer_topic(tp, names):
+    """The topic the model picked, as written in our list. Lab 12-09 20:03: the model often copies the whole topic line
+    ('fed rate decision (scheduled event)'), which the exact-name check threw away: FOMC Countdown +1,973% on the Fed
+    decision day was answered 0.9 and logged missed. Strip one trailing '(sources)' / ': example' and ignore case."""
+    if not isinstance(tp, str): return None
+    t = tp.strip().lstrip('-').strip().strip('"\'').strip()
+    if t in names: return t
+    low = {n.lower(): n for n in names}
+    for c in (t, re.sub(r'\s*\([^()]*\)\s*$', '', t).strip(), t.split(': ')[0].strip()):
+        if c in names: return c
+        if c.lower() in low: return low[c.lower()]
+    return None
+
+
 def link(coins, topics, min_conf=0.6):
     """coins: [dict(mint, sym, name)], topics: [dict(topic, sources, example)] or [str]. Returns {mint: (topic, conf, why)}."""
     C = _load(); out = {}; todo = []
@@ -320,10 +334,13 @@ def link(coins, topics, min_conf=0.6):
             continue
         for c in batch:
             a = ans.get(c['sym']) or ans.get('$' + c['sym'])
-            ok = isinstance(a, dict) and a.get('topic') in names and float(a.get('confidence') or 0) >= min_conf
-            C[f"{c['mint']}:{tkey}"] = dict(t=time.time(), topic=a['topic'] if ok else None, conf=float(a.get('confidence') or 0) if ok else 0,
+            tp = answer_topic(a.get('topic'), names) if isinstance(a, dict) else None
+            try: cf = float(a.get('confidence') or 0) if isinstance(a, dict) else 0.0
+            except (TypeError, ValueError): cf = 0.0
+            ok = tp is not None and cf >= min_conf
+            C[f"{c['mint']}:{tkey}"] = dict(t=time.time(), topic=tp if ok else None, conf=cf if ok else 0,
                                            why=(a.get('why') or '')[:100] if ok else '')
-            if ok: out[c['mint']] = (a['topic'], float(a['confidence']), a.get('why', ''))
+            if ok: out[c['mint']] = (tp, cf, a.get('why', ''))
     C = {k: v for k, v in C.items() if time.time() - v['t'] < 24 * 3600}
     os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w'))
     return out
