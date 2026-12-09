@@ -107,10 +107,16 @@ def give_back(h, gain):
     if h['gain_peak'] >= TAKE_AT and gain <= GIVE_BACK * h['gain_peak']: return f"locked profit {gain:+.1%} after a best of {h['gain_peak']:+.1%}"
 
 
-def fading(c):
+ENTRY_F1 = 0.45   # audit 12-09 07:48: entry guard's last-hour cut (exit cut is 1/3); see fading()
+
+
+def fading(c, f1_cut=1 / 3):
     """Owner 12-02: exit on fading TRADING, not fading news (BRK.Bx 12-01/02: hourly volume fell 18x in 4 hours while
-    Buffett stayed the #1 news topic). Last hour under a third of the 24h pace, and the last 4h under 60% of it."""
-    return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < c['f24'] / 3 and c['f4'] < FADE * c['f24']
+    Buffett stayed the #1 news topic). Last hour under a third of the 24h pace, and the last 4h under 60% of it.
+    Entries use f1_cut=ENTRY_F1 (audit 12-09 07:48): a guard on the exit's own line let both 5-min farms re-enter ANT-USDC at
+    07:28 with the last hour at 0.34x and the last 4h at 0.23x of the 24h pace, one quiet hour from a fade exit. Entries at
+    0.33-0.45x: 6 decisions, 5 fade exits, -$26.52; at 0.45-0.67x: 8 decisions, no fade exits, +$125.51."""
+    return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < c['f24'] * f1_cut and c['f4'] < FADE * c['f24']
 
 
 def held_cand(h, C):
@@ -209,6 +215,7 @@ def features(c, topics, now):
     if not c: return {}
     r = c.get('f1', c.get('f4', 0)) / max(c.get('f24', 0), 1e-9)
     return dict(stage='spike' if r >= 1.5 else 'fading' if r < 0.67 else 'steady', pace=round(r, 2),
+                pace4=round(c.get('f4', 0) / max(c.get('f24', 0), 1e-9), 2),   # audit 12-09 07:48: the fade rule's 4h side
                 story=topic_score(topics, c['name'].split('-')[0] if c['name'].split('-')[0] not in CB.QUOTES else c['name'].split('-')[-1]),
                 quote=c.get('quote'), net_now=round(c.get('net_now', c.get('net', 0)), 3), hour=time.gmtime(now).tm_hour)
 
@@ -341,7 +348,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
-            and not (V.get('fade') and fading(c))   # cycle 12-09 06:33: never enter a pool the fade exit would sell next step (ANT-USDC 01:00, out 01:07)
+            and not (V.get('fade') and fading(c, ENTRY_F1))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line
             and not (sol_dn and sol_paired(c))] \
         if not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}

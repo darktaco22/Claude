@@ -3034,3 +3034,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Replay (fast_replay today, 5 runners): 0 caught live. AU79, OPCAT no theme; RUMORS, VCITY never +8% in 5 min; jim linked to the AI wave
   only in the replay (live linker: no topic), +$0.79. Theme gate +$0.79 vs no gate +$73.55.
 - Change: carry_variants.step fade-entry guard (CHANGELOG 12-09 06:50). Trader restarted.
+
+## 12-09 07:48 audit
+- Watchdogs: trader running, tracker ran at 06:51 (57 min, no dispatch). audit.py clean; no errors in the last 300 events or status.md.
+- Issue: my 06:33 fade-entry guard sat exactly on the fade exit's line. At 07:28 both 5-min farms re-entered ANT-USDC with the last hour
+  at 0.34x of the 24h pace (exit fires under 0.33x) and the last 4h at 0.23x, so the next quiet hour sells it (~$1.9 / $2.7 round trip
+  per farm). Root cause: no gap between the entry and exit thresholds. Evidence: entries at 0.33-0.45x pace, 6 decisions, 5 fade exits,
+  -$26.52; at 0.45-0.67x, 8 decisions, 0 fade exits, +$125.51.
+- Fix: entry guard uses a last-hour cut of 0.45x (carry_variants.ENTRY_F1); exits unchanged. Entries record pace4. audit.py flags a pool
+  entered after the fix and sold on 'trading fading' within 1h (tested with a fake decision). The ANT-USDC holds stay on the normal exit
+  rules. Trader restarted. Est. impact: ~$5-9 per false entry pair avoided (both farms). CHANGELOG 12-09 07:55.
+

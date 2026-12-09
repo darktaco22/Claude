@@ -99,6 +99,10 @@ def farm(book, B, cap=1000.0):
     sw = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 6 * 3600 and (c.get('why') or '').startswith(('switched to', 'rotated to'))]
     if len(sw) >= 3:                                   # audit 12-07 10:48: 7 switches by 08:22, $0.83 fees vs ~$2 a switch (-$20.41)
         flag('MED', book, f"{len(sw)} pool switches in 6h (fees ${sum(c.get('fees', 0) for c in sw):.2f}, P&L ${sum(c.get('pnl', 0) for c in sw):+.2f}): churn")
+    q = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 86400 and (c.get('why') or '').startswith('trading fading')
+         and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1796802000]   # entered after the audit 12-09 07:48 fix
+    if q:                                              # audit 12-09 07:48: entries at the fade line were sold an hour later (ANT 01:00-01:07)
+        flag('MED', book, f"{len(q)} pool(s) entered and sold on 'trading fading' within 1h ({sum(c.get('pnl', 0) for c in q):+.2f}): fade entry guard gap")
 
 
 def long_term():
