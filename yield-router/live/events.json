@@ -1,25 +1,15 @@
 {
- "t": 1796795663.5692396,
+ "t": 1796806574.8267791,
  "events": [
   {
-   "topic": "NBA Cup Final",
-   "event": "Celtics vs. Spurs NBA Cup final in Indianapolis",
-   "date": "2026-12-11"
-  },
-  {
-   "topic": "Anthropic Nasdaq-100",
-   "event": "Anthropic joins the Nasdaq-100 index",
-   "date": "2026-12-21"
-  },
-  {
-   "topic": "Kida Braveheart memorial",
-   "event": "Celebration of life for Kida Kira Braveheart, 9",
-   "date": "2026-12-18"
-  },
-  {
-   "topic": "Gus Genetti tribute",
-   "event": "Celebration of life for Gus Genetti at Genetti Hotel",
+   "topic": "Gus Genetti",
+   "event": "Celebration of life at Genetti Hotel, Wilkes-Barre",
    "date": "2026-12-09"
+  },
+  {
+   "topic": "Kida Kira Braveheart",
+   "event": "Celebration of life at Johnson Mortuary and Desert Lawn",
+   "date": "2026-12-18"
   }
  ]
 }
