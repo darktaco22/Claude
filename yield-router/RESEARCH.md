@@ -3091,3 +3091,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   isVerified False -> buys as before; no repeats. Trader restarted. $ impact: none directly (measurement); it opens the fast watch's main
   target (young theme coins) to evidence. CHANGELOG 12-09 11:00.
 
+## 12-09 11:03 trend lab
+- Scoreboard: 313 missed-runner rows today, none with a topic at the time except sweep links (SHRINCS 10:39 via the 08:03 strict news
+  rule, SATS 10:49 via a false stem). Replay: 0 caught, theme gate $0 vs no gate -$10. False links (linker, 40 top-traded non-runners): 9/40,
+  all defensible. Pool spikes now: SOL-USDC 1.5x, SPCX-USDC 1.8x, MU-USDC 2.0x; both 5-min farms in SPCX-SOL since 09:21/09:23.
+  12-09 so far: operator -$2.38 (5-min farm -$12.25), carry +$1.61, fast_switch +1.62, spread3 +1.09, trend_lp -8.53; twin -$17.87.
+- Fix (kept): stem matching. 'laura sats' (coin of the day) left only 'sats' as a stem ('laura' is a common word), so the SATS coin linked;
+  'breaks silence' linked Silencio; 'jimmy kimmel' linked Jimmy Rustles; 'terri' would match 'terrible'. Crypto units and headline verbs are
+  generic, a first name alone never matches in a multi-word name, and the whole phrase always matches. 1,417 names: lost exactly the 3 false
+  links, gained Santa Hat (the coin of the day). 7 days of snapshots x 1,739 runner rows: no change. Trader restarted.
+

@@ -23,6 +23,23 @@ STOP4 = set('this that with from have will been they them were what when your mo
 GENERIC = set("""meme memes coin coins token tokens official viral video videos trend trends trending news memecoin crypto rage male female
 gen funny cute baby king queen life world dark light song songs girl boy guy guys man men woman women people thing things
 real fake game games time year week today new old big small best good bad wrapped wrap dies died dead death dying rip""".split())
+# lab 12-09 11:03: crypto units and headline verbs never match alone ('sats' -> 'laura sats' linked the SATS coin; 'breaks silence'
+# linked Silencio); in multi-word names a first name alone never matches ('jimmy kimmel' linked Jimmy Rustles; 'terri' also matches
+# 'terrible'). The full phrase still matches ('~' stems: Laura Sats -> 'laura sats').
+GENERIC |= set("""sats satoshis lamports gwei slams slam breaks silence reveals claims blasts responds reacts admits denies confirms
+announces speaks sparks""".split())
+FIRST_NAMES = set("""james john robert michael william david richard joseph thomas charles chris christopher daniel matthew anthony mark donald
+steven paul andrew joshua kenneth kevin brian george timothy ronald jason edward jeffrey ryan jacob gary nicholas eric jonathan stephen
+larry justin scott brandon benjamin samuel frank gregory raymond alexander patrick jack dennis jerry tyler aaron jose adam henry nathan
+douglas zachary peter kyle walter ethan jeremy harold keith christian roger noah gerald carl terry sean austin arthur lawrence jesse dylan
+bryan joe jordan billy bruce albert willie gabriel logan alan juan wayne roy ralph randy eugene vincent russell louis bobby philip johnny
+jimmy jim tom tommy mike bob bill dan danny tony steve dave ben sam max leo luke liam mason marvin
+mary patricia jennifer linda elizabeth barbara susan jessica sarah karen nancy lisa betty margaret sandra ashley kimberly emily donna
+michelle dorothy carol amanda melissa deborah stephanie rebecca sharon laura cynthia kathleen amy angela shirley anna brenda pamela emma
+nicole helen samantha katherine christine debra rachel carolyn janet catherine maria heather diane ruth julie olivia joyce virginia
+victoria kelly lauren christina joan evelyn judith megan andrea cheryl hannah jacqueline martha gloria teresa ann sara madison frances
+kathryn janice jean abigail alice judy sophia grace denise amber doris marilyn danielle beverly isabella theresa diana natalie brittany
+charlotte marie kayla alexis lori terri kim kate katie jenny jen sue alexandria presley""".split())
 
 
 def chains(topics):
@@ -56,9 +73,13 @@ def stems(topics):
         ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(t.split()) == 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
+            if not single and w in FIRST_NAMES: continue                               # lab 12-09: 'jimmy' of 'jimmy kimmel'
             out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     for a, t in acronyms(topics).items():
         out.setdefault('=' + a, t)                                # '=' marks an exact-word match
+    for t in topics:                                              # lab 12-09 11:03: a multi-word topic's whole phrase always matches
+        ph = ' '.join(re.findall(r'[a-z0-9]+', t.lower()))
+        if ' ' in ph and len(ph) >= 6: out.setdefault('~' + ph, t)
     for t in topics:                                              # cycle 12-08 18:33: code-like topics ('401k') match the exact word
         for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', t.lower()): out.setdefault('=' + w, t)
     return out
@@ -68,9 +89,12 @@ def theme_of(name, sym, st):
     raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
     exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3} | set(re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z])', f'{name} {sym}'.lower()))   # lab 12-08 23:03: '401K9' (401k + K9 dog pun)
     words = [w for w in re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())]
+    flat = ' ' + ' '.join(re.findall(r'[a-z0-9]+', f'{name} {sym}'.lower())) + ' '
     for stem, topic in st.items():
         if stem.startswith('='):
             if stem[1:] in exact: return topic
+        elif stem.startswith('~'):
+            if f' {stem[1:]} ' in flat: return topic
         elif any(w.startswith(stem) for w in words): return topic
     return None
 
