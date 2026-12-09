@@ -260,6 +260,7 @@ def dip_watch(S):
         if V.get('dip'):
             if px > p['sig_px'] * (1 - V['dip']): continue
         elif px > p['peak'] * (1 - V.get('peak_dip', DIP['under'])): continue
+        if kind_full(S, p['kind']): continue          # audit 12-09 04:48: a dip fill respects its kind's slots (keeps waiting)
         r_ = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + m)   # audit 12-06: an error reply is a dict (KeyError: 0)
         t = r_[0] if isinstance(r_, list) and r_ else None
         if not isinstance(t, dict): continue
@@ -275,6 +276,14 @@ def dip_watch(S):
         elif m in S['positions']:
             S['positions'][m].update(stop=DIP['stop'], tp1=DIP['tp1'], frac=DIP['frac'], trail=DIP['trail'], tp2=None, max_h=DIP['max_h'], dip=True)
         del P[m]
+
+
+def kind_full(S, kind):
+    """Audit 12-09 04:48: pending dip signals filled without a slot check, so a kind could hold its slots plus every pending fill
+    (fast is dip-only since 03:45: 3 slots + up to 6 pending). Same limits the signal paths use."""
+    lim = {'fast': FAST['slots'], 'lowcap': LOW['slots'], 'viral': VIRAL['slots'], 'second wave': SW['slots'], 'top story': LEAD['slots'],
+           'trend watch': LEAD['slots'], 'narrative': R['nar_slots']}.get(kind)
+    return lim is not None and sum(1 for q in S['positions'].values() if q['kind'] == kind) >= lim
 
 
 def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):

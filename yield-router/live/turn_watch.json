@@ -1,44 +1,44 @@
 {
- "t": 1796790288,
+ "t": 1796791247,
  "market": {
   "BTC": {
-   "px": 47339.0,
-   "prev": 47134.0,
-   "funding": 4.55,
+   "px": 47408.0,
+   "prev": 47175.0,
+   "funding": 2.26,
    "support": 40629.0,
-   "vs_support": 0.1652,
+   "vs_support": 0.1669,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1417.0,
-   "prev": 1441.8,
-   "funding": -11.81
+   "px": 1419.2,
+   "prev": 1442.2,
+   "funding": -13.11
   },
   "SOL": {
-   "px": 59.455,
-   "prev": 59.527,
-   "funding": -3.2,
+   "px": 59.467,
+   "prev": 59.563,
+   "funding": -4.2,
    "support": 51.969,
-   "vs_support": 0.144,
+   "vs_support": 0.1443,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51652,
   "realized_date": "2026-12-07",
-  "mvrv": 0.916
+  "mvrv": 0.918
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.916 (BTC $47,339 vs realized $51,652)"
+   "MVRV 0.918 (BTC $47,408 vs realized $51,652)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +4.5%/yr"
+   "BTC funding +2.3%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -3.2%/yr"
+   "SOL funding -4.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,42 +46,27 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.45 vs support $51.97 (+14.4%)"
+   "SOL $59.47 vs support $51.97 (+14.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,339.00 vs support $40,629.00 (+16.5%)"
+   "BTC $47,408.00 vs support $40,629.00 (+16.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil prices rise as Middle East supply concerns offset demand fears"
+  ],
   "Capitulation": [],
   "Dip buying": [
-   "google news: The Anthropic IPO Raised $81 Billion. That's More Money Than Spot Bitcoin ETFs Have Accumulated in Nearly 3 Years."
+   "google news: The Anthropic IPO Raised $81 Billion. That's More Money Than Spot Bitcoin ETFs Have Accumulated in Nearly 3 Years.",
+   "google news: Is This a Bitcoin Accumulation Phase? Whales Stock Up as Bitcoin Tests $48,000"
   ],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796507198,
-   "mvrv": 0.842,
-   "btc": 43809.0,
-   "sol": 57.321,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 9,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 5,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796508131,
    "mvrv": 0.841,
@@ -5415,6 +5400,23 @@
    ],
    "news": {
     "Dip buying": 1
+   }
+  },
+  {
+   "t": 1796791247,
+   "mvrv": 0.918,
+   "btc": 47408.0,
+   "sol": 59.467,
+   "fund_btc": 2.26,
+   "fund_sol": -4.2,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Dip buying": 2
    }
   }
  ]

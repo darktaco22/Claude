@@ -2995,3 +2995,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   spread3 +$2.55. BRK.Bx: no position (attention LP out since 12-02). Operator holds ZEC-USDC while ANT-USDC is the top hedged
   pool: inside the 4h hold rule, not churn.
 - Changes: fast dip-only; cap:small narrative rule; strong_mult 1.0 (CHANGELOG 12-09 03:45). Harness-tested; trader restarted.
+
+## 12-09 04:48 audit
+- audit.py clean. Tracker ran 03:44 (no dispatch). Trader was down after a container restart at ~04:37; relaunched 04:38 from saved state.
+- Code since 01:48 (03:45 cycle: fast dip-only, cap:small rule, strong_mult 1.0) reviewed. Found: pending dip signals filled in
+  dip_watch with no slot check, so a kind could hold its slots plus every pending fill. Fast became dip-only at 03:45 (3 slots + up to
+  6 pending), so fast could reach 9 positions (~30% of the account instead of ~10%). It never happened so far (max concurrent fast 2), so
+  the loss is $0. Fix: live_paper.kind_full (the same limits the signal paths use), and a full kind keeps its dip waiting. audit.py now
+  flags any kind over its slots. Harness: full slots keep the pending signal; the audit check fires on 4 fast positions.
+- Last 300 events and status.md: no errors. Trader restarted with the fix.

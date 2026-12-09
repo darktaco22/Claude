@@ -39,6 +39,13 @@ def short_term():
         seen.setdefault(p['sym'].lower(), []).append(m)
     for sym, ms in seen.items():
         if len(ms) > 1: flag('MED', 'short', f"{len(ms)} open positions named {sym} (duplicate buy?)")
+    try:                                    # audit 12-09 04:48: dip fills used to skip the kind's slot limit
+        import live_paper as LP
+        for k in {p['kind'] for p in S['positions'].values()}:
+            mine = [m for m, p in S['positions'].items() if p['kind'] == k]
+            if LP.kind_full(dict(positions={m: S['positions'][m] for m in mine[1:]}), k):    # still full with one removed = over the limit
+                flag('MED', 'short', f"{len(mine)} open '{k}' positions: more than its slots (fill path without a slot check?)")
+    except Exception as e: flag('MED', 'short', f'cannot check slot limits: {e}')
     day = [t for t in S['trades'] if NOW - t['t_out'] < 86400]
     for t in day:
         pct = t['pnl'] / 50
