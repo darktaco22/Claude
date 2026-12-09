@@ -162,7 +162,11 @@ def deposit(S):
 # the signal (within 12h; rug checks re-run at the fill); exits: -20% stop, half at +25%, rest trails 10%, 24h.
 # NIO (SOL-down) and runners buy at once.
 DIP = dict(on=True, under=0.20, wait_h=12, every=30, kinds=('fast', 'lowcap', 'narrative', 'viral', 'second wave', 'top story', 'trend watch'),
-           stop=-0.30, size=2 / 3, tp1=0.25, frac=0.5, trail=0.10, max_h=24, max_pending=6)
+           stop=-0.30, size=2 / 3, tp1=0.25, frac=0.5, trail=0.10, max_h=24, max_pending=6,
+           dip_only=('fast',))
+# 12-09 03:45 (standing approval 12-08): fast-watch signals always wait for the dip, no A/B. Shadows (n=113, 86 coins):
+# at the signal -5.4%, 20% under the peak +3.6% (halves +5.9 / +1.3, +3.0% without the best coin); real fast at the signal
+# 6 trades -$20.66. CHANGELOG 12-09 03:45.
 # 12-02 23:30 (owner: "that's a horrible pnl"): real dip buys went 1/5 (-$37.73); stop -20% sold right at the low of normal
 # 20-25% swings (Uncrustables then ran +23%). Replay of tonight's 6 dip buys on minute candles: -20% stop -30% total,
 # -30% stop +5%, 35%-under-peak entry -1%, wait-for-5%-bounce -75%. Stop -30% at 2/3 size = the same $ at risk per trade.
@@ -215,9 +219,10 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
         event(S, f"WATCH {kind} {sym} (rule {sg}: {name}): signal at {px:.6g}, buy {lvl} within {V['wait_h']}h - {why[:120]}")
         return
     if DIP['on'] and kind in DIP['kinds'] and not S.get('_filling'):        # signal and an at-the-signal buy of the same coin)
-        S['entry_ab'] = S.get('entry_ab', 0) + 1
-        if S['entry_ab'] % 2:                          # A/B: every other fresh signal buys now
-            return _open_now(S, kind, mint, sym, usd, why + ' [entry A/B: at the signal]', tags, dict(feat or {}, entry='signal'))
+        if kind not in DIP.get('dip_only', ()):        # 12-09: dip-only kinds skip the A/B (see DIP)
+            S['entry_ab'] = S.get('entry_ab', 0) + 1
+            if S['entry_ab'] % 2:                      # A/B: every other fresh signal buys now
+                return _open_now(S, kind, mint, sym, usd, why + ' [entry A/B: at the signal]', tags, dict(feat or {}, entry='signal'))
         feat = dict(feat or {}, entry='dip')
         P = S.setdefault('pending', {})
         if mint in P or mint in S['positions'] or sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
@@ -493,8 +498,10 @@ def viral_views(mint, t):
 # Jupiter's top lists or a 20-min scan) and bought on fresh momentum, first run or second: +3% in 5 min or +5% in 1h with
 # net buyers, normal rug checks for their size. Kind 'top story', 3 slots, 5% size (x1.5 for a 3/3 narrative), -20% stop,
 # 12% trail, 24h, 30 s checks; the learners track the kind.
-LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.5, stop=-0.20, trail=0.12, max_h=24,
-            tw_live=False)   # cycle 12-09 00:33: trend-watch real buys only where a lesson favours them; the rest are shadow-traded (tag
+LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.0, stop=-0.20, trail=0.12, max_h=24,
+            tw_live=False)   # 12-09 03:45 strong_mult 1.5 -> 1.0: buys on 2/3+ story strength went 1 of 13, -$113.30 (10 coins, 3 days);
+                             # the two 3/3 buys at x1.5 lost -$32.44. Story strength is no edge yet, so no size-up (CHANGELOG 12-09 03:45).
+                             # cycle 12-09 00:33: trend-watch real buys only where a lesson favours them; the rest are shadow-traded (tag
                              # tw_paused). Real trend watch lost every day since 12-04 (36 trades, 9 won, -$180.83; 59 trades -$104.82 in all)
                              # and its 98 finished shadows lose under every entry/exit variant in both halves (at the signal -10.4%, best
                              # 20% under the peak -3.9%). Resume when its shadows show a variant or subset positive in both halves (>= 20).

@@ -1,10 +1,20 @@
 {
- "t": 1796773502.2769718,
+ "t": 1796784619.5985591,
  "events": [
   {
-   "topic": "Google Nano Banana 3",
-   "event": "Nano Banana 3 AI image generator launches",
-   "date": "2026-12-08"
+   "topic": "Kida Kira Braveheart",
+   "event": "Celebration of life at Johnson Mortuary and Desert Lawn",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Gus Genetti",
+   "event": "Celebration of life at Genetti Hotel, Wilkes-Barre",
+   "date": "2026-12-09"
+  },
+  {
+   "topic": "Anthropic stock",
+   "event": "Post-IPO milestone investors are watching",
+   "date": "2026-12-14"
   }
  ]
 }

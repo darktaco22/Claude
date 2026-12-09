@@ -97,7 +97,12 @@
   "narrative_checks": "loose",
   "trail": 0.1,
   "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period.",
-  "narrative_rules": {"cap:micro (<$100k)": "pullback 10% then live rule", "cap:mid ($1-10M)": "buy 20% under the peak, trail 10%", "cap:large (>$10M)": "buy 20% under the peak, live rule"},
+  "narrative_rules": {
+   "cap:micro (<$100k)": "pullback 10% then live rule",
+   "cap:mid ($1-10M)": "buy 20% under the peak, trail 10%",
+   "cap:large (>$10M)": "buy 20% under the peak, live rule",
+   "cap:small ($100k-1M)": "buy 20% under the peak, live rule"
+  },
   "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
  },
  "_community": "Strong-community coins (owner: they lead in bull runs): accumulated like SOL. Support levels arm the buy, attention returning fires it (traction_gate); the reserve also buys in thirds as reversal stages fire. narrative_screen.py adds a coin that passes the screen 3 days running (max 5 community books).",

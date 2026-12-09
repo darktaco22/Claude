@@ -2973,3 +2973,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   answered the same query 4 then 0 mid-test, so per-name checks are noisy. The runner-words source (names shared by 2+ runners, refreshed
   by the hourly post-mortem) should pick up 'clavicular' for the next copies.
 - Next: an exclusion for profile / obituary / science-desk headlines would let one-word names in without these false links; measure first.
+
+## 12-09 03:33 improvement cycle
+- Trades since 00:33: one BUY, SLOPCORE (low-cap, AI wave, $93 at 03:09, open). Value $1,540. Tracker ran 02:31 (no dispatch).
+- Replay (fast_replay today): 3 runners so far today (ZOGE, VCITY, RUMORS): 0 caught; theme gate $0, no gate -$10.
+- Shadows (552 finished): every 'at the signal' variant loses; 20% under the peak +2.6%, pullback 10% +2.5%. By kind, fast:
+  at the signal -5.4% vs 20% under the peak +3.6% (n=113, halves +5.9/+1.3, +3.0% without the best coin) -> fast is dip-only now.
+  Second wave 20% under the peak +12.8% but n=15 (A/B stays). Top story n=5. Segments: cap:small now QUALIFIES (20% under the
+  peak +1.7% vs live -1.0%, n=116) -> added to plan.json narrative_rules.
+- Strong stories: buys at 2/3+ story strength 1 of 13, -$113.30 (10 coins, 3 days) -> top-story x1.5 size-up removed.
+- Stop overshoot: trend watch micro caps fill at -27% on average (worst -48%), small caps at -36%. Other kinds land within 1-7 points of
+  their stop. Trend watch is shadow-only since 00:45, so no further change.
+- Clavicular cluster test: turning words shared by >= 3 unlinked runners (>= 2 names, 6h) from live/missed_runners.jsonl into runner
+  words would have fired 18 words since 12-02 (quantum, pqc, qubit, falcon, singularity, satoshi, starknet, clavicular, but also
+  retarded, freeze, acr, usov, ubf). The coins after the trigger were mostly the same coins re-logged, and clavicular had no later
+  copies, so it would have caught ~nothing new. NOT KEPT, no code change.
+- Crowd phases unchanged (birth 31 trades -$46.55 45% won; rising 4 -$20.84; crowd 19 -$127.95 21% won; late 7 +$11.18); the
+  6h fresh-story gate already skips crowd/late.
+- Long-term (02:00 status): coin books $1,968.86 (deposits incl.), operator $873.13 (12-09 +$1.17; 5-min farm in ZEC-USDC $651),
+  carry book $1,031.97 (+$4.54/day), experiments unhedged +$8.15/day, fast_switch +$4.15, unhedged_park +$3.68, trend_lp +$2.60,
+  spread3 +$2.55. BRK.Bx: no position (attention LP out since 12-02). Operator holds ZEC-USDC while ANT-USDC is the top hedged
+  pool: inside the 4h hold rule, not churn.
+- Changes: fast dip-only; cap:small narrative rule; strong_mult 1.0 (CHANGELOG 12-09 03:45). Harness-tested; trader restarted.
