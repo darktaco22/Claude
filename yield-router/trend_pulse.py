@@ -95,10 +95,10 @@ def culture_feeds():
         x = _get(url, js=False) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
             yield 'entertainment news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
+    import narrative_scan as NS                 # lab 12-09: only memes from the last 7 days (NS.kym_titles)
     for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
-        x = _get(url, js=False) or ''
-        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
-            yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0.0, 0.0
+        for t in NS.kym_titles(_get(url, js=False) or '')[:20]:
+            yield 'know your meme', t, 0.0, 0.0
 
 
 def fast_feeds():

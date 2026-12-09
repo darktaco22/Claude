@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 175.4 h. Updated 12-09 03:37 UTC.
+Started 12-01 20:14 UTC, running 176.9 h. Updated 12-09 05:07 UTC.
 
-**Value $1,540.28** (P&L -209.72 net of $750 deposits): working $916.33, banked $534.58, 1 open, lending interest $0.56. Closed trades 130, won 50 (38%), realized $-200.01.
+**Value $1,544.81** (P&L -205.19 net of $750 deposits): working $916.33, banked $534.59, 1 open, lending interest $0.57. Closed trades 130, won 50 (38%), realized $-200.01.
 Market: SOL $59.80 vs 20-day avg $68.41 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 11 legit coins, market cold; 669 narrative coins, 5 pass. Topics: frank miller, gamestop, cloudflare, celtics, hawks, nvidia, batman, nano banana, trump, anthropic
+Last scan: 9 legit coins, market cold; 782 narrative coins, 3 pass. Topics: frank miller, gamestop, cloudflare, nvidia, quantum, trump, anthropic, claude, grizzlies, batman
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SLOPCORE | lowcap | 12-09 03:09 | $93 | -3.5% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
+| SLOPCORE | lowcap | 12-09 03:09 | $93 | +1.4% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,63 +45,63 @@ Last scan: 11 legit coins, market cold; 669 narrative coins, 5 pass. Topics: fra
 
 ## Events
 
-- 12-09 03:22 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +2.8% 5m, +149% 1h, mcap $48,460: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:22 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +4.8% 5m, +197% 1h, mcap $57,737: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:22 skip trend watch #5 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns on 'quantum'; post-quantum signing and sec); +8.0% 5m, +-23% 1h, mcap $38,968: lessons say trend watch buys lose
-- 12-09 03:22 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +30.6% 5m, +-21% 1h, mcap $46,408: lessons say trend watch buys lose
-- 12-09 03:22 skip trend watch #5 'viral story: @EndWokeness': Asian Lives Matter (ALM) narrative 1/3 (named after @EndWokeness's viral post (4,581,431 views) "Tho); +7.8% 5m, +-6% 1h, mcap $1,006,965: lessons say trend watch buys lose
-- 12-09 03:23 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.8% 5m, +155% 1h, mcap $49,790: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:23 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.0% 5m, +201% 1h, mcap $58,385: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:23 skip trend watch #5 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns on 'quantum'; post-quantum signing and sec); +27.0% 5m, +-9% 1h, mcap $45,810: lessons say trend watch buys lose
-- 12-09 03:23 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +30.0% 5m, +-20% 1h, mcap $49,278: lessons say trend watch buys lose
-- 12-09 03:24 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +5.8% 5m, +158% 1h, mcap $50,253: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:24 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.4% 5m, +208% 1h, mcap $59,353: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:24 skip trend watch #5 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns on 'quantum'; post-quantum signing and sec); +14.7% 5m, +-6% 1h, mcap $45,493: lessons say trend watch buys lose
-- 12-09 03:24 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +87.4% 5m, +9% 1h, mcap $64,653: lessons say trend watch buys lose
-- 12-09 03:26 runner sweep: linked ORANGE +92% 6h (6 news articles in 72h on 'Orange Man': Orange man missing after going); TINYMAS +705% 6h (linker: 'Tiny Christmas' is a direct Christmas play, timely this Decem)
-- 12-09 03:26 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +31.4% 5m, +89% 1h, mcap $35,310: lessons say trend watch buys lose
-- 12-09 03:26 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.8% 5m, +162% 1h, mcap $51,163: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:26 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +5.3% 5m, +209% 1h, mcap $59,720: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:26 skip trend watch #5 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name is a play on 'quantum', which is trending (0.85); +0.3% 5m, +9% 1h, mcap $6,187: liquidity $1,702 < $5,000
-- 12-09 03:26 skip trend watch #5 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns on 'quantum'; post-quantum signing and sec); +9.6% 5m, +-15% 1h, mcap $42,090: lessons say trend watch buys lose
-- 12-09 03:26 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +41.7% 5m, +-7% 1h, mcap $53,321: lessons say trend watch buys lose
-- 12-09 03:26 skip trend watch #5 'viral story: @EndWokeness': Asian Lives Matter (ALM) narrative 1/3 (named after @EndWokeness's viral post (4,581,431 views) "Tho); +3.1% 5m, +-6% 1h, mcap $1,042,775: lessons say trend watch buys lose
-- 12-09 03:27 launch watch: Barron Trump (Barron) launched 10 min ago, named after #9 'trump'
-- 12-09 03:27 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +17.5% 5m, +69% 1h, mcap $31,628: lessons say trend watch buys lose
-- 12-09 03:27 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.7% 5m, +161% 1h, mcap $50,847: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:27 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.0% 5m, +212% 1h, mcap $60,295: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:27 skip trend watch #5 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name is a play on 'quantum', which is trending (0.85); +0.3% 5m, +9% 1h, mcap $6,187: liquidity $1,702 < $5,000
-- 12-09 03:27 skip trend watch #5 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns on 'quantum'; post-quantum signing and sec); +9.0% 5m, +-18% 1h, mcap $42,470: lessons say trend watch buys lose
-- 12-09 03:29 skip viral X post: Schopenhauerian Ibex (Ibex) linked post by @Monty_Brogan69 3,592,170 views / 6,842 likes "Cet animal me fascine, risquer sa vie sur une parroie vertic"; +-11% 5m, +97% 1h, mcap $60,812: momentum (5m -11%, net buyers 26, 1h +97%), post is 15 days old (not news now)
-- 12-09 03:29 shadow only (quoted viral) Universal High Income (UHI): linked post replies to a 1,443,636-view post "🇺🇸AI PIONEER PREDICTS UNIVERSAL BASIC INCOME  WILL"; mcap $9,255
-- 12-09 03:29 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +17.2% 5m, +69% 1h, mcap $31,679: lessons say trend watch buys lose
-- 12-09 03:29 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +5.2% 5m, +170% 1h, mcap $52,716: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:29 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +8.7% 5m, +226% 1h, mcap $62,799: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:29 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +8.2% 5m, +-10% 1h, mcap $120,983: lessons say trend watch buys lose
-- 12-09 03:29 skip trend watch #5 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name is a play on 'quantum', which is trending (0.85); +0.3% 5m, +9% 1h, mcap $6,187: liquidity $1,702 < $5,000
-- 12-09 03:29 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +37.3% 5m, +10% 1h, mcap $69,630: lessons say trend watch buys lose
-- 12-09 03:30 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +4.4% 5m, +70% 1h, mcap $30,318: lessons say trend watch buys lose
-- 12-09 03:30 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +5.3% 5m, +173% 1h, mcap $53,177: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:30 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.8% 5m, +229% 1h, mcap $63,360: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:30 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.5% 5m, +-8% 1h, mcap $115,661: lessons say trend watch buys lose
-- 12-09 03:30 skip trend watch #5 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Name is a play on 'quantum', which is trending (0.85); +0.3% 5m, +9% 1h, mcap $6,187: liquidity $1,702 < $5,000
-- 12-09 03:30 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +31.8% 5m, +33% 1h, mcap $77,243: lessons say trend watch buys lose
-- 12-09 03:31 shadow only (quoted viral) Flying Tesla Roadster (FTR): linked post quotes a 30,442,925-view post "Timing is everything"; mcap $105,321
-- 12-09 03:31 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.8% 5m, +170% 1h, mcap $53,933: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:31 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +135% 1h, mcap $63,542: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:31 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +29.5% 5m, +28% 1h, mcap $69,675: lessons say trend watch buys lose
-- 12-09 03:32 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.6% 5m, +168% 1h, mcap $54,338: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:32 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +7.6% 5m, +138% 1h, mcap $65,277: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:32 skip trend watch #5 'satoshi': The Satoshi Files (SATOSHI) narrative 1/3 (named after trending topic 'satoshi'); +7.2% 5m, +29% 1h, mcap $69,412: lessons say trend watch buys lose
-- 12-09 03:35 launch watch: CloudFlare (NET) launched 12 min ago, named after #3 'cloudflare'
-- 12-09 03:35 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.0% 5m, +114% 1h, mcap $55,483: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:35 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.7% 5m, +136% 1h, mcap $67,370: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:35 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +13.8% 5m, +16% 1h, mcap $55,224: lessons say trend watch buys lose
-- 12-09 03:35 live paper session start (value $1,540.28)
-- 12-09 03:36 shadow only (quoted viral) Crying Wont Unrape You (UNRAPE): linked post quotes a 3,231,262-view post ""; mcap $13,377
-- 12-09 03:37 runner sweep: linked KITTLE +222% 6h (3 news articles in 72h on 'Kittle The Seal': George Kittle has cheeky )
-- 12-09 03:37 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +19.3% 5m, +82% 1h, mcap $23,269: liquidity $4,114 < $5,000
-- 12-09 03:37 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.5% 5m, +115% 1h, mcap $56,360: top holders 70%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:37 skip trend watch #10 'quantum': PQC_Post-quantum cryptography (PQC) narrative 1/3 (named after trending topic 'quantum'); +6.4% 5m, +138% 1h, mcap $68,754: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-09 03:37 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +25.4% 5m, +30% 1h, mcap $60,545: lessons say trend watch buys lose
-- 12-09 03:37 skip trend watch #5 'christmas': Toycoin (TOYS) narrative 1/3 (linker: Toy charity gift coin rides the Christmas calendar s); +5.2% 5m, +-14% 1h, mcap $74,467: lessons say trend watch buys lose
+- 12-09 04:40 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.3% 5m, +61% 1h, mcap $92,254: liquidity $9,078 < $9,225, top holders 70%, organic buys 1h $0 (need $1,845, >= sells $0)
+- 12-09 04:40 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +13.1% 5m, +-17% 1h, mcap $47,207: lessons say trend watch buys lose
+- 12-09 04:40 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.1% 5m, +-19% 1h, mcap $68,403: lessons say trend watch buys lose
+- 12-09 04:41 [turn watch] news signal: Inflation cooling (1): google news: Oil prices rise as Middle East supply concerns offset demand fears
+- 12-09 04:42 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +8.3% 5m, +-42% 1h, mcap $11,819: liquidity $2,563 < $5,000
+- 12-09 04:42 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +8.7% 5m, +3% 1h, mcap $28,982: lessons say trend watch buys lose
+- 12-09 04:42 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.8% 5m, +68% 1h, mcap $95,844: liquidity $9,203 < $9,584, top holders 70%, organic buys 1h $0 (need $1,917, >= sells $0)
+- 12-09 04:42 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +15.6% 5m, +-14% 1h, mcap $48,363: lessons say trend watch buys lose
+- 12-09 04:42 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +4.8% 5m, +-21% 1h, mcap $71,035: lessons say trend watch buys lose
+- 12-09 04:43 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +8.3% 5m, +-42% 1h, mcap $11,819: liquidity $2,563 < $5,000
+- 12-09 04:43 skip trend watch #5 'news: orange man': Orange Man (ORANGE) narrative 1/3 (6 news articles in 72h on 'Orange Man': Orange man missing a); +3.9% 5m, +3% 1h, mcap $29,013: lessons say trend watch buys lose
+- 12-09 04:43 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.7% 5m, +69% 1h, mcap $98,563: liquidity $9,423 < $9,856, top holders 70%, organic buys 1h $0 (need $1,971, >= sells $0)
+- 12-09 04:43 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +15.6% 5m, +-14% 1h, mcap $48,363: lessons say trend watch buys lose
+- 12-09 04:43 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +6.1% 5m, +-23% 1h, mcap $71,488: lessons say trend watch buys lose
+- 12-09 04:45 scan #424: 9 legit coins, market cold; 782 narrative coins, 3 pass. Topics: frank miller, gamestop, cloudflare, nvidia, quantum, trump
+- 12-09 04:45 lead watch (2 coins): QI (quantum #5, narrative 2/3), Huss (huss #19, narrative 2/3)
+- 12-09 04:46 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +17.0% 5m, +-8% 1h, mcap $13,688: liquidity $2,934 < $5,000
+- 12-09 04:46 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +10.2% 5m, +78% 1h, mcap $104,423: liquidity $9,660 < $10,442, top holders 70%, organic buys 1h $0 (need $2,088, >= sells $0)
+- 12-09 04:48 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +21.6% 5m, +-0% 1h, mcap $14,377: liquidity $2,934 < $5,000
+- 12-09 04:48 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +9.0% 5m, +76% 1h, mcap $106,571: liquidity $9,787 < $10,657, top holders 70%, organic buys 1h $0 (need $2,131, >= sells $0)
+- 12-09 04:48 pulse: new topic 'lululemon athletica' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
+- 12-09 04:48 pulse: new topic 'alan jackson' (entertainment news, x trends; noise)
+- 12-09 04:48 pulse: new topic 'harry potter' (bluesky, youtube trending; noise)
+- 12-09 04:49 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +21.6% 5m, +-0% 1h, mcap $14,377: liquidity $2,934 < $5,000
+- 12-09 04:49 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +5.7% 5m, +74% 1h, mcap $106,412: liquidity $9,836 < $10,641, top holders 70%, organic buys 1h $0 (need $2,128, >= sells $0)
+- 12-09 04:49 live paper session start (value $1,543.68)
+- 12-09 04:50 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +7.7% 5m, +-30% 1h, mcap $13,786: liquidity $2,782 < $5,000
+- 12-09 04:50 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.8% 5m, +80% 1h, mcap $109,832: liquidity $9,945 < $10,983, top holders 70%, organic buys 1h $0 (need $2,197, >= sells $0)
+- 12-09 04:51 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +3.8% 5m, +77% 1h, mcap $109,027: liquidity $9,975 < $10,903, top holders 70%, organic buys 1h $0 (need $2,181, >= sells $0)
+- 12-09 04:53 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.9% 5m, +76% 1h, mcap $112,696: liquidity $10,080 < $11,270, top holders 70%, organic buys 1h $0 (need $2,254, >= sells $0)
+- 12-09 04:53 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.4% 5m, +-18% 1h, mcap $69,037: lessons say trend watch buys lose
+- 12-09 04:54 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +6.1% 5m, +80% 1h, mcap $115,493: liquidity $10,218 < $11,549, top holders 70%, organic buys 1h $0 (need $2,310, >= sells $0)
+- 12-09 04:56 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,159 views / 290,989 likes "this image has been my little joke for like a week"; +5% 5m, +5% 1h, mcap $1,613,173: post is 440 days old (not news now)
+- 12-09 04:56 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +6.7% 5m, +6% 1h, mcap $14,193: liquidity $2,924 < $5,000
+- 12-09 04:56 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +5.5% 5m, +78% 1h, mcap $116,115: liquidity $10,334 < $11,611, top holders 70%, organic buys 1h $0 (need $2,322, >= sells $0)
+- 12-09 04:57 tracker watchdog: last run 73 min ago, dispatched
+- 12-09 04:57 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +20.7% 5m, +124% 1h, mcap $15,864: liquidity $3,376 < $5,000
+- 12-09 04:57 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +7.1% 5m, +4% 1h, mcap $13,934: liquidity $2,914 < $5,000
+- 12-09 04:57 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +8.3% 5m, +85% 1h, mcap $119,630: liquidity $10,419 < $11,963, top holders 70%, organic buys 1h $0 (need $2,393, >= sells $0)
+- 12-09 04:57 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +3.7% 5m, +4% 1h, mcap $50,260: lessons say trend watch buys lose
+- 12-09 04:59 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +6.8% 5m, +66% 1h, mcap $15,156: liquidity $3,287 < $5,000
+- 12-09 04:59 skip trend watch #5 'news: kittle the seal': Kittle The Seal (KITTLE) narrative 1/3 (3 news articles in 72h on 'Kittle The Seal': George Kittle h); +7.1% 5m, +4% 1h, mcap $13,934: liquidity $2,909 < $5,000
+- 12-09 04:59 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +8.1% 5m, +84% 1h, mcap $122,741: liquidity $10,563 < $12,274, top holders 70%, organic buys 1h $0 (need $2,455, >= sells $0)
+- 12-09 04:59 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +9.4% 5m, +8% 1h, mcap $53,426: lessons say trend watch buys lose
+- 12-09 04:59 dip on FOLD but it no longer passes: liquidity $24,784 < $26,696 - dropped
+- 12-09 05:00 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +5.2% 5m, +98% 1h, mcap $15,297: liquidity $3,324 < $5,000
+- 12-09 05:00 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +7.3% 5m, +84% 1h, mcap $123,303: liquidity $10,597 < $12,330, top holders 70%, organic buys 1h $0 (need $2,466, >= sells $0)
+- 12-09 05:00 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +12.9% 5m, +11% 1h, mcap $54,789: lessons say trend watch buys lose
+- 12-09 05:01 launch watch: Quantum Troll Ofice (QTO) launched 10 min ago, named after #5 'quantum'
+- 12-09 05:01 skip trend watch #3 'cloudflare': Vagueposting (VAGUEPOST) narrative 1/3 (linker: Vagueposting matches the 'Serial Vagueposter' Cloudf); +0.4% 5m, +51% 1h, mcap $13,965: liquidity $3,101 < $5,000
+- 12-09 05:01 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +7.6% 5m, +85% 1h, mcap $125,905: liquidity $10,714 < $12,591, top holders 70%, organic buys 1h $0 (need $2,518, >= sells $0)
+- 12-09 05:01 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +9.9% 5m, +8% 1h, mcap $53,622: lessons say trend watch buys lose
+- 12-09 05:02 skip trend watch #5 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +3.6% 5m, +1% 1h, mcap $489,066: lessons say trend watch buys lose
+- 12-09 05:02 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +4.5% 5m, +84% 1h, mcap $126,301: liquidity $10,728 < $12,630, top holders 70%, organic buys 1h $0 (need $2,526, >= sells $0)
+- 12-09 05:02 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +11.2% 5m, +8% 1h, mcap $56,131: lessons say trend watch buys lose
+- 12-09 05:04 skip trend watch #5 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +4.2% 5m, +-0% 1h, mcap $490,690: lessons say trend watch buys lose
+- 12-09 05:04 skip trend watch #5 'AI wave (artificial intelligence)': AI Agent Army (AGENT) narrative 1/3 (linker: AI agents are AI culture; rides Claude and OpenAI tr); +7.3% 5m, +90% 1h, mcap $130,087: liquidity $10,916 < $13,009, top holders 70%, organic buys 1h $0 (need $2,602, >= sells $0)
+- 12-09 05:04 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +5.9% 5m, +12% 1h, mcap $56,572: lessons say trend watch buys lose
+- 12-09 05:04 skip trend watch #5 'clownflare': Clownflare (Clownflare) narrative 1/3 (named after trending topic 'clownflare'); +3.7% 5m, +-17% 1h, mcap $65,378: lessons say trend watch buys lose
+- 12-09 05:05 skip trend watch #5 '401k': Dog Invest (401K9) narrative 1/3 (named after trending topic '401k'); +9.2% 5m, +16% 1h, mcap $58,713: lessons say trend watch buys lose

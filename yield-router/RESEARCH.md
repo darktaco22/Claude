@@ -3004,3 +3004,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the loss is $0. Fix: live_paper.kind_full (the same limits the signal paths use), and a full kind keeps its dip waiting. audit.py now
   flags any kind over its slots. Harness: full slots keep the pending signal; the audit check fires on 4 fast positions.
 - Last 300 events and status.md: no errors. Trader restarted with the fix.
+
+## 12-09 05:03 trend lab
+- Since 02:00: 32 missed-runner rows, almost all no-story memes (Whopper, Mio, Bitcoin Cat, Shitcoin, Olive, GIRO). Replay: 2 runners
+  (RUMORS, VCITY) missed for no theme; no gate +$34.68. No pool fee spikes; both farms in ZEC-USDC. Long-term today: carry +$0.93,
+  operator +$0.54. No trades since 03:33 (SLOPCORE still open).
+- False-link test: 13/40 top-traded non-runners linked; JUP and JLP -> 'jupiter incident 2011' (known false link). Cause: Know Your
+  Meme's confirmed feed (memes.rss) has had no new entry since 11-24, yet its titles count as confirmed memes, sort first into the meme
+  slots, and seed the fast stems ('jupite'). 9 of the meme slots were such entries.
+- Fix (kept): narrative_scan.kym_titles keeps only KYM items from the last 7 days (both feeds; trend_pulse too). Now memes.rss gives 0
+  of 16 and the newsfeed gives its 4 fresh 12-08 stories (Claudia 'white pill' by Elon, 'Brat Tamer' trend, Talking John Dog app,
+  Chicago Bears Yuri era), which now reach the meme slots. Check: false links 13 -> 11 (JUP, JLP gone; stems 63 -> 44). The stale KYM
+  topics never fed a caught runner (0 sweep links) and their 9 trades lost -$12.16 (Huss x5, MUTTS, paws, INFINITE x2), shadows -9.7%.
+- Left: SATS -> 'laura sats' (Polymarket dispute; 'sats' = satoshi) is borderline; watch it.

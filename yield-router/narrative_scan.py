@@ -190,9 +190,27 @@ def viral_feeds():
     for p in ((d or {}).get('posts') or [] if isinstance(d, dict) else []):
         if p.get('post', {}).get('name'): yield 'lemmy', p['post']['name'], 0
     for url in ('https://knowyourmeme.com/memes.rss', 'https://knowyourmeme.com/newsfeed.rss'):
-        x = SS.get(url, js=False) or ''
-        for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:30]:
-            yield 'know your meme', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip(), 0
+        for t in kym_titles(SS.get(url, js=False) or '')[:30]:
+            yield 'know your meme', t, 0
+
+
+KYM_MAX_DAYS = 7
+
+
+def kym_titles(x, max_days=KYM_MAX_DAYS):
+    """Know Your Meme RSS titles published in the last `max_days` (lab 12-09 05:03): the 'confirmed' feed's newest entry was 15 days
+    old (11-24) yet its entries took the top meme slots and linked JUP / JLP to 'Jupiter Incident 2011'. Items without a date stay."""
+    import email.utils
+    out = []
+    for it in re.findall(r'<item>(.*?)</item>', x, re.S):
+        m = re.search(r'<title>(.*?)</title>', it, re.S)
+        if not m: continue
+        d = re.search(r'<pubDate>(.*?)</pubDate>', it, re.S)
+        try:
+            if d and time.time() - email.utils.parsedate_to_datetime(d.group(1).strip()).timestamp() > max_days * 86400: continue
+        except Exception: pass
+        out.append(html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', m.group(1))).strip())
+    return out
 
 
 ALL_TOPICS = []
