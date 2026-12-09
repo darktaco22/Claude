@@ -1,44 +1,44 @@
 {
- "t": 1796815800,
+ "t": 1796817705,
  "market": {
   "BTC": {
-   "px": 48670.0,
-   "prev": 47885.0,
-   "funding": -3.87,
-   "support": 40629.0,
-   "vs_support": 0.1979,
-   "next": 40629.0
+   "px": 48511.0,
+   "prev": 47848.0,
+   "funding": -0.15,
+   "support": 40761.75,
+   "vs_support": 0.1901,
+   "next": 40761.75
   },
   "ETH": {
-   "px": 1448.1,
-   "prev": 1464.5,
-   "funding": 10.79
+   "px": 1439.8,
+   "prev": 1457.7,
+   "funding": 8.4
   },
   "SOL": {
-   "px": 60.849,
-   "prev": 60.471,
-   "funding": 3.29,
+   "px": 60.629,
+   "prev": 60.34,
+   "funding": -3.0,
    "support": 51.969,
-   "vs_support": 0.1709,
+   "vs_support": 0.1666,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.945
+  "mvrv": 0.942
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.945 (BTC $48,670 vs realized $51,476)"
+   "MVRV 0.942 (BTC $48,511 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -3.9%/yr"
+   "BTC funding -0.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.3%/yr"
+   "SOL funding -3.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,66 +46,26 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.85 vs support $51.97 (+17.1%)"
+   "SOL $60.63 vs support $51.97 (+16.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,670.00 vs support $40,629.00 (+19.8%)"
+   "BTC $48,511.00 vs support $40,761.75 (+19.0%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Trump Blames The Fed For A \u201cDead\u201d Housing Market And Demands A \u201cGiant\u201d Rate Cut, Before His Own Fed Chair Kevin Warsh Is Expected To Raise R",
-   "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows"
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [
-   "google news: Is This a Bitcoin Accumulation Phase? Whales Stock Up as Bitcoin Tests $48,000"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Google Quantum AI paper estimates a future machine could recover Bitcoin keys in about 21 seconds"
+   "google news: Betting markets see little chance of bitcoin recovery this month"
   ],
   "Bottom talk": [
    "google news: Is Bitcoin forming a market bottom after the quantum computing crash?"
   ]
  },
  "history": [
-  {
-   "t": 1796532816,
-   "mvrv": 0.85,
-   "btc": 44260.0,
-   "sol": 58.962,
-   "fund_btc": 10.95,
-   "fund_sol": -1.15,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 4,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1796533773,
-   "mvrv": 0.844,
-   "btc": 43961.0,
-   "sol": 58.633,
-   "fund_btc": 10.95,
-   "fund_sol": -8.01,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796534735,
    "mvrv": 0.845,
@@ -5458,6 +5418,41 @@
    "news": {
     "Fed pivot": 2,
     "Dip buying": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796816781,
+   "mvrv": 0.942,
+   "btc": 48505.0,
+   "sol": 60.699,
+   "fund_btc": -3.82,
+   "fund_sol": 5.34,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Dip buying": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796817705,
+   "mvrv": 0.942,
+   "btc": 48511.0,
+   "sol": 60.629,
+   "fund_btc": -0.15,
+   "fund_sol": -3.0,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
     "Short squeeze / relief": 1,
     "Bottom talk": 1
    }
