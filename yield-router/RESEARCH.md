@@ -3101,3 +3101,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   generic, a first name alone never matches in a multi-word name, and the whole phrase always matches. 1,417 names: lost exactly the 3 false
   links, gained Santa Hat (the coin of the day). 7 days of snapshots x 1,739 runner rows: no change. Trader restarted.
 
+## 12-09 12:15 fix (between tasks)
+- SLOPCORE was bought again at 12:14 (low-cap, $62) an hour after its 11:10 flat exit (-$2.10). Root cause: fast_watch (fast + low-cap
+  buys) never called blocked_rebuy (owner 12-02: 2h after a stop-loss, 24h after any other exit, "used by every buy path"); its only guard
+  was 6h since it last saw the coin. Past cases: SAPLING +$21.14, CLAUDIA +$10.82, DOPE +$10.54, QST -$9.55 (net +$32.95 on 4), so the
+  re-buys have paid so far; the owner's rule is enforced now and the blocked signals are shadow-traded (tag rebuy_blocked) so the improvement
+  cycle can relax it for time / flat exits if the shadows keep paying. audit.py flags any re-buy inside the block. Harness test passed.
+  The SLOPCORE position runs to its normal exits (closing it would only add costs). Trader restarted.
+

@@ -24,6 +24,13 @@ def short_term():
     S = load('live/live_paper.json')
     if not S: return
     if S['working'] < -0.01: flag('HIGH', 'short', f"negative working cash ${S['working']:.2f}")
+    buys = [(t.get('mint'), t.get('sym'), t.get('t_in', 0)) for t in S.get('trades', [])] + [(m, p.get('sym'), p.get('t', 0)) for m, p in S['positions'].items()]
+    for m, sym, tin in buys:                             # audit 12-09 12:15: the fast / low-cap path skipped the owner's re-buy rule (SLOPCORE 11:10 -> 12:14)
+        if tin < 1796818500 or NOW - tin > 86400: continue
+        for x in S.get('trades', []):
+            gap = tin - x.get('t_out', 0); stop = str(x.get('reason', '')).startswith('stop-loss')
+            if x.get('mint') == m and 0 < gap < (2 if stop else 24) * 3600 and m not in ('7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump',):   # NIO exempt
+                flag('MED', 'short', f"{sym} bought {gap / 3600:.1f}h after its '{x.get('reason')}' exit: re-buy block missed"); break
     if NOW > 1796857200:                                 # audit 12-09 10:48 (+12h grace): the fast watch skipped every coin without Jupiter's
         try:                                             # isVerified field (all young pump.fun coins); youngest fast shadow in 8 days was 161h old
             rows = [json.loads(l) for l in open(os.path.join(HERE, 'live', 'shadow_results.jsonl')) if l.strip()][-3000:]

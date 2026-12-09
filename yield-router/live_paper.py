@@ -877,6 +877,8 @@ def fast_watch(S):
     seen = S['fast_seen'] = {k: v for k, v in (S.get('fast_seen') or {}).items() if now() - v < 6 * 3600}   # cycle 12-09: was never pruned
     over_seen = S['fast_over_seen'] = {k: v for k, v in (S.get('fast_over_seen') or {}).items() if now() - v < 6 * 3600}
     n = sum(1 for p in S['positions'].values() if p['kind'] == 'fast')
+    recent = blocked_rebuy(S, now())                   # audit 12-09 12:15: the fast / low-cap path never applied the owner's re-buy rule (12-02,
+    # 'used by every buy path'): SLOPCORE flat-exited 11:10 and was bought again 12:14 (also SAPLING, CLAUDIA, DOPE, QST before)
     toks = {}
     for l in ('toptrending/5m', 'toptraded/5m', 'toporganicscore/5m'):
         try: d = json.loads(subprocess.run(['curl', '-s', '-m', '15', f'https://lite-api.jup.ag/tokens/v2/{l}?limit=100'], capture_output=True, text=True).stdout)
@@ -926,9 +928,12 @@ def fast_watch(S):
         if safe and shadow_room(sh_only or 'fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
                 import shadow; shadow.add(SH, m, dict(sym=sym, kind=sh_only or 'fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
-                                                                                        mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')))), buy_fill(m, 50))
+                                                                                        mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')),
+                                                                                        rebuy_blocked=(m in recent or sym.lower() in recent))), buy_fill(m, 50))
             except Exception: pass
         if not topic: continue
+        if m in recent or sym.lower() in recent:       # re-buy block (shadowed above, tag rebuy_blocked)
+            event(S, f"skip {name} ({sym}) on '{topic}': re-buy block (2h after a stop-loss, 24h after other exits)"); continue
         if sh_only:                                    # shadow only (above)
             if safe: event(S, f"shadow only, {sh_only}: +{c5:.0f}% 5m, +{c1:.0f}% 1h, {coin_age_h(t) if coin_age_h(t) is not None else -1:.1f}h old: {name} ({sym}) on '{topic}'")
             continue
