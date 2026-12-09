@@ -3109,3 +3109,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   cycle can relax it for time / flat exits if the shadows keep paying. audit.py flags any re-buy inside the block. Harness test passed.
   The SLOPCORE position runs to its normal exits (closing it would only add costs). Trader restarted.
 
+
+## 12-09 12:33 improvement cycle
+- Trades since 09:33: only the SLOPCORE low-cap re-buy at 12:14 ($62, open; the bug fixed at 12:20). Today short-term closed 1 trade, -$2.10;
+  account $1,539.60 at restart. Tracker ran 11:46 (no dispatch needed).
+- Long-term (status 11:00): operator $864.61 (today -$3.11; 5-min attention farm in SPCX-SOL + SOL short, -$12.86 today, research twin
+  -$17.29); carry book $1,033.35 (+$4.50/day, today +$1.77, ANT-USDC + hedge); coin books $1,983.05 (+$1.70/day). No Berkshire position;
+  lead story 'gamestop'.
+- Missed runners since 09:30 (missed_runners.jsonl): JOSE 'The Hero Father' +3,141% 6h, launched 09:46. The viral watch DID find it
+  at 10:27 ($50.6k mcap, via a quoted post chain of 10.7M views) and shadow-traded it (live rule +49%, viral rule +18%, 24h hold +195%).
+  It stayed shadow-only because the viral watch is in shadow mode, and that stays: 277 finished viral shadows average -10.3% under
+  the live rule and -13.9% under the viral rule, and the dip variants are positive in the first half but negative in the second.
+  The rest (FOOD, TENEO, Pumpball, ALM, GOTF) had no story we could find. Runner sweep linked Kumar ('Tiger Kumar' news, 5 articles)
+  and QRL ('quantum'). fast_replay today: 3 runners, nothing caught with the theme gate.
+- Crowd phases: birth n=31 (27 coins) -$46.55, 45% won; rising n=4 -$20.84; crowd n=19 -$127.95, 21% won (already skipped by FRESH);
+  late n=7 +$11.18, 57% won. No new gate: birth is not clearly losing (won >= 35%), late is too thin.
+- Fixed a measurement problem I caused at 11:00. The young-coin shadows filled their 40 places by 12:24 (31 of 37 unthemed) and
+  counted against the shared 'other' room (145/150), which starved fast / narrative / trend-watch shadows. Young coins now have
+  their own room (60), unthemed ones are capped at 15, and themed young coins always get in. Tested on the live shadow book;
+  trader restarted. CHANGELOG 12-09 12:40.

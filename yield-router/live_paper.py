@@ -424,13 +424,15 @@ SH = None
 # Cycle 12-08 21:33: the shadow book sat at its 150 cap since 12-05 (viral finds hold ~90 slots for up to 48h), so other kinds were
 # added only when a slot freed: fast shadows fell 29 -> 7 a day, trend-watch / lesson-blocked shadows (QI 18:38) were often not
 # recorded, and narrative pick shadows (cap 40) stopped on 12-02. Viral finds get their own room; every other kind shares 150.
-SHADOW_CAP = dict(viral=100, other=150)
-def shadow_room(kind, extra=0):
+SHADOW_CAP = dict(viral=100, other=150, young=60)
+YOUNG = ('fast new', 'fast over cap')
+def shadow_room(kind, extra=0, themed=True):
     if SH is None: return False
-    if kind in ('fast new', 'fast over cap'):          # audit 12-09 10:48: young-coin measurement shadows get <= 40 open, inside the shared room
-        if sum(1 for x in SH.values() if x.get('kind') in ('fast new', 'fast over cap')) >= 40: return False
+    if kind in YOUNG:      # cycle 12-09 12:33: young-coin shadows have their own room (40 filled in 1.5h and took the shared room to 145/150);
+        yo = [x for x in SH.values() if x.get('kind') in YOUNG]          # unthemed ones (control) <= 15 so themed coins, the buyable ones, get in
+        return len(yo) < SHADOW_CAP['young'] and (themed or sum(1 for x in yo if not (x.get('tags') or {}).get('themed')) < 15)
     v = kind in ('viral', 'breaking')
-    return sum(1 for x in SH.values() if (x.get('kind') in ('viral', 'breaking')) == v) < SHADOW_CAP['viral' if v else 'other'] + extra
+    return sum(1 for x in SH.values() if (x.get('kind') in ('viral', 'breaking')) == v and x.get('kind') not in YOUNG) < SHADOW_CAP['viral' if v else 'other'] + extra
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
 # something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic
@@ -925,7 +927,7 @@ def fast_watch(S):
             if n_news >= 3:
                 topic = f"news: {name.lower()}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
                 S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
-        if safe and shadow_room(sh_only or 'fast'):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
+        if safe and shadow_room(sh_only or 'fast', themed=bool(topic)):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:
                 import shadow; shadow.add(SH, m, dict(sym=sym, kind=sh_only or 'fast', tags=dict(fast=True, themed=bool(topic), topic=topic or '', c5=round(c5, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
                                                                                         mcap=t.get('mcap'), cap_tier=shadow.cap_tier(t.get('mcap')),
