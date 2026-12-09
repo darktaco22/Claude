@@ -1,5 +1,5 @@
 {
- "updated": 1796770555,
+ "updated": 1796774988,
  "buckets": {
   "spike|story": {
    "n": 28,
@@ -11,21 +11,21 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 30,
-   "avg": -0.0025,
-   "won": 0.17,
+   "n": 32,
+   "avg": -0.002,
+   "won": 0.19,
    "pools": 10,
-   "days": 6,
-   "usd": -34.06,
+   "days": 7,
+   "usd": -31.88,
    "verdict": "avoid"
   },
   "fading|story": {
-   "n": 24,
-   "avg": 0.0078,
-   "won": 0.42,
+   "n": 25,
+   "avg": 0.0075,
+   "won": 0.4,
    "pools": 8,
-   "days": 7,
-   "usd": 160.02,
+   "days": 8,
+   "usd": 159.92,
    "verdict": "learning"
   },
   "steady|story": {
@@ -38,12 +38,12 @@
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 13,
+   "n": 14,
    "avg": -0.0032,
-   "won": 0.23,
+   "won": 0.21,
    "pools": 6,
-   "days": 4,
-   "usd": -40.03,
+   "days": 5,
+   "usd": -40.51,
    "verdict": "avoid"
   },
   "spike|no story": {
@@ -63,24 +63,24 @@
     "avg": -0.0016
    },
    "LP (unhedged)": {
-    "n": 8,
-    "avg": 0.0029
+    "n": 10,
+    "avg": 0.0017
    },
    "ready": false,
    "best": null
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 36,
-    "avg": 0.005
+    "n": 37,
+    "avg": 0.0048
    },
    "ready": false,
    "best": null
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 12,
-    "avg": -0.0105
+    "n": 13,
+    "avg": -0.0086
    },
    "ready": false,
    "best": null
@@ -180,9 +180,9 @@
    "avg": -0.0009
   },
   ">8h": {
-   "n": 45,
-   "avg": 0.004
+   "n": 49,
+   "avg": 0.0038
   }
  },
- "decisions": 142
+ "decisions": 146
 }
