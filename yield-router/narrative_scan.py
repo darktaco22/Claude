@@ -53,7 +53,8 @@ breaking exclusive update updates latest official officially new news report rep
 MAJORS = {'CBBTC', 'WBTC', 'BTC', 'ETH', 'WETH', 'SOL', 'WSOL', 'BNSOL', 'JITOSOL', 'MSOL', 'JUPSOL', 'XBTC', 'ZBTC'}
 
 
-ROMAN = {'i': 1, 'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9, 'x': 10, 'xi': 11, 'xii': 12, 'xiii': 13, 'xiv': 14, 'xv': 15}
+ROMAN = {'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix': 9}   # audit 12-09 16:48: lone I / X / XI are words ('Elon Musk X Post'
+                                                                                         # -> 'em 10', 'TRUMP SAYS I' -> 'says 1', 'MEETS XI' -> 'meets 11')
 
 
 def sequels(text):
@@ -63,7 +64,7 @@ def sequels(text):
     for m in re.finditer(r"(?<![\w$])((?:[A-Z][a-z]+\s){2,4}|[A-Z]{2,5}\s?)(\d{1,2}|[IVX]{1,4})(?![\w.])", text):
         name, num = m.group(1).split(), m.group(2)
         if num.isalpha() and num.lower() not in ROMAN: continue
-        if len(name) > 1 and any(w.lower() in STOP for w in name): continue
+        if any(w.lower() in STOP for w in name): continue
         acr = name[0].lower() if len(name) == 1 else ''.join(w[0] for w in name).lower()
         if len(acr) >= 2: out.append(f"{acr} {num if num.isdigit() else ROMAN[num.lower()]}")
     return out

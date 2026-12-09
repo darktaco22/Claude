@@ -3174,3 +3174,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ('=gta'). On today's feeds 'gta 6' ranks #12 (score 12; gaming, entertainment, search). All 5 GTA runners in the missed log link instantly
   ($GTA6 Coin x2, GTA 6, GTAVI, GTA 7 VII). False-link check: 16 of 40 top-traded, all defensible (new: VCITY Vice City Estates, TTWO Take-Two;
   the rest are tickers of topics in this hour's list). Trader restarted. CHANGELOG 12-09 15:38, review 12-12.
+
+## 12-09 16:48 audit
+- The audit script found nothing. No errors in the last 300 events or status.md; the trader was running and the tracker ran at 16:37.
+- Code review of changes since 13:48 (14:15 same-headline dedupe, 15:38 sequel topics + acronym stems). Bug in the new
+  narrative_scan.sequels: a lone 'I' / 'X' / 'XI' after a capitalised name counted as a Roman numeral, and single all-caps words were not
+  checked against STOP. 'Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1', 'SPACE X' -> 'space 10', 'MEETS XI' -> 'meets 11'.
+  These junk topics could rank (they need 2 families) and, with 3-5 letter acronyms, add exact stems.
+- Fix: Roman numerals II-IX only; every word of the name checked against STOP. Re-tested: GTA 6 / GTA VI / Grand Theft Auto VI ->
+  'gta 6', GTA V -> 'gta 5', GPT 5, COVID 19, SONIC 4 kept; the junk cases give nothing. None had reached the live topics yet (live
+  numbered topics: 'gta 6', 'sonic 4'; SONIC4 +819% was linked through 'sonic 4' at 16:44). audit.py now flags junk numbered topics in
+  topics40 (tested: catches the injected 'em 10' / 'says 1', passes 'gta 6'). Trader restarted. $ impact: none yet (prevented).
+- Also seen: 'Merger Failed (NO DEAL)' +1,610% (the Tesla-SpaceX merger story, Elon post 1.4M views) was linked by the sweep at 16:44
+  through coin-first news; the viral watch shadowed it at 16:36 (+990% 1h, shadow mode).

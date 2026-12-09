@@ -1,25 +1,25 @@
 {
- "t": 1796833865,
+ "t": 1796834849,
  "market": {
   "BTC": {
-   "px": 50710.0,
-   "prev": 46400.0,
-   "funding": -5.84,
+   "px": 50728.0,
+   "prev": 46473.0,
+   "funding": -5.96,
    "support": 40761.75,
-   "vs_support": 0.2441,
+   "vs_support": 0.2445,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1515.7,
-   "prev": 1413.3,
-   "funding": -12.86
+   "px": 1512.2,
+   "prev": 1413.5,
+   "funding": -11.45
   },
   "SOL": {
-   "px": 62.361,
-   "prev": 58.976,
-   "funding": -15.2,
+   "px": 62.277,
+   "prev": 59.108,
+   "funding": -16.91,
    "support": 51.969,
-   "vs_support": 0.2,
+   "vs_support": 0.1983,
    "next": 51.969
   },
   "fng": 5,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.985 (BTC $50,710 vs realized $51,476)"
+   "MVRV 0.985 (BTC $50,728 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -5.8%/yr"
+   "BTC funding -6.0%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -15.2%/yr"
+   "SOL funding -16.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,16 +46,15 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.36 vs support $51.97 (+20.0%)"
+   "SOL $62.28 vs support $51.97 (+19.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,710.00 vs support $40,761.75 (+24.4%)"
+   "BTC $50,728.00 vs support $40,761.75 (+24.4%)"
   ]
  },
  "news": {
   "Fed pivot": [
-   "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows",
    "google news: Bitcoin Recaptures $48K Ahead Of Fed Rate Decision: Analyst Cautions Kevin Warsh \u2018May Not Be Dovish Enough\u2019 To Bring Rate Hike Expectations "
   ],
   "Inflation cooling": [],
@@ -68,6 +67,7 @@
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Quantum Computing Study Cuts Bitcoin Key-Recovery Estimate to 21 Seconds",
+   "google news: Bitcoin rebounds as Washington shapes its next move",
    "google news: Galaxy Digital Stock Gains as Bitcoin Bounces Back Above $49,000"
   ],
   "Bottom talk": [
@@ -75,23 +75,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1796550667,
-   "mvrv": 0.852,
-   "btc": 44373.0,
-   "sol": 59.1262,
-   "fund_btc": 10.95,
-   "fund_sol": 8.62,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796551592,
    "mvrv": 0.86,
@@ -5484,6 +5467,28 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796834849,
+   "mvrv": 0.985,
+   "btc": 50728.0,
+   "sol": 62.277,
+   "fund_btc": -5.96,
+   "fund_sol": -16.91,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4,
     "Bottom talk": 1
    }
   }

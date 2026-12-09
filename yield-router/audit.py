@@ -31,6 +31,13 @@ def short_term():
             gap = tin - x.get('t_out', 0); stop = str(x.get('reason', '')).startswith('stop-loss')
             if x.get('mint') == m and 0 < gap < (2 if stop else 24) * 3600 and m not in ('7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump',):   # NIO exempt
                 flag('MED', 'short', f"{sym} bought {gap / 3600:.1f}h after its '{x.get('reason')}' exit: re-buy block missed"); break
+    try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
+        import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
+        for t in S.get('topics40') or []:
+            m_ = re.fullmatch(r'([a-z]{2,5}) ([0-9]{1,2})', str(t.get('topic', '')))
+            if m_ and (m_.group(1) in NS_.STOP or m_.group(2) in ('1', '10', '11') and 'x' not in m_.group(1)):
+                flag('MED', 'short', f"junk numbered topic '{t['topic']}' in topics40 (sources {t.get('sources')})")
+    except Exception: pass
     if NOW > 1796857200:                                 # audit 12-09 10:48 (+12h grace): the fast watch skipped every coin without Jupiter's
         try:                                             # isVerified field (all young pump.fun coins); youngest fast shadow in 8 days was 161h old
             rows = [json.loads(l) for l in open(os.path.join(HERE, 'live', 'shadow_results.jsonl')) if l.strip()][-3000:]
