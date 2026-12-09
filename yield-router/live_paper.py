@@ -520,7 +520,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
 
 
-NEWS_V = 4   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+NEWS_V = 5   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -572,11 +572,14 @@ def runner_sweep(S):
             v = story_match(S, m, t)
             if v: topic = f"viral story: @{v['author']}"; why = f"named after @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
-            for q in [name] + social_terms(m):          # the coin's single-word name is no news link ('Blackout' -> any blackout story);
+            for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
-                if len(''.join(core)) < 4 or (q == name and len(core) < 2): continue   # 'Wrapped Inu' = 'wrapped' alone (12-02); its social search term is
+                if len(''.join(core)) < 4: continue     # 'Wrapped Inu' = 'wrapped' alone (12-02); its social search term is
                 _guard_tick()                            # audit 12-07 22:48: 63s gaps; each news lookup is a web call
-                n_news, head = news_hits(q)
+                # lab 12-09 08:03: the coin's single-word name gets the strict one-story test instead of no test (PERIJOVE, the new
+                # COVID variant, +611%: 21 headlines in the 72h before its run; 170 single-word runner names since 12-07 -> PERIJOVE,
+                # SHRINCS, Neuralese; 40 top-traded non-runners -> none)
+                n_news, head = news_hits(q, strict=(q == name and len(core) < 2))
                 if n_news >= 3:
                     topic = f"news: {q.lower()}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"
                     S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
@@ -785,10 +788,12 @@ def coin_age_h(t):
 NEWS_HITS = {}
 
 
-def news_hits(name, hours=72):
+def news_hits(name, hours=72, strict=False):
     """Recent news articles about a coin's own name (Google News search, cached 1h). Owner 12-02 (FIONA): stories outside
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
-    the news FROM the coin catches them. Returns (count in the last `hours`, a headline)."""
+    the news FROM the coin catches them. Returns (count in the last `hours`, a headline).
+    strict (lab 12-09 08:03, runner sweep's single-word names): ONE dominant story: >= 10 headlines from >= 8 outlets and one word in
+    >= 75% of them (PERIJOVE: 39 headlines, 'covid' 97%; Saturn 41%, MrBeast 19%, Uranus horoscopes from 4 outlets fail)."""
     q = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).strip()
     q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu', 'a', 'an', 'of', 'meme', 'memes', 'memecoin')
                  and len(w) > 1)                     # cycle 12-08 15:33: the 's' of "Jackson's" is no word
@@ -798,13 +803,15 @@ def news_hits(name, hours=72):
     distinct = q.split()
     try:
         import narrative_scan as N
-        if ' ' not in q and (q in N.COMMON or q in N.STOP or q in ('useless', 'nothing', 'everything', 'happy', 'money')): return 0, ''   # an English word, not a name
+        if ' ' not in q and (q in N.COMMON or q in N.STOP or q in ('useless', 'nothing', 'everything', 'happy', 'money', 'wrapped')): return 0, ''   # an English word, not a name
+        # lab 12-09: 'wrapped' = wrapped tokens (Wrapped SOL -> 'wrapped'), never Spotify Wrapped news
         # cycle 12-08 15:33: 'Memes Into Money' became 'into money' and matched 'turning racing magic into money', 'data centres
         # turning into money spinners'...: a name left with only everyday words is a phrase, not a story
         distinct = [w for w in q.split() if w not in N.STOP and len(w) >= 3]
         if not distinct: return 0, ''
     except Exception: pass
-    c = NEWS_HITS.get(q)
+    key = q + ('|strict' if strict else '')
+    c = NEWS_HITS.get(key)
     if c and now() - c[0] < 3600: return c[1], c[2]
     try:
         def gnews(query):
@@ -815,7 +822,7 @@ def news_hits(name, hours=72):
         import email.utils
         spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener'
                           r'|price history|historical data|\bcharts?\b|live price|price today|market cap|/usd|\busd\)|to usd|traders union|coincodex|coinlore'
-                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate|box office mojo', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
+                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate|box office mojo|stock price|\bquote\b', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
         keep = lambda items: [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
                               and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
@@ -830,6 +837,12 @@ def news_hits(name, hours=72):
                                       if w != q and w not in q.split() and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
             top = cnt.most_common(1)[0][1] if cnt else 0
             if top < max(2, 0.3 * len(fresh)): fresh = []
+            elif strict:                             # lab 12-09 08:03: one dominant story, counted on the headline without its outlet
+                body = [re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0].lower() for t in fresh]
+                c2 = collections.Counter(w for t in body for w in set(re.findall(r'[a-z]{4,}', t)) if w != q and w not in STORY_SKIP
+                                         and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
+                outlets = {t.rsplit(' - ', 1)[-1].strip().lower() for t in fresh if ' - ' in t}
+                if len(fresh) < 10 or len(outlets) < 8 or not c2 or c2.most_common(1)[0][1] < 0.75 * len(fresh): fresh = []
         if len(fresh) >= 3:                          # lab 12-08 17:03: the headlines must be about the NAME, not a longer name that starts
             ph = re.compile(r'(?<![A-Za-z])' + r'\W+'.join(re.escape(w) for w in q.split()) + r'\s+([A-Z][A-Za-z]{2,})(?![A-Za-z])', re.I)   # with it:
             ext = collections.Counter(m.group(1).lower() for t in fresh for m in [ph.search(t)] if m and m.group(1)[0].isupper())   # 'Honey Badger'
@@ -837,7 +850,7 @@ def news_hits(name, hours=72):
         r = (len(fresh), re.sub(r'<!\[CDATA\[|\]\]>', '', fresh[0])[:90] if fresh else '')
     except Exception:
         r = (0, '')
-    NEWS_HITS[q] = (now(), r[0], r[1])
+    NEWS_HITS[key] = (now(), r[0], r[1])
     return r
 
 
