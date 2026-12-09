@@ -3173,4 +3173,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ordinary text like 'Top 10', 'Windows 11', 'Stage 2' or 'PJ 2.1' is untouched in tests), and theme_linker.stems adds an exact acronym stem
   ('=gta'). On today's feeds 'gta 6' ranks #12 (score 12; gaming, entertainment, search). All 5 GTA runners in the missed log link instantly
   ($GTA6 Coin x2, GTA 6, GTAVI, GTA 7 VII). False-link check: 16 of 40 top-traded, all defensible (new: VCITY Vice City Estates, TTWO Take-Two;
-  the rest are tickers of topics in this hour's list). Trader restarted. CHANGELOG 12-09 15:45, review 12-12.
+  the rest are tickers of topics in this hour's list). Trader restarted. CHANGELOG 12-09 15:38, review 12-12.
