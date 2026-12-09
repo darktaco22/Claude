@@ -3218,3 +3218,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Dry run on a copy of the state: TAXRICH -> @NYCMayor; 9-day-old post stores no mint; unrelated coin -> none. Safety unchanged.
   CHANGELOG 12-09 18:40, review 12-12.
 - Crowd phases unchanged (birth 31 / -$46.55, rising 4 / -$20.84, crowd 19 / -$127.95, late 7 / +$11.18): no new gate.
+
+## 12-09 19:48 audit
+- Watchdogs: trader running; tracker last ran 19:03 (fine). audit.py: no issues. Events (last 300) and status.md: no errors.
+- Code review since 16:48 found one rule leak in my 18:40 change: sweep links get kind 'trend watch', which buys for real when a
+  short-term lesson favours it, so a coin found only through its own viral post could be bought while the viral watch is in
+  shadow mode (owner rule). Fix: such links carry viral_own and the lead watch shadow-trades them (tag viral_own). $0 impact: no
+  real buy happened (one link since 18:36, NO DEAL 19:03). audit.py now flags any real trend-watch / top-story buy whose reason
+  is 'links @...' (tested with a planted trade on a copy of the state). Trader restarted.

@@ -31,6 +31,9 @@ def short_term():
             gap = tin - x.get('t_out', 0); stop = str(x.get('reason', '')).startswith('stop-loss')
             if x.get('mint') == m and 0 < gap < (2 if stop else 24) * 3600 and m not in ('7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump',):   # NIO exempt
                 flag('MED', 'short', f"{sym} bought {gap / 3600:.1f}h after its '{x.get('reason')}' exit: re-buy block missed"); break
+    for x in S.get('trades', []) + list(S['positions'].values()) + list((S.get('pending') or {}).values()):   # audit 12-09 19:48: a sweep link
+        if 'links @' in str(x.get('why', '')) and x.get('kind') in ('trend watch', 'top story') and (x.get('t_in') or x.get('t') or 0) > 1796845500:
+            flag('MED', 'short', f"{x.get('sym')} bought as {x.get('kind')} through its own viral post while the viral watch is in shadow mode")   # must stay shadow
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:

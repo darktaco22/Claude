@@ -591,6 +591,7 @@ def runner_sweep(S):
         row = dict(t=t0, mint=m, sym=sym, name=name, c6=round(s6), c1=round(s1), mcap=round(t.get('mcap') or 0), topic=topic, why=why)
         if topic:
             SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why, nv=NEWS_V)
+            if why.startswith('links @'): SM[m]['viral_own'] = True   # audit 12-09 19:48: the viral watch's own finds stay shadow-only
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
         else: unl.append((m, t, row))
     # meaning-based link for the rest (12-02 lab: SlopCoin / AGI -> AI wave, STONKMAS -> christmas; 7 of 54 unexplained
@@ -729,12 +730,14 @@ def lead_watch(S):
                     shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, lesson_blocked=True)), buy_fill(m, 50))
             except Exception: pass
             continue
-        if kind == 'trend watch' and not LEAD['tw_live'] and v != 'favour':   # paused (see LEAD): measured, not bought
+        own = w.get('viral_own') and not VIRAL['live']   # audit 12-09 19:48: a coin linked only by its own viral post is the viral
+                                                         # watch's find; that watch is in shadow mode, so no real buy through here
+        if own or kind == 'trend watch' and not LEAD['tw_live'] and v != 'favour':   # paused (see LEAD): measured, not bought
             try:
                 import shadow
                 if SH is not None and m not in SH and shadow_room(kind):
-                    event(S, f'shadow only {why}: trend watch paused (12-09: -$181 over 36 trades since 12-04) unless a lesson favours it')
-                    shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, tw_paused=True)), buy_fill(m, 50))
+                    event(S, f'shadow only {why}: ' + ('viral watch in shadow mode' if own else 'trend watch paused (12-09: -$181 over 36 trades since 12-04) unless a lesson favours it'))
+                    shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, tw_paused=True, viral_own=bool(own))), buy_fill(m, 50))
             except Exception: pass
             continue
         if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue
