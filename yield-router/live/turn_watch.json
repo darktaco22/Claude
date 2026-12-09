@@ -1,36 +1,36 @@
 {
- "t": 1796803552,
+ "t": 1796805465,
  "market": {
   "BTC": {
-   "px": 48210.0,
-   "prev": 47600.0,
+   "px": 48271.0,
+   "prev": 47450.0,
    "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1866,
+   "vs_support": 0.1881,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1434.6,
-   "prev": 1441.6,
+   "px": 1441.2,
+   "prev": 1436.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.09,
-   "prev": 59.458,
-   "funding": -0.61,
+   "px": 60.366,
+   "prev": 59.472,
+   "funding": -1.97,
    "support": 51.969,
-   "vs_support": 0.1563,
+   "vs_support": 0.1616,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.937
+  "mvrv": 0.938
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.937 (BTC $48,210 vs realized $51,476)"
+   "MVRV 0.938 (BTC $48,271 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -0.6%/yr"
+   "SOL funding -2.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,21 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.09 vs support $51.97 (+15.6%)"
+   "SOL $60.37 vs support $51.97 (+16.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,210.00 vs support $40,629.00 (+18.7%)"
+   "BTC $48,271.00 vs support $40,629.00 (+18.8%)"
   ]
  },
  "news": {
   "Fed pivot": [
-   "google news: Trump aide Natalie Harp emailed Fed officials to demand rate cut",
    "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows"
   ],
-  "Inflation cooling": [
-   "google news: Oil prices rise as Middle East supply concerns offset demand fears"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [
    "google news: Is This a Bitcoin Accumulation Phase? Whales Stock Up as Bitcoin Tests $48,000",
@@ -70,45 +67,9 @@
   "Short squeeze / relief": [
    "google news: Bitcoin recovers to nearly $47,500 as ETF inflows rise ahead of Fed decision"
   ],
-  "Bottom talk": [
-   "google news: Is Bitcoin forming a market bottom after the quantum computing crash?"
-  ]
+  "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796520286,
-   "mvrv": 0.837,
-   "btc": 43551.0,
-   "sol": 58.187,
-   "fund_btc": 10.95,
-   "fund_sol": 4.58,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 4,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1796521219,
-   "mvrv": 0.836,
-   "btc": 43523.0,
-   "sol": 58.242,
-   "fund_btc": 10.95,
-   "fund_sol": 1.57,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 4,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1796522188,
    "mvrv": 0.833,
@@ -5449,6 +5410,43 @@
     "Dip buying": 3,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1796804519,
+   "mvrv": 0.934,
+   "btc": 48070.0,
+   "sol": 60.067,
+   "fund_btc": 10.95,
+   "fund_sol": 0.44,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Inflation cooling": 1,
+    "Dip buying": 3,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796805465,
+   "mvrv": 0.938,
+   "btc": 48271.0,
+   "sol": 60.366,
+   "fund_btc": 10.95,
+   "fund_sol": -1.97,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Dip buying": 3,
+    "Short squeeze / relief": 1
    }
   }
  ]
