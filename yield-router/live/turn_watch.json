@@ -1,44 +1,44 @@
 {
- "t": 1796810205,
+ "t": 1796811143,
  "market": {
   "BTC": {
-   "px": 48116.0,
-   "prev": 47521.0,
-   "funding": 6.82,
+   "px": 48383.0,
+   "prev": 47487.0,
+   "funding": 10.95,
    "support": 40629.0,
-   "vs_support": 0.1843,
+   "vs_support": 0.1908,
    "next": 40629.0
   },
   "ETH": {
-   "px": 1434.5,
-   "prev": 1443.1,
-   "funding": -0.2
+   "px": 1438.3,
+   "prev": 1442.7,
+   "funding": -17.09
   },
   "SOL": {
-   "px": 60.103,
-   "prev": 60.021,
-   "funding": 3.11,
+   "px": 60.224,
+   "prev": 60.0,
+   "funding": 8.14,
    "support": 51.969,
-   "vs_support": 0.1565,
+   "vs_support": 0.1588,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.935
+  "mvrv": 0.94
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.935 (BTC $48,116 vs realized $51,476)"
+   "MVRV 0.940 (BTC $48,383 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +6.8%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.1%/yr"
+   "SOL funding +8.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,21 +46,21 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.10 vs support $51.97 (+15.7%)"
+   "SOL $60.22 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,116.00 vs support $40,629.00 (+18.4%)"
+   "BTC $48,383.00 vs support $40,629.00 (+19.1%)"
   ]
  },
  "news": {
   "Fed pivot": [
+   "google news: Trump aide Natalie Harp emailed Fed officials to demand rate cut",
    "google news: Australia keeps rates at 18-year high in December, pausing hikes as growth slows"
   ],
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [
-   "google news: Bitcoin price holds $48,200 as ETF inflows return",
    "google news: Is This a Bitcoin Accumulation Phase? Whales Stock Up as Bitcoin Tests $48,000",
    "google news: The Anthropic IPO Raised $81 Billion. That's More Money Than Spot Bitcoin ETFs Have Accumulated in Nearly 3 Years."
   ],
@@ -68,23 +68,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796527027,
-   "mvrv": 0.85,
-   "btc": 44227.2,
-   "sol": 59.168,
-   "fund_btc": 10.95,
-   "fund_sol": 1.63,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796528001,
    "mvrv": 0.852,
@@ -5452,6 +5435,23 @@
    "news": {
     "Fed pivot": 1,
     "Dip buying": 3
+   }
+  },
+  {
+   "t": 1796811143,
+   "mvrv": 0.94,
+   "btc": 48383.0,
+   "sol": 60.224,
+   "fund_btc": 10.95,
+   "fund_sol": 8.14,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 2,
+    "Dip buying": 2
    }
   }
  ]
