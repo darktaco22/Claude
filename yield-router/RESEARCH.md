@@ -3282,3 +3282,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   common words so UGR would not link anyway. Rejected.
 - Long-term: pool spikes NVDA-USDC 2.0x, HYPE-SOL 2.0x, SPCX-SOL 1.6x; the farms have held SPCX-SOL since 09:21 (in before its
   spike); today op farm +$1.58, fast farm +$1.02, carry +$5.64, unhedged +$30.77, operator -$6.87. False links 15/40, all defensible.
+
+## 12-10 00:33 improvement cycle
+- Trades since 21:33: none (23:28 planned relaunch). 12-09 closed 3 trades -$12.77 (SLOPCORE flat, NEURALESE flat 1h arm, Poppy wrong
+  match). Open SLOPCORE (-7%), NIO (+7%); pending dips Ghibli, UEI. Short-term $1,531.60 (-$218.40 net of deposits).
+- Long-term: coin books $1,996.95 (+$3.32/day), carry book $1,037.39 (+$4.72/day), operator $874.11 (-$15.90/day since start), experiments
+  spread3 +2.48, fast_switch +4.62, unhedged +11.36 (rotated into MU-USDC on the Micron fee spike), trend_lp +4.39, unhedged_park +7.27,
+  unhedged_multi +9.70 per day. Allocator $1,023.39 vs live SOL book $721.47; SOL under both averages so it follows the live mix: no
+  change. No BRK.Bx position; SOL attention 0.94x.
+- Runners since 23:00: 15 unlinked (UGR copy cluster, Spartan, Foregone, Saturn: no story in our sources); linked QEPE (+1,667%,
+  'quantum'), NVIDIA (+973%), $1 (linker: Jensen Huang's $1 salary), QNTS: blocked by rug checks (QNTS top holders 86%, creator 18%),
+  organic floor (NVIDIA $6) or the trend-watch lesson (QEPE, shadowed as narrative). Replay: theme gate +$45.84 (QNTS, QEPE), no gate
+  +$162.94. Trend-watch shadows (109): every variant negative in both halves (best 'buy 20% under the peak' -2.3%): pause stays.
+  Young-coin shadows: none finished yet (they started 12-09 11:00; 23 themed open): buy-rule decision waits.
+- Reviews due 12-10, all kept (CHANGELOG): viral 60 s cap (0 hits), shadow rooms (84/100, 122/150, 56/60), '401k' words, shadow tester
+  fix, everyday single-word topics. Crowd phases: birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%: no new gate.
+- No change: not enough evidence.
