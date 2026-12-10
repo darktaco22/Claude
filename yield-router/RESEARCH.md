@@ -3516,3 +3516,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (fortnite infinite), 'hyper' (hyper inu), 'dexte' (dexter ai).
 - Code review since 04:48 (coin-of-the-day sweep leads, vault band): no other money bugs; leaders expire after 48h, fast stems are
   rebuilt each scan. Recent events and status.md: no errors.
+
+## 12-10 08:03 trend lab
+- Since 05:05: 20 unique missed runners. Asked again now with today's topics, the linker links 4 of them: Engrave and LAMPORT
+  ('quantum': post-quantum launchpad / "first quantum safe fork of Solana"), HOLD Act ('lummis'), SPCX48K ('spacex'; that topic
+  ranked outside the top 40 at 06:24, so it was not in the list then). The rest are social-only names with 0 articles.
+- Root cause for the quantum coins: the linker sees only what profile() fetches (DexScreener listing -> the coin's site / X text). In
+  the linker cache since 12-09 08:08, 15 of 42 eventually-linked runners were answered None first; Engrave was asked 6 times and linked
+  3. Test: with the bare 'Name ($SYM)' profile, SHRINCS, Engrave and LAMPORT are None on 2 of 2 asks each; with the site text they link
+  ('quantum'). Same inputs twice: controls 11/11 identical, runners 6/7 (the model also wavers a little on borderline coins: Engrave
+  went None once with its full text).
+- Fix (kept): theme_linker.profile keeps the richest profile fetched for each coin in the last 24h (live/coin_profiles.json, not in
+  git): a rich one is reused for 6h without refetching (also fewer listing calls), a poorer fetch never replaces it, and a site fetch
+  that comes back empty is retried once (10 s). Each linker answer now records the profile length it was given ('pl') so bare-profile
+  answers can be counted. No new information reaches the model beyond what a successful fetch gives, so the false-link rate cannot
+  rise: controls 11/40 linked, all the topic's own assets (cbBTC, ZEC, SpaceX / Anthropic / Nvidia tokenized stocks, HYPE, QEPE,
+  TRUMP, DOGE). Would have helped: Engrave at 06:24 (+1,961%; a rich profile was fetched at 04:17 and 05:58), and every repeat ask of
+  a coin whose site is slow. Measure at the 12-13 review: None answers with pl <= 30 for coins that have a site.
+- Pools: SPCX-USDC (SpaceX tokenized stock, $930k TVL) at 1.9x its 24h fee pace, the only spike; both 5-min farms hold SK Hynix-USDC.
+  Long-term today so far: coin books +$25, carry +$6, SOL allocator +$5, operator -$4: about +$21.
+- Fast replay (12-09/10 runners, $50 each): theme gate +$47.89, no gate +$33.36. No trades since 03:33. Trader restarted 08:10.

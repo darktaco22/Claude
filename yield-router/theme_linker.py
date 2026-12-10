@@ -10,7 +10,7 @@ Results are cached per coin for 6 hours. If the CLI is unavailable (e.g. on GitH
 the word/stem matching still applies.
   python3 theme_linker.py <mint> [...]     -> profiles + links against the current topics
 """
-import json, os, re, subprocess, time, html, hashlib
+import json, os, re, subprocess, time, html, hashlib, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, 'live', 'theme_links.json')
 MODEL = os.environ.get('LINK_MODEL', 'claude-haiku-5-5')
@@ -118,7 +118,36 @@ def _json(url):
     except Exception: return None
 
 
+PROFILE_CACHE = os.path.join(HERE, 'live', 'coin_profiles.json'); _PROF = {}
+
+
 def profile(mint, name='', sym=''):
+    """Lab 12-10 08:03: the richest profile fetched for a coin in the last 24h. A failed site / listing fetch leaves only
+    'Name ($SYM)', and on the name alone the linker answers None (tested: SHRINCS, Engrave, LAMPORT -> None twice each with
+    the bare name, 'quantum' with the site text). Live, Engrave was asked 6 times since 12-09 14:09 and linked only 3, so it
+    was logged missed at +1,961% and LAMPORT at +486%. A rich profile (with site / X text) is reused for 6h without refetching;
+    a fetch that comes back poorer than the cached one is replaced by the cached one."""
+    global _PROF
+    if not _PROF:
+        try: _PROF = {k: v for k, v in json.load(open(PROFILE_CACHE)).items() if time.time() - v['t'] < 24 * 3600}
+        except Exception: _PROF = {}
+    c = _PROF.get(mint)
+    if c and ' ; ' in c['p'] and time.time() - c['t'] < 6 * 3600: return c['p']
+    p = _profile_fetch(mint, name, sym)
+    if c and time.time() - c['t'] < 24 * 3600 and len(c['p']) > len(p): return c['p']
+    _PROF[mint] = dict(t=time.time(), p=p)
+    return p
+
+
+def _save_profiles():
+    try:
+        P = {k: v for k, v in list(_PROF.items()) if time.time() - v['t'] < 24 * 3600}
+        tmp = f"{PROFILE_CACHE}.{os.getpid()}.{threading.get_ident()}.tmp"
+        json.dump(P, open(tmp, 'w')); os.replace(tmp, PROFILE_CACHE)
+    except Exception: pass
+
+
+def _profile_fetch(mint, name='', sym=''):
     """Everything the coin says about itself, in under ~600 characters."""
     d = _json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
     p = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0] if d else {}
@@ -128,7 +157,7 @@ def profile(mint, name='', sym=''):
     for w in (info.get('websites') or [])[:2]:
         u = w.get('url') or ''
         if not u.startswith('http') or any(x in u for x in ('x.com', 'twitter.com', 't.me', 'pump.fun')): continue
-        page = _get(u, t=6)[:200000]
+        page = _get(u, t=6)[:200000] or _get(u, t=10)[:200000]   # lab 12-10: one retry; a slow site left only the name
         title = re.search(r'<title[^>]*>(.*?)</title>', page, re.S | re.I)
         desc = re.search(r'<meta[^>]+(?:name|property)=["\'](?:og:)?description["\'][^>]+content=["\']([^"\']+)', page, re.I)
         body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)))
@@ -266,7 +295,7 @@ def narrative_strength(coins, topic):
             if isinstance(a, dict):
                 sv = max(0, min(3, int(a.get('strength') or 0)))
                 C[f"{c['mint']}:{topic}"] = dict(t=now, s=sv, why=(a.get('why') or '')[:100]); out[c['mint']] = (sv, C[f"{c['mint']}:{topic}"]['why'])
-        os.makedirs(os.path.dirname(STRENGTH_CACHE), exist_ok=True); json.dump(C, open(STRENGTH_CACHE, 'w'))
+        os.makedirs(os.path.dirname(STRENGTH_CACHE), exist_ok=True); json.dump(C, open(STRENGTH_CACHE, 'w')); _save_profiles()
     return out
 
 
@@ -331,7 +360,8 @@ def link(coins, topics, min_conf=0.6):
     names = {t['topic'] if isinstance(t, dict) else t for t in topics}
     for i in range(0, len(todo), 15):
         batch = todo[i:i + 15]
-        cl = '\n'.join(f"- ${c['sym']}: {c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])}" for c in batch)
+        for c in batch: c['_p'] = c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])
+        cl = '\n'.join(f"- ${c['sym']}: {c['_p']}" for c in batch)
         try:
             r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
                                input=PROMPT.format(topics=tl, coins=cl), capture_output=True, text=True, cwd=ROOM, timeout=180)
@@ -345,10 +375,10 @@ def link(coins, topics, min_conf=0.6):
             except (TypeError, ValueError): cf = 0.0
             ok = tp is not None and cf >= min_conf
             C[f"{c['mint']}:{tkey}"] = dict(t=time.time(), topic=tp if ok else None, conf=cf if ok else 0,
-                                           why=(a.get('why') or '')[:100] if ok else '')
+                                           why=(a.get('why') or '')[:100] if ok else '', pl=len(c.get('_p') or ''))
             if ok: out[c['mint']] = (tp, cf, a.get('why', ''))
     C = {k: v for k, v in C.items() if time.time() - v['t'] < 24 * 3600}
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w'))
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w')); _save_profiles()
     return out
 
 
