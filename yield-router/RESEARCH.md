@@ -3457,7 +3457,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (in only when free cash is >= $50 over the float; out only when free cash falls under 25% of the account, back up to the float;
   a buy that needs vault money still pulls it at once): same history 9 moves, $1,294, ~$0.45/day saved. Harness on a copy of the
   live state: a $60 buy and its sale move nothing, a deposit moves in, the guard empties and refills after 24h. audit.py now flags
-  more than 4 vault moves in 24h (MED). Trader restarted 04:53.
+  more than 4 vault moves in 24h (MED). Trader restarted 04:50.
 - playbook_book.lines (status page) made defensive: a missing 'hold' book would have raised inside the status.md build.
 - Code review of the 24h (cycle memory, strategy / narrative memory, book ledger, wallet_book vault, attention_lp books, playbook
   book, pulse thread): no other money bugs. Recent events and status.md: no errors.
