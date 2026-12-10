@@ -107,7 +107,10 @@ def give_back(h, gain):
     if h['gain_peak'] >= TAKE_AT and gain <= GIVE_BACK * h['gain_peak']: return f"locked profit {gain:+.1%} after a best of {h['gain_peak']:+.1%}"
 
 
-ENTRY_F1 = 0.45   # audit 12-09 07:48: entry guard's last-hour cut (exit cut is 1/3); see fading()
+ENTRY_F1 = 0.67   # audit 12-09 07:48: entry guard's last-hour cut (exit cut is 1/3); see fading(). Audit 12-10 10:48: 0.45 -> 0.67
+# (the 'steady' line). The guard only acts when the last 4h are ALREADY under the exit's 60% line, so the exit then hangs on the
+# noisy last-hour pace alone: both 5-min farms entered HYPE-USDC 10:39 at 1h 0.54x / 4h 0.41x and were sold on 'trading fading'
+# 18 min later (-$4.44, the audit's guard-gap check). Pools with a busy 4h (ZEC-USDC 08:14: 1h 0.66x, 4h 1.16x) are unaffected.
 
 
 def fading(c, f1_cut=1 / 3):

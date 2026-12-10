@@ -3570,4 +3570,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   drops cost the twin -$22.28 and the operator's farm -$15.60 today against ~$1 of fees (fees are slow this morning). The HYPE entry
   was 'fading with a story', the only entry bucket the learner has not marked losing (36 decisions, +0.65% avg). Vault -$0.31 on the
   day (guard at -0.3% of the vault book, now -0.1%).
-- Clean.
+- Found after the first pass (10:57, the audit's own guard-gap check, MED x2): both 5-min farms entered HYPE-USDC at 10:39 with the
+  last hour at 0.54x and the last 4h at 0.41x of the 24h pace and were sold on 'trading fading' 18 min later (-$2.61 twin, -$1.83
+  operator). Root cause: the entry guard (12-09) blocks only when BOTH paces sit near the exit line (1h < 0.45x and 4h < 0.6x); with
+  the 4h side of the exit already met, the exit hangs on the noisy 1h pace alone. Fix: carry_variants.ENTRY_F1 0.45 -> 0.67 (the
+  'steady' line): a pool already slow for 4h needs at least a steady last hour to be entered. Pools with a busy 4h are untouched
+  (ZEC-USDC 08:14 at 1h 0.66x / 4h 1.16x still enters). Risk: two operator ANT entries at 1h 0.55-0.58x (+$17.30, before 4h paces
+  were recorded) would be blocked only if their 4h was also under 0.6x. The guard-gap check now counts entries after this fix.
+  Trader restarted 10:59 (its chunk budget ended at 10:58). $ impact: ~$2-4 per farm per gap entry, 2 today.
