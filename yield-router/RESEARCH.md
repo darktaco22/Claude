@@ -3592,3 +3592,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   defensible. Trader restarted 11:08.
 - Fast replay (12-09/10 runners, $50 each): theme gate +$24.40, no gate +$79.19 (gate stays: owner's rule).
 - No pool over 1.5x its 24h pace now (SPCX-USDC 1.9x at 08:10 has passed). Long-term today ~+$21 (coin books +$25).
+
+## 12-10 12:33 improvement cycle
+- Watchdogs fine: trader running (restarted 11:08), tracker ran 12:01. Trades since 09:33: SLOPCORE sold at its 24h limit 12:14
+  (-$5.70). Today: NIO +$10.30, FOLD -$2.23 (01:38 bug exit), SLOPCORE -$5.70; nothing open. Short-term $1,532: working $986,
+  banked $545, vault $316 (-$0.28 on the day, inside the guard).
+- Long-term: coin books $1,986.60 (+$1.91/day), carry book $1,035.15 (+$4.16/day), SOL allocator $1,011.83 (live SOL $716.31),
+  operator $857.49 (-$16.85/day overall, +$5.01 today; 5-min farm in lending), pump shorts $454.67, bad-news shorts $497.59.
+  Experiments $/day: unhedged +8.87, unhedged_multi +6.51, unhedged_park +5.09, trend_lp +4.40, fast_switch +3.48, spread3 +1.84.
+  Strategy books: cycle+trend BTC $997.34 / SOL $996.03, $5-8 ahead of hold. Berkshire LP still out (no trading, no position).
+- Operator adjusting: both 5-min farms in lending since the HYPE fade exits. Every pool is fading now; with the farms' scored topic
+  list, the story pools (NVDA-USDC story 18 on 'jensen' / 'huang', ANT-SOL 15) run at 0.20-0.23x of their 24h pace over 4h and
+  would be fade-exited at once; the rest are 'fading, no story', which the learner marks losing (43 decisions). Lending is right; the
+  10:48 guard change is not what keeps them out (the old guard blocks the same pools). No stuck cash, no churn since 10:57.
+- Runners since 11:08: sweep linked QEPE +572%, PQC +1,174%, GTA 7 VII +499% (coin of the day; no stems from it), Asian Lives Matter
+  +670% ('asians' now a topic), and Super Cat +8,652% at 12:17 through the 11:03 own-words linker change (first live catch, late:
+  the run was mostly done). 13 missed (moots-chat +1,693%, Nupu +1,201%, HypnoToad +1,174%, Tiger Kumar +816%, Hearing Rumors,
+  Crypto Confession, Snowball): no topic in our feeds.
+- Fast replay (12-09/10 runners, $50): theme gate +$47.89, no gate +$102.91. Crowd phases unchanged (birth 32 / 44% won, rising 4 /
+  25%, crowd 19 / 21%, late 7 / 57%). Segment rules all still qualify (704 shadows). No change: not enough evidence.
