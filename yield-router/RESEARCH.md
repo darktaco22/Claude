@@ -3538,3 +3538,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay (12-09/10 runners, $50 each): theme gate +$47.89, no gate +$33.36. No trades since 03:33. Trader restarted 08:10.
 - 09:08 tweak: the empty-site retry runs only off the trader's main loop (sweep thread, scans). The fast watch calls the linker inline,
   and at 09:07 a 93 s loop left a 31 s gap between stop checks; a dead site could add 10 s there. Trader restarted 09:07.
+
+## 12-10 09:33 improvement cycle
+- Watchdogs fine: trader running (restarted 09:07), tracker ran 09:31. No trades since 03:33; SLOPCORE (low cap) open -6%.
+  Short-term $1,534 (working $931, banked $545, vault $317).
+- Long-term: coin books $1,984.88 (+$1.73/day), carry book $1,034.96 (+$4.19/day), SOL allocator $1,009.93 (live SOL $715.81),
+  operator $865.12 (-$16.19/day overall, +$5.69 today; both 5-min farms left SK Hynix-USDC at 08:14 as its trading faded to 2% of
+  the 24h pace and hold ZEC-USDC), pump shorts $456.28, bad-news shorts $499.01. Experiments $/day: unhedged +8.07, unhedged_multi
+  +6.95, trend_lp +4.46, unhedged_park +4.26, fast_switch +3.49, spread3 +2.00. Strategy books: cycle+trend $993.67 BTC / $994.13 SOL,
+  each ~$12 ahead of hold. Wallet-book vault $999.04 (-0.1% in 0.2 days, inside the guard).
+- Attention LP: the ANT books' prices sat still for hours (118.87 / 119.47). Not stale data: the pools step in 0.5% bins and the
+  perp (xyz:ANT $119.21) sits between them. Berkshire LP still out (0.0x trading, no position). SOL LP 4.2x turnover.
+- Runners since 08:10: sweep linked Engrave +376% (coin of the day 08:39, the 08:03 profile fix), Starknet +908%, NEURALESE +132%.
+  10 missed (The Meme King +1,344%, neurabook +1,332%, Justice for Pablo +1,095%, Debtdog +1,058%, Israeli Civil War +158%,
+  Cupsey Files, Rob Run, TwoStrangers): the linker finds none with today's topics (social stories: a dog killed after adoption, a
+  Netanyahu-ally post at 367k views, under the 1M viral bar). 58 of 117 linker answers since 08:10 were on bare profiles (no site or
+  X text listed at all), so the remaining misses there are coins that say nothing about themselves.
+- Fast replay (12-09/10 runners, $50 each): theme gate +$45.84, no gate +$99.48 (TWO, PINO, MEMEMAN, SHRINCS ungated). Gate stays.
+- Crowd phases unchanged: birth 32 trades (44% won), rising 4 (25%), crowd 19 (21%), late 7 (57%). FRESH already skips crowd/late.
+- Segment rules: all four in plan.json still qualify in both halves (micro pullback 10% +4.4%, small 20%-under +1.8%, mid 20%-under
+  trail 10% +4.3%, large 20%-under +1.3%); 677 finished shadows, live rule -7.6%. No change.
+- No change this cycle beyond the 07:48 mascot fix and the 08:03 profile cache: not enough evidence for anything else.

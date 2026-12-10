@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 203.9 h. Updated 12-10 08:09 UTC.
+Started 12-01 20:14 UTC, running 205.3 h. Updated 12-10 09:35 UTC.
 
-**Value $1,532.10** (P&L -217.90 net of $750 deposits): working $930.97, banked $545.03, 1 open, lending interest $0.70, vault $317 (gain $+0.20, fees $1.27). Closed trades 135, won 51 (38%), realized $-204.71.
-Market: SOL $60.40 vs 20-day avg $67.73 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 13 legit coins, market cold; 626 narrative coins, 2 pass. Topics: anthropic, trump, google, nvidia, quantum, coinbase, zcash, warsh, spacex, cloudflare
+**Value $1,533.91** (P&L -216.09 net of $750 deposits): working $931.06, banked $545.03, 1 open, lending interest $0.71, vault $317 (gain $+0.29, fees $1.27). Closed trades 135, won 51 (38%), realized $-204.71.
+Market: SOL $60.63 vs 20-day avg $67.59 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 15 legit coins, market cold; 628 narrative coins, 4 pass. Topics: trump, christmas, google, nvidia, anthropic, quantum, coinbase, zcash, warsh, polymarket
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| SLOPCORE | lowcap | 12-09 12:14 | $62 | -9.0% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
+| SLOPCORE | lowcap | 12-09 12:14 | $62 | -6.2% | low-cap news 'AI wave (artificial intelligence)': SLOPCORE [AI-made vi |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,63 +45,65 @@ Last scan: 13 legit coins, market cold; 626 narrative coins, 2 pass. Topics: ant
 
 ## Events
 
-- 12-10 07:45 skip trend watch #7 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +11.6% 5m, +-27% 1h, mcap $5,848: liquidity $1,965 < $5,000
-- 12-10 07:47 launch watch: Claude | Official (Claude AI) launched 10 min ago, named after #1 'anthropic'
-- 12-10 07:47 skip trend watch #11 'starknet': Starknet Wolf (SWOLF) narrative 2/3 (passes every check, linked to 'starknet'); +0.7% 5m, +8% 1h, mcap $67,916: lessons say trend watch buys lose
-- 12-10 07:47 skip trend watch #7 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +17.0% 5m, +-26% 1h, mcap $6,119: liquidity $2,009 < $5,000
-- 12-10 07:47 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +13% 1h, mcap $19,414: liquidity $4,776 < $5,000
-- 12-10 07:48 skip trend watch #11 'starknet': Starknet Wolf (SWOLF) narrative 2/3 (passes every check, linked to 'starknet'); +0.7% 5m, +8% 1h, mcap $67,916: lessons say trend watch buys lose
-- 12-10 07:48 skip trend watch #7 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +13.8% 5m, +-28% 1h, mcap $5,950: liquidity $1,992 < $5,000
-- 12-10 07:48 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +14.1% 5m, +23% 1h, mcap $21,147: liquidity $4,950 < $5,000
-- 12-10 07:50 launch watch: Quantum Goose (QG) launched 11 min ago, named after #6 'quantum'
-- 12-10 07:50 launch watch: Quantum Resistant Bitcoin (QBTC) launched 11 min ago, named after #6 'quantum'
-- 12-10 07:50 skip trend watch #1 'anthropic': CLAWDE (CLAWDE) narrative 1/3 (linker: Clawde is a Claude pun; Claude/Anthropic is trending); +4.7% 5m, +4% 1h, mcap $1,420,221: liquidity $40,515, organic low
-- 12-10 07:50 skip trend watch #7 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +4.0% 5m, +-29% 1h, mcap $6,080: liquidity $1,997 < $5,000
-- 12-10 07:50 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +11.9% 5m, +4% 1h, mcap $529,750: lessons say trend watch buys lose
-- 12-10 07:50 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +13.4% 5m, +24% 1h, mcap $21,331: liquidity $4,981 < $5,000
-- 12-10 07:50 skip trend watch #5 'quantum pepe': Anonymous Pepe (Zpepe) narrative 1/3 (named after trending topic 'quantum pepe'); +4.1% 5m, +1% 1h, mcap $147,723: liquidity $12,533 < $14,772
-- 12-10 07:51 live paper session start (value $1,532.31)
-- 12-10 07:51 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +0.6% 5m, +13% 1h, mcap $304,803: lessons say trend watch buys lose
-- 12-10 07:51 skip trend watch #1 'anthropic': CLAWDE (CLAWDE) narrative 1/3 (linker: Clawde is a Claude pun; Claude/Anthropic is trending); +2.1% 5m, +5% 1h, mcap $1,439,778: liquidity $41,042, organic low
-- 12-10 07:51 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +11.2% 5m, +4% 1h, mcap $541,661: lessons say trend watch buys lose
-- 12-10 07:51 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +16.1% 5m, +27% 1h, mcap $21,841: lessons say trend watch buys lose
-- 12-10 07:54 skip trend watch #1 'anthropic': CLAWDE (CLAWDE) narrative 1/3 (linker: Clawde is a Claude pun; Claude/Anthropic is trending); +1.9% 5m, +21% 1h, mcap $1,423,144: liquidity $40,783, organic low
-- 12-10 07:54 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +11.7% 5m, +-40% 1h, mcap $22,026: lessons say trend watch buys lose
-- 12-10 07:54 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +16.4% 5m, +45% 1h, mcap $24,831: lessons say trend watch buys lose
-- 12-10 07:54 pulse: new topic 'micron' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-10 07:56 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +13.1% 5m, +-43% 1h, mcap $22,341: lessons say trend watch buys lose
-- 12-10 07:56 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +3.7% 5m, +32% 1h, mcap $22,653: lessons say trend watch buys lose
-- 12-10 07:57 shadow only, fast new: +6% 5m, +2% 1h, 806.9h old: Laura Sats (LAURA) on 'laura sats'
-- 12-10 07:57 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +-3% 1h, mcap $546,999: lessons say trend watch buys lose
-- 12-10 07:57 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +10.1% 5m, +-42% 1h, mcap $22,457: lessons say trend watch buys lose
-- 12-10 07:59 tracker watchdog: last run 73 min ago, dispatched
-- 12-10 07:59 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +7.2% 5m, +-0% 1h, mcap $549,418: lessons say trend watch buys lose
-- 12-10 08:00 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +4.6% 5m, +-3% 1h, mcap $537,920: lessons say trend watch buys lose
-- 12-10 08:02 skip trend watch #3 'christmas': satoshipad.io (satoshipad) narrative 1/3 (Satoshi and Bitcoin pun, but generic launchpad tie; no direc); +9.1% 5m, +254% 1h, mcap $59,733: lessons say trend watch buys lose
-- 12-10 08:02 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +3.3% 5m, +-23% 1h, mcap $283,002: lessons say trend watch buys lose
-- 12-10 08:02 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +6.8% 5m, +15% 1h, mcap $579,820: lessons say trend watch buys lose
-- 12-10 08:03 skip narrative ZEC: story 'zcash' is 40h old (owner: no buys on stories 6h+ old)
-- 12-10 08:03 scan #492: 13 legit coins, market cold; 626 narrative coins, 2 pass. Topics: anthropic, trump, google, nvidia, quantum, coinbase
-- 12-10 08:03 lead watch (2 coins): DJT (trump #2, narrative 3/3), ZEC (zcash #7, narrative 2/3)
-- 12-10 08:03 launch watch: STARSHIP (STARSHIP) launched 12 min ago, named after #9 'spacex'
-- 12-10 08:03 launch watch: STARSHIP (STARSHIP) launched 11 min ago, named after #9 'spacex'
-- 12-10 08:03 launch watch: Quantum Map (QMAP) launched 11 min ago, named after #5 'quantum'
-- 12-10 08:03 launch watch: STARSHIP (STARSHIP) launched 11 min ago, named after #9 'spacex'
-- 12-10 08:03 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +3.6% 5m, +291% 1h, mcap $53,847: lessons say trend watch buys lose
-- 12-10 08:03 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +6.2% 5m, +-29% 1h, mcap $295,345: lessons say trend watch buys lose
-- 12-10 08:03 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +29% 1h, mcap $22,631: lessons say trend watch buys lose
-- 12-10 08:05 pulse: new topic 'broadcom' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
-- 12-10 08:05 pulse: new topic 'adobe' (apewisdom, stocktwits, yahoo trending, mentions 57x in 24h; rising)
-- 12-10 08:05 pulse: new topic 'nicky hilton' (entertainment news, google news; noise)
-- 12-10 08:05 pulse: new topic 'micron' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-10 08:05 launch watch: STARSHIP (STARSHIP) launched 11 min ago, named after #9 'spacex'
-- 12-10 08:05 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +12.6% 5m, +155% 1h, mcap $60,211: lessons say trend watch buys lose
-- 12-10 08:05 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +29% 1h, mcap $22,631: lessons say trend watch buys lose
-- 12-10 08:06 [turn watch] BOTTOM SIGNAL: BTC funding capitulation (< -5%/yr): BTC funding -8.5%/yr
-- 12-10 08:06 launch watch: STARSHIP (STARSHIP) launched 11 min ago, named after #9 'spacex'
-- 12-10 08:06 launch watch: STARSHIP (STARSHIP) launched 11 min ago, named after #9 'spacex'
-- 12-10 08:06 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +29% 1h, mcap $22,631: lessons say trend watch buys lose
-- 12-10 08:08 launch watch: STARSHIP (STARSHIP) launched 12 min ago, named after #9 'spacex'
-- 12-10 08:08 skip trend watch #1 'anthropic': CLAWDE (CLAWDE) narrative 1/3 (linker: Clawde is a Claude pun; Claude/Anthropic is trending); +1.0% 5m, +14% 1h, mcap $1,379,661: liquidity $39,889, organic low
-- 12-10 08:08 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +9.0% 5m, +18% 1h, mcap $591,334: lessons say trend watch buys lose
-- 12-10 08:08 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +4.7% 5m, +29% 1h, mcap $22,631: lessons say trend watch buys lose
+- 12-10 09:16 skip second wave SC: lessons say second waves lose
+- 12-10 09:16 skip narrative PINO: story 'pino' is 46h old (owner: no buys on stories 6h+ old)
+- 12-10 09:16 scan #495: 15 legit coins, market cold; 628 narrative coins, 4 pass. Topics: trump, christmas, google, nvidia, anthropic, quantum
+- 12-10 09:16 lead watch (3 coins): DJT (trump #1, narrative 3/3), SC (google #3, narrative 1/3), ZEC (zcash #8, narrative 2/3)
+- 12-10 09:16 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +16.3% 5m, +38% 1h, mcap $130,108: lessons say trend watch buys lose
+- 12-10 09:16 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +13.9% 5m, +-29% 1h, mcap $23,519: lessons say trend watch buys lose
+- 12-10 09:16 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +12.1% 5m, +-14% 1h, mcap $490,385: lessons say trend watch buys lose
+- 12-10 09:16 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +3.8% 5m, +3% 1h, mcap $22,999: lessons say trend watch buys lose
+- 12-10 09:17 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +11.5% 5m, +33% 1h, mcap $126,055: lessons say trend watch buys lose
+- 12-10 09:17 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +20.3% 5m, +-26% 1h, mcap $24,968: lessons say trend watch buys lose
+- 12-10 09:17 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +3.8% 5m, +3% 1h, mcap $22,999: lessons say trend watch buys lose
+- 12-10 09:19 launch watch: FIRST QUANTUM GAME  (CBS) launched 11 min ago, named after #6 'quantum'
+- 12-10 09:19 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +4.1% 5m, +33% 1h, mcap $126,036: lessons say trend watch buys lose
+- 12-10 09:19 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +19.4% 5m, +-12% 1h, mcap $42,661: lessons say trend watch buys lose
+- 12-10 09:19 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +14.4% 5m, +-29% 1h, mcap $24,321: lessons say trend watch buys lose
+- 12-10 09:19 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +3.8% 5m, +3% 1h, mcap $22,999: lessons say trend watch buys lose
+- 12-10 09:19 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +14.2% 5m, +27% 1h, mcap $4,749: liquidity $1,535 < $5,000
+- 12-10 09:19 pulse: new topic 'broadcom' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
+- 12-10 09:19 pulse: new topic 'adobe' (apewisdom, stocktwits, yahoo trending, mentions 58x in 24h; rising)
+- 12-10 09:19 pulse: new topic 'micron' (apewisdom, stocktwits, yahoo trending; noise)
+- 12-10 09:20 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +14.4% 5m, +-11% 1h, mcap $42,205: lessons say trend watch buys lose
+- 12-10 09:20 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +14.7% 5m, +-26% 1h, mcap $24,320: lessons say trend watch buys lose
+- 12-10 09:20 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +15.8% 5m, +30% 1h, mcap $4,838: liquidity $1,567 < $5,000
+- 12-10 09:22 skip viral X post: Kyoka The Panda (杏香) linked post by @non_hoi_park 458,556 views / 6,410 likes "レッサーパンダの杏香が本日2026年12月9日に急逝いたしました
+
+前日夕方も普段と変わらない様子でしたが、朝、寝室内で"; +5% 5m, +2% 1h, mcap $2,778: liquidity $908 < $5,000
+- 12-10 09:22 launch watch: Quantum Pepe (QPEPE) launched 12 min ago, named after #6 'quantum'
+- 12-10 09:22 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +34.4% 5m, +-10% 1h, mcap $44,772: lessons say trend watch buys lose
+- 12-10 09:22 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +24.7% 5m, +41% 1h, mcap $378,943: lessons say trend watch buys lose
+- 12-10 09:22 skip trend watch #7 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +4.6% 5m, +-17% 1h, mcap $479,838: lessons say trend watch buys lose
+- 12-10 09:22 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +16.4% 5m, +31% 1h, mcap $4,855: liquidity $1,581 < $5,000
+- 12-10 09:23 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +1.7% 5m, +62% 1h, mcap $124,437: lessons say trend watch buys lose
+- 12-10 09:23 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +13.9% 5m, +25% 1h, mcap $351,034: lessons say trend watch buys lose
+- 12-10 09:23 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +17.0% 5m, +31% 1h, mcap $4,855: liquidity $1,581 < $5,000
+- 12-10 09:25 launch watch: RUDOLPH (RUDOLPH) launched 11 min ago, named after #2 'christmas'
+- 12-10 09:25 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +2.8% 5m, +49% 1h, mcap $120,785: lessons say trend watch buys lose
+- 12-10 09:25 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +6.2% 5m, +20% 1h, mcap $335,792: lessons say trend watch buys lose
+- 12-10 09:25 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +0.9% 5m, +18% 1h, mcap $4,855: liquidity $1,581 < $5,000
+- 12-10 09:26 launch watch: Quantum Pepe (QEPE) launched 10 min ago, named after #6 'quantum'
+- 12-10 09:26 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +25.9% 5m, +67% 1h, mcap $133,869: lessons say trend watch buys lose
+- 12-10 09:26 skip trend watch #5 'satoshi': satoshipad.io (satoshipad) narrative 1/3 (named after trending topic 'satoshi'); +15.8% 5m, +-15% 1h, mcap $43,258: lessons say trend watch buys lose
+- 12-10 09:28 skip viral X post: Polymarket PreStocks (POLYMARKET) linked post by @Polymarket 1,709,597 views / 7,621 likes "[named after] JUST IN: U.S. Treasury official encourages Ame"; +2% 5m, +4% 1h, mcap $409,212: mint authority on, freeze authority on, top holders 43%, organic buys 1h $2 (need $8,184, >= sells $2), post is 56 days old (not news now)
+- 12-10 09:28 skip trend watch #3 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +13.1% 5m, +98% 1h, mcap $140,067: lessons say trend watch buys lose
+- 12-10 09:30 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +6.3% 5m, +38% 1h, mcap $351,417: lessons say trend watch buys lose
+- 12-10 09:30 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +9.4% 5m, +2% 1h, mcap $24,012: lessons say trend watch buys lose
+- 12-10 09:31 runner sweep: linked Starknet +908% 6h (named after trending topic 'starknet'); NEURALESE +132% 6h (linker: Neuralese is AI jargon for model-internal language; rides AI w)
+- 12-10 09:31 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +4.8% 5m, +38% 1h, mcap $365,702: lessons say trend watch buys lose
+- 12-10 09:31 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +10.5% 5m, +-3% 1h, mcap $18,445: liquidity $4,871 < $5,000
+- 12-10 09:31 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +9.4% 5m, +2% 1h, mcap $24,012: lessons say trend watch buys lose
+- 12-10 09:32 shadow only, fast new: +33% 5m, +39% 1h, 8.7h old: Quantum Pepe (QEPE) on 'quantum'
+- 12-10 09:32 skip viral X post: Nigga There Is Hope (HOPE) linked post by @kd144000 730,548 views / 16,263 likes "Nigga, there is hope."; +4% 5m, +4% 1h, mcap $26,146: post is 39 days old (not news now)
+- 12-10 09:32 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +7.7% 5m, +-8% 1h, mcap $17,963: liquidity $4,873 < $5,000
+- 12-10 09:32 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +10.7% 5m, +4% 1h, mcap $24,308: lessons say trend watch buys lose
+- 12-10 09:33 pulse: new topic 'nicky hilton' (entertainment news, google news; noise)
+- 12-10 09:33 pulse: new topic 'ann inaba' (entertainment news, google news; rising)
+- 12-10 09:33 pulse: new topic 'carrie ann' (entertainment news, google news; rising)
+- 12-10 09:33 pulse: new topic 'val chmerkovskiy' (entertainment news, google news; rising)
+- 12-10 09:34 shadow only (quoted viral) Quanticular (Quanticular): linked post quotes a 1,189,687-view post "Tattooed "crypto CEOs" tend to be larps, so let me"; mcap $123,944
+- 12-10 09:34 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +8.3% 5m, +43% 1h, mcap $383,258: lessons say trend watch buys lose
+- 12-10 09:34 skip trend watch #7 'quantum': Quantum Inu (QINU) narrative 1/3 (named after trending topic 'quantum'); +3.4% 5m, +-10% 1h, mcap $17,782: liquidity $4,838 < $5,000
+- 12-10 09:34 skip trend watch #7 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +10.7% 5m, +-2% 1h, mcap $24,308: lessons say trend watch buys lose
+- 12-10 09:34 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +5.4% 5m, +-4% 1h, mcap $3,947: liquidity $1,252 < $5,000
