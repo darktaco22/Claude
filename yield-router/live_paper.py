@@ -549,7 +549,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 5   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
+NEWS_V = 6   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
