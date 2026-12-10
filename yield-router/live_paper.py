@@ -1128,18 +1128,28 @@ def social_terms(m):
     return list(dict.fromkeys(filter(None, out)))
 
 
+STORY_MAX_H = 168   # audit 12-10 18:20: story memory took posts of any age (37 of 59 stored were > 72h old; @elonmusk's 6-year-old
+                    # 'anime Bitcoin' post linked ABTC and made it coin of the day). 7 days keeps all 3 real story buys (posts 3h, 60h,
+                    # 124h old: ishoespeed, VAULT x2, +$29.90) and drops 32 of the 37 stale ones (Melania 2024, Vatican mascot 2024...)
+
+
+def _post_age_h(post, t0):
+    try: return (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(post['created']).timestamp()) / 3600
+    except Exception: return None
+
+
 def remember_story(S, post, mint=None):
-    """Keep each viral post (>= the viral bar, <= 72h old) for 24h so copies named after it are linked later."""
+    """Keep each viral post (>= the viral bar, <= STORY_MAX_H old) for 24h so copies named after it are linked later."""
     st = S.setdefault('viral_stories', {}); t0 = now()
-    for k in [k for k, v in st.items() if t0 - v['t'] > 86400]: del st[k]
+    for k in [k for k, v in st.items() if t0 - v['t'] > 86400 or (_post_age_h(v, t0) or 0) > STORY_MAX_H]: del st[k]
+    age = _post_age_h(post, t0)
+    if age is not None and age > STORY_MAX_H: return
     h = re.sub(r'(hq|news|official|tv|updates?)$', '', (post.get('author') or '').lower())
     words = [w for w in re.findall(r'[a-z]{4,}', (post.get('text') or '').lower()) if w not in STORY_SKIP][:12]
     v = st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, author=post.get('author'), text=(post.get('text') or '')[:120],
                                             views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url')))
     # cycle 12-09 18:33: remember the coins that link this post themselves, so the runner sweep counts them as linked
     # (TAXRICH +1694% linked @NYCMayor's 2.2M-view 'tax the rich' post, found by this watch at 18:19, logged missed at 18:20)
-    try: age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(post['created']).timestamp()) / 3600
-    except Exception: age = None
     if mint and (age is None or age <= VIRAL['max_post_age_h']) and mint not in v.setdefault('mints', []): v['mints'] = (v['mints'] + [mint])[-20:]
 
 
