@@ -3477,3 +3477,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pools: PUMP-SOL 1.9x and JUP-SOL 1.7x their 24h fee pace now (low-fee pools); both 5-min farms hold SK Hynix-USDC since
   03:46 (the top hedged-pool payer, ~258%/yr), fast farm -$7.18 today, operator farm -$4.92; operator day +$2.32 at 04:00.
 - No trades since 03:33 (SLOPCORE lowcap open, -7%). Trader restarted 05:07 with the change.
+
+## 12-10 06:33 improvement cycle
+- Watchdogs fine: trader running (restarted 05:07), tracker ran 05:32 (success; opened the SK Hynix / Micron / Anthropic-deep
+  hedged books, no module errors).
+- No short-term trades since 03:33; SLOPCORE (low cap) open around -10%. Vault holds $317 (in at 04:30, +$0.14 so far).
+- Long-term books: coin books $1,990.70 (+$2.47/day), SOL allocator $1,016.37 (live SOL book $717.62), operator $869.52
+  (-$15.98/day; 5-min attention farm $657 in SK Hynix-USDC, hedged farm MU + SKHY, SOL zone short 65.21 -> 60.73), carry book
+  $1,034.03 (+$4.17/day), pump shorts $454.47 (AZTEC open +9.8%). Experiments $/day: unhedged_multi +11.32, unhedged +9.26,
+  unhedged_park +5.34, trend_lp +5.25, fast_switch +4.10, spread3 +2.35. Strategy books all at $1,000 (opened 04:24).
+  Berkshire LP stays out (0.0x trading, no position).
+- Runners since 05:03: linked QINU +1,571%, QEPE +1,076%, CLAWDE (Claude pun), Quanticular, qCAT, QOGE, Qubit, and SHRINCS
+  +2,292% through the new coin-of-the-day topic (first live catch by the 05:03 change). 10 missed (chihuahua on crutches
+  +1,305%, Dead Fresh Carlton +1,124%, Mousley, ASMLcompany x2, RUNES, HOLD Act, Pan Bao Bao, UK Financial Moonshot, HUSS):
+  news_hits found 0 articles for each, social-only stories, nothing in our feeds to fix them with.
+- Fast replay of the 12-09/12-10 runners on $50 each: with the theme gate +$46.33, without +$64.56 (the gap is Punch, MEMEMAN,
+  TWO and QNTS-without-history; TWO stopped -20% ungated). Gate stays (owner's rule).
+- Crowd phases (unchanged since 12-09): birth 32 trades -$49.83 (44% won), rising 4 -$20.84, crowd 19 -$127.95 (21%),
+  late 7 +$11.18. FRESH already skips crowd/late.
+- Trend-watch shadows (116 finished): every variant still negative; best 'buy 20% under the peak' -2.0% (halves -3.1% /
+  -0.8%), 'pullback 10%' -4.5%. The 12-09 pause stays until one is positive in both halves.
+- No change this cycle: not enough evidence for anything beyond the 05:03 coin-of-the-day change.
