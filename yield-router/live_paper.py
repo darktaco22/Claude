@@ -263,7 +263,8 @@ def dip_watch(S):
         px = float((d.get(m) or {}).get('usdPrice') or 0) if isinstance(d, dict) else 0
         if not px: continue
         p['peak'] = max(p['peak'], px)
-        if viral_only((p.get('feat') or {}).get('topic')) or p['why'].startswith("topic 'viral X post'") and viral_only('viral X post'):
+        if p['kind'] == 'narrative' and viral_only((p.get('feat') or {}).get('topic')):   # audit 01:48: narrative only; second-wave and
+            # learner-favoured viral buys carry the same topic and stay allowed in shadow mode (owner 12-02)
             event(S, f"dropped pending {p['kind']} {p['sym']}: linked only by a viral X post (viral watch in shadow mode)"); del P[m]; continue
         if V.get('dip'):
             if px > p['sig_px'] * (1 - V['dip']): continue

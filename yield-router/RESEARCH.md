@@ -3317,3 +3317,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 01:41 bug fix (after the review): FOLD bought for real at 01:38 through the narrative scan on a viral X post link alone (10-day-old
   post, viral watch is shadow-only and had skipped it). The scan's buy loop now skips viral-only picks (live_paper.viral_only), pending
   waits of that kind are dropped, FOLD sold -$2.23, UEI's wait dropped; audit.py checks for it. Trader restarted 01:41.
+
+## 12-10 01:48 audit
+- audit.py clean; trader running; tracker ran 01:48 (no dispatch).
+- Code since 22:48 reviewed (runner_postmortem empty-fetch retry, viral_only, audit check). One bug in my own 01:41 fix: dip_watch dropped
+  ANY pending wait with topic 'viral X post', which would also have dropped owner-approved second-wave buys and learner-favoured viral
+  buys (same topic). Narrowed to kind 'narrative'; harness test: narrative viral-only wait dropped, second-wave and normal narrative waits
+  kept. No wait was wrongly dropped in the 7 minutes it ran ($0). Trader restarted 01:48.
