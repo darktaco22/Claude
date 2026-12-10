@@ -1,24 +1,14 @@
 {
- "t": 1796852362.1266737,
+ "t": 1796863639.8938162,
  "events": [
   {
-   "topic": "Arsenal vs Real Madrid",
-   "event": "Champions League match at Emirates Stadium",
-   "date": "2026-12-09"
-  },
-  {
-   "topic": "Nvidia SEC filing deadline",
-   "event": "Nvidia quarterly report due to securities regulators",
-   "date": "2026-12-09"
-  },
-  {
-   "topic": "OTT releases this week",
-   "event": "Bad Day, Dr Hassan, Aaram stream on Netflix and others",
+   "topic": "OTT weekly releases",
+   "event": "Cameron Diaz's Bad Day, Dr Hassan, Aaram stream",
    "date": "2026-12-11"
   },
   {
-   "topic": "Duterte impeachment verdict",
-   "event": "Sara Duterte impeachment trial verdict possibly as early as",
+   "topic": "Sara Duterte impeachment trial",
+   "event": "Impeachment trial verdict could conclude, possibly Dec 18",
    "date": "2026-12-16"
   }
  ]

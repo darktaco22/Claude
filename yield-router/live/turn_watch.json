@@ -1,44 +1,44 @@
 {
- "t": 1796862112,
+ "t": 1796864017,
  "market": {
   "BTC": {
-   "px": 50098.0,
-   "prev": 47426.0,
-   "funding": 4.4,
+   "px": 49784.1,
+   "prev": 47345.0,
+   "funding": 2.97,
    "support": 40761.75,
-   "vs_support": 0.229,
+   "vs_support": 0.2213,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1502.9,
-   "prev": 1431.7,
-   "funding": -5.28
+   "px": 1496.57,
+   "prev": 1427.3,
+   "funding": -8.2
   },
   "SOL": {
-   "px": 62.054,
-   "prev": 59.876,
-   "funding": 6.68,
+   "px": 61.477,
+   "prev": 59.813,
+   "funding": -0.35,
    "support": 51.969,
-   "vs_support": 0.1941,
+   "vs_support": 0.183,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.973
+  "mvrv": 0.967
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.973 (BTC $50,098 vs realized $51,476)"
+   "MVRV 0.967 (BTC $49,784 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +4.4%/yr"
+   "BTC funding +3.0%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.7%/yr"
+   "SOL funding -0.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,64 +46,29 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.05 vs support $51.97 (+19.4%)"
+   "SOL $61.48 vs support $51.97 (+18.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,098.00 vs support $40,761.75 (+22.9%)"
+   "BTC $49,784.10 vs support $40,761.75 (+22.1%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Bitcoin Price Slips Below $50K After Fed Rate Hike as Crypto Liquidations Top $471M",
    "google news: The Economist asks if bitcoin is dead. Its record says otherwise: Crypto Daily",
    "google news: Dave Portnoy Buys the Bitcoin Dip: \u2018Every Time People Say Bitcoin is Dead, it Comes Back\u2019"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
-   "google news: Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings.",
+   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
    "google news: Bitcoin Prices Surge As Markets Bounce Back From Cryptography Fears"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796577914,
-   "mvrv": 0.898,
-   "btc": 46526.0,
-   "sol": 61.872,
-   "fund_btc": 10.95,
-   "fund_sol": -2.91,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 8
-   }
-  },
-  {
-   "t": 1796578831,
-   "mvrv": 0.899,
-   "btc": 46560.8,
-   "sol": 61.892,
-   "fund_btc": 10.95,
-   "fund_sol": -3.71,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 8
-   }
-  },
   {
    "t": 1796579782,
    "mvrv": 0.895,
@@ -5543,6 +5508,40 @@
    ],
    "news": {
     "Capitulation": 3,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796863085,
+   "mvrv": 0.973,
+   "btc": 50090.0,
+   "sol": 61.786,
+   "fund_btc": 4.33,
+   "fund_sol": 3.09,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796864017,
+   "mvrv": 0.967,
+   "btc": 49784.1,
+   "sol": 61.477,
+   "fund_btc": 2.97,
+   "fund_sol": -0.35,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
     "Short squeeze / relief": 3
    }
   }
