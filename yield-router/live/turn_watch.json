@@ -1,44 +1,44 @@
 {
- "t": 1796932079,
+ "t": 1796933048,
  "market": {
   "BTC": {
-   "px": 47502.0,
-   "prev": 49791.0,
+   "px": 47558.0,
+   "prev": 49901.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1654,
+   "vs_support": 0.1667,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1473.1,
-   "prev": 1485.1,
-   "funding": 1.93
+   "px": 1474.3,
+   "prev": 1492.6,
+   "funding": 8.18
   },
   "SOL": {
-   "px": 59.378,
-   "prev": 61.258,
-   "funding": -11.49,
+   "px": 59.385,
+   "prev": 61.59,
+   "funding": -3.93,
    "support": 51.969,
-   "vs_support": 0.1426,
+   "vs_support": 0.1427,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.925
+  "mvrv": 0.926
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.925 (BTC $47,502 vs realized $51,370)"
+   "MVRV 0.926 (BTC $47,558 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
    "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -11.5%/yr"
+   false,
+   "SOL funding -3.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -50,47 +50,31 @@
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,502.00 vs support $40,761.75 (+16.5%)"
+   "BTC $47,558.00 vs support $40,761.75 (+16.7%)"
   ]
  },
  "news": {
-  "Fed pivot": [],
+  "Fed pivot": [
+   "google news: Fed's 'Massive Pivot' in 2027 Will Be Bitcoin's Recovery Signal, Strive CEO Says"
+  ],
   "Inflation cooling": [
    "google news: BTC news: Prices drop to $48K ahead of U.S. inflation report"
   ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Bitcoin long liquidations reach $9.97 billion in Q4, second-highest on record"
+   "google news: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
   ],
   "Dip buying": [
    "google news: Bitcoin Falls Even With Net Inflows Into ETFs -- Market Talk"
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin Price Falls Below $48,000 Overnight, Losing Its Rebound Above $50,000",
-   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes"
+   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
+   "google news: Fed's 'Massive Pivot' in 2027 Will Be Bitcoin's Recovery Signal, Strive CEO Says"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796646711,
-   "mvrv": 0.91,
-   "btc": 47155.0,
-   "sol": 61.753,
-   "fund_btc": -3.14,
-   "fund_sol": -9.25,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 11
-   }
-  },
   {
    "t": 1796647645,
    "mvrv": 0.904,
@@ -5458,6 +5442,26 @@
     "Capitulation": 3,
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796933048,
+   "mvrv": 0.926,
+   "btc": 47558.0,
+   "sol": 59.385,
+   "fund_btc": 10.95,
+   "fund_sol": -3.93,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]

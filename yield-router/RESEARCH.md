@@ -3739,3 +3739,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - New audit check: viral posts over 8 days old in story memory (MED), so the 18:20 bug cannot come back unnoticed. Tested on a
   state with a 2020 post: flagged.
 - Trader restarted 19:49 (theme_linker changed).
+
+## 12-10 20:03 trend lab
+- Scoreboard: 166 unique missed rows today, 46 since 17:07, mostly $20-130k caps with no story (bob +9,127%, Fomo Cat +5,714%, Doge2
+  +4,356%, Shitcoin; Google News has nothing on Starknet, Fomo Cat or Doge2). Sweep linked QBTC +1,069% (quantum), PJ.2.1 / RobRun /
+  BADGER (news), durio x2 (coin of the day). No meme buys; NIO open. Replay: gate +$50.66, no gate +$80.56. False links 11/40, all
+  defensible (13/40 at 17:03).
+- Biggest named cluster: Satoshi. Google News 'satoshi' 3 days: 100 articles (a 2009 Satoshi-era wallet moved 50 BTC; the $21M
+  Polymarket 'Satoshi moves bitcoin' bet dispute; David Schwartz denies being Satoshi after Hoskinson; Clavicular says he will reveal
+  him; freeze-Satoshi's-coins / quantum debate; StarkWare's Ben-Sasson on Satoshi's 1.1M BTC). In our scan 'satoshi' is topic #52
+  (score 5.5: 4chan /biz/ + Polymarket) and 'nakamoto' #74, so neither reaches the 40 the linker uses. Missed since 12-07: Satoshi
+  Inu x4 runs (up to +2,122%), Satoshicoin +712%, 21 Million Secrets x2, The Satoshi Files +1,484%, Satoshi Coin +1,339%, Len Sassaman
+  and Hal Finney +231%.
+- Tried: (1) crypto press as a new source family (Cointelegraph, Decrypt, Bitcoin Magazine, The Block, BeInCrypto, CryptoSlate,
+  CryptoPotato RSS; CoinDesk's feed returns nothing without a browser agent, not used). 155 titles: 0 mention Satoshi now (the story
+  is 1-3 days old; front pages hold ~12h), top phrases repeat topics we have (quantum, anthropic, coinbase, nvidia, huang); only 3
+  weak name matches among today's 166 missed (gains, 401k, nasdaq). Not added. (2) A standing 'satoshi' theme: shadows on Satoshi
+  coins are 3 up / 3 down (live rule about -3% avg, n=6), and 'satoshi' is in crypto news every week, so a permanent stem would link
+  every Satoshi coin. Not added.
+- Next lab: count the name parts of one person together ('satoshi' + 'nakamoto', families 4chan + Polymarket + Telegram = 3) so a
+  person in the news on several feeds reaches the top 40; test on the false-link set first.
+- Pools: HYPE-SOL 1.9x its 24h pace now (0.36%/day on $1.8M); both 5-min farms stay in ANT-SOL (0.44%/day). No change.

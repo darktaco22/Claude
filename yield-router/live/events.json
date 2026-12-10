@@ -1,30 +1,30 @@
 {
- "t": 1796921109.1597428,
+ "t": 1796932234.8067582,
  "events": [
   {
    "topic": "Jensen Huang hearing",
-   "event": "Huang closed-door testimony before House Intelligence Committee",
+   "event": "Nvidia CEO returns for House Intelligence Committee closed-door hearing",
    "date": "2026-12-10"
   },
   {
-   "topic": "Bad Day release",
-   "event": "Cameron Diaz's 'Bad Day' streaming release this weekend",
+   "topic": "Israel Knesset vote",
+   "event": "Knesset confidence vote on Eisenkot government, ousting Netanyahu",
+   "date": "2026-12-10"
+  },
+  {
+   "topic": "Tony Humby verdict",
+   "event": "Verdict expected in first sexual assault trial",
+   "date": "2026-12-10"
+  },
+  {
+   "topic": "Bad Day streaming",
+   "event": "Cameron Diaz's Bad Day releases on streaming this weekend",
    "date": "2026-12-11"
   },
   {
-   "topic": "Dario Amodei interview",
-   "event": "60 Minutes interview with Dario Amodei airs 7pm ET",
-   "date": "2026-12-13"
-  },
-  {
-   "topic": "Anthropic lock-up expiration",
-   "event": "Anthropic stock lock-up expires",
-   "date": "2026-12-15"
-  },
-  {
-   "topic": "Sara Duterte impeachment",
-   "event": "Duterte impeachment trial may conclude Dec 16 or 18",
-   "date": "2026-12-16"
+   "topic": "Kida Braveheart memorial",
+   "event": "Celebration of life for 9-year-old Kida Kira Braveheart",
+   "date": "2026-12-18"
   }
  ]
 }
