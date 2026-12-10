@@ -3778,3 +3778,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   under 'news: new admin'. news_hits now ignores crypto-community slang (admin, cto, dev, takeover, relaunch, migration, raid,
   holders, community; live_paper.CT_LINGO): 'New Admin', 'CTO Dev', 'Community Takeover' -> 0; Honey Badger 9, NBC100 10, Rob Run
   4, PERIJOVE 59 (strict) unchanged. The only coin-first news topic in state was this one. Trader restarted.
+
+## 12-10 21:33 improvement cycle
+- Trades since 18:33: none. NIO (15:00, $77) still open (12h limit ~03:00). Value $1,533.18 (-$216.82 net of deposits), banked
+  $545.07, vault $374 (+$0.22). SOL $58.84 (20-day average $67.29).
+- Audit flag from this cycle: news_hits changed at 20:45 (CT_LINGO) without bumping NEWS_V, so sweep news links saved under the old
+  rules (Eisenkot 'New Admin') stayed buyable for 6h. NEWS_V 5 -> 6, rules locked (audit.py --lock-news), trader restarted 21:34;
+  audit clean.
+- Runners: 175 unique missed today, 12 since 20:08 (bob +10,061% at $266k, Bitcoin Pepe +1,119%, JASON, Dogcoin, fomo, STONKE,
+  Baby Bitcoin, mETH, Pumpchan: crypto-word / pump.fun-culture names with no story). Sweep linked ABTC again (+3,450%, its own
+  name as coin of the day), DAC and Quanticular (quantum), PQSB, Clavicular. Coins of the day: tripleb (Netanyahu), eisenkot,
+  gta6coin (no match words: 'coin' is generic; GTA coins match 'gta 6' anyway).
+  Replay: total on $50 each: with theme gate $+105.41, without $+123.03
+- Shadows 772 (+24): the 4 cap rules in plan.json still QUALIFY; micro's pullback-10% now +9.5% / -4.4% by half (still better than
+  the live rule in both). Crowd phases unchanged: birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%.
+- Long-term today (ledger to 20:00): hedged attention LP ANT +$6.97 and ZEC +$5.76, bad-news shorts +$10.49, trend_lp +$2.47;
+  carry book -$1.71, spread3 -$1.84, fast_switch -$6.96, operator -$24.51 (5-min farm -$31.93), research twin -$47.26, unhedged
+  -$35.44, unhedged_park -$34.39, SOL allocator -$14.51, coin books -$22.62; short-term trader +$4.02. Operator holdings right:
+  hedged farm in MU-USDC + ANT-USDC (best hedged pools), 5-min farm in ANT-SOL + SOL short; lead story 'jensen' -> NVDA-USDC pays
+  less. BRK.Bx: out, no trading. The 5-min farms' red days strengthen the 12-13 review plan (move their capital toward the
+  hedged avenues / vault if the vault keeps up); not moved early to keep the review clean.

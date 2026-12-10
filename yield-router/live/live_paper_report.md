@@ -1,14 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 214.3 h. Updated 12-10 18:35 UTC.
+Started 12-01 20:14 UTC, running 217.4 h. Updated 12-10 21:37 UTC.
 
-**Value $1,531.32** (P&L -218.68 net of $750 deposits): working $909.86, banked $545.06, 1 open, lending interest $0.74, vault $374 (gain $-0.04, fees $1.50). Closed trades 136, won 51 (38%), realized $-210.41.
-Market: SOL $60.17 vs 20-day avg $67.43 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 14 legit coins, market cold; 654 narrative coins, 2 pass. Topics: huang, nvidia, trump, christmas, gta 6, jensen, jensen huang's, nicky hilton, quantum, coinbase
+**Value $1,533.28** (P&L -216.72 net of $750 deposits): working $910.13, banked $545.07, 1 open, lending interest $0.75, vault $374 (gain $+0.22, fees $1.50). Closed trades 136, won 51 (38%), realized $-210.41.
+Market: SOL $58.84 vs 20-day avg $67.29 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 11 legit coins, market cold; 513 narrative coins, 1 pass. Topics: netanyahu, jensen, gadi eisenkot, nvidia, huang, christmas, gta 6, jake dickert, quantum, trump
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-10 15:00 | $77 | -0.2% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($60. |
+| NIO | nio | 12-10 15:00 | $77 | +2.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($60. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -45,63 +45,66 @@ Last scan: 14 legit coins, market cold; 654 narrative coins, 2 pass. Topics: hua
 
 ## Events
 
-- 12-10 18:13 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Honey Badger confi); +1.1% 5m, +7% 1h, mcap $27,808: organic buys 1h $0 (need $1,500, >= sells $864)
-- 12-10 18:13 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +20.6% 5m, +242% 1h, mcap $276,488: liquidity $16,501 < $27,649, organic buys 1h $30 (need $5,530, >= sells $8)
-- 12-10 18:13 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides AI wave and AI cultu); +11.3% 5m, +15% 1h, mcap $56,502: lessons say trend watch buys lose
-- 12-10 18:13 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +12.2% 5m, +165% 1h, mcap $107,642: liquidity $10,591 < $10,764, organic buys 1h $0 (need $2,153, >= sells $0)
-- 12-10 18:14 shadow only, fast new: +16% 5m, +30% 1h, 197.5h old: PERIJOVE [62 news articles in 72h: ‘Mystery Illness’ Explained: How It Differs From Perijove COVID and Flu - Newsweek] (PJ.2.1) on 'news: perijove'
-- 12-10 18:15 launch watch: Quantum Bob (QBOB) launched 10 min ago, named after #9 'quantum'
-- 12-10 18:15 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +3.9% 5m, +204% 1h, mcap $269,220: liquidity $16,532 < $26,922, organic buys 1h $30 (need $5,384, >= sells $8)
-- 12-10 18:15 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides AI wave and AI cultu); +12.2% 5m, +14% 1h, mcap $56,437: lessons say trend watch buys lose
-- 12-10 18:15 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +21.2% 5m, +178% 1h, mcap $115,193: liquidity $10,975 < $11,519, organic buys 1h $0 (need $2,304, >= sells $0)
-- 12-10 18:16 skip viral X post: Anime Bitcoin (ABTC) linked post by @elonmusk 0 views / 17,348 likes "@Bitcoin How much for some anime Bitcoin?"; +21% 5m, +1140% 1h, mcap $40,314: momentum (5m +21%, net buyers 137, 1h +1140%), post is 2414 days old (not news now)
-- 12-10 18:17 coin of the day: 'abtc' (theme 'viral story: @elonmusk') is now a topic for 48h
-- 12-10 18:17 runner sweep: linked ABTC +1171% 6h (named after @elonmusk's viral post (0 views) "@Bitcoin How much for so); 1 +648% 6h (links @antibearthesis's viral post (21,418,866 views) "https://x.com/i)
-- 12-10 18:17 skip trend watch #5 'gta 6': GTA VI (GTA6) narrative 2/3 (passes every check, linked to 'gta 6'); +0.7% 5m, +6% 1h, mcap $1,517,816: liquidity $24,881
-- 12-10 18:17 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +8.3% 5m, +226% 1h, mcap $326,188: liquidity $18,207 < $32,619, organic buys 1h $30 (need $6,524, >= sells $8)
-- 12-10 18:17 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +20.1% 5m, +183% 1h, mcap $120,942: liquidity $11,294 < $12,094, organic buys 1h $0 (need $2,419, >= sells $0)
-- 12-10 18:18 skip viral X post: QUANTUM SAFE BITCOIN (QBTC) linked post by @solidintel_x 1,050,226 views / 7,557 likes "[named after] INTEL: CRACKING A SINGLE BITCOIN KEY COULD REQ"; +12% 5m, +34% 1h, mcap $62,939: viral lessons: these conditions lose
-- 12-10 18:19 scan #518: 14 legit coins, market cold; 654 narrative coins, 2 pass. Topics: huang, nvidia, trump, christmas, gta 6, jensen
-- 12-10 18:19 lead watch (2 coins): DJT (trump #3, narrative 3/3), DOOMSDAY (avengers doomsday #11, narrative 2/3)
-- 12-10 18:19 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +5.1% 5m, +-8% 1h, mcap $505,466: lessons say trend watch buys lose
-- 12-10 18:19 skip trend watch #9 'quantum': Quantum-Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +17.1% 5m, +53% 1h, mcap $515,566: liquidity $37,029 < $51,557, organic buys 1h $45 (need $10,311, >= sells $0)
-- 12-10 18:19 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +4.1% 5m, +159% 1h, mcap $313,365: liquidity $17,654 < $31,337, organic buys 1h $30 (need $6,267, >= sells $8)
-- 12-10 18:19 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +24.7% 5m, +230% 1h, mcap $140,932: liquidity $12,240 < $14,093, organic buys 1h $0 (need $2,819, >= sells $0)
-- 12-10 18:19 skip trend watch #11 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns 'quantum'; L2 with post-quantum signatures); +3.7% 5m, +-20% 1h, mcap $26,023: lessons say trend watch buys lose
-- 12-10 18:19 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +3.7% 5m, +-0% 1h, mcap $235,594: lessons say trend watch buys lose
-- 12-10 18:19 live paper session start (value $1,532.13)
-- 12-10 18:21 shadow only, fast new: +6% 5m, +-25% 1h, 28.6h old: Engrave (Engrave) on 'engrave'
-- 12-10 18:21 skip trend watch #9 'quantum': Quantum-Resistant Bitcoin (qrBTC) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +38% 1h, mcap $464,980: liquidity $33,911 < $46,498, organic buys 1h $45 (need $9,300, >= sells $0)
-- 12-10 18:21 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +33.2% 5m, +272% 1h, mcap $158,193: liquidity $13,138 < $15,819, organic buys 1h $0 (need $3,164, >= sells $0)
-- 12-10 18:22 [carry fast farm] ANT-SOL left its 20-bin range (0.15% bins): re-centred on the new price
-- 12-10 18:22 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +5.0% 5m, +-8% 1h, mcap $505,119: lessons say trend watch buys lose
-- 12-10 18:22 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +5.6% 5m, +158% 1h, mcap $347,181: liquidity $18,712 < $34,718, organic buys 1h $30 (need $6,944, >= sells $8)
-- 12-10 18:22 skip trend watch #5 'news: nbc100: the live celebration': NBC100: The Live Celebration (NBC100) narrative 1/3 (4 news articles in 72h on 'NBC100: The Live Celebration': Ev); +40.7% 5m, +295% 1h, mcap $169,817: liquidity $13,509 < $16,982, organic buys 1h $0 (need $3,396, >= sells $0)
-- 12-10 18:22 skip trend watch #5 'viral story: @antibearthesis': You only have to get rich once (1) narrative 1/3 (links @antibearthesis's viral post (21,418,866 views) "https); +5.7% 5m, +-51% 1h, mcap $6,696: liquidity $1,993 < $5,000
-- 12-10 18:23 pulse: new topic 'broadcom' (apewisdom, stocktwits, yahoo trending, mentions 4x in 24h; rising)
-- 12-10 18:23 pulse: new topic 'adobe' (apewisdom, mentions 11x in 24h; rising)
-- 12-10 18:23 pulse: new topic 'kelsey grammer' (entertainment news, x trends; noise)
-- 12-10 18:23 pulse: new topic 'melissa mccarthy' (entertainment news, google news; rising)
-- 12-10 18:24 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +21.3% 5m, +92% 1h, mcap $377,150: liquidity $19,482 < $37,715, organic buys 1h $30 (need $7,543, >= sells $8)
-- 12-10 18:25 skip viral X post: The Game Informer Vault (VAULT) linked post by @gamestop 4,266,227 views / 12,877 likes "For more than three decades, Game Informer was at the center"; +12% 5m, +16% 1h, mcap $21,834: organic buys 1h $22 (need $1,500, >= sells $0), post is 8 days old (not news now)
-- 12-10 18:25 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +34.7% 5m, +112% 1h, mcap $400,856: liquidity $20,771 < $40,086, organic buys 1h $30 (need $8,017, >= sells $8)
-- 12-10 18:27 skip trend watch #9 'quantum': Quantum Claudia (QLAUDIA) narrative 1/3 (named after trending topic 'quantum'); +15.4% 5m, +120% 1h, mcap $400,476: liquidity $20,301 < $40,048, organic buys 1h $30 (need $8,010, >= sells $8)
-- 12-10 18:27 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +13.2% 5m, +-47% 1h, mcap $19,383: liquidity $4,540 < $5,000
-- 12-10 18:27 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +4.4% 5m, +13% 1h, mcap $239,881: lessons say trend watch buys lose
-- 12-10 18:28 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides AI wave and AI cultu); +11.0% 5m, +11% 1h, mcap $55,015: lessons say trend watch buys lose
-- 12-10 18:28 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +17.1% 5m, +-48% 1h, mcap $19,668: liquidity $4,542 < $5,000
-- 12-10 18:28 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +11.5% 5m, +36% 1h, mcap $241,147: lessons say trend watch buys lose
-- 12-10 18:31 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides AI wave and AI cultu); +3.4% 5m, +-1% 1h, mcap $51,486: lessons say trend watch buys lose
-- 12-10 18:31 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +8.1% 5m, +-42% 1h, mcap $19,402: liquidity $4,559 < $5,000
-- 12-10 18:31 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +11.5% 5m, +30% 1h, mcap $255,666: lessons say trend watch buys lose
-- 12-10 18:32 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +4.1% 5m, +-1% 1h, mcap $505,222: lessons say trend watch buys lose
-- 12-10 18:32 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides AI wave and AI cultu); +9.3% 5m, +2% 1h, mcap $50,130: lessons say trend watch buys lose
-- 12-10 18:32 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +10.0% 5m, +-34% 1h, mcap $20,724: liquidity $4,677 < $5,000
-- 12-10 18:32 skip trend watch #5 'viral story: @antibearthesis': You only have to get rich once (1) narrative 1/3 (links @antibearthesis's viral post (21,418,866 views) "https); +4.5% 5m, +-46% 1h, mcap $6,741: liquidity $1,970 < $5,000
-- 12-10 18:32 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +30.6% 5m, +51% 1h, mcap $298,311: lessons say trend watch buys lose
-- 12-10 18:33 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +6.0% 5m, +-33% 1h, mcap $20,964: liquidity $4,700 < $5,000
-- 12-10 18:33 skip trend watch #5 'viral story: @antibearthesis': You only have to get rich once (1) narrative 1/3 (links @antibearthesis's viral post (21,418,866 views) "https); +11.3% 5m, +-53% 1h, mcap $7,025: liquidity $2,092 < $5,000
-- 12-10 18:33 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +21.6% 5m, +36% 1h, mcap $284,486: lessons say trend watch buys lose
-- 12-10 18:34 launch watch: Post-Quantum Cat (PQC) launched 10 min ago, named after #9 'quantum'
-- 12-10 18:34 skip trend watch #5 'viral story: @antibearthesis': You only have to get rich once (1) narrative 1/3 (links @antibearthesis's viral post (21,418,866 views) "https); +18.8% 5m, +-51% 1h, mcap $7,497: liquidity $2,123 < $5,000
-- 12-10 18:34 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +21.5% 5m, +36% 1h, mcap $289,009: lessons say trend watch buys lose
+- 12-10 21:23 skip trend watch #5 'lamport': Lamport (LAMPORT) narrative 1/3 (named after trending topic 'lamport'); +6.9% 5m, +1% 1h, mcap $30,711: lessons say trend watch buys lose
+- 12-10 21:24 launch watch: GTA6 Coin (GTA6 Coin) launched 10 min ago, named after #4 'gta 6'
+- 12-10 21:24 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +2.4% 5m, +32% 1h, mcap $115,055: top holders 46%, organic buys 1h $0 (need $2,301, >= sells $0), creator holds 36% of supply
+- 12-10 21:24 skip trend watch #8 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Launch post is a 'flip bullish' play on quantum-bitc); +5.0% 5m, +33% 1h, mcap $183,827: lessons say trend watch buys lose
+- 12-10 21:24 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,264,647 views) "Clou); +7.2% 5m, +48% 1h, mcap $28,258: lessons say trend watch buys lose
+- 12-10 21:26 runner sweep: linked ABTC +3450% 6h (named after trending topic 'abtc')
+- 12-10 21:26 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +5.7% 5m, +39% 1h, mcap $106,491: lessons say trend watch buys lose
+- 12-10 21:26 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.4% 5m, +33% 1h, mcap $115,793: top holders 46%, organic buys 1h $0 (need $2,316, >= sells $0), creator holds 36% of supply
+- 12-10 21:26 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,264,647 views) "Clou); +9.4% 5m, +48% 1h, mcap $28,258: lessons say trend watch buys lose
+- 12-10 21:26 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +4.1% 5m, +14% 1h, mcap $43,089: lessons say trend watch buys lose
+- 12-10 21:26 scan #526: 11 legit coins, market cold; 513 narrative coins, 1 pass. Topics: netanyahu, jensen, gadi eisenkot, nvidia, huang, christmas
+- 12-10 21:26 lead watch (1 coins): Eisenkot (gadi eisenkot #3, narrative 2/3)
+- 12-10 21:27 launch watch: Official Gadi Eisenkot Coin (GADI) launched 41 min ago, named after #3 'gadi eisenkot'
+- 12-10 21:27 launch watch: New Admin (Eisenkot) launched 29 min ago, named after #3 'gadi eisenkot'
+- 12-10 21:27 launch watch: gudi eisenkot (eisenkot) launched 26 min ago, named after #3 'gadi eisenkot'
+- 12-10 21:27 launch watch: New Admin (Eisenkot) launched 19 min ago, named after #3 'gadi eisenkot'
+- 12-10 21:27 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +33% 1h, mcap $116,362: top holders 46%, organic buys 1h $0 (need $2,327, >= sells $0), creator holds 36% of supply
+- 12-10 21:27 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,264,647 views) "Clou); +15.0% 5m, +47% 1h, mcap $28,935: lessons say trend watch buys lose
+- 12-10 21:27 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +4.5% 5m, +20% 1h, mcap $45,164: lessons say trend watch buys lose
+- 12-10 21:27 pulse: new topic 'luigi mangione' (entertainment news, google news; fading)
+- 12-10 21:27 pulse: new topic 'heated rivalry' (entertainment news, google news; rising)
+- 12-10 21:29 launch watch: GTA6 Coin (GTA6 Coin) launched 10 min ago, named after #7 'gta 6'
+- 12-10 21:29 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.7% 5m, +33% 1h, mcap $116,940: top holders 45%, organic buys 1h $0 (need $2,339, >= sells $0), creator holds 36% of supply
+- 12-10 21:29 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +2.6% 5m, +18% 1h, mcap $43,607: lessons say trend watch buys lose
+- 12-10 21:29 skip trend watch #5 'durio': durio amudei (durio) narrative 1/3 (named after trending topic 'durio'); +12.0% 5m, +-11% 1h, mcap $8,485: liquidity $3,253 < $5,000
+- 12-10 21:30 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +32% 1h, mcap $116,819: top holders 46%, organic buys 1h $0 (need $2,336, >= sells $0), creator holds 36% of supply
+- 12-10 21:30 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +4.1% 5m, +-27% 1h, mcap $59,882: lessons say trend watch buys lose
+- 12-10 21:30 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +5.3% 5m, +26% 1h, mcap $45,371: lessons say trend watch buys lose
+- 12-10 21:30 skip trend watch #5 'durio': durio amudei (durio) narrative 1/3 (named after trending topic 'durio'); +15.0% 5m, +-8% 1h, mcap $8,720: liquidity $3,283 < $5,000
+- 12-10 21:31 shadow only, fast new: +10% 5m, +-7% 1h, 17829.2h old: PUMPMAS [Name is a Christmas pun (pump + xmas); its post says 'christmas is nearly here'] (PUMPMAS) on 'christmas'
+- 12-10 21:32 skip viral X post: 死ねにちわー (hello) linked post by @WE_LOVE_OMNK 3,884,935 views / 162,513 likes "死ねにちわー(育ちが最高潮)
+
+是非こちらへ来てください
+この先日本国憲法が通じませんので、殺させていただきます。"; +15% 5m, +15% 1h, mcap $19,119: organic buys 1h $0 (need $1,500, >= sells $0), post is 28 days old (not news now)
+- 12-10 21:32 skip viral X post: Super El Niño (ElNiño) linked post by @aakashgupta 5,346,161 views / 13,621 likes "The last time an El Niño this strong hit, it killed 50 milli"; +3% 5m, +6% 1h, mcap $41,133: organic buys 1h $0 (need $1,500, >= sells $0), post is 207 days old (not news now)
+- 12-10 21:32 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +13.6% 5m, +56% 1h, mcap $115,961: lessons say trend watch buys lose
+- 12-10 21:32 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.5% 5m, +32% 1h, mcap $118,151: top holders 46%, organic buys 1h $0 (need $2,363, >= sells $0), creator holds 36% of supply
+- 12-10 21:32 skip trend watch #9 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +50% 1h, mcap $25,051: organic buys 1h $8 (need $1,500, >= sells $0)
+- 12-10 21:32 skip trend watch #5 'shrincs': SHRINCS (SHRINCS) narrative 1/3 (named after trending topic 'shrincs'); +6.8% 5m, +-28% 1h, mcap $58,901: lessons say trend watch buys lose
+- 12-10 21:32 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +0.1% 5m, +23% 1h, mcap $45,223: lessons say trend watch buys lose
+- 12-10 21:33 launch watch: Quantum Trump (Q Trump) launched 10 min ago, named after #9 'quantum'
+- 12-10 21:33 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +4.1% 5m, +51% 1h, mcap $111,146: lessons say trend watch buys lose
+- 12-10 21:33 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +1.6% 5m, +32% 1h, mcap $118,734: top holders 46%, organic buys 1h $0 (need $2,375, >= sells $0), creator holds 36% of supply
+- 12-10 21:33 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,264,647 views) "Clou); +2.1% 5m, +51% 1h, mcap $28,343: lessons say trend watch buys lose
+- 12-10 21:33 skip trend watch #9 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +50% 1h, mcap $25,051: organic buys 1h $8 (need $1,500, >= sells $0)
+- 12-10 21:33 skip trend watch #5 'AI wave (artificial intelligence)': nova popstar (NOVA) narrative 1/3 (linker: AI video production agency coin; rides AI culture wa); +4.5% 5m, +192% 1h, mcap $182,734: lessons say trend watch buys lose
+- 12-10 21:33 skip trend watch #5 'news: rob run': Rob Run (RobRun) narrative 1/3 (5 news articles in 72h on 'Rob Run': Rob Run new Solo mode: ); +8.9% 5m, +32% 1h, mcap $47,474: lessons say trend watch buys lose
+- 12-10 21:34 live paper session start (value $1,531.71)
+- 12-10 21:36 coin of the day: 'gta6coin' (theme 'gta 6') is now a topic for 48h
+- 12-10 21:36 runner sweep: linked Eisenkot +1485% 6h (named after trending topic 'gadi eisenkot'); CHRISTMAS +59% 6h (named after trending topic 'christmas'); GTA6 Coin +1111% 6h (named after trending topic 'gta 6')
+- 12-10 21:36 skip trend watch #6 'christmas': Christmas (CHRISTMAS) narrative 1/3 (named after trending topic 'christmas'); +7.0% 5m, +57% 1h, mcap $33,509: organic buys 1h $66 (need $1,500, >= sells $0)
+- 12-10 21:36 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +5.2% 5m, +80% 1h, mcap $121,455: lessons say trend watch buys lose
+- 12-10 21:36 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +2.1% 5m, +33% 1h, mcap $120,286: top holders 46%, organic buys 1h $0 (need $2,406, >= sells $0), creator holds 36% of supply
+- 12-10 21:36 skip trend watch #8 'quantum': Quanticular (Quanticular) narrative 1/3 (linker: Launch post is a 'flip bullish' play on quantum-bitc); +1.2% 5m, +29% 1h, mcap $167,563: lessons say trend watch buys lose
+- 12-10 21:36 skip trend watch #5 'viral story: @clavicular': The Market Mover (Clavicular) narrative 1/3 (named after @clavicular's viral post (4,264,647 views) "Clou); +2.1% 5m, +51% 1h, mcap $28,343: lessons say trend watch buys lose
+- 12-10 21:36 skip trend watch #9 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +50% 1h, mcap $25,051: organic buys 1h $8 (need $1,500, >= sells $0)
+- 12-10 21:36 skip trend watch #5 'viral story: @jasondainter': nova popstar (NOVA) narrative 1/3 (links @jasondainter's viral post (1,379,899 views) "Every ne); +38.3% 5m, +43% 1h, mcap $24,971: lessons say trend watch buys lose
+- 12-10 21:37 shadow only (quoted viral) nova popstar (NOVA): linked post quotes a 1,317,549-view post "Every new technology was once the enemy. Run towar"; mcap $155,955
+- 12-10 21:37 skip trend watch #6 'christmas': Christmas (CHRISTMAS) narrative 1/3 (named after trending topic 'christmas'); +7.0% 5m, +57% 1h, mcap $33,509: organic buys 1h $66 (need $1,500, >= sells $0)
+- 12-10 21:37 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +4.2% 5m, +63% 1h, mcap $120,815: lessons say trend watch buys lose
+- 12-10 21:37 skip trend watch #8 'quantum': Quantum Chain (DAC) narrative 1/3 (named after trending topic 'quantum'); +2.5% 5m, +33% 1h, mcap $120,844: top holders 46%, organic buys 1h $0 (need $2,417, >= sells $0), creator holds 36% of supply
+- 12-10 21:37 skip trend watch #9 'quantum': Practical Quantum Safe Bitcoin (PQSB) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +50% 1h, mcap $25,051: organic buys 1h $8 (need $1,500, >= sells $0)
+- 12-10 21:37 skip trend watch #10 'trump': Semiquincentennial Trump Dollar (2026) narrative 1/3 (named after trending topic 'trump'); +4.6% 5m, +-55% 1h, mcap $4,655: liquidity $2,737 < $5,000
