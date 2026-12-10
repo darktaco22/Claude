@@ -841,6 +841,10 @@ def coin_age_h(t):
 NEWS_HITS = {}
 
 
+CT_LINGO = {'admin', 'admins', 'cto', 'dev', 'devs', 'takeover', 'relaunch', 'migration', 'raid', 'holders', 'community'}   # crypto-community
+                                                     # slang in coin names and X search terms, never a news story on its own
+
+
 def news_hits(name, hours=72, strict=False):
     """Recent news articles about a coin's own name (Google News search, cached 1h). Owner 12-02 (FIONA): stories outside
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
@@ -860,8 +864,9 @@ def news_hits(name, hours=72, strict=False):
         # lab 12-09: 'wrapped' = wrapped tokens (Wrapped SOL -> 'wrapped'), never Spotify Wrapped news
         # cycle 12-08 15:33: 'Memes Into Money' became 'into money' and matched 'turning racing magic into money', 'data centres
         # turning into money spinners'...: a name left with only everyday words is a phrase, not a story
-        distinct = [w for w in q.split() if w not in N.STOP and len(w) >= 3]
-        if not distinct: return 0, ''
+        distinct = [w for w in q.split() if w not in N.STOP and len(w) >= 3 and w not in CT_LINGO]
+        if not distinct: return 0, ''                 # 12-10 20:45: 'New Admin' (a coin's X search term, community-takeover slang)
+                                                     # matched 4 headlines on a county's new administrator and linked Eisenkot +963%
     except Exception: pass
     key = q + ('|strict' if strict else '')
     c = NEWS_HITS.get(key)

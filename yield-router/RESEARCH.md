@@ -3773,3 +3773,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   TripleB Inu still does. The change only removes matches, so the false-link rate cannot rise. Saved stems rebuilt (triple,
   lampor, engrav, clownflar replaced by their whole names); trader restarted 20:35. Note: 'hyper inu' (coin of the day) still makes
   'hyper' a match word for 48h (5-letter words are never cut); Hyperliquid is itself a topic today, so left alone.
+- 20:45 follow-up: Eisenkot +963% (Israeli politician; Netanyahu is a top topic) was linked by the runner sweep through its X search
+  term 'New Admin' (community-takeover slang), which matched 4 headlines on a county's new administrator, and became coin of the day
+  under 'news: new admin'. news_hits now ignores crypto-community slang (admin, cto, dev, takeover, relaunch, migration, raid,
+  holders, community; live_paper.CT_LINGO): 'New Admin', 'CTO Dev', 'Community Takeover' -> 0; Honey Badger 9, NBC100 10, Rob Run
+  4, PERIJOVE 59 (strict) unchanged. The only coin-first news topic in state was this one. Trader restarted.
