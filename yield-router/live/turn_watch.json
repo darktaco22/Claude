@@ -1,56 +1,15 @@
 {
- "t": 1796899606,
+ "t": 1796900525,
  "market": {
-  "BTC": {
-   "px": 47811.0,
-   "prev": 48550.0,
-   "funding": -11.3,
-   "support": 40761.75,
-   "vs_support": 0.1729,
-   "next": 40761.75
-  },
-  "ETH": {
-   "px": 1464.1,
-   "prev": 1444.5,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 59.634,
-   "prev": 60.414,
-   "funding": 10.95,
-   "support": 51.969,
-   "vs_support": 0.1475,
-   "next": 51.969
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 5,
   "realized": 51370,
-  "realized_date": "2026-12-09",
-  "mvrv": 0.931
+  "realized_date": "2026-12-09"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.931 (BTC $47,811 vs realized $51,370)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   true,
-   "BTC funding -11.3%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 5"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.63 vs support $51.97 (+14.8%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $47,811.00 vs support $40,761.75 (+17.3%)"
   ]
  },
  "news": {
@@ -64,23 +23,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796614469,
-   "mvrv": 0.905,
-   "btc": 46889.6,
-   "sol": 61.226,
-   "fund_btc": 10.95,
-   "fund_sol": 5.92,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 3,
-    "Short squeeze / relief": 7
-   }
-  },
   {
    "t": 1796615467,
    "mvrv": 0.911,
@@ -5480,6 +5422,21 @@
    "on": [
     "BTC under its realized price (MVRV < 1)",
     "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796900525,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 5,
+   "on": [
     "Extreme fear (F&G <= 10)"
    ],
    "news": {

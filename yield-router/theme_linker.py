@@ -188,6 +188,9 @@ are trending, an 'artificial intelligence' coin rides the AI wave, and so do coi
 ('AI slop', AI art, chatbots, robots taking jobs) (link it to the closest topic and say 'AI wave');
 seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
 would see the connection.
+A coin's OWN words count too: if its launch post, website or bio says it is a play on one of today's topics, or a spin-off of a
+coin named after one ('we had super inu, now super cat' after a quantum coin ran), link it to that topic. A post that only
+name-drops a famous person or a trending word for hype ('Elon give us a narrative', 'next 100x') is not a link.
 
 TODAY'S TOPICS (with where they were trending):
 {topics}

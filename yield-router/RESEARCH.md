@@ -3578,3 +3578,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (ZEC-USDC 08:14 at 1h 0.66x / 4h 1.16x still enters). Risk: two operator ANT entries at 1h 0.55-0.58x (+$17.30, before 4h paces
   were recorded) would be blocked only if their 4h was also under 0.6x. The guard-gap check now counts entries after this fix.
   Trader restarted 10:59 (its chunk budget ended at 10:58). $ impact: ~$2-4 per farm per gap entry, 2 today.
+
+## 12-10 11:03 trend lab
+- Since 08:10: 23 unique missed runners; ~19 have no topic in our feeds (no topic history, 0 articles: Nupu the 4chan donkey meme,
+  Justice for Pablo, Israeli Civil War at 367k views, MrBeast, moots chat, Tappr). The sweep linked Engrave and LAMPORT (now coins of
+  the day: the 08:03 profile fix), Starknet, NEURALESE, QTC, THREE, QWANTA, slopcannon, qCAT. No trades; both farms are in lending.
+- Fixable: Super Cat (+5,311%) says in its launch post "SPACEX JUST CREATED SUPER COMPUTERS QUANTUM IS ... we had super inu now we have
+  super cat" (Super Quantum Inu was a coin of the day), yet the linker answered None: the prompt is all about names.
+- Tried (kept): one paragraph in theme_linker.PROMPT: a coin's OWN launch post, site or bio saying it plays on one of today's topics
+  (or is a spin-off of a coin named after one) is a link; hype name-drops ('Elon give us a narrative') are not. Same profiles, same
+  topics, base vs new: controls 10/40 -> 10/40 and 10/40 on two runs (same coins, all the topics' own assets); today's 67 missed
+  runners 3 -> 5 and 6: Super Cat -> quantum and Artificial Chimp -> AI wave on both runs, Baby Doge -> dogecoin on one. All three
+  defensible. Trader restarted 11:08.
+- Fast replay (12-09/10 runners, $50 each): theme gate +$24.40, no gate +$79.19 (gate stays: owner's rule).
+- No pool over 1.5x its 24h pace now (SPCX-USDC 1.9x at 08:10 has passed). Long-term today ~+$21 (coin books +$25).
