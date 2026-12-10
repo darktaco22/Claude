@@ -1,44 +1,44 @@
 {
- "t": 1796907150,
+ "t": 1796908067,
  "market": {
   "BTC": {
-   "px": 48167.0,
-   "prev": 49600.0,
-   "funding": 6.34,
+   "px": 48343.0,
+   "prev": 49523.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1817,
+   "vs_support": 0.186,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1471.8,
-   "prev": 1471.6,
-   "funding": 3.18
+   "px": 1477.7,
+   "prev": 1472.7,
+   "funding": -1.16
   },
   "SOL": {
-   "px": 59.904,
-   "prev": 61.776,
-   "funding": 10.95,
+   "px": 60.097,
+   "prev": 61.897,
+   "funding": 9.92,
    "support": 51.969,
-   "vs_support": 0.1527,
+   "vs_support": 0.1564,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.938
+  "mvrv": 0.941
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.938 (BTC $48,167 vs realized $51,370)"
+   "MVRV 0.941 (BTC $48,343 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +6.3%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,47 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.90 vs support $51.97 (+15.3%)"
+   "SOL $60.10 vs support $51.97 (+15.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,167.00 vs support $40,761.75 (+18.2%)"
+   "BTC $48,343.00 vs support $40,761.75 (+18.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: BTC news: Prices drop to $48K ahead of U.S. inflation report"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [
-   "google news: BTC Price Prediction: $177M Whale Buy Ahead of US CPI"
-  ],
-  "Short squeeze / relief": [
-   "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
-   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes"
-  ],
+  "Dip buying": [],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796622134,
-   "mvrv": 0.918,
-   "btc": 47569.0,
-   "sol": 61.56,
-   "fund_btc": 7.27,
-   "fund_sol": -11.48,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 3,
-    "Short squeeze / relief": 7
-   }
-  },
   {
    "t": 1796623076,
    "mvrv": 0.922,
@@ -5487,6 +5462,20 @@
     "Dip buying": 1,
     "Short squeeze / relief": 2
    }
+  },
+  {
+   "t": 1796908067,
+   "mvrv": 0.941,
+   "btc": 48343.0,
+   "sol": 60.097,
+   "fund_btc": 10.95,
+   "fund_sol": 9.92,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
   }
  ]
 }
