@@ -1,4 +1,4 @@
-# Book ledger: every paper book, every day (from 2026-11-30, 180 tracker hours)
+# Book ledger: every paper book, every day (from 2026-11-30, 181 tracker hours)
 
 P&L per day from each book's own hourly value (deposits taken out). 'Given back' = the day's best point minus the close: money a profit lock could have kept. Today is partial.
 
@@ -28,7 +28,7 @@ P&L per day from each book's own hourly value (deposits taken out). 'Given back'
 | operator (all) | 8 | 1/8 | -124.24 | -15.53 | -49.10 | +19.49 | 186.60 | -49 -2 -4 |
 | pump shorts | 9 | 1/9 | -43.82 | -4.87 | -25.29 | +2.72 | 59.57 | -19 +3 -3 |
 
-Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -9.00. Green 5/9 full days.
+Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -11.62. Green 5/9 full days.
 
 Choosing books each day from their record before that day (walk-forward from 2026-12-02, $1,000, 0.4% per $ moved):
 
