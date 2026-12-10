@@ -1,14 +1,32 @@
 {
- "t": 1796821347,
- "day": "2026-12-09",
+ "t": 1796894286,
+ "day": "2026-12-10",
  "watch": {},
- "checked": 0,
+ "checked": 3,
  "streak": {},
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
     "2026-12-02",
     35774
+   ]
+  ],
+  "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": [
+   [
+    "2026-12-10",
+    299480
+   ]
+  ],
+  "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump": [
+   [
+    "2026-12-10",
+    47384
+   ]
+  ],
+  "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": [
+   [
+    "2026-12-10",
+    694354
    ]
   ]
  }

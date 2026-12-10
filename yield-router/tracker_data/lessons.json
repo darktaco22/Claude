@@ -1,5 +1,5 @@
 {
- "updated": 1796889806,
+ "updated": 1796894300,
  "buckets": {
   "spike|story": {
    "n": 29,
@@ -11,12 +11,12 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 40,
-   "avg": -0.0012,
-   "won": 0.2,
-   "pools": 12,
+   "n": 43,
+   "avg": -0.0013,
+   "won": 0.19,
+   "pools": 13,
    "days": 8,
-   "usd": -14.9,
+   "usd": -19.39,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -29,30 +29,30 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 27,
-   "avg": -0.0021,
+   "n": 29,
+   "avg": -0.002,
    "won": 0.48,
    "pools": 10,
    "days": 8,
-   "usd": -52.39,
+   "usd": -52.47,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 18,
-   "avg": -0.0009,
-   "won": 0.28,
-   "pools": 7,
+   "n": 20,
+   "avg": -0.0019,
+   "won": 0.25,
+   "pools": 8,
    "days": 6,
-   "usd": -40.18,
+   "usd": -56.11,
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 11,
-   "avg": -0.0004,
-   "won": 0.36,
+   "n": 13,
+   "avg": -0.0005,
+   "won": 0.31,
    "pools": 8,
    "days": 7,
-   "usd": -10.93,
+   "usd": -11.87,
    "verdict": "avoid"
   }
  },
@@ -79,16 +79,16 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 16,
-    "avg": -0.0093
+    "n": 17,
+    "avg": -0.0086
    },
    "ready": false,
    "best": null
   },
   "MU": {
    "LP (unhedged)": {
-    "n": 5,
-    "avg": -0.0056
+    "n": 6,
+    "avg": -0.005
    },
    "ready": false,
    "best": null
@@ -127,8 +127,16 @@
   },
   "SKHY": {
    "LP (unhedged)": {
-    "n": 1,
-    "avg": 0.0023
+    "n": 4,
+    "avg": -0.005
+   },
+   "ready": false,
+   "best": null
+  },
+  "NVDA": {
+   "LP (unhedged)": {
+    "n": 6,
+    "avg": -0.0028
    },
    "ready": false,
    "best": null
@@ -145,14 +153,6 @@
    "LP + SOL short": {
     "n": 3,
     "avg": -0.0011
-   },
-   "ready": false,
-   "best": null
-  },
-  "NVDA": {
-   "LP (unhedged)": {
-    "n": 5,
-    "avg": -0.0028
    },
    "ready": false,
    "best": null
@@ -184,13 +184,13 @@
    "avg": -0.0021
   },
   "2-8h": {
-   "n": 53,
-   "avg": -0.0004
+   "n": 55,
+   "avg": -0.0008
   },
   ">8h": {
-   "n": 64,
-   "avg": 0.0046
+   "n": 71,
+   "avg": 0.004
   }
  },
- "decisions": 177
+ "decisions": 186
 }
