@@ -549,7 +549,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 6   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO)
+NEWS_V = 7   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -900,7 +900,18 @@ def news_hits(name, hours=72, strict=False):
                 c2 = collections.Counter(w for t in body for w in set(re.findall(r'[a-z]{4,}', t)) if w != q and w not in STORY_SKIP
                                          and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
                 outlets = {t.rsplit(' - ', 1)[-1].strip().lower() for t in fresh if ' - ' in t}
-                if len(fresh) < 10 or len(outlets) < 8 or not c2 or c2.most_common(1)[0][1] < 0.75 * len(fresh): fresh = []
+                if len(fresh) < 10 or len(outlets) < 8 or not c2 or c2.most_common(1)[0][1] < 0.75 * len(fresh):
+                    # lab 12-10 23:03: or a news SURGE on the name: >= 20 headlines in 24h and >= 3x its daily pace over the 6 days
+                    # before, with a full week of history (the 100-item cap not hit within 5 days). MrBeast (Colosseum 'Beast Games',
+                    # 37 in 24h, 3.5x; his coin ran +1,227% and +1,079% today, missed: 'colosseum' is in 39% of headlines, not 75%)
+                    # and Eisenkot 3.2x pass; Saturn 1.5x, Uranus, Tesla, Netflix 0.7x, Solana 1.8x, Nvidia 2.4x fail.
+                    _guard_tick()
+                    its = [d for t, d in gnews('%22' + q.replace(' ', '+') + '%22+when:7d')
+                           if all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
+                    ages = [(now() - email.utils.parsedate_to_datetime(d).timestamp()) / 3600 for d in its]
+                    n24 = sum(1 for a in ages if a < 24)
+                    base = sum(1 for a in ages if 24 <= a < 168) / max(1.0, (min(max(ages or [0]), 168) - 24) / 24)
+                    if not (ages and max(ages) >= 120 and n24 >= 20 and n24 >= 3 * max(base, 1.0)): fresh = []
         if len(fresh) >= 3:                          # lab 12-08 17:03: the headlines must be about the NAME, not a longer name that starts
             ph = re.compile(r'(?<![A-Za-z])' + r'\W+'.join(re.escape(w) for w in q.split()) + r'\s+([A-Z][A-Za-z]{2,})(?![A-Za-z])', re.I)   # with it:
             ext = collections.Counter(m.group(1).lower() for t in fresh for m in [ph.search(t)] if m and m.group(1)[0].isupper())   # 'Honey Badger'

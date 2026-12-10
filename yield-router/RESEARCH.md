@@ -3812,3 +3812,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (a one-word topic is exempt from the common-word guard, so 'while' was also a match word). Added them. Rebuilt topics: 'while'
   gone, the real story stays ('callout rewards', 'callout'); the only common single word left in the top 60 is 'christmas'. Removed
   'while' from the saved topics and stems; trader restarted.
+
+## 12-10 23:03 trend lab
+- Scoreboard (live/trend_scoreboard.md 23:05): 202 unique missed rows today (262 rows), 45 since 20:08. Sweep links since 20:08:
+  Eisenkot ('gadi eisenkot', news, after the NEWS_V 6 restart), GTA6 Coin, T37 Tiger Kumar, GROKTORA, Calypso (Anthropic CEO's horse),
+  Callouts. Replay of today's runners on $50: theme gate +$32.38, no gate +$61.82. False links 0/19 (single-word names among the 40
+  busiest non-runners, one-word news rule with the new surge path). No pool over 1.5x now (ANT-USDC 1.1x, MU-USDC 0.7x); both
+  5-min farms still in ANT-SOL. Long-term (ledger to 21:00): about -$71 on the real books (5-min farm -$34, coin books -$22,
+  allocator -$18), hedged attention LPs +$13, bad-news shorts +$20.
+- Biggest miss with a real story: MrBeast (+1,227% and +1,079% today). The story is in the news (Colosseum 'Beast Games' crypto
+  stadium: 41 headlines / 36 outlets in 72h) but one-word names need >= 10 headlines, >= 8 outlets and ONE shared word in >= 75% of
+  headlines; the most shared word ('colosseum') is in 39%: many different MrBeast stories at once, so the rule reads it as a famous
+  name with no single story. Same shape for 'Eisenkot' before the 21:34 restart.
+- Fix (kept): a one-word name also passes on a news SURGE: >= 20 headlines in the last 24h, at least 3x its daily pace over the
+  6 days before (7-day Google News search), and coverage going back >= 5 days (so a brand-new word cannot pass on its first day's
+  noise). Measured (24h count / earlier daily pace / ratio): MrBeast 37 / 10.7 / 3.5x and Eisenkot 35 / 11 / 3.2x pass;
+  Netanyahu 4.2x (no coin, would pass), Nvidia 2.4x, Solana 1.8x, Saturn 1.5x, Tesla 0.7x, Netflix 0.7x, Uranus 0.5x fail; Nyx has
+  12 in 24h (fails the 20 floor). news_hits(strict=True) after the change: MrBeast 33, Eisenkot 95, PERIJOVE 63 (as before);
+  0 for Saturn, Uranus, Tesla, Netflix, Solana, Nvidia, Pumpchan, BITBUX, DonateGG, Tippin, Calypsocoin, Groktora, cryptoshekel,
+  Nyx, Satoshicoin; Callouts 2 (under 3, no link). Busiest non-runners: 0/19 pass. NEWS_V 7 (saved news links re-checked),
+  audit news lock v7, trader restarted 23:08. Review 12-13: links it made, their shadows, and any false link in the sweep.
