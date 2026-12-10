@@ -322,7 +322,8 @@ def market_24h():
     """BTC and SOL 24h change from Hyperliquid hourly candles, cached per hour: {'BTC': (chg, price), 'SOL': (...)}."""
     h = int(time.time()) // 3600
     if h in _MKT: return _MKT[h]
-    out = {}
+    if time.time() - _MKT.get('fail_t', 0) < 300: return {}     # audit 12-10 19:48: link() runs in the 30 s fast watch; with Hyperliquid
+    out = {}                                                     # down every call cost up to 2 x 15 s. Retry at most every 5 min.
     for coin in MKT_DROP:
         try:
             end = int(time.time() * 1000)
@@ -332,6 +333,7 @@ def market_24h():
             d = json.loads(r); out[coin] = (float(d[-1]['c']) / float(d[-25]['c']) - 1, float(d[-1]['c']))
         except Exception: pass
     if len(out) == len(MKT_DROP): _MKT.clear(); _MKT[h] = out      # keep only a complete reading
+    else: _MKT['fail_t'] = time.time()
     return out
 
 

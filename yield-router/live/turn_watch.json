@@ -1,36 +1,36 @@
 {
- "t": 1796930141,
+ "t": 1796932079,
  "market": {
   "BTC": {
-   "px": 47479.0,
-   "prev": 49635.0,
+   "px": 47502.0,
+   "prev": 49791.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1648,
+   "vs_support": 0.1654,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1466.6,
-   "prev": 1479.1,
-   "funding": -4.9
+   "px": 1473.1,
+   "prev": 1485.1,
+   "funding": 1.93
   },
   "SOL": {
-   "px": 59.106,
-   "prev": 61.15,
-   "funding": -16.13,
+   "px": 59.378,
+   "prev": 61.258,
+   "funding": -11.49,
    "support": 51.969,
-   "vs_support": 0.1373,
+   "vs_support": 0.1426,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.924
+  "mvrv": 0.925
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.924 (BTC $47,479 vs realized $51,370)"
+   "MVRV 0.925 (BTC $47,502 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -16.1%/yr"
+   "SOL funding -11.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,22 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.11 vs support $51.97 (+13.7%)"
+   "SOL $59.38 vs support $51.97 (+14.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,479.00 vs support $40,761.75 (+16.5%)"
+   "BTC $47,502.00 vs support $40,761.75 (+16.5%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: U.S. inflation eased in November as energy costs drop, new CPI data shows",
    "google news: BTC news: Prices drop to $48K ahead of U.S. inflation report"
   ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
+   "google news: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
+   "google news: Bitcoin long liquidations reach $9.97 billion in Q4, second-highest on record"
   ],
   "Dip buying": [
    "google news: Bitcoin Falls Even With Net Inflows Into ETFs -- Market Talk"
@@ -73,44 +73,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796644832,
-   "mvrv": 0.918,
-   "btc": 47559.0,
-   "sol": 62.165,
-   "fund_btc": -10.96,
-   "fund_sol": -5.18,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 12
-   }
-  },
-  {
-   "t": 1796645789,
-   "mvrv": 0.916,
-   "btc": 47448.0,
-   "sol": 61.865,
-   "fund_btc": -5.58,
-   "fund_sol": -9.96,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 11
-   }
-  },
   {
    "t": 1796646711,
    "mvrv": 0.91,
@@ -5455,6 +5417,45 @@
    "news": {
     "Inflation cooling": 2,
     "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796931111,
+   "mvrv": 0.924,
+   "btc": 47447.0,
+   "sol": 59.227,
+   "fund_btc": 10.95,
+   "fund_sol": -12.93,
+   "fng": null,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796932079,
+   "mvrv": 0.925,
+   "btc": 47502.0,
+   "sol": 59.378,
+   "fund_btc": 10.95,
+   "fund_sol": -11.49,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 3,
     "Dip buying": 1,
     "Short squeeze / relief": 2
    }

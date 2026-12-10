@@ -70,6 +70,12 @@ def short_term():
         bad_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k in TL_.MASCOTS and ' ' in str(v).strip()]
         if bad_: flag('MED', 'short', f"mascot word matches a multi-word topic: {', '.join(bad_[:5])}")
     except Exception: pass
+    try:                                                 # audit 12-10 19:48: story memory must hold only posts <= 7 days old (a 6-year-old Elon post
+        import email.utils as EU_                        # linked ABTC and made it coin of the day; 37 of 59 stored posts were stale)
+        old_ = [v.get('author') for v in (S.get('viral_stories') or {}).values()
+                if v.get('created') and NOW - EU_.parsedate_to_datetime(v['created']).timestamp() > 8 * 86400]
+        if old_: flag('MED', 'short', f"{len(old_)} viral posts over 8 days old in story memory (links stale stories): {', '.join(map(str, old_[:5]))}")
+    except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:

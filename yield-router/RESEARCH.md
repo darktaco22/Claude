@@ -3727,3 +3727,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ANT-SOL + SOL short (about 0.44%/day in fees). Lead story 'huang' (Jensen Huang / NVIDIA, score 20) maps to NVDA-USDC, which pays
   $847/day on $374k (about 0.23%/day), so the farm correctly stays out; trend longs paused. BRK.Bx: out, pool trading 0.0x.
 - No other change: the vault and the 5-min farm's capital are reviewed 12-13 as planned.
+
+## 12-10 19:48 audit
+- audit.py: no issues. Trader alive, tracker ran 19:24. Code since the 16:48 audit: theme_linker market-fear topic (17:07) and
+  live_paper story memory cap (18:20).
+- Found: theme_linker.market_24h caches only a complete reading, so with Hyperliquid unreachable every link() call (the 30 s fast
+  watch calls it in the main loop) retried two candle requests of up to 15 s each: up to 30 s of delay per linked coin, which delays
+  stop checks. Not seen yet (no slow loops since 17:06). Fix: after an incomplete reading, wait 5 min before trying again (the
+  topic then falls back to headlines, as documented). Test with a failing feed: 2 requests for 3 calls, 0.0 s; with the feed up the
+  reading is cached for the hour. $ impact: none so far; prevents late stops when Hyperliquid is down.
+- New audit check: viral posts over 8 days old in story memory (MED), so the 18:20 bug cannot come back unnoticed. Tested on a
+  state with a 2020 post: flagged.
+- Trader restarted 19:52 (theme_linker changed).
