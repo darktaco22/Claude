@@ -1,44 +1,44 @@
 {
- "t": 1796880221,
+ "t": 1796882156,
  "market": {
   "BTC": {
-   "px": 48758.9,
-   "prev": 47571.0,
-   "funding": 7.37,
+   "px": 48590.5,
+   "prev": 47544.0,
+   "funding": 6.9,
    "support": 40761.75,
-   "vs_support": 0.1962,
+   "vs_support": 0.1921,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1478.8,
-   "prev": 1421.3,
-   "funding": -8.51
+   "px": 1476.26,
+   "prev": 1419.4,
+   "funding": -6.72
   },
   "SOL": {
-   "px": 60.826,
-   "prev": 59.522,
-   "funding": 5.51,
+   "px": 60.69,
+   "prev": 59.555,
+   "funding": 6.07,
    "support": 51.969,
-   "vs_support": 0.1704,
+   "vs_support": 0.1678,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.949
+  "mvrv": 0.946
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $48,759 vs realized $51,370)"
+   "MVRV 0.946 (BTC $48,590 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.4%/yr"
+   "BTC funding +6.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +5.5%/yr"
+   "SOL funding +6.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.83 vs support $51.97 (+17.0%)"
+   "SOL $60.69 vs support $51.97 (+16.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,758.90 vs support $40,761.75 (+19.6%)"
+   "BTC $48,590.50 vs support $40,761.75 (+19.2%)"
   ]
  },
  "news": {
@@ -64,44 +64,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796595690,
-   "mvrv": 0.894,
-   "btc": 46290.0,
-   "sol": 61.345,
-   "fund_btc": 10.95,
-   "fund_sol": -1.26,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796596626,
-   "mvrv": 0.882,
-   "btc": 45706.0,
-   "sol": 60.99,
-   "fund_btc": 10.95,
-   "fund_sol": -1.42,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796597604,
    "mvrv": 0.883,
@@ -5502,6 +5464,38 @@
    "sol": 60.826,
    "fund_btc": 7.37,
    "fund_sol": 5.51,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796881217,
+   "mvrv": 0.945,
+   "btc": 48564.0,
+   "sol": 60.744,
+   "fund_btc": 5.78,
+   "fund_sol": 5.73,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796882156,
+   "mvrv": 0.946,
+   "btc": 48590.5,
+   "sol": 60.69,
+   "fund_btc": 6.9,
+   "fund_sol": 6.07,
    "fng": 5,
    "on": [
     "BTC under its realized price (MVRV < 1)",
