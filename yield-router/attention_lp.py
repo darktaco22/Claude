@@ -27,7 +27,7 @@ TARGETS = {'ANT': dict(pool='3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E', perp
            'SOL': dict(pool='BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y', perp='SOL', dex='', topic=None),
            'BTC': dict(pool='7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r', perp='BTC', dex='', topic=None),
            'HYPE': dict(pool='ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB', perp='HYPE', dex='', topic=None),
-           # 12-10 04:40: the deepest hedged pools paying most now (carry_book.candidates: fees capped at the 24h pace, minus hedge
+           # 12-10 04:28: the deepest hedged pools paying most now (carry_book.candidates: fees capped at the 24h pace, minus hedge
            # loss from 30-day volatility, plus funding): SK Hynix-USDC $2.0M TVL ~258%/yr net, Micron-USDC $3.4M ~240%, and the
            # deeper ANT-USDC pool ($431k, ~156%; the ANT book above sits in a pool that thinned to $25k, so the vault dropped it)
            'SKHY': dict(pool='DPAU7wDyMXDgNAfzQYMfyNqmTjzcoRsSPA2LeGH71hgi', perp='xyz:SKHY', dex='xyz', topic=None),
