@@ -576,7 +576,7 @@ def _sweep_lead(S, sym, name, c6, topic):
         if len(re.sub(r'[^a-z]', '', w)) < 4 or w in common or re.sub(r'[0-9]+$', '', w) in common or w in STOP4 or w == topic: continue
         if w in (S.get('leaders') or {}): return
         lead(S, sym, w, topic)
-        for k, v in stems([w]).items(): S.setdefault('fast_stems', {}).setdefault(k, v)
+        for k, v in stems([w], coin=True).items(): S.setdefault('fast_stems', {}).setdefault(k, v)
         if S.get('topics40') is not None and w not in {x['topic'] for x in S['topics40']}:
             S['topics40'].append(dict(topic=w, sources=['coin of the day'], example=f"{w} ran on '{topic}'"))
         return
@@ -1448,7 +1448,8 @@ def scan(S, pre=None):
     lead_topics = [v['name'] for v in S['leaders'].values()]          # coins of the day: spin-offs ('SI Claudia') match them
     link_tops = list(nar['topics'][:40]); have_ = {t['topic'] for t in link_tops}   # lab 12-08 20:03: scan() returns only 25 topics (15 news + 10 memes),
     link_tops += [t for t in (nar.get('ranked') or []) if t['topic'] not in have_][:max(0, 40 - len(link_tops))]   # so news ranked 16-40 never linked
-    S['fast_stems'] = stems([t['topic'] for t in link_tops] + lead_topics)          # ('401k' #31: 3 coins +324-1,551%; 'elon musk' #24: Elon Gives Back)
+    S['fast_stems'] = stems([t['topic'] for t in link_tops])          # ('401k' #31: 3 coins +324-1,551%; 'elon musk' #24: Elon Gives Back)
+    for k, v in stems(lead_topics, coin=True).items(): S['fast_stems'].setdefault(k, v)   # 12-10 20:35: coin names keep their letters ('tripleb')
     S['topics40'] = ([dict(topic=t['topic'], sources=t.get('sources', []), example=t.get('example', ''), heads=t.get('heads', [])[:4]) for t in link_tops]
                      + [dict(topic=v['name'], sources=['coin of the day'], example=f"{v['name']} ran on '{v['theme']}'") for v in S['leaders'].values()])
     S['topic_scores'] = [dict(topic=t['topic'], score=t.get('score', 0)) for t in nar['topics'][:40]]

@@ -67,10 +67,14 @@ def acronyms(topics):
     return out
 
 
-def stems(topics):
+def stems(topics, coin=False):
     """Topic word stems: 'claude' -> 'claud' (also matches Claudia), 'anthropic' -> 'anthropi'. Only distinctive words:
     4+ letters, not a common English word or a generic meme word ('memes' in a meme title matched 'GTA memes').
-    Acronyms of 3+ word names are added as exact words ('gta' for 'grand theft auto')."""
+    Acronyms of 3+ word names are added as exact words ('gta' for 'grand theft auto').
+    12-10 20:35: the last letter is not cut when that leaves a common word ('spacex' -> 'space' linked Space Cat, 'micron' ->
+    'micro'); coins of the day (coin=True) only lose a trailing 's' ('tripleb' -> 'triple' matched every 'Triple ...' coin;
+    'shrincs' -> 'shrinc' still matches Shrinc's Cat). Over 1,128 logged coin names only Space Cat and Asian Lives Matter lose
+    their link."""
     try:
         import narrative_scan as N; common = N.COMMON | N.STOP
     except Exception: common = set()
@@ -80,7 +84,8 @@ def stems(topics):
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
-            out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
+            cut = len(w) >= 6 and (w.endswith('s') if coin else True) and w[:-1] not in common
+            out.setdefault(w[:-1] if cut else w, t)             # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     for a, t in acronyms(topics).items():
         out.setdefault('=' + a, t)                                # '=' marks an exact-word match
     for t in topics:                                              # lab 12-09 11:03: a multi-word topic's whole phrase always matches

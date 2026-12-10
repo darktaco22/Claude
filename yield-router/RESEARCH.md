@@ -3760,3 +3760,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Next lab: count the name parts of one person together ('satoshi' + 'nakamoto', families 4chan + Polymarket + Telegram = 3) so a
   person in the news on several feeds reaches the top 40; test on the false-link set first.
 - Pools: HYPE-SOL 1.9x its 24h pace now (0.36%/day on $1.8M); both 5-min farms stay in ANT-SOL (0.44%/day). No change.
+
+## 12-10 20:35 match-word fix (after the 20:03 lab)
+- 20:33 coin of the day 'tripleb' (Bye Bye Bibi Sahur +376%, linked to 'netanyahu' by the linker: Bibi is his nickname) got the
+  match word 'triple' (stems cut the last letter of 6+ letter words), so every 'Triple ...' coin would link to it for 48h. The same
+  cut makes common words of topic words: spacex -> space (Space Cat linked to SpaceX), micron -> micro, champions -> champion,
+  premiere -> premier, asians -> asian, reactions -> reaction, lululemon athletica -> athletic.
+- Fix: no cut when it leaves a word on the common list; coins of the day only lose a trailing 's' ('shrincs' -> 'shrinc' keeps
+  Shrinc's Cat, 'quantiss' -> 'quantis' keeps Quantis; 'tripleb', 'lamport', 'engrave' stay whole). Test over 1,128 coin names in
+  missed_runners and trades against today's topics, 120 history topics and 18 coins of the day: 2 links change (Space Cat ->
+  spacex, Asian Lives Matter -> asians, both dropped); synthetic Triple Threat / Tripled / Micro Doge / Champion Dog no longer link,
+  TripleB Inu still does. The change only removes matches, so the false-link rate cannot rise. Saved stems rebuilt (triple,
+  lampor, engrav, clownflar replaced by their whole names); trader restarted 20:35. Note: 'hyper inu' (coin of the day) still makes
+  'hyper' a match word for 48h (5-letter words are never cut); Hyperliquid is itself a topic today, so left alone.
