@@ -1,5 +1,5 @@
 {
- "updated": 1796895357,
+ "updated": 1796899956,
  "buckets": {
   "spike|story": {
    "n": 29,
@@ -11,21 +11,21 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 43,
-   "avg": -0.0013,
-   "won": 0.19,
+   "n": 45,
+   "avg": -0.0017,
+   "won": 0.18,
    "pools": 13,
    "days": 8,
-   "usd": -19.39,
+   "usd": -42.17,
    "verdict": "avoid"
   },
   "fading|story": {
-   "n": 36,
-   "avg": 0.0065,
-   "won": 0.36,
+   "n": 38,
+   "avg": 0.0054,
+   "won": 0.34,
    "pools": 8,
    "days": 9,
-   "usd": 194.98,
+   "usd": 173.03,
    "verdict": "learning"
   },
   "steady|story": {
@@ -79,8 +79,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 17,
-    "avg": -0.0086
+    "n": 19,
+    "avg": -0.0093
    },
    "ready": false,
    "best": null
@@ -89,6 +89,14 @@
    "LP (unhedged)": {
     "n": 6,
     "avg": -0.005
+   },
+   "ready": false,
+   "best": null
+  },
+  "SKHY": {
+   "LP (unhedged)": {
+    "n": 6,
+    "avg": -0.0069
    },
    "ready": false,
    "best": null
@@ -124,14 +132,6 @@
    },
    "ready": true,
    "best": "LP + SOL short"
-  },
-  "SKHY": {
-   "LP (unhedged)": {
-    "n": 4,
-    "avg": -0.005
-   },
-   "ready": false,
-   "best": null
   },
   "NVDA": {
    "LP (unhedged)": {
@@ -184,13 +184,13 @@
    "avg": -0.0021
   },
   "2-8h": {
-   "n": 55,
-   "avg": -0.0008
+   "n": 59,
+   "avg": -0.0016
   },
   ">8h": {
    "n": 71,
    "avg": 0.004
   }
  },
- "decisions": 186
+ "decisions": 190
 }
