@@ -3685,3 +3685,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - The 13:55 switch guard is working in the tracker: spread3 and the operator's hedged farm made no switch at 14:00 or 15:00 (the old
   rule would have moved spread3 ZEC-USDC -> SKHY-USDC at 14:00); at 15:00 each recorded a leading pool (sw_lead) that must lead
   again at 16:00 and still repay its move within 2 days. spread3 $1,015.78 -> $1,018.40 since. No code changed since 13:53.
+
+## 12-10 17:03 trend lab
+- Scoreboard: 41 missed since 14:10 (132 today); sweep linked QBTC +1,284%, '1' +2,583% (21.9M-view post), RIP BLIZZ +1,256%, NBC100
+  +923% (news), TESORO, durio, VCITY, QPASS, FURCHIN. No meme buys (NIO 15:00, open). Replay: gate +$34.43, no gate +$80.77.
+- Biggest fixable miss: Bitcoin Panic +1,442% (16:20) on a red day (BTC -6.1% in 24h to $47.7k, SOL -4.2%). The 12-05 'crypto
+  crash / market fear' topic never fired after it was added: no shadow or trade ever carried it. Cause: it read only each topic's
+  first headline and needed 2+ with narrow wording; a normal down day reads 'Bitcoin falls back to $49,000', 'slips under $49,000'.
+  Fear coins missed since: Global Crypto Fear x3 (12-05, +1,067% / +1,629% / +1,412%), Fearcoin +683%, Bitcoin Panic +1,442%.
+- Fix (theme_linker.crash_topics / market_24h): the topic also comes from market data (BTC <= -5% or SOL <= -7% in 24h, Hyperliquid
+  hourly candles, cached per hour; the move is written into the topic for the linker); headlines: every headline of a topic, wider
+  wording (falls back / slips / slides / sinks / drops ... under-below-to, sell-off, rout, slump, extreme fear, lowest since), and
+  only on a red day (BTC or SOL down 2%+: 'crash bets fall' matched a bullish headline). Over the last 14 days the market trigger
+  fires on 12-03, 12-04, 12-05 and today only.
+- Proof: with the topic, the linker links all 5 fear runners (Global Crypto Fear x3, Fearcoin, Bitcoin Panic) and none of 7 crypto-word
+  controls (Baby Bitcoin, Shitcoin, Altcoin, The Pump Files, NETOUT, bob, apeandcall) or 9 bear-animal coins (Polybear, Decembear,
+  HolyBear ...). False links 13/40 top-traded non-runners, all the topics' own assets or quantum runners, none to the fear topic
+  (12/40 at 14:03). Kept. These coins still go through every rug / entry / lesson check; no trade data on them yet, so the
+  improvement cycle should watch the first fear-topic buys and shadows (the calendar-topic bucket lost: 14:03 lab).
+- Trader restarted 17:06 (theme_linker changed).

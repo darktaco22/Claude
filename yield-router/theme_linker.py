@@ -310,16 +310,53 @@ def wave_topics(topics):
     return [dict(topic=w, sources=['wave of today\'s topics']) for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
 
 
-CRASH = re.compile(r'\b(crash\w*|plung\w*|liquidat\w*|falls? (?:under|below)|fears?|panic\w*|capitulat\w*|bloodbath|sell-?off|tumbl\w*)\b', re.I)
+CRASH = re.compile(r'\b(crash\w*|plung\w*|liquidat\w*|(?:falls?|slips?|slides?|sinks?|drops?|dips?|tumbles?|tanks?|dumps?|sheds?)'
+                   r' (?:back )?(?:under|below|to)|falls? back|fears?|panic\w*|capitulat\w*|bloodbath|sell-?off|selloff|rout|slump\w*|tumbl\w*'
+                   r'|extreme fear|lowest (?:level )?since|wipes? out)\b', re.I)
 CRYPTO = re.compile(r'\b(bitcoin|btc|crypto\w*|solana|sol|ethereum|eth|altcoins?|memecoins?)\b', re.I)
+MKT_DROP = dict(BTC=-0.05, SOL=-0.07)        # lab 12-10 17:03: a 24h fall this big makes the fear itself a topic
+_MKT = {}
 
 
-def crash_topics(topics):
+def market_24h():
+    """BTC and SOL 24h change from Hyperliquid hourly candles, cached per hour: {'BTC': (chg, price), 'SOL': (...)}."""
+    h = int(time.time()) // 3600
+    if h in _MKT: return _MKT[h]
+    out = {}
+    for coin in MKT_DROP:
+        try:
+            end = int(time.time() * 1000)
+            body = json.dumps({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1h", "startTime": end - 26 * 3600 * 1000, "endTime": end}})
+            r = subprocess.run(['curl', '-s', '-m', '10', '-X', 'POST', '-H', 'Content-Type: application/json', '-d', body,
+                                'https://api.hyperliquid.xyz/info'], capture_output=True, text=True, timeout=15).stdout
+            d = json.loads(r); out[coin] = (float(d[-1]['c']) / float(d[-25]['c']) - 1, float(d[-1]['c']))
+        except Exception: pass
+    if len(out) == len(MKT_DROP): _MKT.clear(); _MKT[h] = out      # keep only a complete reading
+    return out
+
+
+def crash_topics(topics, mkt=True):
     """12-05 lab: on a crash day (SOL -18% in 24h, 'Bitcoin's market cap falls under $1 trillion ... Liquidations',
     'Crypto Security Fears Mount') the market fear itself is a story: PANIC 'Global Crypto Fear' ran +1,067% unlinked.
-    Becomes a topic when 2+ of today's topics carry crypto crash / fear headlines."""
-    n = sum(1 for t in topics if isinstance(t, dict) and CRASH.search(t.get('example') or '') and CRYPTO.search(t.get('example') or ''))
-    return [dict(topic='crypto crash / market fear', sources=['crash headlines in today\'s topics'])] if n >= 2 else []
+    Becomes a topic when 2+ of today's topics carry crypto crash / fear headlines.
+    Lab 12-10 17:03: it never fired after 12-05 (no shadow or trade ever carried it): only each topic's first headline was read and
+    the wording of a normal down day ('Bitcoin falls back to $49,000', 'slips under $49,000', 'slides') did not match. PANIC
+    'Global Crypto Fear' (+1,067% / +1,629% / +1,412%), FEAR Fearcoin +683%, POLYBEAR x3 (12-05) and 'Bitcoin Panic' +1,442% (12-10,
+    BTC -6.1% in 24h) all ran unlinked. Now: every headline of a topic counts, wider wording, and BTC <= -5% or SOL <= -7% in 24h
+    makes the topic on its own (the move is written into the topic so the linker sees it)."""
+    n = 0
+    for t in topics:
+        if not isinstance(t, dict): continue
+        txt = ' | '.join([t.get('example') or ''] + [h for h in (t.get('heads') or [])[:6]])
+        if any(CRASH.search(x) and CRYPTO.search(x) for x in txt.split(' | ') if x): n += 1
+    m = market_24h() if mkt else {}
+    hit = [f"{c} {v[0]:+.1%} in 24h to ${v[1]:,.0f}" for c, v in m.items() if v[0] <= MKT_DROP[c]]
+    down = any(v[0] <= -0.02 for v in m.values()) if m else True    # headlines alone count only on a red day (a bullish 'crash bets fall'
+    if (n >= 2 and down) or hit:                                     # headline matched on 12-10); no market data: headlines decide
+        why = ', '.join(hit) or f'{n} of today\'s topics carry crypto crash / fear headlines'
+        return [dict(topic='crypto crash / market fear', sources=['market data' if hit else 'crash headlines in today\'s topics'],
+                     example=f"Crypto market falling: {why}")]
+    return []
 
 
 def calendar_topics(t=None):
