@@ -1,15 +1,20 @@
 {
- "t": 1796875187.984477,
+ "t": 1796886783.6458302,
  "events": [
   {
-   "topic": "OTT streaming releases",
-   "event": "Bad Day, Dr Hassan, Aaram stream on Netflix, Hotstar, LIV",
-   "date": "2026-12-11"
+   "topic": "Cold Supermoon",
+   "event": "Biggest full moon in 8 years peaks",
+   "date": "2026-12-24"
   },
   {
    "topic": "Sara Duterte impeachment",
-   "event": "Vice President impeachment trial could conclude",
+   "event": "Trial verdict could conclude as early as Dec 16",
    "date": "2026-12-16"
+  },
+  {
+   "topic": "Bad Day film",
+   "event": "Cameron Diaz's Bad Day releases on streaming",
+   "date": "2026-12-11"
   }
  ]
 }
