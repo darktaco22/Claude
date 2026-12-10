@@ -3536,5 +3536,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pools: SPCX-USDC (SpaceX tokenized stock, $930k TVL) at 1.9x its 24h fee pace, the only spike; both 5-min farms hold SK Hynix-USDC.
   Long-term today so far: coin books +$25, carry +$6, SOL allocator +$5, operator -$4: about +$21.
 - Fast replay (12-09/10 runners, $50 each): theme gate +$47.89, no gate +$33.36. No trades since 03:33. Trader restarted 08:10.
-- 09:10 tweak: the empty-site retry runs only off the trader's main loop (sweep thread, scans). The fast watch calls the linker inline,
-  and at 09:07 a 93 s loop left a 31 s gap between stop checks; a dead site could add 10 s there. Trader restarted 09:10.
+- 09:08 tweak: the empty-site retry runs only off the trader's main loop (sweep thread, scans). The fast watch calls the linker inline,
+  and at 09:07 a 93 s loop left a 31 s gap between stop checks; a dead site could add 10 s there. Trader restarted 09:07.
