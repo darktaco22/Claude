@@ -1,13 +1,14 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 208.3 h. Updated 12-10 12:33 UTC.
+Started 12-01 20:14 UTC, running 211.4 h. Updated 12-10 15:36 UTC.
 
-**Value $1,531.49** (P&L -218.51 net of $750 deposits): working $986.45, banked $545.04, 0 open, lending interest $0.72, vault $316 (gain $-0.28, fees $1.27). Closed trades 136, won 51 (38%), realized $-210.41.
-Market: SOL $60.63 vs 20-day avg $67.59 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 11 legit coins, market cold; 759 narrative coins, 2 pass. Topics: jensen, google, nvidia, trump, frank miller, nicky hilton, anthropic, huang, dogecoin, cloudflare
+**Value $1,529.48** (P&L -220.52 net of $750 deposits): working $909.17, banked $545.05, 1 open, lending interest $0.73, vault $373 (gain $-0.74, fees $1.50). Closed trades 136, won 51 (38%), realized $-210.41.
+Market: SOL $60.17 vs 20-day avg $67.43 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 15 legit coins, market cold; 733 narrative coins, 1 pass. Topics: nvidia, christmas, trump, huang, jensen, anthropic, dario amodei, gta 6, coinbase, quantum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
+| NIO | nio | 12-10 15:00 | $77 | -1.7% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($60. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -44,63 +45,63 @@ Last scan: 11 legit coins, market cold; 759 narrative coins, 2 pass. Topics: jen
 
 ## Events
 
-- 12-10 12:18 audit MED  [operator farm_hedged] 3 pool switches in 6h (fees $0.14, P&L $-0.41): churn
-- 12-10 12:18 audit MED  [operator] hedged farm left and re-entered {'MU-USDC'} within 3h (churn costs)
-- 12-10 12:18 audit MED  [carry spread3] 3 pool switches in 6h (fees $1.08, P&L $-3.35): churn
-- 12-10 12:19 skip viral X post: Super Grok Intelligence (SGI) linked post by @elonmusk 6,678,915 views / 101,905 likes "[named after] What I mean by super intelligence and robotics"; +-2% 5m, +13% 1h, mcap $1,996: liquidity $1,939 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m -2%, net buyers 1, 1h +13%)
-- 12-10 12:19 launch watch: DONALD TRUMF ($USA) launched 11 min ago, named after #6 'trump'
-- 12-10 12:19 launch watch: DONALD TRUMF (TRUMF) launched 10 min ago, named after #6 'trump'
-- 12-10 12:19 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +6.1% 5m, +48% 1h, mcap $4,789,177: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:20 skip trend watch #5 'quantum': Super Cat (SC) narrative 1/3 (linker: Launch post ties it to quantum; spin-off of super in); +2.8% 5m, +45% 1h, mcap $237,680: liquidity $20,725 < $23,768
-- 12-10 12:20 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +4.9% 5m, +49% 1h, mcap $4,817,049: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:20 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +3.8% 5m, +-1% 1h, mcap $14,670: liquidity $3,126 < $5,000
-- 12-10 12:21 skip trend watch #5 'quantum': Super Cat (SC) narrative 1/3 (linker: Launch post ties it to quantum; spin-off of super in); +2.9% 5m, +35% 1h, mcap $218,226: liquidity $21,558 < $21,823
-- 12-10 12:21 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +4.0% 5m, +51% 1h, mcap $4,872,378: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:21 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +11.2% 5m, +-2% 1h, mcap $15,589: liquidity $3,239 < $5,000
-- 12-10 12:22 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +3.2% 5m, +51% 1h, mcap $4,917,654: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:22 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +14.0% 5m, +7% 1h, mcap $15,889: liquidity $3,269 < $5,000
-- 12-10 12:24 skip viral X post: The Game Informer Vault (VAULT) linked post by @gamestop 4,266,227 views / 12,877 likes "For more than three decades, Game Informer was at the center"; +6% 5m, +2% 1h, mcap $17,564: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +6%, net buyers 0, 1h +2%), post is 8 days old (not news now)
-- 12-10 12:24 skip trend watch #5 'quantum': Super Cat (SC) narrative 1/3 (linker: Launch post ties it to quantum; spin-off of super in); +8.0% 5m, +33% 1h, mcap $246,645: liquidity $23,159 < $24,664
-- 12-10 12:24 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +6.1% 5m, +56% 1h, mcap $5,072,081: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:24 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +34.7% 5m, +9% 1h, mcap $18,914: liquidity $3,658 < $5,000
-- 12-10 12:25 skip second wave SC: lessons say second waves lose
-- 12-10 12:25 skip narrative DOGE: story 'dogecoin' is 36h old (owner: no buys on stories 6h+ old)
-- 12-10 12:25 scan #503: 11 legit coins, market cold; 759 narrative coins, 2 pass. Topics: jensen, google, nvidia, trump, frank miller, nicky hilton
-- 12-10 12:25 lead watch (2 coins): SC (google #2, narrative 1/3), DOGE (dogecoin #9, narrative 2/3)
-- 12-10 12:25 skip trend watch #2 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +19.0% 5m, +46% 1h, mcap $271,985: liquidity $23,573 < $27,198
-- 12-10 12:25 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +5.9% 5m, +57% 1h, mcap $5,113,594: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:25 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +6.9% 5m, +-31% 1h, mcap $18,032: liquidity $4,749 < $5,000
-- 12-10 12:25 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +17.7% 5m, +-1% 1h, mcap $16,660: liquidity $3,397 < $5,000
-- 12-10 12:27 pulse: new topic 'broadcom' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
-- 12-10 12:27 pulse: new topic 'adobe' (apewisdom, stocktwits, yahoo trending, mentions 59x in 24h; rising)
-- 12-10 12:27 skip trend watch #2 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +16.5% 5m, +15% 1h, mcap $248,919: liquidity $22,730 < $24,892
-- 12-10 12:27 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +6.8% 5m, +60% 1h, mcap $5,226,415: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:27 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +12.0% 5m, +-35% 1h, mcap $18,454: liquidity $4,640 < $5,000
-- 12-10 12:28 skip trend watch #2 'google': Super Cat (SC) narrative 1/3 (Generic 'Super Cat' name with no tie to Google's story or mo); +2.8% 5m, +15% 1h, mcap $246,451: liquidity $22,270 < $24,645
-- 12-10 12:28 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +6.0% 5m, +62% 1h, mcap $5,312,531: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:28 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +28.2% 5m, +-18% 1h, mcap $21,440: lessons say trend watch buys lose
-- 12-10 12:28 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +4.9% 5m, +11% 1h, mcap $16,107: liquidity $3,349 < $5,000
-- 12-10 12:28 skip trend watch #6 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns quantum; post-quantum L2 for Solana (0.85)); +14.0% 5m, +7% 1h, mcap $42,481: lessons say trend watch buys lose
-- 12-10 12:30 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +5.7% 5m, +64% 1h, mcap $5,396,323: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:30 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +19.3% 5m, +-24% 1h, mcap $20,791: liquidity $4,929 < $5,000
-- 12-10 12:30 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Slop cannon is an AI slop meme, part of AI culture (); +7.2% 5m, +15% 1h, mcap $52,840: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-10 12:30 skip trend watch #6 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns quantum; post-quantum L2 for Solana (0.85)); +5.7% 5m, +14% 1h, mcap $44,906: lessons say trend watch buys lose
-- 12-10 12:31 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +4.1% 5m, +64% 1h, mcap $5,422,061: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:31 skip trend watch #8 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +7.9% 5m, +-20% 1h, mcap $21,615: lessons say trend watch buys lose
-- 12-10 12:31 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +27.2% 5m, +-7% 1h, mcap $23,471: lessons say trend watch buys lose
-- 12-10 12:31 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Slop cannon is an AI slop meme, part of AI culture (); +4.7% 5m, +21% 1h, mcap $55,349: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-10 12:31 skip trend watch #6 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns quantum; post-quantum L2 for Solana (0.85)); +4.6% 5m, +12% 1h, mcap $44,456: lessons say trend watch buys lose
-- 12-10 12:32 launch watch: Official Barron Trump (Barron) launched 10 min ago, named after #4 'trump'
-- 12-10 12:32 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +4.8% 5m, +67% 1h, mcap $5,521,582: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:32 skip trend watch #8 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +5.0% 5m, +-21% 1h, mcap $22,279: lessons say trend watch buys lose
-- 12-10 12:32 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +7.2% 5m, +-5% 1h, mcap $23,185: lessons say trend watch buys lose
-- 12-10 12:32 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Slop cannon is an AI slop meme, part of AI culture (); +2.4% 5m, +18% 1h, mcap $54,106: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-10 12:32 skip trend watch #6 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns quantum; post-quantum L2 for Solana (0.85)); +20.3% 5m, +29% 1h, mcap $51,124: lessons say trend watch buys lose
-- 12-10 12:32 skip trend watch #5 'quantum': Engrave (Engrave) narrative 1/3 (linker: Post-quantum signed launchpad, directly tied to quan); +16.5% 5m, +-9% 1h, mcap $86,157: lessons say trend watch buys lose
-- 12-10 12:33 skip trend watch #12 'gta 6': GTA 7 VII (GTA 7 VII) narrative 1/3 (named after trending topic 'gta 6'); +4.7% 5m, +69% 1h, mcap $5,563,563: top holders 68%, organic low, creator holds 43% of supply
-- 12-10 12:33 skip trend watch #8 'quantum': Quantum Cat (qCAT) narrative 1/3 (named after trending topic 'quantum'); +6.6% 5m, +-25% 1h, mcap $22,306: lessons say trend watch buys lose
-- 12-10 12:33 skip trend watch #6 'quantum': Lamport (LAMPORT) narrative 1/3 (linker: Quantum-safe Solana fork riding the trending post-qu); +10.9% 5m, +13% 1h, mcap $22,537: lessons say trend watch buys lose
-- 12-10 12:33 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Slop cannon is an AI slop meme, part of AI culture (); +5.2% 5m, +22% 1h, mcap $55,596: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-10 12:33 skip trend watch #5 'viral story: @imneevv': ThreeStrangers (THREE) narrative 1/3 (links @imneevv's viral post (581,750 views) "it's already ge); +3.3% 5m, +-11% 1h, mcap $16,633: liquidity $3,409 < $5,000
-- 12-10 12:33 skip trend watch #6 'quantum': Qwanta (QWANTA) narrative 1/3 (linker: Name puns quantum; post-quantum L2 for Solana (0.85)); +19.1% 5m, +28% 1h, mcap $50,580: lessons say trend watch buys lose
-- 12-10 12:33 skip trend watch #5 'quantum': Engrave (Engrave) narrative 1/3 (linker: Post-quantum signed launchpad, directly tied to quan); +14.0% 5m, +-9% 1h, mcap $85,057: lessons say trend watch buys lose
+- 12-10 15:12 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +3.6% 5m, +29% 1h, mcap $359,561: liquidity $33,835 < $35,956
+- 12-10 15:13 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +1.3% 5m, +47% 1h, mcap $661,045: liquidity $34,601 < $66,105
+- 12-10 15:13 skip trend watch #10 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +12.1% 5m, +255% 1h, mcap $75,654: top holders 35%
+- 12-10 15:13 pulse: new topic 'broadcom' (apewisdom, stocktwits, yahoo trending, mentions 5x in 24h; rising)
+- 12-10 15:13 pulse: new topic 'adobe' (apewisdom, stocktwits, yahoo trending, mentions 65x in 24h; rising)
+- 12-10 15:13 pulse: new topic 'micron' (apewisdom, stocktwits, yahoo trending; noise)
+- 12-10 15:14 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +5.7% 5m, +-26% 1h, mcap $269,951: lessons say trend watch buys lose
+- 12-10 15:14 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +2.3% 5m, +51% 1h, mcap $677,196: liquidity $34,792 < $67,720
+- 12-10 15:14 skip trend watch #10 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +262% 1h, mcap $76,176: top holders 36%
+- 12-10 15:14 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +0.4% 5m, +23% 1h, mcap $352,359: liquidity $33,838 < $35,236
+- 12-10 15:16 shadow only, fast new: +26% 5m, +147% 1h, 12.9h old: Quantum Bitcoin (QBTC) on 'quantum'
+- 12-10 15:17 runner sweep: linked QPASS +135% 6h (named after trending topic 'quantum')
+- 12-10 15:17 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +2.5% 5m, +54% 1h, mcap $687,460: liquidity $35,075 < $68,746
+- 12-10 15:17 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +2.8% 5m, +17% 1h, mcap $360,867: liquidity $33,994 < $36,087
+- 12-10 15:17 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +6.5% 5m, +126% 1h, mcap $70,422: lessons say trend watch buys lose
+- 12-10 15:18 slow loop 127s: loop 127s, stop check gap 43s, runner sweep 34s, viral watch 34s
+- 12-10 15:18 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +3.2% 5m, +15% 1h, mcap $360,867: liquidity $33,839 < $36,087
+- 12-10 15:19 skip trend watch #5 'laura sats': Laura Sats (LAURA) narrative 1/3 (named after trending topic 'laura sats'); +5.4% 5m, +23% 1h, mcap $371,006: liquidity $34,572 < $37,101
+- 12-10 15:21 skip trend watch #3 'christmas': Toycoin (TOYS) narrative 1/3 (linker: Charity coin wrapping gifts for Toys for Tots, Chris); +4.3% 5m, +36% 1h, mcap $48,874: lessons say trend watch buys lose
+- 12-10 15:22 shadow only, fast new: +6% 5m, +9% 1h, 710.9h old: Avengers Doomsday (DOOMSDAY) on 'avengers doomsday'
+- 12-10 15:23 skip viral X post: Tesoro (TESORO) linked post by @NachoCavallo74 688,084 views / 8,159 likes "Está picantísima la vecindad 💀"; +96% 5m, +198% 1h, mcap $39,019: organic buys 1h $19 (need $1,500, >= sells $1)
+- 12-10 15:23 launch watch: Nvidia Octopus (OCTOPUS) launched 10 min ago, named after #1 'nvidia'
+- 12-10 15:23 launch watch: special agent Donald J Trump (SPECIAL) launched 10 min ago, named after #3 'trump'
+- 12-10 15:23 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +5.3% 5m, +-20% 1h, mcap $261,100: liquidity $25,429 < $26,110
+- 12-10 15:23 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +4.1% 5m, +34% 1h, mcap $674,892: liquidity $34,741 < $67,489
+- 12-10 15:23 skip trend watch #3 'christmas': Toycoin (TOYS) narrative 1/3 (linker: Charity coin wrapping gifts for Toys for Tots, Chris); +4.3% 5m, +36% 1h, mcap $48,874: lessons say trend watch buys lose
+- 12-10 15:24 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +3.8% 5m, +-23% 1h, mcap $257,039: liquidity $25,390 < $25,704
+- 12-10 15:24 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +2.7% 5m, +34% 1h, mcap $679,247: liquidity $34,852 < $67,925
+- 12-10 15:24 skip trend watch #3 'christmas': Toycoin (TOYS) narrative 1/3 (linker: Charity coin wrapping gifts for Toys for Tots, Chris); +4.3% 5m, +36% 1h, mcap $48,874: lessons say trend watch buys lose
+- 12-10 15:26 launch watch: Special Agent Trump (TRUMP) launched 11 min ago, named after #3 'trump'
+- 12-10 15:26 launch watch: Anthropic  (ANT) launched 10 min ago, named after #4 'anthropic'
+- 12-10 15:26 skip trend watch #12 'quantum': Quantum Passport (QPASS) narrative 1/3 (named after trending topic 'quantum'); +28.0% 5m, +23% 1h, mcap $19,496: liquidity $3,653 < $5,000
+- 12-10 15:26 skip trend watch #8 'gta 6': Vice City Estates (VCITY) narrative 1/3 (linker: Site says 'know this city by heart'; Vice City is GT); +2.2% 5m, +32% 1h, mcap $679,661: liquidity $34,861 < $67,966
+- 12-10 15:26 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +10.2% 5m, +19% 1h, mcap $60,769: lessons say trend watch buys lose
+- 12-10 15:28 skip viral X post: Schopenhauerian Ibex (Ibex) linked post by @Monty_Brogan69 3,593,515 views / 6,847 likes "Cet animal me fascine, risquer sa vie sur une parroie vertic"; +2% 5m, +31% 1h, mcap $24,097: post is 17 days old (not news now)
+- 12-10 15:28 coin of the day: 'durio' (theme 'dario amodei') is now a topic for 48h
+- 12-10 15:28 runner sweep: linked TESORO +227% 6h (links @NachoCavallo74's viral post (688,084 views) "Está picantísima l); durio +456% 6h (linker: Name is a pun on Dario Amodei; launch post riffs on his TIME h)
+- 12-10 15:28 skip trend watch #12 'quantum': Quantum Passport (QPASS) narrative 1/3 (named after trending topic 'quantum'); +17.9% 5m, +19% 1h, mcap $18,678: liquidity $3,541 < $5,000
+- 12-10 15:29 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +11.1% 5m, +-16% 1h, mcap $277,118: liquidity $26,991 < $27,712
+- 12-10 15:29 skip trend watch #12 'quantum': Quantum Passport (QPASS) narrative 1/3 (named after trending topic 'quantum'); +13.7% 5m, +18% 1h, mcap $18,442: liquidity $3,520 < $5,000
+- 12-10 15:29 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +7.8% 5m, +3% 1h, mcap $54,075: lessons say trend watch buys lose
+- 12-10 15:30 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +13.8% 5m, +-19% 1h, mcap $289,212: liquidity $26,820 < $28,921
+- 12-10 15:30 skip trend watch #5 'viral story: @NachoCavallo74': Tesoro (TESORO) narrative 1/3 (links @NachoCavallo74's viral post (688,084 views) "Está pic); +28.2% 5m, +299% 1h, mcap $51,996: organic buys 1h $21 (need $1,500, >= sells $20)
+- 12-10 15:30 skip trend watch #12 'quantum': Quantum Passport (QPASS) narrative 1/3 (named after trending topic 'quantum'); +1.9% 5m, +7% 1h, mcap $17,804: liquidity $3,464 < $5,000
+- 12-10 15:31 skip trend watch #5 'google': Super Cat (SC) narrative 2/3 (passes every check, linked to 'google'); +13.7% 5m, +-15% 1h, mcap $290,219: liquidity $26,886 < $29,022
+- 12-10 15:31 skip trend watch #5 'viral story: @NachoCavallo74': Tesoro (TESORO) narrative 1/3 (links @NachoCavallo74's viral post (688,084 views) "Está pic); +2.6% 5m, +255% 1h, mcap $46,180: organic buys 1h $31 (need $1,500, >= sells $20)
+- 12-10 15:32 [turn watch] BOTTOM SIGNAL: SOL funding capitulation (< -5%/yr): SOL funding -6.6%/yr
+- 12-10 15:33 skip narrative DOOMSDAY: story 'avengers doomsday' is 45h old (owner: no buys on stories 6h+ old)
+- 12-10 15:33 scan #511: 15 legit coins, market cold; 733 narrative coins, 1 pass. Topics: nvidia, christmas, trump, huang, jensen, anthropic
+- 12-10 15:33 lead watch (1 coins): DOOMSDAY (avengers doomsday #11, narrative 2/3)
+- 12-10 15:33 pulse: new topic 'kelsey grammer' (entertainment news, x trends; rising)
+- 12-10 15:33 launch watch: Quantum Time (QUANTUMT) launched 33 min ago, named after #10 'quantum'
+- 12-10 15:33 launch watch: Quantum Wallet Guesser (Wallet) launched 15 min ago, named after #10 'quantum'
+- 12-10 15:33 launch watch: The Quantum Bull (QUANTCULAR) launched 12 min ago, named after #10 'quantum'
+- 12-10 15:33 launch watch: Special Agent Trump (0047) launched 11 min ago, named after #3 'trump'
+- 12-10 15:33 launch watch: FBI Special Agent (TRUMP) launched 11 min ago, named after #3 'trump'
+- 12-10 15:33 launch watch: Quantum Cat (QCAT) launched 10 min ago, named after #10 'quantum'
+- 12-10 15:33 skip trend watch #11 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +2.1% 5m, +6% 1h, mcap $585,588: lessons say trend watch buys lose
+- 12-10 15:33 skip trend watch #11 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +13.4% 5m, +-40% 1h, mcap $59,220: lessons say trend watch buys lose
+- 12-10 15:35 launch watch: Quantum Hackerman (Hackerman) launched 11 min ago, named after #10 'quantum'

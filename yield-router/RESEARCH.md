@@ -3655,3 +3655,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   at 50-600% APR earn $0.02-4, below the move cost, and the token's price swing decides the result. Book ledger: operator 5-min
   farm -$3.56/day (3/8 green), research twin -$8.38/day; the hedged attention LP books (ANT / ZEC LP + perp hedge) +$6.80 /
   +$7.93/day, 8/8 green. Today: 5-min farm -$21.24 (SKHY -$9.37, ZEC -$12.91), research twin -$31.96.
+
+## 12-10 15:33 improvement cycle
+- Watchdogs fine (trader running since 13:52, tracker 14:29 success). Trades since 12:33: NIO bought 15:00 ($77, SOL -1.1% in 15 min,
+  $60.30 -> $59.67), open. Short-term: working $909, banked $545, vault $373 (gain -$0.74). Both 5-min farms in ANT-SOL since
+  13:03 / 13:15 (re-centred once at 15:10).
+- Long-term today (ledger 00:00-13:00): coin books -$12.89, carry book -$6.81, SOL allocator -$8.49, operator -$17.41 (5-min farm
+  -$21.24), research twin -$31.96; hedged attention LPs +$2.98 ANT / +$3.90 ZEC. Strategy books: BTC / SOL cycle + trend $999.4,
+  +$1.3 vs hold. Berkshire: no BRK.Bx position, no trading (no take-profit to report).
+- Operator check: the 5-min attention farm is the long-term side's biggest leak. Ledger by day: 12-03..06 +$3.30 total, 12-07..10
+  -$68.29 (green 3/8); the hedged attention LP books were green every day in both halves (ANT 8/8 +$6.80/day, ZEC 8/8 +$7.93/day).
+  Two rules tested on its 65 closed decisions, neither kept because neither beats the current rule in both halves: (a) no
+  unhedged USDC-paired pools (12-02..06 they made +$12.36 / +$3.51, 12-07..10 -$100.50 / -$67.26, 1 win in 34); (b) an entry must
+  repay its ~0.3% round trip within 8h of expected fees (>= ~330% APR): -$16.77 vs +$11.94 in the first half (the 12-02 ANT and
+  Berkshire spike days paid from low-estimate entries), +$97 better in the second. The vault (where idle money would go) holds
+  fast_switch 50% + ZEC hedged LP 50% (the ANT hedged LP is excluded: its pool is ~$25k); it started 04:23 today at $1,000 and is
+  at $997.93. Plan: at the 12-13 vault review, if it holds up, route the 5-min farm's idle and unused capital into it.
+- Finder: 22 missed since 14:10 (TAPPR +1,606%, moots-chat +1,446%, NETOUT +1,170%, ALM +970%, ZDC +905%, HypnoToad, Pumpball,
+  SOLSEC, AtomDebt): app coins and social-only memes, no topic. Sweep linked TESORO (viral post) and durio (coin of the day for
+  'dario amodei'); Super Cat on a second run is skipped by the paused trend watch (shadow-traded). Replay 12-09/10 runners: theme
+  gate +$47.89, no gate +$122.47. Lab 14:03 tested calendar match words and a sell-off spike filter: neither kept.
+- Crowd phases unchanged (birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%). Segment rules: the 4 in plan.json still
+  QUALIFY (726 finished shadows); news (score < 14) and crowd / late phase rules also qualify, but crowd / late buys are skipped by
+  the fresh-story rule. No change: not enough evidence.
