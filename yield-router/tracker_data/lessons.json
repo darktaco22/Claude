@@ -1,5 +1,5 @@
 {
- "updated": 1796908737,
+ "updated": 1796913189,
  "buckets": {
   "spike|story": {
    "n": 29,
@@ -20,12 +20,12 @@
    "verdict": "avoid"
   },
   "fading|story": {
-   "n": 43,
+   "n": 45,
    "avg": 0.0043,
-   "won": 0.3,
+   "won": 0.33,
    "pools": 8,
    "days": 9,
-   "usd": 162.93,
+   "usd": 170.64,
    "verdict": "learning"
   },
   "steady|story": {
@@ -79,8 +79,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 19,
-    "avg": -0.0093
+    "n": 21,
+    "avg": -0.008
    },
    "ready": false,
    "best": null
@@ -184,13 +184,13 @@
    "avg": -0.0021
   },
   "2-8h": {
-   "n": 62,
-   "avg": -0.0017
+   "n": 64,
+   "avg": -0.0015
   },
   ">8h": {
    "n": 71,
    "avg": 0.004
   }
  },
- "decisions": 195
+ "decisions": 197
 }
