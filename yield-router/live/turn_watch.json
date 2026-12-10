@@ -1,44 +1,44 @@
 {
- "t": 1796868802,
+ "t": 1796869763,
  "market": {
   "BTC": {
-   "px": 48988.0,
-   "prev": 47455.0,
-   "funding": 5.21,
+   "px": 48906.0,
+   "prev": 47289.0,
+   "funding": 3.7,
    "support": 40761.75,
-   "vs_support": 0.2018,
+   "vs_support": 0.1998,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1477.6,
-   "prev": 1427.0,
-   "funding": 5.68
+   "px": 1479.0,
+   "prev": 1423.5,
+   "funding": 1.34
   },
   "SOL": {
-   "px": 60.791,
-   "prev": 59.656,
-   "funding": 8.65,
+   "px": 60.8945,
+   "prev": 59.54,
+   "funding": 4.99,
    "support": 51.969,
-   "vs_support": 0.1698,
+   "vs_support": 0.1717,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.952
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.952 (BTC $48,988 vs realized $51,476)"
+   "MVRV 0.950 (BTC $48,906 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +5.2%/yr"
+   "BTC funding +3.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.7%/yr"
+   "SOL funding +5.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,43 +46,27 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.79 vs support $51.97 (+17.0%)"
+   "SOL $60.89 vs support $51.97 (+17.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,988.00 vs support $40,761.75 (+20.2%)"
+   "BTC $48,906.00 vs support $40,761.75 (+20.0%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: The Economist asks if bitcoin is dead. Its record says otherwise: Crypto Daily"
+  ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision"
+   "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
+   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796584447,
-   "mvrv": 0.89,
-   "btc": 46092.0,
-   "sol": 61.589,
-   "fund_btc": 10.95,
-   "fund_sol": 5.19,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796585394,
    "mvrv": 0.89,
@@ -5535,6 +5519,23 @@
    ],
    "news": {
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1796869763,
+   "mvrv": 0.95,
+   "btc": 48906.0,
+   "sol": 60.8945,
+   "fund_btc": 3.7,
+   "fund_sol": 4.99,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 2
    }
   }
  ]
