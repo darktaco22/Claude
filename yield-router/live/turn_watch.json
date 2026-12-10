@@ -1,44 +1,44 @@
 {
- "t": 1796865888,
+ "t": 1796866797,
  "market": {
   "BTC": {
-   "px": 49636.0,
-   "prev": 47435.0,
-   "funding": -2.51,
+   "px": 49222.0,
+   "prev": 47443.0,
+   "funding": -3.23,
    "support": 40761.75,
-   "vs_support": 0.2177,
+   "vs_support": 0.2076,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1491.8,
-   "prev": 1427.3,
-   "funding": -13.43
+   "px": 1482.5,
+   "prev": 1427.2,
+   "funding": -12.14
   },
   "SOL": {
-   "px": 61.022,
-   "prev": 59.822,
-   "funding": 0.25,
+   "px": 60.825,
+   "prev": 59.792,
+   "funding": 0.78,
    "support": 51.969,
-   "vs_support": 0.1742,
+   "vs_support": 0.1704,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51476,
   "realized_date": "2026-12-08",
-  "mvrv": 0.964
+  "mvrv": 0.956
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.964 (BTC $49,636 vs realized $51,476)"
+   "MVRV 0.956 (BTC $49,222 vs realized $51,476)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -2.5%/yr"
+   "BTC funding -3.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +0.2%/yr"
+   "SOL funding +0.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.02 vs support $51.97 (+17.4%)"
+   "SOL $60.83 vs support $51.97 (+17.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,636.00 vs support $40,761.75 (+21.8%)"
+   "BTC $49,222.00 vs support $40,761.75 (+20.8%)"
   ]
  },
  "news": {
@@ -64,29 +64,12 @@
   "Short squeeze / relief": [
    "The Block: Bitcoin likely hit cycle low in last week\u2019s selloff, K33 says, as price rebounds toward $50,000 ahead of Fed decision",
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
-   "google news: Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings.",
-   "google news: Bitcoin Prices Surge As Markets Bounce Back From Cryptography Fears"
+   "google news: Bitcoin Prices Surge As Markets Bounce Back From Cryptography Fears",
+   "google news: Bitcoin Pares Surge On Fed Decision, ETFs Rebound. GameStop Sells BTC Holdings."
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796581664,
-   "mvrv": 0.89,
-   "btc": 46100.0,
-   "sol": 61.935,
-   "fund_btc": 10.95,
-   "fund_sol": 0.51,
-   "fng": 8,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 6
-   }
-  },
   {
    "t": 1796582591,
    "mvrv": 0.89,
@@ -5536,6 +5519,23 @@
    "sol": 61.022,
    "fund_btc": -2.51,
    "fund_sol": 0.25,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1796866797,
+   "mvrv": 0.956,
+   "btc": 49222.0,
+   "sol": 60.825,
+   "fund_btc": -3.23,
+   "fund_sol": 0.78,
    "fng": 5,
    "on": [
     "BTC under its realized price (MVRV < 1)",

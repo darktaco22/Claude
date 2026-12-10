@@ -234,6 +234,12 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     return _open_now(S, kind, mint, sym, usd, why, tags, feat)
 
 
+def viral_only(topic):
+    """Audit 12-10 01:38 (FOLD): a narrative pick whose only link is a viral X post is a viral-watch play; while the viral watch is
+    in shadow mode (VIRAL['live'] False, owner 12-02) it is shadow-traded only, never bought through the narrative scan."""
+    return topic == 'viral X post' and not VIRAL['live']
+
+
 def _price(mint):
     try:
         d = json.loads(subprocess.run(['curl', '-s', '-m', '12', f'https://lite-api.jup.ag/price/v3?ids={mint}'], capture_output=True, text=True).stdout)
@@ -257,6 +263,8 @@ def dip_watch(S):
         px = float((d.get(m) or {}).get('usdPrice') or 0) if isinstance(d, dict) else 0
         if not px: continue
         p['peak'] = max(p['peak'], px)
+        if viral_only((p.get('feat') or {}).get('topic')) or p['why'].startswith("topic 'viral X post'") and viral_only('viral X post'):
+            event(S, f"dropped pending {p['kind']} {p['sym']}: linked only by a viral X post (viral watch in shadow mode)"); del P[m]; continue
         if V.get('dip'):
             if px > p['sig_px'] * (1 - V['dip']): continue
         elif px > p['peak'] * (1 - V.get('peak_dip', DIP['under'])): continue
@@ -1474,11 +1482,11 @@ def scan(S, pre=None):
             close_part(S, m, 1.0, p['usd'] * (1 + p.get('last_ret', 0)), 'no trending topic (revival): sold')
     n_nar = sum(1 for p in S['positions'].values() if p['kind'] == 'narrative')
     want = [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
-            and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and x['topic'] != 'revival']   # only coins tied to what has attention
+            and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150 and x['topic'] != 'revival' and not viral_only(x['topic'])]   # only coins tied to what has attention
     while want and n_nar >= R['nar_slots'] and free_slot(S, 'narrative'): n_nar -= 1
     for p in [x for x in nar['picks'] if x['ok'] and x['mint'] not in S['positions'] and x['mint'] not in recent and x['sym'] not in recent_syms
               and (x['chg1h'] or 0) > 0 and (x['chg24h'] or 0) < 150
-              and x['topic'] != 'revival'][:max(0, R['nar_slots'] - n_nar)]:   # only coins tied to a trending topic; revivals are shadow-only
+              and x['topic'] != 'revival' and not viral_only(x['topic'])][:max(0, R['nar_slots'] - n_nar)]:   # only coins tied to a trending topic; revivals are shadow-only
         import shadow
         open_pos(S, 'narrative', p['mint'], p['sym'], size(S, R['nar_frac']), f"topic '{p['topic']}' ({p.get('link', 'name')})",
                  tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))),

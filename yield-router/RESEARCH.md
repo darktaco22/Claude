@@ -3314,3 +3314,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $720.95; ANT attention LP $1,100.10 vs LP+hedge $1,055.63 vs spot $1,072.32 (volume 2.5x TVL, stays); bad-news shorts $494.76
   (7 closed, 3 won); pump shorts $456.30 (AZTEC +11.6% open).
 - Topic junk to watch: a headline topic ("how 'minecraft' got inside 'elden ring'"), 'ott weekly releases', 'champions', 'konsa', 'pons'.
+- 01:41 bug fix (after the review): FOLD bought for real at 01:38 through the narrative scan on a viral X post link alone (10-day-old
+  post, viral watch is shadow-only and had skipped it). The scan's buy loop now skips viral-only picks (live_paper.viral_only), pending
+  waits of that kind are dropped, FOLD sold -$2.23, UEI's wait dropped; audit.py checks for it. Trader restarted 01:41.

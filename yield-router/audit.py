@@ -42,6 +42,13 @@ def short_term():
             if w_ and all(w in NS2.STOP for w in w_) and (x.get('t_in') or x.get('t') or 0) > 1796851900 and not str(x.get('reason', '')).startswith('wrong'):
                 flag('MED', 'short', f"{x.get('sym')} bought on a mention of everyday words '{m_.group(1)}' (generic link)")
     except Exception: pass
+    try:                                                 # audit 12-10 01:38 (FOLD): no real narrative buy linked only by a viral X post while
+        import live_paper as LP_                         # the viral watch is in shadow mode
+        for x in S.get('trades', []) + list(S['positions'].values()):
+            if (x.get('kind') == 'narrative' and str(x.get('why', '')).startswith("topic 'viral X post'") and not LP_.VIRAL['live']
+                    and (x.get('t_in') or x.get('t') or 0) > 1796866900 and not str(x.get('reason', '')).startswith('viral-only')):
+                flag('MED', 'short', f"{x.get('sym')} bought for real on a viral X post link alone while the viral watch is in shadow mode")
+    except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:
