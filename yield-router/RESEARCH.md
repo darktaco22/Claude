@@ -3441,3 +3441,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   war chest), 'trend 1.5x' (best BTC 2-year windows) and 'hold', $1,000 each. 12-10: both phases capitulation, 1 stage fired ->
   spot 33%, hedge 40%, lend 27% in both rule books. They share the live staged mix in capitulation and split in bear (hedged /
   lending) and recovery (1.5x). The book ledger counts them, so their green days compare with every other book.
+- Alt-window breadth test (12-10 04:27, Hyperliquid daily closes 2023-01..2026-10, 9 story families, median coin per family): on
+  days when >= 2/3 of the families beat BTC over 30 days and BTC itself rose, the next 60 days had BTC flat (median -0%) and the
+  alt families -15%, beating BTC only 12% of the time (all days: BTC +4%, alts -11%, alts ahead 16%). It fired before the good
+  legs (2023-11, 2024-10) and before most tops (2024-03, 2024-12, 2025-05, 2025-09, 2026-01/05/09). Not a usable signal, so no
+  tool: breadth chasing is late. It agrees with the strategy book: the core is BTC / SOL over their 50- and 200-day averages;
+  alts only as story trades (short-term) or fee pools.
