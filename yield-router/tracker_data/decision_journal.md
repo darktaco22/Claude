@@ -1,4 +1,4 @@
-# Decision journal (updated 12-10 09:18 UTC)
+# Decision journal (updated 12-10 09:35 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -45,16 +45,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +16.61  operator trades: zone short SOL
-- +9.53  experiment spread3: ANT-USDC for 67.3h, fees so far +10.51
-- -0.08  operator hedged: ANT-SOL for 1.3h, fees so far +0.00
-- -0.08  operator hedged: ZEC-USDC for 0.3h
-- -0.64  experiment spread3: ANT-SOL for 1.3h, fees so far +0.02
-- -0.65  experiment spread3: ZEC-USDC for 0.3h
-- -2.01  experiment fast_switch: ZEC-USDC for 0.3h
-- -3.93  operator attention (5 min): ZEC-USDC for 1.1h, fees so far +0.09
-- -5.61  fast farm (5 min): ZEC-USDC for 1.1h, fees so far +0.13
-- -9.67  experiment unhedged_park: SKHY-USDC for 4.3h, fees so far +0.18
-- -9.97  experiment unhedged: SKHY-USDC for 4.3h, fees so far +0.19
+- +9.53  experiment spread3: ANT-USDC for 67.6h, fees so far +10.51
+- -0.08  operator hedged: ANT-SOL for 1.6h, fees so far +0.00
+- -0.08  operator hedged: ZEC-USDC for 0.6h
+- -0.64  experiment spread3: ANT-SOL for 1.6h, fees so far +0.02
+- -0.65  experiment spread3: ZEC-USDC for 0.6h
+- -2.01  experiment fast_switch: ZEC-USDC for 0.6h
+- -3.93  operator attention (5 min): ZEC-USDC for 1.4h, fees so far +0.09
+- -5.61  fast farm (5 min): ZEC-USDC for 1.4h, fees so far +0.13
+- -9.67  experiment unhedged_park: SKHY-USDC for 4.6h, fees so far +0.18
+- -9.97  experiment unhedged: SKHY-USDC for 4.6h, fees so far +0.19
 
 ## Consistency by book (all days so far)
 
