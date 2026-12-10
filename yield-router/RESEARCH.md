@@ -3678,3 +3678,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Crowd phases unchanged (birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%). Segment rules: the 4 in plan.json still
   QUALIFY (726 finished shadows); news (score < 14) and crowd / late phase rules also qualify, but crowd / late buys are skipped by
   the fresh-story rule. No change: not enough evidence.
+
+## 12-10 audit 16:48
+- Clean: audit.py no issues (the 13:48 churn items cleared); last 300 trader events and status.md without errors; no slow loops since
+  the 15:43 relaunch. Watchdogs fine (trader running, tracker 15:42 success).
+- The 13:55 switch guard is working in the tracker: spread3 and the operator's hedged farm made no switch at 14:00 or 15:00 (the old
+  rule would have moved spread3 ZEC-USDC -> SKHY-USDC at 14:00); at 15:00 each recorded a leading pool (sw_lead) that must lead
+  again at 16:00 and still repay its move within 2 days. spread3 $1,015.78 -> $1,018.40 since. No code changed since 13:53.
