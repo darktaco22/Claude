@@ -3298,3 +3298,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviews due 12-10, all kept (CHANGELOG): viral 60 s cap (0 hits), shadow rooms (84/100, 122/150, 56/60), '401k' words, shadow tester
   fix, everyday single-word topics. Crowd phases: birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%: no new gate.
 - No change: not enough evidence.
+
+## 12-10 01:24 daily review
+- Trader stopped by a container restart at ~00:58, relaunched 00:59 from saved state ($1,530.21); hourly Actions all green.
+- Decisions 12-09: best ANT-USDC unhedged LP +$29.58 / +$28.70 (22h, ~$10 fees each), trend_lp HYPE-USDC +$23.43; worst ZEC-USDC 5-min
+  farms -$8.63 / -$6.04, NEURALESE -$7.39. Books +$79.43 (long-term +$92.20, short-term -$12.77, 3 closed, 0 won).
+- Runners 12-09 (Jupiter 24h list): QEPE (quantum, linked; blocked by the trend-watch lesson), QNTS (quantum, linked; blocked by top
+  holders 86% / creator 18%), PINO (topic 'pino'), RUNES, TWO (TwoStrangers +31,833%), AU79 (gold ticker, $1.6B fake-looking mcap), FOLD,
+  LDR: no story in our sources. Runner sweep log: 200 unique misses in 24h, mostly no-story memes and big-cap reserve clones (USOV, UGR,
+  ACR/USFF/ABR). Linker on 40 top-traded non-runners: 14 linked, all defensible (CLAUDIA -> claude via its own FABLE/Claude text).
+- Bug fixed: runner post-mortem skipped 12-09 (Action got 0 runners, stamped 'updated'); now retries hourly on an empty fetch.
+- Short-term: $1,531.54, -$218.46 net of $750 deposits; open SLOPCORE (no-flat arm, -7%) and NIO (+6.8%). Shadows: 656 finished,
+  live rule -7.5% avg; only the dip entries are positive (20% under the peak +2.4%, pullback 10% +2.0%); every cap tier already uses one.
+- Long-term: coin books $2,000.32 (+$3.71/day), carry $1,037.53 (+$4.72/day), operator $873.73, allocator $1,021.79 vs live SOL book
+  $720.95; ANT attention LP $1,100.10 vs LP+hedge $1,055.63 vs spot $1,072.32 (volume 2.5x TVL, stays); bad-news shorts $494.76
+  (7 closed, 3 won); pump shorts $456.30 (AZTEC +11.6% open).
+- Topic junk to watch: a headline topic ("how 'minecraft' got inside 'elden ring'"), 'ott weekly releases', 'champions', 'konsa', 'pons'.

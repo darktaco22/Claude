@@ -66,3 +66,16 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: hedged fee books (carry, fast_switch, spread3) are the steady earners; unhedged books win big on a few days and give it back.
   Trend watch lost every day since 12-04 (36 trades -$181): real buys paused 12-09 00:45 unless a lesson favours them (shadows continue).
   spread3 week review: 2 down days of 8 (worst -$6.64, -$1.19 on 12-08), so no bigger share yet (needs a full week never down).
+
+## 2026-12-09 (daily review 12-10 01:24)
+- Best: unhedged and unhedged_park ANT-USDC LP +$29.58 / +$28.70 (held 22h, $10.12 / $9.82 of fees, sold on 'attention gone' at +3.1%);
+  trend_lp HYPE-USDC LP +$23.43 (5h, the price rise did most of it, fees $0.92); unhedged_multi SPCX-SOL +$11.69 (17h, day profit lock).
+- Worst: fast farm ZEC-USDC -$8.63 and operator attention ZEC-USDC -$6.04 (3.6h, entered on a fading pace, fees $0.40 / $0.28);
+  NEURALESE narrative -$7.39 (AI wave, flat exit after 1h at -10%); trend_lp SPCX-SOL -$7.04 (1h, fees fading). The 5-min farms also
+  churned ANT-USDC 3 times each (in and out within 0.1-0.7h, -$1.56 to -$2.80 each): fixed 12-09 06:50/07:55 by the fade-entry guard.
+- Day: books +$79.43 in all; long-term +$92.20 (unhedged +$28.06, unhedged_park +$27.40, trend_lp +$14.93, unhedged_multi +$12.14,
+  fast_switch +$7.92, carry +$5.95); short-term 3 closed, 0 won, -$12.77 (trend-watch buys paused all day).
+- Consistency, 8 days: carry book and spread3 up 6/8 (+$4.69/day, +$2.46/day); fast_switch and trend_lp 5/8; unhedged +$11.26/day but
+  up only 3/8 (unhedged_park 4/8); operator 2/8 and fast farm 2/8 (both negative); short-term 3/9 (-$23.64/day).
+- Lesson: the two biggest wins of the last two days are the same story (ANT fee spike), so one story, not a pattern; no more money for
+  the unhedged books yet. Hedged fee books stay the steady earners. Short-term losses shrank to -$12.77 with trend watch paused (was -$95.52).

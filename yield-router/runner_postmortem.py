@@ -117,7 +117,10 @@ def run(force=False):
     old = [json.loads(l) for l in open(RUNNERS)] if os.path.exists(RUNNERS) else []
     seen = {(r['mint'], time.strftime('%Y-%m-%d', time.gmtime(r['t']))) for r in old}
     new = []
-    for r in todays_runners():
+    R = todays_runners()
+    if not R:                                       # 12-10 fix: an empty fetch (Jupiter/GeckoTerminal refused the Action's IP) used to
+        return ['[trend finder] post-mortem: no runner data from the sources; retrying next hour']   # stamp 'updated' and skip a day
+    for r in R:
         if (r['mint'], time.strftime('%Y-%m-%d')) in seen: continue
         m = match(r, log); p = picks.get(r['mint'])
         if not m:                                   # by meaning: the coin's own profile vs the topics of the last 48h
