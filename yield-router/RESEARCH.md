@@ -3632,3 +3632,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Rest of the review: last 300 trader events clean, status.md clean, holdings' timestamps sane, both 5-min farms in ANT-SOL
   since 13:03 / 13:15 (about at cost). Trader restarted (carry_variants changed). Impact: ~$2-3/day kept in spread3, cents in
   the operator's $84 hedged farm.
+
+## 12-10 14:03 trend lab
+- Scoreboard: 27 missed since 11:08 (97 today). ~24 have no story in any feed: app / product coins (moots-chat, Crypto Confession,
+  Mint Desk, The Callooor, 0xTraction, ELEVENPAY), one-off memes (HypnoToad, Tiger Kumar, Nupu) and FIGHT, relaunched under 22
+  different mints since 12-03 (each +400-1,700% at ~$30-40k). Topic present but not linked: Abolish the Fed (topic 'warsh' carries
+  the Fed hike headline; the linker declines, and the 6h fresh-story rule would skip it anyway) and Snoopy (site = Apple TV's
+  '12 Days of Snoopy'). False links 12/40 top-traded non-runners, all the topics' own assets or earlier runners. Replay 12-09/10
+  runners on $50: theme gate +$66.78, no gate +$85.99 (Cupsey, TWO, HOLD have no topic).
+- Tried 1, calendar match words in the 30-s watch (santa / christmas / hanukkah stems; 'christma' is there only while Christmas
+  trends): of 8 missed Christmas runners since 12-03 the linker now links 5 (SANTA, Grinch, Rudolph's Revenge, GRINCH CAT ->
+  christmas/santa; Santa Doge -> dogecoin), stems would add SANTA and Santa Doge 10 min sooner. But every calendar-topic coin we
+  measured lost: 10 shadows under the live rule, 0 won, avg -27% (RIZZMAS3, Rizzmas, Jesus, Christmax, Mogmas, TOYS, HANUKKOIN,
+  SANTAHAT x2, CLAUDIA-Santa); real buys TOYS -$22.73, PumpMas -$9.92. Faster detection would buy more losers: not applied.
+  For the improvement cycle: calendar-only links look like a losing bucket (12 decisions, 10+ coins, 7 days, 0 won).
+- Tried 2, a 'sell-off spike' filter for the 5-min farms (a fee spike from a dump is not attention): 15-min GeckoTerminal prices
+  around all 65 farm decisions (57 with data). The token's move in the hour (or 4h) before entry does not separate winners from
+  losers (losses after -4% and after +6% alike): not applied.
+- Found for the improvement cycle (long-term): the 5-min attention farms lose on USDC-paired (unhedged) pools: research twin 23
+  decisions -$120.22 (fees $26.13; round-trip costs ~0.3% = ~$2.6 each, ~$60; the rest price), operator farm 28 decisions -$63.75;
+  SOL-paired with a SOL short +$2.82 / +$12.38. Fee estimates are about right (expected vs earned APR similar); holds of 0.5-4h
+  at 50-600% APR earn $0.02-4, below the move cost, and the token's price swing decides the result. Book ledger: operator 5-min
+  farm -$3.56/day (3/8 green), research twin -$8.38/day; the hedged attention LP books (ANT / ZEC LP + perp hedge) +$6.80 /
+  +$7.93/day, 8/8 green. Today: 5-min farm -$21.24 (SKHY -$9.37, ZEC -$12.91), research twin -$31.96.
