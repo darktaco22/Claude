@@ -34,17 +34,82 @@ LABEL = dict(dd='drop from the high', p200d='vs 200-day avg', p200w='vs 200-week
 PLAYBOOK = {
     'capitulation': ("ACCUMULATE + PROTECT", "Late-bear lows: the cheapest prices of a cycle come with the most fear. Keep every day "
                      "positive and bank profits in USDC (the war chest); buy core coins only at support levels and in stages; keep "
-                     "hedges; no leverage. Long-term target: positive every day ($1+/day), never give back gains."),
+                     "hedges; no leverage. Target 0.10% of the whole book a day ($1+), positive every day, never give back gains."),
     'bear': ("DEFEND + BUILD THE WAR CHEST", "Price under its 200-day average: hedge, lend, farm fees hedged, small short-term "
              "sizes, take profit fast and bank it. Watch for capitulation signs to start staged buys."),
     'correction': ("STAY HEDGED, WAIT", "A pullback that is not yet a bear: keep positions small and hedged until price is back "
                    "over its 200-day average or falls into bear territory."),
     'recovery': ("SCALE IN", "Price back over its 200-day average after a long bear: release hedges in stages, move banked "
-                 "profit into core spot, raise short-term sizes 1.5x, daily target up to $10+/day."),
-    'bull': ("COMPOUND HARD", "Confirmed bull (over a rising 200-day average, near the high): unhedged core, let runners run "
-             "(wider trails), meme sizes up 2x on trend-linked coins, daily target $50+/day from the compounded war chest."),
-    'euphoria': ("HARVEST", "Extreme greed / MVRV over 3: take profit in stages, re-hedge, bank to USDC for the next cycle."),
+                 "profit into core spot while price is over BOTH its 50- and 200-day averages, up to 1.5x only in this phase (BTC "
+                 "2-year windows: median $2,511 from $1,000, worst $1,043, beat the live plan 29/32), short-term sizes 1.5x. "
+                 "Target 0.40% of the whole book a day (history: BTC +0.33-0.49%, SOL +0.22-0.36%)."),
+    'bull': ("COMPOUND", "Confirmed bull (over a rising 200-day average, near the high): core spot 1x while over the 50/200-day "
+             "averages, NO leverage (1.5x in this phase lost: it includes the topping months, BTC only +0.02%/day, alts fell near "
+             "BTC's high), hedges and carry earn funding (~16%/yr), LP fees ~1.4x the usual volume, meme sizes 2x on "
+             "trend-linked coins. Target 0.50% of the whole book a day."),
+    'euphoria': ("HARVEST", "Extreme greed / MVRV over 3: the best days of the cycle (SOL +1.7-2.1%/day, funding 35-40%/yr, "
+                 "volume 2.6x) - stay in while price holds its 50-day average, take profit in stages, bank to USDC for the next "
+                 "cycle on the first close under it. Target 1% of the whole book a day."),
 }
+
+# Daily targets (owner 12-10: "They should be higher"): a share of the WHOLE real book (long-term + short-term) per day, so the
+# dollar target grows with the war chest. From history (RESEARCH 12-10 'strategy book'): whole-history runs with weekly deposits
+# earned per day, geometric, in recovery BTC +0.33% (+0.49% at 1.5x) / SOL +0.22-0.36%, bull SOL +0.26-0.28%, euphoria
+# BTC +0.59% / SOL +1.7-2.1%, capitulation BTC +0.20%; Hyperliquid funding paid to shorts (our hedges, carry) ~16%/yr on
+# BTC/SOL in recovery and bull, 35-40% in euphoria, ~0 in bears; SOL trading volume (LP fees) vs its own 1-year median x0.5 in
+# capitulation, x0.9 recovery, x1.4 bull, x2.6 euphoria. Bull and euphoria add the short-term trader's 2x meme sizes on top.
+TARGET_PCT = {'capitulation': 0.001, 'bear': 0.0005, 'correction': 0.0005, 'recovery': 0.004, 'bull': 0.005, 'euphoria': 0.01}
+TARGET_MIN = 1.0                 # never below $1/day (owner 12-02: at least $1/day without losing)
+WEEKLY_DEPOSITS = 1500.0         # long-term $750 + short-term $750 a week
+
+
+def book_now():
+    """The real book today: long-term coin books (last status.md total) + the short-term trader (live state or its backup)."""
+    import re, gzip
+    lt = st = None
+    try:
+        for l in open(os.path.join(OUT, 'status.md')):
+            m = re.search(r'\*\*Total \$([\d,]+\.?\d*)\*\*', l)
+            if m: lt = float(m.group(1).replace(',', '')); break
+    except Exception: pass
+    for f, op in ((os.path.join(HERE, 'live', 'live_paper.json'), open), (os.path.join(HERE, 'live', 'backup', 'live_paper.json.gz'), gzip.open)):
+        try:
+            S = json.load(op(f, 'rt'))
+            st = S['working'] + S['banked'] + sum(p['usd'] * (1 + p.get('last_ret', 0)) for p in S['positions'].values()); break
+        except Exception: continue
+    return lt, st
+
+
+# What each phase paid in the past (measured 12-10 from our stored data: strategy_book.war_chest geometric per-day returns,
+# data/micro Hyperliquid daily funding of 57 perps since 2023-05, Coinbase daily $ volume vs its own trailing 1-year median).
+PHASE_PAID = [  # phase, BTC/day, SOL/day, funding paid to shorts BTC / SOL / alt median per year, SOL volume vs normal
+    ('capitulation', '+0.20%', '-0.04%..+0.08%', '+3% / -3% / +3%', 'x0.49'),
+    ('bear', '-0.15% unhedged, 0 hedged', '-0.16% unhedged, +0.02% hedged', '+4% / -4% / -4%', 'x0.63'),
+    ('recovery', '+0.33% (1.5x: +0.49%)', '+0.22..0.36%', '+17% / +20% / +14%', 'x0.86'),
+    ('bull', '+0.02%', '+0.26..0.28%', '+17% / +16% / +14% (WIF, TAO, POPCAT 100-200%)', 'x1.42'),
+    ('euphoria', '+0.59%', '+1.7..2.1%', '+35% / +40% / +41%', 'x2.63'),
+]
+
+
+def paid_lines():
+    return ['What each phase paid before (whole-history runs with weekly deposits; funding = what our hedges and carry earn):', '',
+            '| Phase | BTC per day | SOL per day | Funding to shorts BTC / SOL / alts per year | SOL trading vs normal (LP fees) |',
+            '|---|---|---|---|---|'] + [f"| {' | '.join(r)} |" for r in PHASE_PAID]
+
+
+def target_lines(phase_now):
+    lt, st = book_now(); book = (lt or 0) + (st or 0)
+    if book <= 0: return []
+    L = [f"**Daily targets by phase** (share of the whole real book: long-term ${lt or 0:,.0f} + short-term ${st or 0:,.0f} = "
+         f"${book:,.0f}; the war chest grows ${WEEKLY_DEPOSITS:,.0f}/week from deposits before any profit):", '',
+         '| Phase | Per day | Today | In 3 months | In 6 months |', '|---|---|---|---|---|']
+    for ph in ('capitulation', 'bear', 'correction', 'recovery', 'bull', 'euphoria'):
+        p = TARGET_PCT[ph]; cell = lambda b: f"${max(TARGET_MIN, b * p):,.0f}"
+        mark = ' **(now)**' if ph == phase_now else ''
+        L.append(f"| {ph}{mark} | {p * 100:.2f}% | {cell(book)} | {cell(book + 13 * WEEKLY_DEPOSITS)} | {cell(book + 26 * WEEKLY_DEPOSITS)} |")
+    L += ['', "Past capitulations turned into a lasting recovery 30-239 days after they began (2015, 2018, 2020, 2022); this "
+              "one began ~2026-11-11. Targets are averages to steer by, not promises: single days swing several percent."]
+    return L
 
 
 def _sma(xs, n): return BS.sma(xs, n)
@@ -194,7 +259,39 @@ def today(M=None, write=True):
     return row
 
 
+BULL_STARTS = ['2015-10-11', '2019-04-02', '2020-04-29', '2023-01-13', '2023-10-16']   # recovery spells that ran +49..+126% in 180 days
+FALSE_STARTS = ['2019-07-16', '2026-08-19']                                              # reclaims that failed
+
+
+def bull_signals(M, F, i):
+    """The bull-start checklist on day index i (data known that day)."""
+    days, P, sig = M['days'], M['P'], M['sig']; s = sig[days[i]]; f = F[i]
+    ma, ma_p = s.get('ma200d'), sig[days[i - 20]].get('ma200d'); ma50 = statistics.mean(P[i - 49:i + 1])
+    return {'BTC above its 200-day avg': bool(ma and P[i] > ma), '200-day avg rising': bool(ma and ma_p and ma > ma_p),
+            '50-day avg over the 200-day': bool(ma and ma50 > ma), 'fear & greed (30d) over 50': (s.get('fng30') or 0) > 50,
+            'funding over +5%/yr': (s.get('fund30') or 0) > 5, 'stablecoin supply +2% in 90 days': (f.get('st90') or 0) > 0.02,
+            'MVRV over 1.2': (s.get('mvrv') or 0) > 1.2, 'attention over its past year': (f.get('att') or -1) > 0}
+
+
+def checklist_lines(M, F, i):
+    days = M['days']; idx = {d: k for k, d in enumerate(days)}; now = bull_signals(M, F, i)
+    def at(dt_, plus=30):
+        k = idx.get(BS.day_of(dt_));  k = None if k is None or k + plus >= len(days) else k + plus
+        return bull_signals(M, F, k) if k is not None else {}
+    T = {x: at(x) for x in BULL_STARTS}; Fs = {x: at(x) for x in FALSE_STARTS}
+    L = [f"Bull-start checklist: **{sum(now.values())}/8 on today**. Past starts, 30 days after BTC first reclaimed its 200-day average "
+         f"(real bull starts {', '.join(x[:7] for x in BULL_STARTS)}; failed {', '.join(x[:7] for x in FALSE_STARTS)}):", '',
+         '| Signal | today | on in real starts | on in failed starts |', '|---|---|---|---|']
+    for k, v in now.items():
+        L.append(f"| {k} | {'yes' if v else 'no'} | {sum(1 for x in T.values() if x.get(k))}/{len(T)} | {sum(1 for x in Fs.values() if x.get(k))}/{len(Fs)} |")
+    L += ['', 'The reclaim of the 200-day average came first in every real start, but the 2026-08 reclaim failed: stablecoin growth, '
+          'funding and attention were missing then. Scale in on the reclaim in stages; go to full bull sizing once the 200-day average '
+          'is rising and stablecoins are growing.']
+    return L
+
+
 def _pct(x): return '-' if x is None else f'{x * 100:+.0f}%'
+
 
 
 def report(row, M, F, i):
@@ -218,6 +315,14 @@ def report(row, M, F, i):
         L += ['', f"Across these matches: BTC a year later {_pct(statistics.median(r365))} median ({sum(1 for x in r365 if x > 0)}/{len(r365)} up), "
               f"90 days later {_pct(statistics.median(r90))}; worst drop within 90 days {_pct(min(lo))} (median {_pct(statistics.median(lo))}). "
               "Evidence for the playbook, not a forecast: each match is one past episode."]
+    try: L += [''] + target_lines(ph) + [''] + paid_lines()
+    except Exception as e: L += ['', f'(daily targets unavailable: {e})']
+    try: L += [''] + checklist_lines(M, F, i)
+    except Exception as e: L += ['', f'(bull-start checklist unavailable: {e})']
+    try:
+        import narrative_memory as NM
+        L += [''] + NM.summary_lines()
+    except Exception: pass
     bear_hits = [a for a in row['analogs'] if a['where'].startswith('bear') or a['where'].startswith('after the low')]
     if bear_hits:
         L += ['', '**MATCH with earlier bear markets (late bear / around the cycle low):** ' + '; '.join(f"{a['day']} ({a['where']})" for a in bear_hits)]

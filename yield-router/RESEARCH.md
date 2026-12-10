@@ -3337,7 +3337,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Not changed (needs evidence, improvement cycle): the farms' spike lesson + 4h payback keep them out of every spike; SKHY has no
   TOPIC_WORDS ('hynix') yet.
 
-## 12-10 03:05 cycle memory (owner: "prepare for the bull market")
+## 12-10 02:53 cycle memory (owner: "prepare for the bull market")
 - cycle_memory.py: daily fingerprint (11 features, known that day), nearest days of earlier cycles (>= 365 days back, one per 90-day
   episode), forward BTC/SOL returns, hindsight cycle position (tops = highs followed by a 50%+ fall; bottoms = their lows), today's
   phase without hindsight, playbook. Today (data 12-09): CAPITULATION; analogs 2014-12-17 (28 days before the 2015 low), 2022-07-08
@@ -3347,3 +3347,37 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (56/90); months under the 200-day average 27/37 at 90 days (always-up 22/37). Strong calls (|median| > 30%) 46/62. A modest edge,
   mostly in bear months; used as evidence for the playbook, not as a forecast.
 - Trend memory backfilled 11-30..12-09 (1,130 rows, 120 a day); every row carries the phase (capitulation since 12-01).
+
+## 12-10 03:16 strategy book + phase lessons from all stored data (owner: "They should be higher ... ALL last data in our files")
+- strategy_book.py: the playbook as a policy in longterm_allocator's harness (0.2% per dollar moved, staking, funding, lending).
+  2-year windows (BTC 32 from 2018-07, SOL 22 from 2021-01), median / worst / best $ from $1,000, beats live, beats hold, worst drop:
+  BTC: live 1,643/687 | hold 1,607/435 (61% drop) | SOL book rule (spot over 50d+200d) 2,179/926 | cycle playbook 1,997/560 |
+       cycle 1.5x in bull 1,859/371 | trend rule 1.5x in recovery 2,511/1,043 (29/32 beat live, 26/32 beat hold, 26% drop) |
+       cycle defence + trend 1.5x in recovery 2,379/972 (best 21,966).
+  SOL: live 1,138/529 | hold 817/192 (74% drop) | SOL book rule 2,850/529 (best median) | cycle playbook 2,027/530 (best 30,938) |
+       cycle 1.5x in bull 1,959/231 | trend 1.5x in recovery 2,667/574 | cycle + trend 2,325/664.
+  Harvest in euphoria never fired in the trend rule (it already exits under the 50-day average).
+- War chest ($1,000 + $750 every week, whole history): BTC hold $0.96M, SOL book rule $1.02M, trend 1.5x recovery $1.38M, cycle
+  playbook $2.00M, cycle + trend $2.77M (from $331k put in; worst drop still 65-75%). SOL (from 2021, $233k in): hold $0.52M, SOL
+  book rule $1.13M, trend 1.5x $1.35M, cycle playbook $1.41M, cycle + trend $1.28M. The bear-phase hedge is what lifts the
+  whole-history result (BTC bear days -0.15%/day unhedged -> 0 hedged); the 1.5x in recovery lifts BTC (0.33% -> 0.49%/day).
+- Per day by phase (geometric): capitulation BTC +0.20%, SOL -0.04..+0.08%; recovery BTC +0.33% (1.5x 0.49%), SOL +0.22..0.36%;
+  bull BTC +0.02% (the label includes topping months), SOL +0.26..0.28%; euphoria BTC +0.59%, SOL +1.7..2.1%.
+- Funding (data/micro fundd_*, 57 perps, 2023-05..2026-12), paid by longs to shorts per year: capitulation BTC +3% SOL -3% alts +3%;
+  bear +4% / -4% / -4%; recovery +17% / +20% / +14% (WIF 143%, kBONK 93%); bull +17% / +16% / +14% (TAO 219%, WIF 195%, POPCAT
+  115%); euphoria +35% / +40% / +41%. Positive days 64% in bears -> 85-95% in bull/euphoria. Our SOL-short hedges and any spot +
+  short carry earn this in the bull instead of paying it.
+- Volume (Coinbase daily $ volume vs its own trailing 1-year median): SOL x0.49 capitulation, x0.63 bear, x0.86 recovery, x1.42
+  bull, x2.63 euphoria (BTC x0.80 -> x2.52). LP fees scale with this. Up days: SOL 47% capitulation -> 53% bull; median day -0.29%
+  -> +0.24%.
+- How long capitulations lasted (phase spells since 2015): first capitulation of a cycle to a lasting (30d+) recovery 179 days
+  (2015), 207 (2018), 239 (2022); short shocks 30 (2020), 54 (2015-08). This one began ~2026-11-11 (the 2026-02 one ended in the
+  failed 08-19 recovery).
+- Targets (cycle_memory.TARGET_PCT, share of the whole real book per day): capitulation 0.10%, bear/correction 0.05%, recovery
+  0.40%, bull 0.50%, euphoria 1%. At $3,532 today and $1,500/week deposits: recovery $14 now / $92 in 3 months / $170 in 6; bull
+  $18 / $115 / $213; euphoria $35 / $230 / $425. They are averages to steer by: SOL's normal day range is ~6%.
+- Lessons for the bull plan: (1) be in core spot only over BOTH the 50- and 200-day averages (the owner's SOL rule, confirmed
+  again); (2) defend in bears with hedges / lending, that is where the whole-history edge comes from; (3) leverage only in the early
+  recovery leg, never in 'bull' (it includes the top); (4) in the bull the extra money is funding carry, LP fees on 1.4-2.6x volume and
+  the meme trader's sizes, not leverage; (5) narrative memory: BTC leads first after a low, the alt window comes in the second
+  recovery leg (2023-10..2024-02: every family up, mostly in the first 30 days), AI held up in bears.

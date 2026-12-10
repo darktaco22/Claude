@@ -330,8 +330,17 @@ remembered, any matches to similar conditions of previous bear markets need to b
 - Trend memory: tracker_data/trend_memory.jsonl, the day's 120 strongest topics (rank, hours, sources, linked coins, narrative
   family, market phase that day), from 2026-11-30, never deleted. cycle_memory.trend_recall(topics) finds earlier days a topic ran.
 - Playbook (bear -> bull): capitulation = ACCUMULATE + PROTECT (positive every day, bank profit, staged buys at supports, hedges);
-  bear = DEFEND; recovery = SCALE IN (release hedges in stages, banked profit into core, sizes 1.5x, ~$10/day); bull = COMPOUND
-  HARD (unhedged core, runners run, 2x meme sizes, $50+/day); euphoria = HARVEST. Phase changes are alerted. SOL / ZEC books
+  bear = DEFEND; recovery = SCALE IN (release hedges in stages, banked profit into core, up to 1.5x, sizes 1.5x); bull = COMPOUND
+  (unhedged core 1x, runners run, 2x meme sizes, carry and fees); euphoria = HARVEST. Targets below (12-10, raised). Phase changes are alerted. SOL / ZEC books
   keep the owner's rules; anything that changes them needs the owner.
-- Next: a separate paper 'strategy book' that follows the playbook through 2018-2026 (longterm_allocator policy) and narrative
-  memory of past cycles (Wikipedia attention for past bull-market narratives) so today's topics can be matched to them.
+- Owner 12-10 "They should be higher": daily targets are a SHARE of the whole real book (cycle_memory.TARGET_PCT: capitulation
+  0.10%, bear/correction 0.05%, recovery 0.40%, bull 0.50%, euphoria 1%; $1 floor), shown in the cycle report as $ today / in 3 /
+  in 6 months of $1,500 weekly deposits (12-10: recovery $14 / $92 / $170, bull $18 / $115 / $213, euphoria $35 / $230 / $425).
+- Evidence (RESEARCH 12-10 03:16, strategy_book.py, narrative_memory.py): core spot only over BOTH the 50- and 200-day averages
+  (the owner's SOL rule wins again on SOL); hedge / lend in bears (that is where the whole-history edge comes from); 1.5x only in
+  recovery, never in 'bull' (it includes the top); the bull's extra money is funding carry (~16%/yr to shorts, 35-40% in
+  euphoria), LP fees on 1.4-2.6x volume and the meme trader's sizes. Narratives: BTC leads after a low, the alt window is the
+  second recovery leg (every family up 2023-10..2024-02, mostly in its first 30 days), AI held up in bears, privacy led 2025.
+  Bull-start checklist (8 signals; 12-10: 1/8) in the cycle report.
+- Next: run the playbook as a live paper 'strategy book' (daily, $1,000) so it is measured forward; match today's topics to the
+  families that led past recoveries (narrative_memory.TOPIC_FAMILIES).
