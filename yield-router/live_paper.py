@@ -474,18 +474,34 @@ from theme_linker import stems, theme_of, STOP4   # shared with the hourly track
 PULSE_SEC = 240
 
 
+_PULSE = {}
+
+
 def trend_pulse(S):
     """Every 4 min between full scans (owner 12-02: "getting faster"): the quick sources (investor chatter with 24h
     velocity, two X trends sources, Bluesky, Google News top / business / tech). A new phrase carried by 2+ source
     families (or mentions >= 3x in 24h) becomes a topic at once: fast-watch stems, theme linker list, the 5-min
     attention farm's topic scores, and its first-seen time."""
-    t = now()
-    if t - S.get('pulse_t', 0) < PULSE_SEC or not S.get('topics40'): return
-    S['pulse_t'] = t
+    t = now(); J = _PULSE
+    if J.get('err'): event(S, 'trend pulse error: ' + J.pop('err'))
+    got = J.pop('got', None)
+    if J.get('th') and J['th'].is_alive(): return
+    if got is None:
+        if t - S.get('pulse_t', 0) < PULSE_SEC or not S.get('topics40'): return
+        # 12-10 04:20: the source fetches (28-40 s) run in a background thread like the scan, so the 30 s fast watch, NIO and
+        # stop checks are not held up (slow loops 117-124 s at 03:24 / 03:29 / 04:18); the result is merged on a later loop
+        S['pulse_t'] = t; known = {x['topic'] for x in S['topics40']}
+        def _go():
+            try:
+                import trend_pulse as TP
+                J['got'] = (TP.pulse(known), t)
+            except Exception: J['err'] = traceback.format_exc().strip().splitlines()[-1]
+        J['th'] = threading.Thread(target=_go, daemon=True); J['th'].start()
+        return
     try:
         import trend_pulse as TP
-        known = {x['topic'] for x in S['topics40']}
-        new = TP.label(TP.pulse(known, _guard_tick), t)
+        raw, t0 = got; known = {x['topic'] for x in S['topics40']}
+        new = TP.label([x for x in raw if x['topic'] not in known], t0)
         for x in new:
             S['topics40'].append(dict(topic=x['topic'], sources=x['sources'], example=x['example']))
             S['topic_scores'].append(dict(topic=x['topic'], score=x['score']))
