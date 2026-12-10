@@ -347,5 +347,8 @@ remembered, any matches to similar conditions of previous bear markets need to b
   live/edge_map.md; run it in the improvement cycle). Vault: wallet_book 'vault' (2 hedged books with the most green days) holds
   the short-term trader's idle cash above a 40% float (live_paper.VAULT, guard -0.3% day / 1% under peak -> lending 24h); banked
   profit stays in lending. Review 12-13.
-- Next: run the playbook as a live paper 'strategy book' (daily, $1,000) so it is measured forward; match today's topics to the
-  families that led past recoveries (narrative_memory.TOPIC_FAMILIES).
+- Forward strategy books (12-10, playbook_book.py, hourly tracker): BTC and SOL x 'cycle + trend' / 'trend 1.5x' / 'hold',
+  $1,000 paper each, the backtest's own rules and inputs; in the book ledger. Review 12-17.
+- Setup miner (RESEARCH 12-10 04:24): no short-term condition holds up out of sample yet (best -$6 vs -$1,107 for every signal);
+  re-run at 20+ days of shadows (12-20).
+- Next: match today's topics to the families that led past recoveries (narrative_memory.TOPIC_FAMILIES).

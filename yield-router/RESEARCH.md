@@ -3423,3 +3423,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   both the now and 24h pace, i.e. >= ~850 APR points better, which only spikes reach (and the learner avoids spike pools).
   Watch: if it sits in a story-less pool for another day, test a longer payback window for steady storied pools on the ledger.
 - No trading rule changed this cycle beyond the 03:20-03:29 entries (book ledger, vault, steady hedged pool books).
+
+## 12-10 04:24 setup miner and forward strategy books (owner: "use everything ... highest profitability every single day")
+- Setup miner (scratch test on live/shadow_results.jsonl): 406 practice trades that passed every safety check (of 662; signals
+  blocked by organic / mint / freeze / holder / creator checks left out, since those checks never loosen), tagged by kind, market
+  cap, coin age, 5-min and 1-hour move, story age, views and post age, rising vs dipping, trend state. Each day, take only the
+  conditions (single, or pairs) x exit/entry variant that were green on >= 60% of >= 4 earlier days, $100 a signal; no hindsight.
+  Out of sample (12-05..12-09): pairs -$162 (3/5 days green), singles -$233 (3/5), stricter (5 days, 70-80%) -$6 to -$130, best
+  average instead of most green -$349. Every signal on the live rule: -$1,107 over the same 5 days. 12-07 sank every version
+  (-$186 to -$268). In hindsight the best-looking setups (coins > 30 days old bought 20% under the peak: 7/8 days, +$312 on 134
+  signals; fast signals with a 5-min rise of 2-5%: 6/6 days) are exactly the kind that did not hold up forward.
+  Conclusion: the short-term signals have no proven daily edge yet; trading fewer of them only loses less. Daily profit in this
+  phase comes from the hedged pool books (book ledger), which is where the idle short-term cash now goes (vault). Re-run the miner
+  when 20+ days of shadows exist (12-20).
+- Forward strategy books (playbook_book.py, hourly tracker, decides once a day from yesterday's closes, BTC MVRV, fear & greed,
+  7-day funding and the plan's fired stages, the same inputs as the backtest): BTC and SOL x 'cycle + trend' (best whole-history
+  war chest), 'trend 1.5x' (best BTC 2-year windows) and 'hold', $1,000 each. 12-10: both phases capitulation, 1 stage fired ->
+  spot 33%, hedge 40%, lend 27% in both rule books. They share the live staged mix in capitulation and split in bear (hedged /
+  lending) and recovery (1.5x). The book ledger counts them, so their green days compare with every other book.
