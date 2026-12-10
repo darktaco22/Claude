@@ -3401,3 +3401,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   stop -35 +$66 (17, 4/5) and 20% under the peak +$140 (17, 3/5). Walk-forward 'earners only' -$364 vs every signal -$4,907:
   less bad, not good (12-07: -$326 on 75 fast signals). Short-term memes are not where daily profit comes from in this phase.
 - Applied: the vault research book, and the short-term trader's idle cash above a 40% float into it (CHANGELOG 12-10 03:27).
+
+## 12-10 03:33 improvement cycle
+- Trades since 00:33: FOLD (narrative, viral-only link) sold -$2.23 by the 01:41 fix; NIO +$10.30 (12h time limit). Open: SLOPCORE
+  lowcap -6.7%. Short-term $1,534.60 (-$215.40 net of $750 deposits). Vault (idle cash above the 40% float): waiting for the
+  tracker's 04:00 run to create the vault book.
+- Tracker ran 03:02 (watchdog fine). Post-mortem: no new runner data (the 01:32 fix retries hourly). fast_replay today (12-09
+  runners): theme gate caught none ('no candle history' for 7 of 10, AU79 / MEMEMAN never +8% in 5 min, LDR no theme then);
+  without the gate +$112 on $50 each (measured only; owner rule: trend-linked buys only).
+- Missed runners today (32 rows): mostly brand-new launches (+1,000-6,800% off the first trades: UGR, ACR, SPRTN, RUNES).
+  'Ani' (Grok's AI companion) links to the AI wave at 0.6 when tested now; 'American Crypto Reserve' has no reserve story in
+  today's topics (no link, defensible).
+- Crowd phases (unchanged gate since 12-03): birth 32 trades -$49.83 (44% won), rising 4 -$20.84, crowd 19 -$127.95 (21% won,
+  skipped by FRESH), late 7 +$11.18 (57%, skipped).
+- Long-term (03:00): coin books $1,997.64 (+$3.33/day), carry book $1,033.31 (+$4.12/day), operator $872.91 (-$15.72/day; today
+  +$1.83), SOL allocator $1,017.73 vs live SOL book $719.74, experiments spread3 +2.35, fast_switch +4.10, unhedged +9.72,
+  trend_lp +5.25, unhedged_park +5.75, unhedged_multi +11.86 per day. Berkshire: BRK.Bx LP out (profit taken earlier), its pool
+  trades 0.0x TVL; no position.
+- Operator 5-min farm check: holds SPCX-SOL since 12-09 09:23 (no story now, ~39%/yr fees, +1.6%) while ANT-SOL (story 16.5,
+  ~98%) and HYPE pools pay more. Not a bug: the 12-08 anti-churn rule needs a switch to pay back its 0.39% cost within 4h on
+  both the now and 24h pace, i.e. >= ~850 APR points better, which only spikes reach (and the learner avoids spike pools).
+  Watch: if it sits in a story-less pool for another day, test a longer payback window for steady storied pools on the ledger.
+- No trading rule changed this cycle beyond the 03:20-03:29 entries (book ledger, vault, steady hedged pool books).
