@@ -155,7 +155,11 @@ def pulse(known, tick=None):
         if p in known or any(p in k.split() or k in p for k in known if len(k) >= 5): continue
         if re.search(r'\b(etf|trust|fund|index|s&p|spdr|invesco|ishares)\b', p): continue     # funds are not stories
         hot = o['velocity'] >= 3 and o['weight'] >= 50
-        if len(o['fams']) >= 2 or hot:
+        # lab 12-10 02:03: a stock trending on all three investor feeds at once with rising mentions is a story, not noise
+        # (Micron, the S&P 500's top gainer on 12-09 after its buyback news, was on StockTwits + Yahoo + ApeWisdom at 2.75x and never
+        # became a topic; its MU-USDC pools spiked 1.7x with 'no story')
+        three = len(o['feeds']) >= 3 and o['velocity'] >= 1.5
+        if len(o['fams']) >= 2 or hot or three:
             score = 4 * min(len(o['fams']) - 1, 3) + 0.5 * (len(o['feeds']) - len(o['fams'])) + (4 if hot else 0) + 2
             new.append(dict(topic=p, score=round(score, 1), sources=sorted(o['feeds']), families=sorted(o['fams']), example=o['example'],
                             velocity=round(o['velocity'], 1), via='pulse'))

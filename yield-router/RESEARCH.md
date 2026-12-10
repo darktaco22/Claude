@@ -3324,3 +3324,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ANY pending wait with topic 'viral X post', which would also have dropped owner-approved second-wave buys and learner-favoured viral
   buys (same topic). Narrowed to kind 'narrative'; harness test: narrative viral-only wait dropped, second-wave and normal narrative waits
   kept. No wait was wrongly dropped in the 7 minutes it ran ($0). Trader restarted 01:48.
+
+## 12-10 02:03 trend lab
+- Scoreboard: 24 unique misses today, no real catch (FOLD was the viral-only leak, sold); sweep linked 10 since 23:05, all blocked by
+  safety (SHRINCS, FOMCWAR top holders; $1 liquidity), the trend-watch lesson (QEPE) or no-story. Pool spikes: SKHY-USDC 2.5x, SPCX-USDC
+  2.0x, MU-USDC 1.7x; 5-min farms stayed in SPCX-SOL (net 0.52 vs SKHY 4.55): lesson buckets 'spike|story' (29, -0.23%) and
+  'spike|no story' (10) both 'avoid', and pay_h=4 needs a ~1,500-point APR gap to switch. Hourly fast_switch did move to SKHY-USDC.
+- Root cause found on the finder side: Micron (S&P top gainer 12-09, buyback news; 100 Google News items in 24h) sat on StockTwits +
+  Yahoo trending + ApeWisdom at 2.75x mentions but never became a topic (pulse needs 2 families or 3x). Fix: three investor feeds with
+  >= 1.5x mentions qualify. Dry run: adds only 'micron' now (score 3); MU pool story 0 -> 3; false links 12/40, all defensible. Kept;
+  review 12-12 (what else the rule adds). No meme runner was tied to it today, so the gain is story attribution for MU pools.
+- Not changed (needs evidence, improvement cycle): the farms' spike lesson + 4h payback keep them out of every spike; SKHY has no
+  TOPIC_WORDS ('hynix') yet.
