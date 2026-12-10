@@ -315,6 +315,8 @@ def write_outputs(state, snap):
     hot = sorted(((c['f_hl'] - c['f_gate']) * 24 * 365 * 100, s, c) for s, c in snap['coins'].items() if c['vol24'] > 1e6)[::-1][:8]
     lines = [f"# Paper plan tracker (no real money)", '',
              f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
+             '## CYCLE MEMORY: today vs earlier cycles (owner 12-10: prepare for the bull market)', '',
+             *__import__('cycle_memory').lines(), '',
              '## LONG-TERM: coin books', '',
              *plan_engine.lines(state, snap), '',
              '## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)', '',
@@ -393,6 +395,11 @@ def once():
         msg += ''.join('; ' + n for n in runner_postmortem.run())
     except Exception as e:
         print('runner post-mortem:', e, file=sys.stderr)
+    try:
+        import cycle_memory             # owner 12-10: compare today with earlier cycles (bull-market preparation), remember every day's trends
+        msg += ''.join('; ' + n for n in cycle_memory.run())
+    except Exception as e:
+        print('cycle memory:', e, file=sys.stderr)
     try:
         import allocator_book           # SOL: daily allocator (live mix, hedge off in confirmed uptrends), compared with the live SOL book
         msg += ''.join('; ' + n for n in allocator_book.run(state, snap.get('hl', {}), plan_engine.lending_rate()['apy'], len(state['plan'].get('fired') or {})))

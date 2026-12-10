@@ -315,3 +315,23 @@ updates. But clearly if a change isn't working, you should be able to tweak it y
 - 12-09 00:45 (under this approval): trend-watch real buys only when a short-term lesson favours them; the rest are shadow-traded
   (tag tw_paused). It lost every day since 12-04 (36 trades -$181) and every shadow variant loses. Resume when its shadows show a
   variant or subset positive in both halves (>= 20 signals). CHANGELOG 12-09 00:45.
+
+## Owner 12-10: the strategy is bull-market PREPARATION, not a bear strategy
+"The whole reason for watching trends is to compare them to past data and trends of previous bull markets. The strategy I want
+to build is not a bear market strategy. It is preparation for the bull market strategy. The reason we need positive trades
+everyday and keeping profits safe is so we can accumulate and have more profit to compound for the bull market. The bull market
+is where we need to significantly up our daily profit limit. Must be smarter. The trends being watched need to be logged and
+remembered, any matches to similar conditions of previous bear markets need to be highlighted and treated accordingly."
+- cycle_memory.py (hourly tracker, once a day): fingerprints the market (BTC drawdown, 200-day / 200-week averages, MVRV, 30d
+  Fear & Greed, 30/90d returns, stablecoin growth, Wikipedia attention, funding, days since halving), finds the closest days of
+  EARLIER cycles (2014-2025) and what BTC/SOL did next, names today's phase (capitulation / bear / correction / recovery / bull /
+  euphoria) and its PLAYBOOK, and highlights matches with earlier bear markets. tracker_data/cycle_report.md (top of status.md),
+  tracker_data/cycle_days.jsonl (one row a day, never deleted).
+- Trend memory: tracker_data/trend_memory.jsonl, the day's 120 strongest topics (rank, hours, sources, linked coins, narrative
+  family, market phase that day), from 2026-11-30, never deleted. cycle_memory.trend_recall(topics) finds earlier days a topic ran.
+- Playbook (bear -> bull): capitulation = ACCUMULATE + PROTECT (positive every day, bank profit, staged buys at supports, hedges);
+  bear = DEFEND; recovery = SCALE IN (release hedges in stages, banked profit into core, sizes 1.5x, ~$10/day); bull = COMPOUND
+  HARD (unhedged core, runners run, 2x meme sizes, $50+/day); euphoria = HARVEST. Phase changes are alerted. SOL / ZEC books
+  keep the owner's rules; anything that changes them needs the owner.
+- Next: a separate paper 'strategy book' that follows the playbook through 2018-2026 (longterm_allocator policy) and narrative
+  memory of past cycles (Wikipedia attention for past bull-market narratives) so today's topics can be matched to them.

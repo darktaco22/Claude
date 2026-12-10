@@ -3336,3 +3336,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   review 12-12 (what else the rule adds). No meme runner was tied to it today, so the gain is story attribution for MU pools.
 - Not changed (needs evidence, improvement cycle): the farms' spike lesson + 4h payback keep them out of every spike; SKHY has no
   TOPIC_WORDS ('hynix') yet.
+
+## 12-10 03:05 cycle memory (owner: "prepare for the bull market")
+- cycle_memory.py: daily fingerprint (11 features, known that day), nearest days of earlier cycles (>= 365 days back, one per 90-day
+  episode), forward BTC/SOL returns, hindsight cycle position (tops = highs followed by a 50%+ fall; bottoms = their lows), today's
+  phase without hindsight, playbook. Today (data 12-09): CAPITULATION; analogs 2014-12-17 (28 days before the 2015 low), 2022-07-08
+  (124 days before the 2022 low), 2015-04-02 / 2015-08-26 (after the 2015 low), 2022-11-30 (21 days after the 2022 low), 2018-12-20
+  (5 days after the 2018 low). Next year +71% median, 6/6 up; next 90 days flat (median 0%), worst -45%.
+- Backtest (monthly since 2019, analogs only from 365+ days earlier): 90-day direction 58/90 (always-up 55/90), 180-day 60/90
+  (56/90); months under the 200-day average 27/37 at 90 days (always-up 22/37). Strong calls (|median| > 30%) 46/62. A modest edge,
+  mostly in bear months; used as evidence for the playbook, not as a forecast.
+- Trend memory backfilled 11-30..12-09 (1,130 rows, 120 a day); every row carries the phase (capitulation since 12-01).
