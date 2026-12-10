@@ -317,6 +317,8 @@ def write_outputs(state, snap):
              f"Updated {utc(state['last_t']):%Y-%m-%d %H:00} UTC. Settings: plan.json.", '',
              '## CYCLE MEMORY: today vs earlier cycles (owner 12-10: prepare for the bull market)', '',
              *__import__('cycle_memory').lines(), '',
+             '## EVERY BOOK, EVERY DAY: which make money every day (owner 12-10: highest profit every single day)', '',
+             *__import__('book_ledger').status_lines(), '',
              '## LONG-TERM: coin books', '',
              *plan_engine.lines(state, snap), '',
              '## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)', '',
@@ -452,6 +454,11 @@ def once():
         msg += ''.join('; ' + n for n in pump_short.run(state, snap.get('hl', {})))
     except Exception as e:
         print('pump short:', e, file=sys.stderr)
+    try:
+        import book_ledger              # owner 12-10: every book's value every hour since 11-30 -> which books make money every day
+        book_ledger.append(state); book_ledger.write()
+    except Exception as e:
+        print('book ledger:', e, file=sys.stderr)
     write_outputs(state, snap)
     print(f"{utc(snap['t']):%Y-%m-%d %H:00} plan ${state['plan']['_view']['total']:.2f}  {msg}")
 

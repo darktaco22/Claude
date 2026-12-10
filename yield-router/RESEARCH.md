@@ -3381,3 +3381,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   recovery leg, never in 'bull' (it includes the top); (4) in the bull the extra money is funding carry, LP fees on 1.4-2.6x volume and
   the meme trader's sizes, not leverage; (5) narrative memory: BTC leads first after a low, the alt window comes in the second
   recovery leg (2023-10..2024-02: every family up, mostly in the first 30 days), AI held up in bears.
+
+## 12-10 03:27 every book, every day (owner: "use everything ... highest profitability every single day")
+- book_ledger.py rebuilt the hourly value of every paper book from the 178 hourly tracker snapshots in git since 11-30 (deposits,
+  the $100 STONK book and the runner book's $120 feed taken out; one glitched hour, coin books $131k on 12-05 03:00, dropped).
+- Green days (full days, $ per day): ZEC pool + ZEC short 8/8 (+$7.93, worst +$2.55); ANT pool + ANT short 8/8 (+$6.80, worst
+  +$0.99); SOL allocator 8/9 (+$2.60); carry book 6/8 (+$4.92); spread3 6/8 (+$2.69); fast_switch 5/8; trend_lp 5/8; unhedged 3/8
+  (+$11.43 avg from two big days); operator (all) 1/8 (-$15.53); fast farm 3/8 (-$8.38); pump shorts 1/9.
+  Real money: coin books 4/8 (+$27.33 in 8 days), short-term trader 2/8 (-$215.39); together green 5/9.
+- Choosing books each day from the days before (walk-forward, $1,000, 0.4% per $ moved), hedged books only vs any research book:
+  2 most-green +$31.41 8/8 vs +$14.90 6/8; 1 most-green +$38.49 8/8 vs -$49.39 5/8; best average +$16.83 7/8 vs -$75.14 3/8;
+  yesterday's best +$55.97 8/8 vs -$47.97 4/8; equal split +$36.34 7/8 vs -$7.36 5/8; always the carry book +$29.74 6/8.
+  Lesson: for green days the money has to stay hedged; chasing the unhedged books' big days loses.
+- Short-term: max share of the account in positions 35% (12-03 15:23), median 13%, 90th percentile $209 (185 hourly backups);
+  idle working + banked median $776, earning ~2.5%/yr.
+- Edge map (edge_map.py): real trades by kind: NIO +$46.98 (4/8 days green), narrative +$4.03, lowcap +$2.55, fast -$29.24,
+  second wave -$24.17, viral -$36.99, top story -$63.05, trend watch -$104.82. Practice trades (661 signals, 9 days, $100
+  each): live rule loses on most days for every kind; daily earners: fast 20% under the peak +$374 (129, 5/8 days), second wave
+  stop -35 +$66 (17, 4/5) and 20% under the peak +$140 (17, 3/5). Walk-forward 'earners only' -$364 vs every signal -$4,907:
+  less bad, not good (12-07: -$326 on 75 fast signals). Short-term memes are not where daily profit comes from in this phase.
+- Applied: the vault research book, and the short-term trader's idle cash above a 40% float into it (CHANGELOG 12-10 03:27).

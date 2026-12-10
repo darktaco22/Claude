@@ -31,7 +31,17 @@ import json, os, time, collections
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOOK = 7; CAP = 0.40; MIN_MOVE = 0.05; MOVE_COST = 0.004; BANK = 0.5; START = 1000.0
 INTRA_MOVE = 0.10; INTRA_MAX = 3
-VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=True)}
+ORIG = ['carry book', 'spread3', 'fast_switch', 'unhedged', 'trend_lp', 'SOL allocator', 'fast farm', 'operator 5m']
+# 12-10 'vault' (owner: "highest profitability every single day"): only HEDGED avenues (cash-like: no bet on price), the two with
+# the most green days (then the best average) at 50% each; an avenue needs >= 3 days, >= 60% green and a positive average, else
+# lending. Book ledger 12-03..12-09 (7 days, $1,000): this rule +$31.34, green 7/7; the carry book alone (where the coin books'
+# reserves sit) +$29.67, green 5/7; yesterday's best across ALL books -$26.15, 4/7. It is the candidate home for idle money.
+VAULT_AV = ['carry book', 'spread3', 'fast_switch', 'ZEC hedged LP', 'ANT hedged LP']
+VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=True),
+            'vault': dict(signals=False, avenues=VAULT_AV, rule='green2')}
+LEDGER_NAME = {'carry book': 'carry book', 'spread3': 'exp spread3', 'fast_switch': 'exp fast_switch', 'unhedged': 'exp unhedged',
+               'trend_lp': 'exp trend_lp', 'SOL allocator': 'SOL allocator', 'fast farm': 'fast farm (research)',
+               'operator 5m': 'operator 5-min farm', 'ZEC hedged LP': 'attention LP+hedge ZEC', 'ANT hedged LP': 'attention LP+hedge ANT'}
 # avenue -> (decision_days book name, capital the $ figures are per)
 SEED = {'carry book': ('carry book', 1000), 'spread3': ('experiment spread3', 1000), 'fast_switch': ('experiment fast_switch', 1000),
         'unhedged': ('experiment unhedged', 1000), 'trend_lp': ('experiment trend_lp', 1000),
@@ -52,7 +62,35 @@ def values(st):
          'SOL allocator': (st.get('allocator') or {}).get('val'),
          'fast farm': (_json('live/fast_farm.json') or {}).get('val'),
          'operator 5m': (_json('live/op_attention.json') or {}).get('val')}
+    for sym in ('ZEC', 'ANT'):                               # attention_lp's pool + short on the same token (12-10 vault)
+        h = ((st.get('attention_lp') or {}).get(sym) or {}).get('hedged') or {}
+        if not h.get('na'): v[f'{sym} hedged LP'] = h.get('val')
     return {k: x for k, x in v.items() if isinstance(x, (int, float)) and x > 0}
+
+
+def _ledger_returns():
+    """Daily returns of every avenue from the book ledger (all books since 11-30), for avenues decision_days never had."""
+    try:
+        import book_ledger as BL
+        D = BL.daily(); today = time.strftime('%Y-%m-%d', time.gmtime())
+        return {a: {d: x['pnl'] / x['start'] for d, x in D.get(b, {}).items() if d != today and x['hours'] >= 6 and x['start'] > 0}
+                for a, b in LEDGER_NAME.items()}
+    except Exception: return {}
+
+
+def split_green(rets, avenues, n=2, min_days=3, min_green=0.6):
+    """Vault rule: the n avenues with the most green days in the last LOOK days (then the best average), equal shares; each
+    needs min_days of record, a min_green share of green days and a positive average. Rest lending."""
+    ok = []
+    for a in avenues:
+        r = [x for _, x in sorted((rets.get(a) or {}).items())][-LOOK:]
+        if len(r) < min_days: continue
+        g = sum(1 for x in r if x > 0) / len(r); m = sum(r) / len(r)
+        if g >= min_green and m > 0: ok.append((g, m, a))
+    pick = [a for *_, a in sorted(ok, reverse=True)[:n]]
+    w = {a: (1 / n if a in pick else 0.0) for a in avenues}
+    w['lending'] = max(0.0, 1 - sum(w.values()))
+    return w, {a: w[a] for a in avenues}
 
 
 def _seed_returns():
@@ -158,14 +196,14 @@ def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
     def val():
         return W['lend'] + W['banked'] + W['cash'] + sum(u * V.get(a, W['snap'].get(a, 0)) for a, u in W['units'].items())
     if W.get('day') != day:                                  # once a day: score, bank half the gain, re-split
-        R = W['rets'] or {a: dict(r) for a, r in _seed_returns().items()}
+        R = W['rets'] or {a: dict(r) for a, r in (_ledger_returns() if cfg.get('avenues') else _seed_returns()).items() if a in V}
         for a, x in V.items():                               # each avenue's return since the last re-split (own snapshots)
             if W['snap'].get(a): R.setdefault(a, {})[W['day'] or day] = x / W['snap'][a] - 1
         W['rets'] = {a: dict(sorted(r.items())[-14:]) for a, r in R.items()}
         v0 = val(); gain = v0 - W.get('v_day', v0)
         bank = BANK * gain if gain > 0 else 0.0              # keep half of the day's profit, never re-risked
         W['banked'] += bank
-        w, _ = split(W['rets'], list(V), Ms)
+        w, _ = (split_green(W['rets'], list(V)) if cfg.get('rule') == 'green2' else split(W['rets'], list(V), Ms))
         moved, cost = _resplit(W, V, w, v0 - W['banked'], MIN_MOVE, not W['day'])
         if W['day']: W['days'][W['day']] = round(gain, 2)
         W['snap'] = dict(V); W['day'] = day; W['v_day'] = val(); W['intra'] = 0
@@ -190,7 +228,9 @@ def run(st, lend_apy):
     try: M, why = signals(st)
     except Exception: M, why = {}, {}
     notes = []
-    for key, cfg in VARIANTS.items(): notes += _run_one(st, key, cfg, V, M, why, now, day, lend_apy)
+    for key, cfg in VARIANTS.items():
+        Vk = {a: x for a, x in V.items() if a in cfg.get('avenues', ORIG)}
+        notes += _run_one(st, key, cfg, Vk, M, why, now, day, lend_apy)
     return notes
 
 
@@ -204,6 +244,7 @@ def lines(st):
         L += [f"**{key}: ${v:,.2f}** from $1,000 ({v - START:+.2f}, {(v - START) / d:+.2f}/day over {d:.1f} days); banked "
               f"${W['banked']:.2f}; moving fees so far ${W.get('moved_cost', 0):.2f}. "
               + ("Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics)." if VARIANTS[key]['signals']
+                 else "Split = the 2 hedged avenues with the most green days, 50% each (12-10)." if VARIANTS[key].get('rule') == 'green2'
                  else "Split = 7-day record only (control)."), '',
               '| Avenue | Share | $ in it | Avg day (last 7) | Trend signal |', '|---|---|---|---|---|']
         for a, u in sorted(W['units'].items(), key=lambda kv: -kv[1] * V.get(kv[0], 0)):

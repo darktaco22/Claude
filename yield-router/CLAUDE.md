@@ -342,5 +342,10 @@ remembered, any matches to similar conditions of previous bear markets need to b
   euphoria), LP fees on 1.4-2.6x volume and the meme trader's sizes. Narratives: BTC leads after a low, the alt window is the
   second recovery leg (every family up 2023-10..2024-02, mostly in its first 30 days), AI held up in bears, privacy led 2025.
   Bull-start checklist (8 signals; 12-10: 1/8) in the cycle report.
+- 12-10 tools: book_ledger.py (every book's value every hour since 11-30, green days, choosing-rule test; tracker hourly,
+  top of status.md; `python3 book_ledger.py backfill` rebuilds from git), edge_map.py (short-term setups judged by green days;
+  live/edge_map.md; run it in the improvement cycle). Vault: wallet_book 'vault' (2 hedged books with the most green days) holds
+  the short-term trader's idle cash above a 40% float (live_paper.VAULT, guard -0.3% day / 1% under peak -> lending 24h); banked
+  profit stays in lending. Review 12-13.
 - Next: run the playbook as a live paper 'strategy book' (daily, $1,000) so it is measured forward; match today's topics to the
   families that led past recoveries (narrative_memory.TOPIC_FAMILIES).

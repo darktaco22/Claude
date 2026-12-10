@@ -1513,7 +1513,8 @@ def write_log(S):
     L = [f"# Live paper test: short-term trader ($1,000, real Jupiter quotes)", '',
          f"Started {stamp(S['started'])} UTC, running {hrs:.1f} h. Updated {stamp()} UTC.", '',
          f"**Value ${v:,.2f}** (P&L {v - R['capital'] - S.get('deposited', 0):+,.2f} net of ${S.get('deposited', 0):,.0f} deposits): working ${S['working']:,.2f}, banked ${S['banked']:,.2f}, "
-         f"{len(S['positions'])} open, lending interest ${S.get('interest', 0):.2f}. Closed trades {len(tr)}" + (f", won {len(won)} ({len(won) / len(tr) * 100:.0f}%), realized ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + '.',
+         f"{len(S['positions'])} open, lending interest ${S.get('interest', 0):.2f}, vault ${(S.get('vault') or {}).get('usd', 0):,.0f} "
+         f"(gain ${(S.get('vault') or {}).get('gain', 0):+.2f}, fees ${(S.get('vault') or {}).get('cost', 0):.2f}). Closed trades {len(tr)}" + (f", won {len(won)} ({len(won) / len(tr) * 100:.0f}%), realized ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + '.',
          f"Market: {S.get('market', '?')}", f"Last scan: {S.get('last_scan_summary', '?')}. Topics: {', '.join(S.get('last_topics', []))}", '',
          '| Open | Type | Since | Stake | Now | Why |', '|---|---|---|---|---|---|']
     for m, p in S['positions'].items():
@@ -1525,11 +1526,65 @@ def write_log(S):
     open(LOG, 'w').write('\n'.join(L) + '\n')
 
 
+# 12-10 vault (owner 12-10: "highest profitability every single day ... max our accumulation phase"; standing approval 12-08):
+# working cash above a trading float earns the hedged 'vault' book (wallet_book 'vault': the 2 hedged books with the most green
+# days, re-chosen daily) instead of ~2.5%/yr lending. Book ledger 12-02..12-09: choosing among hedged books was green 7-8/8 days
+# under every rule (the vault rule +$31 per $1,000, green 8/8); lending ~$0.07/day per $1,000. The trader never had more than 35%
+# of its account in positions (median 13%, 185 hourly backups), so a 40% float keeps every buy instant; a buy that ever needs
+# more pulls it out (0.4% exit). Banked profit stays in lending (owner: keep profits safe). Guard: a day under -0.3% or the vault
+# 1% under its peak -> everything back to lending for 24h. Value: hourly from the tracker's state on GitHub. CHANGELOG 12-10.
+VAULT = dict(on=True, float_frac=0.40, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
+             url='https://raw.githubusercontent.com/darktaco22/Claude/claude/exciting-ramanujan-n6kenn/yield-router/tracker_data/state.json')
+
+
+def _vault_read():
+    """(time, value) of the tracker's vault book, or None."""
+    try:
+        st = json.loads(subprocess.run(['curl', '-s', '-m', '20', VAULT['url']], capture_output=True, text=True, timeout=25).stdout)
+        W = st.get('vault') or {}
+        return (float(W.get('last_t') or st.get('last_t') or 0), float(W['val'])) if W.get('val') else None
+    except Exception: return None
+
+
+def vault_step(S, fetch=True):
+    V = S.setdefault('vault', dict(usd=0.0, last_val=None, last_t=0, gain=0.0, cost=0.0, paused_until=0, peak=0.0, checked=0,
+                                   day=None, day_val0=None))
+    if V['usd'] > S['working'] + 1e-6:                 # a buy used vault money: it came out of the pool (exit cost)
+        out = V['usd'] - max(0.0, S['working']); c = out * VAULT['cost']; S['working'] -= c; V['cost'] += c
+        V['usd'] = max(0.0, S['working'])
+    if not fetch or now() - V['checked'] < VAULT['every']: return
+    V['checked'] = now(); r = _vault_read()
+    if r:
+        t, val = r
+        step = val / V['last_val'] - 1 if V['last_val'] else 0.0
+        if V['last_val'] and t > V['last_t'] and abs(step) > VAULT['max_step']:
+            event(S, f"vault: reading skipped ({step:+.1%} in one step looks wrong; value {val:.2f} vs {V['last_val']:.2f})")
+        elif t > V['last_t']:
+            if V['last_val'] and V['usd'] > 0:
+                g = V['usd'] * step; S['working'] += g; V['usd'] += g; V['gain'] += g
+            V['last_t'], V['last_val'] = t, val; V['peak'] = max(V['peak'], val)
+    d = time.strftime('%Y-%m-%d', time.gmtime(now()))
+    if V['day'] != d or not V.get('day_val0'): V['day'], V['day_val0'] = d, V['last_val']     # the vault's own value at the day's start
+    day_r = V['last_val'] / V['day_val0'] - 1 if V.get('day_val0') and V['last_val'] else 0.0
+    if V['usd'] > 0 and (day_r <= VAULT['day_red'] or (V['peak'] and V['last_val'] and V['last_val'] < V['peak'] * (1 - VAULT['peak_dd']))):
+        V['paused_until'] = now() + VAULT['pause_h'] * 3600
+        event(S, f"vault guard: day {day_r:+.2%}, vault {V['last_val']:.2f} vs peak {V['peak']:.2f} -> all back to lending for {VAULT['pause_h']}h")
+    paused = now() < V['paused_until']
+    if not paused and V.get('was_paused'): V['peak'] = V['day_val0'] = V['last_val']   # a fresh start after a pause
+    V['was_paused'] = paused
+    tgt = 0.0 if (not VAULT['on'] or paused or not V['last_val']) else max(0.0, S['working'] - VAULT['float_frac'] * value(S))
+    diff = tgt - V['usd']
+    if abs(diff) >= VAULT['min_move'] or (tgt == 0 and V['usd'] > 0):
+        c = abs(diff) * VAULT['cost']; S['working'] -= c; V['cost'] += c; V['usd'] = max(0.0, tgt - (c if diff > 0 else 0.0))
+        event(S, f"vault: {'in' if diff > 0 else 'out'} ${abs(diff):,.0f} (fees ${c:.2f}); ${V['usd']:,.0f} of idle cash earns the hedged vault, "
+                 f"${S['working'] - V['usd']:,.0f} stays ready for buys (40% float); vault gain so far ${V['gain']:+.2f}")
+
+
 def accrue_interest(S, last):
-    """Idle USDC (working + banked) sits in a lending pool; accrue at the DefiLlama median USDC rate (tracker_data)."""
+    """Idle USDC (working + banked, minus the vault slice) sits in a lending pool; accrue at the DefiLlama median USDC rate."""
     try: apy = json.load(open(os.path.join(HERE, 'tracker_data', 'lend_rate.json')))['apy']
     except Exception: apy = 0.05
-    dt_ = now() - last; idle = max(0.0, S['working'] + S['banked'])
+    dt_ = now() - last; idle = max(0.0, S['working'] - (S.get('vault') or {}).get('usd', 0.0) + S['banked'])
     gain = idle * apy * dt_ / (365 * 86400)
     S['banked'] += gain; S['interest'] = S.get('interest', 0.0) + gain
 
@@ -1597,6 +1652,8 @@ def main():
                 check_positions(S, rows)
                 shadow.update(SH, lambda m_, u_: (_guard_tick(), sell_value(m_, u_))[1]); shadow.save(SH)   # up to 250 quotes: keep stop checks going
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
+                try: timed('vault', vault_step, S)                  # hourly: idle cash above the float earns the hedged vault
+                except Exception: event(S, 'vault error: ' + traceback.format_exc().strip().splitlines()[-1])
             T['loop'] = round(time.time() - L0, 1)
             LS = S.setdefault('loop_stats', {})             # rolling max per step, for the self-audit
             for k, v in T.items():                          # max over the last hour (12-05 audit: 't' moved every loop, so old peaks never expired)

@@ -49,6 +49,17 @@ def short_term():
                     and (x.get('t_in') or x.get('t') or 0) > 1796866900 and not str(x.get('reason', '')).startswith('viral-only')):
                 flag('MED', 'short', f"{x.get('sym')} bought for real on a viral X post link alone while the viral watch is in shadow mode")
     except Exception: pass
+    try:                                                 # 12-10 vault: the idle-cash slice can never exceed working cash, its value must be
+        V_ = S.get('vault') or {}                        # fresh while money is in it, and its gain must stay small next to what it holds
+        if V_.get('usd', 0) > S.get('working', 0) + 1:
+            flag('HIGH', 'short', f"vault slice ${V_['usd']:.2f} is more than working cash ${S['working']:.2f}")
+        if V_.get('usd', 0) > 0 and time.time() - (V_.get('checked') or 0) > 3 * 3600:
+            flag('MED', 'short', f"vault holds ${V_['usd']:.0f} but has not been checked for {(time.time() - V_.get('checked', 0)) / 3600:.0f}h")
+        if V_.get('usd', 0) > 0 and V_.get('last_t') and time.time() - V_['last_t'] > 6 * 3600:
+            flag('MED', 'short', f"vault holds ${V_['usd']:.0f} on a value {(time.time() - V_['last_t']) / 3600:.0f}h old (tracker not updating?)")
+        if abs(V_.get('gain', 0)) > 0.05 * max(V_.get('usd', 0), 100):
+            flag('MED', 'short', f"vault gain ${V_['gain']:+.2f} is over 5% of its ${V_.get('usd', 0):.0f}: check the readings")
+    except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:
