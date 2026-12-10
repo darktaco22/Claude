@@ -546,7 +546,7 @@ LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.
 
 
 _SWEEP_LINK = {}
-SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2)
+SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
 NEWS_V = 5   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped
@@ -560,6 +560,26 @@ def _sweep_ok(S):
     seen = S.get('sweep_seen') or {}
     for m in bad: del SM[m]; seen.pop(m, None)       # audit 12-08 16:48: re-checked at the next sweep under the current rules
     return SM
+
+
+def _sweep_lead(S, sym, name, c6, topic):
+    """Lab 12-10 05:03: a runner the sweep links (+300% in 6h) is a coin of the day AT ONCE, not at the next hourly post-mortem link,
+    so its spin-offs match in the next sweep and the 30 s fast watch. 12-10: SHRINCS was linked ~02:00, became a topic only at 04:25,
+    and 'Shrinc's Cat' ran +681% unlinked at 03:56. Replay of 8 days of sweep links: +3 runners caught (Shrinc's Cat, 'Elon Reigns
+    Again' +1,741% while ELON ran, Satoshi Inu), 0 matches among 40 top-traded non-runners. Generic words never become leaders."""
+    if (c6 or 0) < SWEEP['lead_6h']: return
+    try:
+        import narrative_scan as N; common = N.COMMON | N.STOP
+    except Exception: common = set()
+    for w in (sym, name if len((name or '').split()) == 1 else ''):
+        w = re.sub(r'[^a-z0-9]', '', (w or '').lower())
+        if len(re.sub(r'[^a-z]', '', w)) < 4 or w in common or re.sub(r'[0-9]+$', '', w) in common or w in STOP4 or w == topic: continue
+        if w in (S.get('leaders') or {}): return
+        lead(S, sym, w, topic)
+        for k, v in stems([w]).items(): S.setdefault('fast_stems', {}).setdefault(k, v)
+        if S.get('topics40') is not None and w not in {x['topic'] for x in S['topics40']}:
+            S['topics40'].append(dict(topic=w, sources=['coin of the day'], example=f"{w} ran on '{topic}'"))
+        return
 
 
 def runner_sweep(S):
@@ -618,6 +638,7 @@ def runner_sweep(S):
             SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why, nv=NEWS_V)
             if why.startswith('links @'): SM[m]['viral_own'] = True   # audit 12-09 19:48: the viral watch's own finds stay shadow-only
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
+            if not SM[m].get('viral_own'): _sweep_lead(S, sym, name, s6, topic)
         else: unl.append((m, t, row))
     # meaning-based link for the rest (12-02 lab: SlopCoin / AGI -> AI wave, STONKMAS -> christmas; 7 of 54 unexplained
     # runners, controls all defensible). The model call runs on a thread (up to a minute) so 30 s stops are never delayed;
@@ -629,7 +650,7 @@ def runner_sweep(S):
         if m in L and m not in S['positions']:
             tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
             SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
-            found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
+            found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})"); _sweep_lead(S, row['sym'], row['name'], row['c6'], tp)
         elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
                                                       # missed, then linked 10 min later by this step)
     queued = set()

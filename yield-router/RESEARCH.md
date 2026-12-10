@@ -3461,3 +3461,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - playbook_book.lines (status page) made defensive: a missing 'hold' book would have raised inside the status.md build.
 - Code review of the 24h (cycle memory, strategy / narrative memory, book ledger, wallet_book vault, attention_lp books, playbook
   book, pulse thread): no other money bugs. Recent events and status.md: no errors.
+
+## 12-10 05:03 trend lab
+- Since 02:05: 17 unique missed runners (FROWNIX, FIGHT x2, BALLHOG, Mousley: brand-new launches with no story; Apple / Bitcoin
+  Cat / Buy The Cat / HarryPotterObamaSonic10Inu: generic or old names; Ani; HOLD Act; The Cupsey Files; Shrinc's Cat). Sweep
+  linked QFART, Clavmas (Christmas pun), QOGE, Zpepe, QSOL, bro (quantum-secure Bitcoin meme). Engrave (linked to 'google', passes
+  every check, +395% in 6h) was skipped by the trend-watch pause (12-09; shadow-traded).
+- Biggest fixable miss: spin-offs of the coin of the day. SHRINCS (post-quantum signature story) was linked by the sweep around
+  02:00, but only the hourly post-mortem step makes coins of the day, and it did so at 04:25; 'Shrinc's Cat' ran +681% at 03:56
+  unlinked. 102 sweep links in 8 days produced only 5 coins of the day.
+- Fix (kept): a sweep-linked runner with +300% in 6h becomes a coin of the day at once (topic + fast-watch stem); generic words
+  are refused. Replay of the 8 days (102 sweep links from the hourly log backups vs 1,926 missed-runner rows): +3 runners linked
+  (Shrinc's Cat +681%, 'Elon Reigns Again' +1,741% while an ELON coin ran, Satoshi Inu), without the word filter 'agent' would
+  have linked 'Neruon Agent' (refused now). False links: 0 of 40 top-traded non-runners against every leader of the 8 days.
+- Pools: PUMP-SOL 1.9x and JUP-SOL 1.7x their 24h fee pace now (low-fee pools); both 5-min farms hold SK Hynix-USDC since
+  03:46 (the top hedged-pool payer, ~258%/yr), fast farm -$7.18 today, operator farm -$4.92; operator day +$2.32 at 04:00.
+- No trades since 03:33 (SLOPCORE lowcap open, -7%). Trader restarted 05:07 with the change.
