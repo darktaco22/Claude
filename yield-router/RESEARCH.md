@@ -3738,4 +3738,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   reading is cached for the hour. $ impact: none so far; prevents late stops when Hyperliquid is down.
 - New audit check: viral posts over 8 days old in story memory (MED), so the 18:20 bug cannot come back unnoticed. Tested on a
   state with a 2020 post: flagged.
-- Trader restarted 19:52 (theme_linker changed).
+- Trader restarted 19:49 (theme_linker changed).
