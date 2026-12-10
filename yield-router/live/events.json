@@ -1,30 +1,10 @@
 {
- "t": 1796932234.8067582,
+ "t": 1796943252.816385,
  "events": [
   {
    "topic": "Jensen Huang hearing",
-   "event": "Nvidia CEO returns for House Intelligence Committee closed-door hearing",
+   "event": "Huang classified House Intelligence Committee interview on Capitol Hill",
    "date": "2026-12-10"
-  },
-  {
-   "topic": "Israel Knesset vote",
-   "event": "Knesset confidence vote on Eisenkot government, ousting Netanyahu",
-   "date": "2026-12-10"
-  },
-  {
-   "topic": "Tony Humby verdict",
-   "event": "Verdict expected in first sexual assault trial",
-   "date": "2026-12-10"
-  },
-  {
-   "topic": "Bad Day streaming",
-   "event": "Cameron Diaz's Bad Day releases on streaming this weekend",
-   "date": "2026-12-11"
-  },
-  {
-   "topic": "Kida Braveheart memorial",
-   "event": "Celebration of life for 9-year-old Kida Kira Braveheart",
-   "date": "2026-12-18"
   }
  ]
 }

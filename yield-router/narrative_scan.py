@@ -43,6 +43,8 @@ NEG = re.compile(r'\b(crash\w*|plung\w*|halve[sd]?|collaps\w*|hack\w*|exploit\w*
 POS = re.compile(r'\b(surg\w*|soar\w*|rall\w*|jump\w*|record|launch\w*|partner\w*|approv\w*|breakthrough|wins?|reclaims?|'
                  r'listing|lists|adopt\w*|bull\w*|gain\w*|tops|beats?|raises?|funding|deal)\b', re.I)
 COMMON_CTX = set('''https http www com html status with from that this have will been they their more about after says said into over than also would could which while other there what when just like only some most were still being them into make made does even many much'''.split())
+STOP |= set('''while whilst whenever because although unless whether whereas however meanwhile despite amidst therefore instead
+otherwise anyway'''.split())   # audit 12-10 22:58: a sentence-opening 'While' became topic 'while' (4 feeds) and a coin of the day's theme
 STOP |= set('''they them their theirs we us our ours i me mine he him his she her hers it its you your yours who whom whose
 which what that this these those not no nor any all some none each every both either neither one ones another other others
 very really just only also even still yet ever never always again here there where when why how than then thus hence

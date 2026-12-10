@@ -3806,3 +3806,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   common-word guard, and single-slang names ('takeover') return no news. No money bugs found. Clean.
 - New audit check: a cut match word that is a common English word (MED); tested: flags space->spacex, passes claud->claude and a
   one-word topic that is itself common (adobe). Words missing from the 5,000-word list (triple) are not caught by it.
+- 22:58 follow-up: coin of the day 'callouts' (Callouts +2,443%) came in under the topic 'while': a sentence-opening 'While' in a
+  Telegram post about the $1,000,000 Callout Rewards distribution became a topic on 4 feeds, because 16 conjunctions / linking
+  words (while, because, although, however, meanwhile, despite, whether, unless, instead ...) were missing from narrative_scan.STOP
+  (a one-word topic is exempt from the common-word guard, so 'while' was also a match word). Added them. Rebuilt topics: 'while'
+  gone, the real story stays ('callout rewards', 'callout'); the only common single word left in the top 60 is 'christmas'. Removed
+  'while' from the saved topics and stems; trader restarted.
