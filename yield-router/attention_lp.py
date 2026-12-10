@@ -20,7 +20,13 @@ TARGETS = {'ANT': dict(pool='3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E', perp
            'BRK.Bx': dict(pool='Bxmqw98rbnVUBX4FdzqZVY1HiYwsomh2oek93dkHeers', perp=None, quote='SOL', topic='warren buffett', take_profit=True),
            # 12-02: ZEC (a long-term plan coin) pays ~120% APR in pool fees and +11% funding to shorts: the fee vehicle
            # the hedged ZEC book could use instead of plain spot + short.
-           'ZEC': dict(pool='9ToMYnmEeYKc1AWYAFo8yjPKM1bt3vPhgw1U6qh9RxBd', perp='ZEC', dex='', topic='zcash')}
+           'ZEC': dict(pool='9ToMYnmEeYKc1AWYAFo8yjPKM1bt3vPhgw1U6qh9RxBd', perp='ZEC', dex='', topic='zcash'),
+           # 12-10 (owner: "highest profitability every single day"): deep pools that trade every day whatever the news, as
+           # steady hedged books for the vault (book ledger: hedged pool + short books were green 8/8 days; the ANT pool above
+           # thinned to $25k TVL). 12-10 03:30: SOL-USDC $2.3M TVL, fees ~81%/yr; cbBTC-USDC $1.3M, ~63%; HYPE-USDC $1.2M, ~77%.
+           'SOL': dict(pool='BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y', perp='SOL', dex='', topic=None),
+           'BTC': dict(pool='7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r', perp='BTC', dex='', topic=None),
+           'HYPE': dict(pool='ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB', perp='HYPE', dex='', topic=None)}
 SOL_POOL = '5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6'
 CAP, OUT_X, IN_X, TAKER = 1000.0, 3.0, 5.0, 0.00045   # leave the pool below 3x the lending rate, come back above 5x
 

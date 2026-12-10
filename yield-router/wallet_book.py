@@ -36,12 +36,26 @@ ORIG = ['carry book', 'spread3', 'fast_switch', 'unhedged', 'trend_lp', 'SOL all
 # the most green days (then the best average) at 50% each; an avenue needs >= 3 days, >= 60% green and a positive average, else
 # lending. Book ledger 12-03..12-09 (7 days, $1,000): this rule +$31.34, green 7/7; the carry book alone (where the coin books'
 # reserves sit) +$29.67, green 5/7; yesterday's best across ALL books -$26.15, 4/7. It is the candidate home for idle money.
-VAULT_AV = ['carry book', 'spread3', 'fast_switch', 'ZEC hedged LP', 'ANT hedged LP']
+VAULT_AV = ['carry book', 'spread3', 'fast_switch']    # + every attention_lp '<sym> hedged LP' whose pool is deep enough
+MIN_TVL = 100000.0                                      # a hedged pool book qualifies only with >= $100k in its pool (ANT's fell to $25k)
 VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=True),
-            'vault': dict(signals=False, avenues=VAULT_AV, rule='green2')}
+            'vault': dict(signals=False, avenues='vault', rule='green2')}
+def avenues_for(cfg, st, V):
+    if cfg.get('avenues') != 'vault': return cfg.get('avenues', ORIG)
+    deep = []
+    for sym, b in (st.get('attention_lp') or {}).items():
+        lg = (b or {}).get('log') or []
+        if lg and (lg[-1].get('tvl') or 0) >= MIN_TVL: deep.append(f'{sym} hedged LP')
+    return VAULT_AV + [a for a in V if a in deep]
+
+
+def ledger_name(a):
+    return LEDGER_NAME.get(a) or (f"attention LP+hedge {a[:-len(' hedged LP')]}" if a.endswith(' hedged LP') else a)
+
+
 LEDGER_NAME = {'carry book': 'carry book', 'spread3': 'exp spread3', 'fast_switch': 'exp fast_switch', 'unhedged': 'exp unhedged',
                'trend_lp': 'exp trend_lp', 'SOL allocator': 'SOL allocator', 'fast farm': 'fast farm (research)',
-               'operator 5m': 'operator 5-min farm', 'ZEC hedged LP': 'attention LP+hedge ZEC', 'ANT hedged LP': 'attention LP+hedge ANT'}
+               'operator 5m': 'operator 5-min farm'}
 # avenue -> (decision_days book name, capital the $ figures are per)
 SEED = {'carry book': ('carry book', 1000), 'spread3': ('experiment spread3', 1000), 'fast_switch': ('experiment fast_switch', 1000),
         'unhedged': ('experiment unhedged', 1000), 'trend_lp': ('experiment trend_lp', 1000),
@@ -62,9 +76,9 @@ def values(st):
          'SOL allocator': (st.get('allocator') or {}).get('val'),
          'fast farm': (_json('live/fast_farm.json') or {}).get('val'),
          'operator 5m': (_json('live/op_attention.json') or {}).get('val')}
-    for sym in ('ZEC', 'ANT'):                               # attention_lp's pool + short on the same token (12-10 vault)
-        h = ((st.get('attention_lp') or {}).get(sym) or {}).get('hedged') or {}
-        if not h.get('na'): v[f'{sym} hedged LP'] = h.get('val')
+    for sym, b in (st.get('attention_lp') or {}).items():  # attention_lp's pool + short on the same token (12-10 vault)
+        h = (b or {}).get('hedged') or {}
+        if h and not h.get('na'): v[f'{sym} hedged LP'] = h.get('val')
     return {k: x for k, x in v.items() if isinstance(x, (int, float)) and x > 0}
 
 
@@ -73,8 +87,9 @@ def _ledger_returns():
     try:
         import book_ledger as BL
         D = BL.daily(); today = time.strftime('%Y-%m-%d', time.gmtime())
-        return {a: {d: x['pnl'] / x['start'] for d, x in D.get(b, {}).items() if d != today and x['hours'] >= 6 and x['start'] > 0}
-                for a, b in LEDGER_NAME.items()}
+        books = {a for a in LEDGER_NAME} | {f"{b[len('attention LP+hedge '):]} hedged LP" for b in D if b.startswith('attention LP+hedge ')}
+        return {a: {d: x['pnl'] / x['start'] for d, x in D.get(ledger_name(a), {}).items() if d != today and x['hours'] >= 6 and x['start'] > 0}
+                for a in books}
     except Exception: return {}
 
 
@@ -229,7 +244,7 @@ def run(st, lend_apy):
     except Exception: M, why = {}, {}
     notes = []
     for key, cfg in VARIANTS.items():
-        Vk = {a: x for a, x in V.items() if a in cfg.get('avenues', ORIG)}
+        Vk = {a: x for a, x in V.items() if a in avenues_for(cfg, st, V)}
         notes += _run_one(st, key, cfg, Vk, M, why, now, day, lend_apy)
     return notes
 

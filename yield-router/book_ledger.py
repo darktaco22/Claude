@@ -53,7 +53,7 @@ def book_values(st, opa=None, ff=None, lp=None):
     av = {'carry book': V.get('carry book'), 'spread3': V.get('exp spread3'), 'fast_switch': V.get('exp fast_switch'),
           'unhedged': V.get('exp unhedged'), 'trend_lp': V.get('exp trend_lp'), 'SOL allocator': V.get('SOL allocator'),
           'fast farm': V.get('fast farm (research)'), 'operator 5m': V.get('operator 5-min farm')}
-    for w in ('wallet', 'wallet_signals'):
+    for w in ('wallet', 'wallet_signals', 'vault'):
         W = st.get(w)
         if isinstance(W, dict) and 'units' in W:
             V[w] = W.get('lend', 0) + W.get('banked', 0) + W.get('cash', 0) + sum(
@@ -259,17 +259,18 @@ RULES = {
 def router_lines(rows=None, start=None):
     """Which way of choosing books each day would have made the most green days (walk-forward, no hindsight)."""
     rows = rows or load(); D = daily(rows); today = day_of(rows[-1]['t'])
-    ALL = sorted(b for b in D if not b.startswith('wallet') and b not in REAL)
-    first = sorted({d for b in HEDGED for d in D.get(b, {})})
+    ALL = sorted(b for b in D if not b.startswith('wallet') and b != 'vault' and b not in REAL)
+    hedged = [b for b in ALL if b in HEDGED or b.startswith('attention LP+hedge ')]
+    first = sorted({d for b in hedged for d in D.get(b, {})})
     start = start or (first[1] if len(first) > 1 else today)
     L = [f"Choosing books each day from their record before that day (walk-forward from {start}, $1,000, 0.4% per $ moved):", '',
          '| Choice | Hedged books only (cash-like) | Any research book |', '|---|---|---|']
-    RH, RA = _rets(D, HEDGED, today), _rets(D, ALL, today)
+    RH, RA = _rets(D, hedged, today), _rets(D, ALL, today)
     for name, rule in RULES.items():
-        a = route(RH, HEDGED, rule, start); b = route(RA, ALL, rule, start)
+        a = route(RH, hedged, rule, start); b = route(RA, ALL, rule, start)
         L.append(f"| {name} | {a[0]:+,.2f}, green {a[1]}/{a[2]} | {b[0]:+,.2f}, green {b[1]}/{b[2]} |")
     for b in ('carry book',):
-        a = route(RH, HEDGED, lambda past, avail, b=b: {b: 1.0} if b in avail else {}, start)
+        a = route(RH, hedged, lambda past, avail, b=b: {b: 1.0} if b in avail else {}, start)
         L.append(f"| always the {b} (where the coin books' reserves sit now) | {a[0]:+,.2f}, green {a[1]}/{a[2]} | |")
     return L
 
