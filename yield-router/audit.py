@@ -145,6 +145,24 @@ def short_term():
     except Exception: pass
 
 
+def switch_payback(B, since=0):
+    """Matched voluntary pool switches since `since`: the new pool's extra fees over the old pool's own rate, and the moving costs."""
+    C = sorted(B.get('closed') or [], key=lambda c: c.get('since', 0)); P = C + [dict(h, t=NOW) for h in B.get('holds') or []]
+    k = gain = cost = 0.0
+    for c in C:
+        w = c.get('why') or ''
+        if not w.startswith('switched to') or c.get('t', 0) < since: continue
+        nn = w[len('switched to '):]
+        nx = [d for d in P if (str(d.get('what', '')).startswith(nn) or d.get('name') == nn) and abs(d.get('since', 0) - c['t']) < 3700]
+        if not nx: continue
+        d, v = nx[0], c.get('paid', 0) or 0
+        rx = c.get('fees', 0) / max(1, v) / max(1e-6, (c['t'] - c.get('since', 0)) / 3600)
+        ry = d.get('fees', 0) / max(1, d.get('paid', 0) or 1) / max(1e-6, (d['t'] - d.get('since', 0)) / 3600)
+        k += 1; gain += (ry - rx) * v * (d['t'] - d.get('since', 0)) / 3600
+        cost += v * (2 * 0.0015 + (2 * 0.00045 if 'hedge' in str(c.get('veh', c.get('what', ''))) or c.get('ssol') else 0))
+    return int(k), gain, cost
+
+
 def farm(book, B, cap=1000.0):
     for h in B.get('holds') or []:
         hv = h.get('lp', 0) + h.get('margin', 0)
@@ -160,6 +178,11 @@ def farm(book, B, cap=1000.0):
     sw = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 6 * 3600 and (c.get('why') or '').startswith(('switched to', 'rotated to'))]
     if len(sw) >= 3:                                   # audit 12-07 10:48: 7 switches by 08:22, $0.83 fees vs ~$2 a switch (-$20.41)
         flag('MED', book, f"{len(sw)} pool switches in 6h (fees ${sum(c.get('fees', 0) for c in sw):.2f}, P&L ${sum(c.get('pnl', 0) for c in sw):+.2f}): churn")
+    if not book.endswith('fast_switch'):              # fast_switch measures fast switching on purpose
+        # audit 12-10 13:48: spread3's 33 switches earned $19.70 more fees and cost $43.55 to make (the operator's hedged farm
+        # +$0.89 vs $2.16): neither had the carry book's 12-05 payback / two-check guard. Counted from that fix on.
+        k, g, cs = switch_payback(B, since=max(NOW - 7 * 86400, 1796911200))
+        if k >= 5 and g - cs < -5: flag('MED', book, f"{k} pool switches in 7 days earned ${g:+.2f} more fees and cost ${cs:.2f} to make: switching loses")
     q = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 86400 and (c.get('why') or '').startswith('trading fading')
          and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1796900338]   # entered after the audit 12-10 10:48 fix (ENTRY_F1 0.67)
     if q:                                              # audit 12-09 07:48: entries at the fade line were sold an hour later (ANT 01:00-01:07)

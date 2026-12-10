@@ -1,36 +1,36 @@
 {
- "t": 1796909038,
+ "t": 1796909967,
  "market": {
   "BTC": {
-   "px": 48425.0,
-   "prev": 49727.0,
+   "px": 48080.3,
+   "prev": 49684.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.188,
+   "vs_support": 0.1795,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1476.3,
-   "prev": 1474.5,
-   "funding": -4.86
+   "px": 1470.6,
+   "prev": 1476.6,
+   "funding": -3.86
   },
   "SOL": {
-   "px": 60.201,
-   "prev": 62.342,
+   "px": 60.137,
+   "prev": 62.35,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1584,
+   "vs_support": 0.1572,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.943
+  "mvrv": 0.936
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.943 (BTC $48,425 vs realized $51,370)"
+   "MVRV 0.936 (BTC $48,080 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.20 vs support $51.97 (+15.8%)"
+   "SOL $60.14 vs support $51.97 (+15.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,425.00 vs support $40,761.75 (+18.8%)"
+   "BTC $48,080.30 vs support $40,761.75 (+17.9%)"
   ]
  },
  "news": {
@@ -62,24 +62,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796624033,
-   "mvrv": 0.928,
-   "btc": 48063.0,
-   "sol": 61.783,
-   "fund_btc": 10.95,
-   "fund_sol": -14.79,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 3,
-    "Short squeeze / relief": 9
-   }
-  },
   {
    "t": 1796625024,
    "mvrv": 0.929,
@@ -5464,6 +5446,20 @@
    "mvrv": 0.943,
    "btc": 48425.0,
    "sol": 60.201,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
+  },
+  {
+   "t": 1796909967,
+   "mvrv": 0.936,
+   "btc": 48080.3,
+   "sol": 60.137,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 5,

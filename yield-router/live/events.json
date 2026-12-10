@@ -1,19 +1,19 @@
 {
- "t": 1796898332.9742799,
+ "t": 1796909677.5802147,
  "events": [
   {
-   "topic": "Jensen Huang hearing",
-   "event": "Jensen Huang classified closed-door House Intelligence hearing",
-   "date": "2026-12-10"
+   "topic": "Anthropic lock-up expiration",
+   "event": "Anthropic stock lock-up period expires, possibly pressuring shares",
+   "date": "2026-12-15"
   },
   {
-   "topic": "Tony Humby trial",
-   "event": "Tony Humby first sexual assault trial verdict",
-   "date": "2026-12-10"
+   "topic": "Sara Duterte impeachment",
+   "event": "Vice President Duterte impeachment trial verdict could come",
+   "date": "2026-12-16"
   },
   {
-   "topic": "Bad Day streaming",
-   "event": "Cameron Diaz's Bad Day streaming release this weekend",
+   "topic": "Bad Day streaming release",
+   "event": "Cameron Diaz's Bad Day and other OTT releases this week",
    "date": "2026-12-11"
   }
  ]

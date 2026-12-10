@@ -3611,3 +3611,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Crypto Confession, Snowball): no topic in our feeds.
 - Fast replay (12-09/10 runners, $50): theme gate +$47.89, no gate +$102.91. Crowd phases unchanged (birth 32 / 44% won, rising 4 /
   25%, crowd 19 / 21%, late 7 / 57%). Segment rules all still qualify (704 shadows). No change: not enough evidence.
+
+## 12-10 audit 13:48
+- Watchdogs fine (trader running, tracker 13:15 success). audit.py: 3 MED, all churn in two hedged pool books: spread3 and the
+  operator's hedged farm left MU-USDC at 08:00 for ANT-SOL and went back to MU-USDC at 12:00 (spread3 -$3.35 on those 3 switches).
+- Root cause: carry_variants' hedged books switch when a pool's 24h rate is 30 points (and 30%) better. A hedged move costs 0.39%
+  of the holding, which a 30-point gain repays only in ~4.7 days, while holdings last a median 8h; and the 24h rate keeps a
+  spike for hours after it ends (ANT-SOL 190% -> 39%). The carry book got a guard for this on 12-05 (repay within 2 days, the same
+  leader two hourly checks running); its hedged copies never did. Matched switches (new pool's fees vs the old pool's own rate
+  over the same holding): spread3 33 switches, +$19.70 fees vs $43.55 costs (-$23.85, ~$2.80/day of a +$1.84/day book);
+  operator hedged 13, +$0.89 vs $2.16; fast_switch -$40.95 (left as is: it measures fast switching on purpose). The unhedged
+  books' switches pay (unhedged +$6.12, unhedged_park +$3.34; trend_lp -$6.45, few).
+- Fix: spread3 and the operator hedged farm take pay_h=48 (a switch must repay its round trip within 2 days on both the new rate
+  and its 24h rate: about 71+ APR points better) and confirm (the same pool must lead on two hourly checks running). Dry run on a
+  copy of state.json with today's pools: the old rule would switch spread3 ZEC-USDC -> SKHY-USDC at 14:00 (201% vs 153%,
+  back into the pool it left at 09:00, ~$1.31 of costs); the new rule holds. A synthetic +350-point pool is still switched
+  into one hour later. Operator hedged: holds ZEC/MU, no error.
+- audit.py: new MED check per pool book: >= 5 switches in 7 days (from this fix on) whose extra fees fall $5+ short of their
+  moving costs (fast_switch excluded). On the old data it flags spread3 (30 switches, +$4.93 vs $39.66), not the others.
+- Rest of the review: last 300 trader events clean, status.md clean, holdings' timestamps sane, both 5-min farms in ANT-SOL
+  since 13:03 / 13:15 (about at cost). Trader restarted (carry_variants changed). Impact: ~$2-3/day kept in spread3, cents in
+  the operator's $84 hedged farm.

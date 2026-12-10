@@ -16,7 +16,10 @@ import carry_book as CB
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 VARIANTS = {
-    'spread3': dict(hedged=True, n=3, switch=0.30, stop=0.005),
+    # audit 12-10 13:48: spread3 switched 33 times in 8.5 days; the new pools earned $19.70 more fees than the old ones would
+    # have and the moves cost $43.55 (-$23.84). The carry book's own 12-05 churn guard now applies here too: a switch must repay
+    # its 0.39% round trip within 2 days (pay_h 48: >= ~71 APR points better) and lead on two hourly checks running (confirm).
+    'spread3': dict(hedged=True, n=3, switch=0.30, stop=0.005, pay_h=48, confirm=True),
     'fast_switch': dict(hedged=True, n=1, switch=0.15, stop=None),
     'unhedged': dict(hedged=False, n=1, switch=0.50, stop=0.10),
     'trend_lp': dict(hedged=False, n=1, switch=0.50, stop=0.10, rising=True),
@@ -379,6 +382,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         pick = new
         W = shares({**{h['pool']: rate_of(h['pool']) for h in B['holds']}, **{c['pool']: max(0.0, c.get(key, c['net'])) for c in new}}, V['wcap'])
         tv0 = val()
+    want = None                                       # confirm: the pool that would replace a held one this check
     for c in pick:
         if c['pool'] in held: continue
         if len(B['holds']) >= V['n']:
@@ -395,6 +399,10 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
             # is also judged on the new pool's 24h pace. Stops, fades and profit locks still exit at once.
             if V.get('min_hold_h') and now - (worst.get('since') or 0) < V['min_hold_h'] * 3600: break
             if V.get('pay_h') and (min(c.get(key, c['net']), c['net']) - min(cur_k, by.get(worst['pool'], {}).get('net', cur_k))) * V['pay_h'] / 8760 < sw_cost: break
+            if V.get('confirm'):                  # carry book rule (12-05 churn): the same leader on two hourly checks running
+                want = c['pool']
+                if B.get('sw_lead') != c['pool']: break
+                want = None
             hv = worst['lp'] + worst.get('margin', 0); B['holds'].remove(worst)
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or worst.get('ssol') else 0))
             B['cash'] += out; record(B, name, worst, out, f"switched to {c['name']}", now, by.get(worst['pool']), topics)
@@ -422,6 +430,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         notes.append(f"[carry {name}] into {c['name']}{' LP + hedge' if V['hedged'] else ' LP + SOL short' if h.get('ssol') else ' LP (unhedged)'}: "
                      f"{c.get(key, c['net']):.0%} APR expected")
         if len(B['holds']) >= V['n']: break
+    if V.get('confirm'): B['sw_lead'] = want
     gate = not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now
     if V.get('weighted') and B['holds'] and gate and B['cash'] >= max(20, 0.05 * val()):
         # cash from a loser's exit (or a cap) tops up the held pools toward their shares; no top-up while the day lock or a pause is on

@@ -233,7 +233,9 @@ def run(state, lend_apy):
     # (12-02 02:00: BRK.Bx-SOL, ~1,970% APR with Buffett the top topic, was dropped and banned 24h)
     if not O.get('fast_att'):            # after the handover the 5-minute book is the attention farm
         CV.step('operator attention', dict(**ATT_V, entry_ok=entry_ok, block=derisk), FA, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
-    CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01, bank=True), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
+    # audit 12-10 13:48: 13 switches, new pools +$0.89 fees vs $2.16 moving costs; the carry book's 12-05 churn guard (repay in 2 days,
+    # same leader two hourly checks running) applies here too
+    CV.step('operator hedged', dict(hedged=True, n=2, switch=0.3, stop=0.01, bank=True, pay_h=48, confirm=True), FH, now, hours, lend_apy, HC, UC, P, sol, notes, topics, sol_c)
     if FH.get('banked', 0) > 0: O['parked'] += FH['banked']; FH['banked'] = 0.0     # the hedged farm's banked gains join parked profit
     # 4b. profit lock (checked after the farms are marked) (owner 12-02: "we should never lose that $4"): once the book is up $2+, half of its best profit is
     # locked; if the value falls to the lock, the risky parts (unhedged attention farm, zone trades) close and pause 6h.
