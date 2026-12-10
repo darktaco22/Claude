@@ -3559,3 +3559,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Segment rules: all four in plan.json still qualify in both halves (micro pullback 10% +4.4%, small 20%-under +1.8%, mid 20%-under
   trail 10% +4.3%, large 20%-under +1.3%); 677 finished shadows, live rule -7.6%. No change.
 - No change this cycle beyond the 07:48 mascot fix and the 08:03 profile cache: not enough evidence for anything else.
+
+## 12-10 10:48 audit
+- Watchdogs fine: one trader (restarted 09:07), tracker running 10:48. audit.py clean. No errors in the last 300 events, status.md
+  or the trader's output.
+- Code review since 07:48 (theme_linker mascot rule, profile cache, main-loop retry guard): no money bugs. The profile cache is bounded
+  (24h prune on load and save; 208 coins, 59 with site / X text, 44 KB), writes are atomic per thread, a rich profile is reused 6h so
+  the fast watch's inline linker call now skips two web fetches for coins it has seen.
+- Checked, not bugs: both 5-min farms moved SK Hynix-USDC -> ZEC-USDC (08:14) -> HYPE-USDC (10:39) on fade exits; unhedged price
+  drops cost the twin -$22.28 and the operator's farm -$15.60 today against ~$1 of fees (fees are slow this morning). The HYPE entry
+  was 'fading with a story', the only entry bucket the learner has not marked losing (36 decisions, +0.65% avg). Vault -$0.31 on the
+  day (guard at -0.3% of the vault book, now -0.1%).
+- Clean.
