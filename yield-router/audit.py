@@ -59,6 +59,11 @@ def short_term():
             flag('MED', 'short', f"vault holds ${V_['usd']:.0f} on a value {(time.time() - V_['last_t']) / 3600:.0f}h old (tracker not updating?)")
         if abs(V_.get('gain', 0)) > 0.05 * max(V_.get('usd', 0), 100):
             flag('MED', 'short', f"vault gain ${V_['gain']:+.2f} is over 5% of its ${V_.get('usd', 0):.0f}: check the readings")
+        # audit 12-10 04:55: churn. Each move costs 0.4%; the band rule makes a few a week (deposits, rare pull-outs), so more than 4 in
+        # the last 24h means the band is not holding (moves follow every buy and sell again)
+        day0 = time.strftime('%m-%d %H:%M', time.gmtime(time.time() - 86400))
+        mv = [e for e in (S.get('events') or [])[-2000:] if re.match(r'\d\d-\d\d \d\d:\d\d vault: (in|out) \$', e) and e[:11] >= day0]
+        if len(mv) > 4: flag('MED', 'short', f"vault moved {len(mv)} times in 24h (churn at 0.4% a move); last: {mv[-1][:90]}")
     except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')

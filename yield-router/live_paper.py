@@ -1549,7 +1549,7 @@ def write_log(S):
 # of its account in positions (median 13%, 185 hourly backups), so a 40% float keeps every buy instant; a buy that ever needs
 # more pulls it out (0.4% exit). Banked profit stays in lending (owner: keep profits safe). Guard: a day under -0.3% or the vault
 # 1% under its peak -> everything back to lending for 24h. Value: hourly from the tracker's state on GitHub. CHANGELOG 12-10.
-VAULT = dict(on=True, float_frac=0.40, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
+VAULT = dict(on=True, float_frac=0.40, low_frac=0.25, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
              url='https://raw.githubusercontent.com/darktaco22/Claude/claude/exciting-ramanujan-n6kenn/yield-router/tracker_data/state.json')
 
 
@@ -1588,9 +1588,18 @@ def vault_step(S, fetch=True):
     paused = now() < V['paused_until']
     if not paused and V.get('was_paused'): V['peak'] = V['day_val0'] = V['last_val']   # a fresh start after a pause
     V['was_paused'] = paused
-    tgt = 0.0 if (not VAULT['on'] or paused or not V['last_val']) else max(0.0, S['working'] - VAULT['float_frac'] * value(S))
+    # audit 12-10 04:55: a band, not a point target. Moving to exactly 'working - 40% of the account' every hour followed each buy
+    # and sell (a $60 position moved $60 out, then back in): 21 moves, $2,083, $8.33 of costs in the 7.1 days of hourly backups,
+    # about $1.18/day against a ~$2/day vault gain. Now: in only when free cash is >= $50 over the 40% float; out only when free
+    # cash falls under 25% of the account (back up to the float); buys that need vault money still pull it at once (above).
+    # Same history: 9 moves, $1,294.
+    free = S['working'] - V['usd']; v = value(S); fl = VAULT['float_frac'] * v
+    if not VAULT['on'] or paused or not V['last_val']: tgt = 0.0
+    elif free >= fl + VAULT['min_move']: tgt = V['usd'] + free - fl
+    elif free < VAULT['low_frac'] * v: tgt = max(0.0, V['usd'] - (fl - free))
+    else: tgt = V['usd']
     diff = tgt - V['usd']
-    if abs(diff) >= VAULT['min_move'] or (tgt == 0 and V['usd'] > 0):
+    if abs(diff) >= VAULT['min_move'] or (diff < 0 and (tgt == 0 or free < VAULT['low_frac'] * v)):
         c = abs(diff) * VAULT['cost']; S['working'] -= c; V['cost'] += c; V['usd'] = max(0.0, tgt - (c if diff > 0 else 0.0))
         event(S, f"vault: {'in' if diff > 0 else 'out'} ${abs(diff):,.0f} (fees ${c:.2f}); ${V['usd']:,.0f} of idle cash earns the hedged vault, "
                  f"${S['working'] - V['usd']:,.0f} stays ready for buys (40% float); vault gain so far ${V['gain']:+.2f}")

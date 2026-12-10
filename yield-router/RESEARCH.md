@@ -3447,3 +3447,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   legs (2023-11, 2024-10) and before most tops (2024-03, 2024-12, 2025-05, 2025-09, 2026-01/05/09). Not a usable signal, so no
   tool: breadth chasing is late. It agrees with the strategy book: the core is BTC / SOL over their 50- and 200-day averages;
   alts only as story trades (short-term) or fee pools.
+
+## 12-10 04:48 audit
+- Watchdogs fine: one live_paper process; tracker ran 04:18 (dispatched by the 04:18 cycle, success: vault book, SOL/BTC/HYPE
+  hedged books, every-book table). audit.py clean before and after.
+- Found (today's vault design, money): the short-term vault moved to an exact target (working cash minus the 40% float) every hour,
+  so it followed each buy and sell: a $60 position moved $60 out and back in, 0.4% each way. Replayed on the 187 hourly backups
+  (7.1 days): 21 moves, $2,083 moved, $8.33 of costs, ~$1.18/day against an expected vault gain of ~$2/day on ~$320. Fix: a band
+  (in only when free cash is >= $50 over the float; out only when free cash falls under 25% of the account, back up to the float;
+  a buy that needs vault money still pulls it at once): same history 9 moves, $1,294, ~$0.45/day saved. Harness on a copy of the
+  live state: a $60 buy and its sale move nothing, a deposit moves in, the guard empties and refills after 24h. audit.py now flags
+  more than 4 vault moves in 24h (MED). Trader restarted 04:53.
+- playbook_book.lines (status page) made defensive: a missing 'hold' book would have raised inside the status.md build.
+- Code review of the 24h (cycle memory, strategy / narrative memory, book ledger, wallet_book vault, attention_lp books, playbook
+  book, pulse thread): no other money bugs. Recent events and status.md: no errors.

@@ -134,6 +134,11 @@ def _mix(m):
 
 
 def lines(state):
+    try: return _lines(state)
+    except Exception as e: return [f'(strategy books: {e})']        # audit 12-10: never break the status page
+
+
+def _lines(state):
     P = state.get('playbook')
     if not P or not P.get('books'): return ['Not started yet.']
     L = [f"Forward test of the backtested bull-preparation rules (paper, $1,000 each, since {time.strftime('%Y-%m-%d', time.gmtime(P['started']))}): "
@@ -142,7 +147,7 @@ def lines(state):
          '| Book | Value | vs hold | Now holding | Phase |', '|---|---|---|---|---|']
     last = (P.get('log') or [{}])[-1].get('coins', {})
     for name, B in P['books'].items():
-        h = P['books'].get(f"{B['coin']} hold")
+        h = P['books'].get(f"{B['coin']} hold") or B
         L.append(f"| {name} | ${B['val']:,.2f} | {B['val'] - h['val']:+,.2f} | {_mix(B['mix'])} | {(last.get(B['coin']) or {}).get('phase', '?')} |")
     return L
 
