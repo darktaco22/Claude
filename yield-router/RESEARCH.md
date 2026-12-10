@@ -3798,3 +3798,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   hedged farm in MU-USDC + ANT-USDC (best hedged pools), 5-min farm in ANT-SOL + SOL short; lead story 'jensen' -> NVDA-USDC pays
   less. BRK.Bx: out, no trading. The 5-min farms' red days strengthen the 12-13 review plan (move their capital toward the
   hedged avenues / vault if the vault keeps up); not moved early to keep the review clean.
+
+## 12-10 22:48 audit
+- audit.py: no issues. Trader alive (no errors since the 21:34 restart), tracker ran 21:49. Code since the 19:48 audit: match words
+  (theme_linker.stems coin=True, 20:35), community-slang news filter (CT_LINGO, 20:45), NEWS_V 6 (21:34). Reviewed: lead stems are
+  still added after the topic stems (same precedence as before), mid-cycle coins of the day use coin=True too, pulse topics get the
+  common-word guard, and single-slang names ('takeover') return no news. No money bugs found. Clean.
+- New audit check: a cut match word that is a common English word (MED); tested: flags space->spacex, passes claud->claude and a
+  one-word topic that is itself common (adobe). Words missing from the 5,000-word list (triple) are not caught by it.

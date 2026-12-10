@@ -70,6 +70,12 @@ def short_term():
         bad_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k in TL_.MASCOTS and ' ' in str(v).strip()]
         if bad_: flag('MED', 'short', f"mascot word matches a multi-word topic: {', '.join(bad_[:5])}")
     except Exception: pass
+    try:                                                 # audit 12-10 22:48: a cut match word must not be a common English word
+        import narrative_scan as NS2_                    # ('tripleb' -> 'triple', 'spacex' -> 'space' linked Space Cat; fixed 20:35)
+        cm_ = NS2_.COMMON | NS2_.STOP
+        bad2_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] not in '=~' and k in cm_ and k != re.sub(r'[^a-z]', '', str(v))]
+        if bad2_: flag('MED', 'short', f"match words that are common English words (false links): {', '.join(bad2_[:5])}")
+    except Exception: pass
     try:                                                 # audit 12-10 19:48: story memory must hold only posts <= 7 days old (a 6-year-old Elon post
         import email.utils as EU_                        # linked ABTC and made it coin of the day; 37 of 59 stored posts were stale)
         old_ = [v.get('author') for v in (S.get('viral_stories') or {}).values()
