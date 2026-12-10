@@ -40,6 +40,12 @@ nicole helen samantha katherine christine debra rachel carolyn janet catherine m
 victoria kelly lauren christina joan evelyn judith megan andrea cheryl hannah jacqueline martha gloria teresa ann sara madison frances
 kathryn janice jean abigail alice judy sophia grace denise amber doris marilyn danielle beverly isabella theresa diana natalie brittany
 charlotte marie kayla alexis lori terri kim kate katie jenny jen sue alexandria presley""".split())
+# audit 12-10 07:48: meme mascots in a multi-word name never match alone. Coin of the day 'quantum pepe' made 'pepe' a stem, so every
+# Pepe coin linked to it (Anonymous Pepe / Zpepe bought 12-05, -$8.79, and watched again all morning; PURPE, Pinu, ZEPE shadowed);
+# 'starknet wolf' did the same for every wolf coin. The theme word and the whole phrase still match ('quantu', '~quantum pepe');
+# a one-word topic 'pepe' (Pepe itself trending) still matches.
+MASCOTS = set("""pepe pepes doge doges shib shiba bonk wojak floki pengu penguin frog frogs wolf wolves kitty kitten kittens puppy puppies
+doggo pupper hamster monkey monke chad apes""".split())
 
 
 def chains(topics):
@@ -73,7 +79,7 @@ def stems(topics):
         ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(t.split()) == 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
-            if not single and w in FIRST_NAMES: continue                               # lab 12-09: 'jimmy' of 'jimmy kimmel'
+            if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
             out.setdefault(w[:-1] if len(w) >= 6 else w, t)     # 4-5 letter words ('musk', 'pepe') match as a whole prefix
     for a, t in acronyms(topics).items():
         out.setdefault('=' + a, t)                                # '=' marks an exact-word match

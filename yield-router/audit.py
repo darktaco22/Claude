@@ -65,6 +65,11 @@ def short_term():
         mv = [e for e in (S.get('events') or [])[-2000:] if re.match(r'\d\d-\d\d \d\d:\d\d vault: (in|out) \$', e) and e[:11] >= day0]
         if len(mv) > 4: flag('MED', 'short', f"vault moved {len(mv)} times in 24h (churn at 0.4% a move); last: {mv[-1][:90]}")
     except Exception: pass
+    try:                                                 # audit 12-10 07:48: a meme mascot of a multi-word topic must not be a match word
+        import theme_linker as TL_                       # ('quantum pepe' made 'pepe' a stem: every Pepe coin linked to it)
+        bad_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k in TL_.MASCOTS and ' ' in str(v).strip()]
+        if bad_: flag('MED', 'short', f"mascot word matches a multi-word topic: {', '.join(bad_[:5])}")
+    except Exception: pass
     try:                                                 # audit 12-09 16:48: numbered-title topics ('gta 6') must not come from everyday words or a lone
         import narrative_scan as NS_                     # I / X ('Elon Musk X Post' -> 'em 10', 'TRUMP SAYS I' -> 'says 1')
         for t in S.get('topics40') or []:

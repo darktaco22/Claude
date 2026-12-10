@@ -3498,3 +3498,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trend-watch shadows (116 finished): every variant still negative; best 'buy 20% under the peak' -2.0% (halves -3.1% /
   -0.8%), 'pullback 10%' -4.5%. The 12-09 pause stays until one is positive in both halves.
 - No change this cycle: not enough evidence for anything beyond the 05:03 coin-of-the-day change.
+
+## 12-10 07:48 audit
+- Watchdogs fine: one trader (relaunched 06:58 after its chunk budget), tracker ran 06:46 (success). audit.py clean at the start.
+- Found (false links, money): a multi-word coin of the day keeps its meme mascot as a match word. 'quantum pepe' (coin of the day since
+  00:49) made 'pepe' a fast-watch / sweep stem, so every Pepe coin linked to 'quantum pepe': Anonymous Pepe (Zpepe) was bought on it 12-05
+  (-$8.79, stop -20%) and the trend watch re-checked it 20+ times this morning (skipped only by the trend-watch pause and its liquidity);
+  PURPE, Pinu and ZEPE were shadow-traded on it. 'starknet wolf' did the same for every wolf coin. Root cause: theme_linker.stems drops
+  first names from multi-word topics (lab 12-09) but not mascots. Fix: theme_linker.MASCOTS (pepe, doge, shiba, bonk, wojak, floki,
+  pengu, frog, wolf, kitty, puppy, hamster, monkey, chad, ...) never match alone from a multi-word topic; the theme word ('quantu') and
+  the whole phrase still match, and a one-word 'pepe' topic still matches. Test: Anonymous / Purple Pepe and Pepe Inu no longer link;
+  Quantum Pepe, Baby Quantum Pepe, Pepe Quantum, Starknet Wolf still do. Over 984 past runner names vs every past coin of the day and
+  today's 52 topics, 2 links change, both to the right answer (SpaceX Pepe -> 'spacex', Peppermint Pepe unlinked). The stale 'pepe' stem
+  and the Zpepe sweep link were removed from the saved state; audit.py now flags a mascot match word for a multi-word topic (MED).
+  Trader restarted 07:51. $ impact: one -$8.79 buy so far; each such false buy risks ~$40-60 at the -20/-30% stops.
+- Borderline leader words seen in the same list (measure in the lab, not changed): 'aura' (quantum aura), 'knot', 'infinit'
+  (fortnite infinite), 'hyper' (hyper inu), 'dexte' (dexter ai).
+- Code review since 04:48 (coin-of-the-day sweep leads, vault band): no other money bugs; leaders expire after 48h, fast stems are
+  rebuilt each scan. Recent events and status.md: no errors.
