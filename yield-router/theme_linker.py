@@ -157,7 +157,9 @@ def _profile_fetch(mint, name='', sym=''):
     for w in (info.get('websites') or [])[:2]:
         u = w.get('url') or ''
         if not u.startswith('http') or any(x in u for x in ('x.com', 'twitter.com', 't.me', 'pump.fun')): continue
-        page = _get(u, t=6)[:200000] or _get(u, t=10)[:200000]   # lab 12-10: one retry; a slow site left only the name
+        page = _get(u, t=6)[:200000]
+        if not page and threading.current_thread() is not threading.main_thread():   # lab 12-10: one retry (a slow site left only
+            page = _get(u, t=10)[:200000]               # the name); never in the trader's main loop (09:07 slow loop: stop checks wait)
         title = re.search(r'<title[^>]*>(.*?)</title>', page, re.S | re.I)
         desc = re.search(r'<meta[^>]+(?:name|property)=["\'](?:og:)?description["\'][^>]+content=["\']([^"\']+)', page, re.I)
         body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)))
