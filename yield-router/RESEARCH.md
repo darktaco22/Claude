@@ -3704,3 +3704,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (12/40 at 14:03). Kept. These coins still go through every rug / entry / lesson check; no trade data on them yet, so the
   improvement cycle should watch the first fear-topic buys and shadows (the calendar-topic bucket lost: 14:03 lab).
 - Trader restarted 17:06 (theme_linker changed).
+
+## 12-10 18:33 improvement cycle
+- Trades since 15:33: none. NIO (15:00, $77, SOL -1.1% in 15 min) still open, flat. CATE pending a dip fill. Value $1,531.35
+  (-$218.65 net of deposits), banked $545.06, vault $374.
+- Story memory bug (fixed 18:20, before this cycle): live_paper.remember_story's note said it kept viral posts up to 72h old, but it
+  stored posts of any age. 37 of 59 stored posts were older than 72h (Melania 2024, Vatican mascot 2024, 'Scam Altman' 2026-04...);
+  @elonmusk's 6-year-old 'anime Bitcoin' post (17,348 likes) linked ABTC +1,171% in the runner sweep and made 'abtc' coin of the
+  day. The 3 real story buys had posts 3h (ishoespeed), 60h and 124h (VAULT x2) old, +$29.90; so the cap is 7 days (STORY_MAX_H),
+  which keeps them and drops 32 of the 37. Lost: 1 shadow on a 55-day-old post (PsyopAnime +39%). Dry run on a copy of the state:
+  59 -> 27 stories, a fresh post kept with its mint, an old one refused, ABTC no longer matches. Trader restarted 18:19.
+- Runners: 38 missed since 15:33 (184 today), mostly $20-100k caps with no story: Fomo Cat +5,714%, bob +2,407%, YHCTE, Baby Bitcoin,
+  Starknet +1,382% and STRKFUN +971% (Google News: 0 Starknet articles in 72h), Shitcoin, Altcoin. Bitcoin Panic +1,442% (16:20) was
+  before the 17:06 fear-topic fix; the topic is active now (BTC -6.8% in 24h to $47,412, SOL -5.5%) with no fear coin since.
+  Replay: gate +$23.97, no gate +$72.27 (no-gate extras: SC, QNTS, TWO, bob, unlinked).
+- Shadows 748 (+22). The 4 cap rules still QUALIFY; micro's pullback-10% rule is now +10.0% / -4.1% by half (still better than the
+  live rule in both). Crowd phases unchanged: birth 32 trades 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57% (FRESH gate on).
+- Long-term today (ledger 00:00-18:00, red day): hedged attention LP ANT +$6.40 and ZEC +$5.19 (both 8/8 green days), bad-news
+  shorts +$9.03, trend_lp +$2.46; carry book -$2.36, spread3 -$0.67, fast_switch -$7.36, operator -$18.91 (5-min farm -$25.60),
+  research twin -$37.09, unhedged -$33.85 / unhedged_park -$32.84, SOL allocator -$13.36, coin books -$24.89.
+- Operator check: hedged farm holds MU-USDC + ANT-USDC (the two best hedged pools: 438% / 449% expected net APR); 5-min farm in
+  ANT-SOL + SOL short (about 0.44%/day in fees). Lead story 'huang' (Jensen Huang / NVIDIA, score 20) maps to NVDA-USDC, which pays
+  $847/day on $374k (about 0.23%/day), so the farm correctly stays out; trend longs paused. BRK.Bx: out, pool trading 0.0x.
+- No other change: the vault and the 5-min farm's capital are reviewed 12-13 as planned.
