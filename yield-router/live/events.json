@@ -1,15 +1,10 @@
 {
- "t": 1796987871.4481597,
+ "t": 1796998831.0320425,
  "events": [
   {
-   "topic": "DNK film",
-   "event": "Arrives on Netflix",
+   "topic": "New Music Friday",
+   "event": "Post Malone, Jack Harlow new music releases",
    "date": "2026-12-11"
-  },
-  {
-   "topic": "Ramayana film",
-   "event": "Reported digital premiere (OTT)",
-   "date": "2026-12-17"
   }
  ]
 }
