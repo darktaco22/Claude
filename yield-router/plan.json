@@ -98,7 +98,7 @@
   "trail": 0.1,
   "_exits": "exit_grid.py (640 exit rules x 3 periods, hot-market signals): stop -20%, half at +25%, rest trails 10% off its best price beat the old -15% / +50% rule in total and in the worst period.",
   "narrative_rules": {
-   "cap:micro (<$100k)": "pullback 10% then live rule",
+   "cap:micro (<$100k)": "all at +15, stop -15",
    "cap:mid ($1-10M)": "buy 20% under the peak, trail 10%",
    "cap:large (>$10M)": "buy 20% under the peak, live rule",
    "cap:small ($100k-1M)": "buy 20% under the peak, live rule"

@@ -1,44 +1,44 @@
 {
- "t": 1796979291,
+ "t": 1796981235,
  "market": {
   "BTC": {
-   "px": 46511.0,
-   "prev": 47594.0,
-   "funding": -12.96,
+   "px": 46540.0,
+   "prev": 47677.0,
+   "funding": -6.66,
    "support": 40761.75,
-   "vs_support": 0.141,
+   "vs_support": 0.1418,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1440.7,
-   "prev": 1454.1,
-   "funding": -2.98
+   "px": 1443.4,
+   "prev": 1458.4,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 56.765,
-   "prev": 59.606,
-   "funding": -5.45,
+   "px": 56.998,
+   "prev": 59.585,
+   "funding": -4.24,
    "support": 51.969,
-   "vs_support": 0.0923,
+   "vs_support": 0.0968,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.905
+  "mvrv": 0.906
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.905 (BTC $46,511 vs realized $51,370)"
+   "MVRV 0.906 (BTC $46,540 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -13.0%/yr"
+   "BTC funding -6.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -5.5%/yr"
+   false,
+   "SOL funding -4.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,23 +46,21 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.77 vs support $51.97 (+9.2%)"
+   "SOL $57.00 vs support $51.97 (+9.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,511.00 vs support $40,761.75 (+14.1%)"
+   "BTC $46,540.00 vs support $40,761.75 (+14.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: U.S. inflation cools sharply as gasoline prices drop",
    "google news: BTC news: Prices drop to $48K ahead of U.S. inflation report"
   ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
+   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
@@ -72,44 +70,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796693063,
-   "mvrv": 0.905,
-   "btc": 46846.0,
-   "sol": 58.974,
-   "fund_btc": 10.95,
-   "fund_sol": 2.44,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1796694013,
-   "mvrv": 0.904,
-   "btc": 46796.0,
-   "sol": 59.157,
-   "fund_btc": 10.95,
-   "fund_sol": 4.65,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796694970,
    "mvrv": 0.906,
@@ -5455,6 +5415,45 @@
    "news": {
     "Inflation cooling": 2,
     "Capitulation": 3,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796980232,
+   "mvrv": 0.904,
+   "btc": 46456.0,
+   "sol": 56.77,
+   "fund_btc": -10.9,
+   "fund_sol": -5.96,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796981235,
+   "mvrv": 0.906,
+   "btc": 46540.0,
+   "sol": 56.998,
+   "fund_btc": -6.66,
+   "fund_sol": -4.24,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
     "Short squeeze / relief": 2
    }
   }
