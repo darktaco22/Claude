@@ -3898,4 +3898,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the name's own words never count as the shared story. Impact $0: no link was made through it (news links since 00:37: ENDGAME
   'Avengers: Endgame' and GOAT '2027 Year of the Goat', both two-word names on the normal path). NEWS_V 9, news lock v9.
 - Note for the 12-13 review (rule, not bug): MrBeast is still surging (37 headlines in 24h, 3.4x its pace) but no longer links: the
-  base shared-word check (30%) runs before the surge test and the Colosseum story has diluted below it (39% at 23:03).
+  base shared-word check (30%) runs before the surge test and the Colosseum story has diluted below it (39% at 23:03). [Corrected 02:03: wrong cause. MrBeast passes the 30% check (32 headlines); its surge has faded: 26 non-crypto headlines in 24h, 2.8x its pace, under the 3x bar.]
+
+## 12-11 02:03 trend lab
+- Scoreboard (02:05): 16 unique missed since 00:00, 15 sweep links, no real buys today (OREY from 12-10 23:20 closed +$31.47:
+  +$12.25 at +31%, +$19.22 at +50%). Replay of today's runners: theme gate $0.00, no gate -$11.97. False links 15/40, all the topics'
+  own assets or namesakes. Pool spikes: SPCX-USDC 1.6x now; both 5-min farms stay in ANT-SOL. Long-term 00:00-01:00 about +$2.66.
+  Tracker ran 01:30 (fine). Biggest miss NBR +6,912%: a launch from 00:58 showing $121M mcap on $351k liquidity with low organic
+  buying; the safety checks block it whatever its story.
+- Tried (not kept): a news surge as an alternative to BOTH shared-word checks for strict names (it is reached only after the 30% one).
+  A/B over 638 names (every missed runner since 12-07, 60 top-traded coins, 20 big names): links 12 -> 12; changed 'hacked' 0 -> 64 (an
+  everyday word riding a hacking-news surge: false) and 'Asian Lives Matter' 4 -> 0 (Google News variance, same path both ways).
+  MrBeast does not change: it passes the 30% check (32 headlines) and fails the surge itself (26 non-crypto headlines in 24h, 2.8x its
+  pace, under 3x; 3.5x at 23:03): its story is cooling, the rule works as designed. Not applied; live_paper.py unchanged. The 01:48
+  audit note blaming the 30% check is corrected.
