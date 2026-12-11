@@ -4029,3 +4029,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   news_hits then finds 0 articles, so a block can only cost links, never add false ones.
 - Events: no errors in the last 300, no slow loops since the 08:11 restart. Trades since 07:48: NIO +$19.96 (half +34%, rest
   trailing stop +19%), PENGUIN -$13.96 (1h flat-exit arm, -18%), BURNIE open (-11%). Audit clean, $0 impact.
+
+## 12-11 11:03 trend lab
+- Scoreboard row 12-11 11:08. The Punch-the-monkey wave (year-end lists) is today's story: the sweep linked パンチ (up to +5,915%),
+  Punch, PUNCH, ORANMAMA, Sakura, PENGUIN. None bought for real: the trend watch is paused (12-09; 'lessons say trend watch buys
+  lose') so they are shadow-traded; PENGUIN came through the narrative path (dip entry) and lost -$13.96 on the 1h flat-exit arm.
+- Unlinked spin-offs: Ikea Orangutan +570% (its site = IKEA's DJUNGELSKOG product page: Punch's plush), Koji +1,532% (launch
+  post: another zoo's baby monkey), Momota, Xingxing; Little Jack ('the next Punch') links only to the year-end topic at 0.6.
+- Tried: coins of the day carry their own story (cached launch post / site text, cache-only, e.g. Punch: 'supporting Punch, Ichikawa
+  Zoo, donations'; Sakura: 'the baby that Punch has taken under his wing'). Test on the same topics: Punch spin-offs 1/5 -> 1/5,
+  60 missed runners 2 -> 2, 40 top-traded non-runners 9 -> 9, nothing new linked to a coin of the day. REVERTED: the spin-offs'
+  own text never names Punch, so the story doesn't help. What would: the Punch story's details (IKEA orangutan, other zoo babies)
+  as aliases of the 'punch' leader; theme_linker.aliases covers only the top-12 scored topics, not coins of the day.
+- For the 12:33 cycle (a trading rule, not the finder): finished trend-watch shadows (130, 12-03..12-10) lose under every variant
+  overall, but the subset 'coin already +100% in the last hour' bought 20% under the peak is +5.8% (n=41, 33 coins, 8 days, halves
+  +11.6 / +0.2, +3.2% without its best coin, won 51%): the 12-09 resume test (a subset positive in both halves, >= 20 signals) is
+  met on paper, thinly (second half +0.2%, days 4 up / 4 down). Coin-of-the-day topics with the same entry: +3.7% (halves -5.2 / +12.2).
+- Pools: SPCX-USDC 3.4x, PUMP-USDC 1.6x their 24h pace; both 5-min farms in ANT-USDC (fast farm left ANT-SOL 09:38, fading).
+  Ledger to 10:00: operator +$6.81, carry +$2.07 (goal met), fast farm +$7.76, coin books -$10.44. False links 9/40, defensible.
