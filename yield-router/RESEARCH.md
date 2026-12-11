@@ -4233,3 +4233,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   or temp files are left behind. No trading rule changed.
 - $ impact: indirect. A dropped link answer means the coin is asked again on a later pass (minutes later) or not at all if it stops
   showing up; no direct loss found. Trader restarted 22:50.
+
+## 2026-12-11 lab 23:03
+- Watchdogs: trader running (restarted 22:50 by the audit); tracker last run 22:06.
+- Scoreboard: 175 unique missed today, 19 since 20:13; the sweep linked ~14 in the same window (from 20:13 to 23:03: 14 linked vs 19 missed; 17:15-20:13
+  was 22 missed). Replay (fast_replay today, $50 each): theme gate +$230.25, no gate +$236.19 (TA +$182.68 on 'trump' carries both).
+- Missed since 20:13: 13 with no visible story (👍, billy, Rigby, ONE MAN ONE ROOM, Ape, JOYCAT, Doge2, FIGHT, CHRLE, mETH, predict, Mask Cat, Up); 5 with a story
+  outside our feeds; 1 pun (Trench Accounts on Trump Accounts). The richer profiles from 20:03 now show the story for several: ALIEN INU's launch post quotes
+  'New UFO files reveal face-to-face encounter with alien bodies' (Pentagon's 9th UAP release; Google News search 29 articles in 3 days) and Dead Fresh
+  Carlton's says 'Dead Fresh by Lil Baby is insanely viral on TikTok'. Neither story is in our topic list; the UFO story is in none of Google News' top,
+  US, world or science sections (checked 23:05), so adding sections would not catch it.
+- Tried: the model reads each unlinked runner's profile and names the story's Google News query; the coin links only when news_hits finds >= 3
+  articles in 72h (every query word in the headline, the coin-first news standard). 2-4 word queries: 63 missed runners with a profile -> 1 (LIANG,
+  already caught by the memorial fix); control 1 (Punch). 1-3 word 'core subject' queries: 63 -> 3 (ALIEN INU 'UFO files' 11, DEADFRESH 'Lil Baby' 9,
+  Djungelskog 'Ikea orangutan' 6); control 40 top-traded non-runners -> 1 (Punch -> 'Punch monkey' 90, defensible). Live-data test on tonight's 13:
+  ALIEN INU and DEADFRESH linked; Ape, JOYCAT, TA, Abu Shalab and the no-story coins not.
+- Kept: live_paper.post_story_links (runner sweep linker thread, one extra model call per sweep batch, news lookups cached 1h); a link sets the topic's
+  first-seen time like the coin-first news check. Restarted 23:11. Review 12-14 (CHANGELOG).
+- Long-term to 22:00: operator +$10.54 today, carry book +$29.31, coin books -$1.13; research best unhedged +$86.65, fast_switch +$39.42. Pools: only
+  SOL-USDC above 1.5x its 24h fee pace (5.3x); both 5-min farms in cash under the day profit lock (correct). $1 goal met; $50 stretch not.
+- Trades since 21:33: ASI (trend watch rule) +$5.74; rule total 4 trades -$10.40. OAI signal pending (waits for 20% under its peak).

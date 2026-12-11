@@ -566,6 +566,46 @@ def _sweep_ok(S):
     return SM
 
 
+STORY_Q = """For each Solana memecoin below, read what it says about itself (name, launch post, the post it quotes, website, X bio).
+If the coin is named after or refers to ONE specific, current news story, event, person, song, video or viral moment outside crypto,
+give the SHORTEST Google News search query that finds that story: 1-3 words, its core subject as headlines would write it
+(e.g. "UFO files", "Fiona hippo", "Lil Baby"; never add the coin's own extra words). Otherwise null: generic words or animals with no
+story, the coin's own brand, crypto projects, launchpads, trading slang, community slogans, old evergreen memes.
+Answer only JSON: {{"SYM": "query" or null, ...}}
+Coins:
+{coins}"""
+
+
+def post_story_links(coins):
+    """Lab 12-11 23:03: runners whose own launch post (or the post it quotes) names a news story our feeds don't carry. ALIEN INU +658%
+    in 1h quoted 'New UFO files reveal ... alien bodies' (Pentagon UAP release, 11+ articles that day, not in Google News top / US /
+    world / science sections); Dead Fresh Carlton's post: 'Dead Fresh by Lil Baby is insanely viral on TikTok'. The model names the
+    story's search query from the coin's profile (runs on the sweep's linker thread, after theme_linker found no topic); the link
+    counts only when news_hits finds >= 3 articles in 72h with every query word in the headline (the coin-first news standard).
+    Today's 63 missed runners with a profile: 3 linked (ALIEN INU 'UFO files' 11, DEADFRESH 'Lil Baby' 9, Djungelskog 'Ikea orangutan' 6);
+    40 top-traded non-runners: 1 (Punch -> 'Punch monkey', defensible). coins: [(mint, jupiter token)]. Returns {mint: (topic, conf, why)}."""
+    import theme_linker as TL
+    todo = []
+    for m, t in coins:
+        p = TL.profile(m, t.get('name') or '', t.get('symbol') or '?', (t.get('twitter'), t.get('website')))   # cached by link() just now
+        if ' ; ' in p: todo.append((m, t.get('symbol') or '?', p))
+    out = {}
+    for i in range(0, len(todo), 15):
+        b = todo[i:i + 15]
+        try:
+            r = subprocess.run(['claude', '-p', '--model', TL.MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                               input=STORY_Q.format(coins='\n'.join(f"- ${s}: {p[:700]}" for m, s, p in b)), capture_output=True, text=True,
+                               cwd=TL.ROOM, timeout=180)
+            txt = json.loads(r.stdout)['result']; a = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
+        except Exception: continue
+        for m, s, p in b:
+            q = a.get(s) or a.get('$' + s)
+            if not isinstance(q, str) or not q.strip() or q.strip().lower() in ('null', 'none'): continue
+            n, head = news_hits(q.strip())
+            if n >= 3: out[m] = (f"news: {q.strip().lower()}", 0.7, f"its own post's story '{q.strip()}': {n} articles in 72h: {head[:40]}")
+    return out
+
+
 def own_post_story(S, m, t):
     """Cycle 12-11 18:33: the runner sweep reads the runner's OWN linked X post (Jupiter's twitter field; one cached fxtwitter call).
     The viral watch only reads coins on Jupiter's 5m/1h lists, so runners from the other lists that link a viral post went unexplained
@@ -673,6 +713,8 @@ def runner_sweep(S):
     for m, (t, row) in pend.items():
         if m in L and m not in S['positions']:
             tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
+            if tp.startswith('news: '):                # lab 12-11 23:03: a story found through the coin's own post, as the coin-first news check
+                S.setdefault('topic_first', {}).setdefault(tp, now()); S.setdefault('topic_states', {})[tp] = 'news (coin-first)'
             SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
             found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})"); _sweep_lead(S, row['sym'], row['name'], row['c6'], tp)
         elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
@@ -683,9 +725,12 @@ def runner_sweep(S):
         def _go(b=batch, tp=tops):
             try:
                 import theme_linker
-                _SWEEP_LINK['res'] = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '', twitter=t.get('twitter'),
-                                                             website=t.get('website')) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
+                res = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '', twitter=t.get('twitter'),
+                                             website=t.get('website')) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
                 # links feed the coin's profile (DexScreener has no info for most pump.fun coins): today's missed runners linked 4 -> 10
+                try: res.update(post_story_links([(m, t) for m, t, r in b if m not in res]))   # lab 12-11 23:03
+                except Exception: pass
+                _SWEEP_LINK['res'] = res
             except Exception: _SWEEP_LINK['res'] = {}
             _SWEEP_LINK['todo'] = b
         _SWEEP_LINK['th'] = threading.Thread(target=_go, daemon=True); _SWEEP_LINK['th'].start()
