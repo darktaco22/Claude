@@ -4017,3 +4017,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   -6.87% vs -0.79%, n=83; half its gain from HEHE). Per the owner's 12-06 rule it is removed; micro now uses the segment's
   qualifying rule 'all at +15, stop -15' (both halves better than live; last 3 days -2.58% vs -3.68%). Small / mid / large unchanged.
 - Crowd phases unchanged (no new closed trades): birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%.
+
+## 12-11 10:48 audit
+- audit.py: no issues (the fast-farm re-centre MED cleared when the research farm left ANT-SOL at 09:38). Tracker ran 10:45.
+- Code since 07:48: theme_linker.yearend_topics + its background refresh (08:11) and the micro-cap rule 'all at +15, stop -15'
+  (09:35, plan.json). Checked: the exit loop sells the WHOLE position at +15% when frac is 1.0 (close_part 1.0, position deleted,
+  no 'half' state left), trail None -> 'stop at entry' path never reached, tp2 None skipped; the year-end headline chunking always
+  advances; a failed refresh (no headlines / model error) keeps the old names and retries at the next scan (background thread
+  only, no money effect).
+- Note: Google News answered 'Sorry...' (a block page) for the quoted query "dune markets" at 10:52 while other queries worked;
+  news_hits then finds 0 articles, so a block can only cost links, never add false ones.
+- Events: no errors in the last 300, no slow loops since the 08:11 restart. Trades since 07:48: NIO +$19.96 (half +34%, rest
+  trailing stop +19%), PENGUIN -$13.96 (1h flat-exit arm, -18%), BURNIE open (-11%). Audit clean, $0 impact.
