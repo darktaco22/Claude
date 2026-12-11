@@ -4199,3 +4199,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   their inputs; a rich profile built by the sweep is reused for 6h by them. Trader restarted 20:12.
 - Pools: SPCX-SOL 2.56x, JUP-SOL 2.37x, PUMP 1.6-1.7x; both 5-min farms in cash under the day lock. Replay today: theme gate +$45.47,
   no gate +$67.43.
+
+## 2026-12-11 cycle 21:33
+- Trades since 18:33: NIO stopped 19:14 (-16% on its -15% stop, -$12.29). No buys since. Account since the 16:15 reset: $977.72 (-$22.28),
+  BURNIE open (-6.6%). Since-reset closed: BCAT -$15.97, NIO -$12.29.
+- Finder since the 20:12 restart (profiles with Jupiter links + quoted posts): sweep linked 9 (CALYPSO +3,793% 'calypso', GTA 6, BCAT,
+  TA / TAC 'trump', ASI +4,349% AI wave, 'Horse of Dario' -> dario amodei) vs 7 missed (FOOLCOIN, FIGHT, ABU, JOYCAT, Caesar, 👍, CHRLE);
+  14:12-17:15 it was 15 linked vs 35 missed. Early, not yet a measurement. The linked ones were blocked by the safety checks (liquidity
+  under 10% of mcap, organic buys under the floor), correctly.
+- Segments: micro 'pullback 10% then live rule' QUALIFIES again (548 signals; halves +8.0 / -3.5 vs live -11.7 / -4.0), 'all at +15,
+  stop -15' still qualifies (-10.8 / -2.0). Not switched back: the pullback rule dropped out at 09:35 on a 0.06-pt second-half margin and is
+  back on a 0.5-pt margin; 'all at +15' is better in the recent half (-2.0 vs -3.5). Re-check at the 12-14 review. Other segment rules
+  unchanged.
+- Long-term (status 20:00): operator $858.45 (about +$5 today), carry book $1,040.18 (+$4.10/day), experiments: unhedged $1,078.09
+  (+$7.98/day), unhedged_multi +$7.82/day, fast_switch +$3.34, trend_lp +$3.01, spread3 +$2.01, unhedged_park +$0.52. SOL allocator $990.24
+  vs live SOL book $710.72. BRK.Bx: still out, no trading in its pool; nothing to take profit on. Pump shorts $453.98, bad-news shorts $514.92.
+- Crowd phases unchanged: birth 33 / 42% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57% (crowd and late are skipped by FRESH).
+- No code change this cycle: three finder changes went live today (post refresh 17:14, own-post read 18:36, profiles 20:12); measuring them.
