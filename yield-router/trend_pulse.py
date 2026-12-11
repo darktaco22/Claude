@@ -44,7 +44,7 @@ def _name(title):
 _TICK = {}
 
 
-def _get(*a, **k):
+def _get(*a, follow=False, **k):
     """SS.get plus the live trader's stop check before each fetch (audit 12-07 09:33: stop checks only ran when a feed
     yielded rows, so slow or empty feeds in a row left 67s gaps). Only on the thread that set the tick (the scan thread
     also reads these feeds and must not touch the trader's state)."""
@@ -52,6 +52,9 @@ def _get(*a, **k):
     if t:
         try: t()
         except Exception: pass
+    if follow:                                         # cycle 12-11 15:33: Google News section feeds now answer 302 -> /rss/topics/<id>;
+        import subprocess                              # SS.get does not follow redirects, so BUSINESS / TECHNOLOGY / ENTERTAINMENT were empty
+        return subprocess.run(['curl', '-sL', '-m', '30', '-A', 'Mozilla/5.0', a[0]], capture_output=True, text=True).stdout
     return SS.get(*a, **k)
 
 
@@ -92,7 +95,7 @@ def culture_feeds():
     for url in ('https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en', 'https://www.tmz.com/rss.xml',
                 'https://variety.com/feed/', 'https://deadline.com/feed/', 'https://www.billboard.com/feed/', 'https://www.rollingstone.com/feed/',
                 'https://www.ign.com/rss/articles/feed'):
-        x = _get(url, js=False) or ''
+        x = _get(url, js=False, follow='news.google.com' in url) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:20]:
             yield 'entertainment news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
     import narrative_scan as NS                 # lab 12-09: only memes from the last 7 days (NS.kym_titles)
@@ -113,7 +116,7 @@ def fast_feeds():
         if t.get('status') != 'stale' and t.get('displayName'): yield 'bluesky', t['displayName'], float(t.get('postCount') or 0), 0.0
     yield from culture_feeds()
     for sec in ('', '/headlines/section/topic/BUSINESS', '/headlines/section/topic/TECHNOLOGY'):
-        x = _get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False) or ''
+        x = _get(f'https://news.google.com/rss{sec}?hl=en-US&gl=US&ceid=US:en', js=False, follow=True) or ''
         for t in re.findall(r'<item>.*?<title>(.*?)</title>', x, re.S)[:25]:
             yield 'google news', html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).rsplit(' - ', 1)[0], 0.0, 0.0
 

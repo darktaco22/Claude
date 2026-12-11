@@ -4095,3 +4095,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   The A/B now points theme_linker.CACHE at a scratch file.
 - False links: 7/40 top-traded non-runners, all defensible. Pools: none spiking (JUP-SOL 1.41x); both 5-min farms in cash after ANT-USDC faded
   (13:52, $27 traded in the last hour); fast farm +$5.57 today, operator 5-min +$3.89, operator +$1.15 (13:00).
+
+## 12-11 15:33 improvement cycle
+- Trader: chunk end 15:39 ($1,551.15), relaunched 15:42 with the fix below. Since 12:33: Washington bought 13:41 (new trend-watch rule, open -12%),
+  パンチ bought 14:19 (rule): half at +29% (+$11.49), rest at the entry stop (-$0.09) = +$11.40; Sakura's dip came but its liquidity fell under
+  $5,000 at the fill (dropped, safety check); NIO bought 14:35 on SOL -1.1% in 15 min (open, -1%); BURNIE still open (-11%). DOOMSDAY (narrative,
+  'avengers') waits for its dip. Tracker ran 14:27.
+- Replay: theme gate $0.00, no gate +$34.09 (the gate rule is the owner's; the themed / unthemed fast shadows keep measuring it).
+- Segments unchanged (small caps keep '20% under the peak'; '10% under' still has a +0.1% first half).
+- Long-term (14:00): operator $856.06 (today +$2.84), carry book $1,035.22 (+$3.69/day; today +$2.92), unhedged $1,066.86, fast_switch $1,028.72,
+  trend_lp $1,023.02 (lending), unhedged_multi $1,020.09, spread3 $1,017.06, unhedged_park $1,005.03. BRK.Bx still out.
+  Pools at the US open (14:30 UTC): MU-USDC 8.3x its 24h pace, SPCX-USDC 7.7x, ANT-USDC 5-6x. Both 5-min farms left ANT-USDC at 13:52 on a real fade
+  ($27 traded that hour) and stay in cash: the day lock holds (a re-entry costs ~$3.30 round trip and would take the day under half its best,
+  +$5.57 vs +$8.95; a 3h MU spike pays ~$2.60). Idea (not built): tokenized-stock pools go quiet before the US open and spike at it; a fade exit
+  between 12:00 and 14:30 UTC may sell right before the spike. Needs the pools' hourly fee history to test.
+- Missed since 14:12: 20 (GOTF fake cap, PerpUp, PO, Wobbling, SpaceX +1,094%, Mavuno the Rhino, Starknet, fomo, BITPE, MOONCAT). SpaceX: the
+  SpaceX-Tesla merger was called off (about 100 articles since 12-10 21:00: WSJ, Mashable, Motley Fool) but it never became a topic ('spacex' only
+  from 4chan + ApeWisdom, below the top 40) and the coin-first news check finds 78 SpaceX headlines over several stories ('tesla' in 22% < 30%).
+- BUG found while tracing it: Google News section feeds (BUSINESS, TECHNOLOGY, ENTERTAINMENT) answer 302 to /rss/topics/<id>; social_scan.get
+  (curl without -L) got an empty body, so the pulse has read none of the three (owner 12-02 asked for Google News business / tech and entertainment).
+  Fixed in trend_pulse (follow=True for news.google.com). 62 / 39 / 53 headlines now; pulse topics 0 -> 4 (The Office cast reunion at NBC). False
+  links with those topics added: no coin linked to them. turn_watch reads BUSINESS through urllib (follows redirects), unaffected. The merger story
+  had already left the business section by 15:40, so this alone would not have caught SpaceX.
+- Crowd phases: birth 32 trades 44% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57%.
