@@ -4217,3 +4217,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Crowd phases unchanged: birth 33 / 42% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57% (crowd and late are skipped by FRESH).
 - No code change this cycle: three finder changes went live today (post refresh 17:14, own-post read 18:36, profiles 20:12); measuring them.
 - Replay of today's runners on $50 (21:33 list): theme gate +$14.06 (Punch), no gate +$24.47; most runners have no candle history.
+
+## 2026-12-11 audit 22:48
+- Watchdogs: trader running (chunk relaunch 22:03, exit 3); tracker last run 22:06. audit.py: no issues.
+- ASI (22:22 buy, half sold +26% the same minute, rest out at entry 22:31, +$5.74): checked for a stale-price fill. Not a bug: the fill
+  and the exit both use Jupiter quotes (buy_fill / sell_value), and the coin swung $41k-$88k mcap in minutes.
+- Found: the finder's caches were saved with a plain open(path, 'w') from several threads at once (runner sweep thread, scan thread,
+  main loop: viral watch, own-post read, fast watch). theme_linker.link loads its cache, asks the model (30-60 s), then wrote back the
+  copy it loaded, dropping answers other threads saved meanwhile; a read during another thread's write gets a half file -> {} -> that
+  caller saves a wiped cache. Same for live/narrative_cache.json (post views / likes). Race test, 12 overlapping link calls: old code
+  kept 1 of 12 answers, new code 12 of 12; 6 writers + 2 readers on a 1,500-post cache: 30/30 kept, 0 broken reads.
+- Fix: theme_linker._dump (temp file + rename) for the link / alias / strength / year-end caches; link() merges with the file under a
+  lock (newest answer per key wins). narrative_scan.save_cache: merge (newest read of each post wins; a failed read never replaces a
+  good one) + atomic write; the scan and live_paper's 4 writers use it. audit.py finder_caches(): MED if a finder cache does not parse
+  or temp files are left behind. No trading rule changed.
+- $ impact: indirect. A dropped link answer means the coin is asked again on a later pass (minutes later) or not at all if it stops
+  showing up; no direct loss found. Trader restarted 22:50.

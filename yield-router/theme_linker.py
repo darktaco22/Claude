@@ -264,7 +264,7 @@ def aliases(topics, max_new=12):
             al = [a.strip().lower() for a in (ans.get(t) or []) if isinstance(a, str)]
             al = [a for a in al if 3 <= len(a) <= 30 and a != t and a not in bad and not (' ' not in a and a in common)][:8]
             if t in ans: C[t] = dict(t=now, aliases=al)
-        os.makedirs(os.path.dirname(ALIAS_CACHE), exist_ok=True); json.dump(C, open(ALIAS_CACHE, 'w'))
+        _dump(ALIAS_CACHE, C)
     return {t: (C.get(t) or {}).get('aliases', []) for t in topics}
 
 
@@ -313,7 +313,7 @@ def narrative_strength(coins, topic):
             if isinstance(a, dict):
                 sv = max(0, min(3, int(a.get('strength') or 0)))
                 C[f"{c['mint']}:{topic}"] = dict(t=now, s=sv, why=(a.get('why') or '')[:100]); out[c['mint']] = (sv, C[f"{c['mint']}:{topic}"]['why'])
-        os.makedirs(os.path.dirname(STRENGTH_CACHE), exist_ok=True); json.dump(C, open(STRENGTH_CACHE, 'w')); _save_profiles()
+        _dump(STRENGTH_CACHE, C); _save_profiles()
     return out
 
 
@@ -429,7 +429,7 @@ def yearend_topics(t=None, refresh=False):
             bad = GENERIC | {'memes', 'tiktok', 'google', 'youtube', 'instagram', 'india', 'year', 'viral', 'trends', str(year)}
             names = [n.strip().lower() for n in names if isinstance(n, str) and 2 <= len(n.strip()) <= 40 and n.strip().lower() not in bad]
             C = dict(t=time.time(), year=year, names=list(dict.fromkeys(names))[:25], n_heads=len(text))
-            os.makedirs(os.path.dirname(YEAREND_CACHE), exist_ok=True); json.dump(C, open(YEAREND_CACHE, 'w'))
+            _dump(YEAREND_CACHE, C)
     if C.get('year') != year or not C.get('names'): return []
     nm = ', '.join(C['names']); heads = []
     while nm and len(heads) < 4:                      # the linker shows an example (80 chars) and up to 4 headlines (90 chars each)
@@ -441,6 +441,18 @@ def yearend_topics(t=None, refresh=False):
 def _load():
     try: return json.load(open(CACHE))
     except Exception: return {}
+
+
+_SAVE_LOCK = threading.Lock()
+
+
+def _dump(path, obj):
+    """Audit 12-11 22:48: atomic write (temp file + rename). link() runs in the runner-sweep and scan threads and in the main loop at
+    the same time; a plain open(path, 'w') can be read half-written by another thread (_load -> {} -> that thread saves a wiped cache)."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
+    with open(tmp, 'w') as f: json.dump(obj, f)
+    os.replace(tmp, path)
 
 
 def answer_topic(tp, names):
@@ -493,8 +505,12 @@ def link(coins, topics, min_conf=0.6):
             C[f"{c['mint']}:{tkey}"] = dict(t=time.time(), topic=tp if ok else None, conf=cf if ok else 0,
                                            why=(a.get('why') or '')[:100] if ok else '', pl=len(c.get('_p') or ''))
             if ok: out[c['mint']] = (tp, cf, a.get('why', ''))
-    C = {k: v for k, v in C.items() if time.time() - v['t'] < 24 * 3600}
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w')); _save_profiles()
+    with _SAVE_LOCK:   # audit 12-11 22:48: merge with the file as it is now (newest answer per key wins): each caller saved the cache
+        D = _load()    # it loaded before its model call (30-60 s), dropping answers other threads saved meanwhile
+        for k, v in C.items():
+            if k not in D or (D[k].get('t') or 0) <= (v.get('t') or 0): D[k] = v
+        _dump(CACHE, {k: v for k, v in D.items() if time.time() - (v.get('t') or 0) < 24 * 3600})
+    _save_profiles()
     return out
 
 

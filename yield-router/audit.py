@@ -285,10 +285,23 @@ def news_rules():
     except Exception as e: flag('MED', 'short', f'cannot check the news rules version: {e}')
 
 
+def finder_caches():
+    """Audit 12-11 22:48: the trend finder's caches are written from several threads (runner sweep, scan, main loop). Saves are now
+    atomic and merged; a cache that does not parse, or temp files left behind, means a writer broke (the next reader starts empty)."""
+    import glob
+    for f in ('live/narrative_cache.json', 'live/theme_links.json', 'live/coin_profiles.json'):
+        p = os.path.join(HERE, f)
+        if not os.path.exists(p): continue
+        try: json.load(open(p))
+        except Exception as e: flag('MED', f, f'finder cache does not parse ({e}): the next read starts from an empty cache')
+    old = [x for x in glob.glob(os.path.join(HERE, 'live', '*.tmp')) if NOW - os.path.getmtime(x) > 600]
+    if old: flag('MED', 'live/', f'{len(old)} cache temp file(s) older than 10 min (a writer died mid-save): {", ".join(os.path.basename(x) for x in old[:3])}')
+
+
 if __name__ == '__main__':
     news_rules()
     if '--lock-news' in sys.argv: sys.exit(0)
-    short_term(); long_term()
+    short_term(); long_term(); finder_caches()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
     print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')

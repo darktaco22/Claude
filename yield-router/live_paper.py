@@ -528,7 +528,7 @@ def viral_views(mint, t):
             urls += [s.get('url') for s in ((p.get('info') or {}).get('socials') or [])]
         urls += re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', json.dumps(t))
         best = max([(N.tweet(u, c) or {}).get('views', 0) for u in dict.fromkeys(filter(None, urls))][:4] or [0])
-        json.dump(c, open(N.CACHE, 'w'))
+        N.save_cache(c)
         return best
     except Exception:
         return 0
@@ -575,7 +575,7 @@ def own_post_story(S, m, t):
     if not re.search(r'(?:x|twitter)\.com/\w+/status/\d+', u): return None
     try:
         import narrative_scan as N
-        c = N._cache(); w = N.tweet(u, c); json.dump(c, open(N.CACHE, 'w'))
+        c = N._cache(); w = N.tweet(u, c); N.save_cache(c)
         if not w or not ((w.get('views') or 0) >= VIRAL['min_views'] or (w.get('likes') or 0) >= VIRAL['min_likes']): return None
         age = _post_age_h(w, now())
         if age is None or age > VIRAL['max_post_age_h']: return None
@@ -1153,7 +1153,7 @@ def linked_posts(m, t):
         _guard_tick()                                     # lab 12-08 17:03: up to 6 web calls here; 66s stop-check gaps in viral watch
         w = N.tweet(u, c)
         if w: out.append(dict(w, url=u))
-    try: json.dump(c, open(N.CACHE, 'w'))
+    try: N.save_cache(c)
     except Exception: pass
     return out
 
@@ -1174,7 +1174,7 @@ def quoted_viral(S, m, t, posts):
             pw = N.tweet(w['parent'], c) or {}
             if (pw.get('views') or 0) > cv: cv, via, txt = pw.get('views') or 0, 'replies to', pw.get('text')
         if cv >= VIRAL['min_views'] and (not best or cv > best[0]): best = (cv, via, txt)
-    try: json.dump(c, open(N.CACHE, 'w'))
+    try: N.save_cache(c)
     except Exception: pass
     if not best: return
     sym = t.get('symbol') or '?'; mc = t.get('mcap') or 0

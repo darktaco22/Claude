@@ -13,7 +13,7 @@
      Jupiter organic score >= 30; >= 15 organic buyers in 6h; organic buys >= sells (1h or 6h).
 Usage: python3 narrative_scan.py   (prints topics and qualifying coins; snapshot -> tracker_data/narrative_snapshots.jsonl)
 """
-import json, os, re, sys, time, collections, datetime as dt, html, urllib.parse
+import json, os, re, sys, time, collections, datetime as dt, html, urllib.parse, threading
 import social_scan as SS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -464,6 +464,26 @@ def _cache():
     except Exception: return dict(tweets={}, meta={})
 
 
+_SAVE_LOCK = threading.Lock()
+
+
+def save_cache(cache):
+    """Audit 12-11 22:48: the scan (background thread) and the live trader's viral watch / runner sweep (main loop) each loaded the
+    post cache, worked, then wrote it back whole with open(CACHE, 'w'): the later writer dropped the other's new posts, and a read
+    during a write got a half file (-> empty cache -> saved wiped). Now: merge with the file as it is (newest read of each post
+    wins; a failed read never replaces a good one), atomic write."""
+    with _SAVE_LOCK:
+        D = _cache(); T = D.setdefault('tweets', {})
+        for k, v in (cache.get('tweets') or {}).items():
+            w = T.get(k)
+            if k not in T or not w or (v and (v.get('fetched') or 0) >= (w.get('fetched') or 0)): T[k] = v
+        for k, v in cache.items():
+            if k != 'tweets': D[k] = v
+        tmp = f"{CACHE}.{os.getpid()}.{threading.get_ident()}.tmp"
+        with open(tmp, 'w') as f: json.dump(D, f)
+        os.replace(tmp, CACHE)
+
+
 TWEET_REFRESH = ((6, 900), (48, 3600))   # lab 12-11 17:03: post age under N hours -> read its views / likes again every S seconds
 
 
@@ -732,7 +752,7 @@ def scan(n_topics=15, n_memes=10):
                           chg1h=s1.get('priceChange'), chg24h=s24.get('priceChange'),
                           via='movers', link=(links[0][1] if links else 'viral linked X post' if viral else f'revival: old coin +{s24.get("priceChange", 0):.0f}% in 24h'),
                           tweet=(f"@{tw['author']} ({tw['likes']:,} likes): {tw['text'][:140]}" if tw else None), sources=sorted(x['sources'])))
-    json.dump(cache, open(CACHE, 'w'))
+    save_cache(cache)
     # saturation (idea from cashcow.exe): many coins chasing one topic split the attention. Trade only the leader
     # (most liquidity, weighted by organic score); the copies are marked as such.
     by_topic = collections.defaultdict(list)
