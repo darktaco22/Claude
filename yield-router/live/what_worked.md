@@ -79,3 +79,22 @@ consistently bring in money." A decision kind earns more money only after severa
   up only 3/8 (unhedged_park 4/8); operator 2/8 and fast farm 2/8 (both negative); short-term 3/9 (-$23.64/day).
 - Lesson: the two biggest wins of the last two days are the same story (ANT fee spike), so one story, not a pattern; no more money for
   the unhedged books yet. Hedged fee books stay the steady earners. Short-term losses shrank to -$12.77 with trend watch paused (was -$95.52).
+
+## 2026-12-10 (daily review 12-11 01:24)
+- Best: fast_switch ANT-USDC LP + hedge +$14.91 (held 47h, $19.74 of fees did it; switched to SKHY-USDC); fast farm SPCX-SOL LP + SOL short
+  +$10.46 and operator attention SPCX-SOL +$7.97 (18.4h on the SpaceX story, left when trading fell to 32% of its 24h pace); NIO +$10.30
+  (the SOL-down coin, 12h time limit).
+- Worst: unhedged MU-USDC -$14.39 and unhedged_park MU-USDC -$13.97 (6h, $1.85 fees, the stock fell with the market, switched to
+  SKHY-USDC); fast farm ZEC-USDC unhedged -$12.91 (2.4h, $0.29 fees, entered as trading faded); unhedged SKHY-USDC -$11.56 (5h, $0.19
+  fees, switched again to ZEC-USDC).
+- Day: 37 closed decisions, -$61.76. Ledger (whole day, BTC -5%, SOL -4%): coin books -$31.68, operator -$27.04 (5-min farm -$39.01),
+  SOL allocator -$22.81, carry -$5.08; unhedged -$53.79, unhedged_park -$49.17; winners: bad-news shorts +$21.91, hedged attention LPs
+  +$7.41 ANT / +$6.02 ZEC, trend_lp +$2.48. Short-term: 3 closed (NIO +$10.30, SLOPCORE -$5.70, FOLD -$2.23), +$2.37 closed, +$16.44
+  in value with OREY's open gain.
+- Consistency, 9-10 days: trend_lp, carry book, spread3 up 6/9 (+$4.14, +$3.59, +$2.01 a day); fast_switch 5/9; unhedged +$4.02/day
+  but up 3/9 (worst -$53.91); unhedged_park 4/9; operator 3/9 (-$9.21/day); 5-min farms 5/10 and 2/10 (both negative); short-term
+  4/10 (-$21.04/day). Kinds: trend_lp 'fees fading' exits 9 decisions +$59.99; fast_switch 'switched' 18 decisions +$29.13 (6 won).
+- Lesson: on a red market day the unhedged books lose through SWITCHING (MU -> SKHY -> ZEC: three price-driven losses, fees under
+  $2 each), while hedged books stay near flat and the shorts pay. Same as 12-07. Not a rule yet: one more red day with the same
+  pattern makes the case for 'no new unhedged pool when BTC is down >= 3% in 24h' (unhedged stays the untouched control).
+  No decision kind has enough days and stories to get more money yet; spread3 still has down days (needs a full week never down).

@@ -45,6 +45,8 @@ POS = re.compile(r'\b(surg\w*|soar\w*|rall\w*|jump\w*|record|launch\w*|partner\w
 COMMON_CTX = set('''https http www com html status with from that this have will been they their more about after says said into over than also would could which while other there what when just like only some most were still being them into make made does even many much'''.split())
 STOP |= set('''while whilst whenever because although unless whether whereas however meanwhile despite amidst therefore instead
 otherwise anyway'''.split())   # audit 12-10 22:58: a sentence-opening 'While' became topic 'while' (4 feeds) and a coin of the day's theme
+STOP |= set('''reportedly allegedly apparently finally recently currently possibly likely confirmed announced revealed
+claims'''.split())   # review 12-11 01:24: 'reportedly' was topic #26 (3 families: 'Foreign Hackers Reportedly Breached ...'); reporting words are no story
 STOP |= set('''they them their theirs we us our ours i me mine he him his she her hers it its you your yours who whom whose
 which what that this these those not no nor any all some none each every both either neither one ones another other others
 very really just only also even still yet ever never always again here there where when why how than then thus hence
@@ -206,6 +208,12 @@ def viral_feeds():
     for b in ((d or {}).get('body') or [] if isinstance(d, dict) else []):
         for c in (b.get('exploreList') or []):
             it = c.get('cardItem') or {}; ttl = it.get('title') or ''
+            # review 12-11 01:24: Discover is a pinned list (9 hashtags in 10 days: TikTok Shop / TikTok GO / Black Friday campaigns, IDs
+            # from 2021-2026, 8 of the top 40 topics, 0 trades or shadows). A hashtag counts only when it is not TikTok's own campaign and
+            # was created in the last 30 days (the challenge id's top 32 bits are its creation time; old-format ids are pre-2019)
+            cid = int(str((it.get('extraInfo') or {}).get('challengeId') or 0) or 0) if str((it.get('extraInfo') or {}).get('challengeId') or '0').isdigit() else 0
+            low = ttl.lower().lstrip('#')
+            if 'tiktok' in low or low.startswith('tt') or time.time() - (cid >> 32) > 30 * 86400: continue
             if ttl.startswith('#'): yield 'tiktok', ttl, float((it.get('extraInfo') or {}).get('views') or 0) / 100   # views >> posts
     d = SS.get('https://lemmy.world/api/v3/post/list?sort=TopDay&limit=30')                  # Lemmy (Reddit-like) top posts today
     for p in ((d or {}).get('posts') or [] if isinstance(d, dict) else []):

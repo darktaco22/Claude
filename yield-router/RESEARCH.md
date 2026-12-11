@@ -3860,3 +3860,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   2. Coin of the day 'abtc' was made at 18:17 from the stale Elon post the 18:20 story-memory fix removed; as a 48h topic it kept
      linking ABTC copies by name (00:24, +180%). Removed 'abtc' and 'teslaera' (leaders, topics, match words, first-seen) from the
      saved state with the trader stopped; trader restarted 00:37. Review 12-13 with the 23:03 surge rule.
+
+## 12-11 01:24 daily review (12-10)
+- Tracker: 20 runs since 12-10 01:00, 0 failed (last 00:15). Trader running; restarted 00:52 after a container restart (state intact:
+  NIO, OREY half, $1,556) and 01:27 for the topic fix below. No module errors in the logs. Decision journal refreshed; what_worked.md
+  12-10 entry (best fast_switch ANT-USDC +$14.91, SPCX-SOL fee farms +$10.46 / +$7.97, NIO +$10.30; worst the unhedged books' switches
+  MU -> SKHY -> ZEC on a red day, -$11.56 to -$14.39 each).
+- Trend finder 12-10: 212 unique runners missed (276 rows), 86 linked by the sweep, 1 real meme buy (OREY, AI wave, dip entry, half
+  sold +31%). Replay of 12-10's runners on $50 (23:03): theme gate +$32.38, no gate +$61.82. Fixes on 12-10/11: story memory 7 days,
+  market-fear backoff, match words, community slang, conjunction stop words, news surge (MrBeast), one everyday word = strict (Tesla
+  Era / 'The Next Apple'), false coins of the day removed. False links on the 40 busiest non-runners: 13/40, every one the topic's own
+  asset or namesake (Coinbase cbBTC, ANT, ZEC, HYPE, NVDAx, QEPE, GMEx, DJT, CLAUDIA, OpenAI, OP_CAT, GTA VI, TRUMP).
+- Topic quality fix (narrative_scan): 8 of the top 40 topics were TikTok Discover hashtags (#tiktokshopholidayhaul,
+  #discoveryourgift, #blackfridayearlyaccess, #ttgostay, #tiktokgothemes, #ttgomademebook, #tiktokshopcollectiblescarnivals,
+  #lewishamiltonchallenge). Discover is a pinned list: 9 hashtags in 10 days, all at a constant 4.5 score since 12-01, 8 of them TikTok's
+  own Shop / GO / Black Friday campaigns; their challenge ids date them 2021-2026 (two are pre-2019 ids); 0 trades or shadows ever came
+  from them. A Discover hashtag now counts only when it is not TikTok's own campaign and was created in the last 30 days (today: none).
+  'reportedly' (topic #26, 3 families: 'Foreign Hackers Reportedly Breached U.S. Cyber Command') and 11 other reporting words
+  (allegedly, apparently, confirmed, announced, revealed ...) joined STOP. Removed the 9 topics and their match words from the saved
+  state; trader restarted 01:27. The freed slots go to the next-ranked real topics.
+- Short-term 12-10: 3 closed, +$2.37 (NIO +$10.30, SLOPCORE -$5.70, FOLD -$2.23); value $1,552 with OREY open; all-time closed -$210.41
+  over 136 trades; banked $557.
+- Long-term: coin books $1,965.27 vs $1,618.70 if each coin had been held from day 1 (+$347; NEET $280.80 vs $225.53, USELESS $196.33
+  vs $158.61); SOL allocator $1,000.58 (flat while SOL is -21% since 12-01); carry book $1,032.31 (+$3.61/day, above $1); operator
+  $847.07 (-$17/day); attention LP ANT: LP $1,077.86 / LP+hedge $1,062.76 / spot $1,015.08, volume 3.8x TVL (stays in); ZEC LP+hedge
+  $1,069.48; bad-news shorts $516.12 (+$21.91 on 12-10); pump shorts $454.96.
