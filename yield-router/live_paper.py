@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'liv
 STATE = os.path.join(OUT, 'live_paper.json'); LOG = os.path.join(OUT, 'live_paper_log.md')
 USDC = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
 FAST_SEC, CHECK_SEC, SCAN_MIN, BUDGET = 30, 120, 20, int(os.environ.get('LIVE_BUDGET', 6600))
-R = dict(capital=1000, weekly_deposit=750, runner_frac=0.10, nar_frac=0.05, fast_frac=0.05, runner_slots=10, runner_usd=100, runner_stop=-0.20, runner_trail=0.10, runner_max_h=72,
+R = dict(capital=1000, weekly_deposit=0,   # owner 12-11: weekly $750 deposit stopped; account reset to $1,000 (S['resets'])
+         runner_frac=0.10, nar_frac=0.05, fast_frac=0.05, runner_slots=10, runner_usd=100, runner_stop=-0.20, runner_trail=0.10, runner_max_h=72,
          nar_slots=5, nar_usd=50, nar_stop=-0.25, nar_max_h=24, tp1=0.25, tp2=0.50, fee_usd=0.05, max_impact=0.05)
 
 
@@ -1608,7 +1609,10 @@ def write_log(S):
     v = value(S); hrs = (now() - S['started']) / 3600; tr = S['trades']; won = [t for t in tr if t['pnl'] > 0]
     L = [f"# Live paper test: short-term trader ($1,000, real Jupiter quotes)", '',
          f"Started {stamp(S['started'])} UTC, running {hrs:.1f} h. Updated {stamp()} UTC.", '',
-         f"**Value ${v:,.2f}** (P&L {v - R['capital'] - S.get('deposited', 0):+,.2f} net of ${S.get('deposited', 0):,.0f} deposits): working ${S['working']:,.2f}, banked ${S['banked']:,.2f}, "
+         *([f"**Since the {stamp(S['base_t'])} reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): "
+            f"value ${v:,.2f}, P&L {v - 1000:+,.2f} ({(v / 1000 - 1) * 100:+.1f}%), closed trades since {sum(1 for t in tr if t['t_out'] >= S['base_t'])} "
+            f"(${sum(t['pnl'] for t in tr if t['t_out'] >= S['base_t']):+,.2f}).", ''] if S.get('base_t') else []),
+         f"**Value ${v:,.2f}** (lifetime P&L {v - R['capital'] - S.get('deposited', 0):+,.2f} net of ${S.get('deposited', 0):,.0f} net deposits): working ${S['working']:,.2f}, banked ${S['banked']:,.2f}, "
          f"{len(S['positions'])} open, lending interest ${S.get('interest', 0):.2f}, vault ${(S.get('vault') or {}).get('usd', 0):,.0f} "
          f"(gain ${(S.get('vault') or {}).get('gain', 0):+.2f}, fees ${(S.get('vault') or {}).get('cost', 0):.2f}). Closed trades {len(tr)}" + (f", won {len(won)} ({len(won) / len(tr) * 100:.0f}%), realized ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + '.',
          f"Market: {S.get('market', '?')}", f"Last scan: {S.get('last_scan_summary', '?')}. Topics: {', '.join(S.get('last_topics', []))}", '',

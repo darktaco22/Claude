@@ -15,7 +15,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   by supply held, not launch count; launchpad bot wallets show thousands of launches), organic buyers,
   holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
 - Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
-- Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 + ~$750 weekly, sizes as % of the
+- Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 (owner 12-11: no deposits, reset to $1,000), sizes as % of the
   account. Report P&L net of deposits. Research books ($1,000 paper each) are measurements, not the budget.
 - Long-term: only legitimate businesses rotate (tokenized stocks, revenue protocols, major chains:
   rotation_universe.json); memes stay with the short-term trader EXCEPT strong-community coins (NEET, USELESS) that
@@ -318,6 +318,17 @@ updates. But clearly if a change isn't working, you should be able to tweak it y
 - 12-11 12:37: partly resumed: trend-watch signals with the coin up >= +50% in the hour buy for real on the shadow rule 'buy 20% under the
   peak, live rule' (-25 / half +25 / rest +50 / 24h; LEAD tw_c1, tw_rule), past the lesson; FRESH still applies (fresh/unknown stories: n=24,
   +10.2%, halves +4.7 / +15.7). Review 12-14 or after 10 real trades. CHANGELOG 12-11 12:37.
+
+## Owner 12-11: short-term account reset to $1,000, no more deposits
+"Stop the 750 weekly deposit, reset shortterm to 1000 so it's easier for me to track. Don't let it interfere with data collected about
+losses or gains though. Keep the account at 1000. Would like us to be able to double that account in the future in about a week if
+possible. Turning 1000 into 2000. About 1000 every week in profit."
+- live_paper R['weekly_deposit'] = 0. At 12-11 16:15 the account (value $1,550.83: working $812.89, banked $608.04, 2 open) was set to
+  $1,000 by a recorded WITHDRAWAL of $550.83 (S['resets'], banked -> 0, working = $1,000 minus open positions). S['deposited'] became the
+  net deposit ($199.17), so lifetime P&L net of deposits (-$199.17) and the book ledger's daily P&L are unchanged. Trades, shadows and
+  learner data are untouched. The log shows 'since the reset' P&L (S['base_t']) and the lifetime line.
+- Goal: $1,000 -> $2,000 in about a week (~$1,000 a week of profit). Report progress against it. Sizes stay evidence-based.
+- The long-term books' weekly deposits (plan.json) are separate; unchanged unless the owner says so.
 
 ## Owner 12-10: the strategy is bull-market PREPARATION, not a bear strategy
 "The whole reason for watching trends is to compare them to past data and trends of previous bull markets. The strategy I want
