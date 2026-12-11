@@ -4196,6 +4196,6 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - A/B (live topics, scratch linker and profile caches, no DexScreener calls): today's 163 missed runners, 117 profiles changed:
   linked 4 -> 10 (OS -> Jensen Huang, z0 -> quantum, 7 -> Anthropic, XCAT / poteto -> Elon wave, Sakura / Jack / pain -> Punch; lost TESLA
   at the 0.6 bar and TOT). Control: 40 top-traded non-runners (6 profiles changed): 3 -> 3, all defensible. Other link() callers keep
-  their inputs; a rich profile built by the sweep is reused for 6h by them. Trader restarted 20:3x.
+  their inputs; a rich profile built by the sweep is reused for 6h by them. Trader restarted 20:12.
 - Pools: SPCX-SOL 2.56x, JUP-SOL 2.37x, PUMP 1.6-1.7x; both 5-min farms in cash under the day lock. Replay today: theme gate +$45.47,
   no gate +$67.43.
