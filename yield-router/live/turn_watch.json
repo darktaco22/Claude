@@ -1,25 +1,25 @@
 {
- "t": 1796995815,
+ "t": 1796996742,
  "market": {
   "BTC": {
-   "px": 46718.0,
-   "prev": 48489.0,
+   "px": 46674.0,
+   "prev": 48047.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1461,
+   "vs_support": 0.145,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1450.1,
-   "prev": 1478.0,
-   "funding": 10.93
+   "px": 1447.4,
+   "prev": 1470.0,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 57.397,
-   "prev": 60.325,
-   "funding": 2.25,
+   "px": 57.168,
+   "prev": 60.161,
+   "funding": 3.15,
    "support": 51.969,
-   "vs_support": 0.1044,
+   "vs_support": 0.1,
    "next": 51.969
   },
   "fng": 5,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.909 (BTC $46,718 vs realized $51,370)"
+   "MVRV 0.909 (BTC $46,674 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.2%/yr"
+   "SOL funding +3.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.40 vs support $51.97 (+10.4%)"
+   "SOL $57.17 vs support $51.97 (+10.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,718.00 vs support $40,761.75 (+14.6%)"
+   "BTC $46,674.00 vs support $40,761.75 (+14.5%)"
   ]
  },
  "news": {
@@ -58,36 +58,13 @@
   "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Crypto ETF Outflows Wipe Out Post-Peak Gains",
-   "google news: SEC Proposes Rule 15c3-6 to Strengthen Bankruptcy Protections for Bitcoin (BTC) Held at US Brokers"
+   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
   ],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
-   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
-   "google news: A Bitcoin Recovery? 'Massive Quantitative Easing' Needed First, Expert Says"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796709063,
-   "mvrv": 0.922,
-   "btc": 47713.0,
-   "sol": 60.044,
-   "fund_btc": 10.95,
-   "fund_sol": 2.41,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796709973,
    "mvrv": 0.919,
@@ -5434,6 +5411,22 @@
    "news": {
     "Capitulation": 4,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796996742,
+   "mvrv": 0.909,
+   "btc": 46674.0,
+   "sol": 57.168,
+   "fund_btc": 10.95,
+   "fund_sol": 3.15,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2
    }
   }
  ]

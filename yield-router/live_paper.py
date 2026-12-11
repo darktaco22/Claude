@@ -204,7 +204,7 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
         k_ = f'{mint}:{int(now() // 3600)}'
         if k_ not in S.setdefault('stale_seen', {}):
             event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old (owner: no buys on stories {FRESH['max_topic_h']}h+ old)")
-            _shadow_stale(S, kind, mint, sym, tags, h)
+            _shadow_stale(S, kind, mint, sym, tags or feat, h)   # audit 13:48: trend-watch / lead calls pass feat only
         S['stale_seen'] = {k: v for k, v in S['stale_seen'].items() if now() - v < 6 * 3600}; S['stale_seen'][k_] = now()
         return
     if mint in S['positions'] or mint in (S.get('pending') or {}): return   # one position per coin (12-03 BUTTHOLE: a pending dip
@@ -305,7 +305,7 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     h = stale_story(S, kind, feat)                 # a dip fill hours after the signal: the story may have aged past fresh
     if h is not None:
         event(S, f"skip {kind} {sym}: story '{(feat or {}).get('topic')}' is {h:.0f}h old at the fill (owner: only fresh stories)")
-        _shadow_stale(S, kind, mint, sym, tags, h); return
+        _shadow_stale(S, kind, mint, sym, tags or feat, h); return
     f = buy_fill(mint, usd)
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
     if f['impact'] > R['max_impact']: event(S, f'skip {sym}: price impact {f["impact"] * 100:.1f}% for ${usd:.0f} (too thin)'); return
@@ -800,7 +800,8 @@ def lead_watch(S):
         if tw_rule:                                    # keep measuring the subset under every variant (tag tw_rule)
             try:
                 import shadow
-                if SH is not None and m not in SH and shadow_room(kind):
+                if SH is not None and m not in SH and shadow_room(kind) and stale_story(S, kind, feat) is None:   # audit 13:48: a stale
+                    # story is skipped in open_pos and shadowed there under its own tag (stale_story), not as a tw_rule signal
                     shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, tw_rule=True)), buy_fill(m, 50))
             except Exception: pass
         open_pos(S, kind, m, w['sym'], size(S, frac * mult), why, feat=feat)

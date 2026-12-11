@@ -4068,3 +4068,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged_park $1,006.40. BRK.Bx attention LP still out (0.0x trading). Hedged attention books green every day (ZEC 9/9, ANT 9/9).
 - Missed today: 82 unique coins; the top three by % are fake-cap launches (NBR '$121M', UOF, UOX); Punch spin-offs (Little Jack, Koji) as in the
   11:03 lab; MOONCAT, Minechy, Alfred no topic.
+
+## 12-11 13:48 audit
+- audit.py: no issues. Last 300 events: no errors or slow loops. Tracker ran 13:13 (no dispatch). Trader running.
+- Code review of the last 24h (OUTCRY prefixes, year-end topic refresh, micro rule, the 12:37 trend-watch rule): one measurement bug in the
+  12:37 change, no money lost. A trend-watch signal on a stale story (6h+) was shadowed with tag tw_rule BEFORE open_pos skipped it as stale,
+  so _shadow_stale could not add it under stale_story and the tw_rule shadows would have mixed in signals that can never be bought. Fixed:
+  the tw_rule shadow is added only when the story is fresh or unknown; stale ones get the stale_story shadow, which now keeps the signal's
+  features (open_pos / _open_now passed `tags`, None on the lead / trend-watch path, so those stale shadows had lost cap, c1, topic).
+  Harness: 8h-old story -> skipped, one shadow with stale_story + the features. Restarted.
+- First real buy on the new rule: Washington (year-end memes, 'the new 67') $78 at 13:41, 22% under its peak; exits -25 / half +25 / +50 / 24h
+  confirmed on the position. It had no tw_rule shadow because the coin was already shadowed as 'fast new' (one shadow per coin).
