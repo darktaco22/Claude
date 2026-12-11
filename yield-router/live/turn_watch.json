@@ -1,36 +1,36 @@
 {
- "t": 1797026122,
+ "t": 1797027088,
  "market": {
   "BTC": {
-   "px": 46744.0,
-   "prev": 47341.0,
+   "px": 46578.0,
+   "prev": 47405.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1468,
+   "vs_support": 0.1427,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1443.9,
-   "prev": 1459.8,
-   "funding": 1.04
+   "px": 1439.0,
+   "prev": 1461.5,
+   "funding": 4.78
   },
   "SOL": {
-   "px": 56.847,
-   "prev": 58.764,
+   "px": 56.826,
+   "prev": 58.849,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0939,
+   "vs_support": 0.0935,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.911
+  "mvrv": 0.908
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $46,744 vs realized $51,310)"
+   "MVRV 0.908 (BTC $46,578 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,19 +46,16 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.85 vs support $51.97 (+9.4%)"
+   "SOL $56.83 vs support $51.97 (+9.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,744.00 vs support $40,761.75 (+14.7%)"
+   "BTC $46,578.00 vs support $40,761.75 (+14.3%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months",
-   "google news: U.S. inflation cools sharply as gasoline prices drop"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
@@ -68,31 +65,11 @@
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
    "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
-   "google news: Can You Lose Money in a 3x Bitcoin or Ethereum ETF Even if Crypto Recovers?",
-   "google news: Hyperliquid or Solana: Which Could Benefit More From a Recovery in Crypto Trading?"
+   "google news: Can You Lose Money in a 3x Bitcoin or Ethereum ETF Even if Crypto Recovers?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796739115,
-   "mvrv": 0.922,
-   "btc": 47641.0,
-   "sol": 59.878,
-   "fund_btc": 10.95,
-   "fund_sol": 9.09,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796740041,
    "mvrv": 0.92,
@@ -5410,6 +5387,23 @@
     "Inflation cooling": 2,
     "Capitulation": 1,
     "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1797027088,
+   "mvrv": 0.908,
+   "btc": 46578.0,
+   "sol": 56.826,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
