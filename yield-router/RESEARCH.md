@@ -4216,3 +4216,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   vs live SOL book $710.72. BRK.Bx: still out, no trading in its pool; nothing to take profit on. Pump shorts $453.98, bad-news shorts $514.92.
 - Crowd phases unchanged: birth 33 / 42% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57% (crowd and late are skipped by FRESH).
 - No code change this cycle: three finder changes went live today (post refresh 17:14, own-post read 18:36, profiles 20:12); measuring them.
+- Replay of today's runners on $50 (21:33 list): theme gate +$14.06 (Punch), no gate +$24.47; most runners have no candle history.
