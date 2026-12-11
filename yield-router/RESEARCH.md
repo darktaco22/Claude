@@ -3939,3 +3939,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (None) still counts as 0% (no block, as before); exits and the pause keep the -5% line; the band only narrows entries. Clean.
 - Slow loops: 11 over 90 s since 12-10 01:00 (worst 127 s, 12-10 15:18); the stop-check gap stayed <= 43 s and no position was open at
   the two today. No fix needed; watch for gaps over 60 s.
+
+## 12-11 05:03 trend lab
+- Scoreboard (05:06): 58 unique missed today (44 since 02:05), about 15 sweep links, no buys since OREY. Replay of today's runner list:
+  theme gate +$32.57 (Super Cat on quantum +$22.59, Quanticular +$9.98), no gate +$28.08. False links 9/40, all the topics' own assets.
+  No pool over 1.5x; both 5-min farms in ANT-SOL. Real long-term books about +$3 to 04:00. Tracker ran 04:41 (fine).
+- The missed list is inflated by fake-cap launches: UOF 'United Oil Fund' now x4 mints showing $21M-$619M caps (+15,665%) and NBR x2,
+  all token-2022 with ~2,000 holders and ~$0.3M liquidity; the safety checks block them whatever their story. A wave of 'fund / reserve'
+  names ran this week (Digital Oil Fund, National Oil Fund, Oil Trust Fund, National Oil Asset Fund +9,086%, Federal Oil Dividend Fund,
+  United States Power Reserve, United Gold Reserve, United Bitcoin Fund); noted for the next lab (a meta, not one story).
+- Tried (not built): World Series of Poker (+885%) has a live story (WSOP Paradise 2026: 35 headlines in 3 days) but only 1 headline
+  spells the full name; the rest say 'WSOP', its ticker. Tested 'a ticker that is the initials of the name, searched as a word' on the
+  44 missed runners of that shape: 13 would link and all 13 are false (COC a local group, DIC and DOF companies, MIM a stock, NYSE,
+  OTF a rapper, RTM Rotterdam, RTS, TOT, USAR, IRL, 'Zesty Estrogenic Coin' ZEC -> Zcash); WSOP itself got 0 on that path. Acronyms
+  collide with everything: not built. live_paper.py unchanged.
