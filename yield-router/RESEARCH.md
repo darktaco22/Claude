@@ -3931,3 +3931,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   with ~2,000 holders claiming $86-121M market caps on $0.3M of liquidity and low organic buying: the safety checks block them whatever
   their story; they inflate the missed list. The rest are $25-230k caps with no story (MOONCAT x3, Teneo, Minechy, Starknet, FIGHT,
   FSD Is Insane!, Bertcoin, The Bitcoin Mascot). No finder change this cycle (the 02:03 lab's test was not kept).
+- Replay of today's runners (finished 03:40): theme gate $0.00, no gate -$0.85 (MOONCAT and AU79 never rose 8% in 5 minutes inside the +150% hour; OpiumBird had no theme at the time; 4 had no candle history).
