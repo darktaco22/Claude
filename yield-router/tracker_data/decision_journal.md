@@ -1,4 +1,4 @@
-# Decision journal (updated 12-11 20:38 UTC)
+# Decision journal (updated 12-11 20:51 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -47,17 +47,17 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +40.37  experiment unhedged: ANT-USDC for 20.6h, fees so far +9.19
+- +40.37  experiment unhedged: ANT-USDC for 20.9h, fees so far +9.19
 - +27.24  operator trades: zone short SOL
-- +18.17  experiment unhedged_multi: ANT-USDC for 19.6h, fees so far +4.31
-- +15.84  experiment spread3: ANT-USDC for 102.6h, fees so far +16.91
-- +6.41  experiment trend_lp: ANT-USDC for 5.6h, fees so far +3.11
-- +5.51  experiment fast_switch: ANT-USDC for 23.6h, fees so far +7.81
-- +0.28  operator hedged: ANT-USDC for 27.6h, fees so far +0.37
-- +0.26  experiment spread3: MU-USDC for 7.6h, fees so far +0.96
-- +0.20  experiment spread3: ANT-USDC for 25.6h, fees so far +0.92
-- +0.03  operator hedged: MU-USDC for 7.6h, fees so far +0.12
-- -0.35  experiment unhedged_multi: cbBTC-USDC for 19.6h, fees so far +0.34
+- +18.17  experiment unhedged_multi: ANT-USDC for 19.9h, fees so far +4.31
+- +15.84  experiment spread3: ANT-USDC for 102.9h, fees so far +16.91
+- +6.41  experiment trend_lp: ANT-USDC for 5.9h, fees so far +3.11
+- +5.51  experiment fast_switch: ANT-USDC for 23.9h, fees so far +7.81
+- +0.28  operator hedged: ANT-USDC for 27.9h, fees so far +0.37
+- +0.26  experiment spread3: MU-USDC for 7.9h, fees so far +0.96
+- +0.20  experiment spread3: ANT-USDC for 25.9h, fees so far +0.92
+- +0.03  operator hedged: MU-USDC for 7.9h, fees so far +0.12
+- -0.35  experiment unhedged_multi: cbBTC-USDC for 19.9h, fees so far +0.34
 
 ## Consistency by book (all days so far)
 
@@ -179,14 +179,14 @@ Return by time held: 2-8h 73x avg -0.15%, <2h 64x avg -0.24%, >8h 80x avg +0.21%
 
 | Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
 |---|---|---|---|---|---|---|---|
-| AI / tech | 36 | 44% | +71.76 | learning | 121 | -7.1% | 34% |
+| AI / tech | 36 | 44% | +71.76 | learning | 122 | -7.3% | 34% |
 | NIO (SOL falling) | 19 | 53% | +49.03 | learning | 2 | +32.9% | 100% |
 | games / film / music | 3 | 67% | +1.85 | learning | 6 | -9.3% | 50% |
 | animals | 1 | 0% | -2.67 | learning | 2 | +30.9% | 100% |
 | no topic | 9 | 33% | -25.50 | avoid | 201 | -5.4% | 33% |
-| viral X post | 13 | 38% | -31.26 | learning | 454 | -8.4% | 36% |
+| viral X post | 13 | 38% | -31.26 | learning | 455 | -8.4% | 36% |
 | news about the coin | 12 | 33% | -41.09 | avoid | 19 | -8.9% | 32% |
-| calendar / holiday | 4 | 0% | -54.93 | learning | 15 | -13.5% | 33% |
+| calendar / holiday | 4 | 0% | -54.93 | learning | 16 | -14.4% | 31% |
 | crypto / finance | 11 | 18% | -81.70 | learning | 33 | +15.2% | 36% |
 | other | 36 | 33% | -92.48 | avoid | 83 | -2.2% | 34% |
 
