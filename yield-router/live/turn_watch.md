@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-11 14:33 UTC)
+# Turnaround watch (updated 2026-12-11 15:06 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.905 (BTC $46,495 vs realized $51,370)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +7.7%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.890 (BTC $45,707 vs realized $51,370)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 5
-- not yet: SOL at or under its near support: SOL $56.78 vs support $51.97 (+9.3%)
-- not yet: BTC at or under its near support: BTC $46,495.00 vs support $40,761.75 (+14.1%)
+- not yet: SOL at or under its near support: SOL $56.02 vs support $51.97 (+7.8%)
+- not yet: BTC at or under its near support: BTC $45,707.00 vs support $40,761.75 (+12.1%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -22,7 +22,7 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Dip buying**: 0
 - **Short squeeze / relief**: 4
   - google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?
-  - google news: Bitcoin’s Rebound to $50,000 Falters as Fed Signals More Hikes
   - google news: A Bitcoin Recovery? 'Massive Quantitative Easing' Needed First, Expert Says
+  - google news: Bitcoin’s Rebound to $50,000 Falters as Fed Signals More Hikes
   - google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?
 - **Bottom talk**: 0
