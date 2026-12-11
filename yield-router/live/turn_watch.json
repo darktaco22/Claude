@@ -1,36 +1,36 @@
 {
- "t": 1797001568,
+ "t": 1797002551,
  "market": {
   "BTC": {
-   "px": 45707.0,
-   "prev": 47870.0,
+   "px": 46128.0,
+   "prev": 47587.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1213,
+   "vs_support": 0.1316,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1412.89,
-   "prev": 1461.6,
-   "funding": -2.81
+   "px": 1425.5,
+   "prev": 1456.3,
+   "funding": 5.08
   },
   "SOL": {
-   "px": 56.025,
-   "prev": 59.659,
+   "px": 56.355,
+   "prev": 59.268,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.078,
+   "vs_support": 0.0844,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.89
+  "mvrv": 0.898
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.890 (BTC $45,707 vs realized $51,370)"
+   "MVRV 0.898 (BTC $46,128 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.02 vs support $51.97 (+7.8%)"
+   "SOL $56.35 vs support $51.97 (+8.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,707.00 vs support $40,761.75 (+12.1%)"
+   "BTC $46,128.00 vs support $40,761.75 (+13.2%)"
   ]
  },
  "news": {
@@ -58,38 +58,18 @@
   "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record",
-   "google news: Crypto ETF Outflows Wipe Out Post-Peak Gains"
+   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
+   "google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?",
    "google news: A Bitcoin Recovery? 'Massive Quantitative Easing' Needed First, Expert Says",
-   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
-   "google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?"
+   "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796714639,
-   "mvrv": 0.914,
-   "btc": 47320.0,
-   "sol": 59.109,
-   "fund_btc": 10.95,
-   "fund_sol": 0.78,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1796715605,
    "mvrv": 0.918,
@@ -5419,6 +5399,23 @@
    ],
    "news": {
     "Capitulation": 3,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797002551,
+   "mvrv": 0.898,
+   "btc": 46128.0,
+   "sol": 56.355,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
     "Short squeeze / relief": 4
    }
   }
