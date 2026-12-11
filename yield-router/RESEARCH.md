@@ -4079,3 +4079,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Harness: 8h-old story -> skipped, one shadow with stale_story + the features. Restarted.
 - First real buy on the new rule: Washington (year-end memes, 'the new 67') $78 at 13:41, 22% under its peak; exits -25 / half +25 / +50 / 24h
   confirmed on the position. It had no tw_rule shadow because the coin was already shadowed as 'fast new' (one shadow per coin).
+
+## 12-11 14:03 trend lab
+- Missed since 11:08: 17 (Koji +3,929%, Pnut, Fuck You Higher, Bitcoin Panic x2, TwoStrangers, QLink, Heartcoin, ...). Linked by the sweep: the Punch
+  wave (Punch up to +11,148%, パンチ, PETA via its launch post on Punch's death, Djungelskog via news on 'Ikea Orangutan', Sakura), PENGUIN on
+  'nietzschean penguin' (year-end), QPANIC / SATGLYPH (quantum), CLAUDIO, STRANGER, GTA6 Coin, Kumar. Replay: theme gate +$0.39, no gate +$7.05.
+- Biggest single miss: Koji (a zoo's baby monkey riding Punch; launch post 'Koji's progress ... the monkey yard'). No news under 'Koji monkey',
+  'Momota monkey', 'Xingxing monkey', 'Little Jack monkey' (Google News 3 days: 0). Tried two linker changes on the same topics (scratch cache):
+  (1) a 'viral zoo animals' wave (fires on punch + penguin): spin-offs 1/5 -> 1/5, nothing linked to it; (2) one prompt line on animal-story
+  spin-offs (another baby animal of the same kind at a zoo, 'the next <name>', its toy or keeper): spin-offs 1/5 -> 1/5, other missed runners
+  6/60 -> 7/60 (Orrery on the AI wave), top-traded non-runners 7/40 -> 6/40. The model gives Koji 0.55 on 'punch' (bar 0.6). Neither kept;
+  theme_linker.py unchanged. Lowering the bar for one coin would let every borderline guess through; not done.
+- My mistake during the test: a stub of the cache loader made link() save a one-entry cache over live/theme_links.json (3,215 entries) at ~14:08.
+  Restored within minutes from the 14:10 copy merged with the new entries (3,162 after the 24h trim). Cost: a few minutes of re-linking.
+  The A/B now points theme_linker.CACHE at a scratch file.
+- False links: 7/40 top-traded non-runners, all defensible. Pools: none spiking (JUP-SOL 1.41x); both 5-min farms in cash after ANT-USDC faded
+  (13:52, $27 traded in the last hour); fast farm +$5.57 today, operator 5-min +$3.89, operator +$1.15 (13:00).
