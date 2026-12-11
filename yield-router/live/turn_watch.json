@@ -1,56 +1,15 @@
 {
- "t": 1797029925,
+ "t": 1797030880,
  "market": {
-  "BTC": {
-   "px": 46801.5,
-   "prev": 46946.0,
-   "funding": 10.95,
-   "support": 40761.75,
-   "vs_support": 0.1482,
-   "next": 40761.75
-  },
-  "ETH": {
-   "px": 1445.7,
-   "prev": 1448.9,
-   "funding": 9.24
-  },
-  "SOL": {
-   "px": 57.153,
-   "prev": 58.166,
-   "funding": 10.95,
-   "support": 51.969,
-   "vs_support": 0.0998,
-   "next": 51.969
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 5,
   "realized": 51310,
-  "realized_date": "2026-12-10",
-  "mvrv": 0.912
+  "realized_date": "2026-12-10"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.912 (BTC $46,802 vs realized $51,310)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 5"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $57.15 vs support $51.97 (+10.0%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $46,801.50 vs support $40,761.75 (+14.8%)"
   ]
  },
  "news": {
@@ -72,24 +31,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796742799,
-   "mvrv": 0.907,
-   "btc": 46863.0,
-   "sol": 59.044,
-   "fund_btc": 10.95,
-   "fund_sol": 8.31,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796743709,
    "mvrv": 0.904,
@@ -5400,6 +5341,23 @@
    "fng": 5,
    "on": [
     "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797030880,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 5,
+   "on": [
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
