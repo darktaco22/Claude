@@ -1,44 +1,44 @@
 {
- "t": 1796972498,
+ "t": 1796974440,
  "market": {
   "BTC": {
-   "px": 46769.0,
-   "prev": 48826.0,
-   "funding": -3.89,
+   "px": 46668.0,
+   "prev": 48549.0,
+   "funding": 0.69,
    "support": 40761.75,
-   "vs_support": 0.1474,
+   "vs_support": 0.1449,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1446.3,
-   "prev": 1486.6,
-   "funding": 8.73
+   "px": 1443.8,
+   "prev": 1484.8,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 57.58,
-   "prev": 60.971,
-   "funding": -5.86,
+   "px": 57.361,
+   "prev": 60.659,
+   "funding": -2.25,
    "support": 51.969,
-   "vs_support": 0.108,
+   "vs_support": 0.1038,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51370,
   "realized_date": "2026-12-09",
-  "mvrv": 0.91
+  "mvrv": 0.908
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.910 (BTC $46,769 vs realized $51,370)"
+   "MVRV 0.908 (BTC $46,668 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -3.9%/yr"
+   "BTC funding +0.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -5.9%/yr"
+   false,
+   "SOL funding -2.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,16 +46,17 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.58 vs support $51.97 (+10.8%)"
+   "SOL $57.36 vs support $51.97 (+10.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,769.00 vs support $40,761.75 (+14.7%)"
+   "BTC $46,668.00 vs support $40,761.75 (+14.5%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
+   "google news: U.S. inflation cools sharply as gasoline prices drop",
    "google news: BTC news: Prices drop to $48K ahead of U.S. inflation report"
   ],
   "Capitulation": [
@@ -66,51 +67,11 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
-   "google news: On the Chain: Bitcoin slides below $47,000 as persistent inflation derails crypto recovery",
-   "google news: Bitcoin Price Falls Below $48,000 Overnight, Losing Its Rebound Above $50,000"
+   "google news: On the Chain: Bitcoin slides below $47,000 as persistent inflation derails crypto recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796686354,
-   "mvrv": 0.926,
-   "btc": 47915.0,
-   "sol": 59.502,
-   "fund_btc": 8.46,
-   "fund_sol": 7.13,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1796687317,
-   "mvrv": 0.919,
-   "btc": 47569.3,
-   "sol": 59.178,
-   "fund_btc": 4.51,
-   "fund_sol": 2.76,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796688247,
    "mvrv": 0.917,
@@ -5455,6 +5416,42 @@
     "Inflation cooling": 1,
     "Capitulation": 3,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1796973474,
+   "mvrv": 0.91,
+   "btc": 46751.0,
+   "sol": 57.565,
+   "fund_btc": 4.09,
+   "fund_sol": -1.08,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1796974440,
+   "mvrv": 0.908,
+   "btc": 46668.0,
+   "sol": 57.361,
+   "fund_btc": 0.69,
+   "fund_sol": -2.25,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
    }
   }
  ]
