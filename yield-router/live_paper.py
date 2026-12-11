@@ -549,7 +549,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 8   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict)
+NEWS_V = 9   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -902,8 +902,10 @@ def news_hits(name, hours=72, strict=False):
             if top < max(2, 0.3 * len(fresh)): fresh = []
             elif strict:                             # lab 12-09 08:03: one dominant story, counted on the headline without its outlet
                 body = [re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0].lower() for t in fresh]
-                c2 = collections.Counter(w for t in body for w in set(re.findall(r'[a-z]{4,}', t)) if w != q and w not in STORY_SKIP
-                                         and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
+                c2 = collections.Counter(w for t in body for w in set(re.findall(r'[a-z]{4,}', t)) if w != q and w not in q.split()
+                                         and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
+                # audit 12-11 01:48: the name's OWN words never count as the shared story (every kept headline has them): since 00:33
+                # multi-word names ('Orange Man') go strict too, and 'orange' in 100% of headlines would have passed the 75% bar
                 outlets = {t.rsplit(' - ', 1)[-1].strip().lower() for t in fresh if ' - ' in t}
                 if len(fresh) < 10 or len(outlets) < 8 or not c2 or c2.most_common(1)[0][1] < 0.75 * len(fresh):
                     # lab 12-10 23:03: or a news SURGE on the name: >= 20 headlines in 24h and >= 3x its daily pace over the 6 days

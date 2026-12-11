@@ -3885,3 +3885,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   vs $158.61); SOL allocator $1,000.58 (flat while SOL is -21% since 12-01); carry book $1,032.31 (+$3.61/day, above $1); operator
   $847.07 (-$17/day); attention LP ANT: LP $1,077.86 / LP+hedge $1,062.76 / spot $1,015.08, volume 3.8x TVL (stays in); ZEC LP+hedge
   $1,069.48; bad-news shorts $516.12 (+$21.91 on 12-10); pump shorts $454.96.
+
+## 12-11 01:48 audit
+- audit.py: no issues. Trader alive (restarted 01:27, again 01:50 for the fix below), tracker ran 01:30 (20 runs since 12-10 01:00, 0
+  failed). Last 300 trader events: no errors. Code since the 22:48 audit: conjunction stop words (22:58), news surge (23:03), one
+  everyday word = strict (00:33), TikTok Discover filter and reporting stop words (01:24). Surge math safe on empty lists (max(1.0, ...)),
+  the 100-item RSS cap only makes it stricter; the TikTok filter drops hashtags with no id (conservative); new stop words only remove
+  words from topics and names.
+- Bug (mine, 00:33): the strict one-story counter skipped the name only when it was one word (w != q). Since 00:33 multi-word names
+  ('Orange Man', 'The Next Apple') also go strict, and their own word is in every kept headline, so with >= 10 headlines from >= 8
+  outlets the 75% bar would have passed by itself (offline test: 'orange' 100% of headlines before, top shared word 10% after). Fix:
+  the name's own words never count as the shared story. Impact $0: no link was made through it (news links since 00:37: ENDGAME
+  'Avengers: Endgame' and GOAT '2027 Year of the Goat', both two-word names on the normal path). NEWS_V 9, news lock v9.
+- Note for the 12-13 review (rule, not bug): MrBeast is still surging (37 headlines in 24h, 3.4x its pace) but no longer links: the
+  base shared-word check (30%) runs before the surge test and the Colosseum story has diluted below it (39% at 23:03).
