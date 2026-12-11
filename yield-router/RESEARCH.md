@@ -4118,3 +4118,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   links with those topics added: no coin linked to them. turn_watch reads BUSINESS through urllib (follows redirects), unaffected. The merger story
   had already left the business section by 15:40, so this alone would not have caught SpaceX.
 - Crowd phases: birth 32 trades 44% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57%.
+
+## 2026-12-11 audit 16:48
+- audit.py: no issues. Last 300 events: no errors. Trader running (restarted 16:16 after the reset); one slow loop at startup only.
+- Code since the 13:48 audit: (1) trend_pulse follow=True (curl -sL -m 30, same 30 s cap as social_scan.get; curl failure gives an empty
+  body, same as before). (2) Short-term reset: book_ledger counts value minus deposited (1,550.83 - 750 = 800.83 before, 1,000 - 199.17 =
+  800.83 after), so the hourly ledger shows no fake loss; the reset line in the log renders (value $994.04, -$5.96 since 16:15, BURNIE and
+  NIO open); cycle_memory targets now use the smaller real book (correct); vault $471 <= working $869. weekly_deposit=0 stops the deposit branch.
+- tw_rule path: the pending BCAT (Bitcoin Cat, topic 'bcat', 1h +212%) carries tw_rule and the rule entry; the 'fresh: False' in trend-watch
+  features is the fixed default, not the story check (stale_story uses topic_first). Clean.
