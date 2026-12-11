@@ -3932,3 +3932,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   their story; they inflate the missed list. The rest are $25-230k caps with no story (MOONCAT x3, Teneo, Minechy, Starknet, FIGHT,
   FSD Is Insane!, Bertcoin, The Bitcoin Mascot). No finder change this cycle (the 02:03 lab's test was not kept).
 - Replay of today's runners (finished 03:40): theme gate $0.00, no gate -$0.85 (MOONCAT and AU79 never rose 8% in 5 minutes inside the +150% hour; OpiumBird had no theme at the time; 4 had no candle history).
+
+## 12-11 04:48 audit
+- audit.py: no issues. Trader alive since the 03:35 restart, tracker ran 04:41. Last 300 trader events and status.md: no errors.
+- Code since the 01:48 audit: only the SOL-crash entry band (carry_variants.SOL_BAND, 03:33). Reviewed: a missing SOL reading
+  (None) still counts as 0% (no block, as before); exits and the pause keep the -5% line; the band only narrows entries. Clean.
+- Slow loops: 11 over 90 s since 12-10 01:00 (worst 127 s, 12-10 15:18); the stop-check gap stayed <= 43 s and no position was open at
+  the two today. No fix needed; watch for gaps over 60 s.
