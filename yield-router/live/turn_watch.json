@@ -1,25 +1,25 @@
 {
- "t": 1797013715,
+ "t": 1797014636,
  "market": {
   "BTC": {
-   "px": 46814.0,
-   "prev": 47521.0,
-   "funding": 8.81,
+   "px": 46785.0,
+   "prev": 47485.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1485,
+   "vs_support": 0.1478,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1443.7,
-   "prev": 1465.0,
-   "funding": 6.22
+   "px": 1445.5,
+   "prev": 1464.5,
+   "funding": 7.2
   },
   "SOL": {
-   "px": 56.831,
-   "prev": 59.106,
+   "px": 56.712,
+   "prev": 59.152,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0936,
+   "vs_support": 0.0913,
    "next": 51.969
   },
   "fng": 5,
@@ -30,11 +30,11 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $46,814 vs realized $51,370)"
+   "MVRV 0.911 (BTC $46,785 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +8.8%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.83 vs support $51.97 (+9.4%)"
+   "SOL $56.71 vs support $51.97 (+9.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,814.00 vs support $40,761.75 (+14.8%)"
+   "BTC $46,785.00 vs support $40,761.75 (+14.8%)"
   ]
  },
  "news": {
@@ -65,27 +65,13 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
+   "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?",
-   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
-   "google news: A Bitcoin Recovery? 'Massive Quantitative Easing' Needed First, Expert Says"
+   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796726886,
-   "mvrv": 0.917,
-   "btc": 47351.0,
-   "sol": 59.679,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {}
-  },
   {
    "t": 1796727843,
    "mvrv": 0.922,
@@ -5404,6 +5390,24 @@
    "btc": 46814.0,
    "sol": 56.831,
    "fund_btc": 8.81,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797014636,
+   "mvrv": 0.911,
+   "btc": 46785.0,
+   "sol": 56.712,
+   "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 5,
    "on": [
