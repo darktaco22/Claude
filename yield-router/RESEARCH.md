@@ -3832,3 +3832,31 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   0 for Saturn, Uranus, Tesla, Netflix, Solana, Nvidia, Pumpchan, BITBUX, DonateGG, Tippin, Calypsocoin, Groktora, cryptoshekel,
   Nyx, Satoshicoin; Callouts 2 (under 3, no link). Busiest non-runners: 0/19 pass. NEWS_V 7 (saved news links re-checked),
   audit news lock v7, trader restarted 23:08. Review 12-13: links it made, their shadows, and any false link in the sweep.
+
+## 12-11 00:33 improvement cycle
+- Trades since 21:33: OREY (AI wave, Peer-to-peer AI inference network) bought 23:20 on the dip ($77, -23% from its peak), half sold
+  00:04 at +31% (+$12.25 banked), rest trailing. NIO open since 12-10 15:00; CATE pending. Short-term trader +$16.44 on 12-10.
+- Tracker ran 00:15 (fine). Shadows: the 4 cap rules in plan.json still QUALIFY (small caps: 20% under the peak +0.8% / +2.2% halves;
+  10% under the peak has a negative half). Replay of 12-11's runners so far (first half hour): theme gate -$3.09, no gate -$11.97.
+- Long-term 12-10 (ledger 12-09 23:00 -> 12-11 00:00): coin books -$31.68, operator -$27.04 (5-min farm -$39.01, hedged in ANT-SOL
+  since 13:03 / 13:15), SOL allocator -$22.81, carry -$5.08: about -$87 (BTC -5%, SOL -4%). Positive: bad-news shorts +$21.91,
+  hedged attention LPs +$7.41 ANT / +$6.02 ZEC, trend_lp +$2.48. BRK.Bx: no position (out since 12-02). ANT-USDC, HYPE-SOL and
+  MU-USDC pay the most now; the 5-min farm's move waits for the 12-13 review (its 4h hold / 24h payback rules decide switches).
+- Crowd phases (unchanged): birth 32 trades 44% won -$49.83, rising 4 / 25% -$20.84, crowd 19 / 21% -$127.95 (skipped since 12-03),
+  late 7 / 57% +$11.18.
+- Missed since 21:33: 53 unique (DonateGG +3,698%, BITCORN +2,397%, SAMSUNG +1,862%, Pixie Club, Thirdcoin, Meme Coin Factory,
+  cryptoshekel, Johnny Solana, Justice For Poppy, FIGHT, Bitcoin Pepe $1.1M, MrBeast's second run before the surge fix): mostly
+  $20-90k caps with no story. Sweep links: TESLA ERA, MCLEAN (don mclean), RIP BLIZZ (viral post), NOVA (viral post), PoE2 (Path of
+  Exile 2 news), Quanticular, QWG, bitchat and HNDL (quantum; bitchat's own bio says post-quantum keys), ABTC, DEPLAY (AI cinema).
+- Two false links found and fixed:
+  1. TESLA ERA +1,139% linked on its X search phrase 'The Next Apple': 4 Apple headlines with 'next' in them ('Apple's robot
+     HomeView may launch next year'); 'next' is a stop word, so the name is ONE everyday word ('apple'), but the one-word guard only
+     covered names written as one word. It then became coin of the day 'teslaera' (theme 'news: the next apple'). Every past news
+     link of this shape: 8 false (Orange Man x4 = a missing man from Orange NSW, Santa Hat 'Girl in Santa Hat walks past', The Boys
+     Club, Just Decided, The Next Apple), 2 real (Rob Run, the game's own news), 1 unclear (Captain X). Fix: a name left with one
+     everyday word goes through the one-word rule (one dominant story or a news surge). After: all 8 false names 0, Rob Run and
+     Captain X 0 (lost); Honey Badger 9, Path of Exile 2 14, Tiger Kumar 25, Nicki Minaj 6, Trump Arch Blocked 3, Muse Charm 15,
+     White Elephant 23, MrBeast 31, PERIJOVE 62 unchanged. NEWS_V 8, news lock v8.
+  2. Coin of the day 'abtc' was made at 18:17 from the stale Elon post the 18:20 story-memory fix removed; as a 48h topic it kept
+     linking ABTC copies by name (00:24, +180%). Removed 'abtc' and 'teslaera' (leaders, topics, match words, first-seen) from the
+     saved state with the trader stopped; trader restarted 00:37. Review 12-13 with the 23:03 surge rule.

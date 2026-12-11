@@ -549,7 +549,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 7   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge)
+NEWS_V = 8   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -867,6 +867,11 @@ def news_hits(name, hours=72, strict=False):
         distinct = [w for w in q.split() if w not in N.STOP and len(w) >= 3 and w not in CT_LINGO]
         if not distinct: return 0, ''                 # 12-10 20:45: 'New Admin' (a coin's X search term, community-takeover slang)
                                                      # matched 4 headlines on a county's new administrator and linked Eisenkot +963%
+        if len(distinct) == 1 and distinct[0] in N.COMMON: strict = True
+        # cycle 12-11 00:33: a name left with ONE everyday word is judged like a one-word name (one dominant story or a news
+        # surge): 'The Next Apple' (Tesla Era +1,139%) matched 4 Apple headlines with 'next' in them; past links of this shape
+        # were 8 false (Orange Man x4 = a missing man from Orange, Santa Hat, The Boys Club, Just Decided, The Next Apple),
+        # Rob Run x2 real (the game's own news; lost), Captain X unclear
     except Exception: pass
     key = q + ('|strict' if strict else '')
     c = NEWS_HITS.get(key)
