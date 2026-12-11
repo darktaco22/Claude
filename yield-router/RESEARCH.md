@@ -4127,3 +4127,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   NIO open); cycle_memory targets now use the smaller real book (correct); vault $471 <= working $869. weekly_deposit=0 stops the deposit branch.
 - tw_rule path: the pending BCAT (Bitcoin Cat, topic 'bcat', 1h +212%) carries tw_rule and the rule entry; the 'fresh: False' in trend-watch
   features is the fixed default, not the story check (stale_story uses topic_first). Clean.
+
+## 2026-12-11 trend lab 17:03
+- Scoreboard: 143 unique missed today, 35 since 14:12, nearly all $20-60k launches with no story. Two had stories: Mavuno the Rhino +975%
+  (12News post + article on a baby rhino at Wildlife World Zoo; at the 14:24 / 14:56 sightings only 1-2 headlines carried both 'Mavuno' and
+  'rhino', the coin-first news check needs 3) and 'greater-fool asset' x3 + FoolCoin (+2,297%; the linked post is a 1,085-follower account
+  pointing at a message in Bitcoin block 979555; no news). Sweep linked 15 runners (Punch wave, BCAT, QPANIC, xQc, AMC).
+- Cause found: narrative_scan.tweet cached every X post at its FIRST reading and never read it again. Coins link posts minutes after they
+  go up, so the viral watch, story memory and the viral learner's 'views tier' all saw launch-minute counts. Missed runners since 12-09
+  (515 coins, 230 linked posts): posts < 72h old at the sighting: 4 viral in our cache, 12 viral now; 96 of 112 posts first read when
+  under 6h old had under half their current views. Examples: @elonmusk's reply behind CNT +652% (18,877 cached -> 1.43M views, 14.9k likes),
+  @clavicular behind CGB +202% (231k / 4,013 likes -> 804k / 7,587), @WatcherGuru behind END THE FED +1,627% (275k / 3,900 -> 410k / 6,234).
+  'Viral now' is an upper bound (measured after the runs); coins seen again 6-22h after the post (CNT, END THE FED, 958CAT, the Hormuz post)
+  would have read near-final counts with a refresh. Three more (W&K 8.6M, FARTCAM 8.0M, AVOIDCAT 3.8M views) were never read at all: the
+  runner sweep does not fetch a runner's own linked post (idea for the next lab; coins linking their own post stay shadow-only anyway).
+- Fix (kept): posts under 6h old are re-read every 15 min, under 48h every hour (age from the post id); a failed re-read keeps the last good
+  reading. Tests on a copy of the cache: CNT's post refreshed 18,877 -> 1,432,719; no second fetch within the interval; posts > 48h untouched;
+  a failed read keeps the old numbers. False links: story_match on 169 currently traded / trending coins with the 9 newly viral posts added
+  to story memory: 3 links before, 3 after. Load: 41 cached posts under 6h, 461 at 6-48h; only posts a scan or watch touches are re-read.
+- Real-money effect: none directly (viral finds stay shadow-only, VIRAL live=False); copies NAMED after a newly viral post can link through
+  story memory, and the viral learner now records the views a post really had. Trader restarted 17:14.
+- Pools: NVDA-USDC 4.35x its 24h fee pace in the US session (SOL-USDC 2.5x, PUMP-USDC 2.3x, MU-USDC 2.2x); both 5-min farms stay in cash
+  under the day lock (correct: our share of NVDA's fees ~$0.16/h vs ~$3.30 round trip).

@@ -464,15 +464,27 @@ def _cache():
     except Exception: return dict(tweets={}, meta={})
 
 
+TWEET_REFRESH = ((6, 900), (48, 3600))   # lab 12-11 17:03: post age under N hours -> read its views / likes again every S seconds
+
+
 def tweet(url, cache):
-    """Text and likes of an X post linked by a coin (free fxtwitter API). Cached."""
+    """Text and likes of an X post linked by a coin (free fxtwitter API). Cached; young posts are re-read (lab 12-11 17:03:
+    the first reading was kept forever, so a post fetched minutes after it went up stayed at its first count: @elonmusk's post
+    behind CNT +652% cached at 18,877 views, 1.43M now; of 183 posts < 72h old linked by missed runners since 12-09, 4 were
+    viral in the cache and 12 are viral now; 96 of 112 posts read when under 6h old had under half their current views)."""
     m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)', url or '')
     if not m: return None
-    tid = m.group(2)
-    if tid not in cache['tweets'] or (cache['tweets'][tid] and 'quote_views' not in cache['tweets'][tid]):
+    tid = m.group(2); w = cache['tweets'].get(tid)
+    try: age_h = (time.time() - ((int(tid) >> 22) + 1288834974657) / 1000) / 3600   # X post ids carry their creation time
+    except Exception: age_h = 1e9
+    every = next((s for h, s in TWEET_REFRESH if age_h < h), None)
+    stale = bool(w) and every is not None and time.time() - (w.get('fetched') or 0) > every
+    if tid not in cache['tweets'] or (w and 'quote_views' not in w) or stale:
         d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
         t = (d or {}).get('tweet') if isinstance(d, dict) else None
-        cache['tweets'][tid] = dict(author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
+        if not t and w:                              # a failed re-read keeps the last good reading (and waits a full interval)
+            w['fetched'] = time.time(); time.sleep(0.3); return w
+        cache['tweets'][tid] = dict(fetched=time.time(), author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
                                     retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at'),
                                     quote_views=(t.get('quote') or {}).get('views') or 0, quote_text=((t.get('quote') or {}).get('text') or '')[:120],
                                     quote_author=((t.get('quote') or {}).get('author') or {}).get('screen_name'),
