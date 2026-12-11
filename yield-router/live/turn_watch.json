@@ -1,40 +1,40 @@
 {
- "t": 1797021306,
+ "t": 1797023221,
  "market": {
   "BTC": {
-   "px": 46525.0,
-   "prev": 47406.0,
-   "funding": -17.25,
+   "px": 46628.0,
+   "prev": 47427.0,
+   "funding": 5.58,
    "support": 40761.75,
-   "vs_support": 0.1414,
+   "vs_support": 0.1439,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1438.0,
-   "prev": 1468.2,
-   "funding": 2.2
+   "px": 1438.6,
+   "prev": 1463.8,
+   "funding": -0.51
   },
   "SOL": {
-   "px": 56.085,
-   "prev": 58.997,
+   "px": 56.298,
+   "prev": 58.852,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0792,
+   "vs_support": 0.0833,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.907
+  "mvrv": 0.909
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.907 (BTC $46,525 vs realized $51,310)"
+   "MVRV 0.909 (BTC $46,628 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   true,
-   "BTC funding -17.2%/yr"
+   false,
+   "BTC funding +5.6%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.09 vs support $51.97 (+7.9%)"
+   "SOL $56.30 vs support $51.97 (+8.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,525.00 vs support $40,761.75 (+14.1%)"
+   "BTC $46,628.00 vs support $40,761.75 (+14.4%)"
   ]
  },
  "news": {
@@ -65,53 +65,13 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
-   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
+   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
    "google news: Hyperliquid or Solana: Which Could Benefit More From a Recovery in Crypto Trading?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796734399,
-   "mvrv": 0.924,
-   "btc": 47715.0,
-   "sol": 59.954,
-   "fund_btc": 10.95,
-   "fund_sol": 10.22,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1796735339,
-   "mvrv": 0.92,
-   "btc": 47505.0,
-   "sol": 59.984,
-   "fund_btc": 10.67,
-   "fund_sol": -1.13,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796736304,
    "mvrv": 0.919,
@@ -5412,6 +5372,43 @@
    "on": [
     "BTC under its realized price (MVRV < 1)",
     "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797022248,
+   "mvrv": 0.907,
+   "btc": 46532.0,
+   "sol": 56.154,
+   "fund_btc": -15.4,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797023221,
+   "mvrv": 0.909,
+   "btc": 46628.0,
+   "sol": 56.298,
+   "fund_btc": 5.58,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
