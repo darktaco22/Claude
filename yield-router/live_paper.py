@@ -566,6 +566,25 @@ def _sweep_ok(S):
     return SM
 
 
+def own_post_story(S, m, t):
+    """Cycle 12-11 18:33: the runner sweep reads the runner's OWN linked X post (Jupiter's twitter field; one cached fxtwitter call).
+    The viral watch only reads coins on Jupiter's 5m/1h lists, so runners from the other lists that link a viral post went unexplained
+    (12-09..11: W&K 8.6M views, FARTCAM 8.0M, AVOIDCAT 3.8M, never read). Same bar (1M views or 5,000 likes) and 72h post-age rule as
+    the viral watch; the link is 'links @...' so it stays shadow-only (viral_own) while VIRAL['live'] is off."""
+    u = t.get('twitter') or ''
+    if not re.search(r'(?:x|twitter)\.com/\w+/status/\d+', u): return None
+    try:
+        import narrative_scan as N
+        c = N._cache(); w = N.tweet(u, c); json.dump(c, open(N.CACHE, 'w'))
+        if not w or not ((w.get('views') or 0) >= VIRAL['min_views'] or (w.get('likes') or 0) >= VIRAL['min_likes']): return None
+        age = _post_age_h(w, now())
+        if age is None or age > VIRAL['max_post_age_h']: return None
+        remember_story(S, dict(w, url=u), m)
+        return story_match(S, m, t)
+    except Exception:
+        return None
+
+
 def _sweep_lead(S, sym, name, c6, topic):
     """Lab 12-10 05:03: a runner the sweep links (+300% in 6h) is a coin of the day AT ONCE, not at the next hourly post-mortem link,
     so its spin-offs match in the next sweep and the 30 s fast watch. 12-10: SHRINCS was linked ~02:00, became a topic only at 04:25,
@@ -623,6 +642,7 @@ def runner_sweep(S):
         if topic: why = f"named after trending topic '{topic}'"
         if not topic:
             v = story_match(S, m, t)
+            if not v: v = own_post_story(S, m, t)
             if v: topic = f"viral story: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
             for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);

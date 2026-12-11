@@ -4149,3 +4149,27 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   story memory, and the viral learner now records the views a post really had. Trader restarted 17:14.
 - Pools: NVDA-USDC 4.35x its 24h fee pace in the US session (SOL-USDC 2.5x, PUMP-USDC 2.3x, MU-USDC 2.2x); both 5-min farms stay in cash
   under the day lock (correct: our share of NVDA's fees ~$0.16/h vs ~$3.30 round trip).
+
+## 2026-12-11 cycle 18:33
+- Trades since 15:33: Washington sold 15:42 (FLAT 2h, -$11.57); BCAT bought 17:04 on the trend-watch rule (1h +212%, $50), stopped 17:17
+  at -32% (-$15.97; a $40k coin fell from +10% to -32% between two 30 s checks; stop was the rule's -25%). Trend-watch rule so far: 3 real
+  trades -$16.14 (パンチ +11.40, Washington -11.57, BCAT -15.97); review at 10 trades / 12-14. Account since the 16:15 reset: $982.05
+  (-$17.95), BURNIE and NIO open (-10%, -7.5%).
+- Missed since the 17:03 lab: 8, all $20-80k launches with no story (Vague Anthem, Q=9, Bitty, Mog Coin, Bagworker, PerpUp, TwoStrangers,
+  predict). Sweep linked PUNCH, NOVA / IMTHEMESS (viral posts), AMC 'A Merry Christmas' +1,326% (linked after its run; no rising signal
+  since), OranMama (liquidity $62, skipped). Replay of today's runners on $50: theme gate +$31.41 (PENGUIN), no gate -$10.00.
+- Edge map: themed fast-watch shadows (34 signals, 27 coins) 'buy 20% under the peak' +4.0% (halves +5.1 / +2.8) with the live exit and
+  +3.8% (+4.8 / +2.8) with the DIP trail exit that real fast buys already use: no change; real fast buys are rare because themed fast
+  signals are (none since 12-10). Segment rules: micro 'all at +15, stop -15', small / large '20% under the peak, live rule', mid
+  '20% under the peak, trail 10%' all still QUALIFY (plan.json unchanged).
+- Changed: runner_sweep reads the runner's OWN linked X post (live_paper.own_post_story: one cached fxtwitter call, the viral watch's bar
+  1M views / 5,000 likes and 72h post age; link 'links @...' so viral_own, shadow-only). Why: the viral watch reads only coins on
+  Jupiter's 5m/1h lists; W&K (8.6M views), FARTCAM (8.0M), AVOIDCAT (3.8M) and MelonCat (67k likes) ran unexplained and their posts were
+  never read. Upper bound since 12-09: 12 of 515 missed runners link a post that is viral now and was < 72h old at the sighting. Tests:
+  Elon's 1.43M-view post -> linked; 12News 4.5k views -> no; viral posts > 72h (FOLD, SNACKNARC now) -> no, nothing stored. False links:
+  the link is the coin's own post; story links on 169 traded / trending coins with these stories added stayed 3 -> 3 (lab 17:03 test).
+  Trader restarted 18:4x.
+- Long-term: operator $855.92 (about +$3 today, hedged farm ANT-USDC + MU-USDC, attention farm in lending under the day lock), carry book
+  $1,039.29 (+$4.05/day), experiments +$0.52 to +$6.58/day, fast farm +$5.58 today. BRK.Bx pool still out (0.0x volume / TVL); no new
+  Berkshire position. SOL $57; SOL-USDC pools 2.5x their pace in the US session.
+- Crowd phases (unchanged): birth 33 trades 42% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57% (crowd/late are already skipped by FRESH).

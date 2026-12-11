@@ -1,6 +1,6 @@
 # Short-term edge map: which setups make money on most DAYS
 
-Updated 2026-12-10 03:25 UTC. Practice trades are scored on a $100 stake per signal; a 'daily earner' is green on >= 60% of >= 4 days and positive in total.
+Updated 2026-12-11 18:34 UTC. Practice trades are scored on a $100 stake per signal; a 'daily earner' is green on >= 60% of >= 4 days and positive in total.
 
 ## Real trades: $ per kind per day
 
@@ -15,38 +15,49 @@ Updated 2026-12-10 03:25 UTC. Practice trades are scored on a $100 stake per sig
 | 12-07 | -9.55 |  |  | +15.89 |  |  | -22.30 |  | -15.96 |
 | 12-08 |  | -16.22 |  | -6.64 | -10.99 |  | -61.67 |  | -95.52 |
 | 12-09 |  | -2.10 | -10.67 |  |  |  |  |  | -12.77 |
-| 12-10 |  |  | -2.23 | +10.30 |  |  |  |  | +8.07 |
-| **total** | **-29.24** | **+2.55** | **+4.03** | **+46.98** | **-24.17** | **-63.05** | **-104.82** | **-36.99** | **-204.71** |
-| green days | 2/7 | 2/6 | 3/7 | 4/8 | 1/3 | 0/2 | 1/7 | 0/2 | |
+| 12-10 |  | -5.70 | -2.23 | +10.30 |  |  |  |  | +2.37 |
+| 12-11 |  |  | +17.51 | +14.34 |  |  | -16.14 |  | +15.71 |
+| **total** | **-29.24** | **-3.15** | **+21.54** | **+61.32** | **-24.17** | **-63.05** | **-120.96** | **-36.99** | **-194.70** |
+| green days | 2/7 | 2/7 | 4/8 | 5/9 | 1/3 | 0/2 | 1/8 | 0/2 | |
 
-## Practice trades by signal kind and variant (661 signals, 9 days)
+## Practice trades by signal kind and variant (945 signals, 11 days)
 
 | Kind | Variant | Signals | Days | Green days | Total $ | Daily earner |
 |---|---|---|---|---|---|---|
-| second wave | stop -35 | 17 | 5 | 4/5 | +66 | YES |
-| fast | buy 20% under the peak, live rule | 129 | 8 | 5/8 | +374 | YES |
-| fast | buy 20% under the peak, trail 10% | 129 | 8 | 5/8 | +322 | YES |
-| second wave | buy 20% under the peak, live rule | 17 | 5 | 3/5 | +140 | YES |
-| second wave | buy 20% under the peak, trail 10% | 17 | 5 | 3/5 | +118 | YES |
-| second wave | live: -25 / half +25 / +50 / 24h | 17 | 5 | 2/5 | -52 |  |
+| fast | buy 20% under the peak, live rule | 163 | 10 | 7/10 | +520 | YES |
+| fast | buy 20% under the peak, trail 10% | 163 | 10 | 7/10 | +331 | YES |
+| narrative | buy 20% under the peak, live rule | 127 | 10 | 7/10 | +158 | YES |
+| second wave | stop -35 | 18 | 6 | 4/6 | +31 | YES |
+| fast | pullback 10% then live rule | 163 | 10 | 6/10 | +71 | YES |
+| fast over cap | live: -25 / half +25 / +50 / 24h | 7 | 2 | 1/2 | -17 |  |
+| fast new | live: -25 / half +25 / +50 / 24h | 53 | 2 | 1/2 | -423 |  |
+| narrative | live: -25 / half +25 / +50 / 24h | 127 | 10 | 4/10 | +439 |  |
+| second wave | live: -25 / half +25 / +50 / 24h | 18 | 6 | 2/6 | -83 |  |
 | top story | live: -25 / half +25 / +50 / 24h | 5 | 3 | 1/3 | -84 |  |
-| narrative | live: -25 / half +25 / +50 / 24h | 61 | 8 | 2/8 | +387 |  |
-| fast | live: -25 / half +25 / +50 / 24h | 129 | 8 | 1/8 | -642 |  |
-| viral | live: -25 / half +25 / +50 / 24h | 334 | 8 | 1/8 | -3,344 |  |
-| trend watch | live: -25 / half +25 / +50 / 24h | 113 | 7 | 0/7 | -1,190 |  |
+| breaking | live: -25 / half +25 / +50 / 24h | 9 | 3 | 1/3 | -111 |  |
+| viral | live: -25 / half +25 / +50 / 24h | 426 | 9 | 2/9 | -3,587 |  |
+| fast | live: -25 / half +25 / +50 / 24h | 163 | 10 | 2/10 | -685 |  |
+| trend watch | live: -25 / half +25 / +50 / 24h | 132 | 8 | 1/8 | -1,220 |  |
 
 ### Daily earners by kind and market-cap tier
 
 | Kind / cap | Variant | Signals | Green days | Total $ |
 |---|---|---|---|---|
+| narrative / small ($100k-1M) | buy 20% under the peak, live rule | 39 | 6/9 | +264 |
+| narrative / micro (<$100k) | live: -25 / half +25 / +50 / 24h | 51 | 4/6 | +260 |
+| fast / small ($100k-1M) | stop -35 | 79 | 6/10 | +240 |
+| fast / micro (<$100k) | stop -35 | 30 | 6/10 | +129 |
+| fast / micro (<$100k) | buy 10% under the peak, live rule | 30 | 6/10 | +122 |
+| narrative / micro (<$100k) | live + sell if flat after 4h | 37 | 4/5 | +119 |
+| trend watch / small ($100k-1M) | stop -35 | 22 | 5/7 | +117 |
 | trend watch / cap ? | buy 10% under the peak, live rule | 10 | 3/4 | +116 |
+| fast / micro (<$100k) | stop -15 | 30 | 6/10 | +115 |
 | trend watch / cap ? | pullback 10% then live rule | 10 | 3/4 | +113 |
-| viral / cap ? | buy 20% under the peak, trail 10% | 63 | 4/6 | +66 |
-| trend watch / small ($100k-1M) | buy 10% under the peak, live rule | 19 | 5/7 | +44 |
-| trend watch / small ($100k-1M) | stop -35 | 19 | 5/7 | +42 |
-| trend watch / mid ($1-10M) | buy 20% under the peak, trail 10% | 4 | 3/4 | +29 |
-| trend watch / small ($100k-1M) | buy 20% under the peak, live rule | 19 | 5/7 | +11 |
-| trend watch / mid ($1-10M) | buy 20% under the peak, live rule | 4 | 3/4 | +4 |
+| trend watch / small ($100k-1M) | stop -15 | 22 | 5/7 | +91 |
+| narrative / micro (<$100k) | live + sell if flat after 8h | 37 | 3/5 | +89 |
+| trend watch / small ($100k-1M) | all at +15, stop -15 | 22 | 5/7 | +89 |
+| fast / micro (<$100k) | live + 1/4 runner after a stop | 29 | 6/9 | +79 |
+| trend watch / small ($100k-1M) | buy 10% under the peak, live rule | 22 | 5/7 | +68 |
 
 ### Walk-forward: only yesterday-proven daily earners vs every signal on the live rule
 
@@ -59,6 +70,8 @@ Updated 2026-12-10 03:25 UTC. Practice trades are scored on a $100 stake per sig
 | 12-05 | +69 (16) | -958 |
 | 12-06 | +34 (16) | -538 |
 | 12-07 | -326 (75) | +3 |
-| 12-08 | -141 (7) | -651 |
-| 12-09 | +0 (0) | -191 |
-| **total** | **-364**, green 2/4 days traded | **-4,907**, green 2/9 |
+| 12-08 | -201 (34) | -802 |
+| 12-09 | +7 (25) | -646 |
+| 12-10 | +298 (18) | -271 |
+| 12-11 | +12 (1) | +50 |
+| **total** | **-108**, green 5/7 days traded | **-5,734**, green 3/11 |
