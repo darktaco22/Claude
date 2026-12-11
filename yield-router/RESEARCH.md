@@ -4183,3 +4183,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   11M-view post (shadow-only), TESLA XMAS +1,343% named after @elonmusk's 7.7M-view post (coin of the day 'teslaxmas').
 - Exits since 16:48: BCAT -32% on a -25% stop and NIO -16% on a -15% stop: price gaps between 30 s checks on a $40k coin and a fast drop,
   not a skipped stop. Clean.
+
+## 2026-12-11 trend lab 20:03
+- Scoreboard: 163 unique missed today, 22 since 17:15, mostly $20-60k launches. Several link a launch post from a small account that
+  QUOTES the real story: Q=9 quotes @GoogleResearch (q-stability conjecture), Crypto Bros quotes Waller ('crypto bros' era 'long gone'),
+  RentCoin quotes a wallstreetbets reply to Pompliano, 7 quotes Cointelegraph on Anthropic's unreleased 'Model 7'.
+- Cause found: theme_linker._profile_fetch takes a coin's website and X links only from DexScreener's info block, which most pump.fun
+  coins don't have: 146 of the 159 cached profiles of today's missed runners had no launch post at all (often just 'Name ($SYM)'), while
+  Jupiter's token data carried an X link for 418 of 515 missed runners since 12-09. The quoted post was never read either.
+- Fix (kept): _profile_fetch(links=...) adds the caller's own X / website fields (the runner sweep passes Jupiter's twitter / website)
+  and, for a launch post that quotes another post, the quoted author / views / text; profile cap 700 -> 900 characters.
+- A/B (live topics, scratch linker and profile caches, no DexScreener calls): today's 163 missed runners, 117 profiles changed:
+  linked 4 -> 10 (OS -> Jensen Huang, z0 -> quantum, 7 -> Anthropic, XCAT / poteto -> Elon wave, Sakura / Jack / pain -> Punch; lost TESLA
+  at the 0.6 bar and TOT). Control: 40 top-traded non-runners (6 profiles changed): 3 -> 3, all defensible. Other link() callers keep
+  their inputs; a rich profile built by the sweep is reused for 6h by them. Trader restarted 20:3x.
+- Pools: SPCX-SOL 2.56x, JUP-SOL 2.37x, PUMP 1.6-1.7x; both 5-min farms in cash under the day lock. Replay today: theme gate +$45.47,
+  no gate +$67.43.

@@ -126,7 +126,7 @@ def _json(url):
 PROFILE_CACHE = os.path.join(HERE, 'live', 'coin_profiles.json'); _PROF = {}
 
 
-def profile(mint, name='', sym=''):
+def profile(mint, name='', sym='', links=()):
     """Lab 12-10 08:03: the richest profile fetched for a coin in the last 24h. A failed site / listing fetch leaves only
     'Name ($SYM)', and on the name alone the linker answers None (tested: SHRINCS, Engrave, LAMPORT -> None twice each with
     the bare name, 'quantum' with the site text). Live, Engrave was asked 6 times since 12-09 14:09 and linked only 3, so it
@@ -138,7 +138,7 @@ def profile(mint, name='', sym=''):
         except Exception: _PROF = {}
     c = _PROF.get(mint)
     if c and ' ; ' in c['p'] and time.time() - c['t'] < 6 * 3600: return c['p']
-    p = _profile_fetch(mint, name, sym)
+    p = _profile_fetch(mint, name, sym, links)
     if c and time.time() - c['t'] < 24 * 3600 and len(c['p']) > len(p): return c['p']
     _PROF[mint] = dict(t=time.time(), p=p)
     return p
@@ -152,15 +152,22 @@ def _save_profiles():
     except Exception: pass
 
 
-def _profile_fetch(mint, name='', sym=''):
-    """Everything the coin says about itself, in under ~600 characters."""
+def _profile_fetch(mint, name='', sym='', links=()):
+    """Everything the coin says about itself, in under ~900 characters. links: the caller's own X / website fields (Jupiter's
+    twitter / website). Lab 12-11 20:03: DexScreener has no info block for most pump.fun coins, so 146 of 159 profiles of today's
+    missed runners had no launch post; Jupiter carried an X link for 418 of 515 missed runners since 12-09. A launch post that
+    quotes another post adds the quoted text (Q=9 quoted @GoogleResearch's announcement; Crypto Bros quoted Waller on 'crypto bros')."""
     d = _json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
     p = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0] if d else {}
     b = p.get('baseToken') or {}; info = p.get('info') or {}
     name, sym = name or b.get('name') or '', sym or b.get('symbol') or ''
     parts = [f'{name} (${sym})']
-    for w in (info.get('websites') or [])[:2]:
-        u = w.get('url') or ''
+    webs = [w.get('url') or '' for w in (info.get('websites') or [])]; socs = [x.get('url') or '' for x in (info.get('socials') or [])]
+    for u in links or ():
+        if not u or not isinstance(u, str): continue
+        (socs if re.search(r'(?:x|twitter)\.com/', u) else webs).append(u)
+    webs, socs = list(dict.fromkeys(webs))[:2], list(dict.fromkeys(socs))[:3]
+    for u in webs:
         if not u.startswith('http') or any(x in u for x in ('x.com', 'twitter.com', 't.me', 'pump.fun')): continue
         page = _get(u, t=6)[:200000]
         if not page and threading.current_thread() is not threading.main_thread():   # lab 12-10: one retry (a slow site left only
@@ -170,17 +177,18 @@ def _profile_fetch(mint, name='', sym=''):
         body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)))
         txt = ' | '.join(x for x in (title and title.group(1), desc and desc.group(1), body[:250]) if x)
         if txt: parts.append('site: ' + html.unescape(re.sub(r'\s+', ' ', txt))[:350])
-    for s in (info.get('socials') or [])[:3]:
-        u = s.get('url') or ''
+    for u in socs:
         m = re.search(r'(?:x|twitter)\.com/([A-Za-z0-9_]+)(?:/status/(\d+))?', u)
         if not m: continue
         if m.group(2):
             t = (_json(f'https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}') or {}).get('tweet') or {}
             if t.get('text'): parts.append(f"launch post by @{m.group(1)} ({t.get('views') or 0} views): {t['text'][:200]}")
+            q = t.get('quote') or {}
+            if q.get('text'): parts.append(f"it quotes @{(q.get('author') or {}).get('screen_name')} ({q.get('views') or 0} views): {q['text'][:180]}")
         else:
             u2 = (_json(f'https://api.fxtwitter.com/{m.group(1)}') or {}).get('user') or {}
             if u2.get('description'): parts.append(f"X @{m.group(1)} bio: {u2['description'][:200]}")
-    return ' ; '.join(parts)[:700]
+    return ' ; '.join(parts)[:900]
 
 
 PROMPT = """You match Solana memecoins to the news, memes and trends they are a play on. Traders launch coins named
@@ -468,7 +476,7 @@ def link(coins, topics, min_conf=0.6):
     names = {t['topic'] if isinstance(t, dict) else t for t in topics}
     for i in range(0, len(todo), 15):
         batch = todo[i:i + 15]
-        for c in batch: c['_p'] = c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])
+        for c in batch: c['_p'] = c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'], (c.get('twitter'), c.get('website')))
         cl = '\n'.join(f"- ${c['sym']}: {c['_p']}" for c in batch)
         try:
             r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],

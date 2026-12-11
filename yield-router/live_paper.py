@@ -683,7 +683,9 @@ def runner_sweep(S):
         def _go(b=batch, tp=tops):
             try:
                 import theme_linker
-                _SWEEP_LINK['res'] = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '') for m, t, r in b], tp)
+                _SWEEP_LINK['res'] = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '', twitter=t.get('twitter'),
+                                                             website=t.get('website')) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
+                # links feed the coin's profile (DexScreener has no info for most pump.fun coins): today's missed runners linked 4 -> 10
             except Exception: _SWEEP_LINK['res'] = {}
             _SWEEP_LINK['todo'] = b
         _SWEEP_LINK['th'] = threading.Thread(target=_go, daemon=True); _SWEEP_LINK['th'].start()
