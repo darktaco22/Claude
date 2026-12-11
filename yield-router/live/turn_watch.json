@@ -1,25 +1,25 @@
 {
- "t": 1797014636,
+ "t": 1797015538,
  "market": {
   "BTC": {
-   "px": 46785.0,
-   "prev": 47485.0,
+   "px": 46776.0,
+   "prev": 47409.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1478,
+   "vs_support": 0.1475,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1445.5,
-   "prev": 1464.5,
-   "funding": 7.2
+   "px": 1444.7,
+   "prev": 1463.1,
+   "funding": 7.25
   },
   "SOL": {
-   "px": 56.712,
-   "prev": 59.152,
+   "px": 56.55,
+   "prev": 59.057,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0913,
+   "vs_support": 0.0881,
    "next": 51.969
   },
   "fng": 5,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $46,785 vs realized $51,370)"
+   "MVRV 0.911 (BTC $46,776 vs realized $51,370)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.71 vs support $51.97 (+9.1%)"
+   "SOL $56.55 vs support $51.97 (+8.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,785.00 vs support $40,761.75 (+14.8%)"
+   "BTC $46,776.00 vs support $40,761.75 (+14.8%)"
   ]
  },
  "news": {
@@ -59,37 +59,19 @@
    "google news: U.S. inflation cools sharply as gasoline prices drop"
   ],
   "Capitulation": [
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
+   "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
-   "google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?",
-   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?"
+   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
+   "google news: Bitcoin dips to $45,620 as oil falls and tech stocks rebound",
+   "google news: Bitcoin's 4-Year Cycle Faces Crucial Test: $40,000 Bottom or 2027 Recovery?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796727843,
-   "mvrv": 0.922,
-   "btc": 47648.0,
-   "sol": 60.0799,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1796728786,
    "mvrv": 0.926,
@@ -5418,6 +5400,24 @@
     "Inflation cooling": 1,
     "Capitulation": 2,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797015538,
+   "mvrv": 0.911,
+   "btc": 46776.0,
+   "sol": 56.55,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
