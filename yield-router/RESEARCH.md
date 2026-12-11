@@ -4001,3 +4001,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Test (linker on/off, same topics40): year-end runners 0/8 -> 4/8 (Punch x2, Meme of the Year x2; Jimothy not on today's
   lists, Persistent Penguin / Spotify Wrapped / Meme King not linked); 60 other missed runners 3 -> 2 links, none to year-end;
   40 top-traded non-runners 8 -> 9, the new one パンチ = Punch the monkey (right). KEPT. Restarted 08:11.
+
+## 12-11 09:33 improvement cycle
+- Trades since 06:33: NIO bought 07:49 ($78, SOL -1% in 15 min), BURNIE 08:27 ($62, low-cap, AI wave via its own 'AI doomer' bio),
+  PENGUIN 09:35 ($78, dip entry -23% from its peak, the year-end topic: 'nihilist penguin'). No sells. Short-term $1,556.47.
+- Books today (ledger to 08:00): operator +$4.09 (hedged farm moved MU-USDC -> ANT-SOL ~07:00, MU's pace 0.14x its 24h), carry
+  +$1.70: the $1 goal met; coin books -$13.73, SOL allocator -$6.94 (SOL -4.5% in 24h); unhedged +$5.33, trend_lp -$11.26,
+  unhedged_multi -$6.54, fast_switch +$1.48. BRK.Bx: no position, no Buffett attention.
+- Both morning fixes are catching: LIANG linked 08:56 by news (the 06:33 slogan strip, 22 articles); the year-end topic linked
+  Punch x4 (+53% to +1,751%), ORANMAMA (Punch's plush), Sakura (a baby in the Punch story), PENGUIN (bought). Only the Punch
+  story's Sakura coin matched 'sakura' so far (no unrelated Sakura coins).
+- Replay (today's runner list with candles, $50 each): theme gate +$0.39 (BITPE +$10.39 on the crypto wave, Punch -$10 stop on
+  12-10), no gate +$13.68 (AU79). Misses: no theme (MOONCAT, bob), never +8% in 5 min (AU79, Poppy).
+- Segment rules: the micro-cap 'pullback 10% then live rule' stopped qualifying (second half -4.64% vs live -4.58%; last 2 days
+  -6.87% vs -0.79%, n=83; half its gain from HEHE). Per the owner's 12-06 rule it is removed; micro now uses the segment's
+  qualifying rule 'all at +15, stop -15' (both halves better than live; last 3 days -2.58% vs -3.68%). Small / mid / large unchanged.
+- Crowd phases unchanged (no new closed trades): birth 32 / 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%.
