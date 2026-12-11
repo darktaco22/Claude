@@ -1,40 +1,40 @@
 {
- "t": 1797018392,
+ "t": 1797019363,
  "market": {
   "BTC": {
-   "px": 46737.0,
-   "prev": 47425.0,
-   "funding": 4.98,
+   "px": 46645.0,
+   "prev": 47483.0,
+   "funding": -9.61,
    "support": 40761.75,
-   "vs_support": 0.1466,
+   "vs_support": 0.1443,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1444.6,
-   "prev": 1470.3,
-   "funding": -0.43
+   "px": 1442.1,
+   "prev": 1471.6,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 56.214,
-   "prev": 59.3,
+   "px": 56.229,
+   "prev": 59.319,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0817,
+   "vs_support": 0.082,
    "next": 51.969
   },
   "fng": 5,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.911
+  "mvrv": 0.909
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $46,737 vs realized $51,310)"
+   "MVRV 0.909 (BTC $46,645 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +5.0%/yr"
+   true,
+   "BTC funding -9.6%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,17 +46,16 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.21 vs support $51.97 (+8.2%)"
+   "SOL $56.23 vs support $51.97 (+8.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,737.00 vs support $40,761.75 (+14.7%)"
+   "BTC $46,645.00 vs support $40,761.75 (+14.4%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months",
    "google news: U.S. inflation cools sharply as gasoline prices drop"
   ],
   "Capitulation": [
@@ -68,30 +67,12 @@
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
    "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
-   "google news: Hyperliquid or Solana: Which Could Benefit More From a Recovery in Crypto Trading?"
+   "google news: Hyperliquid or Solana: Which Could Benefit More From a Recovery in Crypto Trading?",
+   "google news: Bitcoin dips to $45,620 as oil falls and tech stocks rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796731618,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 7,
-   "on": [
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796732525,
    "mvrv": 0.928,
@@ -5417,6 +5398,25 @@
     "Inflation cooling": 2,
     "Capitulation": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797019363,
+   "mvrv": 0.909,
+   "btc": 46645.0,
+   "sol": 56.229,
+   "fund_btc": -9.61,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 6
    }
   }
  ]
