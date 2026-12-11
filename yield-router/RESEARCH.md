@@ -3972,3 +3972,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (Free Palestine, Save America, Pray for Japan, Long Live the King, R.I.P. Pepe...) link 0. NEWS_V 10, lock v10.
 - Shadows: unchanged since 03:33 (buy 20% under the peak +1.0% / both halves; segment rules already set).
 - Crowd phases unchanged: birth 32 trades 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57% (no new trades).
+
+## 12-11 07:48 audit
+- audit.py: 1 MED, 0 HIGH. [fast farm] ANT-SOL re-centred 4 times (research twin, since 12-10 13:03): 15:10, 18:22, 01:11, 07:05,
+  hours apart, on the pool's own price (no quote flapping); cost 4 x 0.15% (~$4.5) vs $3.16 fees, on a SOL -5% day. Not a code
+  bug: re-centres this session were 1-4 a day on USDC and SOL pools alike, and the operator farm in the same pool re-centred twice.
+  Range kept at 3%: the paper model doesn't credit a tight range's higher fee share, so widening would only flatter the
+  numbers. Check stays as it is (logged once per issue).
+- Code since the 04:48 audit: the 06:33 slogan strip (OUTCRY) reviewed: whole-word prefixes only ('Ripple', 'Freedom' untouched),
+  'R.I.P.' alone and stop-word leftovers return 0, the one-word leftover goes strict with its own cache key. Clean.
+- Events: no errors in the last 300; no slow loops since the 06:35 restart. NIO bought 07:49 ($78, impact 1.1%) on SOL -1% in
+  15 min, as designed. Tracker ran 07:06 (no dispatch). Audit clean apart from the explained MED; $0 impact.
