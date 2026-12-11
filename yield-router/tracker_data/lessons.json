@@ -1,5 +1,5 @@
 {
- "updated": 1796948641,
+ "updated": 1796952860,
  "buckets": {
   "spike|story": {
    "n": 29,
@@ -47,12 +47,12 @@
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 14,
-   "avg": -0.0026,
-   "won": 0.29,
+   "n": 15,
+   "avg": -0.0044,
+   "won": 0.27,
    "pools": 8,
    "days": 8,
-   "usd": -43.7,
+   "usd": -73.49,
    "verdict": "avoid"
   }
  },
@@ -87,8 +87,8 @@
   },
   "MU": {
    "LP (unhedged)": {
-    "n": 7,
-    "avg": -0.0085
+    "n": 8,
+    "avg": -0.011
    },
    "ready": false,
    "best": null
@@ -188,9 +188,9 @@
    "avg": -0.0016
   },
   ">8h": {
-   "n": 75,
-   "avg": 0.0033
+   "n": 76,
+   "avg": 0.0029
   }
  },
- "decisions": 202
+ "decisions": 203
 }
