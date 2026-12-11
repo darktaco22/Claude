@@ -1,10 +1,10 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 223.3 h. Updated 12-11 03:34 UTC.
+Started 12-01 20:14 UTC, running 226.3 h. Updated 12-11 06:35 UTC.
 
-**Value $1,556.27** (P&L -193.73 net of $750 deposits): working $979.72, banked $576.56, 0 open, lending interest $0.76, vault $373 (gain $-1.07, fees $1.50). Closed trades 138, won 52 (38%), realized $-184.55.
+**Value $1,556.46** (P&L -193.54 net of $750 deposits): working $979.90, banked $576.57, 0 open, lending interest $0.77, vault $373 (gain $-0.89, fees $1.50). Closed trades 138, won 52 (38%), realized $-184.55.
 Market: SOL $57.91 vs 20-day avg $67.16 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 11 legit coins, market cold; 607 narrative coins, 3 pass. Topics: don mclean, jensen, christmas, dario amodei, benjamin netanyahu, vikings, lady gaga, nvidia, gta 6, quantum
+Last scan: 11 legit coins, market cold; 581 narrative coins, 1 pass. Topics: resident evil, gta 6, armored core, static shock, jensen, lady gaga, don mclean, dario amodei, ace attorney, veronica
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
@@ -44,63 +44,63 @@ Last scan: 11 legit coins, market cold; 607 narrative coins, 3 pass. Topics: don
 
 ## Events
 
-- 12-11 03:22 skip viral X post: Universal High Income (UHI) linked post by @elonmusk 6,678,915 views / 101,905 likes "[named after] What I mean by super intelligence and robotics"; +0% 5m, +2% 1h, mcap $204,289: liquidity $15,328 < $20,429, organic buys 1h $0 (need $4,086, >= sells $0)
-- 12-11 03:22 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +8.6% 5m, +145% 1h, mcap $76,425: lessons say trend watch buys lose
-- 12-11 03:22 skip trend watch #3 'christmas': JIZZMAS2 (JIZZMAS2) narrative 1/3 (linker: Christmas sequel; name and site are Christmas-themed); +10.5% 5m, +-80% 1h, mcap $1,530: liquidity $273 < $5,000, organic buys 1h $85 (need $1,500, >= sells $48)
-- 12-11 03:22 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +10.9% 5m, +71% 1h, mcap $99,503: lessons say trend watch buys lose
-- 12-11 03:22 skip trend watch #9 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +1.2% 5m, +14% 1h, mcap $320,946: liquidity $17,905 < $32,095, organic buys 1h $55 (need $6,419, >= sells $37)
-- 12-11 03:22 skip trend watch #5 'news: 2027 year of the goat': 2027 Year of the Goat (GOAT) narrative 1/3 (10 news articles in 72h on '2027 Year of the Goat': Glenturr); +3.5% 5m, +-16% 1h, mcap $25,004: liquidity $4,323 < $5,000
-- 12-11 03:22 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +2.4% 5m, +29% 1h, mcap $37,229: lessons say trend watch buys lose
-- 12-11 03:22 skip trend watch #8 'gadi eisenkot': New Admin (Eisenkot) narrative 1/3 (named after trending topic 'gadi eisenkot'); +1.8% 5m, +21% 1h, mcap $9,677: liquidity $2,383 < $5,000
-- 12-11 03:23 skip trend watch #8 'gta 6': GTA VI (GTA6) narrative 2/3 (passes every check, linked to 'gta 6'); +0.8% 5m, +11% 1h, mcap $2,234,284: liquidity $36,420
-- 12-11 03:23 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +9.5% 5m, +143% 1h, mcap $74,898: lessons say trend watch buys lose
-- 12-11 03:23 skip trend watch #3 'christmas': JIZZMAS2 (JIZZMAS2) narrative 1/3 (linker: Christmas sequel; name and site are Christmas-themed); +10.5% 5m, +-80% 1h, mcap $1,530: liquidity $273 < $5,000, organic buys 1h $85 (need $1,500, >= sells $48)
-- 12-11 03:23 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +8.5% 5m, +-14% 1h, mcap $21,780: lessons say trend watch buys lose
-- 12-11 03:23 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +14.9% 5m, +72% 1h, mcap $101,867: lessons say trend watch buys lose
-- 12-11 03:23 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +1.0% 5m, +28% 1h, mcap $37,044: lessons say trend watch buys lose
-- 12-11 03:23 skip trend watch #8 'gadi eisenkot': New Admin (Eisenkot) narrative 1/3 (named after trending topic 'gadi eisenkot'); +1.0% 5m, +26% 1h, mcap $9,677: liquidity $2,396 < $5,000
-- 12-11 03:25 skip trend watch #3 'christmas': JIZZMAS2 (JIZZMAS2) narrative 1/3 (linker: Christmas sequel; name and site are Christmas-themed); +8.0% 5m, +-78% 1h, mcap $1,530: liquidity $273 < $5,000, organic buys 1h $55 (need $1,500, >= sells $47)
-- 12-11 03:25 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +25.9% 5m, +-7% 1h, mcap $22,928: lessons say trend watch buys lose
-- 12-11 03:25 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +43.5% 5m, +131% 1h, mcap $130,728: lessons say trend watch buys lose
-- 12-11 03:25 skip trend watch #9 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +3.2% 5m, +40% 1h, mcap $338,267: liquidity $18,417 < $33,827, organic buys 1h $36 (need $6,765, >= sells $37)
-- 12-11 03:25 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +2.3% 5m, +33% 1h, mcap $38,069: lessons say trend watch buys lose
-- 12-11 03:25 skip trend watch #8 'gadi eisenkot': New Admin (Eisenkot) narrative 1/3 (named after trending topic 'gadi eisenkot'); +1.0% 5m, +25% 1h, mcap $9,677: liquidity $2,396 < $5,000
-- 12-11 03:26 pulse: new topic 'justin timberlake' (entertainment news, google news; rising)
-- 12-11 03:26 pulse: new topic 'super bowl' (entertainment news, google news; rising)
-- 12-11 03:26 pulse: new topic 'janet jackson' (entertainment news, google news; rising)
-- 12-11 03:27 skip trend watch #3 'christmas': JIZZMAS2 (JIZZMAS2) narrative 1/3 (linker: Christmas sequel; name and site are Christmas-themed); +8.0% 5m, +-78% 1h, mcap $1,530: liquidity $273 < $5,000, organic buys 1h $55 (need $1,500, >= sells $47)
-- 12-11 03:27 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +10.3% 5m, +-12% 1h, mcap $22,341: lessons say trend watch buys lose
-- 12-11 03:27 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +11.0% 5m, +96% 1h, mcap $109,975: lessons say trend watch buys lose
-- 12-11 03:27 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +2.3% 5m, +33% 1h, mcap $38,069: lessons say trend watch buys lose
-- 12-11 03:28 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +12.6% 5m, +165% 1h, mcap $84,311: lessons say trend watch buys lose
-- 12-11 03:28 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +5.9% 5m, +-15% 1h, mcap $23,063: lessons say trend watch buys lose
-- 12-11 03:28 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +2.8% 5m, +88% 1h, mcap $105,744: lessons say trend watch buys lose
-- 12-11 03:28 skip trend watch #5 'calypso': Calypsocoin (CALYPSO) narrative 1/3 (named after trending topic 'calypso'); +4.3% 5m, +-17% 1h, mcap $23,506: lessons say trend watch buys lose
-- 12-11 03:28 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +15.6% 5m, +56% 1h, mcap $42,817: lessons say trend watch buys lose
-- 12-11 03:29 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +12.5% 5m, +169% 1h, mcap $85,547: lessons say trend watch buys lose
-- 12-11 03:29 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +7.3% 5m, +97% 1h, mcap $111,904: lessons say trend watch buys lose
-- 12-11 03:29 skip trend watch #5 'calypso': Calypsocoin (CALYPSO) narrative 1/3 (named after trending topic 'calypso'); +18.1% 5m, +-9% 1h, mcap $26,312: lessons say trend watch buys lose
-- 12-11 03:29 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +5.5% 5m, +39% 1h, mcap $39,064: lessons say trend watch buys lose
-- 12-11 03:29 skip trend watch #5 'AI wave (artificial intelligence)': nova popstar (NOVA) narrative 1/3 (linker: AI video production agency; rides the AI wave (0.60)); +6.8% 5m, +-27% 1h, mcap $20,141: liquidity $4,566 < $5,000
-- 12-11 03:31 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +21.0% 5m, +184% 1h, mcap $84,449: lessons say trend watch buys lose
-- 12-11 03:31 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +4.2% 5m, +-17% 1h, mcap $23,282: lessons say trend watch buys lose
-- 12-11 03:31 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +3.6% 5m, +110% 1h, mcap $115,179: lessons say trend watch buys lose
-- 12-11 03:31 skip trend watch #5 'calypso': Calypsocoin (CALYPSO) narrative 1/3 (named after trending topic 'calypso'); +9.0% 5m, +-5% 1h, mcap $25,619: lessons say trend watch buys lose
-- 12-11 03:31 skip trend watch #8 'quantum': Quantum Pepe (QEPE) narrative 1/3 (named after trending topic 'quantum'); +5.4% 5m, +41% 1h, mcap $40,035: lessons say trend watch buys lose
-- 12-11 03:31 skip trend watch #5 'AI wave (artificial intelligence)': nova popstar (NOVA) narrative 1/3 (linker: AI video production agency; rides the AI wave (0.60)); +8.0% 5m, +-25% 1h, mcap $20,791: liquidity $4,767 < $5,000
-- 12-11 03:31 skip trend watch #8 'gadi eisenkot': New Admin (Eisenkot) narrative 1/3 (named after trending topic 'gadi eisenkot'); +0.9% 5m, +19% 1h, mcap $9,301: liquidity $2,358 < $5,000
-- 12-11 03:32 pulse: new topic 'britney spears' (entertainment news, google news; rising)
-- 12-11 03:32 runner sweep: linked BADGER +106% 6h (9 news articles in 72h on 'Honey Badger': Rare Daytime Sighting of Elu)
-- 12-11 03:32 launch watch: Quantum Pepe (PEPE) launched 11 min ago, named after #9 'quantum'
-- 12-11 03:32 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Rare Daytime Sight); +5.3% 5m, +52% 1h, mcap $51,662: organic buys 1h $16 (need $1,500, >= sells $0)
-- 12-11 03:32 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +1.0% 5m, +168% 1h, mcap $83,054: lessons say trend watch buys lose
-- 12-11 03:32 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +8.0% 5m, +112% 1h, mcap $118,469: lessons say trend watch buys lose
-- 12-11 03:32 skip trend watch #5 'calypso': Calypsocoin (CALYPSO) narrative 1/3 (named after trending topic 'calypso'); +9.0% 5m, +-5% 1h, mcap $25,619: lessons say trend watch buys lose
-- 12-11 03:32 skip trend watch #9 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +19.5% 5m, +2% 1h, mcap $332,226: liquidity $18,564 < $33,223, organic buys 1h $26 (need $6,645, >= sells $13)
-- 12-11 03:34 scan #542: 11 legit coins, market cold; 607 narrative coins, 3 pass. Topics: don mclean, jensen, christmas, dario amodei, benjamin netanyahu, vikings
-- 12-11 03:34 lead watch (1 coins): GATO (gta 6 #9, narrative 2/3)
-- 12-11 03:34 shadow only, fast new: +6% 5m, +14% 1h, 266.9h old: Toycoin [Christmas charity coin; site and bio reference gifts and Toys for Tots] (TOYS) on 'christmas'
-- 12-11 03:34 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Rare Daytime Sight); +1.8% 5m, +47% 1h, mcap $50,034: organic buys 1h $31 (need $1,500, >= sells $0)
-- 12-11 03:34 skip trend watch #5 'engrave': Engrave (Engrave) narrative 1/3 (named after trending topic 'engrave'); +2.8% 5m, +109% 1h, mcap $115,071: lessons say trend watch buys lose
-- 12-11 03:34 skip trend watch #5 'calypso': Calypsocoin (CALYPSO) narrative 1/3 (named after trending topic 'calypso'); +9.0% 5m, +-5% 1h, mcap $25,619: lessons say trend watch buys lose
-- 12-11 03:34 skip trend watch #9 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +44.2% 5m, +18% 1h, mcap $421,153: liquidity $20,806 < $42,115, organic buys 1h $26 (need $8,423, >= sells $13)
+- 12-11 06:16 scan #549: 11 legit coins, market cold; 581 narrative coins, 1 pass. Topics: resident evil, gta 6, armored core, static shock, jensen, lady gaga
+- 12-11 06:16 lead watch (1 coins): GTA6 (gta 6 #2, narrative 2/3)
+- 12-11 06:16 skip top story #2 'gta 6': GTA VI (GTA6) narrative 2/3 (Named directly after the GTA VI game, a major story, but lac); +0.7% 5m, +8% 1h, mcap $1,426,975: liquidity $29,935
+- 12-11 06:16 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +7.2% 5m, +-6% 1h, mcap $447,884: liquidity $21,504 < $44,788, organic buys 1h $2 (need $8,958, >= sells $123)
+- 12-11 06:16 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +0.2% 5m, +20% 1h, mcap $331,070: liquidity $24,826 < $33,107
+- 12-11 06:16 shadow only, fast over cap: +30% 5m, +177% 1h, 1.5h old: Merkle [3 news articles in 72h: Gracie Merkle helps keep Gopher women undefeated in 84-46 win over Northern Iowa - CBS New] (MERKLE) on 'news: merkle'
+- 12-11 06:18 shadow only, fast new: +6% 5m, +11% 1h, 31.0h old: Quantum Pepe (QEPE) on 'quantum'
+- 12-11 06:18 skip top story #2 'gta 6': GTA VI (GTA6) narrative 2/3 (Named directly after the GTA VI game, a major story, but lac); +0.5% 5m, +5% 1h, mcap $1,401,067: liquidity $29,748
+- 12-11 06:18 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +28.2% 5m, +10% 1h, mcap $45,992: lessons say trend watch buys lose
+- 12-11 06:18 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +9.4% 5m, +4% 1h, mcap $18,695: lessons say trend watch buys lose
+- 12-11 06:18 pulse: new topic 'justin timberlake' (entertainment news, google news; noise)
+- 12-11 06:18 pulse: new topic 'britney spears' (entertainment news, google news; noise)
+- 12-11 06:18 pulse: new topic 'cheated stunted' (entertainment news, google news; noise)
+- 12-11 06:18 pulse: new topic 'spears cheated' (entertainment news, google news; noise)
+- 12-11 06:18 pulse: new topic 'gamestop' (apewisdom, stocktwits, yahoo trending; noise)
+- 12-11 06:19 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +6.5% 5m, +34% 1h, mcap $26,651: liquidity $4,391 < $5,000
+- 12-11 06:19 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +30.8% 5m, +-4% 1h, mcap $46,953: lessons say trend watch buys lose
+- 12-11 06:19 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +10.0% 5m, +5% 1h, mcap $18,730: lessons say trend watch buys lose
+- 12-11 06:21 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +9.2% 5m, +36% 1h, mcap $27,909: liquidity $4,496 < $5,000
+- 12-11 06:21 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +8.9% 5m, +11% 1h, mcap $356,659: liquidity $25,866 < $35,666
+- 12-11 06:21 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +30.0% 5m, +-9% 1h, mcap $47,572: lessons say trend watch buys lose
+- 12-11 06:21 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +7.1% 5m, +2% 1h, mcap $18,224: lessons say trend watch buys lose
+- 12-11 06:22 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +18.7% 5m, +48% 1h, mcap $29,812: liquidity $4,651 < $5,000
+- 12-11 06:22 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +4.9% 5m, +-10% 1h, mcap $460,069: liquidity $21,797 < $46,007, organic buys 1h $2 (need $9,201, >= sells $123)
+- 12-11 06:22 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +11.3% 5m, +13% 1h, mcap $364,498: liquidity $25,885 < $36,450
+- 12-11 06:22 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +51.6% 5m, +9% 1h, mcap $56,169: lessons say trend watch buys lose
+- 12-11 06:23 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +9.2% 5m, +41% 1h, mcap $29,083: liquidity $4,558 < $5,000
+- 12-11 06:23 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +3.5% 5m, +-7% 1h, mcap $455,036: liquidity $21,679 < $45,504, organic buys 1h $3 (need $9,101, >= sells $123)
+- 12-11 06:23 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +11.8% 5m, +13% 1h, mcap $365,619: liquidity $25,881 < $36,562
+- 12-11 06:23 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +28.9% 5m, +7% 1h, mcap $56,987: lessons say trend watch buys lose
+- 12-11 06:25 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +1.1% 5m, +35% 1h, mcap $27,679: liquidity $4,510 < $5,000
+- 12-11 06:25 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +0.7% 5m, +13% 1h, mcap $355,538: liquidity $25,613 < $35,554
+- 12-11 06:25 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +78.0% 5m, +51% 1h, mcap $83,429: lessons say trend watch buys lose
+- 12-11 06:25 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Rare Daytime Sight); +3.3% 5m, +-8% 1h, mcap $41,876: lessons say trend watch buys lose
+- 12-11 06:26 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +24.5% 5m, +30% 1h, mcap $67,230: lessons say trend watch buys lose
+- 12-11 06:26 skip trend watch #5 'AI wave (artificial intelligence)': OpenFace (OPENFACE) narrative 1/3 (linker: Open-source AI archive; rides the AI wave (0.80)); +6.5% 5m, +18% 1h, mcap $71,690: lessons say trend watch buys lose
+- 12-11 06:26 skip trend watch #5 'satoshi': BITBUX (BITBUX) narrative 1/3 (linker: Site hosts Satoshi Nakamoto's correspondence; Satosh); +4.2% 5m, +0% 1h, mcap $18,795: lessons say trend watch buys lose
+- 12-11 06:27 skip top story #2 'gta 6': GTA VI (GTA6) narrative 2/3 (Named directly after the GTA VI game, a major story, but lac); +7.1% 5m, +9% 1h, mcap $1,428,359: liquidity $28,665
+- 12-11 06:27 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +16.5% 5m, +65% 1h, mcap $33,144: liquidity $4,941 < $5,000
+- 12-11 06:27 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +21.0% 5m, +39% 1h, mcap $67,169: lessons say trend watch buys lose
+- 12-11 06:27 skip trend watch #5 'AI wave (artificial intelligence)': OpenFace (OPENFACE) narrative 1/3 (linker: Open-source AI archive; rides the AI wave (0.80)); +5.9% 5m, +18% 1h, mcap $73,178: lessons say trend watch buys lose
+- 12-11 06:29 skip viral X post: 2030 Satoshi (Satoshi) linked post by @desgameshub 1,453,846 views / 2,928 likes "It's 2030. AI runs itself, quantum threatens Bitcoin's crypt"; +0% 5m, +24% 1h, mcap $12,355: viral lessons: these conditions lose
+- 12-11 06:29 runner sweep: linked QEPE +147% 6h (named after trending topic 'quantum'); GROKTORA +6163% 6h (named after trending topic 'groktora')
+- 12-11 06:29 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +14.8% 5m, +63% 1h, mcap $32,103: liquidity $4,908 < $5,000
+- 12-11 06:29 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +9.4% 5m, +1% 1h, mcap $491,617: liquidity $22,594 < $49,162, organic buys 1h $7 (need $9,832, >= sells $123)
+- 12-11 06:29 skip trend watch #5 'shrincs': Shrincs Book (SB) narrative 1/3 (named after trending topic 'shrincs'); +2.0% 5m, +54% 1h, mcap $68,063: lessons say trend watch buys lose
+- 12-11 06:29 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +3.0% 5m, +-11% 1h, mcap $63,929: lessons say trend watch buys lose
+- 12-11 06:30 skip trend watch #14 'quantum': Just a Quantum Guy (QGUY) narrative 1/3 (named after trending topic 'quantum'); +8.7% 5m, +54% 1h, mcap $30,100: liquidity $4,745 < $5,000
+- 12-11 06:30 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +6.9% 5m, +-1% 1h, mcap $479,815: liquidity $22,502 < $47,981, organic buys 1h $7 (need $9,596, >= sells $123)
+- 12-11 06:30 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +0.5% 5m, +16% 1h, mcap $357,372: liquidity $25,711 < $35,737
+- 12-11 06:30 skip trend watch #5 'AI wave (artificial intelligence)': OpenFace (OPENFACE) narrative 1/3 (linker: Open-source AI archive; rides the AI wave (0.80)); +2.8% 5m, +13% 1h, mcap $70,256: lessons say trend watch buys lose
+- 12-11 06:30 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +3.6% 5m, +-13% 1h, mcap $62,715: lessons say trend watch buys lose
+- 12-11 06:31 shadow only, fast new: +11% 5m, +24% 1h, 22.6h old: 2030 Satoshi (Satoshi) on 'satoshi'
+- 12-11 06:31 shadow only, fast new: +5% 5m, +-13% 1h, 370.1h old: Honey Badger [5 news articles in 72h: Rare Daytime Sighting of Elusive Honey Badger in Dudhwa Tiger Reserve - DD India] (BADGER) on 'news: honey badger'
+- 12-11 06:32 skip trend watch #15 'quantum': Quantum Wojak (QWOJAK) narrative 1/3 (named after trending topic 'quantum'); +6.5% 5m, +-1% 1h, mcap $472,966: liquidity $22,159 < $47,297, organic buys 1h $7 (need $9,459, >= sells $123)
+- 12-11 06:32 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +2.8% 5m, +17% 1h, mcap $366,274: liquidity $26,111 < $36,627
+- 12-11 06:32 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Rare Daytime Sight); +4.8% 5m, +-13% 1h, mcap $43,053: lessons say trend watch buys lose
+- 12-11 06:32 skip trend watch #5 'AI wave (artificial intelligence)': neurabook (NEURABOOK) narrative 1/3 (linker: AI agents social network; rides the AI wave (0.70)); +3.6% 5m, +-13% 1h, mcap $62,715: lessons say trend watch buys lose
+- 12-11 06:35 skip trend watch #5 'quanticular': Quanticular (Quanticular) narrative 1/3 (named after trending topic 'quanticular'); +2.2% 5m, +16% 1h, mcap $364,821: liquidity $25,928 < $36,482
+- 12-11 06:35 skip trend watch #5 'news: honey badger': Honey Badger (BADGER) narrative 1/3 (9 news articles in 72h on 'Honey Badger': Rare Daytime Sight); +4.8% 5m, +-13% 1h, mcap $43,053: lessons say trend watch buys lose

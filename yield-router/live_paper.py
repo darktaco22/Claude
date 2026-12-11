@@ -549,7 +549,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 9   # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story)
+NEWS_V = 10  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -845,6 +845,7 @@ CT_LINGO = {'admin', 'admins', 'cto', 'dev', 'devs', 'takeover', 'relaunch', 'mi
                                                      # slang in coin names and X search terms, never a news story on its own
 
 
+OUTCRY = re.compile(r'^(justice (for|4)|rip|r i p|rest in peace|in memory of|pray for|prayers for|remembering|long live|free|save) +')
 def news_hits(name, hours=72, strict=False):
     """Recent news articles about a coin's own name (Google News search, cached 1h). Owner 12-02 (FIONA): stories outside
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
@@ -852,6 +853,11 @@ def news_hits(name, hours=72, strict=False):
     strict (lab 12-09 08:03, runner sweep's single-word names): ONE dominant story: >= 10 headlines from >= 8 outlets and one word in
     >= 75% of them (PERIJOVE: 39 headlines, 'covid' 97%; Saturn 41%, MrBeast 19%, Uranus horoscopes from 4 outlets fail)."""
     q = re.sub(r'[^a-z0-9 ]', ' ', (name or '').lower()).strip()
+    q0 = q; q = OUTCRY.sub('', q).strip() or q0
+    if q != q0 and len(q.split()) == 1: strict = True   # what is left is one word: one dominant story, as for one-word names
+    # cycle 12-11 06:33: memorial / outrage coins ('Justice for Liang Jie Cai' +691% 12-03, +768% 12-05, +95% 12-11) search
+    # the person or animal, not the slogan: headlines say 'subway killing of chef Liang Jie Cai' (22-35 articles), never
+    # 'justice for'. 6 such names in 1,086 missed runners; at their run times only Liang links (Wilbur = a venue, strict -> 0)
     q = ' '.join(w for w in q.split() if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu', 'a', 'an', 'of', 'meme', 'memes', 'memecoin')
                  and len(w) > 1)                     # cycle 12-08 15:33: the 's' of "Jackson's" is no word
     # lab 12-07 11:03: 'A Meme Coin' became 'a meme' and matched 4 headlines about 'a meme coin' (generic words never match alone)

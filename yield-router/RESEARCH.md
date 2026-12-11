@@ -3953,3 +3953,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   44 missed runners of that shape: 13 would link and all 13 are false (COC a local group, DIC and DOF companies, MIM a stock, NYSE,
   OTF a rapper, RTM Rotterdam, RTS, TOT, USAR, IRL, 'Zesty Estrogenic Coin' ZEC -> Zcash); WSOP itself got 0 on that path. Acronyms
   collide with everything: not built. live_paper.py unchanged.
+
+## 12-11 06:33 improvement cycle
+- Trader: relaunched 05:26 (chunk end), restarted 06:35 for the fix below. No buys or sells since OREY 02:02 / NIO 03:01; CATE
+  pending (dip entry). Short-term $1,556.46 (+$4.16 today), banked $576.57. Tracker ran 05:53 (no dispatch).
+- Books today (00:00-05:00 ledger): carry +$1.20, operator +$2.39 (5-min farm +$1.41, ANT-SOL) = the $1 goal met; coin books
+  -$7.25; unhedged +$6.54, trend_lp -$11.27 (the 02:00 forced SOL exit), unhedged_multi -$4.96; attention LP ANT +$5.72;
+  BRK.Bx +$0.01 (no position, no Buffett attention). SOL -5.4% in 24h: the SOL-crash pause is on for the unhedged books.
+- Runners 03:30-06:30: 37 missed, mostly untraded micro caps with no story and two fake-cap launches (UOX "$14M", NBR "$86M").
+  Sweep links: OPENFACE, T37 (Tiger Kumar news), SB, NOVA, Grok, Quanticular, QWOJAK, toshi (Satoshi), QGUY, QEPE, GROKTORA.
+  Fast-watch replay: 6 runners with candles, theme gate $0 / no gate +$40.34 (AU79, Minechy: no story either way).
+- Miss found: 'Justice for Liang Jie Cai' (LIANG, the chef killed in the New York subway) was logged missed again at 03:43
+  (+95% 6h, $190k); it ran +691% on 12-03 and +768% on 12-05 too. news_hits needs every name word in the headline, and
+  headlines never say 'justice for'. Without the slogan: 22 articles now, 35 at the 12-03 run, one story ('subway', 'chef',
+  'killing'). Fix: live_paper.OUTCRY strips 'justice for / rip / rest in peace / in memory of / pray for / remembering /
+  long live / free / save'; one word left = strict. Test: 6 slogan names in 1,086 missed runners -> Liang links, Wilbur
+  (normal test: 12 articles on 'The Wilbur' venue) stays out under strict, the rest have no news; 15 made-up slogan names
+  (Free Palestine, Save America, Pray for Japan, Long Live the King, R.I.P. Pepe...) link 0. NEWS_V 10, lock v10.
+- Shadows: unchanged since 03:33 (buy 20% under the peak +1.0% / both halves; segment rules already set).
+- Crowd phases unchanged: birth 32 trades 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57% (no new trades).
