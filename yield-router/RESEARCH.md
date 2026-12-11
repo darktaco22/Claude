@@ -4173,3 +4173,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $1,039.29 (+$4.05/day), experiments +$0.52 to +$6.58/day, fast farm +$5.58 today. BRK.Bx pool still out (0.0x volume / TVL); no new
   Berkshire position. SOL $57; SOL-USDC pools 2.5x their pace in the US session.
 - Crowd phases (unchanged): birth 33 trades 42% won, rising 5 / 40%, crowd 19 / 21%, late 7 / 57% (crowd/late are already skipped by FRESH).
+
+## 2026-12-11 audit 19:48
+- audit.py: no issues. Last 300 events: no errors; no slow loops since the 18:36 restart. Tracker ran 19:19.
+- Code since 16:48: narrative_scan.tweet refresh (lab 17:03) and live_paper.own_post_story (cycle 18:33). Checked: the post cache is
+  561 kB (load 6 ms, dump 16 ms), so the extra load/dump per unexplained runner is cheap; 80 posts carry a refresh stamp so far; a failed
+  re-read keeps the old reading; a young post whose first read failed (None) is not retried (same as before; minor). own_post_story only
+  remembers posts <= 72h old, so a coin's old origin post cannot seed 'named after' links. First results: XBOBOYCOTT +690% linked via its own
+  11M-view post (shadow-only), TESLA XMAS +1,343% named after @elonmusk's 7.7M-view post (coin of the day 'teslaxmas').
+- Exits since 16:48: BCAT -32% on a -25% stop and NIO -16% on a -15% stop: price gaps between 30 s checks on a $40k coin and a fast drop,
+  not a skipped stop. Clean.
