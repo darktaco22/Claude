@@ -1,20 +1,63 @@
 {
- "t": 1797005394,
+ "t": 1797006327,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 46801.0,
+   "prev": 47587.0,
+   "funding": 10.95,
+   "support": 40761.75,
+   "vs_support": 0.1482,
+   "next": 40761.75
+  },
+  "ETH": {
+   "px": 1444.7,
+   "prev": 1468.4,
+   "funding": 6.25
+  },
+  "SOL": {
+   "px": 57.173,
+   "prev": 59.21,
+   "funding": 10.95,
+   "support": 51.969,
+   "vs_support": 0.1001,
+   "next": 51.969
+  },
   "fng": 5,
   "realized": 51370,
-  "realized_date": "2026-12-09"
+  "realized_date": "2026-12-09",
+  "mvrv": 0.911
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.911 (BTC $46,801 vs realized $51,370)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 5"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $57.17 vs support $51.97 (+10.0%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $46,801.00 vs support $40,761.75 (+14.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil Prices Drop to Lowest Level in Months"
+  ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
    "The Block: Bitcoin long liquidations near $10 billion in Q4, second-highest on record"
@@ -29,24 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796718418,
-   "mvrv": 0.917,
-   "btc": 47447.0,
-   "sol": 59.335,
-   "fund_btc": 8.05,
-   "fund_sol": -2.07,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796719385,
    "mvrv": 0.916,
@@ -5368,6 +5393,24 @@
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797006327,
+   "mvrv": 0.911,
+   "btc": 46801.0,
+   "sol": 57.173,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
     "Capitulation": 2,
     "Short squeeze / relief": 4
    }
