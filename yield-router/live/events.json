@@ -1,10 +1,25 @@
 {
- "t": 1797009960.761652,
+ "t": 1797021365.1129835,
  "events": [
   {
-   "topic": "Gartner infrastructure conference",
-   "event": "Zack Kass keynote in Las Vegas, noon ET",
+   "topic": "Tyson Fury vs Anthony Joshua",
+   "event": "Heavyweight title bout on Netflix in Cardiff",
    "date": "2026-12-11"
+  },
+  {
+   "topic": "Carlos A. Ortiz",
+   "event": "Celebration of life for father killed in crash",
+   "date": "2026-12-13"
+  },
+  {
+   "topic": "Carolyn Crayton",
+   "event": "Celebration of life, Vineville United Methodist Church",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Kida Kira Braveheart",
+   "event": "Celebration of life at Desert Lawn Memorial Park",
+   "date": "2026-12-18"
   }
  ]
 }
