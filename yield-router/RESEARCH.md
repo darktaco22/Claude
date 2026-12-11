@@ -3983,3 +3983,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'R.I.P.' alone and stop-word leftovers return 0, the one-word leftover goes strict with its own cache key. Clean.
 - Events: no errors in the last 300; no slow loops since the 06:35 restart. NIO bought 07:49 ($78, impact 1.1%) on SOL -1% in
   15 min, as designed. Tracker ran 07:06 (no dispatch). Audit clean apart from the explained MED; $0 impact.
+
+## 12-11 08:03 trend lab
+- Scoreboard row 12-11 08:11. 22 missed since 05:06: fake-cap launches (UOF now "$1.5B"), no-story micro caps, Alfred (news =
+  obituaries), Punch The Monkey +653%. Claude AI (+970%, linked 07:02 via 'anthropic') launched 06:20 and rugged (-97%, $1k cap by
+  08:00): the miss saved money. Replay: theme gate -$20 (SC, Quanticular stopped), no gate +$16. False links 9/40, defensible.
+- Pools: SPCX-SOL 2.7x and JUP-SOL above 1.5x their 24h pace; both 5-min farms stay in ANT-SOL (4h hold, 24h payback). Ledger to
+  07:00: operator +$4.86, carry +$1.57 (the $1 goal met), fast farm +$4.93, coin books -$7.90 (SOL -5%).
+- Cause found: the December year-end lists. Google News on 'punch monkey': "Year Ender 2026: ... Punch The Monkey, 7 Memes That
+  Broke The Internet" (News18), "Top 10 Funniest Memes Of 2026" (NDTV), Google Year in Search 2026 (12-09/10). Missed runners named
+  after the year's memes since 12-04: Jimothy Attack Mode +502%, Meme of the Year +708% / +623%, The Persistent Penguin +763%,
+  Spotify Wrapped +1,668%, The Meme King +1,344% (Haaland), パンチ (Punch, $689k), Punch The Monkey +653%.
+- Built theme_linker.yearend_topics: Dec 1 - Jan 7, Bing News (titles + summaries) and Google News titles for 4 year-end queries ->
+  the model lists the memes named (Bing alone missed Punch; Google titles carry it) -> one calendar topic 'year-end memes of 2026'
+  with the names in its headlines, added in link() (cached names only; the refresh runs in scan_fetch's background thread, 12h).
+  Today's list: 67, punch the monkey, ravi kishan, nihilist penguin, mei mei cat, essie world cup curse, sophie cunningham...
+- Test (linker on/off, same topics40): year-end runners 0/8 -> 4/8 (Punch x2, Meme of the Year x2; Jimothy not on today's
+  lists, Persistent Penguin / Spotify Wrapped / Meme King not linked); 60 other missed runners 3 -> 2 links, none to year-end;
+  40 top-traded non-runners 8 -> 9, the new one パンチ = Punch the monkey (right). KEPT. Restarted 08:11.

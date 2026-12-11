@@ -372,6 +372,64 @@ def calendar_topics(t=None):
     return [dict(topic=x, sources=['calendar']) for x in dict.fromkeys(CALENDAR.get(m, []) + CALENDAR.get(m % 12 + 1, []))]
 
 
+YEAREND_CACHE = os.path.join(HERE, 'live', 'yearend_memes.json')
+YEAREND_PROMPT = """These are news headlines and summaries of {year}'s year-end lists (top memes, viral moments, year in search,
+year in review). List the MEMES they name: viral animals, meme characters, catchphrases, internet moments and people famous
+for a meme, short and lowercase, most mentioned first (e.g. 'punch the monkey', 'nihilist penguin', '67'). Only names that
+appear in the text. Leave out generic words (memes, tiktok, google, youtube, india, year, viral, trends), news events,
+films, games, sports results and celebrities who are only in a list of top searches. At most 25.
+
+TEXT:
+{text}
+
+Reply with ONLY a JSON list of strings."""
+
+
+def yearend_topics(t=None, refresh=False):
+    """Lab 12-11 08:03: in December (and the first week of January) the year-end lists ('Top 10 memes of 2026', Google Year in
+    Search, TikTok's year in review) bring the year's memes back, and coins named after them run again: 7 missed runners 12-04..12-11
+    (Jimothy Attack Mode +502%, Meme of the Year +708%, The Persistent Penguin +763%, Spotify Wrapped +1,668%, Punch The Monkey
+    +653%...). One calendar topic whose headlines carry the names the lists mention (Bing News, cached 12h; refresh=True only off the
+    trader's main loop, from the background scan)."""
+    g = time.gmtime(t or time.time())
+    if not (g.tm_mon == 12 or (g.tm_mon == 1 and g.tm_mday <= 7)): return []
+    year = g.tm_year if g.tm_mon == 12 else g.tm_year - 1
+    try: C = json.load(open(YEAREND_CACHE))
+    except Exception: C = {}
+    if refresh and (C.get('year') != year or time.time() - C.get('t', 0) > 12 * 3600):
+        import urllib.parse
+        text = []
+        for q in (f'memes of {year}', f'biggest memes {year}', f'viral moments {year}', f'year ender {year} memes'):
+            x = subprocess.run(['curl', '-sL', '-m', '15', 'https://www.bing.com/news/search?format=rss&q=' + urllib.parse.quote(q)],
+                               capture_output=True, text=True).stdout
+            for ti, d in re.findall(r'<item><title>(.*?)</title>.*?<description>(.*?)</description>', x, re.S):
+                if str(year) in ti + d: text.append(html.unescape(f'{ti} | {d}')[:320])
+            time.sleep(1)                              # Google News titles too (12-11: 'Punch The Monkey, 7 Memes That Broke The Internet')
+            x = subprocess.run(['curl', '-sL', '-m', '15', 'https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q='
+                                + urllib.parse.quote(f'{q} when:14d')], capture_output=True, text=True).stdout
+            text += [html.unescape(ti)[:200] for ti in re.findall(r'<item><title>(.*?)</title>', x) if str(year) in ti]
+            time.sleep(1)
+        text = list(dict.fromkeys(text))[:60]; names = None
+        if len(text) >= 5:
+            try:
+                os.makedirs(ROOM, exist_ok=True)
+                r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
+                                   input=YEAREND_PROMPT.format(year=year, text='\n'.join(f'- {x}' for x in text)), capture_output=True, text=True, cwd=ROOM, timeout=180)
+                txt = json.loads(r.stdout)['result']; names = json.loads(txt[txt.index('['):txt.rindex(']') + 1])
+            except Exception: names = None
+        if names is not None:
+            bad = GENERIC | {'memes', 'tiktok', 'google', 'youtube', 'instagram', 'india', 'year', 'viral', 'trends', str(year)}
+            names = [n.strip().lower() for n in names if isinstance(n, str) and 2 <= len(n.strip()) <= 40 and n.strip().lower() not in bad]
+            C = dict(t=time.time(), year=year, names=list(dict.fromkeys(names))[:25], n_heads=len(text))
+            os.makedirs(os.path.dirname(YEAREND_CACHE), exist_ok=True); json.dump(C, open(YEAREND_CACHE, 'w'))
+    if C.get('year') != year or not C.get('names'): return []
+    nm = ', '.join(C['names']); heads = []
+    while nm and len(heads) < 4:                      # the linker shows an example (80 chars) and up to 4 headlines (90 chars each)
+        cut = nm[:88].rsplit(', ', 1)[0] if len(nm) > 88 else nm; heads.append(cut); nm = nm[len(cut):].lstrip(', ')
+    return [dict(topic=f'year-end memes of {year}', sources=['calendar', 'year-end lists'],
+                 example=f"the year's memes back in the {year} year-end lists", heads=heads)]
+
+
 def _load():
     try: return json.load(open(CACHE))
     except Exception: return {}
@@ -395,6 +453,7 @@ def link(coins, topics, min_conf=0.6):
     """coins: [dict(mint, sym, name)], topics: [dict(topic, sources, example)] or [str]. Returns {mint: (topic, conf, why)}."""
     C = _load(); out = {}; todo = []
     topics = list(topics[:40]) + wave_topics(topics[:40]) + crash_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
+    topics += yearend_topics()                         # lab 12-11 08:03: December year-end lists revive the year's memes (cached names only)
     tkey = hashlib.sha1(json.dumps(sorted(t['topic'] if isinstance(t, dict) else t for t in topics)).encode()).hexdigest()[:10]
     for c in coins:
         k = f"{c['mint']}:{tkey}"

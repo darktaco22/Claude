@@ -1417,6 +1417,9 @@ def scan_fetch():
     s = FS.scan(); rows = {r['mint']: r for r in s['rows']}
     soc = social_scan.scan({m: (r['sym'], r.get('name')) for m, r in rows.items()})
     nar = narrative_scan.scan()
+    try:                     # lab 12-11 08:03: December year-end meme lists (Bing + Google News + one model call, cached 12h), off the main loop
+        import theme_linker as _TL; _TL.yearend_topics(refresh=True)
+    except Exception: pass
     watch = []
     try:                     # owner 12-02 (Warren Currency): the strongest NARRATIVE coins on the top-3 stories, watched every minute
         import theme_linker as TL
