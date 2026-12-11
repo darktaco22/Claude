@@ -209,6 +209,9 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
         return
     if mint in S['positions'] or mint in (S.get('pending') or {}): return   # one position per coin (12-03 BUTTHOLE: a pending dip
     er = seg_entry_rule(tags) if kind == 'narrative' and tags and not S.get('_filling') else None
+    if not er and kind == 'trend watch' and (feat or {}).get('tw_rule') and not S.get('_filling'):   # cycle 12-11 12:33 (see LEAD)
+        import shadow
+        if feat['tw_rule'] in shadow.VARIANTS: er = (f"trend watch 1h >= +{LEAD['tw_c1']:.0f}%", feat['tw_rule'], shadow.VARIANTS[feat['tw_rule']])
     if er:                                             # owner 12-06: the segment's approved entry replaces the entry A/B here
         sg, name, V = er; P = S.setdefault('pending', {})
         if sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
@@ -537,7 +540,7 @@ def viral_views(mint, t):
 # net buyers, normal rug checks for their size. Kind 'top story', 3 slots, 5% size (x1.5 for a 3/3 narrative), -20% stop,
 # 12% trail, 24h, 30 s checks; the learners track the kind.
 LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.0, stop=-0.20, trail=0.12, max_h=24,
-            tw_live=False)   # 12-09 03:45 strong_mult 1.5 -> 1.0: buys on 2/3+ story strength went 1 of 13, -$113.30 (10 coins, 3 days);
+            tw_live=False, tw_c1=50.0, tw_rule='buy 20% under the peak, live rule')   # 12-09 03:45 strong_mult 1.5 -> 1.0: buys on 2/3+ story strength went 1 of 13, -$113.30 (10 coins, 3 days);
                              # the two 3/3 buys at x1.5 lost -$32.44. Story strength is no edge yet, so no size-up (CHANGELOG 12-09 03:45).
                              # cycle 12-09 00:33: trend-watch real buys only where a lesson favours them; the rest are shadow-traded (tag
                              # tw_paused). Real trend watch lost every day since 12-04 (36 trades, 9 won, -$180.83; 59 trades -$104.82 in all)
@@ -768,7 +771,15 @@ def lead_watch(S):
                     strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
         kind = 'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'   # top-story size only for >= 2/3 narratives
         v, mult = short_lesson(S, kind, feat)
-        if v == 'avoid':
+        own = w.get('viral_own') and not VIRAL['live']   # audit 12-09 19:48: a coin linked only by its own viral post is the viral
+                                                         # watch's find; that watch is in shadow mode, so no real buy through here
+        # cycle 12-11 12:33: trend-watch signals already up >= 50% in the hour, bought 20% under their peak with the live exit
+        # (-25 / half +25 / rest +50 / 24h), were the one subset of the lesson-blocked shadows that paid: fresh or unknown story
+        # n=24 (23 coins, 12-03..12-10) +10.2%, halves +4.7 / +15.7, +7.3% without the best coin, 6 of 8 days up (all 69 at any
+        # story age +5.7%, halves +5.1 / +6.3). These buy for real on that exact rule, past the trend-watch lesson; FRESH still applies.
+        tw_rule = kind == 'trend watch' and not own and c1 >= LEAD['tw_c1'] and LEAD.get('tw_rule')
+        if tw_rule: feat['tw_rule'] = tw_rule; mult = 1.0
+        if v == 'avoid' and not tw_rule:
             event(S, f'skip {why}: lessons say {kind} buys lose')
             try:                                       # measure what the learner's skips miss (12-03: q/acc +8,499%, Qoomer
                 import shadow                          # +1,658%, QI, PQB skipped by the coin-age lesson while the story was young)
@@ -776,9 +787,7 @@ def lead_watch(S):
                     shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, lesson_blocked=True)), buy_fill(m, 50))
             except Exception: pass
             continue
-        own = w.get('viral_own') and not VIRAL['live']   # audit 12-09 19:48: a coin linked only by its own viral post is the viral
-                                                         # watch's find; that watch is in shadow mode, so no real buy through here
-        if own or kind == 'trend watch' and not LEAD['tw_live'] and v != 'favour':   # paused (see LEAD): measured, not bought
+        if own or kind == 'trend watch' and not LEAD['tw_live'] and v != 'favour' and not tw_rule:   # paused (see LEAD): measured, not bought
             try:
                 import shadow
                 if SH is not None and m not in SH and shadow_room(kind):
@@ -788,8 +797,14 @@ def lead_watch(S):
             continue
         if sum(1 for p in S['positions'].values() if p['kind'] == kind) >= LEAD['slots']: event(S, f'skip {why}: {kind} slots full'); continue
         frac = LEAD['frac'] * (LEAD['strong_mult'] if w['strength'] >= 3 else 1) if kind == 'top story' else R['nar_frac']
+        if tw_rule:                                    # keep measuring the subset under every variant (tag tw_rule)
+            try:
+                import shadow
+                if SH is not None and m not in SH and shadow_room(kind):
+                    shadow.add(SH, m, dict(sym=w['sym'], kind=kind, tags=dict(feat, tw_rule=True)), buy_fill(m, 50))
+            except Exception: pass
         open_pos(S, kind, m, w['sym'], size(S, frac * mult), why, feat=feat)
-        if m in S['positions']: S['positions'][m].update(stop=LEAD['stop'], trail=LEAD['trail'], max_h=LEAD['max_h'], tp2=None)
+        if m in S['positions'] and not tw_rule: S['positions'][m].update(stop=LEAD['stop'], trail=LEAD['trail'], max_h=LEAD['max_h'], tp2=None)
 
 
 TURN = dict(th=None, notes=[], err=None, t=0)

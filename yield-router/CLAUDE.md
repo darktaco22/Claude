@@ -315,6 +315,9 @@ updates. But clearly if a change isn't working, you should be able to tweak it y
 - 12-09 00:45 (under this approval): trend-watch real buys only when a short-term lesson favours them; the rest are shadow-traded
   (tag tw_paused). It lost every day since 12-04 (36 trades -$181) and every shadow variant loses. Resume when its shadows show a
   variant or subset positive in both halves (>= 20 signals). CHANGELOG 12-09 00:45.
+- 12-11 12:37: partly resumed: trend-watch signals with the coin up >= +50% in the hour buy for real on the shadow rule 'buy 20% under the
+  peak, live rule' (-25 / half +25 / rest +50 / 24h; LEAD tw_c1, tw_rule), past the lesson; FRESH still applies (fresh/unknown stories: n=24,
+  +10.2%, halves +4.7 / +15.7). Review 12-14 or after 10 real trades. CHANGELOG 12-11 12:37.
 
 ## Owner 12-10: the strategy is bull-market PREPARATION, not a bear strategy
 "The whole reason for watching trends is to compare them to past data and trends of previous bull markets. The strategy I want

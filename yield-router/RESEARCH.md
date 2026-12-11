@@ -4047,3 +4047,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   met on paper, thinly (second half +0.2%, days 4 up / 4 down). Coin-of-the-day topics with the same entry: +3.7% (halves -5.2 / +12.2).
 - Pools: SPCX-USDC 3.4x, PUMP-USDC 1.6x their 24h pace; both 5-min farms in ANT-USDC (fast farm left ANT-SOL 09:38, fading).
   Ledger to 10:00: operator +$6.81, carry +$2.07 (goal met), fast farm +$7.76, coin books -$10.44. False links 9/40, defensible.
+
+## 12-11 12:33 improvement cycle
+- Trader: chunk end 11:52 ($1,556.88), relaunched 11:53; restarted 12:37 for the change below ($1,556.74). Since 09:33: NIO sold 10:00
+  (+$19.95 in all: half at +34%, rest trailing stop +19%), PENGUIN 10:37 -$13.96 (1h flat-exit arm), BURNIE (low-cap, AI wave) open at -9%.
+  Coins of the day: PETA (Punch the snow monkey's death, +1,390% 6h) 12:15, qpanic (quantum) 12:37. Tracker ran 11:58 (no dispatch).
+- Replay of the fast watch on today's runners: theme gate +$0.39, no gate +$0.55 (about even; Punch via the year-end topic stopped -20%).
+- Segments: unchanged in plan.json. Small caps: '20% under the peak, live rule' still QUALIFIES (halves +1.3 / +1.4); '10% under the peak' now has
+  the higher average (+1.6%) but a first half of +0.1%, so no switch. Micro 'all at +15, stop -15' still qualifies.
+- CHANGE (CHANGELOG 12-11 12:37): trend-watch signals with the coin up >= +50% in the hour buy for real on 'buy 20% under the peak, live rule'.
+  Finished trend-watch shadows (131, all lesson-blocked) by 1h move at the signal, entry 20% under the peak, live exit:
+  under 0% -12.3% (n=19), 0..20% -13.2% (31), 20..50% -4.2% (12), 50..100% +5.7% (28), 100..200% +7.6% (24), over 200% +3.2% (17).
+  Restricted to fresh or unknown stories (what FRESH lets through): >= +50% n=24, 23 coins, +10.2%, halves +4.7 / +15.7, +7.3% without TOYS,
+  6 of 8 days up; without the quantum wave n=18 +17.7%. Same entry with a 10% trail (the default dip exit): -0.3%; real trend-watch dip buys
+  with that exit and >= +50%: 6 trades -$9.87. So the exit is part of the rule. Harness-tested: signal -> pending with the rule, fill at -21%
+  -> stop -25 / tp1 +25 half / tp2 +50 / no trail / 24h; a stale story (8h) is still skipped; signals without the rule keep the old path.
+- Crowd phases (unchanged): birth 32 trades 44% won, rising 4 / 25%, crowd 19 / 21%, late 7 / 57%.
+- Long-term (status 11:00): operator $856.86 (today +$1.29, $1 met), carry book $1,034.82 (+$3.68/day, today +$2.51), experiments unhedged
+  $1,060.69, fast_switch $1,028.14, trend_lp $1,024.55 (now NVDA-USDC on 'jensen'), spread3 $1,018.10, unhedged_multi $1,018.66,
+  unhedged_park $1,006.40. BRK.Bx attention LP still out (0.0x trading). Hedged attention books green every day (ZEC 9/9, ANT 9/9).
+- Missed today: 82 unique coins; the top three by % are fake-cap launches (NBR '$121M', UOF, UOX); Punch spin-offs (Little Jack, Koji) as in the
+  11:03 lab; MOONCAT, Minechy, Alfred no topic.

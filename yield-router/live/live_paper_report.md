@@ -1,21 +1,17 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 229.4 h. Updated 12-11 09:37 UTC.
+Started 12-01 20:14 UTC, running 232.4 h. Updated 12-11 12:36 UTC.
 
-**Value $1,548.71** (P&L -201.29 net of $750 deposits): working $762.25, banked $576.58, 3 open, lending interest $0.78, vault $373 (gain $-0.85, fees $1.50). Closed trades 138, won 52 (38%), realized $-184.55.
+**Value $1,556.74** (P&L -193.26 net of $750 deposits): working $904.04, banked $596.54, 1 open, lending interest $0.79, vault $373 (gain $-0.59, fees $1.50). Closed trades 140, won 53 (38%), realized $-178.56.
 Market: SOL $56.78 vs 20-day avg $67.04 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 17 legit coins, market cold; 671 narrative coins, 6 pass. Topics: gta 6, christmas, jensen, armored core, bioshock, palestine, lady gaga, dario amodei, coinbase, quantum
+Last scan: 13 legit coins, market cold; 616 narrative coins, 2 pass. Topics: armored core, don mclean, trump, bioshock, palestine, jensen, lady gaga, gta 6, coinbase, anthropic
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-11 07:49 | $78 | +4.5% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($57. |
-| BURNIE | lowcap | 12-11 08:27 | $62 | -10.2% | low-cap news 'AI wave (artificial intelligence)': Burnie Senders [Bio  |
-| PENGUIN | narrative | 12-11 09:35 | $78 | -6.2% | topic 'year-end memes of 2026' (meaning (0.7): Nietzschean penguin is  |
+| BURNIE | lowcap | 12-11 08:27 | $62 | -9.5% | low-cap news 'AI wave (artificial intelligence)': Burnie Senders [Bio  |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| BRO | trend watch | 1.47h | $-12.07 | stop-loss -28% |
-| s/acc | trend watch | 0.16h | $-10.58 | stop-loss -36% |
 | LAURA | trend watch | 0.1h | $+13.52 | trailing stop +24% |
 | LAURA | trend watch | 0.17h | $+34.55 | trailing stop +41% |
 | NIO | nio | 12.0h | $+0.66 | time limit 12h |
@@ -44,66 +40,71 @@ Last scan: 17 legit coins, market cold; 671 narrative coins, 6 pass. Topics: gta
 | SLOPCORE | lowcap | 24.01h | $-5.70 | time limit 24h |
 | OREY | narrative | 2.69h | $+31.47 | +50% second target |
 | NIO | nio | 12.01h | $-5.61 | time limit 12h |
+| NIO | nio | 2.19h | $+19.95 | trailing stop +19% |
+| PENGUIN | narrative | 1.03h | $-13.96 | flat after 1h (-18%, best +0%) |
 
 ## Events
 
-- 12-11 09:21 skip trend watch #5 'year-end memes of 2026': オランママ (ORANMAMA) narrative 1/3 (linker: Fan account posts Punch the monkey videos, a 2026 ye); +4.6% 5m, +36% 1h, mcap $30,008: lessons say trend watch buys lose
-- 12-11 09:21 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +19.4% 5m, +200% 1h, mcap $70,660: lessons say trend watch buys lose
-- 12-11 09:21 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a 2026 year-end meme (); +5.1% 5m, +54% 1h, mcap $5,459,146: lessons say trend watch buys lose
-- 12-11 09:22 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +3.2% 5m, +23% 1h, mcap $35,736: organic buys 1h $1 (need $1,500, >= sells $1), creator holds 82% of supply
-- 12-11 09:22 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +25.8% 5m, +122% 1h, mcap $147,391: liquidity $12,245 < $14,739, organic buys 1h $2,420 (need $2,948, >= sells $1,729)
-- 12-11 09:22 skip trend watch #5 'year-end memes of 2026': Nietzschean Penguin (PENGUIN) narrative 1/3 (linker: Nietzschean penguin riffs on the 'nihilist penguin' ); +10.4% 5m, +121% 1h, mcap $565,441: lessons say trend watch buys lose
-- 12-11 09:22 skip trend watch #5 'punch': Justice for Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +16.6% 5m, +190% 1h, mcap $4,521: liquidity $1,191 < $5,000, organic buys 1h $6 (need $1,500, >= sells $7)
-- 12-11 09:22 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +23.2% 5m, +101% 1h, mcap $63,636: lessons say trend watch buys lose
-- 12-11 09:22 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a 2026 year-end meme (); +11.3% 5m, +18% 1h, mcap $5,357,422: lessons say trend watch buys lose
-- 12-11 09:24 skip narrative GATO: story 'gta 6' is 42h old (owner: no buys on stories 6h+ old)
-- 12-11 09:24 WATCH narrative PENGUIN (rule cap:small ($100k-1M): buy 20% under the peak, live rule): signal at 0.000613249, buy 20% under its peak within 12h - topic 'year-end memes of 2026' (meaning (0.7): Nietzschean penguin is a play on the viral 'nihilist penguin' meme)
-- 12-11 09:24 scan #557: 17 legit coins, market cold; 671 narrative coins, 6 pass. Topics: gta 6, christmas, jensen, armored core, bioshock, palestine
-- 12-11 09:24 lead watch (2 coins): GATO (gta 6 #1, narrative 2/3), GTA6 (gta 6 #1, narrative 2/3)
-- 12-11 09:24 launch watch: GTA6 Coin (GTA6 Coin) launched 10 min ago, named after #1 'gta 6'
-- 12-11 09:24 skip trend watch #8 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +1.2% 5m, +22% 1h, mcap $35,757: organic buys 1h $1 (need $1,500, >= sells $1), creator holds 82% of supply
-- 12-11 09:24 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +9.6% 5m, +97% 1h, mcap $130,906: liquidity $11,597 < $13,091, organic buys 1h $2,539 (need $2,618, >= sells $1,762)
-- 12-11 09:24 skip trend watch #5 'year-end memes of 2026': Nietzschean Penguin (PENGUIN) narrative 1/3 (linker: Nietzschean penguin riffs on the 'nihilist penguin' ); +22.9% 5m, +145% 1h, mcap $627,621: lessons say trend watch buys lose
-- 12-11 09:24 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +4.0% 5m, +149% 1h, mcap $65,029: lessons say trend watch buys lose
-- 12-11 09:24 pulse: new topic 'microsoft' (apewisdom, x trends; rising)
-- 12-11 09:24 pulse: new topic 'super bowl' (entertainment news, google news; noise)
-- 12-11 09:24 pulse: new topic 'treated unfairly' (entertainment news, google news; rising)
-- 12-11 09:24 pulse: new topic 'jackson defends' (entertainment news, google news; rising)
-- 12-11 09:24 pulse: new topic 'janet jackson' (entertainment news, google news; noise)
-- 12-11 09:24 pulse: new topic 'defends justin' (entertainment news, google news; rising)
-- 12-11 09:24 pulse: new topic 'gamestop' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-11 09:27 skip viral X post: Super Intelligent Beauty (SIB) linked post by @tetsuoai 9,661,624 views / 8,562 likes "hello, world"; +5% 5m, +3% 1h, mcap $61,790: organic buys 1h $0 (need $1,500, >= sells $0), post is 62 days old (not news now)
-- 12-11 09:27 skip trend watch #5 'year-end memes of 2026': Nietzschean Penguin (PENGUIN) narrative 1/3 (linker: Nietzschean penguin riffs on the 'nihilist penguin' ); +19.8% 5m, +160% 1h, mcap $666,834: lessons say trend watch buys lose
-- 12-11 09:27 shadow only, fast new: +6% 5m, +40% 1h, 672.5h old: サクラ (Sakura) on 'sakura'
-- 12-11 09:28 shadow only (quoted viral) Elonmas (Elonmas): linked post quotes a 43,073,203-view post "Every child in America will receive two SpaceX sha"; mcap $35,696
-- 12-11 09:28 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +18.2% 5m, +132% 1h, mcap $154,005: liquidity $12,512 < $15,401, organic buys 1h $2,540 (need $3,080, >= sells $1,782)
-- 12-11 09:28 skip trend watch #5 'year-end memes of 2026': Nietzschean Penguin (PENGUIN) narrative 1/3 (linker: Nietzschean penguin riffs on the 'nihilist penguin' ); +11.5% 5m, +168% 1h, mcap $687,898: lessons say trend watch buys lose
-- 12-11 09:28 skip trend watch #5 'punch': Justice for Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +0.7% 5m, +94% 1h, mcap $4,356: liquidity $1,160 < $5,000, organic buys 1h $6 (need $1,500, >= sells $7)
-- 12-11 09:28 skip trend watch #5 'year-end memes of 2026': オランママ (ORANMAMA) narrative 1/3 (linker: Fan account posts Punch the monkey videos, a 2026 ye); +2.5% 5m, +13% 1h, mcap $27,918: lessons say trend watch buys lose
-- 12-11 09:31 skip viral X post: OPSEC Squirrel (OPSEC) linked post by @ottoeatsplywood 486,565 views / 26,574 likes "%appdata%"; +5% 5m, +19% 1h, mcap $28,791: organic buys 1h $0 (need $1,500, >= sells $0), post is 8 days old (not news now)
-- 12-11 09:31 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +22.1% 5m, +150% 1h, mcap $166,063: liquidity $13,322 < $16,606, organic buys 1h $2,643 (need $3,321, >= sells $1,782)
-- 12-11 09:31 skip trend watch #5 'year-end memes of 2026': Nietzschean Penguin (PENGUIN) narrative 1/3 (linker: Nietzschean penguin riffs on the 'nihilist penguin' ); +8.0% 5m, +151% 1h, mcap $659,206: lessons say trend watch buys lose
-- 12-11 09:31 skip trend watch #5 'punch': Justice for Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +40.9% 5m, +172% 1h, mcap $5,660: liquidity $1,444 < $5,000, top holders 35%, organic buys 1h $6 (need $1,500, >= sells $7)
-- 12-11 09:32 tracker watchdog: last run 73 min ago, dispatched
-- 12-11 09:32 launch watch: GTA6 Coin (GTA6 Coin) launched 10 min ago, named after #1 'gta 6'
-- 12-11 09:32 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +8.2% 5m, +158% 1h, mcap $171,197: liquidity $13,514 < $17,120, organic buys 1h $2,643 (need $3,424, >= sells $1,782)
-- 12-11 09:32 skip trend watch #5 'punch': Justice for Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +41.1% 5m, +75% 1h, mcap $5,231: liquidity $1,350 < $5,000, top holders 35%, organic buys 1h $6 (need $1,500, >= sells $7)
-- 12-11 09:32 skip trend watch #5 'year-end memes of 2026': オランママ (ORANMAMA) narrative 1/3 (linker: Fan account posts Punch the monkey videos, a 2026 ye); +2.3% 5m, +12% 1h, mcap $27,637: lessons say trend watch buys lose
-- 12-11 09:34 skip viral X post: The Loyal Dog (Karabaş) linked post by @bpthaber 171,148 views / 6,706 likes "Samsun'da sahibinin vefatının ardından cenazesine katılan Ka"; +226% 5m, +316% 1h, mcap $32,360: liquidity $4,809 < $5,000, top holders 37%, organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +226%, net buyers 85, 1h +316%)
-- 12-11 09:34 skip viral X post: Artcoin (Artcoin) linked post by @Polymarket 1,530,903 views / 2,843 likes "JUST IN: Leopold Aschenbrenner declares the Mona Lisa may be"; +2% 5m, +3% 1h, mcap $12,716: organic buys 1h $0 (need $1,500, >= sells $26), post is 13 days old (not news now)
-- 12-11 09:34 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +1.9% 5m, +151% 1h, mcap $166,712: liquidity $13,140 < $16,671, organic buys 1h $2,667 (need $3,334, >= sells $1,782)
-- 12-11 09:34 skip trend watch #5 'punch': Justice for Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +14.8% 5m, +87% 1h, mcap $5,714: liquidity $1,471 < $5,000, top holders 36%, organic buys 1h $6 (need $1,500, >= sells $7)
-- 12-11 09:34 skip trend watch #5 'year-end memes of 2026': オランママ (ORANMAMA) narrative 1/3 (linker: Fan account posts Punch the monkey videos, a 2026 ye); +3.9% 5m, +21% 1h, mcap $27,369: lessons say trend watch buys lose
-- 12-11 09:34 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +3.5% 5m, +-0% 1h, mcap $55,031: lessons say trend watch buys lose
-- 12-11 09:34 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a 2026 year-end meme (); +10.2% 5m, +28% 1h, mcap $5,572,621: lessons say trend watch buys lose
-- 12-11 09:35 skip viral X post: Universal High Income (UHI) linked post by @elonmusk 6,678,915 views / 101,905 likes "[named after] What I mean by super intelligence and robotics"; +2% 5m, +5% 1h, mcap $226,239: liquidity $16,067 < $22,624, organic buys 1h $0 (need $4,525, >= sells $0)
-- 12-11 09:35 skip trend watch #5 'year-end memes of 2026': オランママ (ORANMAMA) narrative 1/3 (linker: Fan account posts Punch the monkey videos, a 2026 ye); +5.8% 5m, +22% 1h, mcap $28,568: lessons say trend watch buys lose
-- 12-11 09:35 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +9.1% 5m, +5% 1h, mcap $56,665: lessons say trend watch buys lose
-- 12-11 09:35 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a 2026 year-end meme (); +13.1% 5m, +23% 1h, mcap $5,603,332: lessons say trend watch buys lose
-- 12-11 09:35 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a viral 2026 meme on t); +36.4% 5m, +-80% 1h, mcap $9,492: liquidity $2,820 < $5,000
-- 12-11 09:35 BUY narrative PENGUIN $78 at 0.000543683 (impact 3.08%) - topic 'year-end memes of 2026' (meaning (0.7): Nietzschean penguin is a play on the viral 'nihilist penguin' meme) [dip entry: -23% from its peak, -14% vs the signal] [rule cap:small ($100k-1M): buy 20% under the peak, live rule]
-- 12-11 09:36 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +0.1% 5m, +157% 1h, mcap $170,604: liquidity $13,166 < $17,060, organic buys 1h $2,906 (need $3,412, >= sells $1,782)
-- 12-11 09:36 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +19.5% 5m, +103% 1h, mcap $140,547: lessons say trend watch buys lose
-- 12-11 09:36 skip trend watch #5 'year-end memes of 2026': サクラ (Sakura) narrative 1/3 (linker: Launch post names baby from Punch the monkey meme st); +9.6% 5m, +-3% 1h, mcap $58,392: lessons say trend watch buys lose
-- 12-11 09:36 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a 2026 year-end meme (); +14.3% 5m, +38% 1h, mcap $5,577,035: lessons say trend watch buys lose
-- 12-11 09:36 skip trend watch #5 'year-end memes of 2026': パンチ (Punch) narrative 1/3 (linker: Named after Punch the monkey, a viral 2026 meme on t); +32.9% 5m, +-81% 1h, mcap $9,309: liquidity $2,830 < $5,000
+- 12-11 12:26 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +20.3% 5m, +-32% 1h, mcap $130,988: lessons say trend watch buys lose
+- 12-11 12:28 scan #565: 13 legit coins, market cold; 616 narrative coins, 2 pass. Topics: armored core, don mclean, trump, bioshock, palestine, jensen
+- 12-11 12:28 lead watch (1 coins): Punch (punch #15, narrative 2/3)
+- 12-11 12:28 shadow only (quoted viral) パンチ (Punch): linked post quotes a 11,917,534-view post "https://youtu.be/sOp_B79pn2s
+
+【お知らせ】
+市川市動植物園で飼育されて"; mcap $334,370
+- 12-11 12:28 skip viral X post: The Prompter (xQc) linked post by @poteto 779,698 views / 14,021 likes "generational prompter"; +66% 5m, +66% 1h, mcap $29,006: liquidity $4,416 < $5,000, top holders 75%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-11 12:28 launch watch: OG Trump Dividends Fund (OGTDF) launched 27 min ago, named after #3 'trump'
+- 12-11 12:28 launch watch: Calypso Amodei (Calypso) launched 25 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Calypso Amodei (Calypso) launched 25 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Calyiro Amodei (Calyiro) launched 23 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Dario Amodei (DARIO) launched 23 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Calypso Amodei (Calypso) launched 22 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Dario Amoneigh (Amoneigh) launched 22 min ago, named after #10 'anthropic'
+- 12-11 12:28 launch watch: Stallio Amodei (Stallio) launched 20 min ago, named after #10 'anthropic'
+- 12-11 12:28 skip trend watch #5 'punch': Rip Punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +29.7% 5m, +8% 1h, mcap $41,097: lessons say trend watch buys lose
+- 12-11 12:28 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +1.6% 5m, +21% 1h, mcap $135,379: liquidity $12,547 < $13,538
+- 12-11 12:28 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +24.2% 5m, +66% 1h, mcap $128,298: liquidity $10,713 < $12,830, top holders 37%, organic buys 1h $0 (need $2,566, >= sells $0)
+- 12-11 12:28 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +8.3% 5m, +-38% 1h, mcap $128,194: lessons say trend watch buys lose
+- 12-11 12:30 skip viral X post: 2030 Satoshi (Satoshi) linked post by @desgameshub 1,453,846 views / 2,928 likes "It's 2030. AI runs itself, quantum threatens Bitcoin's crypt"; +0% 5m, +16% 1h, mcap $16,589: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +0%, net buyers 1, 1h +16%)
+- 12-11 12:30 skip trend watch #15 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +3.5% 5m, +-1% 1h, mcap $4,527,612: lessons say trend watch buys lose
+- 12-11 12:30 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +8.3% 5m, +19% 1h, mcap $140,698: liquidity $12,801 < $14,070
+- 12-11 12:30 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +24.7% 5m, +66% 1h, mcap $136,695: liquidity $11,096 < $13,669, top holders 37%, organic buys 1h $0 (need $2,734, >= sells $0)
+- 12-11 12:30 skip trend watch #5 'punch': パンチ (Punch) narrative 1/3 (named after trending topic 'punch'); +14.2% 5m, +176% 1h, mcap $321,405: liquidity $18,115 < $32,141
+- 12-11 12:30 pulse: new topic 'microsoft' (apewisdom, x trends; noise)
+- 12-11 12:30 pulse: new topic 'republic remake' (google news, youtube trending; fading)
+- 12-11 12:30 pulse: new topic 'wars knights' (google news, youtube trending; noise)
+- 12-11 12:30 pulse: new topic 'mcbride's former' (entertainment news, google news; rising)
+- 12-11 12:30 pulse: new topic 'wants settlement' (entertainment news, google news; rising)
+- 12-11 12:30 pulse: new topic 'chi mcbride's' (entertainment news, google news; rising)
+- 12-11 12:30 pulse: new topic 'former manager' (entertainment news, google news; rising)
+- 12-11 12:30 pulse: new topic 'manager wants' (entertainment news, google news; rising)
+- 12-11 12:30 pulse: new topic 'acceptance speech' (entertainment news, google news; noise)
+- 12-11 12:30 pulse: new topic 'microsoft responds' (entertainment news, google news; rising)
+- 12-11 12:31 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +1.1% 5m, +6% 1h, mcap $134,438: liquidity $12,644 < $13,444
+- 12-11 12:31 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +15.3% 5m, +61% 1h, mcap $133,601: liquidity $10,944 < $13,360, top holders 37%, organic buys 1h $0 (need $2,672, >= sells $0)
+- 12-11 12:32 shadow only, fast new: +5% 5m, +-6% 1h, 37.3h old: Quantum Pepe (QEPE) on 'quantum'
+- 12-11 12:32 launch watch: OFFICIAL TRUMP  (TRUMP) launched 10 min ago, named after #3 'trump'
+- 12-11 12:32 skip trend watch #10 'anthropic': Calypso Amodei (Calypso) narrative 1/3 (new pump.fun launch 'Calypso Amodei' named after 'amodei'); +2.7% 5m, +12% 1h, mcap $4,547: liquidity $4,047 < $5,000, organic buys 1h $1,023 (need $1,500, >= sells $1,015)
+- 12-11 12:32 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +5.4% 5m, +7% 1h, mcap $138,432: liquidity $12,841 < $13,843
+- 12-11 12:32 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +5.7% 5m, +-31% 1h, mcap $141,471: lessons say trend watch buys lose
+- 12-11 12:34 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +3.2% 5m, +-27% 1h, mcap $174,622: lessons say trend watch buys lose
+- 12-11 12:34 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +4.7% 5m, +11% 1h, mcap $138,429: liquidity $12,844 < $13,843
+- 12-11 12:34 skip trend watch #9 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +0.2% 5m, +15% 1h, mcap $48,732: top holders 35%
+- 12-11 12:34 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +13.5% 5m, +264% 1h, mcap $148,775: liquidity $11,690 < $14,878, top holders 38%, organic buys 1h $0 (need $2,976, >= sells $0)
+- 12-11 12:34 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +29.0% 5m, +-27% 1h, mcap $147,998: lessons say trend watch buys lose
+- 12-11 12:35 shadow only, fast new: +7% 5m, +-4% 1h, 376.2h old: Honey Badger [6 news articles in 72h: Rare Daytime Sighting of Elusive Honey Badger in Dudhwa Tiger Reserve - DD India] (BADGER) on 'news: honey badger'
+- 12-11 12:35 pulse: new topic 'awards acceptance' (entertainment news, google news; noise)
+- 12-11 12:35 pulse: new topic 'rights seriously' (entertainment news, google news; noise)
+- 12-11 12:35 pulse: new topic 'xbox boycott' (entertainment news, google news; noise)
+- 12-11 12:35 pulse: new topic 'cast reunite' (entertainment news, google news; rising)
+- 12-11 12:35 pulse: new topic 'britney spears' (entertainment news, google news; noise)
+- 12-11 12:35 pulse: new topic 'gamestop' (apewisdom, stocktwits, yahoo trending; noise)
+- 12-11 12:35 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +1.2% 5m, +7% 1h, mcap $138,928: liquidity $12,750 < $13,893
+- 12-11 12:35 skip trend watch #9 'quantum': Quantum Bitcoin (QBTC) narrative 1/3 (named after trending topic 'quantum'); +3.0% 5m, +17% 1h, mcap $48,869: top holders 35%
+- 12-11 12:35 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +16.2% 5m, +259% 1h, mcap $160,256: liquidity $12,149 < $16,026, top holders 38%, organic buys 1h $0 (need $3,205, >= sells $0)
+- 12-11 12:35 skip trend watch #5 'punch': Justice for punch (パンチ) narrative 1/3 (named after trending topic 'punch'); +17.0% 5m, +-22% 1h, mcap $141,509: lessons say trend watch buys lose
+- 12-11 12:36 skip viral X post: OpenAmika (Amika) linked post by @MekaHimeAI 201,079 views / 5,017 likes "We spent the last 11 months developing an AI waifu and she i"; +3% 5m, +6% 1h, mcap $13,955: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +3%, net buyers 0, 1h +6%), post is 36 days old (not news now)
+- 12-11 12:36 skip trend watch #15 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +5.1% 5m, +4% 1h, mcap $4,680,277: lessons say trend watch buys lose
+- 12-11 12:36 skip trend watch #5 'openface': OpenFace (OPENFACE) narrative 1/3 (named after trending topic 'openface'); +3.7% 5m, +10% 1h, mcap $142,284: liquidity $12,749 < $14,228
+- 12-11 12:36 skip trend watch #5 'dune': Dune Markets (Dune) narrative 1/3 (named after trending topic 'dune'); +35.7% 5m, +282% 1h, mcap $180,770: liquidity $12,881 < $18,077, top holders 38%, organic buys 1h $0 (need $3,615, >= sells $0)
+- 12-11 12:36 skip trend watch #5 'punch': パンチ (Punch) narrative 1/3 (named after trending topic 'punch'); +1.0% 5m, +139% 1h, mcap $297,967: liquidity $17,353 < $29,797
