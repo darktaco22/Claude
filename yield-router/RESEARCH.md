@@ -3912,3 +3912,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   MrBeast does not change: it passes the 30% check (32 headlines) and fails the surge itself (26 non-crypto headlines in 24h, 2.8x its
   pace, under 3x; 3.5x at 23:03): its story is cooling, the rule works as designed. Not applied; live_paper.py unchanged. The 01:48
   audit note blaming the 30% check is corrected.
+
+## 12-11 03:33 improvement cycle
+- Trades since 00:33: OREY sold all at +50% 02:02 (+$19.22; the trade made +$31.47 in two halves), NIO sold 03:01 at its 12h limit
+  (-$5.61). No open positions; CATE pending; banked $576.56. Tracker ran 03:23 (fine). The 4 cap rules in plan.json still QUALIFY.
+- Crowd phases (unchanged): birth 32 / 44% / -$49.83, rising 4 / 25% / -$20.84, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18.
+- Long-term (00:00-03:00): coin books -$3.29 ($1,961.98), operator -$2.47 ($844.60; 5-min farm $624.74 in ANT-SOL), SOL allocator
+  -$0.61, carry +$0.76 ($1,033.06, +$3.6/day over 9 days), unhedged +$4.22, trend_lp -$11.27, unhedged_multi -$4.62. BRK.Bx: none.
+- Bug (churn) fixed: the SOL-crash rule (owner 12-05) used ONE line, SOL -5% in 24h read once an hour from a still-forming candle,
+  for both the forced exit and new entries. trend_lp and unhedged_multi entered SOL-HYPE at 01:00 with SOL just above -5%, were forced
+  out at 02:00 (SOL -5.1%: -$11.28 and -$2.40) and unhedged_multi entered HYPE-SOL again at 03:23 (about -4.9%). Fix: new unhedged
+  SOL-paired entries need SOL above -4% (carry_variants.SOL_BAND 0.01); exits and the pause stay at -5%. Tested at -5.1 / -4.9 / -4.1 /
+  -3.9 / -2%; dry run of carry_variants.run on a copy of state.json clean (SOL now -4.6%: SOL-paired entries blocked, HYPE-SOL held).
+  Only 2 forced exits ever (both today, -$13.68). Trader restarted 03:35 (the 5-min farms use the same step). Review 12-14.
+- Trend finder: 36 unique missed today (31 since 00:33), sweep linked about 20 (RIP BLIZZ viral post, ENDGAME news, BITBUX Satoshi
+  site, shrine post-quantum site, JIZZMAS2 Christmas, NOVA / NEURABOOK / YHWH AI, QWOJAK quantum, GOAT, Eisenkot). The two biggest
+  'misses' are the same pattern: NBR (+6,912%, launched 00:58) and UOF 'United Oil Fund' (+5,745%, launched 02:07), token-2022 launches
+  with ~2,000 holders claiming $86-121M market caps on $0.3M of liquidity and low organic buying: the safety checks block them whatever
+  their story; they inflate the missed list. The rest are $25-230k caps with no story (MOONCAT x3, Teneo, Minechy, Starknet, FIGHT,
+  FSD Is Insane!, Bertcoin, The Bitcoin Mascot). No finder change this cycle (the 02:03 lab's test was not kept).

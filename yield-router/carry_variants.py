@@ -148,6 +148,9 @@ def _usd(pl, flip, quote, sol):
 
 SOL_DROP = 0.05   # owner OK 12-05: no new unhedged SOL-paired LP when SOL is down more than 5% in 24h (12-04: trend_lp -$37 on
                   # SPCX-SOL and SOL-HYPE as SOL fell). The original 'unhedged' keeps its clean data (owner 12-04).
+SOL_BAND = 0.01   # cycle 12-11 03:33: new SOL-paired entries need SOL above -4% (exits stay at -5%). One hourly reading on a still-forming
+                  # candle decides both: 12-11 02:00 SOL -5.1% forced trend_lp (-$11.28) and unhedged_multi (-$2.40) out of SOL-HYPE an hour
+                  # after entering it, and at 03:23 (about -4.9%) unhedged_multi went straight into HYPE-SOL again
 _SOL24 = {}
 
 
@@ -349,7 +352,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     ecost = (B.get('cash', 0) + sum(h['lp'] + h.get('margin', 0) for h in B['holds'])) * 2 * (CB.POOL_COST + CB.TAKER)
     locked = V.get('day_lock', True) and dpk >= 5 and (B.get('days') or {}).get(dk, 0) - ecost < 0.5 * dpk   # the day lock would fire at once:
     # no entry (12-02 22:03: the fast farm re-entered PUMP-SOL after the 1h pause and the lock sold it the same step, costs twice)
-    sol_dn = not V['hedged'] and name != 'unhedged' and (sol_24h() or 0) < -SOL_DROP
+    sol_dn = not V['hedged'] and name != 'unhedged' and (sol_24h() or 0) < -(SOL_DROP - SOL_BAND)
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
