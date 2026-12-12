@@ -4347,3 +4347,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - CHANGE: carry_variants.entry_slow: the fade-exit books (ATT_V: operator 5-min farm, fast farm twin) take no entry while the last hour is
   under 0.67x of the 24h pace, whatever the 4h. Unhedged / hourly books are unchanged. Now (02:46, a quiet hour) it blocks 15 of 21 pools.
   audit.py's guard-gap check counts entries after this fix. Trader restarted 02:46. Review 12-14: quick fade exits, farm $ vs before.
+
+## 2026-12-12 03:33 improvement cycle
+- Watchdogs fine (trader up since 02:46, tracker ran 02:58). No short-term trades since 00:33; BURNIE (low cap) open at -3%. Value $992.94,
+  since the 12-11 reset -$7.06 (3 closed, -$22.51). audit.py clean; no errors in the trader output since 00:44 (one slow first loop).
+- Finder since the lab (02:12): sweep linked 8 (ELON, PANIC, CALYPSO, QPANIC, CHIP LOCK, ASTRA, NVIDIA, ashvane via its post-quantum launch post),
+  missed 6 (bnbxrpsolanatron, Hitler Coin, America's Warrior = an Elon reply with a heart and a flag, 21,920 views, TwoStrangers, doge64,
+  predict). Fast replay (rolling day, $50 each): gate +$182.68, no gate +$190.96.
+- Crowd phases unchanged (no new buys): birth 33 / 42% won / -$65.80; rising 5 / 40% / -$9.44; crowd 19 / 21% / -$127.95; late 7 / 57% /
+  +$11.18. The 6h FRESH gate already skips crowd and late.
+- Segments: micro still 'all at +15, stop -15' (avg -6.6%, halves -10.3 / -2.9); 'pullback 10%' avg +2.0% but recent half -3.3: not better
+  in both halves, no change. Other segments as set.
+- Long-term (status 02:58): operator $853.80 (-$14.50/day lifetime; today -$0.23: hedged ANT-USDC + ANT-SOL $85, 5-min farm $631 in lending
+  after the ZEC exit, SOL zone short 65.21 -> 57.57 in profit, parked $17.47); carry book $1,067.70 (+$6.71/day, ANT-SOL LP + hedge);
+  experiments $/day: unhedged_multi +15.12, unhedged +12.56, trend_lp +7.52, fast_switch +7.01, spread3 +3.01, unhedged_park +0.54;
+  SOL allocator $998.55 vs live SOL $724.87; coin books $2,002.29 (+$3.15/day). Berkshire: no BRK.Bx position (flat 3 days). SOL trading
+  x0.63 of normal. Operator holdings match the top pools (ANT pools lead the fee list); no stuck cash, no churn besides the ZEC farm entry
+  fixed at 02:46.
+- No change this cycle (the lab's 02:10 name-headline change and the 02:46 farm entry guard are new; reviews 12-14).

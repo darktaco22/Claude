@@ -1,16 +1,16 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 244.3 h. Updated 12-12 00:34 UTC.
+Started 12-01 20:14 UTC, running 247.3 h. Updated 12-12 03:34 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $990.59, P&L -9.41 (-0.9%), closed trades since 3 ($-22.51).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $992.96, P&L -7.04 (-0.7%), closed trades since 3 ($-22.51).
 
-**Value $990.59** (lifetime P&L -208.58 net of $199 net deposits): working $926.07, banked $6.33, 1 open, lending interest $0.82, vault $537 (gain $+7.54, fees $4.08). Closed trades 145, won 55 (38%), realized $-201.24.
+**Value $992.96** (lifetime P&L -206.21 net of $199 net deposits): working $926.50, banked $6.33, 1 open, lending interest $0.82, vault $537 (gain $+7.96, fees $4.08). Closed trades 145, won 55 (38%), realized $-201.24.
 Market: SOL $56.03 vs 20-day avg $66.72 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 9 legit coins, market cold; 414 narrative coins, 3 pass. Topics: christmas, jensen, here, ledger, trump, punch, bioshock, taproot, resident evil, coinbase
+Last scan: 9 legit coins, market cold; 546 narrative coins, 6 pass. Topics: spurs, celtics, trump, christmas, gta 6, tyson fury, anthony joshua, bioshock, satoshi, punch
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| BURNIE | lowcap | 12-11 08:27 | $62 | -6.2% | low-cap news 'AI wave (artificial intelligence)': Burnie Senders [Bio  |
+| BURNIE | lowcap | 12-11 08:27 | $62 | -3.1% | low-cap news 'AI wave (artificial intelligence)': Burnie Senders [Bio  |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -47,66 +47,63 @@ Last scan: 9 legit coins, market cold; 414 narrative coins, 3 pass. Topics: chri
 
 ## Events
 
-- 12-12 00:16 skip trend watch #5 'bitcoin': Hashcover (HASHCOVER) narrative 1/3 (linker: Bitcoin ECC-break safeguard proposal ties to Bill Ga); +22.3% 5m, +-94% 1h, mcap $2,352: liquidity $590 < $5,000
-- 12-12 00:18 skip viral X post: Affair Inu (AI) linked post by @WatcherGuru 2,630,228 views / 20,300 likes "JUST IN: Former Nvidia $NVDA CEO Jensen Huang had an intimat"; +1% 5m, +1% 1h, mcap $4,370: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 29 days old (not news now)
-- 12-12 00:18 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +3.5% 5m, +276% 1h, mcap $69,182: top holders 41%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:18 pulse: new topic 'timberlake wonders' (entertainment news, google news; rising)
-- 12-12 00:18 pulse: new topic 'andy griffith' (entertainment news, google news; rising)
-- 12-12 00:18 pulse: new topic 'ron howard' (entertainment news, google news; rising)
-- 12-12 00:20 launch watch: Satoshi Cat (SATCAT) launched 12 min ago, named after #5 'satoshi'
-- 12-12 00:20 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +0.6% 5m, +280% 1h, mcap $70,101: top holders 40%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:20 skip viral X post: Remember Punch (PUNCH) linked post by @ichikawa_zoo 4,312,372 views / 33,496 likes "[named after] https://youtu.be/sOp_B79pn2s
-
-【お知らせ】
-市川市動植物園で飼"; +26% 5m, +33% 1h, mcap $98,605: viral lessons: these conditions lose
-- 12-12 00:21 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +3.3% 5m, +285% 1h, mcap $70,843: top holders 40%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:22 skip low-cap news 'elon musk': MUSK Index (MUSK4) +12% in 5m, +23% in 1h, mcap $58,358: mint authority on, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-12 00:22 shadow only (quoted viral) Power Inu (PI): linked post quotes a 2,131,475-view post "@XFreeze There will be a total of around 1.2M Blac"; mcap $3,042
-- 12-12 00:22 skip trend watch #15 'anthropic': Claudeligula (CALYPSO) narrative 2/3 (passes every check, linked to 'anthropic'); +0.7% 5m, +7% 1h, mcap $1,298,428: lessons say trend watch buys lose
-- 12-12 00:22 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +3.3% 5m, +291% 1h, mcap $71,331: top holders 39%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:23 pulse: new topic 'anxiety sample' (entertainment news, google news; rising)
-- 12-12 00:23 pulse: new topic 'sues doechii' (entertainment news, google news; noise)
-- 12-12 00:23 pulse: new topic 'gotye sues' (entertainment news, google news; noise)
-- 12-12 00:23 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +2.8% 5m, +297% 1h, mcap $72,891: top holders 38%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:25 launch watch: Satoshi Cat (SATCAT) launched 12 min ago, named after #5 'satoshi'
-- 12-12 00:25 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +7.2% 5m, +176% 1h, mcap $75,194: top holders 38%, organic buys 1h $39 (need $1,504, >= sells $12), creator holds 15% of supply
-- 12-12 00:26 shadow only (quoted viral) Rocket (ROCKET): linked post quotes a 109,547,372-view post "🚀"; mcap $31,724
-- 12-12 00:27 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +2.2% 5m, +144% 1h, mcap $74,177: top holders 37%, organic buys 1h $39 (need $1,500, >= sells $12), creator holds 15% of supply
-- 12-12 00:28 skip trend watch #7 'satoshi': Satoshi Cat (SATCAT) narrative 1/3 (named after trending topic 'satoshi'); +19.9% 5m, +-98% 1h, mcap $1,322: liquidity $198 < $5,000, organic buys 1h $71 (need $1,500, >= sells $22)
-- 12-12 00:28 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +1.8% 5m, +187% 1h, mcap $75,110: top holders 37%, organic buys 1h $39 (need $1,502, >= sells $12), creator holds 15% of supply
-- 12-12 00:29 skip viral X post: OpenAI PreStocks (OPENAI) linked post by @OpenAI 4,608,838 views / 41,624 likes "[named after] GPT-6.3 Astra can build things end to end that"; +-1% 5m, +3% 1h, mcap $2,117,034: mint authority on, freeze authority on, top holders 47%, momentum (5m -1%, net buyers 11, 1h +3%)
-- 12-12 00:29 skip trend watch #7 'satoshi': Satoshi Cat (SATCAT) narrative 1/3 (named after trending topic 'satoshi'); +18.5% 5m, +-98% 1h, mcap $1,317: liquidity $197 < $5,000, organic buys 1h $71 (need $1,500, >= sells $22)
-- 12-12 00:29 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +2.4% 5m, +184% 1h, mcap $76,301: top holders 36%, organic buys 1h $39 (need $1,526, >= sells $12), creator holds 15% of supply
-- 12-12 00:29 scan #596: 9 legit coins, market cold; 414 narrative coins, 3 pass. Topics: christmas, jensen, here, ledger, trump, punch
-- 12-12 00:29 lead watch (1 coins): Punch (punch #6, narrative 2/3)
-- 12-12 00:30 shadow only, fast new: +46% 5m, +22% 1h, 9.0h old: Bitcoin Cat (BCAT) on 'bitcoin'
-- 12-12 00:31 skip viral X post: The Prompter (xQc) linked post by @poteto 6,012,242 views / 53,466 likes "generational prompter"; +-3% 5m, +30% 1h, mcap $39,183: momentum (5m -3%, net buyers 3, 1h +30%)
-- 12-12 00:31 launch watch: punch house  (PUNCHO) launched 67 min ago, named after #6 'punch'
-- 12-12 00:31 launch watch: RIP PUNCH (LLPUNCH) launched 38 min ago, named after #6 'punch'
-- 12-12 00:31 launch watch: LONG LIVE PUNCH (RIPPUNCH) launched 32 min ago, named after #6 'punch'
-- 12-12 00:31 launch watch: LONG LIVE PUNCH (RIPPUNCH) launched 30 min ago, named after #6 'punch'
-- 12-12 00:31 skip trend watch #7 'satoshi': Satoshi Cat (SATCAT) narrative 1/3 (named after trending topic 'satoshi'); +17.1% 5m, +-98% 1h, mcap $1,317: liquidity $197 < $5,000, organic buys 1h $71 (need $1,500, >= sells $22)
-- 12-12 00:31 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +6.1% 5m, +170% 1h, mcap $78,065: top holders 35%, organic buys 1h $39 (need $1,561, >= sells $12), creator holds 15% of supply
-- 12-12 00:32 shadow only, fast new: +15% 5m, +26% 1h, 19.8h old: Merkle [3 news articles in 72h: Gracie Merkle helps keep Gopher women undefeated in 84-46 win over Northern Iowa - CBS New] (MERKLE) on 'news: merkle'
-- 12-12 00:32 skip viral X post: The Prompter (xQc) linked post by @poteto 6,012,242 views / 53,466 likes "generational prompter"; +-3% 5m, +30% 1h, mcap $39,183: momentum (5m -3%, net buyers 3, 1h +30%)
-- 12-12 00:32 pulse: new topic 'mori reveal' (google news, youtube trending; noise)
-- 12-12 00:32 pulse: new topic 'requiem echoes' (google news, youtube trending; noise)
-- 12-12 00:32 pulse: new topic 'britney spears' (entertainment news, google news; noise)
-- 12-12 00:32 pulse: new topic 'andy griffith' (entertainment news, google news; rising)
-- 12-12 00:32 pulse: new topic 'ron howard' (entertainment news, google news; rising)
-- 12-12 00:32 pulse: new topic 'meredith baxter' (entertainment news, google news; rising)
-- 12-12 00:32 pulse: new topic 'reunion meredith' (entertainment news, google news; rising)
-- 12-12 00:32 pulse: new topic 'ties reunion' (entertainment news, google news; rising)
-- 12-12 00:32 pulse: new topic 'servicenow' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-12 00:32 skip trend watch #7 'satoshi': Satoshi Cat (SATCAT) narrative 1/3 (named after trending topic 'satoshi'); +17.1% 5m, +-98% 1h, mcap $1,317: liquidity $197 < $5,000, organic buys 1h $71 (need $1,500, >= sells $22)
-- 12-12 00:32 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +3.9% 5m, +173% 1h, mcap $79,136: organic buys 1h $39 (need $1,583, >= sells $12), creator holds 15% of supply
-- 12-12 00:32 skip trend watch #1 'trump': Trump Accounts (TA) narrative 1/3 (named after trending topic 'trump'); +4.8% 5m, +-8% 1h, mcap $474,897: lessons say trend watch buys lose
-- 12-12 00:32 skip trend watch #5 'bitcoin': Bitcoin Pepe (BITPE) narrative 1/3 (named after trending topic 'bitcoin'); +4.4% 5m, +163% 1h, mcap $38,313: top holders 42%, organic buys 1h $103 (need $1,500, >= sells $91)
-- 12-12 00:33 tracker watchdog: last run 73 min ago, dispatched
-- 12-12 00:33 skip viral X post: The Prompter (xQc) linked post by @poteto 6,012,242 views / 53,466 likes "generational prompter"; +-4% 5m, +32% 1h, mcap $38,888: momentum (5m -4%, net buyers 1, 1h +32%)
-- 12-12 00:33 skip viral X post: Artificial Giga Inu (AGI) linked post by @WatcherGuru 40,233 views / 121 likes "JUST IN: Elon Musk says there is a "~100%" chance of achievi"; +1416% 5m, +1416% 1h, mcap $44,790: organic buys 1h $1,211 (need $1,500, >= sells $242), momentum (5m +1416%, net buyers 761, 1h +1416%)
-- 12-12 00:33 skip trend watch #7 'satoshi': Satoshi Cat (SATCAT) narrative 1/3 (named after trending topic 'satoshi'); +17.1% 5m, +-98% 1h, mcap $1,317: liquidity $197 < $5,000, organic buys 1h $71 (need $1,500, >= sells $22)
-- 12-12 00:33 skip trend watch #5 'devilgates': The Gates Paradox (DevilGates) narrative 1/3 (named after trending topic 'devilgates'); +4.1% 5m, +172% 1h, mcap $79,969: organic buys 1h $39 (need $1,599, >= sells $12), creator holds 15% of supply
-- 12-12 00:33 skip trend watch #5 'bitcoin': Bitcoin Pepe (BITPE) narrative 1/3 (named after trending topic 'bitcoin'); +6.0% 5m, +57% 1h, mcap $39,573: top holders 42%, organic buys 1h $95 (need $1,500, >= sells $91)
-- 12-12 00:33 skip trend watch #5 'super cat': Super Cat (SC) narrative 1/3 (named after trending topic 'super cat'); +6.2% 5m, +-33% 1h, mcap $112,453: lessons say trend watch buys lose
-- 12-12 00:34 skip viral X post: The Prompter (xQc) linked post by @poteto 6,012,242 views / 53,466 likes "generational prompter"; +-4% 5m, +34% 1h, mcap $38,888: momentum (5m -4%, net buyers 1, 1h +34%)
+- 12-12 03:13 skip trend watch #5 'elon musk': America’s Warrior (ELON) narrative 1/3 (named after trending topic 'elon musk'); +5.2% 5m, +-44% 1h, mcap $14,510: lessons say trend watch buys lose
+- 12-12 03:13 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +7.6% 5m, +-4% 1h, mcap $60,141: lessons say trend watch buys lose
+- 12-12 03:15 launch watch: Xmas-Inu (XI) launched 12 min ago, named after #4 'christmas'
+- 12-12 03:15 skip trend watch #10 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +0.6% 5m, +6% 1h, mcap $2,796,715: lessons say trend watch buys lose
+- 12-12 03:15 skip trend watch #11 'dario amodei': Horse of Dario (CALYPSO) narrative 2/3 (passes every check, linked to 'dario amodei'); +4.3% 5m, +21% 1h, mcap $649,283: liquidity $35,597 < $64,928
+- 12-12 03:15 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +2.5% 5m, +39% 1h, mcap $161,818: top holders 43%, organic buys 1h $0 (need $3,236, >= sells $0), creator holds 38% of supply
+- 12-12 03:16 skip trend watch #10 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +0.5% 5m, +7% 1h, mcap $2,812,847: lessons say trend watch buys lose
+- 12-12 03:16 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +2.5% 5m, +39% 1h, mcap $162,715: top holders 43%, organic buys 1h $0 (need $3,254, >= sells $0), creator holds 38% of supply
+- 12-12 03:16 skip trend watch #5 'elon musk': America’s Warrior (ELON) narrative 1/3 (named after trending topic 'elon musk'); +7.1% 5m, +40% 1h, mcap $14,557: lessons say trend watch buys lose
+- 12-12 03:18 pulse: new topic 'memento mori' (google news, youtube trending; noise)
+- 12-12 03:18 pulse: new topic 'mori reveal' (google news, youtube trending; noise)
+- 12-12 03:18 pulse: new topic 'servicenow' (apewisdom, stocktwits, yahoo trending; noise)
+- 12-12 03:18 skip trend watch #10 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +1.2% 5m, +7% 1h, mcap $2,811,212: lessons say trend watch buys lose
+- 12-12 03:18 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +2.3% 5m, +39% 1h, mcap $163,763: top holders 43%, organic buys 1h $0 (need $3,275, >= sells $0), creator holds 38% of supply
+- 12-12 03:18 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +13.6% 5m, +10% 1h, mcap $69,870: lessons say trend watch buys lose
+- 12-12 03:19 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +1.3% 5m, +16% 1h, mcap $82,538: lessons say trend watch buys lose
+- 12-12 03:19 skip trend watch #10 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +0.7% 5m, +7% 1h, mcap $2,821,193: lessons say trend watch buys lose
+- 12-12 03:19 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.9% 5m, +38% 1h, mcap $164,034: top holders 43%, organic buys 1h $0 (need $3,281, >= sells $0), creator holds 38% of supply
+- 12-12 03:19 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +25.3% 5m, +23% 1h, mcap $77,124: lessons say trend watch buys lose
+- 12-12 03:19 skip trend watch #1 'trump': Trump Accounts (TA) narrative 1/3 (named after trending topic 'trump'); +3.0% 5m, +6% 1h, mcap $463,184: lessons say trend watch buys lose
+- 12-12 03:21 shadow only, fast new: +6% 5m, +0% 1h, 4448.1h old: Neuralese [AI model language and AI-safety memes; rides the AI wave] (NEURALESE) on 'AI wave (artificial intelligence)'
+- 12-12 03:21 skip viral X post: The Prompter (xQc) linked post by @poteto 6,660,087 views / 57,323 likes "generational prompter"; +36% 5m, +48% 1h, mcap $84,460: viral lessons: these conditions lose
+- 12-12 03:21 launch watch: angry punch (kiss punch) launched 11 min ago, named after #10 'punch'
+- 12-12 03:21 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +1.3% 5m, +16% 1h, mcap $82,538: lessons say trend watch buys lose
+- 12-12 03:21 skip trend watch #11 'dario amodei': Horse of Dario (CALYPSO) narrative 2/3 (passes every check, linked to 'dario amodei'); +0.1% 5m, +9% 1h, mcap $628,440: liquidity $34,976 < $62,844
+- 12-12 03:21 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.7% 5m, +37% 1h, mcap $165,074: top holders 43%, organic buys 1h $0 (need $3,301, >= sells $0), creator holds 38% of supply
+- 12-12 03:21 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +33.1% 5m, +41% 1h, mcap $81,325: lessons say trend watch buys lose
+- 12-12 03:22 pulse: new topic 'meredith baxter' (entertainment news, google news; noise)
+- 12-12 03:22 pulse: new topic 'reunion meredith' (entertainment news, google news; noise)
+- 12-12 03:22 pulse: new topic 'ties reunion' (entertainment news, google news; noise)
+- 12-12 03:22 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +0.2% 5m, +16% 1h, mcap $82,538: lessons say trend watch buys lose
+- 12-12 03:22 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.4% 5m, +36% 1h, mcap $165,169: top holders 43%, organic buys 1h $0 (need $3,303, >= sells $0), creator holds 38% of supply
+- 12-12 03:22 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +32.0% 5m, +39% 1h, mcap $78,619: lessons say trend watch buys lose
+- 12-12 03:23 skip viral X post: Trump $1 Coin (1) linked post by @Polymarket 1,709,597 views / 7,621 likes "JUST IN: U.S. Treasury official encourages Americans to buy "; +1% 5m, +1% 1h, mcap $91,438: organic buys 1h $0 (need $1,829, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 57 days old (not news now)
+- 12-12 03:23 coin of the day: 'ashvane' (theme 'quantum') is now a topic for 48h
+- 12-12 03:23 runner sweep: linked NVIDIA +1453% 6h (named after trending topic 'nvidia'); ashvane +563% 6h (linker: Post-quantum Solana safe riding the quantum-resistance news wa)
+- 12-12 03:23 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +1.1% 5m, +17% 1h, mcap $83,214: lessons say trend watch buys lose
+- 12-12 03:23 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.4% 5m, +36% 1h, mcap $166,208: top holders 43%, organic buys 1h $0 (need $3,324, >= sells $0), creator holds 38% of supply
+- 12-12 03:23 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +12.2% 5m, +31% 1h, mcap $78,961: lessons say trend watch buys lose
+- 12-12 03:24 shadow only, fast new: +9% 5m, +4% 1h, 2143.7h old: Big Titty Coin [Ticker BTC and site say 'Stack Bitcoin'; ties to bitcoin topic.] (BTC) on 'bitcoin'
+- 12-12 03:24 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +1.9% 5m, +20% 1h, mcap $84,116: lessons say trend watch buys lose
+- 12-12 03:24 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.0% 5m, +36% 1h, mcap $166,488: top holders 43%, organic buys 1h $0 (need $3,330, >= sells $0), creator holds 38% of supply
+- 12-12 03:24 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +7.6% 5m, +43% 1h, mcap $79,594: lessons say trend watch buys lose
+- 12-12 03:26 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.1% 5m, +35% 1h, mcap $167,601: top holders 43%, organic buys 1h $0 (need $3,352, >= sells $0), creator holds 38% of supply
+- 12-12 03:27 pulse: new topic 'ron howard' (entertainment news, google news; noise)
+- 12-12 03:27 pulse: new topic 'andy griffith' (entertainment news, google news; noise)
+- 12-12 03:27 pulse: new topic 'griffith show'' (entertainment news, google news; rising)
+- 12-12 03:28 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +0.3% 5m, +32% 1h, mcap $165,921: top holders 43%, organic buys 1h $0 (need $3,318, >= sells $0), creator holds 38% of supply
+- 12-12 03:29 skip viral X post: Quantum Bitcoin (QBTC) linked post by @desgameshub 1,453,846 views / 2,928 likes "[named after] It's 2030. AI runs itself, quantum threatens B"; +8% 5m, +33% 1h, mcap $29,747: post is 4 days old (not news now)
+- 12-12 03:29 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +0.3% 5m, +32% 1h, mcap $166,544: top holders 43%, organic buys 1h $0 (need $3,331, >= sells $0), creator holds 38% of supply
+- 12-12 03:29 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +4.4% 5m, +32% 1h, mcap $83,091: lessons say trend watch buys lose
+- 12-12 03:30 skip viral X post: Doctor Doom ($DOOM) linked post by @DiscussingFilm 8,757,462 views / 195,140 likes "New ‘AVENGERS: DOOMSDAY’ teaser featuring 'All Caps' by MF D"; +-3% 5m, +3% 1h, mcap $1,720: liquidity $1,755 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m -3%, net buyers 2, 1h +3%)
+- 12-12 03:30 skip trend watch #10 'punch': パンチ (Punch) narrative 2/3 (passes every check, linked to 'punch'); +5.4% 5m, +-0% 1h, mcap $2,823,035: lessons say trend watch buys lose
+- 12-12 03:30 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +0.4% 5m, +32% 1h, mcap $167,796: top holders 43%, organic buys 1h $0 (need $3,356, >= sells $0), creator holds 38% of supply
+- 12-12 03:30 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +6.0% 5m, +39% 1h, mcap $82,112: lessons say trend watch buys lose
+- 12-12 03:31 skip trend watch #4 'christmas': Pumpchan (PUMPCHAN) narrative 2/3 (passes every check, linked to 'christmas'); +1.0% 5m, +16% 1h, mcap $82,409: lessons say trend watch buys lose
+- 12-12 03:31 skip trend watch #5 'claude': Claudeligula (CALYPSO) narrative 1/3 (named after trending topic 'claude'); +1.0% 5m, +31% 1h, mcap $167,918: top holders 43%, organic buys 1h $0 (need $3,358, >= sells $0), creator holds 38% of supply
+- 12-12 03:31 skip trend watch #5 'viral story: @poteto': The Prompter (xQc) narrative 1/3 (links @poteto's viral post (779,698 views) "generational pro); +8.4% 5m, +48% 1h, mcap $85,597: lessons say trend watch buys lose
+- 12-12 03:32 shadow only, fast new: +9% 5m, +10% 1h, 122.5h old: Bitcoiner (BITCOINER) on 'bitcoin'
+- 12-12 03:33 shadow only, fast new: +5% 5m, +-27% 1h, 6.3h old: Trump Accounts (TA) on 'trump'
