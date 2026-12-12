@@ -4253,3 +4253,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term to 22:00: operator +$10.54 today, carry book +$29.31, coin books -$1.13; research best unhedged +$86.65, fast_switch +$39.42. Pools: only
   SOL-USDC above 1.5x its 24h fee pace (5.3x); both 5-min farms in cash under the day profit lock (correct). $1 goal met; $50 stretch not.
 - Trades since 21:33: ASI (trend watch rule) +$5.74; rule total 4 trades -$10.40. OAI signal pending (waits for 20% under its peak).
+
+## 2026-12-12 cycle 00:33
+- Watchdogs: trader running (restarted 23:11 by the lab); tracker run started 00:33 (previous 23:20), no dispatch needed.
+- Trades since 21:33: ASI (trend watch rule) +$5.75. Open: BURNIE (low cap, since 12-11 08:27, -6%). OAI re-signalled 00:05 (its 22:47 signal was
+  dropped at the dip fill: liquidity $4,287 < $5,000). Short-term value ~$990.55 ($1,000 since the 12-11 reset).
+- Finder since the 23:11 restart: sweep linked 15 (SC, SPACE GIFT via Gwynne Shotwell's 1.6M-view post, HASHCOVER, TA, QPANIC, BITPE, ASI, capybara,
+  DevilGates, 짤코인, GPT6.3, BITCOINER, SATCAT, CRYPTO, CHIP LOCK) vs missed 10 (mETH, PerpUp, Glyph, Bondeko, Starknet (a copy using Starknet's site),
+  Aftershock (a game), Cute Crypto Carrot, 👍, Crypto Inu, NBR (fake $548M cap)): the misses carry no outside story. First live own-post story link:
+  DevilGates -> 'news: bill gates' (66 articles in 72h; launch post by @XFreeze 410k views on Gates' media donations): defensible; it became coin of the day
+  and its trend-watch signal was skipped on organic buying ($39 < $1,500), checks unchanged.
+- Replay (fast_replay today, $50 each): theme gate +$181.18, no gate +$210.24 (Punch +$149.77, PENGUIN +$31.41; several runners have no candles).
+- Segments: micro 'pullback 10% then live rule' avg +2.2% (halves +7.8 / -3.4) vs live 'all at +15, stop -15' -6.5% (halves -10.8 / -2.1): the recent
+  half still favours the live rule; kept (as at 21:33), re-check 12-14. Other segment rules still qualify; plan.json unchanged.
+- Crowd phases (S['short_lessons']['phases']): birth 33 trades / 29 coins / 42% won / -$65.80; rising 5 / 40% / -$9.44; crowd 19 / 13 coins / 21% /
+  -$127.95; late 7 / 57% / +$11.18. Crowd and late stay skipped by FRESH (owner 12-03).
+- Long-term (status 23:00): operator $856.60 (attention farm $632.88 in lending; hedged farm $85.14 in ANT-USDC + MU-USDC; SOL zone short 65.21 -> 57.21
+  open, stop 69.45 / target 49.85); carry book $1,066.33 (+$6.69/day, ANT-SOL LP + hedge); experiments: unhedged $1,125.73 (+$12.68/day), unhedged_multi
+  +$14.82/day, trend_lp +$7.56, fast_switch +$6.69, spread3 +$3.03, unhedged_park +$0.51; vault $1,014.18 (+$7.91/day). SOL allocator $996.34 vs live SOL
+  book $721.78. Pump shorts $453.50, bad-news shorts $514.92. BRK.Bx: out, pool trading 0.0x its pace; nothing to take profit on.
+- Operator check: both 5-min farms still in cash after the UTC day turned: the ANT re-entry waits for ANT 3% under the 12-11 13:51 exit ($113.59; ANT
+  $121.27, window ends 01:51) and no other legitimate-business pool beats its 24h fee pace except SOL-USDC (5.3x at 23:10). Correct under the rules.
+- No code change this cycle (two finder changes went live tonight: atomic caches 22:50, own-post story news 23:11; measuring).
