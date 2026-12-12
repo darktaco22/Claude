@@ -1,4 +1,4 @@
-# Turnaround watch (updated 2026-12-12 05:21 UTC)
+# Turnaround watch (updated 2026-12-12 05:36 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
@@ -10,8 +10,7 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 0
-- **Capitulation**: 1
-  - The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more
+- **Capitulation**: 0
 - **Dip buying**: 0
 - **Short squeeze / relief**: 3
   - Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound

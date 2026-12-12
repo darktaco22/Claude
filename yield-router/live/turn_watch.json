@@ -1,5 +1,5 @@
 {
- "t": 1797052914,
+ "t": 1797053818,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 7,
@@ -15,9 +15,7 @@
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
@@ -27,24 +25,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796765680,
-   "mvrv": 0.918,
-   "btc": 47422.0,
-   "sol": 59.795,
-   "fund_btc": 10.81,
-   "fund_sol": -4.14,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796766614,
    "mvrv": 0.919,
@@ -5358,6 +5338,21 @@
    ],
    "news": {
     "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797053818,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 7,
+   "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
     "Short squeeze / relief": 3
    }
   }
