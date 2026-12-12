@@ -4374,3 +4374,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   entry/switch list; an empty list keeps the held pools (no forced exit, no switch). CALYPSO flat-1h exit P&L checked: stake $49.55
   (shown as $50), $47.38 back = -$2.17, correct.
 - Clean. $ impact: none.
+
+## 2026-12-12 05:03 trend lab
+- Since 02:12: sweep linked 14, missed 20. Misses: 7 product tokens, 8 with no story, 4 outside our feeds (The fog is coming = an old Know Your
+  Meme meme with no news and not in KYM's 7-day feed; FORTNITE INFINITE quoting a HYPEX leak, 'fortnite' not a topic and its headlines share
+  no story; bob = a TikTok meme; America's Warrior = an Elon reply, the only missed runner of 1,251 profiles with an Elon launch post), 1 offensive.
+- ASTRA (+3,231%, $10-60k copies) was linked and blocked correctly (story 8h old, lessons, organic buys, liquidity floor, top holders 41%).
+- No pool fee spike (21 pools); both 5-min farms in lending since 02:35. False links on 40 non-runners: 12, all defensible (new: STRK ->
+  starknet, Starknet's own token on today's Starknet story).
+- No change: no cause with enough examples. The 02:10 name-headline change has not produced a live link yet (258 linker answers since).
