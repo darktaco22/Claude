@@ -1,33 +1,33 @@
 {
- "t": 1797092850,
+ "t": 1797093778,
  "market": {
   "BTC": {
-   "px": 48160.0,
-   "prev": 46672.0,
+   "px": 48079.0,
+   "prev": 46587.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1470.7,
-   "prev": 1441.5,
-   "funding": -3.24
+   "px": 1467.9,
+   "prev": 1439.2,
+   "funding": -2.88
   },
   "SOL": {
-   "px": 57.929,
-   "prev": 56.948,
-   "funding": 3.16,
+   "px": 57.857,
+   "prev": 56.6,
+   "funding": 3.27,
    "support": 51.969,
-   "vs_support": 0.1147,
+   "vs_support": 0.1133,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.944
+  "mvrv": 0.942
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.944 (BTC $48,160 vs realized $51,039)"
+   "MVRV 0.942 (BTC $48,079 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -35,7 +35,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.2%/yr"
+   "SOL funding +3.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.93 vs support $51.97 (+11.5%)"
+   "SOL $57.86 vs support $51.97 (+11.3%)"
   ]
  },
  "news": {
@@ -52,32 +52,19 @@
    "google news: Oil Prices Drop to Lowest Level in Months"
   ],
   "Capitulation": [],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
+  ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
-   "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says"
+   "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
+   "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
+   "google news: Crypto Outlook: Is the Fed Limiting the Market\u2019s Recovery?",
+   "google news: Bitcoin rebounds toward $48,000 as it nears the end of a nine-week slide"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796805465,
-   "mvrv": 0.938,
-   "btc": 48271.0,
-   "sol": 60.366,
-   "fund_btc": 10.95,
-   "fund_sol": -1.97,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Dip buying": 3,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796806476,
    "mvrv": 0.942,
@@ -5327,6 +5314,24 @@
    "news": {
     "Inflation cooling": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797093778,
+   "mvrv": 0.942,
+   "btc": 48079.0,
+   "sol": 57.857,
+   "fund_btc": 10.95,
+   "fund_sol": 3.27,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]

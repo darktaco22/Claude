@@ -4519,3 +4519,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (14:00 status): operator $853.49 (-$13.90/day), carry book $1,068.97 (+$6.54/day), experiments unhedged_multi +$15.19, unhedged
   +$12.68, trend_lp +$7.51, fast_switch +$6.99, spread3 +$3.03, unhedged_park +$1.11; SOL allocator $1,002.00 vs live SOL $726.70; coin books
   $2,009.67 (+$3.69/day). Berkshire: no position.
+
+## 2026-12-12 audit 16:48
+- Watchdogs: trader running (restarted 15:35 for the cycle change); hourly tracker ran 15:55, no dispatch. audit.py: no issues.
+- Code since the 13:48 audit: theme_linker prompt sentence (14:06, prompt text only) and live_paper._sweep_lead (15:33). The sweep change is
+  safe: a missing leaders dict falls back to {}, a refresh returns before re-adding stems, leaders still expire after 48h at each scan, and
+  the topics40 append is de-duplicated. A leader whose name is also a live topic appears twice in topics40 (once as a topic, once as coin of
+  the day); the hourly path did this before too and it only repeats a line in the linker's topic list, so no fix. First live effect: Starknet
+  (+1,062%) became a coin of the day at 16:14.
+- Last 300 events and status.md: no errors or tracebacks. No open positions or pending dips. State 0.41 MB, shadows 3.3 MB, 68 coins of the day
+  in the 48h window (10 in the last 6h), no unbounded growth.
+- For the 17:03 lab, not a bug: the sweep made the symbol 'panic' (Bitcoin Panic +1,374%, linked to 'bitcoin') a coin of the day; plain English
+  words that are not in narrative_scan.COMMON can lead. Check whether such leaders link unrelated coins before changing anything.
+- Verdict: clean, $0 impact.
