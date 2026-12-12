@@ -4577,3 +4577,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trades / signals checked: SWARM bought 19:43 ($51, dip entry -26% from its peak; AI wave). Koji's dip at 18:58 was dropped by the $5k liquidity floor
   ($4,963); the long basket-name coin's fill was refused at 6.0% price impact (5% cap). Both are safety checks working, not bugs.
 - Verdict: one efficiency fix, no money bug.
+
+## 2026-12-12 20:03 trend lab
+- Scoreboard: 135 unique missed today, only 9 since 18:54 (BINARY +2,073% Starknet launchpad, CNN 'BREAKING' +978%, HALF, Cloudflare Down +614%, Eagle,
+  ZECSNARK, BEAT, PODCAT, SNIBBU). Fast replay 20:05 (8 runners, first-signal entries): gate -$40.00 vs no gate +$5.48. False links 17/40, every one
+  defensible (stock tokens, HYPE, AI coins, Trump / Punch / Satoshi / bitcoin coins); the count rose with this hour's sample, not with a rule change.
+- Checked and left: (1) Cloudflare Down quotes Polymarket's 'Cloudflare down' post: the outage headlines are from 12-09 (3 days), so FRESH would skip it
+  anyway. (2) Coins whose own text names a current topic but did not link: 12 of 301 misses since 12-11 (BINARY -> starknet, TASTEBUDS -> mrbeast;
+  the Starknet copies, Koji and LIANG now link) - too few for a prompt change. (3) Plain-word coins of the day (goat, panic, swarm, dune...): 34 shadow
+  signals on current coin-of-the-day topics since 12-11, all same-story copies (Punch x11, Calypso x6, Sakura x3...), none unrelated; real trades on
+  them: パンチ +$11.40, BCAT -$15.97. No change.
+- The 17:03 GeckoTerminal change live: 36 profiles got a creator description since 18:53; links through them include 'Jensen Is Back' ('NVidia Board
+  reinstated...') -> nvidia, Vice City / Lucia copies -> gta 6, Clavtoshi / Santoshi -> satoshi.
+- Long-term spike: JUP-SOL ($1.38M TVL) f1 7,709 / f30 12,633 / f4 3,945 vs f24 1,386 at 20:07 (0.56% a day per $ vs SOL-HYPE 0.13%); MET-SOL 2.5x,
+  PUMP-USDC 1.65x. Both 5-min farms stayed in SOL-HYPE: the 12-08 rule judges a switch's payback on the new pool's 24h pace (min of now and 24h), which
+  stopped 7 churn switches on 12-07 (-$48.81) but also holds the farm out of a spike that has lasted 4h. No pool pace history exists to replay an
+  exception, so this lab adds one: fast_farm logs the 20 business pools' paces every 15 min (live/pool_paces.jsonl, 7 days). Measurement only; trader
+  restarted 20:08. Next lab: replay 'switch when f4 >= 2x f24 and f1 >= f4' against the log once it holds >= 2 days.

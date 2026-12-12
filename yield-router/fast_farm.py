@@ -78,6 +78,18 @@ def run_operator(topics):
     UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol(); notes = []
     if not UC or not P or not sol: return []
     derisk = O.get('derisk_until', 0) > now
+    try:   # lab 12-12 20:03: pool fee-pace history (this farm's view every 15 min, kept 7 days) so a rule for spikes that last
+        # (JUP-SOL 20:07: f1 7,709 / f4 3,945 vs f24 1,386, 4x SOL-HYPE per $, the farm stayed: the 12-08 payback rule judges the 24h
+        # pace) can be replayed before it trades. Measurement only.
+        if now - B.get('pace_t', 0) >= 900:
+            B['pace_t'] = now; PF = os.path.join(HERE, 'live', 'pool_paces.jsonl')
+            row = dict(t=now, sol=round(sol, 3), held=[h['pool'] for h in B['holds']],
+                       p=[[c['name'], c['pool'], round(c.get('tvl') or 0), round(c.get('f1') or 0), round(c.get('f4') or 0),
+                           round(c.get('f24') or 0), round(c.get('f30') or 0)] for c in UC[:20]])
+            old_ = [l for l in (open(PF).read().splitlines() if os.path.exists(PF) else []) if l.strip()]
+            keep = [l for l in old_ if (json.loads(l).get('t') or 0) > now - 7 * 86400] + [json.dumps(row)]
+            open(PF + '.tmp', 'w').write('\n'.join(keep) + '\n'); os.replace(PF + '.tmp', PF)
+    except Exception: pass
     hot = lambda c: CV.topic_score(topics, LO.tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']
     L = LO.lead_story(topics, UC, P); lead = L[2] if L else None
     for h in list(B['holds']):            # a clearly bigger story with a paying pool: rotate into it (operator rule)
