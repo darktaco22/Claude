@@ -655,8 +655,12 @@ def _sweep_lead(S, sym, name, c6, topic):
     except Exception: common = set()
     for w in (sym, name if len((name or '').split()) == 1 else ''):
         w = re.sub(r'[^a-z0-9]', '', (w or '').lower())
-        if len(re.sub(r'[^a-z]', '', w)) < 4 or w in common or re.sub(r'[0-9]+$', '', w) in common or w in STOP4 or w == topic: continue
-        if w in (S.get('leaders') or {}): return
+        if len(re.sub(r'[^a-z]', '', w)) < 4 or w in common or re.sub(r'[0-9]+$', '', w) in common or w in STOP4: continue
+        # cycle 12-12 15:33: a runner named exactly after its topic leads too (it was skipped as 'already a topic', but topics drop off
+        # the top 40 within hours while their copies keep running: 8 Starknet copies +467..+1,382% missed 12-08..12-12, Satoshi x4,
+        # Warren Currency x4, Elon Reigns Again x2, 401K x2; 23 missed runners since 12-03 in all). The hourly check already let such
+        # coins lead. A leader that runs again stays the coin of the day for another 48h (Starknet ran 12-08 -> 12-12).
+        if w in (S.get('leaders') or {}): S['leaders'][w]['t'] = now(); return
         lead(S, sym, w, topic)
         for k, v in stems([w], coin=True).items(): S.setdefault('fast_stems', {}).setdefault(k, v)
         if S.get('topics40') is not None and w not in {x['topic'] for x in S['topics40']}:

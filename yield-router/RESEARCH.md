@@ -4500,3 +4500,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Unicorn AI not linked. Control (40 top-traded non-runners): 11/40 old and new, the same 11 coins. KEPT; trader restarted 14:06.
 - Replay: gate -$6.42 vs no gate -$4.16: TA (+$182.68) fell out of the 1,000-minute candle window, so 'today' now holds only small coins.
 - Pools: SOL-USDC 1.89x and PUMP-USDC 1.61x their 24h pace (no story behind them); both 5-min farms in SOL-HYPE since 08:54.
+
+## 2026-12-12 15:33 improvement cycle
+- Watchdogs: trader running; hourly tracker ran 14:43 (no dispatch); audit.py clean.
+- Since 14:07 the sweep linked ~13 (Djungelskog, Moe, ASI, Haaland, QSD, FFM 7.2M-view post, OPENFACE, ADAM, TA, ASTRA, UNCLEMILO 1.1M-view post,
+  WORK, and Solve through the new AI-wave sentence: 'Built for AI agents like Claude Code and Codex'); missed 14 (POINTLESS, Bart Simpson Pattern,
+  Starknet +1,152%, モエ, The Man, Leap, Bloxiom, RaidBorn, Wizard Cat, Sour, ROBUX, only.meme, mETH, bnbxrp). 98 unique misses today.
+- Starknet root cause: 8 copies named 'Starknet' ran +467..+1,382% 12-08..12-12, all missed. The topic left the top 40, and _sweep_lead skipped a
+  runner whose name equals its topic (the hourly leaders path did not), so the coin never became a coin of the day; an existing leader was not
+  refreshed when it ran again. Fix: drop the name == topic skip; a repeat runner refreshes its leader's 48h window. Replay since 12-03: 23 missed
+  runners would have linked; control name-stem links 7 -> 9 (ANT, NVDAx: both already linked by the linker in every control run, so the combined
+  control is unchanged). 'gold' still refused as generic; under +300% ignored. Trader restarted 15:35. Review 12-14.
+- Short-term since 12:33: Pablo half +28% (+$7.14), rest stopped at entry (-$1.17) = +$5.97. Account $1,018.95 (+$18.95 since the reset).
+  Trend-watch resume: 7 real trades, +$14.85. Skips seen this hour were safety checks doing their job (FFM liquidity $4.4k < $5k; Solve organic
+  buys $368 vs $1.8k needed).
+- fast_replay today: gate +$29.90 vs no gate -$3.12, 0 no-candle. Crowd phases unchanged: birth 33 / 42% / -$65.80, rising 6 / 33% / -$11.61,
+  crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18.
+- Long-term (14:00 status): operator $853.49 (-$13.90/day), carry book $1,068.97 (+$6.54/day), experiments unhedged_multi +$15.19, unhedged
+  +$12.68, trend_lp +$7.51, fast_switch +$6.99, spread3 +$3.03, unhedged_park +$1.11; SOL allocator $1,002.00 vs live SOL $726.70; coin books
+  $2,009.67 (+$3.69/day). Berkshire: no position.
