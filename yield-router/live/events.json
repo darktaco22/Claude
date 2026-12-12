@@ -1,10 +1,15 @@
 {
- "t": 1797076205.2394657,
+ "t": 1797087160.3016157,
  "events": [
   {
-   "topic": "Federal workers Christmas closure",
-   "event": "Agencies closed for four-day Christmas weekend",
-   "date": "2026-12-24"
+   "topic": "Government shutdown vote",
+   "event": "Senate must pass funding bill before midnight",
+   "date": "2026-12-12"
+  },
+  {
+   "topic": "A Charlie Brown Christmas",
+   "event": "Free streaming weekend begins",
+   "date": "2026-12-12"
   }
  ]
 }
