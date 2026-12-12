@@ -1,22 +1,22 @@
 {
- "t": 1797058555,
+ "t": 1797059535,
  "market": {
   "BTC": {
-   "px": 47560.0,
-   "prev": 46825.0,
+   "px": 47582.0,
+   "prev": 46807.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1460.8,
-   "prev": 1448.1,
-   "funding": 6.84
+   "px": 1462.0,
+   "prev": 1447.5,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 57.886,
-   "prev": 57.635,
+   "px": 58.0,
+   "prev": 57.669,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1139,
+   "vs_support": 0.116,
    "next": 51.969
   },
   "fng": 7,
@@ -27,7 +27,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.927 (BTC $47,560 vs realized $51,310)"
+   "MVRV 0.927 (BTC $47,582 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,14 +43,12 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.89 vs support $51.97 (+11.4%)"
+   "SOL $58.00 vs support $51.97 (+11.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
@@ -61,22 +59,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796771383,
-   "mvrv": 0.918,
-   "btc": 47432.0,
-   "sol": 59.867,
-   "fund_btc": 10.95,
-   "fund_sol": 4.59,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1
-   }
-  },
   {
    "t": 1796772316,
    "mvrv": 0.916,
@@ -5389,6 +5371,22 @@
    ],
    "news": {
     "Inflation cooling": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797059535,
+   "mvrv": 0.927,
+   "btc": 47582.0,
+   "sol": 58.0,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
     "Short squeeze / relief": 3
    }
   }
