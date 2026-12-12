@@ -745,8 +745,14 @@ def runner_sweep(S):
         def _go(b=batch, tp=tops):
             try:
                 import theme_linker
-                res = theme_linker.link([dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '', twitter=t.get('twitter'),
-                                             website=t.get('website')) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
+                def _c(m, t):
+                    c = dict(mint=m, sym=t.get('symbol') or '?', name=t.get('name') or '', twitter=t.get('twitter'), website=t.get('website'))
+                    h = name_heads(c['name'])                # lab 12-12 02:03: news about the coin's name goes into its profile. Missed
+                    if h:                                    # runners 12-11/12 with name headlines: linked 3 -> 8 of 28 (Starknet x3, Bitcoin
+                        c['profile'] = (theme_linker.profile(m, c['name'], c['sym'], (c['twitter'], c['website'])) or '')[:900] + \
+                            ' ; news about its name (72h): ' + ' | '.join(h)   # Panic x3 -> quantum); 40 top-traded non-runners: 2 -> 2
+                    return c
+                res = theme_linker.link([_c(m, t) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
                 # links feed the coin's profile (DexScreener has no info for most pump.fun coins): today's missed runners linked 4 -> 10
                 try: res.update(post_story_links([(m, t) for m, t, r in b if m not in res]))   # lab 12-11 23:03
                 except Exception: pass
@@ -943,6 +949,15 @@ def coin_age_h(t):
 
 
 NEWS_HITS = {}
+NAME_HEADS = {}   # lab 12-12 02:03: the headlines news_hits kept for a name (before the one-story tests), for the linker's profile
+
+
+def name_heads(name, k=4):
+    """Headlines about a coin's own name that news_hits found in the last hour's lookup (72h window, crypto / price pages out).
+    Lab 12-12 02:03: the runner sweep adds them to the coin's linker profile, so the model sees the story behind a name it cannot
+    know (Starknet copies +796% / +1,287%: 'Starknet open-sources post-quantum Layer 1 code' -> quantum)."""
+    c = NAME_HEADS.get((name or '').lower().strip())
+    return list(c[1][:k]) if c and now() - c[0] < 3600 else []
 
 
 CT_LINGO = {'admin', 'admins', 'cto', 'dev', 'devs', 'takeover', 'relaunch', 'migration', 'raid', 'holders', 'community'}   # crypto-community
@@ -1007,6 +1022,7 @@ def news_hits(name, hours=72, strict=False):
         if len(fresh) < 3 and len(distinct) >= 2:    # cycle 12-08 15:33: the words can stand apart in headlines ("Michael Jackson's
             _guard_tick(); fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
             # "Jackson's Red Jacket" +2,505%): every word still has to be in the headline and the shared-story check below still applies
+        NAME_HEADS[(name or '').lower().strip()] = (now(), [re.sub(r'<!\[CDATA\[|\]\]>', '', t)[:110] for t in fresh[:4]])   # lab 12-12 02:03
         if len(fresh) >= 3:                          # the headlines must share ONE story (12-02 STEADY: 86 articles, an obituary,
             import collections                       # rates, 'steady' anything = an English word, not a story). Lab 12-07 23:03: also
             # multi-word names: 'cyber attack' (ca) matched 28 unrelated hacks (a Greek tax site...); a phrase that is always in the news is no story

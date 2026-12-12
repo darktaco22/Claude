@@ -4320,3 +4320,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the coin lost its topic. Both SM writes now carry nv=NEWS_V. New audit.py check sweep_links: MED if a news sweep link has no nv.
 - Trader restarted 01:54. $ impact: no buys came from either link yet; this stops spin-off buys on junk topics and keeps real own-post
   links (DevilGates) alive past one sweep.
+
+## 2026-12-12 02:03 trend lab
+- Since 23:12: sweep linked 24 runners, missed 27. Misses: 9 launchpad / product tokens (mETH.markets, Glyph, Merkle, Etchy, Zap Labs, PerpUp,
+  Bondeko, TwoStrangers, Aftershock), 8 with no visible story, 5 stories outside our feeds (Office Baboon, a Weibo clip, RentCoin's Pompliano
+  post, hacked, FoolCoin), 4 present but not linked (Starknet copies, Calypsius Maximus = CALYPSO spin-off, Stop Muslim Hate, The Real Pepe),
+  1 fake cap. No pool fee spike (21 pools). False links on 40 top-traded non-runners: 11, all defensible.
+- Starknet copies ran +621% to +1,287% five times on 12-10..12 on real news ('Starknet open-sources post-quantum Layer 1 code', 9 headlines):
+  the strict one-word news test needs 10, and the linker never saw the headlines (its profile only had the site text).
+- CHANGE (kept): news_hits keeps the headlines it found for a name (live_paper.NAME_HEADS / name_heads, 1h); the runner sweep adds up to 4 of
+  them to the coin's linker profile ('news about its name (72h): ...'). Replay, time-honest (headlines published before each sighting), on
+  the 182 missed runners of 12-11/12: 28 had name headlines; linker 3 -> 8 (Starknet x3 and Bitcoin Panic x3 -> quantum: 'Quantum Panic'
+  headlines; SpaceX, Aftershock kept; OpenFace lost to model noise at the 0.6 bar, it is a coin of the day anyway). Control (40 non-runners,
+  8 with headlines incl. Claudia Worth on Wheel of Fortune, Jupiter's moon, Kamino top 10): 2 -> 2, the same two. No new web calls (the sweep
+  already ran news_hits on these names). Trader restarted 02:10. News rules unchanged (the new line only stores headlines), so the
+  lock was rewritten at NEWS_V 11 without a bump (a bump would drop real sweep links such as Tiger Kumar).
+- Tried and not done: fuzzy spin-offs of coins of the day (shared 5-6 letter prefix): 1 real hit today (Calypsius), noise elsewhere
+  (SHRINCS ~ shrine).
