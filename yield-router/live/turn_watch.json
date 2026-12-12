@@ -1,33 +1,33 @@
 {
- "t": 1797061368,
+ "t": 1797062308,
  "market": {
   "BTC": {
-   "px": 47586.5,
-   "prev": 46501.0,
+   "px": 47483.7,
+   "prev": 46263.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1461.82,
-   "prev": 1437.8,
+   "px": 1459.04,
+   "prev": 1432.9,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.9741,
-   "prev": 57.013,
+   "px": 57.855,
+   "prev": 56.625,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1156,
+   "vs_support": 0.1133,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.927
+  "mvrv": 0.925
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.927 (BTC $47,586 vs realized $51,310)"
+   "MVRV 0.925 (BTC $47,484 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.97 vs support $51.97 (+11.6%)"
+   "SOL $57.85 vs support $51.97 (+11.3%)"
   ]
  },
  "news": {
@@ -54,28 +54,12 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
-   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says"
+   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
+   "google news: Crypto ETFs attract $527M as Fidelity leads Bitcoin fund recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796774142,
-   "mvrv": 0.915,
-   "btc": 47246.0,
-   "sol": 59.673,
-   "fund_btc": 10.95,
-   "fund_sol": 3.56,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1
-   }
-  },
   {
    "t": 1796775066,
    "mvrv": 0.917,
@@ -5388,6 +5372,22 @@
    ],
    "news": {
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797062308,
+   "mvrv": 0.925,
+   "btc": 47483.7,
+   "sol": 57.855,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 4
    }
   }
  ]

@@ -4405,3 +4405,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   tier label). COOP's 05:41 trend-watch signal was dropped at its 05:43 dip fill on the $5,000 liquidity floor ($4,588): the floor works.
   ZEC narrative signal pending since 03:34 (needs 20% under its $749 peak, expires 12h). BURNIE (low cap) reaches its 24h limit at 08:27.
 - Clean. $ impact: none.
+
+## 2026-12-12 08:03 trend lab
+- Since 05:05: sweep linked 13 runners (BCAT, COOP, SB, ASI, ADAM, INFINITE, Pablo, MrBeast, TA, 2026 x2, AMC, PayAI); missed 17.
+- Biggest miss class: product / launchpad tokens (7 of 17). Heartbeat (BEAT, a pump.fun creator-fee burn tool) ran +6,278%; we saw it at
+  $128k (05:27) and it reached $715k by 07:33; BURN is a coin launched on it; Market Maker / MM (creator-fee buyback), SNOWFALL (market
+  making bot), Merkle, Onchain Chars. Since 12-11 such tokens are 20 of 226 unique misses. No trending topic behind them: buying them would
+  break the owner's trend-link rule, so no change. The rest had no visible story (Tuzki, Kilroy, nigglykitty, bnbxrp..., UOF, predict).
+- Fast replay (today's runners, $50 each): theme gate +$200.97, no gate +$3.58. False-link control: 15/40, all named directly (up from
+  12 because the coinbase and zcash topics are up). Pools: no spike. Both 5-min farms in lending.
+- Name headlines (02:10): no live link from them yet. No change this lab.
