@@ -1,33 +1,33 @@
 {
- "t": 1797076608,
+ "t": 1797078485,
  "market": {
   "BTC": {
-   "px": 47683.0,
-   "prev": 46922.0,
+   "px": 47635.0,
+   "prev": 46801.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1463.9,
-   "prev": 1458.7,
+   "px": 1463.8,
+   "prev": 1452.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 58.053,
-   "prev": 57.442,
+   "px": 58.05,
+   "prev": 57.343,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1171,
+   "vs_support": 0.117,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.929
+  "mvrv": 0.928
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.929 (BTC $47,683 vs realized $51,310)"
+   "MVRV 0.928 (BTC $47,635 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -58,38 +58,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796789326,
-   "mvrv": 0.918,
-   "btc": 47440.0,
-   "sol": 59.516,
-   "fund_btc": 8.28,
-   "fund_sol": -3.85,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
-  {
-   "t": 1796790288,
-   "mvrv": 0.916,
-   "btc": 47339.0,
-   "sol": 59.455,
-   "fund_btc": 4.55,
-   "fund_sol": -3.2,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1796791247,
    "mvrv": 0.918,
@@ -5353,6 +5321,39 @@
    "mvrv": 0.929,
    "btc": 47683.0,
    "sol": 58.053,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797077551,
+   "mvrv": 0.929,
+   "btc": 47660.0,
+   "sol": 57.935,
+   "fund_btc": 10.95,
+   "fund_sol": 10.32,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797078485,
+   "mvrv": 0.928,
+   "btc": 47635.0,
+   "sol": 58.05,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 7,
