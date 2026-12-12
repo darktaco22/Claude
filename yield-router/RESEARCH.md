@@ -4365,3 +4365,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   x0.63 of normal. Operator holdings match the top pools (ANT pools lead the fee list); no stuck cash, no churn besides the ZEC farm entry
   fixed at 02:46.
 - No change this cycle (the lab's 02:10 name-headline change and the 02:46 farm entry guard are new; reviews 12-14).
+
+## 2026-12-12 audit 04:48
+- Watchdogs: trader running (relaunched 04:36 after its 2h chunk, exit 3); tracker ran 04:10. audit.py: no issues. Last 300 events and
+  status.md: no errors.
+- Code since 01:48 reviewed: (1) lab 02:10 name_heads: headlines stored only on a real lookup, same 1h life as NEWS_HITS, read on the sweep's
+  linker thread (dict get/set only); NAME_HEADS grows like NEWS_HITS but the trader restarts every 2h. (2) 02:46 entry_slow: only filters the
+  entry/switch list; an empty list keeps the held pools (no forced exit, no switch). CALYPSO flat-1h exit P&L checked: stake $49.55
+  (shown as $50), $47.38 back = -$2.17, correct.
+- Clean. $ impact: none.
