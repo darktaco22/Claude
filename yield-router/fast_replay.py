@@ -41,7 +41,7 @@ def _info(mint):
 
 
 def candles(pool):
-    if _CANDLES.get(pool): return _CANDLES[pool]
+    if pool in _CANDLES: return _CANDLES[pool]   # empty too: both arms must see the same data
     C = []
     for a in range(3):   # GeckoTerminal answers a rate limit with JSON and no data: wait and ask again
         d = get(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000')

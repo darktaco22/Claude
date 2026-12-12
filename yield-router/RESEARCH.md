@@ -4437,3 +4437,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ANT-SOL). Experiments $/day: unhedged_multi +14.67, unhedged +12.50, trend_lp +7.57, fast_switch +7.01, spread3 +3.03, unhedged_park
   +0.74. SOL allocator $1,000.05 vs live SOL $725.81 (below both averages, no change). Coin books $2,007.31 (+$3.54/day).
   Berkshire: no position, nothing to take profit on. Pools: none spiking (f1 > 1.5x f24).
+
+## 2026-12-12 audit 10:48
+- Watchdogs: trader running (relaunched 10:08 on its 2h chunk); tracker ran 10:13, no dispatch. audit.py: no issues. Last 300 events and
+  status.md: no errors.
+- Code changed since 07:48: fast_replay.py only (09:35 shared fetch). Review found one gap: an empty candle answer was not cached, so the
+  second arm fetched again and could still see data the first arm missed. Now cached empty too (both arms always see the same data).
+  Tool only, no trading code: no restart.
+- Trades since 07:48: BURNIE 24h limit -$1.28; COT (trend watch, AI wave, 1h +287%) bought 09:58 at 21% under its peak, half +34% at 10:00,
+  rest +53% at 10:01: +$21.45. Trend-watch partial resume now 6 real trades, +$8.88. Value $1,012.87 at 10:08 (+$12.87 since the reset).
+- Pending dip entries: ZEC narrative, Pablo (year-end memes), The Mountain Goat (on coin of the day 'goat', set by GOAT's 'BTC = Goatcoin'
+  post). Whether everyday-animal coin-of-the-day names should match other coins is a link-quality question for the 11:03 lab, not a bug.
+- Clean. $ impact: none.
