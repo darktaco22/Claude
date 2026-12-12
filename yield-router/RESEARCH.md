@@ -4449,3 +4449,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pending dip entries: ZEC narrative, Pablo (year-end memes), The Mountain Goat (on coin of the day 'goat', set by GOAT's 'BTC = Goatcoin'
   post). Whether everyday-animal coin-of-the-day names should match other coins is a link-quality question for the 11:03 lab, not a bug.
 - Clean. $ impact: none.
+
+## 2026-12-12 11:03 trend lab
+- Since 08:05: sweep linked 19 runners (incl. Haaland: own post's story, 51 articles; COT AI wave; Pablo 'next Punch'; GOAT 'BTC = Goatcoin');
+  missed 16, 9 of them app / launchpad / product tokens (Heartbeat, fomo, hello stranger, Level, SCORCH, ZOO AI agency, ElevenTake, AU79,
+  Onchain Chars) and 2 fake caps (UOX, UOF). Third lab in a row where product tokens are the biggest miss class; they have no trending
+  topic, so linking them would break the owner's rule. No change.
+- Question from 10:29 ('The Mountain Goat' pending on coin of the day 'goat', set by GOAT's own bitcoin post): real trades on coin-of-the-day
+  topics since 12-02: 23, -$73.02, nearly all the leader coin itself or same-story copies (BUFFETT/Warren, BRO, LAURA, Huss, SWOLF). Only one
+  shares just a word with a different story (Justice for Liang Jie Cai on 'liang', +$6.37). Too few to make a rule; The Mountain Goat's
+  result will be the second sample. Re-check at 5 such trades.
+- Replay (shared-fetch tool, 0 'no candle history'): theme gate +$221.42 vs no gate +$171.70 (the gate avoids BEAT, chomik, BITCOINER stops).
+  False-link control 15/40, all defensible. Pools: no spike; both 5-min farms in SOL-HYPE + SOL short since 08:54.
