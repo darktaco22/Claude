@@ -4297,3 +4297,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   spot $1,083, volume 2.1x TVL (stays); BRK.Bx LP out, no trading. Bad-news shorts $514.92, pump shorts $453.50.
 - Bugs: none new in the logs ('theme linker error', 'allocator:', 'news short:', 'attention lp:', 'narrative screen:', 'decision journal:'
   none). Fixed tonight: finder caches saved atomically (22:48 audit).
+
+## 2026-12-12 audit 01:48
+- Watchdogs: trader running (since 00:44, after the container restart); tracker ran 01:44. audit.py: no issues (incl. the new finder-cache
+  check: caches parse, no temp files left).
+- Code since the 22:48 audit: live_paper.post_story_links (lab 23:03). Reviewed: runs on the sweep's linker thread only; news lookups share
+  NEWS_HITS (dict get/set only); single short words never match (news_hits' own guards); one live link so far (DevilGates -> Bill Gates,
+  defensible). No change.
+- Farms' 01:39 ZEC-USDC entry (both 5-min farms, unhedged): last hour 0.62x and last 4h 0.78x of the 24h fee pace, so not 'fading'
+  (needs 1h < 0.67x AND 4h < 0.6x; 12-10 design keeps busy-4h pools). Not a bug; watch for a fade exit.
+- Positions: BURNIE (low cap, 17.4h of 24h, -6%, stop -30%, quotes fine). OAI dropped twice at the dip fill on the $5,000 liquidity floor
+  ($4,287, $4,521): the floor works. Last 300 events: one slow loop (the first after the restart), no errors.
+- Clean. $ impact: none.
