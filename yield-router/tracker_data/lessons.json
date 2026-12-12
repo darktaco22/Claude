@@ -1,5 +1,5 @@
 {
- "updated": 1797095577,
+ "updated": 1797099825,
  "buckets": {
   "spike|story": {
    "n": 30,
@@ -11,12 +11,12 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 53,
-   "avg": -0.0018,
-   "won": 0.21,
+   "n": 54,
+   "avg": -0.0016,
+   "won": 0.22,
    "pools": 15,
    "days": 10,
-   "usd": -46.16,
+   "usd": -40.75,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -38,12 +38,12 @@
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 25,
-   "avg": -0.0022,
-   "won": 0.32,
+   "n": 27,
+   "avg": -0.0023,
+   "won": 0.3,
    "pools": 9,
    "days": 8,
-   "usd": -65.53,
+   "usd": -67.17,
    "verdict": "avoid"
   },
   "spike|no story": {
@@ -63,16 +63,16 @@
     "avg": -0.0016
    },
    "LP (unhedged)": {
-    "n": 13,
-    "avg": 0.002
+    "n": 14,
+    "avg": 0.0017
    },
    "ready": false,
    "best": null
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 56,
-    "avg": 0.0083
+    "n": 57,
+    "avg": 0.0081
    },
    "LP + SOL short": {
     "n": 2,
@@ -147,8 +147,8 @@
   },
   "cbBTC": {
    "LP (unhedged)": {
-    "n": 2,
-    "avg": -0.0011
+    "n": 3,
+    "avg": 0.0029
    },
    "ready": false,
    "best": null
@@ -192,9 +192,9 @@
    "avg": -0.0015
   },
   ">8h": {
-   "n": 89,
-   "avg": 0.0043
+   "n": 92,
+   "avg": 0.0042
   }
  },
- "decisions": 228
+ "decisions": 231
 }
