@@ -4532,3 +4532,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - For the 17:03 lab, not a bug: the sweep made the symbol 'panic' (Bitcoin Panic +1,374%, linked to 'bitcoin') a coin of the day; plain English
   words that are not in narrative_scan.COMMON can lead. Check whether such leaders link unrelated coins before changing anything.
 - Verdict: clean, $0 impact.
+
+## 2026-12-12 17:03 trend lab (finished 18:53)
+- Scoreboard: 124 unique missed runners today, 32 since 15:33. The new coin-of-the-day rule fired at 16:14 (Starknet copy +1,062%) and TPB +836% linked on
+  the 'the bitcoin bull' coin of the day. Fast replay 17:04 (5 runners): gate +$11.32 vs no gate +$22.26. False links 11/40 (both arms).
+- Tried first: crypto-news stories in the own-post story check (gg no re +1,221% quotes The Block on the $5.2M Hylo hack; STORY_Q says 'outside crypto'). Only
+  1 of 138 profiled misses since 12-10 cites crypto news, so no change.
+- Biggest class: 324 of 462 misses since 12-10 had a bare profile ('Name ($SYM)': no DexScreener info, no Jupiter X / website, or the fetches failed).
+  GeckoTerminal's token info (/networks/solana/tokens/{mint}/info) carries the creator's metadata: description, X handle, websites. Probe: 110 of 158 bare
+  misses since 12-11 got text (NBR 'National Bitcoin Reserve', Starknet 'The post-quantum, AI-ready blockchain', Bitcoin Panic 'Bitcoin plunges. Panic sets
+  in.', The Swiftie Era -> @taylorswift13). Many descriptions are empty launch-tool lines ('Deployed using ...').
+- Change: theme_linker._gt_info + _profile_fetch: a coin with no website or X link asks GeckoTerminal (worker threads only, never the trader's main loop;
+  calls spaced 3 s; a refusal returns {} and is not cached; handle must be a valid X name; a description equal to the name is skipped).
+- A/B on today's topics (fresh scratch caches, DexScreener blocked in both arms, the same GeckoTerminal answers): 158 bare misses since 12-11 linked 16 +6 by
+  name -> 23 +5 (new: JOHNNY AI influencer -> AI wave +438%, FOLD AI art +969%, SCHRO / SCHROQ Schrödinger's cat -> quantum +141% / +703%, BALD BET Tesla hair
+  bet -> Musk +1,028%, NBR copy +9,126%; none lost). 40 top-traded non-runners: 11 +1 -> 11 +0 (cbBTC -> coinbase in, TTWO -> gta 6 out, all defensible;
+  19 of them got GeckoTerminal text because the test blocks DexScreener, so live exposure is lower). KEPT; trader restarted 18:53. Review 12-14.
+- Harness lesson: the first run retried every 429 for 200 s per coin; GeckoTerminal's free limit is shared with the trader and replays (~15 s a coin).

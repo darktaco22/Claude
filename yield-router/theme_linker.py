@@ -123,6 +123,24 @@ def _json(url):
     except Exception: return None
 
 
+_GT_LOCK = threading.Lock(); _GT_T = [0.0]
+
+
+def _gt_info(mint):
+    """Lab 12-12 17:03: GeckoTerminal's token info carries the creator's own description, X handle and websites (the token's
+    metadata) for coins DexScreener and Jupiter show nothing on: 'NBR' (+9,126%) says 'National Bitcoin Reserve', 'The Swiftie Era'
+    lists @taylorswift13. 153 of 279 missed runners since 12-11 had only 'Name ($SYM)' to link on. Calls are spaced >= 3 s apart
+    (GeckoTerminal's free limit is shared with the sweep, pump_hot and replays); a refusal or error returns {} and is not cached."""
+    with _GT_LOCK:
+        w = _GT_T[0] + 3 - time.time()
+        if w > 0: time.sleep(w)
+        _GT_T[0] = time.time()
+    try: d = json.loads(_get(f'https://api.geckoterminal.com/api/v2/networks/solana/tokens/{mint}/info', ua='curl/8.5.0', t=6))
+    except Exception: return {}
+    a = ((d or {}).get('data') or {}).get('attributes') if isinstance(d, dict) else None
+    return a if isinstance(a, dict) else {}
+
+
 PROFILE_CACHE = os.path.join(HERE, 'live', 'coin_profiles.json'); _PROF = {}
 
 
@@ -169,6 +187,13 @@ def _profile_fetch(mint, name='', sym='', links=()):
         if not u or not isinstance(u, str): continue
         (socs if re.search(r'(?:x|twitter)\.com/', u) else webs).append(u)
     webs, socs = list(dict.fromkeys(webs))[:2], list(dict.fromkeys(socs))[:3]
+    if not webs and not socs and threading.current_thread() is not threading.main_thread():   # lab 12-12 17:03: a bare coin asks
+        g = _gt_info(mint)                              # GeckoTerminal (off the trader's main loop: stop checks never wait on it)
+        webs = [u for u in (g.get('websites') or []) if isinstance(u, str)][:2]
+        th = g.get('twitter_handle')
+        if isinstance(th, str) and re.fullmatch(r'[A-Za-z0-9_]{1,15}', th): socs = [f'https://x.com/{th}']
+        gd = html.unescape(re.sub(r'\s+', ' ', g.get('description') or '')).strip() if isinstance(g.get('description'), str) else ''
+        if gd and gd.lower() != name.lower(): parts.append('description: ' + gd[:250])
     for u in webs:
         if not u.startswith('http') or any(x in u for x in ('x.com', 'twitter.com', 't.me', 'pump.fun')): continue
         page = _get(u, t=6)[:200000]
