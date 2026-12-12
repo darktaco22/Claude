@@ -1,22 +1,22 @@
 {
- "t": 1797050928,
+ "t": 1797051916,
  "market": {
   "BTC": {
-   "px": 47633.5,
-   "prev": 46772.0,
+   "px": 47641.0,
+   "prev": 46682.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1462.1,
-   "prev": 1453.8,
-   "funding": 9.21
+   "px": 1460.3,
+   "prev": 1449.7,
+   "funding": 6.96
   },
   "SOL": {
-   "px": 58.077,
-   "prev": 57.934,
+   "px": 58.028,
+   "prev": 57.857,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1175,
+   "vs_support": 0.1166,
    "next": 51.969
   },
   "fng": 7,
@@ -27,7 +27,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.928 (BTC $47,634 vs realized $51,310)"
+   "MVRV 0.928 (BTC $47,641 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,12 +43,14 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.08 vs support $51.97 (+11.8%)"
+   "SOL $58.03 vs support $51.97 (+11.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil Prices Drop to Lowest Level in Months"
+  ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
@@ -61,24 +63,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796763773,
-   "mvrv": 0.918,
-   "btc": 47411.0,
-   "sol": 59.87,
-   "fund_btc": 10.0,
-   "fund_sol": 7.1,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796764708,
    "mvrv": 0.92,
@@ -5393,6 +5377,24 @@
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797051916,
+   "mvrv": 0.928,
+   "btc": 47641.0,
+   "sol": 58.028,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 3
    }
