@@ -4549,3 +4549,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   bet -> Musk +1,028%, NBR copy +9,126%; none lost). 40 top-traded non-runners: 11 +1 -> 11 +0 (cbBTC -> coinbase in, TTWO -> gta 6 out, all defensible;
   19 of them got GeckoTerminal text because the test blocks DexScreener, so live exposure is lower). KEPT; trader restarted 18:53. Review 12-14.
 - Harness lesson: the first run retried every 429 for 200 s per coin; GeckoTerminal's free limit is shared with the trader and replays (~15 s a coin).
+
+## 2026-12-12 18:33 improvement cycle
+- Watchdogs: trader running (chunk relaunch 17:25, restart 18:53 for the lab's linker change); hourly tracker ran 17:07 and 18:20, no dispatch.
+- Trades since 15:33: none. Koji (Punch monkey story, +69% 1h) registered a trend-watch dip entry at 18:09 (buys 20% under its peak within 12h).
+  Account $1,019.25 (+$19.25 since the reset); lifetime -$179.98 net of deposits.
+- Runners: 124 unique missed today, 32 since 15:33; ~15 linked since 15:33 (Starknet copy via the new coin-of-the-day rule, TPB on 'the bitcoin bull',
+  PUMPMAS, BLOX, Koji, RAGEPROMPT, xQc, MEIMEI, Calypso, ASTRA, PANIC, UCA). Misses: bare profiles (fixed in part by the 17:03 lab), product / launchpad
+  tokens, fake caps, no topic. Fast replay 18:53 (7 runners, 1 no candle): gate -$20.76 vs no gate -$15.90 (entries at the first signal, no dip rule).
+- shadow.py segments: the four plan.json rules still match the qualifying shadows (micro pullback 10% +2.2%, small / large 20% under the peak live rule
+  +0.4% / +0.8%, mid 20% under the peak trail 10% +2.9%). No change.
+- Crowd phases unchanged: birth 33 / 42% / -$65.80, rising 6 / 33% / -$11.61, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18 (FRESH gate in force).
+- Long-term (18:00): operator $852.07 (-$13.81/day; today +$0.62), carry book $1,069.37 (+$6.48/day), fast_switch $1,074.92 (+$7.00), unhedged_multi
+  $1,053.47 (+$12.71, now lending), unhedged $1,126.44 (+$11.81, lending), trend_lp $1,075.25 (+$7.03, cbBTC-USDC), spread3 $1,032.52 (+$3.04),
+  unhedged_park $1,005.21 (+$0.49, lending); SOL allocator $997.57 vs live SOL $725.31; coin books $2,011.28 (+$3.78/day). Both 5-min farms in SOL-HYPE
+  (f1 1,130 vs f24 834, paying above pace) lost -$4.34 / -$6.19 today on price, not fees; no wrong exit or churn found. Berkshire: no position.
+- No other change this cycle.
