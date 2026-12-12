@@ -4415,3 +4415,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay (today's runners, $50 each): theme gate +$200.97, no gate +$3.58. False-link control: 15/40, all named directly (up from
   12 because the coinbase and zcash topics are up). Pools: no spike. Both 5-min farms in lending.
 - Name headlines (02:10): no live link from them yet. No change this lab.
+
+## 2026-12-12 09:33 improvement cycle
+- Watchdogs: trader running (relaunched 08:17 on its 2h chunk); tracker ran 09:01, no dispatch. No errors in the trader output or status.md.
+- Trades since 06:33: BURNIE sold 08:27 on its 24h limit, -$1.28. Short-term value $991.38, -$8.62 since the 12-11 reset (5 closed, -$25.96).
+  Vault $588 (+$8.17). One pending dip entry (ZEC narrative). Goal $1,000 -> $2,000 in a week: not on track (no profitable fresh signal today).
+- Finder since the 08:05 lab: sweep linked 9 (CATOSHI Satoshi pun, Boar own-post story 'Warsaw boar' 3 articles, TRUMPMAS, GOAT 'BTC = Goatcoin'
+  post, xQc viral post 780k views, BTK / ADAM / CLAVICULAR named after bitcoin, INFINITE 16 headlines); missed 5 (UOX $123M and UOF $4.7B
+  fake caps, predict, Onchain Chars P2E, ZOO AI agency tool). 61 unique misses today. New coins of the day: boar, goat, bitcointalk,
+  clavicular, trumpmas. 'goat' (an everyday word) has linked no other coin so far; checked again at the 10:48 audit.
+- Bug in the proof tool (fixed): fast_replay fetched each coin twice (gated and ungated arm); a failed fetch on one arm only flipped the verdict
+  (TA +$182.68 counted on the gate side at 08:03, on the no-gate side at 09:33). Now one fetch per coin, shared, with retries on rate limits.
+  Fixed run: gate +$221.48 vs no gate +$206.05, no 'no candle history'. Earlier lab verdicts that leaned on one coin's arm are suspect;
+  today's decisions (02:10 name headlines, kept on the link counts, not the replay $) stand.
+- Crowd phases (unchanged; FRESH gate already skips crowd and late): birth 33 trades 42% won -$65.80; rising 6, 33%, -$11.61; crowd 19, 21%,
+  -$127.95; late 7, 57%, +$11.18.
+- Segments: micro pullback +2.4% (halves +7.2 / -2.4) still beats '+15' (-9.6 / -3.7) in both halves; mid 'buy 20% under the peak, trail 10%'
+  +3.0%; large 'buy 20% under, live rule' +0.8%. No rule change.
+- Long-term (status 09:00): operator $852.22 (-$14.30/day lifetime, today -$0.83); 5-min attention farm in SOL-HYPE + SOL short since 08:54
+  (entered at 1h >= 0.67x; now 1h 0.56x, 4h 0.76x, far from the fade exit 0.33x / 0.6x). Carry book $1,068.58 (+$6.64/day, today +$1.57,
+  ANT-SOL). Experiments $/day: unhedged_multi +14.67, unhedged +12.50, trend_lp +7.57, fast_switch +7.01, spread3 +3.03, unhedged_park
+  +0.74. SOL allocator $1,000.05 vs live SOL $725.81 (below both averages, no change). Coin books $2,007.31 (+$3.54/day).
+  Berkshire: no position, nothing to take profit on. Pools: none spiking (f1 > 1.5x f24).
