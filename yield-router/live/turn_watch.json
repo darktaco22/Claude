@@ -1,49 +1,15 @@
 {
- "t": 1797038565,
+ "t": 1797039478,
  "market": {
-  "BTC": {
-   "px": 47357.0,
-   "prev": 47127.0,
-   "funding": 10.95
-  },
-  "ETH": {
-   "px": 1454.42,
-   "prev": 1454.6,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 57.502,
-   "prev": 58.375,
-   "funding": 10.95,
-   "support": 51.969,
-   "vs_support": 0.1065,
-   "next": 51.969
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 7,
   "realized": 51310,
-  "realized_date": "2026-12-10",
-  "mvrv": 0.923
+  "realized_date": "2026-12-10"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.923 (BTC $47,357 vs realized $51,310)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 7"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $57.50 vs support $51.97 (+10.7%)"
   ]
  },
  "news": {
@@ -61,23 +27,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796751249,
-   "mvrv": 0.908,
-   "btc": 46903.0,
-   "sol": 59.661,
-   "fund_btc": 10.95,
-   "fund_sol": -1.69,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1796752241,
    "mvrv": 0.906,
@@ -5392,6 +5341,22 @@
    "fng": 7,
    "on": [
     "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797039478,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 7,
+   "on": [
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
