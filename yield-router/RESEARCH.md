@@ -4398,3 +4398,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (status 05:23): operator $852.52 (-$14.51/day lifetime); carry book $1,067.99 (+$6.69/day); experiments $/day: unhedged_multi
   +15.51, unhedged +12.88, trend_lp +7.86, fast_switch +7.02, spread3 +3.02, unhedged_park +0.90; SOL allocator $1,001.03 vs live SOL
   $725.91. Berkshire: no position. Both 5-min farms in lending (no pool at >= 0.67x of its 24h pace since 02:35). No errors in the output.
+
+## 2026-12-12 audit 07:48
+- Watchdogs: trader running (since 06:26); tracker ran 07:48. audit.py: no issues; last 300 events, trader output and status.md: no errors.
+- Changes since 04:48: plan.json micro rule only ('pullback 10% then live rule', an existing variant; seg_entry_rule returns it for the real
+  tier label). COOP's 05:41 trend-watch signal was dropped at its 05:43 dip fill on the $5,000 liquidity floor ($4,588): the floor works.
+  ZEC narrative signal pending since 03:34 (needs 20% under its $749 peak, expires 12h). BURNIE (low cap) reaches its 24h limit at 08:27.
+- Clean. $ impact: none.
