@@ -172,6 +172,8 @@ def _profile_fetch(mint, name='', sym='', links=()):
         page = _get(u, t=6)[:200000]
         if not page and threading.current_thread() is not threading.main_thread():   # lab 12-10: one retry (a slow site left only
             page = _get(u, t=10)[:200000]               # the name); never in the trader's main loop (09:07 slow loop: stop checks wait)
+        if page.lstrip()[:1] in ('{', '['): continue    # cycle 12-12 12:33: a JSON answer is an error, not a site (the cloud proxy's
+        # GitHub refusal became the 'site' text of 5 of 1,079 profiles: PascalCoin, The AI Pizza, Hashcover, twodrawers, Zap Labs)
         title = re.search(r'<title[^>]*>(.*?)</title>', page, re.S | re.I)
         desc = re.search(r'<meta[^>]+(?:name|property)=["\'](?:og:)?description["\'][^>]+content=["\']([^"\']+)', page, re.I)
         body = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', page, flags=re.S | re.I)))
