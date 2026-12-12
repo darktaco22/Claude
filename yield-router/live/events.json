@@ -1,20 +1,10 @@
 {
- "t": 1797098219.5367787,
+ "t": 1797109597.2016978,
  "events": [
   {
-   "topic": "Government funding vote",
-   "event": "Senate deadline to advance funding bill before shutdown",
-   "date": "2026-12-12"
-  },
-  {
-   "topic": "Trump Xi G20 dinner",
-   "event": "Trump and Xi dinner at G20 summit, Miami",
-   "date": "2026-12-15"
-  },
-  {
-   "topic": "Bittensor quantum upgrade",
-   "event": "Bittensor switches to quantum-resistant block keys",
-   "date": "2026-12-17"
+   "topic": "Carolyn Crayton memorial",
+   "event": "Celebration of life at Vineville United Methodist Church, Macon",
+   "date": "2026-12-18"
   }
  ]
 }
