@@ -4603,3 +4603,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay today: theme gate -$30.00 vs no gate -$25.54 (6 runners, 4 caught, 2 missed: no theme at the time).
 - 33 runners missed since 18:33 (Krillion, Cephalon, Binarypad, Liquid Gas, Justice For Poppy, ...): for the 23:03 lab.
 - Fix: 'bull' became a topic (#37, 4chan /biz/ + a Telegram weekly digest; 'bear' was already a common word, 'bull' was not) and its stem linked The White Bullfrog (Croakie, +3,078%) as a 48h coin of the day at 21:18 (not bought: creator 67%, top holders 76%). narrative_scan.COMMON now includes market-mood words (bull, bulls, bullish, bullrun, bearish, dump, dip, rekt, fomo, hodl, wagmi, ngmi). A/B on 1,517 logged coin names: 9 links removed (Bully, Bullseyes DAO, Bull Dimmer, Bullshit Fantasy Coin, Wall Street Bull, bullieve, The White Bull, BULLPOST STARE, Bullish Coin), all false; 0 lost. No past trade or shadow came through 'bull'. Croakie's coin-of-the-day entry removed at the restart. CHANGELOG 12-12 21:36, review 12-14.
+
+## 2026-12-12 audit 22:48
+- Clean. Trader running (pid 24670, since 21:36); tracker last ran 22:02 (no dispatch). audit.py: no issues. No errors in the last 300 events, status.md or the trader output.
+- Reviewed the code since the 19:48 audit: fast_farm pool pace log (2b34489: 15-min rows, kept 7 days, ~1.8 KB a row so at most ~1.2 MB; only live_paper calls run_operator, so the hourly Action never writes it) and the market-mood COMMON words (c707f0e: single-word topics, stems, news_hits and sweep leads skip them; multi-word topics keep their phrase). No money path touched.
+- Open positions update normally: LIANG -4.3% (peak +9.2%), NOVA +26% after its half at +28% (+$7.06 banked); 0 price misses.
