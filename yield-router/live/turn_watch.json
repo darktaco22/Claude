@@ -1,56 +1,20 @@
 {
- "t": 1797051916,
+ "t": 1797052914,
  "market": {
-  "BTC": {
-   "px": 47641.0,
-   "prev": 46682.0,
-   "funding": 10.95
-  },
-  "ETH": {
-   "px": 1460.3,
-   "prev": 1449.7,
-   "funding": 6.96
-  },
-  "SOL": {
-   "px": 58.028,
-   "prev": 57.857,
-   "funding": 10.95,
-   "support": 51.969,
-   "vs_support": 0.1166,
-   "next": 51.969
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 7,
   "realized": 51310,
-  "realized_date": "2026-12-10",
-  "mvrv": 0.928
+  "realized_date": "2026-12-10"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.928 (BTC $47,641 vs realized $51,310)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 7"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $58.03 vs support $51.97 (+11.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
@@ -63,24 +27,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796764708,
-   "mvrv": 0.92,
-   "btc": 47501.0,
-   "sol": 59.963,
-   "fund_btc": 8.7,
-   "fund_sol": -1.17,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796765680,
    "mvrv": 0.918,
@@ -5395,6 +5341,22 @@
    ],
    "news": {
     "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797052914,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 7,
+   "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
     "Capitulation": 1,
     "Short squeeze / relief": 3
    }
