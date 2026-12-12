@@ -4479,3 +4479,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   trend_lp +7.54 (in lending: left ANT-SOL as its story went 12.8 -> 0), fast_switch +6.95, spread3 +3.01, unhedged_park +0.95. unhedged still
   holds ANT-SOL at +0.7% (take-profit needs +3%). SOL allocator $1,001.32 vs live SOL $726.38. Coin books $2,009.30 (+$3.69/day).
   Berkshire: no position. Pools: no spike.
+
+## 2026-12-12 audit 13:48
+- Watchdogs: trader running (relaunched 12:34); tracker ran 13:31, no dispatch. audit.py: no issues. Last 300 events and status.md: no errors.
+- Code since 10:48: theme_linker JSON-page skip (12:34). Found it incomplete: the 5 junk profiles were back in live/coin_profiles.json. Root
+  cause: the hourly tracker runs with its own copy of the cache and commits it, so merging its 13:31 commit restored them; and profile()
+  prefers a longer cached profile over a clean refetch for 24h, so junk would survive until it aged out. Fix: entries whose text holds a
+  JSON 'site' are dropped when the cache loads (scratch test: 1,057 -> 1,053 loaded, 0 junk). Trader restarted to run the same code as the
+  tracker. $ impact: none measured (4 coins' profiles held junk text; none was a missed runner the linker would have linked).
+- Positions: Pablo half sold +28% at 13:34 (+$7.14), rest open with its stop at -25% and second target +50%. Pending: ZEC (10h), Goat (3h).

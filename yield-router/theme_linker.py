@@ -134,8 +134,10 @@ def profile(mint, name='', sym='', links=()):
     a fetch that comes back poorer than the cached one is replaced by the cached one."""
     global _PROF
     if not _PROF:
-        try: _PROF = {k: v for k, v in json.load(open(PROFILE_CACHE)).items() if time.time() - v['t'] < 24 * 3600}
-        except Exception: _PROF = {}
+        try: _PROF = {k: v for k, v in json.load(open(PROFILE_CACHE)).items() if time.time() - v['t'] < 24 * 3600
+                      and not re.search(r'site: [\[{]', v.get('p', ''))}   # audit 12-12 13:48: JSON error text cached as a 'site' is
+        except Exception: _PROF = {}                                     # dropped on load (the tracker's copy brought 5 back after the
+        # 12:34 purge, and a longer cached profile beats a clean refetch for 24h)
     c = _PROF.get(mint)
     if c and ' ; ' in c['p'] and time.time() - c['t'] < 6 * 3600: return c['p']
     p = _profile_fetch(mint, name, sym, links)
