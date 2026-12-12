@@ -246,6 +246,10 @@ ALL_TOPICS = []
 LEARNED = os.path.join(HERE, 'tracker_data', 'learned.json')
 try: COMMON = {w.strip() for w in open(os.path.join(HERE, 'common_words.txt')) if w.strip() and not w.startswith('#')}
 except Exception: COMMON = set()
+COMMON |= set('bull bulls bullish bullrun bearish dump dumps dip dips rekt fomo hodl wagmi ngmi'.split())   # cycle 12-12 21:33: market-mood words
+# are no themes ('bear' was already common, 'bull' was not): 'bull' (4chan /biz/ + a Telegram weekly digest) became a topic and its stem
+# linked 'The White Bullfrog' (+3,078%) as a coin of the day; 11 of 1,517 logged coin names start with 'bull' (Bully, Bullseyes, ...), none
+# about a story. Multi-word topics keep the word in their phrase ('chicago bulls' still matches as a phrase).
 COIN_SRC = {'know your meme', 'runner words', 'coingecko', 'coinmarketcap search', 'x (j7)'}   # written by runner_postmortem.py (source weights, runner words)
 
 
