@@ -1,25 +1,10 @@
 {
- "t": 1797032463.6802094,
+ "t": 1797043659.322466,
  "events": [
   {
-   "topic": "Fury vs Joshua",
-   "event": "Netflix heavyweight title fight in Cardiff",
-   "date": "2026-12-11"
-  },
-  {
    "topic": "The Price Is Right",
-   "event": "Live show with Plinko appearance",
+   "event": "Live show featuring Plinko appearance",
    "date": "2026-12-13"
-  },
-  {
-   "topic": "Carolyn Crayton",
-   "event": "Celebration of life in Macon, Georgia",
-   "date": "2026-12-18"
-  },
-  {
-   "topic": "Kida Kira Braveheart",
-   "event": "Celebration of life at Desert Lawn",
-   "date": "2026-12-18"
   }
  ]
 }

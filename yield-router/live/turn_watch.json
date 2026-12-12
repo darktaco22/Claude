@@ -1,33 +1,33 @@
 {
- "t": 1797043307,
+ "t": 1797045167,
  "market": {
   "BTC": {
-   "px": 47366.0,
-   "prev": 46913.0,
+   "px": 47413.0,
+   "prev": 46475.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1454.5,
-   "prev": 1452.6,
-   "funding": 1.66
+   "px": 1455.34,
+   "prev": 1443.1,
+   "funding": 2.92
   },
   "SOL": {
-   "px": 57.428,
-   "prev": 58.01,
+   "px": 57.501,
+   "prev": 57.65,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.105,
+   "vs_support": 0.1064,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.923
+  "mvrv": 0.924
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.923 (BTC $47,366 vs realized $51,310)"
+   "MVRV 0.924 (BTC $47,413 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,14 +43,12 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.43 vs support $51.97 (+10.5%)"
+   "SOL $57.50 vs support $51.97 (+10.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
@@ -63,41 +61,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796756072,
-   "mvrv": 0.922,
-   "btc": 47629.0,
-   "sol": 60.683,
-   "fund_btc": 10.95,
-   "fund_sol": -3.65,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 2
-   }
-  },
-  {
-   "t": 1796757049,
-   "mvrv": 0.923,
-   "btc": 47663.4,
-   "sol": 60.505,
-   "fund_btc": 4.44,
-   "fund_sol": -6.9,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1796758037,
    "mvrv": 0.92,
@@ -5397,6 +5360,40 @@
    ],
    "news": {
     "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797044245,
+   "mvrv": 0.924,
+   "btc": 47420.0,
+   "sol": 57.538,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797045167,
+   "mvrv": 0.924,
+   "btc": 47413.0,
+   "sol": 57.501,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
     "Capitulation": 1,
     "Short squeeze / relief": 3
    }
