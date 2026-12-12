@@ -103,13 +103,13 @@
 {"day": "2026-12-11", "book": "operator (all)", "usd": 2.53}
 {"day": "2026-12-11", "book": "operator attention (5 min)", "usd": 3.94}
 {"day": "2026-12-11", "book": "short-term (closed trades)", "usd": 9.17}
-{"day": "2026-12-12", "book": "carry book", "usd": 0.28}
-{"day": "2026-12-12", "book": "experiment fast_switch", "usd": 0.85}
-{"day": "2026-12-12", "book": "experiment spread3", "usd": -1.08}
-{"day": "2026-12-12", "book": "experiment trend_lp", "usd": -1.99}
-{"day": "2026-12-12", "book": "experiment unhedged", "usd": -2.08}
-{"day": "2026-12-12", "book": "experiment unhedged_multi", "usd": 0.02}
-{"day": "2026-12-12", "book": "experiment unhedged_park", "usd": -0.71}
-{"day": "2026-12-12", "book": "fast farm (5 min)", "usd": -1.27}
-{"day": "2026-12-12", "book": "operator (all)", "usd": -0.15}
-{"day": "2026-12-12", "book": "operator attention (5 min)", "usd": -0.89}
+{"day": "2026-12-12", "book": "carry book", "usd": 0.69}
+{"day": "2026-12-12", "book": "experiment fast_switch", "usd": 2.73}
+{"day": "2026-12-12", "book": "experiment spread3", "usd": -0.29}
+{"day": "2026-12-12", "book": "experiment trend_lp", "usd": 0.21}
+{"day": "2026-12-12", "book": "experiment unhedged", "usd": 0.22}
+{"day": "2026-12-12", "book": "experiment unhedged_multi", "usd": 1.15}
+{"day": "2026-12-12", "book": "experiment unhedged_park", "usd": 1.35}
+{"day": "2026-12-12", "book": "fast farm (5 min)", "usd": -2.5}
+{"day": "2026-12-12", "book": "operator (all)", "usd": -0.23}
+{"day": "2026-12-12", "book": "operator attention (5 min)", "usd": -1.75}
