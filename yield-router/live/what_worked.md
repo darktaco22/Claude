@@ -98,3 +98,18 @@ consistently bring in money." A decision kind earns more money only after severa
   $2 each), while hedged books stay near flat and the shorts pay. Same as 12-07. Not a rule yet: one more red day with the same
   pattern makes the case for 'no new unhedged pool when BTC is down >= 3% in 24h' (unhedged stays the untouched control).
   No decision kind has enough days and stories to get more money yet; spread3 still has down days (needs a full week never down).
+
+## 2026-12-11 (daily review 12-12 01:24)
+- Best: unhedged ANT-USDC LP +$88.72 (held 24.6h, $54.10 of fees: the Anthropic story, Tom Brown donating shares to 20M kids via Trump
+  Accounts, ANT $117 -> $121); trend_lp ANT-USDC +$52.63 (9.6h, $46.03 fees) and fast_switch ANT-USDC +$40.75 (27.6h, $43.22 fees);
+  short-term OREY +$31.47 (narrative, '+50% second target') and NIO +$19.95 (the SOL-down coin, trailing stop +19%).
+- Worst: unhedged MU-USDC -$31.83 and unhedged_park MU-USDC -$29.79 (closed at 00:00/01:00 to switch into ANT-USDC; MU fell, fees ~$5);
+  fast farm ANT-SOL LP + SOL short -$24.76 and operator attention -$16.31 (09:38, trading faded to 25% of its 24h pace, fees $3.35 / $2.32);
+  BCAT -$15.97 (trend watch rule, a gap through the -25% stop on a $40k coin).
+- Day by book: unhedged +$90.28, fast_switch +$42.23, unhedged_multi +$40.26, trend_lp +$38.40, carry book +$34.71, spread3 +$12.58,
+  short-term +$9.17 (9 closed, 4 won), fast farm +$5.62, operator attention +$3.94, operator +$2.53, unhedged_park -$2.29.
+- Consistency, 10 days: trend_lp, carry book, spread3 up 7/10 (+$7.56, +$6.70, +$3.07 a day); unhedged_multi 3/4 (+$13.26/day);
+  fast_switch 6/10; unhedged +$12.64/day but up only 4/10; operator 4/10 (-$8.04/day), fast farm 3/10, short-term 5/11 (-$18.29/day).
+- Lesson: the unhedged books' switch out of MU into ANT paid (-$32 realized, +$89 open): the third ANT fee day in a week, still one story.
+  The hedged fee books (carry, trend_lp, spread3) keep the most up days. No decision kind gets more money yet: the winners are one story;
+  spread3 still has down days. The 12-10 'red-day switching' pattern did not repeat (BTC about flat 12-11).

@@ -4275,3 +4275,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Operator check: both 5-min farms still in cash after the UTC day turned: the ANT re-entry waits for ANT 3% under the 12-11 13:51 exit ($113.59; ANT
   $121.27, window ends 01:51) and no other legitimate-business pool beats its 24h fee pace except SOL-USDC (5.3x at 23:10). Correct under the rules.
 - No code change this cycle (two finder changes went live tonight: atomic caches 22:50, own-post story news 23:11; measuring).
+
+## 2026-12-12 daily review 01:24 (day 12-11)
+- Running: trader (restarted 00:44 after a container restart; one slow first loop, stops every 12 s); last 30 tracker runs succeeded.
+- Decisions 12-11 (live/what_worked.md): best unhedged ANT-USDC +$88.72 open ($54.10 fees), trend_lp ANT-USDC +$52.63, fast_switch +$40.75,
+  OREY +$31.47, NIO +$19.95; worst unhedged / unhedged_park MU-USDC switch-outs -$31.83 / -$29.79, fast farm ANT-SOL + SOL short -$24.76,
+  BCAT -$15.97. Up-day leaders over 10 days: trend_lp, carry book, spread3 (7/10).
+- Trend finder 12-11: the runner sweep linked 92 unique runners (37 by topic name, 32 by the linker's meaning, 12 by a viral post, 11 by news);
+  180 unique logged missed (including fake-cap coins: UOF / United Oil Fund, NBR / National Bitcoin Reserve, GOTF at $85M-$1.5B 'caps').
+  Main miss groups: the Punch-wave zoo animals before 14:12 (Koji, Mavuno), project / product coins with no outside story, stories only
+  in the coin's own post (fixed 23:11: own-post story news check; first live link DevilGates -> Bill Gates). Replay (fast_replay today,
+  $50 each): theme gate +$221.25, no gate +$196.26; its biggest, TA (Trump Accounts) +$182.68, was correctly blocked live at 21:19 by the
+  $5,000 liquidity floor ($4,325).
+- False links: 40 top-traded non-runners -> 11 linked, all defensible (cbBTC -> coinbase, ANT, SPCX, SPCXx, NVDAx, OPENAI stock tokens,
+  Punch, Zcash, CLAUDIA -> claude, AI Frontier -> AI wave, TRUMP).
+- Short-term 12-11: 9 closed, 4 won, +$9.17 (narrative +$17.51, NIO +$2.05, trend watch -$10.39). Value $990.68 (-$9.32 since the 16:15 reset;
+  lifetime -$208.49 net of deposits). Shadows (1,006 finished): only 'buy 20% under the peak' (+$546, +1.1%) and 'pullback 10%' (+$284)
+  are positive; live rule -$3,106.
+- Long-term 00:00: coin books $2,001.22 from $1,970 (+$3.07/day; every coin book above buying at the start: SOL $724 vs $562, NEET $290 vs
+  $233, ZEC $273 vs $237, USELESS $201 vs $155); SOL allocator $996 vs live SOL book $724; attention LP ANT: LP $1,118 / LP + hedge $1,066 /
+  spot $1,083, volume 2.1x TVL (stays); BRK.Bx LP out, no trading. Bad-news shorts $514.92, pump shorts $453.50.
+- Bugs: none new in the logs ('theme linker error', 'allocator:', 'news short:', 'attention lp:', 'narrative screen:', 'decision journal:'
+  none). Fixed tonight: finder caches saved atomically (22:48 audit).

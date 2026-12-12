@@ -1,5 +1,5 @@
 {
- "updated": 1796952273,
+ "updated": 1797038674,
  "buckets": {
   "spike|story": {
    "n": 29,
@@ -11,48 +11,48 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 47,
-   "avg": -0.0017,
-   "won": 0.19,
-   "pools": 13,
-   "days": 8,
-   "usd": -43.49,
+   "n": 53,
+   "avg": -0.0018,
+   "won": 0.21,
+   "pools": 15,
+   "days": 10,
+   "usd": -46.16,
    "verdict": "avoid"
   },
   "fading|story": {
-   "n": 47,
-   "avg": 0.004,
-   "won": 0.32,
+   "n": 49,
+   "avg": 0.0036,
+   "won": 0.31,
    "pools": 8,
-   "days": 9,
-   "usd": 169.42,
+   "days": 10,
+   "usd": 167.9,
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 29,
-   "avg": -0.002,
-   "won": 0.48,
+   "n": 35,
+   "avg": -0.0028,
+   "won": 0.46,
    "pools": 10,
-   "days": 8,
-   "usd": -52.47,
+   "days": 9,
+   "usd": -83.02,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 20,
-   "avg": -0.0019,
-   "won": 0.25,
+   "n": 22,
+   "avg": -0.0027,
+   "won": 0.23,
    "pools": 8,
-   "days": 6,
-   "usd": -56.11,
+   "days": 7,
+   "usd": -69.79,
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 14,
-   "avg": -0.0026,
-   "won": 0.29,
+   "n": 15,
+   "avg": -0.0044,
+   "won": 0.27,
    "pools": 8,
    "days": 8,
-   "usd": -43.7,
+   "usd": -73.49,
    "verdict": "avoid"
   }
  },
@@ -63,16 +63,20 @@
     "avg": -0.0016
    },
    "LP (unhedged)": {
-    "n": 11,
-    "avg": 0.0044
+    "n": 13,
+    "avg": 0.002
    },
    "ready": false,
    "best": null
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 47,
-    "avg": 0.0047
+    "n": 50,
+    "avg": 0.0048
+   },
+   "LP + SOL short": {
+    "n": 2,
+    "avg": -0.0276
    },
    "ready": false,
    "best": null
@@ -87,8 +91,8 @@
   },
   "MU": {
    "LP (unhedged)": {
-    "n": 7,
-    "avg": -0.0085
+    "n": 8,
+    "avg": -0.011
    },
    "ready": false,
    "best": null
@@ -115,16 +119,16 @@
   },
   "HYPE": {
    "LP (unhedged)": {
-    "n": 8,
-    "avg": -0.0033
+    "n": 9,
+    "avg": -0.0038
    },
    "ready": false,
    "best": null
   },
   "SPCX": {
    "LP (unhedged)": {
-    "n": 4,
-    "avg": -0.0032
+    "n": 5,
+    "avg": -0.0039
    },
    "LP + SOL short": {
     "n": 7,
@@ -135,7 +139,7 @@
   },
   "NVDA": {
    "LP (unhedged)": {
-    "n": 6,
+    "n": 7,
     "avg": -0.0028
    },
    "ready": false,
@@ -180,17 +184,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 62,
-   "avg": -0.0021
+   "n": 64,
+   "avg": -0.0024
   },
   "2-8h": {
-   "n": 65,
-   "avg": -0.0016
+   "n": 73,
+   "avg": -0.0015
   },
   ">8h": {
-   "n": 75,
-   "avg": 0.0033
+   "n": 82,
+   "avg": 0.002
   }
  },
- "decisions": 202
+ "decisions": 219
 }

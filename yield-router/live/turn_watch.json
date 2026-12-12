@@ -1,22 +1,22 @@
 {
- "t": 1797037587,
+ "t": 1797038565,
  "market": {
   "BTC": {
-   "px": 47346.0,
-   "prev": 47299.0,
+   "px": 47357.0,
+   "prev": 47127.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1454.9,
-   "prev": 1461.7,
+   "px": 1454.42,
+   "prev": 1454.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.655,
-   "prev": 58.558,
+   "px": 57.502,
+   "prev": 58.375,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1094,
+   "vs_support": 0.1065,
    "next": 51.969
   },
   "fng": 7,
@@ -27,7 +27,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.923 (BTC $47,346 vs realized $51,310)"
+   "MVRV 0.923 (BTC $47,357 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,14 +43,12 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.66 vs support $51.97 (+10.9%)"
+   "SOL $57.50 vs support $51.97 (+10.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
   ],
@@ -58,29 +56,11 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
-   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
-   "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?"
+   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796750292,
-   "mvrv": 0.898,
-   "btc": 46391.0,
-   "sol": 59.075,
-   "fund_btc": 10.95,
-   "fund_sol": -3.33,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1796751249,
    "mvrv": 0.908,
@@ -5400,6 +5380,23 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797038565,
+   "mvrv": 0.923,
+   "btc": 47357.0,
+   "sol": 57.502,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
