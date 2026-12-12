@@ -4383,3 +4383,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - No pool fee spike (21 pools); both 5-min farms in lending since 02:35. False links on 40 non-runners: 12, all defensible (new: STRK ->
   starknet, Starknet's own token on today's Starknet story).
 - No change: no cause with enough examples. The 02:10 name-headline change has not produced a live link yet (258 linker answers since).
+
+## 2026-12-12 06:33 improvement cycle
+- Watchdogs: trader running (relaunched 06:26 after its 2h chunk); tracker last ran 05:23 (71 min, under the 75-min line at the check).
+  Trades since 03:33: CALYPSO trend watch bought 03:38, sold 04:38 on the 1h flat-exit arm, -$2.17. Open: BURNIE (low cap, -2%); pending:
+  ZEC narrative dip entry; COOP trend-watch dip signal 05:41. Value $991.46, since the reset -$8.54 (4 closed, -$24.68).
+- Finder since 05:05: sweep linked BCAT, COOP (Claude's Coop), SB (post-quantum signet), ASI, ADAM, INFINITE (now 22 headlines on 'Fortnite
+  Infinite': the 05:03 lab's miss linked by the news check), Pablo ('the next Punch'); missed 8 (bnbxrp..., BEAT x2, MERKLE, nigglykitty,
+  predict, KILROY, CYBER: product tokens / no story). Fast replay (rolling day, $50 each): gate +$14.71, no gate +$28.29.
+- Crowd phases: birth 33 / 42% / -$65.80; rising 6 / 33% / -$11.61 (CALYPSO); crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.
+- CHANGE: micro caps (< $100k) narrative rule back to 'pullback 10% then live rule' (plan.json; read per signal, no restart). shadow.py
+  segments (n=590): pullback avg +2.2% (halves +7.0 / -2.5) vs 'all at +15, stop -15' -6.7% (halves -10.0 / -3.5): better in both halves now
+  (at 00:33 and 03:33 the recent half favoured +15 by 1.3 and 0.4 pts). The recent-half gap is small and has flipped before; review 12-14.
+- Long-term (status 05:23): operator $852.52 (-$14.51/day lifetime); carry book $1,067.99 (+$6.69/day); experiments $/day: unhedged_multi
+  +15.51, unhedged +12.88, trend_lp +7.86, fast_switch +7.02, spread3 +3.02, unhedged_park +0.90; SOL allocator $1,001.03 vs live SOL
+  $725.91. Berkshire: no position. Both 5-min farms in lending (no pool at >= 0.67x of its 24h pace since 02:35). No errors in the output.
