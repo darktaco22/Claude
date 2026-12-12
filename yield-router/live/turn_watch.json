@@ -1,36 +1,36 @@
 {
- "t": 1797031828,
+ "t": 1797033760,
  "market": {
   "BTC": {
-   "px": 46879.0,
-   "prev": 47143.0,
+   "px": 46936.0,
+   "prev": 46896.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1501,
+   "vs_support": 0.1515,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1445.8,
-   "prev": 1452.2,
+   "px": 1449.0,
+   "prev": 1448.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.179,
-   "prev": 58.077,
+   "px": 57.3276,
+   "prev": 57.954,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1003,
+   "vs_support": 0.1031,
    "next": 51.969
   },
-  "fng": 5,
+  "fng": 7,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.914
+  "mvrv": 0.915
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.914 (BTC $46,879 vs realized $51,310)"
+   "MVRV 0.915 (BTC $46,936 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -42,22 +42,21 @@
   ],
   "Extreme fear (F&G <= 10)": [
    true,
-   "Fear & Greed 5"
+   "Fear & Greed 7"
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.18 vs support $51.97 (+10.0%)"
+   "SOL $57.33 vs support $51.97 (+10.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,879.00 vs support $40,761.75 (+15.0%)"
+   "BTC $46,936.00 vs support $40,761.75 (+15.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: Oil Prices Drop to Lowest Level in Months",
-   "google news: U.S. inflation cools sharply as gasoline prices drop"
+   "google news: Oil Prices Drop to Lowest Level in Months"
   ],
   "Capitulation": [
    "The Block: Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more"
@@ -67,46 +66,11 @@
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Joshua Lim: Bitcoin Back Above $50K, Short Squeeze Next?",
-   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says",
-   "google news: Can You Lose Money in a 3x Bitcoin or Ethereum ETF Even if Crypto Recovers?"
+   "google news: Bitcoin would recover 'pretty fast' if hackers stole and dumped Satoshi's coins, BitGo CEO says"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796744633,
-   "mvrv": 0.902,
-   "btc": 46589.0,
-   "sol": 58.721,
-   "fund_btc": 10.95,
-   "fund_sol": 2.53,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1
-   }
-  },
-  {
-   "t": 1796745579,
-   "mvrv": 0.898,
-   "btc": 46384.0,
-   "sol": 58.756,
-   "fund_btc": 10.95,
-   "fund_sol": 2.46,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1
-   }
-  },
   {
    "t": 1796746533,
    "mvrv": 0.899,
@@ -5407,6 +5371,42 @@
     "Inflation cooling": 2,
     "Capitulation": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797032789,
+   "mvrv": 0.915,
+   "btc": 46937.2,
+   "sol": 57.214,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 5,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797033760,
+   "mvrv": 0.915,
+   "btc": 46936.0,
+   "sol": 57.3276,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
