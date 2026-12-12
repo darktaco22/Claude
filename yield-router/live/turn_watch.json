@@ -1,33 +1,33 @@
 {
- "t": 1797084128,
+ "t": 1797086049,
  "market": {
   "BTC": {
-   "px": 47919.0,
-   "prev": 46568.0,
+   "px": 48046.0,
+   "prev": 46519.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1469.9,
-   "prev": 1443.5,
-   "funding": 10.95
+   "px": 1472.1,
+   "prev": 1441.6,
+   "funding": 7.93
   },
   "SOL": {
-   "px": 58.079,
-   "prev": 57.018,
+   "px": 58.1517,
+   "prev": 56.843,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1176,
+   "vs_support": 0.119,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51310,
   "realized_date": "2026-12-10",
-  "mvrv": 0.934
+  "mvrv": 0.936
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.934 (BTC $47,919 vs realized $51,310)"
+   "MVRV 0.936 (BTC $48,046 vs realized $51,310)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.08 vs support $51.97 (+11.8%)"
+   "SOL $58.15 vs support $51.97 (+11.9%)"
   ]
  },
  "news": {
@@ -55,49 +55,12 @@
    "Cointelegraph: Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
+   "google news: Bitcoin rebounds toward $48,000 as it nears the end of a nine-week slide",
    "google news: 'Bitcoin Changes You,' Anthony Scaramucci Says Amid Market Rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796796870,
-   "mvrv": 0.921,
-   "btc": 47568.0,
-   "sol": 59.713,
-   "fund_btc": 4.59,
-   "fund_sol": -10.9,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Dip buying": 2
-   }
-  },
-  {
-   "t": 1796797795,
-   "mvrv": 0.922,
-   "btc": 47603.0,
-   "sol": 59.63,
-   "fund_btc": 2.96,
-   "fund_sol": -9.12,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1,
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1796798763,
    "mvrv": 0.922,
@@ -5353,6 +5316,38 @@
    ],
    "news": {
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797085082,
+   "mvrv": 0.938,
+   "btc": 48108.0,
+   "sol": 58.3055,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797086049,
+   "mvrv": 0.936,
+   "btc": 48046.0,
+   "sol": 58.1517,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 5
    }
   }
  ]
