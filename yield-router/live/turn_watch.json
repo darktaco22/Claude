@@ -1,15 +1,49 @@
 {
- "t": 1797089999,
+ "t": 1797090990,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 48100.0,
+   "prev": 46684.0,
+   "funding": 10.95
+  },
+  "ETH": {
+   "px": 1472.0,
+   "prev": 1439.1,
+   "funding": -4.46
+  },
+  "SOL": {
+   "px": 58.012,
+   "prev": 56.875,
+   "funding": 0.32,
+   "support": 51.969,
+   "vs_support": 0.1163,
+   "next": 51.969
+  },
   "fng": 7,
   "realized": 51310,
-  "realized_date": "2026-12-10"
+  "realized_date": "2026-12-10",
+  "mvrv": 0.937
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.937 (BTC $48,100 vs realized $51,310)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +0.3%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 7"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $58.01 vs support $51.97 (+11.6%)"
   ]
  },
  "news": {
@@ -22,31 +56,11 @@
    "The Block: Bitcoin would recover \u2018pretty fast\u2019 if hackers stole and dumped Satoshi\u2019s coins, BitGo CEO says",
    "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
    "google news: Bitcoin rebounds toward $48,000 as it nears the end of a nine-week slide",
-   "google news: 'Bitcoin Changes You,' Anthony Scaramucci Says Amid Market Rebound"
+   "google news: Crypto Outlook: Is the Fed Limiting the Market\u2019s Recovery?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796802566,
-   "mvrv": 0.937,
-   "btc": 48232.0,
-   "sol": 60.256,
-   "fund_btc": 10.95,
-   "fund_sol": -1.33,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 2,
-    "Inflation cooling": 1,
-    "Dip buying": 3,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796803552,
    "mvrv": 0.937,
@@ -5300,6 +5314,22 @@
    "fund_sol": null,
    "fng": 7,
    "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797090990,
+   "mvrv": 0.937,
+   "btc": 48100.0,
+   "sol": 58.012,
+   "fund_btc": 10.95,
+   "fund_sol": 0.32,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
