@@ -23,7 +23,17 @@ def get(url):
     return None
 
 
+_INFO, _CANDLES = {}, {}   # cycle 12-12 09:33: one fetch per coin, shared by both arms (before, a failed fetch on one arm only
+# flipped the comparison: TA +$182.68 landed on the gated arm at 08:03 and on the ungated arm at 09:33, 'no candle history' on the other)
+
+
 def info(mint):
+    if mint in _INFO: return _INFO[mint]
+    _INFO[mint] = _info(mint)
+    return _INFO[mint]
+
+
+def _info(mint):
     d = get(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
     if not d: return None
     p = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]
@@ -31,9 +41,14 @@ def info(mint):
 
 
 def candles(pool):
-    d = get(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000')
-    try: return sorted(d['data']['attributes']['ohlcv_list'])
-    except Exception: return []
+    if _CANDLES.get(pool): return _CANDLES[pool]
+    C = []
+    for a in range(3):   # GeckoTerminal answers a rate limit with JSON and no data: wait and ask again
+        d = get(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000')
+        try: C = sorted(d['data']['attributes']['ohlcv_list']); break
+        except Exception: time.sleep(10 * (a + 1))
+    _CANDLES[pool] = C
+    return C
 
 
 def topic_log():
