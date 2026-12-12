@@ -1,61 +1,61 @@
-# Book ledger: every paper book, every day (from 2026-11-30, 214 tracker hours)
+# Book ledger: every paper book, every day (from 2026-11-30, 215 tracker hours)
 
 P&L per day from each book's own hourly value (deposits taken out). 'Given back' = the day's best point minus the close: money a profit lock could have kept. Today is partial.
 
 | Book | Days | Green | Total $ | Avg $/day | Worst day | Best day | Given back (sum) | Last 3 days |
 |---|---|---|---|---|---|---|---|---|
-| attention LP+hedge MU | 1 | 1/1 | +8.18 | +8.18 | +8.18 | +8.18 | 0.00 | +8 |
-| attention LP+hedge ZEC | 9 | 9/9 | +69.46 | +7.72 | +2.55 | +23.13 | 5.53 | +5 +5 +6 |
-| attention LP+hedge ANT | 9 | 9/9 | +61.96 | +6.88 | +0.99 | +13.04 | 0.95 | +8 +4 +8 |
-| attention LP+hedge SKHY | 1 | 1/1 | +3.36 | +3.36 | +3.36 | +3.36 | 0.53 | +3 |
-| attention LP+hedge ANT2 | 1 | 1/1 | +3.36 | +3.36 | +3.36 | +3.36 | 0.00 | +3 |
-| attention LP+hedge HYPE | 1 | 1/1 | +1.97 | +1.97 | +1.97 | +1.97 | 0.07 | +2 |
-| attention LP+hedge BTC | 1 | 1/1 | +1.57 | +1.57 | +1.57 | +1.57 | 0.00 | +2 |
-| attention LP+hedge SOL | 1 | 1/1 | +0.99 | +0.99 | +0.99 | +0.99 | 0.32 | +1 |
-| attention LP BRK.Bx | 9 | 8/9 | +29.04 | +3.23 | -43.93 | +72.30 | 54.55 | +0 +0 +0 |
-| SOL allocator | 10 | 8/10 | +0.11 | +0.01 | -23.28 | +24.48 | 60.02 | +3 +5 -23 |
-| attention LP ANT | 9 | 6/9 | +97.09 | +10.79 | -43.33 | +54.04 | 100.15 | +18 +27 -17 |
-| exp unhedged_multi | 3 | 2/3 | +14.28 | +4.76 | -0.97 | +8.96 | 31.12 | +9 +6 -1 |
-| exp trend_lp | 9 | 6/9 | +38.74 | +4.30 | -15.49 | +34.78 | 94.06 | +1 +15 +2 |
-| carry book | 9 | 6/9 | +33.98 | +3.78 | -10.09 | +16.46 | 20.43 | +13 +6 -5 |
-| exp spread3 | 9 | 6/9 | +20.00 | +2.22 | -6.76 | +11.17 | 15.80 | -1 +2 -2 |
-| exp fast_switch | 9 | 5/9 | +27.44 | +3.05 | -12.99 | +25.06 | 25.73 | +2 +8 -11 |
-| bad-news shorts | 9 | 5/9 | +14.21 | +1.58 | -17.93 | +20.55 | 56.40 | -1 -18 +21 |
-| runner book | 11 | 5/11 | -25.05 | -2.28 | -37.53 | +19.44 | 159.28 | -7 +4 -38 |
-| attention LP ZEC | 9 | 4/9 | +35.84 | +3.98 | -42.15 | +120.99 | 178.63 | +16 +9 -10 |
-| coin books (real) | 9 | 4/9 | -5.72 | -0.64 | -33.06 | +27.61 | 97.69 | +17 +25 -33 |
-| exp unhedged | 9 | 3/9 | +45.92 | +5.10 | -45.54 | +71.75 | 156.03 | -2 +28 -46 |
-| wallet | 3 | 1/3 | -6.36 | -2.12 | -15.97 | +12.89 | 20.00 | -3 +13 -16 |
-| wallet_signals | 3 | 1/3 | -12.60 | -4.20 | -19.73 | +11.49 | 24.73 | -4 +11 -20 |
-| operator 5-min farm | 9 | 3/9 | -65.03 | -7.23 | -42.45 | +9.72 | 91.22 | -1 +2 -37 |
-| exp unhedged_park | 6 | 2/6 | -78.95 | -13.16 | -44.18 | +27.84 | 144.15 | +2 +28 -44 |
-| fast farm (research) | 9 | 3/9 | -120.88 | -13.43 | -64.63 | +1.03 | 135.44 | -1 +1 -54 |
-| short-term trader (real) | 9 | 2/9 | -217.78 | -24.20 | -97.59 | +45.04 | 320.06 | -96 -8 -2 |
-| operator (all) | 9 | 1/9 | -149.04 | -16.56 | -49.10 | +19.49 | 211.02 | -2 -4 -25 |
-| pump shorts | 10 | 1/10 | -44.05 | -4.41 | -25.29 | +2.72 | 61.13 | +3 -3 -0 |
-| attention LP MU | 1 | 0/1 | -0.98 | -0.98 | -0.98 | -0.98 | 21.07 | -1 |
-| vault | 1 | 0/1 | -3.80 | -3.80 | -3.80 | -3.80 | 3.89 | -4 |
-| playbook BTC cycle + trend | 1 | 0/1 | -10.96 | -10.96 | -10.96 | -10.96 | 12.34 | -11 |
-| playbook BTC trend 1.5x | 1 | 0/1 | -10.96 | -10.96 | -10.96 | -10.96 | 12.34 | -11 |
-| playbook SOL cycle + trend | 1 | 0/1 | -14.74 | -14.74 | -14.74 | -14.74 | 15.18 | -15 |
-| playbook SOL trend 1.5x | 1 | 0/1 | -14.74 | -14.74 | -14.74 | -14.74 | 15.18 | -15 |
-| attention LP ANT2 | 1 | 0/1 | -15.99 | -15.99 | -15.99 | -15.99 | 22.71 | -16 |
-| attention LP BTC | 1 | 0/1 | -19.32 | -19.32 | -19.32 | -19.32 | 19.32 | -19 |
-| attention LP HYPE | 1 | 0/1 | -22.39 | -22.39 | -22.39 | -22.39 | 30.25 | -22 |
-| attention LP SOL | 1 | 0/1 | -23.67 | -23.67 | -23.67 | -23.67 | 23.67 | -24 |
-| attention LP SKHY | 1 | 0/1 | -27.29 | -27.29 | -27.29 | -27.29 | 29.02 | -27 |
-| playbook BTC hold | 1 | 0/1 | -32.99 | -32.99 | -32.99 | -32.99 | 37.09 | -33 |
-| playbook SOL hold | 1 | 0/1 | -44.36 | -44.36 | -44.36 | -44.36 | 45.67 | -44 |
+| attention LP+hedge ZEC | 10 | 10/10 | +71.95 | +7.19 | +2.48 | +23.13 | 5.53 | +5 +6 +2 |
+| attention LP+hedge MU | 2 | 2/2 | +13.70 | +6.85 | +5.51 | +8.18 | 0.01 | +8 +6 |
+| attention LP+hedge ANT | 10 | 10/10 | +65.29 | +6.53 | +0.99 | +13.04 | 0.95 | +4 +8 +3 |
+| attention LP+hedge ANT2 | 2 | 2/2 | +7.78 | +3.89 | +3.36 | +4.42 | 0.00 | +3 +4 |
+| attention LP+hedge HYPE | 2 | 2/2 | +3.60 | +1.80 | +1.63 | +1.97 | 0.07 | +2 +2 |
+| attention LP+hedge SKHY | 2 | 2/2 | +3.49 | +1.74 | +0.12 | +3.36 | 0.53 | +3 +0 |
+| attention LP+hedge BTC | 2 | 2/2 | +2.97 | +1.49 | +1.40 | +1.57 | 0.00 | +2 +1 |
+| attention LP+hedge SOL | 2 | 2/2 | +1.99 | +0.99 | +0.99 | +1.00 | 0.32 | +1 +1 |
+| attention LP BRK.Bx | 10 | 9/10 | +29.12 | +2.91 | -43.93 | +72.30 | 54.55 | +0 +0 +0 |
+| exp unhedged_multi | 4 | 3/4 | +52.14 | +13.03 | -0.97 | +37.86 | 31.12 | +6 -1 +38 |
+| SOL allocator | 11 | 8/11 | -3.66 | -0.33 | -23.28 | +24.48 | 66.75 | +5 -23 -4 |
+| attention LP ANT | 10 | 7/10 | +129.49 | +12.95 | -43.33 | +54.04 | 102.59 | +27 -17 +32 |
+| exp trend_lp | 10 | 7/10 | +76.46 | +7.65 | -15.49 | +37.71 | 94.06 | +15 +2 +38 |
+| carry book | 10 | 7/10 | +68.28 | +6.83 | -10.09 | +34.29 | 20.43 | +6 -5 +34 |
+| exp spread3 | 10 | 7/10 | +32.00 | +3.20 | -6.76 | +12.00 | 16.85 | +2 -2 +12 |
+| exp fast_switch | 10 | 6/10 | +68.29 | +6.83 | -12.99 | +40.85 | 25.73 | +8 -11 +41 |
+| bad-news shorts | 10 | 6/10 | +14.37 | +1.44 | -17.93 | +20.55 | 57.60 | -18 +21 +0 |
+| attention LP MU | 2 | 1/2 | +41.80 | +20.90 | -0.98 | +42.78 | 21.07 | -1 +43 |
+| attention LP ANT2 | 2 | 1/2 | +13.27 | +6.63 | -15.99 | +29.25 | 22.71 | -16 +29 |
+| vault | 2 | 1/2 | +13.03 | +6.51 | -3.80 | +16.83 | 3.89 | -4 +17 |
+| wallet | 4 | 2/4 | +23.38 | +5.85 | -15.97 | +29.74 | 20.00 | +13 -16 +30 |
+| wallet_signals | 4 | 2/4 | +13.10 | +3.28 | -19.73 | +25.71 | 24.73 | +11 -20 +26 |
+| coin books (real) | 10 | 5/10 | +24.78 | +2.48 | -33.06 | +30.50 | 97.69 | +25 -33 +31 |
+| runner book | 12 | 6/12 | -13.77 | -1.15 | -37.53 | +19.44 | 163.76 | +4 -38 +11 |
+| attention LP BTC | 2 | 1/2 | -18.80 | -9.40 | -19.32 | +0.51 | 22.30 | -19 +1 |
+| attention LP HYPE | 2 | 1/2 | -18.86 | -9.43 | -22.39 | +3.53 | 30.25 | -22 +4 |
+| attention LP SKHY | 2 | 1/2 | -23.26 | -11.63 | -27.29 | +4.02 | 29.02 | -27 +4 |
+| exp unhedged | 10 | 4/10 | +127.23 | +12.72 | -45.54 | +81.30 | 156.03 | +28 -46 +81 |
+| attention LP ZEC | 10 | 4/10 | +15.84 | +1.58 | -42.15 | +120.99 | 198.89 | +9 -10 -20 |
+| operator 5-min farm | 10 | 4/10 | -61.31 | -6.13 | -42.45 | +9.72 | 93.54 | +2 -37 +4 |
+| fast farm (research) | 10 | 4/10 | -115.58 | -11.56 | -64.63 | +5.30 | 138.74 | +1 -54 +5 |
+| short-term trader (real) | 10 | 3/10 | -210.46 | -21.05 | -97.59 | +45.04 | 343.70 | -8 -2 +7 |
+| exp unhedged_park | 7 | 2/7 | -87.24 | -12.46 | -44.18 | +27.84 | 152.72 | +28 -44 -8 |
+| operator (all) | 10 | 2/10 | -141.76 | -14.18 | -49.10 | +19.49 | 212.87 | -4 -25 +7 |
+| pump shorts | 11 | 1/11 | -46.50 | -4.23 | -25.29 | +2.72 | 63.40 | -3 -0 -2 |
+| playbook BTC cycle + trend | 2 | 0/2 | -11.02 | -5.51 | -10.96 | -0.05 | 14.40 | -11 -0 |
+| playbook BTC trend 1.5x | 2 | 0/2 | -11.02 | -5.51 | -10.96 | -0.05 | 14.40 | -11 -0 |
+| playbook SOL cycle + trend | 2 | 0/2 | -18.75 | -9.37 | -14.74 | -4.01 | 21.91 | -15 -4 |
+| playbook SOL trend 1.5x | 2 | 0/2 | -18.75 | -9.37 | -14.74 | -4.01 | 21.91 | -15 -4 |
+| attention LP SOL | 2 | 0/2 | -29.13 | -14.57 | -23.67 | -5.47 | 33.08 | -24 -5 |
+| playbook BTC hold | 2 | 0/2 | -33.33 | -16.67 | -32.99 | -0.34 | 43.45 | -33 -0 |
+| playbook SOL hold | 2 | 0/2 | -56.64 | -28.32 | -44.36 | -12.28 | 66.11 | -44 -12 |
 
-Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -35.44, 12-11 +37.81. Green 5/10 full days.
+Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -35.44, 12-11 +37.81, 12-12 +6.66. Green 6/11 full days.
 
 Choosing books each day from their record before that day (walk-forward from 2026-12-02, $1,000, 0.4% per $ moved):
 
 | Choice | Hedged books only (cash-like) | Any research book |
 |---|---|---|
-| the 2 with the most green days (vault) | +38.03, green 9/9 | +17.28, green 7/9 |
-| the 1 with the most green days | +44.36, green 9/9 | -47.85, green 6/9 |
-| best average so far | +22.57, green 8/9 | -89.25, green 3/9 |
-| yesterday's best | +40.49, green 8/9 | -91.39, green 4/9 |
-| equal split | +35.40, green 7/9 | -21.54, green 5/9 |
-| always the carry book (where the coin books' reserves sit now) | +24.42, green 6/9 | |
+| the 2 with the most green days (vault) | +39.99, green 10/10 | +19.20, green 8/10 |
+| the 1 with the most green days | +45.87, green 10/10 | -46.47, green 7/10 |
+| best average so far | +24.05, green 9/10 | -62.07, green 4/10 |
+| yesterday's best | +42.00, green 9/10 | -94.74, green 5/10 |
+| equal split | +42.94, green 8/10 | -14.59, green 6/10 |
+| always the carry book (where the coin books' reserves sit now) | +58.46, green 7/10 | |
