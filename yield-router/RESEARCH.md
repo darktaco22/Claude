@@ -4337,3 +4337,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   lock was rewritten at NEWS_V 11 without a bump (a bump would drop real sweep links such as Tiger Kumar).
 - Tried and not done: fuzzy spin-offs of coins of the day (shared 5-6 letter prefix): 1 real hit today (Calypsius), noise elsewhere
   (SHRINCS ~ shrine).
+
+## 2026-12-12 02:46 fix: 5-min farm entry guard (self-audit 02:44)
+- Self-audit MED: both 5-min farms entered ZEC-USDC 01:39 (last hour 0.62x, last 4h 0.78x of the 24h pace) and left on 'trading fading'
+  at 02:35 (-$2.51 / -$1.76, fees $0.05). The entry guard only blocked a slow last hour when the 4h was already under the exit's 60% line.
+- Evidence since the 12-09 guard (both farms): entries at 1h < 0.67x: 6 decisions (3 entries x 2 twin books: ZEC 12-10 08:14 at 4h 1.16x
+  -$21.95, HYPE 12-10 10:39 -$4.44, ZEC 12-12 01:39 -$4.27), 0 won, -$30.66; at >= 0.67x: 8 decisions, 4 won, -$24.27. Over all their
+  history the split is weaker (1h < 0.67x: 16, 2 won, avg -$2.61; >= 0.67x: 54, 14 won, avg -$2.93), so this is a small, guard-sized fix.
+- CHANGE: carry_variants.entry_slow: the fade-exit books (ATT_V: operator 5-min farm, fast farm twin) take no entry while the last hour is
+  under 0.67x of the 24h pace, whatever the 4h. Unhedged / hourly books are unchanged. Now (02:46, a quiet hour) it blocks 15 of 21 pools.
+  audit.py's guard-gap check counts entries after this fix. Trader restarted 02:46. Review 12-14: quick fade exits, farm $ vs before.

@@ -196,7 +196,7 @@ def farm(book, B, cap=1000.0):
         k, g, cs = switch_payback(B, since=max(NOW - 7 * 86400, 1796911200))
         if k >= 5 and g - cs < -5: flag('MED', book, f"{k} pool switches in 7 days earned ${g:+.2f} more fees and cost ${cs:.2f} to make: switching loses")
     q = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 86400 and (c.get('why') or '').startswith('trading fading')
-         and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1796900338]   # entered after the audit 12-10 10:48 fix (ENTRY_F1 0.67)
+         and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1797043564]   # entered after the 12-12 02:46 fix (entry_slow: 1h < 0.67x blocks)
     if q:                                              # audit 12-09 07:48: entries at the fade line were sold an hour later (ANT 01:00-01:07)
         flag('MED', book, f"{len(q)} pool(s) entered and sold on 'trading fading' within 1h ({sum(c.get('pnl', 0) for c in q):+.2f}): fade entry guard gap")
 

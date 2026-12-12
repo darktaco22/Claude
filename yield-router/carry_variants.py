@@ -125,6 +125,14 @@ def fading(c, f1_cut=1 / 3):
     return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < c['f24'] * f1_cut and c['f4'] < FADE * c['f24']
 
 
+def entry_slow(c):
+    """Entry guard of the fade-exit books (attention farms). Self-audit 12-12 02:44 (fixed 02:46): the last hour under ENTRY_F1 (0.67x) of the 24h pace
+    blocks the entry whatever the last 4h (before: only with the 4h already under the exit's 60% line). Both 5-min farms entered
+    ZEC-USDC 12-12 01:39 at 1h 0.62x / 4h 0.78x and were sold on 'trading fading' 55 min later (-$4.27). Since the 12-09 guard:
+    entries at 1h < 0.67x 6 decisions (3 entries x 2 twin books, ZEC x2, HYPE), 0 won, -$30.66; at >= 0.67x 8, 4 won, -$24.27."""
+    return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < ENTRY_F1 * c['f24']
+
+
 def held_cand(h, C):
     """A held pool that left the candidate list (12-02: BRK.Bx-SOL TVL $295k, just under the $300k entry floor) is judged
     on its own data, not treated as paying nothing. Hedged rows keep their perp fields from the holding."""
@@ -357,7 +365,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
-            and not (V.get('fade') and fading(c, ENTRY_F1))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line
+            and not (V.get('fade') and entry_slow(c))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line
             and not (sol_dn and sol_paired(c))] \
         if not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
