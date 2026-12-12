@@ -202,7 +202,8 @@ play on Anthropic's Claude; 'MAGA', '47' or 'Donald' coins are Trump plays; a co
 video is a play on that video; 'GTA' coins are Grand Theft Auto plays, abbreviations and initials count; a topic
 split into pieces like 'grand theft' and 'theft auto' is one name). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
 are trending, an 'artificial intelligence' coin rides the AI wave, and so do coins about AI culture and its memes
-('AI slop', AI art, chatbots, robots taking jobs) (link it to the closest topic and say 'AI wave');
+('AI slop', AI art, chatbots, robots taking jobs), and so do AI tools, agents and apps whose own site, bio or launch post says
+they run on or plug into Claude, ChatGPT / OpenAI, Grok or another AI model (link it to the closest topic and say 'AI wave');
 seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
 would see the connection.
 A coin's OWN words count too: if its launch post, website or bio says it is a play on one of today's topics, or a spin-off of a
@@ -219,6 +220,9 @@ Reply with ONLY a JSON object mapping each coin's ticker to either null or
 {{"topic": "<one topic from the list, exactly as written>", "confidence": 0.0-1.0, "why": "<under 15 words>"}}"""
 
 
+# Lab 12-12 14:03: the AI-wave sentence now also covers AI tools / agents / apps that say they run on a trending model. Missed runners
+# since 12-11 that mention AI: old prompt 0/13 linked, new 4/13 (Briefed 'plugs live Solana data into Claude' +3,042%, Brok 'a language
+# model on Bitcoin' +630%, Tenso 'credits for Claude Code and Codex' +313%, This is fine); 40 non-runner control 11/40 -> 11/40, same coins.
 CALENDAR = {1: ['new year'], 2: ['valentine', 'super bowl'], 3: ['st patrick'], 4: ['easter', '4/20'], 5: ['memorial day'],
             6: ['summer'], 7: ['fourth of july'], 9: ['back to school'], 10: ['halloween'], 11: ['thanksgiving', 'black friday', 'christmas'],
             12: ['christmas', 'new year', 'santa', 'hanukkah']}

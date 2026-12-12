@@ -4488,3 +4488,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   JSON 'site' are dropped when the cache loads (scratch test: 1,057 -> 1,053 loaded, 0 junk). Trader restarted to run the same code as the
   tracker. $ impact: none measured (4 coins' profiles held junk text; none was a missed runner the linker would have linked).
 - Positions: Pablo half sold +28% at 13:34 (+$7.14), rest open with its stop at -25% and second target +50%. Pending: ZEC (10h), Goat (3h).
+
+## 2026-12-12 14:03 trend lab
+- Since 11:07: sweep linked 6 (BCAT, HIGHER and SABERGUY on 0.75M / 1.0M-view posts, TA, BROK, PAUSEBIRD); missed 23. Biggest fixable class:
+  AI tools that say they run on a trending model while 'claudeai', 'openai' and the AI wave are topics: Briefed +3,042% ('plugs live Solana
+  data into Claude'), StoryLens +1,293% (ChatGPT app), Brok +630% ('a language model on Bitcoin', linked only on its second look), Wipeout
+  (AI-agent battle royale). The linker prompt covered 'AI culture and its memes' but not AI products, so it answered None with full profiles.
+- Change: one sentence in theme_linker.PROMPT (AI tools / agents / apps whose own words say they run on or plug into Claude, ChatGPT / OpenAI,
+  Grok or another model ride the AI wave). Test on fresh scratch caches, today's topics: the 13 missed runners since 12-11 that mention AI:
+  old 0/13, new 4/13 (Briefed, Brok, Tenso, This is fine); StoryLens and Wipeout still not linked; ZOO AI agency, Pumpchan, Mermail, Charlie
+  Unicorn AI not linked. Control (40 top-traded non-runners): 11/40 old and new, the same 11 coins. KEPT; trader restarted 14:06.
+- Replay: gate -$6.42 vs no gate -$4.16: TA (+$182.68) fell out of the 1,000-minute candle window, so 'today' now holds only small coins.
+- Pools: SOL-USDC 1.89x and PUMP-USDC 1.61x their 24h pace (no story behind them); both 5-min farms in SOL-HYPE since 08:54.
