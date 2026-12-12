@@ -1,15 +1,20 @@
 {
- "t": 1797087160.3016157,
+ "t": 1797098219.5367787,
  "events": [
   {
-   "topic": "Government shutdown vote",
-   "event": "Senate must pass funding bill before midnight",
+   "topic": "Government funding vote",
+   "event": "Senate deadline to advance funding bill before shutdown",
    "date": "2026-12-12"
   },
   {
-   "topic": "A Charlie Brown Christmas",
-   "event": "Free streaming weekend begins",
-   "date": "2026-12-12"
+   "topic": "Trump Xi G20 dinner",
+   "event": "Trump and Xi dinner at G20 summit, Miami",
+   "date": "2026-12-15"
+  },
+  {
+   "topic": "Bittensor quantum upgrade",
+   "event": "Bittensor switches to quantum-resistant block keys",
+   "date": "2026-12-17"
   }
  ]
 }
