@@ -553,7 +553,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 10  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped)
+NEWS_V = 11  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped; 11: 12-12 01:48 names of only everyday words = strict)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -563,7 +563,26 @@ def _sweep_ok(S):
     bad = [m for m, v in SM.items() if str(v.get('topic', '')).startswith('news: ') and v.get('nv', 1) < NEWS_V]
     seen = S.get('sweep_seen') or {}
     for m in bad: del SM[m]; seen.pop(m, None)       # audit 12-08 16:48: re-checked at the next sweep under the current rules
+    if S.get('leaders_nv', 0) < NEWS_V: recheck_news_leaders(S)
     return SM
+
+
+def recheck_news_leaders(S):
+    """Audit 12-12 01:48: a coin of the day made from a news link stayed a topic for 48h after its link was dropped under tighter
+    news rules (EMZMEQ 'news: complete failure' -> 'emzmeq'; Eisenkot 'news: new admin' from 12-10 20:45). Once per NEWS_V: every
+    coin of the day whose theme is a 'news: ...' link is checked again under the current news_hits rules; under 3 articles -> dropped
+    (with its topic row and fast-watch stems)."""
+    S['leaders_nv'] = NEWS_V
+    L = S.get('leaders') or {}
+    for k, v in list(L.items()):
+        th = str(v.get('theme') or '')
+        if not th.startswith('news: '): continue
+        n, head = news_hits(th[6:].split(' | ')[0])
+        if n >= 3: continue
+        del L[k]
+        S['topics40'] = [x for x in S.get('topics40') or [] if not (x.get('topic') == k and 'coin of the day' in (x.get('sources') or []))]
+        for st_ in [a for a, b in (S.get('fast_stems') or {}).items() if b == k]: del S['fast_stems'][st_]
+        event(S, f"coin of the day '{k}' dropped: its news link '{th}' no longer holds ({n} articles under the current rules)")
 
 
 STORY_Q = """For each Solana memecoin below, read what it says about itself (name, launch post, the post it quotes, website, X bio).
@@ -715,7 +734,8 @@ def runner_sweep(S):
             tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
             if tp.startswith('news: '):                # lab 12-11 23:03: a story found through the coin's own post, as the coin-first news check
                 S.setdefault('topic_first', {}).setdefault(tp, now()); S.setdefault('topic_states', {})[tp] = 'news (coin-first)'
-            SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
+            SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why, nv=NEWS_V)   # audit 12-12 01:48:
+            # nv: an own-post 'news: ...' link without it was dropped by _sweep_ok at the next sweep (nv 1 < NEWS_V)
             found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})"); _sweep_lead(S, row['sym'], row['name'], row['c6'], tp)
         elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
                                                       # missed, then linked 10 min later by this step)
@@ -738,7 +758,7 @@ def runner_sweep(S):
     for m, t, row in unl:
         if m in L:
                 tp, cf, why = L[m]; why = f"linker: {why[:70]} ({cf:.2f})"
-                SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why)
+                SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why, nv=NEWS_V)
                 found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
     rows = list(late_miss)
     for m, t, row in unl:
@@ -958,6 +978,10 @@ def news_hits(name, hours=72, strict=False):
         if not distinct: return 0, ''                 # 12-10 20:45: 'New Admin' (a coin's X search term, community-takeover slang)
                                                      # matched 4 headlines on a county's new administrator and linked Eisenkot +963%
         if len(distinct) == 1 and distinct[0] in N.COMMON: strict = True
+        if len(distinct) >= 2 and all(w in N.COMMON for w in distinct): strict = True
+        # audit 12-12 01:48: a name made ONLY of everyday words is a phrase too ('Complete Failure' +1,520% matched 4 headlines that
+        # quote a driver calling a season a 'complete failure', became coin of the day). Strict keeps real ones: 'Stop Asian Hate'
+        # 10 (the Jacky Liang story), 'Complete Failure' 0
         # cycle 12-11 00:33: a name left with ONE everyday word is judged like a one-word name (one dominant story or a news
         # surge): 'The Next Apple' (Tesla Era +1,139%) matched 4 Apple headlines with 'next' in them; past links of this shape
         # were 8 false (Orange Man x4 = a missing man from Orange, Santa Hat, The Boys Club, Just Decided, The Next Apple),

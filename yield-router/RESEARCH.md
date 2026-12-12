@@ -4308,4 +4308,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (needs 1h < 0.67x AND 4h < 0.6x; 12-10 design keeps busy-4h pools). Not a bug; watch for a fade exit.
 - Positions: BURNIE (low cap, 17.4h of 24h, -6%, stop -30%, quotes fine). OAI dropped twice at the dip fill on the $5,000 liquidity floor
   ($4,287, $4,521): the floor works. Last 300 events: one slow loop (the first after the restart), no errors.
-- Clean. $ impact: none.
+- BUG 1 (false link): EMZMEQ ('Complete Failure') was linked to 'news: complete failure' (4 unrelated headlines, one a Colton Herta
+  quote) and became coin of the day 'emzmeq', so its copies could buy as spin-offs. news_hits treated a name of everyday words as a real
+  name. Fix: a name made only of everyday words (>= 2 distinct, all in N.COMMON) needs the strict test (one dominant story or a surge).
+  NEWS_V 10 -> 11, news rules re-locked (audit.py --lock-news). Test: Complete Failure 4 -> 0, new admin 0; real stories kept: Stop
+  Asian Hate 10, Tiger Kumar 35, Rockstar Games 9, Lil Baby 9, UFO files 11, Bill Gates 69, Ikea orangutan 6, Punch monkey 91.
+- New live_paper.recheck_news_leaders (once per NEWS_V): re-runs news_hits for every coin of the day linked by news and drops the ones
+  under 3 articles (leader, its topics40 row, its stems). Dry run on a state copy: dropped only emzmeq and eisenkot ('new admin', the
+  known 12-10 false link), 60 -> 58 leaders. Live at 01:54: both dropped, no errors.
+- BUG 2: own-post / linker news links in runner_sweep were saved without nv, so _sweep_ok dropped them at the next sweep (10 min) and
+  the coin lost its topic. Both SM writes now carry nv=NEWS_V. New audit.py check sweep_links: MED if a news sweep link has no nv.
+- Trader restarted 01:54. $ impact: no buys came from either link yet; this stops spin-off buys on junk topics and keeps real own-post
+  links (DevilGates) alive past one sweep.

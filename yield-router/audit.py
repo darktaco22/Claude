@@ -285,6 +285,15 @@ def news_rules():
     except Exception as e: flag('MED', 'short', f'cannot check the news rules version: {e}')
 
 
+def sweep_links():
+    """Audit 12-12 01:48: sweep links to a 'news: ...' topic must carry the news-rules version (nv); without it _sweep_ok drops them at
+    the next sweep, so the coin leaves the trend watch 10 minutes after it was linked."""
+    S = load('live/live_paper.json')
+    if not S: return
+    bad = [v.get('sym') for v in (S.get('sweep_matches') or {}).values() if str(v.get('topic', '')).startswith('news: ') and 'nv' not in v]
+    if bad: flag('MED', 'short-term', f"{len(bad)} news sweep link(s) without a rule version (dropped at the next sweep): {', '.join(map(str, bad[:5]))}")
+
+
 def finder_caches():
     """Audit 12-11 22:48: the trend finder's caches are written from several threads (runner sweep, scan, main loop). Saves are now
     atomic and merged; a cache that does not parse, or temp files left behind, means a writer broke (the next reader starts empty)."""
@@ -301,7 +310,7 @@ def finder_caches():
 if __name__ == '__main__':
     news_rules()
     if '--lock-news' in sys.argv: sys.exit(0)
-    short_term(); long_term(); finder_caches()
+    short_term(); long_term(); finder_caches(); sweep_links()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
     print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')
