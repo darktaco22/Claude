@@ -123,7 +123,7 @@ def _json(url):
     except Exception: return None
 
 
-_GT_LOCK = threading.Lock(); _GT_T = [0.0]
+_GT_LOCK = threading.Lock(); _GT_T = [0.0]; _GT_SEEN = {}
 
 
 def _gt_info(mint):
@@ -131,14 +131,21 @@ def _gt_info(mint):
     metadata) for coins DexScreener and Jupiter show nothing on: 'NBR' (+9,126%) says 'National Bitcoin Reserve', 'The Swiftie Era'
     lists @taylorswift13. 153 of 279 missed runners since 12-11 had only 'Name ($SYM)' to link on. Calls are spaced >= 3 s apart
     (GeckoTerminal's free limit is shared with the sweep, pump_hot and replays); a refusal or error returns {} and is not cached."""
+    c = _GT_SEEN.get(mint)                              # audit 12-12 19:48: an answer (even 'not found') is kept 6h per coin; bare
+    if c and time.time() - c[0] < 6 * 3600: return c[1]   # coins stay bare, so every scan's alias check and every sweep asked again
     with _GT_LOCK:
         w = _GT_T[0] + 3 - time.time()
         if w > 0: time.sleep(w)
         _GT_T[0] = time.time()
     try: d = json.loads(_get(f'https://api.geckoterminal.com/api/v2/networks/solana/tokens/{mint}/info', ua='curl/8.5.0', t=6))
     except Exception: return {}
-    a = ((d or {}).get('data') or {}).get('attributes') if isinstance(d, dict) else None
-    return a if isinstance(a, dict) else {}
+    if not isinstance(d, dict) or not ('data' in d or 'errors' in d): return {}   # refusal (429) or junk: ask again later
+    a = (d.get('data') or {}).get('attributes')
+    a = a if isinstance(a, dict) else {}
+    if len(_GT_SEEN) > 3000:
+        for k in [k for k, v in list(_GT_SEEN.items()) if time.time() - v[0] >= 6 * 3600]: _GT_SEEN.pop(k, None)
+    _GT_SEEN[mint] = (time.time(), a)
+    return a
 
 
 PROFILE_CACHE = os.path.join(HERE, 'live', 'coin_profiles.json'); _PROF = {}

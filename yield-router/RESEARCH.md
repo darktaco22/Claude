@@ -4565,3 +4565,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged_park $1,005.21 (+$0.49, lending); SOL allocator $997.57 vs live SOL $725.31; coin books $2,011.28 (+$3.78/day). Both 5-min farms in SOL-HYPE
   (f1 1,130 vs f24 834, paying above pace) lost -$4.34 / -$6.19 today on price, not fees; no wrong exit or churn found. Berkshire: no position.
 - No other change this cycle.
+
+## 2026-12-12 audit 19:48
+- Watchdogs: trader running; hourly tracker ran 19:35, no dispatch. audit.py: no issues. Last 300 events: no errors.
+- Code since 16:48: the 17:03 lab's GeckoTerminal profile lookup (theme_linker._gt_info). Issue: a coin GeckoTerminal knows nothing about stays bare,
+  so profile() refetches it on every call; the background scan's alias check (narrative_scan -> TL.link, topic key changes each scan) and every sweep
+  would ask GeckoTerminal again for the same coins, eating the free rate limit the sweep and pump_hot also use (the lab saw ~15 s a coin under load).
+  Fix: each answer (including 'not found') is kept 6h per coin in memory; refusals (429), timeouts and junk are not kept; the memo is pruned past
+  3,000 coins. Test: 404 cached (1 call for 2 asks), 429 and empty not cached, data cached. Trader restarted 19:49. $ impact: none directly; protects
+  the finder's GeckoTerminal feeds.
+- Trades / signals checked: SWARM bought 19:43 ($51, dip entry -26% from its peak; AI wave). Koji's dip at 18:58 was dropped by the $5k liquidity floor
+  ($4,963); the long basket-name coin's fill was refused at 6.0% price impact (5% cap). Both are safety checks working, not bugs.
+- Verdict: one efficiency fix, no money bug.
