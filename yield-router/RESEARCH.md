@@ -4461,3 +4461,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   result will be the second sample. Re-check at 5 such trades.
 - Replay (shared-fetch tool, 0 'no candle history'): theme gate +$221.42 vs no gate +$171.70 (the gate avoids BEAT, chomik, BITCOINER stops).
   False-link control 15/40, all defensible. Pools: no spike; both 5-min farms in SOL-HYPE + SOL short since 08:54.
+
+## 2026-12-12 12:33 improvement cycle
+- Watchdogs: trader relaunched 11:59 (2h chunk) and 12:34 (code change); tracker ran 12:17, no dispatch. audit.py clean.
+- Trades since 09:33: COT +$21.46 (10:01); Pablo (trend watch, year-end memes, 'next Punch') bought 12:28 at 22% under its peak, open at about
+  -8%. Pending: ZEC narrative, The Mountain Goat. Value $1,009.15 at 12:34 (+$9.15 since the reset; closed today +$18.01).
+- Finder since the 11:07 lab: sweep linked TA, CLAVICULAR, ADAM, GOATFACE ('goat' meta: GOAT, Goat, GOATFACE all running), PAUSEBIRD (7.2M-view
+  post); missed 10 (UGR fake $17.8M cap, POINTLESS (a USELESS copy), Heartbeat x2, PascalCoin, Brok ('a language model on Bitcoin', product),
+  predict, hacked, ELEVENPAY card, Private Inu ('the zcash of solana': linked to zcash 12-11 16:02, not now)). 77 unique misses today.
+- Fix: PascalCoin's profile 'site' text was the cloud proxy's GitHub refusal (JSON). 5 of 1,079 profiles had such junk. theme_linker now skips
+  any site that answers JSON; the 5 cached profiles were dropped. False-link control after: 14/40, all defensible. Trader restarted 12:34.
+- Replay (shared fetch, 0 'no candle history'): gate +$186.26 vs no gate +$188.90 (equal within one coin).
+- Crowd phases unchanged (COT's AI wave has no topic age): birth 33 / 42% / -$65.80; rising 6 / 33% / -$11.61; crowd 19 / 21% / -$127.95;
+  late 7 / 57% / +$11.18. Segment rules in plan.json match the qualifying shadows (micro pullback +2.6%, halves +6.7 / -1.5).
+- Long-term (status 12:00): operator $852.84 (-$14.07/day lifetime, today -$1.57), 5-min farm in SOL-HYPE + SOL short (+0.2%), lead story
+  'coinbase' (trend longs paused). Carry book $1,068.80 (+$6.58/day, today +$1.79). Experiments $/day: unhedged_multi +14.70, unhedged +12.60,
+  trend_lp +7.54 (in lending: left ANT-SOL as its story went 12.8 -> 0), fast_switch +6.95, spread3 +3.01, unhedged_park +0.95. unhedged still
+  holds ANT-SOL at +0.7% (take-profit needs +3%). SOL allocator $1,001.32 vs live SOL $726.38. Coin books $2,009.30 (+$3.69/day).
+  Berkshire: no position. Pools: no spike.
