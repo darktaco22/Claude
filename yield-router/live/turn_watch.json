@@ -1,36 +1,36 @@
 {
- "t": 1797155278,
+ "t": 1797156210,
  "market": {
   "BTC": {
-   "px": 48246.0,
-   "prev": 47615.0,
+   "px": 48071.0,
+   "prev": 47625.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1836,
+   "vs_support": 0.1793,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1487.9,
+   "px": 1484.1,
    "prev": 1462.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.998,
-   "prev": 57.717,
-   "funding": 10.95,
+   "px": 57.968,
+   "prev": 57.791,
+   "funding": -0.32,
    "support": 51.969,
-   "vs_support": 0.116,
+   "vs_support": 0.1154,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.945
+  "mvrv": 0.942
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.945 (BTC $48,246 vs realized $51,039)"
+   "MVRV 0.942 (BTC $48,071 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding -0.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.00 vs support $51.97 (+11.6%)"
+   "SOL $57.97 vs support $51.97 (+11.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,246.00 vs support $40,761.75 (+18.4%)"
+   "BTC $48,071.00 vs support $40,761.75 (+17.9%)"
   ]
  },
  "news": {
@@ -60,32 +60,17 @@
    "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s"
   ],
   "Dip buying": [
-   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive",
-   "google news: Why is Bitcoin price up today as ETF inflows return despite $2 billion in whale selling?"
+   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
    "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide"
   ],
-  "Bottom talk": []
+  "Bottom talk": [
+   "google news: Is the Bitcoin Bottom In? Key Metric Nears Its 2022 Low"
+  ]
  },
  "history": [
-  {
-   "t": 1796868802,
-   "mvrv": 0.952,
-   "btc": 48988.0,
-   "sol": 60.791,
-   "fund_btc": 5.21,
-   "fund_sol": 8.65,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1796869763,
    "mvrv": 0.95,
@@ -5280,6 +5265,25 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797156210,
+   "mvrv": 0.942,
+   "btc": 48071.0,
+   "sol": 57.968,
+   "fund_btc": 10.95,
+   "fund_sol": -0.32,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
    }
   }
  ]
