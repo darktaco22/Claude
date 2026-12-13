@@ -4642,3 +4642,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $725 (different bases); attention LP ANT hedged $1,066 / unhedged $1,119; bad-news shorts $514.92 from $500, pump shorts $458.84 from $500.
   NEET $288, USELESS $202; narrative watch: RAY only. No Berkshire position.
 - Bugs: none found (audit 22:48 clean; no errors in the trader output).
+
+## 2026-12-13 audit 01:48
+- Clean. Trader running (pid 7247, since 01:25); tracker last ran 01:43 (no dispatch). audit.py: no issues; no errors in the trader output, the last 300 events or status.md.
+- Reviewed the code since the 22:48 audit: theme_linker._unshared (00:39; unit test: copies of one story sharing a page keep it, a page shared by 3 differently named coins is dropped, a profile without a site is unchanged; the index snapshots _PROF with list() so other threads can write meanwhile, rebuilt every 10 min) and the promo words in narrative_scan.COMMON (01:26; 'rewards' is gone from the topics). Neither touches a money path.
+- Open positions update normally: LIANG -23% (stop -25%), NIO +2%; 0 price misses.
