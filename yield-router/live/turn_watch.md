@@ -1,24 +1,23 @@
-# Turnaround watch (updated 2026-12-13 07:26 UTC)
+# Turnaround watch (updated 2026-12-13 07:42 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.950 (BTC $48,478 vs realized $51,039)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.4%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +3.6%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.952 (BTC $48,570 vs realized $51,039)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +9.3%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +4.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 7
-- not yet: SOL at or under its near support: SOL $57.99 vs support $51.97 (+11.6%)
-- not yet: BTC at or under its near support: BTC $48,478.00 vs support $40,761.75 (+18.9%)
+- not yet: SOL at or under its near support: SOL $58.21 vs support $51.97 (+12.0%)
+- not yet: BTC at or under its near support: BTC $48,570.00 vs support $40,761.75 (+19.2%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 0
-- **Capitulation**: 3
+- **Capitulation**: 2
   - google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s
   - google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance
-  - google news: Bitcoin Could Drop to Low $30,000 on Capitulation Selling
 - **Dip buying**: 1
   - google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive
 - **Short squeeze / relief**: 3

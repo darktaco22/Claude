@@ -1,44 +1,44 @@
 {
- "t": 1797146781,
+ "t": 1797147733,
  "market": {
   "BTC": {
-   "px": 48478.0,
-   "prev": 47603.0,
-   "funding": 10.43,
+   "px": 48570.0,
+   "prev": 47565.0,
+   "funding": 9.33,
    "support": 40761.75,
-   "vs_support": 0.1893,
+   "vs_support": 0.1916,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1489.72,
-   "prev": 1463.3,
+   "px": 1493.6,
+   "prev": 1461.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.9867,
-   "prev": 57.979,
-   "funding": 3.59,
+   "px": 58.209,
+   "prev": 57.97,
+   "funding": 4.89,
    "support": 51.969,
-   "vs_support": 0.1158,
+   "vs_support": 0.1201,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.95
+  "mvrv": 0.952
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.950 (BTC $48,478 vs realized $51,039)"
+   "MVRV 0.952 (BTC $48,570 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.4%/yr"
+   "BTC funding +9.3%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.6%/yr"
+   "SOL funding +4.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.99 vs support $51.97 (+11.6%)"
+   "SOL $58.21 vs support $51.97 (+12.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,478.00 vs support $40,761.75 (+18.9%)"
+   "BTC $48,570.00 vs support $40,761.75 (+19.2%)"
   ]
  },
  "news": {
@@ -58,8 +58,7 @@
   "Inflation cooling": [],
   "Capitulation": [
    "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s",
-   "google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance",
-   "google news: Bitcoin Could Drop to Low $30,000 on Capitulation Selling"
+   "google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance"
   ],
   "Dip buying": [
    "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
@@ -72,23 +71,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796860209,
-   "mvrv": 0.981,
-   "btc": 50520.5,
-   "sol": 62.422,
-   "fund_btc": -2.57,
-   "fund_sol": 0.46,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1796861121,
    "mvrv": 0.976,
@@ -5270,6 +5252,24 @@
    ],
    "news": {
     "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797147733,
+   "mvrv": 0.952,
+   "btc": 48570.0,
+   "sol": 58.209,
+   "fund_btc": 9.33,
+   "fund_sol": 4.89,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 3
    }

@@ -4757,3 +4757,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (status 05:00): operator $856.70 (-$12.83/day; 5-min farm $635.75 in SOL-HYPE + SOL short, +0.9%); carry book $1,071.22
   (+$6.38/day); fast_switch $1,078.34 (+$7.02), unhedged $1,137.43 (+$12.31), trend_lp $1,081.44 (+$7.29), unhedged_multi $1,069.75
   (+$14.95), spread3 $1,034.43 (+$3.08), unhedged_park $1,014.11 (+$1.26); SOL allocator $1,002.99 vs live SOL $727.91. No Berkshire position.
+
+## 2026-12-13 audit 07:48
+- Watchdogs fine (trader running; tracker ran 07:48). audit.py: no issues. status.md: no errors. Code changed since 04:48 (theme_linker
+  prompt clause, feat['link'] on narrative buys): no money risk found.
+- Self-audit MED 05:57: the watch loop took 194 s once (the first loop after the 05:08 restart; 91 s after the 04:49 restart), stop-check
+  gap up to 37 s. The slow-loop event named only small steps because the farms (fast_farm.run / run_operator) and the position check +
+  shadow quotes (up to 250 quotes, due all at once after a restart) were not timed. Stops kept being checked between quotes (guard), so no
+  stop slipped from it; the 30 s fast watch waits ~2-3 min after each restart. Fix: those steps are now timed ('fast farms', 'position
+  check', 'shadow quotes') so the next slow loop names its cause; no rule change. $ impact: none measured. Trader restarted 07:49.
+- ZK256 Bot's 07:11 AI-wave link ('AI agent coin, no named model', 0.60) is loose; left to the next lab's false-link check.
+

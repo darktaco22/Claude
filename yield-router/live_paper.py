@@ -1895,6 +1895,7 @@ def main():
             guard()
             timed('lead watch', lead_watch, S)               # every 60 s: strongest-narrative coins of the top-3 stories
             timed('dip watch', dip_watch, S)                 # every 30 s: buy pending signals 20% under their peak
+            t_ff = time.time()                               # audit 12-13 07:48: the farms and the checks below were untimed, so a 194 s
             if S.get('topic_scores'):                        # every 5 min: fast attention farm (long-term research book)
                 try:
                     import fast_farm
@@ -1902,10 +1903,12 @@ def main():
                     for n_ in fast_farm.run_operator(S['topic_scores']): event(S, n_)   # the operator's attention farm, every 5 min
                 except Exception:
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
+            T['fast farms'] = round(time.time() - t_ff, 1)   # loop after a restart (05:08) named none of its steps
             guard(force=True)                                # every loop: fast-moving kinds' stops (low caps swing fast: 30 s checks)
             if now() - last_c >= CHECK_SEC:
-                check_positions(S, rows)
+                t_ck = time.time(); check_positions(S, rows); T['position check'] = round(time.time() - t_ck, 1); t_ck = time.time()
                 shadow.update(SH, lambda m_, u_: (_guard_tick(), sell_value(m_, u_))[1]); shadow.save(SH)   # up to 250 quotes: keep stop checks going
+                T['shadow quotes'] = round(time.time() - t_ck, 1)
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
                 try: timed('vault', vault_step, S)                  # hourly: idle cash above the float earns the hedged vault
                 except Exception: event(S, 'vault error: ' + traceback.format_exc().strip().splitlines()[-1])
