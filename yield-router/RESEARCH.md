@@ -4624,3 +4624,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (status 23:00): operator $854.27 (-$13.35/day; 5-min farm $629.54 in SOL-HYPE + short), carry book $1,070.32 (+$6.44/day), fast_switch $1,076.79 (+7.03), unhedged $1,126.46 (+11.58, lending), unhedged_multi $1,053.49 (+12.11), trend_lp $1,064.33 (+5.89, ANT-SOL), spread3 $1,033.51 (+3.07), unhedged_park $1,005.22 (+0.48), SOL allocator $995.22 (live SOL $725.01), coin books $2,011.49 (+$3.73/day). No Berkshire position.
 - Replay of 12-13 so far: theme gate +$131.33 vs no gate +$55.68 (The Bitcoin Bull +$118 via its own post quoting Adam Back; xQc +$13). 27 runners missed since 21:33 (launchpad products, offensive names, Krillion game, Uni, Return, Joe Boden).
 - Fix: launchpad / platform page text. Etchy (a 'Bitcoin-native launchpad on Solana') shows the same site text for every coin launched there; RTAIL ($TAIL, +8,782%) had only that text and became a 'bitcoin' coin of the day at 00:19 (ETCHY the same in the 23:03 false-link test). theme_linker.profile now drops a site text shared by 3+ coins with different names (no name word shared by half): 44 of 716 profiles change, all platform or block pages. A/B (3 old runs vs 2 new on those 44): same real links, differences only model noise; false links 13/40, all defensible. Dropped coin of the day 'tail' and RTAIL's cached link. CHANGELOG 12-13 00:39, review 12-15.
+
+## 2026-12-13 01:24 daily review
+- Trader running (restarted 01:25 for the change below); hourly Action: last 30 runs all succeeded (latest 00:30).
+- Decision journal (12-12): best ANT-USDC take-profits on fading attention (unhedged +$88.33, trend_lp +$52.25, unhedged_multi +$41.76),
+  NOVA +$21.49, COT +$21.46; worst SWARM -$12.86, trend_lp switch -$3.98, fast farm exit -$2.51. By book: short-term +$32.61, fast_switch
+  +$9.10, carry +$3.53, spread3 +$3.04, operator +$0.64, 5-min farms -$4.01 / -$6.02, trend_lp -$5.89. what_worked.md entry added.
+- Trend finder 12-12: 162 unique runners missed (most: launchpad / market-maker products, block-page or bare profiles, no story); the
+  sweep linked ~40 and made ~25 coins of the day; replay 23:05 (5 runners) gate -$20.00 vs no gate -$5.87; 12-13 so far +$131.33 vs
+  +$55.68 (The Bitcoin Bull +$118). Fixes today: market-mood words (21:36), shared launchpad page text (00:39), promo words (now).
+- Topic quality: 'rewards' (#15) was a promo word from Telegram and linked WHAT THE CRAP as passing every check; now a common word
+  with the other crypto promo words (CHANGELOG 12-13 01:26). 'pleccative numbers' (Know Your Meme, score 4) is a real KYM entry, left.
+- Short-term: account $1,021.58 at 01:25 (+$21.58 since the 12-11 reset); 12-12 closed 6 trades, +$32.61. Open: LIANG (-13%), NIO.
+  Shadow tags: link_mention n=27 +35.2% vs link_name n=70 -9.5%; chg1h_up n=95 +9.8%; lesson_blocked n=144 -10.2% (the lessons skip losers).
+- Long-term (status 00:00): carry book $1,070 (+$6.41/day), experiments fast_switch $1,077, unhedged $1,126, unhedged_multi $1,053,
+  trend_lp $1,064, spread3 $1,034, unhedged_park $1,005; operator $854 (-$7.25/day avg in the journal); SOL allocator $995 vs live SOL
+  $725 (different bases); attention LP ANT hedged $1,066 / unhedged $1,119; bad-news shorts $514.92 from $500, pump shorts $458.84 from $500.
+  NEET $288, USELESS $202; narrative watch: RAY only. No Berkshire position.
+- Bugs: none found (audit 22:48 clean; no errors in the trader output).

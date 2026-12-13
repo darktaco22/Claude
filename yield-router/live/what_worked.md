@@ -113,3 +113,16 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: the unhedged books' switch out of MU into ANT paid (-$32 realized, +$89 open): the third ANT fee day in a week, still one story.
   The hedged fee books (carry, trend_lp, spread3) keep the most up days. No decision kind gets more money yet: the winners are one story;
   spread3 still has down days. The 12-10 'red-day switching' pattern did not repeat (BTC about flat 12-11).
+
+## 2026-12-12 (daily review 12-13 01:26)
+- Best: the unhedged ANT-USDC (Anthropic) LPs took profit when the story's attention faded: unhedged +$88.33 (+8.8%, $55 of fees),
+  trend_lp +$52.25 (+5.4%, $47 fees), unhedged_multi +$41.76 (+8.6%, $27 fees). Short-term: NOVA +$21.49 (AI-wave trend watch, sold
+  +28% / +58%), COT +$21.46 (+53% second target).
+- Worst: SWARM -$12.86 (trend watch, stopped -25% 12 min after the dip fill), trend_lp's switch out of SOL-HYPE -$3.98, the fast farm's
+  SOL-HYPE exit on fading trading -$2.51. Day by book: short-term +$32.61, fast_switch +$9.10, carry book +$3.53, spread3 +$3.04,
+  operator +$0.64, operator 5-min farm -$4.01, fast farm -$6.02, trend_lp -$5.89.
+- Consistency, 11 days: carry book and spread3 up 8/11 (+$6.41, +$3.06 a day); fast_switch and trend_lp 7/11 (+$7.00, +$6.34);
+  unhedged_multi 4/5 (+$10.70); unhedged +$11.50 but 5/11; operator 5/11 (-$7.25), fast farm 3/11, short-term 6/12 (-$14.05/day).
+- Lesson: the take-profit-on-fading-attention exit is now 3 for 3 on ANT-USDC (+$182 realized on one day) and earlier on BRK.Bx, but it is
+  still one story per book-day; the hedged fee books keep the most up days. Trend-watch 'coin up 50%+ in the hour, buy 20% under the
+  peak' is 9 real trades, about +$23 (NOVA, COT, Pablo up; SWARM, CALYPSO down). No decision kind gets more money yet.
