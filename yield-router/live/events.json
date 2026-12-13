@@ -1,15 +1,25 @@
 {
- "t": 1797165657.9547002,
+ "t": 1797176860.096804,
  "events": [
   {
-   "topic": "Trump-Xi meeting",
-   "event": "Trump and Xi meet at G20 summit in Miami",
-   "date": "2026-12-14"
+   "topic": "Arsenal vs Bournemouth",
+   "event": "Premier League match at Emirates Stadium",
+   "date": "2026-12-13"
   },
   {
-   "topic": "Lazio vs Roma",
-   "event": "Rome derby, Serie A Lazio hosts AS Roma",
+   "topic": "Brighton vs Everton",
+   "event": "Premier League match at Amex Stadium",
    "date": "2026-12-13"
+  },
+  {
+   "topic": "Eagles vs Colts",
+   "event": "NFL Week 14 game",
+   "date": "2026-12-13"
+  },
+  {
+   "topic": "Christmas Day",
+   "event": "Christmas holiday",
+   "date": "2026-12-25"
   }
  ]
 }
