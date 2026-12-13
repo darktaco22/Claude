@@ -1,44 +1,44 @@
 {
- "t": 1797127066,
+ "t": 1797128985,
  "market": {
   "BTC": {
-   "px": 47822.0,
-   "prev": 47452.0,
-   "funding": -0.25,
+   "px": 47899.5,
+   "prev": 47416.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1732,
+   "vs_support": 0.1751,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1465.5,
-   "prev": 1456.2,
-   "funding": -4.77
+   "px": 1468.6,
+   "prev": 1455.2,
+   "funding": -0.55
   },
   "SOL": {
-   "px": 57.41,
-   "prev": 57.588,
-   "funding": 8.43,
+   "px": 57.611,
+   "prev": 57.5,
+   "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1047,
+   "vs_support": 0.1086,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.937
+  "mvrv": 0.938
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.937 (BTC $47,822 vs realized $51,039)"
+   "MVRV 0.938 (BTC $47,900 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -0.2%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.4%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.41 vs support $51.97 (+10.5%)"
+   "SOL $57.61 vs support $51.97 (+10.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,822.00 vs support $40,761.75 (+17.3%)"
+   "BTC $47,899.50 vs support $40,761.75 (+17.5%)"
   ]
  },
  "news": {
@@ -64,52 +64,14 @@
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
-   "google news: Bitcoin spot buyers turn net sellers after rebound above $50,000, Glassnode says"
+   "google news: Bitcoin spot buyers turn net sellers after rebound above $50,000, Glassnode says",
+   "google news: Crypto Outlook: Is the Fed Limiting the Market\u2019s Recovery?"
   ],
-  "Bottom talk": []
+  "Bottom talk": [
+   "google news: Is the Bitcoin Bottom In? Key Metric Nears Its 2022 Low"
+  ]
  },
  "history": [
-  {
-   "t": 1796839574,
-   "mvrv": 0.988,
-   "btc": 50863.0,
-   "sol": 62.062,
-   "fund_btc": -3.95,
-   "fund_sol": -5.95,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 4,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1796840484,
-   "mvrv": 0.987,
-   "btc": 50801.0,
-   "sol": 62.062,
-   "fund_btc": -6.61,
-   "fund_sol": -8.02,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1796841412,
    "mvrv": 0.987,
@@ -5288,6 +5250,43 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797128069,
+   "mvrv": 0.938,
+   "btc": 47884.0,
+   "sol": 57.444,
+   "fund_btc": 9.7,
+   "fund_sol": 9.06,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 4,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797128985,
+   "mvrv": 0.938,
+   "btc": 47899.5,
+   "sol": 57.611,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
    }
   }
  ]
