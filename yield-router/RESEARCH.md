@@ -4969,3 +4969,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since 13:48: book_ledger.py 'Today so far' column (display only; tested on the ledger: per-book values, and the tracker's 16:00
   status.md renders it). Checked the re-buy block on today's BTC meme: same mint stopped 09:41 and 15:05, so it is now blocked for 24h
   (blocked_rebuy: two stop-losses in 24h). Clean, no $ impact.
+
+## 2026-12-13 17:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5. Replay (today's window): gate -$0.26 vs no gate -$0.26 (Punch +$9.74, PUNCH -$10).
+- Missed since 15:20: Norovirus x2 (+3,855% at $78k mcap, +935%): a 'new corona virus' scare post; norovirus news is generic seasonal and
+  one-word names need one shared story, so it stays unlinked. Infinite Pirate Token (+844%, $51k): Ali-A's Fortnite item; news_hits on the
+  name found 4 headlines, all containing 'token', which the crypto-spam filter drops (it exists to stop price / listing pages; not loosened).
+  Take Me to Your Donuts (Polymarket post on Dunkin' and aliens): 1 article. Product / card tokens (Blip, Vibed, OMNI, Humans.Day,
+  TwoStrangers, MM Coin x2, jemo, LOOTCOON), Honse, MiaoMiao, QSI, Brume.
+- Linked since 15:00: GPT6.3 (OpenAI's own 'GPT-6.3 Astra' post), CONCENTRIC (AI wave; the 12:41 launch-post cleaner working live,
+  coin of the day 16:45), R.I.P LEE (Lee Majors died at 87), WOJB, Rockstar, EPEP (pepe), Punch.
+- Pool spikes since 14:00 (last hour vs 24h pace, TVL >= $300k): NVDA-USDC 12.0x at 17:01 (f1 819 vs 68, TVL $376k; operator lead story
+  'nvidia'), SKHY-USDC 3.8x at 15:04, SPCX-SOL and HYPE-USDC 2.4x, cbBTC-USDC and PUMP-USDC 2.1x, ZEC-USDC 2.0x. Both 5-min farms are
+  day-locked since the 10:21 profit locks.
+- Long-term today (tracker 16:00 'Today so far'): trend_lp +$7.37, unhedged_multi +$6.83, research fast farm +$6.43, fast_switch +$6.30,
+  operator 5-min farm +$3.66, SOL allocator +$3.25, spread3 +$3.01, operator +$2.53, carry +$1.85, vault +$1.56, unhedged +$0.73,
+  unhedged_park -$0.25. $1 met by 10 books; $50 far. Short-term today -$66.35 (16:00); account $963.72 at 17:05, Koji (Punch) open.
+- False links: the linker is unchanged since the 14:03 run (10/40 controls, all defensible); not re-run.
+- No change. The misses are a health scare with generic news, a game item whose headlines trip the crypto-spam filter, and product tokens.
