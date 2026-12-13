@@ -1,16 +1,16 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 283.4 h. Updated 12-13 15:36 UTC.
+Started 12-01 20:14 UTC, running 286.4 h. Updated 12-13 18:35 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $956.94, P&L -43.06 (-4.3%), closed trades since 17 ($-58.86).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $957.46, P&L -42.54 (-4.3%), closed trades since 17 ($-58.86).
 
-**Value $956.94** (lifetime P&L -242.23 net of $199 net deposits): working $842.06, banked $67.67, 1 open, lending interest $0.87, vault $502 (gain $+9.69, fees $5.17). Closed trades 159, won 60 (38%), realized $-237.59.
-Market: SOL $57.99 vs 20-day avg $65.74 (DOWN); memecoins trending in 48h: 1 (GOAT)
-Last scan: 11 legit coins, market cold; 517 narrative coins, 1 pass. Topics: christmas, nvidia, trump, quantum, bournemouth, gta 6, chainlink, lee majors, bitcoin, arsenal
+**Value $957.46** (lifetime P&L -241.71 net of $199 net deposits): working $842.14, banked $67.68, 1 open, lending interest $0.88, vault $502 (gain $+9.77, fees $5.17). Closed trades 159, won 60 (38%), realized $-237.59.
+Market: SOL $57.42 vs 20-day avg $65.50 (DOWN); memecoins trending in 48h: 1 (GOAT)
+Last scan: 15 legit coins, market cold; 515 narrative coins, 1 pass. Topics: trump, quantum, lee majors, gta 6, eagles, bitcoin, hyperliquid, deen castronovo, browns, falcons
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| Koji | trend watch | 12-13 14:08 | $49 | -3.2% | trend watch #5 'year-end memes of 2026': Koji (Koji) narrative 1/3 (li |
+| Koji | trend watch | 12-13 14:08 | $49 | -2.3% | trend watch #5 'year-end memes of 2026': Koji (Koji) narrative 1/3 (li |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -47,65 +47,65 @@ Last scan: 11 legit coins, market cold; 517 narrative coins, 1 pass. Topics: chr
 
 ## Events
 
-- 12-13 15:18 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +26.8% 5m, +42% 1h, mcap $389,232: liquidity $25,284 < $38,923
-- 12-13 15:20 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +6.5% 5m, +43% 1h, mcap $124,362: liquidity $11,193 < $12,436
-- 12-13 15:20 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +19.9% 5m, +46% 1h, mcap $396,945: liquidity $26,278 < $39,695
-- 12-13 15:20 skip fast theme 'year-end memes of 2026': Nietzschean Penguin [Nietzschean penguin matches the 'nihilist penguin' meme on the year-end list.] (PENGUIN) +8% in 5m, +10% in 1h, mcap $1,388,608: lessons say fast / mid ($1-10M) / fresh news loses
-- 12-13 15:21 launch watch: United States of Donald Trump (DUMP) launched 11 min ago, named after #2 'trump'
-- 12-13 15:21 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +4.2% 5m, +51% 1h, mcap $126,144: liquidity $11,243 < $12,614
-- 12-13 15:21 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +5.9% 5m, +-66% 1h, mcap $16,309: liquidity $3,267 < $5,000
-- 12-13 15:21 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +16.2% 5m, +56% 1h, mcap $411,101: liquidity $26,079 < $41,110
-- 12-13 15:22 coin of the day: 'magnus' (theme 'news: magnus shark') is now a topic for 48h
-- 12-13 15:22 runner sweep: linked RAGEPROMPT +31% 6h (named after trending topic 'rageprompt'); FFM +43% 6h (links @SteveKBark's viral post (17,710,321 views) "This is wild.
+- 12-13 18:15 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +2.5% 5m, +21% 1h, mcap $121,560: lessons say top story buys lose
+- 12-13 18:15 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +1.7% 5m, +57% 1h, mcap $29,377: liquidity $4,796 < $5,000, top holders 52%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:15 skip trend watch #6 'pepe': EPEP (EPEP) narrative 1/3 (linker: Name and launch post say it is Pepe, reversed. (0.95); +5.5% 5m, +-28% 1h, mcap $70,374: lessons say trend watch buys lose
+- 12-13 18:16 skip viral X post: The Prompter (xQc) linked post by @poteto 9,775,755 views / 76,076 likes "generational prompter"; +4% 5m, +30% 1h, mcap $211,757: viral lessons: these conditions lose
+- 12-13 18:16 skip viral X post: Swarm Bitcoin (SWARMBTC) linked post by @DocumentingBTC 4,350 views / 22 likes "Real swarm of AI bots trying to break Bitcoin code"; +1% 5m, +53% 1h, mcap $21,467: top holders 0%, organic buys 1h $28 (need $1,500, >= sells $0)
+- 12-13 18:16 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +0.2% 5m, +13% 1h, mcap $113,989: lessons say top story buys lose
+- 12-13 18:16 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +0.3% 5m, +60% 1h, mcap $30,037: liquidity $4,770 < $5,000, top holders 52%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:16 skip trend watch Goat: story 'goat' is 33h old (owner: no buys on stories 6h+ old)
+- 12-13 18:17 pulse: new topic 'dave keuning' (entertainment news, google news; noise)
+- 12-13 18:17 pulse: new topic 'keuning jumps' (entertainment news, google news; rising)
+- 12-13 18:17 pulse: new topic 'escape burglars' (entertainment news, google news; rising)
+- 12-13 18:17 pulse: new topic 'killers dave' (entertainment news, google news; noise)
+- 12-13 18:17 pulse: new topic 'baby escape' (entertainment news, google news; rising)
+- 12-13 18:17 pulse: new topic 'robert niro' (entertainment news, google news; noise)
+- 12-13 18:17 pulse: new topic 'jensen huang' (entertainment news, google news; fading)
+- 12-13 18:18 shadow only (quoted viral) Marocoin (MARO): linked post quotes a 2,535,286-view post "ボール見つからないねぇ"; mcap $23,046
+- 12-13 18:18 shadow only (quoted viral) Moustache Baby (Moustache): linked post quotes a 11,091,859-view post "Un video de un bebé con vello facial se ha vuelto "; mcap $3,881
+- 12-13 18:18 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +1.8% 5m, +64% 1h, mcap $30,807: liquidity $4,877 < $5,000, top holders 50%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:19 skip viral X post: T-SpaceX (tSpaceX) linked post by @SpaceX 764,147 views / 5,546 likes "[named after] Falcon 9’s first stage lands on LZ-4"; +0% 5m, +1% 1h, mcap $644,160: mint authority on, freeze authority on, organic buys 1h $0 (need $12,883, >= sells $0)
+- 12-13 18:19 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +0.0% 5m, +11% 1h, mcap $112,881: lessons say top story buys lose
+- 12-13 18:19 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +0.8% 5m, +65% 1h, mcap $30,856: liquidity $4,945 < $5,000, top holders 48%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:19 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +3.2% 5m, +-33% 1h, mcap $87,201: lessons say trend watch buys lose
+- 12-13 18:21 runner sweep: linked Punch +107% 6h (named after trending topic 'punch')
+- 12-13 18:21 skip trend watch Punch: story 'punch' is 58h old (owner: no buys on stories 6h+ old)
+- 12-13 18:21 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +4.2% 5m, +72% 1h, mcap $32,235: top holders 46%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:21 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +3.2% 5m, +-27% 1h, mcap $89,339: lessons say trend watch buys lose
+- 12-13 18:21 pulse: new topic 'journey drummer' (entertainment news, google news; rising)
+- 12-13 18:21 pulse: new topic 'longtime journey' (entertainment news, google news; rising)
+- 12-13 18:22 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +0.8% 5m, +8% 1h, mcap $115,266: lessons say top story buys lose
+- 12-13 18:23 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +0.2% 5m, +8% 1h, mcap $115,616: lessons say top story buys lose
+- 12-13 18:23 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +5.7% 5m, +81% 1h, mcap $34,017: top holders 45%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:24 skip top story #3 'quantum': Quantum Pepe (QEPE) narrative 2/3 (Quantum-named Pepe meme; site ties to Bitcoin post-quantum t); +0.2% 5m, +8% 1h, mcap $115,616: lessons say top story buys lose
+- 12-13 18:24 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +14.5% 5m, +100% 1h, mcap $37,432: top holders 44%, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:24 skip trend watch #6 'pepe': EPEP (EPEP) narrative 1/3 (linker: Name and launch post say it is Pepe, reversed. (0.95); +3.4% 5m, +-39% 1h, mcap $64,098: lessons say trend watch buys lose
+- 12-13 18:26 skip viral X post: Federal Breach Inu⁠ (FBI) linked post by @LeadingReport 8,237 views / 67 likes "One in five Americans believe the conspiracy theory that the"; +95% 5m, +623% 1h, mcap $32,954: liquidity $4,729 < $5,000, top holders 0%, organic buys 1h $327 (need $1,500, >= sells $296), momentum (5m +95%, net buyers 517, 1h +623%)
+- 12-13 18:26 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +15.8% 5m, +123% 1h, mcap $41,810: liquidity $194 < $5,000, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:26 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +3.0% 5m, +-25% 1h, mcap $89,154: lessons say trend watch buys lose
+- 12-13 18:27 shadow only (quoted viral) FORTNITE INFINITE (INFINITE): linked post quotes a 1,190,151-view post "NEW "FORTNITE INFINITE" TEASER
 
-Paus); Magnus +895% 6h (linker: its own post's story 'Magnus shark': 3 articles in 72h: Meet M)
-- 12-13 15:22 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +28.7% 5m, +104% 1h, mcap $248,570: liquidity $21,957 < $24,857
-- 12-13 15:22 shadow only trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (17,710,321 views) "This is w); +6.8% 5m, +163% 1h, mcap $25,234: viral watch in shadow mode
-- 12-13 15:22 skip trend watch #5 'news: magnus shark': Magnus (Magnus) narrative 1/3 (linker: its own post's story 'Magnus shark': 3 articles in 7); +6.6% 5m, +-69% 1h, mcap $1,409: liquidity $230 < $5,000, organic buys 1h $1,122 (need $1,500, >= sells $932)
-- 12-13 15:22 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
-- 12-13 15:22 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +6.9% 5m, +53% 1h, mcap $127,299: liquidity $11,300 < $12,730
-- 12-13 15:22 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +40.4% 5m, +-60% 1h, mcap $22,587: liquidity $4,078 < $5,000
-- 12-13 15:24 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +23.7% 5m, +101% 1h, mcap $237,725: liquidity $21,486 < $23,772
-- 12-13 15:24 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
-- 12-13 15:24 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +48.4% 5m, +-70% 1h, mcap $23,208: liquidity $4,074 < $5,000
-- 12-13 15:24 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +5.2% 5m, +-15% 1h, mcap $110,861: lessons say trend watch buys lose
-- 12-13 15:24 SELL all Linda (stop-loss -26%): $36.32 back, P&L $-12.87
-- 12-13 15:25 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
-- 12-13 15:25 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +64.5% 5m, +-61% 1h, mcap $25,192: liquidity $4,345 < $5,000
-- 12-13 15:25 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +4.6% 5m, +-16% 1h, mcap $113,778: lessons say trend watch buys lose
-- 12-13 15:26 scan #697: 11 legit coins, market cold; 517 narrative coins, 1 pass. Topics: christmas, nvidia, trump, quantum, bournemouth, gta 6
-- 12-13 15:26 lead watch (1 coins): ZEC (zcash #11, narrative 2/3)
-- 12-13 15:27 skip viral X post: augmented Inu (AI) linked post by @firstpost 1,504 views / 2 likes "“ I don't call AI artificial intelligence; I call it augment"; +152% 5m, +576% 1h, mcap $33,063: liquidity $4,972 < $5,000, organic buys 1h $93 (need $1,500, >= sells $16), momentum (5m +152%, net buyers 593, 1h +576%)
-- 12-13 15:27 skip viral X post: Shower Dump (SHOWERDUMP) linked post by @kaiodehara 771,943 views / 86,802 likes "sempre q eu sinto vontade de cagar durante o banho eu lembro"; +58% 5m, +126% 1h, mcap $30,285: liquidity $4,769 < $5,000, organic buys 1h $1 (need $1,500, >= sells $1)
-- 12-13 15:27 launch watch: Quantum Panic (QPANIC) launched 94 min ago, named after #4 'quantum'
-- 12-13 15:27 launch watch: Six Million Dollar Man (SIXMILLION) launched 87 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: Lee Majors (LEE) launched 33 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: Lee Majors (LEE) launched 32 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: Lee Majors (LEE) launched 32 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: Lee Majors (LEE) launched 31 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: E•P•P•S ONE QUANTUM (ONE) launched 24 min ago, named after #4 'quantum'
-- 12-13 15:27 launch watch: Quantum Zorix (Sol) ($QUAZX) launched 19 min ago, named after #4 'quantum'
-- 12-13 15:27 launch watch: Lee Majors (MAJORS) launched 13 min ago, named after #8 'lee majors'
-- 12-13 15:27 launch watch: true bitcoin (TBTC) launched 11 min ago, named after #9 'bitcoin'
-- 12-13 15:27 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +10.2% 5m, +113% 1h, mcap $257,896: liquidity $23,264 < $25,790
-- 12-13 15:27 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
-- 12-13 15:27 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +46.6% 5m, +-56% 1h, mcap $29,982: liquidity $4,793 < $5,000
-- 12-13 15:28 shadow only, fast new: +8% 5m, +11% 1h, 727.4h old: サクラ [Launch post ties it to Punch the monkey, a listed 2026 year-end meme] (Sakura) on 'year-end memes of 2026'
-- 12-13 15:28 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +6.9% 5m, +110% 1h, mcap $253,766: liquidity $22,446 < $25,377
-- 12-13 15:28 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +12.9% 5m, +-60% 1h, mcap $26,579: liquidity $4,540 < $5,000
-- 12-13 15:28 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +14.5% 5m, +-25% 1h, mcap $25,289: liquidity $4,186 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
-- 12-13 15:28 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +9.3% 5m, +-9% 1h, mcap $121,967: lessons say trend watch buys lose
-- 12-13 15:29 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +10.4% 5m, +-52% 1h, mcap $26,480: liquidity $4,479 < $5,000
-- 12-13 15:29 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +12.2% 5m, +-31% 1h, mcap $24,036: liquidity $4,186 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
-- 12-13 15:30 pulse: new topic 'killers dave' (entertainment news, google news; noise)
-- 12-13 15:30 pulse: new topic 'dave keuning' (entertainment news, google news; noise)
-- 12-13 15:30 pulse: new topic 'niro bashes' (entertainment news, google news; noise)
-- 12-13 15:30 pulse: new topic 'host robert' (entertainment news, google news; noise)
-- 12-13 15:30 pulse: new topic 'snl host' (entertainment news, google news; noise)
-- 12-13 15:31 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +6.8% 5m, +-31% 1h, mcap $23,746: liquidity $4,050 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
-- 12-13 15:32 skip viral X post: Grimace (GRIMACE) linked post by @McDonalds 0 views / 53,677 likes "only if @tesla accepts grimacecoin"; +208% 5m, +208% 1h, mcap $18,339: liquidity $4,083 < $5,000, top holders 72%, organic buys 1h $0 (need $1,500, >= sells $0), post is 1783 days old (not news now)
-- 12-13 15:33 runner sweep: linked PUNCH +450% 6h (named after trending topic 'justice for punch'); SHOWERDUMP +249% 6h (links @kaiodehara's viral post (771,943 views) "sempre q eu sinto vont); Anthropic +1032% 6h (named after trending topic 'anthropic'); QOGE +140% 6h (named after trending topic 'quantum')
-- 12-13 15:33 launch watch: Bitcoin Wizard (BIZARD) launched 11 min ago, named after #9 'bitcoin'
-- 12-13 15:33 skip trend watch #5 'viral story: @kaiodehara': Shower Dump (SHOWERDUMP) narrative 1/3 (links @kaiodehara's viral post (771,943 views) "sempre q eu ); +43.5% 5m, +239% 1h, mcap $44,729: organic buys 1h $1 (need $1,500, >= sells $1)
-- 12-13 15:33 skip trend watch #4 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +21.5% 5m, +107% 1h, mcap $26,504: liquidity $4,225 < $5,000, top holders 38%
-- 12-13 15:34 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +1.5% 5m, +29% 1h, mcap $327,216: liquidity $22,078 < $32,722
+"The Future Has A "; mcap $24,405
+- 12-13 18:28 launch watch: satoshi 10x (satoshi) launched 10 min ago, named after #6 'bitcoin'
+- 12-13 18:28 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +4.3% 5m, +123% 1h, mcap $41,810: liquidity $88 < $5,000, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:29 skip viral X post: Schopenhauerian Ibex (Ibex) linked post by @Monty_Brogan69 3,593,515 views / 6,847 likes "Cet animal me fascine, risquer sa vie sur une parroie vertic"; +1% 5m, +48% 1h, mcap $33,627: organic buys 1h $68 (need $1,500, >= sells $245), post is 20 days old (not news now)
+- 12-13 18:29 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +0% 5m, +6% 1h, mcap $492,222: momentum (5m +0%, net buyers 3, 1h +6%), post is 445 days old (not news now)
+- 12-13 18:29 launch watch: satoshi 10x (satoshi) launched 11 min ago, named after #6 'bitcoin'
+- 12-13 18:29 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +17.5% 5m, +164% 1h, mcap $49,525: liquidity $83 < $5,000, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:29 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +23.5% 5m, +16% 1h, mcap $37,192: liquidity $4,880 < $5,000
+- 12-13 18:29 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +4.0% 5m, +-20% 1h, mcap $89,154: lessons say trend watch buys lose
+- 12-13 18:30 skip viral X post: Pirate Shop Token (PIRATE) linked post by @YoshiRyder06 1,375,157 views / 60,430 likes "You Are Just One Chest Away."; +0% 5m, +0% 1h, mcap $8,860: organic buys 1h $0 (need $1,500, >= sells $0), post is 40 days old (not news now)
+- 12-13 18:30 launch watch: satoshi 10x (satoshi) launched 10 min ago, named after #6 'bitcoin'
+- 12-13 18:30 skip trend watch #5 'falcon': Falcon 9 Reusable (FALCON9) narrative 1/3 (named after trending topic 'falcon'); +7.2% 5m, +164% 1h, mcap $49,525: liquidity $83 < $5,000, organic buys 1h $117 (need $1,500, >= sells $123)
+- 12-13 18:30 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +23.5% 5m, +19% 1h, mcap $37,192: lessons say trend watch buys lose
+- 12-13 18:30 skip trend watch #6 'pepe': EPEP (EPEP) narrative 1/3 (linker: Name and launch post say it is Pepe, reversed. (0.95); +14.4% 5m, +-19% 1h, mcap $78,786: lessons say trend watch buys lose
+- 12-13 18:32 shadow only, fast new: +6% 5m, +2% 1h, 58.1h old: Justice for punch (パンチ) on 'punch'
+- 12-13 18:32 skip viral X post: We Are So Back (WASB) linked post by @telegram 6,179 views / 40 likes "we are so back https://x.com/i/broadcasts/2POnEbkYylpmqa"; +1945% 5m, +1945% 1h, mcap $40,888: top holders 0%, organic buys 1h $245 (need $1,500, >= sells $1,290), momentum (5m +1945%, net buyers 358, 1h +1945%)
+- 12-13 18:32 launch watch: Quantum Canary (CANARY) launched 11 min ago, named after #3 'quantum'
+- 12-13 18:32 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +26.2% 5m, +18% 1h, mcap $37,192: lessons say trend watch buys lose
+- 12-13 18:33 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +26.2% 5m, +21% 1h, mcap $37,192: lessons say trend watch buys lose
+- 12-13 18:34 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +17.6% 5m, +29% 1h, mcap $37,192: lessons say trend watch buys lose
+- 12-13 18:35 scan #705: 15 legit coins, market cold; 515 narrative coins, 1 pass. Topics: trump, quantum, lee majors, gta 6, eagles, bitcoin
+- 12-13 18:35 lead watch (3 coins): TA (trump #1, narrative 2/3), QI (quantum #2, narrative 2/3), QEPE (quantum #2, narrative 2/3)
+- 12-13 18:35 skip trend watch #5 'goat': The Mountain Goat (Goat) narrative 1/3 (named after trending topic 'goat'); +11.5% 5m, +23% 1h, mcap $35,262: lessons say trend watch buys lose

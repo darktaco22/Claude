@@ -4987,3 +4987,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged_park -$0.25. $1 met by 10 books; $50 far. Short-term today -$66.35 (16:00); account $963.72 at 17:05, Koji (Punch) open.
 - False links: the linker is unchanged since the 14:03 run (10/40 controls, all defensible); not re-run.
 - No change. The misses are a health scare with generic news, a game item whose headlines trip the crypto-spam filter, and product tokens.
+
+## 2026-12-13 18:33 improvement cycle
+- Trader running (relaunched 17:30 after its 2h chunk, exit 3 as designed); tracker ran 17:31, no dispatch. No trades closed since 15:33
+  (closed since the reset still 17, -$58.86). Open: Koji (Punch the monkey, $49, since 14:08). Pending dip orders: Slingoor, e/acc (AI wave),
+  PENGUIN. Account $956.95 at 18:33 (-4.3% since the 12-11 reset). Short-term today -$67.36 (17:00 ledger).
+- Replay (today's window): gate -$10.00 (ORDILINK, bitcoin name, -20% stop in 7 min) vs no gate +$11.85 (LOOKSMAX, internet slang with no
+  story). The live trader skipped ORDILINK: its 'bitcoin' story was 8h old (FRESH 6h rule) - a -$10 saved.
+- Misses since 17:00: tiny caps that mostly rugged within the hour (juan and WANGCAI $1k now, SERBS $3k, UNKNOWN $8k). Two worth a look:
+  'have you seen this woman?' (a NY Post police-sketch story, 33k views; news_hits 'police sketch' 1 article) and MARO (a post on Maro, a
+  Shiba Inu friend of Kabosu, quoting the dog's own 2.5M-view post; news_hits 'Maro shiba' 0). MARO was seen at 18:18 as a 'quoted viral'
+  find and shadow-traded only, which is right on the evidence: the viral learner's 617 samples lose in every condition (-2% to -24% avg,
+  no condition favoured). Neither has 3 articles; no linker change.
+- Crowd phases (unchanged, no new trades): birth 35 trades / 31 coins 43% won, rising 9 / 8 22%, crowd 19 / 13 21%, late 7 / 6 57%.
+- Segments: all four plan.json rules still QUALIFY (micro pullback 10% +2.0%, small 20% under the peak +0.7%, mid 20% under + trail 10%
+  +2.7%, large 20% under +0.7%). Small's 'pullback 10%' (+2.6%) is worse in the first half (-0.1 vs +1.8); kept as set. Shadows: 'buy 20%
+  under the peak, live rule' +1.0% (n=1,286) and 'pullback 10%' +1.2% remain the only positive variants.
+- Long-term today (17:00 'Today so far'): trend_lp +$7.37, unhedged_multi +$6.84, fast_switch +$6.66, research fast farm +$6.44, wallet
+  +$4.28, attention LP BTC +$4.73, operator 5-min farm +$3.67, SOL allocator +$3.63, spread3 +$3.19, coin books +$3.18, carry +$1.94,
+  vault +$1.60, operator (all) +$2.21, unhedged +$0.73; runner book -$11.49, pump shorts -$3.19, unhedged_park -$0.24. $1 met by 14 books.
+- Operator: value ~$856.5, flat for 8h; hedged farm in ANT-USDC + ANT-SOL (ANT-SOL is the 6th-best pool now, f1 786 vs 24h 1,216; ANT-USDC
+  f1 269), 1 zone open, parked $17.47. 5-min farm all cash ($592.41 + $40.80 banked), day-locked since 10:21. No churn, no stuck cash.
+  Berkshire: attention LP BRK.Bx is out (no position); nothing to close.
+- Bugs: audit.py clean; no errors in either trader chunk's output or in status.md. No change: not enough evidence.
