@@ -251,13 +251,24 @@ def _profile_fetch(mint, name='', sym='', links=()):
         if not m: continue
         if m.group(2):
             t = (_json(f'https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}') or {}).get('tweet') or {}
-            if t.get('text'): parts.append(f"launch post by @{m.group(1)} ({t.get('views') or 0} views): {t['text'][:200]}")
+            if t.get('text'): parts.append(f"launch post by @{m.group(1)} ({t.get('views') or 0} views): {_post_text(t['text'], 300)}")
             q = t.get('quote') or {}
-            if q.get('text'): parts.append(f"it quotes @{(q.get('author') or {}).get('screen_name')} ({q.get('views') or 0} views): {q['text'][:180]}")
+            if q.get('text'): parts.append(f"it quotes @{(q.get('author') or {}).get('screen_name')} ({q.get('views') or 0} views): {_post_text(q['text'], 220)}")
         else:
             u2 = (_json(f'https://api.fxtwitter.com/{m.group(1)}') or {}).get('user') or {}
             if u2.get('description'): parts.append(f"X @{m.group(1)} bio: {u2['description'][:200]}")
-    return ' ; '.join(parts)[:900]
+    return ' ; '.join(parts)[:1000]
+
+
+_POST_JUNK = re.compile(r'(?:solana:)?\b[1-9A-HJ-NP-Za-km-z]{32,44}\b|https?://\S+')
+
+
+def _post_text(t, n):
+    """Cycle 12-13 12:33: a post's words, without contract addresses and links, cut to n characters. 31 of 128 cached launch
+    posts carried a mint or a link (44 characters on average) inside the 200 that were kept, and 67 were cut: Concentric's post
+    ('OMFGG $190m MC ATH solana:<mint> dev @lumpenspace has just released ... a live Discord-based Alternate Reality Game (ARG)
+    where huma') lost 'where humans and LLM Agents play together', so the AI wave never saw it."""
+    return re.sub(r'\s+', ' ', _POST_JUNK.sub(' ', t)).strip()[:n]
 
 
 PROMPT = """You match Solana memecoins to the news, memes and trends they are a play on. Traders launch coins named

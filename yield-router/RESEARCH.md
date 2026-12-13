@@ -4877,3 +4877,33 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   farm -$3), trend_lp -$11. $1 met by 6 books, $50 far.
 - Short-term: BTC meme bought $50 09:30, stopped 09:41 -$13.38 (trend-watch rule: 11 trades, 5 won, -$5.53); ADAM bought 09:48 at -21% from
   its peak, half sold 10:54 +39% (+$9.65 banked), rest open. Account $1,004.28 at the 11:11 restart.
+
+## 2026-12-13 12:33 improvement cycle
+- Trades since 09:33: BTC meme stopped 09:41 -$13.38; ADAM (dip buy 09:48) half +$9.65 at 10:54, rest out at entry 11:50 -$0.61 (trade
+  +$9.04); NIO time limit 11:14 +$1.55; BOUNCER (trend watch, AI wave, dip buy 11:34, mcap $48k) stopped 11:53 -$12.27. Trend-watch rule:
+  13 trades, 6 won, -$8.75 (review at 20 or 12-16). Account $983.79 at the 12:41 restart (goal $2,000 by ~12-18).
+- Post-mortem 51 / 17 / 9 / 5. Replay (today's window): theme gate +$10.12 (Punch) vs no gate +$64.54 (CONCENTRIC +$48.23 missed: no link).
+- Segment rules all still QUALIFY (micro pullback 10% +2.1%, small 20% under the peak +0.7%, mid 20% under + trail 10% +3.1%, large 20%
+  under +0.7%); no plan.json change. Shadows 1,229 finished: the live exit -6.5% avg, pullback 10% +1.2%, 20% under the peak +0.9%.
+- Crowd phases (unchanged since 09:33): birth 35 trades / 31 coins, 43% won, -$70.13; rising 7, 29%, -$24.59; crowd 19 / 13, 21%, -$127.95
+  (the FRESH 6h gate already skips it); late 7, 57%, +$11.18.
+- Misses since 11:00 (10): mostly fresh launches with $159-$2,571 liquidity (Hello World, PUMPFLIX, blinddate (a product site), Hiyori
+  (a Mombetsu seal with a plushie lookalike, 'Punch 2.0': viral animal, linked 1 of 3 test runs), Gimbal, Etchy Balls); our liquidity floors
+  would block them even if linked. Concentric (a relaunch, $5.2k liquidity) is the one fixable miss.
+- Cause: theme_linker kept the first 200 characters of a launch post. Concentric's post starts 'OMFGG $190m MC ATH solana:<44-character
+  mint> dev @lumpenspace has just released UNBELIEVABLE TECH $Concentric is a live Discord-based Alternate Reality Game (ARG) where huma'.
+  Across the 128 cached launch posts, 31 carried a mint or a link (44 characters on average) and 67 were cut.
+- Fix (KEPT): posts and quoted posts drop contract addresses and links, keep 300 / 220 characters; profile cap 1,000. A/B (35 missed runners
+  with a long or address-carrying post + the 40 lab controls, 2 runs each; fetches shared between arms):
+  | | old run 1 | old run 2 | new run 1 | new run 2 |
+  |---|---|---|---|---|
+  | links on the 29 coins whose text changed | 3 | 2 | 6 | 3 |
+  | links on the 46 unchanged coins (noise) | 10 | 9 | 9 | 11 |
+  New links: Concentric x3 mints -> AI wave (AI agents) 1/2, Cyber Pandemic -> AI wave 2/2 (the newly visible 'SAM ALTMAN: totally possible
+  ... a world-shaking cyber attack'), rageprompt -> AI wave 1/2 (xQc making a game with AI prompts). No new link on a changed coin is
+  false. Among unchanged profiles BOOK OF MEME -> 'meme' 2/2 in the new arm only (identical bare profile, batch noise; 0 'meme' links live).
+  Trader restarted 12:41. Cached profiles (6h) keep their old text until refetched.
+- Long-term today (tracker 11:00): fast_switch +$10, carry +$4, spread3 / unhedged_multi / vault +$3, unhedged +$1, operator -$2 (5-min farm
+  -$3; both farms sold to cash at the 10:21 profit locks and stay out for the day), trend_lp -$11, SOL allocator -$1. Operator $856.00 (lead
+  story 'nvidia' -> NVDA-USDC; SOL zone short open, stop 69.45). Berkshire pools: out since 12-02, no position.
+- Watchdog: tracker ran 11:29 (64 min before the check), no dispatch. Audit / errors: none in the trader log.

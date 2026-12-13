@@ -1,24 +1,18 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 277.4 h. Updated 12-13 09:38 UTC.
+Started 12-01 20:14 UTC, running 280.4 h. Updated 12-13 12:40 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $996.71, P&L -3.29 (-0.3%), closed trades since 11 ($-18.53).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $983.79, P&L -16.21 (-1.6%), closed trades since 15 ($-33.58).
 
-**Value $996.71** (lifetime P&L -202.46 net of $199 net deposits): working $842.53, banked $56.46, 2 open, lending interest $0.86, vault $590 (gain $+9.49, fees $4.29). Closed trades 153, won 58 (38%), realized $-197.26.
-Market: SOL $57.54 vs 20-day avg $65.91 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 8 legit coins, market cold; 549 narrative coins, 2 pass. Topics: trump, nvidia, hyperliquid, satoshi, gta 6, chainlink, coinbase, bitcoin, zcash, jensen huang
+**Value $983.79** (lifetime P&L -215.38 net of $199 net deposits): working $916.12, banked $67.67, 0 open, lending interest $0.87, vault $502 (gain $+9.54, fees $5.17). Closed trades 157, won 60 (38%), realized $-212.31.
+Market: SOL $57.99 vs 20-day avg $65.74 (DOWN); memecoins trending in 48h: 1 (GOAT)
+Last scan: 9 legit coins, market cold; 469 narrative coins, 1 pass. Topics: trump, nvidia, jensen, bitcoin, mick jagger, jensen huang, hyperliquid, nasdaq, satoshi, quantum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-12 23:14 | $51 | +1.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($57. |
-| BTC | trend watch | 12-13 09:30 | $50 | -7.1% | trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after tre |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| UEI | trend watch | 0.76h | $-8.88 | stop-loss -21% |
-| HANUKKOIN | trend watch | 2.84h | $-9.02 | stop-loss -31% |
-| ca | trend watch | 17.35h | $-17.40 | stop-loss -26% |
-| Charm | trend watch | 0.72h | $-12.74 | stop-loss -20% |
 | NIO | nio | 11.57h | $-6.64 | stop-loss -15% |
 | NEURALESE | second wave | 0.57h | $-10.99 | stop-loss -33% |
 | NEURALESE | trend watch | 0.27h | $-16.55 | stop-loss -21% |
@@ -45,74 +39,70 @@ Last scan: 8 legit coins, market cold; 549 narrative coins, 2 pass. Topics: trum
 | NOVA | trend watch | 1.47h | $+21.49 | +58% second target |
 | LIANG | narrative | 5.01h | $-12.98 | stop-loss -25% |
 | Fatcoin | trend watch | 0.37h | $-15.65 | stop-loss -31% |
+| BTC | trend watch | 0.18h | $-13.38 | stop-loss -27% |
+| NIO | nio | 12.0h | $+1.55 | time limit 12h |
+| ADAM | trend watch | 2.03h | $+9.05 | stop at entry |
+| BOUNCER | trend watch | 0.31h | $-12.27 | stop-loss -25% |
 
 ## Events
 
-- 12-13 09:19 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.9% 5m, +133% 1h, mcap $40,322: top holders 55%, organic buys 1h $56 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:19 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +12.1% 5m, +10% 1h, mcap $1,332: liquidity $232 < $5,000
-- 12-13 09:20 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 10 min ago, named after #1 'christmas'
-- 12-13 09:20 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 10 min ago, named after #1 'christmas'
-- 12-13 09:20 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.0% 5m, +12% 1h, mcap $38,214: lessons say trend watch buys lose
-- 12-13 09:20 skip trend watch #5 'AI wave (artificial intelligence)': Oldest AI Agent (ZK256) narrative 1/3 (linker: Oldest AI agent coin rides AI agent culture wave (0.); +4.1% 5m, +-4% 1h, mcap $164,050: lessons say trend watch buys lose
-- 12-13 09:20 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.6% 5m, +44% 1h, mcap $40,447: top holders 55%, organic buys 1h $56 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:20 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +16.7% 5m, +15% 1h, mcap $1,387: liquidity $237 < $5,000
-- 12-13 09:22 launch watch: GTA6 (GTA) launched 11 min ago, named after #4 'gta 6'
-- 12-13 09:22 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.0% 5m, +44% 1h, mcap $41,025: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:22 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +14.4% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
-- 12-13 09:22 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +2.1% 5m, +34% 1h, mcap $45,762: lessons say trend watch buys lose
-- 12-13 09:23 shadow only (quoted viral) Ryu (リュウ): linked post quotes a 2,072,785-view post "【お願い】
-当該病理解剖施設からの結果については
-必ず公表いたしますので、
-当該施設へのお問合せはご"; mcap $20,356
-- 12-13 09:23 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.2% 5m, +36% 1h, mcap $42,197: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:23 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +14.4% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
-- 12-13 09:23 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +2.1% 5m, +34% 1h, mcap $45,762: lessons say trend watch buys lose
-- 12-13 09:25 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 11 min ago, named after #1 'christmas'
-- 12-13 09:25 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.8% 5m, +27% 1h, mcap $42,797: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:25 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
-- 12-13 09:26 launch watch: Shiny Quantum (SHINYQUA) launched 11 min ago, named after #10 'quant'
-- 12-13 09:26 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 11 min ago, named after #1 'christmas'
-- 12-13 09:26 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.8% 5m, +5% 1h, mcap $37,189: lessons say trend watch buys lose
-- 12-13 09:26 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.5% 5m, +25% 1h, mcap $42,129: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:26 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
-- 12-13 09:26 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +0.7% 5m, +38% 1h, mcap $46,076: lessons say trend watch buys lose
-- 12-13 09:27 coin of the day: 'riemann' (theme 'news: the riemann hypothesis') is now a topic for 48h
-- 12-13 09:27 runner sweep: linked RIEMANN +679% 6h (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded Riemann H); BTC +83% 6h (named after trending topic 'bitcoin'); BITPE +913% 6h (named after trending topic 'bitcoin')
-- 12-13 09:28 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +8.9% 5m, +196% 1h, mcap $28,886: top holders 39%, organic buys 1h $335 (need $1,500, >= sells $261)
-- 12-13 09:28 WATCH trend watch BTC (rule trend watch 1h >= +50%: buy 20% under the peak, live rule): signal at 0.00131712, buy 20% under its peak within 12h - trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after trending topic 'bitcoin'); +8.5% 5m, +90% 1h, mcap $2
-- 12-13 09:28 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +1.8% 5m, +22% 1h, mcap $42,721: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:28 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
-- 12-13 09:28 skip fast theme 'justice for punch': パンチ (Punch) +9% in 5m, +-8% in 1h, mcap $1,812,645: lessons say fast / mid ($1-10M) / older news loses
-- 12-13 09:29 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +35.6% 5m, +268% 1h, mcap $35,947: top holders 39%, organic buys 1h $406 (need $1,500, >= sells $289)
-- 12-13 09:29 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.0% 5m, +16% 1h, mcap $43,184: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:30 BUY trend watch BTC $50 at 0.000945134 (impact 2.89%) - trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after trending topic 'bitcoin'); +8.5% 5m, +90% 1h, mcap $27,659 [dip entry: -31% from its peak, -30% vs the signal]
-- 12-13 09:31 shadow only (quoted viral) パンチ (Punch): linked post quotes a 27,411,894-view post "https://youtu.be/sOp_B79pn2s
-
-【お知らせ】
-市川市動植物園で飼育されて"; mcap $194,834
-- 12-13 09:31 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +2.0% 5m, +10% 1h, mcap $43,299: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:32 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.2% 5m, +-4% 1h, mcap $34,385: lessons say trend watch buys lose
-- 12-13 09:32 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +6.3% 5m, +17% 1h, mcap $44,592: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:34 skip narrative QEPE: story 'quantum' is 38h old (owner: no buys on stories 6h+ old)
-- 12-13 09:34 scan #682: 8 legit coins, market cold; 549 narrative coins, 2 pass. Topics: trump, nvidia, hyperliquid, satoshi, gta 6, chainlink
-- 12-13 09:34 lead watch (2 coins): ZEC (zcash #9, narrative 2/3), QEPE (quantum #13, narrative 2/3)
-- 12-13 09:34 shadow only, fast new: +5% 5m, +-7% 1h, 250.5h old: Justice for Liang Jie Cai [24 news articles in 72h: What we know about New York subway killing of chef Liang Jie Cai - BBC] (LIANG) on 'news: justice for liang jie cai'
-- 12-13 09:34 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +7.7% 5m, +-7% 1h, mcap $34,385: lessons say trend watch buys lose
-- 12-13 09:34 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.9% 5m, +5% 1h, mcap $44,634: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:35 pulse: new topic 'mick jagger' (entertainment news, x trends; fading)
-- 12-13 09:35 pulse: new topic 'method taxi' (entertainment news, google news; rising)
-- 12-13 09:35 pulse: new topic 'snl' monologue' (entertainment news, google news; rising)
-- 12-13 09:35 pulse: new topic 'dave keuning' (entertainment news, google news; fading)
-- 12-13 09:35 pulse: new topic 'killers dave' (entertainment news, google news; noise)
-- 12-13 09:35 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
-- 12-13 09:35 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.5% 5m, +4% 1h, mcap $45,184: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:35 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +18.4% 5m, +-10% 1h, mcap $211,673: lessons say trend watch buys lose
-- 12-13 09:37 launch watch: TRUMP (TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 09:37 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +1.8% 5m, +251% 1h, mcap $34,187: top holders 39%, organic buys 1h $406 (need $1,500, >= sells $379)
-- 12-13 09:37 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.4% 5m, +-2% 1h, mcap $46,395: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:37 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +17.5% 5m, +-10% 1h, mcap $209,207: lessons say trend watch buys lose
-- 12-13 09:38 skip viral X post: ウニちゃん (Uni) linked post by @oTFd9eAltT2684 273,891 views / 13,204 likes "デグーがウンチ投げる瞬間が撮れた
-どおりで変なところに落ちてる訳だ
-#デグー"; +-1% 5m, +1645% 1h, mcap $63,769: organic buys 1h $345 (need $1,500, >= sells $287), momentum (5m -1%, net buyers 273, 1h +1645%)
-- 12-13 09:38 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.2% 5m, +-11% 1h, mcap $46,673: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
-- 12-13 09:38 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +15.1% 5m, +-4% 1h, mcap $207,043: lessons say trend watch buys lose
+- 12-13 12:22 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
+- 12-13 12:22 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +76.5% 5m, +243% 1h, mcap $134,148: liquidity $11,611 < $13,415
+- 12-13 12:22 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +10.2% 5m, +49% 1h, mcap $242,246: lessons say trend watch buys lose
+- 12-13 12:22 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +4.6% 5m, +18% 1h, mcap $28,888: top holders 36%, organic buys 1h $434 (need $1,500, >= sells $0)
+- 12-13 12:23 runner sweep: linked QPANIC +1398% 6h (named after trending topic 'quantum')
+- 12-13 12:23 launch watch: BitCoin (BC) launched 10 min ago, named after #4 'bitcoin'
+- 12-13 12:23 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +84.3% 5m, +238% 1h, mcap $136,156: liquidity $11,689 < $13,616
+- 12-13 12:23 skip trend watch Punch: story 'justice for punch' is 44h old (owner: no buys on stories 6h+ old)
+- 12-13 12:23 skip trend watch #5 'news: justice for linda mattox': Justice For Linda Mattox (Linda) narrative 1/3 (16 news articles in 72h on 'Justice For Linda Mattox': Entir); +5.9% 5m, +-1% 1h, mcap $45,217: lessons say trend watch buys lose
+- 12-13 12:23 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +4.6% 5m, +18% 1h, mcap $28,888: top holders 36%, organic buys 1h $434 (need $1,500, >= sells $0)
+- 12-13 12:24 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +50.8% 5m, +206% 1h, mcap $125,169: liquidity $11,847 < $12,517
+- 12-13 12:24 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +43.9% 5m, +97% 1h, mcap $321,957: liquidity $30,849 < $32,196
+- 12-13 12:26 shadow only (quoted viral) Len Sassaman and Hal Finney (SATOSHI): linked post replies to a 2,149,929-view post "Lots of people want hints about Satoshi's identity"; mcap $7,500
+- 12-13 12:26 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.7% 5m, +-54% 1h, mcap $7,559: liquidity $1,844 < $5,000, top holders 37%
+- 12-13 12:27 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +10% 5m, +6% 1h, mcap $472,763: post is 445 days old (not news now)
+- 12-13 12:27 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +25.6% 5m, +270% 1h, mcap $152,180: liquidity $13,305 < $15,218
+- 12-13 12:27 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +23.4% 5m, +-46% 1h, mcap $8,530: liquidity $2,009 < $5,000, top holders 39%
+- 12-13 12:28 skip viral X post: SpaceX PreStocks (SPACEX) linked post by @SpaceX 764,147 views / 5,546 likes "[named after] Falcon 9’s first stage lands on LZ-4"; +0% 5m, +1% 1h, mcap $4,440,970: mint authority on, freeze authority on, top holders 53%, organic low, momentum (5m +0%, net buyers 1, 1h +1%)
+- 12-13 12:28 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +28.1% 5m, +266% 1h, mcap $150,544: liquidity $13,480 < $15,054
+- 12-13 12:28 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +19.2% 5m, +-49% 1h, mcap $8,224: liquidity $1,954 < $5,000, top holders 39%
+- 12-13 12:28 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +10.1% 5m, +-1% 1h, mcap $209,465: liquidity $17,382 < $20,946
+- 12-13 12:30 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +4.3% 5m, +230% 1h, mcap $135,586: liquidity $12,964 < $13,559
+- 12-13 12:30 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +23.3% 5m, +-48% 1h, mcap $8,686: liquidity $2,026 < $5,000, top holders 39%
+- 12-13 12:32 launch watch: Fight Mayham trump (FIGHT) launched 12 min ago, named after #1 'trump'
+- 12-13 12:32 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +12.1% 5m, +-49% 1h, mcap $8,471: liquidity $2,018 < $5,000, top holders 39%
+- 12-13 12:33 runner sweep: linked Fatcoin +10% 6h (named after trending topic 'fatcoin'); NOVA +-19% 6h (linker: AI-generated viral video agency; rides AI art and AI culture ()
+- 12-13 12:33 skip trend watch Fatcoin: story 'fatcoin' is 10h old (owner: no buys on stories 6h+ old)
+- 12-13 12:34 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:34 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:34 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +11.4% 5m, +-45% 1h, mcap $9,470: liquidity $2,162 < $5,000, top holders 39%
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
+- 12-13 12:36 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.8% 5m, +-45% 1h, mcap $9,228: liquidity $2,125 < $5,000, top holders 39%
+- 12-13 12:37 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 12:37 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +12.0% 5m, +98% 1h, mcap $308,788: liquidity $30,607 < $30,879
+- 12-13 12:37 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.6% 5m, +-43% 1h, mcap $9,198: liquidity $2,117 < $5,000, top holders 39%
+- 12-13 12:38 pulse: new topic 'embodies taxi' (entertainment news, google news; noise)
+- 12-13 12:38 pulse: new topic 'snl monologue' (entertainment news, google news; noise)
+- 12-13 12:38 pulse: new topic 'taxi driver' (entertainment news, google news; fading)
+- 12-13 12:38 pulse: new topic 'niro embodies' (entertainment news, google news; noise)
+- 12-13 12:38 pulse: new topic 'method acting' (entertainment news, google news; noise)
+- 12-13 12:38 pulse: new topic 'acting snl' (entertainment news, google news; noise)
+- 12-13 12:39 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +24.0% 5m, +283% 1h, mcap $157,249: liquidity $12,702 < $15,725
+- 12-13 12:39 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +10.4% 5m, +-40% 1h, mcap $9,280: liquidity $2,132 < $5,000, top holders 39%
+- 12-13 12:40 launch watch: The Bitcoin Bull (ADAM) launched 10 min ago, named after #4 'bitcoin'
+- 12-13 12:40 skip trend watch #4 'bitcoin': The Bitcoin Bull (ADAM) narrative 1/3 (new pump.fun launch 'The Bitcoin Bull' named after 'bitcoin'); +7.9% 5m, +-10% 1h, mcap $1,906: liquidity $1,873 < $5,000, organic buys 1h $1 (need $1,500, >= sells $0)
+- 12-13 12:40 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +13.4% 5m, +224% 1h, mcap $133,004: liquidity $12,148 < $13,300
+- 12-13 12:40 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +6.4% 5m, +101% 1h, mcap $314,529: liquidity $31,449 < $31,453
+- 12-13 12:40 skip trend watch #5 'news: justice for linda mattox': Justice For Linda Mattox (Linda) narrative 1/3 (16 news articles in 72h on 'Justice For Linda Mattox': Entir); +4.0% 5m, +-4% 1h, mcap $40,047: lessons say trend watch buys lose

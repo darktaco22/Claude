@@ -1,44 +1,44 @@
 {
- "t": 1797164698,
+ "t": 1797165670,
  "market": {
   "BTC": {
-   "px": 47648.0,
-   "prev": 47680.0,
-   "funding": -11.27,
+   "px": 47719.0,
+   "prev": 47628.0,
+   "funding": -5.41,
    "support": 40761.75,
-   "vs_support": 0.1689,
+   "vs_support": 0.1707,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1469.2,
-   "prev": 1464.5,
-   "funding": 7.37
+   "px": 1472.3,
+   "prev": 1462.2,
+   "funding": 10.86
   },
   "SOL": {
-   "px": 57.2541,
-   "prev": 58.059,
-   "funding": -2.2,
+   "px": 57.528,
+   "prev": 57.793,
+   "funding": 0.53,
    "support": 51.969,
-   "vs_support": 0.1017,
+   "vs_support": 0.107,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.934
+  "mvrv": 0.935
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.934 (BTC $47,648 vs realized $51,039)"
+   "MVRV 0.935 (BTC $47,719 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -11.3%/yr"
+   "BTC funding -5.4%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -2.2%/yr"
+   "SOL funding +0.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.25 vs support $51.97 (+10.2%)"
+   "SOL $57.53 vs support $51.97 (+10.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,648.00 vs support $40,761.75 (+16.9%)"
+   "BTC $47,719.00 vs support $40,761.75 (+17.1%)"
   ]
  },
  "news": {
@@ -59,9 +59,7 @@
   "Capitulation": [
    "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s"
   ],
-  "Dip buying": [
-   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
    "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide"
@@ -69,23 +67,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796878358,
-   "mvrv": 0.952,
-   "btc": 48915.0,
-   "sol": 61.024,
-   "fund_btc": 10.95,
-   "fund_sol": 6.08,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796879298,
    "mvrv": 0.95,
@@ -5301,6 +5282,24 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797165670,
+   "mvrv": 0.935,
+   "btc": 47719.0,
+   "sol": 57.528,
+   "fund_btc": -5.41,
+   "fund_sol": 0.53,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
     "Short squeeze / relief": 2
    }
   }
