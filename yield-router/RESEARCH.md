@@ -4937,3 +4937,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trades since 12:33: Linda (Justice For Linda Mattox, news link) dip-bought 13:17 ($49, open); dip orders on Koji (Punch the monkey) and
   BTC; coins of the day 'daemon' (Satoshi's Daemon, 'satoshi') and 'punch'.
 - No change: no gap found that has money behind it (the remaining misses are blocked by floors, rugs, fake RWA or product tokens).
+
+## 2026-12-13 15:33 improvement cycle
+- Trades since 12:33: Linda (news link, dip buy 13:17) stopped 15:24 -$12.87; BTC (bitcoin name, dip buy 14:08, mcap $34k) stopped 15:05
+  -$12.41; Koji (Punch the monkey, dip buy 14:08) open. Short-term today to 15:00: -$47.36 (ledger).
+- Trend-watch rule (real buys since 12-11 12:37): 15 trades, 6 won, -$34.03; by day 12-11 -$10.39 (4), 12-12 +$33.89 (5), 12-13 -$57.53
+  (6). By cap: micro 11 trades -$36.66 (4 won), small 3 +$4.80, mid 1 -$2.17. Its shadow record disagrees: trend-watch signals with 1h >= +50%
+  under the same entry ('buy 20% under the peak, live rule') n=89, +4.9% avg, halves +3.8% / +6.0%; micro n=75 +5.1% (+2.3 / +7.8). The real
+  -4.5% avg on 15 trades is ~1.4 standard errors from the shadows: not enough to override the plan. Kept; review at 20 trades or 12-16.
+- Replay (today's window): gate +$2.10 vs no gate +$29.33 (CONCENTRIC +$35.59 still missed in the replay, which uses the link history;
+  RAGEPROMPT caught on the AI wave +$22.10; PUNCH -$10 both ways).
+- Misses since 14:00: app / product tokens (Yomifi, MemeCode, deFLOP, Guise, Brume, MM Coin), the Heartbeat launchpad family, fake oil
+  (OSOR '$17M'), Dug the Dugong (viral animal, $34k), Brok ($26k), a Concentric copy (the linker links it about half the time). Linked:
+  BIRD +2,160% (viral post 2.6M views), CHRISTMAS +2,263%, Rockstar +1,170% (Rockstar Games news), Anthropic +1,032%, Sylvain (Satoshi),
+  Magnus (record great white shark news), Penguin (year-end meme), SHOWERDUMP / FFM (viral posts).
+- Segment rules all still QUALIFY (micro pullback 10% +2.3%, small / large 20% under the peak +0.8% / +0.7%, mid 20% under + trail 10%
+  +3.0%); no plan.json change.
+- Crowd phases: birth 35 trades / 31 coins, 43% won, -$70.13; rising 9 / 8, 22%, -$49.87 (was 7: BTC 14:08 and Linda, both stopped);
+  crowd 19 / 13, 21%, -$127.95 (skipped by FRESH); late 7 / 6, 57%, +$11.18. Rising now meets 8 trades / 4 coins / 2 days and is clearly
+  losing (22% won): logged here; no gate yet (owner's standing approval allows one, but 9 trades is thin and 'birth' is losing too).
+- CORRECTION: the long-term 'today' figures in my 11:11, 12:41 and 14:06 reports were 12-12's. status.md's 'Last 3 days' covers full days
+  only. Today to 15:00 (book_ledger): fast_switch +$5.61, carry +$1.76, spread3 +$2.71, unhedged_multi +$6.83, vault +$1.52, unhedged
+  +$0.73, trend_lp +$7.36, operator +$2.15 (5-min farm +$3.66), research fast farm +$6.43, SOL allocator +$3.88, unhedged_park -$0.25. Added a
+  'Today so far' column to the ledger table.
+- Operator $856.42 (lead story 'nvidia' -> NVDA-USDC; hedged fee farm in ANT pools; SOL zone short open at 57.61 vs entry 65.21, stop
+  69.45). Berkshire: out since 12-02. Watchdog: tracker ran 15:11, no dispatch. No errors in the trader log.

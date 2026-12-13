@@ -1,20 +1,19 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 280.4 h. Updated 12-13 12:40 UTC.
+Started 12-01 20:14 UTC, running 283.4 h. Updated 12-13 15:36 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $983.79, P&L -16.21 (-1.6%), closed trades since 15 ($-33.58).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $956.94, P&L -43.06 (-4.3%), closed trades since 17 ($-58.86).
 
-**Value $983.79** (lifetime P&L -215.38 net of $199 net deposits): working $916.12, banked $67.67, 0 open, lending interest $0.87, vault $502 (gain $+9.54, fees $5.17). Closed trades 157, won 60 (38%), realized $-212.31.
+**Value $956.94** (lifetime P&L -242.23 net of $199 net deposits): working $842.06, banked $67.67, 1 open, lending interest $0.87, vault $502 (gain $+9.69, fees $5.17). Closed trades 159, won 60 (38%), realized $-237.59.
 Market: SOL $57.99 vs 20-day avg $65.74 (DOWN); memecoins trending in 48h: 1 (GOAT)
-Last scan: 9 legit coins, market cold; 469 narrative coins, 1 pass. Topics: trump, nvidia, jensen, bitcoin, mick jagger, jensen huang, hyperliquid, nasdaq, satoshi, quantum
+Last scan: 11 legit coins, market cold; 517 narrative coins, 1 pass. Topics: christmas, nvidia, trump, quantum, bournemouth, gta 6, chainlink, lee majors, bitcoin, arsenal
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
+| Koji | trend watch | 12-13 14:08 | $49 | -3.2% | trend watch #5 'year-end memes of 2026': Koji (Koji) narrative 1/3 (li |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| NIO | nio | 11.57h | $-6.64 | stop-loss -15% |
-| NEURALESE | second wave | 0.57h | $-10.99 | stop-loss -33% |
 | NEURALESE | trend watch | 0.27h | $-16.55 | stop-loss -21% |
 | SLOPCORE | lowcap | 8.0h | $-2.10 | flat after 8h (-2%, best +4%) |
 | Poppy | narrative | 0.03h | $-3.28 | wrong theme match (generic phrase 'the house': X trend about the US House; the coin is the Murray State opossum story) |
@@ -43,66 +42,70 @@ Last scan: 9 legit coins, market cold; 469 narrative coins, 1 pass. Topics: trum
 | NIO | nio | 12.0h | $+1.55 | time limit 12h |
 | ADAM | trend watch | 2.03h | $+9.05 | stop at entry |
 | BOUNCER | trend watch | 0.31h | $-12.27 | stop-loss -25% |
+| BTC | trend watch | 0.96h | $-12.41 | stop-loss -25% |
+| Linda | trend watch | 2.12h | $-12.87 | stop-loss -26% |
 
 ## Events
 
-- 12-13 12:22 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
-- 12-13 12:22 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +76.5% 5m, +243% 1h, mcap $134,148: liquidity $11,611 < $13,415
-- 12-13 12:22 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +10.2% 5m, +49% 1h, mcap $242,246: lessons say trend watch buys lose
-- 12-13 12:22 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +4.6% 5m, +18% 1h, mcap $28,888: top holders 36%, organic buys 1h $434 (need $1,500, >= sells $0)
-- 12-13 12:23 runner sweep: linked QPANIC +1398% 6h (named after trending topic 'quantum')
-- 12-13 12:23 launch watch: BitCoin (BC) launched 10 min ago, named after #4 'bitcoin'
-- 12-13 12:23 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +84.3% 5m, +238% 1h, mcap $136,156: liquidity $11,689 < $13,616
-- 12-13 12:23 skip trend watch Punch: story 'justice for punch' is 44h old (owner: no buys on stories 6h+ old)
-- 12-13 12:23 skip trend watch #5 'news: justice for linda mattox': Justice For Linda Mattox (Linda) narrative 1/3 (16 news articles in 72h on 'Justice For Linda Mattox': Entir); +5.9% 5m, +-1% 1h, mcap $45,217: lessons say trend watch buys lose
-- 12-13 12:23 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +4.6% 5m, +18% 1h, mcap $28,888: top holders 36%, organic buys 1h $434 (need $1,500, >= sells $0)
-- 12-13 12:24 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +50.8% 5m, +206% 1h, mcap $125,169: liquidity $11,847 < $12,517
-- 12-13 12:24 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +43.9% 5m, +97% 1h, mcap $321,957: liquidity $30,849 < $32,196
-- 12-13 12:26 shadow only (quoted viral) Len Sassaman and Hal Finney (SATOSHI): linked post replies to a 2,149,929-view post "Lots of people want hints about Satoshi's identity"; mcap $7,500
-- 12-13 12:26 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.7% 5m, +-54% 1h, mcap $7,559: liquidity $1,844 < $5,000, top holders 37%
-- 12-13 12:27 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +10% 5m, +6% 1h, mcap $472,763: post is 445 days old (not news now)
-- 12-13 12:27 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +25.6% 5m, +270% 1h, mcap $152,180: liquidity $13,305 < $15,218
-- 12-13 12:27 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +23.4% 5m, +-46% 1h, mcap $8,530: liquidity $2,009 < $5,000, top holders 39%
-- 12-13 12:28 skip viral X post: SpaceX PreStocks (SPACEX) linked post by @SpaceX 764,147 views / 5,546 likes "[named after] Falcon 9’s first stage lands on LZ-4"; +0% 5m, +1% 1h, mcap $4,440,970: mint authority on, freeze authority on, top holders 53%, organic low, momentum (5m +0%, net buyers 1, 1h +1%)
-- 12-13 12:28 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +28.1% 5m, +266% 1h, mcap $150,544: liquidity $13,480 < $15,054
-- 12-13 12:28 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +19.2% 5m, +-49% 1h, mcap $8,224: liquidity $1,954 < $5,000, top holders 39%
-- 12-13 12:28 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +10.1% 5m, +-1% 1h, mcap $209,465: liquidity $17,382 < $20,946
-- 12-13 12:30 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +4.3% 5m, +230% 1h, mcap $135,586: liquidity $12,964 < $13,559
-- 12-13 12:30 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +23.3% 5m, +-48% 1h, mcap $8,686: liquidity $2,026 < $5,000, top holders 39%
-- 12-13 12:32 launch watch: Fight Mayham trump (FIGHT) launched 12 min ago, named after #1 'trump'
-- 12-13 12:32 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +12.1% 5m, +-49% 1h, mcap $8,471: liquidity $2,018 < $5,000, top holders 39%
-- 12-13 12:33 runner sweep: linked Fatcoin +10% 6h (named after trending topic 'fatcoin'); NOVA +-19% 6h (linker: AI-generated viral video agency; rides AI art and AI culture ()
-- 12-13 12:33 skip trend watch Fatcoin: story 'fatcoin' is 10h old (owner: no buys on stories 6h+ old)
-- 12-13 12:34 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:34 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:34 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +11.4% 5m, +-45% 1h, mcap $9,470: liquidity $2,162 < $5,000, top holders 39%
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #1 'trump'
-- 12-13 12:36 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.8% 5m, +-45% 1h, mcap $9,228: liquidity $2,125 < $5,000, top holders 39%
-- 12-13 12:37 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #1 'trump'
-- 12-13 12:37 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +12.0% 5m, +98% 1h, mcap $308,788: liquidity $30,607 < $30,879
-- 12-13 12:37 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +8.6% 5m, +-43% 1h, mcap $9,198: liquidity $2,117 < $5,000, top holders 39%
-- 12-13 12:38 pulse: new topic 'embodies taxi' (entertainment news, google news; noise)
-- 12-13 12:38 pulse: new topic 'snl monologue' (entertainment news, google news; noise)
-- 12-13 12:38 pulse: new topic 'taxi driver' (entertainment news, google news; fading)
-- 12-13 12:38 pulse: new topic 'niro embodies' (entertainment news, google news; noise)
-- 12-13 12:38 pulse: new topic 'method acting' (entertainment news, google news; noise)
-- 12-13 12:38 pulse: new topic 'acting snl' (entertainment news, google news; noise)
-- 12-13 12:39 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +24.0% 5m, +283% 1h, mcap $157,249: liquidity $12,702 < $15,725
-- 12-13 12:39 skip trend watch #5 'news: alice & bob': Alice & Bob (QCAT) narrative 1/3 (5 news articles in 72h on 'Alice & Bob': GPU decoder keeps p); +10.4% 5m, +-40% 1h, mcap $9,280: liquidity $2,132 < $5,000, top holders 39%
-- 12-13 12:40 launch watch: The Bitcoin Bull (ADAM) launched 10 min ago, named after #4 'bitcoin'
-- 12-13 12:40 skip trend watch #4 'bitcoin': The Bitcoin Bull (ADAM) narrative 1/3 (new pump.fun launch 'The Bitcoin Bull' named after 'bitcoin'); +7.9% 5m, +-10% 1h, mcap $1,906: liquidity $1,873 < $5,000, organic buys 1h $1 (need $1,500, >= sells $0)
-- 12-13 12:40 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +13.4% 5m, +224% 1h, mcap $133,004: liquidity $12,148 < $13,300
-- 12-13 12:40 skip trend watch #5 'justice for punch': パンチ (Punch) narrative 1/3 (named after trending topic 'justice for punch'); +6.4% 5m, +101% 1h, mcap $314,529: liquidity $31,449 < $31,453
-- 12-13 12:40 skip trend watch #5 'news: justice for linda mattox': Justice For Linda Mattox (Linda) narrative 1/3 (16 news articles in 72h on 'Justice For Linda Mattox': Entir); +4.0% 5m, +-4% 1h, mcap $40,047: lessons say trend watch buys lose
+- 12-13 15:18 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +26.8% 5m, +42% 1h, mcap $389,232: liquidity $25,284 < $38,923
+- 12-13 15:20 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +6.5% 5m, +43% 1h, mcap $124,362: liquidity $11,193 < $12,436
+- 12-13 15:20 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +19.9% 5m, +46% 1h, mcap $396,945: liquidity $26,278 < $39,695
+- 12-13 15:20 skip fast theme 'year-end memes of 2026': Nietzschean Penguin [Nietzschean penguin matches the 'nihilist penguin' meme on the year-end list.] (PENGUIN) +8% in 5m, +10% in 1h, mcap $1,388,608: lessons say fast / mid ($1-10M) / fresh news loses
+- 12-13 15:21 launch watch: United States of Donald Trump (DUMP) launched 11 min ago, named after #2 'trump'
+- 12-13 15:21 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +4.2% 5m, +51% 1h, mcap $126,144: liquidity $11,243 < $12,614
+- 12-13 15:21 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +5.9% 5m, +-66% 1h, mcap $16,309: liquidity $3,267 < $5,000
+- 12-13 15:21 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +16.2% 5m, +56% 1h, mcap $411,101: liquidity $26,079 < $41,110
+- 12-13 15:22 coin of the day: 'magnus' (theme 'news: magnus shark') is now a topic for 48h
+- 12-13 15:22 runner sweep: linked RAGEPROMPT +31% 6h (named after trending topic 'rageprompt'); FFM +43% 6h (links @SteveKBark's viral post (17,710,321 views) "This is wild.
+
+Paus); Magnus +895% 6h (linker: its own post's story 'Magnus shark': 3 articles in 72h: Meet M)
+- 12-13 15:22 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +28.7% 5m, +104% 1h, mcap $248,570: liquidity $21,957 < $24,857
+- 12-13 15:22 shadow only trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (17,710,321 views) "This is w); +6.8% 5m, +163% 1h, mcap $25,234: viral watch in shadow mode
+- 12-13 15:22 skip trend watch #5 'news: magnus shark': Magnus (Magnus) narrative 1/3 (linker: its own post's story 'Magnus shark': 3 articles in 7); +6.6% 5m, +-69% 1h, mcap $1,409: liquidity $230 < $5,000, organic buys 1h $1,122 (need $1,500, >= sells $932)
+- 12-13 15:22 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
+- 12-13 15:22 skip trend watch #5 'jewdolph': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (named after trending topic 'jewdolph'); +6.9% 5m, +53% 1h, mcap $127,299: liquidity $11,300 < $12,730
+- 12-13 15:22 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +40.4% 5m, +-60% 1h, mcap $22,587: liquidity $4,078 < $5,000
+- 12-13 15:24 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +23.7% 5m, +101% 1h, mcap $237,725: liquidity $21,486 < $23,772
+- 12-13 15:24 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
+- 12-13 15:24 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +48.4% 5m, +-70% 1h, mcap $23,208: liquidity $4,074 < $5,000
+- 12-13 15:24 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +5.2% 5m, +-15% 1h, mcap $110,861: lessons say trend watch buys lose
+- 12-13 15:24 SELL all Linda (stop-loss -26%): $36.32 back, P&L $-12.87
+- 12-13 15:25 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
+- 12-13 15:25 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +64.5% 5m, +-61% 1h, mcap $25,192: liquidity $4,345 < $5,000
+- 12-13 15:25 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +4.6% 5m, +-16% 1h, mcap $113,778: lessons say trend watch buys lose
+- 12-13 15:26 scan #697: 11 legit coins, market cold; 517 narrative coins, 1 pass. Topics: christmas, nvidia, trump, quantum, bournemouth, gta 6
+- 12-13 15:26 lead watch (1 coins): ZEC (zcash #11, narrative 2/3)
+- 12-13 15:27 skip viral X post: augmented Inu (AI) linked post by @firstpost 1,504 views / 2 likes "“ I don't call AI artificial intelligence; I call it augment"; +152% 5m, +576% 1h, mcap $33,063: liquidity $4,972 < $5,000, organic buys 1h $93 (need $1,500, >= sells $16), momentum (5m +152%, net buyers 593, 1h +576%)
+- 12-13 15:27 skip viral X post: Shower Dump (SHOWERDUMP) linked post by @kaiodehara 771,943 views / 86,802 likes "sempre q eu sinto vontade de cagar durante o banho eu lembro"; +58% 5m, +126% 1h, mcap $30,285: liquidity $4,769 < $5,000, organic buys 1h $1 (need $1,500, >= sells $1)
+- 12-13 15:27 launch watch: Quantum Panic (QPANIC) launched 94 min ago, named after #4 'quantum'
+- 12-13 15:27 launch watch: Six Million Dollar Man (SIXMILLION) launched 87 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: Lee Majors (LEE) launched 33 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: Lee Majors (LEE) launched 32 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: Lee Majors (LEE) launched 32 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: Lee Majors (LEE) launched 31 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: E•P•P•S ONE QUANTUM (ONE) launched 24 min ago, named after #4 'quantum'
+- 12-13 15:27 launch watch: Quantum Zorix (Sol) ($QUAZX) launched 19 min ago, named after #4 'quantum'
+- 12-13 15:27 launch watch: Lee Majors (MAJORS) launched 13 min ago, named after #8 'lee majors'
+- 12-13 15:27 launch watch: true bitcoin (TBTC) launched 11 min ago, named after #9 'bitcoin'
+- 12-13 15:27 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +10.2% 5m, +113% 1h, mcap $257,896: liquidity $23,264 < $25,790
+- 12-13 15:27 skip trend watch #5 'year-end memes of 2026': Nihilist Penguin (Penguin) narrative 1/3 (linker: Nihilist penguin meme is on the 2026 year-end meme l); +0.4% 5m, +55% 1h, mcap $39,887: organic buys 1h $60 (need $1,500, >= sells $169)
+- 12-13 15:27 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +46.6% 5m, +-56% 1h, mcap $29,982: liquidity $4,793 < $5,000
+- 12-13 15:28 shadow only, fast new: +8% 5m, +11% 1h, 727.4h old: サクラ [Launch post ties it to Punch the monkey, a listed 2026 year-end meme] (Sakura) on 'year-end memes of 2026'
+- 12-13 15:28 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +6.9% 5m, +110% 1h, mcap $253,766: liquidity $22,446 < $25,377
+- 12-13 15:28 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +12.9% 5m, +-60% 1h, mcap $26,579: liquidity $4,540 < $5,000
+- 12-13 15:28 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +14.5% 5m, +-25% 1h, mcap $25,289: liquidity $4,186 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
+- 12-13 15:28 skip trend watch #12 'quantum': zk256 AI Agent (zk256) narrative 1/3 (linker: Bio says it's an AI agent bot obsessed with quantum ); +9.3% 5m, +-9% 1h, mcap $121,967: lessons say trend watch buys lose
+- 12-13 15:29 skip trend watch #5 'viral story: @clavis_argentea': Nietzschean Bird (BIRD) narrative 1/3 (links @clavis_argentea's viral post (2,573,469 views) "滑りライチ); +10.4% 5m, +-52% 1h, mcap $26,480: liquidity $4,479 < $5,000
+- 12-13 15:29 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +12.2% 5m, +-31% 1h, mcap $24,036: liquidity $4,186 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
+- 12-13 15:30 pulse: new topic 'killers dave' (entertainment news, google news; noise)
+- 12-13 15:30 pulse: new topic 'dave keuning' (entertainment news, google news; noise)
+- 12-13 15:30 pulse: new topic 'niro bashes' (entertainment news, google news; noise)
+- 12-13 15:30 pulse: new topic 'host robert' (entertainment news, google news; noise)
+- 12-13 15:30 pulse: new topic 'snl host' (entertainment news, google news; noise)
+- 12-13 15:31 skip trend watch #5 'news: kaiden fitterer memes': Kaiden Fitterer Memes (Kaiden) narrative 1/3 (21 news articles in 72h on 'Kaiden Fitterer Memes': Suspect ); +6.8% 5m, +-31% 1h, mcap $23,746: liquidity $4,050 < $5,000, organic buys 1h $775 (need $1,500, >= sells $794)
+- 12-13 15:32 skip viral X post: Grimace (GRIMACE) linked post by @McDonalds 0 views / 53,677 likes "only if @tesla accepts grimacecoin"; +208% 5m, +208% 1h, mcap $18,339: liquidity $4,083 < $5,000, top holders 72%, organic buys 1h $0 (need $1,500, >= sells $0), post is 1783 days old (not news now)
+- 12-13 15:33 runner sweep: linked PUNCH +450% 6h (named after trending topic 'justice for punch'); SHOWERDUMP +249% 6h (links @kaiodehara's viral post (771,943 views) "sempre q eu sinto vont); Anthropic +1032% 6h (named after trending topic 'anthropic'); QOGE +140% 6h (named after trending topic 'quantum')
+- 12-13 15:33 launch watch: Bitcoin Wizard (BIZARD) launched 11 min ago, named after #9 'bitcoin'
+- 12-13 15:33 skip trend watch #5 'viral story: @kaiodehara': Shower Dump (SHOWERDUMP) narrative 1/3 (links @kaiodehara's viral post (771,943 views) "sempre q eu ); +43.5% 5m, +239% 1h, mcap $44,729: organic buys 1h $1 (need $1,500, >= sells $1)
+- 12-13 15:33 skip trend watch #4 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +21.5% 5m, +107% 1h, mcap $26,504: liquidity $4,225 < $5,000, top holders 38%
+- 12-13 15:34 skip trend watch #5 'justice for punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'justice for punch'); +1.5% 5m, +29% 1h, mcap $327,216: liquidity $22,078 < $32,722
