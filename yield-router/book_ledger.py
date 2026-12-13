@@ -199,9 +199,9 @@ def report(rows=None):
     D = daily(rows); today = day_of(rows[-1]['t'])
     L = [f"# Book ledger: every paper book, every day (from {day_of(rows[0]['t'])}, {len(rows)} tracker hours)", '',
          "P&L per day from each book's own hourly value (deposits taken out). 'Given back' = the day's best point minus the close: "
-         "money a profit lock could have kept. Today is partial.", '',
-         '| Book | Days | Green | Total $ | Avg $/day | Worst day | Best day | Given back (sum) | Last 3 days |',
-         '|---|---|---|---|---|---|---|---|---|']
+         "money a profit lock could have kept. The stats and 'Last 3 days' cover full days only; 'Today so far' is today's partial P&L.", '',
+         '| Book | Days | Green | Total $ | Avg $/day | Worst day | Best day | Given back (sum) | Last 3 days | Today so far |',
+         '|---|---|---|---|---|---|---|---|---|---|']
     ranked = []
     for b, dd in D.items():
         full = {d: x for d, x in dd.items() if d != today and x['hours'] >= 6}
@@ -210,8 +210,10 @@ def report(rows=None):
         ranked.append((sum(1 for x in p if x > 0) / len(p), sum(p) / len(p), b, full, p))
     for g, avg, b, full, p in sorted(ranked, key=lambda r: (-r[0], -r[1])):
         last3 = ' '.join(f"{full[d]['pnl']:+.0f}" for d in list(full)[-3:])
+        now_ = f"{D[b][today]['pnl']:+.2f}" if today in D[b] else '-'   # cycle 12-13 15:33: 'Last 3 days' (full days) was read as including today
         L.append(f"| {b} | {len(p)} | {sum(1 for x in p if x > 0)}/{len(p)} | {sum(p):+,.2f} | {avg:+,.2f} | {min(p):+,.2f} | {max(p):+,.2f} | "
-                 f"{sum(x['giveback'] for x in full.values()):,.2f} | {last3} |")
+                 f"{sum(x['giveback'] for x in full.values()):,.2f} | {last3} | "
+                 f"{now_} |")
     A = account_days(rows)
     if A:
         L += ['', "Real money together (coin books + short-term trader, net of deposits): " +
