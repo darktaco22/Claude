@@ -407,10 +407,29 @@ def narrative_strength(coins, topic):
     return out
 
 
+WAVE_CACHE = os.path.join(HERE, 'live', 'wave_seen.json'); WAVE_HOLD = 12 * 3600
+
+
 def wave_topics(topics):
-    """A broad wave becomes its own topic when 2+ of its names are trending (DI 'digital intelligence' rides the AI wave)."""
+    """A broad wave becomes its own topic when 2+ of its names are trending (DI 'digital intelligence' rides the AI wave).
+    Lab 12-13 23:03: a wave stays a topic for 12h after it last qualified. The AI wave went on and off with the top-40 mix (off
+    15:02-15:25, 17:48-19:20, 20:56-22:09 when only 'nvidia' was listed), and the runners checked in those gaps went unlinked: Claude
+    Official +1,050% (21:46), Ai doomers +625% and Doomer Inu +456% (22:28), all linked to the AI wave by the same linker once it is
+    listed. A/B on 40 runners missed in AI-off windows (12-12/13), 2 runs: 4, 4 -> 9, 9 (Claude Official, Ai doomers, Doomer Inu,
+    Uncensored AI, TOKEN); 40 controls 7, 7 -> 13, 13, the 6 extra all AI coins the linker links whenever the wave is on (Anthropic /
+    OpenAI stock tokens, Act I, Claudeligula, GOAT, Pippin). Trump / Elon held on 60 runners: 3, 2 -> 5, 5 (BODEN -> US politics)."""
     txt = ' '.join((t['topic'] if isinstance(t, dict) else t).lower() for t in topics)
-    return [dict(topic=w, sources=['wave of today\'s topics']) for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
+    on = [w for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
+    t0 = time.time()
+    try: seen = json.load(open(WAVE_CACHE))
+    except Exception: seen = {}
+    if any(t0 - seen.get(w, 0) > 600 for w in on):        # written at most every 10 min per wave (link() runs every 30 s)
+        seen.update({w: t0 for w in on})
+        try:
+            with _SAVE_LOCK: _dump(WAVE_CACHE, seen)
+        except Exception: pass
+    return [dict(topic=w, sources=['wave of today\'s topics' if w in on else 'wave of the last 12h']) for w in WAVES
+            if w in on or t0 - seen.get(w, 0) < WAVE_HOLD]
 
 
 CRASH = re.compile(r'\b(crash\w*|plung\w*|liquidat\w*|(?:falls?|slips?|slides?|sinks?|drops?|dips?|tumbles?|tanks?|dumps?|sheds?)'

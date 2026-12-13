@@ -5080,3 +5080,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   e/acc -5.8% / -5.5%; 0 quote misses, stops and 24h limits set. Since 19:48: BROK +$18.49, CONCENTRIC stopped 22:02 -$12.26 (-25%
   filled at -25%), both exits match their rules.
 - State sizes steady: live_paper.json 439 kB (leaders 71, expiring after 48h; topics40 115; trades 163), shadow.json 3.2 MB. Clean, no $ impact.
+
+## 2026-12-13 23:03 trend-finder lab
+- Scoreboard row 23:20. Replay (today's window): gate +$14.93 (Punch +$24.93, ORDILINK -$10) vs no gate +$697.56, of which snowball
+  +$669.81 (top holders 46.6% > 35%, never buyable). 45 misses since 20:00 still unlinked; ROBLOXPAD (launchpad), IPPO, Musk-rat, ZERGING,
+  Claude Official, Ai doomers, Doomer Inu, TikTok Official lead.
+- Root cause for the AI misses: theme_linker.wave_topics added the AI wave only while >= 2 of its words were in the top-40 topics, so it
+  went off whenever 'nvidia' was the only AI word (15:02-15:25, 17:48-19:20, 20:56-22:09). theme_links cache: None answers for Claude AI
+  (21:47) and DOOMERS / DI (22:28) inside those gaps; the same call with the wave present links DOOMERS / DI 3/3.
+- Change (KEPT): a wave stays a topic for 12h after it last qualified (live/wave_seen.json, written at most every 10 min, seeded from the
+  last 12h of scans: AI 22:59, crypto 22:59, Elon 14:40). A/B (scratch caches, 2 runs each): AI held on the 21:45 topics: runners 4,4 ->
+  9,9 (DOOMERS, DI, Claude Official, Uncensored AI, TOKEN), controls 7,7 -> 13,13, every added control an AI coin the wave links when it
+  is on (Anthropic / OpenAI stock tokens, kept out of meme buys by STOCK_WORDS; Act I, Claudeligula, GOAT, Pippin); Trump / Elon held on
+  current topics: runners 3,2 -> 5,5 (BODEN), controls 11,11 -> 12,12 (SpaceX stock token). All added links defensible. CHANGELOG 12-13
+  23:20, review 12-16.
+- Pool spikes since 20:00 (TVL >= $300k): ANT-SOL 2.2x 20:07 (held), SPCX-SOL 2.2x 22:35, HYPE-USDC 2.0x, ZEC-USDC 1.7x 22:52.
+- Still open ideas: coins of the day as their own story line in the linker list (ZERGING); TwoStrangers / stranger-chat trend.
