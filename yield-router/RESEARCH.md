@@ -4630,8 +4630,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Decision journal (12-12): best ANT-USDC take-profits on fading attention (unhedged +$88.33, trend_lp +$52.25, unhedged_multi +$41.76),
   NOVA +$21.49, COT +$21.46; worst SWARM -$12.86, trend_lp switch -$3.98, fast farm exit -$2.51. By book: short-term +$32.61, fast_switch
   +$9.10, carry +$3.53, spread3 +$3.04, operator +$0.64, 5-min farms -$4.01 / -$6.02, trend_lp -$5.89. what_worked.md entry added.
-- Trend finder 12-12: 162 unique runners missed (most: launchpad / market-maker products, block-page or bare profiles, no story); the
-  sweep linked ~40 and made ~25 coins of the day; replay 23:05 (5 runners) gate -$20.00 vs no gate -$5.87; 12-13 so far +$131.33 vs
+- Trend finder 12-12: 162 unique runners missed (most: launchpad / market-maker products, block-page or bare profiles, no story); 30
+  coins of the day were set or refreshed on 12-12 (sweep link counts are not kept: the event list is capped); replay 23:05 (5 runners) gate -$20.00 vs no gate -$5.87; 12-13 so far +$131.33 vs
   +$55.68 (The Bitcoin Bull +$118). Fixes today: market-mood words (21:36), shared launchpad page text (00:39), promo words (now).
 - Topic quality: 'rewards' (#15) was a promo word from Telegram and linked WHAT THE CRAP as passing every check; now a common word
   with the other crypto promo words (CHANGELOG 12-13 01:26). 'pleccative numbers' (Know Your Meme, score 4) is a real KYM entry, left.
