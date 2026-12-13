@@ -1,25 +1,25 @@
 {
- "t": 1797159001,
+ "t": 1797159927,
  "market": {
   "BTC": {
    "px": 47650.0,
-   "prev": 47614.0,
-   "funding": 3.69,
+   "prev": 47762.0,
+   "funding": -19.37,
    "support": 40761.75,
    "vs_support": 0.169,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1471.9,
-   "prev": 1460.8,
+   "px": 1472.3,
+   "prev": 1464.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.476,
-   "prev": 57.973,
-   "funding": 5.68,
+   "px": 57.423,
+   "prev": 58.081,
+   "funding": 2.76,
    "support": 51.969,
-   "vs_support": 0.106,
+   "vs_support": 0.1049,
    "next": 51.969
   },
   "fng": 7,
@@ -33,12 +33,12 @@
    "MVRV 0.934 (BTC $47,650 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +3.7%/yr"
+   true,
+   "BTC funding -19.4%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +5.7%/yr"
+   "SOL funding +2.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,7 +46,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.48 vs support $51.97 (+10.6%)"
+   "SOL $57.42 vs support $51.97 (+10.5%)"
   ],
   "BTC at or under its near support": [
    false,
@@ -60,8 +60,7 @@
    "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s"
   ],
   "Dip buying": [
-   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive",
-   "google news: Why is Bitcoin price up today as ETF inflows return despite $2 billion in whale selling?"
+   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
@@ -70,23 +69,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796872590,
-   "mvrv": 0.953,
-   "btc": 48960.0,
-   "sol": 60.945,
-   "fund_btc": 3.74,
-   "fund_sol": 3.24,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796873611,
    "mvrv": 0.956,
@@ -5287,6 +5269,25 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797159927,
+   "mvrv": 0.934,
+   "btc": 47650.0,
+   "sol": 57.423,
+   "fund_btc": -19.37,
+   "fund_sol": 2.76,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
     "Short squeeze / relief": 2
    }
   }
