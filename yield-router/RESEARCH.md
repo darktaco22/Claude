@@ -4743,6 +4743,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trader running (restarted 06:35 for the change below); tracker ran 05:22 (no dispatch). Trades since 03:33: Fatcoin bought 03:40, stopped
   04:02 -$15.65 (its '+3,292% 6h' later was from launch; it fell to a $39k cap from $196k at our buy, so the stop was right). NIO still open.
   Account $999.50 (-$0.50 since the 12-11 reset; goal $2,000 by ~12-18). Trend-watch rule reviewed at 10 trades (04:02, kept).
+- Replay (today's window): with theme gate $+16.65, without $+67.05.
 - Post-mortem 51 / 17 / 9 / 5. Misses since 05:03: 5, no story (ZK256 bot, ZKCOIN, MetaMask 'MM Coin', Morph launchpad, GTFS $83M fake cap).
   Sweep links since 05:03 all defensible (Anthropic copy, MrBeast, GTAVI, PANIC -> bitcoin, QTC -> quantum, CALYPSO, This is fine -> AI wave
   via its 'scariest stories about AI' site, the 05:03 clause). Big-account shadows: none yet.
@@ -4756,4 +4757,3 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (status 05:00): operator $856.70 (-$12.83/day; 5-min farm $635.75 in SOL-HYPE + SOL short, +0.9%); carry book $1,071.22
   (+$6.38/day); fast_switch $1,078.34 (+$7.02), unhedged $1,137.43 (+$12.31), trend_lp $1,081.44 (+$7.29), unhedged_multi $1,069.75
   (+$14.95), spread3 $1,034.43 (+$3.08), unhedged_park $1,014.11 (+$1.26); SOL allocator $1,002.99 vs live SOL $727.91. No Berkshire position.
-
