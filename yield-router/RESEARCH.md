@@ -4768,3 +4768,34 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   check', 'shadow quotes') so the next slow loop names its cause; no rule change. $ impact: none measured. Trader restarted 07:49.
 - ZK256 Bot's 07:11 AI-wave link ('AI agent coin, no named model', 0.60) is loose; left to the next lab's false-link check.
 
+
+## 2026-12-13 08:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5 (unchanged). Replay (today's window): gate $0 vs no gate +$68.09 (BEAT +$19.46, CONCENTRIC +$48.23, FINE
+  +$10.40 unlinked; ZK256 -$10 at the signal).
+- Misses since 05:09 (15 coins): the ZK cluster (5 coins), the WSOP Solana Showdown (Adapt WSOP x2 +841% / +793%, after All Inu +1,613% and
+  'World Series of Poker' +550% earlier: PokerNews only, 12-12 19:05, no feed of ours carries it; next lab), product tokens (Morph
+  Liquidity, Heartbeat, TwoStrangers, GTFS), FIGHT +1,495% (an MMA DAO; 'diego lopes' UFC 335 is a topic, not linked), MM Coin
+  ($MetaMask +633%; 13 MetaMask headlines, staking shutdown, no single story).
+- Biggest group: @zkpodai, an AI agent built in March 2023 by a cryptographer, posted for the first time in 1,180 days (a quantum /
+  discrete-log thread, 2,844 views). Coins: Oldest AI Agent ($ZK256) +1,939%, ZK256 Bot +1,662%, ZKOIN +1,680% and ZKCOIN +340% (names the
+  agent itself posted), zk256 AI Agent (linked 07:11, dip order pending). The linker answered None for Oldest AI Agent 7 times: the
+  AI-wave sentence covered AI tools 'that run on or plug into Claude, ChatGPT, Grok or another model', and its post names no model.
+  The agent's X bio ('while discrete_log.is_hard(): civilization.continue_as_normal()') would not have helped.
+- A/B on 23 AI-ish missed runners (48h) + 40 top-traded non-runners, same topics and profiles:
+  | Wording | Runner links per run | Lost vs old | Control links |
+  |---|---|---|---|
+  | old | 4, 5, 4 | | 10, 11, 12 |
+  | long clause 'coin IS an AI agent or AI character...' | 4, 6 | crackcoin, nova popstar, TOKEN 0/2 | 11, 12 |
+  | short 'or that the coin itself is an AI agent' | 8, 4, 10 | same three lost in 1 of 3 runs | 12, 13, 11 |
+  | 'AI agents' in the AI-culture list (KEPT) | 9, 6, 9 | none (3/3) | 13, 12, 12 |
+  The kept wording links ZK256 Bot, Oldest AI Agent, zk256 2/3, Pausers (PauseAI) 3/3, Mermail (email for AI agents) 2/3; ZKCOIN / ZKOIN
+  0/3. New control links: GOAT and Pippin (real AI agents, defensible), AI Frontier 1/3 (AI in its name). One false link: All Inu ($AI,
+  actually a poker 'all in' pun) in 1 of 3 runs. Trader restarted 08:18.
+- Candle replay of the trend-watch dip rule from the first sweep sighting (GeckoTerminal rate-limited 2 of 4): ZK256 Bot signal 05:15
+  (+58% 1h, a real buy) filled 05:17 and stopped -25% at 05:19 (-$12.50); ZKCOIN (+44% 1h, shadow only) +$18.75. Catching it is the
+  finder's job; whether these fast copies pay is the trend-watch rule's review (20 trades or 12-16).
+- Pool spikes since 05:09: MU-USDC 6-7x its 24h pace 05:14-05:46 (0.69%/day per $ for ~45 min), HYPE-SOL 3.7x, SOL-USDC 2.8x, SOL-HYPE
+  2.5x (held by both 5-min farms, so in already), NVDA-USDC 24x from a near-zero base. The MU spike was shorter than the 4h hold, so
+  staying put was right.
+- Long-term today (00:00-08:00, partial): fast_switch +$10, carry book +$4, unhedged_multi / spread3 / vault +$3, unhedged +$1, operator
+  -$2 (5-min farm -$3), trend_lp -$11. $1 met by 6 main books, $50 far. Short-term account $999.57 at 08:18.

@@ -267,7 +267,7 @@ play on Anthropic's Claude; 'MAGA', '47' or 'Donald' coins are Trump plays; a co
 video is a play on that video; 'GTA' coins are Grand Theft Auto plays, abbreviations and initials count; a topic
 split into pieces like 'grand theft' and 'theft auto' is one name). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
 are trending, an 'artificial intelligence' coin rides the AI wave, and so do coins about AI culture and its memes
-('AI slop', AI art, chatbots, robots taking jobs), and so do coins about today's news of what AI is doing to the world (AI-powered
+('AI slop', AI art, chatbots, AI agents, robots taking jobs), and so do coins about today's news of what AI is doing to the world (AI-powered
 cyberattacks or hacks on banks and infrastructure, AI leaders warning about AI), and so do AI tools, agents and apps whose own site, bio or launch post says
 they run on or plug into Claude, ChatGPT / OpenAI, Grok or another AI model (link it to the closest topic and say 'AI wave');
 seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
@@ -289,6 +289,11 @@ Reply with ONLY a JSON object mapping each coin's ticker to either null or
 # Lab 12-12 14:03: the AI-wave sentence now also covers AI tools / agents / apps that say they run on a trending model. Missed runners
 # since 12-11 that mention AI: old prompt 0/13 linked, new 4/13 (Briefed 'plugs live Solana data into Claude' +3,042%, Brok 'a language
 # model on Bitcoin' +630%, Tenso 'credits for Claude Code and Codex' +313%, This is fine); 40 non-runner control 11/40 -> 11/40, same coins.
+# Lab 12-13 08:03: 'AI agents' joins the AI-culture list. An old AI agent account (@zkpodai) woke up after 1,180 days and 5 coins ran
+# on it (Oldest AI Agent +1,939%, ZK256 Bot +1,662%, ZKOIN +1,680%, ZKCOIN +340%, zk256); the old prompt linked the first two 0/3 runs
+# (it wanted a named model), this wording 2/3; crackcoin / nova popstar / TOKEN stay 3/3 (two longer wordings lost them). Missed AI
+# runners linked 4-5 -> 6-9 of 23; 40 non-runners 10-12 -> 12-13, adds GOAT / Pippin (AI agents), AI Frontier 1/3; All Inu ($AI, a poker
+# 'all in' pun) was linked once (false).
 CALENDAR = {1: ['new year'], 2: ['valentine', 'super bowl'], 3: ['st patrick'], 4: ['easter', '4/20'], 5: ['memorial day'],
             6: ['summer'], 7: ['fourth of july'], 9: ['back to school'], 10: ['halloween'], 11: ['thanksgiving', 'black friday', 'christmas'],
             12: ['christmas', 'new year', 'santa', 'hanukkah']}

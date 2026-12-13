@@ -1,36 +1,36 @@
 {
- "t": 1797148663,
+ "t": 1797149591,
  "market": {
   "BTC": {
-   "px": 48643.0,
-   "prev": 47472.0,
+   "px": 48513.0,
+   "prev": 47406.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1933,
+   "vs_support": 0.1902,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1492.8,
-   "prev": 1458.8,
+   "px": 1490.8,
+   "prev": 1458.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 58.209,
-   "prev": 57.831,
-   "funding": 6.31,
+   "px": 58.219,
+   "prev": 57.803,
+   "funding": 9.45,
    "support": 51.969,
-   "vs_support": 0.1201,
+   "vs_support": 0.1203,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.953
+  "mvrv": 0.951
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.953 (BTC $48,643 vs realized $51,039)"
+   "MVRV 0.951 (BTC $48,513 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.3%/yr"
+   "SOL funding +9.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.21 vs support $51.97 (+12.0%)"
+   "SOL $58.22 vs support $51.97 (+12.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,643.00 vs support $40,761.75 (+19.3%)"
+   "BTC $48,513.00 vs support $40,761.75 (+19.0%)"
   ]
  },
  "news": {
@@ -61,7 +61,8 @@
    "google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance"
   ],
   "Dip buying": [
-   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive"
+   "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive",
+   "google news: Why is Bitcoin price up today as ETF inflows return despite $2 billion in whale selling?"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
@@ -71,23 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796862112,
-   "mvrv": 0.973,
-   "btc": 50098.0,
-   "sol": 62.054,
-   "fund_btc": 4.4,
-   "fund_sol": 6.68,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1796863085,
    "mvrv": 0.973,
@@ -5272,6 +5256,24 @@
    "news": {
     "Capitulation": 2,
     "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797149591,
+   "mvrv": 0.951,
+   "btc": 48513.0,
+   "sol": 58.219,
+   "fund_btc": 10.95,
+   "fund_sol": 9.45,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
     "Short squeeze / relief": 3
    }
   }
