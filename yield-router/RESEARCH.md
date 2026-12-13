@@ -5022,3 +5022,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   GeckoTerminal 1-minute candles show a real wick: the 19:58 candle's low was -14.5% vs our entry (from +33% at 19:52, 3,133 volume, the
   minute's biggest), closing -3%. The fill was ~5 pts under that low (fee only $0.05; Jupiter's quote mid-dump, ~$1.20), a real price
   in a real dump, not a broken route (the bad-route guard checks quotes under 0.6x cost or over 2x). Not a bug. Net EPEP +$2.84. Trend-watch rule: 17 closed, -$44.71.
+
+## 2026-12-13 20:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5. Replay (today's window): gate +$3.67 (Punch +$13.67, ORDILINK -$10) vs no gate +$98.73; the gap is QSI
+  (+$65.82: a coin called 'QSI' with no X, no site, no profile; nothing to link), LOOKSMAX (+$16.77, slang) and UGR (+$12.47, fake
+  tokenized gold).
+- Missed since 17:00: 37 runners, all under $90k mcap but QSI / RTAIL / LOOKSMAX; most rugged within the hour (juan, WANGCAI $1k, SERBS
+  $3k, UNKNOWN $8k). Product / site tokens x12 (Vibed, TwoStrangers, DAREKATO: a Japanese clone of the random stranger-chat site whose post
+  has 61M views; Roblox Pad, HODLFI, deFLOP, Blip, Type Picnic, Uncensored AI), generic words x14. Topic present but not linked: ZERGING
+  (an xQc 'swarm' spin-off: 'zerging, its swarming, but 10x value'), MARO (Kabosu's friend; links to 'dogecoin' in 4 of 4 lab runs, the
+  live miss was a model draw), FBI ('one in five Americans believe the FBI was behind the attempt on Trump'; $1k now), BTC / Bitcoin Cat
+  ('bitcoin' has fallen out of the top 40).
+- Found: link() reads only topics[:40], and S['topics40'] is the 40 scan topics followed by every coin of the day (69 now, positions 40+).
+  So the model never sees a coin of the day; spin-offs match them only by name stems (fast_stems), never by meaning.
+- Tried (scratchpad/lab2003, REVERTED): link() also shows up to 80 coin-of-the-day topics from past position 40. A/B on 45 of today's
+  unlinked runners (c6 >= +100%) and the 40 lab controls, 2 runs each, same profiles and topics: runners 2, 1 (current) vs 1, 1 (test);
+  controls 7, 6 vs 7, 7. ZERGING stayed unlinked even with 'swarm' in the list (its line says only "swarm ran on 'AI wave'"; nothing ties
+  it to xQc). No gain, not kept. A next try would carry each leader's own story ('swarm: xQc's chat meme') into its topic line.
+- False links (40 controls): 7 and 6, all defensible: cbBTC -> Coinbase, HYPE, NVIDIA stock tokens x2, TRUMP, Punch -> year-end memes,
+  Elf On Shelf -> Christmas.
+- Pool spikes since 17:00: NVDA-USDC 12.0x at 17:01, SPCX-SOL 3.5x at 17:34, ANT-SOL 3.1x at 19:34 (the operator's hedged farm was already
+  in ANT-SOL: 0 min), HYPE-USDC 2.7x, cbBTC-USDC 1.7x. Both 5-min farms day-locked since 10:21.
+- Long-term today (20:00): fast_switch +$8.82, trend_lp +$7.38, unhedged_multi +$6.85, research fast farm +$6.45, wallet +$4.88, SOL
+  allocator +$4.65, spread3 +$4.17, operator 5-min farm +$3.68, carry +$2.43, operator +$2.09, vault +$1.84; runner book -$11.49. $1 met
+  by 14 books; $50 far. Short-term today -$67.75 (20:00).
+- Trades since 17:03: ORDILINK bought 19:15 ($48, coin of the day), stopped 19:54 -$13.52; EPEP bought 19:23, half +$7.53 at 19:27, rest
+  'stop at entry' -$4.69 at 19:58 on a real 1-minute wick (net +$2.84). Koji open. Pending: BROK (AI wave).
+- No code change. Watchdog: none (tracker ran 20:04 on its own).
