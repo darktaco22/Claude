@@ -267,7 +267,8 @@ play on Anthropic's Claude; 'MAGA', '47' or 'Donald' coins are Trump plays; a co
 video is a play on that video; 'GTA' coins are Grand Theft Auto plays, abbreviations and initials count; a topic
 split into pieces like 'grand theft' and 'theft auto' is one name). A coin can also ride the broader wave a topic belongs to: if Claude, OpenAI or Nvidia
 are trending, an 'artificial intelligence' coin rides the AI wave, and so do coins about AI culture and its memes
-('AI slop', AI art, chatbots, robots taking jobs), and so do AI tools, agents and apps whose own site, bio or launch post says
+('AI slop', AI art, chatbots, robots taking jobs), and so do coins about today's news of what AI is doing to the world (AI-powered
+cyberattacks or hacks on banks and infrastructure, AI leaders warning about AI), and so do AI tools, agents and apps whose own site, bio or launch post says
 they run on or plug into Claude, ChatGPT / OpenAI, Grok or another AI model (link it to the closest topic and say 'AI wave');
 seasonal coins ride the calendar topics marked (calendar). Most random coins are NOT linked: only link when a trader
 would see the connection.

@@ -4720,3 +4720,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fatcoin's stop filled at -31% (stop -25%), BCAT's at -32%: no price path recorded, so it cannot be told apart from a fast gap between
   30 s checks; no evidence of a code fault.
 
+## 2026-12-13 05:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5 (unchanged). Replay for today's window: gate -$10.00 (LAURA stopped) vs no gate +$24.46.
+- Misses since 03:33: ~9 product / launchpad tokens (left unlinked by design); no news found for Gaia DR4 (+2,010%), World Series of Poker
+  (+550%), United States Oil Ventures (+4,594%), Barking News, BuffettCoin (+935%; 'Buffett' has 47 mixed headlines, no one story).
+- Biggest fixable group: the AI-cyberattack story. 'AI cyberattacks' = 62 articles in 72h (Bill Gates says attacks will happen 'every
+  week'; CNN 'AI-powered cyberattacks'). Coins on it: Bankpocalypse +1,427% (459k-view post 'AI cyberattacks on banks ... state of
+  emergency'), Bankcoin and crackcoin (Kalshi post 'Hinton warns AI attacks could take down major banks'), Cyber Pandemic. The linker's
+  AI-wave sentence only covered AI products, tools and AI culture, not news of what AI is doing.
+- Fix (KEPT): one clause in theme_linker.PROMPT: coins about today's news of what AI is doing to the world (AI-powered cyberattacks or
+  hacks, AI leaders warning about AI) ride the AI wave. A/B, two runs each arm, on 13 AI-news / hack profiles + 40 random misses:
+  Bankpocalypse, Bankcoin, crackcoin linked in 2/2 new runs and 0/2 old; StoryLens (old 1/2, new 0/2), Left to Solve (old 2/2, new 1/2) and
+  TOKEN (old 2/2, new 1/2) flip within both arms (model noise); Cyber Pandemic stays unlinked in both (its post is Klaus Schwab + a
+  government warning, not AI); control misses +0. False links on 40 top-traded non-runners: 12/40 new (fresh cache) vs 11/40 old, all
+  defensible; the extra one is STRK -> quantum (Starknet's post-quantum chain), unrelated to the change. Trader restarted 05:09.
+- Pool spikes: SKHY-USDC 21x its 24h pace 04:08-04:57 but from a near-zero base (0.009%/day per $); MU-USDC 4.3x at 02:45. Both 5-min
+  farms stayed in SOL-HYPE (0.165%/day), right. Long-term 12-13 00:00-04:00: unhedged_multi +6.50, trend_lp +3.57, operator 5-min +3.35,
+  unhedged +2.44, allocator +1.79; $1 met by 7 books, $50 far.
+- 'litecoin' became a topic since 03:33, so Take the Ł now links to it in both arms.
+
