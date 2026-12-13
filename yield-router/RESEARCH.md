@@ -4666,4 +4666,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pool spikes: ANT-USDC 5.6x its 24h pace at 22:38; ANT-SOL, SOL-USDC, MU-USDC 2.6-3x at 23:58. The sustained-switch rule (f4 >= 2x f24 and
   f1 >= f4) fired on JUP-SOL 20:10-20:43 and ANT-USDC 23:26-23:58; the pace log holds 6h (22 rows), replay it at 2 days.
 - Long-term: 12-13 is 2h old; 12-12 closed with fast_switch +$9.10, carry +$3.53, $1 target met by 5 books.
+- Follow-up 02:10: both false links were still on the runner sweep's 6h watch list (S['sweep_matches']: crackcoin 'news: hinton' until 07:02,
+  RTAIL 'bitcoin' from 00:19, i.e. saved before the 00:39 shared-page fix, until 06:19). RTAIL was $400 under the trend watch's liquidity floor
+  ($12,236 vs $12,638), so it could have been bought on the launchpad link. Removed both while the trader was stopped (backup scratchpad
+  live_paper.json.bak0215). Lesson for hand removals: clear leaders, topics40, fast_stems AND sweep_matches (and pending).
 
