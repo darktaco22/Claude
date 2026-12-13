@@ -1734,7 +1734,8 @@ def scan(S, pre=None):
         open_pos(S, 'narrative', p['mint'], p['sym'], size(S, R['nar_frac']), f"topic '{p['topic']}' ({p.get('link', 'name')})",
                  tags=dict(cap_tier=shadow.cap_tier(p.get('mcap')), news_tier=shadow.news_tier(p['topic'], p.get('topic_score'), p.get('viral_meme'))),
                  feat=dict(coin_age_h=p.get('age_h'), topic=p['topic'], trend_state=(S.get('topic_states') or {}).get(p['topic'], 'unlabelled'),
-                           fresh=(now() - (S.get('topic_first') or {}).get(p['topic'], now())) / 3600 < 3))
+                           fresh=(now() - (S.get('topic_first') or {}).get(p['topic'], now())) / 3600 < 3,
+                           link=(p.get('link') or 'name')[:60]))   # cycle 12-13 06:33: link type on real buys (was only in the 'why' text)
     S['scans'] += 1; S['last_scan'] = now()
     S['last_topics'] = [t['topic'] for t in nar['topics'][:10]]
     S['last_scan_summary'] = (f"{len(s['rows'])} legit coins, market {'HOT' if hot else 'cold'}; {len(nar['picks'])} narrative coins, "
