@@ -5072,3 +5072,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   -$2.44. $1 met by 14 books. Operator ~$855.7 flat, hedged ANT-USDC + ANT-SOL (ANT-SOL spiked 3.1x at 19:34 while held), 1 zone, parked
   $17.47; 5-min farm in cash (day-locked). No Berkshire position.
 - Bugs: audit.py clean; no errors in the 19:20 / 21:11 chunk outputs or status.md. No change: not enough evidence.
+
+## 2026-12-13 audit 22:48
+- audit.py: no issues. Trader running (relaunched 21:11 after its 2h chunk); tracker ran 22:30, no dispatch. No errors in the 21:11 chunk's
+  output, the last 300 events or status.md. No code changed since the 19:48 audit.
+- Open positions vs fresh Jupiter prices: Koji state -1.4% / Jupiter +0.6%, PENGUIN +5.0% / +5.8% (mid-cap rule: -20% stop, 10% trail),
+  e/acc -5.8% / -5.5%; 0 quote misses, stops and 24h limits set. Since 19:48: BROK +$18.49, CONCENTRIC stopped 22:02 -$12.26 (-25%
+  filled at -25%), both exits match their rules.
+- State sizes steady: live_paper.json 439 kB (leaders 71, expiring after 48h; topics40 115; trades 163), shadow.json 3.2 MB. Clean, no $ impact.
