@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-13 14:46 UTC)
+# Turnaround watch (updated 2026-12-13 15:02 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.941 (BTC $47,908 vs realized $50,932)
-- FIRING: BTC funding capitulation (< -5%/yr): BTC funding -14.6%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.942 (BTC $47,985 vs realized $50,932)
+- FIRING: BTC funding capitulation (< -5%/yr): BTC funding -32.5%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 7
-- not yet: SOL at or under its near support: SOL $57.55 vs support $51.97 (+10.7%)
-- not yet: BTC at or under its near support: BTC $47,908.00 vs support $40,761.75 (+17.5%)
+- not yet: SOL at or under its near support: SOL $57.68 vs support $51.97 (+11.0%)
+- not yet: BTC at or under its near support: BTC $47,985.00 vs support $40,761.75 (+17.7%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -20,5 +20,5 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Dip buying**: 0
 - **Short squeeze / relief**: 2
   - Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit
-  - google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide
+  - google news: Saylor Says Quantum Panic Will Strengthen Bitcoin as Price Recovers to $49,000
 - **Bottom talk**: 0
