@@ -4842,3 +4842,38 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   still go through the shared-story and longer-name checks. No slow loop since the 07:49 timing restart; no errors in the last 300
   events. Trades since 07:48: BTC (Bitcoin meme) -$13.38 (stop -25%, filled at -27% on a 30 s check), ADAM open. Both 5-min farms
   hit their day profit locks at 10:21 (research twin +$5.49, operator +$3.85 kept). Audit clean, no $ impact.
+
+## 2026-12-13 11:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5 (unchanged). Replay (today's window): gate -$10.00 vs no gate +$38.23.
+- Misses since 09:00 (9): viral animal memes (Uni hamster, Accomplished Beaver; next lab), product / app tokens (TwoStrangers, Heart Pulse,
+  bun), BeastMr (a MrBeast Prime Video page; next lab), Guise, a thumbs-up emoji coin, one slur name (owner question open).
+- Biggest uncovered group: Solana-ecosystem stories. The WSOP Solana Showdown (Bahamas) produced Adapt WSOP x3 (+610%, +841%, +793%) and
+  'World Series of Poker' (+885% 12-11, +550% 12-13); the Hylo exploit ($9.86M from hyUSD, hacker's message 'gg no re') produced 'gg no re'.
+  None of our feeds carries these (PokerNews, Decrypt, The Block); Google News 'solana -price' for the last day does.
+- Fix: theme_linker.chain_news. From the background sweep, every 2h: Google News 'solana -price when:1d', headlines split 'head - outlet',
+  price / chart / ETF / prediction / sports pages dropped; headlines sharing >= 2 words (3+ letters, stop words out) join one story; a story
+  needs >= 2 outlets; topic = its top-3 words, up to 5 stories ('hylo hyusd', 'wsop showdown bahamas', 'bnb tokenized', 'activates simd
+  letting', 'blackrock tokenized' at 11:05). link() adds them as topics (source 'solana news'); unused once the cache is 6h old.
+  First versions lost the WSOP and Hylo headlines (they required 'solana' in the headline, edges across outlets only, and dropped '$' figures
+  as junk); all three were removed.
+- A/B (scratchpad lab1103/ab.py; same topics, profiles and model; 2 runs each):
+  | Arm | 5 targets (WSOP / Adapt / gg no re) | 40 recent missed runners | 40 non-runner controls |
+  |---|---|---|---|
+  | old | 0, 0 | 3, 5 | 12, 12 |
+  | new (KEPT) | 4, 4 | 4, 5 | 10, 11 |
+  New links: Adapt WSOP x3 and World Series of Poker -> 'wsop showdown bahamas' 2/2; 'gg no re' -> 'hylo hyusd' 1/2 ('hacker' in the other).
+  Control differences are noise flips (cbBTC, OpenAI PreStocks, Pippin); no control linked to a Solana story, so the false-link rate did not
+  rise. All Inu still not linked. Review 12-16 (CHANGELOG).
+- False lead removed: 'hylo leveraged hype' became a coin of the day at 09:11 (linked to 'hyperliquid' by its name). Hylo Leveraged HYPE /
+  SOL / BTC ran +54-76% after the exploit: a protocol event, not attention. Removed it by hand (leader, 5 fast stems, topics40 row, theme
+  link) and added 'leveraged' and 'staked' to live_paper.STOCK_WORDS (derivative tokens skip the sweep and the fast watch). Replay: a fast
+  buy at 09:11 would have stopped -$10.
+- Also found: the trend scoreboard had been cut to 2 rows by the 05:03 lab's write (85 lines before); restored from git (31d4666) with
+  today's rows.
+- Pool spikes since 08:19: SOL-USDC 2.4x its 24h pace at 10:50, PUMP-SOL 2.1x, HYPE-USDC 2.0x, HYPE-SOL 1.9x, MU-USDC 1.5x. Both 5-min farms
+  sold to cash at the 10:21 profit locks (research +$5.49 kept of a $16.50 best, operator +$3.85 of $11.57) and pause 1h; no spike was big
+  enough to pay a switch anyway.
+- Long-term today (partial, 10:15): fast_switch +$10, carry +$4, unhedged_multi / spread3 / vault +$3, unhedged +$1, operator -$2 (5-min
+  farm -$3), trend_lp -$11. $1 met by 6 books, $50 far.
+- Short-term: BTC meme bought $50 09:30, stopped 09:41 -$13.38 (trend-watch rule: 11 trades, 5 won, -$5.53); ADAM bought 09:48 at -21% from
+  its peak, half sold 10:54 +39% (+$9.65 banked), rest open. Account $1,004.28 at the 11:11 restart.

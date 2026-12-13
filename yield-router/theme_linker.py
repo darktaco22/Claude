@@ -517,6 +517,62 @@ def yearend_topics(t=None, refresh=False):
                  example=f"the year's memes back in the {year} year-end lists", heads=heads)]
 
 
+CHAIN_CACHE = os.path.join(HERE, 'live', 'chain_news.json')
+CHAIN_JUNK = re.compile(r'price|trades at|pivot|downtrend|uptrend|\bcharts?\b|chartbild|prediction|referral|basketball|soccer|football|varsity|maxpreps'
+                        r'|\betf\b|surges?|rall(y|ies)|plunge|tumbles?|soars?|breakout|support|resistance|analysts?|forecast|how to|outlook|whales?', re.I)
+
+
+def chain_news(refresh=False):
+    """Lab 12-13 11:03: Solana's own stories as linker topics. Coins launch on Solana-native events that none of our feeds carry: the
+    WSOP Solana Showdown (FaZe Adapt beat Botez for a WSOP bracelet, PokerNews only) ran 'Adapt WSOP' x2 +841% / +793%, All Inu
+    +1,613% ('solana is fully advertising poker') and 'World Series of Poker' +550% on 12-12/13. Google News 'solana -price' (last
+    24h) headlines minus price / chart / sports pages are grouped into stories (two headlines from different outlets sharing two
+    distinctive words); each story of 2+ outlets is a topic named after its most shared words ('wsop showdown bahamas'). Like the
+    year-end topic, the linker sees them, the name-stem matcher does not ('solana' is never a story word). Cached 2h; refreshed
+    only off the trader's main loop."""
+    try: C = json.load(open(CHAIN_CACHE))
+    except Exception: C = {}
+    if refresh and time.time() - C.get('t', 0) > 2 * 3600:
+        x = subprocess.run(['curl', '-sL', '-m', '15', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=solana+-price+when:1d&hl=en-US&gl=US&ceid=US:en'],
+                           capture_output=True, text=True).stdout
+        items = []
+        for t in re.findall(r'<item><title>(.*?)</title>', x):
+            t = html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', t)).strip()
+            head, _, outlet = t.rpartition(' - ')
+            if not head or CHAIN_JUNK.search(head): continue   # the search matched Solana in the article; the headline may not say it
+            items.append((head, outlet.strip().lower()))
+        try:
+            import narrative_scan as N; stop = N.STOP | N.COMMON
+        except Exception: stop = set()
+        skip = stop | GENERIC | {'solana', 'sol', 'million', 'billion', 'first', 'after', 'with', 'from', 'says', 'over', 'into', 'their', 'this', 'that', 'than', 'more'}
+        W = [{w for w in re.findall(r'[a-z][a-z0-9]{2,}', h.lower()) if w not in skip} for h, _ in items]
+        par = list(range(len(items)))
+        def root(i):
+            while par[i] != i: par[i] = par[par[i]]; i = par[i]
+            return i
+        for i in range(len(items)):
+            for j in range(i + 1, len(items)):
+                if len(W[i] & W[j]) >= 2: par[root(i)] = root(j)   # a story still needs 2+ outlets (below)
+        groups = {}
+        for i in range(len(items)): groups.setdefault(root(i), []).append(i)
+        stories = []
+        for g in groups.values():
+            if len({items[i][1] for i in g}) < 2: continue
+            cnt = {}
+            for i in g:
+                for w in W[i]: cnt[w] = cnt.get(w, 0) + 1
+            first = re.findall(r'[a-z][a-z0-9]{2,}', items[g[0]][0].lower())
+            top = sorted((w for w, k in cnt.items() if k >= 2), key=lambda w: (-cnt[w], first.index(w) if w in first else 99))[:3]
+            if not top: continue
+            heads = list(dict.fromkeys(items[i][0][:100] for i in g))[:5]
+            stories.append(dict(topic=' '.join(top), heads=heads, outlets=len({items[i][1] for i in g})))
+        stories.sort(key=lambda s: -s['outlets'])
+        C = dict(t=time.time(), stories=stories[:5], n_items=len(items))
+        _dump(CHAIN_CACHE, C)
+    if time.time() - C.get('t', 0) > 6 * 3600: return []
+    return [dict(topic=s['topic'], sources=['solana news'], example=s['heads'][0], heads=s['heads'][1:5]) for s in C.get('stories') or []]
+
+
 def _load():
     try: return json.load(open(CACHE))
     except Exception: return {}
@@ -553,6 +609,7 @@ def link(coins, topics, min_conf=0.6):
     C = _load(); out = {}; todo = []
     topics = list(topics[:40]) + wave_topics(topics[:40]) + crash_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
     topics += yearend_topics()                         # lab 12-11 08:03: December year-end lists revive the year's memes (cached names only)
+    topics += [c for c in chain_news(refresh=threading.current_thread() is not threading.main_thread()) if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics}]   # lab 12-13 11:03
     tkey = hashlib.sha1(json.dumps(sorted(t['topic'] if isinstance(t, dict) else t for t in topics)).encode()).hexdigest()[:10]
     for c in coins:
         k = f"{c['mint']}:{tkey}"

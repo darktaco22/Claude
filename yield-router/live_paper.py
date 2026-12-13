@@ -406,7 +406,9 @@ def add_shadows(S, nar):
 
 
 # ---------- fast theme watch: catch a coin tied to a top topic in its first minutes (CLAUDIA, 12-01: +118% in 15 min) ----------
-STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks')
+STOCK_WORDS = ('xstock', 'securities', 'tokenized', 'ondo', 'prestocks', 'leveraged', 'staked')   # lab 12-13 11:03: protocol derivatives
+# (Hylo Leveraged HYPE / SOL / BTC +54-76% in 24h after Hylo's $9.86M exploit drained its hyUSD pool) move on their protocol, not on
+# attention; xHYPE was linked to 'hyperliquid' by its name and became a coin of the day at 09:11 (replay: a fast buy at 09:11 stopped -$10)
 # Owner 12-02: "Judge creators by supply held instead of launch count." Launchpad bot wallets show thousands of launches
 # (today's top runners: Warren 5,301, SLOP 7,794, Jellykit 2,472, all holding 0%); what can dump on us is supply the
 # creator still holds. Every buy path: creator holds <= 10% of supply (Jupiter devBalancePercentage; missing = 0%).
