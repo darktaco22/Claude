@@ -1,40 +1,40 @@
 {
- "t": 1797151542,
+ "t": 1797152470,
  "market": {
   "BTC": {
-   "px": 48411.0,
-   "prev": 47470.0,
-   "funding": 2.25,
+   "px": 48213.0,
+   "prev": 47549.0,
+   "funding": -5.11,
    "support": 40761.75,
-   "vs_support": 0.1877,
+   "vs_support": 0.1828,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1486.9,
-   "prev": 1459.4,
-   "funding": 10.95
+   "px": 1484.0,
+   "prev": 1463.2,
+   "funding": 9.33
   },
   "SOL": {
-   "px": 57.91,
-   "prev": 57.714,
+   "px": 57.842,
+   "prev": 57.746,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1143,
+   "vs_support": 0.113,
    "next": 51.969
   },
   "fng": 7,
   "realized": 51039,
   "realized_date": "2026-12-11",
-  "mvrv": 0.949
+  "mvrv": 0.945
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $48,411 vs realized $51,039)"
+   "MVRV 0.945 (BTC $48,213 vs realized $51,039)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +2.2%/yr"
+   true,
+   "BTC funding -5.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,19 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.91 vs support $51.97 (+11.4%)"
+   "SOL $57.84 vs support $51.97 (+11.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,411.00 vs support $40,761.75 (+18.8%)"
+   "BTC $48,213.00 vs support $40,761.75 (+18.3%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s",
-   "google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance"
+   "google news: Scaramucci Sees Bitcoin Capitulation Into the Low $30,000s"
   ],
   "Dip buying": [
    "google news: Bitcoin Price Prediction: BTC Could Rally to $60K as ETF Inflows Turn Positive",
@@ -66,29 +65,11 @@
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-   "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide",
-   "google news: Bitcoin Bears Take a Hit: Nearly 8,000 BTC in Shorts Liquidated on Binance"
+   "google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796864940,
-   "mvrv": 0.966,
-   "btc": 49747.0,
-   "sol": 61.303,
-   "fund_btc": -2.22,
-   "fund_sol": 0.81,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1796865888,
    "mvrv": 0.964,
@@ -5277,6 +5258,25 @@
     "Capitulation": 2,
     "Dip buying": 2,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797152470,
+   "mvrv": 0.945,
+   "btc": 48213.0,
+   "sol": 57.842,
+   "fund_btc": -5.11,
+   "fund_sol": 10.95,
+   "fng": 7,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 2
    }
   }
  ]
