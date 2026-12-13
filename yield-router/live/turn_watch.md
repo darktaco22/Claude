@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-12 23:50 UTC)
+# Turnaround watch (updated 2026-12-13 00:06 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.932 (BTC $47,569 vs realized $51,039)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +0.3%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +3.5%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.933 (BTC $47,614 vs realized $51,039)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +7.8%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding -3.2%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 7
-- not yet: SOL at or under its near support: SOL $57.03 vs support $51.97 (+9.7%)
-- not yet: BTC at or under its near support: BTC $47,569.00 vs support $40,761.75 (+16.7%)
+- not yet: SOL at or under its near support: SOL $57.08 vs support $51.97 (+9.8%)
+- not yet: BTC at or under its near support: BTC $47,614.00 vs support $40,761.75 (+16.8%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -21,5 +21,5 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Short squeeze / relief**: 3
   - google news: Bitcoin rebounds toward $48,000 as it closes in on snapping nine-week slide
   - google news: Bitcoin spot buyers turn net sellers after rebound above $50,000, Glassnode says
-  - google news: Bitcoin rebounds toward $48,000 as it nears the end of a nine-week slide
+  - google news: Crypto Outlook: Is the Fed Limiting the Market’s Recovery?
 - **Bottom talk**: 0
