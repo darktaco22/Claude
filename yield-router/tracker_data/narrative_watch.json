@@ -1,36 +1,60 @@
 {
- "t": 1797117550,
- "day": "2026-12-12",
+ "t": 1797192502,
+ "day": "2026-12-13",
  "watch": {
   "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
    "sym": "RAY",
    "name": "Raydium",
    "age_d": 919,
-   "mcap": 295824886,
-   "holders": 266917,
+   "mcap": 299361600,
+   "holders": 266927,
    "comebacks": 2,
    "survived": false,
    "steady": 1.0,
-   "days": 227,
-   "from_high": -0.56,
+   "days": 228,
+   "from_high": -0.55,
    "score": 7.0,
-   "vs_sol_90": 0.38,
-   "vs_sol_180": 1.24,
+   "vs_sol_90": 0.41,
+   "vs_sol_180": 1.27,
    "vs_sol_life": 0.98,
    "dd_vs_sol": 1.06,
    "holders_30d": null
+  },
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "sym": "neet",
+   "name": "NotInEmploymentEducationTraining",
+   "age_d": 596,
+   "mcap": 18641136,
+   "holders": 36081,
+   "comebacks": 2,
+   "survived": false,
+   "steady": 1.0,
+   "days": 183,
+   "from_high": -0.63,
+   "score": 5.0,
+   "vs_sol_90": 0.25,
+   "vs_sol_180": -0.09,
+   "vs_sol_life": -0.19,
+   "dd_vs_sol": 1.19,
+   "holders_30d": null
   }
  },
- "checked": 5,
+ "checked": 6,
  "streak": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 1
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 2,
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
     "2026-12-02",
     35774
+   ],
+   [
+    "2026-12-13",
+    36081
    ]
   ],
   "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": [
@@ -63,12 +87,20 @@
    [
     "2026-12-12",
     266917
+   ],
+   [
+    "2026-12-13",
+    266927
    ]
   ],
   "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": [
    [
     "2026-12-12",
     93468
+   ],
+   [
+    "2026-12-13",
+    93487
    ]
   ],
   "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump": [
@@ -93,6 +125,22 @@
    [
     "2026-12-12",
     562140
+   ],
+   [
+    "2026-12-13",
+    562172
+   ]
+  ],
+  "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
+   [
+    "2026-12-13",
+    52796
+   ]
+  ],
+  "1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm": [
+   [
+    "2026-12-13",
+    14896
    ]
   ]
  }
