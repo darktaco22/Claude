@@ -4915,3 +4915,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fetch keeps the last stories (they still expire at 6h) and retries after 20 min. Tested on a scratch cache: failed fetch -> old stories
   kept, one fetch attempt; real fetch -> 4 stories from 23 headlines. $ impact: none so far (no failed fetch yet); it protects the links
   the 11:03 lab added. Trader restarted 13:49.
+
+## 2026-12-13 14:03 trend-finder lab
+- Post-mortem 51 / 17 / 9 / 5. Replay (today's window): gate +$9.09 (Punch) vs no gate +$57.32; the gap is CONCENTRIC (+$48.23), fixed at
+  12:41 (launch posts no longer lose their words to a contract address).
+- Missed today: 74 coins; 11 ran >= +300% with >= $100k mcap: five fake tokenized gold / oil tokens (UGR '$654M', GTFS x2, USOV, AU79;
+  neither memes nor real businesses), launchpad / product tokens (RTAIL, Heart Pulse), Take the Ł (a coin on @litecoin's post 'Take the
+  Ł'; it rugged: mcap $1k, liquidity $162 now; four copies), Oldest AI Agent and Concentric (fixed 08:18 and 12:41), Beat Pepe. Since
+  12:20: app / site tokens (Stay or Leave, fuckoff hq, Brume, blinddate).
+- Viral animals (Hiyori the Mombetsu seal, Uni the hamster, the Accomplished Beaver, snail cat, Barking News, Snowball the squirrel): all
+  $23-93k mcap with $0.2-2.6k liquidity, under the low-cap floor ($5k and 10% of mcap) even if linked. Their stories come from X and
+  Facebook posts (273k-400k views). Probed Bored Panda's main and animals RSS: listicles, the animals feed last posted 12-11, no Hiyori;
+  not added. Hiyori links 1 of 3 runs as a 'Punch 2.0' spin-off of the year-end Punch meme.
+- False links: current linker on the 40 lab controls: 10/40, all defensible (cbBTC -> bitcoin, HYPE, Zcash, NVIDIA / OpenAI stock tokens,
+  OFFICIAL TRUMP, Anthropic, Act I and Claudeligula -> AI / Anthropic). BOOK OF MEME not linked this time.
+- Pool spikes since 11:00 (last hour >= 1.5x the 24h pace, TVL >= $300k): SKHY-USDC 4.7x at 11:07, PUMP-USDC 3.0x, SPCX-SOL 2.9x at 12:33,
+  SOL-USDC 2.1x, cbBTC-USDC 2.0x, MU-USDC 1.9x. Both 5-min farms have been out since the 10:21 profit locks (day-locked: no entry for
+  the day). At these fee paces (SPCX-SOL 643 per $1M a day at the peak) an hour of spike is worth cents on $600, so the lock cost nothing.
+- Long-term today (tracker 12:00): fast_switch +$10, carry +$4, spread3 / unhedged_multi / vault +$3, unhedged +$1, operator -$2,
+  trend_lp -$11. $1 met by 6 books; $50 far.
+- Trades since 12:33: Linda (Justice For Linda Mattox, news link) dip-bought 13:17 ($49, open); dip orders on Koji (Punch the monkey) and
+  BTC; coins of the day 'daemon' (Satoshi's Daemon, 'satoshi') and 'punch'.
+- No change: no gap found that has money behind it (the remaining misses are blocked by floors, rugs, fake RWA or product tokens).
