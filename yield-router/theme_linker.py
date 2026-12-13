@@ -543,7 +543,7 @@ def chain_news(refresh=False):
     only off the trader's main loop."""
     try: C = json.load(open(CHAIN_CACHE))
     except Exception: C = {}
-    if refresh and time.time() - C.get('t', 0) > 2 * 3600:
+    if refresh and time.time() - C.get('t', 0) > 2 * 3600 and time.time() - C.get('tried', 0) > 1200:
         x = subprocess.run(['curl', '-sL', '-m', '15', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=solana+-price+when:1d&hl=en-US&gl=US&ceid=US:en'],
                            capture_output=True, text=True).stdout
         items = []
@@ -552,34 +552,37 @@ def chain_news(refresh=False):
             head, _, outlet = t.rpartition(' - ')
             if not head or CHAIN_JUNK.search(head): continue   # the search matched Solana in the article; the headline may not say it
             items.append((head, outlet.strip().lower()))
-        try:
-            import narrative_scan as N; stop = N.STOP | N.COMMON
-        except Exception: stop = set()
-        skip = stop | GENERIC | {'solana', 'sol', 'million', 'billion', 'first', 'after', 'with', 'from', 'says', 'over', 'into', 'their', 'this', 'that', 'than', 'more'}
-        W = [{w for w in re.findall(r'[a-z][a-z0-9]{2,}', h.lower()) if w not in skip} for h, _ in items]
-        par = list(range(len(items)))
-        def root(i):
-            while par[i] != i: par[i] = par[par[i]]; i = par[i]
-            return i
-        for i in range(len(items)):
-            for j in range(i + 1, len(items)):
-                if len(W[i] & W[j]) >= 2: par[root(i)] = root(j)   # a story still needs 2+ outlets (below)
-        groups = {}
-        for i in range(len(items)): groups.setdefault(root(i), []).append(i)
-        stories = []
-        for g in groups.values():
-            if len({items[i][1] for i in g}) < 2: continue
-            cnt = {}
-            for i in g:
-                for w in W[i]: cnt[w] = cnt.get(w, 0) + 1
-            first = re.findall(r'[a-z][a-z0-9]{2,}', items[g[0]][0].lower())
-            top = sorted((w for w, k in cnt.items() if k >= 2), key=lambda w: (-cnt[w], first.index(w) if w in first else 99))[:3]
-            if not top: continue
-            heads = list(dict.fromkeys(items[i][0][:100] for i in g))[:5]
-            stories.append(dict(topic=' '.join(top), heads=heads, outlets=len({items[i][1] for i in g})))
-        stories.sort(key=lambda s: -s['outlets'])
-        C = dict(t=time.time(), stories=stories[:5], n_items=len(items))
-        _dump(CHAIN_CACHE, C)
+        if not items:   # audit 12-13 13:48: a failed or empty fetch kept nothing and wrote empty stories with a fresh time, so
+            C['tried'] = time.time(); _dump(CHAIN_CACHE, C)   # the topic was blank for 2h; now the last stories stay (until 6h old)
+        else:                                              # and the fetch is retried after 20 min
+            try:
+                import narrative_scan as N; stop = N.STOP | N.COMMON
+            except Exception: stop = set()
+            skip = stop | GENERIC | {'solana', 'sol', 'million', 'billion', 'first', 'after', 'with', 'from', 'says', 'over', 'into', 'their', 'this', 'that', 'than', 'more'}
+            W = [{w for w in re.findall(r'[a-z][a-z0-9]{2,}', h.lower()) if w not in skip} for h, _ in items]
+            par = list(range(len(items)))
+            def root(i):
+                while par[i] != i: par[i] = par[par[i]]; i = par[i]
+                return i
+            for i in range(len(items)):
+                for j in range(i + 1, len(items)):
+                    if len(W[i] & W[j]) >= 2: par[root(i)] = root(j)   # a story still needs 2+ outlets (below)
+            groups = {}
+            for i in range(len(items)): groups.setdefault(root(i), []).append(i)
+            stories = []
+            for g in groups.values():
+                if len({items[i][1] for i in g}) < 2: continue
+                cnt = {}
+                for i in g:
+                    for w in W[i]: cnt[w] = cnt.get(w, 0) + 1
+                first = re.findall(r'[a-z][a-z0-9]{2,}', items[g[0]][0].lower())
+                top = sorted((w for w, k in cnt.items() if k >= 2), key=lambda w: (-cnt[w], first.index(w) if w in first else 99))[:3]
+                if not top: continue
+                heads = list(dict.fromkeys(items[i][0][:100] for i in g))[:5]
+                stories.append(dict(topic=' '.join(top), heads=heads, outlets=len({items[i][1] for i in g})))
+            stories.sort(key=lambda s: -s['outlets'])
+            C = dict(t=time.time(), stories=stories[:5], n_items=len(items))
+            _dump(CHAIN_CACHE, C)
     if time.time() - C.get('t', 0) > 6 * 3600: return []
     return [dict(topic=s['topic'], sources=['solana news'], example=s['heads'][0], heads=s['heads'][1:5]) for s in C.get('stories') or []]
 
