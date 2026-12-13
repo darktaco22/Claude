@@ -5010,3 +5010,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   f1 269), 1 zone open, parked $17.47. 5-min farm all cash ($592.41 + $40.80 banked), day-locked since 10:21. No churn, no stuck cash.
   Berkshire: attention LP BRK.Bx is out (no position); nothing to close.
 - Bugs: audit.py clean; no errors in either trader chunk's output or in status.md. No change: not enough evidence.
+
+## 2026-12-13 audit 19:48
+- audit.py: no issues. Trader running (relaunched 19:20 after its 2h chunk, exit 3 as designed); tracker ran 18:52, no dispatch. No errors
+  in the 19:20 chunk's output or the last 300 events.
+- No code changed since the 16:48 audit (last code commit: book_ledger 15:35).
+- Open positions checked against fresh Jupiter prices: Koji -15.3% (state -15.5%), ORDILINK -21.1% (-23.0%), EPEP +31.9% (+31.0%, half sold
+  at +31% 19:27 for +$7.53); 0 quote misses, stops at -25%, 24h limit. EPEP half-sale math checks ($23.89 cost -> $31.42). Clean, no $ impact.
