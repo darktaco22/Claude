@@ -5017,3 +5017,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - No code changed since the 16:48 audit (last code commit: book_ledger 15:35).
 - Open positions checked against fresh Jupiter prices: Koji -15.3% (state -15.5%), ORDILINK -21.1% (-23.0%), EPEP +31.9% (+31.0%, half sold
   at +31% 19:27 for +$7.53); 0 quote misses, stops at -25%, 24h limit. EPEP half-sale math checks ($23.89 cost -> $31.42). Clean, no $ impact.
+- Follow-up 20:00: ORDILINK stopped 19:54 at -28% (-$13.52; the -25% stop filled 3 pts lower on a fast drop). EPEP's second half sold
+  19:58 'stop at entry' for -$4.69 (-19.6%) while Jupiter's price 1 minute later was +4% over our entry: checked for a bad sell route.
+  GeckoTerminal 1-minute candles show a real wick: the 19:58 candle's low was -14.5% vs our entry (from +33% at 19:52, 3,133 volume, the
+  minute's biggest), closing -3%. The fill was ~5 pts under that low (fee only $0.05; Jupiter's quote mid-dump, ~$1.20), a real price
+  in a real dump, not a broken route (the bad-route guard checks quotes under 0.6x cost or over 2x). Not a bug. Net EPEP +$2.84. Trend-watch rule: 17 closed, -$44.71.
