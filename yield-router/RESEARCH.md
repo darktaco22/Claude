@@ -4830,3 +4830,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   from a 34 base: weak pool, correctly not taken. Carry book $1,071.51 (+$6.31/day), fast_switch $1,079.83 (+$7.04), unhedged $1,133.04
   (+$11.74), trend_lp $1,077.26 (+$6.82), unhedged_multi $1,065.51 (+$13.55), spread3 $1,035.13 (+$3.10), unhedged_park $1,010.19
   (+$0.90), SOL allocator $1,000.10 (live SOL book $727.06). No Berkshire position (BRK.Bx out since 12-02).
+
+## 2026-12-13 audit 10:48
+- audit.py: one MED, 'news_hits changed but NEWS_V is still 11'. Root cause: the 09:38 cycle change to news_hits without re-locking
+  the rules. NEWS_V is bumped only when the rules TIGHTEN (old links must be re-checked); the 09:38 change only widens them (a 2-3 word
+  name found in the text of >= 5 articles counts when the headlines share one story), so every link made under v11 still passes and a
+  bump would only have re-checked today's valid news links (dragonball, riemann) for nothing. Re-locked at v11 (news_rules.lock);
+  audit.py now clean.
+- Code since the 07:48 audit: theme_linker PROMPT text ('AI agents', 08:18) and the news_hits widening (09:38). Reviewed: the new block
+  imports collections before use (no unbound local), skips strict names, reuses the first query (no extra request), and its links
+  still go through the shared-story and longer-name checks. No slow loop since the 07:49 timing restart; no errors in the last 300
+  events. Trades since 07:48: BTC (Bitcoin meme) -$13.38 (stop -25%, filled at -27% on a 30 s check), ADAM open. Both 5-min farms
+  hit their day profit locks at 10:21 (research twin +$5.49, operator +$3.85 kept). Audit clean, no $ impact.
