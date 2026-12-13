@@ -1044,6 +1044,20 @@ def news_hits(name, hours=72, strict=False):
         if len(fresh) < 3 and len(distinct) >= 2:    # cycle 12-08 15:33: the words can stand apart in headlines ("Michael Jackson's
             _guard_tick(); fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
             # "Jackson's Red Jacket" +2,505%): every word still has to be in the headline and the shared-story check below still applies
+        if len(fresh) < 3 and 2 <= len(q.split()) <= 3 and len(distinct) >= 2 and not strict:   # cycle 12-13 09:33: a person's full name
+            # (2-3 words) found in the TEXT of >= 5 articles from >= 3 outlets in the window, the headlines sharing one story word in
+            # >= 50% of them, counts even when the headlines describe instead of naming: 'Justice For Linda Mattox' +1,198% (16 articles,
+            # 14 outlets, 'woman' in 11: 'Entire police department resigns after ... tasing elderly woman'), 1 headline names her.
+            # Tested on the 30 two-three-word names of the last 30h's missed runners: only Linda Mattox passes (FORTNITE INFINITE 4/21,
+            # Heartbeat Cat 1 outlet fail); 13 non-runner names: 0. The shared-story checks below still apply.
+            wide = [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600 and not spam.search(t)]
+            if len(wide) >= 5:
+                import collections
+                hb = [re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0].lower() for t in wide]
+                outl = {t.rsplit(' - ', 1)[-1].strip().lower() for t in wide if ' - ' in t}
+                cw = collections.Counter(w for b in hb for w in set(re.findall(r'[a-z]{4,}', b)) if w not in q.split() and w not in STORY_SKIP
+                                         and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
+                if cw and cw.most_common(1)[0][1] >= 0.5 * len(wide) and len(outl) >= 3: fresh = wide
         NAME_HEADS[(name or '').lower().strip()] = (now(), [re.sub(r'<!\[CDATA\[|\]\]>', '', t)[:110] for t in fresh[:4]])   # lab 12-12 02:03
         if len(fresh) >= 3:                          # the headlines must share ONE story (12-02 STEADY: 86 articles, an obituary,
             import collections                       # rates, 'steady' anything = an English word, not a story). Lab 12-07 23:03: also

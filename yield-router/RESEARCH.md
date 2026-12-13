@@ -4799,3 +4799,34 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   staying put was right.
 - Long-term today (00:00-08:00, partial): fast_switch +$10, carry book +$4, unhedged_multi / spread3 / vault +$3, unhedged +$1, operator
   -$2 (5-min farm -$3), trend_lp -$11. $1 met by 6 main books, $50 far. Short-term account $999.57 at 08:18.
+
+## 2026-12-13 09:33 improvement cycle
+- Trades since 08:03: BUY trend watch 'Bitcoin' (BTC, a $28k meme named after the #7 topic) $50 at 09:30, dip entry -31% from its peak.
+  Dip orders: zk256 dropped 08:09 at the fill (liquidity $2,178 < $5,000; the coin then went to a $1.4k cap: the rug check saved $50);
+  ADAM ('The Bitcoin Bull') and Slingoor waiting. NIO open. Account $996.71 at 09:38.
+- The 08:18 linker change is working live: the sweep linked Oldest AI Agent (ZK256 +2,706% 6h, 'AI agent culture wave') at 09:06 and
+  AGENT +1,217% (a site describing autonomous AI agents) at 09:16. New coins of the day: dragonball ('Super Saiyan' news), hylo leveraged
+  hype (hyperliquid; a leveraged HYPE product token, not a meme: next false-link check), riemann (Riemann hypothesis news).
+- Replay (today's window): gate +$10.41 (ADAM +$20.41, xHYPE -$10) vs no gate +$69.04. Post-mortem 51 / 17 / 9 / 5 (unchanged).
+- Misses since 08:03 (9): Justice For Linda Mattox +1,198% (fixed below), Uni hamster ウニちゃん +521% and Barking News (viral animal /
+  X-account memes, no news, no feed), Heart Pulse +2,186% (Vercel page only), Heartbeat (product), UNITED GOLD RESERVE (gold
+  tokenization, $654M cap, not a meme), 👍, bun.
+- Fix (KEPT): live_paper.news_hits wanted every name word in the headline. 'Linda Mattox' (the 70-year-old woman tased in Howe,
+  Oklahoma; the whole police department resigned) is in the text of 16 articles from 14 outlets in 72h, but only 1 headline names her.
+  New: a 2-3 word name (not strict / everyday words) found in >= 5 articles from >= 3 outlets whose headlines share one story word in
+  >= 50% ('woman' 11/16) counts. Test: the 30 two-three-word names among the last 30h's missed runners: only Linda Mattox passes
+  (FORTNITE INFINITE 4/21, Heartbeat Cat 1 outlet fail); 13 testable non-runner names (the 40-coin control): 0. Unit check: Heartbeat
+  Cat, Bart Simpson Pattern, hello stranger, The Swiftie Era stay 0; Liang Jie Cai 24, Taylor Swift 80, Donald Trump 25, Elon Musk 0
+  (unchanged paths). Only 7 of 1,755 missed runners ever had an outcry name, so this is a small, clean gain. Trader restarted 09:38.
+- Big-account shadows: none since 03:38. The post cache does carry followers (121 posts; xQc 1.6M, litecoin 1.26M, SpaceX 41.9M), so the
+  path works; no qualifying coin yet.
+- Segments: all four plan.json rules still QUALIFY (micro pullback 10% +2.2%, halves +5.3 / -0.9; small 20% under peak +0.5%; mid 20% under
+  peak trail 10% +3.1%; large 20% under peak +0.7%). No change.
+- Crowd phases (unchanged, no new phased trades): birth 33 trades / 29 coins -$65.80, 42% won; rising 7 / -$24.59, 29%; crowd 19 / 13 coins
+  -$127.95, 21% (already skipped by FRESH); late 7 / +$11.18, 57%.
+- Long-term: operator $857.99 (-$12.53/day; today -$1.39): 5-min farm $635.84 in SOL-HYPE + SOL short, hedged ANT farm $85.65, SOL zone
+  short from 65.21 (now ~58, target 49.85). SOL-HYPE's 24h fee pace (884) is half JUP-SOL's (1,835) but on $636 that is +$0.60/day
+  against a ~$2.50 switch: 4 days of payback, so staying is right. Lead story 'nvidia' -> NVDA-USDC, whose 24x spike (05:14-06:03) came
+  from a 34 base: weak pool, correctly not taken. Carry book $1,071.51 (+$6.31/day), fast_switch $1,079.83 (+$7.04), unhedged $1,133.04
+  (+$11.74), trend_lp $1,077.26 (+$6.82), unhedged_multi $1,065.51 (+$13.55), spread3 $1,035.13 (+$3.10), unhedged_park $1,010.19
+  (+$0.90), SOL allocator $1,000.10 (live SOL book $727.06). No Berkshire position (BRK.Bx out since 12-02).

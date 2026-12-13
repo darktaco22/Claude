@@ -1,16 +1,17 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 274.3 h. Updated 12-13 06:35 UTC.
+Started 12-01 20:14 UTC, running 277.4 h. Updated 12-13 09:38 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $999.42, P&L -0.58 (-0.1%), closed trades since 11 ($-18.53).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $996.71, P&L -3.29 (-0.3%), closed trades since 11 ($-18.53).
 
-**Value $999.42** (lifetime P&L -199.75 net of $199 net deposits): working $892.45, banked $56.46, 1 open, lending interest $0.86, vault $590 (gain $+9.33, fees $4.29). Closed trades 153, won 58 (38%), realized $-197.26.
+**Value $996.71** (lifetime P&L -202.46 net of $199 net deposits): working $842.53, banked $56.46, 2 open, lending interest $0.86, vault $590 (gain $+9.49, fees $4.29). Closed trades 153, won 58 (38%), realized $-197.26.
 Market: SOL $57.54 vs 20-day avg $65.91 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 10 legit coins, market cold; 434 narrative coins, 0 pass. Topics: christmas, nvidia, trump, bitcoin, gta 6, jensen, coinbase, dave keuning, jensen huang, monad
+Last scan: 8 legit coins, market cold; 549 narrative coins, 2 pass. Topics: trump, nvidia, hyperliquid, satoshi, gta 6, chainlink, coinbase, bitcoin, zcash, jensen huang
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-12 23:14 | $51 | -0.5% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($57. |
+| NIO | nio | 12-12 23:14 | $51 | +1.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($57. |
+| BTC | trend watch | 12-13 09:30 | $50 | -7.1% | trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after tre |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -47,65 +48,71 @@ Last scan: 10 legit coins, market cold; 434 narrative coins, 0 pass. Topics: chr
 
 ## Events
 
-- 12-13 06:06 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +4.4% 5m, +43% 1h, mcap $228,904: top holders 57%, organic buys 1h $0 (need $4,578, >= sells $0), creator holds 39% of supply
-- 12-13 06:06 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +12.7% 5m, +4% 1h, mcap $54,849: lessons say trend watch buys lose
-- 12-13 06:07 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +5.0% 5m, +43% 1h, mcap $230,692: top holders 58%, organic buys 1h $0 (need $4,614, >= sells $0), creator holds 39% of supply
-- 12-13 06:07 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +3.4% 5m, +-7% 1h, mcap $67,361: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:07 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +7.0% 5m, +7% 1h, mcap $50,307: lessons say trend watch buys lose
-- 12-13 06:08 skip narrative ZEC: story 'zcash' is 30h old (owner: no buys on stories 6h+ old)
-- 12-13 06:08 skip narrative QI: story 'quantum' is 35h old (owner: no buys on stories 6h+ old)
-- 12-13 06:08 scan #673: 11 legit coins, market cold; 488 narrative coins, 3 pass. Topics: christmas, nvidia, trump, bitcoin, gta 6, coinbase
-- 12-13 06:08 lead watch (4 coins): DJT (trump #3, narrative 3/3), TA (trump #3, narrative 2/3), ZEC (zcash #9, narrative 2/3), QI (quantum #15, narrative 2/3)
-- 12-13 06:08 shadow only, fast new: +4% 5m, +2% 1h, 773.7h old: Avengers Doomsday (DOOMSDAY) on 'doctor doom'
-- 12-13 06:08 shadow only (quoted viral) Gods Don't Give Gifts (GODS): linked post quotes a 4,617,993-view post "Today is historic
+- 12-13 09:19 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.9% 5m, +133% 1h, mcap $40,322: top holders 55%, organic buys 1h $56 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:19 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +12.1% 5m, +10% 1h, mcap $1,332: liquidity $232 < $5,000
+- 12-13 09:20 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 10 min ago, named after #1 'christmas'
+- 12-13 09:20 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 10 min ago, named after #1 'christmas'
+- 12-13 09:20 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.0% 5m, +12% 1h, mcap $38,214: lessons say trend watch buys lose
+- 12-13 09:20 skip trend watch #5 'AI wave (artificial intelligence)': Oldest AI Agent (ZK256) narrative 1/3 (linker: Oldest AI agent coin rides AI agent culture wave (0.); +4.1% 5m, +-4% 1h, mcap $164,050: lessons say trend watch buys lose
+- 12-13 09:20 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.6% 5m, +44% 1h, mcap $40,447: top holders 55%, organic buys 1h $56 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:20 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +16.7% 5m, +15% 1h, mcap $1,387: liquidity $237 < $5,000
+- 12-13 09:22 launch watch: GTA6 (GTA) launched 11 min ago, named after #4 'gta 6'
+- 12-13 09:22 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.0% 5m, +44% 1h, mcap $41,025: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:22 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +14.4% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
+- 12-13 09:22 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +2.1% 5m, +34% 1h, mcap $45,762: lessons say trend watch buys lose
+- 12-13 09:23 shadow only (quoted viral) Ryu (リュウ): linked post quotes a 2,072,785-view post "【お願い】
+当該病理解剖施設からの結果については
+必ず公表いたしますので、
+当該施設へのお問合せはご"; mcap $20,356
+- 12-13 09:23 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.2% 5m, +36% 1h, mcap $42,197: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:23 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +14.4% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
+- 12-13 09:23 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +2.1% 5m, +34% 1h, mcap $45,762: lessons say trend watch buys lose
+- 12-13 09:25 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 11 min ago, named after #1 'christmas'
+- 12-13 09:25 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.8% 5m, +27% 1h, mcap $42,797: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:25 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
+- 12-13 09:26 launch watch: Shiny Quantum (SHINYQUA) launched 11 min ago, named after #10 'quant'
+- 12-13 09:26 launch watch: PERFECT RUNNER FOR CHRISTMAS (João) launched 11 min ago, named after #1 'christmas'
+- 12-13 09:26 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.8% 5m, +5% 1h, mcap $37,189: lessons say trend watch buys lose
+- 12-13 09:26 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.5% 5m, +25% 1h, mcap $42,129: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:26 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
+- 12-13 09:26 skip trend watch #5 'grokia': Grokia (Grokia) narrative 1/3 (named after trending topic 'grokia'); +0.7% 5m, +38% 1h, mcap $46,076: lessons say trend watch buys lose
+- 12-13 09:27 coin of the day: 'riemann' (theme 'news: the riemann hypothesis') is now a topic for 48h
+- 12-13 09:27 runner sweep: linked RIEMANN +679% 6h (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded Riemann H); BTC +83% 6h (named after trending topic 'bitcoin'); BITPE +913% 6h (named after trending topic 'bitcoin')
+- 12-13 09:28 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +8.9% 5m, +196% 1h, mcap $28,886: top holders 39%, organic buys 1h $335 (need $1,500, >= sells $261)
+- 12-13 09:28 WATCH trend watch BTC (rule trend watch 1h >= +50%: buy 20% under the peak, live rule): signal at 0.00131712, buy 20% under its peak within 12h - trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after trending topic 'bitcoin'); +8.5% 5m, +90% 1h, mcap $2
+- 12-13 09:28 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +1.8% 5m, +22% 1h, mcap $42,721: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:28 skip trend watch #5 'AI wave (artificial intelligence)': zk256 AI Agent (zk256) narrative 1/3 (linker: AI agent coin rides the AI wave; no named model (0.6); +2.0% 5m, +13% 1h, mcap $1,359: liquidity $237 < $5,000
+- 12-13 09:28 skip fast theme 'justice for punch': パンチ (Punch) +9% in 5m, +-8% in 1h, mcap $1,812,645: lessons say fast / mid ($1-10M) / older news loses
+- 12-13 09:29 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +35.6% 5m, +268% 1h, mcap $35,947: top holders 39%, organic buys 1h $406 (need $1,500, >= sells $289)
+- 12-13 09:29 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.0% 5m, +16% 1h, mcap $43,184: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:30 BUY trend watch BTC $50 at 0.000945134 (impact 2.89%) - trend watch #7 'bitcoin': Bitcoin (BTC) narrative 1/3 (named after trending topic 'bitcoin'); +8.5% 5m, +90% 1h, mcap $27,659 [dip entry: -31% from its peak, -30% vs the signal]
+- 12-13 09:31 shadow only (quoted viral) パンチ (Punch): linked post quotes a 27,411,894-view post "https://youtu.be/sOp_B79pn2s
 
-MPA-approved trailer for first "; mcap $49,921
-- 12-13 06:08 skip viral X post: T-SpaceX (tSpaceX) linked post by @SpaceX 764,147 views / 5,546 likes "[named after] Falcon 9’s first stage lands on LZ-4"; +-1% 5m, +0% 1h, mcap $639,348: mint authority on, freeze authority on, organic buys 1h $0 (need $12,787, >= sells $0), momentum (5m -1%, net buyers 25, 1h +0%)
-- 12-13 06:09 runner sweep: linked Grokia +33% 6h (named after trending topic 'grokia')
-- 12-13 06:09 skip trend watch Grokia: story 'grokia' is 13h old (owner: no buys on stories 6h+ old)
-- 12-13 06:09 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +6.1% 5m, +44% 1h, mcap $234,131: top holders 58%, organic buys 1h $0 (need $4,683, >= sells $0), creator holds 39% of supply
-- 12-13 06:09 skip trend watch #15 'quantum': Qased Network (QSD) narrative 1/3 (linker: Site describes itself as a post-quantum Layer-1 netw); +7.1% 5m, +-22% 1h, mcap $46,659: lessons say trend watch buys lose
-- 12-13 06:09 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +4.5% 5m, +-6% 1h, mcap $68,079: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:10 launch watch: TRUMP COIN (TRUMP) launched 10 min ago, named after #3 'trump'
-- 12-13 06:10 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +5.4% 5m, +45% 1h, mcap $236,168: top holders 58%, organic buys 1h $0 (need $4,723, >= sells $0), creator holds 39% of supply
-- 12-13 06:10 skip trend watch #15 'quantum': Qased Network (QSD) narrative 1/3 (linker: Site describes itself as a post-quantum Layer-1 netw); +6.6% 5m, +-14% 1h, mcap $46,422: lessons say trend watch buys lose
-- 12-13 06:10 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +12.4% 5m, +-3% 1h, mcap $69,343: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:11 pulse: new topic 'kingdom hearts' (google news, youtube trending; fading)
-- 12-13 06:11 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
-- 12-13 06:11 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +4.3% 5m, +47% 1h, mcap $239,368: top holders 58%, organic buys 1h $0 (need $4,787, >= sells $0), creator holds 39% of supply
-- 12-13 06:11 skip trend watch #15 'quantum': Qased Network (QSD) narrative 1/3 (linker: Site describes itself as a post-quantum Layer-1 netw); +4.2% 5m, +1% 1h, mcap $47,020: lessons say trend watch buys lose
-- 12-13 06:11 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +8.7% 5m, +-2% 1h, mcap $70,500: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:13 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +3.8% 5m, +48% 1h, mcap $240,715: top holders 58%, organic buys 1h $0 (need $4,814, >= sells $0), creator holds 39% of supply
-- 12-13 06:13 skip trend watch #15 'quantum': Qased Network (QSD) narrative 1/3 (linker: Site describes itself as a post-quantum Layer-1 netw); +4.2% 5m, +1% 1h, mcap $47,020: lessons say trend watch buys lose
-- 12-13 06:13 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +5.7% 5m, +-0% 1h, mcap $71,516: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:14 skip viral X post: OpenAmika (Amika) linked post by @MekaHimeAI 201,079 views / 5,017 likes "We spent the last 11 months developing an AI waifu and she i"; +1% 5m, +3% 1h, mcap $11,768: organic buys 1h $0 (need $1,500, >= sells $0), post is 38 days old (not news now)
-- 12-13 06:14 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +3.6% 5m, +47% 1h, mcap $244,434: top holders 58%, organic buys 1h $0 (need $4,889, >= sells $0), creator holds 39% of supply
-- 12-13 06:14 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +6.8% 5m, +-12% 1h, mcap $77,551: lessons say trend watch buys lose
-- 12-13 06:14 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +5.9% 5m, +0% 1h, mcap $72,124: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:16 shadow only, fast new: +14% 5m, +-21% 1h, 31.8h old: ai18z FDN [Personal AI assistant chatbot; rides the AI wave] (ai18z) on 'AI wave (artificial intelligence)'
-- 12-13 06:16 skip trend watch #5 'grand theft': Official Grand Theft Auto VI (GTAVI) narrative 1/3 (named after trending topic 'grand theft'); +3.4% 5m, +46% 1h, mcap $246,128: top holders 57%, organic buys 1h $0 (need $4,923, >= sells $0), creator holds 39% of supply
-- 12-13 06:16 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +7.9% 5m, +-10% 1h, mcap $78,502: lessons say trend watch buys lose
-- 12-13 06:16 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +5.9% 5m, +0% 1h, mcap $72,124: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:17 shadow only, fast new: +4% 5m, +-13% 1h, 45.2h old: Remember Punch (PUNCH) on 'punch'
-- 12-13 06:17 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +5.6% 5m, +-3% 1h, mcap $79,570: lessons say trend watch buys lose
-- 12-13 06:17 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site and launch post center on Bitcoin's post-quantu); +5.9% 5m, +0% 1h, mcap $72,124: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-13 06:19 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +4.4% 5m, +-4% 1h, mcap $78,895: lessons say trend watch buys lose
-- 12-13 06:20 skip viral X post: The Prompter (xQc) linked post by @poteto 9,705,746 views / 75,690 likes "generational prompter"; +11% 5m, +0% 1h, mcap $107,665: viral lessons: these conditions lose
-- 12-13 06:20 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +4.4% 5m, +-17% 1h, mcap $52,261: lessons say trend watch buys lose
-- 12-13 06:21 skip top story #3 'trump': Trump Accounts (TA) narrative 2/3 (Named after Trump's savings-account program, a direct financ); +3.8% 5m, +-3% 1h, mcap $243,217: lessons say top story buys lose
-- 12-13 06:23 shadow only, fast new: +8% 5m, +9% 1h, 25.5h old: The Bitcoin Bull (ADAM) on 'bitcoin'
-- 12-13 06:23 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +6.1% 5m, +-20% 1h, mcap $50,650: lessons say trend watch buys lose
-- 12-13 06:24 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +5.4% 5m, +-22% 1h, mcap $50,189: lessons say trend watch buys lose
-- 12-13 06:26 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +-2% 5m, +2% 1h, mcap $425,070: momentum (5m -2%, net buyers 2, 1h +2%), post is 445 days old (not news now)
-- 12-13 06:26 launch watch: ビットコイン (BITCOIN) launched 11 min ago, named after #4 'bitcoin'
-- 12-13 06:26 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +12.4% 5m, +-50% 1h, mcap $43,910: lessons say trend watch buys lose
-- 12-13 06:27 skip top story #3 'trump': Trump Accounts (TA) narrative 2/3 (Named after Trump's savings-account program, a direct financ); +5.2% 5m, +3% 1h, mcap $255,402: lessons say top story buys lose
-- 12-13 06:27 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +25.6% 5m, +-53% 1h, mcap $37,013: lessons say trend watch buys lose
-- 12-13 06:28 pulse: new topic 'nicky hilton' (entertainment news, google news; rising)
-- 12-13 06:29 runner sweep: linked QTC +1087% 6h (named after trending topic 'quantum'); CALYPSO +650% 6h (named after trending topic 'calypso')
-- 12-13 06:29 skip top story #3 'trump': Trump Accounts (TA) narrative 2/3 (Named after Trump's savings-account program, a direct financ); +5.0% 5m, +1% 1h, mcap $254,368: lessons say top story buys lose
-- 12-13 06:32 scan #674: 10 legit coins, market cold; 434 narrative coins, 0 pass. Topics: christmas, nvidia, trump, bitcoin, gta 6, jensen
-- 12-13 06:32 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +4.9% 5m, +-47% 1h, mcap $39,160: lessons say trend watch buys lose
-- 12-13 06:33 skip trend watch #5 'christmas': Jewdolph the Red-Nosed Nigdeer (JEWDOLPH) narrative 1/3 (linker: Pun on Rudolph the Red-Nosed Reindeer, a Christmas c); +5.4% 5m, +-20% 1h, mcap $49,691: lessons say trend watch buys lose
-- 12-13 06:35 shadow only, fast new: +8% 5m, +6% 1h, 79.3h old: Quantum Pepe (QEPE) on 'quantum'
-- 12-13 06:35 skip trend watch #15 'quantum': Qased Network (QSD) narrative 1/3 (linker: Site describes itself as a post-quantum Layer-1 netw); +3.4% 5m, +2% 1h, mcap $42,421: lessons say trend watch buys lose
+【お知らせ】
+市川市動植物園で飼育されて"; mcap $194,834
+- 12-13 09:31 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +2.0% 5m, +10% 1h, mcap $43,299: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:32 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +3.2% 5m, +-4% 1h, mcap $34,385: lessons say trend watch buys lose
+- 12-13 09:32 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +6.3% 5m, +17% 1h, mcap $44,592: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:34 skip narrative QEPE: story 'quantum' is 38h old (owner: no buys on stories 6h+ old)
+- 12-13 09:34 scan #682: 8 legit coins, market cold; 549 narrative coins, 2 pass. Topics: trump, nvidia, hyperliquid, satoshi, gta 6, chainlink
+- 12-13 09:34 lead watch (2 coins): ZEC (zcash #9, narrative 2/3), QEPE (quantum #13, narrative 2/3)
+- 12-13 09:34 shadow only, fast new: +5% 5m, +-7% 1h, 250.5h old: Justice for Liang Jie Cai [24 news articles in 72h: What we know about New York subway killing of chef Liang Jie Cai - BBC] (LIANG) on 'news: justice for liang jie cai'
+- 12-13 09:34 skip trend watch #5 'fatcoin': Fatcoin (Fatcoin) narrative 1/3 (named after trending topic 'fatcoin'); +7.7% 5m, +-7% 1h, mcap $34,385: lessons say trend watch buys lose
+- 12-13 09:34 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.9% 5m, +5% 1h, mcap $44,634: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:35 pulse: new topic 'mick jagger' (entertainment news, x trends; fading)
+- 12-13 09:35 pulse: new topic 'method taxi' (entertainment news, google news; rising)
+- 12-13 09:35 pulse: new topic 'snl' monologue' (entertainment news, google news; rising)
+- 12-13 09:35 pulse: new topic 'dave keuning' (entertainment news, google news; fading)
+- 12-13 09:35 pulse: new topic 'killers dave' (entertainment news, google news; noise)
+- 12-13 09:35 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
+- 12-13 09:35 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +3.5% 5m, +4% 1h, mcap $45,184: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:35 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +18.4% 5m, +-10% 1h, mcap $211,673: lessons say trend watch buys lose
+- 12-13 09:37 launch watch: TRUMP (TRUMP) launched 11 min ago, named after #1 'trump'
+- 12-13 09:37 skip trend watch #5 'news: the riemann hypothesis': The Riemann Hypothesis (RIEMANN) narrative 1/3 (5 news articles in 72h on 'The Riemann Hypothesis': Upgraded); +1.8% 5m, +251% 1h, mcap $34,187: top holders 39%, organic buys 1h $406 (need $1,500, >= sells $379)
+- 12-13 09:37 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +4.4% 5m, +-2% 1h, mcap $46,395: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:37 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +17.5% 5m, +-10% 1h, mcap $209,207: lessons say trend watch buys lose
+- 12-13 09:38 skip viral X post: ウニちゃん (Uni) linked post by @oTFd9eAltT2684 273,891 views / 13,204 likes "デグーがウンチ投げる瞬間が撮れた
+どおりで変なところに落ちてる訳だ
+#デグー"; +-1% 5m, +1645% 1h, mcap $63,769: organic buys 1h $345 (need $1,500, >= sells $287), momentum (5m -1%, net buyers 273, 1h +1645%)
+- 12-13 09:38 skip trend watch #5 'news: super saiyan': Super Saiyan (DragonBall) narrative 1/3 (4 news articles in 72h on 'Super Saiyan': Goku's Super Saiya); +5.2% 5m, +-11% 1h, mcap $46,673: top holders 55%, organic buys 1h $28 (need $1,500, >= sells $86), creator holds 27% of supply
+- 12-13 09:38 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +15.1% 5m, +-4% 1h, mcap $207,043: lessons say trend watch buys lose
