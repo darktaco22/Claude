@@ -1,43 +1,43 @@
 {
  "source_weights": {
-  "bluesky": 1.25,
-  "entertainment news": 0.75,
-  "google news": 1.25,
-  "wikipedia": 0.75,
-  "wikipedia spike": 0.75,
-  "x trends": 0.75,
-  "apewisdom": 0.831,
-  "coingecko": 1.25,
-  "hacker news": 1.25,
-  "telegram": 1.25,
-  "google trends": 1.25,
-  "polymarket": 1.25,
-  "4chan /biz/": 1.25,
-  "news": 1.25,
-  "gaming news": 0.75,
-  "mastodon": 1.25,
-  "coinmarketcap search": 1.25,
-  "stocktwits": 1.25,
-  "lemmy": 1.25,
-  "youtube trending": 0.99,
-  "scheduled event": 1.25,
-  "tiktok": 1.25,
-  "spotify": 1.25,
-  "yahoo trending": 1.25,
-  "know your meme": 1.25,
-  "runner words": 1.25
+  "bluesky": 1.5,
+  "entertainment news": 0.5,
+  "google news": 1.402,
+  "wikipedia": 0.5,
+  "wikipedia spike": 0.5,
+  "x trends": 0.518,
+  "apewisdom": 1.081,
+  "coingecko": 1.291,
+  "hacker news": 1.5,
+  "telegram": 1.343,
+  "google trends": 1.45,
+  "polymarket": 1.265,
+  "4chan /biz/": 1.261,
+  "news": 1.363,
+  "gaming news": 0.5,
+  "mastodon": 1.218,
+  "coinmarketcap search": 1.5,
+  "stocktwits": 1.5,
+  "lemmy": 1.5,
+  "youtube trending": 0.804,
+  "scheduled event": 1.5,
+  "tiktok": 1.216,
+  "spotify": 1.5,
+  "yahoo trending": 1.5,
+  "know your meme": 1.5,
+  "runner words": 1.5
  },
  "runner_words": {
-  "marvin": {
-   "n": 2,
-   "added": 1797048814
-  },
   "martian": {
    "n": 2,
-   "added": 1797048814
+   "added": 1797121982
+  },
+  "marvin": {
+   "n": 2,
+   "added": 1797121982
   }
  },
- "updated": 1797048814,
- "matched_30d": 16,
- "runners_30d": 47
+ "updated": 1797121982,
+ "matched_30d": 17,
+ "runners_30d": 51
 }
