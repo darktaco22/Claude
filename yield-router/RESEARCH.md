@@ -4962,3 +4962,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'Today so far' column to the ledger table.
 - Operator $856.42 (lead story 'nvidia' -> NVDA-USDC; hedged fee farm in ANT pools; SOL zone short open at 57.61 vs entry 65.21, stop
   69.45). Berkshire: out since 12-02. Watchdog: tracker ran 15:11, no dispatch. No errors in the trader log.
+
+## 2026-12-13 audit 16:48
+- audit.py: no issues. Trader running (relaunched 15:40 after its 2h chunk, exit 3 as designed); tracker ran 16:25, no dispatch. Last 300
+  events and the trader log: no errors.
+- Code since 13:48: book_ledger.py 'Today so far' column (display only; tested on the ledger: per-book values, and the tracker's 16:00
+  status.md renders it). Checked the re-buy block on today's BTC meme: same mint stopped 09:41 and 15:05, so it is now blocked for 24h
+  (blocked_rebuy: two stop-losses in 24h). Clean, no $ impact.
