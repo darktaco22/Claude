@@ -4698,3 +4698,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   pace (0.37%/day vs 0.17%): on $632 the 4h payback is ~$0.21 vs a ~$2.5 switch, so pay_h=4 keeps it (12-08 churn rule); the pool pace
   log replay at 2 days will test a sustained-spike switch.
 
+## 2026-12-13 04:02 trend-watch partial resume: 10-trade review
+- Rule (12-11 12:37): trend-watch signals with the coin up >= +50% in 1h buy 20% under the peak (-25 / half +25 / rest +50 / 24h).
+- 10 real trades: 5 won, +$7.85 on ~$50 each (first 5 -$12.56, last 5 +$20.41). Wins COT +$21.46, NOVA +$21.49, Punch +$11.40, Pablo +$5.97,
+  ASI +$5.75; losses Fatcoin -$15.65 (bought 03:40, stopped 04:02), BCAT -$15.97, SWARM -$12.86, Washington -$11.57, CALYPSO -$2.17.
+- The two worst stops filled at -31% / -32% (Fatcoin, BCAT: both +200%+ in the hour at the signal); COT (+287%) won, so no 1h cap is
+  supported by 10 trades. KEPT; re-review at 20 trades or 12-16.
+
