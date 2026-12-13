@@ -4914,4 +4914,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Google News answer made chain_news write an empty story list with a fresh time, so the Solana-news topic was blank for 2h. Fixed: a failed
   fetch keeps the last stories (they still expire at 6h) and retries after 20 min. Tested on a scratch cache: failed fetch -> old stories
   kept, one fetch attempt; real fetch -> 4 stories from 23 headlines. $ impact: none so far (no failed fetch yet); it protects the links
-  the 11:03 lab added. Trader restarted 13:50.
+  the 11:03 lab added. Trader restarted 13:49.
