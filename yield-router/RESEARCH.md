@@ -4710,3 +4710,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   name filter for slurs. A test filter on 1,979 logged coin names would block 19, including the owner's own NIO ('Nigga Its Over'), plus
   NWB, CNT, 'Niggers', HITLER and several 'Retard...' coins. Because NIO is the owner's chosen coin, no filter was added; asked the owner.
 
+## 2026-12-13 audit 04:48
+- Watchdogs fine (trader running; tracker ran 04:10). audit.py: no issues. Last 300 events and status.md: no errors.
+- Review of the day's code (COMMON market/promo words, theme_linker._unshared, _story_fits, big_post): 3 small bugs in the 03:33 big-account
+  change, all bookkeeping, no money lost (no big-account shadow had been added yet): (1) shadow_room: 'big account' shadows passed the
+  viral room's check but were counted in the 'other' room, so they could crowd out fast-watch shadows; the viral room now counts
+  viral / breaking / big account together. (2) decisions.narrative filed kind 'big account' under 'no topic'; now 'big-account post'.
+  (3) shadow.py's tag report now shows the 'big' tag. Tested with a small harness; trader restarted 04:49.
+- Fatcoin's stop filled at -31% (stop -25%), BCAT's at -32%: no price path recorded, so it cannot be told apart from a fast gap between
+  30 s checks; no evidence of a code fault.
+

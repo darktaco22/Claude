@@ -444,8 +444,9 @@ def shadow_room(kind, extra=0, themed=True):
     if kind in YOUNG:      # cycle 12-09 12:33: young-coin shadows have their own room (40 filled in 1.5h and took the shared room to 145/150);
         yo = [x for x in SH.values() if x.get('kind') in YOUNG]          # unthemed ones (control) <= 15 so themed coins, the buyable ones, get in
         return len(yo) < SHADOW_CAP['young'] and (themed or sum(1 for x in yo if not (x.get('tags') or {}).get('themed')) < 15)
-    v = kind in ('viral', 'breaking')
-    return sum(1 for x in SH.values() if (x.get('kind') in ('viral', 'breaking')) == v and x.get('kind') not in YOUNG) < SHADOW_CAP['viral' if v else 'other'] + extra
+    VK = ('viral', 'breaking', 'big account')   # audit 12-13 04:48: 'big account' shadows (cycle 03:33) passed the viral room's check but
+    v = kind in VK                                  # were counted in the 'other' room, where they could crowd out fast-watch shadows
+    return sum(1 for x in SH.values() if (x.get('kind') in VK) == v and x.get('kind') not in YOUNG) < SHADOW_CAP['viral' if v else 'other'] + extra
 FAST = dict(slots=3, usd=50, min_5m=8.0, max_1h=150.0, min_liq=5e4, max_top=35.0, stop=-0.20, trail=0.10, max_h=24)
 # Owner 12-02: "take more risk on low caps as soon as it sees news. Lower caps' organic volume is dramatically different than
 # something above $100k-1M, so keep that in account if the safety is flagging." Coins under $1M mcap with a trending-topic
