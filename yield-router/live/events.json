@@ -1,25 +1,15 @@
 {
- "t": 1797176860.096804,
+ "t": 1797188208.8317947,
  "events": [
   {
-   "topic": "Arsenal vs Bournemouth",
-   "event": "Premier League match at Emirates Stadium",
+   "topic": "Eagles vs. Colts",
+   "event": "NFL Week 14 game at Lincoln Financial Field",
    "date": "2026-12-13"
   },
   {
-   "topic": "Brighton vs Everton",
-   "event": "Premier League match at Amex Stadium",
-   "date": "2026-12-13"
-  },
-  {
-   "topic": "Eagles vs Colts",
-   "event": "NFL Week 14 game",
-   "date": "2026-12-13"
-  },
-  {
-   "topic": "Christmas Day",
-   "event": "Christmas holiday",
-   "date": "2026-12-25"
+   "topic": "Carolyn Crayton",
+   "event": "Celebration of life at Vineville United Methodist Church",
+   "date": "2026-12-18"
   }
  ]
 }
