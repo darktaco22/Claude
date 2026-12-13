@@ -4705,3 +4705,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - The two worst stops filled at -31% / -32% (Fatcoin, BCAT: both +200%+ in the hour at the signal); COT (+287%) won, so no 1h cap is
   supported by 10 trades. KEPT; re-review at 20 trades or 12-16.
 
+## 2026-12-13 04:11 note: slur names (no change, owner to decide)
+- The sweep made 'jewdolph' a coin of the day: 'Jewdolph the Red-Nosed Nigdeer' +1,151% (linker: Rudolph pun -> christmas). There is no
+  name filter for slurs. A test filter on 1,979 logged coin names would block 19, including the owner's own NIO ('Nigga Its Over'), plus
+  NWB, CNT, 'Niggers', HITLER and several 'Retard...' coins. Because NIO is the owner's chosen coin, no filter was added; asked the owner.
+
