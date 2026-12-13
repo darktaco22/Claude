@@ -164,11 +164,44 @@ def profile(mint, name='', sym='', links=()):
         except Exception: _PROF = {}                                     # dropped on load (the tracker's copy brought 5 back after the
         # 12:34 purge, and a longer cached profile beats a clean refetch for 24h)
     c = _PROF.get(mint)
-    if c and ' ; ' in c['p'] and time.time() - c['t'] < 6 * 3600: return c['p']
+    if c and ' ; ' in c['p'] and time.time() - c['t'] < 6 * 3600: return _unshared(c['p'])
     p = _profile_fetch(mint, name, sym, links)
-    if c and time.time() - c['t'] < 24 * 3600 and len(c['p']) > len(p): return c['p']
+    if c and time.time() - c['t'] < 24 * 3600 and len(c['p']) > len(p): return _unshared(c['p'])
     _PROF[mint] = dict(t=time.time(), p=p)
-    return p
+    return _unshared(p)
+
+
+_SHARED = [0.0, {}]
+
+
+def _unshared(p):
+    """Cycle 12-13 00:33: a site text that 3+ coins with DIFFERENT names share is a launchpad or platform page, not the coin's own
+    words. Etchy's 'The first fully Bitcoin-native launchpad on Solana ... cash out in BTC' is the site of every coin launched there
+    (9 cached: OP_CAT, Honey Badger, sats, RTAIL, ...); RTAIL ($TAIL, +8,782%) had nothing else and was linked to 'bitcoin' as a
+    coin of the day (12-13 00:19), ETCHY the same in the 23:03 false-link test. Same for Heartbeat (10), Cloudflare 'Just a moment'
+    (12), Vercel checkpoint (8), YouTube's loader script (3). Copies of one story sharing a news page keep it (same name: Starknet x3,
+    Python / The Python share a word). The raw text stays in the cache; only what the linker reads changes."""
+    if ' ; site: ' not in p: return p
+    now_ = time.time()
+    if now_ - _SHARED[0] > 600:
+        idx = {}
+        for k, v in list(_PROF.items()):
+            pp = v.get('p', '') if isinstance(v, dict) else ''
+            nm = pp.split(' ; ')[0]
+            for part in pp.split(' ; ')[1:]:
+                if part.startswith('site: '): idx.setdefault(part[6:86].lower(), {})[k] = nm
+        _SHARED[0], _SHARED[1] = now_, idx
+    out = []
+    for part in p.split(' ; '):
+        if part.startswith('site: '):
+            names = set(_SHARED[1].get(part[6:86].lower(), {}).values()) | {p.split(' ; ')[0]}
+            words = [set(re.findall(r'[a-z]{4,}', re.sub(r'\(\$[^)]*\)', '', n.lower()))) for n in names]
+            common_ = set.intersection(*words) if words else set()
+            shared_w = any(sum(w in ws for ws in words) * 2 >= len(words) for w in set().union(*words)) if words else False
+            if len(names) >= 3 and not common_ and not shared_w: continue   # dropped, not annotated: a note ('not this coin's own
+            # words') made the model cautious on the coin's other text in the A/B (Vice City Narcos lost its GTA 6 link)
+        out.append(part)
+    return ' ; '.join(out)
 
 
 def _save_profiles():

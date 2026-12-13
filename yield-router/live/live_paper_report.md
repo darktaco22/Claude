@@ -1,20 +1,20 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 265.3 h. Updated 12-12 21:35 UTC.
+Started 12-01 20:14 UTC, running 268.4 h. Updated 12-13 00:38 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $1,008.16, P&L +8.16 (+0.8%), closed trades since 8 ($-11.39).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $1,020.82, P&L +20.82 (+2.1%), closed trades since 9 ($+10.10).
 
-**Value $1,008.16** (lifetime P&L -191.01 net of $199 net deposits): working $920.51, banked $34.96, 1 open, lending interest $0.85, vault $589 (gain $+8.83, fees $4.29). Closed trades 150, won 57 (38%), realized $-190.12.
-Market: SOL $57.95 vs 20-day avg $66.23 (DOWN); memecoins trending in 48h: 0 (none)
-Last scan: 10 legit coins, market cold; 422 narrative coins, 2 pass. Topics: nvidia, gta 6, satoshi, trump, coinbase, ledger, chelsea, anthony, lethal weapon, bitcoin
+**Value $1,020.82** (lifetime P&L -178.35 net of $199 net deposits): working $869.84, banked $56.45, 2 open, lending interest $0.85, vault $589 (gain $+8.99, fees $4.29). Closed trades 151, won 58 (38%), realized $-168.63.
+Market: SOL $57.52 vs 20-day avg $66.07 (DOWN); memecoins trending in 48h: 0 (none)
+Last scan: 13 legit coins, market cold; 590 narrative coins, 1 pass. Topics: nvidia, satoshi, trump, coinbase, ledger, bitcoin, gta 6, lethal weapon, pons, zcash
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| LIANG | narrative | 12-12 20:58 | $51 | +3.4% | topic 'jacky liang' (name) [dip entry: -20% from its peak, -16% vs the |
+| LIANG | narrative | 12-12 20:58 | $51 | -13.3% | topic 'jacky liang' (name) [dip entry: -20% from its peak, -16% vs the |
+| NIO | nio | 12-12 23:14 | $51 | -0.7% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.1% in 15 min ($57. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| VAULT | trend watch | 0.83h | $+11.99 | trailing stop +35% |
 | UEI | trend watch | 0.46h | $-9.07 | stop-loss -20% |
 | PsyopAnime | lowcap | 6.56h | $-16.22 | stop-loss -30% |
 | UEI | trend watch | 0.76h | $-8.88 | stop-loss -21% |
@@ -44,66 +44,67 @@ Last scan: 10 legit coins, market cold; 422 narrative coins, 2 pass. Topics: nvi
 | COT | trend watch | 0.06h | $+21.46 | +53% second target |
 | Pablo | trend watch | 1.79h | $+5.97 | stop at entry |
 | SWARM | trend watch | 0.21h | $-12.86 | stop-loss -25% |
+| NOVA | trend watch | 1.47h | $+21.49 | +58% second target |
 
 ## Events
 
-- 12-12 21:19 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +2.9% 5m, +99% 1h, mcap $32,573: lessons say trend watch buys lose
-- 12-12 21:20 shadow only, fast new: +5% 5m, +1% 1h, 641.6h old: Marvin The Martian [Coin is Elon Musk's dog Marvin, per its own site and launch post] (Marvin) on 'elon musk'
-- 12-12 21:20 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +6.4% 5m, +107% 1h, mcap $16,909: liquidity $4,331 < $5,000
-- 12-12 21:20 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +8.5% 5m, +4% 1h, mcap $23,283: lessons say trend watch buys lose
-- 12-12 21:20 skip trend watch #5 'viral story: @xQc': rageprompt (RAGEPROMPT) narrative 1/3 (links @xQc's viral post (655,704 views) "Just got done evapo); +19.7% 5m, +9% 1h, mcap $188,289: lessons say trend watch buys lose
-- 12-12 21:22 launch watch: JENSEN HUANG ($JENSEN) launched 10 min ago, named after #1 'nvidia'
-- 12-12 21:22 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Name echoes 'AI slop' meme, an AI culture meme (0.60); +10.5% 5m, +40% 1h, mcap $72,339: organic buys 1h $29 (need $1,500, >= sells $198)
-- 12-12 21:22 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +18.2% 5m, +287% 1h, mcap $20,804: liquidity $4,579 < $5,000
-- 12-12 21:23 pulse: new topic 'janet jackson' (entertainment news, google news; noise)
-- 12-12 21:23 launch watch: GTA VI: Preload ($PRELOAD) launched 11 min ago, named after #6 'gta 6'
-- 12-12 21:23 launch watch: One Dollar Trump (1TRUMP) launched 10 min ago, named after #3 'trump'
-- 12-12 21:23 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Name echoes 'AI slop' meme, an AI culture meme (0.60); +25.0% 5m, +50% 1h, mcap $78,870: organic buys 1h $29 (need $1,577, >= sells $198)
-- 12-12 21:23 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +7.2% 5m, +261% 1h, mcap $19,227: liquidity $4,589 < $5,000
-- 12-12 21:25 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #3 'trump'
-- 12-12 21:25 launch watch: JENSEN HUANG ($JENSEN) launched 10 min ago, named after #1 'nvidia'
-- 12-12 21:25 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Name echoes 'AI slop' meme, an AI culture meme (0.60); +22.8% 5m, +49% 1h, mcap $77,836: organic buys 1h $29 (need $1,557, >= sells $198)
-- 12-12 21:25 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +16.3% 5m, +263% 1h, mcap $19,673: liquidity $4,597 < $5,000
-- 12-12 21:25 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +3.5% 5m, +4% 1h, mcap $23,047: lessons say trend watch buys lose
-- 12-12 21:26 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #3 'trump'
-- 12-12 21:26 launch watch: FrankToshi Nakamoto (FTN) launched 10 min ago, named after #2 'satoshi'
-- 12-12 21:26 skip trend watch #5 'AI wave (artificial intelligence)': slopcannon (slopcannon) narrative 1/3 (linker: Name echoes 'AI slop' meme, an AI culture meme (0.60); +1.7% 5m, +37% 1h, mcap $73,152: organic buys 1h $31 (need $1,500, >= sells $198)
-- 12-12 21:26 skip trend watch #5 'news: big chungus': Big Chungus (CHUNGUS) narrative 1/3 (4 news articles in 72h on 'Big Chungus': Chicago Bears Runni); +1.7% 5m, +112% 1h, mcap $42,846: organic buys 1h $857 (need $1,500, >= sells $53)
-- 12-12 21:28 pulse: new topic 'keuning's brentwood' (entertainment news, google news; rising)
-- 12-12 21:28 pulse: new topic 'dave keuning's' (entertainment news, google news; rising)
-- 12-12 21:28 launch watch: One Dollar Trump (1TRUMP) launched 11 min ago, named after #3 'trump'
-- 12-12 21:28 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +0.9% 5m, +226% 1h, mcap $19,407: liquidity $4,735 < $5,000
-- 12-12 21:28 skip trend watch #5 'viral story: @xQc': rageprompt (RAGEPROMPT) narrative 1/3 (links @xQc's viral post (655,704 views) "Just got done evapo); +4.4% 5m, +-18% 1h, mcap $156,571: lessons say trend watch buys lose
-- 12-12 21:29 skip trend watch #5 'news: big chungus': Big Chungus (CHUNGUS) narrative 1/3 (4 news articles in 72h on 'Big Chungus': Chicago Bears Runni); +0.9% 5m, +124% 1h, mcap $41,882: organic buys 1h $857 (need $1,500, >= sells $53)
-- 12-12 21:29 skip trend watch #5 'year-end memes of 2026': Moe (モエ) narrative 1/3 (linker: Moe is Punch the monkey's friend; Punch is a listed ); +5.8% 5m, +-23% 1h, mcap $23,039: liquidity $4,635 < $5,000
-- 12-12 21:29 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +4.3% 5m, +56% 1h, mcap $31,966: lessons say trend watch buys lose
-- 12-12 21:30 skip narrative ZEC: story 'zcash' is 22h old (owner: no buys on stories 6h+ old)
-- 12-12 21:30 scan #651: 10 legit coins, market cold; 422 narrative coins, 2 pass. Topics: nvidia, gta 6, satoshi, trump, coinbase, ledger
-- 12-12 21:30 lead watch (3 coins): GATO (gta 6 #2, narrative 2/3), ZEC (zcash #11, narrative 2/3), CALYPSO (anthropic #15, narrative 2/3)
-- 12-12 21:30 skip viral X post: Justice For David Alston (David) linked post by @CollinRugg 1,884,764 views / 12,464 likes "NEW: 21-year-old David Alston has been identified as the vic"; +-1% 5m, +12% 1h, mcap $16,332: momentum (5m -1%, net buyers 5, 1h +12%)
-- 12-12 21:30 skip trend watch #5 'news: big chungus': Big Chungus (CHUNGUS) narrative 1/3 (4 news articles in 72h on 'Big Chungus': Chicago Bears Runni); +1.5% 5m, +118% 1h, mcap $42,171: organic buys 1h $857 (need $1,500, >= sells $53)
-- 12-12 21:30 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +0.9% 5m, +6% 1h, mcap $23,306: lessons say trend watch buys lose
-- 12-12 21:30 skip trend watch #5 'year-end memes of 2026': Moe (モエ) narrative 1/3 (linker: Moe is Punch the monkey's friend; Punch is a listed ); +8.9% 5m, +-27% 1h, mcap $23,334: liquidity $4,641 < $5,000
-- 12-12 21:30 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +6.0% 5m, +53% 1h, mcap $32,023: lessons say trend watch buys lose
-- 12-12 21:31 pulse: new topic 'nicky hilton's' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'commentary nicky' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'keuning's brentwood' (entertainment news, google news; rising)
-- 12-12 21:31 pulse: new topic 'dave keuning's' (entertainment news, google news; rising)
-- 12-12 21:31 pulse: new topic 'leong dies' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'dies lethal' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'ted twinkie-loving' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'twinkie-loving pal' (entertainment news, google news; noise)
-- 12-12 21:31 pulse: new topic 'jacky liang' (entertainment news, google news; fading)
-- 12-12 21:31 pulse: new topic 'luigi mangione' (entertainment news, google news; noise)
-- 12-12 21:32 skip trend watch #5 'news: big chungus': Big Chungus (CHUNGUS) narrative 1/3 (4 news articles in 72h on 'Big Chungus': Chicago Bears Runni); +4.2% 5m, +129% 1h, mcap $41,243: organic buys 1h $857 (need $1,500, >= sells $53)
-- 12-12 21:32 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +0.8% 5m, +6% 1h, mcap $23,306: lessons say trend watch buys lose
-- 12-12 21:32 skip trend watch #5 'year-end memes of 2026': Moe (モエ) narrative 1/3 (linker: Moe is Punch the monkey's friend; Punch is a listed ); +6.3% 5m, +-30% 1h, mcap $22,591: liquidity $4,595 < $5,000
-- 12-12 21:32 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +3.8% 5m, +40% 1h, mcap $31,050: lessons say trend watch buys lose
-- 12-12 21:33 skip trend watch #5 'news: big chungus': Big Chungus (CHUNGUS) narrative 1/3 (4 news articles in 72h on 'Big Chungus': Chicago Bears Runni); +4.7% 5m, +135% 1h, mcap $42,138: organic buys 1h $857 (need $1,500, >= sells $53)
-- 12-12 21:33 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +3.3% 5m, +1% 1h, mcap $22,970: lessons say trend watch buys lose
-- 12-12 21:33 skip trend watch #5 'year-end memes of 2026': Moe (モエ) narrative 1/3 (linker: Moe is Punch the monkey's friend; Punch is a listed ); +8.7% 5m, +-19% 1h, mcap $25,039: liquidity $4,926 < $5,000
-- 12-12 21:33 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +7.5% 5m, +52% 1h, mcap $34,381: lessons say trend watch buys lose
-- 12-12 21:35 skip trend watch #5 'news: openrouter': TOKEN (TOKEN) narrative 1/3 (linker: its own post's story 'OpenRouter': 6 articles in 72h); +24.9% 5m, +90% 1h, mcap $19,507: liquidity $4,617 < $5,000
-- 12-12 21:35 skip trend watch #5 'crypto market wave': bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins coin (bnbxrpsolanatronhyperliquidzcashbchchainlinkcardanostellarnearandallstablecoins) narrative 1/3 (linker: Name is a basket of major coins, including hyperliqu); +9.4% 5m, +11% 1h, mcap $24,359: lessons say trend watch buys lose
-- 12-12 21:35 skip trend watch #5 'year-end memes of 2026': Moe (モエ) narrative 1/3 (linker: Moe is Punch the monkey's friend; Punch is a listed ); +16.5% 5m, +-12% 1h, mcap $27,188: lessons say trend watch buys lose
-- 12-12 21:35 skip trend watch #5 'viral story: @SteveKBark': form-from-motion (FFM) narrative 1/3 (links @SteveKBark's viral post (7,167,273 views) "This is wi); +3.3% 5m, +49% 1h, mcap $32,743: lessons say trend watch buys lose
+- 12-13 00:20 skip viral X post: rageprompt (RAGEPROMPT) linked post by @xQc 1,059,694 views / 40,881 likes "Just got done evaporating the rest of my tokens, tomorrow we"; +17% 5m, +34% 1h, mcap $128,535: viral lessons: these conditions lose
+- 12-13 00:20 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +12.5% 5m, +62% 1h, mcap $31,840: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:20 skip trend watch #10 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +0.2% 5m, +27% 1h, mcap $5,562: liquidity $4,426 < $5,000
+- 12-13 00:20 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +19.5% 5m, +36% 1h, mcap $130,759: lessons say trend watch buys lose
+- 12-13 00:20 skip trend watch #5 'viral story: @0xCodila': All Uncensored AI (AUAI) narrative 1/3 (links @0xCodila's viral post (4,427,675 views) "finally unce); +9.4% 5m, +-43% 1h, mcap $8,414: liquidity $2,002 < $5,000
+- 12-13 00:21 skip low-cap news 'coinbase': Coinbase Wrapped LTC (cbLTC) +5% in 5m, +1% in 1h, mcap $134,595: mint authority on, freeze authority on
+- 12-13 00:21 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +11.1% 5m, +63% 1h, mcap $32,056: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:21 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +16.7% 5m, +10% 1h, mcap $126,767: lessons say trend watch buys lose
+- 12-13 00:22 [turn watch] BOTTOM SIGNAL: SOL funding capitulation (< -5%/yr): SOL funding -5.2%/yr
+- 12-13 00:23 shadow only, fast new: +10% 5m, +18% 1h, 19.5h old: The Bitcoin Bull (ADAM) on 'bitcoin'
+- 12-13 00:23 launch watch: GTA VI (GTAVI) launched 11 min ago, named after #6 'gta 6'
+- 12-13 00:23 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +7.6% 5m, +60% 1h, mcap $31,388: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:23 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +1.3% 5m, +119% 1h, mcap $196,012: liquidity $15,324 < $19,601
+- 12-13 00:23 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +14.1% 5m, +17% 1h, mcap $128,598: lessons say trend watch buys lose
+- 12-13 00:24 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +-0% 5m, +0% 1h, mcap $424,882: momentum (5m -0%, net buyers 2, 1h +0%), post is 444 days old (not news now)
+- 12-13 00:24 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +11.9% 5m, +94% 1h, mcap $196,595: liquidity $15,248 < $19,660
+- 12-13 00:24 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +7.5% 5m, +12% 1h, mcap $123,141: lessons say trend watch buys lose
+- 12-13 00:26 shadow only (quoted viral) Nervous Stuart Little (NERVOUS): linked post quotes a 2,306,868-view post "nutted from a handjob"; mcap $13,756
+- 12-13 00:26 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +1.7% 5m, +65% 1h, mcap $32,458: organic buys 1h $0 (need $1,500, >= sells $5)
+- 12-13 00:26 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +24.7% 5m, +98% 1h, mcap $224,665: liquidity $16,077 < $22,466
+- 12-13 00:27 launch watch: Bitcoin Panic (PANIC) launched 11 min ago, named after #10 'bitcoin'
+- 12-13 00:27 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +1.7% 5m, +65% 1h, mcap $32,458: organic buys 1h $0 (need $1,500, >= sells $5)
+- 12-13 00:27 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +15.7% 5m, +92% 1h, mcap $211,051: liquidity $15,620 < $21,105
+- 12-13 00:27 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +1.4% 5m, +23% 1h, mcap $128,631: lessons say trend watch buys lose
+- 12-13 00:29 shadow only (quoted viral) Nervous Stuart Little (STUART): linked post quotes a 2,306,868-view post "nutted from a handjob"; mcap $23,144
+- 12-13 00:29 runner sweep: linked SB +-1% 6h (linker: Site is a post-quantum Bitcoin project, matching quantum Bitco)
+- 12-13 00:29 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +0.1% 5m, +68% 1h, mcap $44,851: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:29 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +1.7% 5m, +65% 1h, mcap $32,458: organic buys 1h $0 (need $1,500, >= sells $5)
+- 12-13 00:29 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +14.7% 5m, +118% 1h, mcap $225,310: liquidity $16,096 < $22,531
+- 12-13 00:29 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +32.8% 5m, +94% 1h, mcap $50,435: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:29 skip trend watch #8 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +2.1% 5m, +15% 1h, mcap $5,803: liquidity $4,564 < $5,000
+- 12-13 00:29 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +6.3% 5m, +17% 1h, mcap $131,955: lessons say trend watch buys lose
+- 12-13 00:30 tracker watchdog: last run 75 min ago, dispatched
+- 12-13 00:30 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +0.1% 5m, +68% 1h, mcap $44,851: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:30 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +8.8% 5m, +122% 1h, mcap $225,961: liquidity $16,695 < $22,596
+- 12-13 00:30 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +38.9% 5m, +111% 1h, mcap $54,880: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:30 skip trend watch #8 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +2.1% 5m, +15% 1h, mcap $5,803: liquidity $4,564 < $5,000
+- 12-13 00:30 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +6.6% 5m, +18% 1h, mcap $128,239: lessons say trend watch buys lose
+- 12-13 00:31 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +2.6% 5m, +72% 1h, mcap $44,865: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:31 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +4.1% 5m, +113% 1h, mcap $220,635: liquidity $15,945 < $22,064
+- 12-13 00:31 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +39.2% 5m, +123% 1h, mcap $57,971: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:31 skip trend watch #8 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +2.1% 5m, +14% 1h, mcap $5,803: liquidity $4,564 < $5,000
+- 12-13 00:32 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +0.2% 5m, +72% 1h, mcap $44,944: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:32 skip trend watch #10 'bitcoin': RTAIL (TAIL) narrative 1/3 (linker: Bitcoin-native launchpad, Runes and BTC cash-outs ma); +9.9% 5m, +124% 1h, mcap $231,794: liquidity $16,546 < $23,179
+- 12-13 00:32 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +40.9% 5m, +133% 1h, mcap $60,668: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:32 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +1.3% 5m, +20% 1h, mcap $131,046: lessons say trend watch buys lose
+- 12-13 00:35 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +0.2% 5m, +72% 1h, mcap $44,944: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:35 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +22.7% 5m, +156% 1h, mcap $66,614: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:35 skip viral X post: Super El Niño (ElNiño) linked post by @aakashgupta 5,346,161 views / 13,621 likes "The last time an El Niño this strong hit, it killed 50 milli"; +1% 5m, +1% 1h, mcap $35,729: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 209 days old (not news now)
+- 12-13 00:35 skip viral X post: Groktimus (GROKTIMUS) linked post by @elonmusk 1,348,062 views / 5,418 likes "It’s probably not the overall meta, but I will try Trample. "; +0% 5m, +0% 1h, mcap $19,997: organic buys 1h $0 (need $1,500, >= sells $0), post is 13 days old (not news now)
+- 12-13 00:36 skip trend watch #5 'quantum': Shrincs Book (SB) narrative 1/3 (linker: Site is a post-quantum Bitcoin project, matching qua); +0.2% 5m, +72% 1h, mcap $44,944: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-13 00:36 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +21.8% 5m, +169% 1h, mcap $69,870: organic buys 1h $132 (need $1,500, >= sells $72)
+- 12-13 00:36 skip trend watch #10 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +3.2% 5m, +25% 1h, mcap $5,733: liquidity $4,562 < $5,000
+- 12-13 00:36 skip trend watch #5 'rageprompt': rageprompt (RAGEPROMPT) narrative 1/3 (named after trending topic 'rageprompt'); +0.2% 5m, +16% 1h, mcap $127,886: lessons say trend watch buys lose
+- 12-13 00:38 skip narrative ZEC: story 'zcash' is 25h old (owner: no buys on stories 6h+ old)
+- 12-13 00:38 scan #659: 13 legit coins, market cold; 590 narrative coins, 1 pass. Topics: nvidia, satoshi, trump, coinbase, ledger, bitcoin
+- 12-13 00:38 lead watch (1 coins): ZEC (zcash #10, narrative 2/3)
+- 12-13 00:38 skip trend watch #5 'doctor doom': Doctor Doom (DOOM) narrative 1/3 (named after trending topic 'doctor doom'); +3.8% 5m, +44% 1h, mcap $28,819: organic buys 1h $0 (need $1,500, >= sells $5)
+- 12-13 00:38 skip trend watch #5 'quantum': Falqon (FALQ) narrative 1/3 (linker: Post-quantum wallet built for the quantum era, match); +18.8% 5m, +184% 1h, mcap $73,911: organic buys 1h $132 (need $1,500, >= sells $122)
+- 12-13 00:38 skip trend watch #10 'bitcoin': HarryPotterQuantumBitMario67i (BITCOIN) narrative 1/3 (named after trending topic 'bitcoin'); +3.0% 5m, +31% 1h, mcap $5,908: liquidity $4,561 < $5,000
