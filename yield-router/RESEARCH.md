@@ -4647,3 +4647,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Clean. Trader running (pid 7247, since 01:25); tracker last ran 01:43 (no dispatch). audit.py: no issues; no errors in the trader output, the last 300 events or status.md.
 - Reviewed the code since the 22:48 audit: theme_linker._unshared (00:39; unit test: copies of one story sharing a page keep it, a page shared by 3 differently named coins is dropped, a profile without a site is unchanged; the index snapshots _PROF with list() so other threads can write meanwhile, rebuilt every 10 min) and the promo words in narrative_scan.COMMON (01:26; 'rewards' is gone from the topics). Neither touches a money path.
 - Open positions update normally: LIANG -23% (stop -25%), NIO +2%; 0 price misses.
+
+## 2026-12-13 02:03 trend-finder lab
+- Post-mortem: 51 runners logged, 17 on a tracked topic, 9 picked, 5 passed. Replay (fast_replay today, 4 runners): gate +$118.26 (ADAM via bitcoin)
+  vs no gate +$58.31; BEAT, hacked, CONCENTRIC missed with no theme.
+- Misses on 12-13 so far (14): Bankpocalypse +1,427% / Cyber Pandemic +68% (459k-view post on AI cyberattacks on banks: under the viral bar, the
+  linker found no topic), Joe Boden +742% (Biden 2028 joke: 1 article), Take the Ł +18,031% (posted by @litecoin), others with no story.
+- Biggest problem found was a FALSE link, not a miss: crackcoin +753% linked at 01:02 by its own post's story query 'Hinton'. The post quotes
+  'Hinton warns AI attacks could take down major banks'; Google News 'Hinton' in 72h = 9 headlines, none about Geoffrey Hinton (Grinchmas at the
+  Beach in Hinton WV x3, Gloria D Hinton obituary, Heath Hinton football); they share 'grinchmas', so news_hits' shared-story test passed.
+  'Geoffrey Hinton' had 2 articles in 72h. It became a 48h coin of the day; trend watch skipped it only for liquidity ($1.5-2.8k < $5k).
+- Fix (KEPT): live_paper._story_fits: a one-word story query must share a word (5-letter stem, stop words out) between its stored headlines
+  (name_heads, 4) and the coin's own post text. All 9 own-post story links in the logs: 7 multi-word (Warsaw boar, Punch monkey, Beast Games, Tesla
+  Optimus, Roblox stock, Bill Gates, UFO files) unaffected; OpenRouter (TOKEN, 'agent'/'token') and Haaland ('erling') kept; Hinton rejected.
+  The check only removes links, so the false-link rate cannot rise. Removed leader 'crackcoin', its stem and topics40 row while the trader was
+  stopped (backup scratchpad live_paper.json.bak0203). Considered and not done: one-word queries strict (OpenRouter has 7 < 10 headlines, lost);
+  obituary filter alone (Grinchmas still passes).
+- Pool spikes: ANT-USDC 5.6x its 24h pace at 22:38; ANT-SOL, SOL-USDC, MU-USDC 2.6-3x at 23:58. The sustained-switch rule (f4 >= 2x f24 and
+  f1 >= f4) fired on JUP-SOL 20:10-20:43 and ANT-USDC 23:26-23:58; the pace log holds 6h (22 rows), replay it at 2 days.
+- Long-term: 12-13 is 2h old; 12-12 closed with fast_switch +$9.10, carry +$3.53, $1 target met by 5 books.
+

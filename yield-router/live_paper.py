@@ -621,8 +621,25 @@ def post_story_links(coins):
             q = a.get(s) or a.get('$' + s)
             if not isinstance(q, str) or not q.strip() or q.strip().lower() in ('null', 'none'): continue
             n, head = news_hits(q.strip())
-            if n >= 3: out[m] = (f"news: {q.strip().lower()}", 0.7, f"its own post's story '{q.strip()}': {n} articles in 72h: {head[:40]}")
+            if n >= 3 and _story_fits(q.strip(), p): out[m] = (f"news: {q.strip().lower()}", 0.7, f"its own post's story '{q.strip()}': {n} articles in 72h: {head[:40]}")
     return out
+
+
+def _story_fits(q, p):
+    """Lab 12-13 02:03: a ONE-word story query is often a surname or a place, so its headlines must share a word with the coin's own
+    post. crackcoin's post quotes 'Hinton warns AI attacks could take down major banks'; the model's query 'Hinton' found 9 headlines in
+    72h, none about Geoffrey Hinton (Grinchmas at the Beach in Hinton WV x3, Hinton obituaries, a football coach Hinton): it passed the
+    shared-story test on 'grinchmas' and became a coin of the day. TOKEN's 'OpenRouter' headlines share 'tokens' / 'agents' with its
+    post and stay. Multi-word queries (UFO files, Lil Baby, Punch monkey, Beast Games, Warsaw boar) are not affected."""
+    if len(q.split()) != 1: return True
+    heads = name_heads(q, 4)
+    if not heads: return True                        # nothing stored to compare: keep today's rule
+    skip = STORY_SKIP | {'news', 'says', 'said', 'more', 'than', 'year', 'years', 'what', 'after', 'about', 'over', 'into', 'could', 'would',
+                         'first', 'last', 'like', 'just', 'here', 'when', 'were', 'been', 'your', 'make', 'takes', 'take', 'down', 'only'}
+    stem = lambda t: {w[:5] for w in re.findall(r'[a-z]{4,}', re.sub(r'<[^>]+>', ' ', t.lower())) if w not in skip and w != q.lower()}
+    hw = set().union(*(stem(h.rsplit(' - ', 1)[0]) for h in heads))
+    own = stem(re.sub(r'^[^;]*;', '', p))            # the profile without the coin's own name / symbol
+    return bool(hw & own)
 
 
 def own_post_story(S, m, t):
