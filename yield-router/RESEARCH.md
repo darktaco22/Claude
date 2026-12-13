@@ -5049,3 +5049,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trades since 17:03: ORDILINK bought 19:15 ($48, coin of the day), stopped 19:54 -$13.52; EPEP bought 19:23, half +$7.53 at 19:27, rest
   'stop at entry' -$4.69 at 19:58 on a real 1-minute wick (net +$2.84). Koji open. Pending: BROK (AI wave).
 - No code change. Watchdog: none (tracker ran 20:04 on its own).
+
+## 2026-12-13 21:33 improvement cycle
+- Trader running (relaunched 21:11 after its 2h chunk); tracker ran 21:17, no dispatch. Trades since 18:33: ORDILINK (coin of the day, dip buy
+  19:15) stopped 19:54 -$13.52; EPEP half +$7.53, rest -$4.69 on a real 1-minute wick (net +$2.84); BROK (AI wave, 'Language model on
+  Bitcoin') bought 20:20, half +$6.30 the same minute (real: the 20:20 candle ran -4.5% -> +37%), rest +52% at 20:22 (+$18.49 total).
+  Net +$7.81. Open: Koji +5%, PENGUIN (year-end nihilist-penguin meme, narrative, mid-cap rule) -3%, CONCENTRIC -22%, e/acc (AI wave) -2%.
+  Account $954.60 at 21:33 (-4.5% since the 12-11 reset). Trend-watch rule: 18 closed, -$26.22.
+- Replay (today's window): gate -$4.46 (BROK at 13:51 and ORDILINK -$10 each, Punch +$14.63) vs no gate +$915.00, of which snowball +$733
+  (an X-community coin from 2025-12, now $645k mcap; top holders 46.6% > the 35% cap, so never buyable) and DEAL +$107 (unlinked, still
+  open); QSI +$65.82 (no socials). The gap is not reachable under the safety checks.
+- Misses since 20:00 still unlinked: 13, all under $160k: HashSmashers (game), 'trust me bro' (slang), Super Intelligent Beauty, Teko (a
+  tabby cat), Starky, INSCRIBOOR, BITCORN, MOONCAT, snowball. Linked since 18:33: ENDGAME (Avengers: Endgame, 36 articles), TOKEN
+  (OpenRouter), Sakura (Punch's baby), ERUC (Eric Trump), AUGHHH (Kaiden Fitterer story, 20 articles), VITALIK (0.60, thin: his launch post
+  is ETH bullposting), Promptoor (xQc prompt launchpad), BROK, CONCENTRIC, TESLAXMAS, SATCAT, ORDILINK, openai, nietzschean penguin, astro.
+- Crowd phases: birth 36 trades / 32 coins 42% won -$83.65; rising 11 / 10 36% -$28.54 (was 9 / 22% -$49.87: BROK helped); crowd 19 / 13
+  21% -$127.95; late 7 / 6 57% +$11.18. Rising is no longer under 35% won; no gate.
+- Segments: plan.json rules all still QUALIFY; small's 'pullback 10%' (+2.3%) is still worse in the first half (-0.7 vs +1.6); kept.
+  Shadows: 'buy 20% under the peak, live rule' +1.1% (n=1,313), 'pullback 10%' +1.0%.
+- Long-term today (21:00): fast_switch +$9.40, trend_lp +$7.39, coin books +$7.13, unhedged_multi +$6.85, fast farm +$6.46, SOL allocator
+  +$5.76, wallet +$5.05, spread3 +$4.43, op 5-min farm +$3.68, carry +$2.59, vault +$1.91, operator +$1.40; runner book -$11.49, pump shorts
+  -$2.44. $1 met by 14 books. Operator ~$855.7 flat, hedged ANT-USDC + ANT-SOL (ANT-SOL spiked 3.1x at 19:34 while held), 1 zone, parked
+  $17.47; 5-min farm in cash (day-locked). No Berkshire position.
+- Bugs: audit.py clean; no errors in the 19:20 / 21:11 chunk outputs or status.md. No change: not enough evidence.
