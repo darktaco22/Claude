@@ -4671,3 +4671,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ($12,236 vs $12,638), so it could have been bought on the launchpad link. Removed both while the trader was stopped (backup scratchpad
   live_paper.json.bak0215). Lesson for hand removals: clear leaders, topics40, fast_stems AND sweep_matches (and pending).
 
+## 2026-12-13 03:33 improvement cycle
+- Trader running (restarted 02:09 with the lab fix, 03:38 with this change); tracker ran 02:50 (no dispatch). Trades since the 00:33 cycle:
+  LIANG stopped 01:59 -$12.98; NIO open (bought 23:14). Fatcoin on the trend-watch dip rule since 03:34 (signal 0.000193, buys 20% under
+  its peak). Account $1,017.32 (+$17.32 since the 12-11 reset; goal $2,000 by ~12-18).
+- Post-mortem unchanged since the lab (51 / 17 / 9 / 5). Replay today: gate +$136.87 vs no gate +$46.84 (ADAM +$118, LAURA +$18.61).
+- Misses since the lab: product / launchpad tokens (FoolCoin auctions, Floor vault bot, Zap Labs LP, Morph liquidity, Heartbeat pads),
+  Adapt WSOP (bare), Take the Ł, Bart Simpson Pattern, Krillion. Sweep links checked: GPT6.3 / ASTRA = 'GPT-6.3 Astra' linking
+  @OpenAI's post (right), OPENFACE (coin of the day from 12-11, AI wave), Fatcoin (AI wave: 'the Fartcoin of AI', open-weight debate),
+  kestrin (post-quantum wallet tool -> quantum), AMM (AI market maker), CHEWNALD (trump), all defensible.
+- Change: big-account posts. Of 1,730 logged misses, 94 have a launch post; the authors behind the big runners all had >= 1.2M followers
+  (@litecoin 1.26M: Take the Ł +18,031% from a 3,727-view post; @elonmusk RICH +2,041%; @apompliano S&P500 +1,638%; @Dexerto
+  TASTEBUDS +1,513%; @TheEconomist Zoë +1,279%; @Polymarket CLOUDFLARE +614%, PJN-1 +298%), the other 25 authors 57-338k (median
+  ~1.5k; @bitcoincom 98k behind MOONCAT +5,256% is the exception). The viral watch now shadow-trades a coin whose own post is <= 6h old by
+  a >= 1M-follower account (kind 'big account'), like breaking-news posts; no real buys, not in the viral learner. Unit test: only fresh
+  1M+ posts pass; fxtwitter returns the author's followers (OpenAI 5.6M). Base rate (how many big-account coins do NOT run) is unknown;
+  the shadows measure it. Review 12-16 or at 20 finished shadows.
+- Crowd phases (topic age at buy): birth n=33 -$65.80 42% won; rising n=7 -$24.59 29%; crowd (6-24h) n=19 / 13 coins -$127.95 21%;
+  late n=7 +$11.18 57%. The crowd phase is the losing one and is already skipped (FRESH 6h, owner 12-03/12-04).
+- Segments: all four plan.json rules still QUALIFY (micro pullback 10% +2.3%, small 20% under peak, mid 20% under peak trail 10% +3.5%,
+  large 20% under peak +0.7%). Shadow tags: link_mention n=27 +35.2% vs link_name n=71 -9.1%; lesson_blocked n=144 -10.2%.
+- Long-term (status 02:00): operator $854.09 (-$13.21/day; 5-min farm $631 in SOL-HYPE + SOL short, +0.1%); carry book $1,070.89
+  (+$6.42/day, ANT-SOL hedged); fast_switch $1,077.23 (+$6.99/day), unhedged $1,128.13 (+$11.60), trend_lp $1,072.59 (+$6.57),
+  unhedged_multi $1,057.01 (+$12.55), spread3 $1,033.84 (+$3.06), unhedged_park $1,005.81 (+$0.53); SOL allocator $999.06 vs live SOL
+  $726.45. No Berkshire position (BRK.Bx out since 12-02). The 5-min farm stays in SOL-HYPE although ANT-SOL pays ~2x per $ on the 24h
+  pace (0.37%/day vs 0.17%): on $632 the 4h payback is ~$0.21 vs a ~$2.5 switch, so pay_h=4 keeps it (12-08 churn rule); the pool pace
+  log replay at 2 days will test a sustained-spike switch.
+

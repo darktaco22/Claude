@@ -514,6 +514,7 @@ def tweet(url, cache):
             w['fetched'] = time.time(); time.sleep(0.3); return w
         cache['tweets'][tid] = dict(fetched=time.time(), author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
                                     retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at'),
+                                    followers=(t.get('author') or {}).get('followers'),   # cycle 12-13 03:33: big-account posts (live_paper.big_post)
                                     quote_views=(t.get('quote') or {}).get('views') or 0, quote_text=((t.get('quote') or {}).get('text') or '')[:120],
                                     quote_author=((t.get('quote') or {}).get('author') or {}).get('screen_name'),
                                     parent=f"https://x.com/{t['replying_to']}/status/{t['replying_to_status']}" if t.get('replying_to') and t.get('replying_to_status') else None) if t else None

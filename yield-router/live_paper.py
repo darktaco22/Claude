@@ -1204,7 +1204,7 @@ def fast_watch(S):
 # >= 1M-view post waives only the serial-launcher check, owner rule), still-rising momentum (5m up, net buyers, 1h
 # under +300%), the short-term lessons, own slots (3), 4% size, -25% stop, 12% trail. Every viral find is shadow-
 # traded too, so the decision journal learns whether these pay.
-VIRAL = dict(every=60, per_cycle=12, budget_s=60, min_views=1e6, min_likes=5000, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
+VIRAL = dict(every=60, per_cycle=12, budget_s=60, min_views=1e6, min_likes=5000, big_followers=1e6, big_max_h=6, slots=3, frac=0.04, stop=-0.25, trail=0.12, max_h=24, max_1h=300.0,
              max_post_age_h=72,   # a post older than 3 days is the coin's origin story, not attention now (Pois: 14-month-old post)
              run_1h=30.0, run_views=5e6,   # mega-viral (>= 5M views) coins on a fresh run (+30% 1h) buy as second waves (owner 12-02)
              live=False)          # owner 12-02: shadow mode until it learns (0/4 real buys, all late entries): real buys only for
@@ -1241,6 +1241,18 @@ def breaking_post(w, t0):
     try: age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(w['created']).timestamp()) / 3600
     except Exception: return False
     return 0 <= age <= 2
+
+
+def big_post(w, t0):
+    """Cycle 12-13 03:33: a FRESH post (<= 6h) by an account with >= 1M followers, before it has the viral watch's 1M views. Missed
+    runners launched off such posts: Take the \u0141 +18,031% (@litecoin 1.26M followers, 3,727 views when read), RICH +2,041% (@elonmusk,
+    430k), S&P500 +1,638% (@apompliano 2.4M), TASTEBUDS +1,513% (@Dexerto 1.5M), Zo\u00eb +1,279% (@TheEconomist 26M), CLOUDFLARE +614% and
+    PJN-1 +298% (@Polymarket 2.1M). The other 25 launch-post authors among misses had 57-338k followers (median ~1.5k). Shadow-only
+    (kind 'big account'), like breaking-news posts, until the shadows show whether buying them pays."""
+    if not w or (w.get('followers') or 0) < VIRAL['big_followers']: return False
+    try: age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(w['created']).timestamp()) / 3600
+    except Exception: return False
+    return 0 <= age <= VIRAL['big_max_h']
 
 
 def linked_posts(m, t):
@@ -1408,7 +1420,9 @@ def viral_watch(S):
             best = story_match(S, m, t)
             if best: best = dict(best, text=f"[named after] {best['text']}")
         brk = not ((best or {}).get('views') or 0) >= VIRAL['min_views'] and not ((best or {}).get('likes') or 0) >= VIRAL['min_likes'] and breaking_post(best, t0)
-        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes'] or brk):
+        big = not brk and not ((best or {}).get('views') or 0) >= VIRAL['min_views'] and not ((best or {}).get('likes') or 0) >= VIRAL['min_likes'] \
+              and not str((best or {}).get('text') or '').startswith('[named after]') and big_post(best, t0)
+        if not best or not ((best.get('views') or 0) >= VIRAL['min_views'] or (best.get('likes') or 0) >= VIRAL['min_likes'] or brk or big):
             quoted_viral(S, m, t, posts); continue
         sym = t.get('symbol') or '?'; a = t.get('audit') or {}; mc = t.get('mcap') or 0; low = 0 < mc < LOW['max_mcap']
         s5, s1 = t.get('stats5m') or {}, t.get('stats1h') or {}
@@ -1421,7 +1435,8 @@ def viral_watch(S):
         try: post_age = (t0 - __import__('email.utils', fromlist=['x']).parsedate_to_datetime(best['created']).timestamp()) / 3600
         except Exception: post_age = None
         vf = dict(views=best.get('views'), likes=best.get('likes'), post_age_h=None if post_age is None else round(post_age, 1), c1=round(c1, 1), coin_age_h=coin_age_h(t),
-                  c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'), breaking=brk)
+                  c5=round(c5, 1), cap_tier=__import__('shadow').cap_tier(mc), override=override, dipping=dipping, author=best.get('author'), breaking=brk,
+                  big=big, followers=best.get('followers'))
         vlesson, vmult = viral_lesson(S, vf)
         if (dipping and vlesson != 'buy dips') or not (c1 < VIRAL['max_1h']):
             fails.append(f"momentum (5m {c5:+.0f}%, net buyers {nb}, 1h {c1:+.0f}%)")
@@ -1429,12 +1444,13 @@ def viral_watch(S):
         if vlesson == 'avoid' and not fails: fails.append('viral lessons: these conditions lose')
         try:
             import shadow
-            if shadow_room('viral'): shadow.add(SH, m, dict(sym=sym, kind='breaking' if brk else 'viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
+            if shadow_room('viral'): shadow.add(SH, m, dict(sym=sym, kind='breaking' if brk else 'big account' if big else 'viral', tags=dict(vf, viral=True, blocked=bool(fails), failed=fails, mcap=mc)), buy_fill(m, 50))
         except Exception: pass
         if fails:
             if all(f.startswith('momentum') for f in fails): seen[m] = t0 - 6 * 3600 + 300   # only dipping: look again in 5 min
             event(S, f'skip {why}: ' + ', '.join(fails)); continue
         if brk: event(S, f'shadow only (breaking-news post, measuring) {why}'); continue
+        if big: event(S, f"shadow only (big-account post, {best.get('followers') or 0:,.0f} followers, measuring) {why}"); continue
         feat = dict(vf, fresh=True, topic='viral X post', organic=t.get('organicScoreLabel'), liq=round(t.get('liquidity') or 0), trend_state='viral post')
         verdict, mult = short_lesson(S, 'viral', feat); mult = min(1.5, mult * vmult)
         feat['post'] = best.get('url')
