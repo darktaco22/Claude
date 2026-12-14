@@ -5430,3 +5430,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   The controls' extra links are 3 wave links, all real runes coins (ETCHY, ORDILINK, BROK), plus 1 draw noise each run (ZEC -> christmas,
   XAUt0 -> tether). KEPT. Seeded with the 14 matching runners of the last 12h. Trader restarted 14:18 ($944.50, after WEIGHTS' -$13.35
   stop at 13:59). Review 12-17: wave-linked buys and shadows, false links.
+
+## 2026-12-14 improvement cycle 15:33
+- Trades since 12:33: WEIGHTS (trend watch, bought before the proven-only gate) stop -28%, -$13.35 at 13:59. No buys since the gate
+  (13:26): only NIO is proven. Short-term $937.52 (-$62.48 since the 12-11 reset); vault $582 (+$9.84 so far); PENGUIN open -7%. Test
+  account $1,000, no trade yet (NIO only).
+- Crowd phases (real trades): birth < 2h 36 trades -$83.65 (42% won), rising 2-6h 14 / -$27.80 (36%), crowd 6-24h 19 / -$127.95 (21%,
+  already skipped by FRESH), late > 1 day 7 / +$11.18. Nothing new to gate: the proven-only gate now keeps every losing bucket off real
+  money.
+- Long-term: coin books $2,018 (+$3.77/day); carry book $1,075.66 (+$6.01/day, 7/7 days at $1 since 12-08); operator $857.74 (-$0.95
+  today; its 5-min farm and the fast farm took their day profit locks at 14:26-27 after HYPE fell, and stay in lending for the day by
+  the no-churn rule; HYPE re-entry waits for -3%); experiments: fast_switch +$7.77/day, trend_lp +$8.08, unhedged +$12.61,
+  unhedged_multi +$14.74, spread3 +$3.44. No Berkshire position (attention LP BRK.Bx out, 0.0x pace). The hedged fee farm holds
+  ANT-USDC / ANT-SOL, the top two carry candidates (250% / 121% APR): adjusting properly. SOL allocator $1,002 (live plan mix).
+- Segment rules: all four (micro pullback 10%, small / mid / large 20% under the peak) still qualify; no change.
+- Finder since the 14:18 restart: the runes wave linked Inscribe (+4,573%), which became a coin of the day. Missed: Chiikawa +11,802%
+  ($245k), a famous character with steady news (10 headlines in 72h, ~5 a day all week, no single story: the Korean Happy Meal craze /
+  Everland festival); the one-word name rule rightly needs one story or a surge. Nixy the Wombat, TwoStrangers, HypnoToad: no news.
+  Merkle (runes, +114%) was not linked live although the A/B linked it at 0.6-0.7 (draw variance).
+- Checked the 'meta' -> MetaMask false link: short topic stems (4 letters) match as word prefixes. Over 2,731 logged coin names only
+  10 prefix matches add 3+ letters, and only MetaMask is false (trumpmas, elonmas, satoshipad, punchfund... are real). Too rare to change.
+- Bugs: audit.py 0 HIGH (MED: a real dump; event flood residue clearing). No errors since the restart. No change this cycle.

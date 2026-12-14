@@ -1,21 +1,22 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 304.4 h. Updated 12-14 12:40 UTC.
+Started 12-01 20:14 UTC, running 307.3 h. Updated 12-14 15:35 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $960.09, P&L -39.91 (-4.0%), closed trades since 27 ($-61.08).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $937.52, P&L -62.48 (-6.2%), closed trades since 28 ($-74.43).
 
-**Value $960.09** (lifetime P&L -239.08 net of $199 net deposits): working $725.66, banked $134.06, 2 open, lending interest $0.91, vault $397 (gain $+9.74, fees $6.02). Closed trades 169, won 65 (38%), realized $-239.81.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,000.00 (+0.0%) since 12-14 13:20 (0.1 days), cash $1,000.00, 0 open, closed trades 0.
+Proven setups now: NIO (SOL-down coin) (size 50%; real 20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days).
+
+**Value $937.52** (lifetime P&L -261.65 net of $199 net deposits): working $759.26, banked $134.07, 1 open, lending interest $0.91, vault $582 (gain $+9.84, fees $6.77). Closed trades 170, won 65 (38%), realized $-253.16.
 Market: SOL $57.16 vs 20-day avg $64.93 (DOWN); memecoins trending in 48h: 1 (GOAT)
-Last scan: 9 legit coins, market cold; 694 narrative coins, 4 pass. Topics: iran, lee majors, spacex, gta 6, avengers doomsday, quantum, trump, vitalik, microsoft, ethereum
+Last scan: 16 legit coins, market cold; 676 narrative coins, 3 pass. Topics: trump, microsoft, spacex, lee majors, iran, gta 6, avengers doomsday, vitalik, quantum, netflix
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| PENGUIN | narrative | 12-13 20:30 | $48 | +1.8% | topic 'year-end memes of 2026' (meaning (0.6): Penguin coin matches 'n |
-| WEIGHTS | trend watch | 12-14 09:02 | $48 | +8.9% | trend watch #5 'weights': weights.sol (WEIGHTS) narrative 1/3 (named a |
+| PENGUIN | narrative | 12-13 20:30 | $48 | -7.3% | topic 'year-end memes of 2026' (meaning (0.6): Penguin coin matches 'n |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| PENGUIN | narrative | 1.03h | $-13.96 | flat after 1h (-18%, best +0%) |
 | パンチ | trend watch | 0.52h | $+11.40 | stop at entry |
 | Washington | trend watch | 2.01h | $-11.57 | flat after 2h (-15%, best +0%) |
 | BCAT | trend watch | 0.23h | $-15.97 | stop-loss -32% |
@@ -45,67 +46,69 @@ Last scan: 9 legit coins, market cold; 694 narrative coins, 4 pass. Topics: iran
 | Koji | trend watch | 16.05h | $+6.51 | stop at entry |
 | illusion | trend watch | 0.01h | $-33.03 | stop-loss -67% |
 | Singularity | trend watch | 1.04h | $+5.57 | stop at entry |
+| WEIGHTS | trend watch | 4.94h | $-13.35 | stop-loss -28% |
 
 ## Events
 
-- 12-14 12:19 skip trend watch #5 'AI wave (artificial intelligence)': Sophie (Sophie) narrative 1/3 (linker: Self-updating AI agent launched after OpenAI's GPT r); +3.1% 5m, +-41% 1h, mcap $12,428: liquidity $2,756 < $5,000
-- 12-14 12:20 pulse: new topic 'farrah fawcett' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'ryan neal' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'sweet throwback' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'shoulder-length curls' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'celebrating birthday' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'curls sweet' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'golden shoulder-length' (entertainment news, google news; noise)
-- 12-14 12:20 pulse: new topic 'swift shows' (entertainment news, google news; noise)
-- 12-14 12:21 launch watch: QBIT DAY (QDAY) launched 11 min ago, named after #5 'quantum'
-- 12-14 12:21 skip trend watch #5 'viral story: @OGSMD001': win (i will win) narrative 1/3 (links @OGSMD001's viral post (959,714 views) "I WILL WIN"); +32.6% 5m, +177% 1h, mcap $43,752: organic buys 1h $118 (need $1,500, >= sells $131)
-- 12-14 12:21 skip trend watch #5 'AI wave (artificial intelligence)': Sophie (Sophie) narrative 1/3 (linker: Self-updating AI agent launched after OpenAI's GPT r); +6.8% 5m, +-30% 1h, mcap $13,051: liquidity $2,809 < $5,000
-- 12-14 12:22 shadow only, fast new: +31% 5m, +36% 1h, 748.3h old: サクラ [Launch post ties it to Punch the Monkey, a listed 2026 year-end meme] (Sakura) on 'year-end memes of 2026'
-- 12-14 12:23 skip trend watch #5 'Elon / X / SpaceX wave': RuneX (RUNEX) narrative 1/3 (linker: 2nd draw: Fees route to X Money; ties to X platform ); +7.8% 5m, +13% 1h, mcap $106,611: lessons say trend watch buys lose
-- 12-14 12:23 skip trend watch #5 'viral story: @OGSMD001': win (i will win) narrative 1/3 (links @OGSMD001's viral post (959,714 views) "I WILL WIN"); +26.1% 5m, +170% 1h, mcap $43,017: organic buys 1h $118 (need $1,500, >= sells $133)
-- 12-14 12:23 skip trend watch #5 'AI wave (artificial intelligence)': Sophie (Sophie) narrative 1/3 (linker: Self-updating AI agent launched after OpenAI's GPT r); +3.0% 5m, +-43% 1h, mcap $13,754: liquidity $2,912 < $5,000
-- 12-14 12:24 pulse: new topic 'dollar man'' (entertainment news, google news; noise)
-- 12-14 12:24 pulse: new topic 'national convention' (entertainment news, google news; noise)
-- 12-14 12:24 skip viral X post: JEPA (JEPA) linked post by @DavidSunok47 1,692,535 views / 9,401 likes "I’ve completely solved JEPA.
-A new era—the multimodal era—is"; +6% 5m, +36% 1h, mcap $62,940: viral lessons: these conditions lose
-- 12-14 12:24 skip trend watch #4 'spacex': Claudeligula (CALYPSO) narrative 2/3 (passes every check, linked to 'spacex'); +0.8% 5m, +8% 1h, mcap $733,120: lessons say trend watch buys lose
-- 12-14 12:24 skip trend watch #5 'Elon / X / SpaceX wave': RuneX (RUNEX) narrative 1/3 (linker: 2nd draw: Fees route to X Money; ties to X platform ); +25.6% 5m, +27% 1h, mcap $121,102: lessons say trend watch buys lose
-- 12-14 12:24 skip trend watch #5 'AI wave (artificial intelligence)': Sophie (Sophie) narrative 1/3 (linker: Self-updating AI agent launched after OpenAI's GPT r); +5.7% 5m, +-45% 1h, mcap $13,629: liquidity $2,893 < $5,000
-- 12-14 12:25 launch watch: Hat of Elon (HAT) launched 11 min ago, named after #4 'spacex'
-- 12-14 12:25 skip trend watch #5 'Elon / X / SpaceX wave': RuneX (RUNEX) narrative 1/3 (linker: 2nd draw: Fees route to X Money; ties to X platform ); +18.0% 5m, +29% 1h, mcap $117,216: lessons say trend watch buys lose
-- 12-14 12:26 skip trend watch #5 'Elon / X / SpaceX wave': RuneX (RUNEX) narrative 1/3 (linker: 2nd draw: Fees route to X Money; ties to X platform ); +19.5% 5m, +32% 1h, mcap $119,245: lessons say trend watch buys lose
-- 12-14 12:26 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +3.5% 5m, +-17% 1h, mcap $329,919: liquidity $21,995 < $32,992
-- 12-14 12:28 launch watch: Vitalik Coin (VITALIK) launched 12 min ago, named after #6 'vitalik'
-- 12-14 12:28 skip trend watch #2 'spacex': Elon First Dog (BOWIE) narrative 1/3 (new pump.fun launch 'Elon First Dog' named after 'elon'); +0.2% 5m, +22% 1h, mcap $15,692: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-14 12:28 skip trend watch #5 'punch': Remember Punch (PUNCH) narrative 1/3 (named after trending topic 'punch'); +13.7% 5m, +-16% 1h, mcap $333,833: liquidity $21,830 < $33,383
-- 12-14 12:28 skip trend watch #5 'pikku': Pikku (Pikku) narrative 1/3 (named after trending topic 'pikku'); +8.5% 5m, +-15% 1h, mcap $391,750: liquidity $29,452 < $39,175
-- 12-14 12:30 launch watch: Official Barron Trump (Barron) launched 10 min ago, named after #2 'trump'
-- 12-14 12:30 skip trend watch #2 'spacex': Elon First Dog (BOWIE) narrative 1/3 (new pump.fun launch 'Elon First Dog' named after 'elon'); +1.0% 5m, +25% 1h, mcap $15,811: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-14 12:30 skip trend watch #5 'pikku': Pikku (Pikku) narrative 1/3 (named after trending topic 'pikku'); +7.4% 5m, +-18% 1h, mcap $385,097: liquidity $28,851 < $38,510
-- 12-14 12:31 skip narrative CALYPSO: story 'spacex' is 25h old (owner: no buys on stories 6h+ old)
-- 12-14 12:31 scan #750: 9 legit coins, market cold; 694 narrative coins, 4 pass. Topics: iran, lee majors, spacex, gta 6, avengers doomsday, quantum
-- 12-14 12:31 lead watch (2 coins): SPCX (spacex #3, narrative 3/3), ZEC (zcash #14, narrative 2/3)
-- 12-14 12:31 skip trend watch #2 'spacex': Elon First Dog (BOWIE) narrative 1/3 (new pump.fun launch 'Elon First Dog' named after 'elon'); +0.5% 5m, +24% 1h, mcap $15,738: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-14 12:31 skip trend watch #5 'pikku': Pikku (Pikku) narrative 1/3 (named after trending topic 'pikku'); +7.7% 5m, +-16% 1h, mcap $392,900: liquidity $29,133 < $39,290
-- 12-14 12:32 skip trend watch #2 'spacex': Elon First Dog (BOWIE) narrative 1/3 (new pump.fun launch 'Elon First Dog' named after 'elon'); +0.3% 5m, +24% 1h, mcap $15,735: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-14 12:32 skip trend watch #5 'pikku': Pikku (Pikku) narrative 1/3 (named after trending topic 'pikku'); +10.7% 5m, +-16% 1h, mcap $394,275: liquidity $29,215 < $39,428
-- 12-14 12:33 pulse: new topic 'tribute journey' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'journey deen' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'jason bonham' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'sammy hagar' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'sweet throwback' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'shoulder-length curls' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'celebrating birthday' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'curls sweet' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'golden shoulder-length' (entertainment news, google news; noise)
-- 12-14 12:33 pulse: new topic 'swift shows' (entertainment news, google news; noise)
-- 12-14 12:33 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,515 views / 290,822 likes "this image has been my little joke for like a week"; +-1% 5m, +0% 1h, mcap $480,539: momentum (5m -1%, net buyers 2, 1h +0%), post is 446 days old (not news now)
-- 12-14 12:35 skip trend watch #5 'viral story: @OGSMD001': win (i will win) narrative 1/3 (links @OGSMD001's viral post (959,714 views) "I WILL WIN"); +4.9% 5m, +-96% 1h, mcap $1,348: liquidity $285 < $5,000
-- 12-14 12:35 live paper session start (value $958.67)
-- 12-14 12:37 shadow only, fast new: +7% 5m, +3% 1h, 163.3h old: Santa Hat [Coin is named Santa Hat and its site describes a Christmas story] (SANTAHAT) on 'santa'
-- 12-14 12:37 pulse: new topic 'nithya raman' (entertainment news, google news; noise)
-- 12-14 12:37 pulse: new topic 'los angeles' (entertainment news, google news; noise)
-- 12-14 12:37 pulse: new topic 'william shatner' (entertainment news, google news; noise)
-- 12-14 12:37 pulse: new topic 'bruce campbell' (entertainment news, google news; noise)
-- 12-14 12:37 pulse: new topic 'rob lowe' (entertainment news, google news; noise)
-- 12-14 12:40 skip trend watch #7 'ethereum': mETH.markets (METH) narrative 1/3 (linker: Launches Ethereum ERC-20 tokens; ties to Ethereum ne); +4.6% 5m, +-2% 1h, mcap $75,202: lessons say trend watch buys lose
+- 12-14 15:01 skip trend watch #5 'viral story: @NFL': NFL Legends (NFL) narrative 1/3 (links @NFL's viral post (1,059,793 views) "BLOCKED PAT TURNS); +10.7% 5m, +73% 1h, mcap $34,138: top holders 61%, organic buys 1h $2 (need $1,500, >= sells $0), creator holds 19% of supply
+- 12-14 15:02 pulse: new topic 'oracle' (apewisdom, stocktwits, x trends, yahoo trending; rising)
+- 12-14 15:02 pulse: new topic 'sales amc' (entertainment news, google news; rising)
+- 12-14 15:02 pulse: new topic 'dune surpass' (entertainment news, google news; rising)
+- 12-14 15:02 pulse: new topic 'amc theatres' (entertainment news, google news; rising)
+- 12-14 15:02 pulse: new topic 'dollar man'' (entertainment news, google news; noise)
+- 12-14 15:05 shadow only, fast new: +110% 5m, +119% 1h, 13.6h old: Anonymous Dog (BDOG) on 'bdog'
+- 12-14 15:05 skip viral X post: Anime Bitcoin (ABTC) linked post by @elonmusk 14,162,626 views / 11,610 likes "@TxCryptoSaurus"; +2% 5m, +36% 1h, mcap $21,098: momentum (5m +2%, net buyers 0, 1h +36%), post is 259 days old (not news now)
+- 12-14 15:05 runner sweep: linked BDOG +1056% 6h (named after trending topic 'bdog'); AUGHHH +170% 6h (named after trending topic 'aughhh')
+- 12-14 15:05 launch watch: Coffee of Elon (COFFEE) launched 11 min ago, named after #3 'spacex'
+- 12-14 15:05 launch watch: Quantum State (QSTATE) launched 10 min ago, named after #9 'quantum'
+- 12-14 15:06 skip fast theme 'agenc si-01': AgenC (AgenC) +8% in 5m, +8% in 1h, mcap $2,426,648: top holders 56%
+- 12-14 15:06 skip trend watch ORDYNALS: story 'quantum' is 68h old (owner: no buys on stories 6h+ old)
+- 12-14 15:08 skip trend watch #5 'AI wave (artificial intelligence)': Steal a Solana (SOLANA) narrative 1/3 (linker: 2nd draw: Launch post ties it to xQc's viral AI hype); +3.1% 5m, +-66% 1h, mcap $1,533: liquidity $264 < $5,000
+- 12-14 15:11 launch watch: Vector Qubit (Vector) launched 10 min ago, named after #9 'quantum'
+- 12-14 15:11 pulse: new topic 'sam rockwell' (entertainment news, google news; rising)
+- 12-14 15:11 pulse: new topic 'rockwell leads' (entertainment news, google news; rising)
+- 12-14 15:11 pulse: new topic 'leads sublime' (entertainment news, google news; rising)
+- 12-14 15:12 launch watch: TRUMP IN THE SPACE (SPACETRUMP) launched 11 min ago, named after #1 'trump'
+- 12-14 15:14 launch watch: Elon's Rocket (ROCKET) launched 11 min ago, named after #3 'spacex'
+- 12-14 15:14 launch watch: Trump Accounts SpaceX Shares (TRUMPX) launched 10 min ago, named after #1 'trump'
+- 12-14 15:16 skip viral X post: SUPER VISION (Tesla Vision) linked post by @elonmusk 1,743,627 views / 12,634 likes "Tesla Super Vision"; +1079% 5m, +644% 1h, mcap $28,632: liquidity $4,529 < $5,000, top holders 76%, organic buys 1h $28 (need $1,500, >= sells $0), creator holds 16% of supply, momentum (5m +1079%, net buyers 564, 1h +644%)
+- 12-14 15:16 launch watch: Zero Releases Trump (ZERO19) launched 12 min ago, named after #1 'trump'
+- 12-14 15:17 shadow only, fast new: +9% 5m, +32% 1h, 75.4h old: The Prompter (xQc) on 'the prompter'
+- 12-14 15:17 skip narrative ZEC: story 'zcash' is 64h old (owner: no buys on stories 6h+ old)
+- 12-14 15:17 scan #757: 16 legit coins, market cold; 676 narrative coins, 3 pass. Topics: trump, microsoft, spacex, lee majors, iran, gta 6
+- 12-14 15:17 lead watch (2 coins): SPCX (spacex #3, narrative 3/3), ZEC (zcash #13, narrative 2/3)
+- 12-14 15:17 tracker watchdog: last run 74 min ago, dispatched
+- 12-14 15:19 launch watch: Quantum Gang (QUANTUMG) launched 11 min ago, named after #9 'quantum'
+- 12-14 15:19 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +1.5% 5m, +8% 1h, mcap $1,159,904: top holders 65%, organic low, creator holds 39% of supply
+- 12-14 15:19 pulse: new topic 'oracle' (apewisdom, stocktwits, x trends, yahoo trending; rising)
+- 12-14 15:19 pulse: new topic 'nvidia' (apewisdom, mentions 4x in 24h; fading)
+- 12-14 15:19 pulse: new topic 'micron' (apewisdom, mentions 4x in 24h; rising)
+- 12-14 15:19 pulse: new topic 'advance ticket' (entertainment news, google news; rising)
+- 12-14 15:19 pulse: new topic 'ticket sales' (entertainment news, google news; rising)
+- 12-14 15:19 pulse: new topic 'sales amc' (entertainment news, google news; rising)
+- 12-14 15:19 pulse: new topic 'dune surpass' (entertainment news, google news; rising)
+- 12-14 15:19 pulse: new topic 'amc theatres' (entertainment news, google news; rising)
+- 12-14 15:19 pulse: new topic 'shoulder-length curls' (entertainment news, google news; noise)
+- 12-14 15:19 pulse: new topic 'swift shows' (entertainment news, google news; noise)
+- 12-14 15:20 skip trend watch #5 'AI wave (artificial intelligence)': Monolith (MONO) narrative 1/3 (linker: AI chatbot trained on pump.fun; AI chatbots ride AI ); +3.8% 5m, +-40% 1h, mcap $1,804: liquidity $396 < $5,000
+- 12-14 15:22 launch watch: Elon Musk (Elon) launched 11 min ago, named after #3 'spacex'
+- 12-14 15:22 launch watch: Doomsday Downey (RDJDOOM) launched 11 min ago, named after #7 'avengers doomsday'
+- 12-14 15:22 launch watch: Quantum Proof Money (QPM) launched 10 min ago, named after #9 'quantum'
+- 12-14 15:23 launch watch: Microsoft Patch Tuesday Never Ca (MSFTED) launched 11 min ago, named after #2 'microsoft'
+- 12-14 15:24 pulse: new topic 'sweet throwback' (entertainment news, google news; noise)
+- 12-14 15:24 pulse: new topic 'curls sweet' (entertainment news, google news; noise)
+- 12-14 15:24 pulse: new topic 'golden shoulder-length' (entertainment news, google news; noise)
+- 12-14 15:24 pulse: new topic 'celebrating birthday' (entertainment news, google news; noise)
+- 12-14 15:24 skip trend watch #5 'viral story: @NFL': NFL Legends (NFL) narrative 1/3 (links @NFL's viral post (1,059,793 views) "BLOCKED PAT TURNS); +4.5% 5m, +176% 1h, mcap $54,427: top holders 44%, organic buys 1h $30 (need $1,500, >= sells $0)
+- 12-14 15:25 skip viral X post: AVENGERS: DOOMSDAY (AVENGERS) linked post by @DiscussingFilm 1,507,201 views / 24,262 likes "The production company behind ‘AVENGERS: DOOMSDAY’ is called"; +9% 5m, +0% 1h, mcap $109,732: liquidity $10,842 < $10,973, top holders 36%, organic buys 1h $0 (need $2,195, >= sells $0), post is 640 days old (not news now)
+- 12-14 15:25 runner sweep: linked BDOG +917% 6h (named after trending topic 'bdog'); BDOG +1077% 6h (named after trending topic 'bdog'); xQc +132% 6h (named after trending topic 'the prompter'); QOGE +101% 6h (named after trending topic 'quantum'); Tesla Vision +828% 6h (links @elonmusk's viral post (1,743,627 views) "Tesla Super Vision")
+- 12-14 15:25 skip trend watch xQc: story 'the prompter' is 29h old (owner: no buys on stories 6h+ old)
+- 12-14 15:25 skip trend watch #9 'quantum': Quantum Doge (QOGE) narrative 1/3 (named after trending topic 'quantum'); +0.8% 5m, +16% 1h, mcap $114,623: organic buys 1h $1 (need $2,292, >= sells $0)
+- 12-14 15:27 shadow only (quoted viral) FORTNITE INFINITE (INFINITE): linked post quotes a 1,190,151-view post "NEW "FORTNITE INFINITE" TEASER
+
+"The Future Has A "; mcap $22,043
+- 12-14 15:28 pulse: new topic 'ryan neal' (entertainment news, google news; noise)
+- 12-14 15:29 shadow only (quoted viral) rainbowfish (fish): linked post quotes a 9,087,549-view post "Just got out of prison. What’d I miss"; mcap $43,260
+- 12-14 15:29 launch watch: Elon's Dog (DOG) launched 11 min ago, named after #3 'spacex'
+- 12-14 15:33 skip viral X post: steve coin (STEVE) linked post by @stevewilldoit 6,160 views / 94 likes "Hey gambling Twitter, anyone got X money they can send me? H"; +26% 5m, +244% 1h, mcap $13,634: organic buys 1h $813 (need $1,500, >= sells $809)
+- 12-14 15:33 pulse: new topic 'longtime drummer' (entertainment news, google news; rising)
