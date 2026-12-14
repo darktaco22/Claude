@@ -5506,3 +5506,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the name is not); left for a lab A/B.
 - Segment rules: all four still qualify (micro pullback 10% +1.4%; small / mid / large 20% under the peak +0.8 / +2.3 / +0.7%).
 - No change: not enough evidence.
+- Fast-watch replay (24h, $50 each): theme gate +$115.21 (SKYNET +$111.77 open, SANTAHAT +$13.44, Pikku -$10) vs no gate +$142.70.
