@@ -5195,4 +5195,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   '2nd draw'. Saved A/B, union of two draws vs one: runners 15,12 -> 18 of 110; 14,13 -> 17; 4,4 -> 5 of 103. 40 controls 11,6 -> 11;
   12,9 -> 12; 5,4 -> 5, the same defensible names. Cost: one more model call per sweep at most. Review 12-17.
 - fast_replay (24h runners, $50 each): theme gate +$88.25 vs no gate +$586.69; the gap is again snowball (+$527, never linked, no
-  story) and the stops are the same on both sides. No gate change.
+  story); without snowball the gate is ~$29 ahead. No gate change.
