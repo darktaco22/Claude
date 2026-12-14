@@ -5338,3 +5338,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term today (10:00 tracker): operator -$0.92, 5-min farm -$1.76, fast farm -$2.51; fast_switch +$6.52, spread3 +$3.00, carry
   +$1.83, pump shorts +$8.52; unhedged -$16.66, trend_lp -$15.84, unhedged_park -$14.86. Spikes since 08:00: MU-USDC 4.1x, ANT-USDC
   3.4x, JUP-SOL 2.5x, HYPE-SOL 2.3x (the farms' own pool); farms stayed in SOL-HYPE.
+
+## 2026-12-14 12:33 improvement cycle
+- Watchdogs fine: trader running (restarted 11:09 by the lab), tracker ran 11:35 (no dispatch). No trades closed since 09:33; open
+  PENGUIN (+4%) and WEIGHTS (+3%), META pending. Value $958.38 (-4.2% since the 12-11 reset). No errors since 09:33.
+- Finder: 9 runners linked by the sweep since 11:03 (Pikku, ABR, the 'Anthropic' launch, Starknet, JEPA and 'i will win' by their viral
+  posts, ACT:C via the Reuters AI-hacking story, RUNEX 2nd draw); 13 missed, rightly: launchpad tokens (Inscribe +3,763%, runes.fun),
+  'Offical Team' launches, no-story micro caps. Replay (24h): gate +$157.42 (SKYNET +$104 open, QSI +$62, BROK / BCAT +$10-12) vs no
+  gate +$343.03.
+- CHANGE: the scan's 'related words' links (narrative_scan.link_topics: 2+ words that co-occur with a topic in headlines, plus words
+  learned from other linked coins' stories) were the source of CALYPSO -> 'spacex' (on 'tech, anthropic', while the Claude coin named
+  topic 'anthropic' too). In 824 scan snapshots since 12-03, 37 picks (15 coins) came only through related words and nearly all were
+  wrong: GMBL / GAS / Krillion / RAIDB -> 'christmas' on 'comp, trades' / 'spot, trades', ZK256 -> 'trump' on 'estimated, terminal',
+  MM -> 'trump' on 'fees, launch', UGR / USPR -> 'quantum' on 'reserve, united', David -> 'jacky liang' on 'killed, york', 8 Etchy
+  launchpad coins -> 'quantum' on 'etchy, rune' (shadows); defensible only CHIP LOCK -> trump ('nvidia, chip'), SC -> google ('quantum,
+  computers'), UEI -> elon musk ('universal, income'). Shadows 17, -3.1% ('buy 20% under the peak') vs mention links 38, +4.5%; no real
+  trade came through one. Now a coin that NAMES a topic links to that topic first, and a related-words-only link must be confirmed by
+  theme_linker.link (as alias-only links are); unconfirmed ones are dropped (the coin can still be linked by the sweep / fast paths).
+  Harness test: CALYPSO -> 'anthropic' (mention), GMBL dropped, a confirmed rocket coin kept on 'spacex', a Christmas-named coin kept.
+  Only removes or reorders links, so the false-link rate cannot rise. Trader restarted 12:35. CHANGELOG 12-14 12:35, review 12-17.
+- Segments: plan.json rules still qualify (micro pullback 10% +1.6%; small 20% under the peak +0.6%, halves +1.2 / +0.1; mid +2.3%;
+  large +0.7%); small's pullback still negative in its first half (-0.8): kept.
+- Crowd phases unchanged (birth 36 / -$83.65; rising 13 / -$14.45; crowd 19 / -$127.95, blocked by FRESH; late 7 / +$11.18).
+- Long-term (11:00 tracker): operator $857.41 (+$0.05 today), carry book $1,075.13 (+$6.05/day, +$1.92 today), fast_switch $1,094.31
+  (+$6.98 today), spread3 $1,041.59 (+$3.19), unhedged $1,110.39, unhedged_multi $1,057.56, trend_lp $1,055.72, unhedged_park $990.00;
+  SOL allocator $998.37 vs live SOL $727.44; pump shorts $469.57 (+$3.52 today). No Berkshire position.
