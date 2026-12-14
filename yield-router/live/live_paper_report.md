@@ -1,20 +1,20 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 310.3 h. Updated 12-14 18:35 UTC.
+Started 12-01 20:14 UTC, running 313.3 h. Updated 12-14 21:35 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $930.27, P&L -69.73 (-7.0%), closed trades since 29 ($-84.37).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $932.98, P&L -67.02 (-6.7%), closed trades since 29 ($-84.37).
 
-**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $980.81 (-1.9%) since 12-14 13:20 (0.2 days), cash $499.95, 1 open, closed trades 0.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,013.22 (+1.3%) since 12-14 13:20 (0.3 days), cash $499.95, 1 open, closed trades 0.
 Proven setups now: NIO (SOL-down coin) (size 50%; real 20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days).
-- open NIO (NIO (SOL-down coin)) since 12-14 16:48: stake $500, now $480.86
+- open NIO (NIO (SOL-down coin)) since 12-14 16:48: stake $500, now $513.27
 
-**Value $930.27** (lifetime P&L -268.90 net of $199 net deposits): working $750.45, banked $134.07, 1 open, lending interest $0.91, vault $582 (gain $+10.37, fees $6.77). Closed trades 171, won 65 (38%), realized $-263.10.
+**Value $932.98** (lifetime P&L -266.19 net of $199 net deposits): working $750.49, banked $134.07, 1 open, lending interest $0.92, vault $582 (gain $+10.41, fees $6.77). Closed trades 171, won 65 (38%), realized $-263.10.
 Market: SOL $56.66 vs 20-day avg $64.77 (DOWN); memecoins trending in 48h: 1 (GOAT)
-Last scan: 13 legit coins, market cold; 729 narrative coins, 6 pass. Topics: microsoft, trump, spacex, avengers doomsday, gta 6, vitalik, quantum, satoshi, gemini, kraken
+Last scan: 14 legit coins, market cold; 690 narrative coins, 4 pass. Topics: microsoft, trump, anthropic, apple, zcash, spacex, quantum, avengers doomsday, nvidia, openai
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-14 16:48 | $47 | -2.7% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.2% in 15 min ($57. |
+| NIO | nio | 12-14 16:48 | $47 | +3.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.2% in 15 min ($57. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -51,66 +51,68 @@ Last scan: 13 legit coins, market cold; 729 narrative coins, 6 pass. Topics: mic
 
 ## Events
 
-- 12-14 17:59 skip viral X post: Official Mascot of the Holy Year (LUCE) linked post by @CatholicTV 72,172,279 views / 135,417 likes "The Vatican has unveiled the official mascot of the Holy Yea"; +1% 5m, +0% 1h, mcap $195,782: organic buys 1h $255 (need $3,916, >= sells $0), post is 777 days old (not news now)
-- 12-14 17:59 launch watch: Satoshi Nakamoto (SATOSHI) launched 11 min ago, named after #9 'satoshi'
-- 12-14 17:59 launch watch: The Uknown Man (SATOSHI) launched 10 min ago, named after #9 'satoshi'
-- 12-14 18:00 launch watch: Long Live Satoshi Nakamoto (Satoshi) launched 11 min ago, named after #9 'satoshi'
-- 12-14 18:02 pulse: new topic 'anya taylor-joy' (entertainment news, x trends; rising)
-- 12-14 18:02 skip viral X post: Nigel (Nigel) linked post by @prestonjbyrne 1,384,590 views / 19,815 likes "The UK's censorship agency, Ofcom, issued 4chan with a giant"; +2% 5m, +2% 1h, mcap $19,964: organic buys 1h $0 (need $1,500, >= sells $0), post is 270 days old (not news now)
-- 12-14 18:02 runner sweep: linked QTC +742% 6h (named after trending topic 'quantum'); Krillion +53% 6h (linker: its own post's story 'Krillion': 13 articles in 72h: 'Krillion)
-- 12-14 18:02 launch watch: Countdown Satoshi (CSAT) launched 11 min ago, named after #9 'satoshi'
-- 12-14 18:02 launch watch: Satoshi (SATOSHI) launched 10 min ago, named after #9 'satoshi'
-- 12-14 18:02 skip trend watch Krillion: setup 'trend watch 1h >= +50% rule' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
-- 12-14 18:03 [turn watch] news signal: Short squeeze / relief (2): google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow
-- 12-14 18:03 launch watch: Satoshi (SATOSHI) launched 11 min ago, named after #9 'satoshi'
-- 12-14 18:03 skip trend watch #5 'viral story: @pathofexile': Path of Exile 2: Dark Ascension (POE2) narrative 1/3 (links @pathofexile's viral post (1,309,023 views) "At 6AM ou); +7.2% 5m, +153% 1h, mcap $34,160: top holders 64%, organic buys 1h $28 (need $1,500, >= sells $0)
-- 12-14 18:04 skip narrative QI: story 'quantum' is 71h old (owner: no buys on stories 6h+ old)
-- 12-14 18:04 scan #764: 14 legit coins, market cold; 672 narrative coins, 6 pass. Topics: microsoft, trump, spacex, netflix, gta 6, avengers doomsday
-- 12-14 18:04 lead watch (4 coins): SPCX (spacex #3, narrative 3/3), QI (quantum #8, narrative 2/3), BCAT (satoshi #10, narrative 2/3), ZEC (zcash #14, narrative 2/3)
-- 12-14 18:04 SELL all PENGUIN (stop-loss -21%): $37.71 back, P&L $-9.94
-- 12-14 18:05 launch watch: Tesla​ (TSLа) launched 25 min ago, named after #9 'tesla'
-- 12-14 18:05 launch watch: Quantum Santahat Bull (QSB) launched 12 min ago, named after #8 'quantum'
-- 12-14 18:05 launch watch: Satoshi (SATOSHI) launched 11 min ago, named after #10 'satoshi'
-- 12-14 18:05 launch watch: Satoshi (SATOSHI) launched 11 min ago, named after #10 'satoshi'
-- 12-14 18:05 launch watch: Rockstar Games (Rockstar) launched 11 min ago, named after #5 'gta 6'
-- 12-14 18:05 skip trend watch #10 'satoshi': Bitcoin Cat (BCAT) narrative 2/3 (passes every check, linked to 'satoshi'); +7.6% 5m, +4% 1h, mcap $235,926: lessons say trend watch buys lose
-- 12-14 18:06 skip viral X post: 死ねにちわー (hello) linked post by @WE_LOVE_OMNK 3,884,935 views / 162,513 likes "死ねにちわー(育ちが最高潮)
+- 12-14 20:59 pulse: new topic 'majors rustic' (entertainment news, google news; rising)
+- 12-14 20:59 pulse: new topic 'western film' (entertainment news, google news; rising)
+- 12-14 20:59 launch watch: Claude | Official (Claude AI) launched 10 min ago, named after #2 'anthropic'
+- 12-14 20:59 skip trend watch #16 'g20 summit': Doral G20 Summit (DORAL G20) narrative 1/3 (named after trending topic 'g20 summit'); +6.8% 5m, +77% 1h, mcap $33,683: top holders 56%, organic buys 1h $6 (need $1,500, >= sells $0)
+- 12-14 21:00 skip viral X post: Demon (NORA) linked post by @petersantilli 2,526,341 views / 1,297 likes "Nuance Labs "research preview" AI — a photorealistic woman o"; +19% 5m, +19% 1h, mcap $2,417: liquidity $2,080 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 12% of supply, post is 7 days old (not news now)
+- 12-14 21:00 skip viral X post: Melania Meme (MELANIA) linked post by @MELANIATRUMP 23,786,252 views / 66,160 likes "The Official Melania Meme is live!
 
-是非こちらへ来てください
-この先日本国憲法が通じませんので、殺させていただきます。"; +18% 5m, +41% 1h, mcap $22,967: organic buys 1h $0 (need $1,500, >= sells $0), post is 32 days old (not news now)
-- 12-14 18:09 launch watch: Quantum Robin Hood (QUHOOD  ) launched 11 min ago, named after #8 'quantum'
-- 12-14 18:09 no dip in 12h for META (narrative): peak +0% from the signal, skipped
-- 12-14 18:12 launch watch: We Are All Satoshi (SATOSHI) launched 10 min ago, named after #10 'satoshi'
-- 12-14 18:12 skip trend watch #5 'news: krillion': One In A Krillion (Krillion) narrative 1/3 (linker: its own post's story 'Krillion': 13 articles in 72h:); +2.6% 5m, +47% 1h, mcap $24,473: liquidity $4,952 < $5,000
-- 12-14 18:12 runner sweep: linked WEIGHTS +669% 6h (named after trending topic 'weights'); Dulus +36% 6h (linker: AI agent for code and browser; rides AI agents wave (0.60))
-- 12-14 18:15 shadow only, fast over cap: +31% 5m, +14270% 1h, 0.5h old: PUPSTRATEGY [Name riffs on Strategy, Saylor's bitcoin-buying company in today's news] (PSTR) on 'saylor'
-- 12-14 18:18 skip viral X post: Nigga There Is Hope (HOPE) linked post by @kd144000 730,548 views / 16,263 likes "Nigga, there is hope."; +5% 5m, +7% 1h, mcap $16,015: organic buys 1h $0 (need $1,500, >= sells $0), post is 43 days old (not news now)
-- 12-14 18:19 skip Nietzschean Penguin (PENGUIN) on 'nietzschean penguin': re-buy block (2h after a stop-loss, 24h after other exits)
-- 12-14 18:20 shadow only (quoted viral) Justice for Liang Jie Cai (LIANG): linked post quotes a 1,385,249-view post "NYPD has now arrested a violent 17-year-old black "; mcap $46,529
-- 12-14 18:20 skip trend watch #5 'hackers': hacked (hacked) narrative 1/3 (linker: Site and bio tokenize hacks; matches the hackers new); +5.7% 5m, +-18% 1h, mcap $157,477: lessons say trend watch buys lose
-- 12-14 18:21 shadow only (quoted viral) Who Said That (WST): linked post quotes a 280,842,216-view post "Made a small site where you chat with one random s"; mcap $2,936
-- 12-14 18:22 launch watch: Quantum Exit (QEXIT) launched 10 min ago, named after #8 'quantum'
-- 12-14 18:22 launch watch: Official Barron Trump (Barron) launched 10 min ago, named after #2 'trump'
-- 12-14 18:23 coin of the day: 'solcat' (theme 'Bitcoin runes / ordinals wave') is now a topic for 48h
-- 12-14 18:23 runner sweep: linked ORDYNALS +11994% 6h (named after trending topic 'ordynals'); SOLCAT +503% 6h (linker: Launch post pitches inscription-based token launches, the ordi); RUNE +-38% 6h (linker: Solana launchpad for Runes, the trending runes/ordinals wave (); inu +602% 6h (linker: its own post's story 'Trump Media fusion': 5 articles in 72h: )
-- 12-14 18:23 launch watch: Tesla Super Intelligence (TESLA SI) launched 11 min ago, named after #9 'tesla'
-- 12-14 18:23 skip trend watch #5 'Bitcoin runes / ordinals wave': Solana Cat (SOLCAT) narrative 1/3 (linker: Launch post pitches inscription-based token launches); +3.8% 5m, +176% 1h, mcap $33,314: liquidity $4,992 < $5,000
-- 12-14 18:25 skip viral X post: Punch the monkey (PUNCH) linked post by @Google 237 views / 2 likes "@ncm_bebi Showering him with love 🧡"; +187% 5m, +631% 1h, mcap $31,152: liquidity $4,815 < $5,000, organic buys 1h $437 (need $1,500, >= sells $296), momentum (5m +187%, net buyers 514, 1h +631%)
-- 12-14 18:25 launch watch: TRUMP (TRMP) launched 11 min ago, named after #2 'trump'
-- 12-14 18:26 launch watch: TRUMP (TRMP) launched 11 min ago, named after #2 'trump'
-- 12-14 18:28 coin of the day: 'nova popstar' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
-- 12-14 18:28 skip narrative ZEC: story 'zcash' is 67h old (owner: no buys on stories 6h+ old)
-- 12-14 18:28 scan #765: 13 legit coins, market cold; 729 narrative coins, 6 pass. Topics: microsoft, trump, spacex, avengers doomsday, gta 6, vitalik
-- 12-14 18:28 lead watch (3 coins): SPCX (spacex #3, narrative 3/3), QI (quantum #7, narrative 2/3), ZEC (zcash #12, narrative 2/3)
-- 12-14 18:29 launch watch: Trump Media Merger (TMMERGE) launched 11 min ago, named after #2 'trump'
-- 12-14 18:31 launch watch: Gemini agent (GAGENT) launched 11 min ago, named after #9 'gemini'
-- 12-14 18:31 launch watch: TRUMP (TRMP) launched 11 min ago, named after #2 'trump'
-- 12-14 18:32 launch watch: TRUMP (TRMP) launched 10 min ago, named after #2 'trump'
-- 12-14 18:32 skip trend watch #5 'solamai': SOLAMAI (SOLAMAI) narrative 1/3 (named after trending topic 'solamai'); +8.1% 5m, +-15% 1h, mcap $30,116: liquidity $4,715 < $5,000
-- 12-14 18:34 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,729 views / 290,692 likes "this image has been my little joke for like a week"; +2% 5m, +1% 1h, mcap $434,868: post is 446 days old (not news now)
-- 12-14 18:34 coin of the day: 'pstr' (theme 'saylor') is now a topic for 48h
-- 12-14 18:34 runner sweep: linked NOVA +326% 6h (named after trending topic 'nova popstar'); PUNCH +3328% 6h (named after trending topic 'punch'); PSTR +17790% 6h (linker: Name 'PUPSTRATEGY' plays on Michael Saylor's Strategy bitcoin )
-- 12-14 18:34 launch watch: TRUMP (TRMP) launched 12 min ago, named after #2 'trump'
-- 12-14 18:34 launch watch: TRUMP (TRMP) launched 11 min ago, named after #2 'trump'
-- 12-14 18:34 launch watch: TRUMP (TRMP) launched 10 min ago, named after #2 'trump'
-- 12-14 18:35 launch watch: Official Barron Trump (Barron) launched 10 min ago, named after #2 'trump'
+You can buy $MELANIA now"; +3% 5m, +2% 1h, mcap $43,688,138: top holders 80%, post is 694 days old (not news now)
+- 12-14 21:00 coin of the day: 'dcat' (theme 'zcash') is now a topic for 48h
+- 12-14 21:00 runner sweep: linked ABTC +220% 6h (named after trending topic 'abtc'); DCAT +818% 6h (linker: Launch post cites Zcash getting drilled and the 'killing zcash)
+- 12-14 21:00 skip trend watch PSTR: setup 'trend watch 1h >= +50% rule' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
+- 12-14 21:04 shadow only (quoted viral) パンチ (Punch): linked post quotes a 28,133,521-view post "https://youtu.be/sOp_B79pn2s
+
+【お知らせ】
+市川市動植物園で飼育されて"; mcap $179,995
+- 12-14 21:04 launch watch: MAR-A-LAGO DINNER (MAGD) launched 11 min ago, named after #3 'trump'
+- 12-14 21:04 launch watch: Claude | Official (Claude AI) launched 11 min ago, named after #2 'anthropic'
+- 12-14 21:05 launch watch: Steve Way ChatGPT Skydive (SKYDIVE) launched 10 min ago, named after #8 'skydive'
+- 12-14 21:08 shadow only, fast new: +4% 5m, +-19% 1h, 61.0h old: Brok (BROK) on 'brok'
+- 12-14 21:10 launch watch: JD Vance Trump Accounts (VANCE) launched 11 min ago, named after #3 'trump'
+- 12-14 21:11 shadow only, fast new: +6% 5m, +8% 1h, 13.2h old: Dauntless (DAUNTLESS) on 'dauntless'
+- 12-14 21:11 runner sweep: linked LAST +2601% 6h (links @divikkk1's viral post (2,029,770 views) "i made a website where)
+- 12-14 21:13 launch watch: Claude | Official (Claude AI) launched 11 min ago, named after #2 'anthropic'
+- 12-14 21:13 skip narrative BITCOINER: story 'satoshi' is 7h old (owner: no buys on stories 6h+ old)
+- 12-14 21:13 scan #772: 13 legit coins, market cold; 523 narrative coins, 5 pass. Topics: microsoft, anthropic, trump, zcash, spacex, avengers doomsday
+- 12-14 21:13 lead watch (3 coins): ZEC (zcash #4, narrative 2/3), QI (quantum #13, narrative 2/3), BITCOINER (satoshi #14, narrative 2/3)
+- 12-14 21:15 launch watch: OpenAI Pre-IPO Perp Astra (ASTRA) launched 60 min ago, named after #7 'openai'
+- 12-14 21:15 launch watch: Zcash Killer (ZCKILL) launched 43 min ago, named after #4 'zcash'
+- 12-14 21:15 launch watch: Movie You Control (MOVIEA) launched 11 min ago, named after #10 'control'
+- 12-14 21:15 skip trend watch #14 'satoshi': Bitcoiner (BITCOINER) narrative 2/3 (passes every check, linked to 'satoshi'); +0.0% 5m, +9% 1h, mcap $108,178: lessons say trend watch buys lose
+- 12-14 21:16 launch watch: Elon's Rocket (ROCKET) launched 10 min ago, named after #5 'spacex'
+- 12-14 21:17 shadow only, fast new: +8% 5m, +-29% 1h, 81.4h old: The Prompter (xQc) on 'the prompter'
+- 12-14 21:17 launch watch: Trump Zero Tariff Pho (TRUMPHO) launched 11 min ago, named after #3 'trump'
+- 12-14 21:17 launch watch: Trump Vietnam Deficit Eradicator (ERADICATE) launched 10 min ago, named after #3 'trump'
+- 12-14 21:18 launch watch: Sleepy Trump (SLPT) launched 11 min ago, named after #3 'trump'
+- 12-14 21:20 skip trend watch #5 'pstr': PUPSTRATEGY (PSTR) narrative 1/3 (named after trending topic 'pstr'); +42.3% 5m, +68% 1h, mcap $150,510: liquidity $13,355 < $15,051
+- 12-14 21:21 launch watch: Elon's Dream (DREAM) launched 10 min ago, named after #5 'spacex'
+- 12-14 21:23 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-8% 5m, +831% 1h, mcap $45,485: momentum (5m -8%, net buyers 90, 1h +831%)
+- 12-14 21:23 runner sweep: linked Claude AI +622% 6h (linker: Official Claude AI coin; bio describes Claude as built by Anth)
+- 12-14 21:23 shadow only, fast new: +4% 5m, +3% 1h, 156.7h old: Mermail [Email and wallet infrastructure for AI agents rides the AI agents wave] (MER) on 'AI wave (artificial intelligence)'
+- 12-14 21:24 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +7% 5m, +805% 1h, mcap $44,256: momentum (5m +7%, net buyers 83, 1h +805%)
+- 12-14 21:24 launch watch: Rockstar Games (Rockstar) launched 11 min ago, named after #8 'gta 6'
+- 12-14 21:26 shadow only, fast new: +9% 5m, +-25% 1h, 6.2h old: ANONYMOUS DOG (BDOG) on 'bdog'
+- 12-14 21:26 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +10% 5m, +763% 1h, mcap $42,190: momentum (5m +10%, net buyers 81, 1h +763%)
+- 12-14 21:26 launch watch: Rockstar Games (Rockstar) launched 12 min ago, named after #8 'gta 6'
+- 12-14 21:27 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-6% 5m, +794% 1h, mcap $43,700: momentum (5m -6%, net buyers 75, 1h +794%)
+- 12-14 21:27 skip viral X post: lastcountry (LAST) linked post by @divikkk1 3,563,836 views / 6,613 likes "i made a website where the whole world votes one country out"; +0% 5m, +142% 1h, mcap $45,620: viral lessons: these conditions lose
+- 12-14 21:27 tracker watchdog: last run 74 min ago, dispatched
+- 12-14 21:27 launch watch: Donald Jeet Trump (DJT) launched 11 min ago, named after #3 'trump'
+- 12-14 21:29 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-32% 5m, +555% 1h, mcap $31,992: momentum (5m -32%, net buyers 76, 1h +555%)
+- 12-14 21:29 skip viral X post: xQc AI (XQC) linked post by @coco_not_01 431,213 views / 13,684 likes "xQc ACTUALLY SAW MY ANIMATIONS AHAHA 🙌"; +-21% 5m, +793% 1h, mcap $14,116: organic buys 1h $1,466 (need $1,500, >= sells $766), momentum (5m -21%, net buyers 123, 1h +793%)
+- 12-14 21:30 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-16% 5m, +685% 1h, mcap $38,350: momentum (5m -16%, net buyers 82, 1h +685%)
+- 12-14 21:30 skip trend watch #5 'skydive': Super Inu (SI) narrative 1/3 (linker: Launch post quotes Skydive, a trending topic (0.60)); +21.2% 5m, +287% 1h, mcap $257,413: liquidity $16,532 < $25,741
+- 12-14 21:32 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-16% 5m, +649% 1h, mcap $36,601: momentum (5m -16%, net buyers 65, 1h +649%)
+- 12-14 21:32 launch watch: FISA 702 Trump Cartel Takedown (FISA702) launched 11 min ago, named after #3 'trump'
+- 12-14 21:33 pulse: new topic 'james comey' (google news, x trends; rising)
+- 12-14 21:33 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +15% 5m, +779% 1h, mcap $42,983: momentum (5m +15%, net buyers 62, 1h +779%)
+- 12-14 21:33 runner sweep: linked PQC +381% 6h (named after trending topic 'quantum')
+- 12-14 21:35 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +11% 5m, +942% 1h, mcap $43,926: momentum (5m +11%, net buyers 51, 1h +942%)
+- 12-14 21:35 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +10.2% 5m, +-47% 1h, mcap $13,512: liquidity $3,403 < $5,000
+- 12-14 21:35 skip narrative ZEC: story 'zcash' is 70h old (owner: no buys on stories 6h+ old)
+- 12-14 21:35 skip narrative QI: story 'quantum' is 74h old (owner: no buys on stories 6h+ old)
+- 12-14 21:35 scan #773: 14 legit coins, market cold; 690 narrative coins, 4 pass. Topics: microsoft, trump, anthropic, apple, zcash, spacex
+- 12-14 21:35 lead watch (2 coins): ZEC (zcash #5, narrative 2/3), QI (quantum #7, narrative 2/3)
+- 12-14 21:35 skip fast theme 'meta': MetaDAO (META) +12% in 5m, +13% in 1h, mcap $49,801,236: mint authority on, top holders 43%

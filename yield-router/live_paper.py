@@ -818,6 +818,19 @@ def runner_wave_topics(S, rows=()):
     return out
 
 
+def wave_member(S, m, sym, name):
+    """(wave, matched words) when this coin's name, symbol or cached profile uses the words of a runner wave that is on now."""
+    try:
+        import theme_linker as TL_; pr = TL_._PROF.get(m)
+    except Exception: pr = None
+    txt = f"{sym} {name} {pr.get('p', '') if isinstance(pr, dict) else ''}"
+    for w in (S.get('runner_wave_on') or {}):
+        rx = (RUNNER_WAVES.get(w) or (None,))[0]
+        hit = rx.search(txt) if rx else None
+        if hit: return w, re.sub(r'\s+', ' ', txt[max(0, hit.start() - 25):hit.end() + 25]).strip()
+    return None
+
+
 COTD_FAKE = re.compile(r'reserve|fund|trust|\boil\b|gold|asset|venture|treasury|united states|national')   # lab 12-14 05:03: fake RWA tokens
 
 
@@ -894,6 +907,15 @@ def runner_sweep(S):
             SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=tp, rank=ranks.get(tp, 5), strength=1, why=why, nv=NEWS_V)   # audit 12-12 01:48:
             # nv: an own-post 'news: ...' link without it was dropped by _sweep_ok at the next sweep (nv 1 < NEWS_V)
             found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})"); _sweep_lead(S, row['sym'], row['name'], row['c6'], tp)
+        elif m not in L and m not in S['positions'] and (wv := wave_member(S, m, row['sym'], row['name'])):
+            # cycle 12-14 21:33: a runner whose own name / site uses the words of a runner wave that is ON is part of it, even when the
+            # linker said no (it read launchpad coins as 'the coin's own brand'): Etchy Balls +2,157% (site: Etchy, 'launch real Runes'),
+            # Golditree +744% (on Etchy), HypnoToad ('Bitcoin PEPE inscribed'), MERKLE (Ordinals) were missed after the wave went on
+            # (4 of 57 misses); 80 top-traded non-runners: only ETCHY, ORDILINK, BROK match, all real runes coins. No coin of the day
+            # from these links (the wave itself is the topic).
+            why = f"part of the {wv[0]} ({wv[1]})"
+            SM[m] = dict(t=t0, mint=m, sym=row['sym'], topic=wv[0], rank=ranks.get(wv[0], 5), strength=1, why=why, nv=NEWS_V)
+            found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})")
         elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
                                                       # missed, then linked 10 min later by this step)
     # lab 12-14 05:03: a big runner with no story (+300% in 6h at $250k-$5M) is itself a coin of the day for the LINKER (48h), so coins
