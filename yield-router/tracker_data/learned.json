@@ -1,33 +1,53 @@
 {
  "source_weights": {
-  "bluesky": 1.75,
+  "bluesky": 2.0,
   "entertainment news": 0.5,
-  "google news": 1.436,
+  "google news": 1.512,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.658,
-  "apewisdom": 1.331,
-  "coingecko": 1.187,
-  "hacker news": 1.75,
-  "telegram": 1.316,
-  "google trends": 1.262,
-  "polymarket": 1.092,
-  "4chan /biz/": 1.183,
-  "news": 1.505,
+  "x trends": 0.572,
+  "apewisdom": 1.423,
+  "coingecko": 1.048,
+  "hacker news": 2.0,
+  "telegram": 1.262,
+  "google trends": 1.391,
+  "polymarket": 1.049,
+  "4chan /biz/": 1.204,
+  "news": 1.491,
   "gaming news": 0.5,
-  "mastodon": 1.209,
-  "coinmarketcap search": 1.75,
-  "stocktwits": 1.75,
-  "lemmy": 1.75,
-  "youtube trending": 0.7,
-  "scheduled event": 1.75,
-  "tiktok": 1.126,
-  "spotify": 1.75,
-  "yahoo trending": 1.75,
-  "know your meme": 1.43,
-  "runner words": 1.75
+  "mastodon": 1.146,
+  "coinmarketcap search": 2.0,
+  "stocktwits": 2.0,
+  "lemmy": 2.0,
+  "youtube trending": 0.623,
+  "scheduled event": 2.0,
+  "tiktok": 1.048,
+  "spotify": 2.0,
+  "yahoo trending": 2.0,
+  "know your meme": 1.28,
+  "runner words": 2.0
  },
  "runner_words": {
+  "santa": {
+   "n": 2,
+   "added": 1797270596
+  },
+  "santahat": {
+   "n": 2,
+   "added": 1797270596
+  },
+  "twostrangers": {
+   "n": 2,
+   "added": 1797270596
+  },
+  "snowball": {
+   "n": 2,
+   "added": 1797270596
+  },
+  "brok": {
+   "n": 2,
+   "added": 1797270596
+  },
   "marvin": {
    "n": 2,
    "added": 1797196817
@@ -37,7 +57,7 @@
    "added": 1797196817
   }
  },
- "updated": 1797196817,
- "matched_30d": 19,
- "runners_30d": 60
+ "updated": 1797270596,
+ "matched_30d": 20,
+ "runners_30d": 74
 }
