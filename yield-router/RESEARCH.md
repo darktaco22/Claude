@@ -5453,3 +5453,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Bugs: audit.py 0 HIGH (MED: a real dump; event flood residue clearing). No errors since the restart. No change this cycle.
 - Fast-watch replay (today's runners, $50 each): theme gate +$43.25 (QSI +$62.16, BROK +$11.59, BCAT +$9.50; Pikku, ORDILINK, SKYNET,
   SI-01 -$10 each) vs no gate +$109.32 (IQ Labs +$47.66, testicle +$22.59: no story, stay unbought by the owner's rule).
+- 15:46 note for the next lab: HOUSE (Housecoin, +242%) was linked to 'news: australia post' through its own post's story. Its X link is a
+  @prestonjbyrne post about ID data leaks quoting the Australia Post cyberattack; the name has nothing to do with that story (launchpad
+  coins often link a random viral post). Not bought (organic buys $297 < $1,500). Check how many own-post story links have names unrelated
+  to the story, and whether the linker should need the name to fit the post.
