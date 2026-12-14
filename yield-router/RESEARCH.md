@@ -5096,3 +5096,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   23:20, review 12-16.
 - Pool spikes since 20:00 (TVL >= $300k): ANT-SOL 2.2x 20:07 (held), SPCX-SOL 2.2x 22:35, HYPE-USDC 2.0x, ZEC-USDC 1.7x 22:52.
 - Still open ideas: coins of the day as their own story line in the linker list (ZERGING); TwoStrangers / stranger-chat trend.
+
+## 2026-12-14 00:33 improvement cycle
+- Trader running (relaunched 23:16 for the wave hold); the hourly tracker ran 23:45 (the trader's own watchdog dispatched it at 75 min).
+  Trades since 21:33: CONCENTRIC stopped 22:02 -$12.26; AUGHHH (Kaiden Fitterer death-sound meme, trend watch +212% 1h) signal 00:14,
+  bought 00:23 at -33% from its peak ($47). Open: Koji -10.6%, PENGUIN -7.8%, e/acc +2.3%, AUGHHH +2.9%. Account $947.05 (-5.3% since the
+  12-11 reset). Trend-watch rule: 19 closed, -$38.48 (review at 20).
+- Replay (today's window): gate +$138.85 (BROK +$66.75, QSI +$62.16, Punch +$19.94, ORDILINK -$10) vs no gate +$876.79, of which snowball
+  +$660 (top holders 46.6% > 35%, never buyable) and testicle +$81 (slang name, no story).
+- Misses since 21:33 (48, all under $660k mcap and most under $60k): AI coins in the 20:56-22:09 AI-wave gap (Claude Official, Ai doomers,
+  Doomer Inu: fixed by the 23:20 wave hold), ROBLOXPAD / Only.meme / TwoStrangers / Vibed / tech.fun (product and site tokens), ZERGING
+  (xQc 'swarm' spin-off), Schopenhauerian Ibex (a philosopher-animal spin-off of the Nietzschean penguin), softbank (name only, no profile).
+- Crowd phases: birth 36 trades / 32 coins 42% won -$83.65; rising 12 / 11 33% -$40.80 (CONCENTRIC added); crowd 19 / 13 21% -$127.95;
+  late 7 / 6 57% +$11.18. Rising is now under 35% won, but its shadows (n=22) say the entry is the problem, not the phase: buy at the
+  signal -5.1%, 20% under the peak +3.9%, 10% under +6.4%, pullback 10% +5.7%. Live trend-watch buys already wait for the dip; no gate.
+- Segments: plan.json rules all still QUALIFY. Small: 'pullback 10%' +2.4% (halves -0.6 / +5.5) vs the set '20% under the peak' +0.7%
+  (+1.4 / -0.0); still worse in the first half, kept as set. Shadows overall: 20% under the peak +1.0% (n=1,343), pullback 10% +0.9%.
+- Tried (scratchpad/cyc0033, NOT applied): the linker also shows the 15 most recent coins of the day that have a story (their launch post
+  or site text, up to 150 characters). A/B, 2 runs each, same profiles and topics, 110 unlinked runners since 12:00 + 40 controls: runners
+  15, 12 (current) vs 14, 13 (test); controls 11, 6 vs 12, 9. No answer named a coin of the day; Ibex and ZERGING stayed unlinked ('swarm'
+  has no story: its profile is only 'swarm it ($swarm)'). Run-to-run noise (controls 11 vs 6 on the same arm) is larger than any effect.
+- Long-term (12-13, 23:00 ledger): fast_switch +$10.54, trend_lp +$7.39, unhedged_multi +$6.86, fast farm +$6.48, wallet +$5.38, spread3
+  +$4.89, coin books +$3.94, op 5-min farm +$3.69, operator +$3.09, carry +$2.90, SOL allocator +$2.74, vault +$2.06; hedged attention
+  books all green (11/11 for ZEC and ANT). Short-term -$73.05. Operator $857.36: hedged ANT-USDC + ANT-SOL, a SOL short zone trade, parked
+  $17.47; lead story 'bitcoin'. No Berkshire position (out since 12-02).
+- Bugs: no errors in the 23:16 chunk output; audit clean at 22:48. No change: not enough evidence.
