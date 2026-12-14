@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-14 23:17 UTC)
+# Turnaround watch (updated 2026-12-14 23:49 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.893 (BTC $45,419 vs realized $50,851)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +9.1%/yr
-- FIRING: SOL funding capitulation (< -5%/yr): SOL funding -7.9%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.900 (BTC $45,773 vs realized $50,851)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
+- FIRING: SOL funding capitulation (< -5%/yr): SOL funding -6.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 6
-- not yet: SOL at or under its near support: SOL $55.34 vs support $51.97 (+6.5%)
-- not yet: BTC at or under its near support: BTC $45,419.00 vs support $40,761.75 (+11.4%)
+- not yet: SOL at or under its near support: SOL $55.79 vs support $51.97 (+7.3%)
+- not yet: BTC at or under its near support: BTC $45,773.00 vs support $40,761.75 (+12.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -17,8 +17,6 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 0
 - **Dip buying**: 0
-- **Short squeeze / relief**: 3
-  - google news: Crypto’s Largest Stablecoin Wallets Show Encouraging Signs Of Recovery
+- **Short squeeze / relief**: 1
   - google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow
-  - google news: Bitcoin (BTC) Price Rebounds to $51,000 as Rare Bottom Signal Faces CPI Test
 - **Bottom talk**: 0
