@@ -1,20 +1,20 @@
 {
- "t": 1797279840.4317667,
+ "t": 1797291129.1856754,
  "events": [
   {
-   "topic": "Kida Kira Braveheart",
-   "event": "Celebration of life at Johnson Mortuary and Desert Lawn",
-   "date": "2026-12-18"
-  },
-  {
    "topic": "Avengers: Doomsday",
-   "event": "Theatrical release, opening weekend box office",
-   "date": "2026-12-18"
+   "event": "Theatrical release, week of Dec 14-20",
+   "date": "2026-12-14"
   },
   {
-   "topic": "Dune Part Three",
-   "event": "Theatrical release, expected to open alongside Avengers",
-   "date": "2026-12-18"
+   "topic": "Dune 3",
+   "event": "Theatrical release, week of Dec 14-20",
+   "date": "2026-12-14"
+  },
+  {
+   "topic": "Call Me Bae 2",
+   "event": "Netflix release, week of Dec 14-18",
+   "date": "2026-12-14"
   }
  ]
 }
