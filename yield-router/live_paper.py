@@ -776,8 +776,17 @@ def runner_sweep(S):
                         c['profile'] = (theme_linker.profile(m, c['name'], c['sym'], (c['twitter'], c['website'])) or '')[:900] + \
                             ' ; news about its name (72h): ' + ' | '.join(h)   # Panic x3 -> quantum); 40 top-traded non-runners: 2 -> 2
                     return c
-                res = theme_linker.link([_c(m, t) for m, t, r in b], tp)   # lab 12-11 20:03: Jupiter's X / site
+                cs = [_c(m, t) for m, t, r in b]
+                res = theme_linker.link(cs, tp)   # lab 12-11 20:03: Jupiter's X / site
                 # links feed the coin's profile (DexScreener has no info for most pump.fun coins): today's missed runners linked 4 -> 10
+                try:   # cycle 12-14 03:33: a runner the model leaves unlinked gets a second draw at once (it was asked again only after 2h).
+                    # Borderline answers are coin flips: MAGNIFICENT INU (Elon's own post) -> 'elon musk' in 2 of 4 draws, Adelie Penguin
+                    # ('the penguin that walked to the mountains') -> year-end memes (nihilist penguin) 2 of 4. Saved A/B runs, union of 2 draws
+                    # vs one: runners 15, 12 -> 18 / 110, 14, 13 -> 17, 4, 4 -> 5 / 103; 40 controls 11, 6 -> 11, 12, 9 -> 12, 5, 4 -> 5, the
+                    # same defensible names (stock tokens -> AI, HYPE, TRUMP, cbBTC). Tagged '2nd draw' to measure.
+                    two = theme_linker.link([c for c in cs if c['mint'] not in res], tp, fresh=True)
+                    res.update({m_: (tp_, cf_, '2nd draw: ' + (w_ or '')) for m_, (tp_, cf_, w_) in two.items()})
+                except Exception: pass
                 try: res.update(post_story_links([(m, t) for m, t, r in b if m not in res]))   # lab 12-11 23:03
                 except Exception: pass
                 _SWEEP_LINK['res'] = res
