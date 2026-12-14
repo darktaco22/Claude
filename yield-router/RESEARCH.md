@@ -5484,3 +5484,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   2.1M views); controls 0 -> 0 own-post links, 0 -> 0 story-memory matches. KEPT. Trader restarted 17:06 ($938.74). Review 12-17.
 - Seen for a later cycle: the 5-min farms took their day profit locks at 14:26-27 and stay out for the rest of the day (no-churn rule),
   so they sat out the US-session stock-pool spikes (SPCX-USDC 5.9x, NVDA-USDC 4.8x at 17:10).
+
+## 2026-12-14 improvement cycle 18:33
+- Trades since 15:33: NIO bought 16:48 on SOL -1.2% in 15 min ($47; the test account copied it at $500, its first trade), PENGUIN
+  (narrative) stop -21%, -$9.94 at 18:04. Every other signal was shadow-traded by the proven-only gate (trend watch +50% rule: ORDYNALS,
+  Bobcoin, SEALED, Krillion; lowcap PsyopAnime). Short-term $929.85 (-$70.15 since the reset); test account $980.81 (NIO -4%).
+- Crowd phases unchanged (no new phased trade): birth 36 / -$83.65 (42% won), rising 14 / -$27.80 (36%), crowd 19 / -$127.95 (21%,
+  FRESH skips it), late 7 / +$11.18 (57%).
+- Long-term (17:00): coin books $2,042 (+$2.70/day; today -$10.70 with SOL down), carry book $1,072 (+$5.68/day; -$1.22 today),
+  operator $860.83 (+$1.34 today from its 5-min farm, in lending since its 14:27 lock), fast_switch +$11.45 today, spread3 +$5.28,
+  trend_lp +$23.39, unhedged +$24.60, unhedged_multi +$12.23, unhedged_park +$21.94. No Berkshire position; SOL attention 0.89x.
+- Checked: the coin books' base went $1,970 -> $2,008 between the 15:21 and 16:36 runs: the runner book fed its banked $37.66 into the
+  7 books (flow_book, $5.38 each). Counted as a transfer in the book ledger (dep) and in plan_engine's base: not a P&L bug.
+- Checked: the 5-min farms sat out the US-session stock-pool spikes after their 14:26-27 day locks. Re-entry is impossible by design
+  (any entry with the day under half its peak would be sold by the lock at once, the 12-02 22:03 double-cost case). Changing it means
+  re-risking a locked day; idea for a shadow twin (re-based lock after a cool-off), not a live change.
+- Finder: 14 missed since 17:00. Three launched off posts by @a1lon9 (pump.fun's co-founder; 2k-12k views, under the 1M-follower
+  big-account bar): HOLY AURA +3,553%, Pick Your Lane +1,573%, start calling +1,301%. In 7 days of misses (84 with a launch post)
+  @a1lon9 has 3 (all today), @tetsuoai 4, @k1rajj 3: too few for a rule yet; watch whether founder-account posts keep spawning runners.
+  Own-post story links today: ~21, 2 doubtful (HOUSE -> Australia Post, inu -> Trump Media fusion: the linked post is about the story,
+  the name is not); left for a lab A/B.
+- Segment rules: all four still qualify (micro pullback 10% +1.4%; small / mid / large 20% under the peak +0.8 / +2.3 / +0.7%).
+- No change: not enough evidence.
