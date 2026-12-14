@@ -5245,3 +5245,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (488) is below SOL-HYPE's (705), so holding is right. Carry book $1,074.22 (+$6.10/day), fast_switch $1,091.95 (+7.56), unhedged
   $1,110.19, spread3 $1,040.39, unhedged_park $989.82. No Berkshire position (BRK.Bx LP out). SOL allocator $999.67 vs live SOL
   $728.01 (no change: needs 4 weeks live). SOL pools trading 1.7x their 24h pace.
+
+## 2026-12-14 audit 07:48
+- audit.py: 1 HIGH, illusion closed -$33.03 (stop-loss -67%), bought 06:41:15 and sold 31 s later. Root cause: a real dump, not a
+  bad quote or a slow exit. The dip fill re-ran safety_fails on fresh Jupiter data and passed ($33k mcap, -28% from the peak); within
+  one 30 s check the coin fell to a $9k mcap and $3k liquidity, and Jupiter's price feed and a fresh sell quote agree (-63% then,
+  -80% now vs entry). $ impact vs a -25% fill: -$20.78. No code bug; the stop cannot act between checks on a $33k coin.
+- Fix to the audit itself: a loss past -40% now checks the coin's price against our entry (the day's own BUY event): still near the
+  entry = HIGH 'bad quote sale' (as before for -90%), far below = MED 'gapped through its stop, a real dump', no price = HIGH as
+  before. Tested on the live state: illusion now MED (-80% vs entry). The trader runs audit.py as a subprocess (no restart).
+- For the improvement cycle (rule question, not a bug): trend-watch real buys since 12-11 12:37 are 24 closed / -$41.82 (limit -$50);
+  micro caps 16 / -$30.60, small 7 / -$9.05. Singularity (bought 06:53) is open with half sold +$7.36.
+- Reviewed since 04:48: no-story coins of the day (48h expiry works: 'heartbeat' dropped at 07:33; COTD_FAKE, self-link filter
+  tested), linker extra topics, plan.json mid rule. No errors in the last 300 events or status.md; 0 slow loops since the 07:04
+  restart (one at 06:03: shadow quotes 66 s). Watchdogs: trader up, tracker ran 07:02.

@@ -122,16 +122,23 @@ def short_term():
     day = [t for t in S['trades'] if NOW - t['t_out'] < 86400]
     for t in day:
         pct = t['pnl'] / 50
-        if pct < -0.40: flag('HIGH', 'short', f"{t['sym']} closed {t['pnl']:+.2f} ({t['reason']}): loss far past the stop (slippage or slow exit?)")
         if pct > 3: flag('MED', 'short', f"{t['sym']} closed {t['pnl']:+.2f}: verify the sell price was real")
-    for t in day:                              # a near-total loss on a coin that is actually fine = a bad-quote sale (ZEC 13:41, LINK 18:30)
-        if t['pnl'] / 50 < -0.9 and t.get('mint'):
-            try:
-                import subprocess
-                px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f"https://lite-api.jup.ag/price/v3?ids={t['mint']}"], capture_output=True, text=True).stdout)[t['mint']]['usdPrice']
-                ent = float(re.search(r'at ([\d.e-]+)', next((e for e in S.get('events', []) if f"BUY " in e and f" {t['sym']} " in e), '') or 'at 0').group(1))
-                if ent and px > 0.7 * ent: flag('HIGH', 'short', f"{t['sym']} sold {t['pnl']:+.2f} ({t['reason']}) but trades at {px / ent - 1:+.0%} vs entry: bad quote sale, restore it")
-            except Exception: pass
+        if pct >= -0.40: continue
+        # audit 12-14 07:48: a loss far past the stop is either a bad-quote sale (the coin still trades near our entry: ZEC 13:41, LINK
+        # 18:30) or a real dump between two 30 s checks (illusion -67% 31 s after its buy, trading -63% vs entry afterwards). Only the
+        # first is a bug; the second is a MED note. No price to compare = HIGH, as before.
+        try:
+            import subprocess
+            px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f"https://lite-api.jup.ag/price/v3?ids={t['mint']}"], capture_output=True, text=True).stdout)[t['mint']]['usdPrice']
+            buy = next((e for e in reversed(S.get('events', [])) if e.startswith(time.strftime('%m-%d', time.gmtime(t['t_in']))) and ' BUY ' in f' {e} ' and f" {t['sym']} " in e), '')
+            ent = float(re.search(r' at (\d[\d.e+-]*)', buy).group(1))
+        except Exception: px = ent = None
+        if px and ent and px > 0.7 * ent:
+            flag('HIGH', 'short', f"{t['sym']} sold {t['pnl']:+.2f} ({t['reason']}) but trades at {px / ent - 1:+.0%} vs entry: bad quote sale, restore it")
+        elif px and ent:
+            flag('MED', 'short', f"{t['sym']} closed {t['pnl']:+.2f} ({t['reason']}): gapped through its stop, a real dump (trades {px / ent - 1:+.0%} vs entry)")
+        else:
+            flag('HIGH', 'short', f"{t['sym']} closed {t['pnl']:+.2f} ({t['reason']}): loss far past the stop (slippage or slow exit?)")
     rebuys = {}
     for t in day:
         if t.get('kind') == 'nio': continue        # NIO re-buys on every fast SOL drop by design (owner's SOL-down coin), not churn
