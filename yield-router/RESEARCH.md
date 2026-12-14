@@ -5175,3 +5175,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   which these test arms did not have because WAVE_LIVE is off outside the live trader). Borderline, logged.
 - Trades since 00:33: AUGHHH +$26.35 (+56% second target 00:46). Open: Koji +2.6%, PENGUIN -11.4%, e/acc -2.5%; SKYNET dip pending.
   Account $973.81 (-2.6% since the reset). Trader restarted 01:49 (audit fix); tracker ran 00:59, no dispatch from here.
+
+## 2026-12-14 03:33 improvement cycle
+- Trades since 00:33: AUGHHH +$26.35 (00:46); Koji half sold +$6.63 at +27% (02:51); NOVA bought $49 at 03:16 (trend watch, AI wave,
+  22% under the peak); SKYNET dip dropped 02:38 (liquidity $23,605 under its $24,726 floor). Open: Koji (rest), PENGUIN, e/acc, NOVA.
+  Account $992.31 at the 03:37 restart (-0.8% since the reset). Tracker ran 03:26; no dispatch.
+- Crowd phases (all trades with a topic age): birth 36 trades -$83.65 (42% won), rising 13 -$14.45, crowd 19 -$127.95 (21% won),
+  late 7 +$11.18. FRESH (6h gate) still the right side of crowd.
+- Today so far (status 03:00): short-term +$41.19, pump shorts +$21.55, fast_switch +$3.98, spread3 +$1.70; operator -$2.92
+  ($854.44), 5-min farms -$3.11 / -$4.43, unhedged ANT -$10.89 and MU -$7.06 (MU's fee spike came with a sell-off), ZEC -$6.77.
+  Operator lead story 'hyperliquid' -> SOL-HYPE. No Berkshire position.
+- Runner check: linked defensibly ANIME, CHESHIRE ('The First Bitcoin Cat'), WEIGHTS (open-weight AI model, AI wave). 28 misses since
+  00:33: fake commodity tokens (UGR, DOF, GOTF, UOF, USAR) and launchpad products (RuneX, Float, Etchy, PerpsFun, Raylium) rightly
+  unlinked; FORTHNITE; MAGNIFICENT INU (launch post by @elonmusk, 367k views; linker None 00:56); Adelie Penguin (nihilist penguin
+  meme; linker None 03:05).
+- Reproduction (4 draws each on the saved topics): MAGNIFICENT INU -> 'elon musk' 2/4, Adelie -> 'year-end memes of 2026' 2/4.
+  Borderline answers are coin flips, and an unlinked runner was asked again only after 2h (SWEEP recheck_h), by when the run is over.
+- CHANGE (CHANGELOG 12-14 03:38): a runner left unlinked gets one second draw at once (theme_linker.link fresh=True), tagged
+  '2nd draw'. Saved A/B, union of two draws vs one: runners 15,12 -> 18 of 110; 14,13 -> 17; 4,4 -> 5 of 103. 40 controls 11,6 -> 11;
+  12,9 -> 12; 5,4 -> 5, the same defensible names. Cost: one more model call per sweep at most. Review 12-17.
+- fast_replay (24h runners, $50 each): theme gate +$88.25 vs no gate +$586.69; the gap is again snowball (+$527, never linked, no
+  story) and the stops are the same on both sides. No gate change.
