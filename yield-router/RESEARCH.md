@@ -5274,3 +5274,29 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   calendar shadows exist; if it holds, treat calendar topics like evergreen waves (no topic age).
 - Pool spikes since 05:00: MU-USDC 6.6x, NVDA-USDC 8.1x, SOL-USDC 4.3x; farms stayed in SOL-HYPE (lab 02:03: a 2-4h spike does not
   repay a 0.3% switch). Today: operator -$0.70, 5-min farm +$0.51, fast_switch +$5.50, pump shorts +$20.77.
+
+## 2026-12-14 09:33 improvement cycle
+- Watchdogs fine: trader relaunched 08:55 after its chunk ended ($952.43); tracker ran 09:09 (no dispatch). Errors since 06:33: none;
+  audit MED illusion (real dump, 07:48) and MED slow loop 132 s at 08:57 (shadow quotes 96 s; stop-check gap max 42 s, under the
+  60 s flag; same pattern as 06:03, 100 s). Not changed.
+- Trades since 06:33: illusion -$33.03 (06:41, real dump), Singularity +$5.57. WEIGHTS bought 09:02 on the trend-watch rule ($48, 1h
+  +52%, 21% under its peak; -3% now). Open: PENGUIN (-5%). Pending: META (narrative). Value $956.66 (-4.3% since the 12-11 reset).
+- Trend-watch rule (since 12-11 12:37): 25 real trades -$36.25 (limit -$50). Its shadow subset (trend watch, 1h >= +50%, 'buy 20%
+  under the peak, live rule'): +5.2% on 96 signals, halves +6.2 / +4.2, 8 of 11 days up, still positive without the best coin:
+  revert test not met, kept. Watch: the fresh/unknown-story part (what the real rule buys) is +5.4% on 40 but its newer half is -1.7%;
+  small caps +0.3% (halves +17.8 / -14.8). Real vs shadow by trade: most real trades have no same-entry shadow (one shadow per coin,
+  often an earlier 'fast' signal), and four real exits were the FLAT test arms (CALYPSO flat 1h -$2.17; its shadow made +41%).
+- Segments: plan.json rules all still qualify (micro pullback 10% +1.6%; small 20% under the peak +0.6%, halves +1.6 / -0.4; mid +2.3%,
+  halves +3.6 / +1.1; large +0.7%). Small's 'pullback 10%' averages more (+3.0%) but is negative in the first half (-0.5): kept.
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65; rising 13 38% -$14.45; crowd 19 21% -$127.95 (FRESH blocks it); late 7
+  57% +$11.18.
+- Finder: 8 sweep links since 06:33 (WEIGHTS, METADEAD, NostrFace 2nd draw, Snowloop, BCAT, NORMALFIT viral post, Engrave quantum,
+  JEPA viral post, Starknet, SI-01 linker); 18 missed, all seen and rejected by the linker (conf 0): micro caps with no story (testicle,
+  Feeless, Kennel, Google Cat, Bitcoin Bob, FIGHT, Chirin), fake RWA (Digital Oil Fund, United Gold Reserve), launchpad tokens
+  (runes.fun, Etchy). Replay (24h): gate -$14.30 vs no gate +$694.84; the gap is snowball +$525 (blocked by top holders 46.6%) and
+  no-story coins (testicle, IQ, LOOKSMAX, TECH). No finder change.
+- Long-term: operator $856.70 (+$0.31 today), 5-min farm in SOL-HYPE (f1 per $ of TVL 0.15%/day vs MU-USDC 0.12%: correct hold);
+  carry book $1,074.93 (+$6.08/day); experiments unhedged $1,115.13, fast_switch $1,093.51, spread3 $1,041.25, trend_lp $1,060.23,
+  unhedged_multi $1,058.78, unhedged_park $994.23; SOL allocator $997.84 vs live SOL $727.10; pump shorts $479.47 (AZTEC +13.5%,
+  INIT +22.2% open). No Berkshire position.
+- Change: none (not enough evidence).
