@@ -1,51 +1,9 @@
 {
- "t": 1797192502,
- "day": "2026-12-13",
- "watch": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
-   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-   "sym": "RAY",
-   "name": "Raydium",
-   "age_d": 919,
-   "mcap": 299361600,
-   "holders": 266927,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 228,
-   "from_high": -0.55,
-   "score": 7.0,
-   "vs_sol_90": 0.41,
-   "vs_sol_180": 1.27,
-   "vs_sol_life": 0.98,
-   "dd_vs_sol": 1.06,
-   "holders_30d": null
-  },
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
-   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-   "sym": "neet",
-   "name": "NotInEmploymentEducationTraining",
-   "age_d": 596,
-   "mcap": 18641136,
-   "holders": 36081,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 183,
-   "from_high": -0.63,
-   "score": 5.0,
-   "vs_sol_90": 0.25,
-   "vs_sol_180": -0.09,
-   "vs_sol_life": -0.19,
-   "dd_vs_sol": 1.19,
-   "holders_30d": null
-  }
- },
- "checked": 6,
- "streak": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 2,
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
- },
+ "t": 1797266111,
+ "day": "2026-12-14",
+ "watch": {},
+ "checked": 4,
+ "streak": {},
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
@@ -129,6 +87,10 @@
    [
     "2026-12-13",
     562172
+   ],
+   [
+    "2026-12-14",
+    561782
    ]
   ],
   "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
@@ -141,6 +103,24 @@
    [
     "2026-12-13",
     14896
+   ]
+  ],
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": [
+   [
+    "2026-12-14",
+    63852
+   ]
+  ],
+  "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
+   [
+    "2026-12-14",
+    16336
+   ]
+  ],
+  "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": [
+   [
+    "2026-12-14",
+    93907
    ]
   ]
  }
