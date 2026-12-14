@@ -641,12 +641,14 @@ def answer_topic(tp, names):
     return None
 
 
-def link(coins, topics, min_conf=0.6, fresh=False):
+def link(coins, topics, min_conf=0.6, fresh=False, extra=()):
     """coins: [dict(mint, sym, name)], topics: [dict(topic, sources, example)] or [str]. Returns {mint: (topic, conf, why)}.
-    fresh=True asks the model again instead of reading the 6h cache (the runner sweep's second draw, cycle 12-14 03:33)."""
+    fresh=True asks the model again instead of reading the 6h cache (the runner sweep's second draw, cycle 12-14 03:33).
+    extra: topics shown after the top 40 (the runner sweep's no-story coins of the day, lab 12-14 05:03)."""
     C = _load(); out = {}; todo = []
     topics = list(topics[:40]) + wave_topics(topics[:40]) + crash_topics(topics[:40]) + [c for c in calendar_topics() if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics[:40]}]
     topics += yearend_topics()                         # lab 12-11 08:03: December year-end lists revive the year's memes (cached names only)
+    topics += [x for x in extra if x['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics}]
     topics += [c for c in chain_news(refresh=threading.current_thread() is not threading.main_thread()) if c['topic'] not in {t['topic'] if isinstance(t, dict) else t for t in topics}]   # lab 12-13 11:03
     tkey = hashlib.sha1(json.dumps(sorted(t['topic'] if isinstance(t, dict) else t for t in topics)).encode()).hexdigest()[:10]
     for c in coins:

@@ -688,6 +688,9 @@ def _sweep_lead(S, sym, name, c6, topic):
         return
 
 
+COTD_FAKE = re.compile(r'reserve|fund|trust|\boil\b|gold|asset|venture|treasury|united states|national')   # lab 12-14 05:03: fake RWA tokens
+
+
 def runner_sweep(S):
     """Owner 12-02 ("I need you to be able to find these coins before I have to show them to you", ishoespeed +367% in
     6h): every 10 min, every coin RUNNING on the trending lists (GeckoTerminal 6h trending, pump.fun hot, Jupiter 1h
@@ -763,10 +766,27 @@ def runner_sweep(S):
             found.append(f"{row['sym']} +{row['c6']}% 6h ({why[:70]})"); _sweep_lead(S, row['sym'], row['name'], row['c6'], tp)
         elif m not in L: late_miss.append(row)        # truly unlinked: only now does it count as a miss (12-04: QRL, RUDOLPH were logged
                                                       # missed, then linked 10 min later by this step)
+    # lab 12-14 05:03: a big runner with no story (+300% in 6h at $250k-$5M) is itself a coin of the day for the LINKER (48h), so coins
+    # that spin off it by meaning link to it: Snowloop ('one snowball rolling in a loop', +1,398% to $852k) after snowball, Heartbeat
+    # Cat / Beat Pepe / Faucat after Heartbeat (BEAT +6,278%). Saved A/B (55 missed runners of 48h, 37 controls, 2 draws each): runners
+    # 1, 1 -> 5, 4; controls 6, 6 -> 7, 7 (the +1 is Faucat, itself a runner riffing on Heartbeat's fee design). Fake reserve / fund
+    # tokens never lead; a leader is never linked to its own topic; no name stems (exact-name copies at ~$30k were most of what a stem
+    # replay caught). Linked coins go through every normal check (rising, net buyers, safety, dip entry, FRESH).
+    CU = S.setdefault('cotd_unlinked', {})
+    for k in [k for k, v in CU.items() if t0 - v['t'] > 48 * 3600]: del CU[k]
+    for row in late_miss:
+        nm = re.sub(r'\s+', ' ', (row.get('name') or '').strip().lower())
+        if (row.get('c6') or 0) >= 300 and 250_000 <= (row.get('mcap') or 0) <= 5_000_000 and len(re.sub(r'[^a-z]', '', nm)) >= 4 \
+                and not COTD_FAKE.search(nm) and nm not in CU and nm not in (S.get('leaders') or {}):
+            CU[nm] = dict(t=t0, mint=row['mint'], topic=nm, sources=['coin of the day'],
+                          example=f"${row['sym']} ({row.get('name')}) ran +{row['c6']:.0f}% in 6h to ${row['mcap'] / 1e3:,.0f}k mcap")
+            event(S, f"coin of the day (no story): '{nm}' ({row['sym']} +{row['c6']:.0f}% 6h, ${row['mcap'] / 1e3:,.0f}k) is a linker topic for 48h")
+    cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]
+    own = {v['topic']: v['mint'] for v in CU.values()}
     queued = set()
     if unl and S.get('topics40') and not (_SWEEP_LINK.get('th') and _SWEEP_LINK['th'].is_alive()):
         batch = unl[:15]; tops = list(S['topics40']); queued = {m for m, t, r in batch}
-        def _go(b=batch, tp=tops):
+        def _go(b=batch, tp=tops, cu=cu, own=own):
             try:
                 import theme_linker
                 def _c(m, t):
@@ -777,16 +797,17 @@ def runner_sweep(S):
                             ' ; news about its name (72h): ' + ' | '.join(h)   # Panic x3 -> quantum); 40 top-traded non-runners: 2 -> 2
                     return c
                 cs = [_c(m, t) for m, t, r in b]
-                res = theme_linker.link(cs, tp)   # lab 12-11 20:03: Jupiter's X / site
+                res = theme_linker.link(cs, tp, extra=cu)   # lab 12-11 20:03: Jupiter's X / site
                 # links feed the coin's profile (DexScreener has no info for most pump.fun coins): today's missed runners linked 4 -> 10
                 try:   # cycle 12-14 03:33: a runner the model leaves unlinked gets a second draw at once (it was asked again only after 2h).
                     # Borderline answers are coin flips: MAGNIFICENT INU (Elon's own post) -> 'elon musk' in 2 of 4 draws, Adelie Penguin
                     # ('the penguin that walked to the mountains') -> year-end memes (nihilist penguin) 2 of 4. Saved A/B runs, union of 2 draws
                     # vs one: runners 15, 12 -> 18 / 110, 14, 13 -> 17, 4, 4 -> 5 / 103; 40 controls 11, 6 -> 11, 12, 9 -> 12, 5, 4 -> 5, the
                     # same defensible names (stock tokens -> AI, HYPE, TRUMP, cbBTC). Tagged '2nd draw' to measure.
-                    two = theme_linker.link([c for c in cs if c['mint'] not in res], tp, fresh=True)
+                    two = theme_linker.link([c for c in cs if c['mint'] not in res], tp, fresh=True, extra=cu)
                     res.update({m_: (tp_, cf_, '2nd draw: ' + (w_ or '')) for m_, (tp_, cf_, w_) in two.items()})
                 except Exception: pass
+                res = {m_: v_ for m_, v_ in res.items() if own.get(v_[0]) != m_}   # lab 12-14 05:03: a no-story leader never links to itself
                 try: res.update(post_story_links([(m, t) for m, t, r in b if m not in res]))   # lab 12-11 23:03
                 except Exception: pass
                 _SWEEP_LINK['res'] = res
