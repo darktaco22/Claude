@@ -5507,3 +5507,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Segment rules: all four still qualify (micro pullback 10% +1.4%; small / mid / large 20% under the peak +0.8 / +2.3 / +0.7%).
 - No change: not enough evidence.
 - Fast-watch replay (24h, $50 each): theme gate +$115.21 (SKYNET +$111.77 open, SANTAHAT +$13.44, Pikku -$10) vs no gate +$142.70.
+
+## 2026-12-14 audit 19:48
+- Watchdogs fine: trader running (2-hour relaunch 18:57), tracker ran 19:00. audit.py: 0 HIGH, 1 MED (illusion, a real dump, known).
+  No errors in the last 300 events (16:51-19:47) or status.md. The pulse fix holds: 18 'new topic' events in 3h (was 107).
+- Reviewed the 17:06 quoted-post story: links stay shadow-only (viral_own); a missing quote date gives no link (age None). Found: a cached
+  post with a 1M+ quote and no quote link is re-read once (109 of 2,297 cached posts), but a FAILED re-read (deleted post, fxtwitter
+  down) kept no marker, so it was retried on every call (one web call + 0.3 s in the trader's loop each time). Fixed: a failed re-read
+  records quote_url = None. Harness: 3 calls on a failing post -> 1 fetch. $0 (speed only). Trader restarted 19:50.

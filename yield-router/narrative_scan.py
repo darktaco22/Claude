@@ -512,7 +512,8 @@ def tweet(url, cache):
         d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
         t = (d or {}).get('tweet') if isinstance(d, dict) else None
         if not t and w:                              # a failed re-read keeps the last good reading (and waits a full interval)
-            w['fetched'] = time.time(); time.sleep(0.3); return w
+            w['fetched'] = time.time(); w.setdefault('quote_url', None)   # audit 12-14 19:48: else the quote-link re-read was retried on every call
+            time.sleep(0.3); return w
         cache['tweets'][tid] = dict(fetched=time.time(), author=(t.get('author') or {}).get('screen_name'), text=(t.get('text') or '')[:500], likes=t.get('likes') or 0,
                                     retweets=t.get('retweets') or 0, views=t.get('views') or 0, created=t.get('created_at'),
                                     followers=(t.get('author') or {}).get('followers'),   # cycle 12-13 03:33: big-account posts (live_paper.big_post)
