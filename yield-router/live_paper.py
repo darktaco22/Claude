@@ -343,7 +343,8 @@ def close_part(S, mint, frac, value_now, reason):
     p['units'] -= units; p['usd'] -= stake; p['realized'] += pnl
     if frac >= 0.999:
         S['trades'].append(dict(mint=mint, sym=p['sym'], kind=p['kind'], t_in=p['t'], t_out=now(), pnl=round(p['realized'], 2), reason=reason,
-                                hours=round((now() - p['t']) / 3600, 2), why=p['why'], feat=p.get('feat', {})))
+                                hours=round((now() - p['t']) / 3600, 2), why=p['why'], feat=p.get('feat', {}),
+                                px_in=p.get('entry')))   # audit 12-14 10:48: the BUY event (only 500 kept) was the only entry price record
         del S['positions'][mint]
     event(S, f"SELL {'all' if frac >= 0.999 else 'half'} {p['sym']} ({reason}): ${got:.2f} back, P&L ${pnl:+.2f}" + (' banked' if pnl > 0 else ''))
 
@@ -781,6 +782,8 @@ def runner_sweep(S):
             CU[nm] = dict(t=t0, mint=row['mint'], topic=nm, sources=['coin of the day'],
                           example=f"${row['sym']} ({row.get('name')}) ran +{row['c6']:.0f}% in 6h to ${row['mcap'] / 1e3:,.0f}k mcap")
             event(S, f"coin of the day (no story): '{nm}' ({row['sym']} +{row['c6']:.0f}% 6h, ${row['mcap'] / 1e3:,.0f}k) is a linker topic for 48h")
+    TF_ = S.setdefault('topic_first', {})   # audit 12-14 10:48: these topics had no first-seen time, so FRESH (no buy once a topic is
+    for v in CU.values(): TF_.setdefault(v['topic'], v['t'])   # 6h old) read them as 'unknown age' and allowed buys for all 48h
     cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]
     own = {v['topic']: v['mint'] for v in CU.values()}
     queued = set()
@@ -1644,7 +1647,10 @@ def scan_fetch():
         # (scans are ~20 min apart). Every passing coin on any trending topic is now watched every minute too.
         have = {w['mint'] for w in watch}
         rank = {t['topic']: i for i, t in enumerate(nar['topics'][:40], 1)}
-        for p in sorted([p for p in nar['picks'] if p['ok'] and p['topic'] not in ('revival', 'viral X post') and p['mint'] not in have],   # viral: viral watch (shadow mode)
+        # audit 12-14 10:48: a top-3-story coin the story scorer judged 0/3 with a reason ('Claude/Caligula pun with no connection to
+        # SpaceX', CALYPSO on 'spacex') is not linked to that story; it was watched every minute anyway (a missing score stays watched)
+        for p in sorted([p for p in nar['picks'] if p['ok'] and p['topic'] not in ('revival', 'viral X post') and p['mint'] not in have
+                         and not (p.get('strength') == 0 and p.get('strength_why'))],   # viral: viral watch (shadow mode)
                         key=lambda p: rank.get(p['topic'], 99))[:15]:
             watch.append(dict(mint=p['mint'], sym=p['sym'], topic=p['topic'], rank=rank.get(p['topic'], 99), strength=p.get('strength', 2),
                               why=p.get('strength_why') or f"passes every check, linked to '{p['topic']}'"))

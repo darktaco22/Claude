@@ -5300,3 +5300,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged_multi $1,058.78, unhedged_park $994.23; SOL allocator $997.84 vs live SOL $727.10; pump shorts $479.47 (AZTEC +13.5%,
   INIT +22.2% open). No Berkshire position.
 - Change: none (not enough evidence).
+
+## 2026-12-14 audit 10:48
+- Watchdogs fine: trader running (chunk relaunched 10:45, $950.78), tracker ran 10:23 (no dispatch). No errors in the last 300 events
+  or status.md.
+- audit.py HIGH: illusion -$33.03 'loss far past the stop' came back. Root cause: the 07:48 check found the entry price only in the BUY
+  event, and the trader keeps just the last 500 events (06:41's buy dropped out), so the check fell back to HIGH. Fix: closed trades
+  now record px_in (live_paper.close_part); audit.py reads it first. illusion backfilled from the task log (2.58602e-05): now MED,
+  'a real dump, trades -83% vs entry'. $0 (reporting only).
+- Code review (24h): no-story coins of the day (lab 05:03) had no first-seen time, so FRESH (no meme buy once a topic is 6h old) read
+  them as 'unknown age' and would have let spin-offs buy for all 48h, against the lab's own note that FRESH applies. Fix: each entry's
+  creation time is its topic_first (runner_sweep), backfilled for the 5 current ones (snowball now 12h old: blocked; snowloop 5.1h:
+  allowed); audit.py flags an entry without one. No trade or shadow used these topics yet: $0.
+- Trend watch: a top-3-story coin the story scorer judged 0/3 with a reason was still watched every minute (CALYPSO 'Claudeligula' on
+  'spacex': 'Claude/Caligula pun with no connection to SpaceX'); only the lessons stopped it, and the trend-watch rule (1h >= +50%)
+  buys past the lessons. Fix: such coins leave the 60 s trend watch (a missing score still watches). History: no trend-watch trade or
+  shadow ever had strength 0, so $0 so far. Tested with a small harness; trader restarted 10:52.

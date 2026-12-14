@@ -119,6 +119,9 @@ def short_term():
             if LP.kind_full(dict(positions={m: S['positions'][m] for m in mine[1:]}), k):    # still full with one removed = over the limit
                 flag('MED', 'short', f"{len(mine)} open '{k}' positions: more than its slots (fill path without a slot check?)")
     except Exception as e: flag('MED', 'short', f'cannot check slot limits: {e}')
+    for k, v in (S.get('cotd_unlinked') or {}).items():   # audit 12-14 10:48: no first-seen time = FRESH never ages the topic
+        if (S.get('sweep_t') or 0) > v['t'] + 60 and k not in (S.get('topic_first') or {}):
+            flag('MED', 'short', f"no-story coin of the day '{k}' has no first-seen time: the 6h fresh-story rule cannot block its spin-offs")
     day = [t for t in S['trades'] if NOW - t['t_out'] < 86400]
     for t in day:
         pct = t['pnl'] / 50
@@ -130,8 +133,10 @@ def short_term():
         try:
             import subprocess
             px = json.loads(subprocess.run(['curl', '-s', '-m', '15', f"https://lite-api.jup.ag/price/v3?ids={t['mint']}"], capture_output=True, text=True).stdout)[t['mint']]['usdPrice']
-            buy = next((e for e in reversed(S.get('events', [])) if e.startswith(time.strftime('%m-%d', time.gmtime(t['t_in']))) and ' BUY ' in f' {e} ' and f" {t['sym']} " in e), '')
-            ent = float(re.search(r' at (\d[\d.e+-]*)', buy).group(1))
+            ent = t.get('px_in')            # audit 12-14 10:48: trades carry their entry price; the BUY event drops out of the last 500
+            if not ent:
+                buy = next((e for e in reversed(S.get('events', [])) if e.startswith(time.strftime('%m-%d', time.gmtime(t['t_in']))) and ' BUY ' in f' {e} ' and f" {t['sym']} " in e), '')
+                ent = float(re.search(r' at (\d[\d.e+-]*)', buy).group(1))
         except Exception: px = ent = None
         if px and ent and px > 0.7 * ent:
             flag('HIGH', 'short', f"{t['sym']} sold {t['pnl']:+.2f} ({t['reason']}) but trades at {px / ent - 1:+.0%} vs entry: bad quote sale, restore it")
