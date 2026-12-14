@@ -1,44 +1,44 @@
 {
- "t": 1797289290,
+ "t": 1797290278,
  "market": {
   "BTC": {
-   "px": 45169.0,
-   "prev": 47819.0,
-   "funding": -5.36,
+   "px": 45419.0,
+   "prev": 47770.0,
+   "funding": 9.07,
    "support": 40761.75,
-   "vs_support": 0.1081,
+   "vs_support": 0.1143,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1371.2,
-   "prev": 1473.9,
-   "funding": -6.71
+   "px": 1378.9,
+   "prev": 1474.8,
+   "funding": 3.44
   },
   "SOL": {
-   "px": 55.115,
-   "prev": 57.658,
-   "funding": -13.15,
+   "px": 55.343,
+   "prev": 57.593,
+   "funding": -7.94,
    "support": 51.969,
-   "vs_support": 0.0605,
+   "vs_support": 0.0649,
    "next": 51.969
   },
   "fng": 6,
   "realized": 50851,
   "realized_date": "2026-12-13",
-  "mvrv": 0.888
+  "mvrv": 0.893
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.888 (BTC $45,169 vs realized $50,851)"
+   "MVRV 0.893 (BTC $45,419 vs realized $50,851)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   true,
-   "BTC funding -5.4%/yr"
+   false,
+   "BTC funding +9.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -13.2%/yr"
+   "SOL funding -7.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.12 vs support $51.97 (+6.0%)"
+   "SOL $55.34 vs support $51.97 (+6.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,169.00 vs support $40,761.75 (+10.8%)"
+   "BTC $45,419.00 vs support $40,761.75 (+11.4%)"
   ]
  },
  "news": {
@@ -60,28 +60,12 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Crypto\u2019s Largest Stablecoin Wallets Show Encouraging Signs Of Recovery",
-   "google news: Bitcoin (BTC) Price Rebounds to $51,000 as Rare Bottom Signal Faces CPI Test",
-   "google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow"
+   "google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow",
+   "google news: Bitcoin (BTC) Price Rebounds to $51,000 as Rare Bottom Signal Faces CPI Test"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797005394,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 5,
-   "on": [
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1797006327,
    "mvrv": 0.911,
@@ -5345,6 +5329,23 @@
    "on": [
     "BTC under its realized price (MVRV < 1)",
     "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797290278,
+   "mvrv": 0.893,
+   "btc": 45419.0,
+   "sol": 55.343,
+   "fund_btc": 9.07,
+   "fund_sol": -7.94,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
     "SOL funding capitulation (< -5%/yr)",
     "Extreme fear (F&G <= 10)"
    ],
