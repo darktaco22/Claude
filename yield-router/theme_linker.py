@@ -218,6 +218,9 @@ def _profile_fetch(mint, name='', sym='', links=()):
     missed runners had no launch post; Jupiter carried an X link for 418 of 515 missed runners since 12-09. A launch post that
     quotes another post adds the quoted text (Q=9 quoted @GoogleResearch's announcement; Crypto Bros quoted Waller on 'crypto bros')."""
     d = _json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+    # lab 12-14 11:03: the answer lists every pair the token is in, as base OR quote; the top pair of Zcash (A7bd..) had another coin as
+    # its base, so ZEC's profile read 'Elf On Shelf ($ELF)' (and that coin's site / X) for 24h and the linker tied ZEC to 'christmas'
+    d = [x for x in d if isinstance(x, dict) and (x.get('baseToken') or {}).get('address') == mint] if isinstance(d, list) else []
     p = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0] if d else {}
     b = p.get('baseToken') or {}; info = p.get('info') or {}
     name, sym = name or b.get('name') or '', sym or b.get('symbol') or ''

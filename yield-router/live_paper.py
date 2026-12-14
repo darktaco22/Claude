@@ -528,8 +528,8 @@ def viral_views(mint, t):
         import narrative_scan as N
         c = N._cache(); urls = [t.get('twitter')]
         d = json.loads(subprocess.run(['curl', '-s', '-m', '10', f'https://api.dexscreener.com/tokens/v1/solana/{mint}'], capture_output=True, text=True).stdout or '[]')
-        for p in d if isinstance(d, list) else []:
-            urls += [s.get('url') for s in ((p.get('info') or {}).get('socials') or [])]
+        for p in d if isinstance(d, list) else []:   # lab 12-14 11:03: only pools where the coin is the BASE token (else another coin's posts)
+            if isinstance(p, dict) and (p.get('baseToken') or {}).get('address') == mint: urls += [s.get('url') for s in ((p.get('info') or {}).get('socials') or [])]
         urls += re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', json.dumps(t))
         best = max([(N.tweet(u, c) or {}).get('views', 0) for u in dict.fromkeys(filter(None, urls))][:4] or [0])
         N.save_cache(c)
@@ -1310,8 +1310,8 @@ def linked_posts(m, t):
     import narrative_scan as N
     urls = [t.get('twitter')]
     d = _json_get(f'https://api.dexscreener.com/tokens/v1/solana/{m}')
-    for p in d if isinstance(d, list) else []:
-        urls += [x.get('url') for x in ((p.get('info') or {}).get('socials') or [])]
+    for p in d if isinstance(d, list) else []:   # lab 12-14 11:03: only pools where the coin is the BASE token (else another coin's posts)
+        if isinstance(p, dict) and (p.get('baseToken') or {}).get('address') == m: urls += [x.get('url') for x in ((p.get('info') or {}).get('socials') or [])]
     if m.endswith('pump'):
         _guard_tick(); pf = _json_get(f'https://frontend-api-v3.pump.fun/coins/{m}')
         if isinstance(pf, dict): urls += [pf.get('twitter'), pf.get('website')] + re.findall(r'https?://(?:x|twitter)\.com/\w+/status/\d+', pf.get('description') or '')
@@ -1358,6 +1358,7 @@ def social_terms(m):
     """Search words a coin points at instead of a post (12-02 ishoespeed: socials = x.com/search?q=ishowspeed, tiktok search)."""
     d = _json_get(f'https://api.dexscreener.com/tokens/v1/solana/{m}'); out = []
     for p in d if isinstance(d, list) else []:
+        if not (isinstance(p, dict) and (p.get('baseToken') or {}).get('address') == m): continue   # lab 12-14 11:03: another coin's pool
         for x in ((p.get('info') or {}).get('socials') or []):
             q = re.search(r'[?&]q=([^&]+)', x.get('url') or '')
             if q: out.append(re.sub(r'[^a-z0-9]', '', __import__('urllib.parse', fromlist=['x']).unquote_plus(q.group(1)).lower()))

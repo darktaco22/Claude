@@ -161,6 +161,7 @@ def traction(mint):
     its 7-day average, and holders growing over 24h (Jupiter). Cached hourly per coin."""
     def make():
         d = curl_json(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+        d = [x for x in d if isinstance(x, dict) and (x.get('baseToken') or {}).get('address') == mint]   # lab 12-14 11:03: not another coin's pool
         pool = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]['pairAddress']
         C = sorted(curl_json(f'https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/day?limit=40')['data']['attributes']['ohlcv_list'])
         young = len(C) < 8                             # under 8 days old (12-02 ISHOESPEED): hourly bars, last hour vs its own median hour

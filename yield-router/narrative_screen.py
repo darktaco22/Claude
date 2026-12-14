@@ -42,6 +42,7 @@ def candidates():
 
 def history(mint):
     d = get(f'https://api.dexscreener.com/tokens/v1/solana/{mint}') or []
+    d = [x for x in d if isinstance(x, dict) and (x.get('baseToken') or {}).get('address') == mint] if isinstance(d, list) else []   # lab 12-14 11:03
     if not d: return []
     pool = sorted(d, key=lambda p: -((p.get('liquidity') or {}).get('usd') or 0))[0]['pairAddress']
     out, before = {}, None
