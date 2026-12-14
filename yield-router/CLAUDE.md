@@ -285,7 +285,8 @@ override; the learner's coin-age verdicts stay in charge.
 
 ## Owner 12-06 approvals
 1. Entry rules per segment (plan.json flow_chaser.narrative_rules; live_paper.seg_entry_rule; narrative buys only): micro caps
-   wait for a 10% pullback from the signal (6h), mid caps buy 20% under the peak since the signal (12h) then trail 10%. Replaces
+   wait for a 10% pullback from the signal (6h), mid caps buy 20% under the peak since the signal (12h) then trail 10% (cycle 12-14 06:33: the trail
+   stopped qualifying; mid now 'buy 20% under the peak, live rule', +3.6 / +1.2 vs live -10.3 / +0.1). Replaces
    the entry A/B for those segments. Remove a rule if shadow.py segments stops qualifying it, and tell the owner.
 2. Operator shorts (zone + rotation) only while SOL's 24h change is negative; SOL's own trades unchanged.
 3. spread3 gets a bigger share of the long-term money once it has a full week of up days (check at the 12-08 week review;
