@@ -1,44 +1,44 @@
 {
- "t": 1797231563,
+ "t": 1797232494,
  "market": {
   "BTC": {
-   "px": 47465.0,
-   "prev": 48339.0,
-   "funding": 9.98,
+   "px": 47522.0,
+   "prev": 48445.0,
+   "funding": 1.44,
    "support": 40761.75,
-   "vs_support": 0.1644,
+   "vs_support": 0.1658,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1483.4,
-   "prev": 1485.9,
-   "funding": 2.19
+   "px": 1486.4,
+   "prev": 1488.2,
+   "funding": -3.16
   },
   "SOL": {
-   "px": 57.906,
-   "prev": 57.988,
-   "funding": 10.95,
+   "px": 58.073,
+   "prev": 58.001,
+   "funding": 8.28,
    "support": 51.969,
-   "vs_support": 0.1142,
+   "vs_support": 0.1175,
    "next": 51.969
   },
   "fng": 6,
   "realized": 50932,
   "realized_date": "2026-12-12",
-  "mvrv": 0.932
+  "mvrv": 0.933
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.932 (BTC $47,465 vs realized $50,932)"
+   "MVRV 0.933 (BTC $47,522 vs realized $50,932)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.0%/yr"
+   "BTC funding +1.4%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +8.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.91 vs support $51.97 (+11.4%)"
+   "SOL $58.07 vs support $51.97 (+11.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,465.00 vs support $40,761.75 (+16.4%)"
+   "BTC $47,522.00 vs support $40,761.75 (+16.6%)"
   ]
  },
  "news": {
@@ -59,38 +59,20 @@
   ],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: \u2018It always comes back\u2019: Bitcoin\u2019s crash wiped out one investor's $425,000 savings. The brutal reality of leverage"
+   "google news: \u2018It always comes back\u2019: Bitcoin\u2019s crash wiped out one investor's $425,000 savings. The brutal reality of leverage",
+   "google news: Bitcoin Bottom in Sight? Key On Chain Indicator Signals Capitulation",
+   "google news: [Analysis] Bitcoin Forced Liquidations Have Ended, 10x Research Says; Latest Bottom Was $40,864"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "Cointelegraph: Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-   "google news: Could Japan\u2019s Next Interest Rate Hike Derail Bitcoin\u2019s Recovery?",
-   "google news: Top 3 Price Prediction: Bitcoin, Ethereum, Ripple \u2013 BTC extends rebound, ETH and XRP bulls attempt comeback"
+   "google news: Could Japan\u2019s Next Interest Rate Hike Derail Bitcoin\u2019s Recovery?"
   ],
   "Bottom talk": [
+   "google news: Bitcoin Bottom in Sight? Key On Chain Indicator Signals Capitulation",
    "google news: Bitcoin\u2019s Christmas Options Expiry Holds $9.84 Billion and a $64,000 Max Pain"
   ]
  },
  "history": [
-  {
-   "t": 1796946416,
-   "mvrv": 0.915,
-   "btc": 47002.0,
-   "sol": 57.876,
-   "fund_btc": 9.0,
-   "fund_sol": -17.33,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796947410,
    "mvrv": 0.913,
@@ -5419,6 +5401,25 @@
     "Capitulation": 1,
     "Short squeeze / relief": 3,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797232494,
+   "mvrv": 0.933,
+   "btc": 47522.0,
+   "sol": 58.073,
+   "fund_btc": 1.44,
+   "fund_sol": 8.28,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 3,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 2
    }
   }
  ]
