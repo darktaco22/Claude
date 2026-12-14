@@ -5121,3 +5121,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   books all green (11/11 for ZEC and ANT). Short-term -$73.05. Operator $857.36: hedged ANT-USDC + ANT-SOL, a SOL short zone trade, parked
   $17.47; lead story 'bitcoin'. No Berkshire position (out since 12-02).
 - Bugs: no errors in the 23:16 chunk output; audit clean at 22:48. No change: not enough evidence.
+- 00:50 trend-watch rule review (20 real trades since 12-11 12:37, after AUGHHH +$26.35): 10 won, -$12.13 (first 10 +$23.50, last 10
+  -$35.63). Shadow subset (trend watch, c1 >= +50%, 'buy 20% under the peak, live rule'): +5.6% on 94 signals, halves +5.3 / +5.9; +13.2%
+  on the 14 since 12-11. The pre-set revert test (real net negative) is met, but -$0.61 a trade is about one standard error under the
+  shadows' +$2.7 a trade, so KEPT with a hard limit (revert at -$50 net real or if the shadows' newer half turns negative), re-review at 40
+  real trades or 12-18. CHANGELOG 12-11 12:37 row updated.
