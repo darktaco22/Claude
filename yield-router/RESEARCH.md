@@ -5514,4 +5514,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviewed the 17:06 quoted-post story: links stay shadow-only (viral_own); a missing quote date gives no link (age None). Found: a cached
   post with a 1M+ quote and no quote link is re-read once (109 of 2,297 cached posts), but a FAILED re-read (deleted post, fxtwitter
   down) kept no marker, so it was retried on every call (one web call + 0.3 s in the trader's loop each time). Fixed: a failed re-read
-  records quote_url = None. Harness: 3 calls on a failing post -> 1 fetch. $0 (speed only). Trader restarted 19:50.
+  records quote_url = None. Harness: 3 calls on a failing post -> 1 fetch. $0 (speed only). Trader restarted 19:49 ($931.11).
