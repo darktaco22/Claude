@@ -507,7 +507,8 @@ def tweet(url, cache):
     except Exception: age_h = 1e9
     every = next((s for h, s in TWEET_REFRESH if age_h < h), None)
     stale = bool(w) and every is not None and time.time() - (w.get('fetched') or 0) > every
-    if tid not in cache['tweets'] or (w and 'quote_views' not in w) or stale:
+    if tid not in cache['tweets'] or (w and 'quote_views' not in w) or stale \
+            or (w and (w.get('quote_views') or 0) >= 1_000_000 and 'quote_url' not in w):   # lab 12-14 17:03: re-read once for the quoted post's link and date
         d = SS.get(f'https://api.fxtwitter.com/{m.group(1)}/status/{tid}')
         t = (d or {}).get('tweet') if isinstance(d, dict) else None
         if not t and w:                              # a failed re-read keeps the last good reading (and waits a full interval)
@@ -517,6 +518,8 @@ def tweet(url, cache):
                                     followers=(t.get('author') or {}).get('followers'),   # cycle 12-13 03:33: big-account posts (live_paper.big_post)
                                     quote_views=(t.get('quote') or {}).get('views') or 0, quote_text=((t.get('quote') or {}).get('text') or '')[:120],
                                     quote_author=((t.get('quote') or {}).get('author') or {}).get('screen_name'),
+                                    quote_url=(t.get('quote') or {}).get('url'), quote_created=(t.get('quote') or {}).get('created_at'),
+                                    quote_likes=(t.get('quote') or {}).get('likes') or 0,
                                     parent=f"https://x.com/{t['replying_to']}/status/{t['replying_to_status']}" if t.get('replying_to') and t.get('replying_to_status') else None) if t else None
         time.sleep(0.3)
     return cache['tweets'][tid]

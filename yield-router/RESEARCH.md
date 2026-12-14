@@ -5468,3 +5468,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   20 min): 107 of the last 300 events for 29 topics, up to 7 times each, the next log flood in the making. Topic ages were never reset
   (setdefault), so FRESH was unaffected. Now logged only the first time a topic is seen; harness: 3 pulses after scan rebuilds -> 1 event.
   Trader restarted 16:49 ($939.27).
+
+## 2026-12-14 trend lab 17:03: a launch post that quotes a viral post
+- Missed since 14:03 (22 coins): Chiikawa +11,802% (character, no single story), 4 'Steve' coins (+3,759% / +3,306% / +1,585% / +60%,
+  X Money 'Payday' creator-fee coins for YouTuber @stevewilldoit), Britcoin x2 (+2,396%, +643%: the UK Parliament inquiry into a digital
+  pound, posted by The Block; one-word name, not enough headlines), Nixy the Wombat, TwoStrangers x3, Quality Stock, Golditree (Etchy),
+  Payday, Merkle. Linked since 14:03: 28 runner sightings (runes wave: Inscribe, RUNEX; Anthropic, Bobcoin -> IBM's AI agent Bob, ...).
+- Finding: 'Steve Coin' (+3,759%) launched with a 766-view post QUOTING @stevewilldoit's 2.0M-view 'taking investments in stevewilldoit
+  llc'. own_post_story only judged the outer post. 6 of 205 profiled missed runners (72h) quote a 1M+ post: Steve (quoted post 43h old),
+  DAREKATO and NEXT STRANGER (the 'chat with a stranger' site posts, 35-83M views, 108-116h old), Marocoin (584h), nova popstar (122h),
+  Ibex (old). The 72h post-age rule rightly keeps the old ones out (origin story, not attention now).
+- Fix: narrative_scan.tweet caches the quoted post's url / date / likes (re-reads once any cached post with a 1M+ quote); own_post_story
+  uses the quoted post when the outer one is small. Same viral bar, same 72h rule, shadow-only like every viral-post link.
+- A/B (old vs new own_post_story, scratch caches, 6 runners + 40 top-traded non-runners): runners 0 -> 1 (Steve Coin -> @stevewilldoit,
+  2.1M views); controls 0 -> 0 own-post links, 0 -> 0 story-memory matches. KEPT. Trader restarted 17:06 ($938.74). Review 12-17.
+- Seen for a later cycle: the 5-min farms took their day profit locks at 14:26-27 and stay out for the rest of the day (no-churn rule),
+  so they sat out the US-session stock-pool spikes (SPCX-USDC 5.9x, NVDA-USDC 4.8x at 17:10).

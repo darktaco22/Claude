@@ -734,7 +734,15 @@ def own_post_story(S, m, t):
     try:
         import narrative_scan as N
         c = N._cache(); w = N.tweet(u, c); N.save_cache(c)
-        if not w or not ((w.get('views') or 0) >= VIRAL['min_views'] or (w.get('likes') or 0) >= VIRAL['min_likes']): return None
+        viral = lambda x: (x.get('views') or 0) >= VIRAL['min_views'] or (x.get('likes') or 0) >= VIRAL['min_likes']
+        if w and not viral(w) and w.get('quote_url'):
+            # lab 12-14 17:03: a small launch post that QUOTES a viral post is about that post: 'Steve Coin' +3,759% (fees paid to
+            # @stevewilldoit) quoted his 2.0M-view 'taking investments in stevewilldoit llc'; DAREKATO +2,367% quoted @penguin_expo's
+            # 78M-view stranger-chat site post. 6 of 205 profiled missed runners (72h) quote a 1M+ post; 0 of 40 top-traded non-runners.
+            q = dict(author=w.get('quote_author'), text=w.get('quote_text'), views=w.get('quote_views'), likes=w.get('quote_likes'),
+                     created=w.get('quote_created'))
+            if viral(q): w, u = q, w['quote_url']
+        if not w or not viral(w): return None
         age = _post_age_h(w, now())
         if age is None or age > VIRAL['max_post_age_h']: return None
         remember_story(S, dict(w, url=u), m)
