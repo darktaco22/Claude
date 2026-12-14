@@ -5204,3 +5204,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   is now retried by the second draw; its cache writes go through the locked merge; results reach the sweep the same way as before.
   First catch SOLAMAI (+1428% 6h, AI wave) was then correctly blocked by the low-cap liquidity floor ($4.2k < $5k) on every signal.
 - Cosmetic only: skip lines print a falling 1h move as '+-11%'. No $ impact; left for the next code change to live_paper.
+
+## 2026-12-14 05:03 trend-finder lab
+- Watchdogs fine (trader up, tracker 04:37). Replay (24h): gate +$86.14 vs no gate +$780.33; the gap is snowball (+$450.51, top
+  holders > 35%, never buyable) and no-story coins (DEAL, testicle, IQ Labs).
+- Misses since 02:00 (33): fake reserve/commodity tokens 8 and launchpad/product tokens 11 (rightly unlinked); SOLAMAI / WEIGHTS
+  linked but blocked by the $5k liquidity floor. The biggest real misses over 48h were spin-offs of runners that had no story:
+  snowball (+1,497%, $657k) -> Snowloop (+1,398%, $852k; its site: 'one snowball rolling around an infinite loop'); Heartbeat
+  (BEAT +6,278%, $715k) -> Heartbeat Cat ($1.17M), Beat Pepe ($394k), Heart BOOM, PumpBeat. Coins of the day only came from LINKED
+  runners, and the linker never sees leaders (they sit after the top 40).
+- Tried 1 (stem match, not kept): unlinked runners +300% 6h as stem leaders, 11 days of missed runners: 617 leaders / 206 catches
+  with no cap; at $250k-$5M 57 leaders / 38 catches, but 28 of them exact-name copies at ~$30k (10 Heartbeat copies) and fake oil
+  / reserve clones; real spin-offs ~4.
+- Tried 2 (KEPT): the same runners ($250k-$5M, +300% 6h, 4+ letters, no reserve/fund/oil/gold words) as LINKER topics ('coin of the
+  day', with their run as the example). Saved A/B, 55 missed runners of 48h + 37 controls, 2 draws each: runners 1,1 -> 5,4 (Snowloop
+  -> snowball 2/2, Heartbeat Cat 2/2, Faucat 2/2 (launch post riffs on Heartbeat's fee design), Beat Pepe 1/2); controls 6,6 -> 7,7,
+  the +1 being Faucat (also a runner). PumpBeat and Heart BOOM stayed unlinked.
+- Live (CHANGELOG 12-14 05:13): runner_sweep keeps S['cotd_unlinked'] (48h) from truly unlinked runners; theme_linker.link(extra=)
+  shows them after the top 40; a leader never links to itself; normal checks apply to every linked coin. Backfilled 48h: heartbeat,
+  gigantic pleasure units, beat pepe, take the ł, snowball, snowloop. Trader restarted 05:13 ($985.45). Review 12-17.
+- Long-term today: operator -$3.97, 5-min farm -$2.47, fast farm -$3.53; pump shorts +$24.60, fast_switch +$4.23. Overnight fee
+  spikes MU-USDC 17.9x, SPCX-USDC 20x, ANT-USDC 16.7x; no switch (lab 02:03: a switch needs ~13h of spike to repay 0.3%).

@@ -1,23 +1,21 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 295.4 h. Updated 12-14 03:36 UTC.
+Started 12-01 20:14 UTC, running 297.0 h. Updated 12-14 05:13 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $992.31, P&L -7.69 (-0.8%), closed trades since 22 ($-36.96).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $985.45, P&L -14.55 (-1.5%), closed trades since 23 ($-38.04).
 
-**Value $992.31** (lifetime P&L -206.86 net of $199 net deposits): working $690.21, banked $126.69, 4 open, lending interest $0.89, vault $343 (gain $+9.47, fees $5.81). Closed trades 164, won 63 (38%), realized $-215.69.
+**Value $985.45** (lifetime P&L -213.72 net of $199 net deposits): working $738.34, banked $126.69, 3 open, lending interest $0.89, vault $343 (gain $+9.55, fees $5.81). Closed trades 165, won 63 (38%), realized $-216.77.
 Market: SOL $57.66 vs 20-day avg $65.30 (DOWN); memecoins trending in 48h: 1 (GOAT)
-Last scan: 9 legit coins, market cold; 637 narrative coins, 6 pass. Topics: trump, packers, lee majors, quantum, vitalik, gta 6, saylor, deen castronovo, hyperliquid, paul martin
+Last scan: 11 legit coins, market cold; 530 narrative coins, 3 pass. Topics: packers, iran, lee majors, quantum, trump, vitalik, gta 6, saylor, spacex, ethereum
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| Koji | trend watch | 12-13 14:08 | $24 (half sold) | +26.3% | trend watch #5 'year-end memes of 2026': Koji (Koji) narrative 1/3 (li |
-| PENGUIN | narrative | 12-13 20:30 | $48 | +8.6% | topic 'year-end memes of 2026' (meaning (0.6): Penguin coin matches 'n |
-| e/acc | trend watch | 12-13 21:31 | $48 | -7.9% | trend watch #5 'AI wave (artificial intelligence)': Effective Accelera |
-| NOVA | trend watch | 12-14 03:16 | $49 | -0.5% | trend watch #5 'AI wave (artificial intelligence)': nova popstar (NOVA |
+| Koji | trend watch | 12-13 14:08 | $24 (half sold) | +10.8% | trend watch #5 'year-end memes of 2026': Koji (Koji) narrative 1/3 (li |
+| PENGUIN | narrative | 12-13 20:30 | $48 | -0.8% | topic 'year-end memes of 2026' (meaning (0.6): Penguin coin matches 'n |
+| e/acc | trend watch | 12-13 21:31 | $48 | -3.4% | trend watch #5 'AI wave (artificial intelligence)': Effective Accelera |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
-| NIO | nio | 12.0h | $+10.30 | time limit 12h |
 | SLOPCORE | lowcap | 24.01h | $-5.70 | time limit 24h |
 | OREY | narrative | 2.69h | $+31.47 | +50% second target |
 | NIO | nio | 12.01h | $-5.61 | time limit 12h |
@@ -47,66 +45,69 @@ Last scan: 9 legit coins, market cold; 637 narrative coins, 6 pass. Topics: trum
 | BROK | trend watch | 0.05h | $+18.49 | +52% second target |
 | CONCENTRIC | trend watch | 0.81h | $-12.26 | stop-loss -25% |
 | AUGHHH | trend watch | 0.38h | $+26.35 | +56% second target |
+| NOVA | trend watch | 1.0h | $-1.08 | flat after 1h (-2%, best +0%) |
 
 ## Events
 
-- 12-14 03:21 pulse: new topic 'rob michelle' (entertainment news, google news; rising)
-- 12-14 03:21 pulse: new topic 'jake reiner' (entertainment news, google news; rising)
-- 12-14 03:21 pulse: new topic 'reiner talks' (entertainment news, google news; rising)
-- 12-14 03:21 pulse: new topic 'michelle reiner' (entertainment news, google news; rising)
-- 12-14 03:21 pulse: new topic 'los angeles' (entertainment news, google news; fading)
-- 12-14 03:21 pulse: new topic 'nithya raman' (entertainment news, google news; rising)
-- 12-14 03:21 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:21 launch watch: Quantum Club (QUANTUMC) launched 10 min ago, named after #4 'quantum'
-- 12-14 03:21 skip trend watch #5 'christmas': Christmax (Christmax) narrative 1/3 (linker: Christmas play; 'maxxed Christmas' pun on holiday lo); +2.3% 5m, +23% 1h, mcap $83,092: organic buys 1h $311 (need $1,662, >= sells $91)
-- 12-14 03:22 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:22 launch watch: Rockstar Games (Rockstar) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:23 shadow only, fast new: +13% 5m, +23% 1h, 2.5h old: GENESIS [Launch post cites quantum FUD; Brok is a language model inscribed on Bitcoin] (GENESIS) on 'quantum'
-- 12-14 03:24 skip Bitcoin (BTC) on 'bitcoin': re-buy block (2h after a stop-loss, 24h after other exits)
-- 12-14 03:24 launch watch: Lucia $ (GTA6) launched 12 min ago, named after #6 'gta 6'
-- 12-14 03:24 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:26 tracker watchdog: last run 73 min ago, dispatched
-- 12-14 03:26 coin of the day: 'cheshire' (theme 'bitcoin') is now a topic for 48h
-- 12-14 03:26 coin of the day: 'weights' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
-- 12-14 03:26 runner sweep: linked CHESHIRE +1144% 6h (named after trending topic 'bitcoin'); BCAT +296% 6h (named after trending topic 'bitcoin'); SI-01 +181% 6h (linker: Anime military AI agent meme token; AI agent culture (0.70)); WEIGHTS +3657% 6h (linker: Permanent open-weight AI model on Solana running Qwen (0.80))
-- 12-14 03:26 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:26 launch watch: Ivanka (IVANKA) launched 10 min ago, named after #1 'trump'
-- 12-14 03:26 launch watch: Lucia $ (GTA6) launched 10 min ago, named after #6 'gta 6'
-- 12-14 03:26 skip trend watch #6 'gta 6': Lucia $ (GTA6) narrative 1/3 (new pump.fun launch 'Lucia $' named after 'gta 6'); +18.8% 5m, +19% 1h, mcap $1,840: liquidity $1,926 < $5,000, top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-14 03:26 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +14.4% 5m, +74% 1h, mcap $169,389: trend watch slots full
-- 12-14 03:26 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +14.6% 5m, +120% 1h, mcap $1,337,416: liquidity $37,674, organic low
-- 12-14 03:26 skip trend watch #5 'christmas': Christmax (Christmax) narrative 1/3 (linker: Christmas play; 'maxxed Christmas' pun on holiday lo); +2.0% 5m, +19% 1h, mcap $82,681: organic buys 1h $311 (need $1,654, >= sells $91)
-- 12-14 03:27 launch watch: Lucia $ (GTA6) launched 10 min ago, named after #6 'gta 6'
-- 12-14 03:27 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +25.4% 5m, +84% 1h, mcap $180,210: liquidity $17,869 < $18,021
-- 12-14 03:27 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +11.2% 5m, +133% 1h, mcap $1,354,403: liquidity $38,974, organic low
-- 12-14 03:27 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +8.3% 5m, +36% 1h, mcap $3,585: liquidity $913 < $5,000, top holders 0%
-- 12-14 03:28 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +14.8% 5m, +79% 1h, mcap $173,013: trend watch slots full
-- 12-14 03:28 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +8.6% 5m, +140% 1h, mcap $1,388,751: liquidity $39,013, organic low
-- 12-14 03:28 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +10.5% 5m, +35% 1h, mcap $3,570: liquidity $916 < $5,000, top holders 0%
-- 12-14 03:28 skip trend watch #5 'satoshi': Anonymous Dog (BDOG) narrative 1/3 (linker: Launch post cites Satoshi quote and follows Satoshi'); +22.3% 5m, +-51% 1h, mcap $9,547: top holders 0%
-- 12-14 03:30 pulse: new topic 'escape burglars' (entertainment news, google news; noise)
-- 12-14 03:30 launch watch: Lucia $ (GTA6) launched 12 min ago, named after #6 'gta 6'
-- 12-14 03:30 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:30 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +7.7% 5m, +143% 1h, mcap $1,464,544: liquidity $39,897, organic low
-- 12-14 03:30 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +12.1% 5m, +53% 1h, mcap $4,035: liquidity $936 < $5,000, top holders 0%
-- 12-14 03:30 skip trend watch #5 'christmas': Christmax (Christmax) narrative 1/3 (linker: Christmas play; 'maxxed Christmas' pun on holiday lo); +2.8% 5m, +9% 1h, mcap $82,681: organic buys 1h $311 (need $1,654, >= sells $91)
-- 12-14 03:30 skip trend watch #5 'satoshi': Anonymous Dog (BDOG) narrative 1/3 (linker: Launch post cites Satoshi quote and follows Satoshi'); +18.6% 5m, +-56% 1h, mcap $9,792: top holders 0%
-- 12-14 03:31 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:31 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +9.7% 5m, +185% 1h, mcap $1,485,341: liquidity $40,339, organic low
-- 12-14 03:31 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +11.3% 5m, +50% 1h, mcap $3,946: liquidity $975 < $5,000, top holders 0%
-- 12-14 03:31 skip trend watch #5 'christmas': Christmax (Christmax) narrative 1/3 (linker: Christmas play; 'maxxed Christmas' pun on holiday lo); +2.8% 5m, +7% 1h, mcap $82,681: organic buys 1h $311 (need $1,654, >= sells $91)
-- 12-14 03:32 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:32 launch watch: Lucia $ (GTA6) launched 10 min ago, named after #6 'gta 6'
-- 12-14 03:32 skip trend watch #5 'AI wave (artificial intelligence)': AgenC SI-01 (SI-01) narrative 1/3 (linker: Anime military AI agent meme token; AI agent culture); +19.4% 5m, +202% 1h, mcap $1,618,963: liquidity $41,342, organic low
-- 12-14 03:32 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +0.3% 5m, +44% 1h, mcap $3,790: liquidity $975 < $5,000, top holders 0%
-- 12-14 03:32 skip trend watch #4 'quantum': Vector Vault (vVAULT) narrative 1/3 (linker: Post-quantum ML-DSA-44 wallet, riding quantum-resist); +3.2% 5m, +-93% 1h, mcap $7,501: liquidity $2,168 < $5,000, top holders 0%
-- 12-14 03:33 launch watch: Lucia $ (GTA6) launched 11 min ago, named after #6 'gta 6'
-- 12-14 03:33 skip trend watch #5 'viral story: @OGSMD001': I Will Win (Win) narrative 1/3 (links @OGSMD001's viral post (781,638 views) "I WILL WIN"); +2.8% 5m, +44% 1h, mcap $3,790: liquidity $994 < $5,000, top holders 0%
-- 12-14 03:33 skip trend watch #5 'christmas': Christmax (Christmax) narrative 1/3 (linker: Christmas play; 'maxxed Christmas' pun on holiday lo); +2.2% 5m, +8% 1h, mcap $82,139: organic buys 1h $311 (need $1,643, >= sells $91)
-- 12-14 03:33 skip trend watch #5 'satoshi': Anonymous Dog (BDOG) narrative 1/3 (linker: Launch post cites Satoshi quote and follows Satoshi'); +9.4% 5m, +-32% 1h, mcap $10,521: top holders 0%
-- 12-14 03:33 skip trend watch #4 'quantum': Vector Vault (vVAULT) narrative 1/3 (linker: Post-quantum ML-DSA-44 wallet, riding quantum-resist); +22.8% 5m, +-92% 1h, mcap $8,445: liquidity $2,183 < $5,000, top holders 0%
-- 12-14 03:36 launch watch: Lucia $ (GTA6) launched 12 min ago, named after #6 'gta 6'
-- 12-14 03:36 skip trend watch #9 'bitcoin': ANIME BITCOIN (ANIME) narrative 1/3 (named after trending topic 'bitcoin'); +13.8% 5m, +296% 1h, mcap $7,846: liquidity $4,597 < $5,000, top holders 0%
-- 12-14 03:36 skip trend watch #5 'satoshi': Anonymous Dog (BDOG) narrative 1/3 (linker: Launch post cites Satoshi quote and follows Satoshi'); +5.7% 5m, +-30% 1h, mcap $10,331: top holders 0%
-- 12-14 03:36 skip trend watch #4 'quantum': Vector Vault (vVAULT) narrative 1/3 (linker: Post-quantum ML-DSA-44 wallet, riding quantum-resist); +12.8% 5m, +-93% 1h, mcap $8,445: liquidity $2,153 < $5,000, top holders 0%
-- 12-14 03:36 runner sweep: linked WEIGHTS +82% 6h (named after trending topic 'weights'); WEIGHTS +701% 6h (named after trending topic 'weights'); WEIGHTS +829% 6h (linker: Open-weight AI model (Qwen) on-chain; rides AI wave (0.80))
+- 12-14 04:56 skip trend watch #1 'christmas': A Merry Christmas  (AMC) narrative 1/3 (linker: Name and launch post are 'A Merry Christmas', Santa-); +14.5% 5m, +20% 1h, mcap $32,051: lessons say trend watch buys lose
+- 12-14 04:56 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +2.7% 5m, +174% 1h, mcap $122,037: top holders 0%, organic buys 1h $23 (need $2,441, >= sells $53)
+- 12-14 04:57 skip narrative GATO: story 'gta 6' is 109h old (owner: no buys on stories 6h+ old)
+- 12-14 04:57 scan #731: 11 legit coins, market cold; 530 narrative coins, 3 pass. Topics: packers, iran, lee majors, quantum, trump, vitalik
+- 12-14 04:57 lead watch (1 coins): GATO (gta 6 #7, narrative 2/3)
+- 12-14 04:58 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +2.7% 5m, +24% 1h, mcap $34,448: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 04:58 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.4% 5m, +30% 1h, mcap $159,535: top holders 100%, organic buys 1h $0 (need $3,191, >= sells $0)
+- 12-14 04:58 skip trend watch #1 'christmas': A Merry Christmas  (AMC) narrative 1/3 (linker: Name and launch post are 'A Merry Christmas', Santa-); +10.9% 5m, +10% 1h, mcap $31,098: lessons say trend watch buys lose
+- 12-14 04:58 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +1.3% 5m, +127% 1h, mcap $122,037: top holders 0%, organic buys 1h $23 (need $2,441, >= sells $53)
+- 12-14 04:59 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +2.7% 5m, +24% 1h, mcap $34,491: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 04:59 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.7% 5m, +30% 1h, mcap $160,268: top holders 100%, organic buys 1h $0 (need $3,205, >= sells $0)
+- 12-14 04:59 skip trend watch #1 'christmas': A Merry Christmas  (AMC) narrative 1/3 (linker: Name and launch post are 'A Merry Christmas', Santa-); +8.1% 5m, +19% 1h, mcap $30,697: lessons say trend watch buys lose
+- 12-14 04:59 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +1.9% 5m, +128% 1h, mcap $124,009: top holders 0%, organic buys 1h $22 (need $2,480, >= sells $53)
+- 12-14 05:00 shadow only, fast new: +5% 5m, +10% 1h, 740.9h old: サクラ [Launch post ties it to Punch the monkey, a listed 2026 meme] (Sakura) on 'year-end memes of 2026'
+- 12-14 05:00 skip viral X post: Jellykit (Jellykit) linked post by @AbhinavXJ 67,682,490 views / 249,352 likes "college students thank me later 
+
+https://jellykit.site"; +9% 5m, +9% 1h, mcap $22,519: post is 14 days old (not news now)
+- 12-14 05:00 launch watch: The Musk Foundation (MUSK) launched 10 min ago, named after #9 'spacex'
+- 12-14 05:00 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.5% 5m, +29% 1h, mcap $160,511: top holders 100%, organic buys 1h $0 (need $3,210, >= sells $0)
+- 12-14 05:00 skip trend watch #1 'christmas': A Merry Christmas  (AMC) narrative 1/3 (linker: Name and launch post are 'A Merry Christmas', Santa-); +10.5% 5m, +41% 1h, mcap $35,467: lessons say trend watch buys lose
+- 12-14 05:01 pulse: new topic 'longtime journey' (entertainment news, google news; noise)
+- 12-14 05:01 pulse: new topic 'nick conan' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'reiner speaks' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'conan brien' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'deaths parents' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'parents rob' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'jake reiner' (entertainment news, google news; rising)
+- 12-14 05:01 pulse: new topic 'jacky liang' (entertainment news, google news; noise)
+- 12-14 05:01 pulse: new topic 'nithya raman' (entertainment news, google news; noise)
+- 12-14 05:01 pulse: new topic 'los angeles' (entertainment news, google news; fading)
+- 12-14 05:01 runner sweep: linked Anthropic +1055% 6h (named after trending topic 'anthropic')
+- 12-14 05:02 skip viral X post: Hang Cat (HANGCAT) linked post by @Rainmaker1973 53,209 views / 1,406 likes "Hanging kitty"; +15% 5m, +15% 1h, mcap $14,680: liquidity $2,594 < $5,000, top holders 0%, organic buys 1h $9 (need $1,500, >= sells $0)
+- 12-14 05:02 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +1.1% 5m, +27% 1h, mcap $161,267: top holders 100%, organic buys 1h $0 (need $3,225, >= sells $0)
+- 12-14 05:02 skip trend watch #1 'christmas': A Merry Christmas  (AMC) narrative 1/3 (linker: Name and launch post are 'A Merry Christmas', Santa-); +3.5% 5m, +30% 1h, mcap $32,092: lessons say trend watch buys lose
+- 12-14 05:03 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.4% 5m, +26% 1h, mcap $160,889: top holders 100%, organic buys 1h $0 (need $3,218, >= sells $0)
+- 12-14 05:03 skip trend watch AMC: story 'christmas' is 58h old (owner: no buys on stories 6h+ old)
+- 12-14 05:04 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.4% 5m, +26% 1h, mcap $160,895: top holders 100%, organic buys 1h $0 (need $3,218, >= sells $0)
+- 12-14 05:06 shadow only, fast new: +11% 5m, +-9% 1h, 31.5h old: Concentric (CONCENTRIC) on 'concentric'
+- 12-14 05:06 pulse: new topic 'national convention' (entertainment news, google news; rising)
+- 12-14 05:07 launch watch: Eloncoin (ELON) launched 11 min ago, named after #9 'spacex'
+- 12-14 05:07 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +2.4% 5m, +19% 1h, mcap $34,625: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 05:07 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.7% 5m, +24% 1h, mcap $162,193: top holders 100%, organic buys 1h $0 (need $3,244, >= sells $0)
+- 12-14 05:07 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +2.9% 5m, +44% 1h, mcap $122,125: top holders 0%, organic buys 1h $22 (need $2,443, >= sells $53)
+- 12-14 05:09 launch watch: $GTA6 Coin Solana (GTA6 Coin) launched 12 min ago, named after #7 'gta 6'
+- 12-14 05:09 launch watch: Eloncoin (ELON) launched 11 min ago, named after #9 'spacex'
+- 12-14 05:09 launch watch: Eloncoin WRONG FEE (ELON) launched 10 min ago, named after #9 'spacex'
+- 12-14 05:09 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +4.8% 5m, +20% 1h, mcap $35,283: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 05:09 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +1.1% 5m, +21% 1h, mcap $162,745: top holders 100%, organic buys 1h $0 (need $3,255, >= sells $0)
+- 12-14 05:09 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +5.4% 5m, +42% 1h, mcap $125,120: top holders 0%, organic buys 1h $22 (need $2,502, >= sells $53)
+- 12-14 05:10 skip viral X post: Elon Coin (ELON) linked post by @chamath 2,658,081 views / 5,709 likes "Just let me buy $ELON."; +6% 5m, +6% 1h, mcap $49,598: organic buys 1h $0 (need $1,500, >= sells $0), post is 318 days old (not news now)
+- 12-14 05:10 skip low-cap news 'elon musk': Elon Coin (ELON) +6% in 5m, +6% in 1h, mcap $49,598: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-14 05:10 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +1.7% 5m, +18% 1h, mcap $34,954: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 05:10 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.2% 5m, +19% 1h, mcap $162,222: organic buys 1h $0 (need $3,244, >= sells $0)
+- 12-14 05:10 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +5.4% 5m, +43% 1h, mcap $126,647: top holders 0%, organic buys 1h $22 (need $2,533, >= sells $53)
+- 12-14 05:11 shadow only, fast new: +8% 5m, +-11% 1h, 55.9h old: Trump Accounts (TA) on 'trump'
+- 12-14 05:11 shadow only, fast new: +8% 5m, +4% 1h, 172.2h old: Bitcoiner (BITCOINER) on 'bitcoin'
+- 12-14 05:11 shadow only, fast new: +18% 5m, +15% 1h, 24.9h old: Oldest AI Agent [Oldest AI agent coin; AI agents ride the AI wave.] (ZK256) on 'AI wave (artificial intelligence)'
+- 12-14 05:11 runner sweep: linked Calypso +118% 6h (named after trending topic 'calypso'); RIZZMAS +772% 6h (named after trending topic 'rizzmas')
+- 12-14 05:11 skip trend watch #3 'quantum': Quantum Doge (QOGE) narrative 1/3 (new pump.fun launch 'Quantum Doge' named after 'quantum'); +1.4% 5m, +18% 1h, mcap $35,136: top holders 0%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 79% of supply
+- 12-14 05:11 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.8% 5m, +19% 1h, mcap $163,460: organic buys 1h $0 (need $3,269, >= sells $0)
+- 12-14 05:11 skip trend watch #5 'bitcoin': Bitcoin Cat (BCAT) narrative 1/3 (named after trending topic 'bitcoin'); +0.7% 5m, +32% 1h, mcap $122,752: top holders 0%, organic buys 1h $22 (need $2,455, >= sells $53)
+- 12-14 05:13 skip trend watch #5 'starknet': Starknet (Starknet) narrative 1/3 (named after trending topic 'starknet'); +0.7% 5m, +19% 1h, mcap $163,934: organic buys 1h $0 (need $3,279, >= sells $0)
