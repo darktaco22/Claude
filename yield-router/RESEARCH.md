@@ -5407,3 +5407,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   price). live_paper.skip_once logs each (coin, reason) once an hour (numbers do not make a reason new); harness: 4 calls -> 3 events.
   New audit check event_flood: MED when one kind of message (first 4 words) fills > 200 of the last 500 events (now 277, clears as old
   events roll out). Trader restarted 13:50 ($958.02).
+
+## 2026-12-14 trend lab 14:03: runner waves (metas that start from the coins, not the news)
+- Scoreboard: 10 runners linked by the sweep since 11:03, ~22 missed since 11:42. MetaMask was a false link (via coin of the day 'meta', a
+  stem from 'meta platforms'); noted for a later lab. Pool spikes HYPE-SOL 1.9x, SPCX-SOL 1.5x, HYPE-USDC 1.5x: both 5-min farms were
+  already in SOL-HYPE.
+- Finding: 25 of 338 runners missed in 48h belong to one crypto-native meta: Bitcoin Runes / Ordinals / inscriptions on Solana. Examples:
+  Etchy launchpad coins, RTAIL +6,235%, Inscribe +3,763%, runes.fun +1,899%, Bitcoin Bob +1,662%, RuneX, INSCRIBOOR, SEALED RUNES, Merkle.
+  Then ORDYNALS +2,581% at 14:11, linked to 'quantum' through its site. No news feed carries this kind of meta: it exists only in the runners.
+- Fix: live_paper.runner_wave_topics. Every runner of the 10-min sweep is matched by name, symbol or cached profile
+  (runes / ordinals / inscriptions / etch / BRC-20). While >= 3 matched in the last 12h, the wave is a linker topic ('Bitcoin runes /
+  ordinals wave', with the top runners as its example). The linker still judges each coin by its own story. FRESH applies: real buys only
+  in the wave's first 6h, and the clock restarts when the wave comes back after a lapse.
+- A/B (theme_linker.link, fresh, 2 draws; scratch caches):
+
+  | Group | Without the wave | With the wave |
+  |---|---|---|
+  | 24 rune runners | 0, 0 | 15, 13 |
+  | 26 other missed runners | 2, 1 | 2, 2 |
+  | 40 top-traded controls | 9, 9 | 13, 13 |
+
+  The controls' extra links are 3 wave links, all real runes coins (ETCHY, ORDILINK, BROK), plus 1 draw noise each run (ZEC -> christmas,
+  XAUt0 -> tether). KEPT. Seeded with the 14 matching runners of the last 12h. Trader restarted 14:18 ($944.50, after WEIGHTS' -$13.35
+  stop at 13:59). Review 12-17: wave-linked buys and shadows, false links.

@@ -191,6 +191,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   (another word in >= 30% of headlines). Death words and 'wrapped' are generic in theme_linker.
 - Top-story size needs narrative >= 2/3; one coin per name (normalised symbols). Fast farm: no entry on a day-locked day (churn).
 - decisions.short_term() runs each scan so the hourly journal sees current short-term trades (12-03: it was 12h stale).
+- Runner waves (lab 12-14 14:03): live_paper.RUNNER_WAVES, metas that start from the coins (first: Bitcoin runes / ordinals on Solana).
+  >= 3 matching runners in 12h make the wave a linker topic for the runner sweep; add a wave when the missed runners show a new meta.
 
 ## Owner 12-03: Homma / crowd attention cycle
 - "The more we understand what gains attention, the better we understand the demand. Buy the supply and the demand will be in

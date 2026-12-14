@@ -766,6 +766,39 @@ def _sweep_lead(S, sym, name, c6, topic):
         return
 
 
+# Lab 12-14 14:03: crypto-native metas start from the RUNNERS, not from news: 24 runners missed in 48h were Bitcoin Runes / Ordinals /
+# inscription coins on Solana (Etchy launchpad coins, RTAIL +6,235%, Inscribe +3,763%, runes.fun +1,899%, RuneX, INSCRIBOOR, SEALED
+# RUNES); only ORDILINK was linked (by its own name). A runner wave becomes a linker topic while >= 3 runners (+100% 6h / +50% 1h) of
+# the last 12 h match it by name, symbol or cached profile; the linker still judges each coin by its own story.
+RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals?|inscri|\betch|brc-?20|\bord[iy](?!nar|nanc|nat)', re.I),
+                 'Bitcoin Runes, Ordinals and inscriptions brought to Solana (launchpads such as Etchy, Inscribe, runes.fun)')}
+RUNNER_WAVE = dict(min_n=3, hours=12)
+
+
+def runner_wave_topics(S, rows=()):
+    """Record runners matching a runner wave (rows: (mint, sym, name, c6)) and return the waves on now as linker topics."""
+    t0 = now(); RW = S.setdefault('runner_waves', {}); ON = S.setdefault('runner_wave_on', {})
+    try:
+        import theme_linker as TL_; prof = TL_._PROF
+    except Exception: prof = {}
+    for m, sym, name, c6 in rows:
+        pr = prof.get(m); txt = f"{sym} {name} {pr.get('p', '') if isinstance(pr, dict) else ''}"
+        for w, (rx, _) in RUNNER_WAVES.items():
+            if rx.search(txt): RW.setdefault(w, {})[m] = [t0, sym, round(c6 or 0)]
+    out = []
+    for w, (rx, desc) in RUNNER_WAVES.items():
+        H = RW.get(w) or {}
+        for k in [k for k, v in H.items() if t0 - v[0] > 48 * 3600]: del H[k]
+        live_ = sorted([v for v in H.values() if t0 - v[0] < RUNNER_WAVE['hours'] * 3600], key=lambda v: -v[2])
+        if len(live_) < RUNNER_WAVE['min_n']: ON.pop(w, None); continue
+        if w not in ON:   # a wave that comes back after a lapse is a fresh story again (FRESH: real buys only in its first 6h)
+            ON[w] = t0; S.setdefault('topic_first', {})[w] = t0
+            event(S, f"runner wave on: '{w}' ({len(live_)} runners in {RUNNER_WAVE['hours']}h: " + ', '.join(f'{v[1]} +{v[2]}%' for v in live_[:4]) + ')')
+        out.append(dict(topic=w, sources=[f"runner wave: {len(live_)} runners in {RUNNER_WAVE['hours']}h"],
+                        example=f"{desc}: " + ', '.join(f'{v[1]} +{v[2]}%' for v in live_[:4])))
+    return out
+
+
 COTD_FAKE = re.compile(r'reserve|fund|trust|\boil\b|gold|asset|venture|treasury|united states|national')   # lab 12-14 05:03: fake RWA tokens
 
 
@@ -794,7 +827,7 @@ def runner_sweep(S):
     for k in [k for k, v in seen.items() if t0 - v > SWEEP['recheck_h'] * 3600]: del seen[k]
     SM = {m: v for m, v in _sweep_ok(S).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
-    st = S.get('fast_stems') or {}; found = []; unl = []
+    st = S.get('fast_stems') or {}; found = []; unl = []; wave_rows = []
     for m, t in toks.items():
         _guard_tick()
         s6, s1 = (t.get('stats6h') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
@@ -802,7 +835,7 @@ def runner_sweep(S):
         if m in seen or m in SM or m in S['positions'] or (t.get('mcap') or 0) < SWEEP['min_mcap']: continue
         if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or any(w in name.lower() for w in STOCK_WORDS): continue
         if not (s6 >= SWEEP['min_6h'] or s1 >= SWEEP['min_1h']): continue
-        seen[m] = t0; topic = theme_of(name, sym, st) if st else None; why = None
+        seen[m] = t0; topic = theme_of(name, sym, st) if st else None; why = None; wave_rows.append((m, sym, name, s6))
         if topic: why = f"named after trending topic '{topic}'"
         if not topic:
             v = story_match(S, m, t)
@@ -862,6 +895,8 @@ def runner_sweep(S):
     TF_ = S.setdefault('topic_first', {})   # audit 12-14 10:48: these topics had no first-seen time, so FRESH (no buy once a topic is
     for v in CU.values(): TF_.setdefault(v['topic'], v['t'])   # 6h old) read them as 'unknown age' and allowed buys for all 48h
     cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]
+    try: cu += runner_wave_topics(S, wave_rows)   # lab 12-14 14:03: every runner of this sweep counts toward a wave, linked or not
+    except Exception: event(S, 'runner wave error: ' + traceback.format_exc().strip().splitlines()[-1])
     own = {v['topic']: v['mint'] for v in CU.values()}
     queued = set()
     if unl and S.get('topics40') and not (_SWEEP_LINK.get('th') and _SWEEP_LINK['th'].is_alive()):
