@@ -5363,3 +5363,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (11:00 tracker): operator $857.41 (+$0.05 today), carry book $1,075.13 (+$6.05/day, +$1.92 today), fast_switch $1,094.31
   (+$6.98 today), spread3 $1,041.59 (+$3.19), unhedged $1,110.39, unhedged_multi $1,057.56, trend_lp $1,055.72, unhedged_park $990.00;
   SOL allocator $998.37 vs live SOL $727.44; pump shorts $469.57 (+$3.52 today). No Berkshire position.
+
+## 2026-12-14 13:20 owner: "Make all improvements you suggested" (the three open questions, all yes)
+- Long-term weekly deposits stopped (plan.json deposits.weekly 750 -> 0; the next was due 12-15 21:00). plan_engine was the only book
+  with a deposit rule. The cycle report's daily-target table no longer projects deposits (cycle_memory.WEEKLY_DEPOSITS 0).
+- Slur names skipped (live_paper.SLUR, the 12-13 test pattern plus 'nigiri'): 2,376 logged coin names -> 18 blocked, all slur or Hitler
+  names; Snape ('Professor N... Snape') is only caught by its name, so a buy with just a symbol looks the name up on Jupiter (cached).
+  Never bought on any path, never a coin of the day or no-story linker topic. NIO exempt as a buy only.
+- Test account (test_account.py): copies proven REAL buys at bigger sizes (see CLAUDE.md / CHANGELOG 12-14 13:20). What is proven
+  today, on the bar (>= 20 trades over >= 4 days, positive overall and in both halves, without the best coin, green >= half the days):
+  NIO only: 20 real trades, avg +5.1% (stake assumed $50 for older trades; trades now record usd0), halves +5.8 / +4.3, green 6/10,
+  half-Kelly 0.70 -> capped at 50%. Not proven: trend-watch +50% rule (real 25 trades -2.9%, halves +0.6 / -6.1; shadows on fresh
+  safety-passing signals 40, +4.7% but newer half -3.2%), trend watch overall (59, -3.6%), narrative (21, +0.7%, older half -3.3%),
+  narrative segment rules (1-4 real, 3 fresh passing shadows), fast (10), low cap (12), second wave (6), top story (5), viral (4).
+  Honest outlook: NIO trades ~1.5 times a day at ~+5% each; at 50% that is roughly +2-4% a day, not the +10% a day doubling needs. The
+  test shows what proven setups at big sizes really earn; other setups join on their own when their records clear the bar.

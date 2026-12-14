@@ -319,10 +319,18 @@ def finder_caches():
     if old: flag('MED', 'live/', f'{len(old)} cache temp file(s) older than 10 min (a writer died mid-save): {", ".join(os.path.basename(x) for x in old[:3])}')
 
 
+def test_account():
+    """Owner 12-14 test account (test_account.py): cash never negative, every copy still held by the main account, books add up."""
+    try:
+        import test_account as TA_
+        for sev, msg in TA_.audit_flags(): flag(sev, 'test account', msg)
+    except Exception as e: flag('MED', 'test account', f'check failed: {e}')
+
+
 if __name__ == '__main__':
     news_rules()
     if '--lock-news' in sys.argv: sys.exit(0)
-    short_term(); long_term(); finder_caches(); sweep_links()
+    short_term(); long_term(); finder_caches(); sweep_links(); test_account()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
     print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')

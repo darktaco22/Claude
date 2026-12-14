@@ -60,7 +60,7 @@ PLAYBOOK = {
 # capitulation, x0.9 recovery, x1.4 bull, x2.6 euphoria. Bull and euphoria add the short-term trader's 2x meme sizes on top.
 TARGET_PCT = {'capitulation': 0.001, 'bear': 0.0005, 'correction': 0.0005, 'recovery': 0.004, 'bull': 0.005, 'euphoria': 0.01}
 TARGET_MIN = 1.0                 # never below $1/day (owner 12-02: at least $1/day without losing)
-WEEKLY_DEPOSITS = 1500.0         # long-term $750 + short-term $750 a week
+WEEKLY_DEPOSITS = 0.0            # owner 12-11 stopped the short-term $750 a week, 12-14 the long-term $750 too (was 1500)
 
 
 def book_now():
@@ -100,13 +100,15 @@ def paid_lines():
 def target_lines(phase_now):
     lt, st = book_now(); book = (lt or 0) + (st or 0)
     if book <= 0: return []
+    dep = WEEKLY_DEPOSITS > 0
     L = [f"**Daily targets by phase** (share of the whole real book: long-term ${lt or 0:,.0f} + short-term ${st or 0:,.0f} = "
-         f"${book:,.0f}; the war chest grows ${WEEKLY_DEPOSITS:,.0f}/week from deposits before any profit):", '',
-         '| Phase | Per day | Today | In 3 months | In 6 months |', '|---|---|---|---|---|']
+         f"${book:,.0f}; " + (f"the war chest grows ${WEEKLY_DEPOSITS:,.0f}/week from deposits before any profit):" if dep else
+                              "no weekly deposits since 12-14 (owner), so the war chest grows only from profit):"), '',
+         '| Phase | Per day | Today |' + (' In 3 months | In 6 months |' if dep else ''), '|---|---|---|' + ('---|---|' if dep else '')]
     for ph in ('capitulation', 'bear', 'correction', 'recovery', 'bull', 'euphoria'):
         p = TARGET_PCT[ph]; cell = lambda b: f"${max(TARGET_MIN, b * p):,.0f}"
         mark = ' **(now)**' if ph == phase_now else ''
-        L.append(f"| {ph}{mark} | {p * 100:.2f}% | {cell(book)} | {cell(book + 13 * WEEKLY_DEPOSITS)} | {cell(book + 26 * WEEKLY_DEPOSITS)} |")
+        L.append(f"| {ph}{mark} | {p * 100:.2f}% | {cell(book)} |" + (f" {cell(book + 13 * WEEKLY_DEPOSITS)} | {cell(book + 26 * WEEKLY_DEPOSITS)} |" if dep else ''))
     L += ['', "Past capitulations turned into a lasting recovery 30-239 days after they began (2015, 2018, 2020, 2022); this "
               "one began ~2026-11-11. Targets are averages to steer by, not promises: single days swing several percent."]
     return L

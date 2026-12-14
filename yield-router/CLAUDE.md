@@ -15,7 +15,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   by supply held, not launch count; launchpad bot wallets show thousands of launches), organic buyers,
   holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
 - Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
-- Real size: long-term $1,000 by weight + ~$750 weekly deposits; short-term $1,000 (owner 12-11: no deposits, reset to $1,000), sizes as % of the
+- Real size: long-term $1,000 by weight (weekly $750 deposits until 12-08; owner 12-14: stopped); short-term $1,000 (owner 12-11: no deposits, reset to $1,000), sizes as % of the
   account. Report P&L net of deposits. Research books ($1,000 paper each) are measurements, not the budget.
 - Long-term: only legitimate businesses rotate (tokenized stocks, revenue protocols, major chains:
   rotation_universe.json); memes stay with the short-term trader EXCEPT strong-community coins (NEET, USELESS) that
@@ -222,7 +222,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
 - Real money: on hold until there is more data (see the 12-04 RESEARCH notes). Don't build an executor unless asked.
 
 ## Running pieces
-- live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch).
+- live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch). It also runs the
+  owner's 12-14 test account (test_account.py, live/test_account.json, shown at the top of live_paper_log.md).
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
 - tracker.py: hourly GitHub Action (workflow on the default branch) -> long-term books (plan_engine.py, plan.json),
   SOL allocator book, attention LP, narrative watch, bad-news and pump shorts, runner post-mortem -> tracker_data/status.md.
@@ -330,7 +331,17 @@ possible. Turning 1000 into 2000. About 1000 every week in profit."
   net deposit ($199.17), so lifetime P&L net of deposits (-$199.17) and the book ledger's daily P&L are unchanged. Trades, shadows and
   learner data are untouched. The log shows 'since the reset' P&L (S['base_t']) and the lifetime line.
 - Goal: $1,000 -> $2,000 in about a week (~$1,000 a week of profit). Report progress against it. Sizes stay evidence-based.
-- The long-term books' weekly deposits (plan.json) are separate; unchanged unless the owner says so.
+- The long-term books' weekly deposits (plan.json) stopped too (owner 12-14, see below).
+
+## Owner 12-14: "Make all improvements you suggested" (yes to the three open questions)
+- Long-term weekly deposits stopped: plan.json deposits.weekly = 0 (the 12-08 $750 stays the only one). No deposits anywhere now.
+- Slur names: live_paper.SLUR / slur_name: a coin whose name or symbol has a slur is never bought (open_pos and the dip fill) and never
+  becomes a coin of the day or no-story linker topic. NIO is exempt as a buy (the owner's coin), not as a topic.
+- Test account: test_account.py, a separate $1,000 PAPER account (live/test_account.json) that copies the main trader's REAL buys whose
+  setup is PROVEN (real trades or the rule's shadows on safety-passing fresh signals: >= 20 trades over >= 4 days, positive in total and
+  in both halves, without its best coin, green on >= half the days; rechecked hourly), at half-Kelly size (10-50% of its value, max 4
+  open), selling the same share at the same moment, each fill quoted at its own size (5% max impact). Stops buying under $500. Goal: see
+  whether $1,000 -> $2,000 in about a week is possible. The main account is untouched. 12-14: only NIO qualifies (50% size). Review 12-21.
 
 ## Owner 12-10: the strategy is bull-market PREPARATION, not a bear strategy
 "The whole reason for watching trends is to compare them to past data and trends of previous bull markets. The strategy I want

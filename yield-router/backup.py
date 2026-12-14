@@ -11,7 +11,7 @@ Restore by hand: python3 backup.py restore
 import gzip, json, os, shutil, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); LIVE = os.path.join(HERE, 'live'); BK = os.path.join(LIVE, 'backup')
-FILES = ['live_paper.json', 'shadow.json', 'live_paper_log.md', 'theme_links.json']
+FILES = ['live_paper.json', 'shadow.json', 'live_paper_log.md', 'theme_links.json', 'test_account.json']   # 12-14: test account
 EVERY = 3600
 _last = [0.0]
 

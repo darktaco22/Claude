@@ -134,8 +134,8 @@
  },
  "capital_total": 1100,
  "deposits": {
-  "weekly": 750,
-  "_note": "owner: ~$500-1,000 added weekly; split by weight into each book's USDC reserve, deployed by the ladder/stage/attention rules"
+  "weekly": 0,
+  "_note": "owner 12-14 ('make all improvements you suggested': yes to stopping the long-term weekly deposits too): no more deposits after the 12-08 $750 (total deposited stays $750). Was: owner ~$500-1,000 added weekly ($750), split by weight into each book's USDC reserve, deployed by the ladder/stage/attention rules"
  },
  "_capital": "Real size (owner 12-01): $1,000 total split by coin weight, plus weekly deposits. Was $1,000 per coin (11 books) until 12-01.",
  "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits",

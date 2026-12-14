@@ -196,10 +196,34 @@ def _shadow_stale(S, kind, mint, sym, tags, h):
     except Exception: pass
 
 
+# Owner 12-14 ("Make all improvements you suggested": yes to skipping coins with slurs in their names, NIO excepted): no buy on any
+# path and never a coin of the day (so no spin-offs of one get linked). Test on 2,376 logged coin names (12-14): blocks 18, all slur or
+# Hitler names (CNT, NWB x3, 'Niggers', Snape 'Professor N...', JEWDOLPH, HITLER, 6 'Retard...' coins, BNIGGA, niggly, NIO), no false
+# hits ('Nigel', 'Niger', 'night', 'nigiri' excluded). NIO (the owner's SOL-down coin) is exempt as a buy, not as a topic.
+SLUR = re.compile(r'n[i1!]gg|\bnig(?!h|eria|er\b|el|iri)|kike|faggot|\bfag\b|chink|wetback|beaner|tranny|\bkkk\b|hitler|\bnazi|jewdolph|\bretard', re.I)
+_NAMES, _SLUR_SEEN = {}, {}
+def slur_name(S, kind, mint, sym, name=None):
+    """True (and logged once per coin a day) when the coin's symbol or name has a slur; the name is looked up on Jupiter (cached)."""
+    if mint == NIO['mint']: return False
+    if name is None:
+        if mint not in _NAMES:
+            d = _json_get('https://lite-api.jup.ag/tokens/v2/search?query=' + mint, 10)
+            if isinstance(d, list): _NAMES[mint] = next((x.get('name') or '' for x in d if isinstance(x, dict) and x.get('id') == mint), '')
+        name = _NAMES.get(mint, '')
+    if not SLUR.search(f'{sym or ""} {name or ""}'): return False
+    if now() - _SLUR_SEEN.get(mint, 0) > 86400:
+        _SLUR_SEEN[mint] = now(); event(S, f"skip {kind} {sym}: slur in its name (owner 12-14: skip these coins)")
+    return True
+
+
+import test_account as TACC   # owner 12-14: the separate $1,000 proven-setups test account (copies proven real buys, bigger sizes)
+
+
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     """Meme kinds wait for a dip (DIP); others buy now. Owner 12-03 ("At the signal has too few trades to count it out ...
     give it more chances"): fresh-story signals alternate, one buys at the signal, the next waits for the dip, so both entry
     methods build a comparable record (feat['entry'] = 'signal' / 'dip')."""
+    if slur_name(S, kind, mint, sym, (feat or {}).get('name')): return
     h = stale_story(S, kind, feat)
     if h is not None:
         k_ = f'{mint}:{int(now() // 3600)}'
@@ -301,6 +325,7 @@ def kind_full(S, kind):
 
 def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
+    if slur_name(S, kind, mint, sym, (feat or {}).get('name')): return   # owner 12-14 (a dip signal registered before the rule)
     if mint in S['positions']:                     # never overwrite a held position (its stake would vanish from the books)
         event(S, f'skip {kind} {sym}: already held'); return
     h = stale_story(S, kind, feat)                 # a dip fill hours after the signal: the story may have aged past fresh
@@ -311,7 +336,7 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if not f: event(S, f'skip {sym}: no Jupiter route'); return
     if f['impact'] > R['max_impact']: event(S, f'skip {sym}: price impact {f["impact"] * 100:.1f}% for ${usd:.0f} (too thin)'); return
     S['working'] -= usd + R['fee_usd']
-    S['positions'][mint] = dict(sym=sym, kind=kind, t=now(), usd=usd, units=f['units'], entry=f['price'], half=False, realized=0.0,
+    S['positions'][mint] = dict(sym=sym, kind=kind, t=now(), usd=usd, usd0=usd, units=f['units'], entry=f['price'], half=False, realized=0.0,
                                 stop=R['runner_stop'] if kind == 'runner' else R['nar_stop'],
                                 max_h=R['runner_max_h'] if kind == 'runner' else R['nar_max_h'], why=why, peak=0.0,
                                 tp1=R['tp1'], frac=0.5, tp2=R['tp2'], trail=R['runner_trail'] if kind == 'runner' else None)
@@ -330,10 +355,12 @@ def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
         p.update(stop=V['stop'], tp1=V['t1'], frac=V['frac'], tp2=V['t2'], trail=V['trail'], max_h=V['max_h'], rule=f'{sg}: {name}')
         why += f' [rule {sg}: {name}]'
     event(S, f'BUY {kind} {sym} ${usd:.0f} at {f["price"]:.6g} (impact {f["impact"] * 100:.2f}%) - {why}')
+    try: TACC.on_buy(S, event, mint, p, buy_fill)   # owner 12-14: the test account copies proven setups at its own size
+    except Exception: event(S, 'test account error: ' + traceback.format_exc().strip().splitlines()[-1])
 
 
 def close_part(S, mint, frac, value_now, reason):
-    p = S['positions'][mint]; units = p['units'] * frac
+    p = S['positions'][mint]; units = p['units'] * frac; px_unit = value_now / p['units'] if p['units'] else 0.0
     got, imp = sell_value(mint, units)
     if got is None: got = value_now * frac
     got -= R['fee_usd']
@@ -344,9 +371,11 @@ def close_part(S, mint, frac, value_now, reason):
     if frac >= 0.999:
         S['trades'].append(dict(mint=mint, sym=p['sym'], kind=p['kind'], t_in=p['t'], t_out=now(), pnl=round(p['realized'], 2), reason=reason,
                                 hours=round((now() - p['t']) / 3600, 2), why=p['why'], feat=p.get('feat', {}),
-                                px_in=p.get('entry')))   # audit 12-14 10:48: the BUY event (only 500 kept) was the only entry price record
+                                px_in=p.get('entry'), usd0=p.get('usd0')))   # audit 12-14 10:48: the BUY event (only 500 kept) was the only entry price record
         del S['positions'][mint]
     event(S, f"SELL {'all' if frac >= 0.999 else 'half'} {p['sym']} ({reason}): ${got:.2f} back, P&L ${pnl:+.2f}" + (' banked' if pnl > 0 else ''))
+    try: TACC.on_sell(S, event, mint, frac, px_unit, reason, sell_value)   # owner 12-14: same share, same moment, own-size quote
+    except Exception: event(S, 'test account error: ' + traceback.format_exc().strip().splitlines()[-1])
 
 
 def check_positions(S, flow_rows=None, only=None):
@@ -670,7 +699,7 @@ def _sweep_lead(S, sym, name, c6, topic):
     so its spin-offs match in the next sweep and the 30 s fast watch. 12-10: SHRINCS was linked ~02:00, became a topic only at 04:25,
     and 'Shrinc's Cat' ran +681% unlinked at 03:56. Replay of 8 days of sweep links: +3 runners caught (Shrinc's Cat, 'Elon Reigns
     Again' +1,741% while ELON ran, Satoshi Inu), 0 matches among 40 top-traded non-runners. Generic words never become leaders."""
-    if (c6 or 0) < SWEEP['lead_6h']: return
+    if (c6 or 0) < SWEEP['lead_6h'] or SLUR.search(f'{sym or ""} {name or ""}'): return   # owner 12-14: no slur-named coin of the day
     try:
         import narrative_scan as N; common = N.COMMON | N.STOP
     except Exception: common = set()
@@ -778,7 +807,7 @@ def runner_sweep(S):
     for row in late_miss:
         nm = re.sub(r'\s+', ' ', (row.get('name') or '').strip().lower())
         if (row.get('c6') or 0) >= 300 and 250_000 <= (row.get('mcap') or 0) <= 5_000_000 and len(re.sub(r'[^a-z]', '', nm)) >= 4 \
-                and not COTD_FAKE.search(nm) and nm not in CU and nm not in (S.get('leaders') or {}):
+                and not COTD_FAKE.search(nm) and not SLUR.search(f"{row.get('sym') or ''} {nm}") and nm not in CU and nm not in (S.get('leaders') or {}):
             CU[nm] = dict(t=t0, mint=row['mint'], topic=nm, sources=['coin of the day'],
                           example=f"${row['sym']} ({row.get('name')}) ran +{row['c6']:.0f}% in 6h to ${row['mcap'] / 1e3:,.0f}k mcap")
             event(S, f"coin of the day (no story): '{nm}' ({row['sym']} +{row['c6']:.0f}% 6h, ${row['mcap'] / 1e3:,.0f}k) is a linker topic for 48h")
@@ -1606,7 +1635,7 @@ def nio_watch(S):
 def lead(S, sym, name, theme):
     """A theme coin that runs becomes a topic for 48h: its spin-offs and sister coins get matched to it directly."""
     nm = (name or sym or '').strip().lower()
-    if nm and len(nm) >= 4 and nm not in ('revival',):
+    if nm and len(nm) >= 4 and nm not in ('revival',) and not SLUR.search(f'{sym or ""} {nm}'):   # owner 12-14: no slur-named topics
         S.setdefault('leaders', {})[nm] = dict(name=nm, theme=theme, t=now())
         event(S, f"coin of the day: '{nm}' (theme '{theme}') is now a topic for 48h")
 
@@ -1811,6 +1840,7 @@ def write_log(S):
          *([f"**Since the {stamp(S['base_t'])} reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): "
             f"value ${v:,.2f}, P&L {v - 1000:+,.2f} ({(v / 1000 - 1) * 100:+.1f}%), closed trades since {sum(1 for t in tr if t['t_out'] >= S['base_t'])} "
             f"(${sum(t['pnl'] for t in tr if t['t_out'] >= S['base_t']):+,.2f}).", ''] if S.get('base_t') else []),
+         *TACC.log_lines(),
          f"**Value ${v:,.2f}** (lifetime P&L {v - R['capital'] - S.get('deposited', 0):+,.2f} net of ${S.get('deposited', 0):,.0f} net deposits): working ${S['working']:,.2f}, banked ${S['banked']:,.2f}, "
          f"{len(S['positions'])} open, lending interest ${S.get('interest', 0):.2f}, vault ${(S.get('vault') or {}).get('usd', 0):,.0f} "
          f"(gain ${(S.get('vault') or {}).get('gain', 0):+.2f}, fees ${(S.get('vault') or {}).get('cost', 0):.2f}). Closed trades {len(tr)}" + (f", won {len(won)} ({len(won) / len(tr) * 100:.0f}%), realized ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + '.',
@@ -1904,6 +1934,7 @@ def main():
     import theme_linker; theme_linker.WAVE_LIVE = True   # audit 12-14 01:48: only this process holds waves (theme_linker.WAVE_LIVE)
     S = load(); t0 = now(); rows = None; last_i = now(); last_c = 0; job = None
     event(S, f'live paper session start (value ${value(S):,.2f})')
+    if TACC.load() is None: event(S, f"test account error: {TACC._ERR['msg']}")   # owner 12-14
     while True:
         try:
             deposit(S); T = {}; L0 = time.time()
@@ -1964,6 +1995,8 @@ def main():
                 shadow.update(SH, lambda m_, u_: (_guard_tick(), sell_value(m_, u_))[1]); shadow.save(SH)   # up to 250 quotes: keep stop checks going
                 T['shadow quotes'] = round(time.time() - t_ck, 1)
                 accrue_interest(S, last_i); last_i = now(); last_c = now()
+                try: TACC.mark(S, event); TACC.refresh(S, LEAD.get('tw_rule'), LEAD['tw_c1'])   # test account: marks; proven setups hourly
+                except Exception: event(S, 'test account error: ' + traceback.format_exc().strip().splitlines()[-1])
                 try: timed('vault', vault_step, S)                  # hourly: idle cash above the float earns the hedged vault
                 except Exception: event(S, 'vault error: ' + traceback.format_exc().strip().splitlines()[-1])
             T['loop'] = round(time.time() - L0, 1)
