@@ -5126,3 +5126,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   on the 14 since 12-11. The pre-set revert test (real net negative) is met, but -$0.61 a trade is about one standard error under the
   shadows' +$2.7 a trade, so KEPT with a hard limit (revert at -$50 net real or if the shadows' newer half turns negative), re-review at 40
   real trades or 12-18. CHANGELOG 12-11 12:37 row updated.
+
+## 2026-12-14 01:24 daily review (12-13 UTC)
+- Running: trader (chunk relaunched 01:07, value $970.45 at 01:26, -3.0% since the 12-11 reset); all 24 hourly tracker runs in the last
+  day succeeded; audit.py clean; no errors in the trader log or status.md.
+- Decisions 12-13 (decisions.py; live/what_worked.md entry): best BROK +$18.49 (AI-wave trend watch), ADAM +$9.05, unhedged_multi
+  SOL-HYPE LP +$6.48 (profit lock), the 5-min farms' SOL-HYPE LP + SOL short +$2.88 / +$2.02; worst six -25..-31% stops (Fatcoin -$15.65,
+  ORDILINK -$13.52, BTC cat coins -$13.38 / -$12.41, LIANG -$12.98, Linda -$12.87). Books: fast_switch +$10.30, unhedged_multi +$6.86,
+  fast farm +$5.57, spread3 +$4.71, op 5-min farm +$3.91, carry +$2.67, trend_lp +$1.97, operator +$0.59; short-term -$73.41 (12 closed,
+  4 won). Consistency (13 days): carry and spread3 up 10/13, fast_switch 9/13, trend_lp 8/13; short-term 6/13 (-$18.62/day).
+- Trend finder 12-13: post-mortem 60 runners, 19 on a tracked topic, 9 picked, 5 passed; replay gate +$138.85 (BROK, QSI, Punch; ORDILINK
+  -$10) vs no gate +$876.79 (snowball +$660 blocked by top holders 46.6%). Misses: AI coins in AI-wave gaps (fixed 23:20, wave hold),
+  coin-of-the-day spin-offs (ZERGING, Ibex; story test 00:33 not kept), product / site tokens, slang names. Linker controls in the 00:33
+  A/B: 11 and 6 of 40, all defensible (cbBTC, ANT, HYPE, OPENAI / SPCX stock tokens, TRUMP, Punch).
+- Trend-watch rule split (20 real trades): coin under 6h old 10 trades +$27.12, 6h+ 10 trades -$39.25, but its shadows say the opposite
+  (under 6h +2.7% n=37, 6h+ +7.5% n=57): noise, no change.
+- Long-term: coin books $2,016.74 from $1,970 deposited (+$3.84/day; every coin book above buying on day 1); SOL allocator $998.85 vs the
+  live SOL book $727.32 (SOL $57.44 under both averages: live mix); operator $857.36; attention LP ANT $1,121.73 LP / $1,066.81 hedged
+  (volume 0.2x TVL); bad-news shorts $514.92 (11 closed, 7 won); pump shorts $471.13 (2 closed, 0 won, -$50.54). NEET 0.1x volume, no
+  attention yet. No change.

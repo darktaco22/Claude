@@ -126,3 +126,19 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: the take-profit-on-fading-attention exit is now 3 for 3 on ANT-USDC (+$182 realized on one day) and earlier on BRK.Bx, but it is
   still one story per book-day; the hedged fee books keep the most up days. Trend-watch 'coin up 50%+ in the hour, buy 20% under the
   peak' is 9 real trades, about +$23 (NOVA, COT, Pablo up; SWARM, CALYPSO down). No decision kind gets more money yet.
+
+## 2026-12-13 (daily review 12-14 01:24)
+- Best: BROK +$18.49 (AI-wave trend watch: a small language model inscribed on Bitcoin; bought 20:20 at the dip, half +25% the same
+  minute, rest +52% two minutes later), ADAM +$9.05 (bitcoin topic, half at +25%, rest stopped at entry), unhedged_multi's SOL-HYPE LP
+  +$6.48 (10h, $0.44 fees, sold by the day profit lock after giving back from +$20.47), both 5-min farms' SOL-HYPE LP + SOL short +$2.88
+  / +$2.02 (25h, fees $1.41 / $0.98, profit lock). AUGHHH +$26.35 closed just after midnight (12-14).
+- Worst: six trend-watch / narrative stops at -25..-31%: Fatcoin -$15.65 (gap through the stop), ORDILINK -$13.52 (a coin of the day,
+  an old story), BTC -$13.38 and -$12.41 (two different 'BTC' cat coins on the bitcoin topic), LIANG -$12.98 (narrative), Linda -$12.87.
+- Day by book: fast_switch +$10.30, unhedged_multi +$6.86, fast farm +$5.57, spread3 +$4.71, operator 5-min farm +$3.91, carry book
+  +$2.67, trend_lp +$1.97, operator +$0.59; short-term -$73.41 (closed trades). Hedged attention books (ZEC, ANT) green 11/11 days.
+- Consistency, 13 days: carry book and spread3 up 10/13 (+$5.67, +$3.03 a day), fast_switch 9/13 (+$6.90), trend_lp 8/13 (+$5.39),
+  unhedged_multi 5/7 (+$8.51); unhedged +$9.66 a day but 6/13; operator 6/13 (-$6.12), fast farm 4/12, short-term 6/13 (-$18.62/day).
+- Lesson: every long-term book was up on a quiet day; the money is fees, not price. The short-term trader's losses are concentrated in
+  -25% stops on coins bought 20% under a peak that kept falling (9 of 20 rule trades); its wins need the coin to run again within hours.
+  The trend-watch rule is now 20 real trades, -$12.13, while its shadows stay positive (+5.6%, n=94): kept with a -$50 limit. No
+  decision kind gets more money: carry and spread3 still have down days, and no short-term kind is up on most days.

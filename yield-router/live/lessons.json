@@ -1,5 +1,5 @@
 {
- "updated": 1797125077,
+ "updated": 1797211482,
  "buckets": {
   "spike|story": {
    "n": 30,
@@ -11,12 +11,12 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 54,
-   "avg": -0.0016,
-   "won": 0.22,
-   "pools": 15,
-   "days": 10,
-   "usd": -40.75,
+   "n": 57,
+   "avg": -0.0015,
+   "won": 0.26,
+   "pools": 16,
+   "days": 11,
+   "usd": -39.09,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -29,21 +29,21 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 37,
+   "n": 40,
    "avg": 0.0019,
-   "won": 0.49,
+   "won": 0.5,
    "pools": 10,
-   "days": 10,
-   "usd": 47.07,
+   "days": 11,
+   "usd": 48.81,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 28,
-   "avg": -0.0023,
-   "won": 0.29,
+   "n": 29,
+   "avg": -0.0018,
+   "won": 0.31,
    "pools": 10,
-   "days": 8,
-   "usd": -71.15,
+   "days": 9,
+   "usd": -64.67,
    "verdict": "avoid"
   },
   "spike|no story": {
@@ -59,20 +59,20 @@
  "vehicle": {
   "SOL": {
    "LP + SOL short": {
-    "n": 2,
-    "avg": -0.0016
+    "n": 4,
+    "avg": 0.0009
    },
    "LP (unhedged)": {
-    "n": 14,
-    "avg": 0.0017
+    "n": 15,
+    "avg": 0.0024
    },
-   "ready": false,
-   "best": null
+   "ready": true,
+   "best": "LP (unhedged)"
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 57,
-    "avg": 0.0081
+    "n": 61,
+    "avg": 0.0075
    },
    "LP + SOL short": {
     "n": 2,
@@ -192,9 +192,9 @@
    "avg": -0.0015
   },
   ">8h": {
-   "n": 92,
-   "avg": 0.0042
+   "n": 99,
+   "avg": 0.0041
   }
  },
- "decisions": 232
+ "decisions": 239
 }
