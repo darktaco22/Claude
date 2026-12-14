@@ -5196,3 +5196,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   12,9 -> 12; 5,4 -> 5, the same defensible names. Cost: one more model call per sweep at most. Review 12-17.
 - fast_replay (24h runners, $50 each): theme gate +$88.25 vs no gate +$586.69; the gap is again snowball (+$527, never linked, no
   story); without snowball the gate is ~$29 ahead. No gate change.
+
+## 2026-12-14 audit 04:48
+- Clean. audit.py: no issues. Trader running (restarted 03:37, 0 slow loops since); tracker ran 04:37, no dispatch. No errors in the
+  last 300 events or status.md.
+- Reviewed the 03:37 second draw: an empty second batch returns before any model call; a first call that failed (timeout / bad JSON)
+  is now retried by the second draw; its cache writes go through the locked merge; results reach the sweep the same way as before.
+  First catch SOLAMAI (+1428% 6h, AI wave) was then correctly blocked by the low-cap liquidity floor ($4.2k < $5k) on every signal.
+- Cosmetic only: skip lines print a falling 1h move as '+-11%'. No $ impact; left for the next code change to live_paper.
