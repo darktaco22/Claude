@@ -5457,3 +5457,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   @prestonjbyrne post about ID data leaks quoting the Australia Post cyberattack; the name has nothing to do with that story (launchpad
   coins often link a random viral post). Not bought (organic buys $297 < $1,500). Check how many own-post story links have names unrelated
   to the story, and whether the linker should need the name to fit the post.
+
+## 2026-12-14 audit 16:48
+- Watchdogs fine: trader running (2-hour relaunch at 16:08), tracker ran 16:31. audit.py: 0 HIGH, 1 MED (illusion, a real dump, known).
+  No errors in the last 300 events or status.md. The event-flood MED from 14:19 has cleared.
+- Reviewed the runner wave (lab 14:03): state pruned at 48h, its age restarts only after a lapse, errors are caught and logged. No money
+  bug. First test-account trade at 16:48: NIO $500 (50%) at 0.00086717 vs the main $47 at 0.00086494 (+0.26% for 10x the size; Jupiter
+  impact 0.00%), $0.05 fee; books add up (cash $499.95).
+- Fixed (logging, $0): the 4-min trend pulse re-announced the same topics as 'new' after every full scan (the scan rebuilds topics40 every
+  20 min): 107 of the last 300 events for 29 topics, up to 7 times each, the next log flood in the making. Topic ages were never reset
+  (setdefault), so FRESH was unaffected. Now logged only the first time a topic is seen; harness: 3 pulses after scan rebuilds -> 1 event.
+  Trader restarted 16:53.

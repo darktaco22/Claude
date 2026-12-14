@@ -591,9 +591,10 @@ def trend_pulse(S):
             S['topics40'].append(dict(topic=x['topic'], sources=x['sources'], example=x['example']))
             S['topic_scores'].append(dict(topic=x['topic'], score=x['score']))
             for k, v in stems([x['topic']]).items(): S['fast_stems'].setdefault(k, v)
-            S.setdefault('topic_first', {}).setdefault(x['topic'], t)
-            S.setdefault('topic_states', {})[x['topic']] = x['state']
-            event(S, f"pulse: new topic '{x['topic']}' ({', '.join(x['sources'])}{', mentions %.0fx in 24h' % x['velocity'] if x.get('velocity', 0) >= 3 else ''}; {x['state']})")
+            seen_ = x['topic'] in S.setdefault('topic_first', {})   # audit 12-14 16:48: the full scan rebuilds topics40 every 20 min, so the
+            S['topic_first'].setdefault(x['topic'], t)               # pulse re-added the same topics as 'new' (107 of the last 300 events, 29
+            S.setdefault('topic_states', {})[x['topic']] = x['state']   # topics, up to 7 times each), pushing BUY / SELL out of the log
+            if not seen_: event(S, f"pulse: new topic '{x['topic']}' ({', '.join(x['sources'])}{', mentions %.0fx in 24h' % x['velocity'] if x.get('velocity', 0) >= 3 else ''}; {x['state']})")
     except Exception:
         event(S, 'trend pulse error: ' + traceback.format_exc().strip().splitlines()[-1])
 
