@@ -5316,3 +5316,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'spacex': 'Claude/Caligula pun with no connection to SpaceX'); only the lessons stopped it, and the trend-watch rule (1h >= +50%)
   buys past the lessons. Fix: such coins leave the 60 s trend watch (a missing score still watches). History: no trend-watch trade or
   shadow ever had strength 0, so $0 so far. Tested with a small harness; trader restarted 10:51.
+
+## 2026-12-14 11:03 trend-finder lab
+- Watchdogs fine (trader up since the 10:51 audit restart; tracker 10:23). Trades since 08:03: WEIGHTS bought 09:02 (trend-watch rule,
+  open); DAUNTLESS signal 09:45 dropped at the dip (liquidity $4,693 < $5,000). Account $950.07.
+- Scoreboard: ~25 runners linked by the sweep since 08:03 (satoshipad, CHROME, Sophie, SI-01, '51' -> Know Your Meme 'pleccative
+  numbers', DAUNTLESS, the 'Anthropic' launch); 19 missed, all seen by the linker and rightly unlinked (fake reserve / fund tokens,
+  launchpad / product tokens, an impersonation launch, no-story micro caps). Replay (24h): gate +$230.66 vs no gate +$354.87.
+- False-link test (40 top-traded non-runners): 15 links, 14 defensible (stock / pre-IPO tokens, cbBTC, TRUMP, TAO, Punch, coins of the
+  day matching their own names) and one not: Zcash -> 'christmas', why 'Elf On Shelf is a Christmas tradition with Santa'.
+- Root cause: theme_linker._profile_fetch took the name, site and X links from the highest-liquidity DexScreener pair of the mint, but
+  that answer lists every pair the token is in, as base OR quote. Zcash's top pair had 'Elf On Shelf' as its base, so ZEC's profile
+  read 'Elf On Shelf ($ELF)' (cached and preferred for 24h because it was longer). 1 of 1,068 cached profiles was wrong (checked
+  against Jupiter's name / symbol for every cached mint). The same pattern sat in live_paper.viral_views / linked_posts / social_terms
+  (another coin's X posts or search terms), fast_replay._info (another coin's pool and candles) and the NEET / STONK attention check
+  (plan_engine) and narrative_screen.history.
+- Fix (KEPT): every one of these uses only pairs whose base token is the coin. Tested with fake pair data (ZEC keeps 'Zcash ($ZEC)';
+  a coin that is only ever the quote gets no borrowed text). False-link test after the fix (DexScreener blocked, ZEC's cached
+  profile and links purged in a scratch copy): 15 links, 0 indefensible (ZEC -> 'zcash', 0.95); runner links unchanged. Live caches
+  purged of the one wrong profile; trader restarted 11:09. CHANGELOG 12-14 11:09, review 12-17.
+- Long-term today (10:00 tracker): operator -$0.92, 5-min farm -$1.76, fast farm -$2.51; fast_switch +$6.52, spread3 +$3.00, carry
+  +$1.83, pump shorts +$8.52; unhedged -$16.66, trend_lp -$15.84, unhedged_park -$14.86. Spikes since 08:00: MU-USDC 4.1x, ANT-USDC
+  3.4x, JUP-SOL 2.5x, HYPE-SOL 2.3x (the farms' own pool); farms stayed in SOL-HYPE.
