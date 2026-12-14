@@ -5315,4 +5315,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trend watch: a top-3-story coin the story scorer judged 0/3 with a reason was still watched every minute (CALYPSO 'Claudeligula' on
   'spacex': 'Claude/Caligula pun with no connection to SpaceX'); only the lessons stopped it, and the trend-watch rule (1h >= +50%)
   buys past the lessons. Fix: such coins leave the 60 s trend watch (a missing score still watches). History: no trend-watch trade or
-  shadow ever had strength 0, so $0 so far. Tested with a small harness; trader restarted 10:52.
+  shadow ever had strength 0, so $0 so far. Tested with a small harness; trader restarted 10:51.
