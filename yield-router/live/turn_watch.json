@@ -1,44 +1,44 @@
 {
- "t": 1797237136,
+ "t": 1797238150,
  "market": {
   "BTC": {
-   "px": 47073.0,
-   "prev": 48402.0,
-   "funding": 10.95,
+   "px": 46963.0,
+   "prev": 48404.0,
+   "funding": 10.23,
    "support": 40761.75,
-   "vs_support": 0.1548,
+   "vs_support": 0.1521,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1476.8,
-   "prev": 1487.5,
+   "px": 1472.9,
+   "prev": 1487.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.514,
-   "prev": 57.939,
-   "funding": 7.27,
+   "px": 57.362,
+   "prev": 57.911,
+   "funding": 1.91,
    "support": 51.969,
-   "vs_support": 0.1067,
+   "vs_support": 0.1038,
    "next": 51.969
   },
   "fng": 6,
   "realized": 50932,
   "realized_date": "2026-12-12",
-  "mvrv": 0.924
+  "mvrv": 0.922
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.924 (BTC $47,073 vs realized $50,932)"
+   "MVRV 0.922 (BTC $46,963 vs realized $50,932)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +10.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.3%/yr"
+   "SOL funding +1.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.51 vs support $51.97 (+10.7%)"
+   "SOL $57.36 vs support $51.97 (+10.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,073.00 vs support $40,761.75 (+15.5%)"
+   "BTC $46,963.00 vs support $40,761.75 (+15.2%)"
   ]
  },
  "news": {
@@ -66,32 +66,13 @@
    "google news: Bitcoin\u2019s forced selling is over, 10x Research says, as ETF inflows return"
   ],
   "Short squeeze / relief": [
-   "google news: Crypto Majors Edge Up as BTC Rebound Extends Higher",
-   "google news: Top 3 Price Prediction: Bitcoin, Ethereum, Ripple \u2013 BTC extends rebound, ETH and XRP bulls attempt comeback"
+   "google news: Crypto Majors Edge Up as BTC Rebound Extends Higher"
   ],
   "Bottom talk": [
    "google news: Bitcoin Bottom in Sight? Key On Chain Indicator Signals Capitulation"
   ]
  },
  "history": [
-  {
-   "t": 1796952211,
-   "mvrv": 0.92,
-   "btc": 47285.0,
-   "sol": 58.522,
-   "fund_btc": 10.95,
-   "fund_sol": 5.05,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1796953172,
    "mvrv": 0.92,
@@ -5423,6 +5404,26 @@
     "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797238150,
+   "mvrv": 0.922,
+   "btc": 46963.0,
+   "sol": 57.362,
+   "fund_btc": 10.23,
+   "fund_sol": 1.91,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1,
     "Bottom talk": 1
    }
   }
