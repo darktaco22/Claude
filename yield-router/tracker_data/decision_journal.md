@@ -1,69 +1,52 @@
-# Decision journal (updated 12-13 23:47 UTC)
+# Decision journal (updated 12-14 01:04 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-13): $ per book
+## Today (2026-12-14): $ per book
 
 | Book | $ today |
 |---|---|
-| experiment fast_switch | +10.30 |
-| experiment unhedged_multi | +6.86 |
-| fast farm (5 min) | +5.56 |
-| experiment spread3 | +4.71 |
-| operator attention (5 min) | +3.90 |
-| carry book | +2.67 |
-| experiment trend_lp | +1.97 |
-| experiment unhedged_park | +0.78 |
-| experiment unhedged | +0.75 |
-| operator (all) | +0.59 |
-| short-term (closed trades) | -73.41 |
+| experiment fast_switch | +2.41 |
+| experiment spread3 | +1.02 |
+| carry book | +0.48 |
+| operator (all) | -0.49 |
+| experiment unhedged_multi | -0.79 |
+| experiment unhedged_park | -1.50 |
+| experiment trend_lp | -1.60 |
+| experiment unhedged | -1.68 |
 
 ## Today's closed decisions, best first
 
-- +18.49  short-term: BROK (trend watch) (exit: +52% second target)
-- +9.05  short-term: ADAM (trend watch) (exit: stop at entry)
-- +6.48  experiment unhedged_multi: SOL-HYPE LP (unhedged) held 10.0h, fees +0.44 (exit: day profit lock (day +$8.40 vs best +$20.47))
-- +2.88  fast farm (5 min): SOL-HYPE LP + SOL short held 25.4h, fees +1.41 (exit: day profit lock (day +$7.53 vs best +$16.50))
-- +2.84  short-term: EPEP (trend watch) (exit: stop at entry)
-- +2.02  operator attention (5 min): SOL-HYPE LP + SOL short held 25.4h, fees +0.98 (exit: day profit lock (day +$5.28 vs best +$11.57))
-- +1.55  short-term: NIO (nio) (exit: time limit 12h)
-- +0.70  experiment unhedged: ANT-SOL LP (unhedged) held 10.0h, fees +1.10 (exit: day profit lock (day +$2.40 vs best +$11.46))
-- +0.63  experiment unhedged_park: ANT-SOL LP (unhedged) held 10.0h, fees +0.98 (exit: day profit lock (day +$2.25 vs best +$10.33))
-- +0.33  experiment unhedged_multi: ANT-SOL LP (unhedged) held 10.0h, fees +0.52 (exit: day profit lock (day +$8.40 vs best +$20.47))
-- -3.16  experiment trend_lp: ANT-SOL LP (unhedged) held 15.0h, fees +1.88 (exit: day profit lock (day +$3.53 vs best +$12.15))
-- -12.26  short-term: CONCENTRIC (trend watch) (exit: stop-loss -25%)
-- -12.27  short-term: BOUNCER (trend watch) (exit: stop-loss -25%)
-- -12.41  short-term: BTC (trend watch) (exit: stop-loss -25%)
-- -12.87  short-term: Linda (trend watch) (exit: stop-loss -26%)
-- -12.98  short-term: LIANG (narrative) (exit: stop-loss -25%)
-- -13.38  short-term: BTC (trend watch) (exit: stop-loss -27%)
-- -13.52  short-term: ORDILINK (trend watch) (exit: stop-loss -28%)
-- -15.65  short-term: Fatcoin (trend watch) (exit: stop-loss -31%)
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +60.14  experiment fast_switch: ANT-USDC for 74.8h, fees so far +62.66
-- +34.52  experiment spread3: ANT-USDC for 153.8h, fees so far +35.65
-- +23.50  operator trades: zone short SOL
-- +2.51  operator hedged: ANT-USDC for 78.8h, fees so far +2.61
-- +1.14  experiment spread3: ANT-SOL for 48.8h, fees so far +1.77
-- +0.21  experiment spread3: SOL-HYPE for 46.8h, fees so far +0.82
-- +0.13  operator hedged: ANT-SOL for 47.8h, fees so far +0.21
+- +62.55  experiment fast_switch: ANT-USDC for 76.1h, fees so far +64.82
+- +35.34  experiment spread3: ANT-USDC for 155.1h, fees so far +36.38
+- +22.89  operator trades: zone short SOL
+- +2.61  operator hedged: ANT-USDC for 80.1h, fees so far +2.70
+- +1.30  experiment spread3: ANT-SOL for 50.1h, fees so far +1.86
+- +0.25  experiment spread3: SOL-HYPE for 48.1h, fees so far +0.84
+- +0.15  operator hedged: ANT-SOL for 49.1h, fees so far +0.22
+- -0.80  experiment unhedged_multi: ANT-SOL for 0.1h
+- -1.51  experiment unhedged_park: ANT-SOL for 0.1h
+- -1.61  experiment trend_lp: ANT-SOL for 0.1h
+- -1.69  experiment unhedged: ANT-SOL for 0.1h
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 12 | +127.22 | +10.60 | 6/12 | -53.91 |
-| experiment unhedged_multi | 6 | +60.35 | +10.06 | 5/6 | -0.97 |
-| experiment fast_switch | 12 | +87.34 | +7.28 | 8/12 | -12.92 |
-| carry book | 12 | +73.21 | +6.10 | 9/12 | -11.16 |
-| experiment trend_lp | 12 | +71.71 | +5.98 | 8/12 | -14.50 |
-| experiment spread3 | 12 | +38.41 | +3.20 | 9/12 | -6.64 |
-| experiment unhedged_park | 12 | +11.18 | +0.93 | 6/12 | -49.29 |
-| operator attention (5 min) | 12 | -56.31 | -4.69 | 7/12 | -45.03 |
-| operator (all) | 12 | -79.13 | -6.59 | 6/12 | -39.27 |
-| fast farm (5 min) | 12 | -116.77 | -9.73 | 4/12 | -72.90 |
+| experiment unhedged | 13 | +125.54 | +9.66 | 6/13 | -53.91 |
+| experiment unhedged_multi | 7 | +59.56 | +8.51 | 5/7 | -0.97 |
+| experiment fast_switch | 13 | +89.75 | +6.90 | 9/13 | -12.92 |
+| carry book | 13 | +73.69 | +5.67 | 10/13 | -11.16 |
+| experiment trend_lp | 13 | +70.11 | +5.39 | 8/13 | -14.50 |
+| experiment spread3 | 13 | +39.43 | +3.03 | 10/13 | -6.64 |
+| experiment unhedged_park | 13 | +9.68 | +0.74 | 6/13 | -49.29 |
+| operator attention (5 min) | 12 | -56.30 | -4.69 | 7/12 | -45.03 |
+| operator (all) | 13 | -79.62 | -6.12 | 6/13 | -39.27 |
+| fast farm (5 min) | 12 | -116.76 | -9.73 | 4/12 | -72.90 |
 | short-term (closed trades) | 13 | -242.04 | -18.62 | 6/13 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -176,11 +159,11 @@ Return by time held: 2-8h 74x avg -0.15%, <2h 66x avg -0.24%, >8h 99x avg +0.41%
 | games / film / music | 3 | 67% | +1.85 | learning | 12 | -7.1% | 33% |
 | animals | 1 | 0% | -2.67 | learning | 3 | +9.3% | 67% |
 | no topic | 9 | 33% | -25.50 | avoid | 253 | -5.7% | 33% |
-| viral X post | 13 | 38% | -31.26 | learning | 593 | -9.1% | 34% |
-| news about the coin | 13 | 31% | -53.96 | avoid | 33 | -13.2% | 27% |
+| viral X post | 13 | 38% | -31.26 | learning | 600 | -9.2% | 34% |
+| news about the coin | 13 | 31% | -53.96 | avoid | 35 | -13.3% | 29% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 25 | -8.2% | 36% |
 | crypto / finance | 14 | 21% | -98.44 | learning | 44 | +7.3% | 34% |
-| other | 42 | 36% | -103.94 | learning | 154 | -1.5% | 37% |
+| other | 42 | 36% | -103.94 | learning | 156 | -1.5% | 37% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
