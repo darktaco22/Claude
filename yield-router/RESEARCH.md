@@ -5592,3 +5592,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Events: none of the last 300 has an error; the trader output has no tracebacks.
 - State: 0.45 MB. topic_first (864) drops topics after 3 days off the list; viral_seen (1,083) is pruned at 6h; 26 viral stories; 0 founder stories so far.
 - $ impact: none.
+
+### 12-14 23:13 UTC: trend lab 23:03: lower floor for no-story coins of the day (tried, not kept)
+- Scoreboard: 14 missed since 21:33. The direct runes-wave link fired once (ENDEX 'Etchy Index' +1,227%).
+  Replay of today: theme gate -$21.04 vs no gate +$7.32 ($50 each).
+- Biggest new miss: a micro meta with no story. HAMX ('first live animal memecoin going to space') ran +4,040% at $108k, then 3 spin-offs:
+  Justice for HamX +1,021% and +61%, Justice for Hamsey +1,606% ($26-48k). HAMX was under the no-story coin-of-the-day floor ($250k-$5M), so its
+  spin-offs had no topic to link to.
+- Tried: floor $100k. Over 48h the leaders go from 5 to 14 (adds rtail, Inscribe, Chiikawa, Roblox Pad, Stonkbox, HAMX, brume, heart pulse,
+  oldest ai agent). Linker A/B (scratch caches, 2 draws; targets = 8 later runners that echo a new leader + 30 random later missed runners;
+  40 lab-14 controls):
+
+  | Set | $250k floor | $100k floor |
+  |---|---|---|
+  | Echo targets linked (8) | 0, 0 | 0, 0 |
+  | Other targets linked (30) | 1, 2 | 3, 2 (PULSE, a Heart Pulse copy; BEATCAT) |
+  | Controls linked (40) | 18, 16 | 16, 10 |
+
+  The linker does not link same-name micro copies to a coin of the day (05:03 saw the same thing); the control drop is draw noise.
+  NOT KEPT; code unchanged.
+- Long-term: ANT-USDC 2.2-4.6x until 21:55, NVDA-USDC 6.0x (21:04-21:37), cbBTC-USDC 3.8x and SOL-USDC 3.7x at 23:03. Both 5-min farms have
+  stayed out since their 14:26 day locks.
+  - At 22:40: operator +$8.32, carry +$1.32, coin books -$21.67, best experiment unhedged +$25.51.
+  - The farms' no-re-entry after a day lock has now cost the whole US session twice today. It is the next lab candidate: a re-based lock
+    shadow twin, measured on pool_paces.
+- Trades: none since 20:03. NIO is open; main account $936.69, test account ~$1,053.
