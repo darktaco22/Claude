@@ -5515,3 +5515,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   post with a 1M+ quote and no quote link is re-read once (109 of 2,297 cached posts), but a FAILED re-read (deleted post, fxtwitter
   down) kept no marker, so it was retried on every call (one web call + 0.3 s in the trader's loop each time). Fixed: a failed re-read
   records quote_url = None. Harness: 3 calls on a failing post -> 1 fetch. $0 (speed only). Trader restarted 19:49 ($931.11).
+
+### 12-14 20:12 UTC: trend lab 20:03: pump.fun / Solana founder posts are a coin's story at any view count
+- Scoreboard: 22 runners missed since 17:03, ~40 runner sightings linked (runes wave, POE2, TESLA SI, G20, Elves, PUMPMAS, PSTR, POPPY).
+  Replay of today: theme gate +$93.59 vs no gate +$203.37 ($50 each).
+- Biggest miss cause: the launch post was BY @a1lon9 (pump.fun co-founder Alon), and below every viral bar:
+  - HOLY AURA +3,553%: '@initwithcarl holy aura', 2,029 views when read
+  - Pick Your Lane +1,573% and start calling +1,301%: his Callout Rewards milestone post, 12k views
+  - Alon Coin: quotes @Pumpfun's comp post (the Alon picture)
+  - PUMPMAS (@Pumpfun's own post) ran +1,452%; the linker linked it to Christmas
+  The owner listed Alon, Toly and pump.fun as evergreen themes (12-03): the trenches watch these accounts, so their small posts start runners.
+- Change: live_paper.FOUNDER_X (a1lon9, pumpfun, pumpdotfun, toly, aeyakovenko). In own_post_story, a launch post by one of them, or one that quotes one,
+  counts like a viral post (72h post age). It is labelled 'founder post: @...' with 'links @...', so it stays shadow-only (viral_own).
+  Story memory never matches the 'pumpfun' handle inside a coin's name.
+- A/B (scratch narrative cache, old vs new own_post_story):
+
+  | Set | Old | New | Added |
+  |---|---|---|---|
+  | Missed runners, last 24h (180) | 6 | 10 | AURA, LANE, calling, ALON |
+  | Missed runners, 24-72h ago (308) | 6 | 7 | 'long' +511% (@Pumpfun's perps long/short post) |
+  | 80 top-traded non-runners: own-post links | 0 | 0 | |
+  | 80 top-traded non-runners: story-memory matches | 0 | 0 | |
+
+  KEPT. Review on 12-17.
+- Long-term: ANT-USDC 2.0-3.6x through the US session (17:00-20:11; Anthropic's first lockup expiry is 12-15), NVDA-USDC 4.0x, JUP-SOL 2.8x.
+  Both 5-min farms stayed out after their 14:26-27 day profit locks (no re-entry on a locked day), so they caught none of these spikes.
+  The re-based lock shadow twin is still the idea for a later lab.
+- Trades since 17:03: PENGUIN stop -21% (-$9.94, 18:04). NIO is still open in both the main account and the test account.

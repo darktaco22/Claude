@@ -724,6 +724,10 @@ def _story_fits(q, p):
     return bool(hw & own)
 
 
+FOUNDER_X = {'a1lon9': 'pump.fun co-founder Alon', 'pumpfun': 'pump.fun', 'pumpdotfun': 'pump.fun', 'toly': 'Solana co-founder Toly',
+             'aeyakovenko': 'Solana co-founder Toly'}   # lab 12-14 20:03: the owner's evergreen founders (12-03: 'Toly, Alon, pump.fun')
+
+
 def own_post_story(S, m, t):
     """Cycle 12-11 18:33: the runner sweep reads the runner's OWN linked X post (Jupiter's twitter field; one cached fxtwitter call).
     The viral watch only reads coins on Jupiter's 5m/1h lists, so runners from the other lists that link a viral post went unexplained
@@ -735,17 +739,23 @@ def own_post_story(S, m, t):
         import narrative_scan as N
         c = N._cache(); w = N.tweet(u, c); N.save_cache(c)
         viral = lambda x: (x.get('views') or 0) >= VIRAL['min_views'] or (x.get('likes') or 0) >= VIRAL['min_likes']
-        if w and not viral(w) and w.get('quote_url'):
+        # lab 12-14 20:03: a post BY a pump.fun / Solana founder (the owner's evergreen 'Alon, Toly, pump.fun' themes) is the coin's
+        # story at any view count: the trenches watch those accounts, so their small posts launch runners before any view bar.
+        # 17:03-20:03: HOLY AURA +3,553% (@a1lon9 '@initwithcarl holy aura', 2,029 views), Pick Your Lane +1,573% and start calling
+        # +1,301% (@a1lon9's Callout Rewards post, 12k), Alon Coin (quotes @Pumpfun's comp post, the Alon picture) were all missed;
+        # PUMPMAS (@Pumpfun's own post) ran +1,452%. Same 72h post age; 'links @' keeps these links shadow-only (viral_own).
+        founder = lambda x: re.sub(r'^@', '', str(x.get('author') or '')).lower() in FOUNDER_X
+        if w and not viral(w) and not founder(w) and w.get('quote_url'):
             # lab 12-14 17:03: a small launch post that QUOTES a viral post is about that post: 'Steve Coin' +3,759% (fees paid to
             # @stevewilldoit) quoted his 2.0M-view 'taking investments in stevewilldoit llc'; DAREKATO +2,367% quoted @penguin_expo's
             # 78M-view stranger-chat site post. 6 of 205 profiled missed runners (72h) quote a 1M+ post; 0 of 40 top-traded non-runners.
             q = dict(author=w.get('quote_author'), text=w.get('quote_text'), views=w.get('quote_views'), likes=w.get('quote_likes'),
                      created=w.get('quote_created'))
-            if viral(q): w, u = q, w['quote_url']
-        if not w or not viral(w): return None
+            if viral(q) or founder(q): w, u = q, w['quote_url']
+        if not w or not (viral(w) or founder(w)): return None
         age = _post_age_h(w, now())
         if age is None or age > VIRAL['max_post_age_h']: return None
-        remember_story(S, dict(w, url=u), m)
+        remember_story(S, dict(w, url=u, founder=None if viral(w) else FOUNDER_X[re.sub(r'^@', '', str(w.get('author'))).lower()]), m)
         return story_match(S, m, t)
     except Exception:
         return None
@@ -849,7 +859,7 @@ def runner_sweep(S):
         if not topic:
             v = story_match(S, m, t)
             if not v: v = own_post_story(S, m, t)
-            if v: topic = f"viral story: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s viral post ({v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
+            if v: topic = f"{'founder post' if v.get('founder') else 'viral story'}: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s {'post (' + v['founder'] + ', ' if v.get('founder') else 'viral post ('}{v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
             for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
@@ -1505,7 +1515,8 @@ def remember_story(S, post, mint=None):
     h = re.sub(r'(hq|news|official|tv|updates?)$', '', (post.get('author') or '').lower())
     words = [w for w in re.findall(r'[a-z]{4,}', (post.get('text') or '').lower()) if w not in STORY_SKIP][:12]
     v = st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, author=post.get('author'), text=(post.get('text') or '')[:120],
-                                            views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url')))
+                                            views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url'),
+                                            founder=post.get('founder')))
     # cycle 12-09 18:33: remember the coins that link this post themselves, so the runner sweep counts them as linked
     # (TAXRICH +1694% linked @NYCMayor's 2.2M-view 'tax the rich' post, found by this watch at 18:19, logged missed at 18:20)
     if mint and (age is None or age <= VIRAL['max_post_age_h']) and mint not in v.setdefault('mints', []): v['mints'] = (v['mints'] + [mint])[-20:]
@@ -1521,7 +1532,7 @@ def story_match(S, m, t):
         if m in (v.get('mints') or ()): return v       # the coin links this viral post itself (cycle 12-09 18:33)
     for v in sorted((S.get('viral_stories') or {}).values(), key=lambda v: -(v.get('views') or 0)):
         h = v.get('handle') or ''
-        if len(h) >= 5:
+        if len(h) >= 5 and not v.get('founder'):   # lab 12-14 20:03: 'pumpfun' in a name is the launchpad, not @Pumpfun's post
             if h in flat: return v
             if terms is None: terms = social_terms(m)
             if any(h in x or (len(x) >= 5 and x in h) for x in terms): return v
