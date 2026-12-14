@@ -5581,3 +5581,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Coin books -$13.16; carry book +$0.71.
   - Experiments: unhedged +26.66, trend_lp +25.35, unhedged_park +23.78, fast_switch +14.57.
   - BRK.Bx: no position (attention 0.0x).
+
+### 12-14 22:50 UTC: audit 22:48: clean
+- audit.py found 0 HIGH. Its only MED is the known illusion stop (-67%, a real dump: the coin traded -74% vs entry), so no code fix.
+- Reviewed today's 20:03 founder-post and 21:33 wave-member changes:
+  - The founder lookup is only reached when the post is a founder's, so it cannot raise a KeyError.
+  - Founder stories in story memory skip handle matches.
+  - In the viral watch, a founder story found by name gets the '[named after]' prefix, so it never passes the viral / breaking / big-account bars: no new real-buy path.
+  - Wave-member links skip held coins and make no coin of the day. The wave topic dates from 14:22, so FRESH sends its real buys to shadows until the wave restarts.
+- Events: none of the last 300 has an error; the trader output has no tracebacks.
+- State: 0.45 MB. topic_first (864) drops topics after 3 days off the list; viral_seen (1,083) is pruned at 6h; 26 viral stories; 0 founder stories so far.
+- $ impact: none.
