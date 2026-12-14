@@ -738,8 +738,25 @@ def scan(n_topics=15, n_memes=10):
         learned = [w for w, k in words.most_common(20) if k >= 2 and w not in tp['topic']][:8]   # must recur across coins
         tp['related'] = list(dict.fromkeys(tp.get('related', []) + learned))[:14]
         tp['learned'] = learned
+    # cycle 12-14 12:33: a link through 'related words' alone is confirmed by the linker (as alias-only links are), and a coin that NAMES
+    # a topic links to that one first. In 824 scans since 12-03, 37 picks (15 coins) came only through related words and nearly all were
+    # wrong: words learned from coin stories are crypto filler (GMBL / GAS / Krillion -> 'christmas' on 'comp, trades' / 'spot, trades',
+    # ZK256 -> 'trump' on 'estimated, terminal', MM -> 'trump' on 'fees, launch', UGR / USPR -> 'quantum' on 'reserve, united', David ->
+    # 'jacky liang' on 'killed, york'), and CALYPSO (a Claude coin) went to 'spacex' on 'tech, anthropic' while 'anthropic' was a topic.
+    # Their shadows: 17, -3.1% vs mention links 38, +4.5% ('buy 20% under the peak').
+    LK = {m: sorted(link_topics(st, tops), key=lambda h: not h[1].startswith('mentions')) for m, (t, x, tw, st) in stories.items()}
+    rel_only = [m for m, ls in LK.items() if ls and not ls[0][1].startswith('mentions')][:40]
+    if rel_only:
+        try:
+            ok_ = TL.link([dict(mint=m, sym=stories[m][0].get('symbol') or '', name=stories[m][0].get('name') or '') for m in rel_only],
+                          [dict(topic=tp['topic'], sources=tp.get('sources', [])) for tp in tops])
+        except Exception as e:
+            ok_ = {}; print('related-words confirm:', e, file=sys.stderr)
+        for m in rel_only:
+            h = ok_.get(m)
+            LK[m] = [(tp, f"{how} (linker: {(h[2] or '')[:50]})") for tp, how in LK[m] if h and h[0] == tp['topic']][:1]
     for mint, (t, x, tw, story) in stories.items():
-        links = link_topics(story, tops)
+        links = LK.get(mint) or []
         viral = tw and ((tw.get('likes') or 0) >= 5000 or (tw.get('views') or 0) >= VIRAL_OVERRIDE)
         s24 = t.get('stats24h') or {}
         age_d = 0
