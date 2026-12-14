@@ -8,79 +8,103 @@
 "12-14 13:21 setup now proven: NIO (SOL-down coin) (real: 20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days; size 50%)"
 ],
 "setups": {
-"trend watch 1h >= +50% rule": {
+"viral": {
 "ok": false,
 "frac": 0.0,
-"real": "25 trades over 4 days, avg -2.9%, halves +0.6% / -6.1%, green 2/4 days, without its best coin -5.0%",
-"shadow": "40 trades over 11 days, avg +4.7%, halves +12.5% / -3.2%, green 8/11 days, without its best coin +2.7%"
+"real": "4 trades (needs 20)",
+"shadow": "live: -25 / half +25 / +50 / 24h: 140 trades over 11 days, avg -6.8%, halves -4.5% / -9.2%, green 5/11 days, without its best coin -8.1%",
+"rule": null,
+"since": 1797258120.0801058
 },
 "trend watch": {
 "ok": false,
 "frac": 0.0,
 "real": "59 trades over 7 days, avg -3.6%, halves +0.2% / -7.2%, green 1/7 days, without its best coin -6.5%",
-"shadow": null
-},
-"top story": {
-"ok": false,
-"frac": 0.0,
-"real": "5 trades (needs 20)",
-"shadow": null
-},
-"viral": {
-"ok": false,
-"frac": 0.0,
-"real": "4 trades (needs 20)",
-"shadow": null
-},
-"NIO (SOL-down coin)": {
-"ok": true,
-"frac": 0.5,
-"real": "20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days",
-"shadow": null
+"shadow": "live: -25 / half +25 / +50 / 24h: 40 trades over 11 days, avg -5.7%, halves -10.4% / -1.0%, green 4/11 days, without its best coin -7.3%",
+"rule": null,
+"since": 1797258120.0806363
 },
 "fast": {
 "ok": false,
 "frac": 0.0,
 "real": "10 trades (needs 20)",
-"shadow": null
+"shadow": "live: -25 / half +25 / +50 / 24h: 22 trades over 8 days, avg -5.5%, halves -10.2% / -0.8%, green 2/8 days, without its best coin -6.7%",
+"rule": null,
+"since": 1797258120.0808623
 },
-"narrative rule cap:small ($100k-1M)": {
+"trend watch 1h >= +50% rule": {
 "ok": false,
 "frac": 0.0,
-"real": "4 trades (needs 20)",
-"shadow": null
-},
-"narrative": {
-"ok": false,
-"frac": 0.0,
-"real": "21 trades over 5 days, avg +0.7%, halves -3.3% / +4.3%, green 3/5 days, without its best coin -2.8%",
-"shadow": null
+"real": "26 trades over 4 days, avg -3.8%, halves -1.3% / -6.3%, green 1/4 days, without its best coin -5.8%",
+"shadow": "buy 20% under the peak, live rule: 40 trades over 11 days, avg +4.7%, halves +12.5% / -3.2%, green 8/11 days, without its best coin +2.7%",
+"rule": null,
+"since": 1797258120.0809417
 },
 "second wave": {
 "ok": false,
 "frac": 0.0,
 "real": "6 trades (needs 20)",
-"shadow": null
+"shadow": "live: -25 / half +25 / +50 / 24h: 14 trades (needs 20)",
+"rule": null,
+"since": 1797258120.0809555
 },
-"narrative rule cap:micro (<$100k)": {
+"top story": {
 "ok": false,
 "frac": 0.0,
-"real": "2 trades (needs 20)",
-"shadow": "3 trades (needs 20)"
-},
-"lowcap": {
-"ok": false,
-"frac": 0.0,
-"real": "12 trades (needs 20)",
-"shadow": null
+"real": "5 trades (needs 20)",
+"shadow": "live: -25 / half +25 / +50 / 24h: 2 trades (needs 20)",
+"rule": null,
+"since": 1797258120.0809627
 },
 "narrative rule cap:mid ($1-10M)": {
 "ok": false,
 "frac": 0.0,
 "real": "1 trades (needs 20)",
-"shadow": null
+"shadow": null,
+"rule": null,
+"since": 1797258120.0809655
+},
+"NIO (SOL-down coin)": {
+"ok": true,
+"frac": 0.5,
+"real": "20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days",
+"shadow": null,
+"rule": null,
+"since": null
+},
+"lowcap": {
+"ok": false,
+"frac": 0.0,
+"real": "12 trades (needs 20)",
+"shadow": null,
+"rule": null,
+"since": 1797258120.081
+},
+"narrative rule cap:small ($100k-1M)": {
+"ok": false,
+"frac": 0.0,
+"real": "4 trades (needs 20)",
+"shadow": null,
+"rule": null,
+"since": 1797258120.081002
+},
+"narrative": {
+"ok": false,
+"frac": 0.0,
+"real": "21 trades over 5 days, avg +0.7%, halves -3.3% / +4.3%, green 3/5 days, without its best coin -2.8%",
+"shadow": null,
+"rule": null,
+"since": 1797258120.0810275
+},
+"narrative rule cap:micro (<$100k)": {
+"ok": false,
+"frac": 0.0,
+"real": "2 trades (needs 20)",
+"shadow": "pullback 10% then live rule: 3 trades (needs 20)",
+"rule": null,
+"since": 1797258120.0810313
 }
 },
-"setups_t": 1797254503.7821543,
+"setups_t": 1797258120.0810332,
 "on": true
 }
