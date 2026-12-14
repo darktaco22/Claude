@@ -5378,3 +5378,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   narrative segment rules (1-4 real, 3 fresh passing shadows), fast (10), low cap (12), second wave (6), top story (5), viral (4).
   Honest outlook: NIO trades ~1.5 times a day at ~+5% each; at 50% that is roughly +2-4% a day, not the +10% a day doubling needs. The
   test shows what proven setups at big sizes really earn; other setups join on their own when their records clear the bar.
+
+## 2026-12-14 13:26 owner: "Shorterm trader is not profitable, we must find a way to make it profitable each day"
+- Real trades 12-01..12-14 by kind ($): trend watch -141.07 (84 trades; 12-04 -87.52, 12-08 -61.67, 12-13 -61.98), top story -63.05,
+  viral -36.99, fast -29.24, second wave -24.17, low cap -4.43, narrative ~+21 (rule-entry trades only 7), NIO +50.58 (20 trades, halves
+  +28.83 / +21.75, green 6/10 days). The account: -$240.94, green 6 of 13 days.
+- Steady earners (book ledger, daily P&L net of deposits): attention LP + hedge ZEC 12/12 green (+$73.5 per $1,000), ANT 13/13
+  (+$66.5), carry book 9/12 (+$69.8), the 12-10 vault book 3/4 (+$20.9 in 4 days); the short-term trader 4/11 (-$189.4). The trader's own
+  vault slice: gain +$9.76 on ~$397 since 12-10, fees $6.02 (buys pulled vault money; fewer buys = fewer moves).
+- Counterfactual on the same 13 days (vault return = vault book, before 12-11 the mean of ZEC / ANT LP+hedge, so a bit optimistic; one
+  0.4% move every 3 days): only NIO real + 60% of the account in the vault: +$94.24, green 9/13, worst day -$6.52; NIO x2 + 85% vault:
+  +$163.00, green 8/13, worst -$17.04 (NIO size kept at 5%: steadier days).
+- CHANGE (standing approval 12-08; CHANGELOG 12-14 13:26): live_paper.GATE: real buys only for setups that clear the proven bar
+  (test_account: real trades or the setup's shadows on safety-passing fresh signals; >= 20 trades over >= 4 days, positive overall and in
+  both halves, without the best coin, green on >= half the days; hourly). Everything else is shadow-traded ('unproven'), so every A/B
+  test keeps collecting data in shadows; a setup proven by shadows trades under the exact rule that proved it and is dropped again after
+  10 losing real trades. NIO always trades. Vault float 40% -> 15%. Now: NIO only; nearest candidates: trend-watch +50% rule (shadows 40,
+  +4.7%, newer half -3.2%), narrative rule segments (too few fresh passing shadows: 3).
+- Not done: NIO size (x2 adds ~$70 over 13 days but doubles its red days), a daily loss stop (with NIO only, nothing to stop).

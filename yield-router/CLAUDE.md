@@ -342,6 +342,12 @@ possible. Turning 1000 into 2000. About 1000 every week in profit."
   in both halves, without its best coin, green on >= half the days; rechecked hourly), at half-Kelly size (10-50% of its value, max 4
   open), selling the same share at the same moment, each fill quoted at its own size (5% max impact). Stops buying under $500. Goal: see
   whether $1,000 -> $2,000 in about a week is possible. The main account is untouched. 12-14: only NIO qualifies (50% size). Review 12-21.
+- Owner 12-14 later: "Shorterm trader is not profitable, we must find a way to make it profitable each day." live_paper.GATE: REAL money
+  only on setups that clear the same proven bar (test_account.proven / rule_for); every other signal is shadow-traded (tag 'unproven') so
+  the data keeps coming, and a setup returns on its own once its record clears the bar (a shadow-proven one trades under the rule that
+  proved it; 10 losing real trades after qualifying end it). NIO always trades. The 12-11 trend-watch +50% rule is stopped by it.
+  Vault float 40% -> 15%: idle cash earns the hedged vault (green 3/4 days; its books 12/12 and 13/13). Evidence: 12-01..12-14 real
+  trades -$240.94, green 6/13; only NIO + vault on the same days ~ +$94, green 9/13. Measure daily P&L / green days; review 12-17, 12-21.
 
 ## Owner 12-10: the strategy is bull-market PREPARATION, not a bear strategy
 "The whole reason for watching trends is to compare them to past data and trends of previous bull markets. The strategy I want

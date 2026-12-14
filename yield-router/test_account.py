@@ -25,7 +25,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'liv
 STATE = os.path.join(OUT, 'test_account.json'); SHADOWS = os.path.join(OUT, 'shadow_results.jsonl')
 TA = dict(capital=1000.0, slots=4, min_frac=0.10, max_frac=0.50, floor=500.0, min_n=20, min_days=4, max_impact=0.05,
           fee=0.05, every=3600, stake_guess=50.0, goal=2000.0)
-SH_BAD = ('blocked', 'near_miss', 'stale_story', 'rebuy_blocked', 'revival', 'lesson_blocked_safety')
+SH_BAD = ('blocked', 'near_miss', 'stale_story', 'rebuy_blocked', 'revival')
+PLAIN = ('fast', 'lowcap', 'viral', 'second wave', 'top story', 'trend watch', 'breaking', 'narrative', 'runner')
+# owner 12-14 ("make it profitable each day"): the main account's real buys go through the same bar (live_paper.GATE). A setup proven
+# only by its shadows trades under the shadow rule that proved it (entry and exits), so only rules the trader can run exactly count.
+EXEC = lambda V: not V.get('runner') and not V.get('stale_h') and V.get('stop', -1) > -1
 A = None              # the account, loaded once by live_paper
 _ERR = dict(msg=None)
 
@@ -98,24 +102,42 @@ def _bar(items):
 
 
 def _shadow_items(rules, tw_c1):
-    """Shadow evidence for the rule-based setups, on signals that passed every safety check and the fresh-story rule."""
-    out = collections.defaultdict(list)
+    """Shadow evidence on signals that passed every safety check and the fresh-story rule: {setup: {rule: [(t, coin, return)]}}.
+    The rule-based setups are judged on their own rule; a plain kind on every rule the trader can run exactly (best one wins)."""
+    out = collections.defaultdict(lambda: collections.defaultdict(list))
+    try:
+        import shadow; VS = {n: V for n, V in shadow.VARIANTS.items() if EXEC(V)}
+    except Exception: VS = {}
     try: rows = [json.loads(l) for l in open(SHADOWS)]
     except Exception: return out
     for r in rows:
         t = r.get('tags') or {}
-        if any(t.get(b) for b in SH_BAD) or (t.get('topic_age_h') or 0) >= 6 or not (t.get('topic') or '').strip(): continue
+        if any(t.get(b) for b in SH_BAD) or (t.get('topic_age_h') or 0) >= 6 or (not (t.get('topic') or '').strip() and r['kind'] != 'viral'): continue
+        if r['kind'] == 'fast' and not t.get('themed'): continue          # owner: only trend-linked meme buys
+        if r['kind'] == 'narrative' and not t.get('passed'): continue
         keys = []
-        if r['kind'] == 'trend watch' and (t.get('c1') or 0) >= tw_c1: keys.append(('trend watch', None))
-        if r['kind'] == 'narrative' and t.get('passed') and t.get('cap_tier'): keys.append(('narrative', f"cap:{t['cap_tier']}"))
-        for k, seg in keys:
-            names = [v for s_, v in rules.items() if s_ == seg] if seg else [rules.get('_tw')]
+        if r['kind'] == 'trend watch' and (t.get('c1') or 0) >= tw_c1: keys.append(('trend watch 1h >= +50% rule', [rules.get('_tw')]))
+        elif r['kind'] in PLAIN and r['kind'] != 'narrative': keys.append((r['kind'], list(VS)))
+        if r['kind'] == 'narrative' and t.get('cap_tier'):
+            seg = f"cap:{t['cap_tier']}"; keys.append((f'narrative rule {seg}', [v for s_, v in rules.items() if s_ == seg]))
+        for key, names in keys:
             for v in names:
                 res = (r.get('results') or {}).get(v)
                 if not v or not res or (res[0] == 0.0 and 'skipped' in (res[1] or '')): continue
-                key = 'trend watch 1h >= +50% rule' if k == 'trend watch' else f'narrative rule {seg}'
-                out[key].append((r['t'], r['sym'], res[0]))
+                out[key][v].append((r['t'], r['sym'], res[0]))
     return out
+
+
+def proven(key):
+    """True when the setup clears the proven bar (before the account loads: NIO only)."""
+    if A is None: return key == 'NIO (SOL-down coin)'
+    st = (A.get('setups') or {}).get(key); return bool(st and st['ok'])
+
+
+def rule_for(key):
+    """The shadow rule that proved a setup (when only its shadows proved it), else None."""
+    st = (A or {}).get('setups', {}).get(key) if A else None
+    return st.get('rule') if st and st['ok'] else None
 
 
 def refresh(S, tw_rule, tw_c1, force=False):
@@ -128,11 +150,22 @@ def refresh(S, tw_rule, tw_c1, force=False):
         stake = (t.get('feat') or {}).get('usd0') or t.get('usd0') or TA['stake_guess']
         real[setup_of(t['kind'], t.get('why'), t.get('feat'))].append((t['t_out'], t['sym'], t['pnl'] / stake))
     sh = _shadow_items(dict(rules, _tw=tw_rule), tw_c1)
-    old = {k for k, v in (A.get('setups') or {}).items() if v['ok']}
+    prev = A.get('setups') or {}
+    old = {k for k, v in prev.items() if v['ok']}
     out = {}
     for key in set(real) | set(sh):
-        ok1, s1, f1 = _bar(real.get(key, [])); ok2, s2, f2 = _bar(sh.get(key, []))
-        out[key] = dict(ok=ok1 or ok2, frac=max(f1, f2), real=s1, shadow=s2 if key in sh else None)
+        ok1, s1, f1 = _bar(real.get(key, []))
+        cands = [(v, *_bar(items), len(items)) for v, items in (sh.get(key) or {}).items()]   # (rule, ok, summary, size, n)
+        okc = [c for c in cands if c[1]]
+        v2, ok2, s2, f2, _ = (max(okc, key=lambda c: (c[3], c[4])) if okc else max(cands, key=lambda c: c[4]) if cands
+                              else (None, False, None, 0.0, 0))
+        since = (prev.get(key) or {}).get('since') if key in old else now()
+        st = dict(ok=ok1 or ok2, frac=max(f1, f2), real=s1, shadow=(f'{v2}: {s2}' if s2 else None),
+                  rule=v2 if (ok2 and not ok1) else None, since=since)
+        after = [x for x in real.get(key, []) if x[0] >= (since or now())]   # real trades since it qualified: 10 losing ones end it
+        if st['ok'] and not ok1 and len(after) >= 10 and sum(x[2] for x in after) < 0:
+            st.update(ok=False, why=f'{len(after)} real trades since it qualified lost {sum(x[2] for x in after) * 100:+.0f}% in total')
+        out[key] = st
     A['setups'] = out; A['setups_t'] = now()
     new = {k for k, v in out.items() if v['ok']}
     for k in new - old: ev(f"setup now proven: {k} (real: {out[k]['real']}; size {out[k]['frac']:.0%})")

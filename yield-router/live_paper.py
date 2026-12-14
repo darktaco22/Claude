@@ -218,6 +218,31 @@ def slur_name(S, kind, mint, sym, name=None):
 
 import test_account as TACC   # owner 12-14: the separate $1,000 proven-setups test account (copies proven real buys, bigger sizes)
 
+# Owner 12-14 ("Shorterm trader is not profitable, we must find a way to make it profitable each day"): REAL money only on PROVEN
+# setups (the test account's bar, test_account.refresh: real trades or the setup's shadows on safety-passing fresh signals, >= 20
+# trades over >= 4 days, positive overall and in both halves, without its best coin, green on >= half the days; hourly). Every other
+# signal keeps being shadow-traded (tag 'unproven'), so the data keeps coming and a setup returns on its own once it clears the bar;
+# a setup proven only by its shadows trades under the shadow rule that proved it. NIO (the owner's coin) always trades.
+# Evidence (12-01..12-14 real trades): only NIO clears the bar (20 trades +$50.58, halves +$28.83 / +$21.75, green 6/10 days); trend
+# watch -$141.07 (84 trades), top story -$63.05, viral -$36.99, fast -$29.24, second wave -$24.17, low cap -$4.43; the account was
+# green on 6 of 13 days (-$240.94). Same days with only NIO plus idle cash in the hedged vault: about +$94, green 9 of 13.
+GATE = dict(on=True, always=('nio',))
+def unproven(S, kind, mint, sym, why, tags, feat):
+    """True (shadow-traded, logged once an hour per coin) when the buy's setup is not proven."""
+    if not GATE['on'] or kind in GATE['always']: return False
+    key = TACC.setup_of(kind, why, feat)
+    if TACC.proven(key): return False
+    k_ = f'{mint}:{int(now() // 3600)}'
+    if k_ not in S.setdefault('gate_seen', {}):
+        event(S, f"skip {kind} {sym}: setup '{key}' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)")
+        try:
+            import shadow
+            if SH is not None and mint not in SH and shadow_room(kind, extra=50):
+                shadow.add(SH, mint, dict(sym=sym, kind=kind, tags=dict(tags or feat or {}, unproven=True)), buy_fill(mint, 50))
+        except Exception: pass
+    S['gate_seen'] = {k: v for k, v in S['gate_seen'].items() if now() - v < 6 * 3600}; S['gate_seen'][k_] = now()
+    return True
+
 
 def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     """Meme kinds wait for a dip (DIP); others buy now. Owner 12-03 ("At the signal has too few trades to count it out ...
@@ -237,6 +262,16 @@ def open_pos(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if not er and kind == 'trend watch' and (feat or {}).get('tw_rule') and not S.get('_filling'):   # cycle 12-11 12:33 (see LEAD)
         import shadow
         if feat['tw_rule'] in shadow.VARIANTS: er = (f"trend watch 1h >= +{LEAD['tw_c1']:.0f}%", feat['tw_rule'], shadow.VARIANTS[feat['tw_rule']])
+    if unproven(S, kind, mint, sym, why, tags, dict(feat or {}, entry='rule') if er else feat): return   # owner 12-14 (GATE)
+    gr = TACC.rule_for(TACC.setup_of(kind, why, dict(feat or {}, entry='rule') if er else feat)) if not er and not S.get('_filling') else None
+    if gr:                                             # proven by its shadows only: run the shadow rule that proved it
+        import shadow
+        V = shadow.VARIANTS.get(gr) or {}
+        if V.get('dip') or V.get('peak_dip'): er = (f'proven {kind}', gr, V)
+        elif V:
+            _open_now(S, kind, mint, sym, usd, why + f' [proven rule: {gr}]', tags, dict(feat or {}, entry='proven rule'))
+            if mint in S['positions']: S['positions'][mint].update(stop=V['stop'], tp1=V['t1'], frac=V['frac'], trail=V['trail'], tp2=V['t2'], max_h=V['max_h'], rule=f'proven {kind}: {gr}')
+            return
     if er:                                             # owner 12-06: the segment's approved entry replaces the entry A/B here
         sg, name, V = er; P = S.setdefault('pending', {})
         if sum(1 for p in P.values() if p['kind'] == kind) >= DIP['max_pending']: return
@@ -326,6 +361,7 @@ def kind_full(S, kind):
 def _open_now(S, kind, mint, sym, usd, why, tags=None, feat=None):
     if usd > S['working'] or usd < 10: return
     if slur_name(S, kind, mint, sym, (feat or {}).get('name')): return   # owner 12-14 (a dip signal registered before the rule)
+    if unproven(S, kind, mint, sym, why, tags, feat): return            # owner 12-14 GATE (also a dip signal registered before it)
     if mint in S['positions']:                     # never overwrite a held position (its stake would vanish from the books)
         event(S, f'skip {kind} {sym}: already held'); return
     h = stale_story(S, kind, feat)                 # a dip fill hours after the signal: the story may have aged past fresh
@@ -1862,7 +1898,10 @@ def write_log(S):
 # of its account in positions (median 13%, 185 hourly backups), so a 40% float keeps every buy instant; a buy that ever needs
 # more pulls it out (0.4% exit). Banked profit stays in lending (owner: keep profits safe). Guard: a day under -0.3% or the vault
 # 1% under its peak -> everything back to lending for 24h. Value: hourly from the tracker's state on GitHub. CHANGELOG 12-10.
-VAULT = dict(on=True, float_frac=0.40, low_frac=0.25, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
+# Owner 12-14 ("make it profitable each day"): float 40% -> 15% (low 25% -> 8%). With real buys only on proven setups (GATE) the
+# trader needs little ready cash (NIO 5%); the hedged vault was green 3 of 4 days (+$20.9 per $1,000) and its two chosen books
+# (ZEC / ANT LP + hedge) 12 of 12 and 13 of 13 days. A buy that needs more still pulls vault money at once (0.4% exit).
+VAULT = dict(on=True, float_frac=0.15, low_frac=0.08, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
              url='https://raw.githubusercontent.com/darktaco22/Claude/claude/exciting-ramanujan-n6kenn/yield-router/tracker_data/state.json')
 
 
@@ -1915,7 +1954,7 @@ def vault_step(S, fetch=True):
     if abs(diff) >= VAULT['min_move'] or (diff < 0 and (tgt == 0 or free < VAULT['low_frac'] * v)):
         c = abs(diff) * VAULT['cost']; S['working'] -= c; V['cost'] += c; V['usd'] = max(0.0, tgt - (c if diff > 0 else 0.0))
         event(S, f"vault: {'in' if diff > 0 else 'out'} ${abs(diff):,.0f} (fees ${c:.2f}); ${V['usd']:,.0f} of idle cash earns the hedged vault, "
-                 f"${S['working'] - V['usd']:,.0f} stays ready for buys (40% float); vault gain so far ${V['gain']:+.2f}")
+                 f"${S['working'] - V['usd']:,.0f} stays ready for buys ({VAULT['float_frac']:.0%} float); vault gain so far ${V['gain']:+.2f}")
 
 
 def accrue_interest(S, last):
