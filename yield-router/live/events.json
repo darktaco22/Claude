@@ -1,15 +1,20 @@
 {
- "t": 1797244906.3353548,
+ "t": 1797257059.2095182,
  "events": [
   {
    "topic": "Avengers: Doomsday",
-   "event": "Film opens in theaters on Friday",
+   "event": "Marvel film Avengers: Doomsday opens in theaters",
    "date": "2026-12-18"
   },
   {
    "topic": "Dune: Part Three",
-   "event": "Film opens in theaters, same day as Doomsday",
+   "event": "Dune: Part Three opens in theaters",
    "date": "2026-12-18"
+  },
+  {
+   "topic": "G20 summit Trump",
+   "event": "Trump hosts Xi Jinping for private dinner",
+   "date": "2026-12-15"
   }
  ]
 }
