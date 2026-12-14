@@ -5225,3 +5225,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   gigantic pleasure units, beat pepe, take the ł, snowball, snowloop. Trader restarted 05:13 ($985.45). Review 12-17.
 - Long-term today: operator -$3.97, 5-min farm -$2.47, fast farm -$3.53; pump shorts +$24.60, fast_switch +$4.23. Overnight fee
   spikes MU-USDC 17.9x, SPCX-USDC 20x, ANT-USDC 16.7x; no switch (lab 02:03: a switch needs ~13h of spike to repay 0.3%).
+
+## 2026-12-14 06:33 improvement cycle
+- Trades since 03:33: NOVA -$1.08 (flat 1h, 04:16), e/acc -$2.09 (flat 8h, 05:31), Koji +$6.51 in all (half +$6.63, rest out at entry
+  06:11). Open: PENGUIN -4.1%; pending: SKYNET, META, illusion (trend watch, 20% under the peak). Account $980.63 (-1.9% since the
+  reset). Trend-watch rule since 12-11 12:37: 23 real trades, 10 won, -$8.79 (limit -$50): kept.
+- Crowd phases unchanged: birth 36 / -$83.65 (42% won), rising 13 / -$14.45, crowd 19 / -$127.95 (21%), late 7 / +$11.18.
+- Runners since 03:37: ~40 linked (2nd draw: SOLAMAI, Dogeball; no-story coin of the day: Snowloop -> snowball 05:43); 17 missed,
+  all under $650k: products / launchpads (IQ Labs, tech.fun, Inscribe, RuneX, ElevenPay), fake RWA (USOV), copies (POLYBEAR) and
+  no-story names (burger, RAUMVEX, Echo, Thingy-Bob, GLOOSH). Replay (24h): gate +$134.27 vs no gate +$718.77 (snowball +$506 open,
+  testicle +$71.90, IQ +$47.66: no story).
+- 'meta' (Meta Platforms topic, coin of the day 05:53) matches as a whole-word prefix: 3 of 2,221 logged coin names, 2 wrong
+  (Ghost Metal, MetaMask). Negligible; no change.
+- CHANGE (CHANGELOG 12-14 06:34): segments cap:mid (n=90): 'buy 20% under the peak, trail 10%' stopped qualifying (+5.2 / -0.0 vs
+  live -10.3 / +0.1); 'buy 20% under the peak, live rule' qualifies (+3.6 / +1.2). plan.json mid -> the live-rule exit (read live,
+  no restart). Micro (pullback 10%), small and large (20% under the peak) still qualify; small stays (pullback 10% is -0.5 in the
+  first half vs +1.6).
+- Long-term: operator $852.71 (-$0.94 today); 5-min farm in SOL-HYPE: the lead story moved to 'spacex' but SPCX-SOL's 24h fee pace
+  (488) is below SOL-HYPE's (705), so holding is right. Carry book $1,074.22 (+$6.10/day), fast_switch $1,091.95 (+7.56), unhedged
+  $1,110.19, spread3 $1,040.39, unhedged_park $989.82. No Berkshire position (BRK.Bx LP out). SOL allocator $999.67 vs live SOL
+  $728.01 (no change: needs 4 weeks live). SOL pools trading 1.7x their 24h pace.
