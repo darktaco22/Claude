@@ -5155,4 +5155,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Elon wave until 12:33 instead of 02:40; replays also read today's held waves back into the past. Fix: theme_linker.WAVE_LIVE (False by
   default, set True only in live_paper.main): other callers get the plain on/off waves and never touch the file. Live file corrected
   from the scan history. Tested on a scratch cache (replay mode leaves it untouched; live mode holds and records). $ impact ~0: the Elon
-  wave is an evergreen theme and no buy came through it. Trader restarted 01:5x.
+  wave is an evergreen theme and no buy came through it. Trader restarted 01:49.
