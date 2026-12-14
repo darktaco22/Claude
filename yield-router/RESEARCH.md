@@ -5156,3 +5156,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   default, set True only in live_paper.main): other callers get the plain on/off waves and never touch the file. Live file corrected
   from the scan history. Tested on a scratch cache (replay mode leaves it untouched; live mode holds and records). $ impact ~0: the Elon
   wave is an evergreen theme and no buy came through it. Trader restarted 01:49.
+
+## 2026-12-14 02:03 trend-finder lab
+- Scoreboard row 02:16. Replay (last 24h): gate +$52.49 (QSI +$62.16, SKYNET +$30.33 open, four -$10 stops) vs no gate +$715.83 (snowball
+  +$558.30, never buyable: top holders 46.6%; testicle +$67.07, slang). 36 misses since 23:00: fake tokenized commodities (UGR, GTFS, Digital
+  Oil Fund), slang / no-story names, launchpad products, FORTHNITE x2, ZERGING / Ibex spin-offs.
+- Pool spikes: MU-USDC (tokenized Micron, $3.8M TVL) 13x its 24h fee pace from ~01:00 (280% APR on the last hour at 01:54), ANT-USDC 16.7x
+  (346% APR; the operator's hedged farm already holds ANT-USDC), SKHY-USDC 8.1x. Both 5-min farms entered SOL-HYPE at 01:04 (82% APR on the
+  hour, 62% on 24h). Replayed the queued 'switch when f4 >= 2x f24 and f1 >= f4' (pool_paces.jsonl, 108 rows, 12-12 20:10 -> 12-14 01:54,
+  realized pace = the next row's f30, $1,000, $2.5-6 per switch): 0 switches, because the rule also needs the spike's 4h pace per $ to beat
+  2x the held pool's 24h pace per $, and SOL-HYPE is already a good pool. MU at its 1h peak earns ~$5.4 a day more per $1,000 than SOL-HYPE: a
+  0.3% round trip ($3) takes ~13h to repay, longer than these spikes last. The 12-08 payback rule stays; no change.
+- Tried (NOT KEPT): an always-on 'gaming wave' evergreen theme in theme_linker.wave_topics (owner 12-03 lists gaming as evergreen). A/B
+  (scratchpad/lab0203, 2 runs each, current topics): 21 gaming runners from the miss log 6, 6 -> 6, 6 (all GTA 6 coins via the 'gta 6'
+  topic, already linked without it); 103 other runners 4, 4 -> 3, 4; 40 controls 5, 4 -> 5, 5. FORTHNITE, IPT, Charizard, Minechy stayed
+  unlinked: the model does not link a coin to a broad evergreen line without a story in today's topics.
+- False links: HYPE, TRUMP, ZEC, Punch, and once CALYPSO -> 'jinping' (Xi Jinping 'AI too powerful' story, 0.60; its reason says AI wave,
+  which these test arms did not have because WAVE_LIVE is off outside the live trader). Borderline, logged.
+- Trades since 00:33: AUGHHH +$26.35 (+56% second target 00:46). Open: Koji +2.6%, PENGUIN -11.4%, e/acc -2.5%; SKYNET dip pending.
+  Account $973.81 (-2.6% since the reset). Trader restarted 01:49 (audit fix); tracker ran 00:59, no dispatch from here.
