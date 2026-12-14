@@ -321,14 +321,21 @@ def finder_caches():
 
 def event_flood():
     """Audit 12-14 13:48: one repeated message (the lead watch's per-minute safety skips: 279 of 500) pushed every BUY / SELL / vault
-    event out of the 500-event log within ~2.5 h. Flag when one kind of message (first 4 words) fills more than 200 of the last 500 events."""
+    event out of the 500-event log within ~2.5 h. Flag when one kind of message (first 4 words) is over 40% of the last 3 hours' events (>= 100 of them)."""
     S = load('live/live_paper.json')
     if not S: return
     import collections
-    pat = collections.Counter(' '.join(re.sub(r'[-+]?\$?\d[\d.,]*%?', '#', e[12:]).split()[:4]) for e in (S.get('events') or [])[-500:])
-    if pat:
+    import datetime as dt_
+    def _t(e):                                         # 'MM-DD HH:MM' -> epoch (this year; a date after today is last year's)
+        try:
+            y = time.gmtime(NOW).tm_year; t = dt_.datetime.strptime(f'{y}-{e[:11]}', '%Y-%m-%d %H:%M').replace(tzinfo=dt_.timezone.utc).timestamp()
+            return t - 365 * 86400 if t > NOW + 86400 else t
+        except Exception: return 0
+    ev = [e for e in (S.get('events') or [])[-500:] if NOW - _t(e) < 3 * 3600]   # only the last 3 h: old flood entries stay in the
+    pat = collections.Counter(' '.join(re.sub(r'[-+]?\$?\d[\d.,]*%?', '#', e[12:]).split()[:4]) for e in ev)   # log for hours once fixed
+    if pat and len(ev) >= 100:
         p_, n_ = pat.most_common(1)[0]
-        if n_ > 200: flag('MED', 'short-term', f"event log flooded: {n_} of the last 500 events start '{p_}' (BUY / SELL history gets pushed out)")
+        if n_ > 0.4 * len(ev): flag('MED', 'short-term', f"event log flooded: {n_} of the {len(ev)} events of the last 3 h start '{p_}' (BUY / SELL history gets pushed out)")
 
 
 def test_account():
