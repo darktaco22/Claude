@@ -5467,4 +5467,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fixed (logging, $0): the 4-min trend pulse re-announced the same topics as 'new' after every full scan (the scan rebuilds topics40 every
   20 min): 107 of the last 300 events for 29 topics, up to 7 times each, the next log flood in the making. Topic ages were never reset
   (setdefault), so FRESH was unaffected. Now logged only the first time a topic is seen; harness: 3 pulses after scan rebuilds -> 1 event.
-  Trader restarted 16:53.
+  Trader restarted 16:49 ($939.27).
