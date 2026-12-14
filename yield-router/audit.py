@@ -319,6 +319,18 @@ def finder_caches():
     if old: flag('MED', 'live/', f'{len(old)} cache temp file(s) older than 10 min (a writer died mid-save): {", ".join(os.path.basename(x) for x in old[:3])}')
 
 
+def event_flood():
+    """Audit 12-14 13:48: one repeated message (the lead watch's per-minute safety skips: 279 of 500) pushed every BUY / SELL / vault
+    event out of the 500-event log within ~2.5 h. Flag when one kind of message (first 4 words) fills more than 200 of the last 500 events."""
+    S = load('live/live_paper.json')
+    if not S: return
+    import collections
+    pat = collections.Counter(' '.join(re.sub(r'[-+]?\$?\d[\d.,]*%?', '#', e[12:]).split()[:4]) for e in (S.get('events') or [])[-500:])
+    if pat:
+        p_, n_ = pat.most_common(1)[0]
+        if n_ > 200: flag('MED', 'short-term', f"event log flooded: {n_} of the last 500 events start '{p_}' (BUY / SELL history gets pushed out)")
+
+
 def test_account():
     """Owner 12-14 test account (test_account.py): cash never negative, every copy still held by the main account, books add up."""
     try:
@@ -330,7 +342,7 @@ def test_account():
 if __name__ == '__main__':
     news_rules()
     if '--lock-news' in sys.argv: sys.exit(0)
-    short_term(); long_term(); finder_caches(); sweep_links(); test_account()
+    short_term(); long_term(); finder_caches(); sweep_links(); test_account(); event_flood()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
     print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')

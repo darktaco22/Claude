@@ -107,6 +107,18 @@ def save(S):
     except Exception: pass
 
 
+_SKIP_SEEN = {}
+def skip_once(S, key, reason, msg, h=1.0):
+    """Audit 12-14 13:48: the 60 s lead watch logged the same safety-check skip for the same coins every minute (279 of the last
+    500 events, ~2.5 h of history), pushing BUY / SELL / vault events out of the 500-event log (the 10:48 'illusion' entry price
+    was lost that way). Each (coin, reason) is logged once an hour; numbers in the reason do not make it new."""
+    sig = (key, re.sub(r'[-+]?\$?\d[\d.,]*%?', '#', reason))
+    if now() - _SKIP_SEEN.get(sig, 0) < h * 3600: return
+    if len(_SKIP_SEEN) > 3000:
+        for k in [k for k, v in _SKIP_SEEN.items() if now() - v > h * 3600]: del _SKIP_SEEN[k]
+    _SKIP_SEEN[sig] = now(); event(S, msg)
+
+
 def event(S, msg):
     line = f'{stamp()} {msg}'; print(line, flush=True); S['events'] = (S['events'] + [line])[-500:]
     try:
@@ -979,10 +991,10 @@ def lead_watch(S):
         fails = safety_fails(t, t.get('audit') or {}, low)
         why = (f"{'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'} #{w['rank']} '{w['topic']}': {t.get('name')} ({w['sym']}) narrative {w['strength']}/3 ({w['why'][:60]}); "
                f"+{c5:.1f}% 5m, +{c1:.0f}% 1h, mcap ${mc:,.0f}")
-        if fails: event(S, f'skip {why}: ' + ', '.join(fails)); S['lead_t'] = t0; continue
+        if fails: skip_once(S, m, ', '.join(fails), f'skip {why}: ' + ', '.join(fails)); S['lead_t'] = t0; continue
         nm = lambda x: re.sub(r'[^a-z0-9]', '', (x or '').lower())       # '$warren$' == 'WARREN' == 'Warren' (12-02)
         held = {nm(p['sym']) for p in S['positions'].values()} | {nm(v.get('sym')) for k, v in (S.get('pending') or {}).items() if k != m}
-        if nm(w['sym']) in held: event(S, f'skip {why}: already hold / waiting on a {w["sym"]} (one coin per name)'); continue
+        if nm(w['sym']) in held: skip_once(S, m, 'held', f'skip {why}: already hold / waiting on a {w["sym"]} (one coin per name)'); continue
         feat = dict(cap_tier=__import__('shadow').cap_tier(mc), coin_age_h=coin_age_h(t), topic=w['topic'], c5=round(c5, 1), c1=round(c1, 1),
                     strength=w['strength'], rank=w['rank'], fresh=False, trend_state=(S.get('topic_states') or {}).get(w['topic'], 'unlabelled'))
         kind = 'top story' if w['rank'] <= 3 and w['strength'] >= 2 else 'trend watch'   # top-story size only for >= 2/3 narratives
@@ -996,7 +1008,7 @@ def lead_watch(S):
         tw_rule = kind == 'trend watch' and not own and c1 >= LEAD['tw_c1'] and LEAD.get('tw_rule')
         if tw_rule: feat['tw_rule'] = tw_rule; mult = 1.0
         if v == 'avoid' and not tw_rule:
-            event(S, f'skip {why}: lessons say {kind} buys lose')
+            skip_once(S, m, 'lesson', f'skip {why}: lessons say {kind} buys lose')
             try:                                       # measure what the learner's skips miss (12-03: q/acc +8,499%, Qoomer
                 import shadow                          # +1,658%, QI, PQB skipped by the coin-age lesson while the story was young)
                 if SH is not None and m not in SH and shadow_room(kind):

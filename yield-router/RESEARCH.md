@@ -5396,3 +5396,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   10 losing real trades. NIO always trades. Vault float 40% -> 15%. Now: NIO only; nearest candidates: trend-watch +50% rule (shadows 40,
   +4.7%, newer half -3.2%), narrative rule segments (too few fresh passing shadows: 3).
 - Not done: NIO size (x2 adds ~$70 over 13 days but doubles its red days), a daily loss stop (with NIO only, nothing to stop).
+
+## 2026-12-14 audit 13:48
+- Watchdogs fine: trader running (restarted 13:26 for the proven-only gate), tracker ran 12:48. audit.py: 0 HIGH, 1 MED (illusion,
+  a real -57% dump, already explained 10:48). No errors in the last 300 events or status.md.
+- Review of today's code (slur filter, test account, proven-only gate, vault float, related-words confirm, base-token filter, px_in):
+  money paths checked in harnesses (copy buy / half / full sell / rug fallback, books add up, gate on fills). No money bug found.
+- Fixed (logging, $0): the 60 s lead watch wrote the same safety-check skip for the same coins every minute: 279 of the last 500
+  events, so the event log held only ~2.5 h and BUY / SELL / vault events fell out (root cause of this morning's lost 'illusion' entry
+  price). live_paper.skip_once logs each (coin, reason) once an hour (numbers do not make a reason new); harness: 4 calls -> 3 events.
+  New audit check event_flood: MED when one kind of message (first 4 words) fills > 200 of the last 500 events (now 277, clears as old
+  events roll out). Trader restarted 13:50 ($958.02).
