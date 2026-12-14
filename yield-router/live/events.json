@@ -1,14 +1,14 @@
 {
- "t": 1797233909.4855359,
+ "t": 1797244906.3353548,
  "events": [
   {
-   "topic": "Knesset coalition vote",
-   "event": "Knesset vote on Eisenkot's proposed coalition government",
-   "date": "2026-12-17"
+   "topic": "Avengers: Doomsday",
+   "event": "Film opens in theaters on Friday",
+   "date": "2026-12-18"
   },
   {
-   "topic": "Kida Kira Braveheart memorial",
-   "event": "Celebration of life for 9-year-old Kida Kira Braveheart",
+   "topic": "Dune: Part Three",
+   "event": "Film opens in theaters, same day as Doomsday",
    "date": "2026-12-18"
   }
  ]
