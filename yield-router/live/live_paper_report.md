@@ -1,20 +1,20 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 313.3 h. Updated 12-14 21:35 UTC.
+Started 12-01 20:14 UTC, running 313.4 h. Updated 12-14 21:41 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $932.98, P&L -67.02 (-6.7%), closed trades since 29 ($-84.37).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $932.51, P&L -67.49 (-6.7%), closed trades since 29 ($-84.37).
 
-**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,013.22 (+1.3%) since 12-14 13:20 (0.3 days), cash $499.95, 1 open, closed trades 0.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,009.93 (+1.0%) since 12-14 13:20 (0.3 days), cash $499.95, 1 open, closed trades 0.
 Proven setups now: NIO (SOL-down coin) (size 50%; real 20 trades over 10 days, avg +5.1%, halves +5.8% / +4.3%, green 6/10 days).
-- open NIO (NIO (SOL-down coin)) since 12-14 16:48: stake $500, now $513.27
+- open NIO (NIO (SOL-down coin)) since 12-14 16:48: stake $500, now $509.98
 
-**Value $932.98** (lifetime P&L -266.19 net of $199 net deposits): working $750.49, banked $134.07, 1 open, lending interest $0.92, vault $582 (gain $+10.41, fees $6.77). Closed trades 171, won 65 (38%), realized $-263.10.
+**Value $932.51** (lifetime P&L -266.66 net of $199 net deposits): working $750.49, banked $134.07, 1 open, lending interest $0.92, vault $582 (gain $+10.41, fees $6.77). Closed trades 171, won 65 (38%), realized $-263.10.
 Market: SOL $56.66 vs 20-day avg $64.77 (DOWN); memecoins trending in 48h: 1 (GOAT)
 Last scan: 14 legit coins, market cold; 690 narrative coins, 4 pass. Topics: microsoft, trump, anthropic, apple, zcash, spacex, quantum, avengers doomsday, nvidia, openai
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-14 16:48 | $47 | +3.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.2% in 15 min ($57. |
+| NIO | nio | 12-14 16:48 | $47 | +2.0% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.2% in 15 min ($57. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -51,23 +51,6 @@ Last scan: 14 legit coins, market cold; 690 narrative coins, 4 pass. Topics: mic
 
 ## Events
 
-- 12-14 20:59 pulse: new topic 'majors rustic' (entertainment news, google news; rising)
-- 12-14 20:59 pulse: new topic 'western film' (entertainment news, google news; rising)
-- 12-14 20:59 launch watch: Claude | Official (Claude AI) launched 10 min ago, named after #2 'anthropic'
-- 12-14 20:59 skip trend watch #16 'g20 summit': Doral G20 Summit (DORAL G20) narrative 1/3 (named after trending topic 'g20 summit'); +6.8% 5m, +77% 1h, mcap $33,683: top holders 56%, organic buys 1h $6 (need $1,500, >= sells $0)
-- 12-14 21:00 skip viral X post: Demon (NORA) linked post by @petersantilli 2,526,341 views / 1,297 likes "Nuance Labs "research preview" AI — a photorealistic woman o"; +19% 5m, +19% 1h, mcap $2,417: liquidity $2,080 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 12% of supply, post is 7 days old (not news now)
-- 12-14 21:00 skip viral X post: Melania Meme (MELANIA) linked post by @MELANIATRUMP 23,786,252 views / 66,160 likes "The Official Melania Meme is live!
-
-You can buy $MELANIA now"; +3% 5m, +2% 1h, mcap $43,688,138: top holders 80%, post is 694 days old (not news now)
-- 12-14 21:00 coin of the day: 'dcat' (theme 'zcash') is now a topic for 48h
-- 12-14 21:00 runner sweep: linked ABTC +220% 6h (named after trending topic 'abtc'); DCAT +818% 6h (linker: Launch post cites Zcash getting drilled and the 'killing zcash)
-- 12-14 21:00 skip trend watch PSTR: setup 'trend watch 1h >= +50% rule' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
-- 12-14 21:04 shadow only (quoted viral) パンチ (Punch): linked post quotes a 28,133,521-view post "https://youtu.be/sOp_B79pn2s
-
-【お知らせ】
-市川市動植物園で飼育されて"; mcap $179,995
-- 12-14 21:04 launch watch: MAR-A-LAGO DINNER (MAGD) launched 11 min ago, named after #3 'trump'
-- 12-14 21:04 launch watch: Claude | Official (Claude AI) launched 11 min ago, named after #2 'anthropic'
 - 12-14 21:05 launch watch: Steve Way ChatGPT Skydive (SKYDIVE) launched 10 min ago, named after #8 'skydive'
 - 12-14 21:08 shadow only, fast new: +4% 5m, +-19% 1h, 61.0h old: Brok (BROK) on 'brok'
 - 12-14 21:10 launch watch: JD Vance Trump Accounts (VANCE) launched 11 min ago, named after #3 'trump'
@@ -116,3 +99,15 @@ You can buy $MELANIA now"; +3% 5m, +2% 1h, mcap $43,688,138: top holders 80%, po
 - 12-14 21:35 scan #773: 14 legit coins, market cold; 690 narrative coins, 4 pass. Topics: microsoft, trump, anthropic, apple, zcash, spacex
 - 12-14 21:35 lead watch (2 coins): ZEC (zcash #5, narrative 2/3), QI (quantum #7, narrative 2/3)
 - 12-14 21:35 skip fast theme 'meta': MetaDAO (META) +12% in 5m, +13% in 1h, mcap $49,801,236: mint authority on, top holders 43%
+- 12-14 21:35 live paper session start (value $932.98)
+- 12-14 21:37 shadow only, fast new: +5% 5m, +8% 1h, 1601.4h old: Quantum Inu (QI) on 'quantum'
+- 12-14 21:37 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 59,076 views / 455 likes "damn they are killing zcash"; +-1% 5m, +353% 1h, mcap $41,911: momentum (5m -1%, net buyers 57, 1h +353%)
+- 12-14 21:37 skip trend watch #7 'quantum': Quantum Inu (QI) narrative 2/3 (passes every check, linked to 'quantum'); +2.5% 5m, +8% 1h, mcap $238,692: lessons say trend watch buys lose
+- 12-14 21:37 skip trend watch #5 'abtc': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'abtc'); +10.9% 5m, +-46% 1h, mcap $14,269: liquidity $3,547 < $5,000
+- 12-14 21:37 skip trend watch #5 'Bitcoin runes / ordinals wave': ZZZZ (ZZZZ) narrative 1/3 (linker: Launch post calls it a four-letter Rune etched on Bi); +3.6% 5m, +-70% 1h, mcap $9,953: liquidity $3,665 < $5,000
+- 12-14 21:37 skip trend watch #5 'weights': weights.btc (BEIGHTS) narrative 1/3 (named after trending topic 'weights'); +31.9% 5m, +4% 1h, mcap $513,612: liquidity $23,193 < $51,361
+- 12-14 21:38 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 70,436 views / 552 likes "damn they are killing zcash"; +-14% 5m, +75% 1h, mcap $36,741: momentum (5m -14%, net buyers 50, 1h +75%)
+- 12-14 21:40 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 70,436 views / 552 likes "damn they are killing zcash"; +-11% 5m, +71% 1h, mcap $37,625: momentum (5m -11%, net buyers 44, 1h +71%)
+- 12-14 21:40 skip trend watch #5 'viral story: @DavidSunok47': JEPA (JEPA) narrative 1/3 (links @DavidSunok47's viral post (744,311 views) "I’ve compl); +3.2% 5m, +-18% 1h, mcap $42,823: lessons say trend watch buys lose
+- 12-14 21:41 skip viral X post: Doxxed Cat (DCAT) linked post by @blknoiz06 70,436 views / 552 likes "damn they are killing zcash"; +-19% 5m, +97% 1h, mcap $34,507: momentum (5m -19%, net buyers 43, 1h +97%)
+- 12-14 21:41 skip trend watch #5 'skydive': Super Inu (SI) narrative 1/3 (linker: Launch post quotes Skydive, a trending topic (0.60)); +0.9% 5m, +260% 1h, mcap $266,724: liquidity $20,141 < $26,672

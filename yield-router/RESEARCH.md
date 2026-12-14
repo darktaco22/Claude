@@ -5542,3 +5542,42 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Both 5-min farms stayed out after their 14:26-27 day profit locks (no re-entry on a locked day), so they caught none of these spikes.
   The re-based lock shadow twin is still the idea for a later lab.
 - Trades since 17:03: PENGUIN stop -21% (-$9.94, 18:04). NIO is still open in both the main account and the test account.
+
+### 12-14 21:42 UTC: improvement cycle 21:33: runners using an active wave's words link to the wave
+- Trades since 18:33: none. NIO is still open (main $47; test account $500, now ~$515). Main account $932.95; test account $1,014.97.
+- Segment rules are unchanged; all 4 in plan.json still QUALIFY:
+
+  | Cap | Rule | Avg | Halves |
+  |---|---|---|---|
+  | Micro | pullback 10% | +1.4% | +3.6 / -0.8 |
+  | Small | 20% under the peak | +0.6% | +1.8 / -0.7 |
+  | Mid | 20% under the peak | +2.2% | +3.4 / +1.1 |
+  | Large | 20% under the peak | +0.6% | +1.4 / -0.1 |
+
+  Mid's trail-10% variant is +2.4%, but its newer half is -0.0, so it is not switched.
+- Shadows: 1,503 finished. The live rule averages -6.6%; pullback 10% +$559.62; 20% under the peak +$433.58.
+- Crowd phases are unchanged (FRESH already skips the crowd and late phases):
+
+  | Phase | Trades | Total | Won |
+  |---|---|---|---|
+  | Birth (under 2h) | 36 | -$83.65 | 42% |
+  | Rising (2-6h) | 14 | -$27.80 | 36% |
+  | Crowd (6-24h) | 19 | -$127.95 | 21% |
+  | Late (over 1 day) | 7 | +$11.18 | 57% |
+- Replay (fast watch, today's window): theme gate +$15.04 vs no gate +$88.08. TECH and HWAN were missed (no theme).
+- Missed since the 20:03 lab: 16 runners, mostly micro caps with no story:
+  - Tama (a hacked wallet)
+  - UOX ($6M fake oil-fund token; COTD_FAKE is right)
+  - products: Vibed, PRV, MEMEOS, Zap Labs
+  - Monero Cat, Deaton the triceratops
+  - Etchy Balls +2,157%: missed a second time
+- Change: live_paper.wave_member. When the linker says no, a runner whose own name, symbol or site uses an active wave's words is linked to the wave.
+  - Since the wave went on: 5 of 57 missed runners. Etchy Balls and Golditree are on the Etchy runes launchpad; HypnoToad says 'Bitcoin PEPE inscribed'; MERKLE is Ordinals; SOLCAT would have linked 3.7h earlier.
+  - 80 controls: only ETCHY, ORDILINK and BROK match, all real runes coins.
+  - KEPT; review on 12-17.
+- Long-term (19:00-21:27):
+  - Operator: +$4.72 today ($1 met): hedged farm in ANT-USDC / ANT-SOL, SOL short zone trade in profit (65.21 -> 56.51).
+  - 5-min attention farm: in lending since its 14:26 lock (+$1.36).
+  - Coin books -$13.16; carry book +$0.71.
+  - Experiments: unhedged +26.66, trend_lp +25.35, unhedged_park +23.78, fast_switch +14.57.
+  - BRK.Bx: no position (attention 0.0x).
