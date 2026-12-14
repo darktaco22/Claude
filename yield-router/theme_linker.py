@@ -408,6 +408,9 @@ def narrative_strength(coins, topic):
 
 
 WAVE_CACHE = os.path.join(HERE, 'live', 'wave_seen.json'); WAVE_HOLD = 12 * 3600
+WAVE_LIVE = False   # audit 12-14 01:48: only the live trader (live_paper.main sets True) records and holds waves. fast_replay and the
+                    # post-mortem pass OLD topics to link(): the 00:33 replay stamped the AI and Elon waves 'seen 00:33' (neither was in the
+                    # live top 40), so the live linker would have held both until 12:33, and replays read today's held waves into the past.
 
 
 def wave_topics(topics):
@@ -420,6 +423,7 @@ def wave_topics(topics):
     OpenAI stock tokens, Act I, Claudeligula, GOAT, Pippin). Trump / Elon held on 60 runners: 3, 2 -> 5, 5 (BODEN -> US politics)."""
     txt = ' '.join((t['topic'] if isinstance(t, dict) else t).lower() for t in topics)
     on = [w for w, words in WAVES.items() if sum(1 for x in words.split() if re.search(rf'\b{x}\b', txt)) >= 2]
+    if not WAVE_LIVE: return [dict(topic=w, sources=['wave of today\'s topics']) for w in on]
     t0 = time.time()
     try: seen = json.load(open(WAVE_CACHE))
     except Exception: seen = {}

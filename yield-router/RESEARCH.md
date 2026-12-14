@@ -5145,3 +5145,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   live SOL book $727.32 (SOL $57.44 under both averages: live mix); operator $857.36; attention LP ANT $1,121.73 LP / $1,066.81 hedged
   (volume 0.2x TVL); bad-news shorts $514.92 (11 closed, 7 won); pump shorts $471.13 (2 closed, 0 won, -$50.54). NEET 0.1x volume, no
   attention yet. No change.
+
+## 2026-12-14 audit 01:48
+- audit.py: no issues. Trader running (chunk relaunched 01:07); tracker ran 00:59, no dispatch. No errors in the last 300 events or
+  status.md; state sizes steady (live_paper.json 443 kB: leaders 77, topics40 124, trades 164; shadow.json 3.3 MB).
+- Bug (found in the 23:03 wave-hold change): theme_linker.wave_topics recorded and held waves in live/wave_seen.json for EVERY caller of
+  link(), including fast_replay and runner_postmortem, which pass old topics. The 00:33 replay of 12-13 stamped the AI and Elon waves
+  'seen 00:33' though neither was in the live top 40 (true last: AI 23:22, Elon 14:40 on 12-13), so the live linker would have kept the
+  Elon wave until 12:33 instead of 02:40; replays also read today's held waves back into the past. Fix: theme_linker.WAVE_LIVE (False by
+  default, set True only in live_paper.main): other callers get the plain on/off waves and never touch the file. Live file corrected
+  from the scan history. Tested on a scratch cache (replay mode leaves it untouched; live mode holds and records). $ impact ~0: the Elon
+  wave is an evergreen theme and no buy came through it. Trader restarted 01:5x.

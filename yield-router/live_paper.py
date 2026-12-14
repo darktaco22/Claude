@@ -1864,6 +1864,7 @@ def main():
     global SH
     import shadow
     SH = shadow.load()
+    import theme_linker; theme_linker.WAVE_LIVE = True   # audit 12-14 01:48: only this process holds waves (theme_linker.WAVE_LIVE)
     S = load(); t0 = now(); rows = None; last_i = now(); last_c = 0; job = None
     event(S, f'live paper session start (value ${value(S):,.2f})')
     while True:
