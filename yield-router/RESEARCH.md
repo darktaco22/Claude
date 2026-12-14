@@ -5259,3 +5259,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviewed since 04:48: no-story coins of the day (48h expiry works: 'heartbeat' dropped at 07:33; COTD_FAKE, self-link filter
   tested), linker extra topics, plan.json mid rule. No errors in the last 300 events or status.md; 0 slow loops since the 07:04
   restart (one at 06:03: shadow quotes 66 s). Watchdogs: trader up, tracker ran 07:02.
+
+## 2026-12-14 08:03 trend-finder lab
+- Watchdogs fine (trader up since the 07:04 relaunch, tracker 07:48). Trades since 05:03: e/acc -$2.09 (flat 8h), Koji rest -$0.12,
+  illusion -$33.03 (real dump 31 s after the buy, audit 07:48), Singularity +$5.57 (half +$7.36 at +31%, rest at entry). Open: PENGUIN.
+- Replay (24h): gate +$22.55 vs no gate +$384.95; the gap is no-story / product coins (DEAL, LOOKSMAX, testicle, IQ Labs).
+- Since 05:03 ~35 runners linked (incl. 2nd draw NostrFace, CYBER; no-story leader Snowloop), 12 missed, all rightly unlinked (fake
+  RWA, products, copies, no story). Linked but not bought: liquidity floor 11 coins, organic buying 7, lessons 4, FRESH 3. The finder
+  is no longer the bottleneck; the safety checks (kept) are.
+- Looked at (not changed): FRESH on calendar topics. 'christmas' has a first-seen time (58h), so Christmas coins are blocked as a stale
+  story, while evergreen waves (no age) pass. Calendar-topic shadows (christmas / santa / year-end / new year): all 37 (29 coins, 11
+  days) 'buy 20% under the peak' +18.6%, halves +13.2 / +23.7; those aged 6h+ (what FRESH blocks) 13 (13 coins, 5 days) +18.2%,
+  halves +14.3 / +21.6, vs all stale_story shadows 46: +3.6%, halves -0.9 / +8.2. Below the 20-signal bar: re-check when 20 aged
+  calendar shadows exist; if it holds, treat calendar topics like evergreen waves (no topic age).
+- Pool spikes since 05:00: MU-USDC 6.6x, NVDA-USDC 8.1x, SOL-USDC 4.3x; farms stayed in SOL-HYPE (lab 02:03: a 2-4h spike does not
+  repay a 0.3% switch). Today: operator -$0.70, 5-min farm +$0.51, fast_switch +$5.50, pump shorts +$20.77.
