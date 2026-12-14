@@ -1,44 +1,44 @@
 {
- "t": 1797281771,
+ "t": 1797282714,
  "market": {
   "BTC": {
-   "px": 46536.0,
-   "prev": 47929.0,
-   "funding": 10.95,
+   "px": 46428.0,
+   "prev": 47942.0,
+   "funding": 5.33,
    "support": 40761.75,
-   "vs_support": 0.1417,
+   "vs_support": 0.139,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1432.5,
-   "prev": 1477.6,
+   "px": 1424.7,
+   "prev": 1478.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 56.414,
-   "prev": 57.954,
-   "funding": 2.78,
+   "px": 56.465,
+   "prev": 57.948,
+   "funding": -1.2,
    "support": 51.969,
-   "vs_support": 0.0855,
+   "vs_support": 0.0865,
    "next": 51.969
   },
   "fng": 6,
   "realized": 50851,
   "realized_date": "2026-12-13",
-  "mvrv": 0.915
+  "mvrv": 0.913
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.915 (BTC $46,536 vs realized $50,851)"
+   "MVRV 0.913 (BTC $46,428 vs realized $50,851)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +5.3%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.8%/yr"
+   "SOL funding -1.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,45 +46,28 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.41 vs support $51.97 (+8.6%)"
+   "SOL $56.47 vs support $51.97 (+8.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,536.00 vs support $40,761.75 (+14.2%)"
+   "BTC $46,428.00 vs support $40,761.75 (+13.9%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Canada Inflation Decelerates to 2.4% as Gasoline Prices Fall"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [
    "google news: Bitcoin Price Prediction: EOY Rally in Sight as Mega Whales Buy 430,000 BTC"
   ],
   "Short squeeze / relief": [
    "google news: Crypto\u2019s Largest Stablecoin Wallets Show Encouraging Signs Of Recovery",
-   "google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow"
+   "google news: Rich TV stocks to watch: Bitcoin rebounds as quantum fears grow",
+   "google news: Bitcoin could bottom at $39K before 2027 recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1796997699,
-   "mvrv": 0.906,
-   "btc": 46526.9,
-   "sol": 56.974,
-   "fund_btc": 10.38,
-   "fund_sol": 1.72,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2
-   }
-  },
   {
    "t": 1796998683,
    "mvrv": 0.907,
@@ -5353,6 +5336,23 @@
     "Inflation cooling": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797282714,
+   "mvrv": 0.913,
+   "btc": 46428.0,
+   "sol": 56.465,
+   "fund_btc": 5.33,
+   "fund_sol": -1.2,
+   "fng": 6,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
