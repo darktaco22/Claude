@@ -1,4 +1,4 @@
-# Decision journal (updated 12-15 04:47 UTC)
+# Decision journal (updated 12-15 05:03 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,14 +6,14 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator (all) | +2.05 |
-| experiment unhedged | +1.75 |
-| experiment trend_lp | +1.67 |
-| experiment unhedged_park | +1.56 |
-| carry book | +1.50 |
-| experiment fast_switch | +1.17 |
-| experiment unhedged_multi | +0.91 |
-| experiment spread3 | +0.68 |
+| experiment unhedged | +4.69 |
+| experiment trend_lp | +4.46 |
+| experiment unhedged_park | +4.18 |
+| experiment unhedged_multi | +3.57 |
+| carry book | +1.89 |
+| experiment fast_switch | +1.39 |
+| operator (all) | +1.17 |
+| experiment spread3 | +0.84 |
 | fast farm (5 min) | -2.71 |
 | operator attention (5 min) | -3.70 |
 
@@ -23,35 +23,35 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +76.38  experiment fast_switch: ANT-USDC for 103.8h, fees so far +78.95
-- +40.03  experiment spread3: ANT-USDC for 182.8h, fees so far +41.18
-- +29.96  operator trades: zone short SOL
-- +3.17  operator hedged: ANT-USDC for 107.8h, fees so far +3.27
-- +2.52  experiment spread3: ANT-SOL for 77.8h, fees so far +3.33
-- +2.13  experiment unhedged_multi: ANT-USDC for 3.8h, fees so far +0.47
-- +1.05  experiment spread3: SOL-HYPE for 75.8h, fees so far +1.63
-- +0.30  operator hedged: ANT-SOL for 76.8h, fees so far +0.40
-- -0.03  experiment unhedged_multi: HYPE-USDC for 3.8h, fees so far +0.12
-- -1.20  experiment unhedged_multi: SOL-USDC for 3.8h, fees so far +0.05
-- -2.39  experiment unhedged_park: ANT-USDC for 13.8h, fees so far +6.59
-- -2.55  experiment trend_lp: ANT-USDC for 13.8h, fees so far +7.02
-- -2.68  experiment unhedged: ANT-USDC for 13.8h, fees so far +7.38
-- -2.71  fast farm (5 min): JUP-SOL for 3.8h, fees so far +0.13
-- -3.70  operator attention (5 min): SOL-HYPE for 3.8h, fees so far +0.26
+- +76.60  experiment fast_switch: ANT-USDC for 104.1h, fees so far +79.17
+- +40.11  experiment spread3: ANT-USDC for 183.1h, fees so far +41.25
+- +29.07  operator trades: zone short SOL
+- +3.50  experiment unhedged_multi: ANT-USDC for 4.1h, fees so far +0.59
+- +3.18  operator hedged: ANT-USDC for 108.1h, fees so far +3.28
+- +2.56  experiment spread3: ANT-SOL for 78.1h, fees so far +3.37
+- +1.09  experiment spread3: SOL-HYPE for 76.1h, fees so far +1.67
+- +0.59  experiment unhedged_multi: HYPE-USDC for 4.1h, fees so far +0.16
+- +0.31  operator hedged: ANT-SOL for 77.1h, fees so far +0.40
+- +0.25  experiment unhedged: ANT-USDC for 14.1h, fees so far +7.65
+- +0.24  experiment trend_lp: ANT-USDC for 14.1h, fees so far +7.28
+- +0.23  experiment unhedged_park: ANT-USDC for 14.1h, fees so far +6.82
+- -0.53  experiment unhedged_multi: SOL-USDC for 4.1h, fees so far +0.09
+- -2.71  fast farm (5 min): JUP-SOL for 4.0h, fees so far +0.13
+- -3.70  operator attention (5 min): SOL-HYPE for 4.0h, fees so far +0.26
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 14 | +157.78 | +11.27 | 8/14 | -53.91 |
-| experiment unhedged_multi | 8 | +73.51 | +9.19 | 7/8 | -0.97 |
-| experiment fast_switch | 14 | +103.58 | +7.40 | 10/14 | -12.92 |
-| experiment trend_lp | 14 | +100.77 | +7.20 | 10/14 | -14.50 |
-| carry book | 14 | +76.74 | +5.48 | 11/14 | -11.16 |
-| experiment spread3 | 14 | +46.13 | +3.30 | 11/14 | -6.64 |
-| experiment unhedged_park | 14 | +38.43 | +2.74 | 8/14 | -49.29 |
+| experiment unhedged | 14 | +160.72 | +11.48 | 8/14 | -53.91 |
+| experiment unhedged_multi | 8 | +76.17 | +9.52 | 7/8 | -0.97 |
+| experiment fast_switch | 14 | +103.80 | +7.41 | 10/14 | -12.92 |
+| experiment trend_lp | 14 | +103.56 | +7.40 | 10/14 | -14.50 |
+| carry book | 14 | +77.13 | +5.51 | 11/14 | -11.16 |
+| experiment spread3 | 14 | +46.29 | +3.31 | 11/14 | -6.64 |
+| experiment unhedged_park | 14 | +41.05 | +2.93 | 8/14 | -49.29 |
 | operator attention (5 min) | 14 | -58.63 | -4.19 | 8/14 | -45.03 |
-| operator (all) | 14 | -71.85 | -5.13 | 8/14 | -39.27 |
+| operator (all) | 14 | -72.73 | -5.20 | 8/14 | -39.27 |
 | fast farm (5 min) | 14 | -117.53 | -8.39 | 5/14 | -72.90 |
 | short-term (closed trades) | 14 | -254.43 | -18.17 | 6/14 | -136.29 |
 
