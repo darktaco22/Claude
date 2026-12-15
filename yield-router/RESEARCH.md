@@ -5655,7 +5655,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   +$15.18, SKYNET +$8.96, Pikku and WEIGHTS -$10 each (AI wave). The gap is the unlinked runners again; the own-post change is shadow-only,
   so it does not change this number.
 
-## 2026-12-15 01:45 UTC: daily review of 12-14
+## 2026-12-15 01:28 UTC: daily review of 12-14
 - Health: trader running (restarted 00:39 for the cycle change, then 01:04 after a container restart; state intact). Hourly tracker:
   every run on 12-13/12-14 succeeded (last 01:06). audit.py: 0 HIGH, 1 MED (illusion, a real dump). No error lines in the trader logs.
 - Decision journal: see live/what_worked.md 12-14. Top: unhedged ANT-SOL LPs +$33.24 / +$31.60 / +$29.63 (mostly ANT price; fees ~$3
