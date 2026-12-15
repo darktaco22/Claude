@@ -5711,3 +5711,32 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     - 739 profiled non-runners: 4 matches, 2 TwoStrangers copies, a dating game and Unmet ('where crypto people meet'). Those two
       could link only if they ran while the wave is on.
   - KEPT (CHANGELOG 12-15 02:11; review 12-17).
+
+## 2026-12-15 03:38 UTC: improvement cycle 03:33 (no change)
+- Watchdogs: trader running (restarted 02:10 for the stranger-chat wave); tracker ran 03:31 (the 02:xx run was skipped by GitHub but
+  the 03:31 one came on its own).
+- Trades since 00:33: none. Main $938.21 (-$61.79 since the 12-11 reset), no open positions, vault gain $8.66. Test account $1,087.09.
+- Books (status 02:00, today so far): operator $867.07 (+$3.11), carry book $1,076.02 (+$5.83/day, +$0.77 today), spread3 $1,045.80,
+  fast_switch $1,103.06, unhedged $1,157.49, trend_lp $1,100.50, unhedged_park $1,031.99, unhedged_multi $1,074.85; operator 5-min farm
+  +$2.05 today, fast farm -$1.54; bad-news shorts $518.31, pump shorts $465.51. SOL allocator $987.68 vs live SOL book $728.41 (no
+  merge). BRK.Bx: no position, attention 0.0x; SOL attention 0.82x.
+- Operator check: the 5-min farm holds SOL-HYPE (1.13x its 24h pace) and the fast farm JUP-SOL + SOL short (1.28x). HYPE-USDC is a
+  little hotter now (1.3x), but the 4h minimum hold runs to 05:01, so no switch is due. No stuck cash, no churn, and the zone short on
+  SOL is inside its stop / target.
+- Segments: every plan rule still qualifies. The tool's best pick changed for two segments, but neither beats the plan rule in both
+  halves, so no change:
+  - small: pullback 10% +2.3% (halves -0.0 / +4.6) vs plan 20% under the peak +0.5% (+2.0 / -0.9).
+  - mid: trail 10% +2.8% (+4.8 / +0.9) vs plan +2.6% (+3.5 / +1.8).
+- Crowd phases unchanged (birth 36 / -$83.65 / 42%, rising 14 / -$27.80 / 36%, crowd 19 / -$127.95 / 21%, late 7 / +$11.18 / 57%).
+- Trend finder since 02:10:
+  - Linked 10 runners, all defensible: CSC +941% (Anthropic's evaluation story about a model asked to promote a scam coin), LUCI and
+    MINTMIND (AI wave), TwoStrangers +555% (the new stranger-chat wave, on at 02:58 and a coin of the day), PHman (@Kalshi
+    post), LAST, Anthropic, BEIGHTS, QOGE, SOLCAT.
+  - Missed 16:
+    - TwoStrangers +100% and DAREKATO Official: before the wave turned on.
+    - HAMX again +2,674% (its fourth run at $34-108k; no story but its own space stunt).
+    - mee ehm ko in +2,402%: a company-name pronunciation joke after Nvidia's; en-VID-ee-uh and INVIDYAW were linked to nvidia.
+      One missed coin is not a wave yet.
+    - USOV +5,756% at $80M (no profile, likely a fake RWA token), KOALA AI relaunch, SuperBowl 2027.
+  - Replay of today ($50 each): gate -$30.00 vs no gate -$26.72 (Pikku, SANTAHAT, SKYNET stopped at -20%).
+- No change: not enough evidence. Watch the pronunciation meta: if 3 more runners use it, it becomes a wave.
