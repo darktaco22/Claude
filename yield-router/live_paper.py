@@ -795,7 +795,13 @@ def _sweep_lead(S, sym, name, c6, topic):
 # RUNES); only ORDILINK was linked (by its own name). A runner wave becomes a linker topic while >= 3 runners (+100% 6h / +50% 1h) of
 # the last 12 h match it by name, symbol or cached profile; the linker still judges each coin by its own story.
 RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals?|inscri|\betch|brc-?20|\bord[iy](?!nar|nanc|nat)', re.I),
-                 'Bitcoin Runes, Ordinals and inscriptions brought to Solana (launchpads such as Etchy, Inscribe, runes.fun)')}
+                 'Bitcoin Runes, Ordinals and inscriptions brought to Solana (launchpads such as Etchy, Inscribe, runes.fun)'),
+                # lab 12-15 02:03: 21 stranger-chat coins ran since 12-09 and none was linked: TwoStrangers +9,278% to $2.8M (12-09),
+                # ~15 TwoStrangers copies +500..1,000% each, DAREKATO +2,367% (quoting @penguin_expo's 78M-view stranger-chat post),
+                # hello stranger +1,444%, NEXT STRANGER +484%. 'Stranger Things' (the show) is not this wave.
+                'Random stranger chat wave': (re.compile(r'stranger(?!\s*things)(?![\s\S]*stranger\s*things)|random\s*chat|omegle|chatroulette|darekato|誰か', re.I),
+                 'Anonymous random stranger-chat sites and their coins (TwoStrangers, DAREKATO / NEXT STRANGER; '
+                 "@penguin_expo's viral stranger-chat post)")}
 RUNNER_WAVE = dict(min_n=3, hours=12)
 
 

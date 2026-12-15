@@ -5686,3 +5686,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   story_match keeps skipping handle matches for labelled posts (no '@Polymarket' name matches); links stay shadow-only ('links @').
   First live links at 01:44: GREG (@Kalshi Buffett post, 8.8k views), EGGFOX (@nexta_tv, 1M+ followers). No error events in the last
   300; state 0.42 MB. No fixes needed; $ impact none.
+
+## 2026-12-15 02:11 UTC: trend lab 02:03 (runner wave: random stranger chat)
+- Watchdogs fine: trader running (restarted 02:10 with this change); tracker last ran 01:06.
+- 12-15 so far: the sweep linked 27 runners (LAST +8,486% viral post; EGGFOX +2,853% @nexta_tv and GREG +367% @Kalshi through the 00:33
+  account-post change; ENDEX, Riley, MrBeast, NVIDIA, Skydive, PEARL) and logged 22 missed. Replay (today, $50 each): gate -$14.76 vs no
+  gate +$1.79. No real buys today. Long-term at 01:11: operator +$0.75, fast farm -$1.44.
+- Pool spikes today (f1 >= 1.5x f24, TVL >= $300k): JUP-SOL 1.8-1.9x 00:12-01:53, HYPE-SOL 1.5-1.8x 00:12-00:28, SOL-HYPE 1.6x 00:45,
+  PUMP-SOL 1.6x 01:01. The fast farm went into JUP-SOL + SOL short at 01:01 (49 min after the spike started, held back by the
+  3%-below-exit re-entry rule) and the operator's 5-min farm into SOL-HYPE at 01:01 (16 min).
+- Ideas checked and dropped:
+  - Profile links: 148 of the 473 missed runners (72h) link only an X profile, not a post. fxtwitter reads 54 of 158 profiles; only
+    2 have 1M+ followers (Claude AI, Speed), and both are already linked by name.
+  - Replies: 13 launch posts reply to another post, and the parents are small. Neither is worth a change.
+- Change: RUNNER_WAVES gets 'Random stranger chat wave', matching:
+  - stranger (but not 'Stranger Things' anywhere in the text)
+  - random chat, omegle, chatroulette, darekato, 誰か
+  It was a meta we never linked: 21 coins since 12-09, TwoStrangers +9,278% to $2.8M and then about 15 copies of it, DAREKATO +2,367%,
+  hello stranger +1,444%, NEXT STRANGER +484%.
+  - Replay over missed_runners.jsonl since 12-02, with the wave's own rule (on at 3 runners in 12h): 12 coins / 16 sightings linked,
+    none of them wrong.
+  - False matches:
+    - 80 top-traded non-runners: 1 match, TwoStrangers itself (correct).
+    - 739 profiled non-runners: 4 matches, 2 TwoStrangers copies, a dating game and Unmet ('where crypto people meet'). Those two
+      could link only if they ran while the wave is on.
+  - KEPT (CHANGELOG 12-15 02:11; review 12-17).
