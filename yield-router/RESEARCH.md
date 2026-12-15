@@ -5677,3 +5677,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   no merge yet); strategy books BTC +$37 and SOL +$53 vs holding; operator $863.83 (+$5.23 on 12-14); attention LP ANT $1,145.50
   (unhedged), ZEC LP + hedge $1,073.42; bad-news shorts $519.25 (MSFT, AAPL, ANT open); pump shorts $468.05 (INIT +9.1% open).
   No new community coins on the narrative watch.
+
+## 2026-12-15 01:52 UTC: audit 01:48, clean
+- Watchdogs fine: trader running (PID 440, restarted 01:04 after a container restart); tracker last ran 01:06 (42 min).
+- audit.py: 0 HIGH, 1 MED (illusion -$33.03, gapped through its stop: a real dump, -61% on the coin's own price; known since 06:41).
+- Code since the 22:48 audit: only the 00:33 own-post change (news / 1M+ follower accounts). Reviewed: the label replaces the founder
+  lookup everywhere it was used (remember_story, the sweep's topic text); story memory still prunes at 24h (28 stories, 2 labelled);
+  story_match keeps skipping handle matches for labelled posts (no '@Polymarket' name matches); links stay shadow-only ('links @').
+  First live links at 01:44: GREG (@Kalshi Buffett post, 8.8k views), EGGFOX (@nexta_tv, 1M+ followers). No error events in the last
+  300; state 0.42 MB. No fixes needed; $ impact none.
