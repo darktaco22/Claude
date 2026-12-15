@@ -744,7 +744,12 @@ def own_post_story(S, m, t):
         # 17:03-20:03: HOLY AURA +3,553% (@a1lon9 '@initwithcarl holy aura', 2,029 views), Pick Your Lane +1,573% and start calling
         # +1,301% (@a1lon9's Callout Rewards post, 12k), Alon Coin (quotes @Pumpfun's comp post, the Alon picture) were all missed;
         # PUMPMAS (@Pumpfun's own post) ran +1,452%. Same 72h post age; 'links @' keeps these links shadow-only (viral_own).
-        founder = lambda x: re.sub(r'^@', '', str(x.get('author') or '')).lower() in FOUNDER_X
+        # cycle 12-15 00:33: the same for posts by news accounts (NEWS_X) and accounts with 1M+ followers: HOUSE +697% (@Polymarket
+        # 'BREAKING: U.S. home ...', 12k views) and soluna +1,123% (@Polymarket 'Solana now projected to plummet below $50') ran within
+        # the hour; earlier CLOUDFLARE, PJN-1 (@Polymarket), Take the Ł (@litecoin). The viral watch only shadows them (big_post, <= 6h).
+        hd = lambda x: re.sub(r'^@', '', str(x.get('author') or '')).lower()
+        founder = lambda x: FOUNDER_X.get(hd(x)) or ('news account' if hd(x) in NEWS_X else None) \
+            or ('1M+ followers' if (x.get('followers') or 0) >= VIRAL['big_followers'] else None)
         if w and not viral(w) and not founder(w) and w.get('quote_url'):
             # lab 12-14 17:03: a small launch post that QUOTES a viral post is about that post: 'Steve Coin' +3,759% (fees paid to
             # @stevewilldoit) quoted his 2.0M-view 'taking investments in stevewilldoit llc'; DAREKATO +2,367% quoted @penguin_expo's
@@ -755,7 +760,7 @@ def own_post_story(S, m, t):
         if not w or not (viral(w) or founder(w)): return None
         age = _post_age_h(w, now())
         if age is None or age > VIRAL['max_post_age_h']: return None
-        remember_story(S, dict(w, url=u, founder=None if viral(w) else FOUNDER_X[re.sub(r'^@', '', str(w.get('author'))).lower()]), m)
+        remember_story(S, dict(w, url=u, founder=None if viral(w) else founder(w)), m)
         return story_match(S, m, t)
     except Exception:
         return None
@@ -872,7 +877,7 @@ def runner_sweep(S):
         if not topic:
             v = story_match(S, m, t)
             if not v: v = own_post_story(S, m, t)
-            if v: topic = f"{'founder post' if v.get('founder') else 'viral story'}: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s {'post (' + v['founder'] + ', ' if v.get('founder') else 'viral post ('}{v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
+            if v: topic = f"{('founder post' if str(v['author']).lower().lstrip('@') in FOUNDER_X else 'account post') if v.get('founder') else 'viral story'}: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s {'post (' + v['founder'] + ', ' if v.get('founder') else 'viral post ('}{v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
             for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it

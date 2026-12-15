@@ -5617,3 +5617,40 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - The farms' no-re-entry after a day lock has now cost the whole US session twice today. It is the next lab candidate: a re-based lock
     shadow twin, measured on pool_paces.
 - Trades: none since 20:03. NIO is open; main account $936.69, test account ~$1,053.
+
+## 2026-12-15 00:39 UTC: improvement cycle 00:33 (own post by a news / big account = story; farm re-entry estimate)
+- Watchdogs: trader running (restarted 00:39 with the change below); tracker ran 23:52.
+- Trades since 21:33: NIO closed in both accounts.
+  - Main: half at +25% (23:32, +$5.84), rest on the trail at +12% (23:49, +$2.83) = +$8.67. Main $939.42, no open positions; vault $656
+    (gain $9.88).
+  - Test account: +$60.35 + $26.79 = +$87.14; $1,087.09, all cash.
+- 12-14 books at the 23:52 tracker run: operator +$6.60, carry +$2.03, coin books -$20.44, short-term -$6.81, 5-min farm +$1.37, fast farm
+  +$1.94; experiments unhedged +$28.81, trend_lp +$27.39, unhedged_park +$25.69, fast_switch +$15.07. BRK.Bx no position (0.0x). SOL
+  allocator $989.94 vs live SOL book $728.72 (2 of the 4 weeks needed; no merge); SOL attention 0.89x.
+- Segments (shadow.py segments): all plan rules still qualify (micro 10% pullback; small / mid / large 20% under the peak; mid +2.7%, halves
+  +2.7 / +2.6). No change.
+- Crowd phases (real trades): birth 36 / -$83.65 / 42% won; rising 14 / -$27.80 / 36%; crowd 19 / -$127.95 / 21%; late 7 / +$11.18 / 57%.
+  Unchanged since 21:33 (FRESH already skips crowd and late).
+- Farm re-entry after a day lock (the 23:03 lab's candidate): pool_paces.jsonl spikes (f1 >= 1.5x f24, TVL >= $300k) from 14:30 to 24:00 on
+  12-14 would have paid at most $4.39 (operator 5-min farm) / $6.12 (fast farm) GROSS in fees before switch costs and IL. Not worth loosening
+  the lock (it exists because the farms gave back +$19.67 on 12-02). Dropped.
+- Missed runners since 23:03: 16, including HOUSE +697% and soluna +1,123% (both launched on @Polymarket BREAKING posts of 30k / 14k views),
+  HAMX again +4,186%, Mmx-San +838% (JAXA MMX mission), NANA Banana Cat +1,296%, Solana Cult +895%.
+- Change: own_post_story now also accepts a launch post (or the quoted post) by a NEWS_X news account or a 1M+ follower account, at any
+  view count, like founder posts (12-14 20:03). Still shadow-only 'links @'; no coin of the day; story memory skips handle matches for them.
+  A/B (old vs new own_post_story, scratch caches, 473 missed runners of 72h; 80 Jupiter top-traded non-runners as controls):
+
+  | Set | Old | New |
+  |---|---|---|
+  | Missed runners linked by their own post | 17 | 37 |
+  | Controls linked by their own post | 0 | 0 |
+  | Controls matched to story memory | OPENAI | OPENAI |
+
+  The +20: HOUSE, soluna, PJN-1, ETDONUT (@Polymarket); crackcoin, DOOMERS, Doomer Inu (@Kalshi); Take the L x2 and the long-name stablecoins
+  coin (@litecoin); Honse (@AMAZlNGNATURE, National Horse Day); STEVE (@stevewilldoit); LIGHT (@bryan_johnson); FBI (@LeadingReport);
+  WASB (@telegram); ZERO (@scottmelker); QUALITY (@KobeissiLetter); DREAMOOR (@Fact). Doubtful: HIGH 'High Value' (an @adam3us reply,
+  895 views) and softbank (@elonmusk '@BullTheoryio Hmm'). Most are named after the post's content, so the link is the real story.
+  KEPT (CHANGELOG 12-15 00:39; review 12-17 with the founder posts).
+- Fast-watch replay of 12-14's runners (fast_replay.py today, $50 each): theme gate +$4.14 vs no gate +$354.01. Gated trades: SANTAHAT
+  +$15.18, SKYNET +$8.96, Pikku and WEIGHTS -$10 each (AI wave). The gap is the unlinked runners again; the own-post change is shadow-only,
+  so it does not change this number.
