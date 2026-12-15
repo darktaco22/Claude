@@ -5654,3 +5654,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast-watch replay of 12-14's runners (fast_replay.py today, $50 each): theme gate +$4.14 vs no gate +$354.01. Gated trades: SANTAHAT
   +$15.18, SKYNET +$8.96, Pikku and WEIGHTS -$10 each (AI wave). The gap is the unlinked runners again; the own-post change is shadow-only,
   so it does not change this number.
+
+## 2026-12-15 01:45 UTC: daily review of 12-14
+- Health: trader running (restarted 00:39 for the cycle change, then 01:04 after a container restart; state intact). Hourly tracker:
+  every run on 12-13/12-14 succeeded (last 01:06). audit.py: 0 HIGH, 1 MED (illusion, a real dump). No error lines in the trader logs.
+- Decision journal: see live/what_worked.md 12-14. Top: unhedged ANT-SOL LPs +$33.24 / +$31.60 / +$29.63 (mostly ANT price; fees ~$3
+  each), AUGHHH +$26.35. Worst: illusion -$33.03, WEIGHTS -$13.35, PENGUIN -$9.94 (all bought before the GATE).
+- Trend finder, 12-14: the runner sweep linked 119 running coins (68 by the linker, 42 by name, 7 by their own post, 1 news, 1 wave)
+  and logged 164 as missed. Of the biggest misses, these are now covered by changes made during the day: HOLY AURA, Pick Your Lane
+  (founder posts, 20:03); Inscribe, runes.fun, Inscribe.codes, Etchy Balls (runes wave members, 21:33); Steve Coin, steve coin, HOUSE,
+  soluna (news / 1M+ account posts, 00:33). Still blind: HAMX +4,040% (hamster sent to space, $108k, under the coin-of-the-day floor)
+  and its spin-off Justice for Hamsey +1,606%; Chiikawa +11,802% (Japanese character); Britcoin, CooperInu, The Shitcoiners, Bitcoin
+  Bob, Roblox Pad, Digital Oil Fund.
+- Linker check (scratch caches): the 15 biggest missed runners -> 1 linked (Steve Coin to the Elon / X wave via X Money, 0.6). 20
+  top-traded non-runners -> 11 linked, all correct (ANT, HYPE, ZEC, TRUMP, SpaceX x2, NVIDIA, Tesla, Punch the monkey, WEIGHTS, BROK).
+  No false links. Topics look clean (microsoft, trump, spacex, steelers, skydive, ...).
+- Short-term: main account $938.17 (-$61.83 since the 12-11 reset; lifetime -$261.00 net of deposits), 172 closed trades, 38% won.
+  Since the GATE (13:26) the only real buy was NIO (+$8.67); vault gain $8.63 so far. Test account $1,087.09 (+8.7%, one trade).
+  Shadows that started after the GATE have not finished yet (24h), so the GATE's shadow record starts tomorrow.
+  Fast-watch replay of 12-14 ($50 each): theme gate +$4.14 vs no gate +$354.01 (the gap is unlinked runners).
+- Long-term: coin books $2,034.40 vs $2,008 put in (+$2.02/day); SOL allocator $989.20 vs the live SOL book $728.82 (different start,
+  no merge yet); strategy books BTC +$37 and SOL +$53 vs holding; operator $863.83 (+$5.23 on 12-14); attention LP ANT $1,145.50
+  (unhedged), ZEC LP + hedge $1,073.42; bad-news shorts $519.25 (MSFT, AAPL, ANT open); pump shorts $468.05 (INIT +9.1% open).
+  No new community coins on the narrative watch.

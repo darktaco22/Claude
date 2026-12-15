@@ -142,3 +142,20 @@ consistently bring in money." A decision kind earns more money only after severa
   -25% stops on coins bought 20% under a peak that kept falling (9 of 20 rule trades); its wins need the coin to run again within hours.
   The trend-watch rule is now 20 real trades, -$12.13, while its shadows stay positive (+5.6%, n=94): kept with a -$50 limit. No
   decision kind gets more money: carry and spread3 still have down days, and no short-term kind is up on most days.
+
+## 2026-12-14 (daily review 12-15 01:24)
+- Best: three unhedged books' ANT-SOL LP (Anthropic), held 01:00-15:00 and switched to ANT-USDC on a 4.3x trading spike: unhedged +$33.24,
+  trend_lp +$31.60, unhedged_park +$29.63. Fees were only $2.89-3.24 of each; the rest was ANT's price rise (unhedged). Short-term:
+  AUGHHH +$26.35 (trend watch on the 'aughhh' topic, bought 00:23, +55% / +56% targets by 00:46), NIO +$8.67 (SOL -1.2% in 15 min at
+  16:48; half +25%, rest +12% on the trail; the test account made +$87.09 on the same signal at 50% size).
+- Worst: illusion -$33.03 (AI-wave trend watch, 06:41: gapped through the stop to -67% in the same minute, a real dump), WEIGHTS
+  -$13.35 (trend watch, 5h, stop -28%), PENGUIN -$9.94 (narrative, year-end memes, stop -21%). All three were bought before the 13:26 GATE.
+- Day by book: every long-term book was up: unhedged +$28.81, trend_lp +$27.39, unhedged_park +$25.69, fast_switch +$15.07,
+  unhedged_multi +$12.25, spread3 +$7.04, operator +$5.23, carry book +$2.03, fast farm +$1.94, operator 5-min farm +$1.37.
+  Short-term -$12.39 (closed trades).
+- Consistency, 14 days: carry book and spread3 up 11/14 (+$5.40, +$3.26 a day), fast_switch 10/14 (+$7.34), trend_lp 9/14 (+$6.77),
+  unhedged_multi 6/8 (+$8.88); unhedged +$10.82 a day but 7/14; operator 8/14 (-$5.23), operator 5-min farm 8/14 (-$3.99), fast farm
+  5/14 (-$8.30), short-term 6/14 (-$18.17/day).
+- Lesson: 12-14's long-term gains were price, not fees: the unhedged ANT books rode Anthropic's rise and are giving part back on 12-15
+  (-$4 to -$9 open). The fee-only books (carry, spread3) stay the most consistent. On the short-term side, everything after the GATE was
+  NIO, which is the only setup with a proven record (21 trades, 11 days, both halves positive). No decision kind gets more money yet.
