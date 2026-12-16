@@ -1,6 +1,6 @@
 # Paper plan tracker (no real money)
 
-Updated 2026-12-16 01:00 UTC. Settings: plan.json.
+Updated 2026-12-16 12:00 UTC. Settings: plan.json.
 
 ## CYCLE MEMORY: today vs earlier cycles (owner 12-10: prepare for the bull market)
 
@@ -85,50 +85,50 @@ P&L per day from each book's own hourly value (deposits taken out). 'Given back'
 
 | Book | Days | Green | Total $ | Avg $/day | Worst day | Best day | Given back (sum) | Last 3 days | Today so far |
 |---|---|---|---|---|---|---|---|---|---|
-| attention LP+hedge ANT | 13 | 13/13 | +69.97 | +5.38 | +0.07 | +13.04 | 1.04 | +0 +0 +4 | -0.00 |
-| attention LP+hedge MU | 5 | 5/5 | +18.22 | +3.64 | +0.27 | +8.18 | 0.01 | +0 +0 +4 | +0.28 |
-| attention LP+hedge ANT2 | 5 | 5/5 | +12.80 | +2.56 | +0.16 | +4.50 | 0.00 | +0 +0 +4 | -0.21 |
-| attention LP+hedge HYPE | 5 | 5/5 | +8.71 | +1.74 | +0.84 | +2.94 | 0.07 | +1 +1 +3 | +0.54 |
-| attention LP+hedge BTC | 5 | 5/5 | +5.86 | +1.17 | +0.81 | +1.57 | 0.00 | +1 +1 +1 | +0.35 |
-| attention LP+hedge SOL | 5 | 5/5 | +4.90 | +0.98 | +0.85 | +1.13 | 0.33 | +1 +1 +1 | +0.35 |
-| attention LP+hedge SKHY | 5 | 5/5 | +4.49 | +0.90 | +0.09 | +3.36 | 0.53 | +0 +0 +1 | -0.54 |
-| attention LP+hedge ZEC | 13 | 12/13 | +73.28 | +5.64 | -1.66 | +23.13 | 8.65 | +2 +1 -2 | +0.31 |
-| attention LP BRK.Bx | 13 | 12/13 | +29.38 | +2.26 | -43.93 | +72.30 | 54.55 | +0 +0 +0 | +0.02 |
-| exp unhedged_multi | 7 | 6/7 | +74.10 | +10.59 | -0.97 | +37.86 | 69.74 | +3 +7 +12 | +14.17 |
-| attention LP ANT2 | 5 | 4/5 | +43.51 | +8.70 | -15.99 | +29.25 | 34.44 | +5 +0 +25 | +18.75 |
-| attention LP ANT | 13 | 10/13 | +159.49 | +12.27 | -43.33 | +54.04 | 118.48 | +0 +3 +27 | +18.11 |
-| carry book | 13 | 10/13 | +77.20 | +5.94 | -10.09 | +34.29 | 20.85 | +4 +3 +2 | +0.50 |
-| exp spread3 | 13 | 10/13 | +47.40 | +3.65 | -6.76 | +12.00 | 16.85 | +3 +5 +7 | +2.92 |
-| exp fast_switch | 13 | 9/13 | +104.36 | +8.03 | -12.99 | +40.85 | 25.73 | +10 +11 +15 | +1.24 |
-| exp trend_lp | 13 | 9/13 | +100.62 | +7.74 | -15.49 | +37.71 | 126.86 | -11 +7 +27 | +22.39 |
-| SOL allocator | 14 | 9/14 | -10.06 | -0.72 | -23.28 | +24.48 | 90.77 | -1 +3 -8 | -2.82 |
-| attention LP MU | 5 | 3/5 | +36.63 | +7.33 | -8.95 | +42.78 | 49.04 | +0 +3 -9 | -2.79 |
+| attention LP+hedge ANT | 13 | 13/13 | +69.97 | +5.38 | +0.07 | +13.04 | 1.04 | +0 +0 +4 | +0.13 |
+| attention LP+hedge MU | 5 | 5/5 | +18.22 | +3.64 | +0.27 | +8.18 | 0.01 | +0 +0 +4 | +0.27 |
+| attention LP+hedge ANT2 | 5 | 5/5 | +12.80 | +2.56 | +0.16 | +4.50 | 0.00 | +0 +0 +4 | -0.01 |
+| attention LP+hedge HYPE | 5 | 5/5 | +8.71 | +1.74 | +0.84 | +2.94 | 0.07 | +1 +1 +3 | +0.74 |
+| attention LP+hedge BTC | 5 | 5/5 | +5.86 | +1.17 | +0.81 | +1.57 | 0.00 | +1 +1 +1 | +0.65 |
+| attention LP+hedge SOL | 5 | 5/5 | +4.90 | +0.98 | +0.85 | +1.13 | 0.33 | +1 +1 +1 | +0.70 |
+| attention LP+hedge SKHY | 5 | 5/5 | +4.49 | +0.90 | +0.09 | +3.36 | 0.53 | +0 +0 +1 | -0.52 |
+| attention LP+hedge ZEC | 13 | 12/13 | +73.28 | +5.64 | -1.66 | +23.13 | 8.65 | +2 +1 -2 | +0.58 |
+| attention LP BRK.Bx | 13 | 12/13 | +29.38 | +2.26 | -43.93 | +72.30 | 54.55 | +0 +0 +0 | +0.04 |
+| exp unhedged_multi | 7 | 6/7 | +74.10 | +10.59 | -0.97 | +37.86 | 69.74 | +3 +7 +12 | +30.36 |
+| attention LP ANT2 | 5 | 4/5 | +43.51 | +8.70 | -15.99 | +29.25 | 34.44 | +5 +0 +25 | +35.23 |
+| attention LP ANT | 13 | 10/13 | +159.49 | +12.27 | -43.33 | +54.04 | 118.48 | +0 +3 +27 | +39.18 |
+| carry book | 13 | 10/13 | +77.20 | +5.94 | -10.09 | +34.29 | 20.85 | +4 +3 +2 | +0.97 |
+| exp spread3 | 13 | 10/13 | +47.40 | +3.65 | -6.76 | +12.00 | 16.85 | +3 +5 +7 | +3.41 |
+| exp fast_switch | 13 | 9/13 | +104.36 | +8.03 | -12.99 | +40.85 | 25.73 | +10 +11 +15 | -3.24 |
+| exp trend_lp | 13 | 9/13 | +100.62 | +7.74 | -15.49 | +37.71 | 126.86 | -11 +7 +27 | +33.54 |
+| SOL allocator | 14 | 9/14 | -10.06 | -0.72 | -23.28 | +24.48 | 90.77 | -1 +3 -8 | -1.40 |
+| attention LP MU | 5 | 3/5 | +36.63 | +7.33 | -8.95 | +42.78 | 49.04 | +0 +3 -9 | +17.06 |
 | vault | 5 | 3/5 | +17.10 | +3.42 | -3.80 | +16.83 | 3.89 | +3 +2 -1 | +0.44 |
-| attention LP BTC | 5 | 3/5 | -26.74 | -5.35 | -19.32 | +7.56 | 56.42 | +8 +3 -18 | -3.49 |
-| attention LP SKHY | 5 | 3/5 | -37.60 | -7.52 | -27.29 | +4.02 | 43.59 | +0 +0 -15 | -15.04 |
-| wallet | 7 | 4/7 | +41.10 | +5.87 | -15.97 | +29.74 | 28.36 | -1 +5 +13 | +8.76 |
-| wallet_signals | 7 | 4/7 | +28.13 | +4.02 | -19.73 | +25.71 | 33.54 | -1 +3 +13 | +7.09 |
-| exp unhedged | 13 | 7/13 | +157.53 | +12.12 | -45.54 | +81.30 | 181.39 | +1 +1 +29 | +23.55 |
-| coin books (real) | 13 | 7/13 | +25.38 | +1.95 | -33.06 | +30.50 | 129.36 | +17 +4 -20 | -228.92 |
-| bad-news shorts | 13 | 7/13 | +17.25 | +1.33 | -17.93 | +20.55 | 58.63 | +0 +0 +3 | +1.02 |
-| runner book | 15 | 7/15 | -45.73 | -3.05 | -37.53 | +19.44 | 196.83 | -4 +0 -28 | +3.01 |
-| attention LP ZEC | 13 | 6/13 | -43.32 | -3.33 | -64.67 | +120.99 | 290.21 | +1 +4 -65 | -13.06 |
+| attention LP BTC | 5 | 3/5 | -26.74 | -5.35 | -19.32 | +7.56 | 56.42 | +8 +3 -18 | -7.57 |
+| attention LP SKHY | 5 | 3/5 | -37.60 | -7.52 | -27.29 | +4.02 | 43.59 | +0 +0 -15 | -15.02 |
+| wallet | 7 | 4/7 | +41.10 | +5.87 | -15.97 | +29.74 | 28.36 | -1 +5 +13 | +16.56 |
+| wallet_signals | 7 | 4/7 | +28.13 | +4.02 | -19.73 | +25.71 | 33.54 | -1 +3 +13 | +15.21 |
+| exp unhedged | 13 | 7/13 | +157.53 | +12.12 | -45.54 | +81.30 | 181.39 | +1 +1 +29 | +44.80 |
+| coin books (real) | 13 | 7/13 | +25.38 | +1.95 | -33.06 | +30.50 | 129.36 | +17 +4 -20 | +2.37 |
+| bad-news shorts | 13 | 7/13 | +17.25 | +1.33 | -17.93 | +20.55 | 58.63 | +0 +0 +3 | -3.81 |
+| runner book | 15 | 7/15 | -45.73 | -3.05 | -37.53 | +19.44 | 196.83 | -4 +0 -28 | +29.45 |
+| attention LP ZEC | 13 | 6/13 | -43.32 | -3.33 | -64.67 | +120.99 | 290.21 | +1 +4 -65 | -13.80 |
 | operator 5-min farm | 13 | 6/13 | -59.59 | -4.58 | -42.45 | +9.72 | 107.72 | -3 +4 +1 | +0.00 |
 | fast farm (research) | 13 | 6/13 | -113.14 | -8.70 | -64.63 | +6.48 | 159.67 | -6 +6 +2 | +0.00 |
-| attention LP HYPE | 5 | 2/5 | -10.35 | -2.07 | -22.39 | +17.90 | 57.55 | -7 +18 -2 | +8.48 |
-| playbook BTC cycle + trend | 5 | 2/5 | -16.83 | -3.37 | -11.13 | +3.85 | 37.45 | +4 +1 -11 | -2.44 |
-| playbook BTC trend 1.5x | 5 | 2/5 | -16.83 | -3.37 | -11.13 | +3.85 | 37.45 | +4 +1 -11 | -2.44 |
-| exp unhedged_park | 10 | 4/10 | -61.61 | -6.16 | -44.18 | +27.84 | 175.33 | +0 -0 +26 | +21.00 |
-| playbook BTC hold | 5 | 2/5 | -51.32 | -10.26 | -33.61 | +11.30 | 112.86 | +11 +4 -34 | -7.29 |
-| operator (all) | 13 | 4/13 | -134.40 | -10.34 | -49.10 | +19.49 | 219.88 | -2 +3 +7 | +1.82 |
+| attention LP HYPE | 5 | 2/5 | -10.35 | -2.07 | -22.39 | +17.90 | 57.55 | -7 +18 -2 | +28.30 |
+| playbook BTC cycle + trend | 5 | 2/5 | -16.83 | -3.37 | -11.13 | +3.85 | 37.45 | +4 +1 -11 | -5.44 |
+| playbook BTC trend 1.5x | 5 | 2/5 | -16.83 | -3.37 | -11.13 | +3.85 | 37.45 | +4 +1 -11 | -5.44 |
+| exp unhedged_park | 10 | 4/10 | -61.61 | -6.16 | -44.18 | +27.84 | 175.33 | +0 -0 +26 | +39.94 |
+| playbook BTC hold | 5 | 2/5 | -51.32 | -10.26 | -33.61 | +11.30 | 112.86 | +11 +4 -34 | -16.32 |
+| operator (all) | 13 | 4/13 | -134.40 | -10.34 | -49.10 | +19.49 | 219.88 | -2 +3 +7 | +0.90 |
 | short-term trader (real) | 13 | 4/13 | -258.01 | -19.85 | -97.59 | +45.04 | 465.57 | +32 -73 -7 | +0.00 |
-| pump shorts | 14 | 3/14 | -34.00 | -2.43 | -25.29 | +7.22 | 90.42 | +5 +7 -0 | +2.78 |
-| playbook SOL cycle + trend | 5 | 1/5 | -24.66 | -4.93 | -14.74 | +2.70 | 44.12 | -1 +3 -7 | -2.86 |
-| playbook SOL trend 1.5x | 5 | 1/5 | -24.66 | -4.93 | -14.74 | +2.70 | 44.12 | -1 +3 -7 | -2.86 |
-| attention LP SOL | 5 | 1/5 | -37.58 | -7.52 | -23.67 | +4.15 | 66.23 | -1 +4 -12 | -3.54 |
-| playbook SOL hold | 5 | 1/5 | -75.33 | -15.07 | -44.36 | +7.79 | 133.12 | -4 +8 -22 | -8.57 |
+| pump shorts | 14 | 3/14 | -34.00 | -2.43 | -25.29 | +7.22 | 90.42 | +5 +7 -0 | +0.83 |
+| playbook SOL cycle + trend | 5 | 1/5 | -24.66 | -4.93 | -14.74 | +2.70 | 44.12 | -1 +3 -7 | -0.99 |
+| playbook SOL trend 1.5x | 5 | 1/5 | -24.66 | -4.93 | -14.74 | +2.70 | 44.12 | -1 +3 -7 | -0.99 |
+| attention LP SOL | 5 | 1/5 | -37.58 | -7.52 | -23.67 | +4.15 | 66.23 | -1 +4 -12 | -0.86 |
+| playbook SOL hold | 5 | 1/5 | -75.33 | -15.07 | -44.36 | +7.79 | 133.12 | -4 +8 -22 | -3.40 |
 
-Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -35.44, 12-11 +37.81, 12-12 +49.42, 12-13 -69.11, 12-14 -27.25, 12-15 -1.46, 12-16 -228.92. Green 7/15 full days.
+Real money together (coin books + short-term trader, net of deposits): 12-01 +1.14, 12-02 -97.51, 12-03 +43.84, 12-04 -59.06, 12-05 -41.67, 12-06 +23.03, 12-07 +5.21, 12-08 -79.23, 12-09 +17.34, 12-10 -35.44, 12-11 +37.81, 12-12 +49.42, 12-13 -69.11, 12-14 -27.25, 12-15 -1.46, 12-16 +2.37. Green 7/15 full days.
 
 Choosing books each day from their record before that day (walk-forward from 2026-12-02, $1,000, 0.4% per $ moved):
 
@@ -143,17 +143,17 @@ Choosing books each day from their record before that day (walk-forward from 202
 
 ## LONG-TERM: coin books
 
-**Total $1,806.32** from $2,008 (7 coin books by weight, incl. $750 weekly deposits), avg **$-14.22/day** over 14.2 days. Lending rate 3.17%. Reversal stages fired: 1/3 (cap 2026-12-04).
+**Total $2,037.61** from $2,008 (7 coin books by weight, incl. $750 weekly deposits), avg **$+2.04/day** over 14.6 days. Lending rate 3.17%. Reversal stages fired: 1/3 (cap 2026-12-04).
 
 | Coin | Value | vs bought at start | Price (start) | Holdings | Reserve | Ladder levels (filled ✓) |
 |---|---|---|---|---|---|---|
-| SOL | $672.19 | $0.00 | $? ($73.30) | 3.108 hedged 67%; 1.016 unhedged (cost $61) | $444.14 | ✓67.66, 50.00, 40.00, 25.85 |
-| NEET | $245.65 | $0.00 | $? ($0.02299) | 2729 unhedged (cost $53) | $245.65 | ✓0.0217, 0.01756, 0.01092* |
-| ZEC | $256.05 | $0.00 | $? ($850.15) | 0.09024 hedged 67%; 0.02806 unhedged (cost $23) | $181.41 | ✓773.10, 536.88, 480.51 |
-| USELESS | $171.65 | $0.00 | $? ($0.09449) | 474.7 unhedged (cost $35) | $171.65 | ✓0.08348, 0.06273, 0.04488* |
-| PUMP | $185.07 | $0.00 | $? ($0.00294) | 1.808e+04 hedged 67%; 6540 unhedged (cost $15) | $128.80 | ✓0.002613, 0.001883, 0.001671 |
-| JUP | $182.50 | $0.00 | $? ($0.2437) | 209.7 hedged 67%; 77.53 unhedged (cost $15) | $128.80 | ✓0.2048, 0.1662, 0.1371 |
-| STONK | $93.21 | $0.00 | $? ($0.06103) | 772.2 unhedged (cost $35) | $93.21 | ✓0.0534*, 0.04272*, 0.02899* |
+| SOL | $728.82 | $544.81 | $55.27 ($73.30) | 3.108 hedged 67%; 1.016 unhedged (cost $61) | $444.35 | ✓67.66, 50.00 (-10%), 40.00 (-28%), 25.85 (-53%) |
+| NEET | $296.69 | $231.35 | $0.01866 ($0.02299) | 2729 unhedged (cost $53) | $245.76 | ✓0.0217, 0.01756 (-6%), 0.01092* (-41%) |
+| ZEC | $273.43 | $206.98 | $617.34 ($850.15) | 0.09024 hedged 67%; 0.02806 unhedged (cost $23) | $181.49 | ✓773.10, 536.88 (-13%), 480.51 (-22%) |
+| USELESS | $209.59 | $166.68 | $0.07973 ($0.09449) | 474.7 unhedged (cost $35) | $171.73 | ✓0.08348, 0.06273 (-21%), 0.04488* (-44%) |
+| PUMP | $200.29 | $155.81 | $0.002319 ($0.00294) | 1.808e+04 hedged 67%; 6540 unhedged (cost $15) | $128.86 | ✓0.002613, 0.001883 (-19%), 0.001671 (-28%) |
+| JUP | $196.49 | $146.15 | $0.1803 ($0.2437) | 209.7 hedged 67%; 77.53 unhedged (cost $15) | $128.86 | ✓0.2048, 0.1662 (-8%), 0.1371 (-24%) |
+| STONK | $132.29 | $101.52 | $0.05056 ($0.06103) | 772.2 unhedged (cost $35) | $93.25 | ✓0.0534*, 0.04272* (-16%), 0.02899* (-43%) |
 
 'vs bought at start' = value if the whole $1,000 had bought the coin on day 1. * = no trading history at that level. Alts' level i also fires when SOL touches SOL's level i.
 
@@ -172,7 +172,7 @@ Choosing books each day from their record before that day (walk-forward from 202
 
 ## LONG-TERM: SOL daily allocator (paper, next to the live SOL book)
 
-**$985.05** from $1,000 (paper, started 2026-12-01); the live SOL book is $672.19. Now: spot 32%, hedge 41%, lend 27%.
+**$986.47** from $1,000 (paper, started 2026-12-01); the live SOL book is $728.82. Now: spot 32%, hedge 41%, lend 27%.
 Rule: 100% staked SOL while SOL is above both its 50-day and 200-day averages; otherwise the live plan mix (longterm_allocator.py: beat the live rule in 32/54 start dates since 2018, median +4.6%).
 
 | Day | Decision | Why | Fear/greed | Attention | News volume | News tone |
@@ -193,12 +193,12 @@ Forward test of the backtested bull-preparation rules (paper, $1,000 each, since
 
 | Book | Value | vs hold | Now holding | Phase |
 |---|---|---|---|---|
-| BTC cycle + trend | $973.88 | +53.10 | spot 32%, hedge 41%, lend 27% | capitulation |
-| BTC trend 1.5x | $973.88 | +53.10 | spot 32%, hedge 41%, lend 27% | capitulation |
-| BTC hold | $920.78 | +0.00 | spot 100% | capitulation |
-| SOL cycle + trend | $970.55 | +60.22 | spot 33%, hedge 40%, lend 27% | capitulation |
-| SOL trend 1.5x | $970.55 | +60.22 | spot 33%, hedge 40%, lend 27% | capitulation |
-| SOL hold | $910.33 | +0.00 | spot 100% | capitulation |
+| BTC cycle + trend | $970.88 | +59.13 | spot 31%, hedge 41%, lend 27% | capitulation |
+| BTC trend 1.5x | $970.88 | +59.13 | spot 31%, hedge 41%, lend 27% | capitulation |
+| BTC hold | $911.75 | +0.00 | spot 100% | capitulation |
+| SOL cycle + trend | $972.43 | +56.93 | spot 33%, hedge 40%, lend 27% | capitulation |
+| SOL trend 1.5x | $972.43 | +56.93 | spot 33%, hedge 40%, lend 27% | capitulation |
+| SOL hold | $915.50 | +0.00 | spot 100% | capitulation |
 
 ## LONG-TERM: narrative coins to watch (like NEET)
 
@@ -206,16 +206,16 @@ Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real vol
 
 | Coin | Age | Market cap | Holders (30d) | Comebacks | vs SOL 90d / 180d / since launch | Worst drop vs SOL's (180d) | Attention now |
 |---|---|---|---|---|---|---|---|
-| RAY | 922d | $283,352,970 | 266,643 (-) | 2 | +31% / +123% / +96% | 1.04x | 0.0x volume, below 7d avg, holders -0.1% |
+| RAY | 922d | $283,352,970 | 266,643 (-) | 2 | +31% / +123% / +96% | 1.04x | 0.3x volume, below 7d avg, holders -0.1% |
 
 ## LONG-TERM: operator (farms fees where the attention is, trades support/resistance zones, lends only parked profit; paper)
 
-**$863.27** from $1,000 (-136.73, -9.77/day; target +$1/day, stretch +$50/day). Parked profit $17.47; idle cash $0.00.
+**$862.35** from $1,000 (-137.65, -9.52/day; target +$1/day, stretch +$50/day). Parked profit $17.47; idle cash $0.00.
 
 - Attention farm (every 5 min in the live trader): $630.90 from $694.19 (-63.29) in SOL-HYPE (-0.5%)
-- Fee farm (hedged): $87.19 in ANT-USDC (+8.3%), ANT-SOL (+1.1%)
-- Zone trades: short SOL 65.208 -> 55.023 (stop 69.4465, target 49.854): broke support 69.088 (held a day ago)
-- Lead story: 'nvidia' (score 28) -> pool NVDA-USDC
+- Fee farm (hedged): $87.23 in ANT-USDC (+8.4%), ANT-SOL (+1.2%)
+- Zone trades: short SOL 65.208 -> 55.349 (stop 69.4465, target 49.854): broke support 69.088 (held a day ago)
+- Lead story: 'anthropic' (score 30) -> pool ANT-USDC
 - Trend longs and rotation shorts PAUSED (owner 12-08); open ones run to their stop/target
 - Trend / rotation positions: none
 - Closed zone trades: 15, won 3, total $-93.48
@@ -229,11 +229,11 @@ Coins like NEET: 9+ months old, 2+ comebacks of +100% off a 30-day low, real vol
 | 2026-12-13 | $+0.59 | no |
 | 2026-12-14 | $+5.23 | yes |
 | 2026-12-15 | $+1.17 | yes |
-| 2026-12-16 | $+1.82 | yes |
+| 2026-12-16 | $+0.90 | no |
 
 ## LONG-TERM: carry book ($1/day target without price risk: best hedged pool or lending, paper)
 
-**$1,077.65** from $1,000 (+77.65 over 14.0 days, +5.55/day; target +$1.00/day, never down). Now: ANT-USDC LP + hedge (fees $6.86, funding $-0.43, expected 263% APR).
+**$1,078.11** from $1,000 (+78.11 over 14.5 days, +5.40/day; target +$1.00/day, never down). Now: ANT-USDC LP + hedge (fees $7.52, funding $-0.50, expected 263% APR).
 Rule: hold the market-neutral pool (fees + funding - hedging loss) that pays most among legitimate-business pools with a perp hedge, else USDC lending; switch at +30 points APR (out of a held pool: repaid within 2 days and the same leader 2 hours running); safety exit at -0.5%.
 
 | Day | P&L | Target met |
@@ -244,56 +244,56 @@ Rule: hold the market-neutral pool (fees + funding - hedging loss) that pays mos
 | 2026-12-13 | $+2.67 | yes |
 | 2026-12-14 | $+2.03 | yes |
 | 2026-12-15 | $+1.89 | yes |
-| 2026-12-16 | $+0.50 | no |
+| 2026-12-16 | $+0.97 | no |
 
 Best candidates now:
 
 | Pool | Expected net APR | Fees | Funding | Hedging loss | TVL |
 |---|---|---|---|---|---|
-| ANT-SOL | 129% | 181% | -32% | -17% | $349,975 |
-| HYPE-USDC | 80% | 84% | +5% | -8% | $1,188,815 |
-| ANT-USDC | 64% | 116% | -38% | -12% | $483,963 |
-| SOL-HYPE | 64% | 59% | +11% | -5% | $427,128 |
-| SOL-USDC | 63% | 68% | +5% | -9% | $2,391,771 |
+| HYPE-USDC | 100% | 106% | +4% | -8% | $1,209,559 |
+| SOL-HYPE | 84% | 81% | +9% | -5% | $303,267 |
+| ANT-USDC | 82% | 107% | -12% | -12% | $397,144 |
+| SOL-USDC | 48% | 53% | +5% | -9% | $2,333,220 |
+| cbBTC-USDC | 40% | 49% | +1% | -9% | $1,274,485 |
 
 ## LONG-TERM: wallet ($1,000 spread daily across the avenues that are working; paper)
 
-**wallet: $1,052.35** from $1,000 (+52.35, +6.72/day over 7.8 days); banked $38.97; moving fees so far $4.87. Split = 7-day record only (control).
+**wallet: $1,060.15** from $1,000 (+60.15, +7.29/day over 8.3 days); banked $38.98; moving fees so far $4.87. Split = 7-day record only (control).
 
 | Avenue | Share | $ in it | Avg day (last 7) | Trend signal |
 |---|---|---|---|---|
-| unhedged | 32% | $320.73 | +16.40 per $1,000 |  |
-| trend_lp | 28% | $280.62 | +14.35 per $1,000 |  |
-| fast_switch | 20% | $202.81 | +10.37 per $1,000 |  |
-| carry book | 12% | $123.69 | +6.33 per $1,000 |  |
-| spread3 | 7% | $66.29 | +4.37 per $1,000 |  |
+| unhedged | 32% | $326.48 | +16.40 per $1,000 |  |
+| trend_lp | 28% | $283.40 | +14.35 per $1,000 |  |
+| fast_switch | 20% | $201.99 | +10.37 per $1,000 |  |
+| carry book | 12% | $123.74 | +6.33 per $1,000 |  |
+| spread3 | 6% | $66.33 | +4.37 per $1,000 |  |
 | lending | 2% | $19.23 | | |
 Days: 12-09 +13.37, 12-10 -17.58, 12-11 +34.10, 12-12 +0.82, 12-13 +3.55, 12-14 +12.65, 12-15 +13.43
 - 2026-12-14 wallet re-split: fast_switch 29%, carry book 24%, unhedged 20%, trend_lp 16%, spread3 7%, lending 4%; moved $177 (fees $0.71); banked $1.77
 - 2026-12-15 wallet re-split: fast_switch 29%, trend_lp 22%, unhedged 21%, carry book 18%, spread3 7%, lending 4%; moved $63 (fees $0.25); banked $6.33
 - 2026-12-16 wallet re-split: unhedged 32%, trend_lp 28%, fast_switch 20%, carry book 12%, spread3 7%, lending 2%; moved $162 (fees $0.65); banked $6.72
 
-**wallet_signals: $1,036.71** from $1,000 (+36.71, +4.72/day over 7.8 days); banked $33.66; moving fees so far $13.25. Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics).
+**wallet_signals: $1,044.83** from $1,000 (+44.83, +5.43/day over 8.3 days); banked $33.66; moving fees so far $13.25. Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics).
 
 | Avenue | Share | $ in it | Avg day (last 7) | Trend signal |
 |---|---|---|---|---|
-| trend_lp | 39% | $395.25 | +14.35 per $1,000 | 2.43x: NVDA-USDC trading 1.9x its 24h pace, story score 28 |
-| unhedged | 27% | $268.65 | +16.40 per $1,000 | 0.70x: ANT-SOL trading 0.6x its 24h pace, story score 24 |
-| fast_switch | 17% | $169.88 | +10.37 per $1,000 | 0.70x: ANT-SOL trading 0.6x its 24h pace, story score 24 |
-| carry book | 9% | $92.05 | +6.33 per $1,000 | 0.62x: ANT-USDC trading 0.2x its 24h pace, story score 24 |
-| spread3 | 8% | $77.21 | +4.37 per $1,000 | 0.61x: ANT-USDC trading 0.2x its 24h pace, story score 24; ANT-SOL trading 0.6x its 24h pace, story score 24; SOL-HYPE trading 0.3x its 24h pace |
+| trend_lp | 39% | $399.17 | +14.35 per $1,000 | 0.75x: in cash |
+| unhedged | 27% | $273.47 | +16.40 per $1,000 | 0.62x: ANT-USDC trading 0.2x its 24h pace, story score 30 |
+| fast_switch | 17% | $169.20 | +10.37 per $1,000 | 0.81x: HYPE-USDC trading 0.8x its 24h pace |
+| carry book | 9% | $92.09 | +6.33 per $1,000 | 0.62x: ANT-USDC trading 0.2x its 24h pace, story score 30 |
+| spread3 | 8% | $77.25 | +4.37 per $1,000 | 0.66x: ANT-USDC trading 0.2x its 24h pace, story score 30; ANT-SOL trading 0.2x its 24h pace, story score 30; SOL-HYPE trading 0.7x its 24h pace |
 | lending | -0% | $-0.00 | | |
 Days: 12-09 +11.41, 12-10 -20.80, 12-11 +29.41, 12-12 +0.06, 12-13 +2.35, 12-14 +12.50, 12-15 +11.57
 - 2026-12-14 wallet_signals re-split: fast_switch 37%, carry book 22%, unhedged 18%, trend_lp 14%, spread3 8%, lending 1%; moved $208 (fees $0.83); banked $1.17
 - 2026-12-15 wallet_signals re-split: fast_switch 23%, trend_lp 19%, unhedged 18%, carry book 15%, fast farm 10%, spread3 8%, lending 6%; moved $199 (fees $0.80); banked $6.25
 - 2026-12-16 wallet_signals re-split: trend_lp 39%, unhedged 27%, fast_switch 17%, carry book 9%, spread3 8%; moved $282 (fees $1.13); banked $5.79
 
-**vault: $1,016.64** from $1,000 (+16.64, +2.84/day over 5.9 days); banked $12.03; moving fees so far $6.07. Split = the 2 hedged avenues with the most green days, 50% each (12-10).
+**vault: $1,016.74** from $1,000 (+16.74, +2.64/day over 6.3 days); banked $12.04; moving fees so far $6.07. Split = the 2 hedged avenues with the most green days, 50% each (12-10).
 
 | Avenue | Share | $ in it | Avg day (last 7) | Trend signal |
 |---|---|---|---|---|
 | MU hedged LP | 50% | $503.18 | +2.11 per $1,000 |  |
-| ANT2 hedged LP | 50% | $501.42 | +1.95 per $1,000 |  |
+| ANT2 hedged LP | 50% | $501.52 | +1.95 per $1,000 |  |
 | lending | -0% | $-0.00 | | |
 Days: 12-10 -1.35, 12-11 +17.93, 12-12 +2.36, 12-13 +2.22, 12-14 +1.12, 12-15 +0.44
 - 2026-12-14 vault re-split: MU hedged LP 50%, ZEC hedged LP 49%, lending 1%; moved $511 (fees $2.04); banked $1.11
@@ -306,12 +306,12 @@ One wallet spread across the avenues that are working (owner 12-08): daily re-sp
 
 | Variant | Value | Per day | Days at +$1 | Holding |
 |---|---|---|---|---|
-| spread3 | $1,049.21 | +3.52 | 10/15 | ANT-USDC, ANT-SOL, SOL-HYPE |
-| fast_switch | $1,105.03 | +7.50 | 11/15 | ANT-SOL |
-| unhedged | $1,184.27 | +13.16 | 7/15 | ANT-SOL |
-| trend_lp | $1,125.97 | +9.00 | 10/15 | NVDA-USDC |
-| unhedged_park | $1,055.87 | +3.99 | 8/15 | ANT-SOL |
-| unhedged_multi | $1,090.34 | +12.05 | 7/9 | ANT-USDC (+3.2%, story 23.7/23.7, pool 4h/24h 0.17, SOL 4h/24h 0.64), HYPE-USDC (+1.3%, story 0/0, pool 4h/24h 0.47, SOL 4h/24h 0.64), SOL-USDC (-0.5%, story 0/0, pool 4h/24h 0.64, SOL 4h/24h 0.64) |
+| spread3 | $1,049.70 | +3.44 | 10/15 | ANT-USDC, ANT-SOL, SOL-HYPE |
+| fast_switch | $1,100.56 | +6.95 | 10/15 | HYPE-USDC |
+| unhedged | $1,205.52 | +14.21 | 7/15 | ANT-USDC |
+| trend_lp | $1,137.12 | +9.48 | 10/15 | lending |
+| unhedged_park | $1,074.82 | +5.17 | 8/15 | ANT-USDC |
+| unhedged_multi | $1,106.53 | +13.39 | 7/9 | ANT-USDC (+4.9%, story 29.6/29.6, pool 4h/24h 0.16, SOL 4h/24h 0.64), HYPE-USDC (+3.3%, story 0/0, pool 4h/24h 0.81, SOL 4h/24h 0.64), SOL-USDC (-0.1%, story 0/0, pool 4h/24h 0.64, SOL 4h/24h 0.64) |
 
 spread3: hedged, best 3 pools. fast_switch: hedged, switches at +15 pts, no safety exit. unhedged: top-fee business pool, price risk kept, -10% exit, takes profit at +3% once the story and trading fade (or locks it if half the gain is given back). trend_lp: unhedged, only pools whose fees are still rising. unhedged_multi (owner 12-08): up to 4 attention pools at once (one per token, >= 50% APR, trading not fading), shares by fee pace (max 50% each); a pool leaves only as a loser (unhedged exits), its cash goes to a new trending pool or the held ones. unhedged_park (owner 12-05): copy of unhedged from 12-05; when it is all cash, the cash follows the paper book with the most gain over 24h (one book a day), out to lending as soon as it gives back any gain (profit lock) or is down 1%.
 
@@ -321,51 +321,51 @@ Earn pool fees on an asset while attention and volume are high (paper, $1,000 pe
 
 | Asset | Since | Price | LP | LP + hedge | Spot | Fees earned | Volume/TVL 24h |
 |---|---|---|---|---|---|---|---|
-| ANT | 12-01 20:00 | $111.97 -> $130.04 | $1,172.73 | $1,071.38 | $1,161.40 | $76.53 / $74.61 (funding $-2.00) | 2.7x |
-| BRK.Bx | 12-02 01:00 | $570.37 -> $474.14 | $1,029.43 (out) | no perp | $831.28 | $80.26 / $0.00 (funding $+0.00) | 0.0x |
-| ZEC | 12-02 01:00 | $810.04 -> $617.30 | $947.17 | $1,074.23 | $762.06 | $85.06 / $84.37 (funding $+1.41) | 1.3x |
-| SOL | 12-10 04:00 | $60.96 -> $54.99 | $955.22 | $1,005.15 | $902.17 | $5.53 / $5.67 (funding $+0.26) | 2.1x |
-| BTC | 12-10 04:00 | $48958.66 -> $44424.70 | $959.29 | $1,006.24 | $907.39 | $6.92 / $7.05 (funding $+0.32) | 5.6x |
-| HYPE | 12-10 04:00 | $63.21 -> $61.47 | $996.01 | $1,010.11 | $972.42 | $9.87 / $10.03 (funding $+0.55) | 2.7x |
-| SKHY | 12-10 05:00 | $132.04 -> $116.24 | $939.81 (out) | $1,003.96 (out) | $880.30 | $5.26 / $5.33 (funding $-0.21) | 0.3x |
-| MU | 12-10 05:00 | $724.32 -> $740.42 | $1,028.07 | $1,018.83 | $1,022.22 | $20.06 / $19.78 (funding $+0.33) | 1.4x |
-| ANT2 | 12-10 05:00 | $119.47 -> $130.04 | $1,065.49 | $1,013.01 | $1,088.49 | $13.61 / $13.52 (funding $-1.13) | 1.2x |
+| ANT | 12-01 20:00 | $111.97 -> $134.66 | $1,193.79 | $1,071.51 | $1,202.66 | $76.94 / $74.99 (funding $-2.09) | 2.4x |
+| BRK.Bx | 12-02 01:00 | $570.37 -> $477.37 | $1,029.45 (out) | no perp | $836.95 | $80.26 / $0.00 (funding $+0.00) | 0.0x |
+| ZEC | 12-02 01:00 | $810.04 -> $616.07 | $946.43 | $1,074.50 | $760.54 | $85.26 / $84.60 (funding $+1.45) | 0.9x |
+| SOL | 12-10 04:00 | $60.96 -> $55.27 | $957.90 | $1,005.50 | $906.69 | $5.82 / $5.98 (funding $+0.30) | 1.7x |
+| BTC | 12-10 04:00 | $48958.66 -> $44017.95 | $955.21 | $1,006.55 | $899.08 | $7.24 / $7.39 (funding $+0.33) | 3.9x |
+| HYPE | 12-10 04:00 | $63.21 -> $63.85 | $1,015.83 | $1,010.31 | $1,010.04 | $10.60 / $10.78 (funding $+0.58) | 2.0x |
+| SKHY | 12-10 05:00 | $132.04 -> $121.93 | $939.83 (out) | $1,003.99 (out) | $923.41 | $5.26 / $5.33 (funding $-0.21) | 0.3x |
+| MU | 12-10 05:00 | $724.32 -> $769.06 | $1,047.92 | $1,018.82 | $1,061.77 | $20.22 / $19.93 (funding $+0.36) | 1.3x |
+| ANT2 | 12-10 05:00 | $119.47 -> $133.99 | $1,081.97 | $1,013.21 | $1,121.55 | $14.03 / $13.92 (funding $-1.21) | 1.1x |
 
 ## SHORT-TERM: runner book (paper): trending legit coins with organic buying; profits banked and fed to the long-term books
 
-**$795.77** from $1,000: working $743.94, in positions $40.68, **banked in USDC $11.15**, fed into the long-term books so far $157.77, avg $-3.02/day.
+**$822.20** from $1,000: working $768.94, in positions $33.61, **banked in USDC $19.66**, fed into the long-term books so far $157.77, avg $-1.26/day.
 Closed trades 35, won 15 (43%), total P&L $-37.18.
-Rules: legit coins with organic buy/sell >= 1.15 in 1h and 6h (>= 1 in 24h), price rising this hour, not up >50% in 24h, on >= 2 trending/social/news sources. Exit: -20% stop; half at +25% (stop -> entry), rest at +50%; 72h max. Banked profit feeds the long-term books every 7 days. New buys only in a hot market: SOL $55.03 vs 20-day avg $63.92 (DOWN); memecoins trending in 48h: 0 (none). Now: 10 coins pass the legitimacy checks, 2 with consistent buy pressure.
+Rules: legit coins with organic buy/sell >= 1.15 in 1h and 6h (>= 1 in 24h), price rising this hour, not up >50% in 24h, on >= 2 trending/social/news sources. Exit: -20% stop; half at +25% (stop -> entry), rest at +50%; 72h max. Banked profit feeds the long-term books every 7 days. New buys only in a hot market: SOL $55.33 vs 20-day avg $63.56 (DOWN); memecoins trending in 48h: 1 (FARTCOIN). Now: 12 coins pass the legitimacy checks, 5 with consistent buy pressure.
 
 | Holding | Type | Bought | $ | Why |
 |---|---|---|---|---|
-| SI-01 | narrative | 12-15 03:00 | $50 | topic 'viral X post' |
+| SI-01 | narrative | 12-15 03:00 | $25 | topic 'viral X post' |
 
-**Today's topics** (news, Telegram, Google Trends, CoinGecko, X via J7): nvidia (4chan /biz/, apewisdom, gaming news); anthropic (4chan /biz/, google trends, hacker news); jensen huang (bluesky, gaming news, google news); alex pretti (entertainment news, google news, lemmy); doomsday (gaming news, google news, google trends); openai (gaming news, google news, hacker news); marvel (gaming news, google news, google trends); avengers doomsday (bluesky, entertainment news, gaming news); zcash (coinmarketcap search, news, telegram); trump (4chan /biz/, google news, telegram)
+**Today's topics** (news, Telegram, Google Trends, CoinGecko, X via J7): anthropic (4chan /biz/, hacker news, news); nvidia (4chan /biz/, apewisdom, gaming news); jensen huang (bluesky, entertainment news, gaming news); alex pretti (entertainment news, google news, lemmy); openai (gaming news, hacker news, polymarket); border patrol (bluesky, google news, lemmy); avengers doomsday (bluesky, entertainment news, gaming news); quantum (4chan /biz/, news, telegram); trump (4chan /biz/, google news, telegram); gta 6 (gaming news, google news, google trends)
 
-Coins themed on those topics: 144 found, 0 pass the organic / safety checks for new coins. Narrative sleeve: up to 5 x $50, -25% stop, half at +25%, rest at +50%, 24h max.
+Coins themed on those topics: 181 found, 1 pass the organic / safety checks for new coins: ZEC ('zcash', 10243h old, 154875 holders, buy/sell 1.87) Narrative sleeve: up to 5 x $50, -25% stop, half at +25%, rest at +50%, 24h max.
 
 | Top organic flow now | buy/sell 1h | 6h | 24h | attention |
 |---|---|---|---|---|
-| Pnut | 4.19 | 2.07 | 2.26 | 3 |
-| USELESS | 1.78 | 2.23 | 1.53 | 0 |
-| SI | 0.93 | 4.71 | 1.56 | 0 |
-| STONK | 2.44 | 0.70 | 1.42 | 0 |
-| JUP | 1.62 | 0.84 | 0.84 | 0 |
-| CATE | 1.11 | 1.34 | 1.01 | 0 |
-| CLAUDIA | 1.44 | 0.89 | 0.86 | 2 |
-| POPCAT | 0.66 | 0.67 | 1.85 | 0 |
+| TROLL | 6.65 | 4.92 | 1.71 | 0 |
+| USELESS | 3.64 | 8.88 | 2.34 | 0 |
+| Pnut | 1.62 | 1.56 | 2.12 | 2 |
+| SI | 1.49 | 1.91 | 1.89 | 0 |
+| Fartcoin | 1.17 | 2.63 | 1.58 | 0 |
+| STONK | 1.42 | 0.80 | 0.93 | 0 |
+| AgenC | 1.07 | 1.08 | 1.08 | 2 |
+| CLAUDIA | 0.85 | 1.25 | 1.14 | 2 |
 
 | Most attention now (any token) | score | news | Telegram | trending lists |
 |---|---|---|---|---|
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 24h, geckoterminal 6h |
-| Pnut | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 3 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| CLAUDIA | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| Pnut | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
+| None | 2 | 0 | 0 | geckoterminal 1h, geckoterminal 6h |
 
 Backtest (runner_portfolio.py / runner_regime.py, 16 memecoins, 208 days, $1,000): 10 slots with the hot-market filter +$225 (+$1.08/day, 50 trades); without the filter -$3. Losing stretches happen (May-Aug 2026 lost money with every exit rule).
 
@@ -373,12 +373,12 @@ Last trades: CALYPSO stop-loss $-14.70; TA stop at entry $+4.61; LAURA stop-loss
 
 ## SHORT-TERM: bad-news shorts (paper, measuring)
 
-**$518.09** from $500 (paper, measuring). Rule: short $100 at 1x when a corroborated trend-finder topic turns negative and names an asset with a perp (crypto or tokenized stock); stop +8% stocks / +12% crypto, target -10%, 72h.
+**$513.26** from $500 (paper, measuring). Rule: short $100 at 1x when a corroborated trend-finder topic turns negative and names an asset with a perp (crypto or tokenized stock); stop +8% stocks / +12% crypto, target -10%, 72h.
 Closed 11, won 7, P&L $+14.93.
 
-- open: xyz:MSFT short since 12-14 14:00 on 'microsoft': +4.2%
-- open: xyz:AAPL short since 12-14 20:00 on 'apple': +1.3%
-- open: xyz:ANT short since 12-14 20:00 on 'anthropic': -2.3%
+- open: xyz:MSFT short since 12-14 14:00 on 'microsoft': +3.3%
+- open: xyz:AAPL short since 12-14 20:00 on 'apple': +0.7%
+- open: xyz:ANT short since 12-14 20:00 on 'anthropic': -5.6%
 - xyz:COIN on 'coinbase': stop +8%, $-8.67
 - BTC on 'bitcoin': 72h limit, $-4.74
 - xyz:COIN on 'coinbase': stop +8%, $-11.60
@@ -390,12 +390,12 @@ Closed 11, won 7, P&L $+14.93.
 
 ## SHORT-TERM: pump-short sleeve (paper): short meme perps after a pump starts to fade
 
-**$469.59** from $500 (paper). Rule: after a +50% pump in 72h, short at 1x once it closes 15% below its top; stop +25%, target -50%, 7 days max (short_pumps.py: 99 trades, 68% won, +5.3%/trade, worst -29%).
+**$467.64** from $500 (paper). Rule: after a +50% pump in 72h, short at 1x once it closes 15% below its top; stop +25%, target -50%, 7 days max (short_pumps.py: 99 trades, 68% won, +5.3%/trade, worst -29%).
 Closed 3, won 1, P&L $-40.99; banked $9.55.
 
 | Short | Since | Entry | Now | P&L | Funding |
 |---|---|---|---|---|---|
-| INIT | 12-13 18:00 | 0.17728 | 0.15838 | +10.7% | $-0.09 |
+| INIT | 12-13 18:00 | 0.17728 | 0.16184 | +8.7% | $-0.08 |
 - STRK: squeeze stop +25%, $-25.29
 - ZETA: squeeze stop +25%, $-25.25
 - AZTEC: 7-day limit, $+9.55
@@ -437,15 +437,15 @@ One past cycle is a guide, not a forecast. The 2026 hikes are far smaller than 2
 
 ## Bottom watch: 3-stage long-term buying plan
 
-Data as of 2026-12-13. BTC $47,662, -62% from its all-time high. Backtest (2018, 2020, 2022): this plan paid 22-73% above the exact bottom and turned $1k into $4.5-4.9k two years after it.
+Data as of 2026-12-15. BTC $44,323, -64% from its all-time high. Backtest (2018, 2020, 2022): this plan paid 22-73% above the exact bottom and turned $1k into $4.5-4.9k two years after it.
 
 | Stage (1/3 each) | Trigger | Now |
 |---|---|---|
-| 1 Capitulation | MVRV < 1 or funding < -5%/yr (funding fired 10 days before the 2022 bottom; MVRV 5 months early) | MVRV 0.94, funding -7.2%/yr ✅ |
+| 1 Capitulation | MVRV < 1 or funding < -5%/yr (funding fired 10 days before the 2022 bottom; MVRV 5 months early) | MVRV 0.87, funding -7.5%/yr ✅ |
 | 2 Inflation clearly falling | CPI down >1 pt over 6 months (fired 1-65 days after each bottom) | CPI 3.7% ❌ |
-| 3 Trend turns | BTC back above its 200-day average after 30+ days below | $47,662 vs $69,693 ❌ |
+| 3 Trend turns | BTC back above its 200-day average after 30+ days below | $44,323 vs $69,409 ❌ |
 
-Other context: below the 200-week average ($68,599) ✅ - rare, but in 2022 it fired 5 months early.
+Other context: below the 200-week average ($68,632) ✅ - rare, but in 2022 it fired 5 months early.
 Long-term buys only; this is a plan to test on paper, not a prediction.
 
 ## Support map
@@ -503,11 +503,11 @@ Off (plan.json gap_hedge_capital = 0); the equity below is left over from before
 
 | Token | Gap | Lighter | Binance | Bybit | OI | 24h chg | CoinGecko trending | DexScreener boost |
 |---|---|---|---|---|---|---|---|---|
-| USELESS | +114% | +11% | +11% | +11% | $3M | +4.8% | - | - |
-| CC | +67% | +6% | -92% | -27% | $4M | +4.3% | - | - |
-| TRX | +37% | -8% | -4% | -50% | $8M | +0.4% | 10 | - |
-| CASHCAT | +31% | +11% | - | -5% | $7M | +0.0% | - | - |
-| ETHFI | +30% | +11% | +7% | -9% | $8M | +5.7% | - | - |
-| WLD | +22% | -1% | -6% | -75% | $18M | -4.3% | - | - |
-| NEAR | +17% | +11% | +11% | +11% | $64M | +3.6% | 15 | - |
-| PONS | +17% | +11% | +11% | +11% | $7M | +3.8% | - | - |
+| PONS | +131% | +11% | +11% | +11% | $7M | +3.2% | 5 | - |
+| GRAM | +49% | -30% | -3% | +11% | $6M | -3.9% | - | - |
+| CC | +39% | +11% | -39% | +7% | $4M | +1.7% | - | - |
+| KAITO | +38% | +11% | +11% | +11% | $0M | -3.8% | - | - |
+| INJ | +20% | +11% | -5% | +11% | $2M | -0.6% | - | - |
+| TRUMP | +18% | -24% | -3% | +11% | $10M | +8.8% | - | - |
+| UNI | +13% | +11% | +5% | -7% | $14M | -3.1% | - | - |
+| ARB | +12% | -4% | +11% | +10% | $5M | -2.3% | - | - |
