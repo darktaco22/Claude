@@ -1,31 +1,9 @@
 {
- "t": 1797383717,
+ "t": 1797457748,
  "day": "2026-12-16",
- "watch": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
-   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-   "sym": "RAY",
-   "name": "Raydium",
-   "age_d": 922,
-   "mcap": 283352970,
-   "holders": 266643,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 231,
-   "from_high": -0.57,
-   "score": 7.0,
-   "vs_sol_90": 0.31,
-   "vs_sol_180": 1.23,
-   "vs_sol_life": 0.96,
-   "dd_vs_sol": 1.04,
-   "holders_30d": null
-  }
- },
- "checked": 5,
- "streak": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 1
- },
+ "watch": {},
+ "checked": 3,
+ "streak": {},
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
@@ -146,7 +124,7 @@
    ],
    [
     "2026-12-16",
-    63725
+    63867
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
@@ -165,6 +143,18 @@
    [
     "2026-12-16",
     11232
+   ]
+  ],
+  "HgBRWfYxEfvPhtqkaeymCQtHCrKE46qQ43pKe8HCpump": [
+   [
+    "2026-12-16",
+    25881
+   ]
+  ],
+  "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump": [
+   [
+    "2026-12-16",
+    84653
    ]
   ]
  }
