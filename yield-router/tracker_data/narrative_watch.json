@@ -1,9 +1,31 @@
 {
- "t": 1797457748,
- "day": "2026-12-16",
- "watch": {},
+ "t": 1797542288,
+ "day": "2026-12-17",
+ "watch": {
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "sym": "USELESS",
+   "name": "USELESS COIN",
+   "age_d": 586,
+   "mcap": 96640147,
+   "holders": 71747,
+   "comebacks": 3,
+   "survived": false,
+   "steady": 1.0,
+   "days": 231,
+   "from_high": -0.72,
+   "score": 7.0,
+   "vs_sol_90": -0.35,
+   "vs_sol_180": 0.62,
+   "vs_sol_life": 2.61,
+   "dd_vs_sol": 1.44,
+   "holders_30d": null
+  }
+ },
  "checked": 3,
- "streak": {},
+ "streak": {
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 1
+ },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
@@ -79,6 +101,10 @@
    [
     "2026-12-12",
     56290
+   ],
+   [
+    "2026-12-17",
+    56266
    ]
   ],
   "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": [
@@ -125,6 +151,10 @@
    [
     "2026-12-16",
     63867
+   ],
+   [
+    "2026-12-17",
+    63847
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
@@ -155,6 +185,12 @@
    [
     "2026-12-16",
     84653
+   ]
+  ],
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": [
+   [
+    "2026-12-17",
+    71747
    ]
   ]
  }
