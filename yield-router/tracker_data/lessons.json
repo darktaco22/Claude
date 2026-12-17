@@ -1,5 +1,5 @@
 {
- "updated": 1797457762,
+ "updated": 1797474354,
  "buckets": {
   "spike|story": {
    "n": 31,
@@ -11,12 +11,12 @@
    "verdict": "avoid"
   },
   "fading|no story": {
-   "n": 58,
-   "avg": -0.0015,
-   "won": 0.26,
+   "n": 59,
+   "avg": -0.0007,
+   "won": 0.27,
    "pools": 16,
-   "days": 12,
-   "usd": -43.17,
+   "days": 13,
+   "usd": -16.64,
    "verdict": "avoid"
   },
   "fading|story": {
@@ -29,12 +29,12 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 42,
+   "n": 43,
    "avg": 0.0019,
-   "won": 0.52,
+   "won": 0.53,
    "pools": 10,
-   "days": 12,
-   "usd": 52.01,
+   "days": 13,
+   "usd": 52.53,
    "verdict": "learning"
   },
   "steady|no story": {
@@ -71,8 +71,8 @@
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 70,
-    "avg": 0.0095
+    "n": 72,
+    "avg": 0.0099
    },
    "LP + SOL short": {
     "n": 2,
@@ -188,13 +188,13 @@
    "avg": -0.0024
   },
   "2-8h": {
-   "n": 74,
+   "n": 75,
    "avg": -0.0015
   },
   ">8h": {
-   "n": 115,
-   "avg": 0.0061
+   "n": 116,
+   "avg": 0.0065
   }
  },
- "decisions": 255
+ "decisions": 257
 }
