@@ -83,6 +83,8 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
   - In this version of the logo the wheelchair figure wears a Santa hat (Christmas launch).
   - For the film: everyone who followed him won, and the chart ran 382x in 3½ hours. Show it as his own
     launch, made by thought, and leave out any price talk that sounds like advice.
+- **Livestreams (per the user):** he goes live on pump.fun and talks with people while lying in bed. The coin
+  community is a place he can be social from home. He can still speak.
 - **Vader (likely his dog):** he made several small coins named "Vader", "VADER", "VaderCoin" and "DMR Vader".
   Their pictures show a big black puppy, probably a Cane Corso or mastiff type. "DMR Vader" shows the dog
   lying with someone in bed, and another shows a grey dog on a rug. This is likely the family dog, but he

@@ -1,6 +1,6 @@
 # DEAD MAN ROLLIN': the story of Zach McManus (draft 1, 2026-12-18)
 
-About 2½ minutes, 1280x720, 24 fps, Blender, 32 samples. Facts come from RESEARCH.md only.
+About 2¾ minutes, 1280x720, 24 fps, Blender, 32 samples. Facts come from RESEARCH.md only.
 
 **Ground rules for the film:**
 - No synthetic voice for Zach. His real words appear as on-screen text, with the date and source.
@@ -30,8 +30,9 @@ GODSPEED sweatshirt, jeans, black sneakers, black Permobil power chair with a he
 | 8 | 1:25 | **Home** | Laptop, TV, Xbox controller on the screen, all driven by thought. A big black puppy sleeps by the chair. Arc around Zach at a low hero angle. | "not even in the same league" (on eye tracking vs the implant) |
 | 9 | 1:38 | **Giga Texas, X Takeover** | A crowded hall, the Matic booth. Over-the-shoulder from Zach to the team. | "Can I use my own Neuralink to control your robotic vacuum cleaner?" |
 | 10 | 1:46 | **The living room (payoff to scene 1)** | His wife films on her phone (from behind). The robot turns left, then rolls forward. Push in on his smile. | "the first robot vacuum in the world to be controlled, purely with thoughts!" |
-| 11 | 2:02 | **15 December** | The house melts into his neon DMR city. He launches the coin by thought; a green line spikes; hundreds of small lights (the 413 people who followed him) join him on the street. Then back to the warm house: family, the dog, the tree. | April 2024: $1,605 raised for his medical costs / December 2026: about $82,000 from his own coin, for his family |
-| 12 | 2:20 | **Coda: rolling on** | Night street (his 30 Nov photo): Zach and a friend roll side by side, seen from behind, wet pavement, city lights. Crane up. | "Next: the wheelchair." · #EndALS · ✝️ Godspeed, Zach. |
+| 11 | 2:02 | **15 December** | The house melts into his neon DMR city. He launches the coin by thought; a green line spikes; hundreds of small lights (the 413 people who followed him) join him on the street. | April 2024: $1,605 raised for his medical costs / December 2026: about $82,000 from his own coin, for his family |
+| 11b | 2:12 | **Live from bed** | Night, his bedroom. Zach lies in bed, propped up, lit by a tablet on an arm mount, live on pump.fun. Chat scrolls up the screen (made-up handles, kind messages only) and he's laughing and talking with them. Slow push past the screen to his face; the dog curled at the foot of the bed. | Wherever he is, people show up. (the chat's words are illustrative and labelled so) |
+| 12 | 2:24 | **Coda: rolling on** | Night street (his 30 Nov photo): Zach and a friend roll side by side, seen from behind, wet pavement, city lights. Crane up. | "Next: the wheelchair." · #EndALS · ✝️ Godspeed, Zach. |
 
 ## Open questions for the user
 1. Can the dog be named "Vader"?
