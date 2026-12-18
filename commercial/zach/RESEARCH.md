@@ -66,6 +66,17 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
 ## The DMR coin (confirmed as his by the user, 2026-12-18)
 - "DeadManRolln" (DMR) Solana memecoin, launched on pump.fun around 15–16 Dec 2026. Reports say it was
   launched with the implant, "purely by thought". Neuralink hasn't commented.
+- **pump.fun creator stats for @DeadManRolln** (screenshots from the user, 2026-12-18):
+  - Total all-time creator rewards: $63,792.66, nearly all from one spike.
+  - "DeadManRolln" earned $58.65K and "DMR" earned $5.07K; both were created on 15 Dec 2026.
+  - The coin art is a neon cyberpunk logo: a hooded figure in a power wheelchair under purple and pink city
+    lights, with "DeadMan Rolln" in pink script. The same look appears in his stylised neon picture of him
+    and his friend rolling down a wet street at night.
+- **Vader (likely his dog):** he made several small coins named "Vader", "VADER", "VaderCoin" and "DMR Vader".
+  Their pictures show a big black puppy, probably a Cane Corso or mastiff type. "DMR Vader" shows the dog
+  lying with someone in bed, and another shows a grey dog on a rug. This is likely the family dog, but he
+  hasn't said so in anything we've read. Put the dog in the film only as a background detail at home, and
+  don't use its name on screen unless it's confirmed.
 - Press reports that two mixer-linked wallets sniped both DMR launches for about $30k, a test of pump.fun's
   new anti-sniping fee. Those were outside traders, not Zach. If the film shows the coin, show it as his own
   launch only and leave the sniping out.
