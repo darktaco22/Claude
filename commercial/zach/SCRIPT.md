@@ -57,3 +57,44 @@ GODSPEED sweatshirt, jeans, black sneakers, black Permobil power chair with a he
   The last line cuts off mid-sentence so the video loops back to its first line.
 - **Voice:** a stock Kokoro voice that matches the delivery (we don't clone real voices). Four samples were
   sent to the user to choose from.
+
+## Second style reference (animate.cloud reel, 34 s; same series and same template)
+- **Narration:**
+  - "If someone waves and you wave back, but they were waving at the person behind you, most people turn it
+    into a hair fix. That's a mistake. You see, now you're a liar."
+  - "There are three steps. First, never stop waving. Climb the nearest lamppost and wave with both arms.
+    Second, follow them home. Wave through every window of their house at once. Third, at their wedding,
+    when the priest asks if anyone objects, stand up and wave."
+  - "They'll finally wave back because if someone wa-" (loops)
+- **Template:** "If X, most people Y. That's a mistake. You see, Z. There are three steps. First… Second…
+  Third… [payoff] because if X-" and back to the start.
+- **Look:**
+  - Each step jumps to a new, bigger set: a sunny street, then a night lamppost lit with a glow, then every
+    window of a house, then a church with stained glass and candles.
+  - Glowing white eyes on the escalation beats.
+  - Same caption style, cuts every 1–2 s.
+
+## Draft 2: Zach in the "three steps" template (about 40 s, 9:16)
+| Line | Picture |
+|------|---------|
+| If a doctor tells you you have ALS, most people think your story is over. | Corpus Christi clinic, cool grey light. Zach (beard, cap, GODSPEED sweatshirt) on the exam table, staring at the camera. |
+| That's a mistake. | Hard cut: close-up, Zach raises one eyebrow. |
+| You see, Zach was just getting started. | Wide: Permobil chair, sunny San Antonio street, a slow dolly in. |
+| There are three steps. | Overhead shot of Zach in the chair. |
+| First, let a robot put a chip in your brain. | Phoenix OR: the surgical robot's arm, gold threads of light. Eyes glow white. |
+| Twenty-eight hours later, move the cursor with your mind. | Hotel room: a phone on a mount, the cursor moves. |
+| And laugh so hard you're still laughing about it. | Close-up: Zach cracks up. |
+| Second, roll up to the robot vacuum people and ask if you can drive it with your brain. | Giga Texas X Takeover hall, the Matic booth, Zach in the foreground. |
+| Then sit perfectly still while it cleans your whole living room. | Low shot along the carpet as the white robot turns left and rolls forward; Zach motionless; his wife films from behind. |
+| World first. | Overhead: the robot's path draws a line across the room. |
+| Third, launch a coin. With your mind. | His bedroom (wood bookcase headboard, Stephen King, Goku); the room turns into his neon DMR city. Eyes glow. |
+| Four hundred people follow you. Every one of them wins. | Hundreds of glowing figures rolling and walking behind his chair down a wet neon street; a green line spikes. |
+| Then go live from bed and hang out with all of them. | The livestream framing: Zach propped on the wedge pillow, chat sliding in. |
+| And put it toward the bills, because if a doctor tells you you have ALS- | Kitchen table, an envelope stamped PAID; then a hard cut back to the clinic (loop). |
+
+Facts behind the lines (RESEARCH.md):
+- 28 hours to his first phone control, and the laugh.
+- He asked Matic at the X Takeover; the robot turned left and rolled forward; his wife filmed.
+- 413 tailers, 100% in profit while held.
+- Livestreams from bed.
+- The coin money goes toward the GoFundMe's goals (medical bills, the accessible bathroom).
