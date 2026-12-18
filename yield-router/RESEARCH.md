@@ -5819,3 +5819,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   13:21 fix; rebuilt at the next scan) and 'market check failed' within the last hour.
 - Events (last 300) and status.md: no errors besides the two tracker watchdog dispatches (11:04 outage, 12:16). $ impact: none
   (preventive). Trader restarted 13:50 with the fixes.
+
+## 2026-12-18 14:06: trend lab (14:03 task)
+- Since the 11:52 restart the runner sweep linked 15 running coins (PEERSWAP, CHADMAS +79,883%, DOOMSDAY, GTA, EARTH, e/opt, Skydive,
+  ragebait, PERPSPAD, QPANIC, Anakin, ADAM, ENVAR, plus BCAT / DEVILCAT through the false '=cat' acronym fixed at 13:21; DEVILCAT at
+  13:52 still used the stems saved before the restart, gone after the 13:50 session's first scan) and logged 13 missed. 12 of the 13
+  are self-contained memes with no outside topic (God Candle, Snibbu, HALO, Roaring Kitty, RageBait, BALL, COLIBRI, CatFi, Gigabart,
+  Matrioshka Brain, gitworth, EPIC FACE; 10 under $60k): not trend-linked by design. One had a live topic: VAR (Variational, 'trade
+  stocks on-chain', topic 'perps') with only its X bio as a profile; one coin is not enough for a prompt change.
+- fast_replay today (7 runners, mostly the outage evening): theme gate 3 caught +$24.84 vs no gate +$104.17.
+- False links: 40 Jupiter top-traded non-runners (scratch caches, DexScreener blocked) -> 12 linked, all defensible, 0 false.
+- Pools since 11:05: 7 spikes (ANT-USDC x2, SPCX-USDC 4.15x, HYPE-USDC, HYPE-SOL x2, NVDA-USDC 2.31x). Fast farm in SPCX at once; the
+  operator's 5-min farm held back from HYPE (3%-dip re-entry after its +$13.03 exit) and took MU-USDC at 13:07 on a steady 0.70x pace,
+  6 min before NVDA / HYPE-SOL spiked (4h no-switch window). Farm entry check on the 77 closed decisions of the two fade books: spike
+  entries n=27 -$80.49 (15% won), steady n=34 -$43.81 (47%), steady with 4h pace < 0.6 n=4 (2 pools) -$26.77; but across all books
+  (lessons.json) spike|story +$51.50 and spike|no story +$99.98, so no entry rule change on the two books' own record.
+- Long-term real today (13:00 status): operator +$24.59, carry book -$3.02, coin books -$20.60 -> about +$0.97 vs $1 / $50.
+- No new change this run (the 13:21 acronym fix is this cycle's finder fix; verified clean).
