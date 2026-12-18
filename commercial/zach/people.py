@@ -99,6 +99,14 @@ def load(av, name=None, tint=None):
     meshes = [o for o in new if o.type == 'MESH']
     for o in meshes:
         setup_materials(o, os.path.join(d, 'Textures'), tint)
+    # NOTE: the FBX rig comes in at 0.01 scale with a -90 degree turn. Do NOT bake it with transform_apply:
+    # Cycles then renders the skinned mesh as nothing (tested 2026-12-18). Mesh-space sizes are in cm.
+    rig['unit'] = 0.01
+    # the FBX carries a T-pose action that would overwrite every pose we set at render time
+    for o in [rig] + meshes:
+        o.animation_data_clear()
+        if o.type == 'MESH' and o.data.shape_keys:
+            o.data.shape_keys.animation_data_clear()
     if name:
         rig.name = name
         for i, o in enumerate(meshes):

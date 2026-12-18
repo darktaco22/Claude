@@ -212,3 +212,20 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Real rules seen: overdose x2 at 120 s, a tie at 180 s goes to OVERTIME until a tower falls, Copium x3 at 240 s. The server bot rushes a passive player (HQ down in about 52 s).
 - Three real matches played with a defence-first controller (lost 0-1 twice on time, once in overtime): units on the field averaged 3.4-4.0 (peak 8-14, six or more for 17-26 % of the time; overtime floods the field). The game's own sim with both sides playing like its Bot gives the same numbers (mean 3.7-4.5). The first Deployed match (button masher, never defends) averaged 5.6 with a peak of 13: too crowded.
 - Film match: `sim/search4.mjs` finds sparse matches (both sides play like the game's bot), `sim/record4.mjs` records one into pack/match.json.
+
+## Rocketbox avatars as a real person ("Zach", `commercial/zach/`)
+- Load with `commercial/zach/people.py`. The FBX imports at 0.01 scale, so mesh space is centimetres (displace strengths,
+  noise scales and offsets are in cm). **Never `transform_apply` the rig**: Cycles then renders the skinned mesh invisible.
+- **Clear the FBX T-pose action** (`animation_data_clear` on the rig, meshes and shape keys). Otherwise the pose you set is
+  overwritten at render time; the eye moved 30 cm between the viewport check and the render.
+- The thighs are children of Bip01 Spine: rotate the spine before the legs. Bone tails don't point down the limbs, so aim
+  limbs with child-head minus head (`zach.aim`).
+- Particle hair on the scaled rig renders as rays to the origin. Beards work as a painted head texture (a mask from a
+  colour attribute) plus 3 shell copies displaced 1-3.5 mm with hashed-alpha stretched noise.
+- A vertex group and a colour attribute can't share a name (`color_attributes.new` returns None). Vertex groups
+  aren't readable from a shader; write a colour attribute.
+- Hats: a tight ellipsoid with a Shrinkwrap in `OUTSIDE` mode plus Smooth fits any skull. Measure the head first (this
+  avatar: eyes at 1.686, top at 1.815, front-high). Build the bill's pitch into its vertices: rotating the bill object
+  pivots it on the crown centre and drops it over the eyes. Stuck-on logos need their own shrinkwrap to the crown.
+- Debug fit in the rest pose with orthographic side and front renders (`ortho_scale` 0.36). That beats guessing from
+  posed close-ups.
