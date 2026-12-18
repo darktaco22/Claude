@@ -5940,3 +5940,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     inscriptions' (12-12), 2 of the 89 missed runners with a cached profile.
   - The linker's batch is now checked again when its answer is applied; a coin already counted keeps its first time.
   - Harness passed. Today the stranger wave stays off (DRKT 14:12 + 2SAKURAS = 2 of 3).
+
+## 12-18 audit 19:48: clean
+- Watchdogs: the trader was running (restarted 18:35 for the wave fix). The tracker's newest run was 18:51, success, so no dispatch.
+- `python3 audit.py`: no issues. No error events in the last 300, none in the trader output since 18:35, none in status.md.
+- Code since the 16:48 audit: the 18:36 runner-wave re-check (live_paper.runner_wave_topics late rows).
+  - pend is always defined before use, and the rows carry c6.
+  - A coin already counted keeps its first time, and rows over 48h are still pruned.
+  - The sweeps since 18:35 linked coins at 18:52, 19:14, 19:25 and 19:46 with no 'runner wave error'.
+- Double tracker run (the trader's watchdog dispatched at 18:40, then the scheduled run came at 18:51): the hourly books step on
+  whole clock hours (carry_variants: `if B['last_t'] == now: continue`), so the second run in hour 18 adds no fees twice.
+- NIO is still open, -7.6% at the last check.
+- $ impact: none.
