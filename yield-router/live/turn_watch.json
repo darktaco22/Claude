@@ -1,36 +1,36 @@
 {
- "t": 1797603956,
+ "t": 1797604884,
  "market": {
   "BTC": {
-   "px": 44252.0,
-   "prev": 45237.0,
+   "px": 44477.0,
+   "prev": 45304.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.0856,
+   "vs_support": 0.0911,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1436.0,
-   "prev": 1440.0,
-   "funding": 8.8
+   "px": 1443.07,
+   "prev": 1443.2,
+   "funding": 10.29
   },
   "SOL": {
-   "px": 55.062,
-   "prev": 56.673,
+   "px": 55.282,
+   "prev": 56.809,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0595,
+   "vs_support": 0.0637,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.889
+  "mvrv": 0.893
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.889 (BTC $44,252 vs realized $49,794)"
+   "MVRV 0.893 (BTC $44,477 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.06 vs support $51.97 (+5.9%)"
+   "SOL $55.28 vs support $51.97 (+6.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,252.00 vs support $40,761.75 (+8.6%)"
+   "BTC $44,477.00 vs support $40,761.75 (+9.1%)"
   ]
  },
  "news": {
@@ -60,6 +60,8 @@
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
   "Dip buying": [
+   "google news: MicroStrategy Buys More Bitcoin Under $48,000 Despite a $24 Billion Paper Loss",
+   "google news: 2011 Bitcoin Wallet Moves 500 BTC as Vaneck Says Whale Buying Is Mostly Address Migration",
    "google news: Citi\u2019s $72,600 Bitcoin Price Target Has One Catch: Zero Net ETF Inflows"
   ],
   "Short squeeze / relief": [
@@ -68,23 +70,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797042379,
-   "mvrv": 0.924,
-   "btc": 47386.0,
-   "sol": 57.445,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797043307,
    "mvrv": 0.923,
@@ -5322,6 +5307,24 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797604884,
+   "mvrv": 0.893,
+   "btc": 44477.0,
+   "sol": 55.282,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 3,
     "Short squeeze / relief": 1
    }
   }
