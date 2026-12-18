@@ -112,6 +112,10 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
 - People-search and contact-info sites, unverified job listings, and anything about relatives he hasn't
   mentioned himself.
 
+## Family (per the user)
+- He has children. Keep them out of the film unless a scene truly needs them. The picture book on the
+  bedroom shelf is the only nod to them.
+
 ## Still unknown (ask the user or get from his posts)
 - What he looks like, his house, his chair. X blocks fetching; the user can paste posts or stills.
 - His age, his life before ALS, and his wife's name. Don't guess; keep her unnamed unless he has named her.

@@ -5,7 +5,7 @@ About 2¾ minutes, 1280x720, 24 fps, Blender, 32 samples. Facts come from RESEAR
 **Ground rules for the film:**
 - No synthetic voice for Zach. His real words appear as on-screen text, with the date and source.
 - Music, ambience and sound effects carry the rest.
-- His wife is seen only from behind or out of focus, and isn't named.
+- His wife is seen only from behind or out of focus, and isn't named. His kids are not shown (the picture book on the shelf is the only nod).
 - The coin is part of his story, not the subject: it's how the community showed up for his family.
 
 **Zach's look** (from his 30 Nov 2026 photo): black cap with an orange logo, short dark beard, gold chain, black
