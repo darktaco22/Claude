@@ -1,4 +1,4 @@
-# Decision journal (updated 12-18 18:43 UTC)
+# Decision journal (updated 12-18 18:54 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -37,18 +37,18 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +34.68  experiment trend_lp: ANT-SOL for 3.7h, fees so far +1.15
+- +34.68  experiment trend_lp: ANT-SOL for 3.9h, fees so far +1.15
 - +22.54  operator trades: zone short SOL
-- +11.34  experiment unhedged_multi: NVDA-USDC for 33.7h, fees so far +0.67
-- +8.38  experiment unhedged_multi: SOL-HYPE for 6.7h, fees so far +0.30
-- +7.01  experiment fast_switch: ANT-USDC for 26.7h, fees so far +9.75
-- +6.20  experiment spread3: ANT-SOL for 163.7h, fees so far +7.30
-- +5.47  experiment unhedged_multi: SOL-USDC for 89.7h, fees so far +1.19
-- +3.23  experiment spread3: SOL-HYPE for 161.7h, fees so far +3.96
-- +2.54  experiment unhedged_multi: MU-USDC for 40.7h, fees so far +3.59
-- +0.75  operator hedged: ANT-SOL for 162.7h, fees so far +0.89
-- -0.05  operator hedged: MET-SOL for 12.7h, fees so far +0.03
-- -0.41  experiment spread3: MET-SOL for 12.7h, fees so far +0.29
+- +11.34  experiment unhedged_multi: NVDA-USDC for 33.9h, fees so far +0.67
+- +8.38  experiment unhedged_multi: SOL-HYPE for 6.9h, fees so far +0.30
+- +7.01  experiment fast_switch: ANT-USDC for 26.9h, fees so far +9.75
+- +6.20  experiment spread3: ANT-SOL for 163.9h, fees so far +7.30
+- +5.47  experiment unhedged_multi: SOL-USDC for 89.9h, fees so far +1.19
+- +3.23  experiment spread3: SOL-HYPE for 161.9h, fees so far +3.96
+- +2.54  experiment unhedged_multi: MU-USDC for 40.9h, fees so far +3.59
+- +0.75  operator hedged: ANT-SOL for 162.9h, fees so far +0.89
+- -0.05  operator hedged: MET-SOL for 12.9h, fees so far +0.03
+- -0.41  experiment spread3: MET-SOL for 12.9h, fees so far +0.29
 
 ## Consistency by book (all days so far)
 
