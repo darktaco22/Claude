@@ -1,36 +1,36 @@
 {
- "t": 1797611494,
+ "t": 1797612423,
  "market": {
   "BTC": {
-   "px": 45575.0,
-   "prev": 45600.0,
+   "px": 45688.0,
+   "prev": 45651.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1181,
+   "vs_support": 0.1209,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1497.36,
-   "prev": 1468.1,
+   "px": 1502.6,
+   "prev": 1470.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 56.733,
-   "prev": 57.302,
+   "px": 57.103,
+   "prev": 57.477,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0917,
+   "vs_support": 0.0988,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.915
+  "mvrv": 0.918
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.915 (BTC $45,575 vs realized $49,794)"
+   "MVRV 0.918 (BTC $45,688 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,39 +46,25 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $56.73 vs support $51.97 (+9.2%)"
+   "SOL $57.10 vs support $51.97 (+9.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,575.00 vs support $40,761.75 (+11.8%)"
+   "BTC $45,688.00 vs support $40,761.75 (+12.1%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation",
+   "google news: MicroStrategy Buys More Bitcoin Under $48,000 Despite a $24 Billion Paper Loss"
+  ],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797049974,
-   "mvrv": 0.927,
-   "btc": 47570.0,
-   "sol": 57.894,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797050928,
    "mvrv": 0.928,
@@ -5321,6 +5307,22 @@
     "Extreme fear (F&G <= 10)"
    ],
    "news": {}
+  },
+  {
+   "t": 1797612423,
+   "mvrv": 0.918,
+   "btc": 45688.0,
+   "sol": 57.103,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 2
+   }
   }
  ]
 }
