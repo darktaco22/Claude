@@ -5983,7 +5983,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Both 5-min farms had no entries (day lock, as designed); the hourly operator holds ANT-SOL + MET-SOL, both spiking.
   - 18:00 status: long-term real about +$5.84 vs $1 / $50; trend_lp +$40.62 today.
 
-## 2026-12-18 21:37 UTC: improvement cycle 21:33 (no change: not enough evidence)
+## 12-18 cycle 21:33 (21:37): no change; runner misses checked
 - Trades since 18:33: none. NIO (bought 14:53) still open, -9.1%; stop -15%, 12h limit by 02:53. Trader running, audit clean, no errors in the log.
 - Tracker: the trader's watchdog dispatched at 21:26 (71 min since 20:15); that run completed with success.
 - Runners since 18:33: 22 linked, 25 logged missed.
