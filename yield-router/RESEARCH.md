@@ -6020,7 +6020,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Known limit, not a bug: hourly books cannot hold a meme stop between runs. ASSTRA in the tracker's runner book lost -97% / -$48.64
   (cycle 21:33 notes); left for the daily review.
 
-## 12-18 lab 23:03 (23:09): no change; YouTube titles in coin profiles measured and not kept
+## 12-18 lab 23:03 (23:08): no change; YouTube titles in coin profiles measured and not kept
 - Watchdogs: trader running (relaunched 22:48 after the container restart); tracker runs 22:40 and 22:44 both succeeded.
 - Since 20:03: the runner sweep linked 39 running coins and logged 13 missed. No real buy (GATE: only NIO is proven; NIO open, -12%).
   - Missed: all self-contained memes or stories with no news and no trending topic (Dolly The Giraffe +962%, BBP +6,854%, SIMPLE,
