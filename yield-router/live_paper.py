@@ -805,16 +805,18 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
 RUNNER_WAVE = dict(min_n=3, hours=12)
 
 
-def runner_wave_topics(S, rows=()):
-    """Record runners matching a runner wave (rows: (mint, sym, name, c6)) and return the waves on now as linker topics."""
+def runner_wave_topics(S, rows=(), late=()):
+    """Record runners matching a runner wave (rows: (mint, sym, name, c6)) and return the waves on now as linker topics.
+    late: the linker batch whose site / launch post is cached by now (checked again; a coin already counted keeps its first time)."""
     t0 = now(); RW = S.setdefault('runner_waves', {}); ON = S.setdefault('runner_wave_on', {})
     try:
         import theme_linker as TL_; prof = TL_._PROF
     except Exception: prof = {}
-    for m, sym, name, c6 in rows:
-        pr = prof.get(m); txt = f"{sym} {name} {pr.get('p', '') if isinstance(pr, dict) else ''}"
-        for w, (rx, _) in RUNNER_WAVES.items():
-            if rx.search(txt): RW.setdefault(w, {})[m] = [t0, sym, round(c6 or 0)]
+    for again, batch in ((False, rows), (True, late)):
+        for m, sym, name, c6 in batch:
+            pr = prof.get(m); txt = f"{sym} {name} {pr.get('p', '') if isinstance(pr, dict) else ''}"
+            for w, (rx, _) in RUNNER_WAVES.items():
+                if rx.search(txt) and not (again and m in RW.get(w, {})): RW.setdefault(w, {})[m] = [t0, sym, round(c6 or 0)]
     out = []
     for w, (rx, desc) in RUNNER_WAVES.items():
         H = RW.get(w) or {}
@@ -947,7 +949,11 @@ def runner_sweep(S):
     TF_ = S.setdefault('topic_first', {})   # audit 12-14 10:48: these topics had no first-seen time, so FRESH (no buy once a topic is
     for v in CU.values(): TF_.setdefault(v['topic'], v['t'])   # 6h old) read them as 'unknown age' and allowed buys for all 48h
     cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]
-    try: cu += runner_wave_topics(S, wave_rows)   # lab 12-14 14:03: every runner of this sweep counts toward a wave, linked or not
+    # cycle 12-18 18:33: a runner is counted at first sight, before the linker thread caches its site / launch post (10 min later), so a
+    # coin whose wave shows only on its site never counted (2SAKURAS 'two strangers start beefing' 17:48; BROK 'going onto Bitcoin as
+    # inscriptions' 12-12: 2 of the 89 missed runners with a cached profile). The linker's batch is checked again here.
+    late_rows = [(m, row['sym'], row['name'], row['c6']) for m, (t, row) in pend.items()]
+    try: cu += runner_wave_topics(S, wave_rows, late_rows)   # lab 12-14 14:03: every runner of this sweep counts toward a wave, linked or not
     except Exception: event(S, 'runner wave error: ' + traceback.format_exc().strip().splitlines()[-1])
     own = {v['topic']: v['mint'] for v in CU.values()}
     queued = set()

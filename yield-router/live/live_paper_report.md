@@ -1,21 +1,21 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 403.4 h. Updated 12-18 15:37 UTC.
+Started 12-01 20:14 UTC, running 406.4 h. Updated 12-18 18:37 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $937.90, P&L -62.10 (-6.2%), closed trades since 30 ($-75.70).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $936.18, P&L -63.82 (-6.4%), closed trades since 30 ($-75.70).
 
-**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,055.86 (+5.6%) since 12-14 13:20 (4.1 days, +10% a week at this pace), cash $543.49, 1 open, closed trades 1, won 1, $+87.09.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,032.24 (+3.2%) since 12-14 13:20 (4.2 days, +5% a week at this pace), cash $543.49, 1 open, closed trades 1, won 1, $+87.09.
 Proven setups now: NIO (SOL-down coin) (size 50%; real 21 trades over 11 days, avg +5.7%, halves +5.8% / +5.6%, green 7/11 days).
-- open NIO (NIO (SOL-down coin)) since 12-18 14:53: stake $544, now $512.37
+- open NIO (NIO (SOL-down coin)) since 12-18 14:53: stake $544, now $488.75
 - closed NIO (NIO (SOL-down coin)) after 7.02h: $+87.09 (trailing stop +12%)
 
-**Value $937.90** (lifetime P&L -261.27 net of $199 net deposits): working $750.35, banked $142.76, 1 open, lending interest $0.93, vault $656 (gain $+10.61, fees $7.06). Closed trades 172, won 66 (38%), realized $-254.43.
+**Value $936.18** (lifetime P&L -262.99 net of $199 net deposits): working $750.72, banked $142.76, 1 open, lending interest $0.93, vault $657 (gain $+10.98, fees $7.06). Closed trades 172, won 66 (38%), realized $-254.43.
 Market: SOL $55.31 vs 20-day avg $61.96 (DOWN); memecoins trending in 48h: 1 (FARTCOIN)
-Last scan: 15 legit coins, market cold; 563 narrative coins, 6 pass. Topics: apple, micron, christmas, nvidia, russia, bitcoin, bittensor, trump, quantum, coinbase
+Last scan: 13 legit coins, market cold; 608 narrative coins, 5 pass. Topics: micron, nvidia, bittensor, bitcoin, quantum, trump, coinbase, apple, anthropic, avengers doomsday
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
-| NIO | nio | 12-18 14:53 | $47 | -4.7% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($56. |
+| NIO | nio | 12-18 14:53 | $47 | -9.2% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.0% in 15 min ($56. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -52,63 +52,65 @@ Last scan: 15 legit coins, market cold; 563 narrative coins, 6 pass. Topics: app
 
 ## Events
 
-- 12-18 15:07 launch watch: BITCOIN (BTC) launched 11 min ago, named after #3 'bitcoin'
-- 12-18 15:09 audit MED  [carry trend_lp] 5 pool switches in 7 days earned $+14.31 more fees and cost $21.85 to make: switching loses
-- 12-18 15:10 skip trend watch #4 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +100.2% 5m, +41% 1h, mcap $1,061,410: liquidity $33,944
-- 12-18 15:11 pulse: new topic 'blackberry' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-18 15:11 pulse: new topic 'sandisk' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-18 15:11 pulse: new topic 'reddit' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-18 15:12 skip low-cap news 'gta 6': GTA6CAT (GATO) +4% in 5m, +3% in 1h, mcap $544,902: liquidity $39,343 < $54,490
-- 12-18 15:14 coin of the day: 'edgenet' (theme 'quantum arrive finality') is now a topic for 48h
-- 12-18 15:14 runner sweep: linked EDGE +658% 6h (linker: Solana post-quantum Edgenet ties to Solana post-quantum upgrad)
-- 12-18 15:15 launch watch: Apple (Apple) launched 11 min ago, named after #1 'apple'
-- 12-18 15:16 pulse: new topic 'palantir' (apewisdom, stocktwits, yahoo trending; noise)
-- 12-18 15:16 launch watch: Apple (Apple) launched 11 min ago, named after #1 'apple'
-- 12-18 15:16 launch watch: Apple (Apple) launched 10 min ago, named after #1 'apple'
-- 12-18 15:17 shadow only, fast new: +8% 5m, +2% 1h, 167.7h old: Bitcoin Cat (BCAT) on 'bitcoin'
-- 12-18 15:18 launch watch: Apple (Apple) launched 10 min ago, named after #1 'apple'
-- 12-18 15:23 launch watch: Quantum Wizard (WIZARD) launched 11 min ago, named after #6 'quantum'
-- 12-18 15:24 coin of the day: 'agenc' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
-- 12-18 15:24 runner sweep: linked AgenC +728% 6h (linker: Autonomous AI agent framework and marketplace, an AI agents co)
-- 12-18 15:24 shadow only, fast new: +38% 5m, +38% 1h, 12.2h old: Singularity [18 news articles in 72h: What is the singularity? AI leaders say the singularity may have already begun - Los Angel] (SINGULARITY) on 'news: singularity'
-- 12-18 15:24 launch watch: Apple (Apple) launched 11 min ago, named after #1 'apple'
-- 12-18 15:24 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:24 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:24 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:25 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:25 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:25 launch watch: PUTIN COIN (PUTIN) launched 10 min ago, named after #2 'russia'
-- 12-18 15:25 launch watch: PUTIN COIN (PUTIN) launched 10 min ago, named after #2 'russia'
-- 12-18 15:26 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:26 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #2 'russia'
-- 12-18 15:27 skip narrative CBUCKS: setup 'narrative' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
-- 12-18 15:27 scan #805: 15 legit coins, market cold; 563 narrative coins, 6 pass. Topics: apple, micron, christmas, nvidia, russia, bitcoin
-- 12-18 15:27 lead watch (3 coins): CHADMAS (christmas #3, narrative 2/3), DOOMSDAY (avengers doomsday #12, narrative 2/3), CBUCKS (new cartoon crush unlocked! #16, narrative 2/3)
-- 12-18 15:27 launch watch: Christmas World (CHRISTMA) launched 51 min ago, named after #3 'christmas'
-- 12-18 15:27 launch watch: Zeppelin Soljack Xmas (ZEPPEL64) launched 26 min ago, named after #3 'christmas'
-- 12-18 15:27 launch watch: Brave Christmas (BRAVECHR) launched 23 min ago, named after #3 'christmas'
-- 12-18 15:27 launch watch: Trump Endorsed Coin (TEC) launched 23 min ago, named after #8 'trump'
-- 12-18 15:27 launch watch: Santa Claus (SANTA) launched 20 min ago, named after #3 'christmas'
-- 12-18 15:27 launch watch: TRUMP PAD (TRUMP) launched 17 min ago, named after #8 'trump'
-- 12-18 15:27 launch watch: Put In (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:27 launch watch: Official Vladimir Putin (PUTIN) launched 10 min ago, named after #5 'russia'
-- 12-18 15:29 skip lowcap Luigi: setup 'lowcap' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
-- 12-18 15:29 skip lowcap PsyopAnime: setup 'lowcap' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 12 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 10 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: PUTIN COIN (PUTIN) launched 10 min ago, named after #5 'russia'
-- 12-18 15:29 launch watch: Bitcoin Panic (PANIC) launched 10 min ago, named after #6 'bitcoin'
-- 12-18 15:30 launch watch: PUTIN COIN (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:32 launch watch: Chaddy Christmas (CHADMAS) launched 11 min ago, named after #3 'christmas'
-- 12-18 15:32 launch watch: Bitcoin Catboy (BTCAT) launched 11 min ago, named after #6 'bitcoin'
-- 12-18 15:32 launch watch: MOREBLE CHRISTMAS (MOREBLECHR) launched 11 min ago, named after #3 'christmas'
-- 12-18 15:34 launch watch: Anime Bitcoin (ABTC) launched 11 min ago, named after #6 'bitcoin'
-- 12-18 15:35 launch watch: Last AI Warrior (PUTIN) launched 11 min ago, named after #5 'russia'
-- 12-18 15:35 launch watch: Quantum Banana (BANANA) launched 10 min ago, named after #9 'quantum'
-- 12-18 15:37 skip viral X post: Luigi (Luigi) linked post by @Polymarket 6,488 views / 33 likes "BREAKING: Luigi Mangione set to be sentenced today for the k"; +512% 5m, +512% 1h, mcap $29,799: liquidity $4,771 < $5,000, organic buys 1h $211 (need $1,500, >= sells $245), momentum (5m +512%, net buyers 567, 1h +512%)
-- 12-18 15:37 launch watch: Santa Rat Stole My Apple Watch ($RATWATCH) launched 11 min ago, named after #1 'apple'
-- 12-18 15:37 skip trend watch #4 'bitcoin': Anime Bitcoin (ABTC) narrative 1/3 (named after trending topic 'bitcoin'); +7.9% 5m, +-63% 1h, mcap $320,360: liquidity $18,343 < $32,036
-- 12-18 15:37 skip trend watch ADAM: story 'bitcoin' is 126h old (owner: no buys on stories 6h+ old)
+- 12-18 17:50 skip trend watch #9 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +4.9% 5m, +-28% 1h, mcap $57,929: lessons say trend watch buys lose
+- 12-18 17:54 launch watch: Quantum Owl (OWL) launched 10 min ago, named after #5 'quantum'
+- 12-18 17:54 skip trend watch #4 'christmas': Christmas  Grok 4.8 (GROK4.8) narrative 1/3 (named after trending topic 'christmas'); +19.3% 5m, +260% 1h, mcap $90,655: liquidity $8,852 < $9,066, organic buys 1h $87 (need $1,813, >= sells $58)
+- 12-18 17:57 shadow only, fast new: +4% 5m, +-18% 1h, 154.0h old: Brok [Brok is a language model (chatbot-style AI) inscribed on Bitcoin] (BROK) on 'AI wave (artificial intelligence)'
+- 12-18 17:57 launch watch: Maneki Bitcoin Kitty (MANEKI) launched 11 min ago, named after #4 'bitcoin'
+- 12-18 17:57 skip trend watch #6 'bitcoin': bitBeanieBabies (BEANIE) narrative 1/3 (linker: 2nd draw: Name puns on Bitcoin; launch post cites a ); +1.4% 5m, +32% 1h, mcap $28,540: lessons say trend watch buys lose
+- 12-18 17:59 coin of the day: 'anthropic' (theme 'anthropic') is now a topic for 48h
+- 12-18 17:59 runner sweep: linked Anthropic +405% 6h (named after trending topic 'anthropic')
+- 12-18 18:02 pulse: new topic 'spider-man brand' (entertainment news, google news; rising)
+- 12-18 18:02 pulse: new topic 'beating spider-man' (entertainment news, google news; rising)
+- 12-18 18:03 skip viral X post: Pois (Pois) linked post by @abyglebops 8,714,729 views / 290,692 likes "this image has been my little joke for like a week"; +4% 5m, +2% 1h, mcap $181,867: post is 450 days old (not news now)
+- 12-18 18:04 launch watch: DR DOOMSDAY (DOOMS) launched 11 min ago, named after #9 'avengers doomsday'
+- 12-18 18:06 live paper session start (value $935.79)
+- 12-18 18:06 shadow only, fast new: +8% 5m, +-6% 1h, 69.2h old: Afterparty [11 news articles in 72h: Escape the Backrooms invites you to the Afterparty Update, live today - PlayStation.Blog] (PARTY) on 'news: afterparty'
+- 12-18 18:06 skip trend watch #12 'anthropic': Rattle (Rattle) narrative 1/3 (linker: Launch post and news call it Anthropic's new program); +22.4% 5m, +-67% 1h, mcap $21,189: lessons say trend watch buys lose
+- 12-18 18:08 skip trend watch #5 'ondo perps': perpspad (PERPSPAD) narrative 1/3 (named after trending topic 'ondo perps'); +0.2% 5m, +11% 1h, mcap $430,277: liquidity $34,567 < $43,028
+- 12-18 18:09 shadow only, fast new: +6% 5m, +2% 1h, 65.4h old: Quota (QUOTA) on 'quota'
+- 12-18 18:09 skip trend watch #12 'anthropic': Rattle (Rattle) narrative 1/3 (linker: Launch post and news call it Anthropic's new program); +9.6% 5m, +-61% 1h, mcap $20,789: liquidity $4,784 < $5,000
+- 12-18 18:09 skip trend watch #3 'christmas': Robmas (ROBMAS) narrative 1/3 (linker: Self-described Christmas comeback coin, launched a w); +0.6% 5m, +12% 1h, mcap $41,329: lessons say trend watch buys lose
+- 12-18 18:10 skip viral X post: The Prompter (xQc) linked post by @poteto 9,775,755 views / 76,076 likes "generational prompter"; +46% 5m, +51% 1h, mcap $139,986: post is 7 days old (not news now)
+- 12-18 18:10 shadow only, fast new: +33% 5m, +37% 1h, 174.3h old: The Prompter [AI prompting culture; launch post says xQc built games with Claude] (xQc) on 'AI wave (artificial intelligence)'
+- 12-18 18:11 skip viral X post: The Prompter (xQc) linked post by @poteto 9,775,755 views / 76,076 likes "generational prompter"; +277% 5m, +277% 1h, mcap $21,366: organic buys 1h $429 (need $1,500, >= sells $375), post is 7 days old (not news now)
+- 12-18 18:11 skip trend watch #9 'avengers doomsday': Avengers Doomsday (DOOMSDAY) narrative 2/3 (passes every check, linked to 'avengers doomsday'); +3.4% 5m, +-23% 1h, mcap $57,594: lessons say trend watch buys lose
+- 12-18 18:12 shadow only, fast new: +4% 5m, +-8% 1h, 7407.4h old: Sakura  [14 news articles in 72h: Emi Sakura To Make TNT Debut at Supreme ExtrEVE - PWPonderings] (SAKURA) on 'news: sakura '
+- 12-18 18:14 skip viral X post: Melania Meme (MELANIA) linked post by @MELANIATRUMP 23,786,252 views / 66,160 likes "The Official Melania Meme is live!
+
+You can buy $MELANIA now"; +1% 5m, +3% 1h, mcap $45,146,155: top holders 80%, organic low, post is 698 days old (not news now)
+- 12-18 18:15 scan #812: 13 legit coins, market cold; 608 narrative coins, 5 pass. Topics: micron, nvidia, bittensor, bitcoin, quantum, trump
+- 12-18 18:15 lead watch (2 coins): TAO (bittensor #3, narrative 3/3), DOOMSDAY (avengers doomsday #10, narrative 2/3)
+- 12-18 18:15 skip viral X post: Justice for Liang Jie Cai (梁杰财) linked post by @MarioNawfal 42,469 views / 262 likes "🇺🇸😢 Mourners fill a Brooklyn funeral home to honor Jacky Lia"; +2% 5m, +27% 1h, mcap $71,711: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-18 18:17 skip viral X post: Air Katakana (katakana) linked post by @airkatakana 11,390,386 views / 84,401 likes "[named after] if this scheduled post has been sent, then i h"; +11% 5m, +8% 1h, mcap $25,971: viral lessons: these conditions lose
+- 12-18 18:20 skip viral X post: Rattle (Rattle) linked post by @toly 8,476 views / 40 likes "Lean? You are still using lean?"; +15% 5m, +593% 1h, mcap $32,213: liquidity $4,909 < $5,000, organic buys 1h $313 (need $1,500, >= sells $263), momentum (5m +15%, net buyers 248, 1h +593%)
+- 12-18 18:20 coin of the day: 'chepe' (theme 'crypto market wave') is now a topic for 48h
+- 12-18 18:20 runner sweep: linked GROKSIE +46% 6h (named after trending topic 'grok48'); Rattle +595% 6h (named after trending topic 'rattle'); xQc +95% 6h (linker: Launch post says xQc went viral making Roblox games with Claud); CHEPE +1498% 6h (linker: 2nd draw: Launch post says the meme responds to recent market )
+- 12-18 18:20 skip trend watch #5 'grok48': Groksie (GROKSIE) narrative 1/3 (named after trending topic 'grok48'); +10.8% 5m, +61% 1h, mcap $81,696: organic buys 1h $51 (need $1,634, >= sells $1)
+- 12-18 18:20 shadow only trend watch #5 'crypto market wave': Chepe (CHEPE) narrative 1/3 (linker: 2nd draw: Launch post says the meme responds to rece); +3.2% 5m, +-12% 1h, mcap $61,939: trend watch paused (12-09: -$181 over 36 trades since 12-04) unless a lesson favours it
+- 12-18 18:21 skip low-cap news 'quantum': Quantum Superintelligence Inu (QSI) +4% in 5m, +-19% in 1h, mcap $311,469: liquidity $26,092 < $31,147, top holders 51%, creator holds 31% of supply
+- 12-18 18:21 pulse: new topic 'sexually abused' (entertainment news, google news; rising)
+- 12-18 18:23 launch watch: Quantum Rocket (ROCKET) launched 11 min ago, named after #5 'quantum'
+- 12-18 18:24 shadow only (quoted viral) Elonmas (Elonmas): linked post quotes a 45,110,314-view post "Every child in America will receive two SpaceX sha"; mcap $56,940
+- 12-18 18:24 launch watch: Processor Quantum Usms (PQU) launched 10 min ago, named after #5 'quantum'
+- 12-18 18:25 shadow only, fast new: +4% 5m, +-14% 1h, 176.9h old: パンチ [Named after Punch the monkey, the 2026 year-end meme; site is Punch-kun tribute.] (Punch) on 'year-end memes of 2026'
+- 12-18 18:26 skip viral X post: Saylor Moon (SAYLORMOON) linked post by @elonmusk 0 views / 18,734 likes "@michael_saylor Saylor Moon"; +16% 5m, +49% 1h, mcap $188,738: liquidity $17,975 < $18,874, post is 2042 days old (not news now)
+- 12-18 18:26 launch watch: Sheesh Lampito Doomsday (SHSHLM) launched 11 min ago, named after #10 'avengers doomsday'
+- 12-18 18:27 skip trend watch #6 'bitcoin': bitBeanieBabies (BEANIE) narrative 1/3 (linker: 2nd draw: Name puns on Bitcoin; launch post cites a ); +3.4% 5m, +-11% 1h, mcap $23,517: lessons say trend watch buys lose
+- 12-18 18:27 shadow only trend watch #5 'founder post: @Pumpfun': WALTER (WALTER) narrative 1/3 (links @Pumpfun's post (pump.fun, 0 views) "Spot the trend. T); +7.2% 5m, +300% 1h, mcap $284,292: viral watch in shadow mode
+- 12-18 18:28 skip trend watch #5 'claude': The Prompter (xQc) narrative 1/3 (linker: Launch post says xQc went viral making Roblox games ); +0.0% 5m, +8% 1h, mcap $104,181: lessons say trend watch buys lose
+- 12-18 18:29 shadow only, fast new: +5% 5m, +-9% 1h, 379.4h old: Justice for Liang Jie Cai [6 news articles in 72h: New York governor pledges $350m for subway gates after Jacky Jie Cai Liang killing - The G] (LIANG) on 'news: justice for liang jie cai'
+- 12-18 18:32 coin of the day: 'clanker' (theme 'clanker terminal') is now a topic for 48h
+- 12-18 18:32 runner sweep: linked 梁杰财 +102% 6h (links @MarioNawfal's post (news account, 11,580 views) "🇺🇸😢 Mourners f); CLANKER +630% 6h (named after trending topic 'clanker terminal'); BUTTHOLE +159% 6h (linker: Launch post asks why the Claude logo is a butthole (0.85))
+- 12-18 18:32 launch watch: Quantum Banana (BANANA) launched 10 min ago, named after #5 'quantum'
+- 12-18 18:32 launch watch: Coinbase for Agents (COINBASE) launched 10 min ago, named after #7 'coinbase'
+- 12-18 18:32 skip trend watch #5 'account post: @MarioNawfal': Justice for Liang Jie Cai (梁杰财) narrative 1/3 (links @MarioNawfal's post (news account, 11,580 views) "🇺🇸😢 ); +1.5% 5m, +26% 1h, mcap $75,919: organic buys 1h $0 (need $1,518, >= sells $0)
+- 12-18 18:32 skip low-cap news 'epstein files': Jeffrey Epstein (Epstein) +4% in 5m, +9% in 1h, mcap $42,882: lessons say lowcap / micro (<$100k) / older news loses
+- 12-18 18:32 skip viral X post: Clanker memes (CLANKER) linked post by @DailyLoud 8,624 views / 38 likes "It’s time we all bring back the “Clanker memes”"; +433% 5m, +652% 1h, mcap $33,020: liquidity $4,926 < $5,000, organic buys 1h $181 (need $1,500, >= sells $151), momentum (5m +433%, net buyers 448, 1h +652%)
+- 12-18 18:32 skip viral X post: POOP GATE (Poop) linked post by @BrittanyXVenti 1,783,622 views / 4,548 likes "POO POO PEE PEE GATE"; +0% 5m, +0% 1h, mcap $1,619: liquidity $1,733 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-18 18:33 launch watch: Post Quantum Minion (PQM) launched 11 min ago, named after #5 'quantum'
+- 12-18 18:33 skip trend watch #5 'founder post: @Pumpfun': WALTER (WALTER) narrative 1/3 (links @Pumpfun's post (pump.fun, 0 views) "Spot the trend. T); +4.8% 5m, +260% 1h, mcap $62,420: organic buys 1h $440 (need $1,500, >= sells $583)
+- 12-18 18:34 shadow only, fast new: +8% 5m, +14% 1h, 165.3h old: Trump Accounts (TA) on 'trump'
+- 12-18 18:34 launch watch: Post Quantum Minion (PQM) launched 11 min ago, named after #5 'quantum'
+- 12-18 18:35 launch watch: Lotus and Willow (LW) launched 11 min ago, named after #5 'quantum'
+- 12-18 18:35 live paper session start (value $936.18)
