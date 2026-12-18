@@ -85,6 +85,20 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
     launch, made by thought, and leave out any price talk that sounds like advice.
 - **Livestreams (per the user):** he goes live on pump.fun and talks with people while lying in bed. The coin
   community is a place he can be social from home. He can still speak.
+- **Livestream screenshot** (posted by an artist fan on X, 17 Dec 2026, tagging him and Neuralink, "Come and
+  say hi"). This is the reference for scene 11b:
+  - **Stream:** pump.fun coin page for DeadManRolln (DMR), 2 days old, 96 watching, market cap about $333K,
+    about 5k holders. A candle chart sits under the video.
+  - **Chat:** a couple of lines overlaid at the bottom left, e.g. "Very cool proje…".
+  - **Zach:** propped almost upright against a big white wedge pillow, head back, calm, looking into the
+    camera. Light grey cap with a dark brim, short dark beard, red t-shirt with a small print on the chest.
+  - **Camera:** a phone at the foot side of the bed, at about chest height, looking slightly down.
+  - **Headboard:** a rustic brown wood bookcase headboard with an open shelf and cubbies.
+  - **On the shelf:** a Dragon Ball Z poster box and Goku figures, a boxed action figure, a children's "My
+    Dad's Awesome"-type picture book (he's a dad, likely), a small elephant figurine, and a long row of
+    hardbacks (lots of Stephen King, e.g. "Holly"). A white charger is plugged in on the shelf.
+  - **Room:** pale grey walls and white bedding with grey-striped pillows. A window on the left has a grey
+    curtain and a misty pine-forest print blind.
 - **Vader (likely his dog):** he made several small coins named "Vader", "VADER", "VaderCoin" and "DMR Vader".
   Their pictures show a big black puppy, probably a Cane Corso or mastiff type. "DMR Vader" shows the dog
   lying with someone in bed, and another shows a grey dog on a rug. This is likely the family dog, but he
