@@ -1711,10 +1711,16 @@ def tracker_watchdog(S):
     if t - S.get('wd_check', 0) < 600: return
     S['wd_check'] = t
     try:
-        r = subprocess.run(['gh', 'api', TRACKER_WF + '/runs?per_page=1', '-q', '.workflow_runs[0].created_at'],
+        r = subprocess.run(['gh', 'api', TRACKER_WF + '/runs?per_page=5', '-q', '.workflow_runs[] | "\\(.created_at) \\(.conclusion)"'],
                            capture_output=True, text=True, timeout=30)
-        last = dt.datetime.strptime(r.stdout.strip(), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
-        if t - last > 70 * 60 and t - S.get('wd_dispatch', 0) > 3600:
+        runs = [l.split() for l in r.stdout.splitlines() if len(l.split()) == 2]
+        # 12-18: the 12:16 run lost its push race (branch moved under it) and committed nothing, but its start time
+        # kept the watchdog quiet; only a run that did not fail counts, and a failed newest run is re-dispatched after 20 min
+        ok = [x for x in runs if x[1] not in ('failure', 'cancelled', 'timed_out', 'startup_failure')]
+        when = (ok or runs)[0][0]
+        last = dt.datetime.strptime(when, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
+        gap = 1200 if runs and runs[0][1] in ('failure', 'startup_failure') else 3600
+        if t - last > 70 * 60 and t - S.get('wd_dispatch', 0) > gap:
             d = subprocess.run(['gh', 'api', '-X', 'POST', TRACKER_WF + '/dispatches', '-f', 'ref=claude/blender-meme-royale-commercial-y76uf9'],
                                capture_output=True, text=True, timeout=30)
             S['wd_dispatch'] = t

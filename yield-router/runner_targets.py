@@ -18,7 +18,12 @@ def hourly(coin):
         now = int(time.time()) * 1000
         body = json.dumps({"type": "candleSnapshot", "req": {"coin": coin, "interval": "1h", "startTime": now - 5000 * 3600000, "endTime": now}})
         r = subprocess.run(['curl', '-s', '-m', '60', '-H', 'Content-Type: application/json', '-d', body, 'https://api.hyperliquid.xyz/info'], capture_output=True, text=True)
-        open(f, 'w').write(r.stdout); time.sleep(0.4)
+        try: good = isinstance(json.loads(r.stdout), list)
+        except Exception: good = False
+        # 12-18: a 'null' reply at 11:09 was cached for 6h and the market check read 'failed' all that time;
+        # cache only a real candle list ([] = coin not listed), else keep the last good file and retry next call
+        if good: open(f, 'w').write(r.stdout)
+        time.sleep(0.4)
     try:
         return [(float(x['o']), float(x['h']), float(x['l']), float(x['c']), float(x['v']) * float(x['c'])) for x in json.load(open(f))][:-1]
     except Exception:

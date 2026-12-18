@@ -5773,3 +5773,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change: carry_variants.entry_slow also waits while f30 < QUIET_F30 (0.05) x f24 (fade books only: operator 5-min farm, fast farm).
   Delays 6.1% of snapshots; a resumed spike enters at the next step. Tests: the 11:05 entry is held back, busy pools pass, hedged rows
   without f30 pass, the 1h rule still applies. Trader restarted 11:52. Review 12-21 (CHANGELOG).
+
+## 2026-12-18 12:38: improvement cycle (12:33 task)
+- Trader up since the 11:52 restart; no meme BUY/SELL since (all signals unproven -> shadow under the GATE). Value $939.83 (since the
+  12-11 reset -$60.17); test account $1,087.09 (+8.7%, NIO only proven setup); vault $656 (+$10.28). Operator 5-min farm left SOL-HYPE
+  11:58 on a real fade (+$13.03, held 82.9h), now in lending: HYPE waits for a 3% dip under that exit (owner's re-entry rule) and every
+  other hot pool is fading (MU, SKHY, SOL-USDC, ANT f1 < 0.67x f24). Fast farm (research twin) in SPCX-USDC since 12:03 on a fresh
+  4.15x spike (the 11:53 snapshot showed no trades, so the new last-30-min guard correctly let it in).
+- Bug 1: the trader's watchdog dispatched the tracker at 12:16; the run's push lost a race with a session commit at 12:20:14 ('cannot
+  lock ref') and committed nothing, but the watchdog counted the failed run as a run (quiet until ~13:26). Re-dispatched 12:34 (success
+  12:38). Fix: tracker_watchdog counts only runs that did not fail and re-dispatches 20 min after a failed newest run. Live at the next
+  relaunch (~13:52).
+- Bug 2: Hyperliquid returned 'null' for SOL candles at 11:09; runner_targets.hourly cached it for 6h, so market_hot read 'market check
+  failed' (fails safe: market treated as cold, which it is: SOL $55.31 vs 20-day $61.96). Fix: cache only a candle list; refetched now.
+- Runners since the restart: sweep linked PEERSWAP, CHADMAS, DOOMSDAY, GTA, EARTH, e/opt, Skydive, xQc ('The Prompter', AI), Bob (IBM
+  Bob), ChatGPT, GRINCH; missed mew ($20k mcap), God Candle ($30k), Snibbu The Crab (+7% 6h). fast_replay today: 5 runners, all from the
+  outage evening (theme gate 1 caught: pixel +$20.89; 4 'no theme at the time' because nothing was scanning). No finder change.
+- Segments: no rule change. Small caps: 'pullback 10%' -0.1% vs live 'buy 20% under the peak' -0.7%, but not better in both halves
+  (+0.1 / -0.3 vs +1.5 / -2.9). Mid: trail 10% +0.8 vs +0.5, newer half worse. Micro and large keep their rules (best now).
+- Crowd phases (real trades): birth 36 / -$83.65 / 42% won; rising 14 / -$27.80 / 36%; crowd 19 / -$127.95 / 21% (already skipped by
+  FRESH); late 7 / +$11.18 / 57% (n < 8). No new gate.
+- Long-term: carry book $1,085.96 (+5.22/day, 12-18 +0.52 so far, MU-USDC hedged 80% vs best 82%: no switch); operator $879.58 (12-18
+  +3.86); experiments per day: unhedged +15.12, unhedged_multi +13.28, trend_lp +9.87, unhedged_park +6.89, fast_switch +5.76, spread3
+  +3.36. Berkshire: attention LP BRK.Bx out (lending); no BRK.Bx position anywhere.
