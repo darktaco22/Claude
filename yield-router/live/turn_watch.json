@@ -1,36 +1,36 @@
 {
- "t": 1797598471,
+ "t": 1797599408,
  "market": {
   "BTC": {
-   "px": 44368.2,
-   "prev": 45585.0,
+   "px": 44244.0,
+   "prev": 45589.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.0885,
+   "vs_support": 0.0854,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1434.07,
-   "prev": 1440.8,
-   "funding": 10.95
+   "px": 1432.8,
+   "prev": 1441.6,
+   "funding": 5.28
   },
   "SOL": {
-   "px": 55.228,
-   "prev": 56.916,
+   "px": 55.121,
+   "prev": 57.067,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0627,
+   "vs_support": 0.0607,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.891
+  "mvrv": 0.889
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.891 (BTC $44,368 vs realized $49,794)"
+   "MVRV 0.889 (BTC $44,244 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.23 vs support $51.97 (+6.3%)"
+   "SOL $55.12 vs support $51.97 (+6.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,368.20 vs support $40,761.75 (+8.8%)"
+   "BTC $44,244.00 vs support $40,761.75 (+8.5%)"
   ]
  },
  "news": {
@@ -63,28 +63,9 @@
   "Short squeeze / relief": [
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
-  "Bottom talk": [
-   "google news: 4 Bitcoin Indicators Hint BTC Market Bottom May Be Near"
-  ]
+  "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797036588,
-   "mvrv": 0.92,
-   "btc": 47197.0,
-   "sol": 57.51,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1797037587,
    "mvrv": 0.923,
@@ -5315,6 +5296,23 @@
     "Capitulation": 1,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797599408,
+   "mvrv": 0.889,
+   "btc": 44244.0,
+   "sol": 55.121,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
