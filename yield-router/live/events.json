@@ -1,14 +1,29 @@
 {
- "t": 1797591951.2526946,
+ "t": 1797603237.5522695,
  "events": [
   {
+   "topic": "Steven Vereen memorial",
+   "event": "Celebration of life for slain St. Johns deputy Steven Vereen",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Carolyn Crayton memorial",
+   "event": "Celebration of life for Cherry Blossom Festival founder Carolyn Crayton",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Hip-hop album releases",
+   "event": "Hip-hop albums and songs drop tonight",
+   "date": "2026-12-18"
+  },
+  {
    "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch attempt from Starbase, Texas, pending approval",
+   "event": "SpaceX Starship Flight 16 launch with double catch attempt",
    "date": "2026-12-20"
   },
   {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris appeal court verdict in Sarkozy Libya campaign-funding case",
+   "event": "Paris court verdict in Sarkozy Libya campaign-funding appeal",
    "date": "2026-12-21"
   }
  ]
