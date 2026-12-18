@@ -5796,3 +5796,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term: carry book $1,085.96 (+5.22/day, 12-18 +0.52 so far, MU-USDC hedged 80% vs best 82%: no switch); operator $879.58 (12-18
   +3.86); experiments per day: unhedged +15.12, unhedged_multi +13.28, trend_lp +9.87, unhedged_park +6.89, fast_switch +5.76, spread3
   +3.36. Berkshire: attention LP BRK.Bx out (lending); no BRK.Bx position anywhere.
+
+## 2026-12-18 13:24: false 'cat' link from a headline fragment's initials -> acronym rule tightened
+- The runner sweep linked BCAT (Mine Cat, +110% 6h) to the topic 'conquers all-time' ('Avengers: Doomsday' conquers all-time trailer
+  record), and the fast watch put Mine Cat and Wow cat on it as shadows: theme_linker.acronyms split 'all-time' at the hyphen, giving
+  three words and the initials 'cat', an exact word in every cat coin's name.
+- Measured over 834 trend-memory topics + today's 58: 60 of 216 acronyms came from hyphen / apostrophe splits ("robert pattinson's" ->
+  rps, 'extended treasure hours' -> eth, 'dies oscar-winning' -> dow). On 2,483 logged coin names the old rule linked 65 coins through 8
+  acronyms (53 cat coins); the new rule (spaces only, possessive dropped, no acronym that is a common word / mascot / generic word /
+  major ticker) links 11 through 4, keeping every GTA link. Remaining weak ones: 'mcd' (McDonald's), 'sns', 'csc' (3-letter symbols).
+- Live at the next trader relaunch (~13:52). Review 12-21.

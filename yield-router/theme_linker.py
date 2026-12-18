@@ -60,11 +60,24 @@ def chains(topics):
 
 def acronyms(topics):
     """Initials of 3+ word names: 'grand theft auto' -> 'gta' (coins use them: GTA, GTA6, GTAVI)."""
+    # 12-18 13:19: words are split on spaces only (a hyphenated word is one word, a possessive 's is dropped) and an acronym that
+    # spells a common word, mascot or major ticker is not used: 'conquers all-time' gave 'cat' and linked Mine Cat (BCAT) and Wow
+    # cat; 'extended treasure hours' gave 'eth', "robert pattinson's" gave 'rps' (28 of 191 trend-memory acronyms were such splits)
+    try:
+        import narrative_scan as N; common = N.COMMON | N.STOP
+    except Exception: common = set()
     out = {}
     for t in list(topics) + chains(topics):
-        ws = [w for w in re.findall(r'[a-z]+', t.lower()) if w not in ('of', 'the', 'and', 'a', 'in', 'on', 'for', 'to')]
-        if len(ws) >= 3: out.setdefault(''.join(w[0] for w in ws), t if len(t.split()) >= 3 else t)
+        ws = [re.sub(r"[’']s$", '', w) for w in t.lower().split()]
+        ws = [w for w in ws if re.match(r'[a-z]', w) and w not in ('of', 'the', 'and', 'a', 'in', 'on', 'for', 'to')]
+        if len(ws) < 3: continue
+        a = ''.join(w[0] for w in ws)
+        if a in common or a in MASCOTS or a in GENERIC or a in STOP4 or a in TICKER_WORDS: continue
+        out.setdefault(a, t)
     return out
+
+
+TICKER_WORDS = set('eth btc sol bnb xrp ada trx ton usd usdc usdt dai sui apt arb op'.split())
 
 
 def stems(topics, coin=False):
