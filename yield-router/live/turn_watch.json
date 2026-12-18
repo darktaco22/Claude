@@ -1,40 +1,40 @@
 {
- "t": 1797602128,
+ "t": 1797603045,
  "market": {
   "BTC": {
-   "px": 43966.0,
-   "prev": 45535.0,
-   "funding": 4.94,
+   "px": 44039.0,
+   "prev": 45389.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.0786,
+   "vs_support": 0.0804,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1424.7,
-   "prev": 1447.0,
-   "funding": 0.01
+   "px": 1426.6,
+   "prev": 1448.2,
+   "funding": 5.24
   },
   "SOL": {
-   "px": 54.737,
-   "prev": 57.009,
+   "px": 54.792,
+   "prev": 56.916,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0533,
+   "vs_support": 0.0543,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.883
+  "mvrv": 0.884
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.883 (BTC $43,966 vs realized $49,794)"
+   "MVRV 0.884 (BTC $44,039 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +4.9%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $54.74 vs support $51.97 (+5.3%)"
+   "SOL $54.79 vs support $51.97 (+5.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,966.00 vs support $40,761.75 (+7.9%)"
+   "BTC $44,039.00 vs support $40,761.75 (+8.0%)"
   ]
  },
  "news": {
@@ -60,35 +60,16 @@
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
   "Dip buying": [
+   "google news: Citi\u2019s $72,600 Bitcoin Price Target Has One Catch: Zero Net ETF Inflows",
    "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say"
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
-   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say",
-   "google news: Bitcoin rebounds amid a better risk sentiment, but the Fed remains a bigger problem"
+   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say"
   ],
-  "Bottom talk": [
-   "google news: 4 Bitcoin Indicators Hint BTC Market Bottom May Be Near"
-  ]
+  "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797040445,
-   "mvrv": 0.924,
-   "btc": 47412.6,
-   "sol": 57.575,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797041408,
    "mvrv": 0.926,
@@ -5325,6 +5306,24 @@
     "Dip buying": 1,
     "Short squeeze / relief": 3,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797603045,
+   "mvrv": 0.884,
+   "btc": 44039.0,
+   "sol": 54.792,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 2
    }
   }
  ]
