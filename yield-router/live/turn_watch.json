@@ -1,36 +1,36 @@
 {
- "t": 1797606732,
+ "t": 1797607705,
  "market": {
   "BTC": {
-   "px": 44854.0,
-   "prev": 45761.0,
+   "px": 45127.6,
+   "prev": 45341.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1004,
+   "vs_support": 0.1071,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1466.6,
-   "prev": 1476.0,
+   "px": 1475.9,
+   "prev": 1461.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 55.581,
-   "prev": 57.643,
+   "px": 55.951,
+   "prev": 57.161,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0695,
+   "vs_support": 0.0766,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.901
+  "mvrv": 0.906
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.901 (BTC $44,854 vs realized $49,794)"
+   "MVRV 0.906 (BTC $45,128 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $55.58 vs support $51.97 (+7.0%)"
+   "SOL $55.95 vs support $51.97 (+7.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,854.00 vs support $40,761.75 (+10.0%)"
+   "BTC $45,127.60 vs support $40,761.75 (+10.7%)"
   ]
  },
  "news": {
@@ -60,7 +60,7 @@
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
   "Dip buying": [
-   "google news: VanEck Says Bitcoin Whale Buying Was Address Migration"
+   "google news: VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation"
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
@@ -68,23 +68,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797045167,
-   "mvrv": 0.924,
-   "btc": 47413.0,
-   "sol": 57.501,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797046151,
    "mvrv": 0.924,
@@ -5314,6 +5297,24 @@
    "mvrv": 0.901,
    "btc": 44854.0,
    "sol": 55.581,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797607705,
+   "mvrv": 0.906,
+   "btc": 45127.6,
+   "sol": 55.951,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 10,
