@@ -5982,3 +5982,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - 11 business pools spiked since 17:03 (JUP-SOL 6.6x, SOL-USDC 5.0x, SPCX-USDC 4.8x, PUMP-SOL 4.1x, MET-SOL 3.6x).
   - Both 5-min farms had no entries (day lock, as designed); the hourly operator holds ANT-SOL + MET-SOL, both spiking.
   - 18:00 status: long-term real about +$5.84 vs $1 / $50; trend_lp +$40.62 today.
+
+## 2026-12-18 21:37 UTC: improvement cycle 21:33 (no change: not enough evidence)
+- Trades since 18:33: none. NIO (bought 14:53) still open, -9.1%; stop -15%, 12h limit by 02:53. Trader running, audit clean, no errors in the log.
+- Tracker: the trader's watchdog dispatched at 21:26 (71 min since 20:15); that run completed with success.
+- Runners since 18:33: 22 linked, 25 logged missed.
+  - Linked: CHERNOBYL / TIME (AI wave, the "AI Chernobyl" warning), GEMINI HELIUM, BAWK (runes / ordinals wave, now on),
+    🤗 (23 Hugging Face articles), Kuromu +6,571% (Japanese pun on Santa Claus, linker), AICOIN, CALYPSO (Claudeligula), JENSEN, Claude, AI x2.
+  - Missed, checked with the coin-first news search now: Roaring Kitty (Donut +233%), The Simpsons (+895%), Dolly The Giraffe (+962%),
+    Hope For Silas, Help Me Save My Zoo, The Grotlings, DeadManRolln, United States Federal Fund, runitback.exe: 0 qualifying articles each
+    (Roaring Kitty: 1 article in 3 days). Story coins without news coverage; nothing in our feeds would have carried them. MERS-CoV is the
+    100-item-cap case from lab 20:03 (re-test queued).
+  - fast_replay today (tracker's runner list): theme gate 2 caught (CALYPSO +$14.31, ADAM -$10.00) = +$4.31 vs no gate +$15.10 (WALTER, MDX
+    had no theme at the time).
+- Crowd phases unchanged: birth 36 trades -$83.65 (42% won), rising 14 -$27.80 (36%), crowd 19 -$127.95 (21%), late 7 +$11.18 (57%).
+  FRESH (6h) already skips crowd / late; no new gate.
+- Exit segments: no change. small: 'pullback 10%' -0.1% (+0.1 / -0.3) vs the plan's 'buy 20% under the peak' -0.7% (+1.5 / -2.9): not better
+  in both halves. mid: 'trail 10%' +0.8% (+4.3 / -2.7) vs the plan's +0.5% (+3.3 / -2.2): newer half worse. Narrative real buys are gated
+  (unproven) anyway.
+- Long-term (21:00 status, today): operator (all) +$10.10, carry book -$1.45, coin books +$2.28 -> about +$10.93 vs $1 / $50.
+  - ANT ran $111.97 -> $154.84 since 12-01: attention LP ANT +$78.29 today, trend_lp +$76.38, exp unhedged +$15.37, fast_switch +$12.35.
+  - Operator: attention farm $638.97 in lending (day lock); hedged farm in ANT-SOL (+2.1%) and MET-SOL (+0.1%); lead story 'anthropic' ->
+    ANT-SOL. Adjusting as designed.
+  - Berkshire: the BRK.Bx attention LP stays out (lending), +$0.10 today, pool trading 0.0x its TVL; nothing to take profit on. SOL $57.24,
+    SOL pool 1.8x.
+- Found: the tracker's runner book (research, hourly) lost $59.22 today. ASSTRA (bought 12-17 21:00, $50) was stopped at 00:00 at -97% (-$48.64):
+  the price collapsed between hourly checks while GitHub skipped runs, so the -20% stop could not act. Hourly books cannot hold a meme stop;
+  the live trader's 30 s stops do. Not changed (the book is a measurement, $50 slots); noted for the daily review.
