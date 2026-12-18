@@ -1,0 +1,76 @@
+# Zach McManus: research brief (2026-12-18)
+
+A film about Neuralink patient 22. He is a real person, so use only what he and the press have
+made public. Don't invent dialogue, places or family members. Where a fact is unconfirmed it is marked.
+
+## Confirmed by more than one source
+- **Name:** Zach McManus. X: @DeadManRolln ("Dead Man Rollin'", from his wheelchair). Neuralink patient #22.
+- **Illness:** ALS. He uses a power wheelchair.
+- **Diagnosis:** late March, almost certainly 2024. His own GoFundMe, dated 15 April 2024 and posted from
+  Corpus Christi, TX, says: "late March I was diagnosed with ALS, also known as Lou Gehrig's disease."
+- **The 5k:** he and his family held an ALS 5k fundraiser on 18 May (2024). Lines from his own campaign:
+  - "It has been difficult for my family and I to adjust to."
+  - "Not knowing what lies ahead we would like to be prepared."
+  - "...navigate through this one day at a time."
+  - "#EndALS", "help us fight the good fight!"
+- **Trial:** Neuralink PRIME study, N1 implant.
+- **Implant devices (his own list, late Oct 2026):** laptop, phone, TV, Xbox controller and the Matic vacuum.
+  Driving his wheelchair with it is still to come.
+- **The vacuum:**
+  - At the X Takeover event at Giga Texas (October 2026) he asked the Matic team: "Can I use my own Neuralink
+    to control your robotic vacuum cleaner?" They said yes (36Kr, translated).
+  - On 20–21 Oct 2026 he posted his clip: "breaking vacuum history being the first robot vacuum in the world to
+    be controlled, purely with thoughts!" and "I am so stoked and honored they allowed me the chance to try
+    this out!"
+  - He called it "My wife and I first video edit ever lol". **His wife made the video with him.**
+  - On 2 Nov 2026 Matic posted: "Zach is controlling Matic with his mind."
+  - What it shows: the white Matic robot rolling across his living-room carpet while he sits nearby in his
+    power chair without touching a remote. It turns left, then drives forward.
+  - How it works: the implant drives the virtual joystick in Matic's app. It doesn't connect to the robot
+    directly.
+- **On eye tracking vs the implant (2 Nov 2026):** "not even in the same league."
+
+## Single source or unconfirmed
+- From Corpus Christi, TX; lives in San Antonio now (Neura Pod; the GoFundMe agrees on Corpus Christi).
+- Implant at Barrow Neurological Institute, Phoenix. Neura Pod marks this "likely, not confirmed". No date.
+- "Only 28 hours after the surgery, Zach controlled his phone with his mind for the first time." His words:
+  "I couldn't stop laughing at all back then, and I still laugh when I think about it now, hahaha!"
+  (36Kr, translated, so the wording is the translator's.)
+- First calibration took 15–20 min in a hotel room shortly after surgery (JoshWest247 interview, about
+  25 Nov 2026). Reported second-hand; the video wasn't found.
+- He was billed as speaker at a Tesla Owners Austin fireside chat; guests were asked to donate to his
+  GoFundMe instead of buying tickets. Date unclear.
+
+## Leave out
+- **The "DeadManRolln (DMR)" Solana memecoin** (launched 15 Dec 2026 on pump.fun). Its branding uses his
+  handle, but no source shows he made it or is involved, and it was hit by snipers. Not part of his story.
+- People-search and contact-info sites, unverified job listings, and anything about relatives he hasn't
+  mentioned himself.
+
+## Still unknown (ask the user or get from his posts)
+- What he looks like, his house, his chair. X blocks fetching; the user can paste posts or stills.
+- His age, his life before ALS, and his wife's name. Don't guess; keep her unnamed unless he has named her.
+
+## Story beats the facts support
+1. **Diagnosis:** Corpus Christi, March 2024. "One day at a time."
+2. **The 5k:** family, friends, #EndALS, May 2024.
+3. **The decline:** the power wheelchair; the eye-tracking computer that is "not even in the same league".
+4. **The implant:** Phoenix, the PRIME trial, the robot surgeon.
+5. **28 hours later:** he moves a cursor on his phone and can't stop laughing.
+6. **Calibration:** in a hotel room.
+7. **Home:** laptop, TV, Xbox.
+8. **X Takeover:** "Can I use my own Neuralink to control your robotic vacuum?"
+9. **The living room:** the white robot turns left and rolls forward across the carpet. He's still. His wife
+   films it. "First robot vacuum in the world to be controlled, purely with thoughts!"
+10. **Coda:** "Next: the wheelchair."
+
+## Sources
+- https://teslanorth.com/2026/11/02/neuralink-matic-robot/
+- https://eu.36kr.com/en/p/4056020791596168
+- https://maticrobots.com/press
+- https://www.neurapod.com/neuralink-patients/zach (blocked to fetch; quoted via search results)
+- https://www.neurapod.com/blog/neuralink-patient-zach-mcmanus-robot-vacuum (via search results)
+- https://pasqualepillitteri.it/en/news/37690/neuralink-patient-robot-vacuum-thought-matic (via search results)
+- https://www.gofundme.com/f/q4mnzp (his own fundraiser)
+- https://www.bifu.co/blog/what-is-deadmanrolln-dmr (the memecoin, for the "leave out" note)
+- https://thedailyscout.com/s/t823I1paHqE
