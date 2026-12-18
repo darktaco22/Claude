@@ -1,15 +1,56 @@
 {
- "t": 1797613372,
+ "t": 1797614352,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 45303.0,
+   "prev": 46117.0,
+   "funding": 10.95,
+   "support": 40761.75,
+   "vs_support": 0.1114,
+   "next": 40761.75
+  },
+  "ETH": {
+   "px": 1487.0,
+   "prev": 1497.8,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 56.702,
+   "prev": 58.255,
+   "funding": 10.95,
+   "support": 51.969,
+   "vs_support": 0.0911,
+   "next": 51.969
+  },
   "fng": 10,
   "realized": 49794,
-  "realized_date": "2026-12-17"
+  "realized_date": "2026-12-17",
+  "mvrv": 0.91
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.910 (BTC $45,303 vs realized $49,794)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 10"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $56.70 vs support $51.97 (+9.1%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $45,303.00 vs support $40,761.75 (+11.1%)"
   ]
  },
  "news": {
@@ -24,24 +65,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797051916,
-   "mvrv": 0.928,
-   "btc": 47641.0,
-   "sol": 58.028,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797052914,
    "mvrv": null,
@@ -5275,6 +5298,22 @@
    "fund_sol": null,
    "fng": 10,
    "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 2
+   }
+  },
+  {
+   "t": 1797614352,
+   "mvrv": 0.91,
+   "btc": 45303.0,
+   "sol": 56.702,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
     "Extreme fear (F&G <= 10)"
    ],
    "news": {
