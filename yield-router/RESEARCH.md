@@ -6019,3 +6019,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since the 19:48 audit: no new .py commits (the 18:37 runner-wave re-check was reviewed at 19:48).
 - Known limit, not a bug: hourly books cannot hold a meme stop between runs. ASSTRA in the tracker's runner book lost -97% / -$48.64
   (cycle 21:33 notes); left for the daily review.
+
+## 12-18 lab 23:03 (23:09): no change; YouTube titles in coin profiles measured and not kept
+- Watchdogs: trader running (relaunched 22:48 after the container restart); tracker runs 22:40 and 22:44 both succeeded.
+- Since 20:03: the runner sweep linked 39 running coins and logged 13 missed. No real buy (GATE: only NIO is proven; NIO open, -12%).
+  - Missed: all self-contained memes or stories with no news and no trending topic (Dolly The Giraffe +962%, BBP +6,854%, SIMPLE,
+    Dou Dou, nimazaki, Hope For Silas, Baby Pepe, steve coin, Jimmy Rustles, Stonk Cats, RageBait, HIGHER); BUTTHOLE linked at 21:20.
+  - Replay today (tracker's runner list, $50 each): theme gate 1 caught (ADAM +$91.45) vs no gate +$151.12.
+  - False links: 11/40 top-traded non-runners linked, all defensible; 0 false.
+- Tried: a coin whose website is a YouTube link got YouTube's loader script (ytBootstrapConfig ...) or the bare URL as its 'site' text
+  (16 of 641 cached profiles). YouTube's public oEmbed (youtube.com/oembed?format=json&url=...) returns the video title and channel:
+  Dolly The Giraffe -> 'Episode 6: Hey Bob! Leaf It to the Giraffe' (Cincinnati Zoo); Roaring Kitty ($Donut) -> Guinness World
+  Records' loudest-meow cat; the Claude-dog and AGI coins -> 'Big New Announcement with Dario Amodei'.
+  - A/B on the 10 coins, 2 draws each, current topics: identical links old / new (Claude coins -> claude, AGI -> AI wave by name
+    already; Dolly and Donut -> none, as no trending topic covers them).
+  - Not kept: no extra catch. Worth re-testing if a missed runner's only story is a YouTube video of a trending topic.
+  - Scratch: yt_ab.py, yt_sites.json.
+- Long-term (22:00 status, today): operator (all) +$7.95, carry book -$6.12 (switched into SKHY-USDC, 133% expected APR), coin books
+  +$6.58: about +$8.41 vs $1 / $50. trend_lp +$88.93 and attention LP ANT +$82.21 on the Anthropic token's run.
+  - Both 5-min farms are day-locked in cash since the afternoon; SOL-USDC is the only legit pool over 1.5x its 24h fee pace now.
