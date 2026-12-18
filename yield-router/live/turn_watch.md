@@ -1,25 +1,21 @@
-# Turnaround watch (updated 2026-12-18 16:15 UTC)
+# Turnaround watch (updated 2026-12-18 16:31 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.907 (BTC $45,188 vs realized $49,794)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.915 (BTC $45,575 vs realized $49,794)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - FIRING: Extreme fear (F&G <= 10): Fear & Greed 10
-- not yet: SOL at or under its near support: SOL $56.14 vs support $51.97 (+8.0%)
-- not yet: BTC at or under its near support: BTC $45,188.00 vs support $40,761.75 (+10.9%)
+- not yet: SOL at or under its near support: SOL $56.73 vs support $51.97 (+9.2%)
+- not yet: BTC at or under its near support: BTC $45,575.00 vs support $40,761.75 (+11.8%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 0
-- **Capitulation**: 1
-  - The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million
-- **Dip buying**: 2
-  - google news: VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation
-  - google news: MicroStrategy Buys More Bitcoin Under $48,000 Despite a $24 Billion Paper Loss
-- **Short squeeze / relief**: 1
-  - The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million
+- **Capitulation**: 0
+- **Dip buying**: 0
+- **Short squeeze / relief**: 0
 - **Bottom talk**: 0
