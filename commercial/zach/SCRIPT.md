@@ -98,3 +98,31 @@ Facts behind the lines (RESEARCH.md):
 - 413 tailers, 100% in profit while held.
 - Livestreams from bed.
 - The coin money goes toward the GoFundMe's goals (medical bills, the accessible bathroom).
+
+## Draft 3: funnier, dark humour (about 50 s)
+The jokes land on ALS, America's medical bills, crypto and the absurdity of it all, never on Zach himself.
+His own dark humour (the "Dead Man Rollin'" handle) sets the tone. Lines 5 and 10 are the edgiest.
+
+1. If a doctor tells you you have ALS, most people start a bucket list.
+2. That's a mistake.
+3. You see, Zach's username is Dead Man Rollin'. And he's nowhere near done with the rollin' part.
+4. There are three steps.
+5. First, let one of Elon's robots open up your skull. Relax. What's the worst that could happen?
+6. Twenty-eight hours later, move a cursor with your mind.
+7. Laugh so hard you're still laughing about it. The first man in history to get emotional over a mouse pointer.
+8. Second, roll up to a robot vacuum company and ask if you can drive it with your brain.
+9. They'll say yes. Nobody says no to a guy with Bluetooth in his head.
+10. Sit perfectly still while it cleans your whole living room. You've been practising.
+11. Your wife films it. Her first video edit ever. It goes around the world.
+12. Third, launch a meme coin. With your mind.
+13. Four hundred people follow you in. Every single one of them makes money. In crypto. Scientists still can't
+    explain it.
+14. Then go live from bed and talk to all of them. The bed is the office now. The commute is zero feet.
+15. Put the money toward the medical bills, because even with a computer in your brain, in America you still
+    need a GoFundMe. And if a doctor tells you you have ALS- (loops)
+
+The shot list from draft 2 still applies. Additions:
+- Line 5: a robot arm hovers and the camera pulls back to show Elon-style warning signs.
+- Line 9: a Bluetooth "connected" chime and an icon pops above his head.
+- Line 13: lab-coat scientists scratching their heads at a green chart.
+- Line 14: "COMMUTE: 0 FT" caption over an overhead shot of the bed.
