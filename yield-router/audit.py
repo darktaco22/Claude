@@ -209,7 +209,10 @@ def farm(book, B, cap=1000.0):
     sw = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 6 * 3600 and (c.get('why') or '').startswith(('switched to', 'rotated to'))]
     if len(sw) >= 3:                                   # audit 12-07 10:48: 7 switches by 08:22, $0.83 fees vs ~$2 a switch (-$20.41)
         flag('MED', book, f"{len(sw)} pool switches in 6h (fees ${sum(c.get('fees', 0) for c in sw):.2f}, P&L ${sum(c.get('pnl', 0) for c in sw):+.2f}): churn")
-    if not book.endswith('fast_switch'):              # fast_switch measures fast switching on purpose
+    # fast_switch measures fast switching on purpose; trend_lp follows the rising pool for its price as well as its fees (12-18
+    # 15:09 MED: 5 switches in 7 days, $14.04 more fees vs $21.85 costs, but those exits closed +$56.23 and the book makes +$10/day),
+    # so a fee-only payback test does not judge it
+    if not book.endswith(('fast_switch', 'trend_lp')):
         # audit 12-10 13:48: spread3's 33 switches earned $19.70 more fees and cost $43.55 to make (the operator's hedged farm
         # +$0.89 vs $2.16): neither had the carry book's 12-05 payback / two-check guard. Counted from that fix on.
         k, g, cs = switch_payback(B, since=max(NOW - 7 * 86400, 1796911200))

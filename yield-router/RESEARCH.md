@@ -5847,3 +5847,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change: entry_slow also waits while f4 < FADE (0.6) x f24 and f1 < SPIKE_F1 (1.5) x f24. Holds back 4.4% of candidate snapshots;
   fresh spikes after a quiet spell still enter. Trader restarted 14:33. Review 12-21 with the QUIET_F30 check.
 - Also 14:32: coins of the day 'abtc' (bitcoin) and 'pepemas' (christmas); the sweep linked ABTC +72,361% and PEPEMAS +1,476%.
+
+## 2026-12-18 15:37: improvement cycle (15:33 task)
+- Trades since 12:33: one real buy, NIO 14:53 on SOL -1.0% in 15 min (main $47, test account $544 at 1.96% impact; test position $514.52
+  at 15:33). Main $938.05 (since the reset -$61.95); test account $1,058.01. Operator 5-min farm: MU-USDC -$8.69 then the day lock
+  (14:31); fast farm left SPCX-USDC on 'pays under 3x lending' (-$2.46).
+- 15:33 pool paces jumped after the SOL drop (ANT-USDC 6.4x, SOL-USDC ~4x, MU 3.5x, cbBTC 3.8x). Both 5-min farms stay out on the
+  owner's day lock: the operator farm's day +$7.83 vs best +$18.74 (locked); the fast farm's +$12.85 vs best +$18.67 passes the
+  pre-check but its entry costs ($3.65) would put the day at $9.20 < half the best ($9.34), so the in-step lock check holds it (12-06
+  rule: otherwise the lock sells the new pool at once). Working as designed; dry-run confirmed (no entry, no notes).
+- Runners since 12:33: the sweep linked 24 (ABTC +72,361%, CHADMAS +107,571%, MOONMAS, PEPEMAS, AMC 'A Merry Christmas', GROK4.8 @elonmusk
+  3.1M views, EDGE Solana post-quantum, AgenC, ChatGPT, SAYLORMOON, PEARL ...; BCAT / DEVILCAT were the '=cat' bug); 20 missed, all
+  self-contained memes, 18 under $100k (CatFi $296k, Matrioshka Brain $157k). fast_replay today: theme gate 2 caught +$32.94 vs no gate
+  +$54.02 (4 'no theme at the time', outage evening).
+- Segments: unchanged since 12:33 (1,826 finished; small caps 'pullback 10%' still not better than the live rule in both halves). No
+  rule change. Crowd phases unchanged: birth 36 / -$83.65 / 42%; rising 14 / -$27.80 / 36%; crowd 19 / -$127.95 / 21% (FRESH skips);
+  late 7 / +$11.18 / 57%.
+- Long-term (15:00 status): operator $869.94 (today +$14.73), carry book $1,086.40 (+5.21/day; today -$2.69, MU-USDC hedged), coin
+  books today -$15.30: long-term real today about -$3.26 vs $1. Experiments per day: unhedged +15.00, unhedged_multi +12.38, trend_lp
+  +10.15, unhedged_park +6.04, fast_switch +5.84, spread3 +3.36. Berkshire: BRK.Bx attention LP out (lending), no position. SOL -2.0%
+  in 24h (unhedged SOL-pool pause is at -5%).
+- Audit MED (15:09): trend_lp switch payback; exempted (CHANGELOG 15:37). audit.py clean after.
