@@ -130,7 +130,14 @@ def entry_slow(c):
     blocks the entry whatever the last 4h (before: only with the 4h already under the exit's 60% line). Both 5-min farms entered
     ZEC-USDC 12-12 01:39 at 1h 0.62x / 4h 0.78x and were sold on 'trading fading' 55 min later (-$4.27). Since the 12-09 guard:
     entries at 1h < 0.67x 6 decisions (3 entries x 2 twin books, ZEC x2, HYPE), 0 won, -$30.66; at >= 0.67x 8, 4 won, -$24.27."""
-    return bool(c) and c['f24'] > 0 and c.get('f1', c['f4']) < ENTRY_F1 * c['f24']
+    return bool(c) and c['f24'] > 0 and (c.get('f1', c['f4']) < ENTRY_F1 * c['f24']
+                                         or c.get('f30') is not None and c['f30'] < QUIET_F30 * c['f24'])
+
+
+QUIET_F30 = 0.05   # audit 12-18 11:51: the fast farm entered ANT-USDC 11:05 on a 1h spike (1.54x the 24h pace) whose trades had already
+# ended (last 30 min: $0), earned $0.00 and was sold on 'trading fading' 33 min later (-$2.53). 7 days of 15-min pace snapshots
+# (live/pool_paces.jsonl, hot candidates passing the 1h guard): last 30 min under 0.05x the 24h pace -> 6 of 120 faded within the
+# hour (5%); all others 2 of 1,847 (0.1%). The check only waits for trading to show again (a resumed spike enters 5-15 min later).
 
 
 def held_cand(h, C):

@@ -5762,3 +5762,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Not a finder miss to tune on; no finder change this run. Within a minute of the restart the sweep linked PEERSWAP +903% (@adam3us,
   1M+ followers) and ADAM +150% (bitcoin).
 - Reviews due 12-15..12-18 moved 3 days later (CHANGELOG 12-18 11:07): they need live short-term data, and none was collected.
+
+## 2026-12-18 11:52: audit (self-audit MED) fade entry guard gap -> last-30-min check
+- The fast farm (research twin) entered ANT-USDC at 11:05 on a 1h fee spike (1.54x the 24h pace, 4h 0.76x: passes the 0.67x guard)
+  but the pool's last 30 min had paid $0: the burst was 30-60 min old. It earned $0.00 and was sold on 'trading fading' at 11:38
+  (-$2.53). Data, not a glitch: Meteora's own 1h / 30m fee windows (f1 1,563 -> 1; f30 0 -> 2 vs f24 ~1,000).
+- Replay, 7 days of 15-min pace snapshots (live/pool_paces.jsonl, 2,376 candidate snapshots passing the 1h guard, hot ones only for the
+  fade count): last 30 min under 0.05x the 24h pace -> 6 of 120 faded within the hour (5%), all others 2 of 1,847 (0.1%); cuts at
+  0.1 / 0.2 / 0.33x catch the same 6 fades with more delays, so 0.05x. A blunt 0.67x cut would delay 18% for the same 6.
+- Change: carry_variants.entry_slow also waits while f30 < QUIET_F30 (0.05) x f24 (fade books only: operator 5-min farm, fast farm).
+  Delays 6.1% of snapshots; a resumed spike enters at the next step. Tests: the 11:05 entry is held back, busy pools pass, hedged rows
+  without f30 pass, the 1h rule still applies. Trader restarted 11:52. Review 12-21 (CHANGELOG).
