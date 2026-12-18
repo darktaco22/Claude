@@ -5868,3 +5868,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   +10.15, unhedged_park +6.04, fast_switch +5.84, spread3 +3.36. Berkshire: BRK.Bx attention LP out (lending), no position. SOL -2.0%
   in 24h (unhedged SOL-pool pause is at -5%).
 - Audit MED (15:09): trend_lp switch payback; exempted (CHANGELOG 15:37). audit.py clean after.
+
+## 12-18 audit 16:48: clean
+- Watchdogs: the trader was running (restarted 16:24 after its two-hour stop); the tracker's newest run was 16:15, success, so no dispatch.
+- `python3 audit.py`: no issues. The only audit event in the last 300 was the 15:09 trend_lp MED, already handled at 15:37.
+- Code since the 13:48 audit:
+  - SPIKE_F1 entry guard (carry_variants.entry_slow): checked. f24 > 0 is ensured before any ratio, f4 is always present, and FADE is
+    the same constant the fade exit uses. It is used only by the fade books (V['fade']).
+  - trend_lp audit exemption: checked; nothing else changed.
+- Open positions: NIO in the main account ($47, -8.6% at the last check; stop -15%, 12h limit at 02:53). The test account's copy is
+  marked from the main position's last return. Its saved mark shows -15% from its own entry: NIO touched -14.2% for the main account
+  earlier, and the test copy paid 1.96% impact on the way in. Both farm books are in cash under today's profit lock, with nothing stuck.
+- State sizes are bounded. live/narrative_snapshots.jsonl is 40 MB over 18 days (gitignored, about 2.2 MB a day); shadow_results.jsonl
+  is 7.7 MB (kept as training data).
+- $ impact: none.
