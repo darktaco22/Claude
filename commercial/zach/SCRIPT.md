@@ -38,3 +38,22 @@ GODSPEED sweatshirt, jeans, black sneakers, black Permobil power chair with a he
 1. Can the dog be named "Vader"?
 2. Scene 11: what has the money actually changed (bills, the house, the family)? I'll only say what's true.
 3. Could Zach walk at the May 2024 5k? Until confirmed, scene 4 keeps him in the crowd, not running.
+
+## Style reference (user's reel, 2026-12-18): a deadpan "how to" explainer
+- **Format:** vertical 9:16 at 1080x1920 (replaces the 1280x720 plan above), about 30–60 s per part.
+- **Look:**
+  - Bright, flat daylight and simple realistic 3D people on a clean suburban street.
+  - Cuts every 1–2 s: tight close-ups on faces, straight-down overhead shots, wide two-shots.
+  - Slapstick props (umbrella, spit drop).
+- **Captions:** 1–3 words at a time, bold white with a thick black outline, centred just below the middle,
+  synced word by word to the narration.
+- **Narration:** one calm, deadpan narrator explaining "steps", read on the 31 s reel as:
+  - "If you spit on someone mid-sentence, most people apologize. That's a mistake."
+  - "You see, he's not sure where it came from."
+  - "There are three steps. First, look up. Second, wait for him to stick his hand out. Hit it again. Third,
+    open your umbrella. Let him in."
+  - "When he says thanks, a little bit of spit will land on your face. He'll look up. Slowly move the umbrella
+    out of his way, because if you spit on someone mid-"
+  The last line cuts off mid-sentence so the video loops back to its first line.
+- **Voice:** a stock Kokoro voice that matches the delivery (we don't clone real voices). Four samples were
+  sent to the user to choose from.
