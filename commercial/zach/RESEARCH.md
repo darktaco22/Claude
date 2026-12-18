@@ -3,6 +3,28 @@
 A film about Neuralink patient 22. He is a real person, so use only what he and the press have
 made public. Don't invent dialogue, places or family members. Where a fact is unconfirmed it is marked.
 
+## From his own X profile and post (read 2026-12-18)
+- **Name:** the display name is "Robert Mcmanus"; the bio says "Im Zach, and I was given the honor and
+  privilege to be Neuralink's 22nd recipient. ALS 🦼 NeuraLink 🧠". So his legal name is Robert and he goes by
+  Zach.
+- **Other profile details:** the bio opens with a ✝️ (faith matters to him), the location is Texas and he joined
+  X on 13 Oct 2026.
+- **Coin:** his bio carries the DMR coin's pump.fun contract address. This confirms the coin is his.
+- **Post of 30 Nov 2026:** meeting a friend who also uses a wheelchair, "somebody, who knows exactly what I am
+  going through", outside a restaurant at night in a city.
+
+## What he looks like (photo of 30 Nov 2026, him on the right)
+- **Face and build:** white man, about 30. Full but short dark-brown beard, warm wide smile.
+- **Clothes:** black baseball cap with an orange logo; thin gold chain; oversized black crewneck sweatshirt
+  with "GODSPEED" in orange-gold gothic letters over a vintage drag-racing graphic; mid-blue straight jeans;
+  black sneakers.
+- **Hands:** they rest in his lap, with a ring on the left hand.
+- **Chair:** black Permobil power wheelchair (the "permobil" badge shows on the seat base). Tall black backrest
+  and headrest, joystick on the right armrest, a phone or tablet mount on the left, and black footplates.
+  A backpack hangs on the back of the chair.
+- **Posture:** sits upright and relaxed, shoulders a little forward, legs together on the footplates.
+- **Reference images:** kept in the session scratchpad only, not committed (his photos, his rights).
+
 ## Confirmed by more than one source
 - **Name:** Zach McManus. X: @DeadManRolln ("Dead Man Rollin'", from his wheelchair). Neuralink patient #22.
 - **Illness:** ALS. He uses a power wheelchair.
