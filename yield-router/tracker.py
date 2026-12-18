@@ -370,6 +370,28 @@ def write_outputs(state, snap):
     open(os.path.join(OUT, 'status.md'), 'w').write('\n'.join(lines) + '\n')
 
 
+TRADER_DOWN_H = 4     # 12-18: the live trader sat stopped 12-15 05:51 -> 12-18 11:04 (78h) and nobody was told
+
+
+def trader_heartbeat(state, plan, plan_engine, now=None):
+    """The live trader (live_paper.py) updates live/op_attention.json every 5 minutes and the session commits it about
+    hourly. When the committed copy is older than TRADER_DOWN_H, the trader or its session has stopped: alert once per
+    outage (kind 'trader_down') so the owner can open the session, which relaunches it. Returns a note for the run log."""
+    now = now or time.time()
+    try: last = json.load(open(os.path.join(HERE, 'live', 'op_attention.json'))).get('last_t') or 0
+    except Exception: return ''
+    hb = state.setdefault('trader_heartbeat', {})
+    age_h = (now - last) / 3600
+    if age_h < TRADER_DOWN_H:
+        if hb.get('down_since'): hb.clear(); return '; live trader running again'
+        return ''
+    if hb.get('down_since') == last: return ''
+    hb['down_since'] = last
+    plan_engine.alert(plan, 'trader_down', f"[live trader] no update for {age_h:.0f}h (last {time.strftime('%m-%d %H:%M', time.gmtime(last))} UTC): "
+                      'the short-term trader and the 5-min farms are stopped. Open the Claude session to relaunch it.', [])
+    return f'; live trader silent {age_h:.0f}h (alerted)'
+
+
 def once():
     import plan_engine
     plan = plan_engine.load_plan()
@@ -389,6 +411,7 @@ def once():
     if set(state['positions']) != prev_pos and prev_pos:
         plan_engine.alert(plan, 'gap_switch', f"[plan] Funding-gap hedge now on: {', '.join(state['positions']) or 'nothing (lending)'}", [])
     msg += ''.join('; ' + n for n in plan_engine.run(state, snap, state['equity']))
+    msg += trader_heartbeat(state, plan, plan_engine)
     try:
         import flow_book
         msg += ''.join('; ' + n for n in flow_book.run(state, plan_engine.lending_rate()['apy'], lambda k, m: plan_engine.alert(plan, k, m, [])))

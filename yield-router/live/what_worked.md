@@ -159,3 +159,21 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: 12-14's long-term gains were price, not fees: the unhedged ANT books rode Anthropic's rise and are giving part back on 12-15
   (-$4 to -$9 open). The fee-only books (carry, spread3) stay the most consistent. On the short-term side, everything after the GATE was
   NIO, which is the only setup with a proven record (21 trades, 11 days, both halves positive). No decision kind gets more money yet.
+
+## 2026-12-15 .. 12-17 (daily review 12-18, written 12-18 11:07; the live trader was stopped 12-15 05:51 -> 12-18 11:04)
+- No short-term trades, no 5-min farm moves, no vault or test-account changes these three days: the trader was not running (it exited
+  for its 2h chunk and was not relaunched while the session's workers kept restarting). Only the hourly tracker's books moved, and
+  GitHub ran the tracker just 9 times in 78h, so they acted on 4-12h gaps.
+- Best (12-17): spread3's ANT-USDC LP + hedge +$43.78 (fees $46.01: Anthropic trading, hedged, so nearly all fees), unhedged_multi's
+  ANT-USDC LP +$26.53 (took profit +5.3% when the story score fell to 0 from 30 and trading faded), trend_lp's NVDA-USDC LP +$22.76.
+- Worst (12-17): trend_lp's HYPE-USDC LP -$9.58 (fees $0.61; HYPE price, left on fading fees), fast_switch's SOL-HYPE LP + hedge -$3.97
+  and ANT-USDC LP + hedge -$3.26 (switch costs larger than the fees earned).
+- Day by book: 12-15 all small (+$0.8..+$4.7; the frozen 5-min farms -$2.7 / -$3.7 on stale marks), 12-16 unhedged +$44.45,
+  unhedged_park +$39.63, trend_lp +$31.86, unhedged_multi +$24.18, spread3 +$5.87, operator +$5.02, carry +$3.78, fast_switch -$7.31;
+  12-17 trend_lp +$33.04, unhedged +$32.93, unhedged_park +$29.37, unhedged_multi +$27.44, carry +$4.51, spread3 +$3.31, fast_switch
+  -$3.44, operator -$7.47.
+- Consistency, 17 days: carry book 14/17 (+$5.03 a day), spread3 13/17 (+$3.23), trend_lp 12/17 (+$9.83), unhedged_multi 9/11
+  (+$11.43), unhedged / unhedged_park / fast_switch 11/17; operator 10/17 (-$4.27), short-term 6/14 (-$18.17).
+- Lesson: ANT (Anthropic) pools paid again, and the hedged version kept almost all of it as fees (spread3 +$43.78 on $46 of fees). The
+  fee-only books remain the most consistent; fast_switch keeps losing on switches when the pools are quiet. No decision kind gets more
+  money on a run with three missing short-term days; the outage itself was the biggest cost (a trader-down alert now goes to the owner).

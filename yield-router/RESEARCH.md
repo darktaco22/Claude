@@ -5740,3 +5740,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     - USOV +5,756% at $80M (no profile, likely a fake RWA token), KOALA AI relaunch, SuperBowl 2027.
   - Replay of today ($50 each): gate -$30.00 vs no gate -$26.72 (Pikku, SANTAHAT, SKYNET stopped at -20%).
 - No change: not enough evidence. Watch the pronunciation meta: if 3 more runners use it, it becomes a wave.
+
+## 2026-12-18 11:07: outage 12-15 05:51 -> 12-18 11:04 (78h), catch-up audit / lab / cycle / daily review
+- What happened: live_paper exited 3 (its 2h chunk, RELAUNCH) at 12-15 05:51 while this session's workers kept restarting; nothing
+  relaunched it and 83 scheduled tasks (audits, labs, cycles, two daily reviews) queued unread until 12-18 11:04. The short-term trader,
+  the 5-min operator farm, the fast farm, the vault guard and the test account were frozen for 3 days; GitHub ran the hourly tracker only
+  9 times in that window (the in-trader watchdog that re-dispatches it was down too). State files were intact; relaunched 11:04
+  (value $938.43), tracker dispatched 11:04. Stale tasks were not replayed one by one; this entry covers the latest of each kind.
+- Audit (10:48 task): only outage symptoms (no trader event since 12-15 05:51, last scan 4,659 min ago, operator 5-min farm and carry
+  book not updated, vault value 78h old, 2 story-memory posts over 8 days old). No code bug; they clear as the trader runs.
+- Fix: tracker.trader_heartbeat: the hourly tracker reads the committed live/op_attention.json and, when its last_t is over 4h old,
+  sends one 'trader_down' alert per outage (plan.json alerts.on) to ALERT_WEBHOOK_URL so the owner can open the session; clears when
+  updates resume. Tested with a stub sender: running -> nothing; +78h -> one alert; +79h -> no repeat; back -> cleared. Whether the
+  webhook secret is set cannot be read from here (Actions secrets are not reachable through this proxy).
+- Daily review (12-15..12-17, long-term only): 12-16 and 12-17 were strong for the unhedged ANT books (unhedged +$44.45 / +$32.93,
+  trend_lp +$31.86 / +$33.04, unhedged_park +$39.63 / +$29.37, unhedged_multi +$24.18 / +$27.44); spread3's hedged ANT-USDC LP closed
+  +$43.78 on $46.01 of fees (12-17). Weak: fast_switch -$7.31 / -$3.44 (switch costs), operator -$7.47 (12-17). Real money together
+  (coin books only, trader frozen): 12-15 -1.46, 12-16 +3.39, 12-17 +44.75.
+- Lab (11:03 task): post-mortem 94 runners, 25 on a tracked topic, 16 picked, 10 passed; the 69 'no topic' include the biggest runners
+  of the gap (NOAH +82,288%, DMR +53,507%, Claude +25,351%, ORDYNALS +16,826%) because the trader's scans and sweep were not running.
+  Not a finder miss to tune on; no finder change this run. Within a minute of the restart the sweep linked PEERSWAP +903% (@adam3us,
+  1M+ followers) and ADAM +150% (bitcoin).
+- Reviews due 12-15..12-18 moved 3 days later (CHANGELOG 12-18 11:07): they need live short-term data, and none was collected.

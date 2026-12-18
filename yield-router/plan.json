@@ -71,7 +71,8 @@
    "ladder",
    "liquidation",
    "reserve",
-   "gap_switch"
+   "gap_switch",
+   "trader_down"
   ]
  },
  "flow_chaser": {
