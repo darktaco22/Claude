@@ -78,6 +78,8 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
   - 413 tailers (people who copied his call) put in $69.2K of volume and made +$202K "held to round close".
   - "Tailers in profit while held": 100%. 100% reached 2x, 10x and 20x+.
   - Average and median 382.4x. Time to peak: 3h 36m 1s.
+  - **His pump.fun total** (per the user, the full picture): $63,792.66 creator rewards + $18.5K callout
+    earnings, about **$82.3K**, mostly in the first days after the 15 Dec launch.
   - In this version of the logo the wheelchair figure wears a Santa hat (Christmas launch).
   - For the film: everyone who followed him won, and the chart ran 382x in 3½ hours. Show it as his own
     launch, made by thought, and leave out any price talk that sounds like advice.
