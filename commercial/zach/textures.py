@@ -3,7 +3,7 @@
     python3 textures.py <fonts_dir> <out_dir>
 
 godspeed.png  the print on Zach's black sweatshirt (after his 30 Nov 2026 photo): "GODSPEED" arched in heavy
-              orange-gold letters over a faded drag-racing scene (driver in red with a raised fist, orange car).
+              orange-gold letters over a faded scene: a Formula 1 driver in his car holding a trophy up.
 """
 import math
 import os
@@ -67,24 +67,36 @@ def godspeed(fonts, out):
         x, y = rnd.gauss(W * 0.5, W * 0.22), rnd.gauss(H * 0.66, H * 0.09)
         r = rnd.uniform(1, 4)
         d.ellipse((x - r, y - r, x + r, y + r), fill=(150, 30, 25, rnd.randint(90, 200)))
-    # driver in a red suit, fist raised (left of centre)
-    red, dark = (190, 45, 35, 255), (70, 15, 12, 255)
-    d.polygon([(370, 820), (330, 560), (360, 500), (430, 520), (470, 640), (520, 700), (500, 820)], fill=red)
-    d.polygon([(355, 520), (300, 360), (330, 345), (395, 505)], fill=red)          # raised arm
-    d.ellipse((288, 300, 345, 360), fill=dark)                                          # fist
-    d.ellipse((415, 560, 520, 650), fill=(235, 235, 230, 255))                          # white helmet
-    d.rectangle((430, 590, 510, 615), fill=(40, 40, 50, 255))                           # visor
-    # orange car to the right: wheelie-bar dragster nose and the parachute pole
-    org = (226, 120, 30, 255)
-    d.polygon([(560, 820), (600, 600), (640, 560), (690, 560), (720, 600), (740, 820)], fill=org)
-    d.ellipse((610, 600, 700, 700), fill=(40, 30, 25, 255))                             # cockpit
-    d.rectangle((640, 470, 655, 565), fill=(30, 25, 25, 255))
-    d.rectangle((600, 462, 700, 480), fill=(30, 25, 25, 255))
-    d.ellipse((520, 760, 600, 860), fill=(30, 28, 28, 255))
-    d.ellipse((700, 760, 780, 860), fill=(30, 28, 28, 255))
+    # Formula 1 car from the front, driver in the cockpit holding a trophy up (as on his sweatshirt)
+    tyre, body, org = (28, 26, 26, 255), (150, 30, 25, 255), (226, 120, 30, 255)
+    for x0 in (170, 704):                                                               # front tyres
+        d.rounded_rectangle((x0, 640, x0 + 150, 840), 40, fill=tyre)
+        d.rectangle((x0 + 20, 700, x0 + 130, 712), fill=(70, 66, 64, 255))
+    d.polygon([(150, 850), (874, 850), (860, 815), (164, 815)], fill=org)               # front wing
+    d.polygon([(190, 815), (834, 815), (820, 800), (204, 800)], fill=body)
+    d.polygon([(460, 815), (564, 815), (548, 640), (476, 640)], fill=body)              # nose cone
+    d.polygon([(320, 700), (704, 700), (650, 600), (374, 600)], fill=body)              # sidepods / cockpit sides
+    d.polygon([(560, 640), (640, 640), (628, 500), (600, 470), (572, 500)], fill=org)   # airbox
+    d.rectangle((594, 430, 606, 475), fill=tyre)                                        # T-cam
+    d.rectangle((566, 424, 634, 438), fill=tyre)
+    d.ellipse((448, 548, 552, 648), fill=(238, 236, 230, 255))                          # helmet
+    d.rectangle((456, 580, 544, 606), fill=(35, 35, 45, 255))                           # visor
+    d.rectangle((448, 620, 552, 632), fill=(190, 45, 35, 255))                          # helmet stripe
+    d.arc((420, 520, 580, 700), 200, 340, fill=tyre, width=12)                          # halo
+    # red race-suit arm raised from the cockpit, glove, gold trophy
+    red, glove, gold, gold_d = (196, 46, 36, 255), (40, 38, 38, 255), (232, 178, 52, 255), (150, 100, 25, 255)
+    d.line([(440, 612), (395, 545), (360, 470)], fill=red, width=46, joint='curve')
+    d.ellipse((330, 430, 392, 492), fill=glove)
+    d.polygon([(334, 440), (390, 440), (380, 420), (344, 420)], fill=gold)              # trophy stem
+    d.rectangle((326, 432, 398, 446), fill=gold_d)                                      # base plate
+    d.pieslice((300, 300, 424, 430), 0, 180, fill=gold)                                 # cup
+    d.rectangle((300, 338, 424, 366), fill=gold)
+    d.arc((276, 330, 318, 392), 90, 270, fill=gold, width=9)                            # handles
+    d.arc((406, 330, 448, 392), 270, 90, fill=gold, width=9)
+    d.line([(318, 356), (330, 410)], fill=(255, 228, 140, 255), width=6)                # shine
     # GODSPEED, arched, heavy orange-gold with a dark brown outline
-    font = ImageFont.truetype(os.path.join(fonts, 'Ultra-Regular.ttf'), 120)
-    arched_text(img, 'GODSPEED', font, W / 2, 260, 1000, (232, 150, 40, 255), (60, 30, 10, 255), 5, 40)
+    font = ImageFont.truetype(os.path.join(fonts, 'Ultra-Regular.ttf'), 150)
+    arched_text(img, 'GODSPEED', font, W / 2, 170, 700, (232, 150, 40, 255), (60, 30, 10, 255), 6, 58)
     img = distress(img, 1.0)
     img.save(os.path.join(out, 'godspeed.png'))
 

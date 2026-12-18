@@ -411,14 +411,14 @@ def _chest_print(mesh):
     for f in bm.faces:
         c = mw @ f.calc_center_median()
         n = (mw.to_3x3() @ f.normal).normalized()
-        if f.material_index == body and abs(c.x) < 0.24 and 1.10 < c.z < 1.45 and c.y < -0.02 and n.y < -0.25:
+        if f.material_index == body and abs(c.x) < 0.26 and 1.00 < c.z < 1.50 and c.y < -0.02 and n.y < -0.05:
             keep.append(f)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in set(keep)], context='FACES')
     uv = bm.loops.layers.uv.active or bm.loops.layers.uv.new()
     for f in bm.faces:
         for l in f.loops:
             p = mw @ l.vert.co
-            l[uv].uv = ((p.x + 0.23) / 0.46, (p.z - 1.075) / 0.37)
+            l[uv].uv = ((p.x + 0.245) / 0.49, (p.z - 1.005) / 0.47)   # print covers the chest, as on his
     bm.to_mesh(pr.data)
     bm.free()
     if pr.data.shape_keys:
