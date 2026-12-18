@@ -1,40 +1,40 @@
 {
- "t": 1797600316,
+ "t": 1797601220,
  "market": {
   "BTC": {
-   "px": 43972.0,
-   "prev": 45585.0,
-   "funding": 9.04,
+   "px": 43922.1,
+   "prev": 45466.0,
+   "funding": 5.1,
    "support": 40761.75,
-   "vs_support": 0.0788,
+   "vs_support": 0.0775,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1428.8,
-   "prev": 1440.3,
-   "funding": 0.84
+   "px": 1424.7,
+   "prev": 1438.9,
+   "funding": -0.01
   },
   "SOL": {
-   "px": 54.865,
-   "prev": 57.007,
+   "px": 54.718,
+   "prev": 56.866,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0557,
+   "vs_support": 0.0529,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.883
+  "mvrv": 0.882
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.883 (BTC $43,972 vs realized $49,794)"
+   "MVRV 0.882 (BTC $43,922 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +9.0%/yr"
+   "BTC funding +5.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $54.87 vs support $51.97 (+5.6%)"
+   "SOL $54.72 vs support $51.97 (+5.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $43,972.00 vs support $40,761.75 (+7.9%)"
+   "BTC $43,922.10 vs support $40,761.75 (+7.8%)"
   ]
  },
  "news": {
@@ -64,31 +64,14 @@
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
-   "google news: Bitcoin rebounds amid a better risk sentiment, but the Fed remains a bigger problem",
-   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say"
+   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say",
+   "google news: Bitcoin rebounds amid a better risk sentiment, but the Fed remains a bigger problem"
   ],
   "Bottom talk": [
    "google news: 4 Bitcoin Indicators Hint BTC Market Bottom May Be Near"
   ]
  },
  "history": [
-  {
-   "t": 1797038565,
-   "mvrv": 0.923,
-   "btc": 47357.0,
-   "sol": 57.502,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797039478,
    "mvrv": null,
@@ -5309,6 +5292,25 @@
    "btc": 43972.0,
    "sol": 54.865,
    "fund_btc": 9.04,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797601220,
+   "mvrv": 0.882,
+   "btc": 43922.1,
+   "sol": 54.718,
+   "fund_btc": 5.1,
    "fund_sol": 10.95,
    "fng": 10,
    "on": [
