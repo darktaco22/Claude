@@ -5916,7 +5916,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - It missed 5, none of which had a topic at the time: MDX, GYAT, PERPSPAD (linked by the sweep at 17:18 via 'ondo perps'),
     SAKURA and CatFi. WALTER had no candles.
   - No gate: +$150.07.
-- Runner sweep since 17:03: about 25 linked; 10 logged missed.
+- Runner sweep since 17:03: 21 linked; 10 logged missed.
   - Linked: Rattle +1,850% and ANTT +811% (Anthropic's new language), SANTA, WALTER / BUDDY (@Pumpfun posts), ONLYUP (@blknoiz06),
     CHEPE +1,498% ('crypto market wave': its launch post says the meme answers the market drop, posted all over 4chan; defensible),
     梁杰财 (@MarioNawfal), CLANKER, BUTTHOLE, xQc.
