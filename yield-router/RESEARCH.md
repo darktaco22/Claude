@@ -5797,7 +5797,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   +3.86); experiments per day: unhedged +15.12, unhedged_multi +13.28, trend_lp +9.87, unhedged_park +6.89, fast_switch +5.76, spread3
   +3.36. Berkshire: attention LP BRK.Bx out (lending); no BRK.Bx position anywhere.
 
-## 2026-12-18 13:24: false 'cat' link from a headline fragment's initials -> acronym rule tightened
+## 2026-12-18 13:21: false 'cat' link from a headline fragment's initials -> acronym rule tightened
 - The runner sweep linked BCAT (Mine Cat, +110% 6h) to the topic 'conquers all-time' ('Avengers: Doomsday' conquers all-time trailer
   record), and the fast watch put Mine Cat and Wow cat on it as shadows: theme_linker.acronyms split 'all-time' at the hyphen, giving
   three words and the initials 'cat', an exact word in every cat coin's name.
