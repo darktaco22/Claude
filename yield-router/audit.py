@@ -75,7 +75,14 @@ def short_term():
         cm_ = NS2_.COMMON | NS2_.STOP
         bad2_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] not in '=~' and k in cm_ and k != re.sub(r'[^a-z]', '', str(v))]
         if bad2_: flag('MED', 'short', f"match words that are common English words (false links): {', '.join(bad2_[:5])}")
+        # audit 12-18 13:48: an exact-word acronym must not spell a common word / mascot / ticker ('conquers all-time' -> '=cat'
+        # linked every cat coin; fixed 13:21 in theme_linker.acronyms)
+        bad3_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] == '=' and ' ' in str(v).strip()
+                 and (k[1:] in cm_ or k[1:] in TL_.MASCOTS or k[1:] in getattr(TL_, 'TICKER_WORDS', set()))]
+        if bad3_: flag('MED', 'short', f"topic acronyms that spell common words (false links): {', '.join(bad3_[:5])}")
     except Exception: pass
+    if str(S.get('market') or '').startswith('market check failed') and NOW - S.get('last_scan', 0) < 3600:
+        flag('MED', 'short', f"{S['market'][:80]} (12-18: a bad candle reply was cached for 6h)")   # audit 12-18 13:48
     try:                                                 # audit 12-10 19:48: story memory must hold only posts <= 7 days old (a 6-year-old Elon post
         import email.utils as EU_                        # linked ABTC and made it coin of the day; 37 of 59 stored posts were stale)
         old_ = [v.get('author') for v in (S.get('viral_stories') or {}).values()
@@ -208,7 +215,7 @@ def farm(book, B, cap=1000.0):
         k, g, cs = switch_payback(B, since=max(NOW - 7 * 86400, 1796911200))
         if k >= 5 and g - cs < -5: flag('MED', book, f"{k} pool switches in 7 days earned ${g:+.2f} more fees and cost ${cs:.2f} to make: switching loses")
     q = [c for c in (B.get('closed') or [])[-50:] if NOW - c.get('t', 0) < 86400 and (c.get('why') or '').startswith('trading fading')
-         and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1797043564]   # entered after the 12-12 02:46 fix (entry_slow: 1h < 0.67x blocks)
+         and c.get('t', 0) - c.get('since', 0) < 3600 and c.get('since', 0) > 1797594720]   # entered after the 12-18 11:52 fix (entry_slow: 1h < 0.67x or last 30 min < 0.05x blocks; was 12-12 02:46)
     if q:                                              # audit 12-09 07:48: entries at the fade line were sold an hour later (ANT 01:00-01:07)
         flag('MED', book, f"{len(q)} pool(s) entered and sold on 'trading fading' within 1h ({sum(c.get('pnl', 0) for c in q):+.2f}): fade entry guard gap")
 

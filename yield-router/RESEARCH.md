@@ -5806,3 +5806,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   acronyms (53 cat coins); the new rule (spaces only, possessive dropped, no acronym that is a common word / mascot / generic word /
   major ticker) links 11 through 4, keeping every GTA link. Remaining weak ones: 'mcd' (McDonald's), 'sns', 'csc' (3-letter symbols).
 - Live at the next trader relaunch (~13:52). Review 12-21.
+
+## 2026-12-18 13:50: audit 13:48
+- audit.py: 1 MED, the 11:05 fast-farm ANT-USDC entry (-$2.53) that the 11:52 last-30-min guard already fixes; the check's cutoff moved
+  to the 11:52 fix so only a repeat counts. Clean after that.
+- Code review of the last 24h (trader-down alert, fade entry guard, tracker watchdog, candle cache, topic acronyms): two gaps in my own
+  12:36 fixes. (1) The candle cache now cached nothing on a bad reply, so a Hyperliquid outage would refetch 18 coins with a 60 s timeout
+  on every scan (up to 18 min stalled scans); now the last good file (or '[]') is kept and retried in 10 min. (2) The watchdog's quick
+  re-dispatch after a failed run would repeat every 20 min if the workflow itself broke; now only after one failure, then hourly.
+  Both tested (cache: stale+bad, missing+bad, good, unlisted; watchdog: failure/success, failure/failure, in progress, empty).
+- audit.py new checks: an exact-word topic acronym that spells a common word / mascot / ticker (caught the saved '=cat' from before the
+  13:21 fix; rebuilt at the next scan) and 'market check failed' within the last hour.
+- Events (last 300) and status.md: no errors besides the two tracker watchdog dispatches (11:04 outage, 12:16). $ impact: none
+  (preventive). Trader restarted 13:50 with the fixes.

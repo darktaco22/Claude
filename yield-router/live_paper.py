@@ -1719,7 +1719,8 @@ def tracker_watchdog(S):
         ok = [x for x in runs if x[1] not in ('failure', 'cancelled', 'timed_out', 'startup_failure')]
         when = (ok or runs)[0][0]
         last = dt.datetime.strptime(when, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp()
-        gap = 1200 if runs and runs[0][1] in ('failure', 'startup_failure') else 3600
+        bad = ('failure', 'startup_failure')            # audit 13:48: quick retry after ONE failure only (a broken workflow
+        gap = 1200 if runs and runs[0][1] in bad and not (len(runs) > 1 and runs[1][1] in bad) else 3600   # stays hourly)
         if t - last > 70 * 60 and t - S.get('wd_dispatch', 0) > gap:
             d = subprocess.run(['gh', 'api', '-X', 'POST', TRACKER_WF + '/dispatches', '-f', 'ref=claude/blender-meme-royale-commercial-y76uf9'],
                                capture_output=True, text=True, timeout=30)

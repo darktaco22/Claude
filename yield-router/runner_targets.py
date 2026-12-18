@@ -21,8 +21,11 @@ def hourly(coin):
         try: good = isinstance(json.loads(r.stdout), list)
         except Exception: good = False
         # 12-18: a 'null' reply at 11:09 was cached for 6h and the market check read 'failed' all that time;
-        # cache only a real candle list ([] = coin not listed), else keep the last good file and retry next call
+        # cache only a real candle list ([] = coin not listed), else keep the last good file and retry in 10 min
         if good: open(f, 'w').write(r.stdout)
+        else:                    # audit 13:48: retry in 10 min, not on every call (an outage would cost 18 x 60 s per scan)
+            if not os.path.exists(f): open(f, 'w').write('[]')
+            t_retry = time.time() - 6 * 3600 + 600; os.utime(f, (t_retry, t_retry))
         time.sleep(0.4)
     try:
         return [(float(x['o']), float(x['h']), float(x['l']), float(x['c']), float(x['v']) * float(x['c'])) for x in json.load(open(f))][:-1]
