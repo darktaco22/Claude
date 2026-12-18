@@ -5952,3 +5952,31 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   whole clock hours (carry_variants: `if B['last_t'] == now: continue`), so the second run in hour 18 adds no fees twice.
 - NIO is still open, -7.6% at the last check.
 - $ impact: none.
+
+## 12-18 lab 20:03 (20:14): no change; a 3-day news search measured and not kept
+- Watchdogs: the trader was running; the trader's own watchdog dispatched the tracker at 20:04 (73 min since 18:51), and that run
+  succeeded.
+- Scoreboard:
+  - Since 17:03 the runner sweep linked 39 running coins: SATOSHI +2,033%, WALTER +3,232%, BUDDY +5,881%, Rattle, ANTT, CHEPE, Christmas,
+    quantum coins and more. It logged 23 missed.
+  - Fast replay today: the theme gate caught 4 (+$75.04) vs no gate +$88.58.
+  - False links: 10 of 40 non-runners linked, all defensible.
+- The one news miss: MERS-CoV +1,243% at 19:25 (China confirmed 3 MERS cases, 1 death, the first in 11 years). Replaying the coin-first news
+  check (live_paper.news_hits) with headlines cut at 19:25 finds 5 articles, so it should have linked; live it found fewer than 3.
+  - The replay over all 59 of today's missed runners links only this one, so the check is not failing in general.
+  - A burst of 25 Google News searches was not throttled.
+  - Cause found: the plain quoted search returns Google's top 100 by all-time relevance, so a name with years of coverage loses
+    recent articles. MERS-CoV shows 5 of its 9 articles from 72h, Fiona the Hippo 7 of 33, Satoshi Nakamoto 14 of 35. Adding '+when:3d'
+    returns all of them, stable over 3 tries each. Which recent items make the top 100 can change, which fits the live miss.
+- Tried: when the plain search hits the 100-item cap, add the '+when:3d' results (same name-word, spam and shared-story checks).
+  - A/B at the run times: today's 60 missed runners link old 1 / new 1 (both MERS-CoV, 5 -> 9 articles); 38 top-traded non-runner names 1 / 1
+    (Pudgy Penguins, its own news).
+  - 12-16 and 12-17 have no missed-runner rows (the outage), so there is no wider sample yet.
+  - Not kept: no extra catch shown. Re-test at a later lab once 3 more days of misses are logged (scratchpad news_ab_1218.py: the A/B on
+    missed runners at their run times, plus a non-runner control).
+- Also checked: DMR ('first Neuralink powered coin') — adding 'neuralink' to the Elon wave's words would not help. The words only decide
+  when the wave goes on and are never shown to the linker, and only 2 Neuralink coins were missed in 16 days.
+- Long-term:
+  - 11 business pools spiked since 17:03 (JUP-SOL 6.6x, SOL-USDC 5.0x, SPCX-USDC 4.8x, PUMP-SOL 4.1x, MET-SOL 3.6x).
+  - Both 5-min farms had no entries (day lock, as designed); the hourly operator holds ANT-SOL + MET-SOL, both spiking.
+  - 18:00 status: long-term real about +$5.84 vs $1 / $50; trend_lp +$40.62 today.
