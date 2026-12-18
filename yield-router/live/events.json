@@ -1,15 +1,25 @@
 {
- "t": 1797614518.7598903,
+ "t": 1797626209.3332303,
  "events": [
+  {
+   "topic": "Jacky Liang funeral",
+   "event": "Brooklyn funeral and memorial for slain chef Jacky Liang",
+   "date": "2026-12-18"
+  },
+  {
+   "topic": "Luigi Mangione sentencing",
+   "event": "Federal sentencing of Luigi Mangione in Brian Thompson killing",
+   "date": "2026-12-18"
+  },
   {
    "topic": "Starship Flight 16",
    "event": "SpaceX Starship Flight 16 launch, pending regulatory approval",
    "date": "2026-12-20"
   },
   {
-   "topic": "Madison Brooks Case",
-   "event": "Verdict expected in first trial, Madison Brooks rape case",
-   "date": "2026-12-18"
+   "topic": "DC golf course vote",
+   "event": "Federal commission New Year's Eve vote on Trump projects",
+   "date": "2026-12-31"
   }
  ]
 }
