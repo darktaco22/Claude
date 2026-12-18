@@ -1,4 +1,4 @@
-# Decision journal (updated 12-18 18:54 UTC)
+# Decision journal (updated 12-18 20:19 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment trend_lp | +36.27 |
-| experiment unhedged_multi | +19.68 |
-| fast farm (5 min) | +12.87 |
-| experiment unhedged | +10.74 |
+| experiment trend_lp | +42.66 |
+| experiment unhedged_multi | +17.62 |
+| fast farm (5 min) | +12.88 |
+| experiment unhedged | +10.75 |
 | operator attention (5 min) | +7.84 |
-| experiment fast_switch | +5.37 |
-| carry book | +1.91 |
-| experiment spread3 | +0.96 |
-| experiment unhedged_park | -2.62 |
-| operator (all) | -3.47 |
+| experiment fast_switch | +6.16 |
+| carry book | +2.12 |
+| experiment spread3 | +1.33 |
+| experiment unhedged_park | -2.61 |
+| operator (all) | -2.95 |
 
 ## Today's closed decisions, best first
 
@@ -37,33 +37,33 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +34.68  experiment trend_lp: ANT-SOL for 3.9h, fees so far +1.15
-- +22.54  operator trades: zone short SOL
-- +11.34  experiment unhedged_multi: NVDA-USDC for 33.9h, fees so far +0.67
-- +8.38  experiment unhedged_multi: SOL-HYPE for 6.9h, fees so far +0.30
-- +7.01  experiment fast_switch: ANT-USDC for 26.9h, fees so far +9.75
-- +6.20  experiment spread3: ANT-SOL for 163.9h, fees so far +7.30
-- +5.47  experiment unhedged_multi: SOL-USDC for 89.9h, fees so far +1.19
-- +3.23  experiment spread3: SOL-HYPE for 161.9h, fees so far +3.96
-- +2.54  experiment unhedged_multi: MU-USDC for 40.9h, fees so far +3.59
-- +0.75  operator hedged: ANT-SOL for 162.9h, fees so far +0.89
-- -0.05  operator hedged: MET-SOL for 12.9h, fees so far +0.03
-- -0.41  experiment spread3: MET-SOL for 12.9h, fees so far +0.29
+- +41.07  experiment trend_lp: ANT-SOL for 5.3h, fees so far +1.87
+- +23.04  operator trades: zone short SOL
+- +11.34  experiment unhedged_multi: NVDA-USDC for 35.3h, fees so far +0.67
+- +8.08  experiment unhedged_multi: SOL-HYPE for 8.3h, fees so far +0.35
+- +7.81  experiment fast_switch: ANT-USDC for 28.3h, fees so far +10.66
+- +6.35  experiment spread3: ANT-SOL for 165.3h, fees so far +7.48
+- +5.15  experiment unhedged_multi: SOL-USDC for 91.3h, fees so far +1.22
+- +3.28  experiment spread3: SOL-HYPE for 163.3h, fees so far +4.01
+- +1.09  experiment unhedged_multi: MU-USDC for 42.3h, fees so far +3.65
+- +0.77  operator hedged: ANT-SOL for 164.3h, fees so far +0.91
+- -0.03  operator hedged: MET-SOL for 14.3h, fees so far +0.05
+- -0.24  experiment spread3: MET-SOL for 14.3h, fees so far +0.49
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 17 | +248.84 | +14.64 | 11/17 | -53.91 |
-| experiment unhedged_multi | 11 | +147.47 | +13.41 | 10/11 | -0.97 |
-| experiment trend_lp | 17 | +204.73 | +12.04 | 13/17 | -14.50 |
-| experiment unhedged_park | 17 | +107.43 | +6.32 | 10/17 | -49.29 |
-| experiment fast_switch | 17 | +98.42 | +5.79 | 11/17 | -12.92 |
-| carry book | 17 | +87.33 | +5.14 | 14/17 | -11.16 |
-| experiment spread3 | 17 | +56.43 | +3.32 | 14/17 | -6.64 |
+| experiment unhedged | 17 | +248.85 | +14.64 | 11/17 | -53.91 |
+| experiment unhedged_multi | 11 | +145.41 | +13.22 | 10/11 | -0.97 |
+| experiment trend_lp | 17 | +211.12 | +12.42 | 13/17 | -14.50 |
+| experiment unhedged_park | 17 | +107.44 | +6.32 | 10/17 | -49.29 |
+| experiment fast_switch | 17 | +99.21 | +5.84 | 11/17 | -12.92 |
+| carry book | 17 | +87.54 | +5.15 | 14/17 | -11.16 |
+| experiment spread3 | 17 | +56.80 | +3.34 | 14/17 | -6.64 |
 | operator attention (5 min) | 15 | -50.57 | -3.37 | 9/15 | -45.03 |
-| operator (all) | 17 | -78.65 | -4.63 | 9/17 | -39.27 |
-| fast farm (5 min) | 15 | -104.62 | -6.97 | 6/15 | -72.90 |
+| operator (all) | 17 | -78.13 | -4.60 | 9/17 | -39.27 |
+| fast farm (5 min) | 15 | -104.61 | -6.97 | 6/15 | -72.90 |
 | short-term (closed trades) | 14 | -254.43 | -18.17 | 6/14 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
