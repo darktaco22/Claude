@@ -5954,8 +5954,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - $ impact: none.
 
 ## 12-18 lab 20:03 (20:14): no change; a 3-day news search measured and not kept
-- Watchdogs: the trader was running; the trader's own watchdog dispatched the tracker at 20:04 (73 min since 18:51), and that run
-  succeeded.
+- Watchdogs: the trader was running. The trader's own watchdog dispatched the tracker at 20:04 (73 min since 18:51), but that run FAILED
+  at checkout: GitHub's runner lost its connection to github.com ('RPC failed; curl 56 ... Connection reset by peer', then 'Could not
+  connect to server'). A GitHub network fault, not our code. I re-dispatched at 20:15 (84 min since the last good run).
+  (I first wrote here that the 20:04 run had succeeded; I checked and corrected it.)
 - Scoreboard:
   - Since 17:03 the runner sweep linked 39 running coins: SATOSHI +2,033%, WALTER +3,232%, BUDDY +5,881%, Rattle, ANTT, CHEPE, Christmas,
     quantum coins and more. It logged 23 missed.
