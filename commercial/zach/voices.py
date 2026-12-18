@@ -18,15 +18,15 @@ from kokoro_onnx import Kokoro
 
 # (id, text spoken, caption text, beat seconds of silence after the line)
 LINES = [
-    ("open",      "If a doctor tells you you have A L S, most people start a bucket list.",
+    ("open",      "If a doctor tells you you have ALS, most people start a bucket list.",
                   "If a doctor tells you you have ALS, most people start a bucket list.", 0.5),
     ("mistake",   "That's a mistake.", "That's a mistake.", 0.6),
-    ("username",  "You see, Zach's username is Dead Man Rollin'.",
+    ("username",  "You see, Zach's username is Dead Man Rollinn.",
                   "You see, Zach's username is Dead Man Rollin'.", 0.15),
-    ("rollin",    "And he's nowhere near done with the rollin' part.",
+    ("rollin",    "And he's nowhere near done with the rollinn part.",
                   "And he's nowhere near done with the rollin' part.", 0.9),
     ("steps",     "There are three steps.", "There are three steps.", 0.5),
-    ("first",     "First, let one of Elon's robots open up your skull.",
+    ("first",     "First, let one of Eelahn's robots open up your skull.",
                   "First, let one of Elon's robots open up your skull.", 0.4),
     ("worst",     "Relax. What's the worst that could happen?",
                   "Relax. What's the worst that could happen?", 1.6),   # drill whine, sparks
@@ -60,7 +60,7 @@ LINES = [
                   "you still need a GoFundMe.",
                   "Put the money toward the medical bills, because even with a computer in your brain, in America, "
                   "you still need a GoFundMe.", 1.4),
-    ("loop",      "And if a doctor tells you you have A L S",
+    ("loop",      "And if a doctor tells you you have ALS",
                   "And if a doctor tells you you have ALS-", 0.0),       # cut hard, loops to "open"
 ]
 
