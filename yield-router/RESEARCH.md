@@ -6009,3 +6009,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Found: the tracker's runner book (research, hourly) lost $59.22 today. ASSTRA (bought 12-17 21:00, $50) was stopped at 00:00 at -97% (-$48.64):
   the price collapsed between hourly checks while GitHub skipped runs, so the -20% stop could not act. Hourly books cannot hold a meme stop;
   the live trader's 30 s stops do. Not changed (the book is a measurement, $50 slots); noted for the daily review.
+
+## 12-18 audit 22:48: clean
+- Watchdogs: the container restarted at about 22:48 and stopped the trader. Its state loaded fine, and it was relaunched at 22:48
+  (value $935.03); the log watch was re-armed.
+- Tracker: the 22:40 dispatch (trader watchdog, 74 min since 21:26) and the 22:44 scheduled run both completed with success. The book
+  ledger has one 22:00 row and no duplicate hours, so the double run counted nothing twice.
+- audit.py: no issues. The last 300 trader events and status.md show no errors. Open: NIO -12.4% (stop -15%); nothing pending.
+- Code since the 19:48 audit: no new .py commits (the 18:37 runner-wave re-check was reviewed at 19:48).
+- Known limit, not a bug: hourly books cannot hold a meme stop between runs. ASSTRA in the tracker's runner book lost -97% / -$48.64
+  (cycle 21:33 notes); left for the daily review.
