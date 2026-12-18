@@ -1,64 +1,49 @@
-# Decision journal (updated 12-17 21:18 UTC)
+# Decision journal (updated 12-18 00:34 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-17): $ per book
+## Today (2026-12-18): $ per book
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_multi | +38.97 |
-| experiment trend_lp | +28.68 |
-| experiment unhedged | +28.31 |
-| experiment unhedged_park | +25.25 |
-| carry book | +8.17 |
-| experiment spread3 | +2.20 |
-| experiment fast_switch | -4.49 |
-| operator (all) | -11.25 |
+| (none yet) | |
 
 ## Today's closed decisions, best first
 
-- +43.78  experiment spread3: ANT-USDC LP + hedge held 235.0h, fees +46.01 (exit: pays under 3x lending)
-- +26.53  experiment unhedged_multi: ANT-USDC LP (unhedged) held 49.0h, fees +8.26 (exit: took profit +5.3%: attention gone (story score 0 vs peak 30, trading fading))
-- +22.76  experiment trend_lp: NVDA-USDC LP (unhedged) held 7.0h, fees +0.65 (exit: switched to ANT-USDC)
-- +13.18  experiment unhedged_multi: HYPE-USDC LP (unhedged) held 56.0h, fees +1.37 (exit: took profit +4.9%: attention gone (story score 0 vs peak 0, trading fading))
-- +3.61  operator hedged: ANT-USDC LP + hedge held 160.0h, fees +3.85 (exit: pays under 3x lending)
-- +0.52  experiment trend_lp: ANT-USDC LP (unhedged) held 5.0h, fees +1.32 (exit: fees fading (4h rate under half the 24h rate))
-- -3.26  experiment fast_switch: ANT-USDC LP + hedge held 12.0h, fees +1.69 (exit: pays under 3x lending)
-- -3.97  experiment fast_switch: SOL-HYPE LP + hedge held 7.0h, fees +0.74 (exit: switched to ANT-USDC)
-- -9.58  experiment trend_lp: HYPE-USDC LP (unhedged) held 7.0h, fees +0.61 (exit: fees fading (4h rate under half the 24h rate))
+- -0.12  operator hedged: SOL-HYPE LP + hedge held 15.0h, fees +0.06 (exit: switched to MU-USDC)
 
 ## Open now (unrealized, best first)
 
-- +26.15  experiment unhedged: ANT-USDC for 33.3h, fees so far +14.24
-- +23.32  experiment unhedged_park: ANT-USDC for 33.3h, fees so far +12.71
-- +22.13  operator trades: zone short SOL
-- +13.27  experiment trend_lp: ANT-USDC for 5.3h, fees so far +3.68
-- +10.33  experiment unhedged_multi: ANT-SOL for 19.3h, fees so far +0.95
-- +8.68  experiment unhedged_multi: NVDA-USDC for 12.3h, fees so far +0.27
-- +5.40  experiment unhedged_multi: SOL-USDC for 68.3h, fees so far +0.87
-- +5.03  experiment spread3: ANT-SOL for 142.3h, fees so far +6.06
-- +2.60  experiment unhedged_multi: MU-USDC for 19.3h, fees so far +1.55
-- +2.38  experiment spread3: SOL-HYPE for 140.3h, fees so far +3.29
-- +0.64  experiment spread3: MU-USDC for 12.3h, fees so far +1.39
-- +0.61  operator hedged: ANT-SOL for 141.3h, fees so far +0.73
-- +0.60  experiment fast_switch: ANT-USDC for 5.3h, fees so far +2.80
-- -0.03  operator hedged: SOL-HYPE for 12.3h, fees so far +0.05
-- -2.71  fast farm (5 min): JUP-SOL for 68.3h, fees so far +0.13
-- -3.70  operator attention (5 min): SOL-HYPE for 68.3h, fees so far +0.26
+- +30.77  experiment unhedged: ANT-USDC for 36.6h, fees so far +15.77
+- +27.44  experiment unhedged_park: ANT-USDC for 36.6h, fees so far +14.07
+- +26.06  operator trades: zone short SOL
+- +17.63  experiment trend_lp: ANT-USDC for 8.6h, fees so far +5.12
+- +8.23  experiment unhedged_multi: ANT-SOL for 22.6h, fees so far +1.18
+- +5.45  experiment unhedged_multi: NVDA-USDC for 15.6h, fees so far +0.39
+- +5.27  experiment spread3: ANT-SOL for 145.6h, fees so far +6.30
+- +2.59  experiment unhedged_multi: SOL-USDC for 71.6h, fees so far +0.92
+- +2.49  experiment spread3: SOL-HYPE for 143.6h, fees so far +3.38
+- +1.64  experiment fast_switch: ANT-USDC for 8.6h, fees so far +3.89
+- +1.40  experiment spread3: MU-USDC for 15.6h, fees so far +2.21
+- +0.64  operator hedged: ANT-SOL for 144.6h, fees so far +0.76
+- -0.08  operator hedged: MU-USDC for 0.6h
+- -0.80  experiment unhedged_multi: MU-USDC for 22.6h, fees so far +2.37
+- -2.71  fast farm (5 min): JUP-SOL for 71.6h, fees so far +0.13
+- -3.70  operator attention (5 min): SOL-HYPE for 71.6h, fees so far +0.26
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 16 | +233.48 | +14.59 | 10/16 | -53.91 |
-| experiment unhedged_multi | 10 | +139.32 | +13.93 | 9/10 | -0.97 |
-| experiment trend_lp | 16 | +164.10 | +10.26 | 12/16 | -14.50 |
-| experiment unhedged_park | 16 | +105.93 | +6.62 | 10/16 | -49.29 |
-| experiment fast_switch | 16 | +92.00 | +5.75 | 10/16 | -12.92 |
-| carry book | 16 | +89.08 | +5.57 | 13/16 | -11.16 |
-| experiment spread3 | 16 | +54.36 | +3.40 | 13/16 | -6.64 |
+| experiment unhedged | 16 | +238.10 | +14.88 | 10/16 | -53.91 |
+| experiment unhedged_multi | 10 | +127.79 | +12.78 | 9/10 | -0.97 |
+| experiment trend_lp | 16 | +168.46 | +10.53 | 12/16 | -14.50 |
+| experiment unhedged_park | 16 | +110.05 | +6.88 | 10/16 | -49.29 |
+| experiment fast_switch | 16 | +93.05 | +5.82 | 10/16 | -12.92 |
+| carry book | 16 | +85.42 | +5.34 | 13/16 | -11.16 |
+| experiment spread3 | 16 | +55.47 | +3.47 | 13/16 | -6.64 |
 | operator attention (5 min) | 14 | -58.63 | -4.19 | 8/14 | -45.03 |
-| operator (all) | 16 | -78.96 | -4.94 | 9/16 | -39.27 |
+| operator (all) | 16 | -75.18 | -4.70 | 9/16 | -39.27 |
 | fast farm (5 min) | 14 | -117.53 | -8.39 | 5/14 | -72.90 |
 | short-term (closed trades) | 14 | -254.43 | -18.17 | 6/14 | -136.29 |
 
@@ -94,7 +79,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Lessons the long-term books act on (tracker_data/lessons.json)
 
-264 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
+265 LP decisions so far. Entry conditions = the pool's trading pace when we entered (spike >= 1.5x its 24h pace,
 fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks those entries; it needs >= 6 decisions, 2 pools, 2 days.
 
 | Entry conditions | n | avg return | won | pools | days | $ | verdict |
@@ -103,7 +88,7 @@ fading < 0.67x) and whether its story was in today's topics. 'avoid' blocks thos
 | spike|no story | 23 | +0.41% | 48% | 11 | 11 | +90.84 | learning |
 | steady|story | 43 | +0.19% | 53% | 10 | 13 | +52.53 | learning |
 | spike|story | 32 | +0.05% | 28% | 8 | 10 | +33.48 | learning |
-| fading|no story | 61 | +0.00% | 28% | 16 | 13 | -7.43 | learning |
+| fading|no story | 62 | -0.00% | 27% | 16 | 14 | -7.55 | avoid |
 | steady|no story | 29 | -0.18% | 31% | 10 | 9 | -64.67 | avoid |
 
 Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 decisions):
@@ -122,7 +107,7 @@ Vehicle per token (unhedged LP vs LP + SOL short; switches once each has >= 3 de
 - PUMP: LP + SOL short 1x avg -0.41% (learning)
 - BRK.Bx: LP (unhedged) 3x avg +1.11%, LP + SOL short 1x avg +0.57% (learning)
 
-Return by time held: 2-8h 78x avg -0.13%, <2h 66x avg -0.24%, >8h 120x avg +0.84%
+Return by time held: 2-8h 78x avg -0.13%, <2h 66x avg -0.24%, >8h 121x avg +0.83%
 
 ## Short-term lessons (kind x market cap x news freshness; the live trader acts on these)
 
