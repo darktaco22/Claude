@@ -223,7 +223,11 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Particle hair on the scaled rig renders as rays to the origin. Beards work as a painted head texture (a mask from a
   colour attribute) plus 3 shell copies displaced 1-3.5 mm with hashed-alpha stretched noise.
 - A vertex group and a colour attribute can't share a name (`color_attributes.new` returns None). Vertex groups
-  aren't readable from a shader; write a colour attribute.
+  aren't readable from a shader.
+- Per-vertex masks are too coarse on a game-res head (triangles around 1 cm at the jaw), so trimmed lines zigzag and
+  bleed down the neck. Rasterise the mask per texel in the head's UV layout from rest positions instead
+  (`zach._beard_weights`): you get crisp lines, and the mask follows the face through the rig and shape keys. Draw a groomed beard
+  as one outline: nose base, moustache, cheek line, sideburn, plus a neckline just under the jaw and a lip cutout.
 - Hats: a tight ellipsoid with a Shrinkwrap in `OUTSIDE` mode plus Smooth fits any skull. Measure the head first (this
   avatar: eyes at 1.686, top at 1.815, front-high). Build the bill's pitch into its vertices: rotating the bill object
   pivots it on the crown centre and drops it over the eyes. Stuck-on logos need their own shrinkwrap to the crown.

@@ -82,7 +82,7 @@ def _shirt_tint(colour):
 
 def _head_tint(nt, sock, _ti):
     """Head texture: blue-grey irises -> dark brown; beard area painted dark with a stubble noise
-    (mask = the 'beard' colour attribute written by _beard_weights)."""
+    (mask = the beard mask image rasterised by _beard_weights)."""
     def node(kind, **kw):
         n = nt.nodes.new(kind)
         for k, v in kw.items():
@@ -115,15 +115,24 @@ def _head_tint(nt, sock, _ti):
     brown = mix(1.0, math_node('MULTIPLY', sep.outputs[2], 0.9), (0.30, 0.15, 0.07, 1), 'MULTIPLY')
     col = mix(iris, sock, brown)
     # beard: dark brown, broken by a fine noise so skin shows through like short hair
-    attr = node('ShaderNodeAttribute', attribute_name='beard_c')
+    attr = _mask_node(nt)
     tc = node('ShaderNodeTexCoord')
-    nz = node('ShaderNodeTexNoise')
-    nz.inputs['Scale'].default_value = 7.0           # object space is cm: ~1.5 mm clumps
-    nz.inputs['Detail'].default_value = 3.0
-    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
-    dens = math_node('MULTIPLY', attr.outputs['Fac'], 1.1)
-    hairy = math_node('MINIMUM', math_node('MULTIPLY', dens, math_node('ADD', nz.outputs['Fac'], 0.5)), 0.93)
-    beard_col = mix(nz.outputs['Fac'], (0.018, 0.011, 0.007, 1), (0.09, 0.055, 0.03, 1))
+    mp = node('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (1.0, 1.0, 0.3)          # strands run down the face
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = node('ShaderNodeTexNoise')                             # object space is cm
+    nz.inputs['Scale'].default_value = 60.0                     # strand streaks ~0.2 mm
+    nz.inputs['Detail'].default_value = 2.0
+    nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
+    cl = node('ShaderNodeTexNoise')
+    cl.inputs['Scale'].default_value = 6.0                      # clumps, light and dark
+    nt.links.new(tc.outputs['Object'], cl.inputs['Vector'])
+    # crisp trimmed edge with a fine hairy fringe: (mask - 0.2 - 0.6*noise) * 8
+    edge = math_node('MULTIPLY', math_node('SUBTRACT', math_node('SUBTRACT', attr.outputs['Color'], 0.2),
+                                                           math_node('MULTIPLY', nz.outputs['Fac'], 0.6)), 8.0)
+    hairy = math_node('MULTIPLY', math_node('MINIMUM', math_node('MAXIMUM', edge, 0.0), 1.0), 0.94)
+    strand = mix(nz.outputs['Fac'], (0.010, 0.007, 0.005, 1), (0.065, 0.040, 0.024, 1))
+    beard_col = mix(math_node('MULTIPLY', cl.outputs['Fac'], 0.5), strand, (0.03, 0.02, 0.013, 1))
     return mix(hairy, col, beard_col)
 
 
@@ -212,29 +221,119 @@ def _fuller_face(mesh):
     sk.value = 1.0
 
 
+def _lerp_table(tab, x):
+    """Piecewise-linear lookup in [(x, y), ...] (sorted by x, clamped at the ends)."""
+    if x <= tab[0][0]:
+        return tab[0][1]
+    for (x0, y0), (x1, y1) in zip(tab, tab[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+    return tab[-1][1]
+
+
+# Groomed short beard, as on his livestream (17 Dec) and the 30 Nov photo. Measured on this avatar (rest pose):
+# mouth corners (+-0.028, 1.611), lips 1.600-1.624, nose base ~1.636, cheekbones 1.656, chin underside ~1.55,
+# jaw edge rising to ~1.62 under the ear (x 0.08).
+_CHEEK_LINE = [(0.0, 1.6315), (0.013, 1.631), (0.024, 1.629), (0.036, 1.6255), (0.046, 1.6265),
+               (0.058, 1.634), (0.068, 1.647), (0.076, 1.664), (0.082, 1.69)]   # nose base -> moustache -> cheek -> sideburn
+_NECK_LINE = [(0.0, 1.546), (0.03, 1.553), (0.05, 1.566), (0.065, 1.582), (0.08, 1.612)]
+_EDGE = 0.0015          # m: crisp, trimmed edges
+
+
+MASK_RES = 2048
+MASK_NAME = 'zach_beard_mask'
+
+
+def _beard_w(P, grow=0.0):
+    """Beard weight (0..1) for rest-pose world points P (N x 3 numpy). Clean cheek line from the sideburn to the
+    mouth corner, full moustache joined at the corners, chin and soul patch, a sharp neckline just under the jaw
+    and nothing on the neck. `grow` (m) widens the area (used to pick the faces that carry shells)."""
+    import numpy as np
+    x, y, z = P[:, 0], P[:, 1], P[:, 2]
+    ax = np.abs(x)
+    e = _EDGE
+    def sm(e0, e1, v):
+        t = np.clip((v - e0) / (e1 - e0), 0.0, 1.0)
+        return t * t * (3 - 2 * t)
+    top = np.interp(ax, *zip(*_CHEEK_LINE)) + grow
+    neck = np.interp(ax, *zip(*_NECK_LINE)) - grow
+    below_neck = sm(neck - e, neck + e, z)
+    w = sm(top + e, top - e, z) * below_neck
+    lip_h = np.where(z > 1.6115, 0.0045, 0.0115) - grow                     # moustache hangs over the upper lip
+    lip_r = (ax / (0.0275 - grow)) ** 2 + ((z - 1.6115) / lip_h) ** 2       # lips: a half-ellipse pair
+    w = np.where((y < -0.108) & (lip_r < 1.25), w * sm(0.85, 1.15, lip_r), w)
+    w = np.where(ax > 0.072, w * sm(-0.008 + grow, -0.014 + grow, y), w)  # sideburns: a strip in front of the ear
+    w = np.where(ax > 0.084 + grow, 0.0, w)                               # never on the ear itself
+    w = np.where((ax < 0.024) & (y < -0.1335 - grow) & (z > 1.627), 0.0, w)   # nose underside / nostrils
+    w = np.where((y > -0.02 - grow) & (ax < 0.06), 0.0, w)               # under the chin toward the throat
+    w = np.where((z < 1.52) | (z > 1.74) | (y > 0.008 + grow), 0.0, w)
+    return w
+
+
 def _beard_weights(mesh):
-    """Vertex group + colour attribute 'beard' (1 = full beard). Short full beard and moustache as in his
-    photos: the line runs from the sideburn, under the cheekbone, to just above the mouth corners."""
-    g = mesh.vertex_groups.new(name='beard')
+    """Vertex group 'beard' (generous: picks and lifts the shell faces) and the per-pixel beard mask image in the
+    head's UV layout. Per-vertex colour was too coarse: this mesh's triangles are ~1 cm around the jaw, so the
+    lines zigzagged and the beard bled down the neck. The mask is rasterised per texel from rest positions."""
+    import numpy as np
     me = mesh.data
-    ca = me.color_attributes.new('beard_c', 'FLOAT_COLOR', 'POINT')
-    for i, p in enumerate(_rest_world(mesh)):
-        w = 0.0
-        if p.y < 0.03 and 1.53 < p.z < 1.70:
-            ax = abs(p.x)
-            top = 1.612 + 0.70 * max(0.0, ax - 0.035)               # beard line rises toward the sideburns
-            w = _smooth(top + 0.008, top - 0.006, p.z)
-            w *= _smooth(1.535, 1.556, p.z)                          # fade on the throat
-            if ax < 0.033 and 1.597 < p.z < 1.623 and p.y < -0.105:
-                w = 0.0                                              # lips
-            if ax < 0.032 and 1.6215 <= p.z < 1.637 and p.y < -0.11:
-                w = max(w, 0.85 * _smooth(0.032, 0.022, ax))        # moustache
-            if ax > 0.066 and p.y > -0.03:
-                w *= _smooth(1.69, 1.655, p.z)                       # sideburns end under the cap
-        ca.data[i].color = (w, w, w, 1.0)
-        if w > 0.02:
-            g.add([i], w, 'REPLACE')
+    mw = mesh.matrix_world
+    P = np.array([tuple(mw @ v.co) for v in me.vertices])
+    g = mesh.vertex_groups.new(name='beard')
+    wv = _beard_w(P, grow=0.012)
+    for i in np.nonzero(wv > 0.02)[0]:
+        g.add([int(i)], float(wv[i]), 'REPLACE')
+    # rasterise the mask
+    head = next(i for i, s in enumerate(mesh.material_slots) if s.material.name.endswith('head'))
+    me.calc_loop_triangles()
+    uvl = me.uv_layers.active.data
+    R = MASK_RES
+    mask = np.zeros((R, R), dtype=np.float32)
+    for t in me.loop_triangles:
+        if t.material_index != head:
+            continue
+        vi = list(t.vertices)
+        if wv[vi].max() <= 0.0:
+            continue
+        uv = np.array([tuple(uvl[l].uv) for l in t.loops]) * R
+        x0, y0 = np.floor(uv.min(0)).astype(int)
+        x1, y1 = np.ceil(uv.max(0)).astype(int)
+        x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, R - 1), min(y1, R - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        a, b_, c = uv
+        den = (b_[1] - c[1]) * (a[0] - c[0]) + (c[0] - b_[0]) * (a[1] - c[1])
+        if abs(den) < 1e-12:
+            continue
+        l1 = ((b_[1] - c[1]) * (gx - c[0]) + (c[0] - b_[0]) * (gy - c[1])) / den
+        l2 = ((c[1] - a[1]) * (gx - c[0]) + (a[0] - c[0]) * (gy - c[1])) / den
+        l3 = 1 - l1 - l2
+        ins = (l1 >= -0.003) & (l2 >= -0.003) & (l3 >= -0.003)   # wider bleeds into neighbouring UV islands
+        if not ins.any():
+            continue
+        pts = l1[ins, None] * P[vi[0]] + l2[ins, None] * P[vi[1]] + l3[ins, None] * P[vi[2]]
+        ys, xs = (gy[ins] - 0.5).astype(int), (gx[ins] - 0.5).astype(int)
+        mask[ys, xs] = np.maximum(mask[ys, xs], _beard_w(pts))
+    img = bpy.data.images.get(MASK_NAME) or bpy.data.images.new(MASK_NAME, R, R, float_buffer=False)
+    if tuple(img.size) != (R, R):
+        img.scale(R, R)
+    img.colorspace_settings.name = 'Non-Color'
+    rgba = np.repeat(mask.reshape(-1, 1), 4, axis=1)
+    rgba[:, 3] = 1.0
+    img.pixels.foreach_set(rgba.ravel())
+    img.update()
+    img.pack()
     return g
+
+
+def _mask_node(nt):
+    """Image node reading the beard mask (UV), for the head and the shells. Created before the mask is filled."""
+    img = bpy.data.images.get(MASK_NAME) or bpy.data.images.new(MASK_NAME, MASK_RES, MASK_RES, float_buffer=False)
+    img.colorspace_settings.name = 'Non-Color'
+    n = nt.nodes.new('ShaderNodeTexImage')
+    n.image = img
+    n.interpolation = 'Linear'
+    return n
 
 
 def _beard(mesh, layers=3):
@@ -268,7 +367,7 @@ def _beard(mesh, layers=3):
         d = sh.modifiers.new('proud', 'DISPLACE')
         d.direction = 'NORMAL'
         d.mid_level = 0.0
-        d.strength = 0.12 + 0.11 * k            # cm (avatar mesh space): ~1-3.5 mm of beard
+        d.strength = 0.07 + 0.07 * k            # cm (avatar mesh space): 0.7-2 mm, trimmed short
         d.vertex_group = 'beard'
         shells.append(sh)
     return shells
@@ -280,7 +379,7 @@ def _beard_material(k, layers):
     m.blend_method = 'HASHED'
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.055, 0.034, 0.02, 1)
+    b.inputs['Base Color'].default_value = (0.03, 0.019, 0.012, 1)
     b.inputs['Roughness'].default_value = 0.55
     b.inputs['Sheen Weight'].default_value = 0.4
     tc = nt.nodes.new('ShaderNodeTexCoord')
@@ -292,21 +391,37 @@ def _beard_material(k, layers):
     nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
     nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    cut = 0.47 + 0.05 * k
+    cut = 0.50 + 0.08 * k
     ramp.color_ramp.elements[0].position = cut
     ramp.color_ramp.elements[1].position = cut + 0.04
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
-    attr = nt.nodes.new('ShaderNodeAttribute')
-    attr.attribute_name = 'beard_c'
+    attr = _mask_node(nt)
     mul = nt.nodes.new('ShaderNodeMath')
     mul.operation = 'MULTIPLY'
     nt.links.new(ramp.outputs['Color'], mul.inputs[0])
     sharp = nt.nodes.new('ShaderNodeMath')
     sharp.operation = 'POWER'
-    sharp.inputs[1].default_value = 1.5 + k
-    nt.links.new(attr.outputs['Fac'], sharp.inputs[0])
+    sharp.inputs[1].default_value = 1.0 + 0.5 * k
+    nt.links.new(attr.outputs['Color'], sharp.inputs[0])
     nt.links.new(sharp.outputs[0], mul.inputs[1])
     nt.links.new(mul.outputs[0], b.inputs['Alpha'])
+    # strand colour and relief: dark roots, brown tips catching the light
+    st = nt.nodes.new('ShaderNodeTexNoise')
+    st.inputs['Scale'].default_value = 70.0
+    st.inputs['Detail'].default_value = 2.0
+    nt.links.new(mp.outputs['Vector'], st.inputs['Vector'])
+    cr = nt.nodes.new('ShaderNodeValToRGB')
+    cr.color_ramp.elements[0].color = (0.008, 0.006, 0.004, 1)
+    cr.color_ramp.elements[1].color = (0.075, 0.047, 0.028, 1)
+    cr.color_ramp.elements[0].position = 0.3
+    cr.color_ramp.elements[1].position = 0.75
+    nt.links.new(st.outputs['Fac'], cr.inputs['Fac'])
+    nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
+    bu = nt.nodes.new('ShaderNodeBump')
+    bu.inputs['Strength'].default_value = 0.35
+    nt.links.new(st.outputs['Fac'], bu.inputs['Height'])
+    nt.links.new(bu.outputs['Normal'], b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = 0.42
     return m
 
 
