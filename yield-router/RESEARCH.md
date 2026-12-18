@@ -5836,3 +5836,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (lessons.json) spike|story +$51.50 and spike|no story +$99.98, so no entry rule change on the two books' own record.
 - Long-term real today (13:00 status): operator +$24.59, carry book -$3.02, coin books -$20.60 -> about +$0.97 vs $1 / $50.
 - No new change this run (the 13:21 acronym fix is this cycle's finder fix; verified clean).
+
+## 2026-12-18 14:33: operator 5-min farm day lock on MU-USDC -> fade entry guard also checks the 4h pace
+- 14:31 the operator's 5-min farm hit its day profit lock: MU-USDC (entered 13:07) lost $8.69 in 1.4h on MU's price with $0.12 fees;
+  sold to cash, day +$7.82 kept of a +$18.74 best. The entry was at 1h 0.70x / 4h 0.58x of the 24h pace: past the 1h guard (0.67x),
+  but the 4h was already under the fade exit's 60% line, so one quiet hour would have made it a fade exit.
+- Replay (live/pool_paces.jsonl, 220 snapshots over 7 days, TVL >= $300k, passing the 1h and 30-min checks): 4h < 0.6x without a 1h
+  spike: 25.0% faded within 2h, 32.0% within 4h (n=100, 17 pools, 5 days); 4h < 0.6x with a 1h spike >= 1.5x: 0% within 2h (n=7);
+  4h >= 0.6x: 1.7% / 6.5% (n=2,165). Closed decisions of the two fade books with 4h < 0.6x at a steady entry: 5, -$35.46.
+- Change: entry_slow also waits while f4 < FADE (0.6) x f24 and f1 < SPIKE_F1 (1.5) x f24. Holds back 4.4% of candidate snapshots;
+  fresh spikes after a quiet spell still enter. Trader restarted 14:33. Review 12-21 with the QUIET_F30 check.
+- Also 14:32: coins of the day 'abtc' (bitcoin) and 'pepemas' (christmas); the sweep linked ABTC +72,361% and PEPEMAS +1,476%.

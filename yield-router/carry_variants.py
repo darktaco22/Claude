@@ -131,9 +131,15 @@ def entry_slow(c):
     ZEC-USDC 12-12 01:39 at 1h 0.62x / 4h 0.78x and were sold on 'trading fading' 55 min later (-$4.27). Since the 12-09 guard:
     entries at 1h < 0.67x 6 decisions (3 entries x 2 twin books, ZEC x2, HYPE), 0 won, -$30.66; at >= 0.67x 8, 4 won, -$24.27."""
     return bool(c) and c['f24'] > 0 and (c.get('f1', c['f4']) < ENTRY_F1 * c['f24']
-                                         or c.get('f30') is not None and c['f30'] < QUIET_F30 * c['f24'])
+                                         or c.get('f30') is not None and c['f30'] < QUIET_F30 * c['f24']
+                                         or c.get('f1') is not None and c['f4'] < FADE * c['f24'] and c['f1'] < SPIKE_F1 * c['f24'])
 
 
+SPIKE_F1 = 1.5    # 12-18 14:35: a pool whose last 4h are already under the fade exit's 60% line is one quiet hour from a fade exit unless
+# its last hour is a fresh spike (>= 1.5x). The operator's 5-min farm took MU-USDC 13:07 at 1h 0.70x / 4h 0.58x and the day lock sold it
+# 1.4h later (-$8.69, fees $0.12). 7 days of pace snapshots, candidates passing the other checks: 4h < 0.6x without a spike -> 25% faded
+# within 2h, 32% within 4h (n=100, 17 pools, 5 days); 4h < 0.6x with a 1h spike -> 0% within 2h (n=7, kept open); 4h >= 0.6x -> 1.7%
+# and 6.5% (n=2,165). The fade books' own entries of that kind: 5, -$35.46. Holds back 4.4% of candidate snapshots.
 QUIET_F30 = 0.05   # audit 12-18 11:51: the fast farm entered ANT-USDC 11:05 on a 1h spike (1.54x the 24h pace) whose trades had already
 # ended (last 30 min: $0), earned $0.00 and was sold on 'trading fading' 33 min later (-$2.53). 7 days of 15-min pace snapshots
 # (live/pool_paces.jsonl, hot candidates passing the 1h guard): last 30 min under 0.05x the 24h pace -> 6 of 120 faded within the
