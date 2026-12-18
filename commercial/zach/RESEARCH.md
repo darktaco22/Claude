@@ -72,6 +72,15 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
   - The coin art is a neon cyberpunk logo: a hooded figure in a power wheelchair under purple and pink city
     lights, with "DeadMan Rolln" in pink script. The same look appears in his stylised neon picture of him
     and his friend rolling down a wet street at night.
+- **His DMR callout** (pump.fun Callouts tab, 1M view, screenshot from the user, 2026-12-18; posted "3d ago",
+  so about 15 Dec):
+  - One callout, "5x Boosted". He earned +$18.5K from it.
+  - 413 tailers (people who copied his call) put in $69.2K of volume and made +$202K "held to round close".
+  - "Tailers in profit while held": 100%. 100% reached 2x, 10x and 20x+.
+  - Average and median 382.4x. Time to peak: 3h 36m 1s.
+  - In this version of the logo the wheelchair figure wears a Santa hat (Christmas launch).
+  - For the film: everyone who followed him won, and the chart ran 382x in 3½ hours. Show it as his own
+    launch, made by thought, and leave out any price talk that sounds like advice.
 - **Vader (likely his dog):** he made several small coins named "Vader", "VADER", "VaderCoin" and "DMR Vader".
   Their pictures show a big black puppy, probably a Cane Corso or mastiff type. "DMR Vader" shows the dog
   lying with someone in bed, and another shows a grey dog on a rug. This is likely the family dog, but he
