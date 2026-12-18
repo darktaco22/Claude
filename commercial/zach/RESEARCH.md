@@ -41,9 +41,14 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
 - He was billed as speaker at a Tesla Owners Austin fireside chat; guests were asked to donate to his
   GoFundMe instead of buying tickets. Date unclear.
 
+## The DMR coin (confirmed as his by the user, 2026-12-18)
+- "DeadManRolln" (DMR) Solana memecoin, launched on pump.fun around 15–16 Dec 2026. Reports say it was
+  launched with the implant, "purely by thought". Neuralink hasn't commented.
+- Press reports that two mixer-linked wallets sniped both DMR launches for about $30k, a test of pump.fun's
+  new anti-sniping fee. Those were outside traders, not Zach. If the film shows the coin, show it as his own
+  launch only and leave the sniping out.
+
 ## Leave out
-- **The "DeadManRolln (DMR)" Solana memecoin** (launched 15 Dec 2026 on pump.fun). Its branding uses his
-  handle, but no source shows he made it or is involved, and it was hit by snipers. Not part of his story.
 - People-search and contact-info sites, unverified job listings, and anything about relatives he hasn't
   mentioned himself.
 
