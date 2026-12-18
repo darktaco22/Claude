@@ -5882,3 +5882,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - State sizes are bounded. live/narrative_snapshots.jsonl is 40 MB over 18 days (gitignored, about 2.2 MB a day); shadow_results.jsonl
   is 7.7 MB (kept as training data).
 - $ impact: none.
+
+## 12-18 lab 17:03 (17:13): no change; two finder candidates measured and dropped
+- Watchdogs: the trader was running and the tracker's 16:15 run succeeded, so no action.
+- Scoreboard: since the 14:03 lab the runner sweep linked 11 running coins and logged 26 missed. Highlights: CLADE +253% (AI wave),
+  Uncertainty +557% (@garyvee post), LUIGI +1,425% (topic 'luigi'), ROBMAS (christmas), coins of the day 'clude' and 'grok48'.
+- Fast replay ($50 each, 6 runners): the theme gate caught 4 (+$40.67) vs no gate +$64.89. The two it missed (SAKURA, CatFi) had no topic.
+- False links: 13 of 40 top-traded non-runners linked, all defensible, 0 false. JLP -> 'ondo perps' goes through the stem 'perps',
+  which is a trending one-word topic of its own today.
+- Linker re-ask on the 26 misses (scratch caches, 2 fresh draws):
+  - AGI links to the AI wave in 1 draw of 2; USFF (a fake $710M 'federal fund' row) links to the Trump wave in 1 draw.
+  - The linker is noisy on borderline coins, but none of these is a clear miss.
+- Candidate 1, a coin whose website is a news article: MarinCoin +1,654% links today's Asahi story about the Imperial family's new dog
+  海鈴 (29 Japanese articles in 72h). Only 1 of 341 cached profiles has a news site, so it was not built.
+- Candidate 2, news checks for CJK names: news_hits strips non-Latin letters, so these coins get no news check.
+  - Size: 28 of 2,073 missed runners since 12-02 (1.4%), mostly Japanese pet and character memes, whose everyday words would match
+    everyday news.
+  - Local-language Google News for today's three: Marin 29 articles in 72h, Bella (Korean beluga) 0, 豆豆 0.
+  - trends24 Japan did not carry 海鈴. Not built.
+- Long-term:
+  - 12 business pools spiked today. The fast farm was in ANT at 0 min and in SPCX before the spike; both farms then sat out the afternoon
+    on the day lock.
+  - 16:15 status: long-term real about -$3.19 vs $1 / $50.
