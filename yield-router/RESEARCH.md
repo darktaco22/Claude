@@ -5904,3 +5904,39 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - 12 business pools spiked today. The fast farm was in ANT at 0 min and in SPCX before the spike; both farms then sat out the afternoon
     on the day lock.
   - 16:15 status: long-term real about -$3.19 vs $1 / $50.
+
+## 12-18 cycle 18:33 (18:37)
+- Watchdogs:
+  - The container restarted about 18:05. The state files were intact (saved 18:05), and the trader was relaunched at 18:06.
+  - The trader was restarted again at 18:35 for this cycle's fix.
+  - The tracker's newest run was 17:28 (the trader's watchdog dispatched it); no action needed.
+- Trades since the 15:33 cycle: none. NIO (bought 14:53) is still open: main $47 at -9.6%; test account copy $544 -> $488.75.
+- Fast replay today ($50 each, 9 runners):
+  - The theme gate caught 3 for +$47.22: Clude +$47.19 still open, ADAM +$10.03, pixel -$10.
+  - It missed 5, none of which had a topic at the time: MDX, GYAT, PERPSPAD (linked by the sweep at 17:18 via 'ondo perps'),
+    SAKURA and CatFi. WALTER had no candles.
+  - No gate: +$150.07.
+- Runner sweep since 17:03: about 25 linked; 10 logged missed.
+  - Linked: Rattle +1,850% and ANTT +811% (Anthropic's new language), SANTA, WALTER / BUDDY (@Pumpfun posts), ONLYUP (@blknoiz06),
+    CHEPE +1,498% ('crypto market wave': its launch post says the meme answers the market drop, posted all over 4chan; defensible),
+    梁杰财 (@MarioNawfal), CLANKER, BUTTHOLE, xQc.
+  - Missed: self-contained or product coins (STEVE, OFF, HandsOn, HALO ZEC launchpad, 豆豆, Donut), fake RWA rows (USFF, NOF),
+    Normie (a pump.fun ad character; post by @PetaIS0L, 244k views) and 2SAKURAS (see the fix below).
+- Crowd phases are unchanged: birth 36 trades -$83.65 (42% won), rising 14 -$27.80 (36%), crowd 19 -$127.95 (21%), late 7 +$11.18 (57%).
+  The 6h FRESH gate already skips crowd and late.
+- Segments: no change, the same as 15:33.
+  - Small caps: 'pullback 10%' -0.1% (+0.1 / -0.3) vs the live 'buy 20% under' -0.7% (+1.5 / -2.9). Not better in both halves.
+  - Mid caps: 'trail 10%' +0.8 (+4.3 / -2.7) vs the live +0.5 (+3.3 / -2.2). The newer half is worse.
+- Long-term (17:00 status, today):
+  - Operator (all) +$10.48 (5-min farm +$8.05), carry book -$1.97, coin books -$7.48: long-term real about +$1.03 vs $1 / $50.
+  - Operator value $865.69; its hedged farm is in ANT-SOL (#1 by net pace now) and MET-SOL (#6). Both farm books are in cash on the
+    day lock.
+  - Experiments today: trend_lp +$26.87, unhedged +$15.35, fast_switch +$5.99, spread3 +$1.91, unhedged_multi +$0.77,
+    unhedged_park +$0.38.
+  - Berkshire: the BRK.Bx attention LP is out (lending), +$0.08 today; no position. SOL $55.31 vs its 20-day $61.96 (down).
+- Bug fixed, runner waves (CHANGELOG 18:36):
+  - The sweep counted a runner toward a wave at first sight, before the linker thread cached its site / launch post. A coin whose wave
+    shows only on its site therefore never counted: 2SAKURAS 'two strangers start beefing' (17:48) and BROK 'going onto Bitcoin as
+    inscriptions' (12-12), 2 of the 89 missed runners with a cached profile.
+  - The linker's batch is now checked again when its answer is applied; a coin already counted keeps its first time.
+  - Harness passed. Today the stranger wave stays off (DRKT 14:12 + 2SAKURAS = 2 of 3).
