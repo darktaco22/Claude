@@ -1,36 +1,36 @@
 {
- "t": 1797603045,
+ "t": 1797603956,
  "market": {
   "BTC": {
-   "px": 44039.0,
-   "prev": 45389.0,
+   "px": 44252.0,
+   "prev": 45237.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.0804,
+   "vs_support": 0.0856,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1426.6,
-   "prev": 1448.2,
-   "funding": 5.24
+   "px": 1436.0,
+   "prev": 1440.0,
+   "funding": 8.8
   },
   "SOL": {
-   "px": 54.792,
-   "prev": 56.916,
+   "px": 55.062,
+   "prev": 56.673,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.0543,
+   "vs_support": 0.0595,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.884
+  "mvrv": 0.889
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.884 (BTC $44,039 vs realized $49,794)"
+   "MVRV 0.889 (BTC $44,252 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $54.79 vs support $51.97 (+5.4%)"
+   "SOL $55.06 vs support $51.97 (+5.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,039.00 vs support $40,761.75 (+8.0%)"
+   "BTC $44,252.00 vs support $40,761.75 (+8.6%)"
   ]
  },
  "news": {
@@ -60,33 +60,14 @@
    "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
   "Dip buying": [
-   "google news: Citi\u2019s $72,600 Bitcoin Price Target Has One Catch: Zero Net ETF Inflows",
-   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say"
+   "google news: Citi\u2019s $72,600 Bitcoin Price Target Has One Catch: Zero Net ETF Inflows"
   ],
   "Short squeeze / relief": [
-   "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
-   "google news: Bitcoin's 2027 recovery may hinge on quantum-proof upgrades and ETF inflows, experts say"
+   "The Block: Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797041408,
-   "mvrv": 0.926,
-   "btc": 47490.0,
-   "sol": 57.596,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797042379,
    "mvrv": 0.924,
@@ -5324,6 +5305,24 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797603956,
+   "mvrv": 0.889,
+   "btc": 44252.0,
+   "sol": 55.062,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
