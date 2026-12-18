@@ -112,6 +112,17 @@ made public. Don't invent dialogue, places or family members. Where a fact is un
 - People-search and contact-info sites, unverified job listings, and anything about relatives he hasn't
   mentioned himself.
 
+## His current GoFundMe (linked from his X bio; read 2026-12-18)
+- **Campaign:** "Medical expenses and ADA bathroom remodel", organised by Robert McManus, San Antonio, TX.
+  Created 18 June 2026. $10,209 raised of a $50K goal from 71 donations.
+- **His words:** "Hi, I am Zach patient 22 from Neuralink. I have been living with ALS for the past two and a
+  half years."
+- **On his wife:** "my wife is not able to work a regular job because I require around the clock care."
+- **On money:** "Our biggest issue is our finances and trying to navigate through all of my medical bills."
+- **On his kids:** they "deserve many things that I cannot afford to give them."
+- **The coin money (per the user):** it goes toward what the GoFundMe is for (medical bills and the
+  accessible bathroom).
+
 ## Family (per the user)
 - He has children. Keep them out of the film unless a scene truly needs them. The picture book on the
   bedroom shelf is the only nod to them.
