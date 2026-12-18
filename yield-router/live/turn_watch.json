@@ -1,36 +1,36 @@
 {
- "t": 1797632328,
+ "t": 1797633316,
  "market": {
   "BTC": {
-   "px": 45999.0,
-   "prev": 45830.0,
+   "px": 45691.0,
+   "prev": 45778.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1285,
+   "vs_support": 0.1209,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1529.0,
-   "prev": 1486.8,
+   "px": 1514.9,
+   "prev": 1475.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 58.28,
-   "prev": 57.693,
+   "px": 57.73,
+   "prev": 57.343,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1214,
+   "vs_support": 0.1109,
    "next": 51.969
   },
   "fng": 10,
   "realized": 49794,
   "realized_date": "2026-12-17",
-  "mvrv": 0.924
+  "mvrv": 0.918
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.924 (BTC $45,999 vs realized $49,794)"
+   "MVRV 0.918 (BTC $45,691 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.28 vs support $51.97 (+12.1%)"
+   "SOL $57.73 vs support $51.97 (+11.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,999.00 vs support $40,761.75 (+12.8%)"
+   "BTC $45,691.00 vs support $40,761.75 (+12.1%)"
   ]
  },
  "news": {
@@ -59,29 +59,12 @@
   "Capitulation": [],
   "Dip buying": [
    "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027",
-   "google news: Are Bitcoin Whales Accumulating? Not Quite, VanEck Says",
-   "google news: VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation"
+   "google news: Are Bitcoin Whales Accumulating? Not Quite, VanEck Says"
   ],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797070885,
-   "mvrv": 0.93,
-   "btc": 47696.0,
-   "sol": 57.927,
-   "fund_btc": 10.29,
-   "fund_sol": -2.62,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797071868,
    "mvrv": 0.929,
@@ -5313,6 +5296,22 @@
    ],
    "news": {
     "Dip buying": 3
+   }
+  },
+  {
+   "t": 1797633316,
+   "mvrv": 0.918,
+   "btc": 45691.0,
+   "sol": 57.73,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 2
    }
   }
  ]
