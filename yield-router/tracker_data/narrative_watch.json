@@ -1,30 +1,50 @@
 {
- "t": 1797542288,
- "day": "2026-12-17",
+ "t": 1797615268,
+ "day": "2026-12-18",
  "watch": {
   "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "sym": "USELESS",
    "name": "USELESS COIN",
-   "age_d": 586,
-   "mcap": 96640147,
-   "holders": 71747,
+   "age_d": 587,
+   "mcap": 89475602,
+   "holders": 71895,
    "comebacks": 3,
    "survived": false,
    "steady": 1.0,
-   "days": 231,
-   "from_high": -0.72,
+   "days": 232,
+   "from_high": -0.74,
    "score": 7.0,
-   "vs_sol_90": -0.35,
-   "vs_sol_180": 0.62,
-   "vs_sol_life": 2.61,
+   "vs_sol_90": -0.31,
+   "vs_sol_180": 0.6,
+   "vs_sol_life": 2.38,
    "dd_vs_sol": 1.44,
+   "holders_30d": null
+  },
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "sym": "neet",
+   "name": "NotInEmploymentEducationTraining",
+   "age_d": 601,
+   "mcap": 19293656,
+   "holders": 36281,
+   "comebacks": 2,
+   "survived": false,
+   "steady": 1.0,
+   "days": 183,
+   "from_high": -0.61,
+   "score": 5.0,
+   "vs_sol_90": 0.51,
+   "vs_sol_180": -0.04,
+   "vs_sol_life": 0.06,
+   "dd_vs_sol": 1.19,
    "holders_30d": null
   }
  },
- "checked": 3,
+ "checked": 5,
  "streak": {
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 1
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 2,
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -35,6 +55,10 @@
    [
     "2026-12-13",
     36081
+   ],
+   [
+    "2026-12-18",
+    36281
    ]
   ],
   "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": [
@@ -155,12 +179,20 @@
    [
     "2026-12-17",
     63847
+   ],
+   [
+    "2026-12-18",
+    63801
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
    [
     "2026-12-14",
     16336
+   ],
+   [
+    "2026-12-18",
+    16335
    ]
   ],
   "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": [
@@ -191,6 +223,16 @@
    [
     "2026-12-17",
     71747
+   ],
+   [
+    "2026-12-18",
+    71895
+   ]
+  ],
+  "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
+   [
+    "2026-12-18",
+    45760
    ]
   ]
  }
