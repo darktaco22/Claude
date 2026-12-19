@@ -522,9 +522,9 @@ def _pose_bed(a, recline=42):
         A(rig, f'Bip01 {s} Thigh', (0.06 * sx, -1, 0.02))
         A(rig, f'Bip01 {s} Calf', (0.02 * sx, -1, 0.0))
         A(rig, f'Bip01 {s} Foot', (0.05 * sx, -0.3, 0.95))
-        A(rig, f'Bip01 {s} UpperArm', (0.2 * sx, -0.55, -0.8))
-        A(rig, f'Bip01 {s} Forearm', (-0.15 * sx, -1, -0.15))
-        A(rig, f'Bip01 {s} Hand', (-0.15 * sx, -1, -0.25))
+        A(rig, f'Bip01 {s} UpperArm', (0.28 * sx, -0.4, -0.87))         # down the side of the body
+        A(rig, f'Bip01 {s} Forearm', (-0.22 * sx, -1, 0.06))            # resting on the blanket over his lap
+        A(rig, f'Bip01 {s} Hand', (-0.3 * sx, -1, -0.08))
     zach.curl_fingers(rig, 'L', 22)
     zach.curl_fingers(rig, 'R', 22)
     bpy.context.view_layer.update()

@@ -24,7 +24,7 @@ def build():
                   rot=(-40, 0, 0))
     C.box('pillow_l', (0.6, 0.3, 0.16), (-0.48, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('pillow_r', (0.6, 0.3, 0.16), (0.5, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
-    C.box('blanket', (1.7, 1.3, 0.34), (0, -0.62, BED_TOP + 0.14), C.mat('blanket', (0.1, 0.15, 0.28), 0.95), bevel=0.08)
+    C.box('blanket', (1.7, 1.3, 0.24), (0, -0.62, BED_TOP + 0.1), C.mat('blanket', (0.1, 0.15, 0.28), 0.95), bevel=0.08)
     for aid, loc, rz in (('ClassicNightstand_01', (1.25, 0.8, 0), 180), ('potted_plant_02', (-2.4, 2.3, 0), 0)):
         try:
             C.ph(aid, loc, rot_z=rz)
@@ -32,10 +32,20 @@ def build():
             print('ph', aid, e)
     C.box('dresser', (1.4, 0.5, 0.85), (-1.9, -2.4, 0.425), C.mat('dresser', (0.55, 0.42, 0.3), 0.6), bevel=0.01)
     C.box('tv', (1.2, 0.05, 0.7), (-1.9, -2.6, 1.4), C.mat('tv_black', (0.02, 0.02, 0.02), 0.2))
+    z = C.zach_actor('stream', chair=False)
+    z.place((0, 0.05), 180, z=BED_TOP)
+    sh = {s['id']: s for s in C.shots_for('bedroom')}
+    def pose(f, h, smile=0.85, jaw=0.0):
+        C.zach_pose(z, f, head=h, smile=smile, jaw=jaw, bed=True)
+    pose(1, (0, 0, 0))
+    z.measure()
+    import zach as ZM
+    zach_eye = (ZM._world_head(z.rig, 'Bip01 LEye') + ZM._world_head(z.rig, 'Bip01 REye')) / 2
+    print('BED EYE', tuple(round(v, 3) for v in zach_eye))
     # phone on a tripod with a ring light at the foot of the bed
     steel = C.mat('tripod', (0.05, 0.05, 0.05), 0.4)
-    tp = Vector((0.35, -1.75))
-    head_z = 1.22
+    tp = Vector((0.3, -1.5))
+    head_z = 1.3
     for k in range(3):
         a = math.radians(90 + k * 120)
         foot = Vector((tp.x + 0.3 * math.cos(a), tp.y + 0.3 * math.sin(a), 0))
@@ -45,7 +55,6 @@ def build():
         leg.rotation_mode = 'QUATERNION'
         leg.rotation_quaternion = (top - foot).to_track_quat('Z', 'Y')
     C.cyl('tripod_post', 0.015, 0.3, (tp.x, tp.y, head_z - 0.12), steel)
-    zach_eye = Vector((0, 0.25, BED_TOP + 0.75))
     to = (zach_eye - Vector((tp.x, tp.y, head_z))).normalized()
     ring = C.link(bpy.data.objects.new('ring_root', None))
     import bmesh
@@ -75,13 +84,6 @@ def build():
     ph.rotation_quaternion = (-to).to_track_quat('Y', 'Z')
     C.area('ring_key', (tp.x, tp.y - 0.05, head_z), tuple(zach_eye), 0.4, 25.0, (1, 0.98, 0.95), shape='DISK')
 
-    z = C.zach_actor('stream', chair=False)
-    z.place((0, 0.05), 180, z=BED_TOP)
-    sh = {s['id']: s for s in C.shots_for('bedroom')}
-    def pose(f, h, smile=0.85, jaw=0.0):
-        C.zach_pose(z, f, head=h, smile=smile, jaw=jaw, bed=True)
-    pose(1, (0, 0, 0))
-    z.measure()
     # talking to chat: small head moves and a few laughs
     f0, f1 = sh['r1']['f0'], sh['r3']['f1']
     for k, f in enumerate(range(f0, f1 + 1, 9)):
@@ -92,7 +94,7 @@ def build():
     actors = {'zach': z}
     specs = {
         'r1': dict(subject='zach', look_at=tuple(zach_eye + Vector((0, 0, -0.08))), cam_at=tuple(scr_c + to * 0.03),
-                   lens=42, frame=(0, 0.1), fstop=5.6, focus=(zach_eye - scr_c).length, ignore=('bphone', 'bphone_scr', 'ring_light'),
+                   lens=32, frame=(0, 0.12), fstop=5.6, focus=(zach_eye - scr_c).length, ignore=('bphone', 'bphone_scr', 'ring_light'),
                    light_at=(0, 0.05, BED_TOP)),
         'r2': dict(subject='zach', size='WS', angle=84, bearing=0, lens=20, frame=(0, 0), move='crane', amount=4, fstop=8.0,
                    scale=0.9, light_at=(0, 0.05, BED_TOP)),
