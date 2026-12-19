@@ -6222,3 +6222,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - State cleaned while the trader was stopped (copy kept in the scratchpad): Demy out of the sweep watch and out of the wave count, which is
   back to 3 (TWO, SC, DRKT).
 - Trader relaunched 05:57 ($934.02). Tracker run 05:51 (trader watchdog) succeeded.
+
+## 12-19 cycle 06:33 (06:37 written): no trades, no change
+- Trades since 03:33: none. Main account $934.02, nothing open or pending. Test account $1,027.42 (+2.7%).
+- Long-term books 12-19 00:00-05:00 (ledger): coin books +$10.31, carry book -$4.22, operator -$8.09 (its SOL support-break short as
+  SOL rises; owner's rule, unchanged), 5-min farm -$1.31, fast farm -$1.68, spread3 +$0.61, fast_switch +$1.55, unhedged +$18.57,
+  trend_lp +$17.43, unhedged_park +$26.67, unhedged_multi +$13.70, SOL allocator +$15.03. Berkshire's BRK.Bx LP is still out (lending).
+- Operator's hedged farm holds MET-SOL (net 66%) and ANT-SOL (53%): the two best hedged pools now. HYPE-SOL 50%, PUMP-SOL 47% next.
+- Crowd phases unchanged (birth 36 trades 42% won, rising 14 / 36%, crowd 19 / 21%, late 7 / 57%). Segments unchanged.
+- Replay (fast_replay today, 00:00-06:33): theme gate +$18.95 (three +$28.95 on the AI wave, ADAM -$10 on bitcoin), no gate +$47.93
+  (STEVE +$15.79, Achi +$13.19 had no theme at the time).
+- Runner sweep since 05:14: 7 links (Santa +5,789% kept from memory, SCLAUDE +2,991%, SC kept, RATTLE, AgenC, three.ws; Demy was the
+  false wave link fixed at 05:58). 4 misses: a vulgar alphabet name x2 (+1,546% / +988%), "A Horse Everyday" +1,206% (an artist's
+  own 1,167-day drawing streak, ~400 followers, 0 news), SAMSUNG +676% (X bio copies Samsung's official account, 0 news, no story).
+  None has a trending topic behind it: self-contained memes / brand copies. Nothing for the finder to fix.
+- No change: not enough evidence for any rule change this cycle.
