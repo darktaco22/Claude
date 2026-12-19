@@ -125,7 +125,7 @@ def build():
     nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial')
     vs = nt.nodes.new('ShaderNodeVolumeScatter')
-    vs.inputs['Density'].default_value = 0.03
+    vs.inputs['Density'].default_value = 0.015
     nt.links.new(vs.outputs[0], out.inputs['Volume'])
     fog.data.materials.append(fm)
     fog['cine_ignore'] = True

@@ -61,12 +61,12 @@ def build():
     C.sphere('kt_bulb', 0.04, (0.1, 1.75, 1.9), C.mat('kt_bulb_m', emit=(1.0, 0.8, 0.5), emit_strength=20.0))
     pend = C.point('kt_pendant', (0.1, 1.75, 1.85), 70.0, (1.0, 0.78, 0.5), radius=0.05)
     # the wall clock (left of the window): hands at 3:00 in w1, spinning through w2
-    C.cyl('kt_clock_rim', 0.2, 0.04, (-0.9, 2.47, 1.85), C.mat('kt_black', (0.02, 0.02, 0.02), 0.4), rot=(90, 0, 0), verts=48)
-    C.disc('kt_clock_face', 0.18, (-0.9, 2.445, 1.85), C.image_mat('kt_clock_m', K.T('f3_clock.png'), 0.8), rot=(90, 0, 0))
+    C.cyl('kt_clock_rim', 0.17, 0.04, (-0.38, 2.47, 1.85), C.mat('kt_black', (0.02, 0.02, 0.02), 0.4), rot=(90, 0, 0), verts=48)
+    C.disc('kt_clock_face', 0.155, (-0.38, 2.445, 1.85), C.image_mat('kt_clock_m', K.T('f3_clock.png'), 0.8), rot=(90, 0, 0))
     hands = []
-    for nm, ln, wd, ang in (('hour', 0.1, 0.014, 90), ('min', 0.15, 0.008, 0)):
+    for nm, ln, wd, ang in (('hour', 0.085, 0.014, 90), ('min', 0.13, 0.008, 0)):
         piv = C.link(bpy.data.objects.new(f'kt_{nm}', None))
-        piv.location = (-0.9, 2.44 - (0.004 if nm == 'min' else 0), 1.85)
+        piv.location = (-0.38, 2.44 - (0.004 if nm == 'min' else 0), 1.85)
         hb = C.box(f'kt_{nm}_hand', (wd, 0.004, ln), (0, 0, ln / 2 - 0.02), C.mat('kt_black', (0.02, 0.02, 0.02), 0.4))
         hb.parent = piv
         piv.rotation_euler = (0, math.radians(ang), 0)       # +Y rotation turns clockwise seen from -Y
@@ -90,7 +90,15 @@ def build():
     wife.place(WP, 0)
     C.stand(wife, 'clipboard', head=(0, -22, 0))         # head down over the pills
     C.key_pose(wife, 1)
-    op = C.person('Military_Female_01', 'wife_ops')
+    def olive(nt, sock, ti):
+        mx = nt.nodes.new('ShaderNodeMix')
+        mx.data_type = 'RGBA'
+        mx.blend_type = 'MULTIPLY'
+        mx.inputs['Factor'].default_value = 1.0
+        mx.inputs[7].default_value = (0.62, 0.72, 0.42, 1)        # the grey ACU pattern pushed toward woodland olive
+        nt.links.new(sock, mx.inputs[6])
+        return mx.outputs[2]
+    op = C.person('Military_Female_01', 'wife_ops', tint={'body': olive, 'equipment': olive, 'helmet': olive})
     op.place(WP, 0)
     C.stand(op, 'down', head=(0, -12, 0))
     C.key_pose(op, 1)
@@ -99,13 +107,11 @@ def build():
     hd = zach._world_head(op.rig, 'Bip01 Head')
     eye = (zach._world_head(op.rig, 'Bip01 LEye') + zach._world_head(op.rig, 'Bip01 REye')) / 2 \
         if op.rig.pose.bones.get('Bip01 LEye') else hd + Vector((0, 0.09, 0.08))
-    olive = C.mat('ops_olive', (0.12, 0.13, 0.07), 0.6)
-    helm = C.sphere('ops_helmet', 0.125, hd + Vector((0, 0.0, 0.1)), olive, seg=32)
-    helm.scale = (1.0, 1.1, 0.8)
-    C.attach(helm, op, 'Bip01 Head')
-    mount = C.link(bpy.data.objects.new('ops_nvg', None))
-    mount.location = hd + Vector((0, 0.11, 0.17))
-    C.attach(mount, op, 'Bip01 Head')
+    holder = C.link(bpy.data.objects.new('ops_nvg_holder', None))
+    holder.location = hd + Vector((0, 0.11, 0.17))
+    C.attach(holder, op, 'Bip01 Head')
+    mount = C.link(bpy.data.objects.new('ops_nvg', None))       # flips about the holder's X (world X at attach time)
+    mount.parent = holder
     green = K.emis('nvg_green', (0.2, 1.0, 0.25), 0.0)
     for dx in (-0.032, 0.032):
         t = C.cyl(f'ops_tube{dx}', 0.018, 0.07, (dx, 0.03, -0.06), C.mat('ops_black', (0.02, 0.02, 0.02), 0.4), rot=(90, 0, 0), verts=16)
@@ -115,7 +121,7 @@ def build():
     C.box('ops_arm', (0.03, 0.05, 0.08), (0, 0.0, -0.02), C.mat('ops_black', (0.02, 0.02, 0.02), 0.4)).parent = mount
     g3 = w['w3']['f0']
     # the goggles flip down from up on the helmet, then glow
-    K.keys(mount, 'rotation_euler', [(1, (math.radians(-80), 0, 0)), (g3 + 10, (math.radians(-80), 0, 0)),
+    K.keys(mount, 'rotation_euler', [(1, (math.radians(80), 0, 0)), (g3 + 10, (math.radians(80), 0, 0)),
                                      (g3 + 16, (0, 0, 0))])
     gs = green.node_tree.nodes['Emission'].inputs['Strength'] if 'Emission' in green.node_tree.nodes else \
         green.node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
@@ -141,7 +147,7 @@ def build():
                    light=0.12, key_side=1),
         'w2': dict(subject='wife', size='WS', angle=6, bearing=176, lens=24, frame=(0, 0.05), fstop=5.6, mood='night',
                    light=0.08, key_side=1),
-        'w3': dict(subject='ops', size='MS', angle=4, bearing=150, move='push', amount=0.35, lens=35, frame=(0.1, 0.08), fstop=2.8,
+        'w3': dict(subject='ops', size='MS', angle=4, bearing=140, move='push', amount=0.3, lens=30, frame=(0.1, 0.08), fstop=2.8,
                    mood='night', light=0.1, key_side=-1, ease='inout'),
     }
     C.build_cameras('kitchen', actors, specs, shake=0.15)

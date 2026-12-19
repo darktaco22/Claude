@@ -122,7 +122,7 @@ def build():
     K.zpose(z, x['x4']['f0'] + 4, head=(0, -8, 0), smile=0.0, jaw=12, brows=1.0, hands='joystick')
     K.zpose(z, x['x4']['f1'], head=(2, -9, 0), smile=0.2, jaw=11, brows=1.0, hands='joystick')
     C.glow_eyes(z, [(1, 0.0), (x['x2']['f0'] + 4, 0.0), (x['x2']['f0'] + 10, 0.55), (x['x2']['f1'], 0.55), (x['x2']['f1'] + 1, 0.0),
-                    (x['x4']['f0'] + 3, 0.0), (x['x4']['f0'] + 6, 0.75), (x['x4']['f1'], 0.6)])
+                    (x['x4']['f0'] + 3, 0.0), (x['x4']['f0'] + 6, 0.75), (x['x4']['f1'], 0.6)], size=0.0095)
     bpy.context.view_layer.update()
     import zach
     eye = (zach._world_head(z.rig, 'Bip01 LEye') + zach._world_head(z.rig, 'Bip01 REye')) / 2

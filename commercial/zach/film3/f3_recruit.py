@@ -179,7 +179,7 @@ def build():
     for part in (C.box('shoe_sole', (0.1, 0.27, 0.035), (0, 0, 0.018), C.mat('shoe_sole', (0.9, 0.9, 0.9), 0.6), bevel=0.015),
                  C.box('shoe_up', (0.09, 0.2, 0.08), (0, 0.03, 0.07), C.mat('shoe_red', (0.7, 0.05, 0.05), 0.6), bevel=0.03)):
         part.parent = shoe
-    shoe.location = (0.25, -2.6, 0.0)
+    shoe.location = (0.3, -6.3, 0.0)
     K.keys(shoe, 'rotation_euler', [(r['r4']['f0'], (0, 0, 0)), (r['r4']['f1'], (0, 0, math.radians(1400)))], 'LINEAR')
     # Zach rolls in through the dust (r5), right into the space the line left
     z = C.zach_actor('agent')
@@ -201,7 +201,7 @@ def build():
                    lens=32, frame=(0, 0), fstop=2.8, focus=1.0, nolights=True),
         'r3': dict(subject='vol2', cam_at=tuple(holo_c + Vector((-0.2, -0.75, 0.1))), cam_at1=tuple(holo_c + Vector((-0.12, -0.55, 0.08))),
                    look_at=tuple(holo_c + Vector((0, 0, 0.1))), lens=35, frame=(0, 0), fstop=2.8, focus=0.65, nolights=True),
-        'r4': dict(subject='vol2', cam_at=(0.35, -3.25, 0.28), cam_at1=(0.3, -3.35, 0.3), look_at=(0.1, -0.5, 0.9), lens=20,
+        'r4': dict(subject='vol2', cam_at=(0.35, -7.0, 0.45), cam_at1=(0.3, -7.3, 0.5), look_at=(0.1, -1.0, 1.0), lens=22,
                    frame=(0, 0), fstop=4.0, focus=3.0, mood='night', light=0.3,
                    light_at=(0, 0, 0), key_side=1, dutch=-8),
         'r5': dict(subject='zach', size='MLS', angle='worm', bearing=8, move='push', amount=0.25, lens=24, frame=(0, 0.25),

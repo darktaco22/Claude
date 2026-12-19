@@ -51,12 +51,21 @@ def build():
     C.cyl('hb_bollard', 0.12, 0.4, (HX + 1.1, 1.6, 0.2), C.mat('hb_iron', (0.1, 0.1, 0.1), 0.5, metal=0.8))
     yacht = C.link(bpy.data.objects.new('yacht', None))
     hull = C.mat('yacht_white', (0.92, 0.92, 0.9), 0.2, coat=1.0)
-    C.box('yacht_hull', (3.4, 12.0, 1.6), (0, 0, 0.6), hull, bevel=0.5).parent = yacht
+    # the hull: a flat-sided boat shape with a sharp raked bow (+Y) and a flat stern
+    hv = []
+    for z, half, bow in ((-0.2, 1.2, 5.2), (1.4, 1.75, 6.8)):
+        hv += [(-half, -6.0, z), (half, -6.0, z), (half, bow - 2.2, z), (0.0, bow, z), (-half, bow - 2.2, z)]
+    hf = [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5)] + [(i, (i + 1) % 5, (i + 1) % 5 + 5, i + 5) for i in range(5)]
+    hme = bpy.data.meshes.new('yacht_hull')
+    hme.from_pydata(hv, [], hf)
+    hme.materials.append(hull)
+    ho = C.link(bpy.data.objects.new('yacht_hull', hme))
+    ho.parent = yacht
     C.box('yacht_cabin', (2.6, 5.0, 1.2), (0, -0.8, 1.9), hull, bevel=0.3).parent = yacht
     C.box('yacht_glass', (2.62, 4.2, 0.5), (0, -0.8, 2.0), C.mat('yacht_glass', (0.02, 0.03, 0.05), 0.05, metal=0.3)).parent = yacht
     C.box('yacht_upper', (2.0, 3.0, 0.8), (0, -0.4, 2.9), hull, bevel=0.25).parent = yacht
     C.cyl('yacht_mast', 0.06, 3.0, (0, 0.2, 4.6), C.mat('yacht_steel', (0.7, 0.7, 0.72), 0.2, metal=1)).parent = yacht
-    C.box('yacht_stripe', (3.42, 11.0, 0.12), (0, 0, 1.0), C.mat('yacht_navy', (0.02, 0.05, 0.15), 0.4)).parent = yacht
+    C.box('yacht_stripe', (3.52, 8.0, 0.14), (0, -1.6, 1.15), C.mat('yacht_navy', (0.02, 0.05, 0.15), 0.4)).parent = yacht
     K.keys(yacht, 'location', [(1, (HX + 3.0, 10.0, 0.0)), (m['m1']['f0'], (HX + 3.0, 10.0, 0.0)), (m['m1']['f1'], (HX + 7.0, 24.0, 0.0))])
     K.keys(yacht, 'rotation_euler', [(m['m1']['f0'], (0, 0, math.radians(-10))), (m['m1']['f1'], (0, 0, math.radians(-16)))])
     yacht.scale = (1.4, 1.4, 1.4)
@@ -67,26 +76,26 @@ def build():
     C.plane('hs_ceil', 8, 20, (0, -3.0, 2.5), C.mat('hs_ceil', (0.92, 0.92, 0.9), 0.9), rot=(180, 0, 0))
     C.plane('hs_wall_w', 20, 2.5, (-1.6, -3.0, 1.25), wall, rot=(90, 0, 90))
     # the bathroom wall (x = 1.2) with a narrow door opening (0.6 m) at y = 1.0
-    C.box('hs_bathwall_a', (0.12, 3.7, 2.5), (1.2, -2.85, 1.25), wall)
-    C.box('hs_bathwall_b', (0.12, 4.0, 2.5), (1.2, 3.3, 1.25), wall)
-    C.box('hs_bathwall_top', (0.12, 0.6, 0.45), (1.2, 1.0, 2.275), wall)
+    C.box('hs_bathwall_a', (0.12, 3.76, 2.5), (1.2, -2.88, 1.25), wall)
+    C.box('hs_bathwall_b', (0.12, 4.06, 2.5), (1.2, 3.27, 1.25), wall)
+    C.box('hs_bathwall_top', (0.12, 0.48, 0.45), (1.2, 1.0, 2.275), wall)
     trim = C.mat('hs_trim', (0.95, 0.95, 0.93), 0.4)
-    for dy in (-0.33, 0.33):
+    for dy in (-0.27, 0.27):
         C.box(f'hs_jamb{dy}', (0.16, 0.06, 2.05), (1.2, 1.0 + dy, 1.025), trim)
-    C.box('hs_head', (0.16, 0.72, 0.06), (1.2, 1.0, 2.08), trim)
+    C.box('hs_head', (0.16, 0.6, 0.06), (1.2, 1.0, 2.08), trim)
     C.plane('hs_bath_tile', 3, 2.5, (3.4, 1.0, 1.25), C.mat('hs_tile', (0.85, 0.9, 0.92), 0.2), rot=(90, 0, -90))
     C.box('hs_bath_sink', (0.5, 0.4, 0.15), (2.4, 0.6, 0.85), C.mat('hs_porc', (0.95, 0.95, 0.95), 0.15))
     C.area('hs_bath_light', (2.0, 1.0, 2.4), (2.0, 1.0, 0), 0.8, 90.0, (1.0, 0.97, 0.92))
     C.area('hs_hall_light', (0.0, -0.5, 2.45), (0, -0.5, 0), 1.0, 160.0, (1.0, 0.9, 0.75))
     # the tape measure stretched across the door opening (m3): it extends, then reads short
-    tape_box = C.box('tape_box', (0.08, 0.08, 0.08), (1.12, 0.67, 1.0), C.mat('tape_yel', (0.95, 0.75, 0.05), 0.4), bevel=0.012)
+    tape_box = C.box('tape_box', (0.08, 0.08, 0.08), (1.12, 0.73, 1.0), C.mat('tape_yel', (0.95, 0.75, 0.05), 0.4), bevel=0.012)
     blade = C.box('tape_blade', (1.0, 0.004, 0.025), (0, 0, 0), C.mat('tape_blade', (0.9, 0.8, 0.2), 0.3, metal=0.5))
     for v in blade.data.vertices:
         v.co.x += 0.5
-    blade.location = (1.12, 0.69, 1.0)
+    blade.location = (1.12, 0.75, 1.0)
     blade.rotation_euler = (0, 0, math.radians(90))
-    K.keys(blade, 'scale', [(1, (0.001, 1, 1)), (m['m3']['f0'] + 10, (0.001, 1, 1)), (m['m3']['f0'] + 26, (0.6, 1, 1)),
-                            (m['m3']['f1'], (0.6, 1, 1))])
+    K.keys(blade, 'scale', [(1, (0.001, 1, 1)), (m['m3']['f0'] + 10, (0.001, 1, 1)), (m['m3']['f0'] + 26, (0.48, 1, 1)),
+                            (m['m3']['f1'], (0.48, 1, 1))])
     C.key_vis(tape_box, [(m['m3']['f0'], m['m3']['f1'])])
     # the stack of bills (m2): envelopes piled through the ceiling at the end of the hall
     bill_m = C.mat('bill_env', image=K.T('f3_bill.png'), rough=0.8)
@@ -109,7 +118,7 @@ def build():
             C.box(f'crew_tleg{dx}{dy}', (0.05, 0.05, 0.83), (-0.2 + dx, -6.6 + dy, 0.415), C.mat('crew_wood', (0.4, 0.28, 0.16), 0.5))
     C.plane('blueprint', 1.2, 0.85, (-0.2, -6.6, 0.876), C.mat('blueprint_m', image=K.T('f3_blueprint.png'), rough=0.8))
     crew = []
-    for i, (av, p, h) in enumerate((('Construction_Male_01', (0.75, -7.3), 300), ('Construction_Male_04', (-0.95, -7.05), 60))):
+    for i, (av, p, h) in enumerate((('Construction_Male_01', (0.75, -7.3), 210), ('Construction_Male_04', (-0.95, -7.05), 60))):
         a = C.person(av, f'crew{i}')
         a.place(p, h)
         crew.append(a)
@@ -124,8 +133,8 @@ def build():
     bpy.context.view_layer.update()
     hp = (zach._world_head(sw.rig, 'Bip01 L Hand') + zach._world_head(sw.rig, 'Bip01 R Hand')) / 2
     ham = C.link(bpy.data.objects.new('sledge', None))
-    C.cyl('sledge_handle', 0.018, 0.9, (0, 0, 0.45), C.mat('sledge_wood', (0.6, 0.45, 0.25), 0.6)).parent = ham
-    C.box('sledge_head', (0.1, 0.1, 0.24), (0, 0, 0.92), C.mat('sledge_iron', (0.15, 0.15, 0.16), 0.4, metal=0.8), rot=(0, 90, 0)).parent = ham
+    C.cyl('sledge_handle', 0.024, 0.95, (0, 0, 0.47), C.mat('sledge_wood', (0.6, 0.45, 0.25), 0.6)).parent = ham
+    C.box('sledge_head', (0.13, 0.13, 0.3), (0, 0, 0.97), C.mat('sledge_iron', (0.15, 0.15, 0.16), 0.4, metal=0.8), rot=(0, 90, 0)).parent = ham
     ham.location = hp
     C.attach(ham, sw, 'Bip01 R Hand')
     with C.posing(sw):
@@ -183,13 +192,13 @@ def build():
     actors = {'zach': z, 'crew0': sw, 'crew1': crew[1]}
     yv = Vector((HX + 5.0, 17.0, 1.5))
     specs = {
-        'm1': dict(subject='zach', cam_at=(HX - 1.5, -4.9, 1.25), cam_at1=(HX - 1.4, -4.6, 1.25), look_at=tuple(yv), lens=28, frame=(0, -0.1),
+        'm1': dict(subject='zach', cam_at=(HX - 0.95, -5.5, 1.3), cam_at1=(HX - 0.9, -5.2, 1.3), look_at=tuple(yv), lens=28, frame=(0, -0.1),
                    fstop=4.0, focus=3.0, mood='dawn', light=0.3, light_at=(HX, -3.2, 0), key_side=1),
         'm2': dict(subject='zach', cam_at=(0.55, 0.5, 0.45), cam_at1=(0.5, 0.35, 0.4), look_at=(-0.4, -3.6, 1.9), lens=20, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.3, light_at=(-0.4, -1.7, 0), key_side=1, dutch=-6),
         'm3': dict(subject='zach', cam_at=(3.1, 1.15, 1.3), cam_at1=(3.0, 1.1, 1.25), look_at=(1.0, 1.0, 0.95), lens=22, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.3, light_at=(0.5, 1.0, 0), key_side=-1),
-        'm4': dict(subject='crew0', cam_at=(2.0, -5.5, 1.3), cam_at1=(1.85, -5.8, 1.25), look_at=(0.3, -7.6, 1.25), lens=24, frame=(0, 0),
+        'm4': dict(subject='crew0', cam_at=(2.7, -5.1, 1.45), cam_at1=(2.5, -5.4, 1.4), look_at=(0.4, -7.6, 1.45), lens=20, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.35, light_at=(0, -7.0, 0), key_side=1),
     }
     C.build_cameras('heist', actors, specs, shake=0.3)

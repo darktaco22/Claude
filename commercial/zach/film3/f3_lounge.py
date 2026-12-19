@@ -113,8 +113,8 @@ def build():
     C.attach(phone, wife, 'Bip01 R Hand')
     bpy.context.view_layer.update()
     pc = phone.matrix_world.translation.copy()
-    K.puffs('phone_smoke', pc + Vector((0, 0, 0.08)), l['l6']['f0'] + 24, l['l6']['f1'], n=24, color=(0.35, 0.35, 0.36), spread=0.15,
-            rise=0.9, size=(0.03, 0.2), seed=21, alpha=0.7)
+    K.puffs('phone_smoke', pc + Vector((0, 0, 0.08)), l['l6']['f0'] + 24, l['l6']['f1'], n=40, color=(0.35, 0.35, 0.36), spread=0.06,
+            rise=0.7, size=(0.01, 0.07), seed=21, alpha=0.55)
     C.PROPS['vac'] = (tuple(vac_end), 0)
     import cine
     cine.EYES['vac'] = 0.05
@@ -132,7 +132,7 @@ def build():
                    look_at=tuple(vac_end + Vector((0, 0, 0.25))), lens=26, frame=(0, -0.1), fstop=4.0, nolights=True),
         'l5': dict(subject='wife', size='MS', angle=4, bearing=148, lens=28, frame=(0.28, 0.2), fstop=4.0, mood='day', light=0.35,
                    key_side=-1, look_offset=(0, 0, -0.1)),
-        'l6': dict(subject='wife', look_at=tuple(pc), cam_at=tuple(pc + Vector((0.21, 0.56, 0.12))), cam_at1=tuple(pc + Vector((0.14, 0.5, 0.1))),
+        'l6': dict(subject='wife', look_at=tuple(pc), cam_at=tuple(pc + Vector((0.08, 0.6, 0.16))), cam_at1=tuple(pc + Vector((0.05, 0.52, 0.13))),
                    lens=35, frame=(0, 0), fstop=2.8, focus=0.55, mood='day', light=0.25, light_at=(2.6, 0.4, 0), key_side=-1),
     }
     C.build_cameras('lounge', actors, specs, shake=0.2)

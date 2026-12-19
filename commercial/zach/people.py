@@ -43,6 +43,9 @@ def setup_materials(mesh, tex_dir, tint=None):
             for f in files:
                 if f.endswith(f'_{part}_{kind}.tga'):
                     return os.path.join(tex_dir, f)
+            for f in sorted(files):                  # variants such as sf003_body_color_acu.tga (military camo)
+                if f'_{part}_{kind}_' in f and f.endswith('.tga'):
+                    return os.path.join(tex_dir, f)
             return None
         m.use_nodes = True
         nt = m.node_tree
