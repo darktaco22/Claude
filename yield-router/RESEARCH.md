@@ -6470,3 +6470,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   SOL allocator +$10.31.
 - No code change. NIO still open (17:27).
 
+
+## 12-19 cycle 21:33 (21:39 written): no change; no new trades, plan rules still qualify, misses have no story
+- Trades: none since the 17:27 NIO buy ($47; the test account bought $514). NIO is still open, peak +7.5%. No other short-term trade today since NIO closed at 02:53.
+- Segments: the plan.json narrative rules still QUALIFY (micro 'pullback 10% then live rule'; small / mid / large 'buy 20% under the peak, live rule'). Kept.
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65; rising 14, 36%, -$27.80; crowd 19, 21%, -$127.95; late 7, 57%, +$11.18.
+- Runners since 18:33: 35 linked (INSTAR +6,120%, Santa Trump +3,478%, SixM +3,465%, NCAA +2,532%, Banthropic +1,982%, XMASCOIN, PUMPTRACK, BUG ...), 16 missed (112 today). Top misses: JAY +1,936% (a 122-view reply to @moonbirds), Bella +1,588% (Korean beluga campaign, newest article 63 days old), Pincer1, Why so serious, BREAKING/CNN x2, Hammy, basilisk, Ultima launchpad, Lamport Robotics. None had a fresh story the sweep could find.
+- INSTAR shadow (trend watch, entry 0.000277 about 19:59): the live variant took half at +21.9%, peak +57%, rest still open. INSTAR itself went on to +6,120%.
+- fast_replay on today's runners: theme gate +$26.12, no gate +$240.85 on $50 each. The whole gap is LAMPORT (Lamport Robotics, missed with no topic, +409% and still open in the replay = +$204); without it no gate is +$36.54. One storyless coin; the trend-link rule is the owner's and stays.
+- Long-term today (book ledger, 21:33): operator -$12.14, 5-min farm -$6.37, fast farm research -$8.20, carry book -$7.66; unhedged_park +$24.87, SOL allocator +$10.07, trend_lp +$7.67, fast_switch +$6.79, unhedged_multi +$4.96, unhedged +$4.38, spread3 +$2.04. BRK.Bx attention LP +$0.09 (out, nothing to farm).
+- Operator: no adjustment. Both 5-min farms hold SOL-USDC (still the top unhedged pool). The SOL short zone trade (65.208 / stop 69.45 / target 49.85) is untouched.
