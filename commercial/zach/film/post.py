@@ -162,13 +162,23 @@ def overlays(im, f):
 
 
 # ---------------------------------------------------------------- frames
+_HAVE = None
+
+
 def frame_image(f):
-    p = f'{FR}/f_{f:04d}.png'
-    if not os.path.exists(p):
-        have = sorted(int(x[2:6]) for x in os.listdir(FR) if x.startswith('f_'))
-        if not have:
-            return Image.new('RGB', (W, H))
-        p = f'{FR}/f_{min(have, key=lambda g: abs(g - f)):04d}.png'
+    """Frame f from FR: local renders are PNG, worker frames are JPG (frames_jpg/<version>/ copied in). A missing frame
+    falls back to the nearest one rendered (reported by check_frames)."""
+    global _HAVE
+    if _HAVE is None:
+        _HAVE = {}
+        for x in os.listdir(FR):
+            if x.startswith('f_') and x[-4:] in ('.png', '.jpg'):
+                n = int(x[2:6])
+                if n not in _HAVE or x.endswith('.png'):
+                    _HAVE[n] = f'{FR}/{x}'
+    if not _HAVE:
+        return Image.new('RGB', (W, H))
+    p = _HAVE.get(f) or _HAVE[min(_HAVE, key=lambda g: abs(g - f))]
     return Image.open(p).convert('RGB').resize((W, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 40, 2))
 
 
@@ -239,6 +249,9 @@ if __name__ == '__main__':
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(edl.FPS), '-i', '-',
            '-ss', f'{t0:.3f}', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out]
+    frame_image(f_from)
+    miss = [f for f in range(f_from, f_to + 1) if f not in _HAVE]
+    print('MISSING frames:', len(miss), miss[:20], flush=True)
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in range(f_from, f_to + 1):
         im = frame_image(f)

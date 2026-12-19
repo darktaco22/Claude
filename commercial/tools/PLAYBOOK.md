@@ -261,3 +261,9 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   those cameras by hand (`cam_at`) behind the shoulder. A phone-screen insert is more reliable as a 2D overlay in post.
 - Fog-glow bloom (compositor, threshold 6) sells glowing eyes, but the emitter must stay small (strength ~9) or the
   bloom swallows the face.
+- Splitting a render across worker sessions: commit everything a fresh machine can't regenerate cheaply (generated
+  textures, fonts) and let `setup.sh SET...` fetch only the avatars and Poly Haven assets those sets name. Drop any
+  asset whose download is broken locally, or a worker whose download works renders a different scene. File frames
+  under a hash of the *render* inputs only (sets, common, EDL, textures): hashing every .py meant a post.py edit
+  changed the version mid-render. Workers push JPEGs to their own branches; `collect.sh VERSION` pulls them with
+  `git archive` so frames never land on the working branch.

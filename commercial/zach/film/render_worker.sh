@@ -11,7 +11,7 @@ B=${BLENDER:-/opt/blender/blender-4.2.3-linux-x64/blender}
 "$HERE/setup.sh" "$@"
 cd "$HERE"
 # version = hash of the sources and assets, so frames of another version can never be mixed in
-V=$(cat *.py ../*.py assets/tex/*.png | sha1sum | cut -c1-10)
+V=$(cat set_*.py common.py build.py edl.py render_frames.py ../zach.py ../people.py assets/tex/*.png | sha1sum | cut -c1-10)
 export FRAMES="$ZW/film/frames_$V"; mkdir -p "$FRAMES"
 OUTJ="$HERE/frames_jpg/$V"; mkdir -p "$OUTJ"
 echo "VERSION $V (frames go to commercial/zach/film/frames_jpg/$V)"
