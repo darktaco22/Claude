@@ -6160,3 +6160,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Experiments: trend_lp +$19.22, unhedged_park +$17.57, unhedged +$8.34, unhedged_multi +$6.87, SOL allocator +$9.97.
   - 5-min farm: ANT-SOL out 02:40 (trading 29% of its 24h pace), into PUMP-SOL 02:52.
   - Berkshire: BRK.Bx LP still out (lending).
+
+## 12-19 audit 04:48: clean
+- Watchdogs: trader running (relaunched 03:37 for the wave change). GitHub skipped the hourly tracker twice; the trader's own watchdog
+  dispatched at 03:24 and 04:37, both runs succeeded.
+- audit.py: no issues. Last 300 events: no errors. status.md: no tracker errors.
+- Code since the 01:48 audit, reviewed for money bugs:
+  - Runner sweep link memory (02:11). S['sweep_old'] holds only links cut by the 15-slot watch, dropped 6h after the first link: 24
+    entries now, state 414 KB.
+  - A kept link skips held coins (the loop's positions check). The lead watch's blocked_rebuy still blocks re-buys after an exit.
+  - viral_own and the news version (nv) are copied from the first link, so own-post links stay shadow-only and old-rule news links
+    stay out.
+  - Only runner_sweep and _sweep_ok edit the watch, so a kept link can't bring back a coin another check removed.
+  - Live result: 5 coins kept on the watch so far (SNAI, e/opt, RATTLESNAKE, SANTA, SAFEMARS).
+  - Runner waves 24h (03:37): the stranger wave came on at 03:40. Its first-seen time is the ON time, so FRESH still allows real buys
+    only in its first 6h. Members are kept 48h, as before.
+- $ impact: none (no real buys outside NIO; links only feed shadows under GATE).
