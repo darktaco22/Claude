@@ -282,3 +282,16 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Chapter cards and counters (CHAPTER n, 1x..382x, 0..413 followers) are cheaper and sharper as post overlays than
   as 3D text; the font (Montserrat) has no U+25CF dot, so draw shapes instead of symbol glyphs.
 - Worker jobs can split a big set into frame chunks: `render_worker.sh living:2/3` (PART=k/n in render_frames.py).
+- Restyling reused sets for a sequel: keep the set modules and cameras, and change the look in one pass after the
+  build (`film2/look.py`: recolour materials by name, scale keyed light energy rather than overwrite it, swap HDRIs
+  and window images, recolour the `L_<shot>.*` rig lights per mood). Darker restyles leave close-up faces grey,
+  because the far rig keys lose to the coloured rims. Add a small soft area light about 0.8 m from the face
+  (`look.face_light`, 15-20 W). 40 W already burns the skin.
+- A camera inside a transparent emissive volume (a god-ray cone) sees nothing but glow. Hide the volume for that shot.
+  A close-up square-on to a bright tile wall is a white frame anyway: shoot props at 3/4 with depth behind them and
+  key the room lights down for that shot.
+- Solid emissive spheres don't read as fire; under AgX they render as one pink-white blob. Use tapered cones with an
+  emission that fades with height and breaks up in moving 4D noise (`f2_history.flame_mat`), and put the point light
+  above the flames.
+- A "hide between shots" scale key (0 at f1+1) after a "settled" key (1.0) makes the bezier shrink the object through
+  the whole shot. Add a hold key at f1 first.

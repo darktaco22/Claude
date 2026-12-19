@@ -202,14 +202,16 @@ def build():
     actors = {'zach': z}
     nolook = ('coin_edge', 'coin_front', 'coin_back', 'chart', 'chart_sky', 'moon')
     specs = {
-        'k1': dict(subject='zach', size='EWS', angle=48, bearing=-30, move='crane', amount=-20, lens=18, frame=(0, -0.3),
-                   fstop=5.6, scale=0.9, mood='night', ignore=nolook),
+        # high establishing down the street at the DMR sign, Zach small at the bottom; cranes down
+        'k1': dict(subject='zach', look_at=(0.0, 14.0, 7.0), cam_at=(3.2, -15.0, 8.5), cam_at1=(2.4, -12.5, 4.2),
+                   lens=18, fstop=8.0, mood='night', ignore=nolook),
         'k2': dict(subject='zach', size='MCU', angle=-24, bearing=-22, move='push', amount=0.15, lens=32, frame=(0, 0.0),
                    fstop=2.8, mood='night', ignore=nolook),
         'k3': dict(subject='zach', size='MLS', angle=-4, bearing=22, move='pull', amount=0.8, lens=24, frame=(0, -0.1),
                    fstop=4.0, mood='night', ignore=nolook, clutter_max=0.6),
-        'k4': dict(subject='zach', size='MS', angle=-20, bearing=30, lens=20, frame=(0, -0.4), fstop=4.0, move='push',
-                   amount=0.1, mood='night', ignore=nolook, clutter_max=0.6),
+        # low in front of him, the chart drawing itself up behind his head
+        'k4': dict(subject='zach', look_at=(-0.6, 7.0, 4.2), cam_at=(1.0, -3.3, 0.55), cam_at1=(0.85, -2.8, 0.6),
+                   lens=20, fstop=5.6, mood='night', ignore=nolook),
         # from behind the crowd, very low, looking up the line as it leaves for the moon
         'k5': dict(subject='zach', look_at=(5.0, 40.0, 34.0), cam_at=(-3.0, -9.0, 0.6), cam_at1=(-2.6, -8.0, 0.9),
                    lens=16, fstop=8.0, mood='night', light_at=(0, 0, 0)),

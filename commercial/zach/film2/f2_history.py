@@ -51,6 +51,57 @@ def flicker(obj, f0, f1, base, amt, seed, step=2, path='scale'):
         obj.keyframe_insert('scale', frame=f)
 
 
+def flame_mat(name, strength, seed):
+    """Emission that fades out with height and breaks up in noise: a tongue of flame, not a solid glowing ball."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0])
+    col = nt.nodes.new('ShaderNodeValToRGB')
+    el = col.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (1.0, 0.78, 0.32, 1)
+    el[1].position, el[1].color = 0.75, (0.85, 0.12, 0.01, 1)
+    mid = el.new(0.35)
+    mid.color = (1.0, 0.38, 0.04, 1)
+    nt.links.new(sep.outputs['Z'], col.inputs['Fac'])
+    em = nt.nodes.new('ShaderNodeEmission')
+    em.inputs['Strength'].default_value = strength
+    nt.links.new(col.outputs['Color'], em.inputs['Color'])
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.noise_dimensions = '4D'
+    nz.inputs['Scale'].default_value = 3.5
+    nz.inputs['Detail'].default_value = 3.0
+    nz.inputs['W'].default_value = seed
+    nt.links.new(tc.outputs['Object'], nz.inputs['Vector'])
+    # alpha = (1 - z) * 1.6 - 0.55 + noise * 0.7, clamped
+    inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'MULTIPLY_ADD'
+    nt.links.new(sep.outputs['Z'], inv.inputs[0]); inv.inputs[1].default_value = -1.6; inv.inputs[2].default_value = 1.05
+    add = nt.nodes.new('ShaderNodeMath'); add.operation = 'MULTIPLY_ADD'; add.use_clamp = True
+    nt.links.new(nz.outputs['Fac'], add.inputs[0]); add.inputs[1].default_value = 0.7
+    nt.links.new(inv.outputs[0], add.inputs[2])
+    ramp = nt.nodes.new('ShaderNodeMath'); ramp.operation = 'SMOOTH_MIN'
+    tr = nt.nodes.new('ShaderNodeBsdfTransparent')
+    mix = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(add.outputs[0], mix.inputs['Fac'])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    nt.nodes.remove(ramp)
+    # the noise drifts upward over time: key W
+    nz.inputs['W'].keyframe_insert('default_value', frame=1)
+    nz.inputs['W'].default_value = seed + 40.0
+    nz.inputs['W'].keyframe_insert('default_value', frame=4000)
+    for fc in nt.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = 'LINEAR'
+    return m
+
+
 def earth_mat():
     m = bpy.data.materials.new('earth')
     m.use_nodes = True
@@ -121,10 +172,22 @@ def build():
                    rot=(0, 62, math.degrees(a)))
     fs = sh['y2']['f0'] - 2
     fe = sh['y2']['f1'] + 2
-    for i, (col, s, h) in enumerate((((1, 0.25, 0.02), 0.32, 0.75), ((1, 0.5, 0.08), 0.22, 0.6), ((1, 0.85, 0.4), 0.12, 0.42))):
-        fl = C.sphere(f'flame{i}', 1.0, (X2, 0, 0.18 + h * 0.5), C.mat(f'flame{i}', emit=col, emit_strength=3.5 + 2.5 * i), seg=16)
-        flicker(fl, fs, fe, (s, s, h), 0.22, seed=i)
-    glow = C.point('fire_light', (X2, 0, 0.6), 320.0, (1, 0.5, 0.15), 0.3)
+    # tongues of flame: tapered cones with a fading, noisy emission (solid emissive spheres read as a pink blob)
+    for i in range(7):
+        a = 2 * math.pi * i / 7
+        r = 0.0 if i == 0 else 0.09
+        h = 0.95 if i == 0 else 0.55 + 0.25 * random.Random(i).random()
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.17 if i == 0 else 0.1, radius2=0.0, depth=1.0,
+                                        location=(X2 + r * math.cos(a), r * math.sin(a), 0.12))
+        fl = bpy.context.active_object
+        fl.name = f'flame{i}'
+        fl.data.transform(__import__('mathutils').Matrix.Translation((0, 0, 0.5)))
+        fl.data.materials.append(flame_mat(f'flame{i}', 4.0 if i == 0 else 3.0, seed=i * 7.0))
+        fl.rotation_euler = (math.radians(8) * math.sin(a), math.radians(8) * math.cos(a), 0) if i else (0, 0, 0)
+        for poly in fl.data.polygons:
+            poly.use_smooth = True
+        flicker(fl, fs, fe, (1.0, 1.0, h), 0.18, seed=i)
+    glow = C.point('fire_light', (X2, 0, 0.9), 320.0, (1, 0.5, 0.15), 0.3)
     rnd = random.Random(3)
     for f in range(fs, fe + 1, 2):
         glow.data.energy = 320 * (1 + rnd.uniform(-0.3, 0.3))
@@ -138,13 +201,19 @@ def build():
     grid('plain', 200, 120, (X3, 40, 0), grass, disp=0.5, tex_size=4.0)
     for i in range(40):
         rr = random.Random(100 + i)
-        C.sphere(f'stone{i}', rr.uniform(0.08, 0.35), (X3 + rr.uniform(-8, 8), rr.choice((-1, 1)) * rr.uniform(0.9, 9), 0.03),
+        sy = rr.choice((-1, 1))
+        C.sphere(f'stone{i}', rr.uniform(0.08, 0.35), (X3 + rr.uniform(-8, 8), sy * rr.uniform(0.9 if sy > 0 else 4.5, 9), 0.03),
                  rocks, seg=8)
     R = 0.55
     wheel = C.cyl('wheel', R, 0.22, (0, 0, 0), C.mat('wheel_stone', (0.5, 0.48, 0.44), 0.95), verts=40, rot=(0, 90, 0))
-    hole = C.cyl('axle_hole', 0.09, 0.25, (0, 0, 0), C.mat('hole', (0.03, 0.03, 0.03), 0.9), verts=16, rot=(0, 90, 0))
+    hub = C.cyl('wheel_hub', 0.17, 0.34, (0, 0, 0), C.mat('wheel_hub', (0.42, 0.4, 0.37), 0.95), verts=24, rot=(0, 90, 0))
+    hole = C.cyl('axle_hole', 0.07, 0.36, (0, 0, 0), C.mat('hole', (0.03, 0.03, 0.03), 0.9), verts=16, rot=(0, 90, 0))
+    axle = C.cyl('axle', 0.05, 0.9, (0, 0, 0), C.mat('log', (0.22, 0.13, 0.07), 0.8), verts=10, rot=(0, 90, 0))
+    for o in (wheel, hub):
+        bv = o.modifiers.new('bevel', 'BEVEL')
+        bv.width, bv.segments = 0.03, 2
     root = C.link(bpy.data.objects.new('wheel_root', None))
-    for o in (wheel, hole):
+    for o in (wheel, hub, hole, axle):
         o.parent = root
     w0, w1 = sh['y3']['f0'] - 4, sh['y3']['f1'] + 4
     speed = 2.4 / FPS
@@ -208,7 +277,7 @@ def build():
                    lens=24, fstop=8.0, nolights=True),
         'y2': dict(subject='fire', look_at=(X2, 0, 0.45), cam_at=(X2 + 0.5, -3.3, 0.85), cam_at1=(X2 + 0.4, -2.8, 0.8),
                    lens=35, fstop=2.8, nolights=True),
-        'y3': dict(subject='wheel', size='WS', height=1.0, eye=0.55, bearing=-90, angle=-6, lens=28, frame=(0, -0.05),
+        'y3': dict(subject='wheel', size='WS', height=1.0, eye=0.55, bearing=-58, angle=-6, lens=28, frame=(0, -0.05),
                    fstop=5.6, distance=4.2, nolights=True),
         'y4': dict(subject='flag', look_at=(X4 - 0.9, 4.0, 1.5), cam_at=(X4 + 1.6, -2.8, 0.8), cam_at1=(X4 + 1.2, -2.2, 1.0),
                    lens=24, fstop=8.0, nolights=True),

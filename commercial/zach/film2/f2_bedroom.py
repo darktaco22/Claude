@@ -104,10 +104,9 @@ def build():
     specs = {
         'b1': dict(pov),
         'b2': dict(pov),
-        # the reverse: from beside his head toward the phone on the tripod (his chat on its screen)
-        'b3': dict(subject='zach', look_at=tuple(scr_c), cam_at=tuple(zach_eye + Vector((0.42, 0.18, 0.12))),
-                   cam_at1=tuple(zach_eye + Vector((0.38, 0.1, 0.1))), lens=35, frame=(0.1, 0.0), fstop=2.8,
-                   focus=(scr_c - zach_eye).length, light_at=(0, 0.05, BED_TOP)),
+        # side-on: him in the LED glow, the ring light and phone at the edge of frame
+        'b3': dict(subject='zach', size='MS', bearing=72, angle=-6, lens=35, frame=(0.12, 0.05), fstop=2.8,
+                   light_at=(0, 0.05, BED_TOP), ignore=('bphone', 'bphone_scr', 'ring_light', 'tripod_post')),
         'b4': dict(subject='zach', size='WS', angle=84, bearing=0, lens=20, frame=(0, 0), move='crane', amount=4, fstop=8.0,
                    scale=0.9, light_at=(0, 0.05, BED_TOP)),
         # up the blanket from the foot of the bed, over the hump of his feet

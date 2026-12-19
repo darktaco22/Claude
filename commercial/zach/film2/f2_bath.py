@@ -40,7 +40,7 @@ def shaft_mat():
 
 def build():
     C.world_color((0.9, 0.9, 0.95), 0.2)
-    tile = C.mat('bath_tile', (0.82, 0.84, 0.86), 0.18, coat=0.3)
+    tile = C.mat('bath_tile', (0.62, 0.74, 0.76), 0.18, coat=0.3)
     floor = C.mat('bath_floor', (0.82, 0.83, 0.85), 0.3)
     C.room('bath', W, D, H, tile, floor, C.mat('bath_ceil', (0.98, 0.98, 0.98), 0.8), open_sides=('-y',))
     # front wall with a wide doorway (no threshold), and a dim hall outside
@@ -91,7 +91,7 @@ def build():
     C.plane('mirror', 0.6, 0.8, (-W / 2 + 0.005, -0.6, 1.5), C.mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0), rot=(90, 0, 90))
     # heaven: a golden key from above, a soft beam cone, a warm glow behind the shower glass, slow sparkles
     C.area('heaven_top', (0.2, 0.5, H - 0.05), (0.2, 0.5, 0), 1.8, 240.0, (1, 0.88, 0.65))
-    C.area('heaven_back', (W / 2 - 0.65, D / 2 - 0.1, 1.4), (0, -1, 1.0), 1.2, 80.0, (1, 0.85, 0.6))
+    C.area('heaven_back', (W / 2 - 0.65, D / 2 - 0.1, 1.4), (0, -1, 1.0), 1.2, 45.0, (1, 0.85, 0.6))
     C.area('hall_dim', (0, -D / 2 - 2.5, 2.2), (0, -D / 2, 1.0), 1.0, 25.0, (0.8, 0.85, 1.0))
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=1.05, radius2=0.22, depth=H, location=(0.3, 0.6, H / 2))
     cone = bpy.context.active_object
@@ -99,6 +99,7 @@ def build():
     cone.data.materials.append(shaft_mat())
     cone.visible_shadow = False
     cone['cine_ignore'] = True
+    C.key_vis(cone, [(1, sh['w1']['f1'])])          # only in the reveal (the w2 camera sits inside it)
     for k in range(4):
         C.sparks((0.3 + (k - 1.5) * 0.3, 0.5, 1.9), f1 + 6 + k * 6, sh['w1']['f1'], n=40, seed=80 + k, speed=0.35,
                  color=(1, 0.88, 0.55), life=(30, 60), name=f'sparkle{k}', size=0.006)
@@ -133,8 +134,18 @@ def build():
     specs = {
         'w1': dict(subject='zach', look_at=(0.15, 0.6, 1.15), cam_at=(0.5, -D / 2 - 2.3, 1.78), cam_at1=(0.45, -D / 2 - 1.75, 1.7),
                    lens=24, fstop=5.6, light_at=(0.0, -D / 2 - 0.8, 0.0), light_h=1.2, light=0.05, mood='dawn'),
-        'w2': dict(subject='bar', look_at=tuple(gb), cam_at=tuple(gb + Vector((-0.42, -0.1, 0.1))),
-                   cam_at1=tuple(gb + Vector((-0.32, -0.07, 0.07))), lens=50, fstop=2.8, focus=0.4, nolights=True),
+        # a 3/4 product shot along the bar, the shower and seat behind it (square-on at 0.4 m it was a white wall)
+        'w2': dict(subject='bar', look_at=tuple(gb + Vector((0, 0.15, 0.02))), cam_at=tuple(gb + Vector((-0.62, -0.72, 0.14))),
+                   cam_at1=tuple(gb + Vector((-0.5, -0.58, 0.1))), lens=35, fstop=2.8, focus=0.85, nolights=True),
     }
+    # w2 is a close-up on bright tile: the heaven lights drop to a third so the wall is not blown out
+    for n in ('heaven_top', 'heaven_back'):
+        ld = bpy.data.objects[n].data
+        e = ld.energy
+        for f, k in ((f2 - 1, 1.0), (f2, 0.33)):
+            ld.energy = e * k
+            ld.keyframe_insert('energy', frame=f)
+        for p in ld.animation_data.action.fcurves[0].keyframe_points:
+            p.interpolation = 'CONSTANT'
     C.build_cameras('bath', actors, specs, shake=0.3)
     C.shot_lights('bath', actors, specs, mood='dawn', power=0.05, key_side=-1)

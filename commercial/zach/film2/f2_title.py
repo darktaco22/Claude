@@ -12,7 +12,7 @@ def build():
     C.world_color((0.0, 0.0, 0.0), 0.0)
     gold = C.mat('title_gold', (1.0, 0.66, 0.2), 0.22, metal=1.0)
     hot = C.mat('title_hot', (1.0, 0.7, 0.3), 0.3, metal=0.6, emit=(1.0, 0.55, 0.15), emit_strength=0.6)
-    C.plane('title_floor', 30, 30, (0, 4, -1.75), C.mat('title_floor', (0.01, 0.01, 0.01), 0.62), rot=(0, 0, 0))
+    C.plane('title_floor', 30, 30, (0, 4, -1.75), C.mat('title_floor', (0.006, 0.006, 0.006), 0.3), rot=(0, 0, 0))
     sh = {s['id']: s for s in C.shots_for('title')}
     words = []
     for k, (body, z, size) in enumerate((('DEAD', 1.25, 0.95), ('MAN', 0.3, 0.95), ("ROLLIN'", -0.75, 0.78))):
@@ -37,14 +37,15 @@ def build():
                 o.scale = (s, s, s)
                 o.keyframe_insert('scale', frame=ff)
         # hide between the two cards
-        for ff, s in ((sh['t1']['f1'] + 1, 0.0), (fcs[1] - 1, 0.0)):
+        # (hold full size to the last frame of t1 first: without it the bezier shrank the words through the whole shot)
+        for ff, s in ((sh['t1']['f1'], 1.0), (sh['t1']['f1'] + 1, 0.0), (fcs[1] - 1, 0.0)):
             o.scale = (s, s, s)
             o.keyframe_insert('scale', frame=ff)
     # light: hard rims from behind, a warm key, a cool kicker; sparks on each slam
     C.area('title_key', (-2.5, -4, 1.2), (0, 0, 0.3), 3.0, 700.0, (1.0, 0.85, 0.65))
     C.area('title_rimL', (-4, 2.5, 1.5), (0, 0, 0), 1.0, 1400.0, (1.0, 0.5, 0.2))
     C.area('title_rimR', (4, 2.5, 1.0), (0, 0, 0), 1.0, 1400.0, (0.3, 0.6, 1.0))
-    C.area('title_top', (0, -1, 4), (0, 0, 0), 2.0, 180.0, (1, 1, 1))
+    C.area('title_top', (0, -1, 4), (0, 0, 0.6), 2.0, 70.0, (1, 1, 1))
     for sid in ('t1', 't2'):
         f0 = sh[sid]['f0'] + 2
         for k, x in enumerate((-2.2, -0.8, 0.8, 2.2)):

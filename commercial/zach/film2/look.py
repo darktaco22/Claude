@@ -25,6 +25,7 @@ MOODS = {   # key, key_soft, fill, rim (for the per-shot light rigs, lights name
     'golden': ((1.0, 0.66, 0.36), (1.0, 0.74, 0.5), (0.35, 0.55, 0.78), (1.0, 0.58, 0.28)),
     'led': ((1.0, 0.9, 0.86), (0.85, 0.72, 1.0), (0.45, 0.25, 0.85), (0.6, 0.3, 1.0)),
     'lamp': ((1.0, 0.7, 0.45), (1.0, 0.76, 0.52), (0.3, 0.4, 0.8), (0.55, 0.65, 1.0)),
+    'lamp_warm': ((1.0, 0.74, 0.5), (1.0, 0.8, 0.6), (0.52, 0.46, 0.6), (0.6, 0.7, 1.0)),
     'surgical': ((0.92, 0.96, 1.0), (0.85, 0.92, 1.0), (0.15, 0.25, 0.5), (1.0, 0.18, 0.12)),
     'screen': ((0.55, 0.75, 1.0), (0.6, 0.8, 1.0), (0.1, 0.15, 0.32), (0.3, 0.85, 1.0)),
     'stage': ((1.0, 0.9, 0.86), (0.9, 0.75, 1.0), (0.35, 0.2, 0.75), (0.2, 0.6, 1.0)),
@@ -183,6 +184,16 @@ def spot(name, loc, target, energy, color, angle=30, blend=0.3, radius=0.05):
     return o
 
 
+def face_light(name, head, loc, energy, color, size=0.6):
+    """A soft area light close to a face: under the darker restyles the far rig keys left faces grey on close-ups."""
+    d = bpy.data.lights.new(name, 'AREA')
+    d.energy, d.color, d.size = energy, color, size
+    o = C.link(bpy.data.objects.new(name, d))
+    o.location = loc
+    o.rotation_euler = (Vector(head) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+
 # ---------------------------------------------------------------- per set
 def living():
     recolor('living_wall', (0.09, 0.26, 0.28), 0.8)
@@ -228,7 +239,9 @@ def hotel():
     relight('hotel_sun', 0.3, (0.4, 0.5, 1.0))
     relight('lamp_bulb', 2.5, (1.0, 0.6, 0.3))
     world((0.03, 0.04, 0.08), 0.3)
-    shot_moods('lamp', 1.7)
+    shot_moods('lamp_warm', 3.0)
+    # the rig keys are far away and the blue rim wins on the close-ups: a soft warm light near his face (lamp side)
+    face_light('face_warm', (0.3, 0.2, 1.25), (-0.45, -0.55, 1.6), 20.0, (1.0, 0.72, 0.48))
 
 
 def or_():
@@ -298,6 +311,7 @@ def clinic():
     recolor('clinic_wall', (0.4, 0.48, 0.43), 0.8)
     recolor('clinic_floor', (0.3, 0.32, 0.31), 0.3)
     shot_moods('storm', 0.8)
+    face_light('face_cool', (-0.45, 0.4, 1.25), (0.3, -0.2, 1.6), 18.0, (0.9, 0.95, 1.0))
 
 
 def coin():
@@ -324,13 +338,13 @@ def night():
 
 
 def street():
-    swap_hdri('kiara_8_sunset', 1.6, rot_deg=0.0, tint=(1.0, 0.92, 0.85))
+    swap_hdri('kiara_8_sunset', 1.1, rot_deg=0.0, tint=(1.0, 0.92, 0.85))
     sun = bpy.data.objects.get('sun')
     if sun:
-        sun.data.energy = 3.0
+        sun.data.energy = 2.0
         sun.data.color = (1.0, 0.55, 0.25)
         sun.rotation_euler = (math.radians(80), 0, math.radians(35))
-    shot_moods('sunset')
+    shot_moods('sunset', 0.7)   # faces blew out in s4/s6 at full strength
 
 
 def race():
