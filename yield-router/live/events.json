@@ -1,20 +1,10 @@
 {
- "t": 1797682605.0781689,
+ "t": 1797694268.669955,
  "events": [
   {
-   "topic": "Ann Ross",
-   "event": "Celebration of life for Ann Ross, 2 p.m.",
-   "date": "2026-12-19"
-  },
-  {
-   "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch, as early as Sunday",
+   "topic": "SpaceX Starship",
+   "event": "Starship Flight 16 double-catch test launch from Starbase",
    "date": "2026-12-20"
-  },
-  {
-   "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy Libya appeal",
-   "date": "2026-12-21"
   },
   {
    "topic": "Anthropic Nasdaq-100",
@@ -22,9 +12,24 @@
    "date": "2026-12-21"
   },
   {
-   "topic": "Binance USDC contracts",
-   "event": "First USDC-settled traditional asset contracts go live",
+   "topic": "Sarkozy Libya appeal",
+   "event": "Paris appeal verdict in Sarkozy Libya funding case",
    "date": "2026-12-21"
+  },
+  {
+   "topic": "Amazon Super Saturday",
+   "event": "Amazon Super Saturday and Sunday holiday sale",
+   "date": "2026-12-19"
+  },
+  {
+   "topic": "Santa tracking",
+   "event": "NORAD Santa tracker followed on Christmas Eve",
+   "date": "2026-12-24"
+  },
+  {
+   "topic": "Christmas Day",
+   "event": "Christmas Day holiday celebrations",
+   "date": "2026-12-25"
   }
  ]
 }
