@@ -6379,3 +6379,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Justice for Quinn 32. Of every 'N news articles on X' link in today's trader output, only Starbucks Corporation has a company suffix: 0 real links lost.
   On restart the NEWS_V recheck dropped the 'starbucks' coin of the day; it also dropped 'grinch' ('news: the grinch'), which gets 0 articles under the OLD rules too
   (its morning story no longer holds; Christmas coins still link through the Christmas theme). KEPT. Review 12-22.
+
+## 12-19 cycle 15:33 (15:37 written): no change, not enough evidence
+- Trades since 12:33: none (0 open, 0 pending). Main $934.23 (since the reset -$65.77); test account $1,027.42.
+- Long-term (status 15:24, today so far): operator (all) -$11.42 (5-min farm -$3.92, in SOL-USDC since 11:47 +0.1%; hedged farm ANT-SOL +2.3% and MET-SOL,
+  ANT-SOL held under the TVL floor and scored on its own data as designed; SOL short 65.208 -> 60.495); fast farm research -$4.69; carry book $1,074.87
+  (-$8.10 today, SOL-HYPE since 12:38, fees $0.27); unhedged_multi +$20.40, unhedged +$17.60, SOL allocator +$12.79 ($1,014.33 vs live SOL $739.35),
+  trend_lp +$7.64, wallet +$7.60, fast_switch +$5.30, spread3 +$1.53, coin books +$3.47. Berkshire: BRK.Bx LP still out (0.0x). SOL attention LP 1.6x volume / TVL.
+- Tracker: no run 14:05 -> 15:24 (79 min); the trader's 10-min watchdog checked at 15:15 at 69 min, just under its 70-min line. Dispatched by hand at 15:24 (success).
+- Segments: no change (large: the plan's 'buy 20% under the peak' +0.5 (+1.1 / -0.1) is still best; small: 'pullback 10%' -0.1 (+0.3 / -0.4) vs the plan's -0.9
+  (+2.0 / -3.9), worse in the first half; mid: trail 10% -0.0 (+4.3 / -4.2) vs -0.3 (+3.3 / -3.8), worse in the second half; micro keeps 'pullback 10%').
+- Finder: since the 14:03 lab, 12 coins linked (INUTILITY +6,371% kept, Banthropic +1,961% coin of the day, NR +1,723% @dogeofficialceo, PQAI +1,541% quantum,
+  TikTok US +1,273% news under NEWS_V 12, EDGE +983% quantum, DOOMSDAY, AgenC, SANTA, WHOSRIGHT, BCAT, TOKEN) and 8 missed (80 unique today). All 8 were under $90k,
+  most in their first hour; 'The Hero Father' (JOSE +291%) has one Daily Mail story ('hero father dies shielding his son'), and one article is too thin for a link rule.
+  Replay today: theme gate +$28.55, no gate +$73.76 (the tracker's runner list changed since 14:03). Crowd phases unchanged (no new trades).
