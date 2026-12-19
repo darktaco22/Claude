@@ -1,25 +1,25 @@
 {
- "t": 1797655979,
+ "t": 1797656889,
  "market": {
   "BTC": {
-   "px": 46882.0,
-   "prev": 44626.0,
+   "px": 46918.0,
+   "prev": 44581.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1501,
+   "vs_support": 0.151,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1556.0,
-   "prev": 1426.6,
+   "px": 1558.2,
+   "prev": 1425.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.664,
-   "prev": 55.508,
+   "px": 59.714,
+   "prev": 55.485,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1481,
+   "vs_support": 0.149,
    "next": 51.969
   },
   "fng": 12,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.942 (BTC $46,882 vs realized $49,794)"
+   "MVRV 0.942 (BTC $46,918 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,19 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.66 vs support $51.97 (+14.8%)"
+   "SOL $59.71 vs support $51.97 (+14.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,882.00 vs support $40,761.75 (+15.0%)"
+   "BTC $46,918.00 vs support $40,761.75 (+15.1%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Bitcoin Capitulation Days: Watch the Midpoint, Not Volume for BITSTAMP:BTCUSD by realtrademaster",
-   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
+   "google news: Bitcoin Capitulation Days: Watch the Midpoint, Not Volume for BITSTAMP:BTCUSD by realtrademaster"
   ],
   "Dip buying": [
    "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
@@ -67,24 +66,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797094745,
-   "mvrv": 0.939,
-   "btc": 47932.0,
-   "sol": 57.875,
-   "fund_btc": 10.95,
-   "fund_sol": 3.49,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 5
-   }
-  },
   {
    "t": 1797095664,
    "mvrv": 0.937,
@@ -5303,6 +5284,22 @@
    ],
    "news": {
     "Capitulation": 2,
+    "Dip buying": 1
+   }
+  },
+  {
+   "t": 1797656889,
+   "mvrv": 0.942,
+   "btc": 46918.0,
+   "sol": 59.714,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
     "Dip buying": 1
    }
   }

@@ -77,7 +77,11 @@ def acronyms(topics):
     return out
 
 
-TICKER_WORDS = set('eth btc sol bnb xrp ada trx ton usd usdc usdt dai sui apt arb op'.split())
+TICKER_WORDS = set('eth btc sol bnb xrp ada trx ton usd usdc usdt dai sui apt arb op'.split()
+                   # lab 12-19 05:03: the big Solana coins' tickers too: Know Your Meme's 'Who Is Fratricideboy?' gave 'wif' and linked
+                   # dogwifhat ($WIF) in the false-link test (1 of 4 acronym stems live)
+                   + 'wif bonk mew jup ray jto pyth bome pnut goat popcat pengu wen myro chill fwog giga ponke slerf michi orca hnt render '
+                     'tnsr kmno drift mother moodeng fartcoin trump melania aura zerebro griffain arc ai16z'.split())
 
 
 def stems(topics, coin=False):

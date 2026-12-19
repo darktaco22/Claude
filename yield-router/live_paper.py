@@ -897,7 +897,14 @@ def runner_sweep(S):
             if not v: v = own_post_story(S, m, t)
             if v: topic = f"{('founder post' if str(v['author']).lower().lstrip('@') in FOUNDER_X else 'account post') if v.get('founder') else 'viral story'}: @{v['author']}"; why = f"{'links' if m in (v.get('mints') or ()) else 'named after'} @{v['author']}'s {'post (' + v['founder'] + ', ' if v.get('founder') else 'viral post ('}{v['views'] or 0:,.0f} views) \"{v['text'][:50]}\""
         if not topic:
-            for q in [name] + social_terms(m):          # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
+            _n = lambda x: re.sub(r'[^a-z0-9]', '', (x or '').lower())
+            # lab 12-19 05:03: a multi-word symbol that is not just the name is searched too: 'TikTok | Official Team' ($TikTok US) found 2
+            # articles, its symbol 6 ('Lawmakers Challenge TikTok US on ByteDance Relationship'); 9 such TikTok launches ran +496..+1,495%
+            # since 12-02 unlinked. 26 of 2,134 missed coins had such a symbol (Claude AI, Bill Gates, TESLA SI, END THE FED); none of ~300
+            # top-traded non-running coins has one. Two real words at least; news_hits keeps its own everyday-word guards.
+            sq = [sym] if len(sym.split()) >= 2 and _n(sym) not in _n(name) and len([w for w in re.findall(r'[a-z]+', sym.lower())
+                  if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu') and len(w) >= 2]) >= 2 else []
+            for q in [name] + sq + social_terms(m):     # a single-word name needs one dominant story (strict; 'Blackout' -> any blackout story);
                 core = [w for w in re.findall(r'[a-z]+', q.lower()) if w not in ('the', 'coin', 'token', 'official', 'sol', 'inu')]   # as news_hits searches it
                 if len(''.join(core)) < 4: continue     # 'Wrapped Inu' = 'wrapped' alone (12-02); its social search term is
                 _guard_tick()                            # audit 12-07 22:48: 63s gaps; each news lookup is a web call

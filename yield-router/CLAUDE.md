@@ -197,6 +197,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-14 21:33: a runner the linker turns down still links to a wave that is on when its own name / site uses the wave's words (wave_member).
   Lab 12-15 02:03: second wave 'Random stranger chat wave' (TwoStrangers and its copies, DAREKATO, NEXT STRANGER; not 'Stranger Things').
   Cycle 12-19 03:33: a wave is on with >= 3 matching runners in 24h (was 12h; TwoStrangers +901% was missed with 3 in 13h).
+  Lab 12-19 05:03: the sweep's news check also searches a multi-word symbol that is not the name ($TikTok US: name 2 articles, symbol 6); big Solana tickers (wif, bonk, popcat ...) are never topic acronyms.
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
