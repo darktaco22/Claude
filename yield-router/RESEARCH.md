@@ -6480,3 +6480,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - fast_replay on today's runners: theme gate +$26.12, no gate +$240.85 on $50 each. The whole gap is LAMPORT (Lamport Robotics, missed with no topic, +409% and still open in the replay = +$204); without it no gate is +$36.54. One storyless coin; the trend-link rule is the owner's and stays.
 - Long-term today (book ledger, 21:33): operator -$12.14, 5-min farm -$6.37, fast farm research -$8.20, carry book -$7.66; unhedged_park +$24.87, SOL allocator +$10.07, trend_lp +$7.67, fast_switch +$6.79, unhedged_multi +$4.96, unhedged +$4.38, spread3 +$2.04. BRK.Bx attention LP +$0.09 (out, nothing to farm).
 - Operator: no adjustment. Both 5-min farms hold SOL-USDC (still the top unhedged pool). The SOL short zone trade (65.208 / stop 69.45 / target 49.85) is untouched.
+
+## 12-19 audit 22:48 (22:48 written): clean
+- audit.py: no issues. No code changed since the 16:48 audit (labs 17:03 / 20:03 and cycles 18:33 / 21:33 changed nothing), so no new diff to review.
+- Trader (PID 13520, chunk since 21:31): 0 error / Traceback lines in its output; last 300 events have no errors; 1 open position (NIO), 0 pending dips; state 483 kB, shadow 3.6 MB (events capped at 500).
+- Tracker: the trader's watchdog dispatched it at 22:04 (success). status.md has no errors.
