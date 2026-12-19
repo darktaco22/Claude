@@ -871,6 +871,7 @@ def runner_sweep(S):
     seen = S.setdefault('sweep_seen', {})
     for k in [k for k, v in seen.items() if t0 - v > SWEEP['recheck_h'] * 3600]: del seen[k]
     SM = {m: v for m, v in _sweep_ok(S).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
+    old = {m: v for m, v in (S.get('sweep_old') or {}).items() if t0 - v.get('lt', v['t']) < SWEEP['keep_h'] * 3600 and m not in SM}
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
     st = S.get('fast_stems') or {}; found = []; unl = []; wave_rows = []
     for m, t in toks.items():
@@ -880,7 +881,14 @@ def runner_sweep(S):
         if m in seen or m in SM or m in S['positions'] or (t.get('mcap') or 0) < SWEEP['min_mcap']: continue
         if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or any(w in name.lower() for w in STOCK_WORDS): continue
         if not (s6 >= SWEEP['min_6h'] or s1 >= SWEEP['min_1h']): continue
-        seen[m] = t0; topic = theme_of(name, sym, st) if st else None; why = None; wave_rows.append((m, sym, name, s6))
+        seen[m] = t0; wave_rows.append((m, sym, name, s6))
+        o = old.get(m)          # lab 12-19 02:03: a link lasts keep_h (6h) even after the 15-slot watch drops it (see below)
+        if o and t0 - o.get('lt', o['t']) < SWEEP['keep_h'] * 3600 and not (str(o.get('topic', '')).startswith('news: ') and o.get('nv', 1) < NEWS_V):
+            SM[m] = dict(o, t=t0, lt=o.get('lt', o['t'])); old.pop(m, None)
+            found.append(f"{sym} +{s6:.0f}% 6h ({o['why'][:60]}; kept from {time.strftime('%H:%M', time.gmtime(SM[m]['lt']))})")
+            if not o.get('viral_own'): _sweep_lead(S, sym, name, s6, o['topic'])
+            continue
+        topic = theme_of(name, sym, st) if st else None; why = None
         if topic: why = f"named after trending topic '{topic}'"
         if not topic:
             v = story_match(S, m, t)
@@ -1007,6 +1015,13 @@ def runner_sweep(S):
                     L_ = open(fn).readlines()[-3000:]; open(fn, 'w').writelines(L_)
             except Exception: pass
     S['sweep_matches'] = dict(sorted(SM.items(), key=lambda kv: -kv[1]['t'])[:SWEEP['max_watch']])
+    # lab 12-19 02:03: links cut by the 15-slot watch are remembered for the rest of their 6h (keep_h). Before, a linked coin left the
+    # watch within ~45 min (5 links a sweep), was re-checked 2h later and the linker's next draw often said no: TRD (The Roblox Dev,
+    # 'AI agent' -> AI wave 0.6) linked 21:42, missed 23:48 at +1,405% 6h, linked 00:34, missed 01:54 at +4,706%. Since 12-02: 85 missed
+    # rows / 58 coins had the same symbol linked 0-6h before (TAIL +6,235%, Pinu +4,305%, SHRINCS +3,525%, QOOMER +1,770%). The kept link
+    # is the coin's own earlier answer, so no new kind of link; a news link made under older news rules is not kept (as _sweep_ok).
+    old.update({m: v for m, v in SM.items() if m not in S['sweep_matches']})
+    S['sweep_old'] = {m: v for m, v in old.items() if t0 - v.get('lt', v['t']) < SWEEP['keep_h'] * 3600 and m not in S['sweep_matches']}
     if found: event(S, 'runner sweep: linked ' + '; '.join(found[:6]))
 
 

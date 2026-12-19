@@ -187,6 +187,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   a top-10 topic (alias-only names need theme_linker confirmation). runner_sweep (every 10 min): every coin running on GeckoTerminal
   6h trending / pump.fun hot / Jupiter 1h trending is linked (topic stems, viral story memory, news about its name or its X search
   terms, then theme_linker in the background) or logged to live/missed_runners.jsonl. Found ishoespeed (+$9.52), TWIN (+$17.47).
+  Lab 12-19 02:03: a sweep link lasts its 6h (keep_h) even after the 15-slot watch drops it (S['sweep_old']; TRD was linked, cut and missed twice).
 - Story memory (viral_stories, 24h) links coins to viral posts we already saw. news_hits: one-word names need one shared story
   (another word in >= 30% of headlines). Death words and 'wrapped' are generic in theme_linker.
 - Top-story size needs narrative >= 2/3; one coin per name (normalised symbols). Fast farm: no entry on a day-locked day (churn).

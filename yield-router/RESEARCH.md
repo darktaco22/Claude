@@ -6100,3 +6100,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     6h, MU 7h) earned less than their move cost.
   - To measure next cycle: judge a candidate on the slower of its 4h and 24h fee pace, and see whether that skips the losing moves
     and keeps the ANT ones.
+
+## 12-19 lab 02:03 (02:11): runner sweep link memory kept (a link lasts its 6h after the watch drops it)
+- Since the 23:03 lab: 36 sweep links (28 coins), 35 missed coins. Replay today ($50 each, tracker's 9 runners): theme gate +$96.40,
+  no gate +$151.11 (EARTH, USFF, Achi had no theme at the time).
+- Biggest fixable cause among the misses: coins we had ALREADY linked.
+  - The runner sweep keeps at most 15 links on its watch (SWEEP max_watch), newest first. About 5 links a sweep, so a link stays on
+    the watch about 45 minutes, not the 6h keep_h meant.
+  - Once cut, the coin is re-checked 2h later (recheck_h). Its topic may have left the list, and the linker's next draw is a coin flip
+    near its threshold.
+  - TRD (The Roblox Dev, an 'AI agent' -> AI wave 0.6): linked 21:42, missed 23:48 at +1,405% 6h, linked 00:34, missed 01:54 at +4,706%,
+    linked again 02:03.
+  - Since 12-18 11:04 (the linker cache has mints from then): 5 missed rows / 4 coins were the same mint linked < 24h before
+    (JIMMY 2.1h, TRD 2.1h and 1.3h, HandsOn 1.3h, IBM Bob 12.6h).
+  - Since 12-02 (by symbol, so a few are copies): 85 missed rows / 58 coins had the same symbol linked 0-6h before (TAIL +6,235%,
+    Pinu +4,305%, SHRINCS +3,525%, QOOMER +1,770%, TESLA SI +1,674%, OPCAT x3, OPEQ x3, tardigrade).
+- Fix: links cut from the 15-slot watch go to S['sweep_old'] for the rest of their 6h. A runner re-checked in that time gets its link
+  back ('... kept from HH:MM'), keeps its first link time (so it still expires 6h after the first link) and joins the lead watch again.
+  A 'news: ...' link made under older news rules is not kept (as _sweep_ok).
+- Dry run on a copy of the state (stubbed web calls, no alerts, no file writes): the kept link comes back with its first link time;
+  a 7h-old link is dropped; an old-rule news link is not kept; the 1 link cut from the watch that sweep went to the memory; state JSON ok.
+- False links: the linker is unchanged and a kept link is the coin's own earlier answer, so no new kind of link. Lab test 10/40, all
+  defensible (cbBTC, ZEC, ANT, SPCX / SPCXx, NVDAx, TSLAx, TRUMP, MSTRx, TBTC).
+- Not covered: copies with a new mint (RU OKs BTC, a copy of 'Russia Allows BTC' linked 20:18) and links older than 6h (IBM Bob).
+  A same-name reuse would catch these, but some are a different story under the same name (FALCON: SpaceX vs a post-quantum
+  signature). Not tried.
+- Measure: missed rows whose mint was linked < 6h before should drop to 0; count 'kept from' links and their shadow results.
+  Review 12-21. Live from the next relaunch (~02:28).
