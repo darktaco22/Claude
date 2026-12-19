@@ -10,12 +10,12 @@ BED_TOP = 0.62
 
 
 def build():
-    C.world_color((0.9, 0.9, 1.0), 0.1)
+    C.world_color((0.9, 0.9, 1.0), 0.06)
     C.room('bed', 5.5, 5.5, 2.7, C.mat('bed_wall', (0.42, 0.47, 0.52), 0.85), C.mat('bed_floor', (0.38, 0.27, 0.18), 0.45),
            C.mat('bed_ceil', (0.9, 0.9, 0.9), 0.9))
-    C.plane('bed_window', 1.6, 1.3, (2.74, 0.2, 1.5), C.mat('b_win', emit=(1, 0.97, 0.92), emit_strength=2.0), rot=(90, 0, -90))
-    C.area('bed_sun', (2.6, 0.2, 1.6), (0, 0.2, 0.8), 1.6, 240.0, (1, 0.95, 0.88), size_y=1.3)
-    C.area('bed_fill', (-1.5, -2.4, 2.6), (0, 0, 0.8), 2.5, 100.0, (0.85, 0.9, 1.0))
+    C.plane('bed_window', 1.6, 1.3, (2.74, 0.2, 1.5), C.mat('b_win', emit=(1, 0.97, 0.92), emit_strength=1.4), rot=(90, 0, -90))
+    C.area('bed_sun', (2.6, 0.2, 1.6), (0, 0.2, 0.8), 1.6, 110.0, (1, 0.95, 0.88), size_y=1.3)
+    C.area('bed_fill', (-1.5, -2.4, 2.6), (0, 0, 0.8), 2.5, 45.0, (0.85, 0.9, 1.0))
     C.box('bed_frame', (1.75, 2.3, 0.4), (0, -0.1, 0.2), C.mat('bed_frame', (0.15, 0.12, 0.1), 0.6), bevel=0.02)
     C.box('mattress', (1.65, 2.2, 0.22), (0, -0.1, BED_TOP - 0.11), C.mat('sheet', (0.9, 0.9, 0.88), 0.9), bevel=0.05)
     C.box('headboard', (1.85, 0.08, 1.2), (0, 1.07, 0.75), C.mat('headboard_g', (0.25, 0.27, 0.3), 0.8), bevel=0.03)
@@ -23,7 +23,7 @@ def build():
                   rot=(-40, 0, 0))
     C.box('pillow_l', (0.6, 0.3, 0.16), (-0.48, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('pillow_r', (0.6, 0.3, 0.16), (0.5, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
-    C.box('blanket', (1.7, 1.25, 0.2), (0, -0.68, BED_TOP + 0.08), C.mat('blanket', (0.2, 0.3, 0.45), 0.95), bevel=0.08)
+    C.box('blanket', (1.7, 1.3, 0.34), (0, -0.62, BED_TOP + 0.14), C.mat('blanket', (0.2, 0.3, 0.45), 0.95), bevel=0.08)
     for aid, loc, rz in (('ClassicNightstand_01', (1.25, 0.8, 0), 180), ('potted_plant_02', (-2.4, 2.3, 0), 0)):
         try:
             C.ph(aid, loc, rot_z=rz)
@@ -59,7 +59,7 @@ def build():
     sk.levels = sk.render_levels = 1
     for v in ro.data.skin_vertices[0].data:
         v.radius = (0.018, 0.018)
-    ro.data.materials.append(C.mat('ring_glow', emit=(1, 0.98, 0.95), emit_strength=8))
+    ro.data.materials.append(C.mat('ring_glow', emit=(1, 0.98, 0.95), emit_strength=2.2))
     ro.parent = ring
     ro.rotation_euler = (math.radians(90), 0, 0)
     ring.location = (tp.x, tp.y - 0.02, head_z)
@@ -72,7 +72,7 @@ def build():
     ph.location = (tp.x, tp.y, head_z)
     ph.rotation_mode = 'QUATERNION'
     ph.rotation_quaternion = (-to).to_track_quat('Y', 'Z')
-    C.area('ring_key', (tp.x, tp.y - 0.05, head_z), tuple(zach_eye), 0.4, 60.0, (1, 0.98, 0.95), shape='DISK')
+    C.area('ring_key', (tp.x, tp.y - 0.05, head_z), tuple(zach_eye), 0.4, 25.0, (1, 0.98, 0.95), shape='DISK')
 
     z = C.zach_actor('stream', chair=False)
     z.place((0, 0.05), 180, z=BED_TOP)
@@ -101,7 +101,7 @@ def build():
                    ignore=('bphone', 'bphone_scr', 'ring_light', 'tripod_post')),
     }
     C.build_cameras('bedroom', actors, specs, shake=0.25)
-    C.shot_lights('bedroom', actors, specs, mood='day', power=0.1, key_side=1)
+    C.shot_lights('bedroom', actors, specs, mood='day', power=0.06, key_side=1)
     # the phone POV shot is locked off on the tripod: take its shake back out
     cam = bpy.data.objects['cam_r1']
     s = sh['r1']

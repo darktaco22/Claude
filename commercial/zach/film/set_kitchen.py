@@ -76,8 +76,9 @@ def build():
     z.place((0.15, 0.78), 180)
     C.idle_keys(z, sh['k1']['f0'], sh['k3']['f1'], lambda f, h: C.zach_pose(z, f, head=(h[0], h[1] + 6, h[2]), smile=0.8),
                 every=26, amp=1.4, seed=41)
-    C.zach_pose(z, sh['k3']['f0'] + 10, head=(-2, 2, -2), smile=1.1)
-    C.zach_pose(z, sh['k3']['f1'], head=(-3, 1, -3), smile=1.2)
+    C.zach_pose(z, sh['k3']['f0'], head=(-1, 2, -1), smile=0.9)
+    C.zach_pose(z, sh['k3']['f0'] + 10, head=(-2, -2, -2), smile=1.1)
+    C.zach_pose(z, sh['k3']['f1'], head=(-3, -3, -3), smile=1.2)
     bills = Vector((-0.33, -0.33, TOP))
     actors = {'zach': z}
     specs = {
@@ -87,7 +88,7 @@ def build():
         'k2': dict(subject='zach', look_at=tuple(bar_c), cam_at=tuple(sc_c + sc_n * 0.42 + Vector((0.08, 0, 0.08))),
                    cam_at1=tuple(sc_c + sc_n * 0.3 + Vector((0.06, 0, 0.05))), lens=35, frame=(0, 0), fstop=2.8,
                    focus=0.35, light_at=tuple(sc_c), light_h=0.5),
-        'k3': dict(subject='zach', size='CU', bearing=-22, angle=3, lens=60, frame='left', move='push', amount=0.08, fstop=2.0,
+        'k3': dict(subject='zach', size='CU', bearing=-22, angle=-9, lens=60, frame='left', move='push', amount=0.08, fstop=2.0,
                    ignore=('klap_lid', 'klap_screen', 'klap_bar', 'table_top')),
     }
     C.build_cameras('kitchen', actors, specs, shake=0.35)

@@ -69,7 +69,7 @@ def build():
         cl.data.keyframe_insert('energy', frame=f)
 
     # 400 followers: glowing silhouettes popping in behind him, back rows first
-    holo = C.mat('holo', (0.1, 0.5, 0.7), 0.4, emit=(0.2, 0.75, 1.0), emit_strength=2.2)
+    holo = C.mat('holo', (0.05, 0.3, 0.5), 0.4, emit=(0.15, 0.65, 1.0), emit_strength=0.9)
     bases = []
     for av in ('Male_Adult_01', 'Female_Adult_01', 'Male_Adult_09', 'Female_Adult_02'):
         try:
@@ -105,13 +105,13 @@ def build():
            (1.4, 2.7), (2.0, 4.6), (2.5, 4.3), (3.0, 7.0), (3.3, 9.5)]
     cu = bpy.data.curves.new('chart', 'CURVE')
     cu.dimensions = '3D'
-    cu.bevel_depth = 0.09
+    cu.bevel_depth = 0.12
     sp = cu.splines.new('POLY')
     sp.points.add(len(pts) - 1)
     for p, (x, zz) in zip(sp.points, pts):
-        p.co = (x, 0, zz, 1)
+        p.co = (x * 0.85 - 0.9, 0, 1.2 + zz * 0.8, 1)
     chart = C.link(bpy.data.objects.new('chart', cu))
-    chart.location = (0, 8.5, 0)
+    chart.location = (0, 7.0, 0)
     chart.data.materials.append(C.mat('chart_green', emit=(0.1, 1.0, 0.35), emit_strength=14))
     f4 = sh['n4']['f0']
     for f, v in ((1, 0.0), (f4 - 1, 0.0), (f4 + 30, 1.0)):
@@ -128,7 +128,7 @@ def build():
                    fstop=2.8, mood='night', ignore=nolook),
         'n3': dict(subject='zach', size='MLS', angle=-4, bearing=22, move='pull', amount=0.6, lens=26, frame=(0, -0.05),
                    fstop=4.0, mood='night', ignore=nolook, clutter_max=0.6),
-        'n4': dict(subject='zach', size='MS', angle=-32, bearing=-16, lens=22, frame=(0, -0.3), fstop=4.0, move='push',
+        'n4': dict(subject='zach', size='MS', angle=-16, bearing=-12, lens=22, frame=(0, -0.42), fstop=4.0, move='push',
                    amount=0.1, mood='night', ignore=nolook, clutter_max=0.6),
         'n5': dict(subject='zach', size='CU', angle=0, bearing=0, lens=70, frame='center', fstop=2.2, mood='night',
                    ignore=nolook, clutter_max=0.6),

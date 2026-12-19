@@ -421,7 +421,7 @@ def _stand(a, arms, head):
         side('L', (0.25, -0.55, -0.6), (-0.45, -0.75, 0.5), (-0.2, -0.6, 0.8))
         side('R', (0.25, -0.55, -0.6), (-0.45, -0.75, 0.5), (-0.2, -0.6, 0.8))
     if arms == 'scratch':    # right hand scratching the head
-        side('R', (0.75, -0.2, 0.6), (-0.55, 0.1, 0.8), (-0.5, 0.3, 0.7))
+        side('R', (0.8, -0.15, 0.45), (-0.88, 0.12, 0.45), (-0.75, 0.35, 0.1))
     if arms == 'point':
         side('R', (0.35, -0.9, 0.05), (0.2, -1, 0.1))
     if arms == 'wave':
@@ -459,11 +459,21 @@ def attach(o, a, bone):
     """Parent a prop to a bone keeping where it is now (pose the actor first)."""
     bpy.context.view_layer.update()
     mw = o.matrix_world.copy()
-    o.parent = a.rig
+    return bone_parent(o, a.rig, bone, mw)
+
+
+def bone_parent(o, rig, bone, mw):
+    """Parent to a bone and keep world matrix mw. Bone parenting is relative to the bone's TAIL; assigning
+    matrix_world after parenting put the glow eyes at the world origin, so set the parent inverse explicitly."""
+    o.parent = rig
     o.parent_type = 'BONE'
     o.parent_bone = bone
     bpy.context.view_layer.update()
-    o.matrix_world = mw
+    pb = rig.pose.bones[bone]
+    pm = rig.matrix_world @ pb.matrix @ Matrix.Translation((0, pb.bone.length, 0))
+    o.matrix_parent_inverse = pm.inverted()
+    o.matrix_basis = mw
+    bpy.context.view_layer.update()
     return o
 
 
@@ -525,7 +535,7 @@ def _pose_bed(a, recline=42):
 
 
 # ---------------------------------------------------------------- effects
-def glow_eyes(a, keys, color=(1.0, 0.92, 0.75), size=0.0112):
+def glow_eyes(a, keys, color=(1.0, 0.92, 0.75), size=0.0135):
     """Glowing eyes (the reel's escalation beat). keys: [(frame, strength), ...]."""
     m = bpy.data.materials.new(f'{a.name}_glow')
     m.use_nodes = True
@@ -549,22 +559,13 @@ def glow_eyes(a, keys, color=(1.0, 0.92, 0.75), size=0.0112):
     for side in ('L', 'R'):
         bone = f'Bip01 {side}Eye'
         fwd = (a.root.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
-        h = zach._world_head(a.rig, bone) + fwd * 0.0045
+        e = zach._world_head(a.rig, bone)
+        h = e + fwd * 0.006                         # the cornea is ~1.9 cm in front of the eye bone
         o = sphere(f'{a.name}_glow{side}', size, h, m)
-        mw = o.matrix_world.copy()
-        o.parent = a.rig
-        o.parent_type = 'BONE'
-        o.parent_bone = bone
-        bpy.context.view_layer.update()
-        o.matrix_world = mw
         o.visible_shadow = False
-        lt = point(f'{a.name}_eyelight{side}', h + fwd * 0.03, 0.0, color, 0.01)
-        lmw = lt.matrix_world.copy()
-        lt.parent = a.rig
-        lt.parent_type = 'BONE'
-        lt.parent_bone = bone
-        bpy.context.view_layer.update()
-        lt.matrix_world = lmw
+        bone_parent(o, a.rig, bone, Matrix.Translation(h))
+        lt = point(f'{a.name}_eyelight{side}', e + fwd * 0.04, 0.0, color, 0.01)
+        bone_parent(lt, a.rig, bone, Matrix.Translation(e + fwd * 0.04))
         for f, s in keys:
             lt.data.energy = 2.5 * s
             lt.data.keyframe_insert('energy', frame=f)
@@ -670,6 +671,9 @@ def shot_lights(set_name, actors, specs, mood='day', power=0.5, key_side=-1, rim
 
 def save(path):
     sc = bpy.context.scene
+    for o in sc.objects:
+        if o.type == 'LIGHT':
+            o.visible_camera = False
     fr = sorted(f for s in shots_for(sc.get('set_name', '')) for f in range(s['f0'], s['f1'] + 1))
     sc['frames'] = ' '.join(map(str, fr))
     bpy.ops.wm.save_as_mainfile(filepath=path, compress=False)
