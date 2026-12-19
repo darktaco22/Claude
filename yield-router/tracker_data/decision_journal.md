@@ -1,4 +1,4 @@
-# Decision journal (updated 12-19 07:10 UTC)
+# Decision journal (updated 12-19 07:55 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -12,7 +12,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment unhedged_multi | +13.22 |
 | experiment fast_switch | +1.92 |
 | experiment spread3 | +0.73 |
-| operator attention (5 min) | -2.97 |
+| operator attention (5 min) | -1.91 |
 | carry book | -4.14 |
 | short-term (closed trades) | -4.58 |
 | fast farm (5 min) | -4.71 |
@@ -31,20 +31,20 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +18.59  experiment unhedged: ANT-SOL for 6.2h, fees so far +0.54
-- +18.04  experiment fast_switch: ANT-USDC for 39.2h, fees so far +21.82
-- +16.52  experiment unhedged_park: ANT-SOL for 6.2h, fees so far +0.48
+- +18.59  experiment unhedged: ANT-SOL for 6.9h, fees so far +0.54
+- +18.04  experiment fast_switch: ANT-USDC for 39.9h, fees so far +21.82
+- +16.52  experiment unhedged_park: ANT-SOL for 6.9h, fees so far +0.48
 - +15.50  operator trades: zone short SOL
-- +10.78  experiment unhedged_multi: SOL-USDC for 102.2h, fees so far +1.47
-- +7.04  experiment spread3: ANT-SOL for 176.2h, fees so far +8.21
-- +4.44  experiment unhedged_multi: MET-SOL for 6.2h, fees so far +0.12
-- +3.67  experiment spread3: SOL-HYPE for 174.2h, fees so far +4.37
-- +0.85  operator hedged: ANT-SOL for 175.2h, fees so far +1.00
-- +0.14  experiment spread3: MET-SOL for 25.2h, fees so far +0.76
-- +0.02  operator hedged: MET-SOL for 25.2h, fees so far +0.08
-- -0.27  experiment unhedged_multi: SKHY-USDC for 6.2h, fees so far +0.08
-- -0.72  experiment unhedged_multi: HYPE-SOL for 2.2h, fees so far +0.04
-- -1.21  operator attention (5 min): PUMP-SOL for 4.3h, fees so far +0.09
+- +10.78  experiment unhedged_multi: SOL-USDC for 102.9h, fees so far +1.47
+- +7.04  experiment spread3: ANT-SOL for 176.9h, fees so far +8.21
+- +4.44  experiment unhedged_multi: MET-SOL for 6.9h, fees so far +0.12
+- +3.67  experiment spread3: SOL-HYPE for 174.9h, fees so far +4.37
+- +0.85  operator hedged: ANT-SOL for 175.9h, fees so far +1.00
+- +0.14  experiment spread3: MET-SOL for 25.9h, fees so far +0.76
+- +0.02  operator hedged: MET-SOL for 25.9h, fees so far +0.08
+- -0.15  operator attention (5 min): PUMP-SOL for 5.1h, fees so far +0.10
+- -0.27  experiment unhedged_multi: SKHY-USDC for 6.9h, fees so far +0.08
+- -0.72  experiment unhedged_multi: HYPE-SOL for 2.9h, fees so far +0.04
 
 ## Consistency by book (all days so far)
 
@@ -57,7 +57,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | 18 | +109.45 | +6.08 | 12/18 | -12.92 |
 | carry book | 18 | +79.09 | +4.39 | 13/18 | -11.16 |
 | experiment spread3 | 18 | +58.26 | +3.24 | 15/18 | -6.64 |
-| operator attention (5 min) | 16 | -53.52 | -3.35 | 9/16 | -45.03 |
+| operator attention (5 min) | 16 | -52.46 | -3.28 | 9/16 | -45.03 |
 | operator (all) | 18 | -85.53 | -4.75 | 9/18 | -39.27 |
 | fast farm (5 min) | 16 | -109.30 | -6.83 | 6/16 | -72.90 |
 | short-term (closed trades) | 15 | -259.01 | -17.27 | 6/15 | -136.29 |
