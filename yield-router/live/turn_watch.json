@@ -1,36 +1,36 @@
 {
- "t": 1797696813,
+ "t": 1797697749,
  "market": {
   "BTC": {
-   "px": 47221.0,
-   "prev": 45161.0,
+   "px": 47184.0,
+   "prev": 45651.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1585,
+   "vs_support": 0.1576,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1561.87,
-   "prev": 1488.0,
+   "px": 1562.3,
+   "prev": 1498.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.255,
-   "prev": 56.125,
-   "funding": 7.08,
+   "px": 60.306,
+   "prev": 56.846,
+   "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1594,
+   "vs_support": 0.1604,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.949
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $47,221 vs realized $49,774)"
+   "MVRV 0.948 (BTC $47,184 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.1%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,19 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.26 vs support $51.97 (+15.9%)"
+   "SOL $60.31 vs support $51.97 (+16.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,221.00 vs support $40,761.75 (+15.8%)"
+   "BTC $47,184.00 vs support $40,761.75 (+15.8%)"
   ]
  },
  "news": {
-  "Fed pivot": [],
+  "Fed pivot": [
+   "google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum"
+  ],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts",
-   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million",
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
   ],
   "Dip buying": [
    "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
@@ -66,31 +69,14 @@
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
    "google news: Ethereum jumps 8.68% to above $1,560 as crypto rebounds from selloff",
-   "google news: Bitcoin price flashes a recovery signal, but investors aren't buying it"
+   "google news: Bitcoin price flashes a recovery signal, but investors aren't buying it",
+   "google news: Bitcoin Price Prediction: Could BTC Fall to $30,000 Before Recovering in 2027?"
   ],
   "Bottom talk": [
    "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?"
   ]
  },
  "history": [
-  {
-   "t": 1797135644,
-   "mvrv": 0.939,
-   "btc": 47928.0,
-   "sol": 57.692,
-   "fund_btc": 8.19,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797136563,
    "mvrv": 0.94,
@@ -5306,6 +5292,25 @@
     "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797697749,
+   "mvrv": 0.948,
+   "btc": 47184.0,
+   "sol": 60.306,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4,
     "Bottom talk": 1
    }
   }
