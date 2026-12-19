@@ -38,6 +38,7 @@ def setup_materials(mesh, tex_dir, tint=None):
     for slot in mesh.material_slots:
         m = slot.material
         part = m.name.split('_', 1)[1] if '_' in m.name else m.name   # 'body', 'head', ...
+        part = part.split('.')[0]          # a second import of the same avatar names them 'body.001'
         def find(kind):
             for f in files:
                 if f.endswith(f'_{part}_{kind}.tga'):
