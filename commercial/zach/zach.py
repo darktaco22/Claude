@@ -176,9 +176,29 @@ def _bone_parent(obj, rig, bone):
 
 
 # ----------------------------------------------------------------------------- build
+# Outfits. Film 3 shows time passing with a different outfit per period; the face, beard and chair never change.
+# shirt: tint for the avatar's red tee (None keeps the red); cap colours (bill None = surgical cap, no bill);
+# logo None = no logo; print/chain: the GODSPEED sweatshirt print and the gold chain; glasses: dark sunglasses.
+LOOKS = {
+    'godspeed': dict(shirt=(0.085, 0.085, 0.09), crown=(0.03, 0.03, 0.035), bill=(0.03, 0.03, 0.035),
+                     logo=(0.9, 0.28, 0.02), print=True, chain=True),
+    'stream':   dict(shirt=None, crown=(0.42, 0.42, 0.40), bill=(0.07, 0.07, 0.075), logo=(0.15, 0.15, 0.16)),
+    'origin':   dict(shirt=(0.30, 0.33, 0.17), crown=(0.52, 0.42, 0.28), bill=(0.52, 0.42, 0.28), logo=(0.18, 0.12, 0.07)),
+    'nook':     dict(shirt=(0.42, 0.42, 0.45), crown=(0.04, 0.06, 0.15), bill=(0.04, 0.06, 0.15), logo=(0.85, 0.85, 0.85)),
+    'agent':    dict(shirt=(0.03, 0.03, 0.035), crown=(0.02, 0.02, 0.025), bill=(0.02, 0.02, 0.025), logo=(0.05, 0.05, 0.06),
+                     glasses=True),
+    'gown':     dict(shirt=(0.95, 1.15, 1.35), crown=(0.22, 0.42, 0.68), bill=None, logo=None),
+    'den':      dict(shirt=(0.15, 0.018, 0.03), crown=(0.03, 0.03, 0.035), bill=(0.03, 0.03, 0.035), logo=(0.9, 0.28, 0.02)),
+    'factory':  dict(shirt=(0.022, 0.035, 0.10), crown=(0.78, 0.78, 0.76), bill=(0.78, 0.78, 0.76), logo=(0.08, 0.18, 0.55)),
+    'lounge':   dict(shirt=(0.08, 0.22, 0.13), crown=(0.30, 0.30, 0.31), bill=(0.30, 0.30, 0.31), logo=(0.9, 0.6, 0.1)),
+    'heist':    dict(shirt=(0.62, 0.45, 0.08), crown=(0.03, 0.03, 0.035), bill=(0.03, 0.03, 0.035), logo=(0.85, 0.85, 0.85)),
+}
+
+
 def build(look='godspeed', name='zach'):
+    L = LOOKS[look]
     tint = {'head': _head_tint}
-    tint['body'] = _shirt_tint((0.085, 0.085, 0.09) if look == 'godspeed' else None)
+    tint['body'] = _shirt_tint(L['shirt'])
     rig, meshes = people.load(AV, name=name, tint=tint)
     mesh = meshes[0]
     _drop_hair_cards(mesh)
@@ -187,11 +207,43 @@ def build(look='godspeed', name='zach'):
     _beard_hair(mesh)             # the beard itself: real strands
     cap = _cap(rig, look, mesh)
     parts = [cap]
-    if look == 'godspeed':
+    if L.get('print'):
         parts.append(_chest_print(mesh))
+    if L.get('chain'):
         parts.append(_chain(rig, mesh))
+    if L.get('glasses'):
+        parts.append(_sunglasses(rig))
     rig['zach_look'] = look
     return {'rig': rig, 'mesh': mesh, 'parts': parts, 'look': look}
+
+
+def _sunglasses(rig):
+    """Dark sunglasses: two lenses and a bridge built at the rest-pose eyes (as the cap is, eyes at z 1.686),
+    one object bone-parented to the head."""
+    glass = _mat('zach_shades', (0.01, 0.01, 0.012), 0.08, metal=0.3)
+    bm = bmesh.new()
+    for sx in (-1, 1):
+        g = bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=1.0)
+        for v in g['verts']:
+            v.co = Vector((sx * 0.034 + v.co.x * 0.029, -0.119 + v.co.y * 0.007, 1.690 + v.co.z * 0.021))
+    g = bmesh.ops.create_cube(bm, size=1.0)
+    for v in g['verts']:
+        v.co = Vector((v.co.x * 0.022, -0.124 + v.co.y * 0.004, 1.703 + v.co.z * 0.005))
+    for sx in (-1, 1):                                            # temple arms back to the ears
+        g = bmesh.ops.create_cube(bm, size=1.0)
+        for v in g['verts']:
+            v.co = Vector((sx * 0.06 + v.co.x * 0.004, -0.06 + v.co.y * 0.11, 1.697 + v.co.z * 0.005))
+    me = bpy.data.meshes.new('zach_shades')
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new('zach_shades', me)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(glass)
+    for p in me.polygons:
+        p.use_smooth = True
+    bpy.context.view_layer.update()
+    _bone_parent(o, rig, 'Bip01 Head')
+    return o
 
 
 def _drop_hair_cards(mesh):
@@ -546,9 +598,8 @@ def _beard_hair_material():
 
 def _cap(rig, look, mesh):
     """Baseball cap: a tight ellipsoid pushed out onto the avatar's skull (shrinkwrap OUTSIDE), bone-parented to the head."""
-    crown_col, bill_col, logo_col = ((0.03, 0.03, 0.035), (0.03, 0.03, 0.035), (0.9, 0.28, 0.02))
-    if look == 'stream':
-        crown_col, bill_col, logo_col = ((0.42, 0.42, 0.40), (0.07, 0.07, 0.075), (0.15, 0.15, 0.16))
+    L = LOOKS[look]
+    crown_col, bill_col, logo_col = L['crown'], L['bill'], L['logo']
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=72, radius=1.0)   # fine rings: the rim is cut from them
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -0.12 - 0.11 * v.co.y], context='VERTS')   # rim: brow in front, low at the back
@@ -575,52 +626,54 @@ def _cap(rig, look, mesh):
     for p in crown.polygons:
         p.use_smooth = True
     co.data.materials.append(_mat('zach_cap_cloth', crown_col, 0.85))
-    # bill: a curved half-disc in front of the crown
-    bm = bmesh.new()
-    rows, cols = 6, 24
-    vs = []
-    for r in range(rows + 1):
-        row = []
-        for c in range(cols + 1):
-            a = math.radians(12) + math.radians(156) * c / cols      # front arc of the crown rim
-            t = r / rows
-            sa = math.sin(a)
-            x = math.cos(a) * (0.097 - 0.02 * t)                    # bill tapers toward the tip
-            y = -0.104 * sa - 0.075 * t * sa ** 0.8
-            z = -0.028 * (abs(math.cos(a)) ** 1.6) * (0.4 + t) - 0.016 * t   # sides bend down; ~12 deg pitch
-            row.append(bm.verts.new((x, y, z)))
-        vs.append(row)
-    for r in range(rows):
-        for c in range(cols):
-            bm.faces.new((vs[r][c], vs[r][c + 1], vs[r + 1][c + 1], vs[r + 1][c]))
-    bill = bpy.data.meshes.new('zach_cap_bill')
-    bm.to_mesh(bill)
-    bm.free()
-    bo = bpy.data.objects.new('zach_cap_bill', bill)
-    bpy.context.scene.collection.objects.link(bo)
-    bo.parent = co
-    bo.location = (0, 0, 0.0075)        # on the rim (pitch is in the verts: rotating here would pivot on the crown centre)
-    bo.rotation_euler = (0, 0, 0)
-    s = bo.modifiers.new('thick', 'SOLIDIFY')
-    s.thickness = 0.005
-    bo.data.materials.append(_mat('zach_cap_bill', bill_col, 0.8))
-    # front logo patch
-    lm = bpy.data.meshes.new('zach_cap_logo')
-    bm = bmesh.new()
-    bmesh.ops.create_circle(bm, cap_ends=True, segments=16, radius=0.0085)
-    bm.to_mesh(lm)
-    bm.free()
-    lo = bpy.data.objects.new('zach_cap_logo', lm)
-    bpy.context.scene.collection.objects.link(lo)
-    lo.parent = co
-    lo.location = (0, -0.1035, 0.048)
-    lo.rotation_euler = (math.radians(64), 0, 0)
-    lo.data.materials.append(_mat('zach_cap_logo', logo_col, 0.6))
-    lw = lo.modifiers.new('oncap', 'SHRINKWRAP')      # the crown is pushed out by its own shrinkwrap: follow it
-    lw.target = co
-    lw.wrap_method = 'NEAREST_SURFACEPOINT'
-    lw.wrap_mode = 'OUTSIDE_SURFACE'
-    lw.offset = 0.0012
+    if bill_col is not None:
+        # bill: a curved half-disc in front of the crown
+        bm = bmesh.new()
+        rows, cols = 6, 24
+        vs = []
+        for r in range(rows + 1):
+            row = []
+            for c in range(cols + 1):
+                a = math.radians(12) + math.radians(156) * c / cols      # front arc of the crown rim
+                t = r / rows
+                sa = math.sin(a)
+                x = math.cos(a) * (0.097 - 0.02 * t)                    # bill tapers toward the tip
+                y = -0.104 * sa - 0.075 * t * sa ** 0.8
+                z = -0.028 * (abs(math.cos(a)) ** 1.6) * (0.4 + t) - 0.016 * t   # sides bend down; ~12 deg pitch
+                row.append(bm.verts.new((x, y, z)))
+            vs.append(row)
+        for r in range(rows):
+            for c in range(cols):
+                bm.faces.new((vs[r][c], vs[r][c + 1], vs[r + 1][c + 1], vs[r + 1][c]))
+        bill = bpy.data.meshes.new('zach_cap_bill')
+        bm.to_mesh(bill)
+        bm.free()
+        bo = bpy.data.objects.new('zach_cap_bill', bill)
+        bpy.context.scene.collection.objects.link(bo)
+        bo.parent = co
+        bo.location = (0, 0, 0.0075)        # on the rim (pitch is in the verts: rotating here would pivot on the crown centre)
+        bo.rotation_euler = (0, 0, 0)
+        s = bo.modifiers.new('thick', 'SOLIDIFY')
+        s.thickness = 0.005
+        bo.data.materials.append(_mat('zach_cap_bill', bill_col, 0.8))
+    if logo_col is not None:
+        # front logo patch
+        lm = bpy.data.meshes.new('zach_cap_logo')
+        bm = bmesh.new()
+        bmesh.ops.create_circle(bm, cap_ends=True, segments=16, radius=0.0085)
+        bm.to_mesh(lm)
+        bm.free()
+        lo = bpy.data.objects.new('zach_cap_logo', lm)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.parent = co
+        lo.location = (0, -0.1035, 0.048)
+        lo.rotation_euler = (math.radians(64), 0, 0)
+        lo.data.materials.append(_mat('zach_cap_logo', logo_col, 0.6))
+        lw = lo.modifiers.new('oncap', 'SHRINKWRAP')      # the crown is pushed out by its own shrinkwrap: follow it
+        lw.target = co
+        lw.wrap_method = 'NEAREST_SURFACEPOINT'
+        lw.wrap_mode = 'OUTSIDE_SURFACE'
+        lw.offset = 0.0012
     bpy.context.view_layer.update()
     _bone_parent(co, rig, 'Bip01 Head')
     return co

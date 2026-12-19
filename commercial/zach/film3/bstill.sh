@@ -1,0 +1,12 @@
+#!/bin/bash
+# Build film 3 sets and render their animatic stills: ./bstill.sh SET [SET...]   (tracked background job)
+HERE=$(cd "$(dirname "$0")" && pwd); W=${ZW:-/root/zach_work}/f3; B=${BLENDER:-/opt/blender/blender-4.2.3-linux-x64/blender}
+mkdir -p $W
+for s in "$@"; do
+  $B -b --factory-startup -P $HERE/build.py -- $s $W/set_$s.blend > $W/build_$s.log 2>&1
+  if ! grep -q SAVED $W/build_$s.log; then echo "BUILD FAILED $s"; grep -A12 Traceback $W/build_$s.log | head -30; continue; fi
+  grep SOLVE $W/build_$s.log | grep -v clear
+  rm -rf $W/st_$s; $B -b $W/set_$s.blend -P $HERE/stills.py -- $W/st_$s 6 40 ${WHICH:-sme} > $W/st_$s.log 2>&1
+  python3 $HERE/../film/sheet.py $W/st_$s /tmp/claude-0/s/264863011250/scratchpad/f3_$s.jpg 150
+  echo "OK $s"
+done
