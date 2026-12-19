@@ -6425,3 +6425,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   SOL allocator +$11.73.
 - No code change, no restart. No trades since NIO (02:53).
 
+## 12-19 cycle 18:33 (18:36 written): no change; NIO bought on the SOL drop
+- Trades since 15:33: BUY NIO $47 at 17:27 (SOL -1.2% in 15 min, $60.02 -> $59.30; the test account $514, 50%). Open. Main account $933.95 at
+  the 17:50 relaunch; test account $1,027.42 before the NIO fill. Tracker: watchdog dispatch 17:51, scheduled 18:22, both success.
+- Segments: every plan.json narrative rule still QUALIFIES in its cap segment (micro 'pullback 10%' -0.1%, small / mid / large 'buy 20% under
+  the peak, live rule' -0.9% / -0.3% / +0.5%, all better than live -7..-9% in both halves): kept, no churn. GATE keeps them shadow-only anyway.
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65; rising 14, 36%, -$27.80; crowd 19, 21%, -$127.95; late 7, 57%, +$11.18
+  (FRESH already skips crowd and late).
+- Finder since 15:33: 25 running coins linked (SixM +4,920% GTA 6 servers, INUTILITY, Banthropic, NR +2,243% @dogeofficialceo, SPACEX GIFT
+  +1,297% (quotes a 17M-view SpaceX-shares post), CARAMEL +1,151% AI voice, Agents, Declaude, SKYLINK @elonmusk, Donut via its loudest-meow
+  story), 20 missed. Misses: no story (Never Give Up, A Horse Everyday, Benz, NYT Coin, Holdems, The Mog-scot, DiscordPad launchpad), free Gainzy
+  (a small post, no news), Bella (Korean 'Free Bella' beluga campaign: newest news 63 days old, rightly unlinked), Two Hearts' first copy
+  (linked by the stranger wave from 17:00). Fast replay today: theme gate +$28.55, no gate +$110.70 (INUTILITY: the fast watch only had a
+  stem at 13:10 while the sweep linked it at 12:05; no-gate +$84.81 there, and no gate loses on most other coins).
+- Long-term today: operator (all) -$12.87: its 5-min farm -$8.18 holds SOL-USDC (5rCf) unhedged since the 11:47 spike (paid $579.90, LP
+  $575.98 + $0.41 fees; SOL $60.48 -> $59.5). SOL-USDC is still the best unhedged pool (net 67%, f1 3,302 vs f24 4,852), so holding is the rule
+  working, not a stuck position; the operator's support-break SOL short (entry 65.21) is up ~8.7% from entry. Hedged farm ANT-SOL / MET-SOL
+  ($84; MET -13% on the LP). Carry book -$7.88 (the 12:38 forced move, fixed). Best: unhedged_park +$15.00, trend_lp +$7.66, SOL allocator
+  +$7.48, fast_switch +$5.96, unhedged_multi +$4.95, unhedged +$4.37. BRK.Bx out (0.0x), nothing to take.
+- No code change.
+

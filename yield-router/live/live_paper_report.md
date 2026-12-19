@@ -1,20 +1,22 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 427.3 h. Updated 12-19 15:34 UTC.
+Started 12-01 20:14 UTC, running 430.4 h. Updated 12-19 18:36 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $934.23, P&L -65.77 (-6.6%), closed trades since 31 ($-80.28).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $933.99, P&L -66.01 (-6.6%), closed trades since 31 ($-80.28).
 
-**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,027.42 (+2.7%) since 12-14 13:20 (5.1 days, +4% a week at this pace), cash $1,027.42, 0 open, closed trades 2, won 1, $+27.42.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,019.58 (+2.0%) since 12-14 13:20 (5.2 days, +3% a week at this pace), cash $513.66, 1 open, closed trades 2, won 1, $+27.42.
 Proven setups now: NIO (SOL-down coin) (size 50%; real 22 trades over 12 days, avg +5.0%, halves +5.0% / +5.0%, green 7/12 days).
+- open NIO (NIO (SOL-down coin)) since 12-19 17:27: stake $514, now $505.91
 - closed NIO (NIO (SOL-down coin)) after 7.02h: $+87.09 (trailing stop +12%)
 - closed NIO (NIO (SOL-down coin)) after 12.0h: $-59.67 (time limit 12h)
 
-**Value $934.23** (lifetime P&L -264.94 net of $199 net deposits): working $791.45, banked $142.78, 0 open, lending interest $0.95, vault $655 (gain $+9.29, fees $7.06). Closed trades 173, won 66 (38%), realized $-259.01.
+**Value $933.99** (lifetime P&L -265.18 net of $199 net deposits): working $744.75, banked $142.79, 1 open, lending interest $0.96, vault $655 (gain $+9.35, fees $7.06). Closed trades 173, won 66 (38%), realized $-259.01.
 Market: SOL $60.28 vs 20-day avg $61.30 (DOWN); memecoins trending in 48h: 1 (kPEPE)
-Last scan: 12 legit coins, market cold; 565 narrative coins, 4 pass. Topics: christmas, bittensor, anthropic, quantum, trump, amazon, nvidia, luigi mangione, coinbase, avengers doomsday
+Last scan: 13 legit coins, market cold; 592 narrative coins, 3 pass. Topics: bittensor, anthropic, quantum, christmas, amazon, nvidia, trump, texas, luigi mangione, pepe
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
+| NIO | nio | 12-19 17:27 | $47 | -0.5% | topic 'SOL falling' (owner's SOL-down coin): SOL -1.2% in 15 min ($60. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -51,65 +53,67 @@ Last scan: 12 legit coins, market cold; 565 narrative coins, 4 pass. Topics: chr
 
 ## Events
 
-- 12-19 14:44 lead watch (5 coins): TAO (bittensor #1, narrative 3/3), ANTHROPIC (anthropic #3, narrative 2/3), QI (quantum #4, narrative 2/3), Luigi (luigi mangione #7, narrative 2/3), CBUCKS (new cartoon crush unlocked! #17, narrative 2/3)
-- 12-19 14:44 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 708,456 views / 10,292 likes "starting a new cult called effective optimism"; +-2% 5m, +5% 1h, mcap $130,039: momentum (5m -2%, net buyers 2, 1h +5%)
-- 12-19 14:50 shadow only (quoted viral) The Hero Father (JOSE): linked post quotes a 19,974,317-view post "Man who claims there is an underground strip club "; mcap $29,794
-- 12-19 14:50 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 708,456 views / 10,292 likes "starting a new cult called effective optimism"; +5% 5m, +5% 1h, mcap $136,290: viral lessons: these conditions lose
-- 12-19 14:50 launch watch: Post Quantum Artificial Inu (PQAI) launched 11 min ago, named after #4 'quantum'
-- 12-19 14:50 launch watch: Post Quantum Artificial Inu (PQAI) launched 11 min ago, named after #4 'quantum'
-- 12-19 14:50 launch watch: Grinch Inu (GINU) launched 11 min ago, named after #2 'christmas'
-- 12-19 14:52 runner sweep: linked WHOSRIGHT +5247% 6h (links @jayypatel18's viral post (1,402,546 views) "your grou; kept from 10:42)
-- 12-19 14:53 skip trend watch #4 'quantum': Post Quantum Artificial Inu (PQAI) narrative 1/3 (named after trending topic 'quantum'); +21.7% 5m, +286% 1h, mcap $10,102: liquidity $2,295 < $5,000
-- 12-19 14:53 [turn watch] news signal: Inflation cooling (1): google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop
-- 12-19 14:54 shadow only, fast new: +4% 5m, +-9% 1h, 93.3h old: Eve-42 [AI models debating live; rides the AI culture wave] (EVE42) on 'AI wave (artificial intelligence)'
-- 12-19 14:57 shadow only, fast new: +8% 5m, +8% 1h, 2323.2h old: Big Titty Coin [Ticker is $BTC and its site says 'Stack Bitcoin'] (BTC) on 'bitcoin'
-- 12-19 14:57 skip trend watch #5 'AI wave (artificial intelligence)': OpenCompute (COMPUTE) narrative 1/3 (linker: 2nd draw: AI coin: launches its own trained AI model); +36.8% 5m, +45% 1h, mcap $33,287: lessons say trend watch buys lose
-- 12-19 14:58 pulse: new topic 'flock theaters' (entertainment news, google news; rising)
-- 12-19 14:58 pulse: new topic 'fans flock' (entertainment news, google news; rising)
-- 12-19 14:58 launch watch: Quantum Cat (QCAT) launched 10 min ago, named after #4 'quantum'
-- 12-19 15:00 shadow only, fast new: +6% 5m, +-9% 1h, 7428.2h old: Sakura  [8 news articles in 72h: Japan’s Cherry Blossom Forecast 2027: A Sakura Season Guide - Nippon.com] (SAKURA) on 'news: sakura '
-- 12-19 15:01 skip trend watch #5 'viral story: @jayypatel18': SOWHOSRIGHT (WHOSRIGHT) narrative 1/3 (links @jayypatel18's viral post (1,402,546 views) "your grou); +16.4% 5m, +-14% 1h, mcap $116,695: lessons say trend watch buys lose
-- 12-19 15:02 launch watch: Christmas Tree War (CTW) launched 11 min ago, named after #2 'christmas'
-- 12-19 15:03 coin of the day: 'banthropic' (theme 'anthropic') is now a topic for 48h
-- 12-19 15:03 runner sweep: linked Banthropic +1961% 6h (linker: Name puns on Anthropic; launch post satirizes Anthropic's AI s)
-- 12-19 15:06 shadow only, fast new: +5% 5m, +4% 1h, 285.8h old: Santa Hat (SANTAHAT) on 'santahat'
-- 12-19 15:06 launch watch: Quantum Only Go Up (QOGU) launched 10 min ago, named after #4 'quantum'
-- 12-19 15:06 launch watch: Quantum Up Only (QUANTUM) launched 10 min ago, named after #4 'quantum'
-- 12-19 15:06 skip top story #3 'anthropic': Anthropic PreStocks (ANTHROPIC) narrative 2/3 (Named directly after Anthropic, the company in the story, bu); +3.2% 5m, +5% 1h, mcap $5,064,767: mint authority on, freeze authority on, top holders 44%
-- 12-19 15:07 skip trend watch #5 'AI wave (artificial intelligence)': OpenCompute (COMPUTE) narrative 1/3 (linker: 2nd draw: AI coin: launches its own trained AI model); +0.5% 5m, +6% 1h, mcap $28,402: liquidity $4,605 < $5,000
-- 12-19 15:09 skip narrative TAO: story 'bittensor' is 28h old (owner: no buys on stories 6h+ old)
-- 12-19 15:09 skip narrative CBUCKS: story 'new cartoon crush unlocked!' is 28h old (owner: no buys on stories 6h+ old)
-- 12-19 15:09 scan #865: 12 legit coins, market cold; 698 narrative coins, 5 pass. Topics: bittensor, christmas, anthropic, quantum, trump, luigi mangione
-- 12-19 15:09 lead watch (4 coins): TAO (bittensor #1, narrative 3/3), ANTHROPIC (anthropic #3, narrative 2/3), Luigi (luigi mangione #6, narrative 2/3), CBUCKS (new cartoon crush unlocked! #17, narrative 2/3)
-- 12-19 15:09 shadow only, fast new: +6% 5m, +2% 1h, 175.0h old: Brok (BROK) on 'brok'
-- 12-19 15:09 launch watch: Anthropic | Official Team (Anthropic) launched 11 min ago, named after #3 'anthropic'
-- 12-19 15:09 launch watch: Quantum Pepe original design  (QPEPE) launched 11 min ago, named after #4 'quantum'
-- 12-19 15:09 skip trend watch #5 'santa': Santa Rally (SANTA) narrative 1/3 (linker: Coin named Santa, matching the Santa topic and holid); +3.3% 5m, +-2% 1h, mcap $81,554: lessons say trend watch buys lose
-- 12-19 15:10 skip viral X post: Natural Retardation (NR) linked post by @dogeofficialceo 1,372 views / 9 likes "I am the opposite of artificial intelligence. 
+- 12-19 18:04 [turn watch] news signal: Inflation cooling (1): google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner
+- 12-19 18:06 skip trend watch #5 'viral story: @jayypatel18': SOWHOSRIGHT (WHOSRIGHT) narrative 1/3 (links @jayypatel18's viral post (1,402,546 views) "your grou); +3.5% 5m, +40% 1h, mcap $204,472: liquidity $16,572 < $20,447
+- 12-19 18:06 pulse: new topic 'topple brand' (entertainment news, google news; rising)
+- 12-19 18:09 launch watch: Quantum Kryx ($QKRYX) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:10 skip trend watch PIKACHU: setup 'trend watch 1h >= +50% rule' not proven yet (owner 12-14: real money only on proven setups; shadow-traded)
+- 12-19 18:13 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:13 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:13 launch watch: Quantum Balls (QB) launched 10 min ago, named after #3 'quantum'
+- 12-19 18:15 skip viral X post: Google Gemini Helium (GEMINI HEL) linked post by @Google 2,483,989 views / 19,262 likes "Meet Gemini Helium, rolling out to everyone globally today 🎈"; +3% 5m, +33% 1h, mcap $161,286: organic buys 1h $0 (need $3,226, >= sells $0), creator holds 10% of supply
+- 12-19 18:15 coin of the day: 'sixm' (theme 'gta 6') is now a topic for 48h
+- 12-19 18:15 runner sweep: linked EDGE +652% 6h (named after trending topic 'edgenet'; kept from 14:32); GEMINI HEL +280% 6h (named after trending topic 'google'); SixM +4920% 6h (linker: Community GTA 6 multiplayer servers, launch post calls them GT); Donut +99% 6h (linker: its own post's story 'loudest meow': 25 articles in 72h: Washi); Agents +1129% 6h (linker: Email AI agents, riding the AI agents wave (0.60))
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: RULECHAD LUIGI (RULECHAD) launched 11 min ago, named after #7 'luigi mangione'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 10 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 10 min ago, named after #3 'quantum'
+- 12-19 18:15 launch watch: Quantum Balls (QB) launched 10 min ago, named after #3 'quantum'
+- 12-19 18:15 skip trend watch EDGE: story 'edgenet' is 27h old (owner: no buys on stories 6h+ old)
+- 12-19 18:15 skip trend watch #9 'google': Google Gemini Helium (GEMINI HEL) narrative 1/3 (named after trending topic 'google'); +2.5% 5m, +33% 1h, mcap $161,461: organic buys 1h $0 (need $3,229, >= sells $0), creator holds 10% of supply
+- 12-19 18:15 skip trend watch #5 'news: loudest meow': Roaring Kitty (Donut) narrative 1/3 (linker: its own post's story 'loudest meow': 25 articles in ); +10.0% 5m, +80% 1h, mcap $194,177: liquidity $14,859 < $19,418
+- 12-19 18:15 pulse: new topic 'polyamorous reality' (entertainment news, google news; rising)
+- 12-19 18:15 pulse: new topic 'cannon polyamorous' (entertainment news, google news; rising)
+- 12-19 18:16 launch watch: Quantum Balls (QB) launched 11 min ago, named after #3 'quantum'
+- 12-19 18:16 launch watch: Trump (TRMP) launched 11 min ago, named after #6 'trump'
+- 12-19 18:17 skip trend watch #5 'edgenet': Edgenet (EDGE) narrative 1/3 (named after trending topic 'edgenet'); +0.4% 5m, +66% 1h, mcap $30,849: liquidity $4,995 < $5,000
+- 12-19 18:17 skip trend watch #3 'anthropic': Banthropic (Banthropic) narrative 1/3 (linker: Name puns on Anthropic; launch post satirizes Anthro); +4.7% 5m, +-17% 1h, mcap $27,262: lessons say trend watch buys lose
+- 12-19 18:20 scan #873: 13 legit coins, market cold; 592 narrative coins, 3 pass. Topics: bittensor, anthropic, quantum, christmas, amazon, nvidia
+- 12-19 18:20 lead watch (2 coins): ANTHROPIC (anthropic #2, narrative 2/3), CALYPSO (anthropic #2, narrative 1/3)
+- 12-19 18:20 pulse: new topic 'breaks opening' (entertainment news, google news; rising)
+- 12-19 18:20 pulse: new topic 'hills investment' (entertainment news, google news; rising)
+- 12-19 18:20 pulse: new topic 'hollywood hills' (entertainment news, google news; rising)
+- 12-19 18:20 pulse: new topic 'alleged trespasser' (entertainment news, google news; rising)
+- 12-19 18:20 pulse: new topic 'bono's hollywood' (entertainment news, google news; rising)
+- 12-19 18:20 pulse: new topic 'investment property' (entertainment news, google news; rising)
+- 12-19 18:21 shadow only (quoted viral) SOWHOSRIGHT (WHOSRIGHT): linked post quotes a 1,634,114-view post "your group chat can't settle it.
 
-I am natural"; +663% 5m, +663% 1h, mcap $12,969: organic buys 1h $25 (need $1,500, >= sells $15), momentum (5m +663%, net buyers 283, 1h +663%)
-- 12-19 15:12 launch watch: Anthropic | Official Team (Anthropic) launched 11 min ago, named after #3 'anthropic'
-- 12-19 15:12 skip trend watch #4 'quantum': Post Quantum Artificial Inu (PQAI) narrative 1/3 (named after trending topic 'quantum'); +14.9% 5m, +-42% 1h, mcap $12,721: liquidity $2,943 < $5,000
-- 12-19 15:13 runner sweep: linked AgenC +604% 6h (named after trending topic 'agenc'); Banthropic +885% 6h (linker: Name puns on Anthropic; launch post parodies Anthropic's AI sa)
-- 12-19 15:15 shadow only, fast new: +8% 5m, +-2% 1h, 926.8h old: Avengers Doomsday (DOOMSDAY) on 'avengers doomsday'
-- 12-19 15:15 shadow only, fast new: +5% 5m, +-28% 1h, 12.4h old: Santa Claus (Santa) on 'santa'
-- 12-19 15:15 launch watch: Post Quantum Santa Inc (PQSI) launched 11 min ago, named after #4 'quantum'
-- 12-19 15:16 shadow only, fast new: +6% 5m, +5% 1h, 400.2h old: Justice for Liang Jie Cai [11 news articles in 72h: 'Jacky' Liang Jie Cai funeral live updates: Mamdani said Brooklyn chef 'deserved so much b] (LIANG) on 'news: justice for liang jie cai'
-- 12-19 15:16 shadow only, fast new: +4% 5m, +11% 1h, 1271.5h old: EnvarAI [Agent services marketplace; AI agents are part of AI culture wave] (ENVAR) on 'AI wave (artificial intelligence)'
-- 12-19 15:18 skip trend watch #5 'edgenet': Edgenet (EDGE) narrative 1/3 (named after trending topic 'edgenet'); +7.9% 5m, +-28% 1h, mcap $16,683: liquidity $3,481 < $5,000
-- 12-19 15:18 skip trend watch #5 'year-end memes of 2026': Pablo (Pablo) narrative 1/3 (linker: Launch post says it could be the next Punch, the vir); +3.0% 5m, +-23% 1h, mcap $35,387: lessons say trend watch buys lose
-- 12-19 15:19 shadow only, fast new: +6% 5m, +7% 1h, 377.6h old: OP_CAT [Launch post pitches OP_CAT as a way to quantum-proof Bitcoin coins] (OPCAT) on 'quantum'
-- 12-19 15:19 launch watch: Retardio Chud Pepe (RUPE) launched 11 min ago, named after #7 'pepe'
-- 12-19 15:20 shadow only (quoted viral) The Hero Father (JOSE): linked post quotes a 19,974,317-view post "Man who claims there is an underground strip club "; mcap $31,417
-- 12-19 15:24 runner sweep: linked NR +1723% 6h (links @dogeofficialceo's post (1M+ followers, 1,372 views) "I am the o); BCAT +121% 6h (linker: Cat mines bitcoin; launch post centers on bitcoin memes (0.70))
-- 12-19 15:25 [turn watch] news signal: Capitulation (2): google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts
-- 12-19 15:25 [turn watch] news signal: Dip buying (1): google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.
-- 12-19 15:25 [turn watch] news signal: Short squeeze / relief (3): google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap
-- 12-19 15:25 [turn watch] news signal: Bottom talk (2): google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?
-- 12-19 15:25 skip trend watch #5 'bitcoin': Mine Cat (BCAT) narrative 1/3 (linker: Cat mines bitcoin; launch post centers on bitcoin me); +0.5% 5m, +28% 1h, mcap $215,701: liquidity $15,839 < $21,570, top holders 41%
-- 12-19 15:27 launch watch: Quantum Falcon (FALCON) launched 10 min ago, named after #4 'quantum'
-- 12-19 15:29 skip viral X post: Cat Mario (CATMARIO) linked post by @TheRoaringKitty 5,080,241 views / 46,516 likes ""; +3% 5m, +3% 1h, mcap $12,578: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +3%, net buyers 0, 1h +3%), post is 30 days old (not news now)
-- 12-19 15:31 skip trend watch #6 'luigi mangione': Luigi Mangione (Luigi) narrative 2/3 (passes every check, linked to 'luigi mangione'); +3.3% 5m, +-3% 1h, mcap $168,973: lessons say trend watch buys lose
-- 12-19 15:34 scan #866: 12 legit coins, market cold; 565 narrative coins, 4 pass. Topics: christmas, bittensor, anthropic, quantum, trump, amazon
-- 12-19 15:34 lead watch (3 coins): TAO (bittensor #2, narrative 3/3), ANTHROPIC (anthropic #3, narrative 2/3), Luigi (luigi mangione #8, narrative 2/3)
-- 12-19 15:34 launch watch: NVIDIA MEME Token (NVIDIA) launched 17 min ago, named after #7 'nvidia'
+i made a site wh"; mcap $200,210
+- 12-19 18:21 shadow only (quoted viral) Gods Don't Give Gifts (GODS): linked post quotes a 4,618,962-view post "Today is historic
+
+MPA-approved trailer for first "; mcap $54,804
+- 12-19 18:22 skip trend watch #5 'account post: @dogeofficialceo': Natural Retardation (NR) narrative 1/3 (named after @dogeofficialceo's post (1M+ followers, 1,372 vi); +36.0% 5m, +265% 1h, mcap $96,482: organic buys 1h $825 (need $1,930, >= sells $486)
+- 12-19 18:23 skip lowcap three: story 'three.ws' is 12h old (owner: no buys on stories 6h+ old)
+- 12-19 18:23 skip trend watch #5 'account post: @dogeofficialceo': Natural Retardation (NR) narrative 1/3 (named after @dogeofficialceo's post (1M+ followers, 1,372 vi); +52.1% 5m, +296% 1h, mcap $125,599: liquidity $11,701 < $12,560, organic buys 1h $878 (need $2,512, >= sells $486)
+- 12-19 18:25 coin of the day: 'caramel' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
+- 12-19 18:25 runner sweep: linked Santa +56% 6h (named after trending topic 'santa claus'; kept from 13:27); CARAMEL +1151% 6h (linker: Launch post describes an open-source AI voice model indistingu)
+- 12-19 18:27 launch watch: Quantum Goblin (GOBLIN) launched 12 min ago, named after #3 'quantum'
+- 12-19 18:27 skip trend watch Santa: story 'santa claus' is 14h old (owner: no buys on stories 6h+ old)
+- 12-19 18:27 skip trend watch #5 'AI wave (artificial intelligence)': Caramel-2 (CARAMEL) narrative 1/3 (linker: Launch post describes an open-source AI voice model ); +18.0% 5m, +2% 1h, mcap $15,896: liquidity $3,166 < $5,000
+- 12-19 18:29 shadow only (quoted viral) Flying Tesla Roadster (FTR): linked post quotes a 30,446,824-view post "Timing is everything"; mcap $124,491
+- 12-19 18:30 skip trend watch #5 'account post: @dogeofficialceo': Natural Retardation (NR) narrative 1/3 (named after @dogeofficialceo's post (1M+ followers, 1,372 vi); +47.4% 5m, +191% 1h, mcap $136,122: liquidity $12,914 < $13,612
+- 12-19 18:32 shadow only, fast new: +5% 5m, +2% 1h, 19.2h old: Rattle Client (RATTLE) on 'rattle'
+- 12-19 18:32 launch watch: Christmas Balls (CBALLS) launched 11 min ago, named after #4 'christmas'
+- 12-19 18:32 skip trend watch #4 'christmas': Christmas Balls (CBALLS) narrative 1/3 (new pump.fun launch 'Christmas Balls' named after 'christmas); +7.7% 5m, +-42% 1h, mcap $2,696: liquidity $2,278 < $5,000, organic buys 1h $466 (need $1,500, >= sells $644)
+- 12-19 18:33 pulse: new topic 'supreme court' (bluesky, google news; rising)
+- 12-19 18:36 skip viral X post: Thor (Thor) linked post by @nomoney_nomore 2,337,026 views / 77,065 likes "외국인이 영어로 길 물어보는데 전혀 길치라서 어캐해야할지 모르갯다가 노..노 암스투핏 이디엇 하니까 워우;;"; +108% 5m, +894% 1h, mcap $38,821: organic buys 1h $1,028 (need $1,500, >= sells $262), momentum (5m +108%, net buyers 232, 1h +894%)
+- 12-19 18:36 launch watch: Christmas coin (Christmas) launched 10 min ago, named after #4 'christmas'
