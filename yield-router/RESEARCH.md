@@ -6053,6 +6053,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     - The Swiftie Era +868%: no trending topic for Taylor Swift.
   - The rest are self-contained memes: FROG x2 (+2,046% / +1,015%), The Grotlings, BBP, TRD (linked 21:52, then logged again), Project 1B,
     KING, Barreleye Fish (@pubity, 890 views), Dou Dou, Jimmy Rustles, RageBait, Solana Angels, pode, Sloty, Popcat.
+- fast_replay today (tracker's runner list, $50 each): theme gate 5 entries = -$7.43 (USFF +$32.57 open on 'trump'; TRD, CLANKER, ADAM,
+  pixel stopped at -20%) vs no gate +$5.98 (e/opt, Achi, GNOME, EARTH had no theme at the time).
 - Crowd phases unchanged: birth 36 trades -$83.65 (42% won), rising 14 -$27.80 (36%), crowd 19 -$127.95 (21%), late 7 +$11.18 (57%).
 - Exit segments unchanged: small 'pullback 10%' -0.1% (+0.1 / -0.3) vs the plan's 'buy 20% under the peak' -0.7% (+1.5 / -2.9); mid
   'trail 10%' +0.8% (+4.3 / -2.7) vs the plan's +0.5% (+3.3 / -2.2). Neither is better in both halves.
