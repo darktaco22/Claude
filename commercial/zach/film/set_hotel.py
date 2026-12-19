@@ -126,8 +126,8 @@ def build():
     specs = {
         'h1': dict(subject='zach', look_at=tuple(centre), cam_at=(0.42, -0.2, 1.08), cam_at1=(0.40, -0.26, 1.06), lens=32,
                    frame=(0, 0), fstop=4.0, focus=0.55, light_at=tuple(centre), light_h=0.6),
-        'h2': dict(subject='zach', look_at=tuple(centre), cam_at=(0.98, 0.16, 1.36), cam_at1=(0.93, 0.1, 1.34), lens=30,
-                   frame=(-0.22, -0.05), fstop=2.8, focus=1.55, light_at=(0.3, -0.2, 0)),
+        'h2': dict(subject='zach', look_at=tuple(centre), cam_at=(0.98, 0.16, 1.36), cam_at1=(0.93, 0.1, 1.34), lens=26,
+                   frame=(0.32, -0.08), fstop=2.8, focus=1.55, light_at=(0.3, -0.2, 0)),
         'h3': dict(subject='zach', size='CU', bearing=-28, angle=2, lens=60, frame='left', move='push', amount=0.05, fstop=2.2,
                    ignore=('lap_lid', 'lap_screen', 'desk_top')),
         'h4': dict(subject='zach', look_at=tuple(t6), cam_at=tuple(t6 + Vector((0.05, 0.20, 0.06))),

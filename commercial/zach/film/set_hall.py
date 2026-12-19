@@ -30,6 +30,7 @@ def bluetooth_icon(loc, size=0.28):
     rune.parent = root
     rune.location = (0, -size * 0.1, 0)
     root.location = loc
+    root.rotation_euler = (0, 0, math.pi)          # rune toward the camera (he faces +Y, the lens is in front)
     root['cine_ignore'] = True
     return root
 

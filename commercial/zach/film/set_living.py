@@ -131,6 +131,10 @@ def build():
         side = -side
     cam_l1 = pm + side * 0.55
     zl = Vector((*ZXY, 0.95))
+    hr = math.radians(wh)
+    fdir = Vector((math.sin(hr), math.cos(hr), 0))
+    rdir = Vector((math.cos(hr), -math.sin(hr), 0))
+    w_back = Vector((*wxy, 1.62)) - fdir * 0.75 + rdir * 0.32
     actors = {'zach': z, 'wife': wife}
     specs = {
         'l1': dict(subject='zach', look_at=tuple(zl), cam_at=(cam_l1.x, cam_l1.y, 0.2), cam_at1=(cam_l1.x, cam_l1.y, 0.24),
@@ -138,10 +142,12 @@ def build():
         'l2': dict(subject='zach', size='WS', angle=14, bearing=-30, move='arc', amount=14, lens=26, frame=(0, 0.2), fstop=5.6,
                    scale=1.1, **{'with': ('wife',)}),
         'l3': dict(subject='zach', size='CU', bearing=-24, angle=1, lens=65, frame='left', move='push', amount=0.06, fstop=2.2),
-        'l4': dict(subject='zach', over='wife', over_back=1.1, lens=42, frame=(1 / 3, 1 / 3), fstop=2.8, ignore=('wphone_body', 'wphone_screen')),
-        'l5': dict(subject='zach', look_at=tuple(sc_c), cam_at=tuple(sc_c + sc_n * 0.24 + Vector((0, 0, 0.05))),
-                   cam_at1=tuple(sc_c + sc_n * 0.20 + Vector((0, 0, 0.04))), lens=40, frame=(0, 0), fstop=2.8, focus=0.22,
-                   light_at=tuple(sc_c), light_h=0.4),
+        'l4': dict(subject='zach', look_at=tuple(Vector((*ZXY, 1.05))), cam_at=tuple(w_back), cam_at1=tuple(w_back + fdir * 0.12),
+                   lens=32, frame=(0.12, 0.05), fstop=2.8, focus=(Vector((*ZXY, 1.05)) - w_back).length,
+                   light_at=ZXY + (0,), ignore=('wphone_body', 'wphone_screen')),
+        'l5': dict(subject='zach', look_at=tuple(sc_c), cam_at=tuple(sc_c - fdir * 0.24 + Vector((0, 0, 0.04))),
+                   cam_at1=tuple(sc_c - fdir * 0.2 + Vector((0, 0, 0.03))), lens=40, frame=(0, 0), fstop=4.0, focus=0.22,
+                   light_at=tuple(sc_c), light_h=0.4, ignore=('wphone_body', 'wphone_screen')),
     }
     C.build_cameras('living', actors, specs, shake=0.4)
     C.shot_lights('living', actors, specs, mood='day', power=0.1, key_side=1)
