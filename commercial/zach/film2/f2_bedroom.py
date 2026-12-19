@@ -26,6 +26,8 @@ def build():
     C.box('pillow_l', (0.6, 0.3, 0.16), (-0.48, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('pillow_r', (0.6, 0.3, 0.16), (0.5, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('blanket', (1.7, 1.3, 0.24), (0, -0.62, BED_TOP + 0.1), C.mat('blanket', (0.1, 0.15, 0.28), 0.95), bevel=0.08)
+    # the feet tent the blanket (his shoes poked straight through the flat one)
+    C.box('blanket_feet', (1.7, 0.5, 0.44), (0, -1.06, BED_TOP + 0.2), C.mat('blanket', (0.1, 0.15, 0.28), 0.95), bevel=0.16)
     for aid, loc, rz in (('ClassicNightstand_01', (1.25, 0.8, 0), 180), ('potted_plant_02', (-2.4, 2.3, 0), 0)):
         try:
             C.ph(aid, loc, rot_z=rz)
@@ -95,6 +97,8 @@ def build():
     pov = dict(subject='zach', look_at=tuple(zach_eye + Vector((0, 0, -0.08))), cam_at=tuple(scr_c + to * 0.03),
                lens=32, frame=(0, 0.12), fstop=5.6, focus=(zach_eye - scr_c).length, light_at=(0, 0.05, BED_TOP),
                ignore=('bphone', 'bphone_scr', 'ring_light'), locked=True)
+    # b3 looks past the ring: hide the glowing ring mesh for that shot only (its key light stays on)
+    C.key_vis(ro, [(1, sh['b2']['f1']), (sh['b4']['f0'], sh['b5']['f1'] + 1)])
     blanket = Vector((0, -0.62, BED_TOP + 0.22))
     actors = {'zach': z}
     specs = {

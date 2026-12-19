@@ -64,7 +64,7 @@ def city(rnd):
 
 def friend_actor():
     """His friend: a Rocketbox adult seated in a second power chair, joystick hand."""
-    p = C.person('Male_Adult_06', 'friend')
+    p = C.person('Male_Adult_13', 'friend')
     with C.posing(p):
         zach.pose_seated({'rig': p.rig}, 'joystick')
     chair = zach.build_chair(name='chair2')

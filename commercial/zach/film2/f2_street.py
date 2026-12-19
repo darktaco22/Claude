@@ -98,7 +98,7 @@ def build():
     specs = {
         's1': dict(subject='zach', size='MS', angle=-26, bearing=-18, move='push', amount=0.2, lens=24, frame=(0, 0.15),
                    fstop=4.0, ease='out'),
-        's2': dict(subject='zach', size='MLS', angle=-2, bearing=-95, move='track', lens=32, frame='center', fstop=4.0,
+        's2': dict(subject='zach', size='MLS', angle=-2, bearing=95, move='track', lens=32, frame='center', fstop=4.0,
                    lead=False, **{'with': ('walker',)}),
         's3': dict(subject='zach', size='MS', angle=-14, bearing=20, move='push', amount=0.15, lens=30, frame=(0, 0.1), fstop=3.5),
         's4': dict(subject='zach', size=(0.08, 0.12), bearing=0, angle=-8, lens=90, frame=(0, 0.12), move='push', amount=0.1,

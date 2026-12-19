@@ -267,3 +267,18 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   under a hash of the *render* inputs only (sets, common, EDL, textures): hashing every .py meant a post.py edit
   changed the version mid-render. Workers push JPEGs to their own branches; `collect.sh VERSION` pulls them with
   `git archive` so frames never land on the working branch.
+
+## Zach film 2: 16 sets, 102 shots (`commercial/zach/film2/`)
+- Loading the same Rocketbox avatar twice (a crowd plus a hero) names the second copy's materials `body.001`; the
+  texture lookup then finds nothing and the person renders plain white. `people.setup_materials` strips the suffix.
+  For crowds, `clone_person` a loaded actor rather than loading the avatar again.
+- A big emissive sun disc in the sky lands dead centre in every shot that looks down the course. Show sky props only
+  in the shot that needs them (`key_vis`) and place them for that camera.
+- Flat blanket boxes over a reclined avatar: the shoes poke straight through. Add a raised "feet" box with a big bevel.
+- A glowing ring light in the foreground of a reverse shot is a white blob: hide the emitter mesh for that shot
+  (`key_vis`) and keep its area light.
+- Sidewalk shots with an overtaking walker: put the camera on the side away from the walker's lane, or she walks
+  through the lens. The solver's "blocked" fallback (bearing -45) can put the camera in her path.
+- Chapter cards and counters (CHAPTER n, 1x..382x, 0..413 followers) are cheaper and sharper as post overlays than
+  as 3D text; the font (Montserrat) has no U+25CF dot, so draw shapes instead of symbol glyphs.
+- Worker jobs can split a big set into frame chunks: `render_worker.sh living:2/3` (PART=k/n in render_frames.py).
