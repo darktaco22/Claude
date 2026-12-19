@@ -6086,3 +6086,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   about +$1 to +$9 depending on the count, vs $1 / $50. The experiments made the money (trend_lp +$74.73).
   - Research runner book: -$57 on ASSTRA (-97% between hourly checks).
 - Bugs: none found. audit.py clean (22:48); no error events.
+
+## 12-19 audit 01:48: clean
+- Watchdogs: the trader is running (relaunched 00:38 after its 2h chunk). Tracker runs at 00:00 (dispatched by hand at 75 min) and
+  01:17 (the trader's watchdog, 78 min) both succeeded.
+- audit.py: no issues. The last 300 trader events show no errors. No .py changes since the 22:48 audit. Open: NIO -4.7% (12h limit 02:53).
+- Looked into: the carry book switched MU-USDC -> SKHY-USDC at 22:00 and SKHY-USDC -> ANT-SOL at 01:00, about $4.65 per move
+  (0.435% of the book: pool cost + taker).
+  - Both passed the rule as written: a gain of at least 79 APR points (repays the move in 2 days) and the same leader on two checks.
+    SKHY's 4h fee pace fell right after the entry.
+  - Not a bug; a rule question for the next improvement cycle.
+  - Since 12-10 there were 8 switches. The ones into ANT pools earned +$17.92 to +$30.23 each; the short holds (SKHY 9h / 2h, ANT-SOL
+    6h, MU 7h) earned less than their move cost.
+  - To measure next cycle: judge a candidate on the slower of its 4h and 24h fee pace, and see whether that skips the losing moves
+    and keeps the ANT ones.

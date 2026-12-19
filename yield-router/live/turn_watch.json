@@ -1,15 +1,56 @@
 {
- "t": 1797643702,
+ "t": 1797644651,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 47126.0,
+   "prev": 45350.0,
+   "funding": 10.95,
+   "support": 40761.75,
+   "vs_support": 0.1561,
+   "next": 40761.75
+  },
+  "ETH": {
+   "px": 1565.7,
+   "prev": 1452.6,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 59.584,
+   "prev": 56.337,
+   "funding": 10.95,
+   "support": 51.969,
+   "vs_support": 0.1465,
+   "next": 51.969
+  },
   "fng": 12,
   "realized": 49794,
-  "realized_date": "2026-12-17"
+  "realized_date": "2026-12-17",
+  "mvrv": 0.946
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.946 (BTC $47,126 vs realized $49,794)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $59.58 vs support $51.97 (+14.6%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $47,126.00 vs support $40,761.75 (+15.6%)"
   ]
  },
  "news": {
@@ -25,22 +66,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797082262,
-   "mvrv": 0.934,
-   "btc": 47923.0,
-   "sol": 58.06,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797083218,
    "mvrv": 0.933,
@@ -5269,6 +5294,22 @@
    "fund_sol": null,
    "fng": 12,
    "on": [],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1
+   }
+  },
+  {
+   "t": 1797644651,
+   "mvrv": 0.946,
+   "btc": 47126.0,
+   "sol": 59.584,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
    "news": {
     "Capitulation": 1,
     "Dip buying": 1
