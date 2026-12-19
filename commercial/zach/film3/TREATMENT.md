@@ -14,7 +14,14 @@ shot for "it goes around the world" also stays, because it belongs to that part.
 - The frame is an over-the-top spy thriller: Zach is "Agent 22", every chapter of his life is a mission, and the
   narrator treats a robot vacuum like a nuclear launch.
 - It looks like a heist or spy movie: teal and orange grading, hard rim light, haze, lens flares and slow push-ins.
-- The script is in `script.py`, voice A, 2:59.
+- The script is in `script.py`, voice A, 3:31.
+- The tone is 18+ at the user's request (2026-12-19): swearing and cyborg jokes ("an actual fucking cyborg",
+  "fuck it, drill me") that show how wild this is. The jokes still never put Zach down. His wife's line stays
+  sincere.
+- ALS is spelled A-L-S in the spoken text: Kokoro read a bare "ALS." as "alls" in film 2. `script.py` checks every
+  line before recording.
+- The drilling (scene 5) looks nothing like film 1 or 2's operating room. It's a round white clean room with a
+  red laser grid, a giant robot arm and techs in bunny suits.
 
 Every set is built from scratch. Film 1 and film 2's living room, bedroom, hotel, clinic, hall, operating room,
 lab, kitchen, street, coin city and race are not used.
