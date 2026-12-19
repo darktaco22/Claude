@@ -6361,3 +6361,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Last 300 trader events, the trader output and status.md: no errors. Trader running (new chunk 12:41); tracker last run 12:38 (success). No watchdog action.
 - Noted for the 14:03 lab, not money (GATE keeps it shadow-only): STARBUCKS +784% linked at 13:17 on 'Starbucks Corporation' stock headlines through the
   full-name text path (made for a person's name) and became coin of the day for 48h; a company-name suffix there looks like a false link.
+
+## 12-19 lab 14:03 (14:10 written): company names skip the full-name text path, filing pages are spam (false link STARBUCKS), kept
+- Scoreboard: since the 11:03 lab the sweep linked 28 running coins and missed 13 (74 unique missed today, nearly all first-hour launches at $20-90k with no
+  story: 𝕏troverts +1,528%, A Horse Everyday +730%, Peanut the Squirrel +617% with 0 news). Replay today: theme gate +$103.76 (INUTILITY +$84.81 via the crypto
+  market wave), no gate +$97.36. False links on 40 top-traded non-runners: 12/40, all defensible (11:03: 13/40).
+- Pool spikes: SOL-USDC ($2.26M) went from 0.73x to 1.67x at 11:47 and 4.1-4.2x at 12:05-12:22 (345-358% APR on the hour), faded to 0.86x by 12:58. Both 5-min farms
+  were in at 11:47, on the first check that saw it. HYPE-USDC 1.6-1.8x 12:58-13:16 (not entered). Long-term today: operator (all) -$12.40, fast farm research -$6.92,
+  carry book -$8.29; unhedged_park +$22.77, unhedged_multi +$17.59, unhedged +$14.19, SOL allocator +$12.01.
+- The fix: the day's clear false link was STARBUCKS +784% at 13:17, 'news: starbucks corporation', made coin of the day for 48h. Its 6 'articles' came from the
+  12-13 full-name TEXT path (made for people, 'Justice For Linda Mattox'): a company's legal name is in the text of routine business news every day (a former
+  CEO's cafe deal, SBUX stock pieces). Testing more company names found a second hole: insider-filing pages ('Form 4 NVIDIA Corporation', 'Form 4 Tesla Inc')
+  and options-chain pages counted as headlines. Change: COMPANY (corporation, corp, inc, company, ltd, limited, llc, plc, holdings, group) skips the text path;
+  'form 3/4/5/144/8-k/10-q/10-k/13f/13d/13g/s-1', 'sec filing' and 'options chain' are spam. NEWS_V 11 -> 12 (rules tightened).
+- Before / after: Starbucks Corporation 6 -> 1 (no link), Tesla Inc 5 -> 3, Nvidia Corporation 7 -> 5 (both are top topics anyway); unchanged: Erebor Bank 11 (Palmer
+  Luckey's bank, a real story), Trump Media Group 7-10 (merger), Justice For Linda Mattox 13, Olivia Kim Quinn 46, Luigi Mangione 87, Fiona the Hippo 4,
+  Justice for Quinn 32. Of every 'N news articles on X' link in today's trader output, only Starbucks Corporation has a company suffix: 0 real links lost.
+  On restart the NEWS_V recheck dropped the 'starbucks' coin of the day; it also dropped 'grinch' ('news: the grinch'), which gets 0 articles under the OLD rules too
+  (its morning story no longer holds; Christmas coins still link through the Christmas theme). KEPT. Review 12-22.

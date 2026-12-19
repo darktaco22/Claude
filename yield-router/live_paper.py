@@ -635,7 +635,7 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 11  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped; 11: 12-12 01:48 names of only everyday words = strict)
+NEWS_V = 12  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped; 11: 12-12 01:48 names of only everyday words = strict; 12: lab 12-19 14:03 company names skip the full-name text path, filing pages are spam)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -1260,6 +1260,9 @@ CT_LINGO = {'admin', 'admins', 'cto', 'dev', 'devs', 'takeover', 'relaunch', 'mi
                                                      # slang in coin names and X search terms, never a news story on its own
 
 
+# lab 12-19 14:03: a company's legal name ('Starbucks Corporation' +784%, coin of the day at 13:17 on stock pieces about a former CEO's cafe deal)
+# is in the TEXT of routine business news every day: the full-name text path (made for people, 'Justice For Linda Mattox') skips it
+COMPANY = re.compile(r'\b(corporation|corp|inc|incorporated|company|ltd|limited|llc|plc|holdings|group)\b')
 OUTCRY = re.compile(r'^(justice (for|4)|rip|r i p|rest in peace|in memory of|pray for|prayers for|remembering|long live|free|save) +')
 OUTCRY_HARM = re.compile(r'\b(shot|shoots?|shooting|killed|kills?|killing|killer|death|dead|died|dies|murder\w*|abuse\w*|petition|lawsuit|vigil'
                          r'|mourn\w*|memorial|funeral|charged|charges|arrest\w*|euthani[sz]ed|cruelty|justice|protest\w*|rally|slain|stabbed|beaten'
@@ -1351,7 +1354,9 @@ def news_hits(name, hours=72, strict=False):
         import email.utils
         spam = re.compile(r'cryptorank|coinmarketcap|coingecko|price prediction|airdrop|presale|token(omics)?\b|\bcoin\b|crypto|memecoin|dexscreener'
                           r'|price history|historical data|\bcharts?\b|live price|price today|market cap|/usd|\busd\)|to usd|traders union|coincodex|coinlore'
-                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate|box office mojo|stock price|\bquote\b', re.I)   # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
+                          r'|binance|bitget|mexc|kucoin|gate\.io|bybit|okx|\bwallet\b|\bswap\b|\bstaking\b|how to buy|bleap|exchange rate|box office mojo|stock price|\bquote\b'
+                          r'|\bform (3|4|5|144|8-k|10-q|10-k|13f|13d|13g|s-1)\b|\bsec filings?\b|options chain', re.I)   # lab 12-19 14:03: insider-filing pages ('Form 4 NVIDIA Corporation') are no story
+        # 12-02: FONE 'Price History' pages; 12-08: Bleap price pages
         pats = [re.compile(rf'(?<![a-z]){re.escape(w)}(?![a-z])') for w in q.split()]   # every name word, as whole words ('Pois' != 'POIs')
         keep = lambda items: [t for t, d in items if now() - email.utils.parsedate_to_datetime(d).timestamp() < hours * 3600
                               and all(p.search(re.sub(r'[^a-z0-9 ]', ' ', t.lower())) for p in pats) and not spam.search(t)]
@@ -1359,7 +1364,7 @@ def news_hits(name, hours=72, strict=False):
         if len(fresh) < 3 and len(distinct) >= 2:    # cycle 12-08 15:33: the words can stand apart in headlines ("Michael Jackson's
             _guard_tick(); fresh = keep(gnews('+'.join('%22' + w + '%22' for w in q.split())))   # Iconic 1982 Red 'Thriller' Jacket", 80 articles; coin
             # "Jackson's Red Jacket" +2,505%): every word still has to be in the headline and the shared-story check below still applies
-        if len(fresh) < 3 and 2 <= len(q.split()) <= 3 and len(distinct) >= 2 and not strict:   # cycle 12-13 09:33: a person's full name
+        if len(fresh) < 3 and 2 <= len(q.split()) <= 3 and len(distinct) >= 2 and not strict and not COMPANY.search(q):   # cycle 12-13 09:33: a person's full name
             # (2-3 words) found in the TEXT of >= 5 articles from >= 3 outlets in the window, the headlines sharing one story word in
             # >= 50% of them, counts even when the headlines describe instead of naming: 'Justice For Linda Mattox' +1,198% (16 articles,
             # 14 outlets, 'woman' in 11: 'Entire police department resigns after ... tasing elderly woman'), 1 headline names her.

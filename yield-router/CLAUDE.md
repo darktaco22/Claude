@@ -200,6 +200,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-19 05:03: the sweep's news check also searches a multi-word symbol that is not the name ($TikTok US: name 2 articles, symbol 6); big Solana tickers (wif, bonk, popcat ...) are never topic acronyms.
   Lab 12-19 08:03: live_paper.repeat_name_watch logs pump.fun launches named like a runner of the last 24h (live/repeat_names.jsonl), measurement only; decide a link rule once the copies' hit rate is known (review 12-22).
   Cycle 12-19 12:33: an outcry name left with one short word ('Justice for Quinn') links on its own harm-word story (live_paper._outcry_story: >= 8 headlines, 5 outlets, one shared word in 75%).
+  Lab 12-19 14:03: company legal names (Corporation, Inc, Ltd, Holdings ...) skip the full-name text path and filing / options-chain pages are spam (STARBUCKS false link); NEWS_V 12.
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
