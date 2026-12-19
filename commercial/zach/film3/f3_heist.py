@@ -196,7 +196,7 @@ def build():
                    fstop=4.0, focus=3.0, mood='dawn', light=0.3, light_at=(HX, -3.2, 0), key_side=1),
         'm2': dict(subject='zach', cam_at=(0.55, 0.5, 0.45), cam_at1=(0.5, 0.35, 0.4), look_at=(-0.4, -3.6, 1.9), lens=20, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.3, light_at=(-0.4, -1.7, 0), key_side=1, dutch=-6),
-        'm3': dict(subject='zach', cam_at=(3.1, 1.15, 1.3), cam_at1=(3.0, 1.1, 1.25), look_at=(1.0, 1.0, 0.95), lens=22, frame=(0, 0),
+        'm3': dict(subject='zach', cam_at=(-0.55, 1.15, 2.15), cam_at1=(-0.45, 1.1, 2.05), look_at=(1.15, 1.0, 0.85), lens=24, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.3, light_at=(0.5, 1.0, 0), key_side=-1),
         'm4': dict(subject='crew0', cam_at=(2.7, -5.1, 1.45), cam_at1=(2.5, -5.4, 1.4), look_at=(0.4, -7.6, 1.45), lens=20, frame=(0, 0),
                    fstop=4.0, mood='day', light=0.35, light_at=(0, -7.0, 0), key_side=1),

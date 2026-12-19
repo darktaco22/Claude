@@ -540,8 +540,30 @@ def audio(path):
     add(ft('r1'), wind(SHOT['r6']['t1'] - SHOT['r1']['t0']), 0.04)
     add(ft('r2'), hum(dur('r2') + dur('r3'), 220), 0.03)
     add(ft('r2', 8), whistle(0.8, 400, 1800) * 0.5, 0.05)
-    add(ft('r4', 6), whoosh(0.8), 0.18)
-    add(ft('r4', 22), thud(), 0.22)
+    # r4: the demo drill spins up, the guy screams and bolts, the line scatters, a chair goes over
+    d = 1.4
+    t = tt(d)
+    fr = 300 + 1500 * np.minimum(1, t / 0.45)
+    add(ft('r4', 2), (np.sin(2 * np.pi * np.cumsum(fr) / sr) * 0.5 + np.sin(4 * np.pi * np.cumsum(fr) / sr) * 0.3) *
+        np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.3), 0.07)
+    add(ft('r4', 8), crackle(0.9, 80), 0.06)
+
+    def scream(d=1.3, f0=420):
+        t = tt(d)
+        f = f0 * (1 + 0.35 * np.minimum(1, t / 0.15)) * (1 + 0.03 * np.sin(2 * np.pi * 6.5 * t))
+        saw = 2 * ((np.cumsum(f) / sr) % 1) - 1
+        x = saw + 0.25 * rnd.normal(0, 1, len(t))
+        x = np.convolve(x, np.ones(3) / 3, 'same') - np.convolve(x, np.ones(25) / 25, 'same')     # nasal band
+        return x * np.minimum(1, t / 0.04) * np.minimum(1, (d - t) / 0.35)
+    add(ft('r4', 12), scream(1.5), 0.10)
+    add(ft('r4', 20), scream(0.9, 520), 0.05)
+    add(ft('r4', 24), scream(0.8, 360), 0.04)
+    add(ft('r4', 18), whoosh(0.8), 0.18)
+    add(ft('r4', 30), thud(), 0.22)
+    # r4 pan lands on Zach: a slurp
+    t = tt(0.5)
+    add(ft('r4', 50), (rnd.normal(0, 1, len(t)) - np.convolve(rnd.normal(0, 1, len(t)), np.ones(8) / 8, 'same')) *
+        (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t)) * np.sin(np.pi * t / 0.5), 0.05)
     add(ft('r5'), braam(dur('r5') + 0.6), 0.18)
     add(SHOT['r6']['t1'] - 7 / FPS, boom(0.6, 110, 40), 0.35)
     # clean room: banks clunk on, the deli ding, the twirl, laser hum, the cyborg braam, update chime

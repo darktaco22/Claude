@@ -77,3 +77,13 @@ reaction:
 
 It's the narrator's voice, not a voice made up for Zach.
 
+
+## User notes, 2026-12-19 (evening)
+
+- Push hyperbole: deadpan narration, absurd visuals. Not realistic, over the top in spots.
+- Factory: a showroom of crazy tech he could control (mechs, a walking car, robot dogs, drones; CONNECT? prompts).
+  He picks the vacuum, and everything droops.
+- "Run screaming": the drill robot does its thing, a guy literally screams and runs, and the camera pans over to Zach
+  chilling. Fuck it, drill me.
+- Subtitles were in the way in film 2. Make them smaller and move them per shot to clear the action. Emphasise the
+  key words.

@@ -14,6 +14,7 @@ Vocabulary (see PLAYBOOK.md, "Camera language"):
     dutch     roll in degrees (unease, chaos); keep under 15
     focus     subject name, or ("rack", from, to, u0, u1) for a rack focus
     ease      smooth (default), in, out, linear, settle (lands with a small overshoot, for handheld-like stops)
+    look_at   a fixed point to frame; with look_at1 (+ pan=(u0, u1), pan_ease) the camera pans from one to the other
 
 Example:
 
@@ -124,6 +125,10 @@ def rig(shot, u, t, where, aspect):
         eye += Vector(shot['look_offset'])
     if 'look_at' in shot:                                  # an absolute point to frame (inserts on props)
         eye = Vector(shot['look_at'])
+        if 'look_at1' in shot:                             # a pan: the look point moves to look_at1 within pan=(u0, u1)
+            p0, p1 = shot.get('pan', (0.0, 1.0))
+            w = ease(min(1.0, max(0.0, (u - p0) / max(1e-6, p1 - p0))), shot.get('pan_ease', 'smooth'))
+            eye = eye.lerp(Vector(shot['look_at1']), w)
     if shot.get('fixed_heading') is not None:
         heading = shot['fixed_heading']
     lens0 = shot.get('lens', 50.0)

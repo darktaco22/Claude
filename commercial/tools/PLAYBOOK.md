@@ -329,3 +329,8 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Bright white sets (clean room, factory, lounge) overexpose fast under AgX. Keep ceiling banks near 70 W per area
   light, floors at 0.25-0.35 albedo, and a darker rug or floor under top-down shots.
 - Keep every machine at least 3 m from a dialogue booth. Robot arms beside the actors block every OTS and push-in.
+- Pans: `cine` shots with `look_at` take `look_at1` and `pan=(u0, u1)` (and `pan_ease`). The camera swings from one
+  point to the other inside that slice of the shot. Use it to follow a gag and land on the reaction: the screaming
+  volunteer runs out, and the camera lands on Zach chilling with a soda.
+- Captions (film 3, user note): keep them small (about 74 px at 1080 wide). Place them per shot in the quietest band at
+  the top or bottom, measured on the rendered frames, never across the middle. Punch the key words in yellow.

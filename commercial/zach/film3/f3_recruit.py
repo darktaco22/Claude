@@ -3,9 +3,10 @@ on a white pop-up tent: VOLUNTEERS. A line of hopefuls waits. Inside, a hologram
 r1  "They need volunteers."  wide: the tent in the headlights, the line, agents by the SUVs.
 r2  "A robot drills into your skull."  the hologram: a glowing drill spins up and moves in on a head.
 r3  "And puts a computer in your brain."  the chip slides into the holo head.
-r4  "Most people hear that and run screaming."  the line explodes in every direction, arms up; a folding chair goes
-    over; one lost sneaker spins on the sand in front of the lens.
-r5  "Fuck it. Drill me."  Zach rolls through the headlight dust toward the lens, slow-mo, shades on.
+r4  "Most people hear that and run screaming."  in the tent a drill robot spins up over a demo chair; the guy in it
+    screams and bolts out past the lens, the line explodes in every direction, a folding chair goes over; the camera pans
+    with him and lands on Zach, parked at the end of the now empty line in shades with a giant soda, chilling.
+r5  "Fuck it. Drill me."  Zach rolls through the dust toward the drill chair, slow-mo, shades on.
 r6  (beat) an agent's SUV door slams shut across the lens (-> black)."""
 import math
 import random
@@ -132,7 +133,8 @@ def build():
                  C.box('fc_l3', (0.03, 0.03, 0.9), (-0.19, 0.19, 0.45), chair_m), C.box('fc_l4', (0.03, 0.03, 0.9), (0.19, 0.19, 0.45), chair_m)):
         part.parent = fc
     fc.location = (2.4, 0.2, 0)
-    tip = r['r4']['f0'] + 16
+    SC = r['r4']['f0'] + 18          # the line scatters once the demo guy screams
+    tip = SC + 12
     K.keys(fc, 'rotation_euler', [(tip, (0, 0, 0.3)), (tip + 6, (math.radians(-85), 0, 0.3)), (tip + 8, (math.radians(-80), 0, 0.3)),
                                   (tip + 10, (math.radians(-90), 0, 0.3))])
     # SUVs: one left nose-in on the camp, one right with its driver's door open (r6)
@@ -156,15 +158,15 @@ def build():
         v.key_place(1, (x, 0.0), 0)
         C.stand(v, 'down', head=(rnd.uniform(-15, 15), 0, 0))
         C.key_pose(v, 1)
-        C.key_pose(v, r['r4']['f0'] + 4)
+        C.key_pose(v, SC - 2)
         # r4: arms up, run for it
         C.stand(v, 'cheer', head=(0, -15, 0))
-        C.key_pose(v, r['r4']['f0'] + 8)
-        v.key_place(r['r4']['f0'] + 6, (x, 0.0), 0)
-        away = Vector([(-1, 0.35, 0), (-0.6, -1, 0), (0.15, -1, 0), (0.8, -0.6, 0), (1, 0.45, 0)][i]).normalized()
+        C.key_pose(v, SC + 2)
+        v.key_place(SC, (x, 0.0), 0)
+        away = Vector([(-1, 0.35, 0), (-0.6, -1, 0), (0.15, -1, 0), (0.35, -1, 0), (0.25, -1, 0)][i]).normalized()
         hd = math.degrees(math.atan2(away.x, away.y))
         for k in range(1, 16):
-            f = r['r4']['f0'] + 6 + k * 4
+            f = SC + k * 4
             p = Vector((x, 0.0, 0)) + away * (k * (0.55 if i == 2 else 0.4))
             v.key_place(f, (p.x, p.y), hd, z=0.06 if k % 2 else 0.0)
         vols.append(v)
@@ -183,17 +185,79 @@ def build():
     K.keys(shoe, 'rotation_euler', [(r['r4']['f0'], (0, 0, 0)), (r['r4']['f1'], (0, 0, math.radians(1400)))], 'LINEAR')
     # Zach rolls in through the dust (r5), right into the space the line left
     z = C.zach_actor('agent')
-    path = [(r['r5']['f0'] - 30, (0.4, -9.0)), (r['r5']['f1'], (0.3, -4.6)), (r['r6']['f1'], (0.3, -3.9))]
-    for f, p in path:
-        z.key_place(f, p, 5)
+    ZL = (2.75, -0.1)                         # the end of the line: he has been here the whole time
+    ZR = (1.25, 1.65)                         # in front of the demo chair
+    path = [(1, ZL, 0), (r['r5']['f0'] + 2, ZL, 0), (r['r5']['f1'], ZR, -40), (r['r6']['f1'], ZR, -40)]
+    for f, p, h in path:
+        z.key_place(f, p, h)
     C.hold_interp(z.root)
+    K.zpose(z, 1, head=(-6, 4, 6), smile=0.2, hands='joystick')                  # relaxed: head tipped, a half smile
+    K.zpose(z, r['r4']['f0'] + 30, head=(-6, 4, 6), smile=0.2, hands='joystick')
+    K.zpose(z, r['r4']['f1'] - 6, head=(-12, 0, 0), smile=0.35, hands='joystick')  # watches the guy run past
     K.zpose(z, r['r5']['f0'], head=(0, -4, 0), smile=0.15, hands='joystick')
     K.zpose(z, r['r5']['f1'], head=(4, -6, 0), smile=0.35, hands='joystick')
+    # a giant soda in his cup holder, straw and all
+    cup = C.link(bpy.data.objects.new('soda', None))
+    cup.parent = z.root
+    cup.location = (0.36, -0.22, 0.62)
+    for part in (C.cyl('soda_cup', 0.055, 0.22, (0, 0, 0.11), C.mat('soda_red', (0.75, 0.05, 0.05), 0.4), verts=20),
+                 C.cyl('soda_lid', 0.058, 0.015, (0, 0, 0.225), C.mat('soda_lid', (0.9, 0.9, 0.9), 0.3), verts=20),
+                 C.cyl('soda_straw', 0.006, 0.2, (0.01, 0.0, 0.3), C.mat('soda_straw', (0.95, 0.85, 0.1), 0.3), rot=(0, 10, 0), verts=8)):
+        part.parent = cup
     for k in range(3):
-        K.puffs(f'r5_dust{k}', (0.3 + (k - 1) * 0.4, -6.6 + k * 0.6, 0.1), r['r5']['f0'] + k * 8, r['r5']['f1'], n=8,
-                color=(0.55, 0.45, 0.35), spread=1.0, rise=0.5, size=(0.15, 0.5), seed=30 + k, alpha=0.5)
+        K.puffs(f'r5_dust{k}', (2.4 - k * 0.5, 0.2 + k * 0.5, 0.1), r['r5']['f0'] + k * 8, r['r5']['f1'], n=8,
+                color=(0.55, 0.45, 0.35), spread=0.8, rise=0.5, size=(0.1, 0.35), seed=30 + k, alpha=0.5)
+    # the demo: a drill robot over a dentist chair in the tent; the guy in the chair screams and bolts (r4)
+    D = Vector((0.75, 2.55, 0))
+    C.box('demo_base', (0.5, 0.6, 0.35), D + Vector((0, 0, 0.17)), C.mat('demo_white', (0.9, 0.9, 0.9), 0.3))
+    C.box('demo_seat', (0.55, 0.6, 0.12), D + Vector((0, 0, 0.5)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), bevel=0.04)
+    C.box('demo_back', (0.55, 0.12, 0.75), D + Vector((0, 0.38, 0.85)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), rot=(-25, 0, 0), bevel=0.04)
+    tur, dtip = K.robot_arm('demo_robot', (D.x + 1.15, D.y + 0.35, 0.0), 250, color=(0.85, 0.85, 0.88))
+    sh_ = bpy.data.objects['demo_robot_shoulder']
+    a0 = r['r4']['f0']
+    K.keys(sh_, 'rotation_euler', [(1, (math.radians(-25), 0, 0)), (a0, (math.radians(-25), 0, 0)), (a0 + 14, (math.radians(-38), 0, 0))])
+    spin = C.link(bpy.data.objects.new('demo_spin', None))
+    spin.parent = dtip
+    bit_m = C.mat('demo_bit', (0.75, 0.75, 0.78), 0.15, metal=1.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.09, depth=0.55, location=(0, 0, 0.27))
+    bit = bpy.context.active_object
+    bit.name = 'demo_bit'
+    bit.data.materials.append(bit_m)
+    bit.parent = spin
+    for k in range(4):                                   # flutes, so the spin reads
+        fl = C.box(f'demo_flute{k}', (0.012, 0.11, 0.42), (0, 0, 0.22), C.mat('demo_flute', (0.2, 0.2, 0.22), 0.3, metal=1.0),
+                   rot=(8, 0, k * 45))
+        fl.parent = spin
+    C.cyl('demo_motor', 0.11, 0.18, (0, 0, -0.05), C.mat('demo_yel', (0.95, 0.7, 0.05), 0.4), verts=20).parent = spin
+    K.keys(spin, 'rotation_euler', [(1, (0, 0, 0)), (a0 + 2, (0, 0, 0)), (a0 + 10, (0, 0, math.radians(360 * 3))),
+                                    (r['r6']['f1'], (0, 0, math.radians(360 * 3 + 60 * (r['r6']['f1'] - a0 - 10))))])
+    for o in [spin] + list(spin.children):
+        o['cine_ignore'] = True
+    bpy.context.scene.frame_set(a0 + 14)
+    bpy.context.view_layer.update()
+    C.sparks(dtip.matrix_world.translation.copy(), a0 + 8, a0 + 30, n=70, seed=77, speed=2.6, name='demo_spark')
+    bpy.context.scene.frame_set(1)
+    demo = C.person('Male_Adult_08', 'demo')
+    demo.key_place(1, (D.x, D.y), 180)
+    K.sit(demo, seat_z=0.56, arms='lap', lean=-18)
+    C.key_pose(demo, 1)
+    C.key_pose(demo, a0 + 9)
+    K.sit(demo, seat_z=0.56, arms='lap', lean=-18, head=(0, 18, 0))   # eyes up at the bit
+    K.mouth(demo, 30)
+    C.key_pose(demo, a0 + 12)
+    C.stand(demo, 'cheer', head=(0, 10, 0))                           # out of the chair, arms up, screaming
+    K.mouth(demo, 32)
+    C.key_pose(demo, a0 + 15)
+    C.key_pose(demo, r['r6']['f1'])
+    run = [(a0 + 14, (D.x, D.y), 180, 0.0), (a0 + 18, (1.1, 1.6), 160, 0.45), (a0 + 22, (1.5, 0.6), 165, 0.05),
+           (a0 + 26, (1.8, -0.6), 170, 0.25), (a0 + 30, (2.1, -1.8), 170, 0.0), (a0 + 34, (2.3, -3.0), 172, 0.2),
+           (a0 + 40, (2.6, -4.8), 172, 0.0), (a0 + 48, (3.0, -7.2), 172, 0.2), (a0 + 60, (3.6, -11.0), 172, 0.0)]
+    for f, p, h, zz in run:
+        demo.key_place(f, p, h, z=zz)
+    K.puffs('demo_dust', (1.8, -0.6, 0.05), a0 + 22, a0 + 44, n=14, color=(0.55, 0.45, 0.35), spread=0.6, rise=0.4,
+            size=(0.08, 0.3), seed=41, alpha=0.6)
     holo_cam = holo_c + Vector((0.3, -1.4, 0.12))
-    actors = {'zach': z, 'vol2': vols[2], 'agent0': agents[0]}
+    actors = {'zach': z, 'vol2': vols[2], 'agent0': agents[0], 'demo': demo}
     specs = {
         'r1': dict(subject='vol2', cam_at=(-2.2, -7.5, 3.4), cam_at1=(-1.8, -7.0, 3.1), look_at=(0.4, 1.0, 1.0), lens=24,
                    frame=(0, 0), fstop=8, mood='night', light=0.3, light_at=(0, 0.5, 0), key_side=1),
@@ -201,12 +265,12 @@ def build():
                    lens=32, frame=(0, 0), fstop=2.8, focus=1.0, nolights=True),
         'r3': dict(subject='vol2', cam_at=tuple(holo_c + Vector((-0.2, -0.75, 0.1))), cam_at1=tuple(holo_c + Vector((-0.12, -0.55, 0.08))),
                    look_at=tuple(holo_c + Vector((0, 0, 0.1))), lens=35, frame=(0, 0), fstop=2.8, focus=0.65, nolights=True),
-        'r4': dict(subject='vol2', cam_at=(0.35, -7.0, 0.45), cam_at1=(0.3, -7.3, 0.5), look_at=(0.1, -1.0, 1.0), lens=22,
-                   frame=(0, 0), fstop=4.0, focus=3.0, mood='night', light=0.3,
-                   light_at=(0, 0, 0), key_side=1, dutch=-8),
+        'r4': dict(subject='demo', cam_at=(-0.35, 0.55, 1.35), cam_at1=(-0.2, 0.35, 1.3), look_at=(0.85, 2.6, 1.05),
+                   look_at1=(2.75, -0.1, 1.05), pan=(0.42, 0.78), lens=24, frame=(0, 0), fstop=4.0, focus=2.4, mood='night',
+                   light=0.3, light_at=(1.2, 1.4, 0), key_side=1, ignore=('demo_spark',)),
         'r5': dict(subject='zach', size='MLS', angle='worm', bearing=8, move='push', amount=0.25, lens=24, frame=(0, 0.25),
                    fstop=2.8, mood='night', light=0.45, key_side=1, ignore=tuple(f'r5_dust{k}{i}' for k in range(3) for i in range(8))),
-        'r6': dict(subject='zach', cam_at=tuple(door_cam), look_at=(0.3, -4.0, 1.0), lens=24, frame=(0, 0), fstop=4.0,
+        'r6': dict(subject='zach', cam_at=tuple(door_cam), look_at=(1.25, 1.65, 1.0), lens=24, frame=(0, 0), fstop=4.0,
                    mood='night', light=0.35, light_at=(0.3, -3.9, 0), key_side=1, ignore=('suv_b_door', 'suv_b_dwin')),
     }
     C.build_cameras('recruit', actors, specs, shake=0.3)
