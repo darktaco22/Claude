@@ -162,13 +162,13 @@
 {"day": "2026-12-17", "book": "experiment unhedged_multi", "usd": 27.44}
 {"day": "2026-12-17", "book": "experiment unhedged_park", "usd": 29.37}
 {"day": "2026-12-17", "book": "operator (all)", "usd": -7.47}
-{"day": "2026-12-18", "book": "carry book", "usd": -2.47}
-{"day": "2026-12-18", "book": "experiment fast_switch", "usd": 12.49}
-{"day": "2026-12-18", "book": "experiment spread3", "usd": 1.78}
-{"day": "2026-12-18", "book": "experiment trend_lp", "usd": 84.57}
-{"day": "2026-12-18", "book": "experiment unhedged", "usd": 10.76}
-{"day": "2026-12-18", "book": "experiment unhedged_multi", "usd": 24.28}
-{"day": "2026-12-18", "book": "experiment unhedged_park", "usd": -2.61}
-{"day": "2026-12-18", "book": "fast farm (5 min)", "usd": 12.89}
-{"day": "2026-12-18", "book": "operator (all)", "usd": -3.91}
-{"day": "2026-12-18", "book": "operator attention (5 min)", "usd": 7.85}
+{"day": "2026-12-18", "book": "carry book", "usd": -2.19}
+{"day": "2026-12-18", "book": "experiment fast_switch", "usd": 14.48}
+{"day": "2026-12-18", "book": "experiment spread3", "usd": 2.06}
+{"day": "2026-12-18", "book": "experiment trend_lp", "usd": 74.73}
+{"day": "2026-12-18", "book": "experiment unhedged", "usd": 10.77}
+{"day": "2026-12-18", "book": "experiment unhedged_multi", "usd": 24.76}
+{"day": "2026-12-18", "book": "experiment unhedged_park", "usd": -2.6}
+{"day": "2026-12-18", "book": "fast farm (5 min)", "usd": 12.9}
+{"day": "2026-12-18", "book": "operator (all)", "usd": -3.93}
+{"day": "2026-12-18", "book": "operator attention (5 min)", "usd": 7.86}
