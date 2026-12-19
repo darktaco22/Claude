@@ -1,44 +1,44 @@
 {
- "t": 1797689191,
+ "t": 1797690117,
  "market": {
   "BTC": {
-   "px": 47238.0,
-   "prev": 44026.0,
-   "funding": 10.61,
+   "px": 47276.0,
+   "prev": 44199.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1589,
+   "vs_support": 0.1598,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1562.76,
-   "prev": 1426.7,
+   "px": 1562.1,
+   "prev": 1438.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.25,
-   "prev": 54.789,
-   "funding": 8.02,
+   "px": 60.334,
+   "prev": 55.08,
+   "funding": 7.56,
    "support": 51.969,
-   "vs_support": 0.1593,
+   "vs_support": 0.161,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.949
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $47,238 vs realized $49,774)"
+   "MVRV 0.950 (BTC $47,276 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.6%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.0%/yr"
+   "SOL funding +7.6%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.25 vs support $51.97 (+15.9%)"
+   "SOL $60.33 vs support $51.97 (+16.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,238.00 vs support $40,761.75 (+15.9%)"
+   "BTC $47,276.00 vs support $40,761.75 (+16.0%)"
   ]
  },
  "news": {
@@ -61,11 +61,11 @@
    "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
   ],
   "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.",
-   "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
+   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
+   "google news: Crypto market shows signs of recovery as Ethereum and Solana outpace Bitcoin",
    "google news: Analysis: Bitcoin Surge Driven by Short Covering, With Rebound to $60,000 Possible"
   ],
   "Bottom talk": [
@@ -74,24 +74,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797128069,
-   "mvrv": 0.938,
-   "btc": 47884.0,
-   "sol": 57.444,
-   "fund_btc": 9.7,
-   "fund_sol": 9.06,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 4,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797128985,
    "mvrv": 0.938,
@@ -5312,6 +5294,24 @@
     "Capitulation": 2,
     "Dip buying": 2,
     "Short squeeze / relief": 2,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797690117,
+   "mvrv": 0.95,
+   "btc": 47276.0,
+   "sol": 60.334,
+   "fund_btc": 10.95,
+   "fund_sol": 7.56,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3,
     "Bottom talk": 2
    }
   }
