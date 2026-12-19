@@ -1,36 +1,36 @@
 {
- "t": 1797685444,
+ "t": 1797687297,
  "market": {
   "BTC": {
-   "px": 47241.0,
-   "prev": 44306.0,
+   "px": 47161.1,
+   "prev": 43976.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.159,
+   "vs_support": 0.157,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1563.1,
-   "prev": 1430.8,
+   "px": 1558.8,
+   "prev": 1428.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.301,
-   "prev": 55.171,
-   "funding": 4.89,
+   "px": 59.96,
+   "prev": 54.882,
+   "funding": 0.19,
    "support": 51.969,
-   "vs_support": 0.1603,
+   "vs_support": 0.1538,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.949
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $47,241 vs realized $49,774)"
+   "MVRV 0.948 (BTC $47,161 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +4.9%/yr"
+   "SOL funding +0.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.30 vs support $51.97 (+16.0%)"
+   "SOL $59.96 vs support $51.97 (+15.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,241.00 vs support $40,761.75 (+15.9%)"
+   "BTC $47,161.10 vs support $40,761.75 (+15.7%)"
   ]
  },
  "news": {
@@ -59,9 +59,11 @@
    "google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop"
   ],
   "Capitulation": [
-   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts",
+   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
   ],
   "Dip buying": [
+   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.",
    "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
   ],
   "Short squeeze / relief": [
@@ -73,41 +75,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797124117,
-   "mvrv": 0.935,
-   "btc": 47714.0,
-   "sol": 57.299,
-   "fund_btc": 0.59,
-   "fund_sol": 6.9,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1797125082,
-   "mvrv": 0.936,
-   "btc": 47780.0,
-   "sol": 57.4083,
-   "fund_btc": -1.73,
-   "fund_sol": 7.73,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797126057,
    "mvrv": 0.936,
@@ -5306,6 +5273,44 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797686352,
+   "mvrv": 0.949,
+   "btc": 47251.0,
+   "sol": 60.26,
+   "fund_btc": 10.95,
+   "fund_sol": 2.33,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797687297,
+   "mvrv": 0.948,
+   "btc": 47161.1,
+   "sol": 59.96,
+   "fund_btc": 10.95,
+   "fund_sol": 0.19,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 2,
     "Short squeeze / relief": 1,
     "Bottom talk": 2
    }
