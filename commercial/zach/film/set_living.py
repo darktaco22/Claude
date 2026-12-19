@@ -60,7 +60,7 @@ def build():
     C.area('living_fill', (0, -2.6, 2.7), (0, 0, 0.8), 3.0, 110.0, (0.85, 0.92, 1.0), size_y=2.0)
     for aid, loc, rz, sc in (('sofa_03', (-1.3, 2.4, 0), 180, 1.0), ('modern_coffee_table_01', (-1.2, 1.2, 0), 0, 1.0),
                              ('potted_plant_01', (2.7, 2.7, 0), 0, 1.4), ('potted_plant_02', (-2.8, -2.6, 0), 0, 1.0),
-                             ('television_02', (-3.0, 0.4, 0.55), 90, 1.0), ('decorative_book_set_01', (-1.2, 1.2, 0.42), 20, 1.0),
+                             ('decorative_book_set_01', (-1.2, 1.2, 0.42), 20, 1.0),
                              ('carved_wooden_elephant', (-0.9, 1.25, 0.42), -30, 1.0), ('throw_pillows_01', (-1.3, 2.4, 0.0), 180, 1.0)):
         try:
             C.ph(aid, loc, rot_z=rz, scale=sc)
