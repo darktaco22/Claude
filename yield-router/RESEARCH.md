@@ -6405,3 +6405,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   hash (flagged). No rule changed, so NEWS_V stays 12; audit.py runs as a subprocess, so no trader restart.
 - Last 300 events and tracker status.md: no errors. $ impact: none.
 
+## 12-19 lab 17:03 (17:13 written): no change kept; repeat-name copies that ran were already linked
+- Scoreboard: post-mortem 108 runners logged (29 on a tracked topic). Runner sweep: about 80 unique misses today, 17 since 14:00, almost all
+  first-hour launches under $90k with no story. Linked since 14:03: INUTILITY (kept), Banthropic and Declaude (linker; Declaude coin of the
+  day 17:00), e/opt (@DavidSHolz post), SQUATTERCOIN (@litecoin), stranger wave back on at 17:00 (TWO, Smartest Country, Two Hearts: its X bio
+  'two strangers. one chat.'). Fast replay today: theme gate +$58.63, no gate +$0.47. False links 14/40, all defensible.
+- Misses checked: (1) Clavicular x5 today (+1,323% .. +2,478%, $34-73k). The looksmaxxing streamer is in the news (9-10 headlines in 72h:
+  president run, charged, Art Basel) but the sweep checks a one-word name strictly (>= 10 headlines, 8 outlets, one word in 75%) and his
+  headlines are several stories. Same as the 08:03 test (no bar keeps him and drops everyday-name noise): not changed. The 12-09 hope that
+  runner words would pick 'clavicular' up does not hold: runner_postmortem builds them from the tracker's own runner rows, which do not
+  include these sub-$100k coins. (2) JOSE 'The Hero Father' quotes a 20M-view @CollinRugg post, but the post is 263h old: the 72h rule is right.
+  (3) Van Cleef & Arpels, NYT Coin: routine brand / media headlines, rightly unlinked. (4) A Horse Everyday x4 (+1,121%): an X artist with
+  ~400 followers, no story.
+- Repeat-name measurement (lab 08:03, review 12-22), interim: 251 pump.fun launches named like a runner of the last 24h logged since 08:16;
+  6 later ran (2.4%), and all 6 were already linked by other rules (TikTok US news, Anthropic x2, Gemini Helium, PQAI, NVIDIA). A link rule on
+  repeated names would have added 0 catches today; the Clavicular copies logged after the 08:16 start (5) all died.
+- Long-term: no pool spike since HYPE-USDC 1.6-1.8x at 12:58-13:16. Both 5-min farms still in SOL-USDC since 11:47. Today: operator
+  -$11.46, fast farm -$5.80, carry book -$8.02 (the 12:38 forced move), unhedged_park +$25.27, unhedged +$17.00, unhedged_multi +$16.77,
+  SOL allocator +$11.73.
+- No code change, no restart. No trades since NIO (02:53).
+
