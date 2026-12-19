@@ -1,36 +1,36 @@
 {
- "t": 1797716738,
+ "t": 1797717693,
  "market": {
   "BTC": {
-   "px": 47271.0,
-   "prev": 45780.0,
+   "px": 47186.0,
+   "prev": 46016.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1597,
+   "vs_support": 0.1576,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1563.5,
-   "prev": 1505.0,
+   "px": 1560.8,
+   "prev": 1527.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.386,
-   "prev": 57.508,
+   "px": 60.429,
+   "prev": 58.191,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.162,
+   "vs_support": 0.1628,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.95
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.950 (BTC $47,271 vs realized $49,774)"
+   "MVRV 0.948 (BTC $47,186 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,20 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.39 vs support $51.97 (+16.2%)"
+   "SOL $60.43 vs support $51.97 (+16.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,271.00 vs support $40,761.75 (+16.0%)"
+   "BTC $47,186.00 vs support $40,761.75 (+15.8%)"
   ]
  },
  "news": {
   "Fed pivot": [
    "google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum"
   ],
-  "Inflation cooling": [
-   "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
@@ -69,31 +67,13 @@
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
    "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
+   "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
    "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797155278,
-   "mvrv": 0.945,
-   "btc": 48246.0,
-   "sol": 57.998,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797156210,
    "mvrv": 0.942,
@@ -5324,6 +5304,24 @@
    "news": {
     "Fed pivot": 1,
     "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797717693,
+   "mvrv": 0.948,
+   "btc": 47186.0,
+   "sol": 60.429,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
     "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 4
