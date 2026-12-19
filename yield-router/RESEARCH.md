@@ -6273,3 +6273,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   PUMP-SOL 01:48, JUP-SOL 02:23; none since. Fast farm into HYPE-SOL 22 min after its spike (left 06:36), the 5-min farm into PUMP-SOL 64 min
   after. 00:00-07:00: operator -$8.33 (SOL short), 5-min farm -$1.91, fast farm -$4.70, coin books +$11.72, carry -$4.14: far from $50.
 - No trades since the 06:33 cycle. Trader restarted 08:08 ($934.09) for the new log.
+
+## 12-19 cycle 09:33 (09:39 written): feed-outage exit bug fixed in the hourly books; no rule change
+- Trades since 06:33: none (nothing open or pending). Main account $934.09. Test account $1,027.42.
+- Bug: Hyperliquid's info API answered 502, then no connection, at 09:33. carry_book.candidates() came back empty, so the next hourly
+  run would have taken the carry book out of ANT-SOL as 'nothing pays 3x lending' (~0.4% out and the same to come back, ~$8). The
+  operator would have marked its SOL short at its ENTRY price for that hour (px fallback), wiping the short's ~+$14 and maybe tripping
+  its profit lock. The experiments' hedged steps would have hit KeyErrors. The 5-min farms already skip a check without data.
+  Fix: candidates() returns no prices when either feed fails; carry_book.run, longterm_operator.run and carry_variants.run skip the hour
+  with a 'no change this hour' note, and the next good hour marks and checks stops over the missed hours (up to 6h, candles since
+  last_t). Dry runs on a copy of state.json: feed down -> all three unchanged; stand-in prices -> carry keeps ANT-SOL (+$0.09), operator
+  marks normally. Pushed before the 10:00 tracker run; trader restarted 09:37 (fast_farm imports these modules).
+- Long-term today (ledger 00:00-09:00): coin books +$13.06, carry -$4.19, operator -$11.08 (SOL short as SOL went 59 -> 60.3; 5-min farm
+  -$3.93), fast farm -$4.69, spread3 +$0.79, fast_switch +$2.41, unhedged +$16.78, trend_lp +$17.45, unhedged_park +$25.07,
+  unhedged_multi +$18.09, SOL allocator +$14.41, vault +$0.37. The operator's hedged farm holds ANT-SOL + MET-SOL (the two best at 06:33;
+  today's ranking needs Hyperliquid). The 5-min farm left PUMP-SOL at 08:31 (22% pace). Berkshire: BRK.Bx LP still out (lending).
+- Crowd phases unchanged: birth 36 / 42% won, rising 14 / 36%, crowd 19 / 21%, late 7 / 57%. Segments unchanged (small: 'pullback 10%'
+  -0.1 (+0.1 / -0.3) vs the plan's -0.7 (+1.5 / -2.9), not better in both halves; mid keeps 'live rule').
+- Replay (fast_replay today): theme gate +$60.72 (ADAM +$31.44 bitcoin, three +$28.95 AI wave, BAWK +$10.33), no gate +$100.41.
+- Runner sweep since 08:03: linked TikTok US +734% (first catch of the 05:03 symbol search: 6 articles), ADINROSS +2,371% (10 articles),
+  SANTAMUS +2,187%, coal +1,360% (Christmas), RATTLE +16,550% (kept link), 20267, 404, Pablo, Collective, SANTARALLY. 7 misses: CLAV x2
+  (+1,711%, +2,478%: Clavicular coins have now run 5 times today), XQC 'The Prompter' +2,426%, KING, STEVE, Blue Gigabart, Sloty.
+- Repeat-name log (lab 08:03): 19 copies in 1.3h (10 'Unofficial Rattle Mascot' bot launches at once, 3 Clavicular, 2 TikTok US, 2 XQC);
+  none has run yet. Keep measuring; decide at 12-22.
