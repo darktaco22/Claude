@@ -6237,3 +6237,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   own 1,167-day drawing streak, ~400 followers, 0 news), SAMSUNG +676% (X bio copies Samsung's official account, 0 news, no story).
   None has a trending topic behind it: self-contained memes / brand copies. Nothing for the finder to fix.
 - No change: not enough evidence for any rule change this cycle.
+
+## 12-19 audit 07:48: one MED fixed (common-word match word from a one-token topic)
+- audit.py: 1 MED, 0 HIGH: 'three' -> 'three.ws' in the fast-watch match words (the self-audit had logged it at 06:19).
+- Root cause: theme_linker.stems lets a one-word topic keep a common-English word ("a one-word topic earned its place"), but
+  counted words by spaces, so the coin of the day 'three.ws' was one word and its piece 'three' became a prefix stem: any
+  'Three ...' coin (Three Kings, Three Body ...) would have linked to it. Same gap in 6 of 925 stored topics ('ai-powered',
+  'post-quantum', 'sbi-backed', 'counter-strike', 'trump-linked', 'mica-licensed').
+- Fix: one word = one token after splitting on punctuation. three.ws, Counter Strike 2, Gemini, GeminiHel, TripleB still link; Three Kings
+  and Post Office no longer do. No past link came through the dropped stems. $ impact: none yet (no buy came from 'three'; GATE
+  keeps unproven setups in shadows), it prevents false links. audit.py already checks this class (it caught it).
+- 24h code review: the 05:09 symbol news search (sym is always a string) and the 05:58 stranger regex: no money bugs.
+- Last 300 events: no errors except the two self-audit MEDs (05:18 '=wif', fixed 05:08 and gone after the restart; 06:19 'three').
+  Tracker status.md: no errors; tracker 07:05 succeeded.
+- Trader restarted 07:49 ($934.09) to load the fix.

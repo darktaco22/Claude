@@ -97,7 +97,9 @@ def stems(topics, coin=False):
     except Exception: common = set()
     out = {}
     for t in topics:
-        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(t.split()) == 1
+        # audit 12-19 07:48: 'one word' means one word after punctuation splits: coin of the day 'three.ws' made 'three' a match word
+        # (any 'Three ...' coin would link); 'counter-strike', 'post-quantum', 'trump-linked' had the same gap. The whole phrase still matches.
+        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(re.findall(r'[a-z0-9]+', t.lower())) == 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
