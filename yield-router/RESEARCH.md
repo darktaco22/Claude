@@ -6343,3 +6343,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Test: Quinn 30 / 15 outlets / 'olivia' 29 -> link; Free Luigi 50 ('mangione') -> link; 16 controls fail (Save Gaza 'strike' 57%, Pray for Ukraine 'kyiv' 5/9,
   Free Iran, RIP Sarah 3 once obituaries are out, Justice for Tyler 6, Dan, John, Mark, Max, Bella, Ozzy, George, Maria, Charlie, Kota, Poppy, Pablo).
   Liang Jie Cai and Fiona still link through the old path. 6 of the 10 outcry names among the missed runners since 12-02 are this shape. Shadow-only under GATE. Review 12-22.
+- Follow-up (12:47): the 12:38 tracker run moved the carry book ANT-SOL -> SOL-HYPE for -$4.61 ($1,079.20 -> $1,074.59). That was a bug, not the safety floor:
+  carry_variants.held_cand (12-02, BRK.Bx-SOL) treats $300k as an ENTRY floor and scores a held pool on its own data, but carry_book.run scored a held pool off
+  the list as -100% and forced the move. ANT-SOL still paid ~79% fee APR, so the move would take ~5 days to repay against the 2-day rule. Fix: candidates(keep=held
+  pool) keeps it on the list marked off_list (never entered, not in the top-5 table); a held pool under $150k is still left. Dry run: pre-12:38 state keeps ANT-SOL
+  ($1,079.27); today's state stays in SOL-HYPE (no move back). The operator and experiments are unchanged (they already use held_cand).

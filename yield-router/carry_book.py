@@ -72,15 +72,16 @@ def daily_vol(name, quote_perp=None):
     return vol
 
 
-def candidates(lend_apy):
-    """Hedged pools ranked by net APR. Returns (pools, perps); perps is {} when either feed failed (no data, not 'nothing pays')."""
+def candidates(lend_apy, keep=None):
+    """Hedged pools ranked by net APR. Returns (pools, perps); perps is {} when either feed failed (no data, not 'nothing pays').
+    keep: the pool the book holds; it stays on the list under the $300k entry floor, marked off_list (scored, never entered)."""
     U = universe(); P = perps()
     d = _curl('https://dlmm.datapi.meteora.ag/pools?page=1&page_size=1000')
     rows = d.get('data', []) if isinstance(d, dict) else []
     if not rows or not P: return [], {}
     out = []
     for r in rows:
-        if r.get('is_blacklisted') or (r.get('tvl') or 0) < MIN_TVL: continue
+        if r.get('is_blacklisted') or (r.get('tvl') or 0) < MIN_TVL and r.get('address') != keep: continue
         x, y = r['token_x'].get('symbol', ''), r['token_y'].get('symbol', '')
         flip = x in QUOTES and y not in QUOTES
         tok, q = (y, x) if flip else (x, y)
@@ -97,7 +98,7 @@ def candidates(lend_apy):
         funding = 0.5 * P[perp]['funding_h'] * 8760 + (0.5 * P[qperp]['funding_h'] * 8760 if qperp else 0)
         net = fee_apr + funding - hedge_loss - 365 * TAKER * 0.1
         out.append(dict(pool=r['address'], name=r['name'], perp=perp, qperp=qperp, flip=flip, tvl=round(tvl), fee_apr=fee_apr,
-                        funding=funding, hedge_loss=hedge_loss, net=net, price=float(r['current_price'])))
+                        funding=funding, hedge_loss=hedge_loss, net=net, price=float(r['current_price']), off_list=tvl < MIN_TVL))
     out.sort(key=lambda c: -c['net'])
     return out, P
 
@@ -118,7 +119,7 @@ def run(state, lend_apy):
     # cycle 12-19 09:33: no decision on missing data. Hyperliquid's info API answered 502 at 09:33, so perps() was {} and candidates()
     # empty: this book would have left ANT-SOL as 'nothing pays 3x lending' (~0.4% out, again to come back). The 5-min farms already
     # skip such a check (fast_farm: 'if not UC or not P'); here the hour is skipped and the next good hour catches up (up to 6h).
-    C, P = candidates(lend_apy)
+    C, P = candidates(lend_apy, keep=(B.get('hold') or {}).get('pool'))
     if not P:   # audit 12-19 10:48: and the plan's reserves (plan_engine.carry_return, run before this) earn lending for the gap,
         B['last_ret'] = None   # not the previous hour's return a second time (a 0.4% switch cost would have counted twice)
         notes.append('[carry] pool or hedge prices unavailable (feed down): no change this hour'); return notes
@@ -149,8 +150,13 @@ def run(state, lend_apy):
         B['skip'][h['pool']] = now + 86400; B['val'] *= 1 - POOL_COST - TAKER; B['hold'] = h = None
     # 3. choose (C, P fetched at the top)
     C = [c for c in C if B['skip'].get(c['pool'], 0) < now]
-    best = C[0] if C and C[0]['net'] >= 3 * lend_apy else None
+    # cycle 12-19 12:33: a held pool under the $300k entry floor is scored on its own data, as carry_variants.held_cand does for the
+    # other pool books (12-02 BRK.Bx-SOL), not as paying nothing (cur_net -1 forced a move): 12-19 12:38 ANT-SOL at $267k TVL (fees still
+    # ~79% APR) -> SOL-HYPE cost $4.61, ~5 days to repay against the 2-day rule, and SOL-HYPE itself sits at $301k.
+    E = [c for c in C if not c.get('off_list')]
+    best = E[0] if E and E[0]['net'] >= 3 * lend_apy else None
     cur = next((c for c in C if h and c['pool'] == h['pool']), None)
+    if cur and cur.get('off_list') and cur['tvl'] < MIN_TVL / 2: cur = None   # a pool that lost over half the floor is left, as before
     cur_net = cur['net'] if cur else (lend_apy if not h else -1)
     # 12-05 churn: cbBTC-USDC -> cbBTC-SOL -> cbBTC-USDC in 2 hours cost $8.25 (each move ~0.44% = $4.4) on a noisy 4h fee pace.
     # A move out of a pool now needs (a) the gain to repay the move within 2 days and (b) the same leader on two hourly checks.
@@ -174,7 +180,7 @@ def run(state, lend_apy):
     B['last_ret'] = (B['val'] / v0 - 1) if hours else None    # the plan's reserves earn this (plan_engine.carry_return)
     day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))   # costs of moving count in the day's P&L too
     B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
-    B['last_t'] = now; B['top'] = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in c.items() if k in ('name', 'net', 'fee_apr', 'funding', 'hedge_loss', 'tvl')} for c in C[:5]]
+    B['last_t'] = now; B['top'] = [{k: (round(v, 4) if isinstance(v, float) else v) for k, v in c.items() if k in ('name', 'net', 'fee_apr', 'funding', 'hedge_loss', 'tvl')} for c in E[:5]]
     B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), hold=h and h['name'])])[-24 * 60:]
     return notes
 
