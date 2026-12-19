@@ -1,44 +1,44 @@
 {
- "t": 1797683485,
+ "t": 1797684450,
  "market": {
   "BTC": {
-   "px": 47121.0,
-   "prev": 44537.0,
-   "funding": -1.72,
+   "px": 47195.0,
+   "prev": 44463.0,
+   "funding": -0.72,
    "support": 40761.75,
-   "vs_support": 0.156,
+   "vs_support": 0.1578,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1562.2,
-   "prev": 1439.0,
+   "px": 1562.0,
+   "prev": 1437.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.29,
-   "prev": 55.318,
-   "funding": 10.95,
+   "px": 60.249,
+   "prev": 55.381,
+   "funding": 9.68,
    "support": 51.969,
-   "vs_support": 0.1601,
+   "vs_support": 0.1593,
    "next": 51.969
   },
   "fng": 12,
-  "realized": 49794,
-  "realized_date": "2026-12-17",
-  "mvrv": 0.946
+  "realized": 49774,
+  "realized_date": "2026-12-18",
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.946 (BTC $47,121 vs realized $49,794)"
+   "MVRV 0.948 (BTC $47,195 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -1.7%/yr"
+   "BTC funding -0.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.7%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,19 +46,21 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.29 vs support $51.97 (+16.0%)"
+   "SOL $60.25 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,121.00 vs support $40,761.75 (+15.6%)"
+   "BTC $47,195.00 vs support $40,761.75 (+15.8%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Why Riot's AI Pivot Matters More After Texas Upends Bitcoin Miners' Power-Bill Playbook"
+  "Fed pivot": [],
+  "Inflation cooling": [
+   "google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop"
   ],
-  "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
+  ],
   "Dip buying": [
    "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
   ],
@@ -66,27 +68,11 @@
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap"
   ],
   "Bottom talk": [
-   "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?"
+   "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?",
+   "google news: The Fed Is Fighting the Wrong Inflation: Why Bitcoin Enters 2027 Oversold"
   ]
  },
  "history": [
-  {
-   "t": 1797122242,
-   "mvrv": 0.935,
-   "btc": 47701.0,
-   "sol": 57.388,
-   "fund_btc": 9.67,
-   "fund_sol": -2.36,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797123196,
    "mvrv": 0.935,
@@ -5301,6 +5287,25 @@
     "Dip buying": 1,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797684450,
+   "mvrv": 0.948,
+   "btc": 47195.0,
+   "sol": 60.249,
+   "fund_btc": -0.72,
+   "fund_sol": 9.68,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 2
    }
   }
  ]
