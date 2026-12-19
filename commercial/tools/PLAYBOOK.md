@@ -220,8 +220,15 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   overwritten at render time; the eye moved 30 cm between the viewport check and the render.
 - The thighs are children of Bip01 Spine: rotate the spine before the legs. Bone tails don't point down the limbs, so aim
   limbs with child-head minus head (`zach.aim`).
-- Particle hair on the scaled rig renders as rays to the origin. Beards work as a painted head texture (a mask from a
-  colour attribute) plus 3 shell copies displaced 1-3.5 mm with hashed-alpha stretched noise.
+- Particle hair on the scaled rig renders as rays to the origin. Shells and painted beards look like felt or a mask; the
+  user called it "AI slop". **Facial hair must be real strands** (`zach._beard_hair`). Grow ~150k 4-point strands
+  in the rest pose inside the trimmed outline, combed by region (moustache out and down, cheeks back to the jaw,
+  chin forward and down, short at every edge). Store them as an edge mesh with the face's bone weights blended from
+  the root triangle, deformed by an Armature modifier. A hair *Curves* object (`bpy.data.hair_curves`) then reads that
+  mesh with Object Info (Relative) > Mesh to Curve > Set Curve Radius and shades it with Principled Hair (melanin 0.975).
+  Gotchas: curves made by nodes on a *mesh* object become legacy Curve data and Cycles draws nothing; the curve radius
+  is in world metres, not scaled by the object (0.000075 m root); root positions must use the shape-keyed face.
+  Keep a dark painted underlayer under the hair so skin doesn't show through.
 - A vertex group and a colour attribute can't share a name (`color_attributes.new` returns None). Vertex groups
   aren't readable from a shader.
 - Per-vertex masks are too coarse on a game-res head (triangles around 1 cm at the jaw), so trimmed lines zigzag and

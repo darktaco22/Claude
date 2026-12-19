@@ -24,7 +24,7 @@ floor = bpy.data.objects.new('floor', bpy.data.meshes.new('floor'))
 floor.data.from_pydata([(-5, -5, 0), (5, -5, 0), (5, 5, 0), (-5, 5, 0)], [], [(0, 1, 2, 3)]); sc.collection.objects.link(floor)
 fm = bpy.data.materials.new('fl'); fm.use_nodes = True; fm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.35, 0.34, 0.33, 1); floor.data.materials.append(fm)
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
-sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = True
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 64; sc.cycles.use_denoising = True
 sc.view_settings.view_transform = 'AgX'
 bpy.context.view_layer.update()
 head = z['rig'].matrix_world @ z['rig'].pose.bones['Bip01 Head'].head

@@ -183,7 +183,8 @@ def build(look='godspeed', name='zach'):
     mesh = meshes[0]
     _drop_hair_cards(mesh)
     _fuller_face(mesh)
-    _beard(mesh, layers=3)
+    _beard_weights(mesh)          # trimmed outline + painted roots under the hair
+    _beard_hair(mesh)             # the beard itself: real strands
     cap = _cap(rig, look, mesh)
     parts = [cap]
     if look == 'godspeed':
@@ -256,6 +257,8 @@ def _beard_w(P, grow=0.0):
         t = np.clip((v - e0) / (e1 - e0), 0.0, 1.0)
         return t * t * (3 - 2 * t)
     top = np.interp(ax, *zip(*_CHEEK_LINE)) + grow
+    side_up = sm(0.064, 0.072, ax) * sm(-0.080, -0.064, y)              # sideburns rise to the hairline, smoothly
+    top = top + (np.maximum(top, 1.716 + grow) - top) * side_up
     neck = np.interp(ax, *zip(*_NECK_LINE)) - grow
     below_neck = sm(neck - e, neck + e, z)
     w = sm(top + e, top - e, z) * below_neck
@@ -339,92 +342,190 @@ def _mask_node(nt):
     return n
 
 
-def _beard(mesh, layers=3):
-    """Short full beard as stacked shells over the beard area (skinned copies of the face, 0.6-2.4 mm proud),
-    each cut out by a fine noise so it reads as stubble-dense hair. Particle hair on this FBX rig renders
-    as rays to the origin (scaled armature), so shells it is."""
-    g = _beard_weights(mesh)
-    shells = []
-    for k in range(layers):
-        sh = mesh.copy()
-        sh.data = mesh.data.copy()
-        sh.name = f'zach_beard{k}'
-        for c in mesh.users_collection:
-            c.objects.link(sh)
-        for m in list(sh.modifiers):
-            if m.type != 'ARMATURE':
-                sh.modifiers.remove(m)
-        gi = sh.vertex_groups['beard'].index
-        bm = bmesh.new()
-        bm.from_mesh(sh.data)
-        dl = bm.verts.layers.deform.active
-        keep = set()
-        for f in bm.faces:
-            if any(gi in v[dl] and v[dl][gi] > 0.05 for v in f.verts):
-                keep.add(f)
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in keep], context='FACES')
-        bm.to_mesh(sh.data)
-        bm.free()
-        sh.data.materials.clear()
-        sh.data.materials.append(_beard_material(k, layers))
-        d = sh.modifiers.new('proud', 'DISPLACE')
-        d.direction = 'NORMAL'
-        d.mid_level = 0.0
-        d.strength = 0.07 + 0.07 * k            # cm (avatar mesh space): 0.7-2 mm, trimmed short
-        d.vertex_group = 'beard'
-        shells.append(sh)
-    return shells
+def _beard_hair(mesh, density=3.2e6, seed=22):
+    """The beard as real hair: ~50k short strands rooted inside the trimmed outline (_beard_w), laid down the face
+    the way a groomed beard grows (moustache out and down, cheeks down toward the jaw, chin down with a little
+    volume, short at the cheek line, sideburns and neckline). Built in the rest pose as an edge mesh skinned with the
+    face's own bone weights (so it follows the jaw, smile and head), then turned into render curves by a geometry
+    node modifier and shaded with the Principled Hair BSDF. Particle hair renders as rays on this scaled FBX rig,
+    and shells looked like felt."""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    me = mesh.data
+    mw = np.array(mesh.matrix_world)
+    R3 = mw[:3, :3]
+    def to_world(L):
+        return L @ R3.T + mw[:3, 3]
+    basis = np.array([tuple(v.co) for v in me.vertices])
+    kb = me.shape_keys.key_blocks.get('zach_round') if me.shape_keys else None
+    shaped = np.array([tuple(d.co) for d in kb.data]) if kb else basis
+    nrm = np.array([tuple(v.normal) for v in me.vertices]) @ R3.T
+    nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+    Wb, Ws = to_world(basis), to_world(shaped)
+    head = next(i for i, sl in enumerate(mesh.material_slots) if sl.material.name.endswith('head'))
+    me.calc_loop_triangles()
+    tris = np.array([tuple(t.vertices) for t in me.loop_triangles if t.material_index == head])
+    near = _beard_w(Wb, grow=0.006) > 0
+    tris = tris[near[tris].any(1)]
+    a, b, c = Ws[tris[:, 0]], Ws[tris[:, 1]], Ws[tris[:, 2]]
+    area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
+    n_per = rng.poisson(area * density)
+    ti = np.repeat(np.arange(len(tris)), n_per)
+    r1, r2 = rng.random(len(ti)), rng.random(len(ti))
+    s1 = np.sqrt(r1)
+    bary = np.stack([1 - s1, s1 * (1 - r2), s1 * r2], 1)
+    T = tris[ti]
+    def interp(A):
+        return (A[T] * bary[:, :, None]).sum(1)
+    pb, root, n = interp(Wb), interp(Ws), interp(nrm)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    w = _beard_w(pb)
+    keep = rng.random(len(w)) < w
+    pb, root, n, T, bary = pb[keep], root[keep], n[keep], T[keep], bary[keep]
+    N = len(root)
+    x, y, z = pb[:, 0], pb[:, 1], pb[:, 2]
+    ax = np.abs(x)
+    sgn = np.sign(x + 1e-9)
+    def sm(e0, e1, v):
+        t = np.clip((v - e0) / (e1 - e0), 0.0, 1.0)
+        return t * t * (3 - 2 * t)
+    top = np.interp(ax, *zip(*_CHEEK_LINE))
+    neck = np.interp(ax, *zip(*_NECK_LINE))
+    mous = (z > 1.612) & (ax < 0.042) & (y < -0.10)
+    chin = (ax < 0.045) & (z < 1.600)
+    side = ax > 0.062
+    # grow direction: comb vector projected on the skin, lifted off it a little
+    fwd = np.interp(ax, [0.03, 0.078], [-0.22, 0.30])                   # chin combs forward, cheeks back to the jaw
+    g = np.stack([np.zeros(N), fwd, -np.ones(N)], 1)
+    g[mous] = np.stack([sgn[mous] * 0.75, np.full(mous.sum(), -0.15), np.full(mous.sum(), -1.0)], 1)
+    tg = g - n * (g * n).sum(1, keepdims=True)
+    tn = np.linalg.norm(tg, axis=1, keepdims=True)
+    tg = np.where(tn > 1e-3, tg / np.maximum(tn, 1e-9), n)
+    lift_deg = np.interp(ax, [0.02, 0.045, 0.075], [34, 24, 15])
+    lift = np.radians(np.where(mous, 26, lift_deg)) + rng.normal(0, 0.12, N)
+    d = tg * np.cos(lift)[:, None] + n * np.sin(lift)[:, None]
+    jit = rng.normal(0, 0.18, (N, 3))
+    d = d + jit - n * (jit * n).sum(1, keepdims=True) * 0.5
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    # length (m): fuller on the chin, trimmed at the edges
+    L = np.where(mous, 0.0068, np.interp(ax, [0.02, 0.045, 0.065, 0.08], [0.0115, 0.0085, 0.0065, 0.0042]))
+    L = L * (0.45 + 0.55 * sm(top + 0.0005, top - 0.008, z))              # short at the cheek line
+    L = L * (0.55 + 0.45 * sm(neck, neck + 0.008, z))                     # crisp neckline
+    L = L * rng.uniform(0.7, 1.25, N)
+    # 4 points: root just under the skin, curving back toward it like real hair
+    def unit(v):
+        return v / np.linalg.norm(v, axis=1, keepdims=True)
+    d2 = unit(d - n * 0.28 + rng.normal(0, 0.08, (N, 3)))
+    d3 = unit(d2 - n * 0.30 + rng.normal(0, 0.10, (N, 3)))
+    p0 = root - n * 0.0002
+    p1 = p0 + d * (L * 0.38)[:, None]
+    p2 = p1 + d2 * (L * 0.34)[:, None]
+    p3 = p2 + d3 * (L * 0.28)[:, None]
+    P = np.stack([p0, p1, p2, p3], 1).reshape(-1, 3)
+    inv = np.linalg.inv(mw)
+    Pl = P @ inv[:3, :3].T + inv[:3, 3]
+    hm = bpy.data.meshes.new('zach_beard_hair')
+    edges = np.stack([np.arange(N) * 4 + k for k in range(3)], 1)
+    edges = np.concatenate([np.stack([edges[:, k], edges[:, k] + 1], 1) for k in range(3)])
+    hm.vertices.add(len(Pl))
+    hm.vertices.foreach_set('co', Pl.astype(np.float32).ravel())
+    hm.edges.add(len(edges))
+    hm.edges.foreach_set('vertices', edges.astype(np.int32).ravel())
+    hm.update()
+    ho = bpy.data.objects.new('zach_beard_hair', hm)
+    for col in mesh.users_collection:
+        col.objects.link(ho)
+    ho.parent = mesh.parent
+    ho.parent_type = mesh.parent_type
+    ho.matrix_parent_inverse = mesh.matrix_parent_inverse.copy()
+    ho.matrix_basis = mesh.matrix_basis.copy()
+    # skin weights: barycentric blend of the root triangle's bone weights, same for every point of a strand
+    vg_name = {gr.index: gr.name for gr in mesh.vertex_groups}
+    vw = [{ge.group: ge.weight for ge in v.groups if ge.group in vg_name and vg_name[ge.group].startswith('Bip01')}
+          for v in me.vertices]
+    groups = {}
+    for si in range(N):
+        acc = {}
+        for k in range(3):
+            for gi, gw in vw[T[si, k]].items():
+                acc[gi] = acc.get(gi, 0.0) + gw * bary[si, k]
+        tot = sum(acc.values()) or 1.0
+        idx = [si * 4 + k for k in range(4)]
+        for gi, gw in acc.items():
+            if gw / tot > 0.002:
+                vgo = groups.get(gi) or groups.setdefault(gi, ho.vertex_groups.new(name=vg_name[gi]))
+                vgo.add(idx, gw / tot, 'REPLACE')
+    arm = next(m for m in mesh.modifiers if m.type == 'ARMATURE')
+    am = ho.modifiers.new('rig', 'ARMATURE')
+    am.object = arm.object
+    am.use_vertex_groups = True
+    # Render object: a hair Curves object whose geometry nodes read the skinned strand mesh. (Curves made by nodes
+    # on a mesh object come out as legacy Curve data, which Cycles does not draw; an edge-only mesh renders nothing.)
+    cd = bpy.data.hair_curves.new('zach_beard_curves')
+    co = bpy.data.objects.new('zach_beard_curves', cd)
+    for col in mesh.users_collection:
+        col.objects.link(co)
+    gn = co.modifiers.new('strands', 'NODES')
+    gn.node_group = _hair_nodes()
+    sock = next(it for it in gn.node_group.interface.items_tree
+                if getattr(it, 'in_out', '') == 'INPUT' and it.socket_type == 'NodeSocketObject')
+    gn[sock.identifier] = ho
+    co['cine_solid'] = False
+    ho['cine_solid'] = False
+    print(f'beard: {N} strands')
+    return co
 
 
-def _beard_material(k, layers):
-    m = bpy.data.materials.new(f'zach_beard{k}')
+def _hair_nodes():
+    """Edge chains -> hair curves, tapered, with the beard hair material."""
+    ng = bpy.data.node_groups.get('zach_hair_strands')
+    if ng:
+        return ng
+    ng = bpy.data.node_groups.new('zach_hair_strands', 'GeometryNodeTree')
+    ng.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    ng.interface.new_socket('Strands', in_out='INPUT', socket_type='NodeSocketObject')
+    ng.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    N = ng.nodes
+    gi, go = N.new('NodeGroupInput'), N.new('NodeGroupOutput')
+    oi = N.new('GeometryNodeObjectInfo')
+    oi.transform_space = 'RELATIVE'
+    m2c = N.new('GeometryNodeMeshToCurve')
+    rad = N.new('GeometryNodeSetCurveRadius')
+    par = N.new('GeometryNodeSplineParameter')
+    mr = N.new('ShaderNodeMapRange')
+    # radius in world metres (the curves object sits at identity): ~0.15 mm hair at the root
+    mr.inputs['To Min'].default_value = 0.000075
+    mr.inputs['To Max'].default_value = 0.00002
+    sm = N.new('GeometryNodeSetMaterial')
+    sm.inputs['Material'].default_value = _beard_hair_material()
+    L = ng.links
+    L.new(gi.outputs[1], oi.inputs['Object'])
+    L.new(oi.outputs['Geometry'], m2c.inputs['Mesh'])
+    L.new(m2c.outputs['Curve'], rad.inputs['Curve'])
+    L.new(par.outputs['Factor'], mr.inputs['Value'])
+    L.new(mr.outputs['Result'], rad.inputs['Radius'])
+    L.new(rad.outputs['Curve'], sm.inputs['Geometry'])
+    L.new(sm.outputs['Geometry'], go.inputs[0])
+    return ng
+
+
+def _beard_hair_material():
+    m = bpy.data.materials.get('zach_beard_hair') or bpy.data.materials.new('zach_beard_hair')
     m.use_nodes = True
-    m.blend_method = 'HASHED'
     nt = m.node_tree
-    b = nt.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.03, 0.019, 0.012, 1)
-    b.inputs['Roughness'].default_value = 0.55
-    b.inputs['Sheen Weight'].default_value = 0.4
-    tc = nt.nodes.new('ShaderNodeTexCoord')
-    nz = nt.nodes.new('ShaderNodeTexNoise')
-    nz.inputs['Scale'].default_value = 18.0 + 6 * k       # cm space: strand-sized clumps
-    nz.inputs['Detail'].default_value = 1.0
-    mp = nt.nodes.new('ShaderNodeMapping')
-    mp.inputs['Scale'].default_value = (1.0, 1.0, 0.3)    # stretched along z: hairs grow down
-    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
-    nt.links.new(mp.outputs['Vector'], nz.inputs['Vector'])
-    ramp = nt.nodes.new('ShaderNodeValToRGB')
-    cut = 0.50 + 0.08 * k
-    ramp.color_ramp.elements[0].position = cut
-    ramp.color_ramp.elements[1].position = cut + 0.04
-    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
-    attr = _mask_node(nt)
-    mul = nt.nodes.new('ShaderNodeMath')
-    mul.operation = 'MULTIPLY'
-    nt.links.new(ramp.outputs['Color'], mul.inputs[0])
-    sharp = nt.nodes.new('ShaderNodeMath')
-    sharp.operation = 'POWER'
-    sharp.inputs[1].default_value = 1.0 + 0.5 * k
-    nt.links.new(attr.outputs['Color'], sharp.inputs[0])
-    nt.links.new(sharp.outputs[0], mul.inputs[1])
-    nt.links.new(mul.outputs[0], b.inputs['Alpha'])
-    # strand colour and relief: dark roots, brown tips catching the light
-    st = nt.nodes.new('ShaderNodeTexNoise')
-    st.inputs['Scale'].default_value = 70.0
-    st.inputs['Detail'].default_value = 2.0
-    nt.links.new(mp.outputs['Vector'], st.inputs['Vector'])
-    cr = nt.nodes.new('ShaderNodeValToRGB')
-    cr.color_ramp.elements[0].color = (0.008, 0.006, 0.004, 1)
-    cr.color_ramp.elements[1].color = (0.075, 0.047, 0.028, 1)
-    cr.color_ramp.elements[0].position = 0.3
-    cr.color_ramp.elements[1].position = 0.75
-    nt.links.new(st.outputs['Fac'], cr.inputs['Fac'])
-    nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
-    bu = nt.nodes.new('ShaderNodeBump')
-    bu.inputs['Strength'].default_value = 0.35
-    nt.links.new(st.outputs['Fac'], bu.inputs['Height'])
-    nt.links.new(bu.outputs['Normal'], b.inputs['Normal'])
-    b.inputs['Roughness'].default_value = 0.42
+    for nd in list(nt.nodes):
+        nt.nodes.remove(nd)
+    out = nt.nodes.new('ShaderNodeOutputMaterial')
+    h = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
+    h.parametrization = 'MELANIN'
+    h.inputs['Melanin'].default_value = 0.975          # very dark brown, as in his photos
+    h.inputs['Melanin Redness'].default_value = 0.32
+    h.inputs['Roughness'].default_value = 0.38
+    h.inputs['Radial Roughness'].default_value = 0.45
+    h.inputs['Coat'].default_value = 0.05
+    h.inputs['Random Color'].default_value = 0.12
+    h.inputs['Random Roughness'].default_value = 0.2
+    nt.links.new(h.outputs[0], out.inputs['Surface'])
     return m
 
 
