@@ -1,40 +1,30 @@
 {
- "t": 1797671552.9695532,
+ "t": 1797682605.0781689,
  "events": [
   {
-   "topic": "India vs Sri Lanka",
-   "event": "Third ODI series decider in Ahmedabad",
+   "topic": "Ann Ross",
+   "event": "Celebration of life for Ann Ross, 2 p.m.",
    "date": "2026-12-19"
   },
   {
    "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch with double catch attempt",
+   "event": "Starship Flight 16 launch, as early as Sunday",
    "date": "2026-12-20"
   },
   {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy appeal",
+   "event": "Paris court verdict in Sarkozy Libya appeal",
    "date": "2026-12-21"
   },
   {
    "topic": "Anthropic Nasdaq-100",
-   "event": "Anthropic joins Nasdaq-100 index",
+   "event": "Anthropic joins the Nasdaq-100 index",
    "date": "2026-12-21"
   },
   {
    "topic": "Binance USDC contracts",
-   "event": "Binance USDC-settled gold and silver contracts go live",
+   "event": "First USDC-settled traditional asset contracts go live",
    "date": "2026-12-21"
-  },
-  {
-   "topic": "Kerry Willis memorial",
-   "event": "Memorial service for Dr. Kerry Willis, Morehead City",
-   "date": "2026-12-23"
-  },
-  {
-   "topic": "Buddy horror film",
-   "event": "Buddy exclusive Shudder release",
-   "date": "2027-01-01"
   }
  ]
 }
