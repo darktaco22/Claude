@@ -6177,7 +6177,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     only in its first 6h. Members are kept 48h, as before.
 - $ impact: none (no real buys outside NIO; links only feed shadows under GATE).
 
-## 12-19 lab 05:03 (05:13): sweep news check searches multi-word symbols (kept); WIF acronym false link fixed
+## 12-19 lab 05:03 (05:14): sweep news check searches multi-word symbols (kept); WIF acronym false link fixed
 - Since the 02:03 lab: 27 sweep links, 6 of them kept by the 6h link memory (SNAI, e/opt, RATTLESNAKE, SANTA, SAFEMARS, vibe), and 15 missed
   coins. Replay today ($50 each, tracker's new runner list): theme gate -$5.71 vs no gate -$3.34.
 - Biggest new miss: TikTok US +496% / +642%, named 'TikTok | Official Team', with no site and no launch post.
