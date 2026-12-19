@@ -114,7 +114,9 @@ LINES = [
     ('k2', 'Just by thinking about it.',
      'Just by thinking about it.', 0.6),
     ('k3', "Three days later, it's made him over eighty thousand dollars.",
-     "3 days later, it's made him over $80,000.", 2.0),
+     "3 days later, it's made him over $80,000.", 1.2),
+    ('k4', 'Holy shit.',
+     'Holy shit.', 1.6),            # Zach's reaction: eyebrows up, eyes glow, a speech bubble pops beside him
     ('q1', 'Now he hosts a live show from bed.',
      'Now he hosts a live show from bed.', 0.4),
     ('q1b', 'Hundreds of people tune in.',

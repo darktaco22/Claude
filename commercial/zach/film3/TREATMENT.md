@@ -67,3 +67,13 @@ lab, kitchen, street, coin city and race are not used.
 
 Inside scenes, cuts are motivated by moves: push-ins on the big lines, low hero angles, over-the-shoulder at the
 booth, a crane up at the end. All shots are planned with `cine.py`.
+
+## The "Holy shit" beat (user, 2026-12-19)
+After "3 days later, it's made him over $80,000", the narrator says "Holy shit." The picture plays it as Zach's
+reaction:
+- a hard cut to a close-up of him at the launch pad;
+- his eyebrows go up and his eyes glow, with a bass hit;
+- a comic-style speech bubble pops beside his head reading "Holy shit."
+
+It's the narrator's voice, not a voice made up for Zach.
+
