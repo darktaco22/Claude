@@ -1,25 +1,25 @@
 {
- "t": 1797693910,
+ "t": 1797694921,
  "market": {
   "BTC": {
-   "px": 47322.0,
-   "prev": 45113.0,
+   "px": 47359.0,
+   "prev": 44924.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1609,
+   "vs_support": 0.1618,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1563.48,
-   "prev": 1474.8,
+   "px": 1563.6,
+   "prev": 1473.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.425,
-   "prev": 56.025,
-   "funding": 8.08,
+   "px": 60.37,
+   "prev": 55.843,
+   "funding": 6.94,
    "support": 51.969,
-   "vs_support": 0.1627,
+   "vs_support": 0.1617,
    "next": 51.969
   },
   "fng": 12,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.951 (BTC $47,322 vs realized $49,774)"
+   "MVRV 0.951 (BTC $47,359 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.1%/yr"
+   "SOL funding +6.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,16 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.42 vs support $51.97 (+16.3%)"
+   "SOL $60.37 vs support $51.97 (+16.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,322.00 vs support $40,761.75 (+16.1%)"
+   "BTC $47,359.00 vs support $40,761.75 (+16.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop"
+  ],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts",
    "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
@@ -66,32 +68,13 @@
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
    "google news: Ethereum jumps 8.68% to above $1,560 as crypto rebounds from selloff",
-   "google news: Crypto market shows signs of recovery as Ethereum and Solana outpace Bitcoin"
+   "google news: Bitcoin price flashes a recovery signal, but investors aren't buying it"
   ],
   "Bottom talk": [
-   "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?",
-   "google news: The Fed Is Fighting the Wrong Inflation: Why Bitcoin Enters 2027 Oversold"
+   "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?"
   ]
  },
  "history": [
-  {
-   "t": 1797132785,
-   "mvrv": 0.942,
-   "btc": 48097.0,
-   "sol": 57.741,
-   "fund_btc": 10.67,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797133766,
    "mvrv": 0.94,
@@ -5307,6 +5290,25 @@
     "Dip buying": 1,
     "Short squeeze / relief": 3,
     "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797694921,
+   "mvrv": 0.951,
+   "btc": 47359.0,
+   "sol": 60.37,
+   "fund_btc": 10.95,
+   "fund_sol": 6.94,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
    }
   }
  ]
