@@ -9,7 +9,7 @@ new places, new people, no chapter cards (transitions happen in camera).
 Facts come from ../RESEARCH.md. Jokes land on ALS, medical bills, crypto, robots and the absurd scale of it all,
 never on Zach. His wife is never named and is seen only from behind; his kids are not in it. No dates or place names are
 spoken (the user, 2026-12-19: they read like a documentary and invite title cards); transitions stay in camera.
-"Cyborg" is used twice only (o3, s4). Swearing is rare and deadpan, spread out (r5, f2, k4); the ending is three dry lines, so each one lands as a surprise.
+"Cyborg" is used twice only (o3, s4). Swearing is rare and deadpan, spread out (r5, f2, k4); the ending calls back the cold open: "He's technically a fucking cyborg." (the user's line), so each one lands as a surprise.
 Each line: (id, spoken, caption, beat seconds after). Pronunciation: A-L-S spelled out in the spoken text (a bare "ALS." is read "alls"), "Rollinn" for Rollin'.
 """
 import os
@@ -117,8 +117,8 @@ LINES = [
      'Next up: driving his wheelchair with his mind.', 1.0),
     ('n2', 'Dead Man Rollinn.',
      "Dead Man Rollin'.", 0.9),
-    ('n3', 'The dead part is still pending.',
-     'The dead part is still pending.', 2.6),
+    ('n3', "He's technically a fucking cyborg.",
+     "He's technically a fucking cyborg.", 2.6),
 ]
 
 def check_pronunciation(tok):
