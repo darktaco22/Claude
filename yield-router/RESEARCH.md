@@ -6128,7 +6128,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Measure: missed rows whose mint was linked < 6h before should drop to 0; count 'kept from' links and their shadow results.
   Review 12-21. Live from the next relaunch (~02:28).
 
-## 12-19 cycle 03:33 (03:38): runner waves count 24h instead of 12h; carry-book switch rule checked, no change
+## 12-19 cycle 03:33 (03:37): runner waves count 24h instead of 12h; carry-book switch rule checked, no change
 - Trades since 00:33: NIO sold at its 12h limit 02:53, -$4.58 (test account -$59.62 at 50% size; it is at $1,027.42, +2.7%). Main
   account $933.98 since the reset, 0 open. Crowd phases unchanged (birth 36 / 42% won, rising 14 / 36%, crowd 19 / 21%, late 7 / 57%).
   Segment rules unchanged (small: pullback 10% -0.1 (+0.1 / -0.3); mid: 'buy 20% under the peak' +0.5 (+3.3 / -2.2) kept over
