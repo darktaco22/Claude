@@ -1,15 +1,20 @@
 {
- "t": 1797637409.175792,
+ "t": 1797649119.9259825,
  "events": [
+  {
+   "topic": "Starship Flight 16",
+   "event": "Starship Flight 16 launch, possible double catch attempt",
+   "date": "2026-12-20"
+  },
   {
    "topic": "Anthropic Nasdaq-100",
    "event": "Anthropic joins the Nasdaq-100 index",
    "date": "2026-12-21"
   },
   {
-   "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch and double catch attempt",
-   "date": "2026-12-20"
+   "topic": "Sarkozy Libya appeal",
+   "event": "Paris court verdict in Sarkozy's Libya appeal",
+   "date": "2026-12-21"
   },
   {
    "topic": "Binance USDC contracts",
@@ -17,18 +22,23 @@
    "date": "2026-12-21"
   },
   {
-   "topic": "Kerry Willis memorial",
-   "event": "Memorial service for Dr. Kerry Willis at Glad Tidings Church",
-   "date": "2026-12-23"
-  },
-  {
-   "topic": "HBO Harry Potter series",
+   "topic": "Harry Potter HBO",
    "event": "HBO Harry Potter series premieres with two episodes",
    "date": "2026-12-25"
   },
   {
+   "topic": "Binance EU accounts",
+   "event": "Binance accounts close in France, Spain, Italy, Poland",
+   "date": "2026-12-31"
+  },
+  {
+   "topic": "DC projects commission",
+   "event": "Commission hearing on Trump's DC projects",
+   "date": "2026-12-31"
+  },
+  {
    "topic": "Buddy Shudder release",
-   "event": "'Buddy' gets exclusive Shudder release",
+   "event": "'Buddy' exclusive Shudder release",
    "date": "2027-01-01"
   }
  ]
