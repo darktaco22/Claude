@@ -1,65 +1,22 @@
 {
- "t": 1797709088,
+ "t": 1797710069,
  "market": {
-  "BTC": {
-   "px": 47033.0,
-   "prev": 45686.0,
-   "funding": 10.95,
-   "support": 40761.75,
-   "vs_support": 0.1539,
-   "next": 40761.75
-  },
-  "ETH": {
-   "px": 1549.5,
-   "prev": 1501.4,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 59.977,
-   "prev": 57.908,
-   "funding": 7.61,
-   "support": 51.969,
-   "vs_support": 0.1541,
-   "next": 51.969
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49774,
-  "realized_date": "2026-12-18",
-  "mvrv": 0.945
+  "realized_date": "2026-12-18"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.945 (BTC $47,033 vs realized $49,774)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +7.6%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.98 vs support $51.97 (+15.4%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $47,033.00 vs support $40,761.75 (+15.4%)"
   ]
  },
  "news": {
   "Fed pivot": [
    "google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum"
   ],
-  "Inflation cooling": [
-   "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
    "google news: Bitcoin tops $47,000 as rally wipes out $313 million in bitcoin and ether shorts"
@@ -70,29 +27,12 @@
   "Short squeeze / relief": [
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough"
+   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
+   "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797147733,
-   "mvrv": 0.952,
-   "btc": 48570.0,
-   "sol": 58.209,
-   "fund_btc": 9.33,
-   "fund_sol": 4.89,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797148663,
    "mvrv": 0.953,
@@ -5322,6 +5262,22 @@
     "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797710069,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
