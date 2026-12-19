@@ -551,7 +551,7 @@ def glow_eyes(a, keys, color=(1.0, 0.92, 0.75), size=0.0135):
     nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs['Surface'])
     for f, s in keys:
-        em.inputs['Strength'].default_value = s * 40
+        em.inputs['Strength'].default_value = s * 9
         em.inputs['Strength'].keyframe_insert('default_value', frame=f)
         mix.inputs['Fac'].default_value = 1.0 if s > 0 else 0.0
         mix.inputs['Fac'].keyframe_insert('default_value', frame=f)
@@ -567,7 +567,7 @@ def glow_eyes(a, keys, color=(1.0, 0.92, 0.75), size=0.0135):
         lt = point(f'{a.name}_eyelight{side}', e + fwd * 0.04, 0.0, color, 0.01)
         bone_parent(lt, a.rig, bone, Matrix.Translation(e + fwd * 0.04))
         for f, s in keys:
-            lt.data.energy = 2.5 * s
+            lt.data.energy = 0.35 * s
             lt.data.keyframe_insert('energy', frame=f)
         lights.append(lt)
     return m

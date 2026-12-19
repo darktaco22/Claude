@@ -11,6 +11,7 @@ BED_TOP = 0.62
 
 def build():
     C.world_color((0.9, 0.9, 1.0), 0.06)
+    bpy.context.scene.view_settings.exposure = -0.8
     C.room('bed', 5.5, 5.5, 2.7, C.mat('bed_wall', (0.42, 0.47, 0.52), 0.85), C.mat('bed_floor', (0.38, 0.27, 0.18), 0.45),
            C.mat('bed_ceil', (0.9, 0.9, 0.9), 0.9))
     C.plane('bed_window', 1.6, 1.3, (2.74, 0.2, 1.5), C.mat('b_win', emit=(1, 0.97, 0.92), emit_strength=1.4), rot=(90, 0, -90))
@@ -23,7 +24,7 @@ def build():
                   rot=(-40, 0, 0))
     C.box('pillow_l', (0.6, 0.3, 0.16), (-0.48, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('pillow_r', (0.6, 0.3, 0.16), (0.5, 0.85, BED_TOP + 0.12), C.mat('pillow', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
-    C.box('blanket', (1.7, 1.3, 0.34), (0, -0.62, BED_TOP + 0.14), C.mat('blanket', (0.2, 0.3, 0.45), 0.95), bevel=0.08)
+    C.box('blanket', (1.7, 1.3, 0.34), (0, -0.62, BED_TOP + 0.14), C.mat('blanket', (0.1, 0.15, 0.28), 0.95), bevel=0.08)
     for aid, loc, rz in (('ClassicNightstand_01', (1.25, 0.8, 0), 180), ('potted_plant_02', (-2.4, 2.3, 0), 0)):
         try:
             C.ph(aid, loc, rot_z=rz)
@@ -91,12 +92,12 @@ def build():
     actors = {'zach': z}
     specs = {
         'r1': dict(subject='zach', look_at=tuple(zach_eye + Vector((0, 0, -0.08))), cam_at=tuple(scr_c + to * 0.03),
-                   lens=24, frame=(0, 0.15), fstop=5.6, focus=(zach_eye - scr_c).length, ignore=('bphone', 'bphone_scr', 'ring_light'),
+                   lens=42, frame=(0, 0.1), fstop=5.6, focus=(zach_eye - scr_c).length, ignore=('bphone', 'bphone_scr', 'ring_light'),
                    light_at=(0, 0.05, BED_TOP)),
         'r2': dict(subject='zach', size='WS', angle=84, bearing=0, lens=20, frame=(0, 0), move='crane', amount=4, fstop=8.0,
                    scale=0.9, light_at=(0, 0.05, BED_TOP)),
-        'r3': dict(subject='zach', look_at=tuple(zach_eye), cam_at=tuple(scr_c - to * 0.6 + Vector((0.12, 0, 0.1))),
-                   cam_at1=tuple(scr_c - to * 0.5 + Vector((0.1, 0, 0.08))), lens=45, frame=(0.1, 0.1), fstop=2.8,
+        'r3': dict(subject='zach', look_at=tuple(zach_eye), cam_at=tuple(scr_c - to * 0.45 + Vector((0.42, 0, 0.06))),
+                   cam_at1=tuple(scr_c - to * 0.38 + Vector((0.38, 0, 0.05))), lens=40, frame=(-0.15, 0.1), fstop=2.8,
                    focus=(zach_eye - scr_c).length + 0.55, light_at=(0, 0.05, BED_TOP),
                    ignore=('bphone', 'bphone_scr', 'ring_light', 'tripod_post')),
     }

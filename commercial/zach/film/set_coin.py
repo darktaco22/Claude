@@ -57,19 +57,19 @@ def build():
     C.disc('coin_back', 1.19, (0, 0.081, 0), face, rot=(-90, 0, 180)).parent = coin
     coin['cine_ignore'] = True
     c0 = sh['n2']['f0']
-    for f, zc, rz in ((1, -1.5, 0), (c0, -1.5, 0), (c0 + 30, 2.9, 20), (sh['n5']['f1'], 3.1, 70)):
+    for f, zc, rz in ((1, -1.5, 0), (c0, -1.5, 0), (c0 + 30, 2.9, 20), (sh['n4']['f0'], 3.1, 45), (sh['n4']['f0'] + 16, 6.5, 70), (sh['n5']['f1'], 7.0, 90)):
         coin.location = (0, 4.5, zc)
         coin.rotation_euler = (0, 0, math.radians(rz))
         coin.keyframe_insert('location', frame=f)
         coin.keyframe_insert('rotation_euler', frame=f)
     C.point('coin_light', (0, 3.6, 2.6), 0.0, (1.0, 0.75, 0.3), 0.5)
     cl = bpy.data.objects['coin_light']
-    for f, e in ((c0, 0), (c0 + 30, 300), (sh['n5']['f1'], 300)):
+    for f, e in ((c0, 0), (c0 + 30, 300), (sh['n4']['f0'], 300), (sh['n4']['f0'] + 16, 0)):
         cl.data.energy = e
         cl.data.keyframe_insert('energy', frame=f)
 
     # 400 followers: glowing silhouettes popping in behind him, back rows first
-    holo = C.mat('holo', (0.05, 0.3, 0.5), 0.4, emit=(0.15, 0.65, 1.0), emit_strength=0.9)
+    holo = C.mat('holo', (0.02, 0.08, 0.15), 0.4, emit=(0.1, 0.5, 1.0), emit_strength=0.35)
     bases = []
     for av in ('Male_Adult_01', 'Female_Adult_01', 'Male_Adult_09', 'Female_Adult_02'):
         try:

@@ -240,3 +240,24 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   pivots it on the crown centre and drops it over the eyes. Stuck-on logos need their own shrinkwrap to the crown.
 - Debug fit in the rest pose with orthographic side and front renders (`ortho_scale` 0.36). That beats guessing from
   posed close-ups.
+
+## Zach film: building 11 sets from one EDL (`commercial/zach/film/`)
+- One `.blend` per set holding only its shots on the global timeline (`build.py <set>`); `render_all.sh` renders
+  them in order and skips frames whose PNG is newer than the set's `.blend`, so a rebuilt set re-renders by itself.
+- **Bone-parented props: set the parent inverse yourself.** Assigning `matrix_world` after parenting to a bone put
+  the glowing-eye spheres at the world origin. Bone parenting is relative to the bone's TAIL:
+  `matrix_parent_inverse = (rig.matrix_world @ pb.matrix @ Translation((0, bone.length, 0))).inverted()`, then
+  `matrix_basis = wanted_world` (`common.bone_parent`). Rocketbox eyes: the cornea is ~1.9 cm in front of the eye bone.
+- **Lights are visible to the camera in 4.2** (an area light showed as a white bar): `visible_camera = False` on
+  every light before saving.
+- A plane on a +Y wall must be rotated (90, 0, 0) to face into the room; (90, 0, 180) shows its back, i.e. mirrored
+  text ("X TAKEOVER" read backwards). Check every sign and screen in the animatic.
+- Interiors lit with room panels + a per-shot light rig + a visible window blew out at the first try (-2 EV was still
+  bright). Start interiors at world 0.1, panels ~60 W, rig power ~0.1 and judge from a 50 % / 8-sample still.
+- Cost at 720x1280: 24 samples 45 s/frame, 12 samples + adaptive 0.05 + bounces 4/2/2 22 s/frame with no visible loss
+  after OIDN. Real strand hair (150k beard strands) was only ~4 s of that.
+- Low-angle CUs keep the eyes under a cap brim visible; at eye level with the head tipped down the brim hides them.
+- Over-the-shoulder in a small room: the solver pushes the camera through the wall or into the near head; place
+  those cameras by hand (`cam_at`) behind the shoulder. A phone-screen insert is more reliable as a 2D overlay in post.
+- Fog-glow bloom (compositor, threshold 6) sells glowing eyes, but the emitter must stay small (strength ~9) or the
+  bloom swallows the face.

@@ -116,9 +116,37 @@ def label(im, text, col=(255, 255, 255), bg=(0, 0, 0, 170), y=170, size=58):
     d.text((W / 2, y), text, font=f, fill=col, anchor='mm')
 
 
+_EDIT = None
+
+
+def phone_insert(im, f, s):
+    """Her first edit: the phone screen, full frame, over the blurred room (a 2D insert, as in the reels)."""
+    global _EDIT
+    if _EDIT is None:
+        _EDIT = Image.open(f'{ZW}/tex/phone_edit.png').convert('RGB')
+    bg = im.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.55))
+    im.paste(bg)
+    u = min(1.0, (f - s['f0']) / 10)
+    k = 0.9 + 0.08 * (1 - (1 - u) ** 3) + 0.0015 * (f - s['f0'])
+    pw, ph = int(560 * k), int(1213 * k)
+    d = ImageDraw.Draw(im)
+    x0, y0 = (W - pw) // 2, (H - ph) // 2 - 40
+    d.rounded_rectangle((x0 - 18, y0 - 18, x0 + pw + 18, y0 + ph + 18), 64, fill=(12, 12, 14))
+    scr = _EDIT.resize((pw, ph), Image.LANCZOS)
+    mask = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw, ph), 48, fill=255)
+    im.paste(scr, (x0, y0), mask)
+    # a thumb tapping EXPORT near the end
+    if f > s['f1'] - 9:
+        cx, cy = x0 + int(pw * 0.82), y0 + int(ph * 0.09)
+        d.ellipse((cx - 34, cy - 34, cx + 34, cy + 34), outline=(255, 255, 255), width=6)
+
+
 def overlays(im, f):
     s = next(x for x in edl.SHOTS if x['f0'] <= f <= x['f1'])
     sid = s['id']
+    if sid == 'l5':
+        phone_insert(im, f, s)
     if sid == 'r1':
         stream_ui(im, f, s)
     if sid in ('r2', 'r3') and f >= SHOT['r2']['f0'] + 10:
