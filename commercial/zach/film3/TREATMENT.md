@@ -11,8 +11,8 @@ a man cleaning his living room with his thoughts) and its desert, campfire, ston
 shot for "it goes around the world" also stays, because it belongs to that part.
 
 **Everything else is new.**
-- The frame is an over-the-top spy thriller: Zach is "Agent 22", every chapter of his life is a mission, and the
-  narrator treats a robot vacuum like a nuclear launch.
+- The tone is a deadpan action-movie parody. The visuals are spy and heist cinema, and the narrator treats a robot
+  vacuum like a nuclear launch. No dates or places are spoken or shown as titles (the user, 2026-12-19).
 - It looks like a heist or spy movie: teal and orange grading, hard rim light, haze, lens flares and slow push-ins.
 - The script is in `script.py`, voice A, 3:31.
 - The tone is 18+ at the user's request (2026-12-19): swearing and cyborg jokes ("an actual fucking cyborg",
@@ -30,7 +30,7 @@ lab, kitchen, street, coin city and race are not used.
 
 | # | Lines | New set | People | Look |
 |---|-------|---------|--------|------|
-| 1 | o1–o4 | **Briefing room**: a black room with a round holo-table projecting the Earth, then Texas, then Zach | Two agents in tactical vests, seen as silhouettes | Black, cyan hologram, haze |
+| 1 | o1–o4 | **A stranger's hallway**: a man in a bathrobe walks into a room, stops, forgets why. Whip to Zach, perfectly still, while a game, a coin chart and the vacuum all move around him. Push in on "cyborg" | A middle-aged man in a bathrobe (new) | Flat, ordinary light, then Zach's side in hard rim light |
 | 2 | b1–b3 | **The Gulf at Corpus Christi**: a pier at dusk, storm clouds, waves, a pickup by the water | Zach at the end of the pier | Steel blue, lightning |
 | 3 | b4–b5 | **His new house** (modern single-storey San Antonio home, used again in 6 and 9): a reading nook with the eye tracker | Zach | Warm lamp, night |
 | 4 | r1–r4 | **Desert highway at night**: three black SUVs, headlights, dust | Two drivers in black, sunglasses at night | Sodium orange, blue moon |
@@ -44,13 +44,13 @@ lab, kitchen, street, coin city and race are not used.
 | 12 | q1–q2 | **The command bunker**: his bed (white wedge pillow, wood bookcase headboard) at the centre of a ring of giant screens with live chat | Zach | Dark, screen light |
 | 13 | m1–m4 | **The heist**: a blueprint table under a hanging lamp, then a narrow bathroom doorway knocked through in slow motion | A construction crew in hard hats and hi-vis vests | Night, then dust in work lights |
 | 14 | m5 | **The kitchen at 3 a.m.**: his wife from behind, pouring coffee, a clock on the wall | His wife (from behind) | Blue night, one warm light |
-| 15 | n1–n4 | **Open Texas road at sunrise**: Zach in his chair on the centre line, long shadow, crane up | Zach | Gold sunrise |
+| 15 | n1–n4 | **Open road at sunrise**: Zach in his chair on the centre line. A taco truck appears on the horizon; the chair turns and rolls off toward it on its own. Crane up | Zach | Gold sunrise |
 
 ## Transitions: in camera, no title cards
 
 | From → to | Transition |
 |-----------|------------|
-| 1 → 2 | The camera pushes into the hologram of Texas. The holo pixels turn into the rain over the Gulf. |
+| 1 → 2 | Push into Zach's eye; the reflection becomes the storm over the Gulf. |
 | 2 → 3 | A lightning flash whites out the frame, and the white becomes the eye-tracker screen. |
 | 3 → 4 | His phone lights up on the armrest; the camera pushes into the glow, which becomes SUV headlights. |
 | 4 → 5 | An SUV door slams shut across the lens (black). The clean-room doors slide open. |
