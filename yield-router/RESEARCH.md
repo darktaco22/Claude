@@ -6445,3 +6445,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   +$7.48, fast_switch +$5.96, unhedged_multi +$4.95, unhedged +$4.37. BRK.Bx out (0.0x), nothing to take.
 - No code change.
 
+## 12-19 audit 19:48 (19:48 written): clean
+- `python3 audit.py`: no issues. Trader running (chunk bnyb1ix2d since the 19:40 relaunch, $934.45); tracker 19:37 (trader watchdog), success.
+- Code since the 16:48 audit: only that audit's fingerprint change (audit.py). The day's trading changes (outcry rule, carry keep / off-list,
+  COMPANY / filing spam) were reviewed at 13:48 and 16:48. No new code to review.
+- Last 300 events, tracker status.md and the three trader chunks' output since 15:59: no errors, no slow loops. Open: NIO $46.71 (17:27, peak +3.2%,
+  stop -15%) and the test account's copy. $ impact: none.
+
