@@ -6393,3 +6393,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   TikTok US +1,273% news under NEWS_V 12, EDGE +983% quantum, DOOMSDAY, AgenC, SANTA, WHOSRIGHT, BCAT, TOKEN) and 8 missed (80 unique today). All 8 were under $90k,
   most in their first hour; 'The Hero Father' (JOSE +291%) has one Daily Mail story ('hero father dies shielding his son'), and one article is too thin for a link rule.
   Replay today: theme gate +$28.55, no gate +$73.76 (the tracker's runner list changed since 14:03). Crowd phases unchanged (no new trades).
+
+## 12-19 audit 16:48 (16:50 written): clean; news-rules lock covers COMPANY and CT_LINGO
+- `python3 audit.py`: no issues. Trader running (PID 4678, chunk btxfyaadn); tracker last ran 16:38 (success), no dispatch needed.
+- Code since the 13:48 audit: only lab 14:03 (d952764: COMPANY regex, filing / options-chain spam, NEWS_V 12). Read the diff: the COMPANY check
+  sits only on the full-name text path (`not strict and not COMPANY.search(q)`), the spam terms are anchored (`\bform 4\b`, `\bsec filings?\b`),
+  NEWS_V was bumped for a tightening as the rule says. No bug.
+- Gap fixed: the news-rules fingerprint (audit.py) hashed news_hits, _outcry_story and the OUTCRY patterns but not the module-level COMPANY
+  regex or the CT_LINGO set that news_hits reads, so a later edit to either would change the rules unflagged. Both added; relocked at v12
+  (0b5af1066fa32254). Test: before the relock the audit flagged the changed hash (MED); a copy with 'bank' added to COMPANY gives a different
+  hash (flagged). No rule changed, so NEWS_V stays 12; audit.py runs as a subprocess, so no trader restart.
+- Last 300 events and tracker status.md: no errors. $ impact: none.
+
