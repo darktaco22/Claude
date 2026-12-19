@@ -297,9 +297,11 @@ def news_rules():
     try:
         import ast, hashlib
         src = open(os.path.join(HERE, 'live_paper.py')).read(); tree = ast.parse(src)
-        f = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'news_hits')
+        # audit 12-19 13:48: news_hits calls _outcry_story (cycle 12:33) and the OUTCRY patterns; a change there changes the rules too
+        f = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('news_hits', '_outcry_story')
+             or isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') in ('OUTCRY', 'OUTCRY_HARM', 'OUTCRY_SPAM')]
         nv = next(n.value.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'NEWS_V')
-        sha = hashlib.sha1(ast.dump(f).encode()).hexdigest()[:16]
+        sha = hashlib.sha1(''.join(ast.dump(n) for n in f).encode()).hexdigest()[:16]
         if '--lock-news' in sys.argv:
             json.dump(dict(nv=nv, sha=sha), open(os.path.join(HERE, 'news_rules.lock'), 'w')); print(f'news rules locked: v{nv} {sha}'); return
         lk = json.load(open(os.path.join(HERE, 'news_rules.lock')))

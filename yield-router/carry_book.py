@@ -174,7 +174,7 @@ def run(state, lend_apy):
         B['val'] = v
         notes.append(f"[carry] into {best['name']} LP + hedge: expected {best['net']:.0%} APR (fees {best['fee_apr']:.0%}, funding "
                      f"{best['funding']:+.0%}, hedging loss -{best['hedge_loss']:.0%})")
-    elif not best and h:
+    elif not best and h and cur_net < 3 * lend_apy:   # audit 12-19 13:48: not out of a held off-list pool that still pays 3x lending
         B['val'] *= 1 - POOL_COST - 2 * TAKER
         notes.append(f"[carry] left {h['name']}: nothing pays 3x lending, back to USDC lending"); B['hold'] = h = None
     B['last_ret'] = (B['val'] / v0 - 1) if hours else None    # the plan's reserves earn this (plan_engine.carry_return)

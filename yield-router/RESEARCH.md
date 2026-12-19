@@ -6348,3 +6348,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   the list as -100% and forced the move. ANT-SOL still paid ~79% fee APR, so the move would take ~5 days to repay against the 2-day rule. Fix: candidates(keep=held
   pool) keeps it on the list marked off_list (never entered, not in the top-5 table); a held pool under $150k is still left. Dry run: pre-12:38 state keeps ANT-SOL
   ($1,079.27); today's state stays in SOL-HYPE (no move back). The operator and experiments are unchanged (they already use held_cand).
+
+## 12-19 audit 13:48 (13:50 written): one MED (news rules lock), one carry-book edge case; no money lost
+- audit.py: MED 'news_hits changed but NEWS_V is still 11', caused by the cycle 12:33 outcry rule. That change only ADDS links (an outcry name that failed before can now
+  link), so links saved under v11 are still valid and NEWS_V stays 11 (bump only when the rules tighten). Relocked. Root-cause gap: the lock fingerprinted news_hits
+  alone, so a later change to _outcry_story or the OUTCRY patterns would have gone unnoticed; the fingerprint now covers news_hits, _outcry_story, OUTCRY,
+  OUTCRY_HARM and OUTCRY_SPAM.
+- Code review of the last 24h. Everything up to 10:49 was reviewed at 07:48 and 10:48. The 12:42 outcry rule: one extra Google News call per outcry name per hour,
+  cached; errors return 'no story' and the old checks decide, so it is fine. The 12:47 carry keep: one edge case. 'Nothing pays 3x lending' looked only at
+  on-list pools, so a held off-list pool still paying >= 3x lending would have been left (pool cost + 2 taker, ~$2.6). Fixed: the book leaves only if the held pool
+  also pays under 3x lending. Dry runs: pre-12:38 state keeps ANT-SOL at lending 4% and 20%, leaves at 30% (nothing pays 3x); today's state stays in SOL-HYPE.
+- Last 300 trader events, the trader output and status.md: no errors. Trader running (new chunk 12:41); tracker last run 12:38 (success). No watchdog action.
+- Noted for the 14:03 lab, not money (GATE keeps it shadow-only): STARBUCKS +784% linked at 13:17 on 'Starbucks Corporation' stock headlines through the
+  full-name text path (made for a person's name) and became coin of the day for 48h; a company-name suffix there looks like a false link.
