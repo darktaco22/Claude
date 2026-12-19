@@ -6038,3 +6038,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (22:00 status, today): operator (all) +$7.95, carry book -$6.12 (switched into SKHY-USDC, 133% expected APR), coin books
   +$6.58: about +$8.41 vs $1 / $50. trend_lp +$88.93 and attention LP ANT +$82.21 on the Anthropic token's run.
   - Both 5-min farms are day-locked in cash since the afternoon; SOL-USDC is the only legit pool over 1.5x its 24h fee pace now.
+
+## 12-19 cycle 00:33 (00:37): no change; not enough evidence
+- Trades since 21:33: none. NIO (bought 12-18 14:53) open at -5.9%; it reaches its 12h limit at 02:53. Main $935.66 (-$64.34 since
+  the 12-11 reset); test account $1,049.67 (+5.0%).
+- Watchdogs: the trader was relaunched after the 22:48 container restart. The 00:00 tracker run was dispatched by hand at 75 min
+  (the trader's own 10-min check would have fired at about 00:02) and completed with success.
+- Runners since 21:33: 33 linked, 18 logged missed.
+  - Missed with a story behind them:
+    - Russia Allows BTC +1,430%: 'RUSSIA OPENS THE DOOR TO BITCOIN!'. An earlier copy with the same profile linked to 'bitcoin' at 20:08;
+      this copy got None on both draws, with 'bitcoin' #3 in the topics. Linker draw noise on a copy, not a missing topic.
+    - Polly +686%: its site is an Express article ('London Aquarium's oldest penguin dies aged 31'). A news-article site is the 2nd case
+      after MarinCoin (lab 17:03), still too rare to build for.
+    - The Swiftie Era +868%: no trending topic for Taylor Swift.
+  - The rest are self-contained memes: FROG x2 (+2,046% / +1,015%), The Grotlings, BBP, TRD (linked 21:52, then logged again), Project 1B,
+    KING, Barreleye Fish (@pubity, 890 views), Dou Dou, Jimmy Rustles, RageBait, Solana Angels, pode, Sloty, Popcat.
+- Crowd phases unchanged: birth 36 trades -$83.65 (42% won), rising 14 -$27.80 (36%), crowd 19 -$127.95 (21%), late 7 +$11.18 (57%).
+- Exit segments unchanged: small 'pullback 10%' -0.1% (+0.1 / -0.3) vs the plan's 'buy 20% under the peak' -0.7% (+1.5 / -2.9); mid
+  'trail 10%' +0.8% (+4.3 / -2.7) vs the plan's +0.5% (+3.3 / -2.2). Neither is better in both halves.
+- Long-term, 12-18 final (book ledger): operator (all) +$8, carry book -$6 (switch into SKHY-USDC), coin books +$7 -> about +$9 vs
+  $1 / $50.
+  - trend_lp +$89 and attention LP ANT +$82 on the Anthropic token's run; runner book -$57 (ASSTRA gap through its stop, 21:33 notes).
+  - Operator $863.15: attention farm $638.98 in lending, hedged ANT-SOL (+2.2%) and MET-SOL (+0.2%), lead story 'anthropic' -> ANT-SOL.
+  - Berkshire: the BRK.Bx LP stays out (lending), pool trading 0.0x. SOL $57.87, SOL pool 1.9x.
