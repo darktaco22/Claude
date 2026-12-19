@@ -61,7 +61,7 @@ _CUTS = [
     ('g4', 'gamer', 67.25, '(slow-mo: the kid spikes his controller; it bursts into pieces at the lens -> BLACK)'),
     # the car factory: an elevator, an assembly line, a tiny vacuum booth (factory look)
     ('a1', 'factory', 68.10, 'He visits a car factory. (freight elevator doors part on the line)'),
-    ('a2', 'factory', 70.05, 'He skips a billion dollars of robots. (welding arms turn to watch him go by)'),
+    ('a2', 'factory', 70.05, 'He skips a billion dollars of robots. (mechs, a walking car, robot dogs, drones: CONNECT? on every side)'),
     ('a3', 'factory', 72.50, 'And goes straight to the vacuum booth. (a folding table, one vacuum, two staff)'),
     ('a4', 'factory', 74.70, 'One question. (standoff push-in)'),
     ('a5', 'factory', 76.10, '"Can I use my own Neuralink to control your robotic vacuum cleaner?" (OTS onto the staff)'),

@@ -564,3 +564,131 @@ def robot_arm(name, loc, heading, color=(0.9, 0.38, 0.03)):
     for o in [root] + list(root.children_recursive):
         o['cine_ignore'] = True
     return tur, tip
+
+
+# ---------------------------------------------------------------- the factory's showroom of absurd machines (original)
+def _face(root, loc, heading):
+    root.location = loc
+    root.rotation_euler = (0, 0, math.radians(180 - heading))      # front is local -Y, like the people
+
+
+def mech(name, loc, heading, accent=(0.95, 0.45, 0.05), eye=(0.2, 0.9, 1.0)):
+    """A 6 m industrial mech, front -Y. Returns (root, head_pivot, core_emission_socket)."""
+    body = C.mat(f'{name}_body', (0.13, 0.14, 0.16), 0.35, metal=0.7)
+    acc = C.mat(f'{name}_acc', accent, 0.4, coat=0.4)
+    dark = C.mat('mech_dark', (0.03, 0.03, 0.035), 0.5)
+    root = C.link(bpy.data.objects.new(name, None))
+    parts = []
+    for sx in (-0.75, 0.75):
+        parts += [C.box(f'{name}_foot{sx}', (0.95, 1.5, 0.35), (sx, -0.15, 0.18), dark, bevel=0.08),
+                  C.box(f'{name}_shin{sx}', (0.6, 0.7, 1.6), (sx, 0, 1.15), body, bevel=0.1),
+                  C.box(f'{name}_shinplate{sx}', (0.5, 0.12, 1.1), (sx, -0.38, 1.2), acc, bevel=0.04),
+                  C.sphere(f'{name}_knee{sx}', 0.36, (sx, -0.05, 2.0), dark),
+                  C.box(f'{name}_thigh{sx}', (0.62, 0.7, 1.3), (sx, 0.05, 2.7), body, bevel=0.1)]
+    parts += [C.box(f'{name}_pelvis', (2.0, 1.1, 0.6), (0, 0.05, 3.45), dark, bevel=0.1),
+              C.box(f'{name}_torso', (2.6, 1.6, 1.7), (0, 0.05, 4.5), body, bevel=0.25),
+              C.box(f'{name}_chestplate', (1.6, 0.15, 0.9), (0, -0.78, 4.65), acc, bevel=0.06)]
+    core_m = emis(f'{name}_core', eye, 6.0)
+    parts.append(C.cyl(f'{name}_core', 0.28, 0.08, (0, -0.86, 4.6), core_m, rot=(90, 0, 0), verts=24))
+    for sx in (-1, 1):
+        parts += [C.box(f'{name}_pauldron{sx}', (1.0, 1.25, 0.65), (sx * 1.65, 0.05, 5.15), acc, bevel=0.18),
+                  C.box(f'{name}_upperarm{sx}', (0.55, 0.55, 1.4), (sx * 1.7, 0.05, 4.15), body, bevel=0.08),
+                  C.cyl(f'{name}_cannon{sx}', 0.3, 1.6, (sx * 1.7, -0.55, 3.25), dark, rot=(90, 0, 0), verts=16),
+                  C.cyl(f'{name}_muzzle{sx}', 0.18, 0.05, (sx * 1.7, -1.36, 3.25), emis(f'{name}_muz', eye, 4.0), rot=(90, 0, 0),
+                        verts=16)]
+    for p in parts:
+        p.parent = root
+    head = C.link(bpy.data.objects.new(f'{name}_head', None))
+    head.parent = root
+    head.location = (0, 0, 5.45)
+    for p in (C.box(f'{name}_skull', (0.85, 0.85, 0.6), (0, 0, 0.32), body, bevel=0.12),
+              C.box(f'{name}_visor', (0.72, 0.06, 0.14), (0, -0.43, 0.36), emis(f'{name}_eye', eye, 12.0)),
+              C.cyl(f'{name}_antenna', 0.02, 0.6, (0.3, 0.15, 0.9), dark, verts=8)):
+        p.parent = head
+    _face(root, loc, heading)
+    for o in [root] + list(root.children_recursive):
+        o['cine_ignore'] = True
+    return root, head, core_m.node_tree.nodes['Emission'].inputs['Strength']
+
+
+def robodog(name, color=(0.85, 0.85, 0.82)):
+    """A quadruped robot about knee height, front -Y. Returns (root, [hip pivots FL, FR, BL, BR])."""
+    shell_m = C.mat(f'{name}_shell', color, 0.35, coat=0.6)
+    dark = C.mat('dog_dark', (0.03, 0.03, 0.035), 0.5)
+    root = C.link(bpy.data.objects.new(name, None))
+    for p in (C.box(f'{name}_body', (0.3, 0.7, 0.2), (0, 0, 0.5), shell_m, bevel=0.06),
+              C.box(f'{name}_head', (0.22, 0.24, 0.16), (0, -0.44, 0.58), shell_m, bevel=0.05),
+              C.box(f'{name}_eyes', (0.18, 0.02, 0.04), (0, -0.565, 0.6), emis('dog_eye', (0.2, 0.9, 1.0), 10.0)),
+              C.cyl(f'{name}_tail', 0.012, 0.25, (0, 0.4, 0.68), dark, rot=(-30, 0, 0), verts=8)):
+        p.parent = root
+    hips = []
+    for sy in (-0.26, 0.26):
+        for sx in (-0.14, 0.14):
+            h = C.link(bpy.data.objects.new(f'{name}_hip{sx}{sy}', None))
+            h.parent = root
+            h.location = (sx, sy, 0.45)
+            C.box(f'{name}_leg{sx}{sy}', (0.06, 0.07, 0.44), (0, 0, -0.22), dark, bevel=0.02).parent = h
+            C.sphere(f'{name}_paw{sx}{sy}', 0.04, (0, 0, -0.44), dark).parent = h
+            hips.append(h)
+    for o in [root] + list(root.children_recursive):
+        o['cine_ignore'] = True
+    return root, hips
+
+
+def drone(name, led=(1.0, 0.2, 0.1)):
+    root = C.link(bpy.data.objects.new(name, None))
+    dark = C.mat('drone_dark', (0.04, 0.04, 0.045), 0.4)
+    for p in (C.box(f'{name}_body', (0.16, 0.16, 0.06), (0, 0, 0), dark, bevel=0.02),
+              C.sphere(f'{name}_led', 0.02, (0, -0.08, 0), emis(f'drone_led{led}', led, 15.0))):
+        p.parent = root
+    for sx in (-0.13, 0.13):
+        for sy in (-0.13, 0.13):
+            C.box(f'{name}_arm{sx}{sy}', (0.02, 0.02, 0.02), (sx / 2, sy / 2, 0), dark).parent = root
+            C.cyl(f'{name}_rotor{sx}{sy}', 0.07, 0.005, (sx, sy, 0.03), C.mat('drone_rotor', (0.5, 0.5, 0.52), 0.3, alpha=False),
+                  verts=16).parent = root
+    for o in [root] + list(root.children_recursive):
+        o['cine_ignore'] = True
+    return root
+
+
+def walker_car(name, loc, heading, paint=(0.7, 0.05, 0.06)):
+    """A sports car standing on four mechanical legs. Returns (root, body_pivot) - key the pivot to bow."""
+    car_m = C.mat(f'{name}_paint', paint, 0.2, coat=1.0)
+    glass = C.mat('wc_glass', (0.02, 0.025, 0.03), 0.05, metal=0.3)
+    dark = C.mat('mech_dark', (0.03, 0.03, 0.035), 0.5)
+    root = C.link(bpy.data.objects.new(name, None))
+    for sx in (-0.75, 0.75):
+        for sy in (-1.3, 1.3):
+            for p in (C.box(f'{name}_thigh{sx}{sy}', (0.18, 0.18, 1.1), (sx * 1.25, sy, 1.55), dark, rot=(0, 25 * (1 if sx > 0 else -1), 0)),
+                      C.sphere(f'{name}_knee{sx}{sy}', 0.13, (sx * 1.5, sy, 1.0), dark),
+                      C.box(f'{name}_shin{sx}{sy}', (0.15, 0.15, 1.0), (sx * 1.5, sy, 0.5), dark),
+                      C.cyl(f'{name}_foot{sx}{sy}', 0.2, 0.08, (sx * 1.5, sy, 0.04), dark, verts=12)):
+                p.parent = root
+    body = C.link(bpy.data.objects.new(f'{name}_bodypiv', None))
+    body.parent = root
+    body.location = (0, 0, 2.0)
+    for p in (C.box(f'{name}_lower', (1.85, 4.4, 0.55), (0, 0, 0.2), car_m, bevel=0.18),
+              C.box(f'{name}_cab', (1.5, 2.0, 0.45), (0, 0.35, 0.65), glass, bevel=0.18),
+              C.box(f'{name}_lights', (1.5, 0.04, 0.08), (0, -2.21, 0.3), emis('wc_head', (1.0, 0.95, 0.85), 20.0))):
+        p.parent = body
+    _face(root, loc, heading)
+    for o in [root] + list(root.children_recursive):
+        o['cine_ignore'] = True
+    return root, body
+
+
+def connect_prompt(name, loc, face_to, f_on, f_off, w=0.9):
+    """The CONNECT? holo panel: pops in at f_on facing face_to, flickers out at f_off."""
+    p = C.plane(name, w, w * 520 / 900, (0, 0, 0), alpha_img(f'{name}_m', T('f3_connect.png'), emit=2.5), rot=(90, 0, 0))
+    p.location = loc
+    d = Vector(face_to) - Vector(loc)
+    p.rotation_euler = (math.radians(90), 0, math.atan2(d.x, -d.y))
+    p.visible_shadow = False
+    p['cine_ignore'] = True
+    s = Vector((1, 1, 1))
+    frames = [(1, s * 0), (f_on - 1, s * 0), (f_on + 2, s * 1.2), (f_on + 4, s), (f_off, s), (f_off + 1, s * 0),
+              (f_off + 2, s), (f_off + 3, s * 0)]
+    for f, v in frames:
+        p.scale = v
+        p.keyframe_insert('scale', frame=f)
+    return p

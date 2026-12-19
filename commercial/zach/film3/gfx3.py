@@ -414,7 +414,24 @@ def spines():
     save(im, 'f3_spines.png')
 
 
+def connect_panel():
+    """The holo prompt every machine in the factory pops up as he rolls by (RGBA, cyan glass)."""
+    W, H = 900, 520
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((6, 6, W - 6, H - 6), 36, fill=(20, 140, 200, 120), outline=(140, 240, 255, 255), width=8)
+    for y in range(20, H - 20, 8):
+        d.line((30, y, W - 30, y), fill=(160, 240, 255, 18), width=2)
+    ct(d, (W / 2, 80), 'NEURAL LINK DETECTED', F('bold', 44), (190, 245, 255, 255))
+    ct(d, (W / 2, 215), 'CONNECT?', F('Anton-Regular.ttf', 150), (255, 255, 255, 255))
+    for x, label, col in ((W * 0.29, 'YES', (60, 230, 140, 255)), (W * 0.71, 'YES', (60, 230, 140, 255))):
+        d.rounded_rectangle((x - 150, 330, x + 150, 450), 26, fill=col[:3] + (200,), outline=(255, 255, 255, 255), width=5)
+        ct(d, (x, 390), label, F('bold', 64), (255, 255, 255, 255))
+    save(im, 'f3_connect.png')
+
+
 if __name__ == '__main__':
+    connect_panel()
     tracker(None, '', 'f3_trk_0')
     tracker('H', 'h', 'f3_trk_h')
     tracker('I', 'hi', 'f3_trk_i')

@@ -40,7 +40,6 @@ def anton(size):
     return ImageFont.truetype(f'{ZW}/fonts/Anton-Regular.ttf', size)
 
 
-CAP = font(92)
 SMALL = font(40, 'ExtraBold')
 TINY = font(34, 'Bold')
 
@@ -81,15 +80,68 @@ def caption_at(t):
     return None, 0
 
 
-def draw_caption(im, txt, age, y=0.64):
+CAP_SIZE = 74                     # smaller than film 2's 92: the picture carries the joke
+EMPH = {'fuck', 'fucking', 'holy', 'shit', 'history', 'cyborg', 'ass', '$80,000', '#22', 'yes', 'vacuum', 'thoughts',
+        'firmware', 'robot', 'no'}
+
+
+def _is_emph(w):
+    return w.lower().strip('.,!?:"\'') in EMPH
+
+
+def draw_caption(im, txt, age, y=0.80):
+    """Word by word so key words punch: yellow and a size up. y is the band centre (0..1 of the height)."""
     d = ImageDraw.Draw(im)
     pop = 1.0 + 0.12 * max(0.0, 1 - age / 0.08)
-    f = font(int(92 * pop)) if pop > 1.001 else CAP
-    bbox = d.textbbox((0, 0), txt, font=f, stroke_width=8)
-    tw = bbox[2] - bbox[0]
-    if tw > W - 80:
-        f = font(int(92 * pop * (W - 80) / tw))
-    d.text((W / 2, H * y), txt, font=f, fill=(255, 255, 255), anchor='mm', stroke_width=8, stroke_fill=(0, 0, 0))
+    words = txt.split()
+    sizes = [int(CAP_SIZE * pop * (1.22 if _is_emph(w) else 1.0)) for w in words]
+    fonts = [font(sz) for sz in sizes]
+    space = d.textlength(' ', font=fonts[0])
+    widths = [d.textlength(w, font=f) for w, f in zip(words, fonts)]
+    total = sum(widths) + space * (len(words) - 1) + 16
+    k = min(1.0, (W - 90) / total)
+    if k < 1.0:
+        fonts = [font(int(sz * k)) for sz in sizes]
+        widths = [d.textlength(w, font=f) for w, f in zip(words, fonts)]
+        space *= k
+        total = sum(widths) + space * (len(words) - 1)
+    x = W / 2 - total / 2
+    for w, f, wd in zip(words, fonts, widths):
+        col = (255, 214, 40) if _is_emph(w) else (255, 255, 255)
+        d.text((x, H * y), w, font=f, fill=col, anchor='lm', stroke_width=7, stroke_fill=(0, 0, 0))
+        x += wd + space
+
+
+# caption placement: per shot, the quietest of a few bands (top or bottom, never across the middle where faces and
+# gags live), measured on the rendered frames; overrides where a HUD, a bubble or the action owns a band
+BANDS = (0.13, 0.20, 0.76, 0.83, 0.89)
+CAP_FIX = {'g2': 0.78, 'd5': 0.74, 'b1': 0.13, 'x4': 0.86, 'y1': 0.20, 'y3': 0.20, 'y4': 0.20, 'l6': 0.13,
+           'a5': 0.13, 'c10': 0.86}
+_CAP_Y = {}
+
+
+def caption_y(sid):
+    if sid in CAP_FIX:
+        return CAP_FIX[sid]
+    if sid in _CAP_Y:
+        return _CAP_Y[sid]
+    sh = SHOT[sid]
+    best, score = 0.83, None
+    samples = [frame_image(f) for f in (sh['f0'] + 2, (sh['f0'] + sh['f1']) // 2, sh['f1'] - 2)] if _HAVE else []
+    if samples:
+        busy = []
+        for im in samples:
+            g = np.asarray(im.convert('L').resize((W // 4, H // 4)), np.float32)
+            gy, gx = np.abs(np.diff(g, axis=0))[:, :-1], np.abs(np.diff(g, axis=1))[:-1, :]
+            busy.append(gx + gy)
+        busy = np.mean(busy, 0)
+        for b in BANDS:
+            r0, r1 = int((b - 0.045) * busy.shape[0]), int((b + 0.045) * busy.shape[0])
+            sc = busy[r0:r1, busy.shape[1] // 8: -busy.shape[1] // 8].mean() * (1.12 if b < 0.5 else 1.0)  # prefer low
+            if score is None or sc < score:
+                best, score = b, sc
+    _CAP_Y[sid] = best
+    return best
 
 
 # ---------------------------------------------------------------- scene joins
@@ -285,9 +337,6 @@ def stamp(im, text, sub=None):
     if sub:
         d.text((62, H * 0.84 + 62), sub, font=TINY, fill=(255, 255, 255, 220), anchor='lm', stroke_width=3,
                stroke_fill=(0, 0, 0, 200))
-
-
-CAP_Y = {'g2': 0.70, 'd5': 0.62, 'b1': 0.60}
 
 
 def overlays(im, f):
@@ -614,7 +663,7 @@ if __name__ == '__main__':
         t = (f - 1) / FPS
         txt, age = caption_at(t)
         if txt:
-            draw_caption(im, txt, age, CAP_Y.get(sid, 0.64))
+            draw_caption(im, txt, age, caption_y(sid))
         p.stdin.write(im.tobytes())
     p.stdin.close()
     p.wait()
