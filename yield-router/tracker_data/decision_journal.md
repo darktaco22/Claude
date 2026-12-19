@@ -1,4 +1,4 @@
-# Decision journal (updated 12-19 10:18 UTC)
+# Decision journal (updated 12-19 11:31 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,17 +6,17 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_park | +22.57 |
-| experiment trend_lp | +17.45 |
-| experiment unhedged_multi | +13.03 |
-| experiment unhedged | +12.72 |
-| experiment fast_switch | +2.58 |
-| experiment spread3 | +0.87 |
-| operator attention (5 min) | -3.93 |
-| carry book | -4.10 |
+| experiment unhedged_park | +23.12 |
+| experiment trend_lp | +17.46 |
+| experiment unhedged_multi | +15.65 |
+| experiment unhedged | +13.34 |
+| experiment fast_switch | +2.67 |
+| experiment spread3 | +0.91 |
+| operator attention (5 min) | -3.92 |
+| carry book | -4.04 |
 | short-term (closed trades) | -4.58 |
-| fast farm (5 min) | -4.69 |
-| operator (all) | -6.31 |
+| fast farm (5 min) | -4.68 |
+| operator (all) | -6.48 |
 
 ## Today's closed decisions, best first
 
@@ -33,33 +33,33 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +18.70  experiment fast_switch: ANT-USDC for 42.3h, fees so far +22.56
-- +15.61  operator trades: zone short SOL
-- +12.72  experiment unhedged: ANT-SOL for 9.3h, fees so far +0.86
-- +11.31  experiment unhedged_park: ANT-SOL for 9.3h, fees so far +0.76
-- +10.56  experiment unhedged_multi: SOL-USDC for 105.3h, fees so far +1.54
-- +7.06  experiment spread3: ANT-SOL for 179.3h, fees so far +8.29
-- +4.53  experiment unhedged_multi: MET-SOL for 9.3h, fees so far +0.15
-- +3.74  experiment spread3: SOL-HYPE for 177.3h, fees so far +4.44
-- +0.86  operator hedged: ANT-SOL for 178.3h, fees so far +1.01
-- +0.19  experiment spread3: MET-SOL for 28.3h, fees so far +0.80
-- +0.02  operator hedged: MET-SOL for 28.3h, fees so far +0.09
-- -0.43  experiment unhedged_multi: HYPE-SOL for 5.3h, fees so far +0.12
+- +18.79  experiment fast_switch: ANT-USDC for 43.5h, fees so far +22.65
+- +15.44  operator trades: zone short SOL
+- +13.34  experiment unhedged: ANT-SOL for 10.5h, fees so far +0.91
+- +11.86  experiment unhedged_park: ANT-SOL for 10.5h, fees so far +0.81
+- +10.85  experiment unhedged_multi: SOL-USDC for 106.5h, fees so far +1.57
+- +7.07  experiment spread3: ANT-SOL for 180.5h, fees so far +8.31
+- +6.05  experiment unhedged_multi: MET-SOL for 10.5h, fees so far +0.16
+- +3.76  experiment spread3: SOL-HYPE for 178.5h, fees so far +4.46
+- +0.86  operator hedged: ANT-SOL for 179.5h, fees so far +1.01
+- +0.38  experiment unhedged_multi: HYPE-SOL for 6.5h, fees so far +0.13
+- +0.21  experiment spread3: MET-SOL for 29.5h, fees so far +0.81
+- +0.02  operator hedged: MET-SOL for 29.5h, fees so far +0.09
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 18 | +261.59 | +14.53 | 12/18 | -53.91 |
-| experiment trend_lp | 18 | +260.64 | +14.48 | 14/18 | -14.50 |
-| experiment unhedged_multi | 12 | +165.58 | +13.80 | 11/12 | -0.97 |
-| experiment unhedged_park | 18 | +130.02 | +7.22 | 11/18 | -49.29 |
-| experiment fast_switch | 18 | +110.11 | +6.12 | 12/18 | -12.92 |
-| carry book | 18 | +79.13 | +4.40 | 13/18 | -11.16 |
-| experiment spread3 | 18 | +58.40 | +3.24 | 15/18 | -6.64 |
-| operator attention (5 min) | 16 | -54.48 | -3.41 | 9/16 | -45.03 |
-| operator (all) | 18 | -85.42 | -4.75 | 9/18 | -39.27 |
-| fast farm (5 min) | 16 | -109.28 | -6.83 | 6/16 | -72.90 |
+| experiment unhedged | 18 | +262.21 | +14.57 | 12/18 | -53.91 |
+| experiment trend_lp | 18 | +260.65 | +14.48 | 14/18 | -14.50 |
+| experiment unhedged_multi | 12 | +168.20 | +14.02 | 11/12 | -0.97 |
+| experiment unhedged_park | 18 | +130.57 | +7.25 | 11/18 | -49.29 |
+| experiment fast_switch | 18 | +110.20 | +6.12 | 12/18 | -12.92 |
+| carry book | 18 | +79.19 | +4.40 | 13/18 | -11.16 |
+| experiment spread3 | 18 | +58.44 | +3.25 | 15/18 | -6.64 |
+| operator attention (5 min) | 16 | -54.47 | -3.40 | 9/16 | -45.03 |
+| operator (all) | 18 | -85.59 | -4.75 | 9/18 | -39.27 |
+| fast farm (5 min) | 16 | -109.27 | -6.83 | 6/16 | -72.90 |
 | short-term (closed trades) | 15 | -259.01 | -17.27 | 6/15 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -169,14 +169,14 @@ Return by time held: 2-8h 85x avg -0.14%, <2h 70x avg -0.26%, >8h 133x avg +1.00
 |---|---|---|---|---|---|---|---|
 | NIO (SOL falling) | 22 | 55% | +54.67 | learning | 2 | +32.9% | 100% |
 | AI / tech | 48 | 42% | +45.60 | learning | 227 | -7.7% | 35% |
-| games / film / music | 3 | 67% | +1.85 | learning | 17 | -12.8% | 24% |
+| games / film / music | 3 | 67% | +1.85 | learning | 18 | -13.8% | 22% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
-| no topic | 9 | 33% | -25.50 | avoid | 320 | -6.7% | 32% |
-| viral X post | 13 | 38% | -31.26 | learning | 746 | -11.3% | 32% |
+| no topic | 9 | 33% | -25.50 | avoid | 325 | -6.6% | 32% |
+| viral X post | 13 | 38% | -31.26 | learning | 748 | -11.5% | 32% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 51 | -15.4% | 25% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 39 | -10.7% | 28% |
-| other | 46 | 37% | -94.37 | learning | 247 | -5.6% | 33% |
-| crypto / finance | 14 | 21% | -98.44 | learning | 70 | +4.6% | 33% |
+| other | 46 | 37% | -94.37 | learning | 250 | -5.9% | 33% |
+| crypto / finance | 14 | 21% | -98.44 | learning | 71 | +5.3% | 34% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
@@ -184,34 +184,34 @@ Return by time held: 2-8h 85x avg -0.14%, <2h 70x avg -0.26%, >8h 133x avg +1.00
 | story #4-10 | 65 | 40% | -40.82 | learning | 131 | -10.8% |
 | story #11+ | 8 | 38% | -19.93 | learning | 22 | -16.6% |
 
-## Viral watch lessons (758 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
+## Viral watch lessons (759 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
 
 | Condition | Value | n | avg return | won | verdict |
 |---|---|---|---|---|---|
 | views | 1-5M | 266 | -17.7% | 22% | avoid |
-| views | 5M+ | 141 | -17.6% | 26% | avoid |
+| views | 5M+ | 142 | -17.4% | 26% | avoid |
 | views | under 1M (likes only) | 351 | -12.1% | 32% | avoid |
 | post age | 6-24h | 119 | -22.1% | 29% | avoid |
-| post age | over 24h | 421 | -14.1% | 26% | avoid |
+| post age | over 24h | 422 | -14.0% | 26% | avoid |
 | post age | under 6h | 44 | -25.6% | 16% | avoid |
 | post age | unknown | 174 | -10.1% | 32% | avoid |
 | coin 1h move | +30-100% | 102 | -17.9% | 25% | avoid |
 | coin 1h move | over +100% | 245 | -24.0% | 26% | avoid |
-| coin 1h move | under +30% | 411 | -9.0% | 28% | avoid |
+| coin 1h move | under +30% | 412 | -9.0% | 29% | avoid |
 | market cap | large (>$10M) | 12 | -11.6% | 33% | avoid |
 | market cap | micro (<$100k) | 503 | -17.1% | 26% | avoid |
 | market cap | mid ($1-10M) | 12 | -7.1% | 33% | avoid |
-| market cap | small ($100k-1M) | 57 | -15.0% | 26% | avoid |
+| market cap | small ($100k-1M) | 58 | -14.4% | 28% | avoid |
 | market cap | unknown | 174 | -10.1% | 32% | avoid |
-| creator wallet | mass launcher (> 50 launches) | 262 | -12.7% | 26% | avoid |
+| creator wallet | mass launcher (> 50 launches) | 263 | -12.6% | 27% | avoid |
 | creator wallet | normal | 496 | -16.3% | 28% | avoid |
 | momentum at signal | dipping | 158 | -16.7% | 22% | avoid |
-| momentum at signal | rising | 600 | -14.7% | 29% | avoid |
+| momentum at signal | rising | 601 | -14.6% | 29% | avoid |
 | coin age | 1-6h | 43 | -23.6% | 23% | avoid |
 | coin age | 1-7 days | 64 | -8.8% | 33% | avoid |
 | coin age | 6-24h | 38 | -7.7% | 32% | avoid |
 | coin age | 7-30 days | 71 | -12.0% | 21% | avoid |
-| coin age | over 30 days (old coin) | 165 | -13.0% | 26% | avoid |
+| coin age | over 30 days (old coin) | 166 | -12.8% | 27% | avoid |
 | coin age | under 1h | 190 | -24.4% | 26% | avoid |
 | coin age | unknown | 187 | -10.4% | 30% | avoid |
 
