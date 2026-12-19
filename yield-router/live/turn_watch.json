@@ -1,25 +1,25 @@
 {
- "t": 1797691077,
+ "t": 1797692013,
  "market": {
   "BTC": {
-   "px": 47271.6,
-   "prev": 45000.0,
-   "funding": 10.9,
+   "px": 47300.0,
+   "prev": 44764.0,
+   "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1597,
+   "vs_support": 0.1604,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1562.3,
-   "prev": 1466.2,
+   "px": 1561.0,
+   "prev": 1461.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.283,
-   "prev": 55.892,
-   "funding": 4.4,
+   "px": 60.365,
+   "prev": 55.576,
+   "funding": 5.32,
    "support": 51.969,
-   "vs_support": 0.16,
+   "vs_support": 0.1616,
    "next": 51.969
   },
   "fng": 12,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.950 (BTC $47,272 vs realized $49,774)"
+   "MVRV 0.950 (BTC $47,300 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +4.4%/yr"
+   "SOL funding +5.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,23 +46,24 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.28 vs support $51.97 (+16.0%)"
+   "SOL $60.37 vs support $51.97 (+16.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,271.60 vs support $40,761.75 (+16.0%)"
+   "BTC $47,300.00 vs support $40,761.75 (+16.0%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop"
+  ],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts",
    "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
   ],
   "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.",
-   "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
+   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
@@ -74,25 +75,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797129933,
-   "mvrv": 0.939,
-   "btc": 47918.0,
-   "sol": 57.644,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797130918,
    "mvrv": 0.94,
@@ -5310,6 +5292,25 @@
    "news": {
     "Capitulation": 2,
     "Dip buying": 2,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797692013,
+   "mvrv": 0.95,
+   "btc": 47300.0,
+   "sol": 60.365,
+   "fund_btc": 10.95,
+   "fund_sol": 5.32,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
     "Short squeeze / relief": 2,
     "Bottom talk": 2
    }
