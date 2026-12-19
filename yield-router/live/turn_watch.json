@@ -1,36 +1,36 @@
 {
- "t": 1797719584,
+ "t": 1797720543,
  "market": {
   "BTC": {
-   "px": 47158.0,
-   "prev": 45781.0,
+   "px": 47164.0,
+   "prev": 45877.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1569,
+   "vs_support": 0.1571,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1562.1,
-   "prev": 1516.6,
+   "px": 1561.1,
+   "prev": 1523.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.268,
-   "prev": 57.862,
-   "funding": 8.44,
+   "px": 60.211,
+   "prev": 57.965,
+   "funding": 7.82,
    "support": 51.969,
-   "vs_support": 0.1597,
+   "vs_support": 0.1586,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.947
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.947 (BTC $47,158 vs realized $49,774)"
+   "MVRV 0.948 (BTC $47,164 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.4%/yr"
+   "SOL funding +7.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.27 vs support $51.97 (+16.0%)"
+   "SOL $60.21 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,158.00 vs support $40,761.75 (+15.7%)"
+   "BTC $47,164.00 vs support $40,761.75 (+15.7%)"
   ]
  },
  "news": {
@@ -69,31 +69,13 @@
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
+   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
    "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797158024,
-   "mvrv": 0.934,
-   "btc": 47675.0,
-   "sol": 57.414,
-   "fund_btc": 10.95,
-   "fund_sol": 4.47,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797159001,
    "mvrv": 0.934,
@@ -5318,6 +5300,25 @@
    "sol": 60.268,
    "fund_btc": 10.95,
    "fund_sol": 8.44,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797720543,
+   "mvrv": 0.948,
+   "btc": 47164.0,
+   "sol": 60.211,
+   "fund_btc": 10.95,
+   "fund_sol": 7.82,
    "fng": 12,
    "on": [
     "BTC under its realized price (MVRV < 1)"
