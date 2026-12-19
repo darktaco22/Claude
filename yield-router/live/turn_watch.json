@@ -1,36 +1,36 @@
 {
- "t": 1797707178,
+ "t": 1797708129,
  "market": {
   "BTC": {
-   "px": 46897.0,
-   "prev": 45759.0,
+   "px": 47044.0,
+   "prev": 45760.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1505,
+   "vs_support": 0.1541,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1546.6,
-   "prev": 1496.9,
+   "px": 1550.8,
+   "prev": 1499.3,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.835,
-   "prev": 57.944,
-   "funding": 10.95,
+   "px": 59.923,
+   "prev": 57.765,
+   "funding": 10.45,
    "support": 51.969,
-   "vs_support": 0.1514,
+   "vs_support": 0.1531,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.942
+  "mvrv": 0.945
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.942 (BTC $46,897 vs realized $49,774)"
+   "MVRV 0.945 (BTC $47,044 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +10.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.84 vs support $51.97 (+15.1%)"
+   "SOL $59.92 vs support $51.97 (+15.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,897.00 vs support $40,761.75 (+15.0%)"
+   "BTC $47,044.00 vs support $40,761.75 (+15.4%)"
   ]
  },
  "news": {
@@ -63,8 +63,7 @@
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
    "google news: Bitcoin tops $47,000 as rally wipes out $313 million in bitcoin and ether shorts",
-   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million",
-   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
+   "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
   ],
   "Dip buying": [
    "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
@@ -77,24 +76,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797145878,
-   "mvrv": 0.949,
-   "btc": 48424.0,
-   "sol": 58.057,
-   "fund_btc": 7.43,
-   "fund_sol": 3.11,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797146781,
    "mvrv": 0.95,
@@ -5320,6 +5301,25 @@
     "Fed pivot": 1,
     "Inflation cooling": 1,
     "Capitulation": 4,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797708129,
+   "mvrv": 0.945,
+   "btc": 47044.0,
+   "sol": 59.923,
+   "fund_btc": 10.95,
+   "fund_sol": 10.45,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 3,
     "Dip buying": 1,
     "Short squeeze / relief": 3
    }
