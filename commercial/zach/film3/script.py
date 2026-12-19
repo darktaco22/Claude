@@ -9,7 +9,7 @@ new places, new people, no chapter cards (transitions happen in camera).
 Facts come from ../RESEARCH.md. Jokes land on ALS, medical bills, crypto, robots and the absurd scale of it all,
 never on Zach. His wife is never named and is seen only from behind; his kids are not in it. No dates or place names are
 spoken (the user, 2026-12-19: they read like a documentary and invite title cards); transitions stay in camera.
-"Cyborg" is used twice only (o3, s4). Swearing is rare and deadpan, about 40 s apart (r5, f2, k4, n3), so each one lands as a surprise.
+"Cyborg" is used twice only (o3, s4). Swearing is rare and deadpan, spread out (r5, f2, k4); the ending is three dry lines, so each one lands as a surprise.
 Each line: (id, spoken, caption, beat seconds after). Pronunciation: A-L-S spelled out in the spoken text (a bare "ALS." is read "alls"), "Rollinn" for Rollin'.
 """
 import os
@@ -114,13 +114,11 @@ LINES = [
     ('m5', "His wife can't work a regular job. She's on duty around the clock. That's the real special forces.",
      "His wife can't work a regular job. She's on duty around the clock. That's the real special forces.", 1.0),
     ('n1', 'Next up: driving his wheelchair with his mind.',
-     'Next up: driving his wheelchair with his mind.', 0.5),
-    ('n2', 'Which is great. Until he gets distracted thinking about tacos.',
-     'Which is great. Until he gets distracted thinking about tacos.', 0.4),
-    ('n3', 'And the chair just fucking leaves.',
-     'And the chair just fucking leaves.', 1.4),
-    ('n4', 'Dead Man Rollinn. Mostly on purpose.',
-     "Dead Man Rollin'. Mostly on purpose.", 2.4),
+     'Next up: driving his wheelchair with his mind.', 1.0),
+    ('n2', 'Dead Man Rollinn.',
+     "Dead Man Rollin'.", 0.9),
+    ('n3', 'The dead part is still pending.',
+     'The dead part is still pending.', 2.6),
 ]
 
 def check_pronunciation(tok):

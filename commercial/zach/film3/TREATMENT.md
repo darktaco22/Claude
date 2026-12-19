@@ -44,7 +44,7 @@ lab, kitchen, street, coin city and race are not used.
 | 12 | q1–q2 | **The command bunker**: his bed (white wedge pillow, wood bookcase headboard) at the centre of a ring of giant screens with live chat | Zach | Dark, screen light |
 | 13 | m1–m4 | **The heist**: a blueprint table under a hanging lamp, then a narrow bathroom doorway knocked through in slow motion | A construction crew in hard hats and hi-vis vests | Night, then dust in work lights |
 | 14 | m5 | **The kitchen at 3 a.m.**: his wife from behind, pouring coffee, a clock on the wall | His wife (from behind) | Blue night, one warm light |
-| 15 | n1–n4 | **Open road at sunrise**: Zach in his chair on the centre line. A taco truck appears on the horizon; the chair turns and rolls off toward it on its own. Crane up | Zach | Gold sunrise |
+| 15 | n1–n3 | **Open road at sunrise**: Zach in his chair on the centre line, perfectly still, long shadow. One slow crane up and away on the last line, then hold | Zach | Gold sunrise |
 
 ## Transitions: in camera, no title cards
 
