@@ -1,5 +1,5 @@
 {
- "updated": 1797666950,
+ "updated": 1797671292,
  "buckets": {
   "spike|story": {
    "n": 34,
@@ -47,12 +47,12 @@
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 30,
-   "avg": 0.0062,
-   "won": 0.47,
+   "n": 31,
+   "avg": 0.0059,
+   "won": 0.45,
    "pools": 15,
    "days": 13,
-   "usd": 196.42,
+   "usd": 194.25,
    "verdict": "learning"
   }
  },
@@ -167,8 +167,8 @@
   },
   "PUMP": {
    "LP + SOL short": {
-    "n": 1,
-    "avg": -0.0041
+    "n": 2,
+    "avg": -0.0039
    },
    "ready": false,
    "best": null
@@ -192,7 +192,7 @@
    "avg": -0.0026
   },
   "2-8h": {
-   "n": 84,
+   "n": 85,
    "avg": -0.0014
   },
   ">8h": {
@@ -200,5 +200,5 @@
    "avg": 0.0101
   }
  },
- "decisions": 286
+ "decisions": 287
 }
