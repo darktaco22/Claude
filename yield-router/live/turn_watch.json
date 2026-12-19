@@ -1,44 +1,44 @@
 {
- "t": 1797687297,
+ "t": 1797689191,
  "market": {
   "BTC": {
-   "px": 47161.1,
-   "prev": 43976.0,
-   "funding": 10.95,
+   "px": 47238.0,
+   "prev": 44026.0,
+   "funding": 10.61,
    "support": 40761.75,
-   "vs_support": 0.157,
+   "vs_support": 0.1589,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1558.8,
-   "prev": 1428.8,
+   "px": 1562.76,
+   "prev": 1426.7,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.96,
-   "prev": 54.882,
-   "funding": 0.19,
+   "px": 60.25,
+   "prev": 54.789,
+   "funding": 8.02,
    "support": 51.969,
-   "vs_support": 0.1538,
+   "vs_support": 0.1593,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.948
+  "mvrv": 0.949
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.948 (BTC $47,161 vs realized $49,774)"
+   "MVRV 0.949 (BTC $47,238 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +10.6%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +0.2%/yr"
+   "SOL funding +8.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,18 +46,16 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.96 vs support $51.97 (+15.4%)"
+   "SOL $60.25 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,161.10 vs support $40,761.75 (+15.7%)"
+   "BTC $47,238.00 vs support $40,761.75 (+15.9%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Gold price slides to session low $3,630/oz after final Consumer Sentiment rises to 56.4, inflation expectations drop"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts",
    "google news: Bitcoin Price Battles $46K Resistance as Crypto Liquidations Top $500 Million"
@@ -67,7 +65,8 @@
    "google news: Citigroup Expects Crypto ETFs to See Zero Net Inflows in 2027"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap"
+   "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
+   "google news: Analysis: Bitcoin Surge Driven by Short Covering, With Rebound to $60,000 Possible"
   ],
   "Bottom talk": [
    "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?",
@@ -75,41 +74,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1797126057,
-   "mvrv": 0.936,
-   "btc": 47775.0,
-   "sol": 57.305,
-   "fund_btc": -2.17,
-   "fund_sol": 8.29,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1797127066,
-   "mvrv": 0.937,
-   "btc": 47822.0,
-   "sol": 57.41,
-   "fund_btc": -0.25,
-   "fund_sol": 8.43,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797128069,
    "mvrv": 0.938,
@@ -5312,6 +5276,42 @@
     "Capitulation": 2,
     "Dip buying": 2,
     "Short squeeze / relief": 1,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797688288,
+   "mvrv": 0.95,
+   "btc": 47286.0,
+   "sol": 60.255,
+   "fund_btc": 10.95,
+   "fund_sol": 2.56,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 2
+   }
+  },
+  {
+   "t": 1797689191,
+   "mvrv": 0.949,
+   "btc": 47238.0,
+   "sol": 60.25,
+   "fund_btc": 10.61,
+   "fund_sol": 8.02,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 2,
     "Bottom talk": 2
    }
   }
