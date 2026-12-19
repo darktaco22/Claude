@@ -6063,3 +6063,26 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - trend_lp +$89 and attention LP ANT +$82 on the Anthropic token's run; runner book -$57 (ASSTRA gap through its stop, 21:33 notes).
   - Operator $863.15: attention farm $638.98 in lending, hedged ANT-SOL (+2.2%) and MET-SOL (+0.2%), lead story 'anthropic' -> ANT-SOL.
   - Berkshire: the BRK.Bx LP stays out (lending), pool trading 0.0x. SOL $57.87, SOL pool 1.9x.
+
+## 12-19 daily review 01:24 (01:27): 12-18 in review; no code change
+- Tracker runs in the last 24h: 15 succeeded, 2 failed. Both causes are known and outside the code: 12:16 lost a push race; 20:04 hit a
+  GitHub checkout network reset and was re-dispatched. The trader's watchdog and the scheduled tasks kept the gaps under 80 min.
+- Decision journal (decisions.py refreshed):
+  - Best 12-18: unhedged ANT-USDC LP +$41.48 and unhedged_park +$36.99 (took profit +3.7% at 12:00), trend_lp ANT-USDC +$18.02.
+  - Worst: operator 5-min MU-USDC -$8.69 (day profit lock), trend_lp MET-SOL -$4.67, SPCX-USDC -$3.49.
+  - Written to live/what_worked.md.
+- Checked: the 12:00 'attention gone' exits from ANT-USDC (story score 0 vs peak 18) were not stale data. 'anthropic' was missing from
+  the tracker's last_topics in the 12:37, 13:52 and ~14:50 runs, and from the trader's topic history between 11:56 and 15:49. It came
+  back at 20-33 points with the token's evening run. The rule acted on real data; the cost was the second leg for the books that parked.
+  Idea for the owner: for stock-token pools, need the story gone for 2+ readings. Not built: it would not have changed 12-18 (3
+  readings in a row were missing).
+- Trend finder 12-18 (trader back 11:04): about 108 running coins linked by the runner sweep, 85 logged missed (unique).
+  - Misses: mostly self-contained memes; story coins without news (Dolly The Giraffe, Hope For Silas, Polly); one linker draw miss on a
+    copy (Russia Allows BTC); MERS-CoV (100-item news cap, re-test queued).
+  - False links: 11/40 top-traded non-runners, all defensible (lab 23:03).
+- Short-term: no closed trades 12-18 (GATE: only NIO is proven). NIO open since 14:53, -5.9% at 00:33; its 12h limit is 02:53.
+  Main $936.01; test account $1,049.67 (+5.0% since 12-14).
+- Long-term 12-18: operator (all) -$3.93 by its own day count (+$8 in the ledger with the 5-min farm), carry -$2.19, coin books +$7:
+  about +$1 to +$9 depending on the count, vs $1 / $50. The experiments made the money (trend_lp +$74.73).
+  - Research runner book: -$57 on ASSTRA (-97% between hourly checks).
+- Bugs: none found. audit.py clean (22:48); no error events.

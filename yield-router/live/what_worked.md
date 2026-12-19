@@ -177,3 +177,29 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: ANT (Anthropic) pools paid again, and the hedged version kept almost all of it as fees (spread3 +$43.78 on $46 of fees). The
   fee-only books remain the most consistent; fast_switch keeps losing on switches when the pools are quiet. No decision kind gets more
   money on a run with three missing short-term days; the outage itself was the biggest cost (a trader-down alert now goes to the owner).
+
+## 2026-12-18 (daily review 12-19, written 01:26)
+- Best:
+  - unhedged's ANT-USDC LP +$41.48 (fees $18.53, 48h) and unhedged_park's twin +$36.99 (fees $16.53). Both took profit at +3.7% at
+    12:00, when the Anthropic story fell out of the topic lists (out of both the tracker's and the trader's lists 12:00-15:49) and the
+    pool's trading faded.
+  - trend_lp's ANT-USDC LP +$18.02 (fees $6.45, 14h; left on fading fees). trend_lp then re-entered the ANT pools for the second leg
+    (ANT ~$112 at entry -> $155 by night): +$74.73 on the day.
+  - fast farm's JUP-SOL LP + SOL short +$15.16 and the operator 5-min farm's SOL-HYPE LP +$13.03. Both were held 82h, through the
+    trader outage, and left on fading trading.
+- Worst:
+  - operator 5-min farm's MU-USDC LP -$8.69 (1.4h, fees $0.12). The day profit lock sold it to keep half of the best +$18.74.
+  - trend_lp's MET-SOL LP -$4.67 (5h, fees $0.24) and SPCX-USDC LP -$3.49 (1h, switched out).
+  - fast farm's ANT-USDC LP -$2.53 (0.5h) and SPCX-USDC LP -$2.46 (2.6h): short holds where the entry cost beat the fees.
+- Day by book: trend_lp +$74.73, unhedged_multi +$24.76, fast_switch +$14.48, fast farm +$12.90, unhedged +$10.77, operator 5-min
+  +$7.86, spread3 +$2.06, carry book -$2.19, unhedged_park -$2.60, operator (all) -$3.93. Short-term: no closed trades (GATE; NIO open
+  since 14:53). Research runner book (tracker, hourly) -$57: ASSTRA fell 97% between hourly checks, through its -20% stop.
+- Consistency, 18 days: spread3 15/18 (+$3.21 a day), trend_lp 14/18 (+$14.22), carry book 13/18 (+$4.37), fast_switch 12/18 (+$6.00),
+  unhedged_multi 11/12 (+$12.91), unhedged 11/18 (+$13.72); operator 9/18 (-$4.56), operator 5-min 9/16 (-$3.22), fast farm 6/16
+  (-$6.65), short-term 6/14 (-$18.17).
+- Lesson: the money is still in following the lead story's pool. Anthropic's token paid every book that was in its pools.
+  - The books that re-entered after the midday exit (trend_lp) caught the second leg.
+  - The ones that parked did not.
+  - The exits themselves followed the data: the story really left both topic lists for ~4h.
+  - unhedged_multi has 11 green days of 12 (+$12.91 a day): the closest to "more money" so far. Not yet: 12 days, mostly one story
+    (Anthropic).
