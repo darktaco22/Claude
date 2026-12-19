@@ -6452,3 +6452,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Last 300 events, tracker status.md and the three trader chunks' output since 15:59: no errors, no slow loops. Open: NIO $46.71 (17:27, peak +3.2%,
   stop -15%) and the test account's copy. $ impact: none.
 
+## 12-19 lab 20:03 (20:17 written): linker lag measured, no change kept
+- Scoreboard: 102 unique runners missed today, 13 since 17:03, none with a fresh story (JAY = a 122-view @moonbirds reply, Never Give Up, Why so
+  serious, DiscordPad, The Mog-scot x2, Worgl, Lamport Robotics, Stonkuals; Bella's beluga news is 63 days old; a Two Hearts copy without a
+  site or X bio). About 20 running coins linked since 17:03, including Quinn: the 12:33 outcry rule's first live link (28 articles).
+  Fast replay today: theme gate +$36.83, no gate +$155.90; the gap is INUTILITY and PUMPTRACK, which the replay's gate (fast-watch stems only)
+  misses but the sweep linked live (12:05, 18:56). False links 14/40, all defensible.
+- Measured: the linker's answer is applied at the NEXT sweep, ~9 min after it is asked. GeckoTerminal minute candles for 11 of today's 19 linker
+  links (8 hit the rate limit; the trader shares it, so the probe ran at 10 s spacing): move in the 9 min before the link median +1.9%, mean
+  +45% (Banthropic +288%, HUG +120%, MISANTHROPIC +88%, ELON +64%); peak after the link median +78%. The link still comes early in most runs,
+  and the dip-entry rule buys 20% under the peak anyway. An early-apply path would rework the sweep's tail (15-slot watch, kept links, wave
+  late rows, missed log) and add model calls when sweeps chain; not built for a median 2%. Revisit if real (GATE-proven) setups start
+  trading linker links.
+- Long-term: SPCX-USDC (SpaceX xStock) showed 3.8x at 17:18-18:09, but it was one trade burst (30-min pace 4,635 then 0); JUP-SOL 1.6-2.9x
+  18:27-19:00 (~59%/yr on the hour); MET-SOL 1.7x at 19:00. Both 5-min farms stay in SOL-USDC (net 67%, still the best unhedged pool); no
+  switch pays under the 4h hold and 24h-pace payback. Today: operator -$11.68, fast farm -$7.76, carry -$7.77, unhedged_park +$21.35,
+  SOL allocator +$10.31.
+- No code change. NIO still open (17:27).
+
