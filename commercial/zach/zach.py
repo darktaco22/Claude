@@ -239,6 +239,15 @@ _CHEEK_LINE = [(0.0, 1.6315), (0.013, 1.631), (0.024, 1.629), (0.036, 1.6255), (
                (0.058, 1.634), (0.068, 1.648), (0.075, 1.672), (0.081, 1.712)]   # nose base -> moustache -> cheek -> sideburn
 _NECK_LINE = [(0.0, 1.546), (0.03, 1.553), (0.05, 1.566), (0.065, 1.582), (0.08, 1.612)]
 _EDGE = 0.0015          # m: crisp, trimmed edges
+# The jaw edge (mandible underside) seen from the side, measured on this avatar: depth y -> height z. Behind and
+# below it, under the ears, is neck: the beard stops at it (2-3 mm under the edge, like a trimmed neckline).
+_JAW_LINE = [(-0.12, 1.548), (-0.10, 1.556), (-0.08, 1.565), (-0.06, 1.577), (-0.045, 1.588), (-0.03, 1.603),
+             (-0.02, 1.618), (-0.01, 1.636), (0.0, 1.655)]
+
+
+def _jaw_z(y):
+    import numpy as np
+    return np.interp(y, *zip(*_JAW_LINE)) - 0.0025
 
 
 MASK_RES = 2048
@@ -260,6 +269,8 @@ def _beard_w(P, grow=0.0):
     side_up = sm(0.064, 0.072, ax) * sm(-0.080, -0.064, y)              # sideburns rise to the hairline, smoothly
     top = top + (np.maximum(top, 1.716 + grow) - top) * side_up
     neck = np.interp(ax, *zip(*_NECK_LINE)) - grow
+    side_w = sm(0.02, 0.05, ax)
+    neck = _jaw_z(y) - 0.006 * (1 - side_w) - grow                        # one neckline: under the chin, up the jaw
     below_neck = sm(neck - e, neck + e, z)
     w = sm(top + e, top - e, z) * below_neck
     lip_h = np.where(z > 1.6115, 0.0045, 0.0115) - grow                     # moustache hangs over the upper lip
@@ -391,12 +402,16 @@ def _beard_hair(mesh, density=3.2e6, seed=22):
         return t * t * (3 - 2 * t)
     top = np.interp(ax, *zip(*_CHEEK_LINE))
     neck = np.interp(ax, *zip(*_NECK_LINE))
+    side_w = sm(0.02, 0.05, ax)
+    neck = _jaw_z(y) - 0.006 * (1 - side_w)
+    near_jaw = sm(neck + 0.012, neck + 0.002, z) * sm(0.036, 0.05, ax)  # last ~1 cm above the jaw edge, on the sides
     mous = (z > 1.612) & (ax < 0.042) & (y < -0.10)
     chin = (ax < 0.045) & (z < 1.600)
     side = ax > 0.062
     # grow direction: comb vector projected on the skin, lifted off it a little
     fwd = np.interp(ax, [0.03, 0.078], [-0.22, 0.30])                   # chin combs forward, cheeks back to the jaw
-    g = np.stack([np.zeros(N), fwd, -np.ones(N)], 1)
+    fwd = fwd + near_jaw * 0.9                                           # along the jaw, not hanging onto the neck
+    g = np.stack([np.zeros(N), fwd, -np.ones(N) * (1 - 0.5 * near_jaw)], 1)
     g[mous] = np.stack([sgn[mous] * 0.75, np.full(mous.sum(), -0.15), np.full(mous.sum(), -1.0)], 1)
     tg = g - n * (g * n).sum(1, keepdims=True)
     tn = np.linalg.norm(tg, axis=1, keepdims=True)
@@ -410,7 +425,7 @@ def _beard_hair(mesh, density=3.2e6, seed=22):
     # length (m): fuller on the chin, trimmed at the edges
     L = np.where(mous, 0.0068, np.interp(ax, [0.02, 0.045, 0.065, 0.08], [0.0115, 0.0085, 0.0065, 0.0042]))
     L = L * (0.45 + 0.55 * sm(top + 0.0005, top - 0.008, z))              # short at the cheek line
-    L = L * (0.55 + 0.45 * sm(neck, neck + 0.008, z))                     # crisp neckline
+    L = L * (0.45 + 0.55 * sm(neck, neck + 0.010, z))                     # crisp neckline
     L = L * rng.uniform(0.7, 1.25, N)
     # 4 points: root just under the skin, curving back toward it like real hair
     def unit(v):
