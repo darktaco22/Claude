@@ -799,7 +799,12 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # lab 12-15 02:03: 21 stranger-chat coins ran since 12-09 and none was linked: TwoStrangers +9,278% to $2.8M (12-09),
                 # ~15 TwoStrangers copies +500..1,000% each, DAREKATO +2,367% (quoting @penguin_expo's 78M-view stranger-chat post),
                 # hello stranger +1,444%, NEXT STRANGER +484%. 'Stranger Things' (the show) is not this wave.
-                'Random stranger chat wave': (re.compile(r'stranger(?!\s*things)(?![\s\S]*stranger\s*things)|random\s*chat|omegle|chatroulette|darekato|誰か', re.I),
+                # lab 12-19 05:56: chat phrases only, not any 'stranger': Demy (+545%) was linked by a launch post about 'watching complete
+                # strangers ... rally behind a funny little drawing' once the 24h window kept the wave on. Over every runner and cached profile
+                # since 12-02 only Demy and STRANGER ('open a letter from a stranger' post) drop; every chat-site member still matches.
+                'Random stranger chat wave': (re.compile(r'(?![\s\S]*stranger\s*things)(?:random\s*(?:chat|strangers?)|two\s*strangers|strangers?\s*chat|'
+                                                         r'(?:chat|talk|paired)\s*(?:with|to)\s*(?:a\s*)?(?:random\s*)?strangers?|next\s*stranger|hello\s*stranger|'
+                                                         r'omegle|chatroulette|darekato|ランダムチャット|誰か)', re.I),
                  'Anonymous random stranger-chat sites and their coins (TwoStrangers, DAREKATO / NEXT STRANGER; '
                  "@penguin_expo's viral stranger-chat post)")}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real

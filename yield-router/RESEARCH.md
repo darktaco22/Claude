@@ -6206,3 +6206,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Long-term real 00:00-04:00 about -$1.6: the carry book's 01:00 switch and the operator's SOL short as SOL rose.
   - Experiments: trend_lp +$19.22, unhedged_park +$19.71.
 - Trader restarted 05:06 and 05:08 for the two changes (value $933.99, nothing open). Review 12-22.
+
+## 12-19 fix 05:58: stranger wave words tightened (a false wave link from the 03:37 change)
+- 05:56: Demy +545% linked as 'part of the Random stranger chat wave'. Its launch post (@WogTheArtist): "It was watching complete strangers
+  from around the world rally behind a funny little drawing". That is not a chat site.
+  - The wave's words matched any 'stranger'. Once the 24h window (cycle 03:33) kept the wave on, wave_member linked it.
+  - Shadow-only under GATE; no real trade.
+- Fix: the stranger wave matches chat phrases only (random chat / stranger, two strangers, stranger chat, chat / talk / paired with a
+  stranger, next / hello stranger, omegle, chatroulette, darekato, ランダムチャット, 誰か).
+- Over every runner name and cached profile since 12-02, it drops only:
+  - Demy;
+  - STRANGER (a coin on an 'open a letter from a stranger' viral post, linked by that post anyway).
+- TwoStrangers, Smartest Country ('quiz a random stranger'), DAREKATO (Japanese random-chat site), hello stranger and NEXT STRANGER still
+  match.
+- State cleaned while the trader was stopped (copy kept in the scratchpad): Demy out of the sweep watch and out of the wave count, which is
+  back to 3 (TWO, SC, DRKT).
+- Trader relaunched 05:57 ($934.02). Tracker run 05:51 (trader watchdog) succeeded.
