@@ -6322,3 +6322,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   memes). Replay today: theme gate +$29.28, no gate +$59.08 (Malfoid +$47.28, no story).
 - Long-term: one spike since 08:03 (PUMP-USDC 2.0x at 08:20, ~5% APR, rightly skipped). Both 5-min farms in cash since their fading exits
   (06:36, 08:31). 00:00-10:00: operator -$10.23, carry -$4.10, coin books +$14.60, fast farm -$4.69. No trades since 06:33.
+
+## 12-19 cycle 12:33 (12:42 written): outcry names with one short word get their own news check; carry book leaving ANT-SOL (TVL under the floor)
+- Trades since 09:33: none. Main account $934.15 (since the reset -$65.85); test account $1,027.42 (+2.7%, 0 open). Last trade NIO 02:53 (-$4.58, 12h limit).
+- Long-term (status 11:00, ledger today so far): operator $852.75 (-$6.48 today: SOL short 65.208 -> 60.147 as SOL rose; its 5-min attention farm went into
+  SOL-USDC unhedged at 11:47, 86% APR expected); carry book $1,079.20 (-$4.04 today, all of it from the 00:00 move into ANT-SOL; +$0.60 since).
+  ANT-SOL TVL is now $267k, under the $300k floor, so it is off the candidate list and the book treats it as paying nothing: the 12:38 run moves to
+  SOL-HYPE (net 100%, TVL $301k; leader since 11:00) if it still leads. That is the safety floor working, not a bug. Experiments: unhedged_multi +$16.13 today,
+  unhedged +$13.35, trend_lp +$7.62, fast_switch +$4.65, spread3 +$1.19. SOL allocator +$11.15; coin books +$5.55. Berkshire: BRK.Bx LP still out (lending, 0.0x volume).
+- Segments: no change. small: 'pullback 10%' -0.1 (+0.0 / -0.2) vs the plan's 'buy 20% under the peak' -1.0 (+1.7 / -3.7), not better in both halves;
+  mid: trail 10% +0.8 (+4.3 / -2.7) vs the plan's +0.5 (+3.3 / -2.2), the same. Replay today: theme gate +$28.95, no gate +$32.77.
+- Crowd phases (no new trades): birth 36 trades 42% won -$83.65; rising 14, 36%, -$27.80; crowd 19, 21%, -$127.95; late 7, 57%, +$11.18. The crowd/late
+  gate is already in force (FRESH, owner 12-03). Repeat-name copies: 93 logged, 0 became runners.
+- Missed today: 70 coins (81 rows). Most are first-hour pump.fun launches at $20-75k with no news (BBP, KORB, CLAV, XQC 'The Prompter', Grotlings, TOGI).
+  'Russia Allows BTC' +1,430%: no story (Russia + bitcoin headlines are EU sanctions and tax bills). 'Justice for Quinn' +978% (00:51, $46k): a real story
+  (Olivia Kim Quinn, shot by an off-duty CBP officer in San Francisco; 30+ headlines), missed because 'quinn' is under the 6-letter floor and its headlines
+  mix in coach Dan Quinn, so the one-word rule fails.
+- Change: live_paper._outcry_story. When an outcry slogan (justice for / RIP / free / save / pray for) leaves one word of 4+ letters, count headlines with that word AND a
+  harm word (shot, killed, lawsuit, vigil, justice ...), with crypto / price / obituary pages left out: >= 8 headlines, >= 5 outlets, one other word in >= 75%.
+  Test: Quinn 30 / 15 outlets / 'olivia' 29 -> link; Free Luigi 50 ('mangione') -> link; 16 controls fail (Save Gaza 'strike' 57%, Pray for Ukraine 'kyiv' 5/9,
+  Free Iran, RIP Sarah 3 once obituaries are out, Justice for Tyler 6, Dan, John, Mark, Max, Bella, Ozzy, George, Maria, Charlie, Kota, Poppy, Pablo).
+  Liang Jie Cai and Fiona still link through the old path. 6 of the 10 outcry names among the missed runners since 12-02 are this shape. Shadow-only under GATE. Review 12-22.

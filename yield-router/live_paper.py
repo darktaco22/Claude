@@ -1261,6 +1261,44 @@ CT_LINGO = {'admin', 'admins', 'cto', 'dev', 'devs', 'takeover', 'relaunch', 'mi
 
 
 OUTCRY = re.compile(r'^(justice (for|4)|rip|r i p|rest in peace|in memory of|pray for|prayers for|remembering|long live|free|save) +')
+OUTCRY_HARM = re.compile(r'\b(shot|shoots?|shooting|killed|kills?|killing|killer|death|dead|died|dies|murder\w*|abuse\w*|petition|lawsuit|vigil'
+                         r'|mourn\w*|memorial|funeral|charged|charges|arrest\w*|euthani[sz]ed|cruelty|justice|protest\w*|rally|slain|stabbed|beaten'
+                         r'|tased|tasing|missing)\b')
+OUTCRY_SPAM = re.compile(r'bleap|exchange rate|price|coin|crypto|token|obituar|funeral home|funeral directors|legacy com')
+def _outcry_story(word, hours=72):
+    """Cycle 12-19 12:33 ('Justice for Quinn' +978% at 00:51, $46k, missed): the slogan names a person or animal by ONE short word,
+    which the one-word rules turn down ('quinn' is under 6 letters; its headlines mix Olivia Kim Quinn with coach Dan Quinn).
+    Counts headlines with the word AND a harm word (shot, killed, lawsuit, vigil, justice ...), crypto / price / obituary pages out:
+    >= 8 from >= 5 outlets, one other word in >= 75% of them. Test 12-19: Quinn 31 headlines, 15 outlets, 'olivia' 30 -> link;
+    Free Luigi 50/40, 'mangione' 50 -> link; 16 control names fail (Save Gaza 'strike' 57%, Pray for Ukraine 'kyiv' 5/9, RIP Sarah
+    after obituaries 3, Justice for Tyler 6, Dan, John, Mark, Max, Bella, Ozzy, George, Maria, Charlie, Iran, Kota, Poppy, Pablo).
+    Returns (count, headline) or None."""
+    key = word + '|outcry'
+    c = NEWS_HITS.get(key)
+    if c and now() - c[0] < 3600: return (c[1], c[2]) if c[1] else None
+    r = (0, '')
+    try:
+        import collections, email.utils
+        x = subprocess.run(['curl', '-sL', '-m', '12', '-A', 'Mozilla/5.0', 'https://news.google.com/rss/search?q=%22' + word + '%22&hl=en-US&gl=US&ceid=US:en'],
+                           capture_output=True, text=True).stdout
+        pat = re.compile(rf'(?<![a-z]){re.escape(word)}(?![a-z])'); keep = []
+        for t, d in re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>', x, re.S):
+            if now() - email.utils.parsedate_to_datetime(d).timestamp() > hours * 3600: continue
+            tl = re.sub(r'[^a-z0-9 ]', ' ', t.lower())
+            if OUTCRY_SPAM.search(tl) or not pat.search(tl): continue
+            if OUTCRY_HARM.search(re.sub(r'[^a-z0-9 ]', ' ', t.rsplit(' - ', 1)[0].lower())): keep.append(t)
+        outl = {t.rsplit(' - ', 1)[-1].strip().lower() for t in keep if ' - ' in t}
+        hb = [re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0].lower() for t in keep]
+        cw = collections.Counter(w for b in hb for w in set(re.findall(r'[a-z]{4,}', b)) if w != word and not OUTCRY_HARM.fullmatch(w)
+                                 and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years',
+                                                                      'after', 'over', 'into', 'with', 'from'))
+        if len(keep) >= 8 and len(outl) >= 5 and cw and cw.most_common(1)[0][1] >= 0.75 * len(keep):
+            r = (len(keep), re.sub(r'<!\[CDATA\[|\]\]>', '', keep[0])[:90])
+    except Exception:
+        r = (0, '')
+    NEWS_HITS[key] = (now(), r[0], r[1])
+    return r if r[0] else None
+
 def news_hits(name, hours=72, strict=False):
     """Recent news articles about a coin's own name (Google News search, cached 1h). Owner 12-02 (FIONA): stories outside
     our feeds (regional / national news: a famous zoo hippo dies, a celebration of life) still make coins move; checking
@@ -1277,6 +1315,9 @@ def news_hits(name, hours=72, strict=False):
                  and len(w) > 1)                     # cycle 12-08 15:33: the 's' of "Jackson's" is no word
     # lab 12-07 11:03: 'A Meme Coin' became 'a meme' and matched 4 headlines about 'a meme coin' (generic words never match alone)
     if not q: return 0, ''
+    if q != q0 and ' ' not in q and len(q) >= 4:     # cycle 12-19 12:33: an outcry name left with ONE word ('Justice for Quinn' -> 'quinn')
+        r = _outcry_story(q, hours)                  # needs its own harm-word story; if there is none, the normal checks below decide
+        if r: return r
     if len(q) < 6 and ' ' not in q: return 0, ''      # short single words collide with everyday news
     distinct = q.split()
     try:
