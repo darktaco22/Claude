@@ -45,8 +45,8 @@ LINES = [
      'A robot drills into your skull.', 0.3),
     ('r3b', 'And puts a computer in your brain.',
      'And puts a computer in your brain.', 0.6),
-    ('r4', 'Most people say no.',
-     'Most people say no.', 0.6),
+    ('r4', 'Most people hear that and run screaming.',
+     'Most people hear that and run screaming.', 0.6),
     ('r5', 'Zach says: fuck it. Drill me.',
      'Zach says: "Fuck it. Drill me."', 1.4),
     ('s1', 'The surgeon is a robot.',
@@ -139,8 +139,8 @@ LINES = [
      'Next up: driving his wheelchair with his mind.', 1.0),
     ('n2', 'Dead Man Rollinn.',
      "Dead Man Rollin'.", 1.0),
-    ('n3', "He's technically a fucking cyborg.",
-     "He's technically a fucking cyborg.", 2.6),
+    ('n3', 'Technically, a cyborg.',
+     'Technically, a cyborg.', 2.6),
 ]
 
 def check_pronunciation(tok):
