@@ -1,25 +1,25 @@
 {
- "t": 1797703409,
+ "t": 1797704327,
  "market": {
   "BTC": {
-   "px": 46725.0,
-   "prev": 45643.0,
-   "funding": 8.18,
+   "px": 46740.2,
+   "prev": 45743.0,
+   "funding": 10.17,
    "support": 40761.75,
-   "vs_support": 0.1463,
+   "vs_support": 0.1467,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1539.1,
-   "prev": 1495.8,
-   "funding": 10.95
+   "px": 1538.4,
+   "prev": 1499.7,
+   "funding": 7.8
   },
   "SOL": {
-   "px": 59.488,
-   "prev": 57.374,
-   "funding": 8.3,
+   "px": 59.583,
+   "prev": 57.399,
+   "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1447,
+   "vs_support": 0.1465,
    "next": 51.969
   },
   "fng": 12,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.939 (BTC $46,725 vs realized $49,774)"
+   "MVRV 0.939 (BTC $46,740 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +8.2%/yr"
+   "BTC funding +10.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +8.3%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.49 vs support $51.97 (+14.5%)"
+   "SOL $59.58 vs support $51.97 (+14.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,725.00 vs support $40,761.75 (+14.6%)"
+   "BTC $46,740.20 vs support $40,761.75 (+14.7%)"
   ]
  },
  "news": {
@@ -70,32 +70,13 @@
    "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap",
-   "google news: Bitcoin Price Prediction: Could BTC Fall to $30,000 Before Recovering in 2027?"
+   "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap"
   ],
   "Bottom talk": [
    "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?"
   ]
  },
  "history": [
-  {
-   "t": 1797142137,
-   "mvrv": 0.949,
-   "btc": 48436.0,
-   "sol": 58.099,
-   "fund_btc": 2.87,
-   "fund_sol": 7.35,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797143071,
    "mvrv": 0.95,
@@ -5317,6 +5298,26 @@
     "Capitulation": 4,
     "Dip buying": 1,
     "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797704327,
+   "mvrv": 0.939,
+   "btc": 46740.2,
+   "sol": 59.583,
+   "fund_btc": 10.17,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1,
     "Bottom talk": 1
    }
   }
