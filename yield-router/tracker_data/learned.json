@@ -2,60 +2,60 @@
  "source_weights": {
   "bluesky": 2.0,
   "entertainment news": 0.5,
-  "google news": 1.213,
+  "google news": 1.197,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.644,
-  "apewisdom": 1.386,
-  "coingecko": 0.91,
+  "x trends": 0.771,
+  "apewisdom": 1.147,
+  "coingecko": 0.818,
   "hacker news": 2.0,
-  "telegram": 1.302,
-  "google trends": 1.022,
-  "polymarket": 1.102,
-  "4chan /biz/": 1.673,
-  "news": 2.0,
+  "telegram": 1.262,
+  "google trends": 0.946,
+  "polymarket": 1.025,
+  "4chan /biz/": 1.566,
+  "news": 1.885,
   "gaming news": 0.5,
-  "mastodon": 0.845,
-  "coinmarketcap search": 2.0,
+  "mastodon": 0.833,
+  "coinmarketcap search": 1.827,
   "stocktwits": 2.0,
   "lemmy": 2.0,
-  "youtube trending": 0.5,
-  "scheduled event": 2.0,
+  "youtube trending": 0.728,
+  "scheduled event": 1.927,
   "tiktok": 1.798,
   "spotify": 2.0,
   "yahoo trending": 2.0,
   "know your meme": 2.0,
   "runner words": 2.0,
-  "urban dictionary": 1.75
+  "urban dictionary": 2.0
  },
  "runner_words": {
   "snowball": {
    "n": 2,
-   "added": 1797615064
+   "added": 1797688452
   },
   "brok": {
    "n": 2,
-   "added": 1797615064
-  },
-  "org": {
-   "n": 2,
-   "added": 1797615064
+   "added": 1797688452
   },
   "looksmax": {
    "n": 2,
-   "added": 1797615064
+   "added": 1797688452
+  },
+  "org": {
+   "n": 2,
+   "added": 1797688452
   },
   "trynoah": {
    "n": 2,
-   "added": 1797615064
+   "added": 1797688452
   },
   "noah": {
    "n": 2,
-   "added": 1797615064
+   "added": 1797688452
   },
   "sakura": {
    "n": 2,
-   "added": 1797615064
+   "added": 1797688452
   },
   "twostrangers": {
    "n": 2,
@@ -78,7 +78,7 @@
    "added": 1797196817
   }
  },
- "updated": 1797615064,
- "matched_30d": 27,
- "runners_30d": 102
+ "updated": 1797688452,
+ "matched_30d": 29,
+ "runners_30d": 108
 }

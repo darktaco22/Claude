@@ -1,50 +1,30 @@
 {
- "t": 1797615268,
- "day": "2026-12-18",
+ "t": 1797688648,
+ "day": "2026-12-19",
  "watch": {
   "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "sym": "USELESS",
    "name": "USELESS COIN",
-   "age_d": 587,
-   "mcap": 89475602,
-   "holders": 71895,
+   "age_d": 588,
+   "mcap": 100496139,
+   "holders": 71995,
    "comebacks": 3,
    "survived": false,
    "steady": 1.0,
-   "days": 232,
-   "from_high": -0.74,
+   "days": 233,
+   "from_high": -0.71,
    "score": 7.0,
-   "vs_sol_90": -0.31,
-   "vs_sol_180": 0.6,
-   "vs_sol_life": 2.38,
+   "vs_sol_90": -0.22,
+   "vs_sol_180": 0.72,
+   "vs_sol_life": 2.59,
    "dd_vs_sol": 1.44,
-   "holders_30d": null
-  },
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
-   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
-   "sym": "neet",
-   "name": "NotInEmploymentEducationTraining",
-   "age_d": 601,
-   "mcap": 19293656,
-   "holders": 36281,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 183,
-   "from_high": -0.61,
-   "score": 5.0,
-   "vs_sol_90": 0.51,
-   "vs_sol_180": -0.04,
-   "vs_sol_life": 0.06,
-   "dd_vs_sol": 1.19,
    "holders_30d": null
   }
  },
  "checked": 5,
  "streak": {
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 2,
-  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 3
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -153,6 +133,10 @@
    [
     "2026-12-16",
     561092
+   ],
+   [
+    "2026-12-19",
+    560977
    ]
   ],
   "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
@@ -183,6 +167,10 @@
    [
     "2026-12-18",
     63801
+   ],
+   [
+    "2026-12-19",
+    63781
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
@@ -227,12 +215,28 @@
    [
     "2026-12-18",
     71895
+   ],
+   [
+    "2026-12-19",
+    71995
    ]
   ],
   "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
    [
     "2026-12-18",
     45760
+   ]
+  ],
+  "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump": [
+   [
+    "2026-12-19",
+    33940
+   ]
+  ],
+  "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7": [
+   [
+    "2026-12-19",
+    50082
    ]
   ]
  }
