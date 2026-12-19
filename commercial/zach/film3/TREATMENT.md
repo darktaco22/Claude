@@ -40,7 +40,7 @@ lab, kitchen, street, coin city and race are not used.
 | 8 | h1–h4 | History (kept from film 2) | | |
 | 9 | h5–h8 | **His new house, living room** by day: the robot turns left, then forward. His wife films from behind | Zach, his wife (from behind) | Morning sun |
 | 10 | h8 end | Globe (kept from film 2) | | |
-| 11 | k1–k6 | **Launch pad at dawn**: a gantry, a rocket with the DMR wheelchair logo, a crowd in the windows, the Moon | 413 tiny figures in the rocket windows | Pink dawn, smoke |
+| 11 | k1–k6 | **Launch pad at dawn**: a gantry, a rocket with the DMR wheelchair logo, the Moon. "Over $80,000 in 3 days" (his pump.fun total, about $82.3K by 18 Dec; film 1's 413/382x lines are not reused) | Launch crew in orange flight suits | Pink dawn, smoke |
 | 12 | q1–q2 | **The command bunker**: his bed (white wedge pillow, wood bookcase headboard) at the centre of a ring of giant screens with live chat | Zach | Dark, screen light |
 | 13 | m1–m4 | **The heist**: a blueprint table under a hanging lamp, then a narrow bathroom doorway knocked through in slow motion | A construction crew in hard hats and hi-vis vests | Night, then dust in work lights |
 | 14 | m5 | **The kitchen at 3 a.m.**: his wife from behind, pouring coffee, a clock on the wall | His wife (from behind) | Blue night, one warm light |
