@@ -119,7 +119,8 @@ def run(state, lend_apy):
     # empty: this book would have left ANT-SOL as 'nothing pays 3x lending' (~0.4% out, again to come back). The 5-min farms already
     # skip such a check (fast_farm: 'if not UC or not P'); here the hour is skipped and the next good hour catches up (up to 6h).
     C, P = candidates(lend_apy)
-    if not P:
+    if not P:   # audit 12-19 10:48: and the plan's reserves (plan_engine.carry_return, run before this) earn lending for the gap,
+        B['last_ret'] = None   # not the previous hour's return a second time (a 0.4% switch cost would have counted twice)
         notes.append('[carry] pool or hedge prices unavailable (feed down): no change this hour'); return notes
     hours = min(6, (now - B['last_t']) // 3600) if B['last_t'] else 0
     h = B['hold']

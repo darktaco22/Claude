@@ -233,6 +233,9 @@ def long_term():
         if a[1] > 0 and not 0.67 < (b[1] - added) / a[1] < 1.5:
             flag('HIGH', 'plan', f"plan total jumped {a[1]:,.2f} -> {b[1]:,.2f} in one hour at {time.strftime('%m-%d %H:%M', time.gmtime(b[0]))} (bad price?)")
     if not st: return
+    CBk = st.get('carry_book') or {}                    # audit 12-19 10:48: a carry hour skipped on missing prices must not leave its old
+    if CBk.get('last_t') and NOW - CBk['last_t'] > 2 * 3600 and CBk.get('last_ret') is not None:   # return for the plan to count again
+        flag('MED', 'carry', f"carry book last ran {(NOW - CBk['last_t']) / 3600:.1f}h ago but its last return is still set (plan reserves would reuse it)")
     O = st.get('lt_operator')
     if O:
         if O['last_t'] and NOW - O['last_t'] > 2.5 * 3600: flag('HIGH', 'operator', f"last hourly run {(NOW - O['last_t']) / 3600:.1f}h ago (tracker skipped?)")

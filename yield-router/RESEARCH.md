@@ -6296,3 +6296,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   (+1,711%, +2,478%: Clavicular coins have now run 5 times today), XQC 'The Prompter' +2,426%, KING, STEVE, Blue Gigabart, Sloty.
 - Repeat-name log (lab 08:03): 19 copies in 1.3h (10 'Unofficial Rattle Mascot' bot launches at once, 3 Clavicular, 2 TikTok US, 2 XQC);
   none has run yet. Keep measuring; decide at 12-22.
+
+## 12-19 audit 10:48: one small follow-up to the 09:37 feed-outage fix
+- audit.py: no issues. Last 300 events: no errors since the 06:19 'three' MED (fixed 07:48). status.md: no errors; tracker 10:13 succeeded
+  with Hyperliquid back (carry still in ANT-SOL $1,079.15, operator holds ANT-SOL + MET-SOL, SOL short marked at 60.09).
+- Review of today's code (07:48 stems, 08:08 repeat-name log, 09:37 no-data skip): one gap in the 09:37 fix. tracker.py runs plan_engine
+  before carry_book, and the plan's reserves earn the carry book's LAST hourly return (carry_return). After a skipped carry hour that return
+  was the hour before's, so it would have counted twice (if that hour held a ~0.4% switch cost, the reserves would take it twice: a few $).
+  Fix: a skipped carry hour sets last_ret = None, so the plan uses lending for the gap; the next good hour sets it again (tested on a state
+  copy). audit.py now flags a carry book idle > 2h whose last return is still set (MED).
+- repeat-name log: 37 rows, runner_words24 29 words (bounded 600); state 398 KB. No other findings.
+- $ impact: none so far (no carry hour has been skipped yet). Trader restarted 10:49 (carry_book is imported by fast_farm).
