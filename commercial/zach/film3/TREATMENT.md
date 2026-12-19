@@ -1,0 +1,62 @@
+# AGENT 22: film 3 treatment (2026-12-19)
+
+The user's notes on film 2:
+- The script was too close to film 1.
+- The sets were film 1's rooms with new decorations.
+- The chapter title cards and transitions didn't work. They want seamless, movie-style transitions ("an elevator
+  door closing, then opening on a whole new scene").
+
+**Kept from film 2, at the user's request:** the history beat (300,000 years, fire, the wheel, the moon landing,
+a man cleaning his living room with his thoughts) and its desert, campfire, stone-wheel and moon shots. The globe
+shot for "it goes around the world" also stays, because it belongs to that part.
+
+**Everything else is new.**
+- The frame is an over-the-top spy thriller: Zach is "Agent 22", every chapter of his life is a mission, and the
+  narrator treats a robot vacuum like a nuclear launch.
+- It looks like a heist or spy movie: teal and orange grading, hard rim light, haze, lens flares and slow push-ins.
+- The script is in `script.py`, voice A, 2:59.
+
+Every set is built from scratch. Film 1 and film 2's living room, bedroom, hotel, clinic, hall, operating room,
+lab, kitchen, street, coin city and race are not used.
+
+## Scenes, sets and people
+
+| # | Lines | New set | People | Look |
+|---|-------|---------|--------|------|
+| 1 | o1–o4 | **Briefing room**: a black room with a round holo-table projecting the Earth, then Texas, then Zach | Two agents in tactical vests, seen as silhouettes | Black, cyan hologram, haze |
+| 2 | b1–b3 | **The Gulf at Corpus Christi**: a pier at dusk, storm clouds, waves, a pickup by the water | Zach at the end of the pier | Steel blue, lightning |
+| 3 | b4–b5 | **His new house** (modern single-storey San Antonio home, used again in 6 and 9): a reading nook with the eye tracker | Zach | Warm lamp, night |
+| 4 | r1–r4 | **Desert highway at night**: three black SUVs, headlights, dust | Two drivers in black, sunglasses at night | Sodium orange, blue moon |
+| 5 | s1–s6 | **The clean room**: a round white chamber, a red laser grid, a giant white robot arm surgeon over the chair | Techs in full white bunny suits and visors | Clinical white, red lasers |
+| 6 | f1–f2 | **His new house, living room**: TV wall, Xbox, laptop | Zach | Night, screen glow |
+| 7 | g1–g5 | **Giga Texas**: a huge factory hall, orange assembly robots, a freight elevator, then the vacuum booth | The Matic team (new people: a tall man in a hoodie, a woman with a ponytail and lanyard), crowd | Hazy daylight shafts |
+| 8 | h1–h4 | History (kept from film 2) | | |
+| 9 | h5–h8 | **His new house, living room** by day: the robot turns left, then forward. His wife films from behind | Zach, his wife (from behind) | Morning sun |
+| 10 | h8 end | Globe (kept from film 2) | | |
+| 11 | k1–k6 | **Launch pad at dawn**: a gantry, a rocket with the DMR wheelchair logo, a crowd in the windows, the Moon | 413 tiny figures in the rocket windows | Pink dawn, smoke |
+| 12 | q1–q2 | **The command bunker**: his bed (white wedge pillow, wood bookcase headboard) at the centre of a ring of giant screens with live chat | Zach | Dark, screen light |
+| 13 | m1–m4 | **The heist**: a blueprint table under a hanging lamp, then a narrow bathroom doorway knocked through in slow motion | A construction crew in hard hats and hi-vis vests | Night, then dust in work lights |
+| 14 | m5 | **The kitchen at 3 a.m.**: his wife from behind, pouring coffee, a clock on the wall | His wife (from behind) | Blue night, one warm light |
+| 15 | n1–n4 | **Open Texas road at sunrise**: Zach in his chair on the centre line, long shadow, crane up | Zach | Gold sunrise |
+
+## Transitions: in camera, no title cards
+
+| From → to | Transition |
+|-----------|------------|
+| 1 → 2 | The camera pushes into the hologram of Texas. The holo pixels turn into the rain over the Gulf. |
+| 2 → 3 | A lightning flash whites out the frame, and the white becomes the eye-tracker screen. |
+| 3 → 4 | His phone lights up on the armrest; the camera pushes into the glow, which becomes SUV headlights. |
+| 4 → 5 | An SUV door slams shut across the lens (black). The clean-room doors slide open. |
+| 5 → 6 | Whip pan off the robot; the blur lands on his TV. |
+| 6 → 7 | **Elevator.** The TV goes black. Pull back: it's freight-elevator doors at Giga Texas, which open on the hall. |
+| 7 → 8 | The camera pushes into the vacuum's black lid. Out of that black: the desert dawn of 300,000 years ago. |
+| 8 → 9 | The Moon tilts down into the round ceiling light of his living room. |
+| 9 → 10 | His wife's phone screen pulls out to the globe (as in film 2). |
+| 10 → 11 | The globe turns to Texas at dawn and the camera dives to the launch pad. |
+| 11 → 12 | The rocket flies to the Moon. Pull back: the Moon is on one screen of the bunker around his bed. |
+| 12 → 13 | The screens go dark; the blueprint slides in under the same frame. |
+| 13 → 14 | A dust cloud fills the frame and clears into the kitchen. |
+| 14 → 15 | His wife opens the curtains; the sunlight becomes the sunrise on the road. |
+
+Inside scenes, cuts are motivated by moves: push-ins on the big lines, low hero angles, over-the-shoulder at the
+booth, a crane up at the end. All shots are planned with `cine.py`.
