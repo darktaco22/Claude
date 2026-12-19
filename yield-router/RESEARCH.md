@@ -6307,3 +6307,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   copy). audit.py now flags a carry book idle > 2h whose last return is still set (MED).
 - repeat-name log: 37 rows, runner_words24 29 words (bounded 600); state 398 KB. No other findings.
 - $ impact: none so far (no carry hour has been skipped yet). Trader restarted 10:49 (carry_book is imported by fast_farm).
+
+## 12-19 lab 11:03 (11:06 written): no change; first repeat-name numbers say copies mostly die
+- Misses since 08:03: 9, all without a story (Clavicular x2 more, XQC 'The Prompter' +2,426%, KING, STEVE, Blue Gigabart, Sloty, a vulgar
+  alphabet name, Jackson's Red Jacket +109% on 12-08's faded story). Only 2 since 09:38. Links since 08:03 include ADINROSS +2,371% (news),
+  SPEED +1,784% (IShowSpeed, 36 articles), SANTAMUS, coal, WHOSRIGHT (1.4M-view post), Claude AI, and TikTok US +734% (the first live catch
+  of the 05:03 symbol search).
+- RATTLE +16,550% was no finder miss: 'rattle' was a topic from 12-18 17:25; its coins were skipped for liquidity under the floor, then by the
+  6h fresh-story rule. Both stay (safety checks are never loosened; FRESH is the owner's rule).
+- Repeat-name log (08:08 lab): 39 pump.fun copies of runner names in 3h (Unofficial Rattle Mascot x10 at one minute, TikTok 6, claus 5,
+  Clavicular 4, gemini 3, tetsuo 3), 0 became runners. So far a 'copy of a recent runner' link would add 39 links for no runner. Keep
+  measuring to 12-22 (the log sees pump.fun launches only; 25 of today's 73 missed runners launched elsewhere: bags.fm 8, others 17).
+- False links 13/40, all defensible (new: SKYNET's site 'Anthropic Is The New Skynet' -> anthropic; パンチ = Punch the monkey -> year-end
+  memes). Replay today: theme gate +$29.28, no gate +$59.08 (Malfoid +$47.28, no story).
+- Long-term: one spike since 08:03 (PUMP-USDC 2.0x at 08:20, ~5% APR, rightly skipped). Both 5-min farms in cash since their fading exits
+  (06:36, 08:31). 00:00-10:00: operator -$10.23, carry -$4.10, coin books +$14.60, fast farm -$4.69. No trades since 06:33.
