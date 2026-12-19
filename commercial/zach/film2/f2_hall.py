@@ -8,8 +8,8 @@ from mathutils import Vector
 import common as C
 from set_hall import CROWD, bluetooth_icon
 
-EXTRA = [('Male_Adult_02', (-5.5, 5.0), 150), ('Female_Adult_04', (-1.8, 7.5), 170), ('Male_Adult_05', (2.2, 7.0), 200),
-         ('Female_Adult_06', (5.5, 4.8), 230), ('Male_Adult_13', (-6.0, -0.5), 80), ('Female_Adult_01', (6.0, 0.2), 280)]
+EXTRA = [('Male_Adult_02', (-1.7, 0.6), 150), ('Female_Adult_04', (1.6, 0.2), 200), ('Male_Adult_05', (-1.2, -1.0), 120),
+         ('Female_Adult_06', (1.3, -1.6), 230), ('Male_Adult_13', (-2.6, -0.8), 80), ('Female_Adult_01', (2.6, -0.4), 280)]   # behind him, in the x7 view
 
 
 def build():
@@ -153,8 +153,8 @@ def build():
         'x6': dict(subject='rep1', look_at=(0.08, 4.62, 1.45), cam_at=(0.05, 2.95, 1.3), lens=30, fstop=4.0,
                    focus=1.7, light_h=1.6, locked=True, ignore=rep_ign),
         # from behind the counter: the whole hall turns to look at him
-        'x7': dict(subject='zach', look_at=(0.0, 0.6, 1.25), cam_at=(0.35, 4.3, 1.95), cam_at1=(0.3, 4.3, 1.8),
-                   lens=20, fstop=5.6, focus=2.0, light_at=(0, 2.75, 0), light_h=1.3),
+        'x7': dict(subject='zach', look_at=(0.0, 0.4, 1.2), cam_at=(0.12, 4.9, 2.05), cam_at1=(0.1, 4.85, 1.92),
+                   lens=18, fstop=5.6, focus=2.0, light_at=(0, 2.75, 0), light_h=1.3),
         'x8': dict(subject='zach', size='MS', angle=-24, bearing=-24, move='push', amount=0.15, lens=30, frame=(0, 0.05),
                    fstop=2.8, ignore=('bt_badge', 'bt_rune', 'counter', 'counter_top')),
     }

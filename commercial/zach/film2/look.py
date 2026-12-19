@@ -152,12 +152,15 @@ def tint_facade(name, tint):
     link = next((l for l in nt.links if l.to_socket == b.inputs['Emission Color']), None)
     if not link:
         return
+    hs = nt.nodes.new('ShaderNodeHueSaturation')          # mostly one colour, a little variety left
+    hs.inputs['Saturation'].default_value = 0.25
+    nt.links.new(link.from_socket, hs.inputs['Color'])
     mix = nt.nodes.new('ShaderNodeMix')
     mix.data_type = 'RGBA'
     mix.blend_type = 'MULTIPLY'
     mix.inputs['Factor'].default_value = 1.0
     mix.inputs[7].default_value = (*tint, 1)
-    nt.links.new(link.from_socket, mix.inputs[6])
+    nt.links.new(hs.outputs['Color'], mix.inputs[6])
     nt.links.new(mix.outputs[2], b.inputs['Emission Color'])
 
 
@@ -225,7 +228,7 @@ def hotel():
     relight('hotel_sun', 0.3, (0.4, 0.5, 1.0))
     relight('lamp_bulb', 2.5, (1.0, 0.6, 0.3))
     world((0.03, 0.04, 0.08), 0.3)
-    shot_moods('lamp')
+    shot_moods('lamp', 1.7)
 
 
 def or_():
@@ -245,7 +248,7 @@ def or_():
 
 def lab():
     recolor('lab_wall', (0.04, 0.05, 0.08), 0.6)
-    recolor('lab_floor', (0.05, 0.05, 0.07), 0.2)
+    recolor('lab_floor', (0.05, 0.05, 0.07), 0.38)
     recolor('lab_ceil', (0.03, 0.03, 0.04))
     recolor('bench', (0.25, 0.27, 0.3))
     relight('lab_fill', 0.35, (0.3, 0.5, 1.0))

@@ -113,8 +113,8 @@ def flag_set(sh):
     wv = fl.modifiers.new('wave', 'WAVE')
     wv.use_normal = True
     wv.use_x, wv.use_y = True, False
-    wv.height = 0.55
-    wv.width = 3.2
+    wv.height = 1.3
+    wv.width = 4.5
     wv.speed = 0.35
     wv.narrowness = 1.0
     wv.start_position_x = -7.0
@@ -198,6 +198,12 @@ def build():
     C.PROPS['signal'] = ((8.0, 13.55, 0), 0)
     flag_set(sh)
 
+    n4a, n4b = sh['n4']['f0'], sh['n4']['f1']
+    n4_y = chair_path((n4a + n4b) // 2, f2, fstop, fgo)
+    y_end = chair_path(n4b, f2, fstop, fgo)
+    n4_cam0 = ((ZX + FX) / 2 - 0.55, y_end - 2.1, 0.16)
+    n4_cam1 = ((ZX + FX) / 2 - 0.5, y_end - 1.7, 0.18)
+    n4_look = ((ZX + FX) / 2, n4_y, 0.85)
     actors = {'zach': z, 'friend': fr, 'walker': w}
     specs = {
         'n1': dict(subject='zach', size='MS', angle=-6, bearing=-35, lens=32, frame=(0.12, -0.05), fstop=3.5, mood='night',
@@ -206,8 +212,9 @@ def build():
                    **{'with': ('friend',)}),
         'n3': dict(subject='friend', size='MS', angle=-14, bearing=-70, move='track', lens=26, frame='right', fstop=3.2,
                    mood='night', **{'with': ('zach',)}),
-        'n4': dict(subject='zach', size='MS', angle=-6, bearing=-28, lens=16, frame=(0, -0.3), fstop=2.8, mood='night',
-                   eye=0.35, move='push', amount=0.12, shake='HANDYCAM_RUN', shake_amt=1.1, **{'with': ('friend',)}),
+        # Fast & Furious: the lens almost on the road ahead of them, both chairs bearing down on it
+        'n4': dict(subject='zach', look_at=n4_look, cam_at=n4_cam0, cam_at1=n4_cam1, lens=16, fstop=2.8, mood='night',
+                   focus=2.0, shake='HANDYCAM_RUN', shake_amt=1.1, light_at=(ZX, n4_y, 0)),
         'n5': dict(subject='zach', size='WS', angle=4, bearing=-90, lens=24, frame=(0, -0.1), fstop=4.0, mood='night',
                    move='track', **{'with': ('friend', 'walker')}),
         'n6': dict(subject='zach', size='MLS', angle=2, bearing=165, lens=30, frame=(-0.1, -0.05), fstop=4.0, mood='night',

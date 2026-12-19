@@ -104,15 +104,16 @@ def build():
     specs = {
         'b1': dict(pov),
         'b2': dict(pov),
-        'b3': dict(subject='zach', look_at=tuple(zach_eye), cam_at=tuple(scr_c - to * 0.45 + Vector((0.42, 0, 0.06))),
-                   cam_at1=tuple(scr_c - to * 0.38 + Vector((0.38, 0, 0.05))), lens=40, frame=(-0.15, 0.1), fstop=2.8,
-                   focus=(zach_eye - scr_c).length + 0.55, light_at=(0, 0.05, BED_TOP),
-                   ignore=('bphone', 'bphone_scr', 'ring_light', 'tripod_post')),
+        # the reverse: from beside his head toward the phone on the tripod (his chat on its screen)
+        'b3': dict(subject='zach', look_at=tuple(scr_c), cam_at=tuple(zach_eye + Vector((0.42, 0.18, 0.12))),
+                   cam_at1=tuple(zach_eye + Vector((0.38, 0.1, 0.1))), lens=35, frame=(0.1, 0.0), fstop=2.8,
+                   focus=(scr_c - zach_eye).length, light_at=(0, 0.05, BED_TOP)),
         'b4': dict(subject='zach', size='WS', angle=84, bearing=0, lens=20, frame=(0, 0), move='crane', amount=4, fstop=8.0,
                    scale=0.9, light_at=(0, 0.05, BED_TOP)),
-        'b5': dict(subject='zach', look_at=tuple(blanket + Vector((0, 0.25, 0.1))),
-                   cam_at=tuple(blanket + Vector((-0.55, -0.95, 0.12))), cam_at1=tuple(blanket + Vector((-0.4, -0.7, 0.14))),
-                   lens=28, frame=(0, 0), fstop=4.0, focus=1.0, light_at=(0, -0.3, BED_TOP), light_h=0.6),
+        # up the blanket from the foot of the bed, over the hump of his feet
+        'b5': dict(subject='zach', look_at=tuple(blanket + Vector((0, 0.55, 0.3))),
+                   cam_at=tuple(blanket + Vector((-0.45, -1.15, 0.44))), cam_at1=tuple(blanket + Vector((-0.35, -0.95, 0.42))),
+                   lens=28, frame=(0, 0), fstop=4.0, focus=1.2, light_at=(0, -0.3, BED_TOP), light_h=0.6),
     }
     C.build_cameras('bedroom', actors, specs, shake=0.25)
     C.shot_lights('bedroom', actors, specs, mood='day', power=0.06, key_side=1)

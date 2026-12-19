@@ -64,8 +64,9 @@ def build():
                    fstop=5.6, scale=1.25, light_h=1.7, **{'with': ('sci1', 'sci3')}),
         'a2': dict(subject='sci2', size='WS', angle=6, bearing=118, lens=20, frame=(0, -0.1), fstop=5.6, scale=1.4,
                    light_h=1.2, locked=True, **{'with': ('sci1', 'sci3')}),
-        'a3': dict(subject='sci1', size='MS', angle=70, bearing=150, lens=28, frame=(0, 0), fstop=4.0, light_h=0.3,
-                   eye=0.2, scale=1.3),
+        # straight down on the one still on the floor (feet at (-0.7, 1.4), he fell back toward -Y)
+        'a3': dict(subject='sci1', look_at=(-0.72, 0.62, 0.1), cam_at=(-0.62, 0.5, 2.75), cam_at1=(-0.64, 0.52, 2.35),
+                   lens=24, fstop=5.6, focus=2.5, light_at=(-0.72, 0.62, 0), light_h=0.3),
     }
     C.build_cameras('lab', actors, specs, shake=0.35)
     C.shot_lights('lab', actors, specs, mood='day', power=0.12, key_side=-1)
