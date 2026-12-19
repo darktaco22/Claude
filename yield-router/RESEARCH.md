@@ -6274,7 +6274,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   after. 00:00-07:00: operator -$8.33 (SOL short), 5-min farm -$1.91, fast farm -$4.70, coin books +$11.72, carry -$4.14: far from $50.
 - No trades since the 06:33 cycle. Trader restarted 08:08 ($934.09) for the new log.
 
-## 12-19 cycle 09:33 (09:39 written): feed-outage exit bug fixed in the hourly books; no rule change
+## 12-19 cycle 09:33 (09:38 written): feed-outage exit bug fixed in the hourly books; no rule change
 - Trades since 06:33: none (nothing open or pending). Main account $934.09. Test account $1,027.42.
 - Bug: Hyperliquid's info API answered 502, then no connection, at 09:33. carry_book.candidates() came back empty, so the next hourly
   run would have taken the carry book out of ANT-SOL as 'nothing pays 3x lending' (~0.4% out and the same to come back, ~$8). The
