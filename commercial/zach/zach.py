@@ -235,7 +235,7 @@ def _lerp_table(tab, x):
 # mouth corners (+-0.028, 1.611), lips 1.600-1.624, nose base ~1.636, cheekbones 1.656, chin underside ~1.55,
 # jaw edge rising to ~1.62 under the ear (x 0.08).
 _CHEEK_LINE = [(0.0, 1.6315), (0.013, 1.631), (0.024, 1.629), (0.036, 1.6255), (0.046, 1.6265),
-               (0.058, 1.634), (0.068, 1.647), (0.076, 1.664), (0.082, 1.69)]   # nose base -> moustache -> cheek -> sideburn
+               (0.058, 1.634), (0.068, 1.648), (0.075, 1.672), (0.081, 1.712)]   # nose base -> moustache -> cheek -> sideburn
 _NECK_LINE = [(0.0, 1.546), (0.03, 1.553), (0.05, 1.566), (0.065, 1.582), (0.08, 1.612)]
 _EDGE = 0.0015          # m: crisp, trimmed edges
 
@@ -262,8 +262,11 @@ def _beard_w(P, grow=0.0):
     lip_h = np.where(z > 1.6115, 0.0045, 0.0115) - grow                     # moustache hangs over the upper lip
     lip_r = (ax / (0.0275 - grow)) ** 2 + ((z - 1.6115) / lip_h) ** 2       # lips: a half-ellipse pair
     w = np.where((y < -0.108) & (lip_r < 1.25), w * sm(0.85, 1.15, lip_r), w)
-    w = np.where(ax > 0.072, w * sm(-0.008 + grow, -0.014 + grow, y), w)  # sideburns: a strip in front of the ear
-    w = np.where(ax > 0.084 + grow, 0.0, w)                               # never on the ear itself
+    # Ears: never. Measured on this avatar, the ear's front edge (tragus) is at y ~ -0.035 from z 1.62 to 1.70, and
+    # the ear lobe hangs to z ~1.62, so the sideburn ends ~4 mm in front of it and the jaw beard passes under the lobe.
+    ear_front = np.interp(z, [1.585, 1.605, 1.625, 1.645, 1.66], [-0.004, -0.012, -0.026, -0.037, -0.040])   # smooth back edge
+    w = np.where(ax > 0.062, w * sm(ear_front + 0.003 + grow, ear_front - 0.002 + grow, y), w)
+    w = np.where(ax > 0.084 + grow, 0.0, w)
     w = np.where((ax < 0.024) & (y < -0.1335 - grow) & (z > 1.627), 0.0, w)   # nose underside / nostrils
     w = np.where((y > -0.02 - grow) & (ax < 0.06), 0.0, w)               # under the chin toward the throat
     w = np.where((z < 1.52) | (z > 1.74) | (y > 0.008 + grow), 0.0, w)
