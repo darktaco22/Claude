@@ -73,9 +73,11 @@ def daily_vol(name, quote_perp=None):
 
 
 def candidates(lend_apy):
+    """Hedged pools ranked by net APR. Returns (pools, perps); perps is {} when either feed failed (no data, not 'nothing pays')."""
     U = universe(); P = perps()
     d = _curl('https://dlmm.datapi.meteora.ag/pools?page=1&page_size=1000')
     rows = d.get('data', []) if isinstance(d, dict) else []
+    if not rows or not P: return [], {}
     out = []
     for r in rows:
         if r.get('is_blacklisted') or (r.get('tvl') or 0) < MIN_TVL: continue
@@ -113,12 +115,18 @@ def run(state, lend_apy):
     B = state.setdefault('carry_book', dict(start=int(time.time()) // 3600 * 3600, val=CAP, hold=None, last_t=None, skip={}, days={}, log=[]))
     now = int(time.time()) // 3600 * 3600; notes = []
     if B['last_t'] == now: return notes
+    # cycle 12-19 09:33: no decision on missing data. Hyperliquid's info API answered 502 at 09:33, so perps() was {} and candidates()
+    # empty: this book would have left ANT-SOL as 'nothing pays 3x lending' (~0.4% out, again to come back). The 5-min farms already
+    # skip such a check (fast_farm: 'if not UC or not P'); here the hour is skipped and the next good hour catches up (up to 6h).
+    C, P = candidates(lend_apy)
+    if not P:
+        notes.append('[carry] pool or hedge prices unavailable (feed down): no change this hour'); return notes
     hours = min(6, (now - B['last_t']) // 3600) if B['last_t'] else 0
-    h = B['hold']; P = None
+    h = B['hold']
     v0 = B['val']
     # 1. mark the current holding to market
     if hours and h:
-        P = perps(); pl = _pool(h['pool'])
+        pl = _pool(h['pool'])
         if h['perp'] in P and (not h['qperp'] or h['qperp'] in P) and pl and pl.get('tvl'):
             px, pq = _usd_price(h, P)
             lp = h['lp'] * math.sqrt(px / h['px'] * pq / h['pq'])
@@ -138,8 +146,7 @@ def run(state, lend_apy):
     if h and B['val'] - h['entry_val'] < -STOP_FRAC * CAP:
         notes.append(f"[carry] left {h['name']}: down ${h['entry_val'] - B['val']:.2f} since entry, safety exit to lending")
         B['skip'][h['pool']] = now + 86400; B['val'] *= 1 - POOL_COST - TAKER; B['hold'] = h = None
-    # 3. choose
-    C, P = candidates(lend_apy)
+    # 3. choose (C, P fetched at the top)
     C = [c for c in C if B['skip'].get(c['pool'], 0) < now]
     best = C[0] if C and C[0]['net'] >= 3 * lend_apy else None
     cur = next((c for c in C if h and c['pool'] == h['pool']), None)

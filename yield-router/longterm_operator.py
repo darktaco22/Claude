@@ -126,6 +126,10 @@ def run(state, lend_apy):
     hours = min(6, (now - O['last_t']) // 3600) if O['last_t'] else 0
     v0 = value(O)
     HC, P = CB.candidates(lend_apy); UC = CV.unhedged_candidates(); sol = CV._sol()
+    if not P or not UC or not sol:   # cycle 12-19 09:33: Hyperliquid 502 -> P {}: zone trades were marked at their ENTRY price (the SOL
+        # short's +$14 vanished for an hour, enough to trip the book's profit lock) and the hedged farm saw no pools. Skip the hour;
+        # the next good hour marks and checks stops over the missed hours (candles since last_t).
+        notes.append('[operator] pool or hedge prices unavailable (feed down): no change this hour'); return notes
     topics = state.get('last_topics') or []
     sol_c = max((c for c in CV.UC_all() if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
     # 1. idle cash and parked profits earn lending

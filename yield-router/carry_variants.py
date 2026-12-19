@@ -497,6 +497,8 @@ def run(state, lend_apy):
     S = state.setdefault('carry_variants', {}); notes = []
     now = int(time.time()) // 3600 * 3600
     HC, P = CB.candidates(lend_apy); UC = unhedged_candidates(); sol = _sol()
+    if not P or not UC or not sol:   # cycle 12-19 09:33: no decisions on missing data (as fast_farm); the next good hour catches up
+        notes.append('[carry variants] pool or hedge prices unavailable (feed down): no change this hour'); return notes
     topics = state.get('last_topics') or []
     sol_c = max((c for c in UC_all() if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
     if 'unhedged_park' not in S and 'unhedged' in S:     # start as an exact copy of unhedged so the two compare from here on
