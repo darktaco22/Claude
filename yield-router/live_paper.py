@@ -802,7 +802,9 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 'Random stranger chat wave': (re.compile(r'stranger(?!\s*things)(?![\s\S]*stranger\s*things)|random\s*chat|omegle|chatroulette|darekato|誰か', re.I),
                  'Anonymous random stranger-chat sites and their coins (TwoStrangers, DAREKATO / NEXT STRANGER; '
                  "@penguin_expo's viral stranger-chat post)")}
-RUNNER_WAVE = dict(min_n=3, hours=12)
+RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
+# runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
+# TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
 
 
 def runner_wave_topics(S, rows=(), late=()):

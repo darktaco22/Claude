@@ -6127,3 +6127,36 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   signature). Not tried.
 - Measure: missed rows whose mint was linked < 6h before should drop to 0; count 'kept from' links and their shadow results.
   Review 12-21. Live from the next relaunch (~02:28).
+
+## 12-19 cycle 03:33 (03:38): runner waves count 24h instead of 12h; carry-book switch rule checked, no change
+- Trades since 00:33: NIO sold at its 12h limit 02:53, -$4.58 (test account -$59.62 at 50% size; it is at $1,027.42, +2.7%). Main
+  account $933.98 since the reset, 0 open. Crowd phases unchanged (birth 36 / 42% won, rising 14 / 36%, crowd 19 / 21%, late 7 / 57%).
+  Segment rules unchanged (small: pullback 10% -0.1 (+0.1 / -0.3); mid: 'buy 20% under the peak' +0.5 (+3.3 / -2.2) kept over
+  'trail 10%' +0.8 (+4.3 / -2.7), whose newer half is worse).
+- Runners since 00:33: 30 coins linked by the sweep (1 through the new 6h link memory: SNAI, kept from 01:22), 31 missed. Replay today
+  ($50 each, tracker's runner list): theme gate +$99.12 (ADAM +$90.85, pixel, e/opt, JIMMY -$10) vs no gate +$122.23 (Achi, GNOME had no
+  theme at the time).
+- Misses since the 02:03 lab: 9 coins. POPCAT +1,868% (now a coin of the day for 48h, so its copies link), TwoStrangers +901%, Grotlings,
+  IBM Bob +320% (linked 14.7h earlier, outside the 6h memory), Stonkuals, Perpsfun, 23ANDMEME, a second Popcat, Sloty.
+- Fix: TwoStrangers is the stranger wave's own namesake, and the wave was off.
+  - It needs >= 3 matching runners in 12h. It had DAREKATO 12-18 14:12, Smartest Country 01:43 (+678%, site 'quiz a random stranger')
+    and TwoStrangers 02:57: 3 real members in 13h.
+  - These metas run for days: runes 12-10..12-14 and again today; stranger 12-09..12-15 and again 12-18/19.
+  - RUNNER_WAVE hours 12 -> 24. Members still need the wave's own words in their name or site.
+  - The linker's wave links so far are 4/4 sound: Ordinals on Litecoin, ETCH-rune hieroglyphs, a language model inscribed on Bitcoin, a
+    coin whose copy says it is now a Bitcoin rune.
+  - Dry run on a copy of the state: 12h -> runes wave only; 24h -> runes + stranger (TWO, SC, DRKT).
+  - Live since the 03:37 relaunch. CHANGELOG 12-19 03:37, review 12-22.
+- Carry book switch rule (audit 01:48 question): it already judges every pool on the slower of its 4h and 24h fee pace
+  (carry_book.candidates fee_apr = min(4h x 6, 24h)), so that idea is in place.
+  - Tried: also requiring the last hour's pace. Pace history (live/pool_paces.jsonl) starts 12-12 and has an outage gap, so it only
+    covers the last 2 switches.
+  - MU -> SKHY at 22:00 would still happen (SKHY 1h 432%, 4h 204%, 24h 204% vs MU 89% / 89% / 129%). SKHY -> ANT-SOL at 01:00 would not
+    (ANT-SOL 1h 103% vs SKHY 89%).
+  - 2 cases, 1 different, no outcome yet: no change. Re-check when the pace history holds 5+ switches.
+- Long-term so far today (00:00-03:00): coin books +$3.81, carry book -$4.37 (the 01:00 switch), operator (all) -$5.79.
+  - The operator's hourly part lost -$4.31: its SOL support-break short (entry $65.21, now $59.40, still +$17 open) as SOL rose ~$57.9 ->
+    $59.4. The owner's SOL rule; unchanged.
+  - Experiments: trend_lp +$19.22, unhedged_park +$17.57, unhedged +$8.34, unhedged_multi +$6.87, SOL allocator +$9.97.
+  - 5-min farm: ANT-SOL out 02:40 (trading 29% of its 24h pace), into PUMP-SOL 02:52.
+  - Berkshire: BRK.Bx LP still out (lending).
