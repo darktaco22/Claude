@@ -8,7 +8,7 @@ def build():
     C.world_color((0.9, 0.95, 1.0), 0.12)
     C.room('lab', 8, 7, 3.0, C.mat('lab_wall', (0.86, 0.88, 0.9), 0.7), C.mat('lab_floor', (0.5, 0.52, 0.55), 0.3),
            C.mat('lab_ceil', (0.92, 0.92, 0.92), 0.9))
-    C.plane('lab_screen', 3.2, 1.8, (0, 3.45, 1.75), C.image_mat('lab_scr', f'{C.TEX}/lab_screen.png', emit=1.8), rot=(90, 0, 180))
+    C.plane('lab_screen', 3.2, 1.8, (0, 3.45, 1.75), C.image_mat('lab_scr', f'{C.TEX}/lab_screen.png', emit=1.8), rot=(90, 0, 0))
     C.box('screen_bezel', (3.3, 0.06, 1.9), (0, 3.49, 1.75), C.mat('bezel', (0.03, 0.03, 0.035), 0.4))
     for x in (-2.0, 2.0):
         C.area(f'lab_panel{x}', (x, 0.5, 2.95), (x, 0.5, 0), 1.4, 120.0, (0.95, 0.98, 1.0), size_y=0.6)

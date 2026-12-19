@@ -66,7 +66,7 @@ def build():
     for x in (-1.4, -0.6):
         C.box(f'pillow{x}', (0.6, 0.3, 0.16), (x, 2.45, 0.66), C.mat('duvet', (0.93, 0.93, 0.9), 0.9), bevel=0.07)
     C.box('headboard', (1.9, 0.08, 1.1), (-1.0, 2.71, 0.85), C.mat('headboard', (0.3, 0.24, 0.2), 0.6), bevel=0.02)
-    C.plane('hotel_art', 1.0, 0.75, (-1.0, 2.74, 1.85), C.mat('art', image=f'{C.TEX}/hotel_art.png', rough=0.5), rot=(90, 0, 180))
+    C.plane('hotel_art', 1.0, 0.75, (-1.0, 2.74, 1.85), C.mat('art', image=f'{C.TEX}/hotel_art.png', rough=0.5), rot=(90, 0, 0))
     try:
         C.ph('ClassicNightstand_01', (0.35, 2.45, 0), rot_z=180)
     except Exception as e:
@@ -118,7 +118,7 @@ def build():
         C.zach_pose(z, f, head=(2 * math.sin(k), -6 - 3 * up, 2 * math.sin(k * 0.7)), smile=1.25, jaw=4 + 6 * up)
         f += 3
         k += 1
-    C.idle_keys(z, sh['h4']['f0'], sh['h5']['f1'], lambda f, h: pose(f, (h[0] * 0.5, h[1] * 0.5 + 3, h[2]), smile=0.45),
+    C.idle_keys(z, sh['h4']['f0'], sh['h5']['f1'], lambda f, h: pose(f, (h[0] * 0.5, h[1] * 0.5 - 7, h[2]), smile=0.45),
                 every=30, amp=1.0, seed=6)
 
     actors = {'zach': z}
@@ -126,14 +126,14 @@ def build():
     specs = {
         'h1': dict(subject='zach', look_at=tuple(centre), cam_at=(0.42, -0.2, 1.08), cam_at1=(0.40, -0.26, 1.06), lens=32,
                    frame=(0, 0), fstop=4.0, focus=0.55, light_at=tuple(centre), light_h=0.6),
-        'h2': dict(subject='zach', look_at=tuple(centre), cam_at=(0.72, 0.62, 1.48), cam_at1=(0.70, 0.55, 1.46), lens=30,
-                   frame=(0.25, 0.0), fstop=2.8, focus=1.55, light_at=(0.3, -0.2, 0)),
+        'h2': dict(subject='zach', look_at=tuple(centre), cam_at=(0.98, 0.16, 1.36), cam_at1=(0.93, 0.1, 1.34), lens=30,
+                   frame=(-0.22, -0.05), fstop=2.8, focus=1.55, light_at=(0.3, -0.2, 0)),
         'h3': dict(subject='zach', size='CU', bearing=-28, angle=2, lens=60, frame='left', move='push', amount=0.05, fstop=2.2,
                    ignore=('lap_lid', 'lap_screen', 'desk_top')),
         'h4': dict(subject='zach', look_at=tuple(t6), cam_at=tuple(t6 + Vector((0.05, 0.20, 0.06))),
-                   cam_at1=tuple(t6 + Vector((0.04, 0.15, 0.045))), lens=50, frame=(0.0, 0.0), fstop=2.8, focus=0.2,
+                   cam_at1=tuple(t6 + Vector((0.04, 0.15, 0.045))), lens=50, frame=(0.0, 0.0), fstop=8.0, focus=0.19,
                    light_at=tuple(t6), light_h=0.5),
-        'h5': dict(subject='zach', size='MCU', bearing=-14, angle=4, lens=70, frame='right', move='push', amount=0.22,
+        'h5': dict(subject='zach', size='MCU', bearing=-14, angle=-10, lens=70, frame='right', move='push', amount=0.22,
                    fstop=2.0, ignore=('lap_lid', 'lap_screen', 'desk_top', 'cup')),
     }
     C.build_cameras('hotel', actors, specs, shake=0.35)

@@ -44,7 +44,7 @@ def build():
     C.box('cupboard', (1.6, 0.35, 0.7), (1.6, 2.8, 1.95), C.mat('cabinet', (0.88, 0.88, 0.86), 0.5), bevel=0.01)
     # anatomy poster (brain) and a chart
     C.plane('poster', 0.6, 0.85, (-0.1, 2.985, 1.7), C.mat('poster', image=f'{C.TEX}/brain_poster.png', rough=0.6),
-            rot=(90, 0, 180))
+            rot=(90, 0, 0))
     try:
         C.ph('potted_plant_02', (-2.5, 2.4, 0), scale=1.0)
     except Exception as e:

@@ -13,8 +13,8 @@ CROWD = [('Male_Adult_01', (-3.2, 3.0), 120), ('Female_Adult_01', (-2.6, 3.6), 2
 
 def bluetooth_icon(loc, size=0.28):
     root = C.link(bpy.data.objects.new('bt_root', None))
-    blue = C.mat('bt_blue', (0.05, 0.35, 1.0), 0.3, emit=(0.1, 0.45, 1.0), emit_strength=6.0)
-    white = C.mat('bt_white', emit=(1, 1, 1), emit_strength=8.0)
+    blue = C.mat('bt_blue', (0.05, 0.35, 1.0), 0.3, emit=(0.1, 0.45, 1.0), emit_strength=1.2)
+    white = C.mat('bt_white', emit=(1, 1, 1), emit_strength=2.5)
     C.box('bt_badge', (size, size * 0.18, size * 1.25), (0, 0, 0), blue, bevel=size * 0.3).parent = root
     s = size * 0.36
     pts = [(-0.5, 0.5), (0.5, -0.5), (0, -1.0), (0, 1.0), (0.5, 0.5), (-0.5, -0.5)]
@@ -48,10 +48,10 @@ def build():
             C.box(f'light{i}_{j}', (1.6, 0.25, 0.06), (x, y, 9.0), C.mat('hall_tube', emit=(1, 1, 1), emit_strength=6.0))
     C.area('hall_top', (0, 0, 9.5), (0, 0, 0), 14.0, 2600.0, (1, 0.98, 0.95))
     C.area('hall_side', (-10, -8, 5), (0, 3, 1), 6.0, 1200.0, (0.9, 0.95, 1.0))
-    C.plane('banner', 12.0, 3.0, (0, 15.9, 6.2), C.image_mat('banner_m', f'{C.TEX}/banner.png', emit=1.2), rot=(90, 0, 180))
+    C.plane('banner', 12.0, 3.0, (0, 15.9, 6.2), C.image_mat('banner_m', f'{C.TEX}/banner.png', emit=1.2), rot=(90, 0, 0))
     # the booth
     C.box('booth_back', (3.6, 0.1, 2.4), (0, 5.2, 1.2), C.mat('booth_white', (0.92, 0.92, 0.92), 0.5))
-    C.plane('booth_sign', 3.2, 1.0, (0, 5.14, 2.0), C.image_mat('booth_m', f'{C.TEX}/booth.png', emit=0.9), rot=(90, 0, 180))
+    C.plane('booth_sign', 3.2, 1.0, (0, 5.14, 2.0), C.image_mat('booth_m', f'{C.TEX}/booth.png', emit=0.9), rot=(90, 0, 0))
     C.box('counter', (2.2, 0.6, 1.0), (0, 4.1, 0.5), C.mat('counter_dark', (0.08, 0.08, 0.09), 0.4), bevel=0.02)
     C.box('counter_top', (2.3, 0.66, 0.04), (0, 4.1, 1.02), C.mat('booth_white', (0.92, 0.92, 0.92), 0.5))
     C.cyl('vac_display', 0.17, 0.09, (0.55, 4.05, 1.09), C.mat('vac_white', (0.95, 0.95, 0.95), 0.25, coat=0.8))
@@ -99,7 +99,7 @@ def build():
             C.stand(p, ['down', 'phone', 'down', 'hips', 'down', 'phone'][i], head=((k % 3 - 1) * 9, 2, 0))
             C.key_pose(p, f)
     # Bluetooth badge pops in over his head on the punchline
-    bt = bluetooth_icon((0, 2.75, 1.82))
+    bt = bluetooth_icon((0, 2.75, 1.76))
     f5 = sh['x5']['f0'] + 14
     for f, s in ((f5 - 1, 0.0), (f5, 0.0), (f5 + 4, 1.25), (f5 + 7, 0.92), (f5 + 10, 1.0)):
         bt.scale = (s, s, s)

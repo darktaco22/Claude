@@ -68,7 +68,7 @@ def build():
             print('ph', aid, e)
     C.box('tv_stand', (0.45, 1.6, 0.55), (-3.0, 0.4, 0.275), C.mat('tv_stand', (0.12, 0.1, 0.09), 0.5), bevel=0.01)
     C.plane('family_photo', 0.5, 0.4, (0.4, 3.24, 1.6), C.mat('frame_art', image=f'{C.TEX}/hotel_art.png', rough=0.5),
-            rot=(90, 0, 180))
+            rot=(90, 0, 0))
 
     z = C.zach_actor('godspeed')
     z.place(ZXY, 180)
@@ -105,7 +105,7 @@ def build():
 
     # his wife, filming from across the rug (back to camera in every shot)
     wife = C.person('Female_Adult_05', 'wife')
-    wxy = Vector((1.55, -1.75))
+    wxy = Vector((1.45, -1.38))
     to_z = Vector(ZXY) - wxy
     wh = math.degrees(math.atan2(to_z.x, to_z.y)) % 360
     wife.place(tuple(wxy), wh)
@@ -130,15 +130,15 @@ def build():
     if (Vector(ZXY) - pm).dot(side) > 0:
         side = -side
     cam_l1 = pm + side * 0.55
-    zl = Vector((*ZXY, 0.75))
+    zl = Vector((*ZXY, 0.95))
     actors = {'zach': z, 'wife': wife}
     specs = {
-        'l1': dict(subject='zach', look_at=tuple(zl), cam_at=(cam_l1.x, cam_l1.y, 0.1), cam_at1=(cam_l1.x, cam_l1.y, 0.12),
-                   lens=20, frame=(0, 0.3), fstop=4.0, focus=1.4, light_at=tuple(zl)),
+        'l1': dict(subject='zach', look_at=tuple(zl), cam_at=(cam_l1.x, cam_l1.y, 0.2), cam_at1=(cam_l1.x, cam_l1.y, 0.24),
+                   lens=20, frame=(0, 0.12), fstop=4.0, focus=1.4, light_at=tuple(zl)),
         'l2': dict(subject='zach', size='WS', angle=14, bearing=-30, move='arc', amount=14, lens=26, frame=(0, 0.2), fstop=5.6,
                    scale=1.1, **{'with': ('wife',)}),
         'l3': dict(subject='zach', size='CU', bearing=-24, angle=1, lens=65, frame='left', move='push', amount=0.06, fstop=2.2),
-        'l4': dict(subject='zach', over='wife', lens=42, frame=(1 / 3, 1 / 3), fstop=2.8, ignore=('wphone_body', 'wphone_screen')),
+        'l4': dict(subject='zach', over='wife', over_back=1.1, lens=42, frame=(1 / 3, 1 / 3), fstop=2.8, ignore=('wphone_body', 'wphone_screen')),
         'l5': dict(subject='zach', look_at=tuple(sc_c), cam_at=tuple(sc_c + sc_n * 0.24 + Vector((0, 0, 0.05))),
                    cam_at1=tuple(sc_c + sc_n * 0.20 + Vector((0, 0, 0.04))), lens=40, frame=(0, 0), fstop=2.8, focus=0.22,
                    light_at=tuple(sc_c), light_h=0.4),
