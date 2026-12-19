@@ -103,6 +103,10 @@ def load(av, name=None, tint=None):
     # NOTE: the FBX rig comes in at 0.01 scale with a -90 degree turn. Do NOT bake it with transform_apply:
     # Cycles then renders the skinned mesh as nothing (tested 2026-12-18). Mesh-space sizes are in cm.
     rig['unit'] = 0.01
+    # child avatars name their skeleton Bip02; the pose tools all use Bip01 (bone renames carry the vertex groups)
+    for b in rig.data.bones:
+        if b.name.startswith('Bip02'):
+            b.name = 'Bip01' + b.name[5:]
     # the FBX carries a T-pose action that would overwrite every pose we set at render time
     for o in [rig] + meshes:
         o.animation_data_clear()

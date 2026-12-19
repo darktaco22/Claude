@@ -51,8 +51,14 @@ _CUTS = [
     ('d2', 'den', 59.00, 'TV. (snap CU: the TV pops on)'),
     ('d3', 'den', 59.60, 'Xbox. (snap CU: controller lights)'),
     ('d4', 'den', 60.45, 'All with his brain. (wide: everything running, Zach perfectly still)'),
-    ('g1', 'gamer', 62.15, 'Somewhere, a 12-year-old is getting his ass kicked. (RGB bedroom, DEFEATED, he screams)'),
-    ('d5', 'den', 64.90, 'By a man not touching the controller. (the controller alone on the table; the TV goes black)'),
+    # the gamer beat, pushed cartoon-far (user, 2026-12-19): the kid loses, goes tomato red, spikes the controller;
+    # Zach's character is still running around and Zach is laughing without touching anything
+    ('g1', 'gamer', 62.15, 'Somewhere, a 12-year-old (RGB bedroom, headset, leaning into the screen, tongue out)'),
+    ('g2', 'arena', 63.45, 'is getting his ass kicked. (his screen: his guy gets flattened; kill feed ELIMINATED BY DeadManRolln)'),
+    ('g3', 'gamer', 64.35, '(the kid: face goes tomato red, steam out of his ears, scream)'),
+    ('d5', 'arena', 64.95, "By a man (Zach's screen: his armoured hover-chair still zooming around, a victory dance, #1)"),
+    ('d6', 'den', 65.95, 'not touching the controller. (Zach laughing, perfectly still; the controller untouched on the table)'),
+    ('g4', 'gamer', 67.25, '(slow-mo: the kid spikes his controller; it bursts into pieces at the lens -> BLACK)'),
     # the car factory: an elevator, an assembly line, a tiny vacuum booth (factory look)
     ('a1', 'factory', 68.10, 'He visits a car factory. (freight elevator doors part on the line)'),
     ('a2', 'factory', 70.05, 'He skips a billion dollars of robots. (welding arms turn to watch him go by)'),
@@ -105,8 +111,9 @@ TRANSITIONS = {
     'c1': 'black',     # the door slam is in camera; a few frames of black
     'd1': 'whip',
     'g1': 'whip',
-    'd5': 'whip',
-    'a1': 'black',     # TV goes black -> elevator doors part
+    'd5': 'whip',      # the kid's red face -> Zach's game
+    'g4': 'whip',
+    'a1': 'black',     # controller pieces hit the lens -> elevator doors part
     'y1': 'zoom',      # into the vacuum lid
     'l1': 'match',     # the Moon -> the ceiling light (in camera)
     'x1': 'smoke',     # the phone's smoke -> launch smoke
