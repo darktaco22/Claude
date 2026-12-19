@@ -1,36 +1,36 @@
 {
- "t": 1797715815,
+ "t": 1797716738,
  "market": {
   "BTC": {
-   "px": 47190.0,
-   "prev": 45542.0,
+   "px": 47271.0,
+   "prev": 45780.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1577,
+   "vs_support": 0.1597,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1556.4,
-   "prev": 1496.1,
+   "px": 1563.5,
+   "prev": 1505.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.171,
-   "prev": 57.187,
+   "px": 60.386,
+   "prev": 57.508,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1578,
+   "vs_support": 0.162,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.948
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.948 (BTC $47,190 vs realized $49,774)"
+   "MVRV 0.950 (BTC $47,271 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.17 vs support $51.97 (+15.8%)"
+   "SOL $60.39 vs support $51.97 (+16.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,190.00 vs support $40,761.75 (+15.8%)"
+   "BTC $47,271.00 vs support $40,761.75 (+16.0%)"
   ]
  },
  "news": {
@@ -61,39 +61,21 @@
    "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
   ],
   "Capitulation": [
-   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313M in BTC, ETH shorts"
   ],
   "Dip buying": [
    "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
-   "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme",
-   "google news: Bitcoin price prediction 2027: Why Mike McGlone sees BTC USD crashing to $10,000 despite today's rebound t"
+   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
+   "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797154350,
-   "mvrv": 0.945,
-   "btc": 48240.0,
-   "sol": 57.946,
-   "fund_btc": 9.04,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797155278,
    "mvrv": 0.945,
@@ -5326,6 +5308,25 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797716738,
+   "mvrv": 0.95,
+   "btc": 47271.0,
+   "sol": 60.386,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
