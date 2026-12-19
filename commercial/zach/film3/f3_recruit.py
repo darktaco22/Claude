@@ -85,7 +85,7 @@ def build():
     C.point('tent_bulb', (0, 2.5, 2.2), 120.0, (1.0, 0.85, 0.6), 0.1)
     # the hologram table inside
     C.cyl('holo_table', 0.45, 0.85, (0, 3.0, 0.425), C.mat('holo_tbl', (0.05, 0.05, 0.06), 0.3, metal=0.5))
-    C.cyl('holo_emitter', 0.42, 0.02, (0, 3.0, 0.86), K.emis('holo_disc', (0.2, 0.7, 1.0), 6.0))
+    C.cyl('holo_emitter', 0.42, 0.02, (0, 3.0, 0.86), K.emis('holo_disc', (0.2, 0.7, 1.0), 1.2))
     holo = K.screen_seq('holo_head', 0.9, 0.9, (0, 3.0, 1.38), [(1, K.T('f3_holo_drill.png')), (r['r3']['f0'], K.T('f3_holo_chip.png'))],
                         emit=2.5)
     hm = bpy.data.materials['holo_head_m']
@@ -106,7 +106,7 @@ def build():
     holo.visible_shadow = False
     holo_c = Vector((0, 3.0, 1.38))
     # a holo drill spins up and moves in on the head (r2)
-    hb = K.emis('holo_blue', (0.3, 0.8, 1.0), 4.0)
+    hb = K.emis('holo_blue', (0.3, 0.8, 1.0), 1.6)
     drill = C.link(bpy.data.objects.new('holo_drill', None))
     body = C.cyl('holo_drill_body', 0.05, 0.22, (0, 0, 0), hb, rot=(0, 90, 0))
     bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.035, depth=0.16, location=(-0.19, 0, 0), rotation=(0, math.radians(-90), 0))
@@ -144,8 +144,8 @@ def build():
             o.visible_camera = False
     bpy.context.view_layer.update()
     door_cam = suvb.matrix_world @ Vector((0.35, 0.05, 1.4))
-    slam = r['r6']['f0'] + 6
-    K.keys(hinge, 'rotation_euler', [(1, (0, 0, math.radians(-75))), (slam, (0, 0, math.radians(-75))), (slam + 5, (0, 0, 0)),
+    slam = r['r6']['f1'] - 7
+    K.keys(hinge, 'rotation_euler', [(1, (0, 0, math.radians(-110))), (slam, (0, 0, math.radians(-110))), (slam + 5, (0, 0, 0)),
                                      (slam + 7, (0, 0, math.radians(-3))), (slam + 9, (0, 0, 0))])
     # the volunteers in line, the agents by the SUVs
     vols = []
@@ -161,13 +161,11 @@ def build():
         C.stand(v, 'cheer', head=(0, -15, 0))
         C.key_pose(v, r['r4']['f0'] + 8)
         v.key_place(r['r4']['f0'] + 6, (x, 0.0), 0)
-        away = Vector((x * 1.6 + rnd.uniform(-1, 1), -1.0, 0)).normalized()
-        if i == 2:
-            away = Vector((0.2, -1, 0)).normalized()           # straight past the lens
+        away = Vector([(-1, 0.35, 0), (-0.6, -1, 0), (0.15, -1, 0), (0.8, -0.6, 0), (1, 0.45, 0)][i]).normalized()
         hd = math.degrees(math.atan2(away.x, away.y))
-        for k in range(1, 8):
+        for k in range(1, 16):
             f = r['r4']['f0'] + 6 + k * 4
-            p = Vector((x, 0.0, 0)) + away * (k * 1.1)
+            p = Vector((x, 0.0, 0)) + away * (k * (0.55 if i == 2 else 0.4))
             v.key_place(f, (p.x, p.y), hd, z=0.06 if k % 2 else 0.0)
         vols.append(v)
     agents = []
@@ -194,7 +192,7 @@ def build():
     for k in range(3):
         K.puffs(f'r5_dust{k}', (0.3 + (k - 1) * 0.4, -6.6 + k * 0.6, 0.1), r['r5']['f0'] + k * 8, r['r5']['f1'], n=8,
                 color=(0.55, 0.45, 0.35), spread=1.0, rise=0.5, size=(0.15, 0.5), seed=30 + k, alpha=0.5)
-    holo_cam = holo_c + Vector((0.35, -1.0, 0.05))
+    holo_cam = holo_c + Vector((0.3, -1.4, 0.12))
     actors = {'zach': z, 'vol2': vols[2], 'agent0': agents[0]}
     specs = {
         'r1': dict(subject='vol2', cam_at=(-2.2, -7.5, 3.4), cam_at1=(-1.8, -7.0, 3.1), look_at=(0.4, 1.0, 1.0), lens=24,

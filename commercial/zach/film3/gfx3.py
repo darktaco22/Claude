@@ -373,6 +373,47 @@ def rnd_col(i):
     return [(220, 60, 60), (240, 140, 40), (230, 200, 40), (80, 180, 80), (60, 140, 220), (110, 80, 200), (200, 80, 180)][i]
 
 
+def forest_blind():
+    W, H = 800, 1000
+    im = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H
+        g = int(225 - 40 * t)
+        d.line((0, y, W, y), fill=(g, g + 3, g + 6))
+    rnd = random.Random(2)
+    for layer, (shade, n, base) in enumerate(((190, 18, 0.55), (150, 14, 0.7), (95, 10, 0.85))):
+        for _ in range(n):
+            x = rnd.uniform(-40, W + 40)
+            h = rnd.uniform(0.35, 0.6) * H
+            yb = base * H + rnd.uniform(-30, 30)
+            w = h * 0.22
+            for k in range(7):
+                yy = yb - h * k / 7
+                ww = w * (1 - k / 7)
+                d.polygon([(x - ww, yy), (x + ww, yy), (x, yy - h / 5)], fill=(shade - 10, shade - 4, shade))
+        d.rectangle((0, int(base * H) + 20, W, H), fill=(shade - 10, shade - 4, shade))
+    save(im.filter(ImageFilter.GaussianBlur(2.5)), 'f3_blind.png')
+
+
+def spines():
+    """A shelf row of generic hardback spines (no real titles)."""
+    W, H = 1600, 300
+    im = Image.new('RGB', (W, H), (30, 22, 16))
+    d = ImageDraw.Draw(im)
+    rnd = random.Random(6)
+    x = 0
+    while x < W:
+        w = rnd.randrange(28, 60)
+        h = rnd.randrange(210, 295)
+        c = rnd.choice([(20, 20, 22), (120, 20, 18), (230, 225, 210), (30, 40, 70), (150, 120, 40), (60, 60, 64)])
+        d.rectangle((x, H - h, x + w - 2, H), fill=c)
+        tc = (240, 230, 200) if sum(c) < 300 else (30, 20, 20)
+        d.rectangle((x + w // 2 - 6, H - h + 20, x + w // 2 + 4, H - h + 20 + rnd.randrange(60, 120)), fill=tc)
+        x += w
+    save(im, 'f3_spines.png')
+
+
 if __name__ == '__main__':
     tracker(None, '', 'f3_trk_0')
     tracker('H', 'h', 'f3_trk_h')
@@ -404,3 +445,5 @@ if __name__ == '__main__':
     late_night()
     blueprint()
     clock()
+    forest_blind()
+    spines()

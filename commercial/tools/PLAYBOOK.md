@@ -307,3 +307,25 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Fix used in `zach/film2/post2.py`: trim effects 3 dB and duck them a further 6 dB under speech (80 ms envelope of
   the voice). Result: narration ~8 dB over effects overall, ~10 dB over them under speech; hits in the comic pauses
   keep their punch.
+
+## Zach film 3: new sets, gag kit (`commercial/zach/film3/`)
+
+- Rocketbox child avatars use a `Bip02` skeleton. `people.load` renames it to `Bip01` (the vertex groups follow), so
+  every pose helper works on kids.
+- Measure a person's eye height (`a.measure()`) after seating them. A standing measure puts the camera a head too high.
+- Parent head props (headsets, helmets, goggles) while the head is in a neutral pose. Parenting during a pitched pose
+  bakes the tilt in, and the prop sits across the eyes.
+- Never key a person's root scale to 0 (`key_vis`) before attaching props to its bones: the parent inverse becomes
+  singular. Attach first, key visibility last.
+- `zach.aim` needs the bone in `LIMB` (bone -> child). For thumbs, add `Finger0 -> Finger01` first.
+- A body "shell" (bunny suit, camo) copied from the skinned meshes also covers the face. Drop the head- and
+  face-weighted vertices from the copy (`f3kit._drop_head`) so the face shows through.
+- Phone screens: choose the face of the mount that points at the eyes (dot product), and compute prop positions at
+  the shot's frame (`frame_set`) when the actor moves between shots.
+- cine `focus=('rack', a, b, u0, u1)` takes actor names, not distances. Use a number for a fixed distance.
+- Poly Haven: fetch through `tools/polyhaven.py`. Plain urllib gets a 403 without its User-Agent.
+- To put an HDRI sun where you want it, find the brightest pixel (u) and rotate the world by `90 - (u - 0.5) * 360`
+  degrees to bring it to +Y. Then add a sun lamp at the same bearing for real shadows.
+- Bright white sets (clean room, factory, lounge) overexpose fast under AgX. Keep ceiling banks near 70 W per area
+  light, floors at 0.25-0.35 albedo, and a darker rug or floor under top-down shots.
+- Keep every machine at least 3 m from a dialogue booth. Robot arms beside the actors block every OTS and push-in.

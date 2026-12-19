@@ -121,19 +121,20 @@ def build():
     K.zpose(z, x['x4']['f0'], head=(0, -4, 0), smile=0.3, hands='joystick')
     K.zpose(z, x['x4']['f0'] + 4, head=(0, -8, 0), smile=0.0, jaw=12, brows=1.0, hands='joystick')
     K.zpose(z, x['x4']['f1'], head=(2, -9, 0), smile=0.2, jaw=11, brows=1.0, hands='joystick')
-    C.glow_eyes(z, [(1, 0.0), (x['x2']['f0'] + 4, 0.0), (x['x2']['f0'] + 10, 1.0), (x['x2']['f1'], 1.0), (x['x2']['f1'] + 1, 0.0),
-                    (x['x4']['f0'] + 3, 0.0), (x['x4']['f0'] + 6, 1.5), (x['x4']['f1'], 1.2)])
+    C.glow_eyes(z, [(1, 0.0), (x['x2']['f0'] + 4, 0.0), (x['x2']['f0'] + 10, 0.55), (x['x2']['f1'], 0.55), (x['x2']['f1'] + 1, 0.0),
+                    (x['x4']['f0'] + 3, 0.0), (x['x4']['f0'] + 6, 0.75), (x['x4']['f1'], 0.6)])
     bpy.context.view_layer.update()
     import zach
     eye = (zach._world_head(z.rig, 'Bip01 LEye') + zach._world_head(z.rig, 'Bip01 REye')) / 2
     # the speech bubble, up and to his left, facing the x4 camera
     cam4 = eye + Vector((0.18, -0.85, 0.0))
-    bub = K.bubble('bubble', eye + Vector((-0.2, -0.05, 0.25)), 0.42, cam4 - (eye + Vector((-0.2, -0.05, 0.25))))
+    bp = eye + Vector((-0.08, -0.08, 0.26))
+    bub = K.bubble('bubble', bp, 0.34, cam4 - bp)
     K.pop_in(bub, x['x4']['f0'] + 6, scale=(1, 1, 1), overshoot=1.3, dur=6)
     actors = {'zach': z}
     specs = {
-        'x1': dict(subject='zach', size='WS', angle='worm', bearing=10, move='push', amount=0.12, lens=20, frame=(0, -0.25),
-                   fstop=8, mood='dawn', light=0.4, key_side=-1),
+        'x1': dict(subject='zach', cam_at=(1.3, -4.6, 0.35), cam_at1=(1.1, -4.0, 0.4), look_at=(0.0, 4.0, 5.2), lens=18, frame=(0, 0),
+                   fstop=8, mood='dawn', light=0.4, light_at=(0, 0, 0), key_side=-1, ease='inout'),
         'x2': dict(subject='zach', size='CU', angle=-6, bearing=-12, lens=60, frame=(0, 0.0), fstop=2.0, mood='dawn', light=0.35,
                    key_side=-1),
         'x3': dict(subject='zach', cam_at=(2.6, -4.2, 1.0), cam_at1=(2.4, -3.9, 1.2), look_at=tuple((Vector((0, 0, 1.6)) + board_c) / 2),

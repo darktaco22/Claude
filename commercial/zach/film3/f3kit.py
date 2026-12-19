@@ -232,7 +232,31 @@ def red_face(fac_holder):
     return {'head': tint}
 
 
-def shell(a, name, color=(0.92, 0.93, 0.95), thick=1.6, rough=0.55):
+HEAD_BONES = ('Head', 'Eye', 'Jaw', 'Lip', 'Cheek', 'Mouth', 'Brow', 'Nose', 'MMiddle', 'Ear', 'Tongue', 'Teeth', 'Forehead')
+
+
+def _drop_head(c):
+    """Delete the vertices mostly weighted to the head and face bones (the face shows through the hood)."""
+    import bmesh
+    names = {g.index: g.name for g in c.vertex_groups}
+    me = c.data
+    drop = set()
+    for v in me.vertices:
+        best, bw = None, 0.0
+        for g in v.groups:
+            if g.weight > bw:
+                best, bw = names.get(g.group, ''), g.weight
+        if best and any(k in best for k in HEAD_BONES) and 'Neck' not in best:
+            drop.add(v.index)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[i] for i in drop], context='VERTS')
+    bm.to_mesh(me)
+    bm.free()
+
+
+def shell(a, name, color=(0.92, 0.93, 0.95), thick=1.6, rough=0.55, head=False):
     """A full-body cover over a person (bunny suit, camo): copies of the skinned meshes pushed out along the normals,
     with one material. The person under it stays (hands and eyes are covered by the shell)."""
     m = C.mat(f'{name}_m', color, rough)
@@ -246,6 +270,8 @@ def shell(a, name, color=(0.92, 0.93, 0.95), thick=1.6, rough=0.55):
         for mod in c.modifiers:
             if mod.type == 'ARMATURE':
                 mod.object = a.rig
+        if not head:
+            _drop_head(c)
         dm = c.modifiers.new('puff', 'DISPLACE')
         dm.strength = thick                   # mesh space is centimetres (rig at 0.01)
         dm.mid_level = 0.0
@@ -492,6 +518,8 @@ def stand_pose(a, kind, head=(0, 0, 0)):
             for s in ('L', 'R'):
                 side(s, (0.3, -0.35, -0.88), (0.15, -0.95, 0.3), (0.1, -0.5, 0.85))
                 zach.curl_fingers(rig, s, 85)
+                for c, d in (('Finger0', 'Finger01'), ('Finger01', 'Finger02')):
+                    zach.LIMB.setdefault(f'Bip01 {s} {c}', f'Bip01 {s} {d}')
                 A(rig, f'Bip01 {s} Finger0', (0.0, -0.1, 1.0))
                 A(rig, f'Bip01 {s} Finger01', (0.0, 0.0, 1.0))
         elif kind == 'binder':

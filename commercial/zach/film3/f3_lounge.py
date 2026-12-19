@@ -27,7 +27,7 @@ def build():
         C.plane(f'lg_win{i}', 1.5, 2.6, (-3.5, -2.4 + i * 1.6, 1.45), C.mat('lg_winm', emit=(1, 0.98, 0.94), emit_strength=2.6),
                 rot=(90, 0, 90))
         C.box(f'lg_mullion{i}', (0.06, 0.06, 3.2), (-3.48, -3.2 + i * 1.6, 1.6), C.mat('lg_black', (0.02, 0.02, 0.02), 0.4))
-    sunl = C.area('lg_sun', (-3.3, 0.0, 1.9), (0.5, 0.0, 0.3), 5.0, 1400.0, (1.0, 0.94, 0.85), size_y=2.6)
+    sunl = C.area('lg_sun', (-3.3, 0.0, 1.9), (0.5, 0.0, 0.3), 5.0, 1400.0, (1.0, 0.94, 0.85), size_y=2.6)  # energy keyed below
     # the globe pendant (the match from the Moon)
     globe_m = C.mat('lg_globe', (0.95, 0.95, 0.92), 0.6, emit=(1.0, 0.97, 0.9), emit_strength=4.0)
     globe = C.sphere('lg_globe', 0.45, (0.4, -0.6, 2.45), globe_m, seg=48)
@@ -39,7 +39,7 @@ def build():
     C.box('lg_sofa_back', (2.8, 0.25, 0.45), (0.6, 3.3, 0.62), sofa, bevel=0.08)
     for i in range(3):
         C.box(f'lg_cushion{i}', (0.85, 0.75, 0.14), (-0.3 + i * 0.9, 2.85, 0.48), sofa, bevel=0.06)
-    C.box('lg_rug', (3.4, 2.4, 0.012), (0.5, 0.4, 0.006), C.mat('lg_rug_m', (0.8, 0.76, 0.68), 0.95))
+    C.box('lg_rug', (3.4, 2.4, 0.012), (0.5, 0.4, 0.006), C.mat('lg_rug_m', (0.28, 0.3, 0.33), 0.95))
     C.cyl('lg_table', 0.45, 0.04, (2.2, 1.6, 0.4), C.mat('lg_walnut', (0.3, 0.18, 0.1), 0.4))
     C.cyl('lg_table_base', 0.12, 0.38, (2.2, 1.6, 0.19), C.mat('lg_black', (0.02, 0.02, 0.02), 0.4))
     C.plane('lg_art', 1.4, 1.0, (0.6, 3.48, 1.75), C.mat('lg_art_m', (0.75, 0.4, 0.25), 0.8), rot=(90, 0, 180))
@@ -57,7 +57,7 @@ def build():
     vac_end = VP + Vector((-0.55, 0, 0))
     # l4: the room dims, a museum spot, the velvet ropes pop up
     h = l['l4']['f0']
-    K.keys(sunl.data, 'energy', [(1, 1400.0), (h + 2, 1400.0), (h + 8, 220.0)])
+    K.keys(sunl.data, 'energy', [(1, 800.0), (h + 2, 800.0), (h + 8, 140.0)])
     K.key_socket(globe_m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], [(1, 4.0), (h + 2, 4.0), (h + 8, 0.4)])
     sp = bpy.data.lights.new('museum_spot', 'SPOT')
     sp.spot_size = math.radians(28)
@@ -124,16 +124,16 @@ def build():
         'l1': dict(subject='zach', cam_at=tuple(globe_c + Vector((0.0, -0.9, -0.05))), cam_at1=(3.2, -3.2, 1.35),
                    look_at=tuple((VP + zc) / 2), lens=26, frame=(0, 0), fstop=5.6, mood='day', light=0.3, ease='smooth',
                    light_at=(1.0, -0.8, 0), key_side=-1, ignore=('lg_globe',)),
-        'l2': dict(subject='zach', size='CU', angle=-6, bearing=-30, move='push', amount=0.15, lens=65, frame='right', fstop=2.0,
+        'l2': dict(subject='zach', size='CU', angle=-14, bearing=-30, move='push', amount=0.12, lens=50, frame=(0.12, 0.12), fstop=2.0,
                    mood='day', light=0.35, key_side=-1),
         'l3': dict(subject='zach', cam_at=tuple(VP + Vector((-0.28, 0.02, 1.6))), look_at=tuple(VP + Vector((-0.28, 0, 0))), lens=30,
                    frame=(0, 0), fstop=8, mood='day', light=0.25, light_at=tuple(VP), light_h=0.3, dutch=0),
         'l4': dict(subject='zach', cam_at=tuple(vac_end + Vector((-0.4, -1.7, 0.5))), cam_at1=tuple(vac_end + Vector((-0.3, -1.4, 0.45))),
                    look_at=tuple(vac_end + Vector((0, 0, 0.25))), lens=26, frame=(0, -0.1), fstop=4.0, nolights=True),
-        'l5': dict(subject='wife', size='MS', angle=4, bearing=168, lens=30, frame=(0.1, 0.2), fstop=4.0, mood='day', light=0.35,
+        'l5': dict(subject='wife', size='MS', angle=4, bearing=148, lens=28, frame=(0.28, 0.2), fstop=4.0, mood='day', light=0.35,
                    key_side=-1, look_offset=(0, 0, -0.1)),
-        'l6': dict(subject='wife', look_at=tuple(pc), cam_at=tuple(pc + Vector((0.3, 0.38, 0.22))), cam_at1=tuple(pc + Vector((0.22, 0.27, 0.16))),
-                   lens=35, frame=(0, 0), fstop=2.8, focus=0.4, mood='day', light=0.25, light_at=(2.6, 0.4, 0), key_side=-1),
+        'l6': dict(subject='wife', look_at=tuple(pc), cam_at=tuple(pc + Vector((0.21, 0.56, 0.12))), cam_at1=tuple(pc + Vector((0.14, 0.5, 0.1))),
+                   lens=35, frame=(0, 0), fstop=2.8, focus=0.55, mood='day', light=0.25, light_at=(2.6, 0.4, 0), key_side=-1),
     }
     C.build_cameras('lounge', actors, specs, shake=0.2)
     C.shot_lights('lounge', actors, specs, mood='day', power=0.35, key_side=-1)

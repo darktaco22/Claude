@@ -59,8 +59,8 @@ def build():
             C.cyl(f'cr_panel{row}_{i}', 0.4, 0.04, (-2.7 + i * 1.8, y, 3.57), m, verts=6)
         lt = C.area(f'cr_banklight{row}', (0, y, 3.45), (0, y, 0), 4.0, 0.0, (0.92, 0.97, 1.0), size_y=0.8)
         on = c['c1']['f0'] + 14 + row * 6
-        K.key_socket(m.node_tree.nodes['Emission'].inputs['Strength'], [(1, 0.0), (on - 1, 0.0), (on, 5.0)], 'CONSTANT')
-        K.keys(lt.data, 'energy', [(1, 0.0), (on - 1, 0.0), (on, 160.0)], 'CONSTANT')
+        K.key_socket(m.node_tree.nodes['Emission'].inputs['Strength'], [(1, 0.0), (on - 1, 0.0), (on, 3.0)], 'CONSTANT')
+        K.keys(lt.data, 'energy', [(1, 0.0), (on - 1, 0.0), (on, 70.0)], 'CONSTANT')
     # corridor light (always on), cool
     for y in (-2.5, -5.0):
         C.cyl(f'cr_cpanel{y}', 0.5, 0.04, (0, y, 3.57), K.emis('cr_cpanel', (0.85, 0.92, 1.0), 6.0), verts=6)
@@ -125,13 +125,13 @@ def build():
     nt.nodes.clear()
     out = nt.nodes.new('ShaderNodeOutputMaterial')
     vs = nt.nodes.new('ShaderNodeVolumeScatter')
-    vs.inputs['Density'].default_value = 0.045
+    vs.inputs['Density'].default_value = 0.03
     nt.links.new(vs.outputs[0], out.inputs['Volume'])
     fog.data.materials.append(fm)
     fog['cine_ignore'] = True
     C.key_vis(fog, [(c['c6']['f0'], c['c6']['f1'])])
     back = C.area('cr_backlight', (0, 3.0, 1.6), (0, -3, 1.2), 1.5, 0.0, (0.75, 0.9, 1.0))
-    K.keys(back.data, 'energy', [(1, 0.0), (c['c6']['f0'] - 1, 0.0), (c['c6']['f0'], 2500.0), (c['c6']['f1'], 2500.0),
+    K.keys(back.data, 'energy', [(1, 0.0), (c['c6']['f0'] - 1, 0.0), (c['c6']['f0'], 800.0), (c['c6']['f1'], 800.0),
                                  (c['c6']['f1'] + 1, 0.0)], 'CONSTANT')
     # corridor: the deli ticket sign on the left wall, chairs
     sign = K.screen_seq('cr_deli', 0.8, 0.4, (-3.955, -4.2, 2.45), [(1, K.T('f3_deli_21.png')), (c['c2']['f0'] + 16, K.T('f3_deli_22.png'))],
@@ -296,14 +296,14 @@ def build():
                    fstop=5.6, mood='day', light=0.3, light_at=(0, -1, 0), key_side=-1, ignore=tuple(f'cr_laser{i}' for i in range(14))),
         'c6': dict(subject='zach', size='MLS', angle='worm', bearing=0, move='static', lens=28, frame=(0, 0.25), fstop=2.8,
                    mood='night', light=0.15, key_side=1, ignore=('cr_fog',)),
-        'c7': dict(subject='zach', look_at=tuple(pc), cam_at=tuple(pc + Vector((-0.05, 0.75, 0.42))), cam_at1=tuple(pc + Vector((-0.04, 0.6, 0.34))),
-                   lens=30, frame=(0, 0.15), fstop=2.8, focus=0.65, mood='day', light=0.3, light_at=(RX, 0, 0), key_side=-1),
-        'c8': dict(subject='zach', look_at=(RX, -0.42, 0.66), cam_at=(RX + 0.45, -1.1, 0.75), cam_at1=(RX + 0.4, -1.0, 0.74),
-                   lens=45, frame=(0, 0), fstop=2.0, focus=0.82, mood='day', light=0.25,
+        'c7': dict(subject='zach', look_at=tuple(pc), cam_at=tuple(pc + Vector((-0.07, 0.42, 0.24))), cam_at1=tuple(pc + Vector((-0.05, 0.34, 0.19))),
+                   lens=32, frame=(0, 0.1), fstop=2.8, focus=0.42, mood='day', light=0.3, light_at=(RX, 0, 0), key_side=-1),
+        'c8': dict(subject='zach', look_at=tuple((Vector((RX, -0.42, 0.66)) + pc) / 2), cam_at=(RX + 0.6, -1.25, 0.8), cam_at1=(RX + 0.55, -1.15, 0.8),
+                   lens=32, frame=(0, 0), fstop=2.8, focus=0.95, mood='day', light=0.25,
                    light_at=(RX, 0, 0), key_side=-1),
-        'c9': dict(subject='zach', cam_at=(RX - 1.2, -1.6, 1.35), cam_at1=(RX - 1.0, -1.5, 1.35), look_at=tuple((tv_c + Vector((RX, 0, 1.25))) / 2),
+        'c9': dict(subject='zach', cam_at=(RX - 1.5, -1.9, 1.35), cam_at1=(RX - 1.35, -1.8, 1.35), look_at=tuple(tv_c * 0.35 + Vector((RX, 0, 1.25)) * 0.65),
                    lens=24, frame=(0, 0), fstop=5.6, mood='day', light=0.3, light_at=(RX, 0, 0), key_side=-1),
-        'c10': dict(subject='zach', size='MS', angle=-4, bearing=0, move='push', amount=0.2, lens=28, frame=(0, -0.05), fstop=2.8,
+        'c10': dict(subject='zach', size='MS', angle=-4, bearing=0, move='push', amount=0.15, lens=24, frame=(0, -0.2), fstop=2.8,
                     mood='day', light=0.35, key_side=1, ignore=('fw_frame', 'fw_fill')),
     }
     C.build_cameras('clean', actors, specs, shake=0.25)

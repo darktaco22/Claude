@@ -17,7 +17,7 @@ from mathutils import Vector
 import common as C
 import f3kit as K
 
-BX, BY = 3.4, 7.0          # the booth table
+BX, BY = 2.6, 11.6         # the booth table, past the end of the robot rows
 
 
 def car_body(name, loc, rot_z, mat):
@@ -33,7 +33,7 @@ def build():
     C.world_color((0.0, 0.0, 0.0), 0.0)
     sh = {s['id']: s for s in C.shots_for('factory')}
     a = sh
-    conc = C.mat('fac_floor', (0.45, 0.46, 0.47), 0.22)
+    conc = C.mat('fac_floor', (0.25, 0.26, 0.27), 0.22)
     C.plane('fac_floor', 40, 50, (0, 10, 0), conc)
     C.plane('fac_ceil', 40, 50, (0, 10, 9.0), C.mat('fac_ceil', (0.18, 0.19, 0.2), 0.7), rot=(180, 0, 0))
     wallm = C.mat('fac_wall', (0.62, 0.64, 0.66), 0.6)
@@ -48,8 +48,8 @@ def build():
     for row in range(6):
         for sx in (-6, 0, 6):
             y = -1 + row * 5.5
-            C.box(f'fac_bay{row}{sx}', (2.4, 0.5, 0.08), (sx, y, 8.6), K.emis('fac_baym', (0.95, 0.97, 1.0), 8.0))
-        C.area(f'fac_bayl{row}', (0, -1 + row * 5.5, 8.4), (0, -1 + row * 5.5, 0), 10.0, 2200.0, (0.95, 0.97, 1.0), size_y=3.0)
+            C.box(f'fac_bay{row}{sx}', (2.4, 0.5, 0.08), (sx, y, 8.6), K.emis('fac_baym', (0.95, 0.97, 1.0), 5.0))
+        C.area(f'fac_bayl{row}', (0, -1 + row * 5.5, 8.4), (0, -1 + row * 5.5, 0), 10.0, 1000.0, (0.95, 0.97, 1.0), size_y=3.0)  # bay light
     # the freight elevator: a cage at the near end with split doors (top goes up, bottom goes down)
     steel = C.mat('fac_steel', (0.35, 0.36, 0.38), 0.35, metal=0.9)
     C.plane('elev_floor', 3.0, 3.0, (0, -6.0, 0.01), C.mat('elev_tread', (0.3, 0.3, 0.32), 0.4, metal=0.8))
@@ -108,7 +108,7 @@ def build():
     C.key_pose(s1, a['a6']['f1'])
     C.stand(s2, 'down', head=(38, 4, 0))
     C.key_pose(s2, a['a6']['f0'] + 4)
-    C.stand(s2, 'scratch', head=(30, 14, 0))
+    K.stand_pose(s2, 'cross', head=(30, 14, 0))
     C.key_pose(s2, a['a6']['f1'])
     # a7: stiff double thumbs-up, both, dead-eyed
     for st in (s1, s2):
@@ -156,7 +156,7 @@ def build():
                    fstop=5.6, mood='day', light=0.3, light_at=(0, -6.0, 0), key_side=1),
         'a2': dict(subject='zach', size='MS', angle=-10, bearing=40, move='track', lens=24, frame='left', fstop=4.0, mood='day',
                    light=0.35, key_side=1),
-        'a3': dict(subject='zach', cam_at=(-3.5, 1.0, 5.5), cam_at1=(-3.0, 1.5, 5.2), look_at=(BX - 0.4, BY, 0.8), lens=20,
+        'a3': dict(subject='zach', cam_at=(-2.6, 4.5, 5.0), cam_at1=(-2.2, 5.2, 4.7), look_at=(BX - 0.4, BY, 0.8), lens=20,
                    frame=(0, 0), fstop=8, mood='day', light=0.3, light_at=(BX - 0.6, BY, 0), key_side=1),
         'a4': dict(subject='zach', size='MCU', angle=-6, bearing=-20, move='push', amount=0.25, lens=50, frame='left', fstop=2.4,
                    mood='day', light=0.35, key_side=1),
