@@ -1,0 +1,105 @@
+{
+"note": "lab 12-19 23:03: candidate 'Solana launchpad' runner wave, measurement only; regex launch\\s?pad|launch (?:a|your) (?:solana |meme |memecoin )?(?:coin|token)|token launcher",
+"rows": [
+{
+"t": 1797642733.3623626,
+"mint": "AqoPZcUumKUBHrnfBsNtoNuneYEjoimaiWYq8GH8gpX9",
+"sym": "STONK10",
+"name": "Stonk10 Index",
+"c6": 108,
+"mcap": 143594,
+"topic": null,
+"p": "Stonk10 Index ($STONK10) ; site: STONK10 \u2014 Hold one. Receive the top ten. | STONK10 airdrops holders the top 10 StonkFun coins. Explore the live leaderboard, on-chain supply, burn log and reward trans"
+},
+{
+"t": 1797642733.3623626,
+"mint": "4SHVUZDvBTKA3Bv6vDbEJWZE1hptTjRM4vdJAT3Goooo",
+"sym": "SOLONION",
+"name": "Solonion",
+"c6": 425,
+"mcap": 20486,
+"topic": null,
+"p": "Solonion ($SOLONION) ; site: Solonion: this contract address is a darknet website | Solana and Tor use the same keys. Launch a coin here and its address opens as a live .onion site. | Solonion: this c"
+},
+{
+"t": 1797645241.2867417,
+"mint": "DQivotcjhqZUqAhfQWqXjoL6eyUFTLB5Q7KbvniPpump",
+"sym": "ASTRABLOX",
+"name": "ASTRABLOX",
+"c6": 546,
+"mcap": 28432,
+"topic": null,
+"p": "ASTRABLOX ($ASTRABLOX) ; site: Astrablox | Every coin gets its own Roblox developer | Astrablox is a launchpad on pump.fun. Every coin | Astrablox | Every coin gets its own Roblox developer Launchpad "
+},
+{
+"t": 1797684996.2764385,
+"mint": "6Zt3KuuvgJzadGfudD3pksm42oRqrh7wZdTquCbcpump",
+"sym": "XPAD",
+"name": "XPAD",
+"c6": 153,
+"mcap": 21956,
+"topic": null,
+"p": "XPAD ($XPAD) ; site: XPad \u2013 Launchpad for KOL | Launchpad for KOL. An AI that writes like a KOL runs their Solana coin | XPad \u2013 Launchpad for KOL "
+},
+{
+"t": 1797686878.8445263,
+"mint": "5ic6BDbu4eQXJ1UdkNbMbHqPTX1t2asa8QDkPX2Dpump",
+"sym": "SHRINK",
+"name": "Shrink",
+"c6": 212,
+"mcap": 24316,
+"topic": null,
+"p": "Shrink ($SHRINK) ; site: Shrink | A launchpad on pump.fun where every coin is paired with Shrink and all creator fees go to burning the supply of Shrink. | Shrink Launch coins that all shrink one supp"
+},
+{
+"t": 1797697677.5126302,
+"mint": "F4gebe8e9JAwkMNS9PKkVg5htRfrTvC7JHDuCgh6FDp7",
+"sym": "ULTIMA",
+"name": "Ultima",
+"c6": 221,
+"mcap": 21133,
+"topic": null,
+"p": "Ultima ($ULTIMA) ; site: Ultima \u00b7 Solana token launchpad | Launch a Solana coin with flexible fees. Optional Auto-CTO passes creator fees to holders. Dip Bounties reward buyers who hold through a reco"
+},
+{
+"t": 1797700246.7127116,
+"mint": "AsRDTtPK5UiY8y6rjFrGyoJnirLC4VHoDyyZTtbapump",
+"sym": "DPAD",
+"name": "DiscordPad",
+"c6": 635,
+"mcap": 22427,
+"topic": null,
+"p": "DiscordPad ($DPAD) ; site: DiscordPad | The Discord Launchpad on Solana | Launch Solana coins for Discord usernames and collect creator fees. | DiscordPad | The Discord Launchpad on Solana $DPAD CA: A"
+},
+{
+"t": 1797711199.5784614,
+"mint": "F4gebe8e9JAwkMNS9PKkVg5htRfrTvC7JHDuCgh6FDp7",
+"sym": "ULTIMA",
+"name": "Ultima",
+"c6": 545,
+"mcap": 69710,
+"topic": null,
+"p": "Ultima ($ULTIMA) ; site: Ultima \u00b7 Solana token launchpad | Launch a Solana coin with flexible fees. Optional Auto-CTO passes creator fees to holders. Dip Bounties reward buyers who hold through a reco"
+},
+{
+"t": 1797717464.356988,
+"mint": "vQppG5zfyhmYdeLLPvueNMKw5SiVGAp4NJE1sccMEME",
+"sym": "MEMEHUB",
+"name": "MemeHub",
+"c6": 114,
+"mcap": 580084,
+"topic": null,
+"p": "MemeHub ($MEMEHUB) ; site: Memehub \u2014 Discover. Launch. Trade. | Launch a meme token, choose where its creator fees go and build a community around its market. Explore Solana, Robinhood, BNB Chain and "
+},
+{
+"t": 1797718730.595489,
+"mint": "F4gebe8e9JAwkMNS9PKkVg5htRfrTvC7JHDuCgh6FDp7",
+"sym": "ULTIMA",
+"name": "Ultima",
+"c6": 297,
+"mcap": 62014,
+"topic": null,
+"p": "Ultima ($ULTIMA) ; site: Ultima \u00b7 Solana token launchpad | Launch a Solana coin with flexible fees. Optional Auto-CTO passes creator fees to holders. Dip Bounties reward buyers who hold through a reco"
+}
+]
+}

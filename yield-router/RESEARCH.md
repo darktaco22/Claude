@@ -6485,3 +6485,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues. No code changed since the 16:48 audit (labs 17:03 / 20:03 and cycles 18:33 / 21:33 changed nothing), so no new diff to review.
 - Trader (PID 13520, chunk since 21:31): 0 error / Traceback lines in its output; last 300 events have no errors; 1 open position (NIO), 0 pending dips; state 483 kB, shadow 3.6 MB (events capped at 500).
 - Tracker: the trader's watchdog dispatched it at 22:04 (success). status.md has no errors.
+
+## 12-19 lab 23:03 (23:13 written): no change; launchpad-coin wave measured, not added
+- Scoreboard: runner sweep 119 unique missed today, 20 since 20:03, all with no story and 18 of 20 under $115k. False links 11/40, all defensible.
+- fast_replay today: theme gate +$21.79, no gate +$411.32. MEMEHUB (+$212.71) and LAMPORT (+$139.80) make $352 of the gap; both have no story. Without them no gate is +$58.81.
+- Template relaunches: 'BREAKING' ($CNN) and 'The Swiftie Era' ($Taylor) were relaunched under the same names 11 times since 12-07. Each ran +600..1,800% and topped out at $28-38k. This is a launcher's pattern, not attention, so no link rule. The repeat-name watch (24h window, review 12-22) does not see these because the copies come days apart.
+- Pincer1 (+1,433% at 20:55) is Lamport Robotics' own product. LAMPORT became a no-story coin of the day at 21:16, 21 min too late for Pincer1. One pair, so no rule.
+- DMR ('first Neuralink powered coin'): 0 headlines on its patient; Neuralink has 4 headlines and fails the strict one-word test. Not linked, correctly.
+- Tried: a 'Solana launchpad' runner wave (regex `launch\s?pad|launch (a|your) ... (coin|token)|token launcher` on name / site). Today it has 10 runner sightings over 8 coins. At 3 in 24h it would be on from 12:56 and link XPAD, SHRINK, ULTIMA (x3), DPAD and MEMEHUB. Four of those were $21-24k micro caps with no later sighting; ULTIMA went $21k -> $70k. The replay on 5-min candles got HTTP 429 from GeckoTerminal (the trader shares the limit). coin_profiles.json is a 24h cache and not in git, so no earlier day can be tested. Not added; the matches are saved to live/launchpad_wave_watch.json. Later labs add their own days; add the wave when 2+ days show runners after the switch-on that keep running.
+- Long-term: MU-USDC (Micron xStock, $3.2M) ran 1.8-2.7x 22:26-23:00, about 9%/yr. ANT-USDC 2.5x for one hour. Both 5-min farms stay in SOL-USDC. Operator today -$10.41, unhedged_park +$24.87, SOL allocator +$11.22.
+- Watchdog: the container restarted at about 22:54 and stopped the trader; relaunched at 22:54 from saved state ($935.26, NIO open). The tracker ran at 22:04.
