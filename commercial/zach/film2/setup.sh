@@ -18,7 +18,7 @@ cp -u "$FILM"/assets/tex/*.png "$ZW/tex/"; cp -u "$HERE"/assets/tex/*.png "$ZW/t
 cp -u "$FILM"/assets/fonts/*.ttf "$ZW/fonts/"
 
 # the source files a set reads: its f2_ module and the film 1 set modules it imports
-srcs() { local f="$HERE/f2_$1.py"; echo "$f"; grep -o "^from set_[a-z]*" "$f" | sed "s#from #$FILM/#; s#\$#.py#"; }
+srcs() { local f="$HERE/f2_$1.py"; echo "$f"; [ "$1" = street ] || [ "$1" = race ] && echo "$HERE/look.py"; grep -o "^from set_[a-z]*" "$f" | sed "s#from #$FILM/#; s#\$#.py#" || true; }
 
 # Rocketbox avatars (MIT): Zach plus whoever the requested sets name
 AVS="Male_Adult_06"
@@ -41,7 +41,7 @@ for s in "$@"; do
            metal_office_desk modern_coffee_table_01 potted_plant_01 potted_plant_02 sofa_03 street_lamp_01 throw_pillows_01; do
     cat $(srcs $s) | grep -q "'$m'" && python3 "$HERE/../../tools/polyhaven.py" "$ZW/ph" model $m 1k > /dev/null
   done
-  for h in photo_studio_loft_hall wide_street_01; do
+  for h in photo_studio_loft_hall wide_street_01 kiara_8_sunset citrus_orchard_road; do
     cat $(srcs $s) | grep -q "'$h'" && python3 "$HERE/../../tools/polyhaven.py" "$ZW/ph" hdri $h 2k > /dev/null
   done
 done

@@ -13,7 +13,7 @@ SETS=$(for j in "$@"; do echo "${j%%:*}"; done | sort -u | tr '\n' ' ')
 "$HERE/setup.sh" $SETS
 cd "$HERE"
 # version = hash of the render inputs, so frames of another version can never be mixed in
-V=$(cat f2_*.py build.py edl.py render_frames.py "$FILM"/common.py "$FILM"/set_*.py ../zach.py ../people.py \
+V=$(cat f2_*.py look.py build.py edl.py render_frames.py "$FILM"/common.py "$FILM"/set_*.py ../zach.py ../people.py \
     "$FILM"/assets/tex/*.png assets/tex/*.png | sha1sum | cut -c1-10)
 export FRAMES="$ZW/f2w/frames_$V"; mkdir -p "$FRAMES"
 OUTJ="$HERE/frames_jpg/$V"; mkdir -p "$OUTJ"

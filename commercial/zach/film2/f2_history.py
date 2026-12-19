@@ -122,35 +122,30 @@ def build():
     fs = sh['y2']['f0'] - 2
     fe = sh['y2']['f1'] + 2
     for i, (col, s, h) in enumerate((((1, 0.25, 0.02), 0.32, 0.75), ((1, 0.5, 0.08), 0.22, 0.6), ((1, 0.85, 0.4), 0.12, 0.42))):
-        fl = C.sphere(f'flame{i}', 1.0, (X2, 0, 0.18 + h * 0.5), C.mat(f'flame{i}', emit=col, emit_strength=12 + 8 * i), seg=16)
+        fl = C.sphere(f'flame{i}', 1.0, (X2, 0, 0.18 + h * 0.5), C.mat(f'flame{i}', emit=col, emit_strength=3.5 + 2.5 * i), seg=16)
         flicker(fl, fs, fe, (s, s, h), 0.22, seed=i)
-    glow = C.point('fire_light', (X2, 0, 0.6), 900.0, (1, 0.5, 0.15), 0.3)
+    glow = C.point('fire_light', (X2, 0, 0.6), 320.0, (1, 0.5, 0.15), 0.3)
     rnd = random.Random(3)
     for f in range(fs, fe + 1, 2):
-        glow.data.energy = 900 * (1 + rnd.uniform(-0.3, 0.3))
+        glow.data.energy = 320 * (1 + rnd.uniform(-0.3, 0.3))
         glow.data.keyframe_insert('energy', frame=f)
     C.sparks((X2, 0, 0.6), sh['y2']['f0'] - 4, sh['y2']['f1'], n=80, seed=11, speed=1.6, color=(1, 0.5, 0.1),
              life=(12, 24), name='fire_spark', size=0.012)
     C.PROPS['fire'] = ((X2, 0, 0), 180)
 
     # ---------------------------------------------------------- y3: the stone wheel rolls across a rocky plain
-    grass = C.mat('dry_grass', (0.45, 0.42, 0.22), 0.95)
+    grass = C.mat('dry_grass', (0.28, 0.26, 0.13), 0.95)
     grid('plain', 200, 120, (X3, 40, 0), grass, disp=0.5, tex_size=4.0)
     for i in range(40):
         rr = random.Random(100 + i)
-        C.sphere(f'stone{i}', rr.uniform(0.1, 0.45), (X3 + rr.uniform(-20, 20), rr.uniform(2, 40), 0.05), rocks, seg=8)
+        C.sphere(f'stone{i}', rr.uniform(0.08, 0.35), (X3 + rr.uniform(-8, 8), rr.choice((-1, 1)) * rr.uniform(0.9, 9), 0.03),
+                 rocks, seg=8)
     R = 0.55
     wheel = C.cyl('wheel', R, 0.22, (0, 0, 0), C.mat('wheel_stone', (0.5, 0.48, 0.44), 0.95), verts=40, rot=(0, 90, 0))
     hole = C.cyl('axle_hole', 0.09, 0.25, (0, 0, 0), C.mat('hole', (0.03, 0.03, 0.03), 0.9), verts=16, rot=(0, 90, 0))
     root = C.link(bpy.data.objects.new('wheel_root', None))
     for o in (wheel, hole):
         o.parent = root
-    # chisel marks: a few flat dents on the rim
-    for i in range(8):
-        a = 2 * math.pi * i / 8
-        d = C.box(f'notch{i}', (0.24, 0.12, 0.06), (0, R * math.cos(a), R * math.sin(a)), C.mat('wheel_stone'),
-                  rot=(math.degrees(a), 0, 0))
-        d.parent = root
     w0, w1 = sh['y3']['f0'] - 4, sh['y3']['f1'] + 4
     speed = 2.4 / FPS
 
@@ -179,7 +174,7 @@ def build():
         o.name = f'crater{i}'
         o.scale.z = 0.3
         o.data.materials.append(regolith)
-    C.sphere('earth', 6.0, (X4 - 14, 120, 26), earth_mat(), seg=48)
+    C.sphere('earth', 7.0, (X4 - 22, 75, 38), earth_mat(), seg=48)
     # the flag: a pole, a crossbar and the stars and stripes (rigid, as on the real thing)
     steel = C.mat('pole', (0.85, 0.85, 0.85), 0.3, metal=1.0)
     C.cyl('pole', 0.02, 2.1, (X4 + 0.6, 2, 1.05), steel, verts=12)
@@ -211,11 +206,11 @@ def build():
         # low, looking up at the slab with the sun just off its edge; slow push
         'y1': dict(subject='slab', look_at=(X1, 0, 2.4), cam_at=(X1 - 1.3, -7.5, 0.35), cam_at1=(X1 - 0.9, -5.6, 0.45),
                    lens=24, fstop=8.0, nolights=True),
-        'y2': dict(subject='fire', look_at=(X2, 0, 0.45), cam_at=(X2 + 0.4, -2.1, 0.5), cam_at1=(X2 + 0.3, -1.7, 0.48),
+        'y2': dict(subject='fire', look_at=(X2, 0, 0.45), cam_at=(X2 + 0.5, -3.3, 0.85), cam_at1=(X2 + 0.4, -2.8, 0.8),
                    lens=35, fstop=2.8, nolights=True),
         'y3': dict(subject='wheel', size='WS', height=1.0, eye=0.55, bearing=-90, angle=-6, lens=28, frame=(0, -0.05),
                    fstop=5.6, distance=4.2, nolights=True),
-        'y4': dict(subject='flag', look_at=(X4 - 0.6, 6, 1.8), cam_at=(X4 + 3.2, -6.5, 0.6), cam_at1=(X4 + 2.2, -5.4, 0.9),
-                   lens=20, fstop=8.0, nolights=True),
+        'y4': dict(subject='flag', look_at=(X4 - 0.9, 4.0, 1.5), cam_at=(X4 + 1.6, -2.8, 0.8), cam_at1=(X4 + 1.2, -2.2, 1.0),
+                   lens=24, fstop=8.0, nolights=True),
     }
     C.build_cameras('history', actors, specs, shake=0.3)

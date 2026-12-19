@@ -59,7 +59,6 @@ def build():
     for p in (sci3, sci2):
         M.tilt(p, [(a30 - 1, -90), (a30, 0)])
     actors = {'sci1': sci1, 'sci2': sci2, 'sci3': sci3}
-    floor_head = Vector((-0.7, 1.4 + 1.55, 0.15))     # where sci1's head lands (he faces +Y, falls back toward -Y?)
     specs = {
         'a1': dict(subject='sci2', size='WS', angle=-10, bearing=160, move='push', amount=0.12, lens=22, frame=(0, -0.1),
                    fstop=5.6, scale=1.25, light_h=1.7, **{'with': ('sci1', 'sci3')}),

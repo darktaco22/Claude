@@ -139,18 +139,22 @@ def build():
         actors[p.name] = p
     rep_ign = ('counter', 'counter_top', 'vac_display', 'vac_display_top')
     specs = {
-        'x1': dict(subject='zach', size='EWS', angle=16, bearing=-158, move='crane', amount=-8, lens=22, frame=(0, -0.35),
-                   fstop=8.0, scale=0.5, light_h=1.3),
-        'x2': dict(subject='zach', size='MLS', angle=-6, bearing=-78, move='track', lens=30, frame='right', fstop=3.5),
+        'x1': dict(subject='zach', size='EWS', angle=34, bearing=150, move='crane', amount=-12, lens=20, frame=(0, -0.3),
+                   fstop=8.0, scale=0.55, light_h=1.3),
+        'x2': dict(subject='zach', size='MLS', angle=-10, bearing=80, move='track', lens=28, frame='left', fstop=3.2),
         'x3': dict(subject='zach', size='CU', angle=-4, bearing=-30, move='push', amount=0.06, lens=60, frame='left',
                    fstop=2.0),
-        'x4': dict(subject='rep1', over='zach', lens=50, frame=(-1 / 3, 1 / 3), fstop=2.8, light_h=1.7),
-        'x5': dict(subject='rep1', size='MCU', bearing=22, angle=0, lens=65, frame='right', move='push', amount=0.06,
+        # over Zach's right shoulder to the rep (Zach at (0, 2.75) facing +Y, rep1 at (-0.45, 4.65))
+        'x4': dict(subject='rep1', look_at=(-0.4, 4.65, 1.58), cam_at=(0.42, 2.05, 1.42), cam_at1=(0.38, 2.2, 1.42),
+                   lens=40, fstop=2.8, focus=2.75, light_h=1.7),
+        'x5': dict(subject='rep1', size='MCU', bearing=-28, angle=-6, lens=65, frame='left', move='push', amount=0.08,
                    fstop=2.2, light_h=1.7, ignore=rep_ign),
-        'x6': dict(subject='rep1', size='MS', bearing=5, angle=0, lens=40, frame=(0.12, 0), fstop=4.0, light_h=1.6,
-                   locked=True, ignore=rep_ign, **{'with': ('rep2',)}),
-        'x7': dict(subject='zach', size='WS', angle=-10, bearing=180, lens=24, frame=(0, -0.1), fstop=5.6, scale=1.3,
-                   move='pull', amount=0.2),
+        # Zach's eye line: both reps frozen, then they look at each other
+        'x6': dict(subject='rep1', look_at=(0.08, 4.62, 1.45), cam_at=(0.05, 2.95, 1.3), lens=30, fstop=4.0,
+                   focus=1.7, light_h=1.6, locked=True, ignore=rep_ign),
+        # from behind the counter: the whole hall turns to look at him
+        'x7': dict(subject='zach', look_at=(0.0, 0.6, 1.25), cam_at=(0.35, 4.3, 1.95), cam_at1=(0.3, 4.3, 1.8),
+                   lens=20, fstop=5.6, focus=2.0, light_at=(0, 2.75, 0), light_h=1.3),
         'x8': dict(subject='zach', size='MS', angle=-24, bearing=-24, move='push', amount=0.15, lens=30, frame=(0, 0.05),
                    fstop=2.8, ignore=('bt_badge', 'bt_rune', 'counter', 'counter_top')),
     }

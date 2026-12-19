@@ -202,21 +202,21 @@ def build():
     actors = {'zach': z}
     nolook = ('coin_edge', 'coin_front', 'coin_back', 'chart', 'chart_sky', 'moon')
     specs = {
-        'k1': dict(subject='zach', size='WS', angle=16, bearing=12, move='crane', amount=-10, lens=22, frame=(0, -0.35),
-                   fstop=5.6, scale=1.9, mood='night', ignore=nolook),
-        'k2': dict(subject='zach', size='MCU', angle=-10, bearing=8, move='push', amount=0.15, lens=38, frame=(0, 0.0),
+        'k1': dict(subject='zach', size='EWS', angle=42, bearing=196, move='crane', amount=-14, lens=20, frame=(0, -0.3),
+                   fstop=5.6, scale=0.8, mood='night', ignore=nolook),
+        'k2': dict(subject='zach', size='MCU', angle=-24, bearing=-22, move='push', amount=0.15, lens=32, frame=(0, 0.0),
                    fstop=2.8, mood='night', ignore=nolook),
         'k3': dict(subject='zach', size='MLS', angle=-4, bearing=22, move='pull', amount=0.8, lens=24, frame=(0, -0.1),
                    fstop=4.0, mood='night', ignore=nolook, clutter_max=0.6),
-        'k4': dict(subject='zach', size='MS', angle=-16, bearing=-12, lens=22, frame=(0, -0.42), fstop=4.0, move='push',
-                   amount=0.1, mood='night', ignore=nolook, clutter_max=0.6),
+        'k4': dict(subject='zach', size='MS', angle=-12, bearing=152, lens=20, frame=(0.15, -0.4), fstop=4.0, move='push',
+                   amount=0.1, mood='night', ignore=nolook, clutter_max=0.8),
         # from behind the crowd, very low, looking up the line as it leaves for the moon
         'k5': dict(subject='zach', look_at=(5.0, 40.0, 34.0), cam_at=(-3.0, -9.0, 0.6), cam_at1=(-2.6, -8.0, 0.9),
                    lens=16, fstop=8.0, mood='night', light_at=(0, 0, 0)),
         'k6': dict(subject='zach', size='WS', angle=8, bearing=-25, lens=20, frame=(0, -0.2), fstop=5.6, scale=1.6,
                    move='arc', amount=20, mood='night', ignore=nolook, clutter_max=0.8, shake='HANDYCAM_RUN',
                    shake_amt=0.9),
-        'k7': dict(subject='zach', size='CU', angle=0, bearing=0, lens=70, frame='center', fstop=2.2, mood='night',
+        'k7': dict(subject='zach', size='CU', angle=6, bearing=-10, lens=85, frame='center', fstop=2.0, mood='night',
                    ignore=nolook, clutter_max=0.6, locked=True),
         'k8': dict(subject='zach', size='MS', angle=-14, bearing=18, move='push', amount=0.2, lens=28, frame=(0, -0.1),
                    fstop=3.2, mood='night', ignore=nolook, clutter_max=0.6),

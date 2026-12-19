@@ -83,13 +83,15 @@ def build():
     bills = Vector((-0.33, -0.33, TOP))
     actors = {'zach': z}
     specs = {
-        'm2': dict(subject='zach', look_at=tuple(bills), cam_at=tuple(bills + Vector((0.28, -0.5, 0.62))),
-                   cam_at1=tuple(bills + Vector((0.24, -0.43, 0.54))), lens=32, frame=(0, 0), fstop=4.0, focus=0.75,
-                   light_at=tuple(bills), light_h=0.5),
-        'm1': dict(subject='zach', look_at=tuple(bar_c), cam_at=tuple(sc_c + sc_n * 0.42 + Vector((0.08, 0, 0.08))),
-                   cam_at1=tuple(sc_c + sc_n * 0.3 + Vector((0.06, 0, 0.05))), lens=35, frame=(0, 0), fstop=2.8,
-                   focus=0.35, light_at=tuple(sc_c), light_h=0.5),
-        'm3': dict(subject='zach', size='CU', bearing=-22, angle=-9, lens=60, frame='left', move='push', amount=0.12, fstop=2.0,
+        # straight down on the bills: the stamps slam in toward the lens (film 1 shot these at 45 degrees)
+        'm2': dict(subject='zach', look_at=tuple(bills), cam_at=tuple(bills + Vector((0.01, -0.03, 0.78))),
+                   cam_at1=tuple(bills + Vector((0.01, -0.025, 0.62))), lens=32, frame=(0, 0), fstop=4.0, focus=0.7,
+                   light_at=tuple(bills), light_h=0.5, dutch=12),
+        # low and from the side, the bar racing across the screen
+        'm1': dict(subject='zach', look_at=tuple(bar_c), cam_at=tuple(sc_c + sc_n * 0.36 + Vector((0.22, 0, -0.06))),
+                   cam_at1=tuple(sc_c + sc_n * 0.28 + Vector((0.16, 0, -0.05))), lens=30, frame=(0, 0), fstop=2.4,
+                   focus=0.38, light_at=tuple(sc_c), light_h=0.5, dutch=-8),
+        'm3': dict(subject='zach', size='CU', bearing=28, angle=-14, lens=60, frame='left', move='push', amount=0.12, fstop=2.0,
                    ignore=('klap_lid', 'klap_screen', 'klap_bar', 'table_top')),
     }
     C.build_cameras('kitchen', actors, specs, shake=0.35)

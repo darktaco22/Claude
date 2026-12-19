@@ -21,7 +21,7 @@ def shaft_mat():
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
     em = nt.nodes.new('ShaderNodeEmission')
     em.inputs['Color'].default_value = (1.0, 0.86, 0.55, 1)
-    em.inputs['Strength'].default_value = 1.6
+    em.inputs['Strength'].default_value = 0.7
     # fade toward the edges of the cone (facing ratio) so it reads as a soft beam, not a solid
     lw = nt.nodes.new('ShaderNodeLayerWeight')
     lw.inputs['Blend'].default_value = 0.35
@@ -40,7 +40,7 @@ def shaft_mat():
 
 def build():
     C.world_color((0.9, 0.9, 0.95), 0.2)
-    tile = C.mat('bath_tile', (0.95, 0.95, 0.96), 0.12, coat=0.5)
+    tile = C.mat('bath_tile', (0.82, 0.84, 0.86), 0.18, coat=0.3)
     floor = C.mat('bath_floor', (0.82, 0.83, 0.85), 0.3)
     C.room('bath', W, D, H, tile, floor, C.mat('bath_ceil', (0.98, 0.98, 0.98), 0.8), open_sides=('-y',))
     # front wall with a wide doorway (no threshold), and a dim hall outside
@@ -90,8 +90,8 @@ def build():
     C.cyl('tap', 0.015, 0.14, (-W / 2 + 0.08, -0.6, 0.93), chrome, verts=12)
     C.plane('mirror', 0.6, 0.8, (-W / 2 + 0.005, -0.6, 1.5), C.mat('mirror', (0.9, 0.9, 0.9), 0.02, metal=1.0), rot=(90, 0, 90))
     # heaven: a golden key from above, a soft beam cone, a warm glow behind the shower glass, slow sparkles
-    C.area('heaven_top', (0.2, 0.5, H - 0.05), (0.2, 0.5, 0), 1.8, 650.0, (1, 0.9, 0.7))
-    C.area('heaven_back', (W / 2 - 0.65, D / 2 - 0.1, 1.4), (0, -1, 1.0), 1.2, 260.0, (1, 0.85, 0.6))
+    C.area('heaven_top', (0.2, 0.5, H - 0.05), (0.2, 0.5, 0), 1.8, 240.0, (1, 0.88, 0.65))
+    C.area('heaven_back', (W / 2 - 0.65, D / 2 - 0.1, 1.4), (0, -1, 1.0), 1.2, 80.0, (1, 0.85, 0.6))
     C.area('hall_dim', (0, -D / 2 - 2.5, 2.2), (0, -D / 2, 1.0), 1.0, 25.0, (0.8, 0.85, 1.0))
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=1.05, radius2=0.22, depth=H, location=(0.3, 0.6, H / 2))
     cone = bpy.context.active_object
@@ -131,7 +131,7 @@ def build():
     C.PROPS['bar'] = ((gb.x, gb.y, 0), 90)
     actors = {'zach': z}
     specs = {
-        'w1': dict(subject='zach', look_at=(0.3, 0.6, 1.25), cam_at=(0.35, -D / 2 - 2.6, 1.45), cam_at1=(0.3, -D / 2 - 1.9, 1.4),
+        'w1': dict(subject='zach', look_at=(0.15, 0.6, 1.15), cam_at=(0.5, -D / 2 - 2.3, 1.78), cam_at1=(0.45, -D / 2 - 1.75, 1.7),
                    lens=24, fstop=5.6, light_at=(0.0, -D / 2 - 0.8, 0.0), light_h=1.2, light=0.05, mood='dawn'),
         'w2': dict(subject='bar', look_at=tuple(gb), cam_at=tuple(gb + Vector((-0.42, -0.1, 0.1))),
                    cam_at1=tuple(gb + Vector((-0.32, -0.07, 0.07))), lens=50, fstop=2.8, focus=0.4, nolights=True),

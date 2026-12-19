@@ -25,4 +25,6 @@ import bpy  # noqa: E402
 bpy.context.scene['set_name'] = name
 mod = importlib.import_module(f'f2_{name}')
 mod.build()
+import look  # noqa: E402  (film 2's own palette and light, see look.py)
+look.apply(name)
 C.save(out)
