@@ -295,3 +295,8 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   above the flames.
 - A "hide between shots" scale key (0 at f1+1) after a "settled" key (1.0) makes the bezier shrink the object through
   the whole shot. Add a hold key at f1 first.
+- A sunset HDRI has its sun baked in: the sky alone lit faces pale and khaki (black cap read as olive) with every lamp
+  off. Keep the sky as the camera sees it and cut only its light: `look.swap_hdri(..., light=0.3)` (Light Path
+  "Is Camera Ray" mix on the background strength); the scene sun then does the warm key with real shadows.
+- The Read tool can show a cached image for a path that was overwritten. Copy a rebuilt contact sheet to a new name
+  before re-checking it.

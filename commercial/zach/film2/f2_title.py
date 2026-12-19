@@ -12,7 +12,7 @@ def build():
     C.world_color((0.0, 0.0, 0.0), 0.0)
     gold = C.mat('title_gold', (1.0, 0.66, 0.2), 0.22, metal=1.0)
     hot = C.mat('title_hot', (1.0, 0.7, 0.3), 0.3, metal=0.6, emit=(1.0, 0.55, 0.15), emit_strength=0.6)
-    C.plane('title_floor', 30, 30, (0, 4, -1.75), C.mat('title_floor', (0.006, 0.006, 0.006), 0.3), rot=(0, 0, 0))
+    C.plane('title_floor', 30, 30, (0, 4, -1.75), C.mat('title_floor', (0.004, 0.004, 0.004), 0.9), rot=(0, 0, 0))
     sh = {s['id']: s for s in C.shots_for('title')}
     words = []
     for k, (body, z, size) in enumerate((('DEAD', 1.25, 0.95), ('MAN', 0.3, 0.95), ("ROLLIN'", -0.75, 0.78))):

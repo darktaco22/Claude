@@ -132,7 +132,9 @@ def window_view(obj_name, image, strength):
     o.data.materials.append(m)
 
 
-def swap_hdri(name, strength, rot_deg=0.0, tint=(1, 1, 1)):
+def swap_hdri(name, strength, rot_deg=0.0, tint=(1, 1, 1), light=None):
+    """light: a separate strength for the light the sky casts (camera rays keep `strength`). A sunset HDRI has its sun
+    baked in and floods close-up faces even with the scene sun off."""
     w = bpy.context.scene.world
     env = next(n for n in w.node_tree.nodes if n.type == 'TEX_ENVIRONMENT')
     env.image = bpy.data.images.load(f'{C.PH}/{name}/{name}_2k.exr', check_existing=True)
@@ -140,7 +142,17 @@ def swap_hdri(name, strength, rot_deg=0.0, tint=(1, 1, 1)):
     mp.inputs['Rotation'].default_value = (0, 0, math.radians(rot_deg))
     mix = next(n for n in w.node_tree.nodes if n.type == 'MIX')
     mix.inputs[7].default_value = (*tint, 1)
-    w.node_tree.nodes['Background'].inputs['Strength'].default_value = strength
+    bg = w.node_tree.nodes['Background']
+    bg.inputs['Strength'].default_value = strength
+    if light is not None:
+        nt = w.node_tree
+        lp = nt.nodes.new('ShaderNodeLightPath')
+        mx = nt.nodes.new('ShaderNodeMath')
+        mx.operation = 'MULTIPLY_ADD'                     # strength = light + is_camera * (strength - light)
+        nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0])
+        mx.inputs[1].default_value = strength - light
+        mx.inputs[2].default_value = light
+        nt.links.new(mx.outputs[0], bg.inputs['Strength'])
 
 
 def tint_facade(name, tint):
@@ -338,7 +350,7 @@ def night():
 
 
 def street():
-    swap_hdri('kiara_8_sunset', 1.1, rot_deg=0.0, tint=(1.0, 0.92, 0.85))
+    swap_hdri('kiara_8_sunset', 1.1, rot_deg=0.0, tint=(1.0, 0.92, 0.85), light=0.3)
     sun = bpy.data.objects.get('sun')
     if sun:
         sun.data.energy = 2.0
