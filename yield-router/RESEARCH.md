@@ -6251,3 +6251,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Last 300 events: no errors except the two self-audit MEDs (05:18 '=wif', fixed 05:08 and gone after the restart; 06:19 'three').
   Tracker status.md: no errors; tracker 07:05 succeeded.
 - Trader restarted 07:49 ($934.09) to load the fix.
+
+## 12-19 lab 08:03 (08:09 written): misses are mostly self-contained memes; repeat names measured, no link change
+- Today so far: the runner sweep linked 48 unique runners, 57 unique missed. False-link test 11/40, all defensible.
+- 16 misses since 05:14. 13 have no story at all (A Horse Everyday, SAMSUNG x2, Starbucks, KORB +4,092%, TOGI +1,969%, Q48, EYEKLO, a vulgar
+  alphabet name x2, Doge2, The Fold, USQR). One has a person in the news: Clavicular Coin +1,470% (the looksmaxxing streamer: 15 headlines in
+  72h, 13 outlets: charged, 'vows to run for president', Art Basel). 3 Clavicular coins ran today (+1,323%, +93% linked loosely, +1,470%).
+- Tried: let a one-word name in the news link without one dominant story. Measured 7-day / 72h / 24h headline counts for 124 missed-runner
+  names and 40 top-traded non-runners: Clavicular 59 / 15 / 6 (most of it the week before), Sakura 51 / 32 / 9, Meteora 34 / 19 / 8, Claudia
+  68 / 55 / 11, Neuron 20 / 13 / 2, Afterparty 21 / 15 / 3, GoFundMe 90 / 58 / 8. No count or outlet bar keeps Clavicular and drops the
+  everyday-name noise, so the one-word rule stays as it is.
+- Found: 275 of 2,148 missed runners since 12-02 (13%) shared a distinctive name word (5+ letters, not English or generic) with another
+  missed runner of the 24h before; 210 of them ran +300% (TwoStrangers 14, Heartbeat 12, Starknet 10, Tesla 10, MrBeast 8, Satoshi 7,
+  Clavicular 4). The 12-14 05:03 lab dropped name stems for runners under $250k because exact copies were most of what a replay caught,
+  and no log says how many copies die, so a link rule cannot be judged yet.
+- Added (measurement only, no links or buys): live_paper.repeat_name_watch, run by each runner sweep. Every pump.fun launch (pump_stream)
+  that shares a distinctive word with a runner of the last 24h goes to live/repeat_names.jsonl (word, source runner, its 6h move). A later
+  lab counts how many became runners (missed_runners.jsonl / sweep links) vs died, then decides on a link rule. Bounded: 600 words, file
+  trimmed at 2 MB. Tested on a state copy (Clavicular launch logged; the runner itself, old launches and English words skipped).
+- Long-term: pool spikes today (TVL >= $300k): HYPE-SOL and SOL-USDC 00:38, SKHY-USDC / SPCX-USDC 2.9x / PUMP-USDC 01:12, cbBTC 01:31,
+  PUMP-SOL 01:48, JUP-SOL 02:23; none since. Fast farm into HYPE-SOL 22 min after its spike (left 06:36), the 5-min farm into PUMP-SOL 64 min
+  after. 00:00-07:00: operator -$8.33 (SOL short), 5-min farm -$1.91, fast farm -$4.70, coin books +$11.72, carry -$4.14: far from $50.
+- No trades since the 06:33 cycle. Trader restarted 08:08 ($934.09) for the new log.

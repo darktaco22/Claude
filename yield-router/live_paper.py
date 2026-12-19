@@ -1037,6 +1037,46 @@ def runner_sweep(S):
     old.update({m: v for m, v in SM.items() if m not in S['sweep_matches']})
     S['sweep_old'] = {m: v for m, v in old.items() if t0 - v.get('lt', v['t']) < SWEEP['keep_h'] * 3600 and m not in S['sweep_matches']}
     if found: event(S, 'runner sweep: linked ' + '; '.join(found[:6]))
+    try: repeat_name_watch(S, wave_rows, t0)
+    except Exception: event(S, 'repeat-name watch error: ' + traceback.format_exc().strip().splitlines()[-1])
+
+
+def _name_words(sym, name):
+    """Distinctive words of a coin's name and symbol (5+ letters, not English, not generic)."""
+    try:
+        import narrative_scan as N, theme_linker as TL_
+        bad = N.COMMON | N.STOP | TL_.GENERIC | TL_.STOP4 | TL_.MASCOTS
+    except Exception: bad = set()
+    return {w for w in re.findall(r'[a-z]{5,}', f'{name or ""} {sym or ""}'.lower()) if w not in bad
+            and w not in ('official', 'token', 'coin', 'solana', 'pump') and not SLUR.search(w)}
+
+
+def repeat_name_watch(S, rows, t0):
+    """Lab 12-19 08:03, MEASUREMENT ONLY (no links, no buys). 275 of 2,148 missed runners (13%) shared a distinctive name word with
+    another missed runner of the 24h before (Clavicular x3 today: +1,323%, +93%, +1,470%; TwoStrangers 14, Heartbeat 12, MrBeast 8),
+    210 of them +300%. Whether a new coin named like a runner of the last 24h is worth linking depends on how many such copies die,
+    which no log holds: every pump.fun launch (pump_stream) that shares a word with a runner of the last 24h goes to
+    live/repeat_names.jsonl; a later lab counts how many became runners (missed_runners.jsonl / sweep links) before any link rule."""
+    RW = S.setdefault('runner_words24', {})
+    for m, sym, name, s6 in rows:
+        for w in _name_words(sym, name): RW.setdefault(w, dict(t=t0, mint=m, sym=sym, c6=round(s6 or 0)))
+    for w in [w for w, v in RW.items() if t0 - v['t'] > 24 * 3600]: del RW[w]
+    if len(RW) > 600:                                 # bounded: keep the newest
+        S['runner_words24'] = RW = dict(sorted(RW.items(), key=lambda kv: -kv[1]['t'])[:600])
+    try:
+        import pump_stream; snap = pump_stream.snapshot()
+    except Exception: return
+    last = S.get('repeat_last_t') or (t0 - 600); out = []
+    for m, v in snap['new'].items():
+        if v['t'] <= last or v['t'] > t0: continue
+        hit = sorted(w for w in _name_words(v.get('sym'), v.get('name')) if w in RW and RW[w]['mint'] != m)
+        if hit: out.append(dict(t=round(v['t']), mint=m, sym=v.get('sym'), name=v.get('name'), word=hit[0], src=RW[hit[0]]['sym'],
+                                src_mint=RW[hit[0]]['mint'], src_t=RW[hit[0]]['t'], src_c6=RW[hit[0]]['c6']))
+    S['repeat_last_t'] = t0
+    if out:
+        fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'repeat_names.jsonl')
+        with open(fn, 'a') as f: f.writelines(json.dumps(r) + '\n' for r in out)
+        if os.path.getsize(fn) > 2_000_000: L_ = open(fn).readlines()[-6000:]; open(fn, 'w').writelines(L_)
 
 
 LAUNCH = dict(every=60, min_age_m=10, max_age_m=180, top=10, max_watch=15)
