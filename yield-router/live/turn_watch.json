@@ -1,44 +1,44 @@
 {
- "t": 1797704327,
+ "t": 1797705291,
  "market": {
   "BTC": {
-   "px": 46740.2,
-   "prev": 45743.0,
-   "funding": 10.17,
+   "px": 46782.0,
+   "prev": 45853.0,
+   "funding": 9.31,
    "support": 40761.75,
-   "vs_support": 0.1467,
+   "vs_support": 0.1477,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1538.4,
-   "prev": 1499.7,
-   "funding": 7.8
+   "px": 1540.37,
+   "prev": 1503.6,
+   "funding": 6.17
   },
   "SOL": {
-   "px": 59.583,
-   "prev": 57.399,
-   "funding": 10.95,
+   "px": 59.653,
+   "prev": 57.653,
+   "funding": 9.18,
    "support": 51.969,
-   "vs_support": 0.1465,
+   "vs_support": 0.1479,
    "next": 51.969
   },
   "fng": 12,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.939
+  "mvrv": 0.94
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.939 (BTC $46,740 vs realized $49,774)"
+   "MVRV 0.940 (BTC $46,782 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.2%/yr"
+   "BTC funding +9.3%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.58 vs support $51.97 (+14.6%)"
+   "SOL $59.65 vs support $51.97 (+14.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,740.20 vs support $40,761.75 (+14.7%)"
+   "BTC $46,782.00 vs support $40,761.75 (+14.8%)"
   ]
  },
  "news": {
@@ -70,31 +70,13 @@
    "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
+   "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
+   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
    "google news: Bitcoin rebounds, SEC clarifies DeFi rules, Bullish clears $4.2B deal | Weekly recap"
   ],
-  "Bottom talk": [
-   "google news: Bitcoin Down 65% From All-Time High: Could a US Dollar Reversal Signal a Market Bottom?"
-  ]
+  "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797143071,
-   "mvrv": 0.95,
-   "btc": 48494.0,
-   "sol": 58.04,
-   "fund_btc": 10.95,
-   "fund_sol": 7.05,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 3,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797143998,
    "mvrv": 0.95,
@@ -5319,6 +5301,25 @@
     "Dip buying": 1,
     "Short squeeze / relief": 1,
     "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1797705291,
+   "mvrv": 0.94,
+   "btc": 46782.0,
+   "sol": 59.653,
+   "fund_btc": 9.31,
+   "fund_sol": 9.18,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 4,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
