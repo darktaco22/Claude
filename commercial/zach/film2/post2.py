@@ -411,6 +411,13 @@ def audio(path):
         at = s7['f0'] - 6 + int(k * (s7['f1'] - s7['f0'] + 6) / 9)
         add(at / FPS, boom(0.6, 140, 50), 0.16)
         add(at / FPS + 0.08, crackle(0.6, 40), 0.05)
+    # duck the effects under the narration (6 dB while speaking, 3 dB trim overall) so the voice sits ~6 dB above them
+    k = max(1, int(0.08 * sr))
+    vfull = np.zeros(n, np.float32)
+    vfull[:len(vo)] = vo[:n]
+    env = np.convolve(np.abs(vfull), np.ones(k) / k, mode='same')
+    speaking = np.convolve((env > 0.01).astype(float), np.ones(k) / k, mode='same')
+    fx *= 0.71 * (1.0 - 0.5 * speaking)
     mix += fx
     peak = np.abs(mix).max()
     mix = mix / max(1.0, peak / 0.89)
@@ -418,8 +425,9 @@ def audio(path):
     def db(x):
         return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
     act = np.abs(fx) > 1e-4
-    print(f'levels: narration {db(vo):.1f} dBFS rms, effects {db(fx[act]) if np.any(act) else -99:.1f} dBFS rms '
-          f'(where present), peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS  (unlistened)')
+    va = np.abs(vfull) > 1e-3
+    print(f'levels: narration {db(vfull[va]) if np.any(va) else -99:.1f} dBFS rms (while speaking), effects {db(fx[act]) if np.any(act) else -99:.1f} dBFS rms '
+          f'(where present), {db(fx[act & va]) if np.any(act & va) else -99:.1f} under speech, peak {20 * np.log10(np.abs(mix).max()):.1f} dBFS  (unlistened)')
     with wave.open(path, 'w') as w:
         w.setnchannels(1)
         w.setsampwidth(2)

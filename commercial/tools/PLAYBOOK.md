@@ -300,3 +300,10 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   "Is Camera Ray" mix on the background strength); the scene sun then does the warm key with real shadows.
 - The Read tool can show a cached image for a path that was overwritten. Copy a rebuilt contact sheet to a new name
   before re-checking it.
+
+### Mix levels: compare like with like (film 2, 2026-12-19)
+- Narration RMS taken over the whole film (pauses included) against effects RMS taken only where effects play made
+  them look equal (-24.5/-24.5) when the voice was really only ~2 dB above the hits. Measure narration while speaking.
+- Fix used in `zach/film2/post2.py`: trim effects 3 dB and duck them a further 6 dB under speech (80 ms envelope of
+  the voice). Result: narration ~8 dB over effects overall, ~10 dB over them under speech; hits in the comic pauses
+  keep their punch.
