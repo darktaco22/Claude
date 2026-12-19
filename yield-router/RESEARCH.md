@@ -6176,3 +6176,33 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Runner waves 24h (03:37): the stranger wave came on at 03:40. Its first-seen time is the ON time, so FRESH still allows real buys
     only in its first 6h. Members are kept 48h, as before.
 - $ impact: none (no real buys outside NIO; links only feed shadows under GATE).
+
+## 12-19 lab 05:03 (05:13): sweep news check searches multi-word symbols (kept); WIF acronym false link fixed
+- Since the 02:03 lab: 27 sweep links, 6 of them kept by the 6h link memory (SNAI, e/opt, RATTLESNAKE, SANTA, SAFEMARS, vibe), and 15 missed
+  coins. Replay today ($50 each, tracker's new runner list): theme gate -$5.71 vs no gate -$3.34.
+- Biggest new miss: TikTok US +496% / +642%, named 'TikTok | Official Team', with no site and no launch post.
+  - The sweep's coin-first news check searches the name only: 2 articles in 72h ('Made By Us Studios And TikTok Team On New
+    Paranormal Series').
+  - Its symbol 'TikTok US' finds 6 ('Lawmakers Challenge TikTok US on ByteDance Relationship').
+  - 9 'TikTok | Official Team' launches ran +496..+1,495% since 12-02, all unlinked.
+- Measured: 26 of 2,134 missed coins since 12-02 had a multi-word symbol that is not part of the name (TikTok US x9, TESLA SI, Claude AI,
+  Tesla Throne, Bill Gates, ELON CARES, END THE FED, FSD INSANE, BTC 50K, BALD BET, DISNEY DREAM, RU OKs BTC).
+  - With today's news: TikTok US 6, Claude AI 22, Bill Gates 30 (all about the named thing), the other 9 symbols 0.
+  - Older misses can't be replayed against their own day's news.
+  - Control: none of ~300 top-traded / top-organic non-running coins has such a symbol, so no false-link exposure there.
+  - The links are the same kind as a name news link (the coin named after a thing in the news).
+- Fix kept: the symbol is searched after the name, if it has two real words or more and is not part of the name. news_hits' own
+  everyday-word guards apply.
+  - Dry run: TikTok US -> 'news: tiktok us' (and a coin of the day); Moon Dog (symbol = name) and BTC 50K (one real word) get no
+    extra search.
+- False-link test 12/40 with 1 false: dogwifhat ($WIF) -> "who is fratricideboy?".
+  - Know Your Meme's title 'Who Is Fratricideboy?' gave the acronym stem 'wif'. The 12-18 13:21 acronym guard skips major tickers
+    but its list had only chain / stable tickers.
+  - The stem also tagged one fast-watch shadow (swordcat; 'wif' is meme slang). No real trade.
+  - Fixed: theme_linker.TICKER_WORDS adds the big Solana coins' tickers (wif, bonk, mew, jup, ray, popcat, pnut, goat, pengu, trump ...).
+  - After the fix: WIF -> no link; the live acronyms 'gta' (gta 6) and 'cfp' (college football playoff) still link.
+- Pool spikes: PUMP-USDC 2.1x at 05:06; no story pool spiking.
+  - The 5-min farm left ANT-SOL at 02:40 (fade) and entered PUMP-SOL at 02:52.
+  - Long-term real 00:00-04:00 about -$1.6: the carry book's 01:00 switch and the operator's SOL short as SOL rose.
+  - Experiments: trend_lp +$19.22, unhedged_park +$19.71.
+- Trader restarted 05:06 and 05:08 for the two changes (value $933.99, nothing open). Review 12-22.
