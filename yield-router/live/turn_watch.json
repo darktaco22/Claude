@@ -1,25 +1,25 @@
 {
- "t": 1797671136,
+ "t": 1797672098,
  "market": {
   "BTC": {
-   "px": 47014.0,
-   "prev": 44609.0,
+   "px": 47016.0,
+   "prev": 44673.0,
    "funding": 10.95,
    "support": 40761.75,
    "vs_support": 0.1534,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1566.8,
-   "prev": 1430.9,
+   "px": 1566.0,
+   "prev": 1433.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.36,
-   "prev": 55.306,
+   "px": 60.245,
+   "prev": 55.319,
    "funding": 10.95,
    "support": 51.969,
-   "vs_support": 0.1615,
+   "vs_support": 0.1592,
    "next": 51.969
   },
   "fng": 12,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.944 (BTC $47,014 vs realized $49,794)"
+   "MVRV 0.944 (BTC $47,016 vs realized $49,794)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.36 vs support $51.97 (+16.2%)"
+   "SOL $60.24 vs support $51.97 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,014.00 vs support $40,761.75 (+15.3%)"
+   "BTC $47,016.00 vs support $40,761.75 (+15.3%)"
   ]
  },
  "news": {
@@ -68,23 +68,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797109768,
-   "mvrv": 0.937,
-   "btc": 47839.0,
-   "sol": 57.512,
-   "fund_btc": 2.93,
-   "fund_sol": 0.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797110723,
    "mvrv": 0.938,
@@ -5287,6 +5270,23 @@
    "mvrv": 0.944,
    "btc": 47014.0,
    "sol": 60.36,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797672098,
+   "mvrv": 0.944,
+   "btc": 47016.0,
+   "sol": 60.245,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 12,
