@@ -9,7 +9,7 @@ new places, new people, no chapter cards (transitions happen in camera).
 Facts come from ../RESEARCH.md. Jokes land on ALS, medical bills, crypto, robots and the absurd scale of it all,
 never on Zach. His wife is never named and is seen only from behind; his kids are not in it. No dates or place names are
 spoken (the user, 2026-12-19: they read like a documentary and invite title cards); transitions stay in camera.
-"Cyborg" is used twice only (o4, s4). Swearing is rare and deadpan (o4, r5, f2, k4), so each one lands as a surprise.
+"Cyborg" is used twice only (o3, s4). Swearing is rare and deadpan, about 40 s apart (r5, f2, k4, n3), so each one lands as a surprise.
 Each line: (id, spoken, caption, beat seconds after). Pronunciation: A-L-S spelled out in the spoken text (a bare "ALS." is read "alls"), "Rollinn" for Rollin'.
 """
 import os
@@ -19,14 +19,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
 LINES = [
-    ('o1', 'Most people use their brain to forget why they walked into a room.',
-     'Most people use their brain to forget why they walked into a room.', 0.4),
-    ('o2', 'Zach uses his to play Xbox, launch a crypto coin, and drive a robot vacuum.',
-     'Zach uses his to play Xbox, launch a crypto coin, and drive a robot vacuum.', 0.3),
-    ('o3', "Because there's a computer in it.",
-     "Because there's a computer in it.", 0.7),
-    ('o4', 'Technically, that makes him a cyborg. An actual fucking cyborg.',
-     'Technically, that makes him a cyborg. An actual fucking cyborg.', 1.2),
+    ('o1', "There is a computer in this man's brain.",
+     "There is a computer in this man's brain.", 1.0),
+    ('o2', "He's fine with it.",
+     "He's fine with it.", 1.2),
+    ('o3', 'Technically, that makes him a cyborg.',
+     'Technically, that makes him a cyborg.', 1.2),
     ('b1', 'Every superhero has an origin story. Most get bitten by a radioactive spider.',
      'Every superhero has an origin story. Most get bitten by a radioactive spider.', 0.4),
     ('b2', 'Zach got A-L-S.',
@@ -59,8 +57,6 @@ LINES = [
      'He rolls in a man. He rolls out a cyborg.', 1.0),
     ('s5', "A day later, he's controlling his phone. Just by thinking.",
      "A day later, he's controlling his phone. Just by thinking.", 0.5),
-    ('s6', 'Let that sink in. There is a computer in his head. And it works.',
-     'Let that sink in. There is a computer in his head. And it works.', 1.2),
     ('s7', 'Doctors gave him a disease with no cure.',
      'Doctors gave him a disease with no cure.', 0.4),
     ('s8', 'So he got a firmware update instead.',
@@ -121,8 +117,8 @@ LINES = [
      'Next up: driving his wheelchair with his mind.', 0.5),
     ('n2', 'Which is great. Until he gets distracted thinking about tacos.',
      'Which is great. Until he gets distracted thinking about tacos.', 0.4),
-    ('n3', 'And the chair just leaves.',
-     'And the chair just leaves.', 1.4),
+    ('n3', 'And the chair just fucking leaves.',
+     'And the chair just fucking leaves.', 1.4),
     ('n4', 'Dead Man Rollinn. Mostly on purpose.',
      "Dead Man Rollin'. Mostly on purpose.", 2.4),
 ]

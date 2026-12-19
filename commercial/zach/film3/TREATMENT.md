@@ -30,7 +30,7 @@ lab, kitchen, street, coin city and race are not used.
 
 | # | Lines | New set | People | Look |
 |---|-------|---------|--------|------|
-| 1 | o1–o4 | **A stranger's hallway**: a man in a bathrobe walks into a room, stops, forgets why. Whip to Zach, perfectly still, while a game, a coin chart and the vacuum all move around him. Push in on "cyborg" | A middle-aged man in a bathrobe (new) | Flat, ordinary light, then Zach's side in hard rim light |
+| 1 | o1–o3 | **Cold open, deadpan**: an extreme close-up of Zach's eyes, perfectly still, slowly pulling back through "There is a computer in this man's brain. He's fine with it." On "cyborg", a faint glow behind his eyes | Zach | Dark, one hard key light, haze |
 | 2 | b1–b3 | **The Gulf at Corpus Christi**: a pier at dusk, storm clouds, waves, a pickup by the water | Zach at the end of the pier | Steel blue, lightning |
 | 3 | b4–b5 | **His new house** (modern single-storey San Antonio home, used again in 6 and 9): a reading nook with the eye tracker | Zach | Warm lamp, night |
 | 4 | r1–r4 | **Desert highway at night**: three black SUVs, headlights, dust | Two drivers in black, sunglasses at night | Sodium orange, blue moon |
