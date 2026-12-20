@@ -99,7 +99,9 @@ def stems(topics, coin=False):
     for t in topics:
         # audit 12-19 07:48: 'one word' means one word after punctuation splits: coin of the day 'three.ws' made 'three' a match word
         # (any 'Three ...' coin would link); 'counter-strike', 'post-quantum', 'trump-linked' had the same gap. The whole phrase still matches.
-        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(re.findall(r'[a-z0-9]+', t.lower())) == 1
+        # cycle 12-20 12:33: a hashtag with a digit inside is one token but several words: x trend '#True5GxTeeTeeGraduation' made
+        # 'true' a match word (audit MED 12:12, no link yet). Over 1,068 trend-memory topics only that stem drops; 0 of 1,790 coin names hit it.
+        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(re.findall(r'[a-z0-9]+', t.lower())) == 1 and len(ws) <= 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             # audit 12-20 06:03: the plural of a common word is common too: 'aew worlds' made 'worlds' a match word and linked LOLCOIN

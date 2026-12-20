@@ -1686,7 +1686,7 @@ def remember_story(S, post, mint=None):
     if age is not None and age > STORY_MAX_H: return
     h = re.sub(r'(hq|news|official|tv|updates?)$', '', (post.get('author') or '').lower())
     words = [w for w in re.findall(r'[a-z]{4,}', (post.get('text') or '').lower()) if w not in STORY_SKIP][:12]
-    v = st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, author=post.get('author'), text=(post.get('text') or '')[:120],
+    v = st.setdefault(post.get('url'), dict(t=t0, handle=h, words=words, vers=sorted(_vers(post.get('text')))[:4], author=post.get('author'), text=(post.get('text') or '')[:120],
                                             views=post.get('views'), likes=post.get('likes'), created=post.get('created'), url=post.get('url'),
                                             founder=post.get('founder')))
     # cycle 12-09 18:33: remember the coins that link this post themselves, so the runner sweep counts them as linked
@@ -1698,7 +1698,10 @@ def story_match(S, m, t):
     """A viral story this coin is named after when it links no post itself: the poster's handle (minus HQ/news) in the
     coin's name / symbol / social search term, or two distinctive words of the post in the name."""
     flat = re.sub(r'[^a-z0-9]', '', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower())
-    nw = set(re.findall(r'[a-z]{4,}', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower()))
+    # cycle 12-20 12:33: a version number shared with the post counts as a word: 'ASTRA 6.3' (+623% 12:08, +995% / +306% 12-18) is named
+    # after @noclipepe's 2.4M-view 'GPT-6.3 Astra may have just solved Poseidon's Kiss' but has one name word. Over 2,253 missed runners
+    # with today's 42 stories this adds only ASTRA 6.3 (x3 mints); 0 new matches among 100 top-traded coins.
+    nw = set(re.findall(r'[a-z]{4,}', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower())) | _vers(f"{t.get('name')} {t.get('symbol')}")
     terms = None
     for v in (S.get('viral_stories') or {}).values():
         if m in (v.get('mints') or ()): return v       # the coin links this viral post itself (cycle 12-09 18:33)
@@ -1708,8 +1711,14 @@ def story_match(S, m, t):
             if h in flat: return v
             if terms is None: terms = social_terms(m)
             if any(h in x or (len(x) >= 5 and x in h) for x in terms): return v
-        if len(nw & set(v.get('words') or [])) >= 2: return v
+        if len(nw & (set(v.get('words') or []) | set(v.get('vers') or []) | _vers(v.get('text')))) >= 2: return v
     return None
+
+
+_VR = re.compile(r'(?<![\d.])\d+\.\d+(?![\d.])')
+def _vers(s):
+    """Version numbers in a text ('GPT-6.3' -> {'v6.3'}), prefixed so they never equal a word."""
+    return {'v' + x for x in _VR.findall(str(s or '').lower())}
 
 
 def viral_lesson(S, vf):

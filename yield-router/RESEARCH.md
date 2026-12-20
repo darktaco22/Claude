@@ -6640,5 +6640,28 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change (kept, measurement only, no links or buys): repeat_name_watch also keeps runners' whole names (24h, max 600) and logs a launch with
   the same whole name (exact=True, word '=name'). Harness: exact Latin and CJK copies logged, the source itself and short names not, no
   double rows. The 12-22 repeat-name review counts exact vs word rows that became runners before any link rule.
-- Pools: SOL-USDC 1.8-1.9x 08:08-10:56 (29-34%/yr); both farms left it 07:11 on a 31% fade and the 6h fade ban kept them out. WBTC-SOL /
-  HYPE blocked by lessons. Today to 10:01: operator (all) -$4.05, fast farm -$9.48, carry +$0.90, fast_switch +$0.33, trend_lp -$9.11.
+- Pools (corrected 12:36: first written with the 1h and 24h pace fields swapped, which showed SOL-USDC as spiking): JUP-SOL 2.0-6.2x
+  08:08-10:56 (net 14-20%/yr; operator farm in at 09:35), cbBTC-USDC 1.7-3.4x from 10:22 (research twin in at its first spike reading). Today to 10:01: operator (all) -$4.05, fast farm -$9.48, carry +$0.90, fast_switch +$0.33, trend_lp -$9.11.
+
+## 12-20 cycle 12:33 (12:38 written): two link fixes (hashtag stems, version numbers in story names); 11:03 pool note corrected
+- Watchdogs: trader relaunched twice for the fixes (12:34, 12:37; $937.17, 0 open); tracker 12:16 success. No trades since NIO 05:27 (+$3.02).
+- audit MED 12:12: x trend '#True5GxTeeTeeGraduation' made 'true' a match word. Cause: stems() treated the hashtag as one word (one token)
+  while the digit splits it into 'true' + 'gxteeteegraduation', so the common-word skip was off. Fix: one word = one token AND one 4+-letter
+  word. Over 1,068 trend-memory topics only 'true' drops; 0 of 1,790 coin names start a word with 'true'. No link or buy had used it; the stale
+  stem was removed from the saved state while the trader was stopped.
+- Missed since 11:03: 7 (APEPE, SOU, KNEL, RENTR, ASTRA 6.3, SOLA, FEELSGOOD with a bad quote: +2.99bn% at $18.5T, logged only). Linked 15
+  (INUTILITY, ANIME, KISS, FuckDario, BCAT, RATTLESNAKE (@toly's post on Anthropic's Rattle language), NULL403, BALLS, MUSK1000, PEPEMAS,
+  PANGUR, Rudolph ('Red Nose Inu', Rudolph headlines), TikTok US, QUOTA, e/opt); all defensible.
+- ASTRA 6.3 (+623%; +995% / +306% on 12-18) is named after @noclipepe's 2.4M-view 'GPT-6.3 Astra ...' post in story memory, but story_match
+  needs two shared words and the name has one plus '6.3'. Fix: a shared version number counts as a word. With today's 42 stories, missed-runner
+  story matches 3 -> 6 (only ASTRA 6.3 x3 mints); 100 top-traded coins 3 -> 3. Kept.
+- Noted for the owner, not changed: FuckDario ('Fuckdarioamodei.com', +1,631%) became a coin of the day on 'anthropic'. The slur rule (owner
+  12-14) does not cover profanity aimed at a named person, so its copies can link for 48h; real buys still need GATE.
+- Correction: the 11:03 lab read live/pool_paces.jsonl rows as [.., f24, f4, f1] (they are [.., f1, f4, f24]), so its pool spikes were inverted;
+  fixed in the scoreboard row and the 11:03 entry. Correct since 08:00: JUP-SOL 2.0-6.2x (net 14-20%), cbBTC-USDC 1.7-3.4x from 10:22.
+- Operator: $846.54 (-$8.31/day). Lead story moved to 'spacex' (16) -> SPCX-USDC, which has no trading in 4h (24h fees ~$195): no rotation
+  is right (a weak pool never replaces a paying one). 5-min farm holds JUP-SOL + SOL short (spiking 2-6x since 08:08); hedged farm ANT-SOL /
+  WBTC-SOL; SOL short zone 65.208 open. Berkshire: no position. Carry book $1,076.73 (+4.16/day); spread3 +3.17, fast_switch +6.16,
+  unhedged +13.36, trend_lp +13.77, unhedged_park +6.08, unhedged_multi +12.71 per day.
+- Fast replay today: theme gate +$31.22 vs no gate +$172.33 (MEMEHUB). Segment rules: the four plan.json rules still QUALIFY (large +0.5% vs
+  live -8.6%; micro -0.3% vs -8.8%). Crowd phases unchanged (no new trades).
