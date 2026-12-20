@@ -6817,3 +6817,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   No Berkshire position (BRK.Bx out since 12-02). Operator holdings match the top candidates (SOL-HYPE, WBTC-SOL); no stuck cash or churn.
 - Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95 (FRESH already skips 6h+);
   late 7 / 57% / +$11.18.
+
+## 12-20 audit 22:48 (22:49 written): clean
+- audit.py: no issues. Trader up (one position: NIO $47, -2.3%), 0 pending dips; 0 errors in the last 300 events; tracker 22:44 run succeeded.
+- Code since the 19:48 audit: lab 20:03 news outlet rule (news_hits; empty sets fall to top 0, 10+ headlines keep the old count) and cycle
+  21:33 fourth runner wave (one regex). Neither touches sizing, fills, stops or P&L. State sizes bounded (topic_first 723, pruned at 3 days
+  unless live; leaders 111, 48h).
+- Link note (not a money bug): short coin-of-the-day names match by prefix ('mate' would match 'Material'; over 2,862 logged names the
+  current short stems hit 3 wrong coins (ZOO AI AGENCY, Estrogenic, CATMARIO) and 8 right ones (Elon / Musk spin-offs, Bawkpad, EtchydotFun)).
+  Queued for the 23:03 lab: skip a prefix match on a common English word that is not the topic's own word. $ impact: none (no buys).
