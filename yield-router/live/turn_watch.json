@@ -1,44 +1,44 @@
 {
- "t": 1797804963,
+ "t": 1797805963,
  "market": {
   "BTC": {
-   "px": 46387.0,
-   "prev": 47063.0,
-   "funding": 2.71,
+   "px": 45936.0,
+   "prev": 47137.0,
+   "funding": 3.47,
    "support": 42489.0,
-   "vs_support": 0.0917,
+   "vs_support": 0.0811,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1538.84,
-   "prev": 1556.0,
-   "funding": 8.15
+   "px": 1519.0,
+   "prev": 1559.1,
+   "funding": 6.08
   },
   "SOL": {
-   "px": 59.5345,
-   "prev": 60.092,
-   "funding": 1.96,
+   "px": 58.682,
+   "prev": 60.17,
+   "funding": 2.44,
    "support": 52.214,
-   "vs_support": 0.1402,
+   "vs_support": 0.1239,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.932
+  "mvrv": 0.923
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.932 (BTC $46,387 vs realized $49,767)"
+   "MVRV 0.923 (BTC $45,936 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +2.7%/yr"
+   "BTC funding +3.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.0%/yr"
+   "SOL funding +2.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,47 +46,29 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.53 vs support $52.21 (+14.0%)"
+   "SOL $58.68 vs support $52.21 (+12.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,387.00 vs support $42,489.00 (+9.2%)"
+   "BTC $45,936.00 vs support $42,489.00 (+8.1%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
+  ],
   "Dip buying": [
-   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?",
-   "google news: Saylor Hints at More Bitcoin Buying as Strategy Keeps Accumulating Despite $24.67 Billion Unrealized Loss"
+   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze",
-   "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week in Crypto",
-   "google news: Why analysts are seeing Bitcoin\u2019s fall to $45K as the perfect setup to 2027\u2019s rebound"
+   "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week in Crypto"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797242849,
-   "mvrv": 0.922,
-   "btc": 46873.0,
-   "sol": 57.412,
-   "fund_btc": 10.95,
-   "fund_sol": 5.33,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797243864,
    "mvrv": 0.922,
@@ -5244,6 +5226,23 @@
    "news": {
     "Dip buying": 2,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797805963,
+   "mvrv": 0.923,
+   "btc": 45936.0,
+   "sol": 58.682,
+   "fund_btc": 3.47,
+   "fund_sol": 2.44,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
    }
   }
  ]
