@@ -1,44 +1,44 @@
 {
- "t": 1797756659,
+ "t": 1797758568,
  "market": {
   "BTC": {
-   "px": 46538.4,
-   "prev": 47021.0,
-   "funding": 10.95,
+   "px": 46445.0,
+   "prev": 46991.0,
+   "funding": 10.46,
    "support": 42489.0,
-   "vs_support": 0.0953,
+   "vs_support": 0.0931,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1551.1,
-   "prev": 1568.4,
-   "funding": 10.8
+   "px": 1548.7,
+   "prev": 1567.5,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 59.625,
-   "prev": 60.349,
-   "funding": 10.12,
+   "px": 59.611,
+   "prev": 60.272,
+   "funding": 8.46,
    "support": 52.214,
-   "vs_support": 0.1419,
+   "vs_support": 0.1417,
    "next": 52.214
   },
   "fng": 13,
-  "realized": 49774,
-  "realized_date": "2026-12-18",
-  "mvrv": 0.935
+  "realized": 49767,
+  "realized_date": "2026-12-19",
+  "mvrv": 0.933
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.935 (BTC $46,538 vs realized $49,774)"
+   "MVRV 0.933 (BTC $46,445 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +10.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.1%/yr"
+   "SOL funding +8.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.62 vs support $52.21 (+14.2%)"
+   "SOL $59.61 vs support $52.21 (+14.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,538.40 vs support $42,489.00 (+9.5%)"
+   "BTC $46,445.00 vs support $42,489.00 (+9.3%)"
   ]
  },
  "news": {
@@ -69,50 +69,11 @@
   "Short squeeze / relief": [
    "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
-   "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough"
+   "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797194876,
-   "mvrv": 0.942,
-   "btc": 47962.0,
-   "sol": 57.97,
-   "fund_btc": 7.07,
-   "fund_sol": 5.11,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1797195806,
-   "mvrv": 0.941,
-   "btc": 47943.9,
-   "sol": 57.979,
-   "fund_btc": 5.3,
-   "fund_sol": 10.95,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797196738,
    "mvrv": 0.941,
@@ -5355,6 +5316,44 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797757635,
+   "mvrv": 0.934,
+   "btc": 46481.0,
+   "sol": 59.676,
+   "fund_btc": 9.89,
+   "fund_sol": 8.83,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797758568,
+   "mvrv": 0.933,
+   "btc": 46445.0,
+   "sol": 59.611,
+   "fund_btc": 10.46,
+   "fund_sol": 8.46,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
