@@ -6505,3 +6505,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term 12-19 full day (book ledger): operator -$11 (5-min farm -$5), fast farm research -$6, carry book -$7; unhedged_park +$26, SOL allocator +$12, coin books +$10, trend_lp +$8, fast_switch +$8, unhedged_multi +$5, unhedged +$4, spread3 +$2. BRK.Bx attention LP flat (out).
 - Operator: SOL-USDC (5rCf) is still the top unhedged pool (net 55.9%, HYPE-SOL 54.6% next). Both 5-min farms stay. Hourly operator: hedged ANT-SOL / MET-SOL, 1 zone trade (the owner's SOL short), parked $21.09. No adjustment needed.
 - Watchdog: the trader's own watchdog dispatched the tracker at 23:18 and 00:31 (both success).
+
+## 12-20 daily review 01:24 (01:25 written): clean; what worked = unhedged multi-pool books; no rule change
+- Runs: live_paper up (chunk relaunched 00:45 on exit 3; the container restart at 22:54 was recovered). 23 tracker runs in 24h, all success. audit.py clean; 0 error lines in the trader's output.
+- Decisions 12-19: best trend_lp ANT-SOL +$94.27 (12h hold, mostly ANT price on the Anthropic story; fees $4.49), unhedged_multi SOL-HYPE +$17.31, NVDA-USDC +$13.21, MET-SOL +$9.64. Worst: unhedged_multi WBTC-SOL -$6.34 / HYPE-SOL -$5.30 (day profit lock), fast farm HYPE-SOL hedged -$4.71, NIO -$4.58 (12h limit). Details in live/what_worked.md.
+- Trend finder 12-19: 124 unique runners missed and about 120 linked by the sweep. 113 of the missed were under $250k. The 11 bigger ones:
+  - GTFS: +3,494% at a claimed $31.7M; a 12-18 copy claimed $426M, so the market cap looks fake.
+  - GORF +918% $2.6M: no profile.
+  - SNIBBU, MEMEHUB, NYAN, SNDK, BAGSPAY, hCAT, STEVE, Malfoid, POPCAT (a bags.fm copy).
+  - None had a fresh story.
+  Other findings:
+  - Template relaunches: BREAKING and The Swiftie Era, 11 copies since 12-07.
+  - Launchpad coins measured (live/launchpad_wave_watch.json).
+  - False links 11/40, all defensible.
+  - Replay: theme gate +$64.78 vs no gate +$513.92. LAMPORT and MEMEHUB (no story) make $424 of the gap.
+- Short-term: account $936.79 (-$63.21 since the 12-11 reset); one closed trade on 12-19 (NIO -$4.58); NIO open since 17:27. Test account $1,042.37. Segment rules all still QUALIFY.
+- Long-term: coin books $2,098.57 (+$5.01/day); SOL allocator $1,012.53; operator $852.09 (-$8.24/day); carry book $1,075.81 (+$4.22/day); vault $1,017.67; bad-news shorts $495.72 (MU, AAVE, GOOGL shorts open, all within 1.2%); pump shorts $433.65. USELESS on the narrative watch: 0.1x volume, attention not back.

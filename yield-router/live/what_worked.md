@@ -203,3 +203,27 @@ consistently bring in money." A decision kind earns more money only after severa
   - The exits themselves followed the data: the story really left both topic lists for ~4h.
   - unhedged_multi has 11 green days of 12 (+$12.91 a day): the closest to "more money" so far. Not yet: 12 days, mostly one story
     (Anthropic).
+
+## 2026-12-19 (daily review 12-20, written 01:25)
+- Best decisions closed on 12-19 (whole holding):
+  - trend_lp ANT-SOL LP unhedged +$94.27. In 12-18 15:00 -> out 12-19 03:00 (12h) on 'fees fading'. Fees were only $4.49; the rest
+    was ANT rising vs SOL on the Anthropic story (score 29.9), so price, not fees.
+  - unhedged_multi SOL-HYPE LP +$17.31: took profit +4.4% when trading faded.
+  - unhedged_multi NVDA-USDC LP +$13.21: left when it paid under 3x lending.
+  - unhedged_multi MET-SOL +$9.64: took profit +3.0%.
+- Worst:
+  - unhedged_multi WBTC-SOL -$6.34 and HYPE-SOL -$5.30, both closed by the day profit lock (day +$6.20 vs best +$19.91).
+  - fast farm HYPE-SOL LP + SOL short -$4.71: trading faded to 19% of its 24h pace.
+  - short-term NIO -$4.58: 12h time limit, SOL did not keep falling.
+- Day by book (decision_days):
+  - Up: unhedged_park +$26.97, trend_lp +$17.53, fast_switch +$5.73, unhedged_multi +$4.49, unhedged +$4.39, spread3 +$2.03.
+  - Down: carry book -$7.44, operator (all) -$6.44, fast farm -$5.68, operator 5-min -$4.62, short-term -$4.58.
+  - Test account (copies proven setups only): $1,042.37, +4.2% since 12-14, holding NIO.
+- Consistency, 18 days:
+  - Up most days: spread3 15/18 (+$3.31 a day), trend_lp 14/18 (+$14.48), carry book 13/18 (+$4.21), unhedged 12/18 (+$14.07),
+    fast_switch 12/18 (+$6.29), unhedged_multi 11/12 (+$13.09).
+  - Losing: operator 9/18 (-$4.75), operator 5-min 9/16 (-$3.45), fast farm 6/16 (-$6.89), short-term 6/15 (-$17.27).
+- Lesson: the unhedged multi-pool books that take profit when a pool's trading fades keep winning. trend_lp's best closes ride the lead
+  story's token (ANT) while its pool is busy. The SOL-USDC farms (operator 5-min, fast farm) held one pool all day as SOL slipped and
+  lost.
+  - unhedged_multi is now 11 green days of 12. Still mostly the Anthropic story; two more stories before it gets more money.
