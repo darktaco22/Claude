@@ -1,36 +1,36 @@
 {
- "t": 1797753826,
+ "t": 1797754773,
  "market": {
   "BTC": {
-   "px": 46503.0,
-   "prev": 47230.0,
-   "funding": 10.95,
+   "px": 46553.0,
+   "prev": 47250.0,
+   "funding": 10.93,
    "support": 42489.0,
-   "vs_support": 0.0945,
+   "vs_support": 0.0956,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1550.4,
-   "prev": 1575.3,
-   "funding": 10.95
+   "px": 1549.2,
+   "prev": 1577.6,
+   "funding": 10.17
   },
   "SOL": {
-   "px": 59.6537,
-   "prev": 60.166,
+   "px": 59.671,
+   "prev": 60.3,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1425,
+   "vs_support": 0.1428,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.934
+  "mvrv": 0.935
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.934 (BTC $46,503 vs realized $49,774)"
+   "MVRV 0.935 (BTC $46,553 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.65 vs support $52.21 (+14.2%)"
+   "SOL $59.67 vs support $52.21 (+14.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,503.00 vs support $42,489.00 (+9.4%)"
+   "BTC $46,553.00 vs support $42,489.00 (+9.6%)"
   ]
  },
  "news": {
@@ -64,39 +64,17 @@
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
   ],
   "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.",
-   "google news: Anyone who bought Bitcoin (BTC USD) a year ago is down about half. What a nearly 49% loss means and how lo"
+   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
   ],
   "Short squeeze / relief": [
    "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
-   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
-   "google news: Bitcoin Price Prediction: Could BTC Fall to $30,000 Before Recovering in 2027?"
+   "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797192120,
-   "mvrv": 0.94,
-   "btc": 47895.0,
-   "sol": 57.732,
-   "fund_btc": 2.92,
-   "fund_sol": -8.53,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797193033,
    "mvrv": 0.942,
@@ -5358,6 +5336,25 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797754773,
+   "mvrv": 0.935,
+   "btc": 46553.0,
+   "sol": 59.671,
+   "fund_btc": 10.93,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
