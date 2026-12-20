@@ -352,3 +352,29 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Text on a `C.plane(..., rot=(90, 0, R))`: R = 0 faces -Y, R = 180 faces +Y. The image shows from both sides, but from
   the back it reads mirrored. In film 3 the ROBO VAC sign was mirrored in every booth shot and got past the stills.
   Read every word on screen in the stills.
+
+## "Dead Man Rollin'" music video: look and chair (`commercial/zach/rollin/`)
+
+- **Clipping QA before any render.** `rollin/qa_clip.py`: `check(person_meshes, solid_meshes)` uses BVH `find_nearest`
+  on every evaluated vertex of the person; a vertex is inside when `(v - hit)·normal < 0` deeper than 4 mm. Run it on
+  the body *and* every clothing shell. The old Permobil chair with `pose_seated` was 4 cm into the body (backrest,
+  base, hangers); the user had seen "his back sticking out of the wheelchair". Fix the furniture, not the person.
+- **Fit furniture to the measured body** (`rollin/slabchair.py`): measure the dressed, posed person (seat top =
+  lowest point under the thighs, backrest face = rearmost point per 4 cm height band, footplates under the shoe soles,
+  base behind the calves), then build around it. Angle the calves forward (`aim(calf, (0, -0.48, -1))`) so the feet
+  land on footplates instead of inside the base. Stop the cushion front before the thighs droop toward the knees.
+  Result: `CLIP lookdev: clean`.
+- **Draping props on cloth shells: ray_cast from outside, not find_nearest.** find_nearest from a point inside the
+  torso lands on the inner wall of the shell, so the chain was built inside the tee. Cast from 30 cm outside along
+  the outward direction, flip the hit normal to face out, then offset. For a flat pendant, cast at rim points and push
+  it out by the deepest hit plus clearance, so the disc never bites into the cloth.
+- **Rocketbox jaw:** positive rotation of `Bip01 MJaw` about world X opens the mouth (seated pose). There is no
+  teeth mesh: grills are separate boxes parented to the head (upper) and `MJaw` (lower).
+- **Fisheye (Hype Williams look):** `cam.data.type='PANO'`, `panorama_type='FISHEYE_EQUISOLID'`, `fisheye_lens=7`,
+  `fisheye_fov=radians(170)`, `sensor_width=18`. Cycles only.
+- **Jewelry that reads on camera:** iced = Voronoi pavé (diamond transmission IOR 2.42 + thin film, mixed with a
+  bright white-metal back so stones read white, not dark glass) over polished gold. For a *gold* grill keep the
+  stone factor ~0.3 and gold roughness 0.05, or it reads silver. A watch dial must be opaque (black lacquer + gold
+  batons), or it looks like a glass dome. Pendant text at ~0.046 m on a 9 cm disc is readable in a medium close-up.
+- **Candy paint:** Principled with Metallic 1, bright base, Coat 1 with a deep Coat Tint, Thin Film ~260 nm, and a
+  fine Voronoi flake bump (object space). Neon: emission 18 for text read from 2 m in a dark set.

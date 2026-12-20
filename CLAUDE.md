@@ -40,6 +40,9 @@ continuing that film.
 Zach film 3 "Agent 22" (vertical comedy, rendering on workers): state, worker map and post steps are in
 `commercial/zach/film3/HANDOFF.md`.
 
+Zach music video "Dead Man Rollin'" (2005 Houston, Suno track): state and plan are in
+`commercial/zach/rollin/HANDOFF.md`.
+
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 
 The user found the fights "extremely buggy" when they were judged by eye from contact sheets. Rule since 2026-11-30:
