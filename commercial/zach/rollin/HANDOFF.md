@@ -10,10 +10,15 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
   iced gold watch, studs, gold grill, `grill_grin()`.
 - `slabchair.py`: candy-blue slab power chair fitted to the measured body (swangas, whitewalls, tufted seat,
   headrest TV, underglow, popped trunk with neon DEAD MAN ROLLIN' sign and speakers). `pose_legs(z)` first.
+- `slabcar.py`: the slab, an unbadged early-80s boxy luxury sedan: candy grape, cream vinyl formal roof, waterfall
+  grille, quad lamps, vertical tails, bumper guards, chrome moldings, gold pinstripe, swangas on vogue whitewalls,
+  popped trunk (neon DEAD MAN ROLLIN' sign, two 15" subs), tufted interior, headrest TVs, gold chain steering wheel.
+  `build(trunk_open, interior)` returns root, seats (hip points for driver/passenger/rear), wheel empties, lid hinge.
+- `carlook.py`: car lookdev on wet asphalt + night HDRI (`blender -b --factory-startup -P carlook.py -- OUT 24`).
 - `qa_clip.py`: per-vertex clipping check. Every set and every shot must print `clean` before rendering.
 - `grade.py`: the 2005 filter, run on every finished frame: Pro-Mist glow, star "ting" glints on jewelry (twinkle
   over ~14 frames; needs the jewelry mask), lifted/tinted grade, halation, edge chromatic aberration, vignette, grain.
-  Looks: `hype` (stage, street), `gold` (candy shop, slab interior), `screw` (chopped-and-screwed outro).
+  **The user chose `hype` for the whole video (2026-12-20)**, outro included; `gold`/`screw` stay in the file unused.
   `python3 grade.py --dir FRAMES OUT --look hype --mask MASKS`.
 - `blingmask.py`: pass index 7 on all jewelry/chrome caps plus an ID Mask -> File Output node, so every render writes
   `<name>_mask####.png` next to the beauty frame. Glints only go where this mask is white.
@@ -22,7 +27,8 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 
 ## State (2026-12-20)
 - Look and chair done; lookdev v4/v5 clipping report clean. Sheets: `/root/zach_work/rv/lookdev4`, `lookdev5`.
-- Next: slab Cadillac, sets (light-bank stage, Houston night street, garage, slab interior), EDL on the beat grid,
+- Car built (lookdev `/root/zach_work/rv/car2`, graded `*_hype.png`).
+- Next: sets (light-bank stage, Houston night street, garage, slab interior), EDL on the beat grid,
   chair swang/hop + head nods, fisheye and `cine.solve` cameras, per-shot clipping gate, worker renders, post.
 
 ## Rules

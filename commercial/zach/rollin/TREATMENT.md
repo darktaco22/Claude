@@ -49,7 +49,7 @@ in `cut.py` (`cut.json`).
 | 0:20-0:34 | hook | Street: Zach swangin' in front of the slab, crew behind, onlookers staring. Cuts every beat; fisheye low angles; "nah": slow head shake and grill grin. |
 | 0:34-1:30 | verse 1 (16 lines) | One gag per line, cuts every half bar: computer in the dome (orbit, chip glows); robot drill (sparks, slow-mo, in the candy shop); doctor and Zach's brow; cursor moving on the trunk TVs; "TUESDAY" on an LED marquee; crew flexing 2005 Bluetooth earpieces ("hands-free"); hands on vacation (watch glints, tiny umbrella drink on the armrest); cop stop; flashlight on the grill grin; think-and-drive down the street; lane change with amber blinkers on the chair; swangas ECU; battery 90 % and a "ROME 5,382 MI" sign; chip blinking blue in the slab's mirror; TV static clearing into a crisp shot. |
 | 1:30-1:45 | hook | In the slab: Zach riding passenger, a woman at the wheel (seen only from behind, never named), fisheye from the dash, city lights streaming; his chair strapped on the roof. |
-| 1:45-2:03 | outro, chopped and screwed | Slow motion, purple grade, ghost trails; the chair swangs away under the freeway; neon trunk glow; fade. |
+| 1:45-2:03 | outro, chopped and screwed | Slow motion, ghost trails (still the hype grade: the user chose hype for the whole video); the chair swangs away under the freeway; neon trunk glow; fade. |
 
 ## Quality gates before any render
 1. A still of every new asset under the shot lighting. Read every word on screen (no mirrored signs).

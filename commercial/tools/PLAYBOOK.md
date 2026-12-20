@@ -390,4 +390,13 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   stars along chrome rods and on white cloth. Render an Object Index mask (`rollin/blingmask.py`, pass index 7 ->
   ID Mask -> File Output) and only glint inside it; keep them 45 px apart, max 6 per frame, and twinkle each over
   ~14 frames (phase from a 40 px screen cell) so they pop instead of flickering. Grade is `rollin/grade.py`.
+- **Procedural car (`rollin/slabcar.py`):** loft cross-sections along the length (one profile function gives the
+  body, and the same function places trim, seams and pinstripes on the surface), a separate greenhouse loft with a
+  material per face band (glass / pillar / vinyl), wheel arches as EXACT booleans baked with
+  `bpy.data.meshes.new_from_object(obj.evaluated_get(dg))`. Open the cabin top afterwards for interior shots, and mix
+  the paint to a trim colour on `Geometry.Backfacing` so the inside of the shell reads as door panels.
+- **Thin car glass:** Transmission 1 with IOR 1.0 (no refraction offset through a single surface) and the
+  reflections from Coat (IOR 1.52). Tint through the base colour.
+- **Neon under AgX goes white:** emission strength 20+ desaturates to pastel. Strength ~7 keeps pink and blue
+  saturated; put it on a satin black backing (roughness 0.4), not gloss, or it mirrors every rim light.
 
