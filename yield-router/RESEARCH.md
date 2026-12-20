@@ -6665,3 +6665,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   unhedged +13.36, trend_lp +13.77, unhedged_park +6.08, unhedged_multi +12.71 per day.
 - Fast replay today: theme gate +$31.22 vs no gate +$172.33 (MEMEHUB). Segment rules: the four plan.json rules still QUALIFY (large +0.5% vs
   live -8.6%; micro -0.3% vs -8.8%). Crowd phases unchanged (no new trades).
+
+## 12-20 audit 13:48 (13:49 written): clean
+- audit.py: no issues. Watchdogs: trader running (PID 26492, since the 12:37 relaunch); tracker 13:29 success (trader watchdog dispatch).
+- Code since the 10:48 audit: repeat_name_watch exact names (memory capped at 600, file trimmed at 2 MB; errors logged as events), stems()
+  hashtag fix, story_match version numbers (story matches feed the viral watch, which stays shadow-only while VIRAL['live'] is off). No
+  money path changed. First 17 exact-copy rows: 17 distinct mints (zenith x4, Elon Musk 1000 x3, FuckDario, Rattlesnake, Instar x2 ...).
+- Last 300 events, status.md, trader output: no errors. Operator 5-min farm JUP-SOL 09:35-13:39 +$1.37 (lending-line exit after the 4h
+  hold, not churn) -> SOL-HYPE unhedged (net 73%, 6x pace).
