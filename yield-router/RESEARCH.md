@@ -6684,3 +6684,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pools: from 13:11 almost every SOL pool spiked (SOL falling): SOL-HYPE to 7.6x (49-83%/yr), SOL-USDC 5rCf to 7.4x, ZEC-USDC to 9.1x. The
   operator's 5-min farm reached SOL-HYPE at 13:39, when its 4h hold on JUP-SOL ended; the research twin's cbBTC-USDC spiked to 8.3x.
 - Long-term today to 13:29: unhedged books +$19..21 each (WBTC-SOL), carry +$1.13, operator -$6.43. Not changed: no evidence for one fix.
+
+## 12-20 cycle 15:33 (15:36 written): no change; KIN3TIQ linked by the fast watch, missed by the sweep
+- Trader up (b3211anj9, from 14:28). Trades since 12:33: NIO BUY 14:01 (SOL -2.2% in 15 min): +17.2% now; test account's copy $524 -> $610.73.
+  Short-term value $945.44 (since reset -$54.56); test account $1,134.68 (+13.5% in 6.1 days). Tracker 14:41 ran (trader watchdog), success.
+- Fast replay today: 9 runners, theme gate caught 4 (INSTAR, PEPEMAS, KIN3TIQ, OPCAT) +$71.98 vs no gate +$75.94; the gate's 5 misses
+  (LAMPORT, SixM, Pnut, SENSE, OSTR: no theme at the time) were +$40.13 and -$30.00 without it.
+- Missed since 12:33: 14 distinct, all $21-113k mcap; KIN3TIQ (+3,618%, robot training data for embodied AI) was linked to the
+  AI wave by the fast watch at 13:57 (shadow only, over the 1h cap) but the sweep's own linker said no at 14:05 (coin flip on a borderline
+  link). 4 days of misses: 7 of 260 had a topic from another watch in the 6h before; only 2 were linker links (KIN3TIQ, TRD 'AI wave'),
+  the rest 'revival', 'steve rogers', 'quantum' (HALO) etc. Too few and too mixed to make the sweep inherit other watches' links. No change.
+- Segments: the four plan.json rules still QUALIFY. Small caps: 'pullback 10%' +0.5% (+0.3 / +0.7) vs the live 'buy 20% under' -0.6%
+  (+1.6 / -2.8): not better in both halves. No change.
+- Operator 5-min farm today -$13.37: SOL-USDC out at 07:17 (-$5.10, trading faded), JUP-SOL +$1.37, SOL-HYPE unhedged from 13:39 (top
+  unhedged pool now, net 98%/yr) lost $8.7 in 22 min when SOL and HYPE both fell ~2%. Checked the mark-to-market: sqrt(price) of both legs,
+  no re-centre; correct. SOL 24h only -0.5%, so the SOL-drop rule (-5%) did not apply. Research twin in cbBTC-USDC, $879.51.
+  Hourly operator: hedged ANT-SOL / WBTC-SOL, parked $21.09, SOL short zone untouched. No Berkshire position.
+- Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.

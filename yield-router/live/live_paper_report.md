@@ -1,21 +1,23 @@
 # Live paper test: short-term trader ($1,000, real Jupiter quotes)
 
-Started 12-01 20:14 UTC, running 448.4 h. Updated 12-20 12:37 UTC.
+Started 12-01 20:14 UTC, running 451.3 h. Updated 12-20 15:35 UTC.
 
-**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $937.17, P&L -62.83 (-6.3%), closed trades since 32 ($-77.26).
+**Since the 12-11 16:15 reset to $1,000** (owner 12-11: no deposits; goal $1,000 -> $2,000 in about a week): value $945.44, P&L -54.56 (-5.5%), closed trades since 32 ($-77.26).
 
-**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,047.99 (+4.8%) since 12-14 13:20 (6.0 days, +6% a week at this pace), cash $1,047.99, 0 open, closed trades 3, won 2, $+47.98.
+**Test account** (owner 12-14: a separate $1,000 that copies only PROVEN setups at bigger sizes; goal $2,000 in about a week): value $1,134.68 (+13.5%) since 12-14 13:20 (6.1 days, +16% a week at this pace), cash $523.95, 1 open, closed trades 3, won 2, $+47.98.
 Proven setups now: NIO (SOL-down coin) (size 50%; real 23 trades over 13 days, avg +5.1%, halves +5.0% / +5.1%, green 8/13 days).
+- open NIO (NIO (SOL-down coin)) since 12-20 14:01: stake $524, now $610.73
 - closed NIO (NIO (SOL-down coin)) after 7.02h: $+87.09 (trailing stop +12%)
 - closed NIO (NIO (SOL-down coin)) after 12.0h: $-59.67 (time limit 12h)
 - closed NIO (NIO (SOL-down coin)) after 12.0h: $+20.56 (time limit 12h)
 
-**Value $937.17** (lifetime P&L -262.00 net of $199 net deposits): working $791.34, banked $145.83, 0 open, lending interest $0.98, vault $655 (gain $+9.23, fees $7.06). Closed trades 174, won 67 (39%), realized $-255.99.
-Market: SOL $59.72 vs 20-day avg $60.83 (DOWN); memecoins trending in 48h: 1 (kPEPE)
-Last scan: 15 legit coins, market cold; 493 narrative coins, 5 pass. Topics: christmas, trump, weekend, quantum, avengers doomsday, spacex, anthropic, nvidia, starknet, arbitrum
+**Value $945.44** (lifetime P&L -253.73 net of $199 net deposits): working $744.69, banked $145.83, 1 open, lending interest $0.98, vault $655 (gain $+9.48, fees $7.06). Closed trades 174, won 67 (39%), realized $-255.99.
+Market: SOL $59.98 vs 20-day avg $60.69 (DOWN); memecoins trending in 48h: 1 (kPEPE)
+Last scan: 13 legit coins, market cold; 581 narrative coins, 3 pass. Topics: christmas, trump, quantum, weekend, anthropic, avengers doomsday, openai, amazon, gta 6, nvidia
 
 | Open | Type | Since | Stake | Now | Why |
 |---|---|---|---|---|---|
+| NIO | nio | 12-20 14:01 | $47 | +17.2% | topic 'SOL falling' (owner's SOL-down coin): SOL -2.2% in 15 min ($61. |
 
 | Closed | Type | Held | P&L | Exit |
 |---|---|---|---|---|
@@ -52,63 +54,66 @@ Last scan: 15 legit coins, market cold; 493 narrative coins, 5 pass. Topics: chr
 
 ## Events
 
-- 12-20 12:09 pulse: new topic 'settles divorce' (entertainment news, google news; rising)
-- 12-20 12:10 skip viral X post: Dou Dou (豆豆) linked post by @RT_Visual_on_X 871,966 views / 13,060 likes "Bear cub goes VIRAL for the way it runs around on two legs h"; +9% 5m, +34% 1h, mcap $50,857: post is 3 days old (not news now)
-- 12-20 12:10 launch watch: Christmas Club (CHRISTMA) launched 10 min ago, named after #1 'christmas'
-- 12-20 12:10 skip trend watch #6 'spacex': Elon Trading Card (Elon1000) narrative 1/3 (new pump.fun launch 'Elon Trading Card' named after 'elon'); +25.1% 5m, +-1% 1h, mcap $3,839: liquidity $3,654 < $5,000, organic buys 1h $24 (need $1,500, >= sells $24)
-- 12-20 12:12 audit MED  [short] match words that are common English words (false links): true->true5gxteeteegraduation
-- 12-20 12:12 skip trend watch #9 'anthropic': Fuckdarioamodei.com (FuckDario) narrative 1/3 (linker: Targets Dario Amodei, Anthropic's CEO; Anthropic tre); +4.3% 5m, +42% 1h, mcap $30,490: lessons say trend watch buys lose
-- 12-20 12:14 shadow only, fast new: +11% 5m, +26% 1h, 53.0h old: Dou Dou [Bear cub viral clip; launch post links it to Punch the monkey] (豆豆) on 'year-end memes of 2026'
-- 12-20 12:14 launch watch: Lucky Falcon (FALCON) launched 12 min ago, named after #6 'spacex'
-- 12-20 12:14 launch watch: IT'S-A ME, DARIO (DARIO) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:14 launch watch: DARIO (DARIO) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:15 launch watch: Elon's Cat (CAT) launched 11 min ago, named after #6 'spacex'
-- 12-20 12:17 skip viral X post: ANIME BITCOIN (ANIME) linked post by @elonmusk 14,162,626 views / 11,610 likes "@TxCryptoSaurus"; +826% 5m, +843% 1h, mcap $32,874: liquidity $4,976 < $5,000, organic buys 1h $9 (need $1,500, >= sells $9), momentum (5m +826%, net buyers 162, 1h +843%), post is 265 days old (not news now)
-- 12-20 12:17 shadow only (quoted viral) Smartest Country (SC): linked post quotes a 36,066,704-view post "I made a website where you get matched with a rand"; mcap $138,513
-- 12-20 12:17 launch watch: Elon Coin (Elon Coin) launched 11 min ago, named after #6 'spacex'
-- 12-20 12:19 skip viral X post: Effective Optimism (e/opt) linked post by @DavidSHolz 708,456 views / 10,292 likes "[named after] starting a new cult called effective optimism"; +25% 5m, +36% 1h, mcap $36,434: viral lessons: these conditions lose
-- 12-20 12:19 runner sweep: linked PEPEMAS +52% 6h (named after trending topic 'christmas'); PANGUR +160% 6h (links @liil_snoo's viral post (464,510 views) "My cuz sent me a pictur)
-- 12-20 12:19 skip trend watch #1 'christmas': Pepe's Christmas (PEPEMAS) narrative 1/3 (named after trending topic 'christmas'); +9.2% 5m, +51% 1h, mcap $338,754: liquidity $19,103 < $33,875, top holders 47%, creator holds 10% of supply
-- 12-20 12:19 skip trend watch #5 'viral story: @liil_snoo': Pangur (PANGUR) narrative 1/3 (links @liil_snoo's viral post (464,510 views) "My cuz sent m); +3.6% 5m, +160% 1h, mcap $31,868: liquidity $4,946 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-20 12:19 skip trend watch #9 'anthropic': Fuckdarioamodei.com (FuckDario) narrative 1/3 (linker: Targets Dario Amodei, Anthropic's CEO; Anthropic tre); +9.2% 5m, +-31% 1h, mcap $27,888: liquidity $4,792 < $5,000
-- 12-20 12:22 launch watch: Elon Musk 1000 (MUSK1000) launched 11 min ago, named after #6 'spacex'
-- 12-20 12:22 skip trend watch #6 'spacex': Elon Musk 1000 (MUSK1000) narrative 1/3 (new pump.fun launch 'Elon Musk 1000' named after 'musk'); +37.0% 5m, +65% 1h, mcap $4,929: liquidity $3,107 < $5,000, top holders 40%, organic buys 1h $0 (need $1,500, >= sells $0), creator holds 15% of supply
-- 12-20 12:22 skip trend watch #5 'viral story: @liil_snoo': Pangur (PANGUR) narrative 1/3 (links @liil_snoo's viral post (464,510 views) "My cuz sent m); +1.1% 5m, +166% 1h, mcap $32,652: organic buys 1h $0 (need $1,500, >= sells $0)
-- 12-20 12:25 skip viral X post: mew (mew) linked post by @lalalopssie 363,980 views / 29,508 likes "me"; +63% 5m, +85% 1h, mcap $15,518: organic buys 1h $121 (need $1,500, >= sells $0), post is 20 days old (not news now)
-- 12-20 12:26 shadow only, fast new: +5% 5m, +3% 1h, 196.3h old: Brok (BROK) on 'brok'
-- 12-20 12:28 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 713,711 views / 10,333 likes "starting a new cult called effective optimism"; +-5% 5m, +95% 1h, mcap $365,202: momentum (5m -5%, net buyers 38, 1h +95%)
-- 12-20 12:29 launch watch: Post-Quantum Encrypted Network (PENIS) launched 12 min ago, named after #5 'quantum'
-- 12-20 12:29 launch watch: Dog of Musk (DOG) launched 11 min ago, named after #6 'spacex'
-- 12-20 12:29 launch watch: Post-Quantum Solana (PQSOL) launched 11 min ago, named after #5 'quantum'
-- 12-20 12:29 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 713,711 views / 10,333 likes "starting a new cult called effective optimism"; +-12% 5m, +67% 1h, mcap $322,280: momentum (5m -12%, net buyers 74, 1h +67%)
-- 12-20 12:29 skip viral X post: Super intelligent Beauty (SI-01) linked post by @tetsuoai 9,661,624 views / 8,562 likes "hello, world"; +0% 5m, +7% 1h, mcap $267,627: momentum (5m +0%, net buyers 1, 1h +7%), post is 72 days old (not news now)
-- 12-20 12:30 coin of the day: 'rudolph' (theme 'news: red nose inu') is now a topic for 48h
-- 12-20 12:30 runner sweep: linked Rudolph +603% 6h (8 news articles in 72h on 'Red Nose Inu': Going behind the curtain of ); TikTok US +928% 6h (4 news articles in 72h on 'TikTok US': US lawmakers question TikTok’s )
-- 12-20 12:30 skip trend watch #5 'news: red nose inu': Red Nose Inu (Rudolph) narrative 1/3 (8 news articles in 72h on 'Red Nose Inu': Going behind the c); +7.0% 5m, +38% 1h, mcap $24,904: liquidity $4,208 < $5,000, organic buys 1h $77 (need $1,500, >= sells $0)
-- 12-20 12:31 scan #919: 15 legit coins, market cold; 493 narrative coins, 5 pass. Topics: christmas, trump, weekend, quantum, avengers doomsday, spacex
-- 12-20 12:31 lead watch (1 coins): ANTG (spacex #6, narrative 2/3)
-- 12-20 12:31 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 713,711 views / 10,333 likes "starting a new cult called effective optimism"; +-21% 5m, +52% 1h, mcap $303,166: momentum (5m -21%, net buyers 74, 1h +52%)
-- 12-20 12:31 launch watch: United States Dollar Musk (USDM) launched 11 min ago, named after #6 'spacex'
-- 12-20 12:31 launch watch: Pepe's Christmas (pcm) launched 10 min ago, named after #1 'christmas'
-- 12-20 12:31 launch watch: Post-Quantum Solana (PQSOL) launched 10 min ago, named after #4 'quantum'
-- 12-20 12:31 launch watch: United States Dollar Musk (USDM) launched 10 min ago, named after #6 'spacex'
-- 12-20 12:31 skip trend watch #13 'bitcoin': ANIME BITCOIN (ANIME) narrative 1/3 (named after trending topic 'bitcoin'); +0.8% 5m, +46% 1h, mcap $60,996: lessons say trend watch buys lose
-- 12-20 12:32 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 713,711 views / 10,333 likes "starting a new cult called effective optimism"; +-17% 5m, +57% 1h, mcap $317,610: momentum (5m -17%, net buyers 92, 1h +57%)
-- 12-20 12:32 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:32 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:32 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:32 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:32 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 11 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 10 min ago, named after #7 'anthropic'
-- 12-20 12:33 launch watch: Elon Musk 1000 (E1000M) launched 10 min ago, named after #6 'spacex'
-- 12-20 12:33 launch watch: CLAUDE DEV CLAIMED (ZENITH) launched 10 min ago, named after #7 'anthropic'
-- 12-20 12:34 live paper session start (value $937.17)
-- 12-20 12:35 skip viral X post: effective optimism (e/opt) linked post by @DavidSHolz 713,711 views / 10,333 likes "starting a new cult called effective optimism"; +1% 5m, +82% 1h, mcap $331,800: viral lessons: these conditions lose
-- 12-20 12:35 skip trend watch #5 'news: red nose inu': Red Nose Inu (Rudolph) narrative 1/3 (8 news articles in 72h on 'Red Nose Inu': Going behind the c); +1.8% 5m, +38% 1h, mcap $25,361: liquidity $4,253 < $5,000, organic buys 1h $77 (need $1,500, >= sells $0)
-- 12-20 12:35 skip trend watch #9 'anthropic': Fuckdarioamodei.com (FuckDario) narrative 1/3 (linker: Targets Dario Amodei, Anthropic's CEO; Anthropic tre); +20.8% 5m, +-48% 1h, mcap $30,556: liquidity $4,882 < $5,000
-- 12-20 12:36 slow loop 99s: loop 99s, shadow quotes 64s, viral watch 34s, stop check gap 30s
-- 12-20 12:36 skip trend watch #13 'bitcoin': ANIME BITCOIN (ANIME) narrative 1/3 (named after trending topic 'bitcoin'); +0.8% 5m, +27% 1h, mcap $61,476: lessons say trend watch buys lose
+- 12-20 14:41 tracker watchdog: last run 72 min ago, dispatched
+- 12-20 14:43 skip viral X post: No Experience Gained (NOXP) linked post by @elonmusk 1,251,856 views / 22,258 likes "@SamE1311025 @bot Hey genius, we can’t both lose money ANd g"; +19% 5m, +19% 1h, mcap $15,675: liquidity $3,081 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 14:44 skip trend watch #13 'bitcoin': ANIME BITCOIN (ANIME) narrative 1/3 (named after trending topic 'bitcoin'); +5.6% 5m, +-29% 1h, mcap $47,168: lessons say trend watch buys lose
+- 12-20 14:45 skip viral X post: Artcoin (Artcoin) linked post by @Polymarket 1,530,903 views / 2,843 likes "JUST IN: Leopold Aschenbrenner declares the Mona Lisa may be"; +1% 5m, +18% 1h, mcap $9,241: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +1%, net buyers 0, 1h +18%), post is 22 days old (not news now)
+- 12-20 14:46 runner sweep: linked INSTAR +620% 6h (named after trending topic 'instar'; kept from 12:40); NOXP +109% 6h (links @elonmusk's viral post (1,251,856 views) "@SamE1311025 @bot Hey )
+- 12-20 14:47 launch watch: Quantum Banana (BANANA) launched 12 min ago, named after #3 'quantum'
+- 12-20 14:47 skip trend watch #5 'instar': Instar (INSTAR) narrative 1/3 (named after trending topic 'instar'); +2.8% 5m, +34% 1h, mcap $303,533: top holders 45%, organic buys 1h $0 (need $6,071, >= sells $0), creator holds 25% of supply
+- 12-20 14:47 skip trend watch #5 'viral story: @elonmusk': No Experience Gained (NOXP) narrative 1/3 (links @elonmusk's viral post (1,251,856 views) "@SamE1311025); +134.0% 5m, +199% 1h, mcap $38,322: organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 14:48 shadow only, fast new: +47% 5m, +76% 1h, 282.4h old: Santa Mouse [Coin is named 'Santa Mouse', directly riding the Santa calendar topic] (MOUSE) on 'santa'
+- 12-20 14:49 launch watch: A Merry Christmas (AMC) launched 10 min ago, named after #1 'christmas'
+- 12-20 14:50 shadow only, fast new: +4% 5m, +-9% 1h, 72.0h old: 404 Protocol [Site says shielded inscriptions use post-quantum Bonsai keys; quantum news.] (404) on 'quantum'
+- 12-20 14:50 launch watch: AVENGERS: DOOMSDAY (AVD) launched 10 min ago, named after #6 'avengers doomsday'
+- 12-20 14:51 scan #925: 16 legit coins, market cold; 562 narrative coins, 3 pass. Topics: quantum, anthropic, avengers doomsday, nvidia, algorand, trump
+- 12-20 14:51 lead watch (3 coins): QI (quantum #1, narrative 2/3), ANTHROPIC (anthropic #2, narrative 2/3), NOAH (noah #8, narrative 2/3)
+- 12-20 14:52 skip trend watch #5 'viral story: @elonmusk': No Experience Gained (NOXP) narrative 1/3 (links @elonmusk's viral post (1,251,856 views) "@SamE1311025); +8.0% 5m, +142% 1h, mcap $31,070: liquidity $4,864 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 14:52 pulse: new topic 'princess wales' (entertainment news, google news; rising)
+- 12-20 14:56 shadow only, fast new: +8% 5m, +17% 1h, 255.7h old: Quantum Pepe (QEPE) on 'quantum'
+- 12-20 14:57 runner sweep: linked NULL403 +178% 6h (linker: Its own site calls it post-quantum privacy for AI ag; kept from 11:48); INUTILITY +521% 6h (named after trending topic 'inutility'); Akame +137% 6h (linker: Site says episodes are made with Claude and Kling AI (0.70))
+- 12-20 14:57 skip trend watch #2 'quantum': Kestrel (KESTREL) narrative 1/3 (linker: Site says every transaction is signed post-quantum (); +5.5% 5m, +-6% 1h, mcap $26,823: top holders 48%
+- 12-20 14:59 skip trend watch #5 'AI wave (artificial intelligence)': Akame (Akame) narrative 1/3 (linker: Site says episodes are made with Claude and Kling AI); +3.8% 5m, +66% 1h, mcap $16,369: liquidity $3,509 < $5,000
+- 12-20 15:05 skip viral X post: UNITED STATES QUANTUM RESERVE  (USQR) linked post by @Deep_world12 1,087,253 views / 4,832 likes "[named after] 🇫🇷♀️ In France, feminist activists from the gr"; +2% 5m, +2% 1h, mcap $3,192: liquidity $3,347 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 15:06 skip trend watch #8 'noah': TryNoah.ai (NOAH) narrative 2/3 (passes every check, linked to 'noah'); +3.4% 5m, +-4% 1h, mcap $1,006,744: top holders 45%
+- 12-20 15:07 runner sweep: linked MOUSE +97% 6h (linker: Named after Santa's Village mouse sighting news story. (0.85))
+- 12-20 15:08 shadow only, fast new: +5% 5m, +-23% 1h, 37.6h old: Rattlesnake (RATTLESNAKE) on 'rattle'
+- 12-20 15:09 launch watch: Nvidia Chip Snitch (CHIPB) launched 11 min ago, named after #4 'nvidia'
+- 12-20 15:10 [turn watch] BOTTOM SIGNAL: BTC funding capitulation (< -5%/yr): BTC funding -10.7%/yr
+- 12-20 15:12 shadow only (quoted viral) Anime Battles (Battles): linked post quotes a 10,750,565-view post "Doraemon vs. Saitama
+#OnePunchMan #Doraemon #AIAni"; mcap $22,101
+- 12-20 15:14 shadow only, fast new: +19% 5m, +-1% 1h, 63.4h old: Saylor Moon [Pun on Michael Saylor, whose Bitcoin remarks are the trending bitcoin news] (SAYLORMOON) on 'bitcoin'
+- 12-20 15:14 coin of the day: 'effective optimism' (theme 'AI wave (artificial intelligence)') is now a topic for 48h
+- 12-20 15:14 scan #926: 13 legit coins, market cold; 581 narrative coins, 3 pass. Topics: christmas, trump, quantum, weekend, anthropic, avengers doomsday
+- 12-20 15:14 lead watch (1 coins): QI (quantum #3, narrative 2/3)
+- 12-20 15:15 skip viral X post: Satoshi's Armor (ARMOR) linked post by @saylor 54,538 views / 434 likes "https://x.com/i/article/2134663489712984064"; +314% 5m, +221% 1h, mcap $14,343: organic buys 1h $715 (need $1,500, >= sells $938)
+- 12-20 15:15 skip viral X post: Saylor Moon (SAYLORMOON) linked post by @elonmusk 0 views / 18,734 likes "@michael_saylor Saylor Moon"; +27% 5m, +8% 1h, mcap $159,318: post is 2044 days old (not news now)
+- 12-20 15:15 launch watch: Big Booty Christmas (BBC) launched 27 min ago, named after #1 'christmas'
+- 12-20 15:16 launch watch: Quantum Otter (OTTER) launched 12 min ago, named after #3 'quantum'
+- 12-20 15:17 runner sweep: linked e/opt +207% 6h (links @DavidSHolz's viral post (708,456 views) "starting a n; kept from 11:07); DRKT +63% 6h (linker: DAREKATO is an anonymous random stranger-chat site. (0.95))
+- 12-20 15:18 skip trend watch #4 'nvidia': Nvidia Chip Snitch (CHIPB) narrative 1/3 (new pump.fun launch 'Nvidia Chip Snitch' named after 'nvidia); +0.2% 5m, +13% 1h, mcap $2,015: liquidity $1,971 < $5,000, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 15:19 skip low-cap news 'jimmy rustles': Jimmy Rustles (JIMMY) +6% in 5m, +6% in 1h, mcap $192,831: lessons say lowcap / small ($100k-1M) / older news loses
+- 12-20 15:19 launch watch: Sanny First XMAS (XMAS) launched 10 min ago, named after #1 'christmas'
+- 12-20 15:19 skip trend watch #5 'quantum': NULL403 Protocol (NULL403) narrative 1/3 (linker: Its own site calls it post-quantum privacy for AI ag); +4.1% 5m, +-8% 1h, mcap $35,743: lessons say trend watch buys lose
+- 12-20 15:19 skip trend watch LOLCAT: story 'lolcat' is 12h old (owner: no buys on stories 6h+ old)
+- 12-20 15:22 launch watch: Orbit FROGIX Quantum (Frogix) launched 10 min ago, named after #3 'quantum'
+- 12-20 15:22 skip trend watch MOUSE: story 'santa' is 52h old (owner: no buys on stories 6h+ old)
+- 12-20 15:24 skip viral X post: You Lost Me at X (WHATX) linked post by @Geovana_yy 2,972,858 views / 108,864 likes "Minha cabeça quando alguém tenta me explicar matemática:"; +1% 5m, +1% 1h, mcap $66,055: top holders 62%, organic buys 1h $0 (need $1,500, >= sells $0)
+- 12-20 15:25 skip viral X post: Satoshi's Armor (ARMOR) linked post by @saylor 54,538 views / 434 likes "https://x.com/i/article/2134663489712984064"; +-6% 5m, +567% 1h, mcap $25,519: organic buys 1h $1,022 (need $1,500, >= sells $297), momentum (5m -6%, net buyers 68, 1h +567%)
+- 12-20 15:25 shadow only (quoted viral) Gods Don't Give Gifts (GODS): linked post quotes a 4,618,962-view post "Today is historic
+
+MPA-approved trailer for first "; mcap $50,792
+- 12-20 15:26 shadow only (quoted viral) Smartest Country (SC): linked post quotes a 40,214,830-view post "I made a website where you get matched with a rand"; mcap $212,044
+- 12-20 15:26 launch watch: Pepe xmas (PEPEX) launched 11 min ago, named after #1 'christmas'
+- 12-20 15:26 skip trend watch #5 'santa': Santa Mouse (MOUSE) narrative 1/3 (linker: Named after Santa's Village mouse sighting news stor); +17.8% 5m, +50% 1h, mcap $37,133: lessons say trend watch buys lose
+- 12-20 15:27 runner sweep: linked BLOCKFLY +128% 6h (named after trending topic 'blockfly'; kept from 13:22); WHATX +78% 6h (links @Geovana_yy's viral post (2,972,858 views) "Minha cabeça quando )
+- 12-20 15:28 skip trend watch #5 'viral story: @Geovana_yy': You Lost Me at X (WHATX) narrative 1/3 (links @Geovana_yy's viral post (2,972,858 views) "Minha cabe); +95.7% 5m, +97% 1h, mcap $128,315: liquidity $10,682 < $12,831, top holders 62%, organic buys 1h $0 (need $2,566, >= sells $0)
+- 12-20 15:29 skip trend watch #5 'Random stranger chat wave': DAREKATO Official (DRKT) narrative 1/3 (linker: DAREKATO is an anonymous random stranger-chat site. ); +4.8% 5m, +175% 1h, mcap $26,540: organic buys 1h $527 (need $1,500, >= sells $340)
+- 12-20 15:31 shadow only, fast new: +7% 5m, +11% 1h, 60.3h old: Singularity [Social network for AI agents; rides the AI agents culture wave] (SINGULARITY) on 'AI wave (artificial intelligence)'
+- 12-20 15:31 skip viral X post: Trump $1 Coin (1) linked post by @Polymarket 1,709,597 views / 7,621 likes "JUST IN: U.S. Treasury official encourages Americans to buy "; +1% 5m, +1% 1h, mcap $42,262: organic buys 1h $0 (need $1,500, >= sells $0), momentum (5m +1%, net buyers 0, 1h +1%), post is 66 days old (not news now)
+- 12-20 15:31 skip trend watch DRKT: story 'Random stranger chat wave' is 8h old (owner: no buys on stories 6h+ old)
+- 12-20 15:34 launch watch: Rudolph (RUDY) launched 11 min ago, named after #1 'christmas'
+- 12-20 15:34 launch watch: Altman Inu (AI) launched 11 min ago, named after #7 'openai'
+- 12-20 15:34 launch watch: Altman Inu (AI) launched 11 min ago, named after #7 'openai'
+- 12-20 15:34 launch watch: Altman Inu (AI) launched 10 min ago, named after #7 'openai'
+- 12-20 15:34 launch watch: Altman Inu (AI) launched 10 min ago, named after #7 'openai'
