@@ -6588,3 +6588,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues (its common-word stem check now covers plurals: 0 plural-common stems among 186 live stems over 165 topics).
 - Code since the 04:48 audit: only efcfdce (theme_linker.stems skips plurals of common words in multi-word topics). Reviewed: one-word topics and whole phrases unchanged; coin-of-the-day stems unchanged; the audit check exempts a stem equal to its own one-word topic ('eagles').
 - Last 300 events: 0 errors; no open positions (NIO closed 05:27, +$3.02). Tracker status.md: no errors. $ impact: none.
+
+## 12-20 lab 08:03 (08:07 written): AI-hardware wording tested, not kept
+- Scoreboard: 17 unique missed since 05:03, none with a news story, 16 under $65k. Linked since 05:03 include BLOCKFLY, TWO (stranger wave on 07:23), Human, SPEPE, catmas, GIGADOGE, TikTok US, KISS. Fast replay today: theme gate +$43.84 vs no gate +$32.68.
+- Pools: JUP-SOL 1.9-2.7x 05:15-05:50 (26-36%/yr). Both 5-min farms left SOL-USDC at 07:11 on fading trading (-$7.33 / -$5.10, mostly SOL price); the research twin entered JUP-SOL + SOL short at 08:02, the operator's 5-min farm is in cash. 12-20 to 07:34: operator +$1.60, unhedged books -$8 to -$12.
+- Tried: 'robots and devices built with AI or to run AI' in the AI-wave sentence (ROGENTS +538%, DREAM, SENSE, NAGA were missed). 13 AI-mentioning missed runners since 12-19 08:00, 2 draws: live prompt 3 / 1, new 0 / 1. 40 non-runners: 8 -> 11 (SENSE, AgenC, cbBTC). Not applied. The live prompt's own draws vary 1-3 of 13 on the same coins: the linker's noise is larger than this wording's effect.
