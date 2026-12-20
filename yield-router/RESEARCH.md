@@ -6526,3 +6526,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues. No code changed since the 16:48 audit (lab 23:03, cycle 00:33 and the daily review changed only data and notes).
 - Trader (PID 24844, chunk since 00:45): 0 error / Traceback lines; last 300 events: one hit, a false match ("nan" inside "Quantum Banana"); NIO open, 0 pending dips.
 - Tracker: last run 00:54 (scheduled, success); 23 runs in 24h, all success.
+
+## 12-20 lab 02:03 (02:07 written): no change; launchpad wave replayed (+$12.60 on 4), Leroy has no news
+- Scoreboard: 19 runners missed since 23:03, all with no news story. False links 16/40, all defensible (more theme coins in tonight's top 40).
+- fast_replay: theme gate +$21.79, no gate +$116.18. LAMPORT +$81.46 had no story at its 21:12 entry; the linker's second draw linked it at 01:26 to quantum (Lamport signatures are post-quantum).
+- Leroy (+860%): its launch post says a king penguin chick at a US zoo is 'super viral like Pesto' (2M views on TikTok / Instagram). Google News: 'king penguin' 0 headlines, 'Leroy penguin' 0, 'penguin chick' 4 (other zoos). The post-story path (post_story_links) needs 3 headlines with every query word, so no link. Social-only stories stay out of reach (TikTok CC is blocked).
+- Launchpad wave (candidate from the 23:03 lab): replayed on 5-min GeckoTerminal candles at 15 s spacing, entry 10 min after each 12-19 sighting with the live exit rule. XPAD +$10.62, ULTIMA -$10.00, DPAD +$13.99, MEMEHUB -$2.00 (open), SHRINK not measured (429). Total +$12.60 on 4 coins over one day. Not added. live/launchpad_wave_watch.json has 11 sightings (Imagine, a pairing launchpad, 12-20 01:36). Decide at the 05:03 lab with 12-20's sightings.
+- Pools: HYPE-SOL ran 1.6-2.0x 00:44-01:34 (about 99%/yr that hour), HYPE-USDC 1.6-2.1x. Both 5-min farms stay in SOL-USDC 5rCf (net 55.9% vs HYPE-SOL 54.6% on the 24h pace).
+- Watchdog: the trader dispatched the tracker at 02:07 (75 min rule). No trades since the 17:27 NIO buy.
