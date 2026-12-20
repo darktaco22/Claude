@@ -6826,3 +6826,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Link note (not a money bug): short coin-of-the-day names match by prefix ('mate' would match 'Material'; over 2,862 logged names the
   current short stems hit 3 wrong coins (ZOO AI AGENCY, Estrogenic, CATMARIO) and 8 right ones (Elon / Musk spin-offs, Bawkpad, EtchydotFun)).
   Queued for the 23:03 lab: skip a prefix match on a common English word that is not the topic's own word. $ impact: none (no buys).
+
+## 12-20 lab 23:03 (23:06 written): prefix stems no longer take common English words
+- Scoreboard: 23 runners missed since 20:03, almost all under $85k with no story (FROGBOY 'Frenly memes' +20,089% at $327k the biggest);
+  InkLaunch +801% ($24k, 'launch an ERC-20 on Ink with SOL') is a cross-chain launchpad the ETH-launchpad wave's words miss (1 coin: noted,
+  not changed). Fast replay today: theme gate +$35.37, no gate +$30.59. False-link test 16/40, all defensible.
+- Fix: theme_of's prefix stems ('mate', 'justin', 'proto', 'buffet') matched everyday words. A prefix match now fails when the coin's word
+  is in narrative_scan COMMON / STOP and is not the topic's own word, its plural, or a cut of it ('buffet' still links 'buffett').
+  Test: 19 days of trend-memory topics (stems per day) plus 112 coins of the day (coin=True) x 3,383 logged coin names (missed runners,
+  shadows, profiles, sweep, trades). Links 4,134 -> 4,083; 27 distinct changes, all false: 'Justice for ...' x10 -> 'justin', '... Protocol'
+  x5 -> 'proton holiday', 'Third Option / Greater Fool / ... Theory' -> 'theo von', 'Xtra Massive ...' x2 -> 'massie', QR Language Model ->
+  'jake lang', Happy Merchant -> 'gta merch', Buffer Dog -> 'buffet', Bullish Degen / Coin -> 'bull', Johnny Solana -> 'john'; Justice for
+  Liang Jie Cai moves to 'jacky liang'. 0 sound links lost (Elonmoney, Bawkpad, EtchydotFun, Claudia, Quantum Cat, Mates, Warren Buffet,
+  Trumpet). The outcry path for 'Justice for ...' names (own harm-word story) is separate and unchanged. Kept; trader restarted 23:06.

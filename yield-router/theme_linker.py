@@ -159,8 +159,29 @@ def theme_of(name, sym, st):
             if stem[1:] in exact: return topic
         elif stem.startswith('~'):
             if f' {stem[1:]} ' in flat: return topic
-        elif any(w.startswith(stem) for w in words): return topic
+        else:
+            # lab 12-20 23:03: a prefix stem does not match a common English word that is not the topic's own word: 'justin' linked
+            # 10 'Justice for ...' coins, 'proton holiday' ('proto') 5 '... Protocol' coins, 'theo von' 3 '... Theory', 'massie' 'Xtra
+            # Massive', 'buffet' 'Buffer Dog', coin of the day 'mate' would take 'Material'. Over 19 days of trend-memory topics and
+            # 112 coins of the day x 3,383 logged names: 27 links change, all false; 0 sound links lost (compound names such as
+            # 'Elonmoney', 'Bawkpad', misspellings such as 'Buffet' for 'buffett' and plurals still match).
+            tw = None
+            for w in words:
+                if not w.startswith(stem): continue
+                if w not in _common(): return topic
+                if tw is None: tw = set(re.findall(r'[a-z]+', fold(topic).lower()))
+                if w in tw or w[:-1] in tw or any(x.startswith(w) for x in tw): return topic
     return None
+
+
+_COMMON = None
+def _common():
+    global _COMMON
+    if _COMMON is None:
+        try:
+            import narrative_scan as N; _COMMON = N.COMMON | N.STOP
+        except Exception: _COMMON = set()
+    return _COMMON
 
 
 def _get(url, ua='Mozilla/5.0', t=8):
