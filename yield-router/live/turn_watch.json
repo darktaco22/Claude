@@ -1,36 +1,36 @@
 {
- "t": 1797774593,
+ "t": 1797775506,
  "market": {
   "BTC": {
-   "px": 47234.0,
-   "prev": 47211.0,
+   "px": 46533.0,
+   "prev": 47268.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1117,
+   "vs_support": 0.0952,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1568.8,
-   "prev": 1559.5,
-   "funding": 10.95
+   "px": 1539.4,
+   "prev": 1563.0,
+   "funding": 0.93
   },
   "SOL": {
-   "px": 61.238,
-   "prev": 60.101,
-   "funding": 10.95,
+   "px": 60.343,
+   "prev": 60.255,
+   "funding": -0.08,
    "support": 52.214,
-   "vs_support": 0.1728,
+   "vs_support": 0.1557,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.949
+  "mvrv": 0.935
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $47,234 vs realized $49,767)"
+   "MVRV 0.935 (BTC $46,533 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding -0.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,45 +46,29 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.24 vs support $52.21 (+17.3%)"
+   "SOL $60.34 vs support $52.21 (+15.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,234.00 vs support $42,489.00 (+11.2%)"
+   "BTC $46,533.00 vs support $42,489.00 (+9.5%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
+  ],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
   ],
-  "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
-  ],
+  "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week",
+   "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week in Crypto",
    "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797212665,
-   "mvrv": 0.933,
-   "btc": 47517.0,
-   "sol": 57.454,
-   "fund_btc": -0.83,
-   "fund_sol": 2.53,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797213596,
    "mvrv": 0.926,
@@ -5317,6 +5301,23 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797775506,
+   "mvrv": 0.935,
+   "btc": 46533.0,
+   "sol": 60.343,
+   "fund_btc": 10.95,
+   "fund_sol": -0.08,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
     "Short squeeze / relief": 2
    }
   }
