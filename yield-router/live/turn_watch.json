@@ -1,25 +1,25 @@
 {
- "t": 1797727132,
+ "t": 1797728080,
  "market": {
   "BTC": {
-   "px": 46936.0,
-   "prev": 46198.0,
+   "px": 46955.0,
+   "prev": 46249.0,
    "funding": 10.95,
    "support": 40761.75,
-   "vs_support": 0.1515,
+   "vs_support": 0.1519,
    "next": 40761.75
   },
   "ETH": {
-   "px": 1562.7,
-   "prev": 1543.3,
+   "px": 1562.6,
+   "prev": 1542.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.162,
-   "prev": 59.185,
-   "funding": 10.84,
+   "px": 60.137,
+   "prev": 59.047,
+   "funding": 8.54,
    "support": 51.969,
-   "vs_support": 0.1577,
+   "vs_support": 0.1572,
    "next": 51.969
   },
   "fng": 13,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.943 (BTC $46,936 vs realized $49,774)"
+   "MVRV 0.943 (BTC $46,955 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.8%/yr"
+   "SOL funding +8.5%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,20 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.16 vs support $51.97 (+15.8%)"
+   "SOL $60.14 vs support $51.97 (+15.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,936.00 vs support $40,761.75 (+15.2%)"
+   "BTC $46,955.00 vs support $40,761.75 (+15.2%)"
   ]
  },
  "news": {
   "Fed pivot": [
    "google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum"
   ],
-  "Inflation cooling": [
-   "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
   ],
@@ -76,24 +74,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797165670,
-   "mvrv": 0.935,
-   "btc": 47719.0,
-   "sol": 57.528,
-   "fund_btc": -5.41,
-   "fund_sol": 0.53,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797166603,
    "mvrv": 0.935,
@@ -5328,6 +5308,24 @@
    "news": {
     "Fed pivot": 1,
     "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797728080,
+   "mvrv": 0.943,
+   "btc": 46955.0,
+   "sol": 60.137,
+   "fund_btc": 10.95,
+   "fund_sol": 8.54,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 5
