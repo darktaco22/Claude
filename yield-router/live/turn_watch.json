@@ -1,44 +1,44 @@
 {
- "t": 1797807896,
+ "t": 1797808839,
  "market": {
   "BTC": {
-   "px": 46116.0,
-   "prev": 47151.0,
-   "funding": -15.58,
+   "px": 46313.4,
+   "prev": 47099.0,
+   "funding": -14.08,
    "support": 42489.0,
-   "vs_support": 0.0854,
+   "vs_support": 0.09,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1529.6,
-   "prev": 1561.9,
-   "funding": 5.55
+   "px": 1537.06,
+   "prev": 1563.0,
+   "funding": 8.74
   },
   "SOL": {
-   "px": 58.935,
-   "prev": 60.183,
-   "funding": -1.84,
+   "px": 59.303,
+   "prev": 60.32,
+   "funding": -2.9,
    "support": 52.214,
-   "vs_support": 0.1287,
+   "vs_support": 0.1358,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.927
+  "mvrv": 0.931
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.927 (BTC $46,116 vs realized $49,767)"
+   "MVRV 0.931 (BTC $46,313 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -15.6%/yr"
+   "BTC funding -14.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -1.8%/yr"
+   "SOL funding -2.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.94 vs support $52.21 (+12.9%)"
+   "SOL $59.30 vs support $52.21 (+13.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,116.00 vs support $42,489.00 (+8.5%)"
+   "BTC $46,313.40 vs support $42,489.00 (+9.0%)"
   ]
  },
  "news": {
@@ -63,30 +63,11 @@
    "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze",
-   "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week in Crypto"
+   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797245766,
-   "mvrv": 0.921,
-   "btc": 46854.0,
-   "sol": 57.209,
-   "fund_btc": 10.95,
-   "fund_sol": -0.74,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797246734,
    "mvrv": 0.922,
@@ -5243,6 +5224,24 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797808839,
+   "mvrv": 0.931,
+   "btc": 46313.4,
+   "sol": 59.303,
+   "fund_btc": -14.08,
+   "fund_sol": -2.9,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]
