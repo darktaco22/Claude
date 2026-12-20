@@ -63,3 +63,12 @@ the x4 speech bubble change:
    `$ZW/f3w/fix_clean/`.
 3. Copy `$ZW/f3/frames` to `$ZW/f3/frames_clean` and overwrite 2736-2785 with the clean frames (JPEG).
 4. `VO_DIR=$ZW/vo3_clean FRAMES_DIR=$ZW/f3/frames_clean python3 post3.py zach_film3_clean.mp4`
+
+## Delivered 2026-12-20
+
+- `zach_film3.mp4` (final, factory signs patched) and `zach_film3_clean.mp4` (no cursing) are in the parent session's
+  scratchpad. Both are 148.5 s, 1080x1920, with 0 missing frames. Levels for both: narration -22.2 dBFS rms, effects
+  -30.2 (-32.7 under speech), peak -1.0. Neither mix has been listened to.
+- Known nit: in the last ~18 frames of r5 (780-798), the tent sign's back is in shot, and its "free snacks" line reads
+  mirrored at the top right. It is cropped and on screen for under a second. The fix is to make the tent sign
+  one-sided, then re-render 780-798.
