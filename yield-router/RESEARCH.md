@@ -6613,3 +6613,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Operator: $849.03 (-$8.25/day; +$1.33 today). Its 5-min farm went into JUP-SOL LP + SOL short at 09:35 (net 19.3% a year, now-pace
   38%): clears the 08:10 guard (both over the 16.5% exit line). Lead story 'anthropic' (23) -> ANT-USDC; hedged farm ANT-SOL / WBTC-SOL.
 - Books $/day: carry +4.18, spread3 +3.19, fast_switch +6.21, unhedged +13.45, trend_lp +13.86, unhedged_park +6.21, unhedged_multi +12.82.
+
+## 12-20 audit 10:48 (10:49 written): clean
+- audit.py: no issues. Watchdogs: trader running (relaunched 10:16 on its chunk exit, $937.15); tracker 10:01 success (trader watchdog dispatch).
+- Code since the 07:48 audit: only the 08:10 farm entry guard (carry_variants pick needs the pool's own net over 3x lending) and its audit
+  check. Reviewed: entry and exit now use the same c['net'] line, no gap left. Not a hysteresis: an entry just over the line can still exit at
+  the next dip. Data on it: entries under 20% net 3 (all fast farm, 0 won, -$10.26; two were day-lock exits already fixed), at >= 20% 83
+  decisions; too few to add a margin. Watching the two live ones: research farm cbBTC-USDC 10:22 (net 16.8%), operator JUP-SOL 09:35 (19.3%);
+  audit.py flags either if it is sold on the lending line within 1h.
+- Last 300 events and status.md: no errors. One slow loop (93 s) at 10:18 right after the relaunch (shadow quotes catching up), none since.
