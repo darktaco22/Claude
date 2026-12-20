@@ -12,8 +12,8 @@
 "units": 839701.806619,
 "entry": 0.0006117766997172687,
 "realized": -0.05,
-"mark": 522.0371174455673,
-"px": 0.0006216934551415494
+"mark": 520.4601197218475,
+"px": 0.0006198154102078729
 }
 },
 "trades": [
@@ -66,7 +66,7 @@
 "real": "21 trades over 5 days, avg +0.7%, halves -3.3% / +4.3%, green 3/5 days, without its best coin -2.8%",
 "shadow": null,
 "rule": null,
-"since": 1797721336.472356
+"since": 1797724979.3811293
 },
 "trend watch 1h >= +50% rule": {
 "ok": false,
@@ -74,7 +74,7 @@
 "real": "26 trades over 4 days, avg -3.8%, halves -1.3% / -6.3%, green 1/4 days, without its best coin -5.8%",
 "shadow": "buy 20% under the peak, live rule: 58 trades over 14 days, avg -0.3%, halves +9.5% / -10.1%, green 8/14 days, without its best coin -1.6%",
 "rule": null,
-"since": 1797721336.472898
+"since": 1797724979.3812513
 },
 "narrative rule cap:small ($100k-1M)": {
 "ok": false,
@@ -82,7 +82,7 @@
 "real": "4 trades (needs 20)",
 "shadow": "buy 20% under the peak, live rule: 2 trades (needs 20)",
 "rule": null,
-"since": 1797721336.4729154
+"since": 1797724979.3812582
 },
 "second wave": {
 "ok": false,
@@ -90,7 +90,7 @@
 "real": "6 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 16 trades (needs 20)",
 "rule": null,
-"since": 1797721336.4729383
+"since": 1797724979.3812747
 },
 "narrative rule cap:mid ($1-10M)": {
 "ok": false,
@@ -98,7 +98,7 @@
 "real": "2 trades (needs 20)",
 "shadow": "buy 20% under the peak, live rule: 1 trades (needs 20)",
 "rule": null,
-"since": 1797721336.4729428
+"since": 1797724979.3812788
 },
 "viral": {
 "ok": false,
@@ -106,7 +106,7 @@
 "real": "4 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 174 trades over 14 days, avg -8.8%, halves -5.2% / -12.4%, green 5/14 days, without its best coin -9.7%",
 "rule": null,
-"since": 1797721336.475053
+"since": 1797724979.3832462
 },
 "fast": {
 "ok": false,
@@ -114,7 +114,7 @@
 "real": "10 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 26 trades over 10 days, avg -3.6%, halves -6.8% / -0.3%, green 3/10 days, without its best coin -5.8%",
 "rule": null,
-"since": 1797721336.4753723
+"since": 1797724979.383515
 },
 "top story": {
 "ok": false,
@@ -122,7 +122,7 @@
 "real": "5 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 2 trades (needs 20)",
 "rule": null,
-"since": 1797721336.4753852
+"since": 1797724979.3835254
 },
 "narrative rule cap:micro (<$100k)": {
 "ok": false,
@@ -130,7 +130,7 @@
 "real": "2 trades (needs 20)",
 "shadow": "pullback 10% then live rule: 5 trades (needs 20)",
 "rule": null,
-"since": 1797721336.47539
+"since": 1797724979.3835287
 },
 "lowcap": {
 "ok": false,
@@ -138,7 +138,7 @@
 "real": "12 trades (needs 20)",
 "shadow": null,
 "rule": null,
-"since": 1797721336.4753935
+"since": 1797724979.383532
 },
 "trend watch": {
 "ok": false,
@@ -146,9 +146,9 @@
 "real": "59 trades over 7 days, avg -3.6%, halves +0.2% / -7.2%, green 1/7 days, without its best coin -6.5%",
 "shadow": "live: -25 / half +25 / +50 / 24h: 49 trades over 13 days, avg -10.6%, halves -5.8% / -15.2%, green 4/13 days, without its best coin -11.9%",
 "rule": null,
-"since": 1797721336.4761407
+"since": 1797724979.3842392
 }
 },
-"setups_t": 1797721336.4761462,
+"setups_t": 1797724979.3842442,
 "on": true
 }
