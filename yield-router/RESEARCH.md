@@ -6701,3 +6701,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   no re-centre; correct. SOL 24h only -0.5%, so the SOL-drop rule (-5%) did not apply. Research twin in cbBTC-USDC, $879.51.
   Hourly operator: hedged ANT-SOL / WBTC-SOL, parked $21.09, SOL short zone untouched. No Berkshire position.
 - Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.
+
+## 12-20 audit 16:48 (16:48 written): clean
+- Watchdogs: trader up (btspeb3xk, from 16:19 after the 16:18 exit 3); tracker 15:53 ran (trader watchdog), success. audit.py: no issues.
+- Code of the last 24h re-read (story_match version numbers, stems hashtag fix, exact-name repeat logging, farm entry on its own net, plural
+  stems, audit checks): no money bugs; the repeat-name store is capped (600, 24h) and measurement only.
+- NIO 14:01-16:46 checked: main $47 -> +$6.86 (half at +29%) +$3.60 (trail at +16%) = +$10.46; test account $524 -> +$72.62 +$36.63 =
+  +$109.25 (now $1,157.19). Both halves priced on the half cost basis; math correct. Last 300 events: no errors.
