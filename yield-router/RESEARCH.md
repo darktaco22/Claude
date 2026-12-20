@@ -6673,3 +6673,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   money path changed. First 17 exact-copy rows: 17 distinct mints (zenith x4, Elon Musk 1000 x3, FuckDario, Rattlesnake, Instar x2 ...).
 - Last 300 events, status.md, trader output: no errors. Operator 5-min farm JUP-SOL 09:35-13:39 +$1.37 (lending-line exit after the 4h
   hold, not churn) -> SOL-HYPE unhedged (net 73%, 6x pace).
+
+## 12-20 lab 14:03 (14:09 written): no change; copies stay a measurement until 12-22
+- Watchdogs: trader running (PID 26492); tracker 13:29 success. Trades: NIO bought 14:01 (SOL -2.2% in 15 min), $47 main, $524 test account.
+- Scoreboard: 66 unique missed today, 11 since 11:03, all under $50k with no story found; 20 linked since 11:03, all defensible. Fast replay
+  today: theme gate +$39.72 vs no gate -$11.30 (the gate's 5 misses net -$29.29). False links 11/40, all defensible.
+- Looked at: 2HEARTS +590% at 13:01 is the 6th exact 'Two Hearts' copy in 72h (+550..812% each, ~$30k); only the 07:23 one was linked, through
+  its stranger-chat bio; the copies' sites are dead Vercel pages, so wave_member has no words. An exact copy inheriting the original runner's
+  link would catch these, but the exact-copy rows only started at 11:09 (17 launches, 1 ran so far): decide at the 12-22 repeat-name review.
+- Pools: from 13:11 almost every SOL pool spiked (SOL falling): SOL-HYPE to 7.6x (49-83%/yr), SOL-USDC 5rCf to 7.4x, ZEC-USDC to 9.1x. The
+  operator's 5-min farm reached SOL-HYPE at 13:39, when its 4h hold on JUP-SOL ended; the research twin's cbBTC-USDC spiked to 8.3x.
+- Long-term today to 13:29: unhedged books +$19..21 each (WBTC-SOL), carry +$1.13, operator -$6.43. Not changed: no evidence for one fix.
