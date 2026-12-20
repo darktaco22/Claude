@@ -6582,3 +6582,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Runners: 36 unique missed on 12-20, 9 since 05:03 (Horse A Horse Everyday x2, AutoZone Wings, fomo, fibonacci, NAGA, KNEL, Pincer1, WAVE): all under $45k except WAVE (already a no-story coin of the day). Fast replay: theme gate +$10.64, no gate +$22.75 (LAMPORT +$12.11 before its quantum link).
 - Crowd phases unchanged: birth 36 / 42% / -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18 (FRESH already skips crowd and late).
 - Segments: the four plan.json cap rules still QUALIFY (beat the live rule in both halves), but their newer halves are now slightly negative in micro / small / mid (-1.9 to -3.8%); real money only goes to proven setups (GATE), so nothing changes; watch at the next cycle.
+
+## 12-20 audit 07:48 (07:48 written): clean
+- Watchdogs: trader running (restarted 06:00 for the stem fix); tracker 07:34 (dispatched by the trader's watchdog), success.
+- audit.py: no issues (its common-word stem check now covers plurals: 0 plural-common stems among 186 live stems over 165 topics).
+- Code since the 04:48 audit: only efcfdce (theme_linker.stems skips plurals of common words in multi-word topics). Reviewed: one-word topics and whole phrases unchanged; coin-of-the-day stems unchanged; the audit check exempts a stem equal to its own one-word topic ('eagles').
+- Last 300 events: 0 errors; no open positions (NIO closed 05:27, +$3.02). Tracker status.md: no errors. $ impact: none.
