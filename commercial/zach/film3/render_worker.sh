@@ -45,6 +45,9 @@ for j in "$@"; do
     [ "$LEFT" -lt "$SLICE" ] && S=$LEFT || S=$SLICE
     rc=0
     PART=$P DEADLINE=$(( $(date +%s) + S )) "$B" -b "$ZW/f3w/set_$s.blend" -P render_frames.py >> "$ZW/f3w/render_$s.log" 2>&1 || rc=$?
+    # Blender 4.2 occasionally segfaults inside Embree while building the BVH (seen once on the clean set, gone on rerun):
+    # a crash (rc >= 128) is retried up to 3 times; finished frames are skipped
+    if [ $rc -ge 128 ] && [ "${CRASHES:-0}" -lt 3 ]; then CRASHES=$(( ${CRASHES:-0} + 1 )); echo "crash $rc on $j, retry $CRASHES"; convert_and_push "$@"; continue; fi
     [ $rc = 0 ] || [ $rc = 3 ] || { echo "render of $j failed ($rc)"; tail -20 "$ZW/f3w/render_$s.log"; exit $rc; }
     convert_and_push "$@"
     [ $rc = 0 ] && break

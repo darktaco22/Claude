@@ -27,6 +27,8 @@ def build():
     C.box('bd_frame', (1.7, 2.15, 0.32), (0, 0.15, 0.2), C.mat('bd_wood', (0.22, 0.14, 0.08), 0.6))
     C.box('bd_mattress', (1.6, 2.05, 0.28), (0, 0.15, TOP - 0.14), white, bevel=0.06)
     duvet = C.box('bd_duvet', (1.66, 1.45, 0.12), (0, -0.2, TOP + 0.02), C.mat('bd_duvet_m', (0.93, 0.93, 0.92), 0.95), bevel=0.05)
+    # his legs under the covers: a soft hump over them hides the shoe soles that stood up like paddles
+    C.box('bd_legs', (0.78, 1.25, 0.34), (0, -0.42, TOP + 0.12), C.mat('bd_duvet_m', (0.93, 0.93, 0.92), 0.95), bevel=0.14)
     # wedge pillow behind his back (pale grey), striped pillows
     wedge_m = C.mat('bd_wedge', (0.82, 0.82, 0.8), 0.95)
     me = bpy.data.meshes.new('bd_wedge')
@@ -87,15 +89,15 @@ def build():
     cur = C.mat('bd_curtain', (0.35, 0.36, 0.38), 0.95)
     for i in range(7):
         C.box(f'bd_curtain{i}', (0.06, 0.1, 2.2), (-2.15, -0.75 + 0.07 * i + 0.02 * (i % 2), 1.15), cur, rot=(0, 0, 20 * (i % 2)))
-    C.area('bd_window', (-2.0, 0.2, 1.45), (0.3, 0.2, 0.9), 1.3, 220.0, (0.95, 0.97, 1.0), size_y=1.4)
-    C.area('bd_ceilingl', (0.3, -0.6, 2.5), (0, 0.2, 0.8), 1.6, 120.0, (1.0, 0.95, 0.88))
+    C.area('bd_window', (-2.0, 0.2, 1.45), (0.3, 0.2, 0.9), 1.3, 150.0, (0.95, 0.97, 1.0), size_y=1.4)
+    C.area('bd_ceilingl', (0.3, -0.6, 2.5), (0, 0.2, 0.8), 1.6, 70.0, (1.0, 0.95, 0.88))
     # Zach propped up, head back on the wedge, chatting
     z = C.zach_actor('stream', chair=False)
     z.place((0, 0.48), 180, z=TOP - 0.12)
     f = b['b1']['f0']
     i = 0
     while f <= b['b2']['f1']:
-        K.zpose(z, f, head=((-3 if i % 2 else 3), -10 + (3 if i % 3 == 0 else 0), (2 if i % 2 else -1)), smile=0.6 + 0.3 * (i % 2),
+        K.zpose(z, f, head=((-3 if i % 2 else 3), -1 + (3 if i % 3 == 0 else 0), (2 if i % 2 else -1)), smile=0.6 + 0.3 * (i % 2),
                 jaw=4 if i % 2 else 0, bed=True)
         f += 14
         i += 1
@@ -134,7 +136,7 @@ def build():
     eye = (zach._world_head(z.rig, 'Bip01 LEye') + zach._world_head(z.rig, 'Bip01 REye')) / 2
     specs = {
         'b1': dict(subject='zach', cam_at=tuple(PH + Vector((0, 0.03, 0.0))), cam_at1=tuple(PH + Vector((0, 0.05, 0.0))),
-                   look_at=tuple(eye + Vector((0, 0, -0.08))), lens=26, frame=(0, 0.05), fstop=8, mood='day', light=0.3,
+                   look_at=tuple(eye + Vector((0, 0, -0.14))), lens=34, frame=(0, 0.05), fstop=8, mood='day', light=0.22,
                    light_at=(0, 0.4, 0), key_side=-1),
         'b2': dict(subject='zach', cam_at=tuple(PH + Vector((0.55, -0.6, 0.05))), cam_at1=tuple(PH + Vector((0.45, -0.45, 0.08))),
                    look_at=tuple((PH + eye) / 2 + Vector((0, 0, 0.1))), lens=24, frame=(0, 0), fstop=4.0, focus=1.2, mood='day',

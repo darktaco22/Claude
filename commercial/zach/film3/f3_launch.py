@@ -121,8 +121,8 @@ def build():
     K.zpose(z, x['x4']['f0'], head=(0, -4, 0), smile=0.3, hands='joystick')
     K.zpose(z, x['x4']['f0'] + 4, head=(0, -8, 0), smile=0.0, jaw=12, brows=1.0, hands='joystick')
     K.zpose(z, x['x4']['f1'], head=(2, -9, 0), smile=0.2, jaw=11, brows=1.0, hands='joystick')
-    C.glow_eyes(z, [(1, 0.0), (x['x2']['f0'] + 4, 0.0), (x['x2']['f0'] + 10, 0.3), (x['x2']['f1'], 0.3), (x['x2']['f1'] + 1, 0.0),
-                    (x['x4']['f0'] + 3, 0.0), (x['x4']['f0'] + 6, 0.4), (x['x4']['f1'], 0.35)], size=0.0095)
+    # no glowing eyes here: in these tight close-ups the bloom turned his eyes and cheeks into a white mask (3 tries);
+    # the glow lands in c6, d6, l2-l3 and e3 instead
     bpy.context.view_layer.update()
     import zach
     eye = (zach._world_head(z.rig, 'Bip01 LEye') + zach._world_head(z.rig, 'Bip01 REye')) / 2

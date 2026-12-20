@@ -34,7 +34,7 @@ def suv(name, loc, heading, door=False):
     hl = K.emis('suv_head', (1.0, 0.95, 0.85), 30.0)
     for sx in (-0.7, 0.7):
         parts.append(C.box(f'{name}_hl{sx}', (0.36, 0.05, 0.14), (sx, -2.46, 1.12), hl))
-        lt = C.area(f'{name}_beam{sx}', (sx, -2.6, 1.1), (sx * 1.3, -12, 0.2), 0.3, 900.0, (1.0, 0.95, 0.85))
+        lt = C.area(f'{name}_beam{sx}', (sx, -2.6, 1.1), (sx * 1.3, -12, 0.2), 0.3, 550.0, (1.0, 0.95, 0.85))
         lt.data.spread = math.radians(40)
         parts.append(lt)
     for p in parts:
@@ -254,8 +254,10 @@ def build():
            (a0 + 50, (2.5, -2.4), 170, 0.0), (a0 + 58, (2.9, -4.0), 172, 0.2), (a0 + 70, (3.5, -7.0), 172, 0.0)]
     for f, p, h, zz in run:
         demo.key_place(f, p, h, z=zz)
-    K.puffs('demo_dust', (1.8, -0.6, 0.05), a0 + 22, a0 + 44, n=14, color=(0.55, 0.45, 0.35), spread=0.6, rise=0.4,
-            size=(0.08, 0.3), seed=41, alpha=0.6)
+    K.puffs('demo_dust', (1.8, -0.6, 0.05), a0 + 22, a0 + 32, n=10, color=(0.38, 0.3, 0.22), spread=0.6, rise=0.4,
+            size=(0.08, 0.26), seed=41, alpha=0.6)     # ends early: a late puff sat by Zach as a white ball
+    # the front-right tent leg stood right on the runner's line in the r4 pan: it is not there for that shot
+    C.key_vis(bpy.data.objects['tent_leg1.51.0'], [(1, r['r4']['f0'] - 1), (r['r4']['f1'] + 1, 99999)])
     holo_cam = holo_c + Vector((0.3, -1.4, 0.12))
     actors = {'zach': z, 'vol2': vols[2], 'agent0': agents[0], 'demo': demo}
     specs = {
@@ -266,12 +268,12 @@ def build():
         'r3': dict(subject='vol2', cam_at=tuple(holo_c + Vector((-0.2, -0.75, 0.1))), cam_at1=tuple(holo_c + Vector((-0.12, -0.55, 0.08))),
                    look_at=tuple(holo_c + Vector((0, 0, 0.1))), lens=35, frame=(0, 0), fstop=2.8, focus=0.65, nolights=True),
         'r4': dict(subject='demo', cam_at=(-0.35, 0.55, 1.35), cam_at1=(-0.2, 0.35, 1.3), look_at=(0.85, 2.6, 1.05),
-                   look_at1=(2.75, -0.1, 1.05), pan=(0.24, 0.72), lens=24, frame=(0, 0), fstop=4.0, focus=2.4, mood='night',
-                   light=0.3, light_at=(1.2, 1.4, 0), key_side=1, ignore=('demo_spark',)),
+                   look_at1=(2.75, -0.1, 1.05), pan=(0.16, 0.6), lens=22, frame=(0, 0), fstop=4.0, focus=2.4, mood='night',
+                   light=0.15, light_at=(1.2, 1.4, 0), key_side=1, ignore=('demo_spark',)),
         'r5': dict(subject='zach', size='MLS', angle='worm', bearing=8, move='push', amount=0.25, lens=24, frame=(0, 0.25),
                    fstop=2.8, mood='night', light=0.45, key_side=1, ignore=tuple(f'r5_dust{k}{i}' for k in range(3) for i in range(8))),
-        'r6': dict(subject='zach', cam_at=tuple(door_cam), look_at=(1.25, 1.65, 1.0), lens=24, frame=(0, 0), fstop=4.0,
-                   mood='night', light=0.35, light_at=(0.3, -3.9, 0), key_side=1, ignore=('suv_b_door', 'suv_b_dwin')),
+        'r6': dict(subject='zach', cam_at=tuple(door_cam), look_at=(1.25, 1.65, 1.0), lens=38, frame=(0, 0), fstop=4.0,
+                   mood='night', light=0.15, light_at=(0.3, -3.9, 0), key_side=1, ignore=('suv_b_door', 'suv_b_dwin')),
     }
     C.build_cameras('recruit', actors, specs, shake=0.3)
     C.shot_lights('recruit', actors, specs, mood='night', power=0.35, key_side=1)

@@ -167,6 +167,7 @@ def build():
     visor.visible_shadow = False
     for o in (hood, visor):
         C.bone_parent(o, tech.rig, 'Bip01 Head', o.matrix_world.copy())
+        o.hide_render = True     # stills: the visor floated beside the turned head and the hood never showed
     # the hood is cut away in front so the face shows through the visor
     hood_cut = hood.modifiers.new('cut', 'BOOLEAN')
     cutter = C.box('bunny_cutter', (0.2, 0.2, 0.14), te + fwd * 0.12 + Vector((0, 0, -0.01)), None)
@@ -183,24 +184,25 @@ def build():
     for i in range(9):
         x = rnd.uniform(-0.05, 0.05)
         p0 = te + Vector((x, 0.06 + 0.01 * rnd.random(), 0.05 + rnd.uniform(0, 0.03)))
-        dr = C.sphere(f'sweat{i}', 0.009, p0, drop_m, seg=10)
+        dr = C.sphere(f'sweat{i}', 0.014, p0, drop_m, seg=10)
         dr.scale = (0.8, 0.6, 1.4)
         f0 = c['c4']['f0'] + 6 + i * 9
         K.keys(dr, 'location', [(f0, p0), (f0 + 26, p0 + Vector((0, 0.005, -0.09)))])
         C.key_vis(dr, [(f0, f0 + 26)], scale=(0.8, 0.6, 1.4))
         dr['cine_ignore'] = True
     # cartoon escalation: sweat spurts from his temples in arcs, and a puddle spreads round his boots
+    spurt_m = K.emis('spurt_m', (0.45, 0.75, 1.0), 0.6)     # a touch of glow so the drops read against the white suit
     for side in (-1, 1):
         src = te + Vector((side * 0.075, 0.02, 0.03))
         for i in range(16):
             f0 = c['c4']['f0'] + 30 + i * 4
             out = Vector((side * rnd.uniform(0.12, 0.25), rnd.uniform(-0.05, 0.1), 0))
-            dr = C.sphere(f'spurt{side}{i}', 0.007, src, drop_m, seg=8)
+            dr = C.sphere(f'spurt{side}{i}', 0.016, src, spurt_m, seg=8)
             K.keys(dr, 'location', [(f0, src), (f0 + 5, src + out * 0.6 + Vector((0, 0, 0.05))), (f0 + 12, src + out + Vector((0, 0, -0.35)))])
             C.key_vis(dr, [(f0, f0 + 12)], scale=(1, 1, 1))
             dr['cine_ignore'] = True
     feet = tech.root.location.copy()
-    pud = C.disc('sweat_puddle', 0.5, (feet.x, feet.y, 0.004), C.mat('puddle_m', (0.6, 0.7, 0.8), 0.02, metal=0.2))
+    pud = C.disc('sweat_puddle', 0.5, (feet.x, feet.y, 0.004), C.mat('puddle_m', (0.2, 0.32, 0.5), 0.02, metal=0.6))
     K.keys(pud, 'scale', [(1, (0.01, 0.01, 1)), (c['c4']['f0'] + 20, (0.01, 0.01, 1)), (c['c4']['f1'], (1.6, 1.2, 1))])
     pud['cine_ignore'] = True
     # the finger trembles over the button (the whole arm, a few mm)
@@ -264,7 +266,7 @@ def build():
     zeye = zach._world_head(z.rig, 'Bip01 LEye')
     toward = 1 if ny.dot(zeye - dm.translation) > 0 else -1
     ph.location = (0, 0.0062 * toward, 0)
-    ph.rotation_euler = (math.radians(-90 * toward), 0, 0)
+    ph.rotation_euler = (math.radians(-90 * toward), math.pi, 0)   # spin about the normal: the screen read upside down
     m = bpy.data.materials.new('rb_phone_m')
     m.use_nodes = True
     b = m.node_tree.nodes['Principled BSDF']

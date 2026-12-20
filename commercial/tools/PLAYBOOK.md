@@ -334,3 +334,16 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   volunteer runs out, and the camera lands on Zach chilling with a soda.
 - Captions (film 3, user note): keep them small (about 74 px at 1080 wide). Place them per shot in the quietest band at
   the top or bottom, measured on the rendered frames, never across the middle. Punch the key words in yellow.
+- Blender 4.2 can segfault inside Embree while building the BVH (`rtcSetSharedGeometryBuffer` in the crash log). It
+  happened once on the clean set and not on a rerun. Retry crashes (rc >= 128) instead of failing the job:
+  `film3/render_worker.sh` retries up to 3 times.
+- Gag props near the lens: a prop rolling across at the subject's height in an ECU passes right in front of the camera
+  and fills the frame with blur (the n4 tumbleweed). Run gags below or behind the subject line and frame both.
+- Glowing eyes do not survive tight close-ups. The bloom spreads over the eyes and cheeks into a white mask. Use the
+  glow in MS or wider, or on a CU where the eyes are small in frame.
+- Puffs live 14-26 frames after birth. End an emitter about 26 frames before the shot ends, or a late puff sits in
+  the last frame as a solid white ball.
+- A phone or screen plane that reads upside down: add `pi` to the Y Euler after the X tilt. That spins it about its own
+  normal and leaves the facing alone.
+- Set dressing in the way of one shot (a tent leg on the pan line): hide it with `key_vis` for that shot's frames only.
+  Nobody notices a missing pole for 2 s.

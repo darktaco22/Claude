@@ -79,9 +79,10 @@ def build():
     a1.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
     redeye = reye.matrix_world.translation.copy()
     # a little shelf under the screen for the tumbleweed's run (n4)
-    C.box('trk_shelf', (0.6, 0.18, 0.02), sc + Vector((0, 0.04, -0.2)), C.mat('nook_wood', (0.45, 0.3, 0.18), 0.5))
-    tw0 = sc + Vector((-0.45, 0.05, -0.15))
-    tw1 = sc + Vector((0.5, 0.05, -0.15))
+    # (lower than the bar: at bar height the tumbleweed rolled straight through the n4 lens)
+    C.box('trk_shelf', (0.6, 0.18, 0.02), sc + Vector((0, 0.04, -0.3)), C.mat('nook_wood', (0.45, 0.3, 0.18), 0.5))
+    tw0 = sc + Vector((-0.45, 0.05, -0.245))
+    tw1 = sc + Vector((0.5, 0.05, -0.245))
     K.tumbleweed('tumbleweed', (tw0, tw1), n['n4']['f0'] + 2, n['n4']['f1'], r=0.045)
     # the phone in the chair's mount
     dev = bpy.data.objects['permobil_device']
@@ -130,13 +131,13 @@ def build():
         'n3': dict(subject='zach', size='ECU', angle=-14, bearing=0, lens=85, scale=1.1, frame=(0, 0.0), fstop=4.0,
                    mood='dawn', light=0.4, key_side=1, dutch=0, ignore=('trk_frame', 'trk_screen', 'trk_arm', 'trk_bar',
                                                                        'trk_redeye', 'trk_shelf')),
-        'n4': dict(subject='zach', look_at=tuple(redeye), cam_at=tuple(redeye + Vector((0.03, 0.26, 0.02))),
-                   cam_at1=tuple(redeye + Vector((0.02, 0.2, 0.015))), lens=50, frame=(0, 0.1), fstop=2.8, focus=0.22,
+        'n4': dict(subject='zach', look_at=tuple(redeye + Vector((0, 0, -0.06))), cam_at=tuple(redeye + Vector((0.03, 0.36, 0.06))),
+                   cam_at1=tuple(redeye + Vector((0.02, 0.3, 0.05))), lens=40, frame=(0, 0), fstop=4.0, focus=0.33,
                    light_at=tuple(redeye), light_h=0.2, mood='dawn', light=0.15),
         'n5': dict(subject='zach', size='ECU', angle=-14, bearing=0, lens=85, scale=0.85, move='push', amount=0.15,
                    frame=(0, 0.0), fstop=4.0, mood='dawn', light=0.4, key_side=1, ignore=('trk_frame', 'trk_screen', 'trk_arm',
                                                                                          'trk_bar', 'trk_redeye', 'trk_shelf')),
-        'n6': dict(subject='zach', look_at=tuple(phone_c), cam_at=tuple(phone_c + phone_n * 0.42 + Vector((-0.1, 0, 0.12))),
+        'n6': dict(subject='zach', look_at=tuple(phone_c), cam_at=tuple(phone_c + phone_n * 0.28 + Vector((-0.16, 0, 0.06))),
                    cam_at1=tuple(phone_c + phone_n * 0.1 + Vector((-0.02, 0, 0.02))), lens=30, frame=(0, 0), fstop=2.4,
                    focus=0.25, light_at=(0, 0, 0), mood='day', light=0.25, ease='in'),
     }

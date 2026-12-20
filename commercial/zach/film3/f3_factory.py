@@ -252,7 +252,9 @@ def build():
     specs = {
         'a1': dict(subject='zach', cam_at=(0.35, -7.2, 1.55), cam_at1=(0.3, -6.8, 1.5), look_at=(0, 2.0, 1.4), lens=24, frame=(0, 0),
                    fstop=5.6, mood='day', light=0.3, light_at=(0, -6.0, 0), key_side=1),
-        'a2': dict(subject='zach', size='WS', angle='worm', bearing=14, move='track', lens=14, frame=(0, 0.2), fstop=5.6, scale=1.25, mood='day',
+        # low and far ahead: he rolls toward the lens down the aisle while the 6 m mechs lean in over him
+        'a2': dict(subject='zach', cam_at=(0.7, 8.0, 0.45), cam_at1=(0.6, 8.6, 0.5), look_at=(0, -0.5, 2.7), look_at1=(0, 3.0, 1.7),
+                   pan=(0.0, 1.0), lens=16, frame=(0, 0), fstop=5.6, focus='zach', mood='day',
                    light=0.35, key_side=1, ignore=tuple(f'drone{i}' for i in range(12))),
         'a3': dict(subject='zach', cam_at=(-1.0, -1.5, 7.0), cam_at1=(-0.6, -0.4, 6.6), look_at=(BX - 0.8, BY - 1.0, 0.8), lens=22,
                    frame=(0, 0), fstop=8, mood='day', light=0.3, light_at=(BX - 0.6, BY, 0), key_side=1),
