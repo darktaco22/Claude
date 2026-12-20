@@ -1,30 +1,50 @@
 {
- "t": 1797688648,
- "day": "2026-12-19",
+ "t": 1797761268,
+ "day": "2026-12-20",
  "watch": {
   "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "sym": "USELESS",
    "name": "USELESS COIN",
-   "age_d": 588,
-   "mcap": 100496139,
-   "holders": 71995,
+   "age_d": 589,
+   "mcap": 117320360,
+   "holders": 72531,
    "comebacks": 3,
    "survived": false,
    "steady": 1.0,
-   "days": 233,
-   "from_high": -0.71,
+   "days": 234,
+   "from_high": -0.66,
    "score": 7.0,
-   "vs_sol_90": -0.22,
-   "vs_sol_180": 0.72,
-   "vs_sol_life": 2.59,
+   "vs_sol_90": -0.16,
+   "vs_sol_180": 1.02,
+   "vs_sol_life": 3.26,
    "dd_vs_sol": 1.44,
+   "holders_30d": null
+  },
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "sym": "RAY",
+   "name": "Raydium",
+   "age_d": 926,
+   "mcap": 346983576,
+   "holders": 266852,
+   "comebacks": 2,
+   "survived": false,
+   "steady": 1.0,
+   "days": 183,
+   "from_high": -0.48,
+   "score": 7.0,
+   "vs_sol_90": 0.43,
+   "vs_sol_180": 1.5,
+   "vs_sol_life": 1.52,
+   "dd_vs_sol": 1.03,
    "holders_30d": null
   }
  },
- "checked": 5,
+ "checked": 3,
  "streak": {
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 3
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 4,
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 1
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -79,6 +99,10 @@
    [
     "2026-12-16",
     266643
+   ],
+   [
+    "2026-12-20",
+    266852
    ]
   ],
   "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": [
@@ -219,6 +243,10 @@
    [
     "2026-12-19",
     71995
+   ],
+   [
+    "2026-12-20",
+    72531
    ]
   ],
   "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
@@ -231,6 +259,10 @@
    [
     "2026-12-19",
     33940
+   ],
+   [
+    "2026-12-20",
+    34303
    ]
   ],
   "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7": [
