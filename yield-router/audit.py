@@ -81,6 +81,12 @@ def short_term():
         bad3_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] == '=' and ' ' in str(v).strip()
                  and (k[1:] in cm_ or k[1:] in TL_.MASCOTS or k[1:] in getattr(TL_, 'TICKER_WORDS', set()))]
         if bad3_: flag('MED', 'short', f"topic acronyms that spell common words (false links): {', '.join(bad3_[:5])}")
+        # audit 12-20 19:48: a legal / news-event word of a multi-word topic must not be a match word ('sarkozy appeal verdict' ->
+        # 'verdic' linked 'Netanyahu Trial' and made it a coin of the day; fixed in theme_linker.stems)
+        ev_ = getattr(TL_, 'EVENT_WORDS', set())
+        bad4_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] not in '=~' and len(str(v).split()) > 1
+                 and any(w.startswith(k) and w in ev_ for w in re.findall(r'[a-z]{4,}', str(v).lower()))]
+        if bad4_: flag('MED', 'short', f"match words that are legal / news-event words (false links): {', '.join(bad4_[:5])}")
     except Exception: pass
     try:                                                 # audit 12-20 17:30: a topic must not be an accented name cut at the accent
         import theme_linker as TL4_                      # ('Timothée Chalamet' -> 'timoth chalamet', stem 'timot'; fixed in phrases())

@@ -28,6 +28,13 @@ real fake game games time year week today new old big small best good bad wrappe
 # 'terrible'). The full phrase still matches ('~' stems: Laura Sats -> 'laura sats').
 GENERIC |= set("""sats satoshis lamports gwei slams slam breaks silence reveals claims blasts responds reacts admits denies confirms
 announces speaks sparks""".split())
+# audit 12-20 19:48: legal / news-event nouns are the kind of story, not the story: 'sarkozy appeal verdict' made 'verdic' a match word
+# and linked 'Netanyahu Trial' ($THE VERDICT, +559%, a different trial) to Sarkozy, then made it a coin of the day for 48h. In
+# multi-word topics they never match alone (the whole phrase and the topic's names still do; one-word topics keep them). Over 1,467
+# trend-memory and live topics this drops 5 stems (verdict x1, convicted, conviction, arrested, impeachment); 0 of 2,868 logged coin
+# names change their link.
+EVENT_WORDS = set("""verdict verdicts ruling rulings sentencing sentenced indictment indicted lawsuit lawsuits acquittal acquitted convicted
+conviction testimony hearings arrest arrested jailed guilty appeals impeachment impeached resign resigns resignation probe scandal""".split())
 FIRST_NAMES = set("""james john robert michael william david richard joseph thomas charles chris christopher daniel matthew anthony mark donald
 steven paul andrew joshua kenneth kevin brian george timothy ronald jason edward jeffrey ryan jacob gary nicholas eric jonathan stephen
 larry justin scott brandon benjamin samuel frank gregory raymond alexander patrick jack dennis jerry tyler aaron jose adam henry nathan
@@ -124,6 +131,7 @@ def stems(topics, coin=False):
             # ('Worlds First Memecoin', +1,382%) to AEW Worlds End, then made it a coin of the day. Over 1,028 trend-memory topics this
             # drops 12 stems (worlds, champions, globes, peaks, devs ...); of 3,085 logged coin names only LOLCOIN matched one.
             if not single and w.endswith('s') and w[:-1] in common: continue
+            if not single and w in EVENT_WORDS: continue    # audit 12-20 19:48: legal / news-event words never match alone
             if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
             cut = len(w) >= 6 and (w.endswith('s') if coin else True) and w[:-1] not in common
             out.setdefault(w[:-1] if cut else w, t)             # 4-5 letter words ('musk', 'pepe') match as a whole prefix

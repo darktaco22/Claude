@@ -6764,3 +6764,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   story word from >= 2 outlets), not a bug fix. Site-block pages (Vercel checkpoint, Cloudflare) in 44 of 1,112 cached profiles are
   already dropped by theme_linker._unshared before the linker reads them (checked on YHCTE).
 - $ impact: none.
+- Found during the audit, 20:00: 'Netanyahu Trial' ($THE VERDICT, +559% 6h) linked to the topic 'sarkozy appeal verdict' by the stem 'verdic'
+  of its symbol and became a coin of the day for 48h. A different trial (Netanyahu's resumed today, Jerusalem Post). Root cause: legal /
+  news-event nouns (verdict, conviction, arrested, impeachment ...) are the kind of story, not the story, but were match words. Fix
+  (theme_linker.EVENT_WORDS): in multi-word topics they never match alone; phrase and name stems still do. Test: Netanyahu Trial -> None,
+  'Sarkozy Coin' -> still Sarkozy, one-word topic 'verdict' keeps its stem. 1,467 topics: 5 stems drop; 0 of 2,868 coin names change.
+  audit.py flags such a stem (it flagged the running trader's 'verdic' before the restart). State: coin of the day 'theverdict', its
+  topics40 row, leader and sweep link removed with the trader stopped (20:03, $948.04); trader relaunched. $ impact: none (no buy).
