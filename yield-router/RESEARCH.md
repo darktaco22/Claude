@@ -6732,3 +6732,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Trader restarted 17:27 ($947.99); the cut topic should leave at the next scan.
 - Checked at the 17:32 scan: one topic 'timothee chalamet' from all four sources (bluesky, entertainment news, google news, wikipedia;
   before, the cut 'timoth chalamet' held 3 of them and the correct one 2), stems 'timothe' / 'chalame'; the 'timot' stem is gone; audit clean.
+
+## 12-20 cycle 18:33 (18:35 written): third runner wave, 'Robot training data wave'
+- Trader up; tracker 17:21 success. Trades since 15:33: NIO half at +29% (15:53), rest on the trail at +16% (16:46): +$10.46 main,
+  +$109.25 test account ($1,157.19, +15.7% in 6.2 days). Short-term $948.00 (since reset -$52.00). No open trades.
+- Fast replay today: 7 runners, theme gate caught 5 (INSTAR +23.55, SANTAMOUSE +16.01, ETCHY +12.00, BCAT +10.52, PEPEMAS +9.72)
+  = +$71.80 vs no gate +$79.24; misses Pnut (no story) and LAMPORT.
+- Missed since 15:33 (19): URG (bad quote / fake reserve), PIPE $20.8M (no data on Jupiter), the rest $21-253k. A meta in them: 'get
+  paid to film your hands so robots can learn' (Kin3tiq +4,840%, missed at 14:05 and again 18:16; Mimic +747% 17:34; Sixth Sense Labs).
+  Over all 1,109 cached profiles the wave pattern matches only these 3, all runners today; 0 of 2,249 coin names. Added as the third
+  RUNNER_WAVES entry; state backfilled with the 3 and the wave dated from Mimic's sighting (17:34), so FRESH allows real buys until 23:34.
+  GATE still keeps real money on proven setups only. Related robot coins (ROBO Pad 'launchpad that builds robots', INSTAR 'AI agent buying
+  robot parts') do not use the training-data words and stay with the linker.
+- Segments: the 4 plan.json rules still QUALIFY; small caps 'pullback 10%' (+0.1 / +0.8) still not better than the live rule in both halves.
+- Long-term: operator $840 (today -$11.17; 5-min farm in SOL-HYPE -$11.11), carry +$2.33; experiments unhedged / trend_lp / multi in
+  lending, spread3 / fast_switch / unhedged_park in pools. SOL short zone (65.21 -> 60.22 now, +7.6%) untouched. SOL allocator $1,013.26 vs
+  live SOL book $739.97 (day 20 of the 4-week test). No Berkshire position.
+- Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.

@@ -806,7 +806,17 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                          r'(?:chat|talk|paired)\s*(?:with|to)\s*(?:a\s*)?(?:random\s*)?strangers?|next\s*stranger|hello\s*stranger|'
                                                          r'omegle|chatroulette|darekato|ランダムチャット|誰か)', re.I),
                  'Anonymous random stranger-chat sites and their coins (TwoStrangers, DAREKATO / NEXT STRANGER; '
-                 "@penguin_expo's viral stranger-chat post)")}
+                 "@penguin_expo's viral stranger-chat post)"),
+                # cycle 12-20 18:33: 'get paid to film your hands so robots can learn': Kin3tiq +4,840% to $149k (13:19 launch, 'human motion
+                # data for embodied AI'), Sixth Sense Labs (robotics training data from smart glasses), Mimic +747% ('get paid in SOL to film
+                # your hands'), all missed (the sweep's linker said no to Kin3tiq twice; the fast watch linked it to the AI wave). Over all
+                # 1,109 cached coin profiles (since 12-02) only these three match; 0 of 2,249 logged coin names.
+                'Robot training data wave': (re.compile(r'embodied\s*ai|robot(?:s|ic)?\s*(?:foundation\s*models?|training(?:\s*data)?|data(?:sets?)?|'
+                                                        r'learn(?:s|ing)?\s*from)|robotics\s*training|(?:film|record|capture)s?\s*(?:of\s*)?(?:your|their|'
+                                                        r'human)?\s*hands|manipulation\s*clips|human\s*motion\s*data|teleop(?:eration)?\s*data|'
+                                                        r'egocentric\s*(?:video|clips?|data|manipulation)', re.I),
+                 'Coins that pay people to film their hands or capture motion data to train robot foundation models (embodied AI): '
+                 'Kin3tiq, Mimic, Sixth Sense Labs')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
