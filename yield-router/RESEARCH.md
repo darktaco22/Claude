@@ -6521,3 +6521,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - Replay: theme gate +$64.78 vs no gate +$513.92. LAMPORT and MEMEHUB (no story) make $424 of the gap.
 - Short-term: account $936.79 (-$63.21 since the 12-11 reset); one closed trade on 12-19 (NIO -$4.58); NIO open since 17:27. Test account $1,042.37. Segment rules all still QUALIFY.
 - Long-term: coin books $2,098.57 (+$5.01/day); SOL allocator $1,012.53; operator $852.09 (-$8.24/day); carry book $1,075.81 (+$4.22/day); vault $1,017.67; bad-news shorts $495.72 (MU, AAVE, GOOGL shorts open, all within 1.2%); pump shorts $433.65. USELESS on the narrative watch: 0.1x volume, attention not back.
+
+## 12-20 audit 01:48 (01:48 written): clean
+- audit.py: no issues. No code changed since the 16:48 audit (lab 23:03, cycle 00:33 and the daily review changed only data and notes).
+- Trader (PID 24844, chunk since 00:45): 0 error / Traceback lines; last 300 events: one hit, a false match ("nan" inside "Quantum Banana"); NIO open, 0 pending dips.
+- Tracker: last run 00:54 (scheduled, success); 23 runs in 24h, all success.
