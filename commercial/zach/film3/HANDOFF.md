@@ -3,7 +3,7 @@
 Script locked (TREATMENT.md, edl.py: 3564 frames, 148.5 s). All 17 sets build, and their stills passed review on
 2026-12-20 (sheets in the scratchpad, `bstill.sh`).
 
-## Render (started 2026-12-20 01:28 UTC)
+## Render (started 2026-12-20 01:28 UTC, all 3564 frames collected 04:27 UTC; every worker archived)
 
 Commit 932f6663, version **a36492e837** (hash of the render inputs; `render_worker.sh` prints it). Any change to an
 f3_*.py, kit, textures or common.py changes the version. Only render a new version on purpose.
