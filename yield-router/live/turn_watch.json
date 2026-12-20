@@ -1,25 +1,25 @@
 {
- "t": 1797750053,
+ "t": 1797751011,
  "market": {
   "BTC": {
-   "px": 46415.0,
-   "prev": 47057.0,
-   "funding": 3.57,
+   "px": 46432.0,
+   "prev": 47122.0,
+   "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0924,
+   "vs_support": 0.0928,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1542.9,
-   "prev": 1566.0,
-   "funding": -1.29
+   "px": 1543.6,
+   "prev": 1567.2,
+   "funding": 5.26
   },
   "SOL": {
-   "px": 59.389,
-   "prev": 60.112,
+   "px": 59.478,
+   "prev": 60.261,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1374,
+   "vs_support": 0.1391,
    "next": 52.214
   },
   "fng": 13,
@@ -30,11 +30,11 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.933 (BTC $46,415 vs realized $49,774)"
+   "MVRV 0.933 (BTC $46,432 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +3.6%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,23 +46,26 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.39 vs support $52.21 (+13.7%)"
+   "SOL $59.48 vs support $52.21 (+13.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,415.00 vs support $42,489.00 (+9.2%)"
+   "BTC $46,432.00 vs support $42,489.00 (+9.3%)"
   ]
  },
  "news": {
   "Fed pivot": [
    "google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum"
   ],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
+  ],
   "Capitulation": [
    "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
   ],
   "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You."
+   "google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.",
+   "google news: Anyone who bought Bitcoin (BTC USD) a year ago is down about half. What a nearly 49% loss means and how lo"
   ],
   "Short squeeze / relief": [
    "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
@@ -74,25 +77,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797188291,
-   "mvrv": 0.942,
-   "btc": 47972.8,
-   "sol": 57.767,
-   "fund_btc": 10.95,
-   "fund_sol": 9.62,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 2,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797189295,
    "mvrv": 0.941,
@@ -5354,6 +5338,25 @@
     "Fed pivot": 1,
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1797751011,
+   "mvrv": 0.933,
+   "btc": 46432.0,
+   "sol": 59.478,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 2,
     "Short squeeze / relief": 5
    }
   }

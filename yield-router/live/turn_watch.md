@@ -1,25 +1,27 @@
-# Turnaround watch (updated 2026-12-20 07:00 UTC)
+# Turnaround watch (updated 2026-12-20 07:16 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.933 (BTC $46,415 vs realized $49,774)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +3.6%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.933 (BTC $46,432 vs realized $49,774)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 13
-- not yet: SOL at or under its near support: SOL $59.39 vs support $52.21 (+13.7%)
-- not yet: BTC at or under its near support: BTC $46,415.00 vs support $42,489.00 (+9.2%)
+- not yet: SOL at or under its near support: SOL $59.48 vs support $52.21 (+13.9%)
+- not yet: BTC at or under its near support: BTC $46,432.00 vs support $42,489.00 (+9.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 1
   - google news: Playing The Fed Pivot: Bitcoin Will BEAT Real Estate | Leon Wankum
-- **Inflation cooling**: 0
+- **Inflation cooling**: 1
+  - google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner
 - **Capitulation**: 1
   - google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts
-- **Dip buying**: 1
+- **Dip buying**: 2
   - google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.
+  - google news: Anyone who bought Bitcoin (BTC USD) a year ago is down about half. What a nearly 49% loss means and how lo
 - **Short squeeze / relief**: 5
   - google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?
   - google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher
