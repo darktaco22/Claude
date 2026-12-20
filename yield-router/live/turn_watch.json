@@ -1,15 +1,56 @@
 {
- "t": 1797771813,
+ "t": 1797772751,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 47066.0,
+   "prev": 47268.0,
+   "funding": 10.95,
+   "support": 42489.0,
+   "vs_support": 0.1077,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1564.7,
+   "prev": 1563.5,
+   "funding": 9.57
+  },
+  "SOL": {
+   "px": 61.045,
+   "prev": 60.272,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1691,
+   "next": 52.214
+  },
   "fng": 13,
   "realized": 49767,
-  "realized_date": "2026-12-19"
+  "realized_date": "2026-12-19",
+  "mvrv": 0.946
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.946 (BTC $47,066 vs realized $49,767)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 13"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $61.05 vs support $52.21 (+16.9%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $47,066.00 vs support $42,489.00 (+10.8%)"
   ]
  },
  "news": {
@@ -27,25 +68,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797209859,
-   "mvrv": 0.937,
-   "btc": 47699.1,
-   "sol": 57.572,
-   "fund_btc": 7.31,
-   "fund_sol": 6.9,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797210815,
    "mvrv": 0.932,
@@ -5278,6 +5300,23 @@
    "fund_sol": null,
    "fng": 13,
    "on": [],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797772751,
+   "mvrv": 0.946,
+   "btc": 47066.0,
+   "sol": 61.045,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
