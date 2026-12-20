@@ -6564,3 +6564,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - audit.py: no issues. No code changed since d10b650 (audit 16:48); the 24h diff was reviewed in the 16:48, 19:48, 22:48 and 01:48 audits.
 - Last 300 events: no errors. Open: NIO (stop -15%, peak +7.5%). Tracker status.md: no errors.
 - $ impact: none.
+
+## 12-20 lab 05:03 (05:11 written): launchpad runner wave decided, not added
+- Scoreboard: 27 unique missed runners on 12-20 so far (17 since 02:03), no story found by the sweep; linked since 02:03 include ABF, ANIME BITCOIN, Ultimate (Elon's PoE2 character), Anthropic, X Money, DOOMSDAY, Nonce (quantum). Fast replay today: theme gate +$28.74, no gate +$39.31.
+- Pools: HYPE-USDC / HYPE-SOL / WBTC-SOL spikes 00:44-03:50; both 5-min farms stay on SOL-USDC 5rCf (best 24h pace). 12-20 to 04:34 (SOL -1.3%): operator +$2.54, unhedged books -$11 to -$12.
+- False links 11/40, all defensible.
+- Launchpad wave (candidate since 12-19 23:03): 5 linkable sightings replayed on 5-min candles, entry 10 min after = +$2.60 on $250 (XPAD +10.62, ULTIMA -10.00, DPAD +13.99, MEMEHUB -2.00, Imagine -10.00; SHRINK, KNEL 429). Names alone show launchpad runners most days since 12-03, so the wave would never lapse and FRESH (6h) would allow real buys only in its first 6h. Not added; live/launchpad_wave_watch.json closed.
