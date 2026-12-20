@@ -1,44 +1,44 @@
 {
- "t": 1797808839,
+ "t": 1797809827,
  "market": {
   "BTC": {
-   "px": 46313.4,
-   "prev": 47099.0,
-   "funding": -14.08,
+   "px": 46299.0,
+   "prev": 47110.0,
+   "funding": -5.94,
    "support": 42489.0,
-   "vs_support": 0.09,
+   "vs_support": 0.0897,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1537.06,
-   "prev": 1563.0,
-   "funding": 8.74
+   "px": 1536.73,
+   "prev": 1565.1,
+   "funding": 6.71
   },
   "SOL": {
-   "px": 59.303,
-   "prev": 60.32,
-   "funding": -2.9,
+   "px": 59.273,
+   "prev": 60.427,
+   "funding": -7.27,
    "support": 52.214,
-   "vs_support": 0.1358,
+   "vs_support": 0.1352,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.931
+  "mvrv": 0.93
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.931 (BTC $46,313 vs realized $49,767)"
+   "MVRV 0.930 (BTC $46,299 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    true,
-   "BTC funding -14.1%/yr"
+   "BTC funding -5.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding -2.9%/yr"
+   true,
+   "SOL funding -7.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,46 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.30 vs support $52.21 (+13.6%)"
+   "SOL $59.27 vs support $52.21 (+13.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,313.40 vs support $42,489.00 (+9.0%)"
+   "BTC $46,299.00 vs support $42,489.00 (+9.0%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
-  ],
-  "Dip buying": [
-   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
-  ],
-  "Short squeeze / relief": [
-   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze"
-  ],
+  "Capitulation": [],
+  "Dip buying": [],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797246734,
-   "mvrv": 0.922,
-   "btc": 46865.0,
-   "sol": 57.22,
-   "fund_btc": 10.95,
-   "fund_sol": 0.75,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797247718,
    "mvrv": 0.923,
@@ -5243,6 +5219,21 @@
     "Dip buying": 1,
     "Short squeeze / relief": 1
    }
+  },
+  {
+   "t": 1797809827,
+   "mvrv": 0.93,
+   "btc": 46299.0,
+   "sol": 59.273,
+   "fund_btc": -5.94,
+   "fund_sol": -7.27,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {}
   }
  ]
 }
