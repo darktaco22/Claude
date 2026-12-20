@@ -3,7 +3,8 @@ minor-key synth; every note and pattern here is new, nothing is sampled or trans
 
     python3 beat.py OUT_DIR        -> beat.wav, beat.mp3, and a bar map (sections.json)
 
-72 BPM half-time, F minor (Fm, Db, Bbm, C: harmonic minor for the creepy lift). Song form in bars:
+72 BPM half-time, E-flat minor (Ebm, B, Abm, Bb: harmonic minor for the creepy lift). Tempo, key, 808 range and
+the dark tonal balance were measured from the record the user pointed to; the notes are still all new. Song form in bars:
 intro 4, hook 8, verse 12, hook 8, verse 12, hook 8, outro 4 (the last hook chopped and screwed)."""
 import json
 import os
@@ -19,8 +20,11 @@ BAR = STEP * 16
 rng = np.random.default_rng(22)
 
 
+KEY_SHIFT = -2                      # patterns are written in F minor, played in E-flat minor
+
+
 def hz(n):                          # MIDI note -> Hz
-    return 440 * 2 ** ((n - 69) / 12)
+    return 440 * 2 ** ((n + KEY_SHIFT - 69) / 12)
 
 
 def env(n, a, d, curve=6.0):
@@ -51,7 +55,7 @@ def k808(note, dur):
     f = hz(note) * (1 + 2.2 * np.exp(-t / 0.018))           # the thump: fast pitch drop to the note
     ph = 2 * np.pi * np.cumsum(f) / SR
     x = np.sin(ph) * env(n, 0.002, dur * 1.1, 3.5)
-    x = np.tanh(2.6 * x) * 0.8                                # saturation: the boom reads on phone speakers
+    x = np.tanh(4.0 * x) * 0.8                                # saturation: the boom reads on phone speakers
     x[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))
     return x
 
@@ -79,10 +83,10 @@ def snare():
 def hat(open_=False):
     n = int((0.22 if open_ else 0.05) * SR)
     x = hp(rng.standard_normal(n), 7500, 4) * env(n, 0, 0.2 if open_ else 0.035, 5)
-    return x * (0.32 if open_ else 0.28)
+    return x * (0.34 if open_ else 0.3)
 
 
-def pluck(note, dur, bright=4000):
+def pluck(note, dur, bright=3400):
     """the eerie lead: two detuned pulses with a little vibrato, through a closing filter"""
     n = int((dur + 0.6) * SR)
     t = np.arange(n) / SR
@@ -102,7 +106,7 @@ def pad(notes, dur):
     for nt in notes:
         for det in (-0.004, 0.0, 0.005):
             x = x + 2 * ((hz(nt) * (1 + det) * t) % 1) - 1
-    x = lp(x / (3 * len(notes)), 1400)
+    x = lp(x / (3 * len(notes)), 900)
     e = np.minimum(1, t / 0.35) * np.minimum(1, np.maximum(0, (dur + 0.5 - t) / 0.5))
     return x * e * 0.16
 
@@ -132,7 +136,7 @@ def delay(x, t=STEP * 3, fb=0.35, mix=0.3):
 
 
 # ------------------------------------------------------------------ the music (all original)
-F, Db, Bb, C = 41, 37, 34, 36                       # 808 roots: F2-ish register, played an octave down in k808
+F, Db, Bb, C = 41, 37, 34, 36                       # 808 notes: after the key shift they sit at 52-78 Hz, where the record's bass sits
 CHORDS = [(F, [65, 68, 72]), (Db, [61, 65, 68]), (Bb, [58, 61, 65]), (C, [60, 64, 67])]
 # lead: (step, length in 16ths, MIDI note) per bar of the 4-bar loop
 LEAD = [
@@ -173,7 +177,7 @@ def render_bar(kind, bar_i, loop_i, tracks, t0, last_in_section):
             place(drums, r, t0)
         return
     for s, ln in B808:
-        place(bass, k808(root - 12, ln * STEP), t0 + swing(s))
+        place(bass, k808(root, ln * STEP), t0 + swing(s))
     for s in KICK:
         place(drums, kick() * 0.7, t0 + swing(s))
     for s in SNARE:
@@ -204,7 +208,7 @@ def mixdown(tracks, n):
     stabs = reverb(stabs, 1.2, 0.2)
     drums = reverb(drums, 0.8, 0.08)
     bass = lp(bass, 180)
-    m = drums * 1.0 + bass * 0.55 + lead * 1.25 + pads * 0.9 + stabs * 1.1
+    m = drums * 0.9 + bass * 0.6 + lead * 1.1 + pads * 2.0 + stabs * 1.1
     return m[:n]
 
 
@@ -244,7 +248,7 @@ def main():
     import soundfile as sf
     sf.write(os.path.join(out, 'beat.wav'), song.astype(np.float32), SR)
     os.system(f'ffmpeg -v error -y -i {out}/beat.wav -b:a 256k {out}/beat.mp3')
-    json.dump({'bpm': BPM, 'key': 'F minor', 'bar_seconds': round(BAR, 4), 'sections': bar_map,
+    json.dump({'bpm': BPM, 'key': 'E-flat minor', 'bar_seconds': round(BAR, 4), 'sections': bar_map,
                'duration': round(len(song) / SR, 2)}, open(os.path.join(out, 'sections.json'), 'w'), indent=1)
     rms = 20 * np.log10(np.sqrt((song ** 2).mean()))
     print('beat %.1f s, rms %.1f dBFS, peak -1.0 dBFS (unlistened)' % (len(song) / SR, rms))
