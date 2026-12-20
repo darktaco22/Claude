@@ -18,8 +18,8 @@ f3_*.py, kit, textures or common.py changes the version. Only render a new versi
 | claude/zach3-r6 | lounge:2/2 bed | 263 | session_011y2L9fAnD8M41Thwg2kz7E |
 | claude/zach3-r7 | recruit | 275 | session_011y2L9hCxEkhbbfJr2WrEc4 |
 | claude/zach3-r8 | launch | 249 | session_011y2L9fN4ctqeywxAZqfor7 |
-| claude/zach3-r9 | road | 226 | session_011y2L9iJ65mibTecS2Jts5a |
-| claude/zach3-r10 | nook | 217 | session_011y2L9f4A6aaSXh7ruMjMCT (start refused: session limit) |
+| claude/zach3-r9 | road | 226 | DONE 02:05 (91c92f46), archived |
+| claude/zach3-r10 | nook | 217 | session_011y2L9f4A6aaSXh7ruMjMCT (asked to start 02:05 in r9's slot) |
 | claude/zach3-r11 | pier | 215 | session_011y2L9fF7QrQuQXbnitSz3K (start refused: session limit) |
 | claude/zach3-r12 | heist | 211 | session_011y2L9iMF68whJ9z72vsUhA (start refused: session limit) |
 | claude/zach3-r13 | kitchen studio | 240 | session_011y2L9gBTAK78o91YRfTL7a (start refused: session limit) |
