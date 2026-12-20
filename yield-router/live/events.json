@@ -1,20 +1,30 @@
 {
- "t": 1797785103.7968922,
+ "t": 1797796385.851505,
  "events": [
   {
    "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch with double catch attempt",
+   "event": "SpaceX Starship launch with double catch attempt",
    "date": "2026-12-20"
   },
   {
-   "topic": "Sarkozy Libya appeal",
+   "topic": "Browns vs. Giants",
+   "event": "NFL Week 15 game between Browns and Giants",
+   "date": "2026-12-20"
+  },
+  {
+   "topic": "Sarkozy appeal verdict",
    "event": "Paris court verdict in Sarkozy Libya appeal",
    "date": "2026-12-21"
   },
   {
-   "topic": "Anthropic Nasdaq-100",
+   "topic": "Anthropic Nasdaq-100 debut",
    "event": "Anthropic joins Nasdaq-100 index",
    "date": "2026-12-21"
+  },
+  {
+   "topic": "Bitcoin options expiry",
+   "event": "About 209,588 BTC options expire on Deribit",
+   "date": "2026-12-25"
   }
  ]
 }
