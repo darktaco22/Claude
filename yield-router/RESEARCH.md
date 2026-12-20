@@ -6792,7 +6792,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   trader stopped. TikTok US was dropped by the same re-check and stays dropped (2 articles under both rules: its news faded).
 - Queued for later: the theme gate's misses today are coins with no findable story (LAMPORT, OSTR); nothing to fix in the linker.
 
-## 12-20 cycle 21:33 (21:41 written): fourth runner wave (Ethereum-on-Solana launchpads)
+## 12-20 cycle 21:33 (21:39 written): fourth runner wave (Ethereum-on-Solana launchpads)
 - Trades since 18:33: none (last: NIO 16:46, +$10.46 total). Short-term $948.13 (-$51.87 since the 12-11 reset), 0 open; test account
   $1,157.19 (NIO only proven, 50%). Watchdogs: trader up; tracker ran 19:52, 21:05, 21:31 (trader watchdog / schedule).
 - Fast replay today ($50 each, rolling 24h): theme gate +$17.72 vs no gate +$77.94. Not a regression: the window moved (INSTAR left; PARTY
