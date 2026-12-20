@@ -46,6 +46,10 @@ wrist = bpy.data.objects['rv_watch_case'].matrix_world.translation.copy()
 import qa_clip  # noqa: E402
 solids = [o for o in chair if o.type == 'MESH' and not any(k in o.name for k in ('sign', 'neon', 'spk'))]
 med = bpy.data.objects['rv_med_disc'].matrix_world.translation.copy()
+ch = bpy.data.objects['rv_chain']
+cv = [ch.matrix_world @ v.co for v in ch.data.vertices]
+print('CHAIN_W', round(max(v.x for v in cv) - min(v.x for v in cv), 3), 'm across')
+qa_clip.report(qa_clip.check([ch], [z['mesh']], tol=0.002), 'chain')
 print('FIT', dict(bpy.data.objects['rv_chair']['fit']))
 qa_clip.report(qa_clip.check(person, solids), 'lookdev')
 print('EYE', tuple(round(c, 3) for c in eye), 'MOUTH', tuple(round(c, 3) for c in mouth))

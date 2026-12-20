@@ -342,6 +342,14 @@ def chain_and_medallion(z, tee):
     """Iced Cuban link chain lying on the tee (links follow the cloth surface) and a big diamond DMR medallion."""
     rig = z['rig']
     bvh, _ = _bvh(tee)
+    # the body as the chain must clear it with the mouth wide open (the grin and the lip sync drop the jaw)
+    jaw = rig.pose.bones['Bip01 MJaw']
+    keep = jaw.matrix_basis.copy()
+    zach.rotate_world(rig, 'Bip01 MJaw', Quaternion((1, 0, 0), math.radians(12.0)))
+    bpy.context.view_layer.update()
+    body, _ = _bvh(z['mesh'])
+    jaw.matrix_basis = keep
+    bpy.context.view_layer.update()
     neck = _bone_head(rig, 'Bip01 Neck')
     head = _bone_head(rig, 'Bip01 Head')
     fwd = Vector((0, -1, 0))
@@ -353,16 +361,27 @@ def chain_and_medallion(z, tee):
     for i in range(n):
         a = 2 * math.pi * i / n
         sag = max(0.0, -math.cos(a)) ** 1.6        # a = pi is the front, lowest
-        rx = 0.085 + 0.03 * sag
-        p = neck + Vector((math.sin(a) * rx, math.cos(a) * 0.075 + 0.01, 0)) - up * (0.035 + drop * sag)
+        rx = 0.064 + 0.006 * sag
+        p = neck + Vector((math.sin(a) * rx, math.cos(a) * 0.068 + 0.01, 0)) - up * (0.03 + drop * sag)
         radial = Vector((math.sin(a), math.cos(a), 0))
-        d_out = (radial + up * (0.9 * (1 - sag))).normalized()      # front: straight out; sides/back: from above
-        o = p + d_out * 0.35
-        loc, nrm, idx, dist = bvh.ray_cast(o, -d_out, 0.7)
-        if loc is None:
-            continue
-        if nrm.dot(d_out) < 0:
-            nrm = -nrm
+        # front: the U hangs straight down, so cast from straight ahead at its x (tee or skin, first hit)
+        fw = Vector((0, -1, 0))
+        hits = [h for h in (bvh.ray_cast(p + fw * 0.35, -fw, 0.7), body.ray_cast(p + fw * 0.35, -fw, 0.7))
+                if h[0] is not None]
+        front = min(hits, key=lambda h: h[3]) if hits else None
+        # back and sides: lie on the neck base, inside the wide XXL collar (skin radius measured at that height)
+        base = neck + up * 0.015
+        sk = body.ray_cast(base + radial * 0.3, -radial, 0.4)
+        side_p = (sk[0] + radial * 0.007) if sk[0] is not None else base + radial * 0.08
+        w = _sm(0.2, 0.55, sag)
+        if front is None or w <= 0:
+            loc, nrm = side_p, radial.copy()
+        else:
+            fn = front[1] if front[1].dot(fw) > 0 else -front[1]
+            loc, nrm = side_p.lerp(front[0], w), radial.lerp(fn, w).normalized()
+        co, sn, _, _ = body.find_nearest(loc)       # never inside the skin (the blend can cut a chord)
+        if co is not None and (loc - co).dot(sn) < 0.007:
+            loc = co + sn * 0.007
         pts.append((loc, nrm))
     # even spacing along the path
     L = [0.0]

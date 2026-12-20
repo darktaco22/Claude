@@ -378,3 +378,12 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   batons), or it looks like a glass dome. Pendant text at ~0.046 m on a 9 cm disc is readable in a medium close-up.
 - **Candy paint:** Principled with Metallic 1, bright base, Coat 1 with a deep Coat Tint, Thin Film ~260 nm, and a
   fine Voronoi flake bump (object space). Neon: emission 18 for text read from 2 m in a dark set.
+- **Necklaces hug the neck, not the collar.** An XXL tee's collar opens ~11 cm from the neck centre while the neck is
+  ~7 cm, so a chain draped on the tee rides out to the shoulders (the user: "chain too wide"). Lay the back and sides
+  on the skin at the neck base (radial cast against the body only), hang the front U straight down (cast from
+  straight ahead at its x, never radially, or the shoulders pull it out), blend by sag, then push any point that lands
+  inside the skin back out with `find_nearest`. 31 cm across became a 21 cm loop / narrow V under the beard.
+- **Clipping false positives:** the nearest-face test flagged chain links that sat *outside* the body, next to an
+  inward-facing fold of the Rocketbox shirt collar. `qa_clip` now confirms with ray parity (odd crossings in 2 of 3
+  directions). Self-test: a sphere inside a box is still caught.
+
