@@ -12,7 +12,7 @@ f3_*.py, kit, textures or common.py changes the version. Only render a new versi
 |---|---|---|---|
 | claude/zach3-r1 | clean:1/2 | 288 | session_011y2L9hWRxiQ5KpFSJB4wJn |
 | claude/zach3-r2 | clean:2/2 | 287 | session_011y2L9eJVGuqhRss5vVcEpw |
-| claude/zach3-r3 | factory:1/2 arena | 251 | session_011y2L9eiMikuSsq5N8BNsYW |
+| claude/zach3-r3 | factory:1/2 arena | 250 | DONE 02:59 (026d0656), archived |
 | claude/zach3-r4 | factory:2/2 gamer | 271 | session_011y2L9h8MuMnA2L54mEuhg7 |
 | claude/zach3-r5 | lounge:1/2 den | 283 | session_011y2L9drowMc1X548PXmWgG |
 | claude/zach3-r6 | lounge:2/2 bed | 263 | session_011y2L9fAnD8M41Thwg2kz7E |
@@ -21,8 +21,8 @@ f3_*.py, kit, textures or common.py changes the version. Only render a new versi
 | claude/zach3-r9 | road | 226 | DONE 02:05 (91c92f46), archived |
 | claude/zach3-r10 | nook | 217 | session_011y2L9f4A6aaSXh7ruMjMCT (running since 02:28) |
 | (parent session, local) | pier | 215 | moved here 02:30, r11 session archived |
-| claude/zach3-r12 | heist | 211 | session_011y2L9iMF68whJ9z72vsUhA (asked to start 02:31) |
-| claude/zach3-r13 | kitchen studio | 240 | session_011y2L9gBTAK78o91YRfTL7a (start refused: session limit) |
+| claude/zach3-r12 | heist | 211 | session_011y2L9iMF68whJ9z72vsUhA (running since 02:33) |
+| claude/zach3-r13 | kitchen studio | 240 | session_011y2L9gBTAK78o91YRfTL7a (asked to start 02:59) |
 | (parent session, local) | history void | 288 | DONE 02:30 (`NOPUSH=1 ./render_worker.sh history void`); frames in film3/frames_jpg/a36492e837 (gitignored) |
 
 Refused sessions keep their prompt. Once some workers finish, send each one short message asking it to start. Don't
