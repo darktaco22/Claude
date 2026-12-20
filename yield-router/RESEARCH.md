@@ -6598,3 +6598,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Seen 08:08: the research farm entered JUP-SOL + SOL short at 08:02 (spike hour 1.97x the 24h pace: 28% shown) and left it 6 min later on 'pays under 3x lending' (-$3.24). Root cause: carry_variants.step ranks and admits these books on net_spike / net_now, but the exit tests c['net'] (min of the 4h and 24h pace: 14.2% < 3 x 5.5%).
 - Fix: the entry list also needs c['net'] >= 3x lending. Harness: net 14.2% / spike 28% -> no entry; net 20% / spike 40% -> entry. Dry run on copies of both farms with live candidates: no crash, JUP-SOL blocked. Records: 1 such round trip so far (fast farm 41 closed, operator 5-min 45 closed). audit.py now flags any entry sold on that exit within 1h. Trader restarted 08:10 ($937.61).
 - Also checked: both farms sit in cash because the learned lessons block WBTC-SOL / HYPE-SOL / HYPE-USDC (learn=True, by design), not a bug.
+
+## 12-20 cycle 09:33 (09:37 written): no new change; farm entry guard working
+- Watchdogs: trader running (chunk started 08:25 after the container restart, PID 447); tracker 08:48 success; audit clean.
+- Trades since 06:33: none. Short-term $937.13 (-$62.87 since the 12-11 reset, +$3.02 today from NIO); test account $1,047.99.
+- Runners since 08:03: linked LAMPORT +407% (coin of the day 'lamport', quantum), 2INSTAR +1,183% (spin-off of the coin of the day INSTAR),
+  ABF +1,143% (Bitcoin fund, linker 0.60), catmas +1,047% (christmas); all defensible. 11 missed, no story found by the sweep (ELEKTRO, ROBO
+  Robo Pad, MULLIGAN, FCR, POOP, NAGA, Z3R0, WAVE, NYAA, BREW, NIKUMARU). Robotics names in 24h: 4 (LAMPORT linked), too few for a wave.
+- Fast replay today: theme gate +$18.14 (INSTAR +10.64, PEPEMAS +17.50, INUTILITY -10; 5 missed) vs no gate +$198.32, of which MEMEHUB
+  +$199.89 (one coin; without it -$1.57). The gate stays (owner's rule).
+- Segment rules: all four plan.json rules still QUALIFY vs the live rule (large +0.5% vs live -9.3%); their newer halves are slightly
+  negative (micro -2.4, small -3.8, mid -3.8, large -0.1). They only act on setups GATE lets through, so kept; recheck at the next cycle.
+- Crowd phases unchanged: birth 36 / 42% / -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18.
+- Operator: $849.03 (-$8.25/day; +$1.33 today). Its 5-min farm went into JUP-SOL LP + SOL short at 09:35 (net 19.3% a year, now-pace
+  38%): clears the 08:10 guard (both over the 16.5% exit line). Lead story 'anthropic' (23) -> ANT-USDC; hedged farm ANT-SOL / WBTC-SOL.
+- Books $/day: carry +4.18, spread3 +3.19, fast_switch +6.21, unhedged +13.45, trend_lp +13.86, unhedged_park +6.21, unhedged_multi +12.82.
