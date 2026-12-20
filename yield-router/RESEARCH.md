@@ -6558,3 +6558,9 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Values: operator $849.94 (-$8.30/day), carry book $1,076.04 (+$4.21/day), SOL allocator $1,006.63 vs live SOL book $737.18.
 - Pools: WBTC-SOL now nets 58.8% (a spike: f1 853 vs f24 494), SOL-USDC 57%. Both farms stay (4h hold, 24h payback).
 - Watchdog: the container restarted twice (about 22:54 and 02:40). The trader was relaunched each time from saved state with nothing lost. The tracker was dispatched by the trader at 02:07 and 03:20 (both success).
+
+## 12-20 audit 04:48 (04:48 written): clean
+- Watchdogs: trader running (restarted 04:39 after its chunk budget, $936.96); tracker last ran 04:34 (dispatched by the trader's watchdog), success.
+- audit.py: no issues. No code changed since d10b650 (audit 16:48); the 24h diff was reviewed in the 16:48, 19:48, 22:48 and 01:48 audits.
+- Last 300 events: no errors. Open: NIO (stop -15%, peak +7.5%). Tracker status.md: no errors.
+- $ impact: none.
