@@ -1,24 +1,19 @@
 {
- "t": 1797729068.8471842,
+ "t": 1797740613.7700648,
  "events": [
   {
    "topic": "Starship Flight 16",
-   "event": "SpaceX Starship Flight 16 launch and double catch attempt",
+   "event": "Starship Flight 16 launch with double catch attempt from Starbase",
    "date": "2026-12-20"
   },
   {
-   "topic": "Anthropic Nasdaq-100",
-   "event": "Anthropic joins Nasdaq-100 index",
-   "date": "2026-12-21"
-  },
-  {
    "topic": "Sarkozy Libya appeal",
-   "event": "Verdict in Sarkozy's Libya campaign funding appeal",
+   "event": "Paris court verdict in Sarkozy's Libya campaign funding appeal",
    "date": "2026-12-21"
   },
   {
-   "topic": "Harry Potter HBO",
-   "event": "HBO's Harry Potter series premieres with two episodes",
+   "topic": "Harry Potter HBO series",
+   "event": "HBO's Harry Potter and the Philosopher's Stone premieres with two episodes",
    "date": "2026-12-25"
   }
  ]
