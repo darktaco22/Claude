@@ -6730,3 +6730,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   accented logged names (Schrödinger's Cat, Kākāpō, Adélie Penguin, Zoë Bread ...) now match plain-spelled topics. Only one cut topic in all
   stored history ('timoth chalamet'), so the gain is small; it removes a false-link path. audit.py: MED on a live topic cut at an accent.
 - Trader restarted 17:27 ($947.99); the cut topic should leave at the next scan.
+- Checked at the 17:32 scan: one topic 'timothee chalamet' from all four sources (bluesky, entertainment news, google news, wikipedia;
+  before, the cut 'timoth chalamet' held 3 of them and the correct one 2), stems 'timothe' / 'chalame'; the 'timot' stem is gone; audit clean.
