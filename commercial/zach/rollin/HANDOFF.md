@@ -11,6 +11,12 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 - `slabchair.py`: candy-blue slab power chair fitted to the measured body (swangas, whitewalls, tufted seat,
   headrest TV, underglow, popped trunk with neon DEAD MAN ROLLIN' sign and speakers). `pose_legs(z)` first.
 - `qa_clip.py`: per-vertex clipping check. Every set and every shot must print `clean` before rendering.
+- `grade.py`: the 2005 filter, run on every finished frame: Pro-Mist glow, star "ting" glints on jewelry (twinkle
+  over ~14 frames; needs the jewelry mask), lifted/tinted grade, halation, edge chromatic aberration, vignette, grain.
+  Looks: `hype` (stage, street), `gold` (candy shop, slab interior), `screw` (chopped-and-screwed outro).
+  `python3 grade.py --dir FRAMES OUT --look hype --mask MASKS`.
+- `blingmask.py`: pass index 7 on all jewelry/chrome caps plus an ID Mask -> File Output node, so every render writes
+  `<name>_mask####.png` next to the beauty frame. Glints only go where this mask is white.
 - `lookdev.py`: lookdev stills + clipping report:
   `blender -b --factory-startup -P lookdev.py -- OUT 12` (`RV_ONLY=1,6` renders only those shots).
 

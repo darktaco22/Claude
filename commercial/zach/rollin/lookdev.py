@@ -74,6 +74,8 @@ area('rimL', eye + Vector((-0.8, 1.0, 0.6)), eye, 120, 0.4, (1.0, 0.25, 0.75))
 area('rimR', eye + Vector((0.9, 1.0, 0.4)), eye, 120, 0.4, (0.25, 0.55, 1.0))
 area('top', chest + Vector((0, -0.3, 1.2)), chest, 40, 0.6, (1, 1, 1))
 
+import blingmask  # noqa: E402
+blingmask.setup(sc)
 cam_d = bpy.data.cameras.new('cam')
 cam = bpy.data.objects.new('cam', cam_d)
 sc.collection.objects.link(cam)
@@ -100,6 +102,7 @@ def shot(name, loc, target, lens=50, fisheye=False, fstop=None):
     if ONLY and name.split('_')[0] not in ONLY:
         return
     sc.render.filepath = os.path.join(out, name + '.png')
+    blingmask.target(sc, out, name)
     bpy.ops.render.render(write_still=True)
 
 

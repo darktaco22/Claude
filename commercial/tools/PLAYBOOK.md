@@ -386,4 +386,8 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Clipping false positives:** the nearest-face test flagged chain links that sat *outside* the body, next to an
   inward-facing fold of the Rocketbox shirt collar. `qa_clip` now confirms with ray parity (odd crossings in 2 of 3
   directions). Self-test: a sphere inside a box is still caught.
+- **Post filter star glints need a jewelry mask.** Picking "small bright peaks" from the image alone puts rows of
+  stars along chrome rods and on white cloth. Render an Object Index mask (`rollin/blingmask.py`, pass index 7 ->
+  ID Mask -> File Output) and only glint inside it; keep them 45 px apart, max 6 per frame, and twinkle each over
+  ~14 frames (phase from a 40 px screen cell) so they pop instead of flickering. Grade is `rollin/grade.py`.
 
