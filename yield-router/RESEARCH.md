@@ -6791,3 +6791,29 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'NDTV Sports' carried it). Limited to under 10 headlines; ishowspeed 31 -> 31; its coin of the day restored from the 20:03 backup with the
   trader stopped. TikTok US was dropped by the same re-check and stays dropped (2 articles under both rules: its news faded).
 - Queued for later: the theme gate's misses today are coins with no findable story (LAMPORT, OSTR); nothing to fix in the linker.
+
+## 12-20 cycle 21:33 (21:41 written): fourth runner wave (Ethereum-on-Solana launchpads)
+- Trades since 18:33: none (last: NIO 16:46, +$10.46 total). Short-term $948.13 (-$51.87 since the 12-11 reset), 0 open; test account
+  $1,157.19 (NIO only proven, 50%). Watchdogs: trader up; tracker ran 19:52, 21:05, 21:31 (trader watchdog / schedule).
+- Fast replay today ($50 each, rolling 24h): theme gate +$17.72 vs no gate +$77.94. Not a regression: the window moved (INSTAR left; PARTY
+  -10 and BCAT -10 came in with candles; PEPEMAS entered 04:48 on the new candles, -10, instead of 03:39, +19). The no-gate edge is still
+  LAMPORT +15.39 / OSTR +10.37 (no story found) and KIN3TIQ's earlier entry (+33.63 vs +16.83). The news-rule change does not touch it.
+- Missed since 20:03: 13, mostly under $60k (FROGBOY +20,089% became a no-story coin of the day at 21:02; FEELSGOOD is a bad quote; NWB has a
+  slur, never bought). New meta: ETHCH +2,719% ('A coin on ETHCH: priced in ETH, traded on Solana, twinned on Ethereum', 20:52, missed) and
+  mETH.markets' METH +247% ('Launch a real Ethereum token ... trades on Solana paired with ETH', 21:34, linked only on the linker's 2nd draw
+  to 'ether'): the Etchy runes shape for Ethereum. Added RUNNER_WAVES 'Ethereum-on-Solana launchpad wave'; its words match 2 of 1,088 cached
+  profiles and 3 of 2,348 logged names (ETHCH, mETH.markets, Ethch.fun), 0 of 7 decoys (Ethereum Max, Wrapped Ether, Etchy ...). Off until 3
+  runners in 24h; state backfilled with ETHCH and METH (trader stopped 21:35, $948.13). Review 12-22.
+- Links checked since 20:03: SATOSHI (Saylor / quantum-keys story, real today), CHESHIRE ('The First Bitcoin Cat', Etchy rune), ESTR
+  (MicroStrategy treasury site), PN 'PixelNoise' (Musk's 392k-view 'pixel noise' post), Hatchroom (AI town), SINGULARITY, SI (Skynet), GTA,
+  ETCHY: sound.
+- Segments: the 4 plan.json rules still QUALIFY. mid: plan 'buy 20% under the peak, live rule' -0.1 (+2.9 / -3.0) vs 'trail 10%' +0.2 (+3.3 /
+  -2.9): a 0.3-point gap, no switch (churn). small: 'pullback 10%' +0.4 (+0.3 / +0.6) vs the plan's -0.5 (+1.6 / -2.7): not better in both
+  halves; no change.
+- Long-term: operator $844.68 (+$0.18 today; 5-min farm $626.78 in SOL-HYPE since 13:39, hedged farm $84.07 ANT-SOL / WBTC-SOL, SOL short zone
+  65.21 -> 60.11 untouched, parked $21.09). Carry book $1,078.89 (+$3.09 today, +4.19/day) in SOL-HYPE LP + hedge (102%). Experiments: spread3
+  $1,060.13 (+3.19/day), fast_switch $1,115.18 (+6.12), unhedged $1,245.23 (+13.02, lending), trend_lp $1,252.66 (+13.42, lending),
+  unhedged_park $1,114.18 (+6.06, ANT-SOL), unhedged_multi $1,150.62 (+12.21, lending). SOL allocator $1,013.32 vs live SOL book $739.67.
+  No Berkshire position (BRK.Bx out since 12-02). Operator holdings match the top candidates (SOL-HYPE, WBTC-SOL); no stuck cash or churn.
+- Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95 (FRESH already skips 6h+);
+  late 7 / 57% / +$11.18.

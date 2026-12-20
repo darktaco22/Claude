@@ -817,7 +817,13 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                         r'human)?\s*hands|manipulation\s*clips|human\s*motion\s*data|teleop(?:eration)?\s*data|'
                                                         r'egocentric\s*(?:video|clips?|data|manipulation)', re.I),
                  'Coins that pay people to film their hands or capture motion data to train robot foundation models (embodied AI): '
-                 'Kin3tiq, Mimic, Sixth Sense Labs')}
+                 'Kin3tiq, Mimic, Sixth Sense Labs'),
+                # cycle 12-20 21:33: launchpads that put Ethereum tokens on Solana, paired with ETH (the Etchy shape for Ethereum): ETHCH
+                # +2,719% (20:52, 'priced in ETH, traded on Solana, twinned on Ethereum', missed) and mETH.markets' METH +247% (21:34, linked
+                # only on the linker's 2nd draw, to 'ether'). Of 1,088 cached profiles only these two match; 1 of 2,868 logged names (ETHCH).
+                'Ethereum-on-Solana launchpad wave': (re.compile(r'\bethch\b|priced\s*in\s*eth\b|paired\s*with\s*eth\b|erc-?20\s*on\s*ethereum|'
+                                                                 r'ethereum\s*tokens?\s*(?:at|on)\s*solana|twinned\s*on\s*ethereum|meth\.markets', re.I),
+                 'Launchpads that put Ethereum tokens on Solana, priced in and paired with ETH (ETHCH, mETH.markets)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

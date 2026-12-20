@@ -197,6 +197,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-14 21:33: a runner the linker turns down still links to a wave that is on when its own name / site uses the wave's words (wave_member).
   Lab 12-15 02:03: second wave 'Random stranger chat wave' (TwoStrangers and its copies, DAREKATO, NEXT STRANGER; not 'Stranger Things').
   Cycle 12-20 18:33: third wave 'Robot training data wave' (Kin3tiq, Mimic, Sixth Sense Labs: get paid to film your hands for robot models).
+  Cycle 12-20 21:33: fourth wave 'Ethereum-on-Solana launchpad wave' (ETHCH, mETH.markets: Ethereum tokens priced in and paired with ETH on Solana).
   Cycle 12-19 03:33: a wave is on with >= 3 matching runners in 24h (was 12h; TwoStrangers +901% was missed with 3 in 13h).
   Lab 12-19 05:03: the sweep's news check also searches a multi-word symbol that is not the name ($TikTok US: name 2 articles, symbol 6); big Solana tickers (wif, bonk, popcat ...) are never topic acronyms.
   Lab 12-19 08:03: live_paper.repeat_name_watch logs pump.fun launches named like a runner of the last 24h (live/repeat_names.jsonl), measurement only; decide a link rule once the copies' hit rate is known (review 12-22).
