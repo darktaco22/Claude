@@ -43,7 +43,7 @@ def build():
     C.plane('fac_wall_l', 50, 9, (-12, 10, 4.5), wallm, rot=(90, 0, 90))
     C.plane('fac_wall_r', 50, 9, (12, 10, 4.5), wallm, rot=(90, 0, -90))
     C.plane('fac_wall_far', 24, 9, (0, 30, 4.5), wallm, rot=(90, 0, 180))
-    C.plane('fac_sign', 7.0, 1.5, (0, 29.9, 6.5), C.image_mat('fac_sign_m', K.T('f3_line_sign.png'), 0.6), rot=(90, 0, 180))
+    C.plane('fac_sign', 7.0, 1.5, (0, 29.9, 6.5), C.image_mat('fac_sign_m', K.T('f3_line_sign.png'), 0.6), rot=(90, 0, 0))   # faces the aisle (180 read mirrored)
     yel = C.mat('fac_yellow', (0.9, 0.7, 0.02), 0.5)
     for sx in (-1.2, 1.2):
         C.box(f'fac_line{sx}', (0.1, 34, 0.004), (sx, 12, 0.002), yel)
@@ -110,7 +110,7 @@ def build():
     C.box('booth_top', (1.6, 0.7, 0.04), (BX, BY, 0.74), C.mat('booth_white', (0.9, 0.9, 0.88), 0.5))
     for dx in (-0.7, 0.7):
         C.box(f'booth_leg{dx}', (0.03, 0.6, 0.72), (BX + dx, BY, 0.36), steel)
-    C.plane('booth_sign', 1.2, 0.4, (BX, BY + 0.6, 1.9), C.image_mat('booth_sign_m', K.T('f3_vac_sign.png'), 0.6), rot=(90, 0, 180))
+    C.plane('booth_sign', 1.2, 0.4, (BX, BY + 0.6, 1.9), C.image_mat('booth_sign_m', K.T('f3_vac_sign.png'), 0.6), rot=(90, 0, 0))   # faces Zach (180 read mirrored)
     C.cyl('booth_pole', 0.02, 1.9, (BX - 0.55, BY + 0.62, 0.95), steel)
     C.cyl('booth_pole2', 0.02, 1.9, (BX + 0.55, BY + 0.62, 0.95), steel)
     vac = C.cyl('vac_body', 0.17, 0.08, (BX, BY - 0.1, 0.8), C.mat('vac_white', (0.92, 0.92, 0.92), 0.3))

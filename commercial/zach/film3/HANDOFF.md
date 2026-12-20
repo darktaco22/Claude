@@ -28,6 +28,13 @@ f3_*.py, kit, textures or common.py changes the version. Only render a new versi
 Refused sessions keep their prompt. Once some workers finish, send each one short message asking it to start. Don't
 create new sessions for the same work.
 
+## Patch: factory signs (after version a36492e837)
+
+The booth and line signs rendered mirrored (both planes faced away from the cameras). f3_factory.py is fixed (rot 90, 0,
+0), so the repo's factory now hashes to a new version. Only a1 and a3-a7 show the signs: those frames were re-rendered
+in the parent session into `$ZW/f3w/fix_factory/` (PNG). After collect.sh, overwrite those frame numbers in
+`$ZW/f3/frames/` with the patch frames, converted to JPEG. Everything else stays version a36492e837.
+
 ## After the render
 
 1. `./collect.sh a36492e837 13`, then copy the local history/void JPEGs from `frames_jpg/a36492e837/` into

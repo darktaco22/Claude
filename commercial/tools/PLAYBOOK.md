@@ -349,3 +349,6 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   Nobody notices a missing pole for 2 s.
 - A new object's `matrix_world` is identity until `view_layer.update()`. Reading it right after creating the object
   gives (0, 0, 0): the n4 camera ended up on the floor. Compute the point from the values you placed it with.
+- Text on a `C.plane(..., rot=(90, 0, R))`: R = 0 faces -Y, R = 180 faces +Y. The image shows from both sides, but from
+  the back it reads mirrored. In film 3 the ROBO VAC sign was mirrored in every booth shot and got past the stills.
+  Read every word on screen in the stills.
