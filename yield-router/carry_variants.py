@@ -376,7 +376,11 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     sol_dn = not V['hedged'] and name != 'unhedged' and (sol_24h() or 0) < -(SOL_DROP - SOL_BAND)
     key = 'net_spike' if V.get('spike_rank') else 'net_now' if V.get('rank_now') else 'net'
     if V.get('rank_now'): C = sorted(C, key=lambda c: -c.get(key, c['net']))
-    pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
+    # audit 12-20 08:08: the books ranked on the spike hour / last hour (key net_spike / net_now) entered pools whose own net
+    # (min of the 4h and 24h pace) was already under the 'pays under 3x lending' exit line: the research farm went into JUP-SOL
+    # at 08:02 on a 1.97x spike hour (28% shown, net 14.2%) and the exit sold it at the next check, 6 min later (-$3.24, no fees).
+    # Such an entry can only pay the round trip, so a pool must also clear the exit line on its own net.
+    pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
             and not (V.get('fade') and entry_slow(c))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line
             and not (sol_dn and sol_paired(c))] \
