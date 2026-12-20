@@ -6570,3 +6570,8 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pools: HYPE-USDC / HYPE-SOL / WBTC-SOL spikes 00:44-03:50; both 5-min farms stay on SOL-USDC 5rCf (best 24h pace). 12-20 to 04:34 (SOL -1.3%): operator +$2.54, unhedged books -$11 to -$12.
 - False links 11/40, all defensible.
 - Launchpad wave (candidate since 12-19 23:03): 5 linkable sightings replayed on 5-min candles, entry 10 min after = +$2.60 on $250 (XPAD +10.62, ULTIMA -10.00, DPAD +13.99, MEMEHUB -2.00, Imagine -10.00; SHRINK, KNEL 429). Names alone show launchpad runners most days since 12-03, so the wave would never lapse and FRESH (6h) would allow real buys only in its first 6h. Not added; live/launchpad_wave_watch.json closed.
+
+## 12-20 fix 06:00 (06:01 written): plural of a common word is not a match word
+- Seen live 05:59: LOLCOIN ('Worlds First Memecoin', +1,382%) linked to 'aew worlds' via the stem 'worlds' and became a coin of the day; it was on the lead watch at 04:48 (passed every check, not rising). Root cause: theme_linker.stems skips common words but not their plurals ('world' common, 'worlds' not).
+- Fix: a word ending in 's' whose singular is common is skipped in multi-word topics. Over 1,028 trend-memory topics: 12 stems dropped; of 3,085 logged coin names only LOLCOIN matched one (true links lost: 0). '-es' / '-ies' forms would add only 'morales' (a surname), so not used.
+- State: coin of the day 'lolcoin', its topic and LOLCOIN's sweep link removed with the trader stopped (06:00, value $937.58); audit.py's common-word stem check now covers plurals. $ impact: none realized (no buy); avoids false-link buys / shadows on plural words.

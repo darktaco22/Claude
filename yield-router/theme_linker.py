@@ -102,6 +102,10 @@ def stems(topics, coin=False):
         ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(re.findall(r'[a-z0-9]+', t.lower())) == 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
+            # audit 12-20 06:03: the plural of a common word is common too: 'aew worlds' made 'worlds' a match word and linked LOLCOIN
+            # ('Worlds First Memecoin', +1,382%) to AEW Worlds End, then made it a coin of the day. Over 1,028 trend-memory topics this
+            # drops 12 stems (worlds, champions, globes, peaks, devs ...); of 3,085 logged coin names only LOLCOIN matched one.
+            if not single and w.endswith('s') and w[:-1] in common: continue
             if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
             cut = len(w) >= 6 and (w.endswith('s') if coin else True) and w[:-1] not in common
             out.setdefault(w[:-1] if cut else w, t)             # 4-5 letter words ('musk', 'pepe') match as a whole prefix

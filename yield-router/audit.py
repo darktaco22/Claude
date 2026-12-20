@@ -73,7 +73,8 @@ def short_term():
     try:                                                 # audit 12-10 22:48: a cut match word must not be a common English word
         import narrative_scan as NS2_                    # ('tripleb' -> 'triple', 'spacex' -> 'space' linked Space Cat; fixed 20:35)
         cm_ = NS2_.COMMON | NS2_.STOP
-        bad2_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] not in '=~' and k in cm_ and k != re.sub(r'[^a-z]', '', str(v))]
+        bad2_ = [f"{k}->{v}" for k, v in (S.get('fast_stems') or {}).items() if k[:1] not in '=~' and (k in cm_ or (k.endswith('s') and k[:-1] in cm_))
+                 and k != re.sub(r'[^a-z]', '', str(v))]   # audit 12-20 06:03: plurals too ('aew worlds' -> 'worlds' linked LOLCOIN)
         if bad2_: flag('MED', 'short', f"match words that are common English words (false links): {', '.join(bad2_[:5])}")
         # audit 12-18 13:48: an exact-word acronym must not spell a common word / mascot / ticker ('conquers all-time' -> '=cat'
         # linked every cat coin; fixed 13:21 in theme_linker.acronyms)
