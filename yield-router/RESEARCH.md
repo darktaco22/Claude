@@ -6622,3 +6622,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   decisions; too few to add a margin. Watching the two live ones: research farm cbBTC-USDC 10:22 (net 16.8%), operator JUP-SOL 09:35 (19.3%);
   audit.py flags either if it is sold on the lending line within 1h.
 - Last 300 events and status.md: no errors. One slow loop (93 s) at 10:18 right after the relaunch (shadow quotes catching up), none since.
+
+## 12-20 lab 11:03 (11:10 written): repeat-name watch blind to exact-name copies; fixed (measurement only)
+- Watchdogs: trader running (relaunched 11:09 for this change, $937.15, 0 open); tracker 10:01 success. No trades since 05:27 (NIO +$3.02).
+- Scoreboard: post-mortem 116 runners (31 on a topic, 20 picked, 12 passed); sweep 56 unique missed today, 16 since 08:03, 14 of them under
+  $120k with no story found. Linked since 08:03: LAMPORT, 2INSTAR, ABF, catmas, Misanthropic, BLOCKFLY, AgenC, QUOTA, e/opt; all sound.
+  Fast replay today: theme gate +$211.88 (WAVE +$178.76 on the AI wave) vs no gate +$239.63. False links 15/40, all defensible (8 are
+  coins of the day matching their own topic).
+- Checked and not changed: NYAA +1,748% quotes a 3.8M-view post from 09-24 (over the 72h post-age rule, correct). FCR +1,036% at $3.2M
+  has 8 holders (safety blocks it). Japanese / Chinese / anime names: 17 missed runners in 72h on every day; a wave would never lapse, so
+  FRESH allows only its first 6h (same reason the launchpad wave was not added at 05:03). Not added.
+- Found: the 12-19 08:03 repeat-name watch matches one distinctive word, so it never logged the repeated runners: 28 of 245 missed runners in
+  72h (11%, avg +926%, median $40k mcap) are exact full-name copies of a runner of the 24h before (A Horse Everyday x5, Two Hearts x5,
+  Clavicular Coin x4, BREAKING / Samsung / Popcat / Tetsuo Wave x3), and their words are common or non-Latin. The word rows: 919 launches
+  older than 6h (donut 94, quantum 93, trump 52 ...), 1 ran (0.1%). In the 50 min of launches kept in pump_stream.json, 2 of 794 were exact
+  copies of a recent runner, so exact copies look rare and could have a far higher hit rate; no log held that.
+- Change (kept, measurement only, no links or buys): repeat_name_watch also keeps runners' whole names (24h, max 600) and logs a launch with
+  the same whole name (exact=True, word '=name'). Harness: exact Latin and CJK copies logged, the source itself and short names not, no
+  double rows. The 12-22 repeat-name review counts exact vs word rows that became runners before any link rule.
+- Pools: SOL-USDC 1.8-1.9x 08:08-10:56 (29-34%/yr); both farms left it 07:11 on a 31% fade and the 6h fade ban kept them out. WBTC-SOL /
+  HYPE blocked by lessons. Today to 10:01: operator (all) -$4.05, fast farm -$9.48, carry +$0.90, fast_switch +$0.33, trend_lp -$9.11.

@@ -1051,6 +1051,12 @@ def _name_words(sym, name):
             and w not in ('official', 'token', 'coin', 'solana', 'pump') and not SLUR.search(w)}
 
 
+def _full_name(name):
+    """A coin's whole name, lower case and single-spaced, if it has >= 3 letters (Latin, kana or CJK) and no slur; else None."""
+    n = re.sub(r'\s+', ' ', str(name or '').strip().lower())
+    return n if len(re.findall(r'[a-z\u3040-\u30ff\u4e00-\u9fff]', n)) >= 3 and not SLUR.search(n) else None
+
+
 def repeat_name_watch(S, rows, t0):
     """Lab 12-19 08:03, MEASUREMENT ONLY (no links, no buys). 275 of 2,148 missed runners (13%) shared a distinctive name word with
     another missed runner of the 24h before (Clavicular x3 today: +1,323%, +93%, +1,470%; TwoStrangers 14, Heartbeat 12, MrBeast 8),
@@ -1058,11 +1064,20 @@ def repeat_name_watch(S, rows, t0):
     which no log holds: every pump.fun launch (pump_stream) that shares a word with a runner of the last 24h goes to
     live/repeat_names.jsonl; a later lab counts how many became runners (missed_runners.jsonl / sweep links) before any link rule."""
     RW = S.setdefault('runner_words24', {})
+    # lab 12-20 11:03: also the runner's WHOLE name. The repeated missed runners are exact full-name copies whose words are all common
+    # or non-Latin, so the word match never logged them: 72h of missed runners hold A Horse Everyday x5, Two Hearts x5, Clavicular Coin
+    # x4, BREAKING / Samsung / Popcat / Tetsuo Wave x3, OSTR / Sakura / にくまる x2 (25 mints), none in repeat_names.jsonl, while the
+    # word match logged 919 launches (donut 94, quantum 93, trump 52 ...) of which 1 ran. Measurement only, like the word rows ('exact').
+    RN = S.setdefault('runner_names24', {})
     for m, sym, name, s6 in rows:
         for w in _name_words(sym, name): RW.setdefault(w, dict(t=t0, mint=m, sym=sym, c6=round(s6 or 0)))
-    for w in [w for w, v in RW.items() if t0 - v['t'] > 24 * 3600]: del RW[w]
+        n = _full_name(name)
+        if n: RN.setdefault(n, dict(t=t0, mint=m, sym=sym, c6=round(s6 or 0)))
+    for D in (RW, RN):
+        for w in [w for w, v in D.items() if t0 - v['t'] > 24 * 3600]: del D[w]
     if len(RW) > 600:                                 # bounded: keep the newest
         S['runner_words24'] = RW = dict(sorted(RW.items(), key=lambda kv: -kv[1]['t'])[:600])
+    if len(RN) > 600: S['runner_names24'] = RN = dict(sorted(RN.items(), key=lambda kv: -kv[1]['t'])[:600])
     try:
         import pump_stream; snap = pump_stream.snapshot()
     except Exception: return
@@ -1070,8 +1085,11 @@ def repeat_name_watch(S, rows, t0):
     for m, v in snap['new'].items():
         if v['t'] <= last or v['t'] > t0: continue
         hit = sorted(w for w in _name_words(v.get('sym'), v.get('name')) if w in RW and RW[w]['mint'] != m)
-        if hit: out.append(dict(t=round(v['t']), mint=m, sym=v.get('sym'), name=v.get('name'), word=hit[0], src=RW[hit[0]]['sym'],
-                                src_mint=RW[hit[0]]['mint'], src_t=RW[hit[0]]['t'], src_c6=RW[hit[0]]['c6']))
+        n = _full_name(v.get('name')); ex = n if n and n in RN and RN[n]['mint'] != m else None
+        if hit or ex:
+            src = RN[ex] if ex else RW[hit[0]]
+            out.append(dict(t=round(v['t']), mint=m, sym=v.get('sym'), name=v.get('name'), word=hit[0] if hit else '=' + ex, exact=bool(ex),
+                            src=src['sym'], src_mint=src['mint'], src_t=src['t'], src_c6=src['c6']))
     S['repeat_last_t'] = t0
     if out:
         fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'repeat_names.jsonl')
