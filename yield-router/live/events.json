@@ -1,25 +1,25 @@
 {
- "t": 1797717377.2787044,
+ "t": 1797729068.8471842,
  "events": [
   {
-   "topic": "NFL Seahawks Eagles",
-   "event": "Seahawks vs Eagles Week 15 NFL game",
-   "date": "2026-12-19"
-  },
-  {
    "topic": "Starship Flight 16",
-   "event": "Starship Flight 16 launch and double-catch attempt",
+   "event": "SpaceX Starship Flight 16 launch and double catch attempt",
    "date": "2026-12-20"
   },
   {
    "topic": "Anthropic Nasdaq-100",
-   "event": "Anthropic joins the Nasdaq-100 index",
+   "event": "Anthropic joins Nasdaq-100 index",
    "date": "2026-12-21"
   },
   {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy Libya appeal",
+   "event": "Verdict in Sarkozy's Libya campaign funding appeal",
    "date": "2026-12-21"
+  },
+  {
+   "topic": "Harry Potter HBO",
+   "event": "HBO's Harry Potter series premieres with two episodes",
+   "date": "2026-12-25"
   }
  ]
 }
