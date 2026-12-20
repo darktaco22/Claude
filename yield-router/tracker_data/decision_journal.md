@@ -1,4 +1,4 @@
-# Decision journal (updated 12-20 00:36 UTC)
+# Decision journal (updated 12-20 00:57 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -14,16 +14,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +21.86  experiment fast_switch: ANT-USDC for 56.6h, fees so far +25.73
-- +15.71  experiment unhedged_park: ANT-SOL for 23.6h, fees so far +2.13
+- +21.86  experiment fast_switch: ANT-USDC for 57.0h, fees so far +25.73
+- +15.71  experiment unhedged_park: ANT-SOL for 24.0h, fees so far +2.13
 - +15.39  operator trades: zone short SOL
-- +7.48  experiment spread3: ANT-SOL for 193.6h, fees so far +8.68
-- +4.22  experiment spread3: SOL-HYPE for 191.6h, fees so far +4.88
-- +0.91  operator hedged: ANT-SOL for 192.6h, fees so far +1.05
-- +0.46  experiment spread3: MET-SOL for 42.6h, fees so far +1.04
-- +0.05  operator hedged: MET-SOL for 42.6h, fees so far +0.11
-- -1.75  operator attention (5 min): SOL-USDC for 12.8h, fees so far +0.62
-- -2.52  fast farm (5 min): SOL-USDC for 12.8h, fees so far +0.89
+- +7.48  experiment spread3: ANT-SOL for 194.0h, fees so far +8.68
+- +4.22  experiment spread3: SOL-HYPE for 192.0h, fees so far +4.88
+- +0.91  operator hedged: ANT-SOL for 193.0h, fees so far +1.05
+- +0.46  experiment spread3: MET-SOL for 43.0h, fees so far +1.04
+- +0.05  operator hedged: MET-SOL for 43.0h, fees so far +0.11
+- -0.70  operator attention (5 min): SOL-USDC for 13.2h, fees so far +0.63
+- -1.01  fast farm (5 min): SOL-USDC for 13.2h, fees so far +0.91
 
 ## Consistency by book (all days so far)
 
@@ -36,9 +36,9 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | 18 | +113.26 | +6.29 | 12/18 | -12.92 |
 | carry book | 18 | +75.79 | +4.21 | 13/18 | -11.16 |
 | experiment spread3 | 18 | +59.56 | +3.31 | 15/18 | -6.64 |
-| operator attention (5 min) | 16 | -56.22 | -3.51 | 9/16 | -45.03 |
+| operator attention (5 min) | 16 | -55.17 | -3.45 | 9/16 | -45.03 |
 | operator (all) | 18 | -85.55 | -4.75 | 9/18 | -39.27 |
-| fast farm (5 min) | 16 | -111.79 | -6.99 | 6/16 | -72.90 |
+| fast farm (5 min) | 16 | -110.27 | -6.89 | 6/16 | -72.90 |
 | short-term (closed trades) | 15 | -259.01 | -17.27 | 6/15 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -156,12 +156,12 @@ Return by time held: 2-8h 86x avg -0.15%, <2h 70x avg -0.26%, >8h 137x avg +1.00
 | news about the coin | 13 | 31% | -53.96 | avoid | 57 | -13.8% | 26% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 44 | -10.6% | 27% |
 | other | 46 | 37% | -94.37 | learning | 260 | -5.9% | 33% |
-| crypto / finance | 14 | 21% | -98.44 | learning | 76 | +3.2% | 32% |
+| crypto / finance | 14 | 21% | -98.44 | learning | 77 | +2.8% | 31% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
 | top 3 story | 6 | 0% | -80.86 | learning | 38 | -10.9% |
-| story #4-10 | 65 | 40% | -40.82 | learning | 139 | -10.4% |
+| story #4-10 | 65 | 40% | -40.82 | learning | 140 | -10.5% |
 | story #11+ | 8 | 38% | -19.93 | learning | 24 | -17.5% |
 
 ## Viral watch lessons (812 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
