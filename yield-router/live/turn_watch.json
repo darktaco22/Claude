@@ -1,36 +1,36 @@
 {
- "t": 1797776495,
+ "t": 1797777431,
  "market": {
   "BTC": {
-   "px": 46508.0,
-   "prev": 47237.0,
+   "px": 46269.0,
+   "prev": 47356.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0946,
+   "vs_support": 0.089,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1539.4,
-   "prev": 1562.5,
-   "funding": 7.8
+   "px": 1530.1,
+   "prev": 1562.9,
+   "funding": 3.72
   },
   "SOL": {
-   "px": 60.459,
-   "prev": 60.324,
+   "px": 60.14,
+   "prev": 60.346,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1579,
+   "vs_support": 0.1518,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.935
+  "mvrv": 0.93
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.935 (BTC $46,508 vs realized $49,767)"
+   "MVRV 0.930 (BTC $46,269 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.46 vs support $52.21 (+15.8%)"
+   "SOL $60.14 vs support $52.21 (+15.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,508.00 vs support $42,489.00 (+9.5%)"
+   "BTC $46,269.00 vs support $42,489.00 (+8.9%)"
   ]
  },
  "news": {
@@ -59,37 +59,17 @@
    "google news: Inflation is supposed to cool in 2027, but the flare-up risks are just around the corner"
   ],
   "Capitulation": [
-   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts",
-   "google news: Bitcoin after the ECB: how to read liquidations, ETFs and rates"
+   "google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin Fear, Ethereum\u2019s Rebound and the Altcoin That Standard Chartered Thinks Could Explode: This Week in Crypto",
-   "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?"
+   "google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?",
+   "google news: When Will Bitcoin Price Recover? Four Previous Bear Markets Offer Clues"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797214538,
-   "mvrv": 0.93,
-   "btc": 47359.0,
-   "sol": 57.181,
-   "fund_btc": -13.15,
-   "fund_sol": 4.18,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797215445,
    "mvrv": 0.936,
@@ -5319,6 +5299,23 @@
     "Inflation cooling": 1,
     "Capitulation": 2,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797777431,
+   "mvrv": 0.93,
+   "btc": 46269.0,
+   "sol": 60.14,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
