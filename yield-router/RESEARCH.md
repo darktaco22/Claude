@@ -6719,3 +6719,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   rule would add almost nothing; Two Hearts x6 ran but its original was never linked either.
 - Pools: market-wide spikes from 13:11 continued; the operator's 5-min farm holds the top one (SOL-HYPE 83-105%/yr) but lost $8.7 to the 2%
   SOL / HYPE drop. False links 14/40, all named after their story.
+
+## 12-20 fix 17:28 (17:28 written): accented letters folded before topic and name matching
+- Found after lab 17:03: coin of the day 'camelet' had the theme 'timoth chalamet'. narrative_scan.phrases splits words on [A-Za-z], so
+  'Timothée Chalamet' (Wikipedia, Bluesky, entertainment news) became 'timoth chalamet', next to the correct 'timothee chalamet' from Google
+  News. Its stem 'timot' would link any 'Timothy' coin; CAMELET ('Timothée Camelet') linked only because theme_of cut its name the same way.
+- Fix: theme_linker.fold (accented Latin -> plain; kana / CJK / emoji untouched) at the start of phrases(), in stems() (keys unchanged)
+  and in theme_of(). Test: today's 155 topics x 2,249 logged coin names, 0 links change; stored accented topics ('roberto martínez', 'arda
+  güler', 'geneviève bujold') no longer give fragments ('mart' matched Marvin The Martian and JAIL MARTIN SHKRELI in the old code); the 10
+  accented logged names (Schrödinger's Cat, Kākāpō, Adélie Penguin, Zoë Bread ...) now match plain-spelled topics. Only one cut topic in all
+  stored history ('timoth chalamet'), so the gain is small; it removes a false-link path. audit.py: MED on a live topic cut at an accent.
+- Trader restarted 17:27 ($947.99); the cut topic should leave at the next scan.

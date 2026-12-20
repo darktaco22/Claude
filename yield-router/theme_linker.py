@@ -10,7 +10,7 @@ Results are cached per coin for 6 hours. If the CLI is unavailable (e.g. on GitH
 the word/stem matching still applies.
   python3 theme_linker.py <mint> [...]     -> profiles + links against the current topics
 """
-import json, os, re, subprocess, time, html, hashlib, threading
+import json, os, re, subprocess, time, html, hashlib, threading, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, 'live', 'theme_links.json')
 MODEL = os.environ.get('LINK_MODEL', 'claude-haiku-5-5')
@@ -58,6 +58,21 @@ def chains(topics):
     return out
 
 
+_FOLD = {'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'ß': 'ss', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE', 'đ': 'd', 'Đ': 'D', 'ı': 'i',
+         'þ': 'th', 'Þ': 'Th', 'ð': 'd', 'Ð': 'D'}
+
+
+def fold(s):
+    """Accented Latin letters as plain ones ('Timothée' -> 'Timothee', 'Schrödinger' -> 'Schrodinger', 'Kākāpō' -> 'Kakapo');
+    kana, CJK, emoji and everything else untouched. 12-20 17:30: the [A-Za-z] word patterns cut accented words, so Wikipedia's
+    'Timothée Chalamet' became the topic 'timoth chalamet' (stem 'timot', which any 'Timothy' coin would match) and a coin named
+    'Pokémon' had no 4-letter word to match 'pokemon' on."""
+    s = str(s or '')
+    if s.isascii(): return s
+    return ''.join((_FOLD.get(ch) or ''.join(c for c in unicodedata.normalize('NFKD', ch) if not unicodedata.combining(c)) or ch)
+                   if '\u00c0' <= ch <= '\u024f' or '\u1e00' <= ch <= '\u1eff' else ch for ch in s)
+
+
 def acronyms(topics):
     """Initials of 3+ word names: 'grand theft auto' -> 'gta' (coins use them: GTA, GTA6, GTAVI)."""
     # 12-18 13:19: words are split on spaces only (a hyphenated word is one word, a possessive 's is dropped) and an acronym that
@@ -96,12 +111,13 @@ def stems(topics, coin=False):
         import narrative_scan as N; common = N.COMMON | N.STOP
     except Exception: common = set()
     out = {}
+    topics = list(topics); F = {t: fold(t) for t in topics}; back = {v: k for k, v in F.items()}   # 12-20 17:30: accents folded
     for t in topics:
         # audit 12-19 07:48: 'one word' means one word after punctuation splits: coin of the day 'three.ws' made 'three' a match word
         # (any 'Three ...' coin would link); 'counter-strike', 'post-quantum', 'trump-linked' had the same gap. The whole phrase still matches.
         # cycle 12-20 12:33: a hashtag with a digit inside is one token but several words: x trend '#True5GxTeeTeeGraduation' made
         # 'true' a match word (audit MED 12:12, no link yet). Over 1,068 trend-memory topics only that stem drops; 0 of 1,790 coin names hit it.
-        ws = re.findall(r'[a-z]{4,}', t.lower()); single = len(re.findall(r'[a-z0-9]+', t.lower())) == 1 and len(ws) <= 1
+        ws = re.findall(r'[a-z]{4,}', F[t].lower()); single = len(re.findall(r'[a-z0-9]+', F[t].lower())) == 1 and len(ws) <= 1
         for w in ws:
             if w in STOP4 or w in GENERIC or (w in common and not single): continue   # a one-word topic already earned its place
             # audit 12-20 06:03: the plural of a common word is common too: 'aew worlds' made 'worlds' a match word and linked LOLCOIN
@@ -111,20 +127,21 @@ def stems(topics, coin=False):
             if not single and (w in FIRST_NAMES or w in MASCOTS): continue             # lab 12-09: 'jimmy' of 'jimmy kimmel'; audit 12-10: 'pepe' of 'quantum pepe'
             cut = len(w) >= 6 and (w.endswith('s') if coin else True) and w[:-1] not in common
             out.setdefault(w[:-1] if cut else w, t)             # 4-5 letter words ('musk', 'pepe') match as a whole prefix
-    for a, t in acronyms(topics).items():
-        out.setdefault('=' + a, t)                                # '=' marks an exact-word match
+    for a, t in acronyms([F[t] for t in topics]).items():
+        out.setdefault('=' + a, back.get(t, t))                   # '=' marks an exact-word match
     for t in topics:                                              # lab 12-09 11:03: a multi-word topic's whole phrase always matches
-        ph = ' '.join(re.findall(r'[a-z0-9]+', t.lower()))
+        ph = ' '.join(re.findall(r'[a-z0-9]+', F[t].lower()))
         if ' ' in ph and len(ph) >= 6: out.setdefault('~' + ph, t)
     for t in topics:                                              # cycle 12-09 15:33: a numbered title ('gta 6') matches its acronym exactly
-        m = re.fullmatch(r'([a-z]{3,5}) [0-9]{1,2}', t.lower().strip())   # ('$GTA6 Coin', 'GTAVI', 'GTA' -> 'gta 6')
+        m = re.fullmatch(r'([a-z]{3,5}) [0-9]{1,2}', F[t].lower().strip())   # ('$GTA6 Coin', 'GTAVI', 'GTA' -> 'gta 6')
         if m: out.setdefault('=' + m.group(1), t)
     for t in topics:                                              # cycle 12-08 18:33: code-like topics ('401k') match the exact word
-        for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', t.lower()): out.setdefault('=' + w, t)
+        for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', F[t].lower()): out.setdefault('=' + w, t)
     return out
 
 
 def theme_of(name, sym, st):
+    name, sym = fold(name), fold(sym)                    # 12-20 17:30: 'Timothée Camelet' -> 'timothee', 'Schrödinger' -> 'schrodinger'
     raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
     exact = {re.sub(r'[0-9]+$', '', w) for w in raw} | {re.sub(r'(vi|v|6)$', '', w) for w in raw if len(w) > 3} | set(re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z])', f'{name} {sym}'.lower()))   # lab 12-08 23:03: '401K9' (401k + K9 dog pun)
     words = [w for w in re.findall(r'[a-z]{4,}', f'{name} {sym}'.lower())]

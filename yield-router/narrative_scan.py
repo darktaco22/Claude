@@ -76,6 +76,7 @@ def sequels(text):
 
 def phrases(text):
     """Capitalized words and 2-word names from a headline/post, lowercased; numbers and stopwords dropped."""
+    from theme_linker import fold; text = fold(text)    # 12-20 17:30: 'Timothée Chalamet' was cut to the topic 'timoth chalamet'
     out = []
     ms = list(re.finditer(r"[A-Za-z][A-Za-z0-9'\-]{2,}", text)); words = [m.group() for m in ms]
     caps = [w for w in words if w[0].isupper() and w.lower() not in STOP]

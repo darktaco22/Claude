@@ -82,6 +82,16 @@ def short_term():
                  and (k[1:] in cm_ or k[1:] in TL_.MASCOTS or k[1:] in getattr(TL_, 'TICKER_WORDS', set()))]
         if bad3_: flag('MED', 'short', f"topic acronyms that spell common words (false links): {', '.join(bad3_[:5])}")
     except Exception: pass
+    try:                                                 # audit 12-20 17:30: a topic must not be an accented name cut at the accent
+        import theme_linker as TL4_                      # ('Timothée Chalamet' -> 'timoth chalamet', stem 'timot'; fixed in phrases())
+        cut_ = []
+        for x in S.get('topics40') or []:
+            ex_ = str(x.get('example') or '')
+            if ex_.isascii() or ex_ == TL4_.fold(ex_): continue
+            fw_ = set(re.findall(r'[a-z0-9]+', TL4_.fold(ex_).lower()))
+            if any(w not in fw_ for w in re.findall(r'[a-z0-9]+', str(x.get('topic') or '').lower())): cut_.append(x.get('topic'))
+        if cut_: flag('MED', 'short', f"topics cut at an accented letter (stems match the wrong coins): {', '.join(map(str, cut_[:5]))}")
+    except Exception: pass
     if str(S.get('market') or '').startswith('market check failed') and NOW - S.get('last_scan', 0) < 3600:
         flag('MED', 'short', f"{S['market'][:80]} (12-18: a bad candle reply was cached for 6h)")   # audit 12-18 13:48
     try:                                                 # audit 12-10 19:48: story memory must hold only posts <= 7 days old (a 6-year-old Elon post
