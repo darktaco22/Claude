@@ -1,21 +1,8 @@
 {
 "t0": 1797254438.9938788,
 "capital": 1000.0,
-"cash": 858.5606690000003,
-"positions": {
-"7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": {
-"sym": "NIO",
-"setup": "NIO (SOL-down coin)",
-"t": 1797775263.8815126,
-"usd": 261.995,
-"usd0": 523.99,
-"units": 439396.9052315,
-"entry": 0.0005962604580975956,
-"realized": 72.56905400000001,
-"mark": 317.5836932919337,
-"px": 0.0007227718026930845
-}
-},
+"cash": 1157.1872850000004,
+"positions": {},
 "trades": [
 {
 "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
@@ -52,6 +39,18 @@
 "reason": "time limit 12h",
 "hours": 12.0,
 "px_in": 0.0006117766997172687
+},
+{
+"mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+"sym": "NIO",
+"setup": "NIO (SOL-down coin)",
+"t_in": 1797775263.8815126,
+"t_out": 1797785172.980935,
+"usd0": 523.99,
+"pnl": 109.2,
+"reason": "trailing stop +16%",
+"hours": 2.75,
+"px_in": 0.0005962604580975956
 }
 ],
 "events": [
@@ -64,7 +63,8 @@
 "12-19 17:27 test account bought NIO $514 (50% of $1,027) at 0.000611777, impact 0.26% - NIO (SOL-down coin)",
 "12-20 05:27 test account sold all NIO (time limit 12h): $534.32 back, P&L $+20.61; value $1,047.99",
 "12-20 14:01 test account bought NIO $524 (50% of $1,048) at 0.00059626, impact 0.00% - NIO (SOL-down coin)",
-"12-20 15:53 test account sold 50% NIO (+29% first target): $334.61 back, P&L $+72.62; value $1,194.95"
+"12-20 15:53 test account sold 50% NIO (+29% first target): $334.61 back, P&L $+72.62; value $1,194.95",
+"12-20 16:46 test account sold all NIO (trailing stop +16%): $298.63 back, P&L $+36.63; value $1,157.19"
 ],
 "setups": {
 "narrative": {
