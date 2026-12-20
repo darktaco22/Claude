@@ -6509,7 +6509,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 12-20 daily review 01:24 (01:25 written): clean; what worked = unhedged multi-pool books; no rule change
 - Runs: live_paper up (chunk relaunched 00:45 on exit 3; the container restart at 22:54 was recovered). 23 tracker runs in 24h, all success. audit.py clean; 0 error lines in the trader's output.
 - Decisions 12-19: best trend_lp ANT-SOL +$94.27 (12h hold, mostly ANT price on the Anthropic story; fees $4.49), unhedged_multi SOL-HYPE +$17.31, NVDA-USDC +$13.21, MET-SOL +$9.64. Worst: unhedged_multi WBTC-SOL -$6.34 / HYPE-SOL -$5.30 (day profit lock), fast farm HYPE-SOL hedged -$4.71, NIO -$4.58 (12h limit). Details in live/what_worked.md.
-- Trend finder 12-19: 124 unique runners missed and about 120 linked by the sweep. 113 of the missed were under $250k. The 11 bigger ones:
+- Trend finder 12-19: 124 unique runners missed. Linked by the sweep: 94 from 15:33 to 00:33 (cycle counts 25 + 35 + 34; earlier hours not counted). 113 of the missed were under $250k. The 11 bigger ones:
   - GTFS: +3,494% at a claimed $31.7M; a 12-18 copy claimed $426M, so the market cap looks fake.
   - GORF +918% $2.6M: no profile.
   - SNIBBU, MEMEHUB, NYAN, SNDK, BAGSPAY, hCAT, STEVE, Malfoid, POPCAT (a bags.fm copy).
