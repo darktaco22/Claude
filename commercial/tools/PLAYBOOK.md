@@ -347,3 +347,5 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   normal and leaves the facing alone.
 - Set dressing in the way of one shot (a tent leg on the pan line): hide it with `key_vis` for that shot's frames only.
   Nobody notices a missing pole for 2 s.
+- A new object's `matrix_world` is identity until `view_layer.update()`. Reading it right after creating the object
+  gives (0, 0, 0): the n4 camera ended up on the floor. Compute the point from the values you placed it with.

@@ -77,7 +77,7 @@ def build():
     d = arm_b - arm_a
     a1 = C.cyl('trk_arm', 0.014, d.length, (arm_a + arm_b) / 2, C.mat('trk_armm', (0.3, 0.3, 0.32), 0.3, metal=1), verts=12)
     a1.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
-    redeye = reye.matrix_world.translation.copy()
+    redeye = sc + Vector((0, 0.016, -0.165))    # (matrix_world of a fresh object is identity until a view-layer update)
     # a little shelf under the screen for the tumbleweed's run (n4)
     # (lower than the bar: at bar height the tumbleweed rolled straight through the n4 lens)
     C.box('trk_shelf', (0.6, 0.18, 0.02), sc + Vector((0, 0.04, -0.3)), C.mat('nook_wood', (0.45, 0.3, 0.18), 0.5))

@@ -205,14 +205,14 @@ def build():
                  C.cyl('soda_straw', 0.006, 0.2, (0.01, 0.0, 0.3), C.mat('soda_straw', (0.95, 0.85, 0.1), 0.3), rot=(0, 10, 0), verts=8)):
         part.parent = cup
     for k in range(3):
-        K.puffs(f'r5_dust{k}', (2.4 - k * 0.5, 0.2 + k * 0.5, 0.1), r['r5']['f0'] + k * 8, r['r5']['f1'], n=8,
-                color=(0.55, 0.45, 0.35), spread=0.8, rise=0.5, size=(0.1, 0.35), seed=30 + k, alpha=0.5)
+        K.puffs(f'r5_dust{k}', (2.4 - k * 0.5, 0.2 + k * 0.5, 0.1), r['r5']['f0'] + k * 8, r['r5']['f1'] - 18, n=8,
+                color=(0.33, 0.26, 0.19), spread=0.8, rise=0.5, size=(0.1, 0.35), seed=30 + k, alpha=0.5)
     # the demo: a drill robot over a dentist chair in the tent; the guy in the chair screams and bolts (r4)
     D = Vector((0.75, 2.55, 0))
     C.box('demo_base', (0.5, 0.6, 0.35), D + Vector((0, 0, 0.17)), C.mat('demo_white', (0.45, 0.46, 0.48), 0.3))
     C.box('demo_seat', (0.55, 0.6, 0.12), D + Vector((0, 0, 0.5)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), bevel=0.04)
     C.box('demo_back', (0.55, 0.12, 0.75), D + Vector((0, 0.38, 0.85)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), rot=(-25, 0, 0), bevel=0.04)
-    tur, dtip = K.robot_arm('demo_robot', (D.x + 1.15, D.y + 0.35, 0.0), 250, color=(0.85, 0.85, 0.88))
+    tur, dtip = K.robot_arm('demo_robot', (D.x + 1.15, D.y + 0.35, 0.0), 250, color=(0.5, 0.5, 0.53))   # white blew out in the headlights
     sh_ = bpy.data.objects['demo_robot_shoulder']
     a0 = r['r4']['f0']
     K.keys(sh_, 'rotation_euler', [(1, (math.radians(-25), 0, 0)), (a0, (math.radians(-25), 0, 0)), (a0 + 14, (math.radians(-38), 0, 0))])

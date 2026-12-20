@@ -17,7 +17,7 @@ def build():
     t = sh['t1']
     C.plane('st_floor', 12, 10, (0, 0, 0), C.mat('st_floor', (0.06, 0.05, 0.05), 0.15))
     C.plane('st_backdrop', 9, 4, (0, 3.2, 2.0), C.image_mat('st_sky_m', K.T('f3_skyline.png'), 1.1), rot=(90, 0, 180))
-    C.plane('st_tonight', 2.2, 0.47, (-2.0, 3.1, 3.2), C.image_mat('st_tonight_m', K.T('f3_tonight.png'), 1.6), rot=(90, 0, 180))
+    C.plane('st_tonight', 2.2, 0.47, (-2.0, 3.1, 3.2), C.image_mat('st_tonight_m', K.T('f3_tonight.png'), 1.6), rot=(90, 0, 0))   # faces the camera (180 read mirrored)
     wood = C.mat('st_desk', (0.28, 0.12, 0.05), 0.25, coat=0.8)
     C.box('st_desk', (2.0, 0.8, 0.75), (0.3, 0.6, 0.375), wood, bevel=0.03)
     C.box('st_desktop', (2.1, 0.9, 0.05), (0.3, 0.6, 0.775), C.mat('st_top', (0.08, 0.05, 0.04), 0.15, coat=1.0))
@@ -31,7 +31,8 @@ def build():
     C.box('st_mon_body', (0.26, 0.03, 0.42), (0, 0.016, 0), C.mat('st_black', (0.02, 0.02, 0.02), 0.3), bevel=0.01).parent = mon
     C.plane('st_mon_scr', 0.23, 0.4, (0, -0.001, 0), C.image_mat('st_feed_m', feed, 1.4), rot=(90, 0, 0)).parent = mon
     C.cyl('st_mon_stand', 0.012, 0.15, (0, 0.03, -0.27), C.mat('st_black', (0.02, 0.02, 0.02), 0.3)).parent = mon
-    mon.location = (-0.35, 0.45, 1.08)
+    mon.location = (-0.35, 0.45, 1.13)
+    mon.scale = (1.5, 1.5, 1.5)                          # big enough to read his stream on it
     mon.rotation_euler = (0, 0, math.radians(60))       # the screen faces between the host and the camera (front right)
     mug = C.cyl('st_mug', 0.045, 0.11, (0, 0, 0), C.mat('st_mug_m', (0.9, 0.9, 0.88), 0.3))
     host = C.person('Male_Adult_16', 'host')
