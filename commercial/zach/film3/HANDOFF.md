@@ -43,3 +43,23 @@ in the parent session into `$ZW/f3w/fix_factory/` (PNG). After collect.sh, overw
 3. QC: caption placement on real frames, each join, the levels (narration about 6 dB over the effects). Report the mix
    as unlistened.
 4. Deliver with SendUserFile. Never put frames_jpg on the working branch.
+
+## Clean cut (no cursing)
+
+The user asked for a second version with no cursing. The picture and timing stay the same; only four narration lines and
+the x4 speech bubble change:
+
+| line | original | clean |
+|---|---|---|
+| r5 | "Fuck it. Drill me." | "Forget it. Drill me." |
+| f2 | "...getting his ass kicked." | "...getting his butt kicked." |
+| h5 | "With his fucking thoughts." | "With his actual thoughts." |
+| k4 | "Holy shit." (bubble HOLY SHIT) | "Holy cow." (bubble HOLY COW) |
+
+1. `python3 clean_vo.py $ZW/kokoro $ZW/vo3 $ZW/vo3_clean` re-voices those four lines and drops each one into its
+   original slot of vo.wav, so every shot keeps its timing.
+2. Generate the bubble (gfx3.py writes `f3_bubble_clean.png`). Then build the launch set with `F3_CLEAN=1` to
+   `$ZW/f3w/set_launch_clean.blend` and render frames 2736-2785 (where the bubble is up in x4) into
+   `$ZW/f3w/fix_clean/`.
+3. Copy `$ZW/f3/frames` to `$ZW/f3/frames_clean` and overwrite 2736-2785 with the clean frames (JPEG).
+4. `VO_DIR=$ZW/vo3_clean FRAMES_DIR=$ZW/f3/frames_clean python3 post3.py zach_film3_clean.mp4`

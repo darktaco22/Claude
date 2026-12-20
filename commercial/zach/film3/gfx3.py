@@ -271,8 +271,9 @@ def counters():
         save(counter(n), f'f3_count_{i}.png')
 
 
-def bubble():
-    """Comic speech bubble for the Holy shit beat (white, black outline, tail at bottom left)."""
+def bubble(text='HOLY SHIT', fname='f3_bubble.png'):
+    """Comic speech bubble for the Holy shit beat (white, black outline, tail at bottom left).
+    The clean cut (no cursing) uses 'HOLY COW' in f3_bubble_clean.png."""
     W, H = 1000, 640
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -280,8 +281,8 @@ def bubble():
     d.polygon([(220, 380), (120, 620), (400, 420)], fill=(0, 0, 0, 255))
     d.ellipse((46, 46, W - 46, 454), fill=(255, 255, 255, 255))
     d.polygon([(236, 400), (146, 578), (380, 420)], fill=(255, 255, 255, 255))
-    ct(d, (W / 2, 245), 'HOLY SHIT', F('Anton-Regular.ttf', 170), (15, 15, 15))
-    save(im, 'f3_bubble.png')
+    ct(d, (W / 2, 245), text, F('Anton-Regular.ttf', 170), (15, 15, 15))
+    save(im, fname)
 
 
 def coin_face():
@@ -458,6 +459,7 @@ if __name__ == '__main__':
     stream_ui()
     counters()
     bubble()
+    bubble('HOLY COW', 'f3_bubble_clean.png')
     coin_face()
     late_night()
     blueprint()

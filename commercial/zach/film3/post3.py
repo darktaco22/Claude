@@ -26,7 +26,8 @@ args = sys.argv[1:]
 out = args[-1] if args else '/tmp/f3.mp4'
 f_from = int(args[args.index('--from') + 1]) if '--from' in args else 1
 f_to = int(args[args.index('--to') + 1]) if '--to' in args else edl.N_FRAMES
-VO = json.load(open(f'{ZW}/vo3/vo.json'))
+VO_DIR = os.environ.get('VO_DIR', f'{ZW}/vo3')     # clean cut: VO_DIR=$ZW/vo3_clean
+VO = json.load(open(f'{VO_DIR}/vo.json'))
 SHOT = {s['id']: s for s in edl.SHOTS}
 
 
@@ -81,7 +82,7 @@ def caption_at(t):
 
 
 CAP_SIZE = 74                     # smaller than film 2's 92: the picture carries the joke
-EMPH = {'fuck', 'fucking', 'holy', 'shit', 'history', 'cyborg', 'ass', '$80,000', '#22', 'yes', 'vacuum', 'thoughts',
+EMPH = {'fuck', 'fucking', 'holy', 'shit', 'cow', 'butt', 'forget', 'actual', 'history', 'cyborg', 'ass', '$80,000', '#22', 'yes', 'vacuum', 'thoughts',
         'firmware', 'robot', 'no'}
 
 
@@ -386,7 +387,7 @@ def frame_image(f):
 
 # ---------------------------------------------------------------- sound: narration + effects, unlistened
 def audio(path):
-    with wave.open(f'{ZW}/vo3/vo.wav') as w:
+    with wave.open(f'{VO_DIR}/vo.wav') as w:
         sr = w.getframerate()
         vo = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
         if w.getnchannels() == 2:

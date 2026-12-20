@@ -209,7 +209,8 @@ def tumbleweed(name, path, f0, f1, r=0.12):
 
 def bubble(name, loc, width, face_dir, path=None, emit=0.6):
     """Speech-bubble billboard (comic) facing direction face_dir (a world vector toward the camera)."""
-    path = path or T('f3_bubble.png')
+    # F3_CLEAN=1 builds the no-cursing cut (HOLY COW)
+    path = path or T('f3_bubble_clean.png' if os.environ.get('F3_CLEAN') else 'f3_bubble.png')
     o = C.plane(name, width, width * 0.64, loc, alpha_img(f'{name}_m', path, emit=emit))
     fd = Vector(face_dir).normalized()
     o.rotation_euler = fd.to_track_quat('Z', 'Y').to_euler()
