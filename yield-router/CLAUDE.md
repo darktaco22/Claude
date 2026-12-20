@@ -203,6 +203,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-20 11:03: it also logs exact full-name copies (exact=True, word '=name'; Latin, kana or CJK): the repeated missed runners (A Horse Everyday x5, Two Hearts x5) have only common words.
   Cycle 12-19 12:33: an outcry name left with one short word ('Justice for Quinn') links on its own harm-word story (live_paper._outcry_story: >= 8 headlines, 5 outlets, one shared word in 75%).
   Lab 12-19 14:03: company legal names (Corporation, Inc, Ltd, Holdings ...) skip the full-name text path and filing / options-chain pages are spam (STARBUCKS false link); NEWS_V 12.
+  Audit 12-20 19:48: legal / news-event words (verdict, conviction, arrested ...; theme_linker.EVENT_WORDS) never match alone in a multi-word topic ('Netanyahu Trial' had linked to 'sarkozy appeal verdict').
+  Lab 12-20 20:03: news_hits for names under 10 headlines needs the shared story word from >= 2 outlets (NEWS_OUTLETS; 'Honey Badger' linked on one outlet's repeats); NEWS_V 13.
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
