@@ -1,14 +1,14 @@
 {
- "t": 1797762732.459515,
+ "t": 1797773866.3043365,
  "events": [
   {
    "topic": "Starship Flight 16",
-   "event": "SpaceX Starship Flight 16 launch with booster double catch attempt",
+   "event": "SpaceX Starship Flight 16 double-catch test launch from Starbase",
    "date": "2026-12-20"
   },
   {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy's Libya funding appeal",
+   "event": "Paris court verdict in Sarkozy's appeal over Libya funding",
    "date": "2026-12-21"
   },
   {
@@ -17,8 +17,8 @@
    "date": "2026-12-21"
   },
   {
-   "topic": "Harry Potter HBO series",
-   "event": "First two episodes of HBO's Harry Potter series arrive",
+   "topic": "Harry Potter HBO",
+   "event": "HBO's Harry Potter series premieres two episodes on Christmas Day",
    "date": "2026-12-25"
   }
  ]
