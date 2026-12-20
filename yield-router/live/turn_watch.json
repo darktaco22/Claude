@@ -1,56 +1,15 @@
 {
- "t": 1797770887,
+ "t": 1797771813,
  "market": {
-  "BTC": {
-   "px": 46485.0,
-   "prev": 47119.0,
-   "funding": 0.61,
-   "support": 42489.0,
-   "vs_support": 0.094,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1553.7,
-   "prev": 1559.1,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 59.946,
-   "prev": 60.181,
-   "funding": 10.95,
-   "support": 52.214,
-   "vs_support": 0.1481,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 13,
   "realized": 49767,
-  "realized_date": "2026-12-19",
-  "mvrv": 0.934
+  "realized_date": "2026-12-19"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.934 (BTC $46,485 vs realized $49,767)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +0.6%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 13"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.95 vs support $52.21 (+14.8%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $46,485.00 vs support $42,489.00 (+9.4%)"
   ]
  },
  "news": {
@@ -68,25 +27,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797208945,
-   "mvrv": 0.937,
-   "btc": 47712.0,
-   "sol": 57.58,
-   "fund_btc": 7.07,
-   "fund_sol": 7.67,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797209859,
    "mvrv": 0.937,
@@ -5323,6 +5263,21 @@
    "on": [
     "BTC under its realized price (MVRV < 1)"
    ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797771813,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 13,
+   "on": [],
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
