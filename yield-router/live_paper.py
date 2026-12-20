@@ -635,7 +635,8 @@ _SWEEP_LINK = {}
 SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
 
 
-NEWS_V = 12  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped; 11: 12-12 01:48 names of only everyday words = strict; 12: lab 12-19 14:03 company names skip the full-name text path, filing pages are spam)
+NEWS_OUTLETS = 2   # lab 12-20 20:03: the shared story word must be in headlines (without the outlet) from >= 2 outlets
+NEWS_V = 13  # version of the news_hits rules; bump when they tighten so links saved under older rules are dropped (6: 12-10 20:45 CT_LINGO; 7: 23:03 news surge; 8: 12-11 00:33 one everyday word = strict; 9: 01:48 name words never the shared story; 10: 12-11 06:33 memorial / outrage prefixes stripped; 11: 12-12 01:48 names of only everyday words = strict; 12: lab 12-19 14:03 company names skip the full-name text path, filing pages are spam; 13: lab 12-20 20:03 the shared story spans >= 2 outlets)
 # (3 = cycle 12-08 15:40: everyday-word names get no news link; 'Memes Into Money' kept its 15:28 link for 6h because this was not bumped;
 #  4 = lab 12-08 17:03: no link when the headlines name something longer, 'Honey Badger Silver'; Box Office Mojo pages)
 def _sweep_ok(S):
@@ -1412,7 +1413,24 @@ def news_hits(name, hours=72, strict=False):
             # multi-word names: 'cyber attack' (ca) matched 28 unrelated hacks (a Greek tax site...); a phrase that is always in the news is no story
             cnt = collections.Counter(w for t in fresh for w in set(re.findall(r'[a-z]{4,}', re.sub(r'<[^>]+>', ' ', t.lower())))
                                       if w != q and w not in q.split() and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years'))
-            top = cnt.most_common(1)[0][1] if cnt else 0
+            outlet_ = lambda t: t.rsplit(' - ', 1)[-1].strip().lower() if ' - ' in t else t
+            # lab 12-20 20:03: the shared story must come from >= NEWS_OUTLETS outlets: 'Honey Badger' (an Etchy runes coin) linked on 5
+            # headlines whose only shared words ('fior', 'data', 'acquires') were 2 copies of one Briefs Finance item; the rest were a
+            # trademark ruling and miner stock pages (7 such links in the log). One outlet repeating its own item is one article.
+            # A 3-letter acronym in capitals ('GTA' 6) is a story word too, for this check only (Rockstar Games' GTA 6 headlines share no
+            # 4-letter word across outlets; before, the outlet name 'GameGPU' x2 carried it)
+            def words_of(t):
+                b = re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0]
+                ws = set(re.findall(r'[a-z]{4,}', b.lower()))
+                if sum(c.isupper() for c in b) < 0.5 * max(1, sum(c.isalpha() for c in b)):   # not an ALL-CAPS headline
+                    ws |= {a.lower() for a in re.findall(r'(?<![A-Za-z0-9])[A-Z]{3}(?![A-Za-z])', b)} - {'the', 'and', 'for', 'new', 'top', 'how', 'why', 'who', 'all', 'you', 'not', 'but', 'its', 'was', 'are', 'has'}
+                return {w for w in ws if w != q and w not in q.split() and w not in STORY_SKIP and w not in ('news', 'says', 'said', 'what', 'more', 'than', 'year', 'years')}
+            words_ = [(outlet_(t), words_of(t)) for t in fresh]
+            cnt2 = collections.Counter(w for _, ws in words_ for w in ws)
+            top = max([n for w, n in cnt2.most_common(12) if len({o for o, ws in words_ if w in ws}) >= NEWS_OUTLETS] or [0])
+            if len(fresh) >= 10: top = cnt.most_common(1)[0][1] if cnt else 0   # a name in 10+ headlines is covered news itself: the
+            # outlet rule is for small sets, where one outlet's repeats fake a story ('ishowspeed': 31 headlines, Japan / Hong Kong / Ronaldo
+            # stories, none in 30%; lost its link under the outlet rule at 20:18, restored)
             if top < max(2, 0.3 * len(fresh)): fresh = []
             elif strict:                             # lab 12-09 08:03: one dominant story, counted on the headline without its outlet
                 body = [re.sub(r'<[^>]+>', ' ', t).rsplit(' - ', 1)[0].lower() for t in fresh]

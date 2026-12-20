@@ -6771,3 +6771,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'Sarkozy Coin' -> still Sarkozy, one-word topic 'verdict' keeps its stem. 1,467 topics: 5 stems drop; 0 of 2,868 coin names change.
   audit.py flags such a stem (it flagged the running trader's 'verdic' before the restart). State: coin of the day 'theverdict', its
   topics40 row, leader and sweep link removed with the trader stopped (20:03, $948.04); trader relaunched. $ impact: none (no buy).
+
+## 12-20 lab 20:03 (20:21 written): news links need a story from 2+ outlets
+- Scoreboard: post-mortem 116 logged (31 on a tracked topic, 20 picked, 12 passed); sweep 12-20 94 unique missed, 17 since 17:03, mostly under
+  $50k (KIN3TIQ / MIMIC before the 18:35 robot wave; NISEAI linked 19:40). Fast replay today: theme gate +$72.32 vs no gate +$117.51 (LAMPORT
+  +16.45 and OSTR +14.05 had no story; KIN3TIQ entered 57 min later than without the gate). False-link test 15/40, all defensible.
+  Long-term today: operator (all) -$7.76, carry book +$2.78, fast_switch +$1.95; short-term +$12.86. No trades since 16:46.
+- Two false links since 17:03: THE VERDICT ('Netanyahu Trial') -> 'sarkozy appeal verdict' (fixed in the 19:48 audit: EVENT_WORDS) and BADGER
+  ('Honey Badger', an Etchy coin) -> news on 'Honey Badger': 2 copies of one Briefs Finance item ('Honey Badger Acquires Fior Data'), a
+  trademark ruling, 2 Honey Badger Silver (TSXV miner) pages. The shared-story test counted words of the WHOLE title, outlet included, so one
+  outlet's repeats (or its name) passed the 30% bar.
+- Fix (live_paper.news_hits, NEWS_OUTLETS = 2, NEWS_V 13): for names with under 10 headlines the shared story word must be in the headline text
+  of >= 2 outlets; 3-letter capital acronyms count ('GTA' 6: Rockstar Games' headlines share no 4-letter word across outlets; it passed before
+  only on the outlet name 'GameGPU' x2). Names with 10+ headlines keep the old test.
+- Test (Google News, same queries for both versions): 88 names linked by news in the logs -> 87 same, Honey Badger dropped; 120 recent
+  missed-runner names -> 118 same, 0 new links, 2 false links blocked (fibonacci: TradingView indicator pages; Ultima: ArchDaily brick pages
+  x3 + IMDb). Kept.
+- The first draft applied to every name and dropped coin of the day 'ishowspeed' at 20:18 (31 headlines on many stories, none in 30%; before,
+  'NDTV Sports' carried it). Limited to under 10 headlines; ishowspeed 31 -> 31; its coin of the day restored from the 20:03 backup with the
+  trader stopped. TikTok US was dropped by the same re-check and stays dropped (2 articles under both rules: its news faded).
+- Queued for later: the theme gate's misses today are coins with no findable story (LAMPORT, OSTR); nothing to fix in the linker.
