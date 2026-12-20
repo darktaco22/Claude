@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-20 05:25 UTC)
+# Turnaround watch (updated 2026-12-20 05:41 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.930 (BTC $46,313 vs realized $49,774)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.6%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.931 (BTC $46,352 vs realized $49,774)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +7.8%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 13
-- not yet: SOL at or under its near support: SOL $59.10 vs support $52.21 (+13.2%)
-- not yet: BTC at or under its near support: BTC $46,312.80 vs support $42,489.00 (+9.0%)
+- not yet: SOL at or under its near support: SOL $59.19 vs support $52.21 (+13.4%)
+- not yet: BTC at or under its near support: BTC $46,352.00 vs support $42,489.00 (+9.1%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -21,7 +21,7 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
   - google news: Bitcoin tops $47,000 in 6% jump as crypto rally wipes out $313 millon in BTC, ETH shorts
 - **Dip buying**: 1
   - google news: Should You Buy Bitcoin While It's Under $50,000? The Answer Might Shock You.
-- **Short squeeze / relief**: 6
+- **Short squeeze / relief**: 5
   - google news: How Long Have Bitcoin, Ethereum, XRP, and Solana Taken to Recover From Past Crashes?
   - google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher
   - google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000

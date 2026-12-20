@@ -1,40 +1,40 @@
 {
- "t": 1797744343,
+ "t": 1797745314,
  "market": {
   "BTC": {
-   "px": 46312.8,
-   "prev": 46960.0,
-   "funding": 10.57,
+   "px": 46352.0,
+   "prev": 46961.0,
+   "funding": 7.79,
    "support": 42489.0,
-   "vs_support": 0.09,
+   "vs_support": 0.0909,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1540.3,
-   "prev": 1555.5,
-   "funding": 10.95
+   "px": 1541.8,
+   "prev": 1558.7,
+   "funding": 10.39
   },
   "SOL": {
-   "px": 59.1,
-   "prev": 59.984,
+   "px": 59.19,
+   "prev": 60.046,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1319,
+   "vs_support": 0.1336,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49774,
   "realized_date": "2026-12-18",
-  "mvrv": 0.93
+  "mvrv": 0.931
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.930 (BTC $46,313 vs realized $49,774)"
+   "MVRV 0.931 (BTC $46,352 vs realized $49,774)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.6%/yr"
+   "BTC funding +7.8%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.10 vs support $52.21 (+13.2%)"
+   "SOL $59.19 vs support $52.21 (+13.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,312.80 vs support $42,489.00 (+9.0%)"
+   "BTC $46,352.00 vs support $42,489.00 (+9.1%)"
   ]
  },
  "news": {
@@ -71,30 +71,11 @@
    "google news: Bitcoin Is Recovering, but These 5 Cryptocurrencies Have Rebounded Even Higher",
    "google news: Bitcoin at $77,777 by December 31? Manifold Traders Say 1% as BTC Rebounds Past $47,000",
    "google news: Bitcoin and Altcoins Stage Uneasy Recovery as China Expert Claims Encryption Breakthrough",
-   "google news: Bitcoin Price Prediction: Could BTC Fall to $30,000 Before Recovering in 2027?",
-   "google news: Bitcoin jumps toward $47,000 as a short squeeze hits while fear stays extreme"
+   "google news: Bitcoin Price Prediction: Could BTC Fall to $30,000 Before Recovering in 2027?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797182700,
-   "mvrv": 0.938,
-   "btc": 47759.0,
-   "sol": 57.687,
-   "fund_btc": -16.02,
-   "fund_sol": -2.57,
-   "fng": 7,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797183623,
    "mvrv": 0.94,
@@ -5352,6 +5333,25 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1797745314,
+   "mvrv": 0.931,
+   "btc": 46352.0,
+   "sol": 59.19,
+   "fund_btc": 7.79,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
