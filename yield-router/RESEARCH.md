@@ -6708,3 +6708,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   stems, audit checks): no money bugs; the repeat-name store is capped (600, 24h) and measurement only.
 - NIO 14:01-16:46 checked: main $47 -> +$6.86 (half at +29%) +$3.60 (trail at +16%) = +$10.46; test account $524 -> +$72.62 +$36.63 =
   +$109.25 (now $1,157.19). Both halves priced on the half cost basis; math correct. Last 300 events: no errors.
+
+## 12-20 lab 17:03 (17:07 written): no change; exact-name copies rarely run
+- Trader up (btspeb3xk from 16:19); tracker dispatched by the trader's watchdog 17:05. Trades since 14:03: NIO half at +29% (15:53) and the
+  rest on the trail at +16% (16:46): +$10.46; the test account's copy +$109.25 ($1,157.19).
+- Fast replay today: theme gate +$50.50 vs no gate +$51.77; misses Pnut (no story, old coin bounce) and LAMPORT (-$10 without the gate).
+- Misses since 14:03 (19): URG +6,016% at $93.7M was 3 min old with $314k liquidity and low organic (bad quote / fake reserve); all others
+  $21-174k with no story. KIN3TIQ: fast-watch link 13:57, sweep linker no at 14:05; the fast watch is the path that trades, so no loss.
+- Measured for the 12-22 review: exact-name copies (logged since 11:03) 1 of 44 ran; word copies today 2 of 669. A copy-inherits-the-link
+  rule would add almost nothing; Two Hearts x6 ran but its original was never linked either.
+- Pools: market-wide spikes from 13:11 continued; the operator's 5-min farm holds the top one (SOL-HYPE 83-105%/yr) but lost $8.7 to the 2%
+  SOL / HYPE drop. False links 14/40, all named after their story.
