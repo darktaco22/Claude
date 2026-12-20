@@ -1,4 +1,4 @@
-# Decision journal (updated 12-20 17:09 UTC)
+# Decision journal (updated 12-20 17:24 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -11,12 +11,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | +1.45 |
 | experiment spread3 | +0.16 |
 | operator (all) | -0.18 |
-| fast farm (5 min) | -6.37 |
+| fast farm (5 min) | -5.87 |
 | experiment unhedged_multi | -6.44 |
 | experiment unhedged | -8.05 |
 | experiment trend_lp | -8.10 |
+| operator attention (5 min) | -10.93 |
 | experiment unhedged_park | -10.97 |
-| operator attention (5 min) | -11.40 |
 
 ## Today's closed decisions, best first
 
@@ -35,16 +35,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +23.31  experiment fast_switch: ANT-USDC for 73.2h, fees so far +27.81
+- +23.31  experiment fast_switch: ANT-USDC for 73.4h, fees so far +27.81
 - +15.27  operator trades: zone short SOL
-- +8.09  experiment spread3: ANT-SOL for 210.2h, fees so far +9.48
-- +5.00  experiment spread3: SOL-HYPE for 208.2h, fees so far +5.62
-- +4.74  experiment unhedged_park: ANT-SOL for 40.2h, fees so far +4.92
-- +2.84  fast farm (5 min): cbBTC-USDC for 6.8h, fees so far +0.62
-- +0.98  operator hedged: ANT-SOL for 209.2h, fees so far +1.15
-- -0.05  operator hedged: WBTC-SOL for 9.2h, fees so far +0.03
-- -0.47  experiment spread3: WBTC-SOL for 9.2h, fees so far +0.25
-- -8.61  operator attention (5 min): SOL-HYPE for 3.5h, fees so far +0.57
+- +8.09  experiment spread3: ANT-SOL for 210.4h, fees so far +9.48
+- +5.00  experiment spread3: SOL-HYPE for 208.4h, fees so far +5.62
+- +4.74  experiment unhedged_park: ANT-SOL for 40.4h, fees so far +4.92
+- +3.35  fast farm (5 min): cbBTC-USDC for 7.0h, fees so far +0.63
+- +0.98  operator hedged: ANT-SOL for 209.4h, fees so far +1.15
+- -0.05  operator hedged: WBTC-SOL for 9.4h, fees so far +0.03
+- -0.47  experiment spread3: WBTC-SOL for 9.4h, fees so far +0.25
+- -8.14  operator attention (5 min): SOL-HYPE for 3.8h, fees so far +0.59
 
 ## Consistency by book (all days so far)
 
@@ -57,9 +57,9 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | 19 | +114.71 | +6.04 | 13/19 | -12.92 |
 | carry book | 19 | +78.05 | +4.11 | 14/19 | -11.16 |
 | experiment spread3 | 19 | +59.72 | +3.14 | 16/19 | -6.64 |
-| operator attention (5 min) | 17 | -66.79 | -3.93 | 9/17 | -45.03 |
+| operator attention (5 min) | 17 | -66.32 | -3.90 | 9/17 | -45.03 |
 | operator (all) | 19 | -85.73 | -4.51 | 9/19 | -39.27 |
-| fast farm (5 min) | 17 | -116.97 | -6.88 | 6/17 | -72.90 |
+| fast farm (5 min) | 17 | -116.47 | -6.85 | 6/17 | -72.90 |
 | short-term (closed trades) | 16 | -245.53 | -15.35 | 7/16 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
