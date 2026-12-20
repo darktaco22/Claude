@@ -6749,3 +6749,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   lending, spread3 / fast_switch / unhedged_park in pools. SOL short zone (65.21 -> 60.22 now, +7.6%) untouched. SOL allocator $1,013.26 vs
   live SOL book $739.97 (day 20 of the 4-week test). No Berkshire position.
 - Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.
+
+## 12-20 audit 19:48 (19:49 written): clean
+- Watchdogs: the container restarted at about 19:44 and stopped the trader; relaunched at 19:45 from intact state ($948.04, no open
+  positions, state files valid). Tracker last ran 18:37 (72 min at the audit); dispatched once it passed 75 min (see below).
+- audit.py: no issues. Code of the last 24h since the 16:48 audit: a47cf85 (accent fold in theme_linker / narrative_scan; matching only,
+  no money path) and 5647cbb (third RUNNER_WAVES entry, a regex in a dict; no money path). No bugs found.
+- Last 300 events: no errors (one 'CLAUDE REFUSED' coin name matched the filter, not an error). Open positions 0, pending dips 0.
+  State bounded (events 500, trades 175); the big snapshot logs stay gitignored.
+- Links checked between 18:43 and 19:40: KISS, BAS / bullAIsh, BTC (Christmas), YHCTE (runes, ETCHY reversed), Fuckdario (anthropic meta,
+  topic 7h old so FRESH blocks real buys), Dream (@TPUSA debate post), GPU (@Kalshi Nvidia post), RUNES, NISEAI, 404, SI, STARSHIP,
+  Anthropic, PSTR: sound. One weak: BADGER (Honey Badger, an Etchy coin) linked by news_hits on 5 headlines with no shared story across
+  outlets (2 copies of one Briefs Finance item, a trademark ruling, 2 Honey Badger Silver miner pages). Queued for the 20:03 lab (shared
+  story word from >= 2 outlets), not a bug fix. Site-block pages (Vercel checkpoint, Cloudflare) in 44 of 1,112 cached profiles are
+  already dropped by theme_linker._unshared before the linker reads them (checked on YHCTE).
+- $ impact: none.
