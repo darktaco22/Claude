@@ -189,6 +189,20 @@ def build():
         K.keys(dr, 'location', [(f0, p0), (f0 + 26, p0 + Vector((0, 0.005, -0.09)))])
         C.key_vis(dr, [(f0, f0 + 26)], scale=(0.8, 0.6, 1.4))
         dr['cine_ignore'] = True
+    # cartoon escalation: sweat spurts from his temples in arcs, and a puddle spreads round his boots
+    for side in (-1, 1):
+        src = te + Vector((side * 0.075, 0.02, 0.03))
+        for i in range(16):
+            f0 = c['c4']['f0'] + 30 + i * 4
+            out = Vector((side * rnd.uniform(0.12, 0.25), rnd.uniform(-0.05, 0.1), 0))
+            dr = C.sphere(f'spurt{side}{i}', 0.007, src, drop_m, seg=8)
+            K.keys(dr, 'location', [(f0, src), (f0 + 5, src + out * 0.6 + Vector((0, 0, 0.05))), (f0 + 12, src + out + Vector((0, 0, -0.35)))])
+            C.key_vis(dr, [(f0, f0 + 12)], scale=(1, 1, 1))
+            dr['cine_ignore'] = True
+    feet = tech.root.location.copy()
+    pud = C.disc('sweat_puddle', 0.5, (feet.x, feet.y, 0.004), C.mat('puddle_m', (0.6, 0.7, 0.8), 0.02, metal=0.2))
+    K.keys(pud, 'scale', [(1, (0.01, 0.01, 1)), (c['c4']['f0'] + 20, (0.01, 0.01, 1)), (c['c4']['f1'], (1.6, 1.2, 1))])
+    pud['cine_ignore'] = True
     # the finger trembles over the button (the whole arm, a few mm)
     for k, f in enumerate(range(c['c4']['f0'], c['c4']['f1'] + 1, 2)):
         tech.root.location = (2.6 + (0.003 if k % 2 else -0.003), 1.75 + 0.002 * (k % 3), 0)
@@ -289,8 +303,9 @@ def build():
                    lens=24, frame=(0, 0), fstop=5.6, mood='day', light=0.3, light_at=(-2.9, -4.4, 0), key_side=1),
         'c3': dict(subject='zach', cam_at=tuple(tally_c + Vector((0.35, -1.0, -0.15))), cam_at1=tuple(tally_c + Vector((0.3, -1.6, 0.25))),
                    look_at=tuple(tally_c + Vector((0, -0.4, 0.35))), lens=26, frame=(0, 0), fstop=4.0, nolights=True),
-        'c4': dict(subject='tech', look_at=tuple(te + Vector((0, 0.05, -0.12))), cam_at=tuple(te + Vector((-0.35, 0.8, -0.12))),
-                   cam_at1=tuple(te + Vector((-0.2, 0.5, -0.08))), lens=30, frame=(0, 0.15), fstop=2.8, focus=0.8, mood='day',
+        'c4': dict(subject='tech', look_at=tuple(te + Vector((0, 0.05, -0.12))), look_at1=tuple(te + Vector((0, 0.1, -0.75))),
+                   pan=(0.45, 1.0), cam_at=tuple(te + Vector((-0.2, 0.55, -0.08))), cam_at1=tuple(te + Vector((-0.8, 2.2, -0.35))),
+                   lens=30, frame=(0, 0), fstop=4.0, mood='day', ease='inout',
                    light=0.25, light_at=(2.6, 1.75, 0), key_side=-1),
         'c5': dict(subject='zach', cam_at=(1.7, -2.6, 1.15), cam_at1=(1.45, -2.2, 1.15), look_at=(0, -0.9, 1.0), lens=24, frame=(0, 0),
                    fstop=5.6, mood='day', light=0.3, light_at=(0, -1, 0), key_side=-1, ignore=tuple(f'cr_laser{i}' for i in range(14))),

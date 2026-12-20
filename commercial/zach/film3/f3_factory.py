@@ -234,19 +234,25 @@ def build():
     # the drone swarm circles over him, then drops and drifts when he picks the vacuum
     for i, dr in enumerate(drones):
         ang0 = i * 2 * math.pi / len(drones)
-        for f in [1] + list(range(a2f0, sad + 1, 3)) + [sad + 12]:
-            c = zpos(min(max(f, a2f0), sad))
-            ang = ang0 + max(0, f - a2f0) * 0.06
+        quit_f = a3f0 + 14                                  # they lose interest before he reaches the booth
+        last = None
+        for f in [1] + list(range(a2f0, sad + 1, 3)) + [sad + 10]:
+            c = zpos(min(max(f, a2f0), quit_f))
+            ang = ang0 + max(0, min(f, quit_f) - a2f0) * 0.06
             r = 1.4 + 0.25 * math.sin(i * 1.7)
-            zz = 2.7 + 0.25 * math.sin(f * 0.3 + i) if f <= sad else 1.2
-            dr.location = (c.x + r * math.cos(ang), c.y + r * math.sin(ang), zz if f >= a2f0 else 6.0)
+            zz = 2.7 + 0.25 * math.sin(f * 0.3 + i)
+            loc = Vector((c.x + r * math.cos(ang), c.y + r * math.sin(ang), zz if f >= a2f0 else 6.0))
+            if f > sad:                                     # and drop to the floor like dead flies
+                loc = Vector((last.x, last.y, 0.04))
+            dr.location = loc
             dr.keyframe_insert('location', frame=f)
+            last = loc
         dr.rotation_euler = (0, 0, ang0)
     actors = {'zach': z, 'staff1': s1, 'staff2': s2}
     specs = {
         'a1': dict(subject='zach', cam_at=(0.35, -7.2, 1.55), cam_at1=(0.3, -6.8, 1.5), look_at=(0, 2.0, 1.4), lens=24, frame=(0, 0),
                    fstop=5.6, mood='day', light=0.3, light_at=(0, -6.0, 0), key_side=1),
-        'a2': dict(subject='zach', size='WS', angle='low', bearing=14, move='track', lens=18, frame=(0, 0), fstop=5.6, mood='day',
+        'a2': dict(subject='zach', size='WS', angle='worm', bearing=14, move='track', lens=14, frame=(0, 0.2), fstop=5.6, scale=1.25, mood='day',
                    light=0.35, key_side=1, ignore=tuple(f'drone{i}' for i in range(12))),
         'a3': dict(subject='zach', cam_at=(-1.0, -1.5, 7.0), cam_at1=(-0.6, -0.4, 6.6), look_at=(BX - 0.8, BY - 1.0, 0.8), lens=22,
                    frame=(0, 0), fstop=8, mood='day', light=0.3, light_at=(BX - 0.6, BY, 0), key_side=1),

@@ -644,7 +644,7 @@ def drone(name, led=(1.0, 0.2, 0.1)):
     for sx in (-0.13, 0.13):
         for sy in (-0.13, 0.13):
             C.box(f'{name}_arm{sx}{sy}', (0.02, 0.02, 0.02), (sx / 2, sy / 2, 0), dark).parent = root
-            C.cyl(f'{name}_rotor{sx}{sy}', 0.07, 0.005, (sx, sy, 0.03), C.mat('drone_rotor', (0.5, 0.5, 0.52), 0.3, alpha=False),
+            C.cyl(f'{name}_rotor{sx}{sy}', 0.055, 0.004, (sx, sy, 0.03), C.mat('drone_rotor', (0.06, 0.06, 0.065), 0.4),
                   verts=16).parent = root
     for o in [root] + list(root.children_recursive):
         o['cine_ignore'] = True

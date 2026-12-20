@@ -83,7 +83,7 @@ def build():
     top.name = 'tent_top'
     top.data.materials.append(white)
     C.plane('tent_sign', 3.0, 0.42, (0, 0.98, 2.1), C.image_mat('tent_sign_m', K.T('f3_tent_sign.png'), 0.8))
-    C.point('tent_bulb', (0, 2.5, 2.2), 120.0, (1.0, 0.85, 0.6), 0.1)
+    C.point('tent_bulb', (0, 2.5, 2.2), 45.0, (1.0, 0.85, 0.6), 0.1)
     # the hologram table inside
     C.cyl('holo_table', 0.45, 0.85, (0, 3.0, 0.425), C.mat('holo_tbl', (0.05, 0.05, 0.06), 0.3, metal=0.5))
     C.cyl('holo_emitter', 0.42, 0.02, (0, 3.0, 0.86), K.emis('holo_disc', (0.2, 0.7, 1.0), 1.2))
@@ -171,7 +171,7 @@ def build():
             v.key_place(f, (p.x, p.y), hd, z=0.06 if k % 2 else 0.0)
         vols.append(v)
     agents = []
-    for i, (av, p, h) in enumerate((('Security_Male_01', (-3.6, -1.2), 20), ('Security_Female_01', (3.0, -2.6), -30))):
+    for i, (av, p, h) in enumerate((('Security_Male_01', (-3.6, -1.2), 20), ('Security_Female_01', (2.0, -3.5), -30))):
         a = C.person(av, f'agent{i}', tint=None)
         C.stand(a, 'hips' if i == 0 else 'down')
         a.place(p, h)
@@ -209,7 +209,7 @@ def build():
                 color=(0.55, 0.45, 0.35), spread=0.8, rise=0.5, size=(0.1, 0.35), seed=30 + k, alpha=0.5)
     # the demo: a drill robot over a dentist chair in the tent; the guy in the chair screams and bolts (r4)
     D = Vector((0.75, 2.55, 0))
-    C.box('demo_base', (0.5, 0.6, 0.35), D + Vector((0, 0, 0.17)), C.mat('demo_white', (0.9, 0.9, 0.9), 0.3))
+    C.box('demo_base', (0.5, 0.6, 0.35), D + Vector((0, 0, 0.17)), C.mat('demo_white', (0.45, 0.46, 0.48), 0.3))
     C.box('demo_seat', (0.55, 0.6, 0.12), D + Vector((0, 0, 0.5)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), bevel=0.04)
     C.box('demo_back', (0.55, 0.12, 0.75), D + Vector((0, 0.38, 0.85)), C.mat('demo_vinyl', (0.1, 0.35, 0.6), 0.4), rot=(-25, 0, 0), bevel=0.04)
     tur, dtip = K.robot_arm('demo_robot', (D.x + 1.15, D.y + 0.35, 0.0), 250, color=(0.85, 0.85, 0.88))
@@ -249,9 +249,9 @@ def build():
     K.mouth(demo, 32)
     C.key_pose(demo, a0 + 15)
     C.key_pose(demo, r['r6']['f1'])
-    run = [(a0 + 14, (D.x, D.y), 180, 0.0), (a0 + 18, (1.1, 1.6), 160, 0.45), (a0 + 22, (1.5, 0.6), 165, 0.05),
-           (a0 + 26, (1.8, -0.6), 170, 0.25), (a0 + 30, (2.1, -1.8), 170, 0.0), (a0 + 34, (2.3, -3.0), 172, 0.2),
-           (a0 + 40, (2.6, -4.8), 172, 0.0), (a0 + 48, (3.0, -7.2), 172, 0.2), (a0 + 60, (3.6, -11.0), 172, 0.0)]
+    run = [(a0 + 14, (D.x, D.y), 180, 0.0), (a0 + 19, (1.0, 1.9), 160, 0.45), (a0 + 25, (1.35, 1.0), 160, 0.05),
+           (a0 + 31, (1.7, 0.2), 162, 0.25), (a0 + 37, (2.0, -0.5), 165, 0.0), (a0 + 43, (2.25, -1.3), 168, 0.2),
+           (a0 + 50, (2.5, -2.4), 170, 0.0), (a0 + 58, (2.9, -4.0), 172, 0.2), (a0 + 70, (3.5, -7.0), 172, 0.0)]
     for f, p, h, zz in run:
         demo.key_place(f, p, h, z=zz)
     K.puffs('demo_dust', (1.8, -0.6, 0.05), a0 + 22, a0 + 44, n=14, color=(0.55, 0.45, 0.35), spread=0.6, rise=0.4,
@@ -266,7 +266,7 @@ def build():
         'r3': dict(subject='vol2', cam_at=tuple(holo_c + Vector((-0.2, -0.75, 0.1))), cam_at1=tuple(holo_c + Vector((-0.12, -0.55, 0.08))),
                    look_at=tuple(holo_c + Vector((0, 0, 0.1))), lens=35, frame=(0, 0), fstop=2.8, focus=0.65, nolights=True),
         'r4': dict(subject='demo', cam_at=(-0.35, 0.55, 1.35), cam_at1=(-0.2, 0.35, 1.3), look_at=(0.85, 2.6, 1.05),
-                   look_at1=(2.75, -0.1, 1.05), pan=(0.42, 0.78), lens=24, frame=(0, 0), fstop=4.0, focus=2.4, mood='night',
+                   look_at1=(2.75, -0.1, 1.05), pan=(0.24, 0.72), lens=24, frame=(0, 0), fstop=4.0, focus=2.4, mood='night',
                    light=0.3, light_at=(1.2, 1.4, 0), key_side=1, ignore=('demo_spark',)),
         'r5': dict(subject='zach', size='MLS', angle='worm', bearing=8, move='push', amount=0.25, lens=24, frame=(0, 0.25),
                    fstop=2.8, mood='night', light=0.45, key_side=1, ignore=tuple(f'r5_dust{k}{i}' for k in range(3) for i in range(8))),
