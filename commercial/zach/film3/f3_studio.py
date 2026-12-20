@@ -53,7 +53,7 @@ def build():
     actors = {'host': host}
     specs = {
         # front right: the monitor with his stream in the left foreground, the host behind it lowering his mug
-        't1': dict(subject='host', cam_at=(1.6, -0.8, 1.3), cam_at1=(1.4, -0.55, 1.28), look_at=(0.12, 0.85, 1.12), lens=26,
+        't1': dict(subject='host', cam_at=(1.6, -0.8, 1.3), cam_at1=(1.4, -0.55, 1.28), look_at=(-0.02, 0.8, 1.14), lens=26,
                    frame=(0, 0), fstop=4.0, focus='host', mood='night', light=0.3, key_side=1),
     }
     C.build_cameras('studio', actors, specs, shake=0.15)
