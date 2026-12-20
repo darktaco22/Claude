@@ -6534,3 +6534,27 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Launchpad wave (candidate from the 23:03 lab): replayed on 5-min GeckoTerminal candles at 15 s spacing, entry 10 min after each 12-19 sighting with the live exit rule. XPAD +$10.62, ULTIMA -$10.00, DPAD +$13.99, MEMEHUB -$2.00 (open), SHRINK not measured (429). Total +$12.60 on 4 coins over one day. Not added. live/launchpad_wave_watch.json has 11 sightings (Imagine, a pairing launchpad, 12-20 01:36). Decide at the 05:03 lab with 12-20's sightings.
 - Pools: HYPE-SOL ran 1.6-2.0x 00:44-01:34 (about 99%/yr that hour), HYPE-USDC 1.6-2.1x. Both 5-min farms stay in SOL-USDC 5rCf (net 55.9% vs HYPE-SOL 54.6% on the 24h pace).
 - Watchdog: the trader dispatched the tracker at 02:07 (75 min rule). No trades since the 17:27 NIO buy.
+
+## 12-20 cycle 03:33 (03:36 written): no change; native-language news tested for CJK-named runners, not worth adding
+- Trades: none since the 17:27 NIO buy. NIO is open at about +5%; the test account's NIO is $514 -> $540.40, account $1,054.07 (+5.4% since 12-14). Main account $937.44.
+- Segments: all four plan.json cap rules still QUALIFY; kept.
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65; rising 14, 36%, -$27.80; crowd 19, 21%, -$127.95; late 7, 57%, +$11.18.
+- Runners since 00:33: 39 newly linked (ANIME +3,270%, LIPREADER, XMASCOIN, DOOMSDAY +2,310% (Avengers: Doomsday), BITPE, Speed +1,745%, FASTERMP (GTA 6), TikTok US ...) vs 20 missed.
+- The misses:
+  - WAVE +2,428% at $1.3M: no story; a no-story coin of the day since 02:17.
+  - UOX ('United Oil Exchange', +1,657% at $7.8M; site about an 'American Dividend Trust Fund'): 0 headlines.
+  - Samsung copy, LOLCOIN, NIKUMARU, Imagine (launchpad), Leroy (social-only penguin story), Simpsons ('Simpsons movie' 1 headline), OSTR, and micro caps.
+- Tried: native-language Google News for runners with Japanese / Chinese / Korean names. NIKUMARU (+927%) is a pygmy hippo just named at Higashiyama Zoo, 'Japan's Moo Deng', and our news check reads only the en-US edition. Probed all 31 CJK-named missed runners since 12-04 in their own edition (ja-JP / ko-KR / zh-TW), counting headlines with the name in the 72h before the run:
+  - はむにぎり +651%: 8 headlines (5 outlets), a real story.
+  - ポムポムプリン (+14%): 8, a Sanrio brand collab.
+  - モエ: 15, all Moët & Chandon, a wrong meaning.
+  - みお: 4, the JAXA Mercury probe, unclear fit.
+  - 豆豆: 3, a Taipei lantern.
+  - NIKUMARU itself: 0 (not in headlines yet).
+  - Bella: 0 in Korean too.
+  About 1 sound catch in 31, with one false meaning. Not added.
+- fast_replay (UTC day 12-20 so far): theme gate +$10.64, no gate +$185.94. The whole gap is MEMEHUB (+$195.30, open, no story); LAMPORT and RATTLE each -$10 without the gate.
+- Long-term today so far (to 03:20; SOL 60.09 -> 59.21, -1.5%): unhedged books about -$14 each (trend_lp -14.97, unhedged -14.89, unhedged_multi -14.38, unhedged_park -13.57), coin books -$7.88, fast farm -$7.44, SOL allocator -$6.43, 5-min farm -$5.17, operator -$1.99; carry book +$0.31, spread3 / fast_switch +$0.23. BRK.Bx out (+$0.02).
+- Values: operator $849.94 (-$8.30/day), carry book $1,076.04 (+$4.21/day), SOL allocator $1,006.63 vs live SOL book $737.18.
+- Pools: WBTC-SOL now nets 58.8% (a spike: f1 853 vs f24 494), SOL-USDC 57%. Both farms stay (4h hold, 24h payback).
+- Watchdog: the container restarted twice (about 22:54 and 02:40). The trader was relaunched each time from saved state with nothing lost. The tracker was dispatched by the trader at 02:07 and 03:20 (both success).
