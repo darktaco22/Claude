@@ -1,24 +1,27 @@
-# Turnaround watch (updated 2026-12-21 06:57 UTC)
+# Turnaround watch (updated 2026-12-21 07:13 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.922 (BTC $45,872 vs realized $49,767)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +9.0%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.920 (BTC $45,804 vs realized $49,767)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding -0.9%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding -1.1%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $59.22 vs support $52.21 (+13.4%)
-- not yet: BTC at or under its near support: BTC $45,872.00 vs support $42,489.00 (+8.0%)
+- not yet: SOL at or under its near support: SOL $59.12 vs support $52.21 (+13.2%)
+- not yet: BTC at or under its near support: BTC $45,804.00 vs support $42,489.00 (+7.8%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
-- **Inflation cooling**: 0
+- **Inflation cooling**: 2
+  - google news: Oil prices up as Middle East attacks stoke supply uncertainty
+  - google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails
 - **Capitulation**: 1
   - google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?
-- **Dip buying**: 1
+- **Dip buying**: 2
   - google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?
+  - google news: REG - Smarter Web Company - Launch of Bitcoin Accumulation Programme
 - **Short squeeze / relief**: 1
   - google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze
 - **Bottom talk**: 0

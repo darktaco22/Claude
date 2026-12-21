@@ -1,44 +1,44 @@
 {
- "t": 1797836226,
+ "t": 1797837206,
  "market": {
   "BTC": {
-   "px": 45872.0,
-   "prev": 46517.0,
-   "funding": 8.96,
+   "px": 45804.0,
+   "prev": 46453.0,
+   "funding": -0.89,
    "support": 42489.0,
-   "vs_support": 0.0796,
+   "vs_support": 0.078,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1518.8,
-   "prev": 1546.7,
-   "funding": 10.95
+   "px": 1517.64,
+   "prev": 1543.6,
+   "funding": 9.03
   },
   "SOL": {
-   "px": 59.215,
-   "prev": 59.5,
-   "funding": 10.95,
+   "px": 59.125,
+   "prev": 59.468,
+   "funding": -1.13,
    "support": 52.214,
-   "vs_support": 0.1341,
+   "vs_support": 0.1324,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.922
+  "mvrv": 0.92
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.922 (BTC $45,872 vs realized $49,767)"
+   "MVRV 0.920 (BTC $45,804 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +9.0%/yr"
+   "BTC funding -0.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding -1.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,21 +46,25 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.22 vs support $52.21 (+13.4%)"
+   "SOL $59.12 vs support $52.21 (+13.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,872.00 vs support $42,489.00 (+8.0%)"
+   "BTC $45,804.00 vs support $42,489.00 (+7.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil prices up as Middle East attacks stoke supply uncertainty",
+   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
+  ],
   "Capitulation": [
    "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
   ],
   "Dip buying": [
-   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
+   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?",
+   "google news: REG - Smarter Web Company - Launch of Bitcoin Accumulation Programme"
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze"
@@ -68,22 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797274192,
-   "mvrv": 0.918,
-   "btc": 46695.4,
-   "sol": 56.987,
-   "fund_btc": 10.95,
-   "fund_sol": 2.57,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797275134,
    "mvrv": 0.918,
@@ -5277,6 +5265,24 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797837206,
+   "mvrv": 0.92,
+   "btc": 45804.0,
+   "sol": 59.125,
+   "fund_btc": -0.89,
+   "fund_sol": -1.13,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 1,
+    "Dip buying": 2,
     "Short squeeze / relief": 1
    }
   }
