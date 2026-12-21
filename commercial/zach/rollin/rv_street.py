@@ -637,8 +637,8 @@ def build():
         'v13a': dict(Z, look_at=tuple(wheel), cam_at=tuple(wheel + Vector((-0.42, -0.22, -0.06))),
                      cam_at1=tuple(wheel + Vector((-0.36, -0.3, -0.05))), lens=20, fstop=8),
         'v13b': dict(Z, size='MS', angle='worm', bearing=-25, lens=24, fstop=4.0, frame='center'),
-        'v14a': dict(Z, look_at=tuple(batt), cam_at=tuple(batt + Vector((0.02, -0.17, 0.16))),
-                     cam_at1=tuple(batt + Vector((0.015, -0.13, 0.12))), lens=50, fstop=4.0),
+        'v14a': dict(Z, look_at=tuple(batt), cam_at=tuple(batt + Vector((0.0, -0.2, 0.2))),
+                     cam_at1=tuple(batt + Vector((0.0, -0.16, 0.16))), lens=50, fstop=5.6),
         'v14b': dict(Z, look_at=(-5.6, -5.0, 1.9), cam_at=(-4.4, -14.0, 0.9), cam_at1=(-4.6, -13.4, 0.9), lens=22, fstop=8),
         'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.15),
                      lens=40, fstop=5.6, focus=(cam_m - m_at).length * 0.93 + (temple - m_at).length),   # focus in the mirror
@@ -655,7 +655,17 @@ def build():
         if v.get('subject') == 'zach':
             v.setdefault('height', 1.45)
     actors = {'zach': a, 'on1': on1, 'on2': on2, 'cop': cop_a, **{f'crew{i}': c for i, c in enumerate(crew_)}}
+    for k in ('h7', 'v8a', 'v13a', 'v14a', 'v15a'):
+        specs[k]['locked'] = True              # no handheld shake on inserts: centimetres matter at 0.2-0.4 m
     C.build_cameras('street', actors, specs, shake=0.2)
+    # re-aim the mirror from where the v15a camera really is mid-shot (a 4 cm camera drop sent the reflection over
+    # his head into the sky)
+    sc.frame_set((sh['v15a']['f0'] + sh['v15a']['f1']) // 2)
+    cam_real = bpy.data.objects['cam_v15a'].matrix_world.translation.copy()
+    temple_mid = zach._world_head(a.rig, 'Bip01 REye') + Vector((0, 0, 0.0))
+    n = ((cam_real - m_at).normalized() + (temple_mid - m_at).normalized()).normalized()
+    aim_disc(house, n, m_at, back=0.024)
+    aim_disc(face, n, m_at, back=0.0)
     K.fisheye(['h5', 'h10'])
     C.shot_lights('street', actors, specs, mood='sodium', power=0.3, key_side=-1, height=1.3)
     solids = [o for o in a.chair if o.type == 'MESH' and not any(k in o.name for k in ('sign', 'neon', 'spk'))]

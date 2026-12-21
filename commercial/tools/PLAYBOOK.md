@@ -450,3 +450,6 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   glossy, keyed to that shot only. Unlit, the reflection is just street lamps.
 - **Inserts on things that move:** hold the chair still (`_quiet`) during inserts of small props (a 5 cm battery
   screen); a 4-degree swang moved it out of a static insert frame.
+- **Lock inserts (`spec['locked'] = True`):** handheld shake (shakify) on a camera 0.2-0.4 m from a prop moves
+  the frame by centimetres, enough to lose a 5 cm battery screen or tip a mirror reflection over the subject's
+  head. Aim reflective props from the camera's real position after `build_cameras`, not from the spec.
