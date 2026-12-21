@@ -90,3 +90,8 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 
 After: `./collect.sh 09a38b71a2 12`, copy the local street:7/7 frames + masks from `frames_jpg/09a38b71a2/` into
 `$ZW/rvw/frames/`, check 2948 frames, then `python3 post_rv.py /root/zach_work/rvw/frames OUT.mp4`.
+
+**23:50 UTC:** collected 2350/2948 frames into `$ZW/rvw/frames` (collect.sh plus local). Frames 1-983 are complete. QC preview
+`$ZW/rvw/qc/part1_0001_0983.mp4` was sent to the user: -16.9 LUFS, true peak -2.7 dBFS, LRA 4.3. Contact sheet clean.
+Missing at that point: 984-1067, 1275-1315, 1775-1908, 1983-2139, 2155-2166, 2512-2600, 2636-2716.
+Re-run collect.sh once all workers are done (`cp -n` keeps the frames already copied, all from the same version).
