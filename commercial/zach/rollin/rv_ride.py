@@ -55,6 +55,15 @@ def freeway(scroll, sh):
     road.data.materials.append(mat)
     pb = [n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
     pb.inputs['Coat Weight'].default_value = 0.5
+    # darker, cooler asphalt: lit by sodium and smeared by motion blur the stock albedo read as a wooden floor
+    base = pb.inputs['Base Color']
+    if base.links:
+        mul = mat.node_tree.nodes.new('ShaderNodeMix')
+        mul.data_type, mul.blend_type = 'RGBA', 'MULTIPLY'
+        mul.inputs['Factor'].default_value = 1.0
+        mul.inputs[7].default_value = (0.42, 0.44, 0.5, 1.0)
+        mat.node_tree.links.new(base.links[0].from_socket, mul.inputs[6])
+        mat.node_tree.links.new(mul.outputs[2], base)
     pb.inputs['Coat Roughness'].default_value = 0.05
     made.append(road)
     white = C.mat('fw_white', (0.75, 0.75, 0.72), 0.35)
@@ -82,7 +91,7 @@ def freeway(scroll, sh):
             made.append(C.box(f'fw_lens{i}_{sx}', (0.56, 0.22, 0.02), (x - sx * 2.5, yy, 10.66), lens))
             if True:
                 Ld = bpy.data.lights.new(f'fw_L{i}_{sx}', 'SPOT')
-                Ld.energy, Ld.color, Ld.spot_size, Ld.spot_blend, Ld.shadow_soft_size = 6000, SODIUM, math.radians(120), 0.6, 0.3
+                Ld.energy, Ld.color, Ld.spot_size, Ld.spot_blend, Ld.shadow_soft_size = 3000, SODIUM, math.radians(120), 0.6, 0.3
                 lo = C.link(bpy.data.objects.new(f'fw_L{i}_{sx}', Ld))
                 lo.location = (x - sx * 2.5, yy, 10.55)
                 made.append(lo)
@@ -97,7 +106,7 @@ def freeway(scroll, sh):
             made.append(C.box(f'fw_bpier{y:.0f}_{x}', (1.0, 7, 6.7), (x, y, 3.35), conc))
         strip = K.emis('fw_strip', (0.75, 1.0, 0.85), 5.0)
         made.append(C.box(f'fw_bstrip{y:.0f}', (6, 0.1, 0.04), (0, y, 6.68), strip))
-        y += TILE
+        y += TILE * 3                       # one bridge per 180 m: one every tile read as a parking-garage ceiling
     # traffic: tail lights in the next lanes, slowly being passed
     red = K.emis('tail_red', (1.0, 0.02, 0.01), 18.0)
     body = C.mat('traffic_body', (0.02, 0.02, 0.025), 0.3, metal=0.5)
@@ -172,7 +181,7 @@ def zach_passenger(seat):
     a = C.Actor('zach', z['rig'], root, eye=1.255, meshes=[z['mesh']] + shells)
     a.z, a.swang, a.parts, a.chair, a.shells = z, swang, parts, chair, shells
     a.legs = car_legs
-    a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.004)   # 2 cm lower sank the jeans 1.4 cm into the cushion
+    a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.011)   # sits 0.7 cm into the cushion; 2.5 cm cap-to-roof
     bpy.context.view_layer.update()
     a.measure()
     return a, chair_root
@@ -246,7 +255,7 @@ def build():
     sh = S()
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5
-    C.world_hdri('qwantani_night_puresky', 0.35, rot_deg=0, tint=(0.7, 0.78, 1.0))      # a real night sky, not a black box
+    C.world_hdri('qwantani_night_puresky', 0.12, rot_deg=0, tint=(0.55, 0.62, 1.0))      # a real night sky, not a black box
     scroll = C.link(bpy.data.objects.new('fw_scroll', None))
     freeway(scroll, sh)
     skyline()
@@ -269,7 +278,7 @@ def build():
     # interior: blue dash glow under his face, a dim dome light
     C.area('dash_glow', (-0.4, -0.95, 1.12), (-0.4, -0.25, 1.4), 0.25, 12.0, (0.2, 0.45, 1.0))      # behind the dash lens
     bpy.data.objects['dash_glow'].visible_camera = False
-    C.point('dome', (0, 0.1, 1.3), 0.4, (1.0, 0.85, 0.7), 0.05)
+    C.point('dome', (0, 0.3, 1.05), 0.3, (1.0, 0.85, 0.7), 0.05)      # below the headrests: at 1.3 m it burned a hot spot in the headliner
     for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 160), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 200)):
         C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
         bpy.data.objects[name].visible_camera = False
