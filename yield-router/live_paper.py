@@ -660,7 +660,7 @@ def recheck_news_leaders(S):
     for k, v in list(L.items()):
         th = str(v.get('theme') or '')
         if not th.startswith('news: '): continue
-        n, head = news_hits(th[6:].split(' | ')[0])
+        n, head = story_hits(th[6:].split(' | ')[0])
         if n >= 3: continue
         del L[k]
         S['topics40'] = [x for x in S.get('topics40') or [] if not (x.get('topic') == k and 'coin of the day' in (x.get('sources') or []))]
@@ -671,7 +671,9 @@ def recheck_news_leaders(S):
 STORY_Q = """For each Solana memecoin below, read what it says about itself (name, launch post, the post it quotes, website, X bio).
 If the coin is named after or refers to ONE specific, current news story, event, person, song, video or viral moment outside crypto,
 give the SHORTEST Google News search query that finds that story: 1-3 words, its core subject as headlines would write it
-(e.g. "UFO files", "Fiona hippo", "Lil Baby"; never add the coin's own extra words). Otherwise null: generic words or animals with no
+(e.g. "UFO files", "Fiona hippo", "Lil Baby"; never add the coin's own extra words). A story reported in Japanese, Korean or Chinese
+news: give the query in that language's own script, 2-3 key terms separated by spaces, each of 2+ characters, as its headlines write
+them (e.g. "大谷翔平 結婚"). Otherwise null: generic words or animals with no
 story, the coin's own brand, crypto projects, launchpads, trading slang, community slogans, old evergreen memes.
 Answer only JSON: {{"SYM": "query" or null, ...}}
 Coins:
@@ -703,9 +705,56 @@ def post_story_links(coins):
         for m, s, p in b:
             q = a.get(s) or a.get('$' + s)
             if not isinstance(q, str) or not q.strip() or q.strip().lower() in ('null', 'none'): continue
-            n, head = news_hits(q.strip())
+            n, head = story_hits(q.strip())
             if n >= 3 and _story_fits(q.strip(), p): out[m] = (f"news: {q.strip().lower()}", 0.7, f"its own post's story '{q.strip()}': {n} articles in 72h: {head[:40]}")
     return out
+
+
+CJK_RX = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]')
+CJK_SPAM = re.compile(r'仮想通貨|暗号資産|ミームコイン|トークン|コイン|ビットコイン|가상화폐|암호화폐|코인|토큰|비트코인|加密|币|代币|幣', re.I)
+
+
+def story_hits(q):
+    """news_hits for an English story query, cjk_news_hits for one in Japanese / Korean / Chinese script (lab 12-21 08:03)."""
+    return cjk_news_hits(q) if CJK_RX.search(q or '') else news_hits(q)
+
+
+def cjk_news_hits(q, hours=72):
+    """Lab 12-21 08:03: news_hits keeps only [a-z0-9], so a story told in Japanese, Korean or Chinese news could never link. SOU (総)
+    ran +660% (12-20 09:31) and +107% (12-21 07:33); its site is a jiji.com article: Soja city's mayor names a rescued kitten his
+    'private secretary' (55 Japanese articles in 3 days, his post 50M views; English news 0). The model now names such a story in its
+    own script ('保護猫 秘書官'); this searches Google News in that language (hangul -> ko, kana -> ja, Han only -> ja then zh-TW).
+    A link needs >= 2 terms of >= 2 characters each, every term in the headline, >= 3 headlines from >= 3 outlets in 72h, no coin /
+    crypto headlines. Over the 14 cached CJK profiles: SOU 11, Nyaa-Chan (same cat) 13-18, Punch (Ichikawa zoo monkey died) 10-24; Bella,
+    Nikumaru, Cheese, Kim Mani 0. Returns (count, a headline)."""
+    terms = [w for w in re.split(r'[\s\u3000、,，・]+', (q or '').strip()) if w]
+    if len(terms) < 2 or not all(CJK_RX.search(w) and len(w) >= 2 for w in terms): return 0, ''
+    key = 'cjk|' + ' '.join(terms)
+    c = NEWS_HITS.get(key)
+    if c and now() - c[0] < 3600: return c[1], c[2]
+    s_ = ''.join(terms)
+    langs = (['hl=ko&gl=KR&ceid=KR:ko'] if re.search(r'[\uac00-\ud7af]', s_) else ['hl=ja&gl=JP&ceid=JP:ja'] if re.search(r'[\u3040-\u30ff]', s_)
+             else ['hl=ja&gl=JP&ceid=JP:ja', 'hl=zh-TW&gl=TW&ceid=TW:zh-Hant'])
+    heads = {}
+    try:
+        import email.utils, urllib.parse
+        for h in langs:
+            _guard_tick()
+            x = subprocess.run(['curl', '-sL', '-m', '12', 'https://news.google.com/rss/search?q=' + urllib.parse.quote(' '.join(terms)) + '+when:3d&' + h],
+                               capture_output=True, text=True).stdout
+            for t, d, src in re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>.*?<source[^>]*>(.*?)</source>', x, re.S):
+                try:
+                    if now() - email.utils.parsedate_to_datetime(d).timestamp() > hours * 3600: continue
+                except Exception: continue
+                b = re.sub(r'<!\[CDATA\[|\]\]>', '', t).rsplit(' - ', 1)[0]
+                if all(w in b for w in terms) and not CJK_SPAM.search(b): heads.setdefault(b, src.strip())
+    except Exception:
+        return 0, ''
+    n = len(heads) if len(heads) >= 3 and len(set(heads.values())) >= 3 else 0
+    head = next(iter(heads), '')
+    NAME_HEADS[' '.join(terms)] = (now(), [h[:110] for h in list(heads)[:4]])
+    NEWS_HITS[key] = (now(), n, head)
+    return n, head
 
 
 def _story_fits(q, p):

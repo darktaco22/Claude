@@ -7018,3 +7018,23 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Last 300 events: no errors; state sizes bounded (topic_first 822, pruned after 3 days unless live; sweep_seen 36; viral_stories 46).
 - 5-min farm left MU-USDC 07:22 on 'pays under 3x lending' (trading 2% of its 24h pace): +$2.89 banked, exit cost $1.41; cash waits
   for the next pool. Working as designed.
+
+## 12-21 lab 08:03 (08:15 written): stories told in Japanese / Korean / Chinese news
+- Watchdogs: trader up; tracker 07:15 completed, no dispatch. Since 05:03: no BUY / SELL; 5-min farm left MU-USDC 07:22 (+$2.89
+  banked), into SKHY-USDC 08:03; research farm in SKHY-USDC since 05:31.
+- Scoreboard: runner sweep since 05:03 linked 24 coins (DAUGHTER +5,895%, updog +1,065%, Timothée +693%, SLOP, BOB, CR7, MERS-CoV,
+  DARKPOOL, BETKOIN, StonkFun wave on 06:39 ...), 19 unique missed (43 today). Fast replay today: theme gate +$150.77 vs no gate
+  +$106.57. False-link test 14/40 linked, all defensible. Pool spikes now: SKHY-USDC 50.6x (from 03:09, peak 05:31), HYPE-SOL 21.8x,
+  PUMP-USDC 16.7x. Ledger at 08:00: operator (all) +$0.81, research farm -$8.82, carry book +$0.74, short-term -$0.37.
+- Biggest fixable miss: SOU (総) +660% 12-20 09:31 and +107% 07:33. Its site is a jiji.com article: Soja city's mayor names a rescued
+  kitten his 'private secretary'. Google News Japan: 55 articles in 3 days ('保護猫 秘書官' 11-12 headlines from 6+ outlets; 4 outlets
+  had it before the first run); English news 0. news_hits strips everything but [a-z0-9], so a story told only in CJK news could never
+  link, and the own-story model wrote English queries ('Soja mayor cat': 0).
+- Tried: STORY_Q asks for a Japanese / Korean / Chinese story's query in its own script; cjk_news_hits searches Google News in that
+  language (hangul ko, kana ja, Han only ja then zh-TW): >= 2 terms of >= 2 chars, every term in the headline, >= 3 headlines from
+  >= 3 outlets in 72h, no crypto words. All 14 cached CJK profiles (12 runners) + 16 English missed profiles through the real model
+  and post_story_links: links SOU 12, NIKUMARU 5 (+927% 12-20: the Higashiyama zoo's baby pygmy hippo was named Nikumaru), Punch x2 5
+  (the Ichikawa zoo monkey Punch died; an earlier lab judged Punch -> 'Punch monkey' defensible; English 'Punch monkey' now 0); Bella,
+  Cheese, Kim Mani, Nyaa-Chan (varies between runs), pixel 0; English queries unchanged (16 profiles: all null in both prompts). A
+  narrower 'LOCAL story only' wording turned Punch back into English (0), so the simpler wording was kept. Single-character terms
+  ('猫') and one-term queries never link. news_hits and NEWS_V unchanged (audit: no issues). Kept; trader restarted 08:13. Review 12-24.

@@ -215,6 +215,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-21 05:03: live/news_links.jsonl logs each sweep news link with the headlines and the coin's own launch post / site (measurement only; 'The Black Swan' linked on a gold-mine story); decide a 'news must be the coin's story' rule from it (review 12-24).
   Cycle 12-21 06:33: fifth wave 'StonkFun launchpad wave' (ZOGE, Moneycoin, Memestonk: coins launched on StonkFun, the launchpad behind the owner's STONK).
   Watch 12-21 07:00: a prefix stem never takes a word that was a trend topic of its own (coin of the day 'quant' had linked every 'Quantum ...' coin, 'fort' Fortnite); 9 past links changed, all false.
+  Lab 12-21 08:03: a coin's own story told in Japanese / Korean / Chinese news links through cjk_news_hits (the model names it in that script; SOU 総 +660%: Soja mayor's rescued-kitten 'secretary', 55 Japanese articles, 0 English).
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
