@@ -1,6 +1,6 @@
 """The ride (hook 2): the slab cruising a Houston freeway at night with Zach's candy chair ratchet-strapped on the roof,
 the trunk popped and the neon sign lit. A woman drives (only ever seen from behind or the side, never named); Zach
-rides passenger. The car stays at the origin and the freeway scrolls past (a 60 m tile that repeats), so every camera
+rides passenger. The car stays at the origin and a 640 m stretch of freeway scrolls past, so every camera
 is a tracking shot for free; motion blur streaks the lamps.
 
 Car at the origin, nose to -Y. Scenery travels +Y at SPEED."""
@@ -31,7 +31,8 @@ def S():
 
 
 def cyclic(obj, path, index, v0, v1, f0, f1):
-    """Key obj.path[index] from v0 at f0 to v1 at f1, linear, repeating forever (Cycles modifier with offset)."""
+    """Key obj.path[index] from v0 at f0 to v1 at f1, linear, repeating forever (Cycles modifier, no offset:
+    REPEAT_OFFSET drifted the freeway 1.8 km away by the ride shots)."""
     getattr(obj, path)[index] = v0
     obj.keyframe_insert(path, index=index, frame=f0)
     getattr(obj, path)[index] = v1
@@ -40,13 +41,13 @@ def cyclic(obj, path, index, v0, v1, f0, f1):
     for k in fc.keyframe_points:
         k.interpolation = 'LINEAR'
     mod = fc.modifiers.new('CYCLES')
-    mod.mode_before = mod.mode_after = 'REPEAT_OFFSET'
+    mod.mode_before = mod.mode_after = 'REPEAT'          # the tile is periodic: a sawtooth is seamless
 
 
 # ----------------------------------------------------------------------------- the freeway (scrolls)
-def freeway(scroll):
+def freeway(scroll, sh):
     made = []
-    L = 480.0
+    L = 640.0
     road = C.plane('fw_road', 30, L, (0, 0, 0))
     mat = polyhaven.append_material(C.PH, 'asphalt_02', '2k')
     for l in road.data.uv_layers[0].data:
@@ -79,7 +80,7 @@ def freeway(scroll):
             made.append(C.box(f'fw_arm{i}_{sx}', (2.4, 0.08, 0.08), (x - sx * 1.2, yy, 10.7), grey))
             made.append(C.box(f'fw_head{i}_{sx}', (0.7, 0.3, 0.15), (x - sx * 2.5, yy, 10.75), grey))
             made.append(C.box(f'fw_lens{i}_{sx}', (0.56, 0.22, 0.02), (x - sx * 2.5, yy, 10.66), lens))
-            if abs(yy) < 140:
+            if True:
                 Ld = bpy.data.lights.new(f'fw_L{i}_{sx}', 'SPOT')
                 Ld.energy, Ld.color, Ld.spot_size, Ld.spot_blend, Ld.shadow_soft_size = 6000, SODIUM, math.radians(120), 0.6, 0.3
                 lo = C.link(bpy.data.objects.new(f'fw_L{i}_{sx}', Ld))
@@ -117,7 +118,16 @@ def freeway(scroll):
                 kp.interpolation = 'LINEAR'
     for o in made:
         o.parent = scroll
-    cyclic(scroll, 'location', 1, 0.0, TILE, 1, 1 + int(TILE / SPEED * K.FPS))
+    # one long stretch scrolled linearly through the ride (a wrapping sawtooth smears 60 m in the motion blur)
+    f0, f1 = sh['r1']['f0'] - 24, sh['r8']['f1'] + 24
+    y0 = -150.0
+    for f, y in ((f0, y0), (f1, y0 + SPEED * (f1 - f0) / K.FPS)):
+        scroll.location.y = y
+        scroll.keyframe_insert('location', index=1, frame=f)
+    fc = scroll.animation_data.action.fcurves.find('location', index=1)
+    fc.extrapolation = 'LINEAR'
+    for k in fc.keyframe_points:
+        k.interpolation = 'LINEAR'
 
 
 def skyline():
@@ -202,7 +212,7 @@ def build():
     sc.render.motion_blur_shutter = 0.5
     C.world_hdri('cobblestone_street_night', 0.18, rot_deg=0, visible=False)
     scroll = C.link(bpy.data.objects.new('fw_scroll', None))
-    freeway(scroll)
+    freeway(scroll, sh)
     skyline()
     car = slabcar.build(trunk_open=True, interior=True)
     car_root = car['root']
@@ -222,6 +232,7 @@ def build():
     drv = driver(car['seats']['driver'])
     # interior: blue dash glow under his face, a dim dome light
     C.area('dash_glow', (-0.4, -0.75, 0.98), (-0.4, -0.15, 1.3), 0.4, 6.0, (0.2, 0.45, 1.0))
+    bpy.data.objects['dash_glow'].visible_camera = False
     C.point('dome', (0, 0.1, 1.3), 1.5, (1.0, 0.85, 0.7), 0.05)
     for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 700), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 700)):
         C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
@@ -248,13 +259,13 @@ def build():
     specs = {
         'r1': dict(Z, look_at=(0, 0.1, 1.2), cam_at=(-5.2, -4.6, 1.5), cam_at1=(-4.8, -3.2, 1.7), lens=22, fstop=5.6,
                    nolights=True),
-        'r2': dict(Z, look_at=(0.0, -1.0, 1.05), cam_at=(0.05, 0.72, 1.12), cam_at1=(0.0, 0.62, 1.12), lens=16, fstop=4.0,
+        'r2': dict(Z, look_at=(0.0, -1.5, 1.18), cam_at=(0.02, 0.58, 1.34), cam_at1=(0.0, 0.48, 1.33), lens=17, fstop=4.0,
                    nolights=True),
         'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.62, -0.12))),
                    lens=12, nolights=True),
         'r4': dict(Z, look_at=(-0.55, -1.9, 0.5), cam_at=(-1.6, -4.6, 0.32), cam_at1=(-1.3, -4.2, 0.3), lens=18, fstop=5.6,
                    nolights=True),
-        'r5': dict(Z, look_at=tuple(watch + Vector((0.06, 0, 0))), cam_at=tuple(watch + Vector((0.16, -0.42, 0.2))),
+        'r5': dict(Z, frame='center', look_at=tuple(watch + Vector((-0.03, 0, 0))), cam_at=tuple(watch + Vector((0.16, -0.42, 0.2))),
                    cam_at1=tuple(watch + Vector((0.13, -0.35, 0.17))), lens=50, fstop=2.8, nolights=True),
         'r6': dict(Z, look_at=tuple(chair_c), cam_at=(-3.2, 4.0, 2.4), cam_at1=(-1.8, 2.2, 5.0), lens=22, fstop=5.6,
                    nolights=True),
@@ -273,6 +284,7 @@ def build():
         hi = [max(v[i] for v in bb) for i in range(3)]
         box = ((-0.95, 0.1), (-1.25, 0.45), (0.25, 1.65))
         return all(lo[i] < box[i][1] and hi[i] > box[i][0] for i in range(3))
-    near = [o for o in car['parts'] if o.type == 'MESH' and near_him(o) and not o.name.startswith('rv_car_w')]
+    near = [o for o in car['parts'] if o.type == 'MESH' and near_him(o) and not o.name.startswith('rv_car_w')
+            and o.name not in ('rv_car_body', 'rv_car_greenhouse')]          # closed shells around the cabin
     print('RIDE clip solids', [o.name for o in near])
     K.clip_gate(a, near, every=12, label='ride')

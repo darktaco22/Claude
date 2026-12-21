@@ -210,6 +210,17 @@ def chip(a, times, strength=4.0, dur=0.14, side='R'):
     """The Neuralink chip: a tiny blue LED under the skin of his right temple, blinking at the given cut times."""
     bpy.context.view_layer.update()
     led = emis('rv_chip_led', (0.03, 0.3, 1.0), 0.0)
+    # off = skin (invisible until it blinks): mix a skin-tone diffuse under the emission
+    nt = led.node_tree
+    skin = nt.nodes.new('ShaderNodeBsdfPrincipled')
+    skin.inputs['Base Color'].default_value = (0.42, 0.27, 0.21, 1)
+    skin.inputs['Roughness'].default_value = 0.55
+    add = nt.nodes.new('ShaderNodeAddShader')
+    em = nt.nodes['Emission']
+    out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL')
+    nt.links.new(skin.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], out.inputs['Surface'])
     sock = strength_socket(led)
     ks = [(1, 0.0)]
     for t in times:

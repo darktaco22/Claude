@@ -9,7 +9,7 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import common as C
 import edl
@@ -90,19 +90,19 @@ def overpass():
     """The freeway deck overhead: concrete box girder, parapets, round piers, fluorescent strips underneath."""
     conc = C.mat('freeway_conc', (0.26, 0.255, 0.24), 0.75)
     dark = C.mat('freeway_under', (0.12, 0.12, 0.115), 0.8)
-    y0, y1, z = 5.0, 17.0, 6.6
+    y0, y1, z = 11.0, 23.0, 8.2
     C.box('deck', (140, y1 - y0, 1.1), (0, (y0 + y1) / 2, z + 0.55), dark)
     for yy in (y0, y1):
         C.box(f'parapet{yy}', (140, 0.35, 1.0), (0, yy, z + 1.6), conc)
         C.box(f'fascia{yy}', (140, 0.12, 1.3), (0, yy, z + 0.45), conc)
     for x in (-7.6, 7.6):
-        for yy in (7.5, 14.5):
+        for yy in (13.5, 20.5):
             C.cyl(f'pier{x}_{yy}', 0.65, z, (x, yy, z / 2), conc, verts=32)
         C.box(f'bent{x}', (2.2, y1 - y0 - 1.0, 0.9), (x, (y0 + y1) / 2, z - 0.4), conc)
     strip = K.emis('freeway_strip', (0.75, 1.0, 0.85), 6.0)
     for x in (-4.5, 0.0, 4.5):
-        C.box(f'strip{x}', (0.12, 1.4, 0.04), (x, 11.0, z - 0.03), strip)
-        p = C.point(f'strip{x}_L', (x, 11.0, z - 0.25), 250, (0.75, 1.0, 0.85), 0.3)
+        C.box(f'strip{x}', (0.12, 1.4, 0.04), (x, 17.0, z - 0.03), strip)
+        p = C.point(f'strip{x}_L', (x, 17.0, z - 0.25), 250, (0.75, 1.0, 0.85), 0.3)
     # a second, taller flyover far behind for depth (Houston interchange)
     C.box('flyover', (160, 9, 0.9), (0, 48, 14.0), dark)
     for x in range(-60, 61, 20):
@@ -153,7 +153,7 @@ def haze():
     nt = hz.node_tree
     nt.nodes.remove(nt.nodes['Principled BSDF'])
     vol = nt.nodes.new('ShaderNodeVolumePrincipled')
-    vol.inputs['Density'].default_value = 0.0055
+    vol.inputs['Density'].default_value = 0.0035
     vol.inputs['Anisotropy'].default_value = 0.45
     vol.inputs['Color'].default_value = (0.9, 0.85, 0.8, 1)
     nt.links.new(vol.outputs[0], nt.nodes['Material Output'].inputs['Volume'])
@@ -234,7 +234,7 @@ def chair_props(a, sh):
     for o in made:
         mw = o.matrix_world.copy()
         o.parent = sw
-        o.matrix_parent_inverse = sw.matrix_world.inverted()
+        o.matrix_parent_inverse = Matrix()          # made in swang space (posed at the origin): no inverse
     bpy.context.view_layer.update()
     # blink during the lane change
     ks, lk = [(1, 0.0)], [(1, 0.0)]
@@ -315,6 +315,8 @@ def onlookers(sh):
             K.on_bone(o, on1.rig, 'Bip01 R Hand')
     for o in phone:
         C.key_vis(o, [(sh['h6']['f0'] + 2, sh['h7']['f1'])])
+    for a in (on1, on2):
+        C.key_vis(a.root, [(sh['h1']['f0'], sh['h10']['f1']), (sh['o1']['f0'], sh['o4']['f1'])])
     return on1, on2
 
 
@@ -379,7 +381,6 @@ def cop(sh, zach_a):
     C.key_pose(c, sh['v10b']['f0'] + 10)
     C.stand(c, 'down', (0, 14, 0))
     C.key_pose(c, sh['v10b']['f0'] + 22)
-    C.key_vis(c.root, [(sh['v9a']['f0'], sh['v10b']['f1'])])
     black = C.mat('flashlight', (0.02, 0.02, 0.02), 0.3, metal=0.5)
     with C.posing(c):
         C._stand(c, 'point', (0, 6, 0))
@@ -409,6 +410,7 @@ def cop(sh, zach_a):
         beam.keyframe_insert('location', frame=f)
         beam.keyframe_insert('rotation_euler', frame=f)
         beam.data.keyframe_insert('energy', frame=f)
+    C.key_vis(c.root, [(sh['v9a']['f0'], sh['v10b']['f1'])])     # hide last: a zero-scale root can't be posed
     return c
 
 
@@ -421,16 +423,16 @@ def cop_car(sh):
     red, blue = K.emis('bar_red', (1.0, 0.02, 0.02), 0.0), K.emis('bar_blue', (0.05, 0.2, 1.0), 0.0)
     C.box('bar_r', (0.6, 0.22, 0.1), at + Vector((0.35, 0.2, 1.62)), red)
     C.box('bar_b', (0.6, 0.22, 0.1), at + Vector((-0.35, 0.2, 1.62)), blue)
-    lr = C.point('bar_r_L', at + Vector((0.6, -0.6, 1.9)), 0.0, (1.0, 0.03, 0.03), 0.2)
-    lb = C.point('bar_b_L', at + Vector((-0.6, -0.6, 1.9)), 0.0, (0.05, 0.2, 1.0), 0.2)
+    lr = C.point('bar_r_L', Vector((1.6, -5.5, 1.8)), 0.0, (1.0, 0.03, 0.03), 0.3)       # strobe spill, between car and him
+    lb = C.point('bar_b_L', Vector((-0.6, -5.5, 1.8)), 0.0, (0.05, 0.2, 1.0), 0.3)
     rk, bk, rl, blk = [(1, 0.0)], [(1, 0.0)], [(1, 0.0)], [(1, 0.0)]
     f, i = sh['v9a']['f0'], 0
     while f <= sh['v10b']['f1']:
         on_r = (i // 2) % 2 == 0
         rk.append((f, 40.0 if on_r else 0.0))
         bk.append((f, 0.0 if on_r else 45.0))
-        rl.append((f, 2500.0 if on_r else 0.0))
-        blk.append((f, 0.0 if on_r else 3000.0))
+        rl.append((f, 900.0 if on_r else 0.0))
+        blk.append((f, 0.0 if on_r else 1100.0))
         f += 2
         i += 1
     for sock, k in ((K.strength_socket(red), rk), (K.strength_socket(blue), bk)):
@@ -505,7 +507,7 @@ def build():
         cobra_lamp(f'lampL{y}', -6.6, y, -1)
         cobra_lamp(f'lampR{y}', 6.6, y + 8, 1)
     # magenta and blue kickers (the video look), off camera at street level
-    for name, loc, col, e in (('kick_mag', (-9, 2, 2.5), (1.0, 0.15, 0.75), 900), ('kick_blue', (9, -3, 3.0), (0.2, 0.45, 1.0), 900)):
+    for name, loc, col, e in (('kick_mag', (-9, 2, 2.5), (1.0, 0.15, 0.75), 260), ('kick_blue', (9, -3, 3.0), (0.2, 0.45, 1.0), 320)):
         C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
         bpy.data.objects[name].visible_camera = False
     car, m_at, house, face = slab()
@@ -571,11 +573,16 @@ def build():
     batt = bpy.data.objects['rv_batt_scr'].matrix_world.translation.copy()
     sc.frame_set(sh['v15a']['f0'])
     temple = zach._world_head(a.rig, 'Bip01 REye') + Vector((0, 0, 0.02))
-    cam_m = m_at + Vector((0.55, -0.5, 0.06))
+    cam_m = m_at + Vector((-0.32, -0.62, 0.05))         # street side of the mirror, Zach behind the camera
     n = ((cam_m - m_at).normalized() + (temple - m_at).normalized()).normalized()
     aim_disc(house, n, m_at, back=0.024)
     aim_disc(face, n, m_at, back=0.0)
-    sign = bpy.data.objects['rv_sign2'].matrix_world.translation.copy()
+    sc.frame_set(sh['o3']['f0'])
+    sign = bpy.data.objects['rv_car_sign2'].matrix_world.translation.copy()      # the car's trunk sign
+    sc.frame_set(sh['v15b']['f0'])
+    chip_p = bpy.data.objects['rv_chip'].matrix_world.translation.copy()
+    r3 = Vector((right.x, right.y, 0))
+    f3 = Vector((fwd.x, fwd.y, 0))
     lid = car['lid'].matrix_world.translation.copy()
     print('STREET watch', tuple(round(v, 2) for v in watch), 'wheel', tuple(round(v, 2) for v in wheel),
           'mirror', tuple(round(v, 2) for v in m_at), 'sign', tuple(round(v, 2) for v in sign))
@@ -590,18 +597,19 @@ def build():
         'h5': dict(Z, size='MS', angle=-30, bearing=-15, lens=12, frame='center'),
         'h6': dict(subject='on1', size='MCU', angle='eye', bearing=35, lens=60, fstop=2.0, frame='right', mood='sodium',
                    light=0.4, move='push', amount=0.12),
-        'h7': dict(Z, look_at=tuple(watch + Vector((-0.09, 0, 0))), cam_at=tuple(watch + Vector((0.0, -0.48, 0.3))),
-                   cam_at1=tuple(watch + Vector((0.0, -0.38, 0.24))), lens=60, fstop=2.8),
+        'h7': dict(Z, frame='center', look_at=tuple(watch + Vector((-0.07, -0.02, 0))), cam_at=tuple(watch + Vector((0.36, -0.40, 0.22))),
+                   cam_at1=tuple(watch + Vector((0.30, -0.33, 0.18))), lens=50, fstop=4.0),
         'h8': dict(Z, size='CU', angle='eye', bearing=-12, lens=65, fstop=2.0, frame='center'),
         'h9': dict(Z, size='WS', angle=-10, bearing=-38, lens=24, fstop=4.0, move='arc', amount=25, frame='left'),
         'h10': dict(Z, size='MCU', angle=-20, bearing=8, lens=12, frame='center'),
-        'v7a': dict(subject='crew0', **{'with': ['crew1', 'crew2']}, size='MS', angle='low', bearing=10, lens=28,
+        'v7a': dict(subject='crew0', **{'with': ['crew1', 'crew2']}, size='WS', angle='low', bearing=10, lens=28,
                     fstop=2.8, move='arc', amount=-25, mood='sodium', light=0.45, frame='center'),
         'v7b': dict(Z, size='CU', angle='eye', bearing=-25, lens=75, fstop=2.0, frame='right'),
         'v8a': dict(Z, look_at=tuple((lap + drink) / 2), cam_at=tuple((lap + drink) / 2 + Vector((0.25, -0.5, 0.25))),
                     cam_at1=tuple((lap + drink) / 2 + Vector((0.2, -0.42, 0.2))), lens=45, fstop=2.8),
         'v8b': dict(Z, size='WS', angle=-8, bearing=-45, lens=28, fstop=4.0, move='push', amount=0.1, frame='left'),
-        'v9a': dict(Z, over='cop', size='MS', angle='eye', lens=50, fstop=2.8, light=0.18),
+        'v9a': dict(subject='cop', size='MS', angle='low', bearing=12, lens=40, fstop=2.8, mood='sodium', light=0.15,
+                    frame='center', height=1.75),                       # walking up into his own flashlight
         'v9b': dict(Z, size='CU', angle='eye', bearing=-10, lens=70, fstop=2.0, light=0.15, frame='center'),
         'v10a': dict(Z, size='MCU', angle='low', bearing=15, lens=50, fstop=2.0, move='push', amount=0.2, light=0.15,
                      frame='center'),
@@ -609,19 +617,19 @@ def build():
                      frame='center'),
         'v11a': dict(Z, size='MS', angle='eye', bearing=-85, lens=35, fstop=2.8, move='track', frame='center'),
         'v11b': dict(Z, size='WS', angle='worm', bearing=4, lens=20, fstop=4.0, move='pull', amount=0.1, frame='center'),
-        'v12a': dict(Z, size='MS', angle='low', bearing=-150, lens=28, fstop=4.0, move='track', frame='center'),
+        'v12a': dict(Z, size='WS', angle=22, bearing=155, lens=28, fstop=4.0, move='track', frame='center'),   # from behind: blinkers + lane line
         'v12b': dict(Z, size='WS', angle=62, bearing=-20, lens=24, fstop=5.6, frame='center'),
         'v13a': dict(Z, look_at=tuple(wheel), cam_at=tuple(wheel + Vector((-0.42, -0.22, -0.06))),
                      cam_at1=tuple(wheel + Vector((-0.36, -0.3, -0.05))), lens=20, fstop=8),
         'v13b': dict(Z, size='MS', angle='worm', bearing=-25, lens=24, fstop=4.0, frame='center'),
         'v14a': dict(Z, look_at=tuple(batt), cam_at=tuple(batt + Vector((0.02, -0.17, 0.16))),
                      cam_at1=tuple(batt + Vector((0.015, -0.13, 0.12))), lens=50, fstop=4.0),
-        'v14b': dict(Z, cam_at=(-6.0, -12.0, 0.7), cam_at1=(-5.8, -11.6, 0.7), lens=32, fstop=5.6),
+        'v14b': dict(Z, look_at=(-5.6, -5.0, 1.9), cam_at=(-4.4, -14.0, 0.9), cam_at1=(-4.6, -13.4, 0.9), lens=22, fstop=8),
         'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.15),
                      lens=45, fstop=2.8),
-        'v15b': dict(Z, size='ECU', angle='eye', bearing=82, lens=100, fstop=2.0, move='push', amount=0.15,
-                     look_offset=(-0.05, 0, 0.02)),
-        'v16': dict(Z, size='EWS', angle='worm', bearing=-28, lens=18, fstop=8, move='crane', amount=-8, frame='center'),
+        'v15b': dict(Z, look_at=tuple(chip_p + f3 * 0.02), cam_at=tuple(chip_p + r3 * 0.55 + f3 * 0.18 - Vector((0, 0, 0.04))),
+                     cam_at1=tuple(chip_p + r3 * 0.40 + f3 * 0.13 - Vector((0, 0, 0.03))), lens=70, fstop=2.8),
+        'v16': dict(Z, look_at=(0.6, 1.5, 2.6), cam_at=(-3.2, -13.0, 0.3), cam_at1=(-2.8, -11.5, 0.28), lens=18, fstop=8),
         'o1': dict(Z, size='EWS', angle=-10, bearing=12, lens=22, fstop=5.6, move='push', amount=0.15, frame='center'),
         'o2': dict(Z, size='MS', angle='low', bearing=-50, lens=28, fstop=2.8, move='arc', amount=35, frame='left'),
         'o3': dict(Z, look_at=tuple(sign), cam_at=tuple(Vector((CAR_AT.x + 0.1, -5.0, 1.0))),
