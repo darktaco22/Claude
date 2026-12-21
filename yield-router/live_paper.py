@@ -992,7 +992,13 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # Solana Classic coins; bare 'yokai' (a Japanese spirit) and bare 'classic' (Pepe Classic = 'the original Pepe') stay out.
                 'Solana Classic wave': (re.compile(r'solana[\s-]*classic|\bsolc\b|@yokaicapital\b', re.I),
                  'Coins built on or named after Solana Classic, the independent Proof-of-History fork with native SOLC (SOLC, Classic Cat, '
-                 'perc perpetuals, Pump Classic)')}
+                 'perc perpetuals, Pump Classic)'),
+                # lab 12-21 23:03: after Solana Classic ran, old names came back as '<name> Classic': Pepe Classic +77%, dogwifhat classic +57%,
+                # four Pump Classic coins (+441 / +201 / +140 / +104%), Bitcoin Classic +1,627%, Classic Cat; TOPBLAST's launch post: 'all these classic
+                # coins are running again'. In 2,390 missed runners since 12-02 no 'classic' name ran before 12-21 (9 rows, all today). Matched on
+                # the NAME / symbol only (the part before the first ';' of the profile), not site text ('a classic arcade game'); Ethereum Classic out.
+                'Classic relaunch wave': (re.compile(r'^[^;]*(?<!ethereum )\bclassic\b', re.I),
+                 "Old coin names relaunched as '<name> Classic' after Solana Classic ran (Pepe Classic, dogwifhat classic, Pump Classic, Bitcoin Classic)")}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
