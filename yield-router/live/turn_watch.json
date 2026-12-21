@@ -1,25 +1,25 @@
 {
- "t": 1797843875,
+ "t": 1797844859,
  "market": {
   "BTC": {
-   "px": 45351.0,
-   "prev": 46569.0,
-   "funding": 7.04,
+   "px": 45382.0,
+   "prev": 46488.0,
+   "funding": 8.21,
    "support": 42489.0,
-   "vs_support": 0.0674,
+   "vs_support": 0.0681,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1494.9,
-   "prev": 1551.7,
+   "px": 1497.2,
+   "prev": 1550.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 58.005,
-   "prev": 59.739,
-   "funding": 5.99,
+   "px": 58.0192,
+   "prev": 59.675,
+   "funding": 7.39,
    "support": 52.214,
-   "vs_support": 0.1109,
+   "vs_support": 0.1112,
    "next": 52.214
   },
   "fng": 14,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $45,351 vs realized $49,803)"
+   "MVRV 0.911 (BTC $45,382 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.0%/yr"
+   "BTC funding +8.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.0%/yr"
+   "SOL funding +7.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,50 +46,24 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.01 vs support $52.21 (+11.1%)"
+   "SOL $58.02 vs support $52.21 (+11.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,351.00 vs support $42,489.00 (+6.7%)"
+   "BTC $45,382.00 vs support $42,489.00 (+6.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: Oil prices up as Middle East attacks stoke supply uncertainty",
    "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
   ],
-  "Capitulation": [
-   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
-  ],
-  "Dip buying": [
-   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?",
-   "google news: REG - Smarter Web Company - Launch of Bitcoin Accumulation Programme"
-  ],
-  "Short squeeze / relief": [
-   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny"
-  ],
+  "Capitulation": [],
+  "Dip buying": [],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797281771,
-   "mvrv": 0.915,
-   "btc": 46536.0,
-   "sol": 56.414,
-   "fund_btc": 10.95,
-   "fund_sol": 2.78,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797282714,
    "mvrv": 0.913,
@@ -5281,6 +5255,21 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797844859,
+   "mvrv": 0.911,
+   "btc": 45382.0,
+   "sol": 58.0192,
+   "fund_btc": 8.21,
+   "fund_sol": 7.39,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1
    }
   }
  ]
