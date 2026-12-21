@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-21 19:10 UTC)
+# Turnaround watch (updated 2026-12-21 19:27 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.899 (BTC $44,792 vs realized $49,803)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +9.0%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.898 (BTC $44,742 vs realized $49,803)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +3.9%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +7.5%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $57.38 vs support $52.21 (+9.9%)
-- not yet: BTC at or under its near support: BTC $44,792.00 vs support $42,489.00 (+5.4%)
+- not yet: SOL at or under its near support: SOL $57.15 vs support $52.21 (+9.4%)
+- not yet: BTC at or under its near support: BTC $44,742.00 vs support $42,489.00 (+5.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -20,13 +20,12 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
   - google news: Gold and silver prices ease as Treasury yields breach 5%, investors await PCE data – Kitco AM Report
 - **Capitulation**: 1
   - google news: The Crypto Winter Is Here
-- **Dip buying**: 3
+- **Dip buying**: 2
   - google news: MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss
-  - google news: Strive Adds 40 Bitcoin to Its Treasury in a Much Quieter Week of Buying
   - google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat
-- **Short squeeze / relief**: 5
-  - google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets
-  - google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?
+- **Short squeeze / relief**: 6
+  - google news: Bitcoin Weakens as Stock Rebound Bypasses Digital Assets
   - google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why
-  - google news: Arbitrum Breaks Crypto’s Sacred Rule Again to Recover Binance Funds
+  - google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?
+  - google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets
 - **Bottom talk**: 0
