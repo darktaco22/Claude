@@ -1,14 +1,14 @@
 {
- "t": 1797830443.9117846,
+ "t": 1797841857.4363673,
  "events": [
   {
-   "topic": "Anthropic Nasdaq-100 inclusion",
+   "topic": "Anthropic Nasdaq-100",
    "event": "Anthropic joins Nasdaq-100 index",
    "date": "2026-12-21"
   },
   {
-   "topic": "Starship Flight 16",
-   "event": "SpaceX Starship Flight 16 launch attempt",
+   "topic": "SpaceX Starship Flight 16",
+   "event": "Starship Flight 16 launch from Starbase, Texas",
    "date": "2026-12-21"
   },
   {
@@ -17,12 +17,7 @@
    "date": "2026-12-21"
   },
   {
-   "topic": "Kerry Willis memorial",
-   "event": "Dr. Kerry Willis memorial service, Morehead City",
-   "date": "2026-12-23"
-  },
-  {
-   "topic": "NORAD Santa tracker",
+   "topic": "NORAD Santa tracking",
    "event": "NORAD tracks Santa on Christmas Eve",
    "date": "2026-12-24"
   }
