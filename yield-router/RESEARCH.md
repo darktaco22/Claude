@@ -7049,7 +7049,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   $1,101.50 (+5.26), unhedged_multi $1,144.34 (+11.28); SOL allocator $1,004.07 vs live SOL $736.96. Operator: 5-min farm in SKHY-USDC
   since 08:03 (the top spike pool, 50x its pace), hedged farm ANT-SOL + WBTC-SOL, SOL zone short 65.21 -> 58.39 open. BRK.Bx: out,
   0.0x trading, nothing to take. SOL trading 4h/24h 0.37 (quiet).
-- Fast replay today ($50 each): theme gate +$87.00 vs no gate +$86.05 (MEOWI's open gain is smaller than at 08:03).
+- Fast replay today ($50 each): theme gate +$87.00 vs no gate +$86.05 (MEOWI +$63.26 open on the bitcoin topic).
 - Runners: 47 missed today, 4 since 08:03 (FROGBOY and a FROGBOY copy +955%, calm pool, OUROBOROS, Pickles goat): no story in any
   allowed source ('Pickles goat', 'Frogboy' 0 news). Fixes from today working live: Moneycoin +247% linked by the StonkFun wave
   (09:12); MIRIN +2,694% (Kabosu / Doge), SIGIL (post-quantum), FINI (2M-view Dario post) linked.
