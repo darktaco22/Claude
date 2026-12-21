@@ -1,56 +1,15 @@
 {
- "t": 1797857327,
+ "t": 1797858277,
  "market": {
-  "BTC": {
-   "px": 45128.0,
-   "prev": 46495.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.0621,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1491.0,
-   "prev": 1553.8,
-   "funding": 7.07
-  },
-  "SOL": {
-   "px": 57.727,
-   "prev": 59.961,
-   "funding": 2.85,
-   "support": 52.214,
-   "vs_support": 0.1056,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 14,
   "realized": 49803,
-  "realized_date": "2026-12-20",
-  "mvrv": 0.906
+  "realized_date": "2026-12-20"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.906 (BTC $45,128 vs realized $49,803)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +2.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 14"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $57.73 vs support $52.21 (+10.6%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $45,128.00 vs support $42,489.00 (+6.2%)"
   ]
  },
  "news": {
@@ -64,28 +23,12 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+   "google news: Bitcoin (BTC) is again struggling to join the Wall Street recovery. Here's why",
    "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797295172,
-   "mvrv": 0.899,
-   "btc": 45719.0,
-   "sol": 55.7375,
-   "fund_btc": 10.46,
-   "fund_sol": -11.75,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797296149,
    "mvrv": 0.897,
@@ -5273,6 +5216,21 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797858277,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 14,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
