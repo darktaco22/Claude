@@ -1,21 +1,22 @@
-# Turnaround watch (updated 2026-12-21 17:50 UTC)
+# Turnaround watch (updated 2026-12-21 18:06 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.903 (BTC $44,981 vs realized $49,803)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.901 (BTC $44,882 vs realized $49,803)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +7.8%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +1.5%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $57.34 vs support $52.21 (+9.8%)
-- not yet: BTC at or under its near support: BTC $44,980.90 vs support $42,489.00 (+5.9%)
+- not yet: SOL at or under its near support: SOL $57.21 vs support $52.21 (+9.6%)
+- not yet: BTC at or under its near support: BTC $44,882.00 vs support $42,489.00 (+5.6%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
-- **Inflation cooling**: 1
+- **Inflation cooling**: 2
   - google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails
+  - google news: Oil prices advance as Middle East attacks outweigh supply expectations
 - **Capitulation**: 1
   - google news: The Crypto Winter Is Here
 - **Dip buying**: 3
@@ -24,7 +25,7 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
   - google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat
 - **Short squeeze / relief**: 5
   - google news: Bitcoin Weakens as Stock Rebound Bypasses Digital Assets
-  - google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why
   - google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?
+  - google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why
   - google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets
 - **Bottom talk**: 0
