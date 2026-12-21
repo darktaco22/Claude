@@ -1,4 +1,4 @@
-# Decision journal (updated 12-21 03:53 UTC)
+# Decision journal (updated 12-21 05:06 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator attention (5 min) | +3.11 |
-| experiment fast_switch | +2.14 |
-| operator (all) | +1.47 |
-| experiment unhedged | +0.49 |
-| carry book | +0.36 |
-| experiment spread3 | +0.35 |
-| experiment unhedged_multi | +0.30 |
-| fast farm (5 min) | -2.49 |
-| experiment trend_lp | -4.43 |
-| experiment unhedged_park | -6.88 |
+| operator attention (5 min) | +3.13 |
+| experiment unhedged | +2.82 |
+| experiment unhedged_multi | +2.71 |
+| experiment fast_switch | +2.42 |
+| operator (all) | +0.89 |
+| carry book | +0.56 |
+| experiment spread3 | +0.52 |
+| experiment trend_lp | -0.77 |
+| fast farm (5 min) | -2.52 |
+| experiment unhedged_park | -5.88 |
 
 ## Today's closed decisions, best first
 
@@ -23,36 +23,36 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +26.73  experiment fast_switch: ANT-USDC for 83.9h, fees so far +31.42
-- +18.98  operator trades: zone short SOL
-- +8.59  experiment spread3: ANT-SOL for 220.9h, fees so far +10.02
-- +5.35  experiment spread3: SOL-HYPE for 218.9h, fees so far +5.99
-- +2.57  operator attention (5 min): MU-USDC for 2.1h, fees so far +0.05
-- +1.66  experiment unhedged_multi: HYPE-USDC for 2.9h, fees so far +0.08
-- +1.04  operator hedged: ANT-SOL for 219.9h, fees so far +1.22
-- +0.48  experiment unhedged: SOL-USDC for 2.9h, fees so far +0.11
-- +0.17  experiment unhedged_multi: SOL-USDC for 2.9h, fees so far +0.04
-- -0.01  operator hedged: WBTC-SOL for 19.9h, fees so far +0.06
-- -0.14  experiment spread3: WBTC-SOL for 19.9h, fees so far +0.57
-- -1.53  experiment unhedged_multi: WBTC-SOL for 2.9h, fees so far +0.05
-- -3.58  experiment unhedged_park: ANT-SOL for 50.9h, fees so far +6.82
-- -4.43  experiment trend_lp: WBTC-SOL for 2.9h, fees so far +0.13
-- -10.86  fast farm (5 min): WBTC-SOL for 8.9h, fees so far +0.65
+- +27.01  experiment fast_switch: ANT-USDC for 85.1h, fees so far +31.74
+- +18.38  operator trades: zone short SOL
+- +8.67  experiment spread3: ANT-SOL for 222.1h, fees so far +10.11
+- +5.40  experiment spread3: SOL-HYPE for 220.1h, fees so far +6.03
+- +2.81  experiment unhedged: SOL-USDC for 4.1h, fees so far +0.20
+- +2.59  operator attention (5 min): MU-USDC for 3.3h, fees so far +0.07
+- +2.00  experiment unhedged_multi: HYPE-USDC for 4.1h, fees so far +0.13
+- +1.05  operator hedged: ANT-SOL for 221.1h, fees so far +1.23
+- +0.98  experiment unhedged_multi: SOL-USDC for 4.1h, fees so far +0.07
+- -0.01  operator hedged: WBTC-SOL for 21.1h, fees so far +0.07
+- -0.11  experiment spread3: WBTC-SOL for 21.1h, fees so far +0.60
+- -0.27  experiment unhedged_multi: WBTC-SOL for 4.1h, fees so far +0.08
+- -0.77  experiment trend_lp: WBTC-SOL for 4.1h, fees so far +0.23
+- -2.59  experiment unhedged_park: ANT-SOL for 52.1h, fees so far +7.15
+- -10.89  fast farm (5 min): WBTC-SOL for 10.1h, fees so far +0.69
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment trend_lp | 20 | +248.23 | +12.41 | 14/20 | -14.50 |
-| experiment unhedged | 20 | +245.73 | +12.29 | 13/20 | -53.91 |
-| experiment unhedged_multi | 14 | +150.93 | +10.78 | 12/14 | -6.41 |
-| experiment fast_switch | 20 | +118.13 | +5.91 | 14/20 | -12.92 |
-| experiment unhedged_park | 20 | +115.13 | +5.76 | 11/20 | -49.29 |
-| carry book | 20 | +79.45 | +3.97 | 15/20 | -11.16 |
-| experiment spread3 | 20 | +60.89 | +3.04 | 17/20 | -6.64 |
-| operator attention (5 min) | 18 | -69.53 | -3.86 | 10/18 | -45.03 |
-| operator (all) | 20 | -81.92 | -4.10 | 11/20 | -39.27 |
-| fast farm (5 min) | 18 | -127.87 | -7.10 | 6/18 | -72.90 |
+| experiment trend_lp | 20 | +251.89 | +12.59 | 14/20 | -14.50 |
+| experiment unhedged | 20 | +248.06 | +12.40 | 13/20 | -53.91 |
+| experiment unhedged_multi | 14 | +153.34 | +10.95 | 12/14 | -6.41 |
+| experiment fast_switch | 20 | +118.41 | +5.92 | 14/20 | -12.92 |
+| experiment unhedged_park | 20 | +116.13 | +5.81 | 11/20 | -49.29 |
+| carry book | 20 | +79.65 | +3.98 | 15/20 | -11.16 |
+| experiment spread3 | 20 | +61.06 | +3.05 | 17/20 | -6.64 |
+| operator attention (5 min) | 18 | -69.51 | -3.86 | 10/18 | -45.03 |
+| operator (all) | 20 | -82.50 | -4.12 | 11/20 | -39.27 |
+| fast farm (5 min) | 18 | -127.90 | -7.11 | 6/18 | -72.90 |
 | short-term (closed trades) | 16 | -245.53 | -15.35 | 7/16 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -165,16 +165,16 @@ Return by time held: 2-8h 87x avg -0.15%, <2h 71x avg -0.26%, >8h 147x avg +0.89
 | AI / tech | 48 | 42% | +45.60 | learning | 277 | -5.8% | 38% |
 | games / film / music | 3 | 67% | +1.85 | learning | 21 | -11.5% | 24% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
-| no topic | 9 | 33% | -25.50 | avoid | 366 | -5.6% | 34% |
+| no topic | 9 | 33% | -25.50 | avoid | 367 | -5.6% | 34% |
 | viral X post | 13 | 38% | -31.26 | learning | 854 | -10.3% | 33% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 72 | -14.3% | 25% |
-| calendar / holiday | 4 | 0% | -54.93 | learning | 52 | -7.2% | 35% |
-| other | 46 | 37% | -94.37 | learning | 295 | -6.6% | 32% |
-| crypto / finance | 14 | 21% | -98.44 | learning | 89 | +3.1% | 35% |
+| calendar / holiday | 4 | 0% | -54.93 | learning | 53 | -7.6% | 34% |
+| other | 46 | 37% | -94.37 | learning | 298 | -6.6% | 32% |
+| crypto / finance | 14 | 21% | -98.44 | learning | 90 | +2.8% | 34% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
-| top 3 story | 6 | 0% | -80.86 | learning | 39 | -9.0% |
+| top 3 story | 6 | 0% | -80.86 | learning | 40 | -9.6% |
 | story #4-10 | 65 | 40% | -40.82 | learning | 160 | -11.5% |
 | story #11+ | 8 | 38% | -19.93 | learning | 25 | -17.9% |
 
