@@ -79,11 +79,11 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 | claude/rollin-r3 | shop:1/2 | session_011y2L9h62GrVPdkTTr5PVg8 |
 | claude/rollin-r4 | shop:2/2 | session_011y2L9g48PHMUSX4uwe7a3U |
 | claude/rollin-r5 | ride:1/2 | session_011y2L9h389TnuX2QByPLy4y |
-| claude/rollin-r6 | ride:2/2 | session_011y2L9iETJWHdCMNs3Ymp3G |
+| claude/rollin-r6 | ride:2/2 | session_011y2L9iETJWHdCMNs3Ymp3G (DONE 21:13, 346 frames at 78dc37f, archived) |
 | claude/rollin-r7 | street:1/7 | session_011y2L9fgb6R4x7RbcFmMHVL |
 | claude/rollin-r8 | street:2/7 | session_011y2L9hSFvozJMTWZetQYD7 |
 | claude/rollin-r9 | street:3/7 | session_011y2L9eKVoqLJCkuRzamHz1 |
-| claude/rollin-r10 | street:4/7 | session_011y2L9ghXv6J5J36foPMode (start refused: limit; message it once others end) |
+| claude/rollin-r10 | street:4/7 | session_011y2L9ghXv6J5J36foPMode (asked to start 21:13 after r6 finished) |
 | claude/rollin-r11 | street:5/7 | session_011y2L9fpjitNUzEnvSEE2DD (start refused: limit) |
 | claude/rollin-r12 | street:6/7 | session_011y2L9fw9Sw8GAA6ecr2N76 (start refused: limit) |
 | (parent session, local) | street:7/7 | `NOPUSH=1 ./render_worker.sh street:7/7`, frames in rollin/frames_jpg/09a38b71a2 (gitignored); r13 archived |
