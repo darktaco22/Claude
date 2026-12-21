@@ -7282,4 +7282,4 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Windows: 1h catches 7 (one fewer), 3h also blocks 2 winners; 2h kept. Tested: NVDA at 20:03 is blocked. Now blocked: the tokenized-stock pools
   that went quiet tonight (MU, NVDA, GOOGL, SPCX, SKHY) and HYPE-USDC / ANT-USDC; SOL, HYPE-SOL, MET, JUP pools are open.
 - Trade-off: after a dead hour a real new spike waits up to 2h. Review 12-24 against what the blocked pools then paid (pool_paces).
-- audit.py's fade-gap check now counts entries after this fix. Trader restarted 20:46. $ impact: about -$4.70 a day avoided (both books, 7-day replay).
+- audit.py's fade-gap check now counts entries after this fix. Trader restarted 20:45. $ impact: about -$4.70 a day avoided (both books, 7-day replay).
