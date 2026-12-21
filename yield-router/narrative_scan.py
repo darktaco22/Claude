@@ -65,7 +65,8 @@ def named(s):
     """Audit 12-21 18:23: a whole X / Bluesky trend name is a topic only with one word that is not a stop word or a number: 'My 3'
     (X trends, 156,600 posts) became the topic 'my 3' (only 'whole not in STOP' was checked, for the phrase as one word). Over 2,079
     remembered topics since 11-30, the 11 made only of stop words / numbers ('the house', 'let me know', 'the 20%') linked no coin."""
-    return any(w not in STOP and not w.isdigit() for w in re.findall(r'[a-z0-9]+', (s or '').lower()))
+    # audit 12-21 19:48: words in any script count ([^\W_]+, not [a-z0-9]+), so a Korean / Japanese X trend is not dropped as wordless
+    return any(w not in STOP and not w.isdigit() for w in re.findall(r'[^\W_]+', (s or '').lower()))
 
 
 def sequels(text):

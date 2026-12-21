@@ -7239,3 +7239,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay 18:33: theme gate +$53.94 vs no gate +$95.10 on $50 each (Cheese and SOLC missed by the gate; PEARL, ANTG, pixel same both ways).
   SOLC is now covered by the wave and its founder-quote rule; Cheese had no story we could find.
 - Review 12-24 (CHANGELOG 12-21 18:37).
+
+## 12-21 audit 19:48 (19:49 written): one small fix to my own 18:23 rule; otherwise clean
+- audit.py: no issues. Watchdogs: trader running; tracker last ran 19:15 (the trader's watchdog dispatched it at 19:15, success).
+- Reviewed since the 16:48 audit: f85ed24 (named(): junk X-trend names) and 428c9b4 (Solana Classic wave). The wave pattern
+  ('solana[\s-]*classic|\bsolc\b') does not take 'Solcat' or "Solana's classic"; no issue.
+- Found: named() split names on [a-z0-9]+ only, so an X / Bluesky trend written in Korean, Japanese or Chinese (e.g. a K-pop
+  hashtag on the US trends list) had no words and would be dropped as junk. Not seen yet (0 of 771 remembered topics; the one
+  non-Latin topic, 'news: にくまる', comes from the coin-first news path, which does not use named()). Fix: words in any script
+  ([^\W_]+). Tested: 'my 3', 'the 20%', 'the 15', '🎄' still dropped; '방탄소년단', '#日本代表', 'café olé', 'gta 6' kept.
+- Slow loops: 2 since the 18:37 restart (99 s, 100 s; stop-check gaps 17 s and 38 s), one or two a day before; not a regression.
+- Last 300 events and status.md: no errors. $ impact: none (no coin had linked through a dropped name). Trader restarted 19:49.
