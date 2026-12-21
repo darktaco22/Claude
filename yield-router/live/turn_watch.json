@@ -1,44 +1,44 @@
 {
- "t": 1797846779,
+ "t": 1797848716,
  "market": {
   "BTC": {
-   "px": 45340.0,
-   "prev": 46456.0,
-   "funding": 9.61,
+   "px": 45179.0,
+   "prev": 46347.0,
+   "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0671,
+   "vs_support": 0.0633,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1496.17,
-   "prev": 1549.0,
-   "funding": 10.95
+   "px": 1492.1,
+   "prev": 1550.1,
+   "funding": 1.16
   },
   "SOL": {
-   "px": 58.058,
-   "prev": 59.618,
-   "funding": 6.34,
+   "px": 57.99,
+   "prev": 59.688,
+   "funding": 7.9,
    "support": 52.214,
-   "vs_support": 0.1119,
+   "vs_support": 0.1106,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.91
+  "mvrv": 0.907
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.910 (BTC $45,340 vs realized $49,803)"
+   "MVRV 0.907 (BTC $45,179 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +9.6%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.3%/yr"
+   "SOL funding +7.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.06 vs support $52.21 (+11.2%)"
+   "SOL $57.99 vs support $52.21 (+11.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,340.00 vs support $42,489.00 (+6.7%)"
+   "BTC $45,179.00 vs support $42,489.00 (+6.3%)"
   ]
  },
  "news": {
@@ -59,49 +59,16 @@
    "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
   ],
   "Capitulation": [
-   "google news: Maartunn says $8.8M of Hyperliquid Bitcoin longs face liquidation at $44,875",
-   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
+   "google news: Maartunn says $8.8M of Hyperliquid Bitcoin longs face liquidation at $44,875"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
-   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny"
+   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny",
+   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797284607,
-   "mvrv": 0.911,
-   "btc": 46323.0,
-   "sol": 56.343,
-   "fund_btc": 1.18,
-   "fund_sol": -2.35,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1797285553,
-   "mvrv": 0.912,
-   "btc": 46354.0,
-   "sol": 56.514,
-   "fund_btc": 0.84,
-   "fund_sol": -4.77,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797286478,
    "mvrv": 0.91,
@@ -5275,6 +5242,40 @@
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797847770,
+   "mvrv": 0.909,
+   "btc": 45272.0,
+   "sol": 58.051,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797848716,
+   "mvrv": 0.907,
+   "btc": 45179.0,
+   "sol": 57.99,
+   "fund_btc": 10.95,
+   "fund_sol": 7.9,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
     "Short squeeze / relief": 2
    }
   }
