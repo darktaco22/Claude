@@ -1,36 +1,36 @@
 {
- "t": 1797872556,
+ "t": 1797873517,
  "market": {
   "BTC": {
-   "px": 45227.0,
-   "prev": 46749.0,
+   "px": 45077.0,
+   "prev": 46820.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0644,
+   "vs_support": 0.0609,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1485.11,
-   "prev": 1542.9,
+   "px": 1479.84,
+   "prev": 1547.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 57.698,
-   "prev": 60.077,
-   "funding": 10.95,
+   "px": 57.379,
+   "prev": 60.257,
+   "funding": 5.88,
    "support": 52.214,
-   "vs_support": 0.105,
+   "vs_support": 0.0989,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.908
+  "mvrv": 0.905
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.908 (BTC $45,227 vs realized $49,803)"
+   "MVRV 0.905 (BTC $45,077 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +5.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.70 vs support $52.21 (+10.5%)"
+   "SOL $57.38 vs support $52.21 (+9.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,227.00 vs support $42,489.00 (+6.4%)"
+   "BTC $45,077.00 vs support $42,489.00 (+6.1%)"
   ]
  },
  "news": {
@@ -59,7 +59,7 @@
    "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
   ],
   "Capitulation": [
-   "google news: Michael Saylor's Plan Crisis-Proofs Strategy for Potential Crypto Winter - Strategy (NASDAQ:MSTR)"
+   "google news: The Crypto Winter Is Here"
   ],
   "Dip buying": [
    "google news: MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss",
@@ -68,27 +68,12 @@
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
-   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why"
+   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+   "google news: Bitcoin Needs to Draw New Money to Drive Sustainable Recovery -- Market Talk"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797310426,
-   "mvrv": 0.879,
-   "btc": 44700.8,
-   "sol": 55.35,
-   "fund_btc": -6.92,
-   "fund_sol": -14.69,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {}
-  },
   {
    "t": 1797311372,
    "mvrv": 0.879,
@@ -5293,6 +5278,24 @@
     "Capitulation": 1,
     "Dip buying": 3,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797873517,
+   "mvrv": 0.905,
+   "btc": 45077.0,
+   "sol": 57.379,
+   "fund_btc": 10.95,
+   "fund_sol": 5.88,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 3,
+    "Short squeeze / relief": 3
    }
   }
  ]
