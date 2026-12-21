@@ -7301,3 +7301,5 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change: the wave pattern also takes '@YokaiCapital' (the chain's launch account). 5 of 650 cached profiles name it, all Solana Classic coins;
   the pattern now matches 7 of 642 (+ Lampos, a Solana Classic launchpad, already matched). Bare 'yokai' and 'classic' stay out (Pepe Classic,
   bare-name Pump Classic copies). Trader restarted 21:34 ($947.20). Review 12-24.
+- Fast replay (finished 21:39): theme gate +$12.20 vs no gate +$14.42 on $50 each; the gate missed SOLC, Cheese, testicle and CCAT at the time
+  (CCAT and SOLC are now covered by the wave); pixel +$22.20 caught on the AI wave; YOKAI had no candle history.
