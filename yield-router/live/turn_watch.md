@@ -1,26 +1,26 @@
-# Turnaround watch (updated 2026-12-21 16:30 UTC)
+# Turnaround watch (updated 2026-12-21 16:46 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.907 (BTC $45,175 vs realized $49,803)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.910 (BTC $45,339 vs realized $49,803)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +5.7%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +5.8%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $57.66 vs support $52.21 (+10.4%)
-- not yet: BTC at or under its near support: BTC $45,175.00 vs support $42,489.00 (+6.3%)
+- not yet: SOL at or under its near support: SOL $57.73 vs support $52.21 (+10.6%)
+- not yet: BTC at or under its near support: BTC $45,339.00 vs support $42,489.00 (+6.7%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
-- **Inflation cooling**: 2
+- **Inflation cooling**: 1
   - google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails
-  - google news: Oil prices stable as caution remains over Middle East backdrop
 - **Capitulation**: 1
   - google news: Michael Saylor's Plan Crisis-Proofs Strategy for Potential Crypto Winter - Strategy (NASDAQ:MSTR)
-- **Dip buying**: 2
+- **Dip buying**: 3
   - google news: MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss
+  - google news: Strive Adds 40 Bitcoin to Its Treasury in a Much Quieter Week of Buying
   - google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat
 - **Short squeeze / relief**: 2
   - google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets

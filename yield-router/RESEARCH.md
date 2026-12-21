@@ -7182,3 +7182,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay (today, 6 runners with candles): gate +$28.60 vs no gate +$53.21; the gap is Cheese +17.69 and MIRIN +16.92 (no story) less FROGBOY -10.
   No gate change (the gate is the owner's trend rule).
 - Trader restarted 15:39 (bgueebg31). Review 12-24: missed-runner rows whose launch post is a news outlet, and any false link from news posts.
+
+## 12-21 audit 16:48 (16:49 written): clean
+- audit.py: no issues. Trader running (pid 15046, restarted 15:39); tracker last ran 15:46 (success), no dispatch needed.
+- Code since the 13:48 audit: lab 14:03 wave order (wave_rows is complete before runner_wave_topics is called; 0 'runner wave error'
+  events since) and cycle 15:33 NEWS_X (a set of handles, used only by own_post_story's founder check and the shadow-only breaking_post).
+- Last 300 events: 0 errors. State: viral_seen pruned at 6h (985), events capped at 500; topic_first has 758 topics since 12-08 (~60 a day,
+  ~50 kB). It is kept on purpose: pruning it would make old topics read as fresh again and loosen the 6h FRESH rule.
+- $ impact: none.
