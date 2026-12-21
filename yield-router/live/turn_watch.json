@@ -1,36 +1,36 @@
 {
- "t": 1797888781,
+ "t": 1797889713,
  "market": {
   "BTC": {
-   "px": 44821.0,
-   "prev": 46635.0,
+   "px": 44867.0,
+   "prev": 46299.0,
    "funding": 0.23,
    "support": 42489.0,
-   "vs_support": 0.0549,
+   "vs_support": 0.056,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1473.2,
-   "prev": 1548.4,
-   "funding": 6.3
+   "px": 1474.7,
+   "prev": 1535.6,
+   "funding": 4.61
   },
   "SOL": {
-   "px": 57.34,
-   "prev": 60.039,
+   "px": 57.469,
+   "prev": 59.439,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.0982,
+   "vs_support": 0.1006,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.9
+  "mvrv": 0.901
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.900 (BTC $44,821 vs realized $49,803)"
+   "MVRV 0.901 (BTC $44,867 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,18 +46,17 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.34 vs support $52.21 (+9.8%)"
+   "SOL $57.47 vs support $52.21 (+10.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,821.00 vs support $42,489.00 (+5.5%)"
+   "BTC $44,867.00 vs support $42,489.00 (+5.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [
-   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails",
-   "google news: Gold and silver prices ease as Treasury yields breach 5%, investors await PCE data \u2013 Kitco AM Report"
+   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
   ],
   "Capitulation": [
    "google news: The Crypto Winter Is Here"
@@ -67,31 +66,14 @@
    "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
+   "google news: Bitcoin Weakens as Stock Rebound Bypasses Digital Assets",
    "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
-   "google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?"
+   "google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?",
+   "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797603956,
-   "mvrv": 0.889,
-   "btc": 44252.0,
-   "sol": 55.062,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797604884,
    "mvrv": 0.893,
@@ -5302,6 +5284,24 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797889713,
+   "mvrv": 0.901,
+   "btc": 44867.0,
+   "sol": 57.469,
+   "fund_btc": 0.23,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
