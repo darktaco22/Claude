@@ -757,11 +757,20 @@ def own_post_story(S, m, t):
             # 78M-view stranger-chat site post. 6 of 205 profiled missed runners (72h) quote a 1M+ post; 0 of 40 top-traded non-runners.
             q = dict(author=w.get('quote_author'), text=w.get('quote_text'), views=w.get('quote_views'), likes=w.get('quote_likes'),
                      created=w.get('quote_created'))
-            if viral(q) or founder(q): w, u = q, w['quote_url']
-        if not w or not (viral(w) or founder(w)): return None
+            fq = FOUNDER_X.get(hd(q)) if not viral(q) else None
+            if fq and (_post_age_h(q, now()) or 0) > VIRAL['max_post_age_h'] and (_post_age_h(w, now()) or 1e9) <= VIRAL['max_post_age_h']:
+                # cycle 12-21 03:33: a FRESH launch post that quotes an OLD founder post is today's story (the founder's idea built and
+                # launched now), so the launch post itself is kept, at its own age: SOLC 'Solana Classic' +2,040% ($165k, 02:36, missed):
+                # @YokaiCapital 00:25 'Took this a little too seriously @toly. I've been building Solana Classic', quoting @toly's May 2025
+                # 'if there isn't a solana-classic PoH version...' (576 days old, so the 72h rule dropped it). 3 of 3,358 cached posts
+                # are fresh posts quoting an old founder post (SOLC, '@toly asked if memecoins could build a global movement', 'Alon's
+                # prophecy'). Old VIRAL / news quotes keep the 72h origin-story rule.
+                w = dict(w, founder_quote=f"quotes {fq} @{hd(q)}")
+            elif viral(q) or founder(q): w, u = q, w['quote_url']
+        if not w or not (viral(w) or founder(w) or w.get('founder_quote')): return None
         age = _post_age_h(w, now())
         if age is None or age > VIRAL['max_post_age_h']: return None
-        remember_story(S, dict(w, url=u, founder=None if viral(w) else founder(w)), m)
+        remember_story(S, dict(w, url=u, founder=None if viral(w) else (founder(w) or w.get('founder_quote'))), m)
         return story_match(S, m, t)
     except Exception:
         return None
