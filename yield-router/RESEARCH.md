@@ -6969,3 +6969,30 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Pool spikes now: NVDA-USDC 16.1x ($397k), GOOGL-USDC 8.0x ($304k), ANT-USDC 3.6x, SKHY-USDC 2.5x. The 5-min farm sits in the smaller
   MU-USDC pool ($821k, 5%/yr now) under the 4h hold until 05:49; the larger MU pool (36%/yr now, 21% on its 24h pace) and NVDA are the
   next candidates.
+
+## 12-21 cycle 06:33 (06:39 written): StonkFun launchpad wave; no trades
+- No buys or sells since the 03:33 cycle. NIO open ($47; test account copy $560). Short-term value $947.42 (-$52.58 since the reset);
+  test account $1,138.80. Phases unchanged (birth 36 trades 42% won -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95,
+  late 7 / 57% / +$11.18). shadow.py segments: no change.
+- Long-term (status 06:00): operator $841.72 (-$8.24/day), carry book $1,079.77 (+4.15), spread3 $1,061.17 (+3.18), fast_switch
+  $1,118.58 (+6.17), unhedged $1,249.09 (+12.97), trend_lp $1,255.23 (+13.29), unhedged_park $1,108.07 (+5.63), unhedged_multi $1,153.45
+  (+12.07), SOL allocator $1,008.55 (live SOL book $738.53). 5-min farm in MU-USDC (13MEx6gj.., $821k pool) by design: the bigger MU pool
+  and NVDA are ~31-33 APR points better, under the +50 switch bar. BRK.Bx: no position. SOL zone short 65.21 -> 59.25 open.
+- Fast replay today ($50 each): theme gate +$124.20 vs no gate +$119.73 (MEOWI +$99.64 on the bitcoin topic, ANTG +$34.56 on the AI
+  wave; GHOST +$15.53 open is the gate's only loss of note).
+- Missed runners: 38 coins today, 19 since 03:33. Causes:
+  - StonkFun launches (ZOGE +592%, the A-to-Z name +192%; earlier ZOGE +897%, Moneycoin, Memestonk): all launched on StonkFun (the
+    launchpad behind the owner's STONK, coins paired with anything). FIXED: fifth runner wave 'StonkFun launchpad wave' (regex
+    stonkfun / stonk.fun on name, symbol, cached site / launch post; 7 of 883 profiles match, all StonkFun launches; 0 of 3,746
+    logged names; 'STONKS STONKS' and 'Stonk Inu' do not match). The 4 runners of the last 48h were backfilled into
+    S['runner_waves'] with the trader stopped, so the wave turns on at the next sweep. Trader restarted 06:36. Review 12-24.
+  - Instagram / TikTok animal stories with no news and blocked sources (Cheese tiger cat +2,224%, Kim Mani dog +892%, Pickles goat
+    'Cooked' meme +159%): the launch posts are small (1.5-3.6k views) and only claim the virality. Not checkable with allowed sources.
+  - neuron +524% and its copy 'neuron cl1' +312%: a pump.fun bot 'wired to living human neurons' (Cortical Labs CL1). The story exists
+    (Singapore's human-neuron data center 12-19, living neurons steer a robot dog 12-19) but the headlines share no word with 'neuron'
+    in 30% of them. Queued: if a third neuron-computing runner appears, add a wave; not a news rule.
+  - TikTok US +2,100% (correct miss, one 'TikTok US' headline), A Horse Everyday +1,299% (repeat-name watch, review 12-22), Solana
+    Beach +1,229% (207-view dev post, no story), Samsung +872% (no profile, no Samsung news spike), FOBO, bun, tigre, Hoppy, opium,
+    YIELDER, Squishy: small caps with no story found.
+  - FEELSGOOD shows +2.5 billion % at a $15.9 trillion cap: a broken price / supply row, not a runner. Log noise only (no buy path
+    reads it); queued for the lab to drop rows with impossible caps from the missed log.
