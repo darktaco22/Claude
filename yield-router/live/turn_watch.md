@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-21 07:13 UTC)
+# Turnaround watch (updated 2026-12-21 07:29 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.920 (BTC $45,804 vs realized $49,767)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding -0.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding -1.1%/yr
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.924 (BTC $46,006 vs realized $49,803)
+- not yet: BTC funding capitulation (< -5%/yr): BTC funding +2.6%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +2.0%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $59.12 vs support $52.21 (+13.2%)
-- not yet: BTC at or under its near support: BTC $45,804.00 vs support $42,489.00 (+7.8%)
+- not yet: SOL at or under its near support: SOL $59.19 vs support $52.21 (+13.4%)
+- not yet: BTC at or under its near support: BTC $46,006.00 vs support $42,489.00 (+8.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -22,6 +22,5 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Dip buying**: 2
   - google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?
   - google news: REG - Smarter Web Company - Launch of Bitcoin Accumulation Programme
-- **Short squeeze / relief**: 1
-  - google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze
+- **Short squeeze / relief**: 0
 - **Bottom talk**: 0
