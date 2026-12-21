@@ -6951,3 +6951,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   that quotes an old founder post (cycle 03:33; age None on the quote still falls back to the old path, links stay shadow-only
   'links @'); theme_of's plural cut is a final s or e (04:01; words are 4+ letters, so w[-1] is safe; 6,000 calls in 0.20 s).
 - State bounded: leaders 113 (48h), topic_first 787 (3 days), sweep_old 39 (6h), viral_stories 44 (24h), runner_names24 248. $ impact: none.
+
+## 12-21 lab 05:03 (05:07 written): measured two link questions; added a news-link log, no rule change
+- Since 02:03: 23 runners linked, 18 unique missed (30 on 12-21). Most misses have no story (bun $362k, Hoppy, Opium Bird, Kim Mani,
+  neuron, Solana Beach, Orbit, A Horse Everyday); NBC ($86M) / USQR ($6M) are fake banking-currency names. SOLC, missed at 02:36, was
+  linked at 04:55 (+7,140%) by the cycle 03:33 founder-quote rule.
+- Fast replay today ($50 each): theme gate +$56.90 vs no gate +$79.21; the gap is SOLC (+13.69, bought before it had a link), GHOST
+  (+18.78 open) and DAUGHTER (+9.84). False-link test 15/40, all defensible.
+- Queued question 1, coins of the day that are everyday words (coal, quota, panic, swarm, weights, falcon, dune, pearl, probe ...):
+  208 sweep links through 135 coin-of-the-day topics since 12-02; nearly all are the coin itself or its copies (COAL, QUOTA, PANIC,
+  SWARM, BEIGHTS / WEIGHTS, FALCON9, Dune). No false-link pattern; nothing to fix.
+- Queued question 2, news links that are not the coin's story ('The Black Swan' -> Maritana Minerals' Black Swan gold mine, 3 of 9
+  headlines from 3 outlets; the coin's launch post: 'I sense a black swan coming. They really want 38k'): only 3 of 90 past news links
+  have a cached profile, because news-linked coins never reach the linker that fetches profiles. Not testable. Added
+  live_paper._log_news_link: each news link goes to live/news_links.jsonl with its headlines, the launch post (from the post cache) and
+  site, so the next labs can measure how often the news story differs from the coin's own story before any rule. Trader restarted 05:05.
+- Pool spikes now: NVDA-USDC 16.1x ($397k), GOOGL-USDC 8.0x ($304k), ANT-USDC 3.6x, SKHY-USDC 2.5x. The 5-min farm sits in the smaller
+  MU-USDC pool ($821k, 5%/yr now) under the 4h hold until 05:49; the larger MU pool (36%/yr now, 21% on its 24h pace) and NVDA are the
+  next candidates.

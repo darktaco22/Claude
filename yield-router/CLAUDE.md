@@ -212,6 +212,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Watch 12-21 02:56: fake RWA-style names (COTD_FAKE) never link to a viral post on two shared words (USPR 'United States Power Reserve' had linked to a FEMEN-march post on 'united' + 'states').
   Cycle 12-21 03:33: a fresh launch post quoting an OLD founder post counts at the launch post's age (SOLC 'Solana Classic' quoted @toly's 2025 'solana-classic' post; the 72h rule had dropped it). Old viral / news quotes keep the 72h rule.
   Watch 12-21 04:00: theme_of's plural cut is a final s or e only ('animal' had matched the coin of the day 'anima', 'super' the topic 'supe struggles'); 13 past links changed, all false.
+  Lab 12-21 05:03: live/news_links.jsonl logs each sweep news link with the headlines and the coin's own launch post / site (measurement only; 'The Black Swan' linked on a gold-mine story); decide a 'news must be the coin's story' rule from it (review 12-24).
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).

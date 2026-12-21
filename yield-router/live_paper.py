@@ -776,6 +776,25 @@ def own_post_story(S, m, t):
         return None
 
 
+def _log_news_link(m, t, sym, name, q, n):
+    """Lab 12-21 05:03, measurement only: each runner the sweep links on news about its name is logged with the headlines AND the
+    coin's own launch post / site (live/news_links.jsonl), so a later lab can test 'the news story must be the coin's story'. 'The Black
+    Swan' (Swan +280%, 03:28) linked on Maritana Minerals' Black Swan gold mine (3 of 9 headlines) while its launch post was a market-crash
+    meme ('I sense a black swan coming. They really want 38k'). Only 3 of 90 past news links have a cached profile: no data to judge yet."""
+    try:
+        post = None; mm = re.search(r'/status/(\d+)', t.get('twitter') or '')
+        if mm:
+            import narrative_scan as N
+            w = (N._cache().get('tweets') or {}).get(mm.group(1)) or {}
+            post = dict(author=w.get('author'), text=(w.get('text') or '')[:300], quote=(w.get('quote_text') or '')[:120]) if w else None
+        rec = dict(t=now(), mint=m, sym=sym, name=name, q=q, n=n, heads=list((NAME_HEADS.get((q or '').lower().strip()) or (0, []))[1])[:6],
+                   post=post, site=t.get('website'), twitter=t.get('twitter'))
+        fn = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'news_links.jsonl')
+        with open(fn, 'a') as f: f.write(json.dumps(rec, ensure_ascii=False) + '\n')
+    except Exception:
+        pass
+
+
 def _sweep_lead(S, sym, name, c6, topic):
     """Lab 12-10 05:03: a runner the sweep links (+300% in 6h) is a coin of the day AT ONCE, not at the next hourly post-mortem link,
     so its spin-offs match in the next sweep and the 30 s fast watch. 12-10: SHRINCS was linked ~02:00, became a topic only at 04:25,
@@ -951,6 +970,7 @@ def runner_sweep(S):
                 if n_news >= 3:
                     topic = f"news: {q.lower()}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"
                     S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
+                    _log_news_link(m, t, sym, name, q, n_news)
                     break
         row = dict(t=t0, mint=m, sym=sym, name=name, c6=round(s6), c1=round(s1), mcap=round(t.get('mcap') or 0), topic=topic, why=why)
         if topic:
