@@ -110,7 +110,7 @@ def posing(a):
         bpy.context.view_layer.update()
 
 
-def pose(a, frame, head=(0, 0, 0), grin=0.0, smile=0.6, brow=0.0, eyes_closed=False):
+def pose(a, frame, head=(0, 0, 0), grin=0.0, smile=0.6, brow=0.0, eyes_closed=False, eyes=None):
     """Key Zach's pose: head (yaw +left, pitch +down, roll), grin (grill showing) or a closed smile, brow raise."""
     z = a.z
     with posing(a):
@@ -132,6 +132,10 @@ def pose(a, frame, head=(0, 0, 0), grin=0.0, smile=0.6, brow=0.0, eyes_closed=Fa
                 for b, d in ((f'Bip01 {s}EyeBlinkTop', -0.0085), (f'Bip01 {s}EyeBlinkBottom', 0.002)):
                     if b in a.rig.pose.bones:
                         zach._nudge(a.rig, b, Vector((0, 0, d)))
+        if eyes:                                    # eyes only: (yaw +left, pitch +down) in degrees
+            q = Quaternion((0, 0, 1), math.radians(eyes[0])) @ Quaternion((1, 0, 0), math.radians(-eyes[1]))
+            for s in ('L', 'R'):
+                zach.rotate_world(a.rig, f'Bip01 {s}Eye', q)
     C.key_pose(a, frame)
 
 
@@ -195,10 +199,17 @@ def still_chair(a, t0, t1):
         a.swang.keyframe_insert('rotation_euler', frame=fr(t))
 
 
-def chip(a, times, strength=40.0, dur=0.14, side='R'):
+def on_bone(o, rig, bone):
+    """Parent a freshly made prop to a bone where it stands. matrix_world of a new object is stale (identity) until
+    the view layer updates: capturing it right away put the chip at the world origin."""
+    bpy.context.view_layer.update()
+    return C.bone_parent(o, rig, bone, o.matrix_world.copy())
+
+
+def chip(a, times, strength=4.0, dur=0.14, side='R'):
     """The Neuralink chip: a tiny blue LED under the skin of his right temple, blinking at the given cut times."""
     bpy.context.view_layer.update()
-    led = emis('rv_chip_led', (0.12, 0.45, 1.0), 0.0)
+    led = emis('rv_chip_led', (0.03, 0.3, 1.0), 0.0)
     sock = strength_socket(led)
     ks = [(1, 0.0)]
     for t in times:
@@ -210,17 +221,28 @@ def chip(a, times, strength=40.0, dur=0.14, side='R'):
     with posing(a):
         zach.pose_seated(a.z, 'lap')
         e = zach._world_head(a.rig, f'Bip01 {side}Eye')
-        p = e + Vector((0.064 * sx, 0.032, -0.010))
-        o = C.sphere('rv_chip', 0.0034, p, led, seg=12)
+        p = e + Vector((0.064 * sx, 0.012, -0.024))         # bare temple in front of the sideburn, under the brim
+        # snap onto the skin: cast from outside the head toward the midline (the offset alone can land inside)
+        deps = bpy.context.evaluated_depsgraph_get()
+        org = p + Vector((0.15 * sx, 0, 0))
+        for _ in range(6):                                   # skip the cap, glasses etc.: land on the skin mesh
+            hit, loc, nrm, _, ob, _ = bpy.context.scene.ray_cast(deps, org, Vector((-sx, 0, 0)))
+            if not hit or ob.name == a.z['mesh'].name:
+                break
+            org = loc + Vector((-sx * 0.0005, 0, 0))
+        print('CHIP surface', hit, ob.name if hit else None, tuple(round(v, 3) for v in (loc if hit else p)))
+        if hit:
+            p = loc + nrm * 0.0022
+        o = C.sphere('rv_chip', 0.004, p, led, seg=12)
         o.visible_shadow = False
         lt = C.point('rv_chip_light', p + Vector((0.012 * sx, -0.006, 0)), 0.0, (0.12, 0.45, 1.0), 0.002)
-        C.bone_parent(o, a.rig, 'Bip01 Head', o.matrix_world.copy())
-        C.bone_parent(lt, a.rig, 'Bip01 Head', lt.matrix_world.copy())
+        on_bone(o, a.rig, 'Bip01 Head')
+        on_bone(lt, a.rig, 'Bip01 Head')
     lk = [(1, 0.0)]
     for t in times:
         f = fr(t)
         n = max(2, int(dur * FPS))
-        lk += [(f - 1, 0.0), (f, 0.08), (f + n, 0.08), (f + n + 1, 0.0)]
+        lk += [(f - 1, 0.0), (f, 0.05), (f + n, 0.05), (f + n + 1, 0.0)]
     keys(lt.data, 'energy', sorted(lk), 'CONSTANT')
     return o
 

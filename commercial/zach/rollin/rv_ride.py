@@ -1,0 +1,278 @@
+"""The ride (hook 2): the slab cruising a Houston freeway at night with Zach's candy chair ratchet-strapped on the roof,
+the trunk popped and the neon sign lit. A woman drives (only ever seen from behind or the side, never named); Zach
+rides passenger. The car stays at the origin and the freeway scrolls past (a 60 m tile that repeats), so every camera
+is a tracking shot for free; motion blur streaks the lamps.
+
+Car at the origin, nose to -Y. Scenery travels +Y at SPEED."""
+import math
+import random
+
+import bpy
+from mathutils import Vector
+
+import common as C
+import edl
+import lightrig
+import look05
+import polyhaven
+import rvkit as K
+import slabcar
+import slabchair
+import zach
+
+lightrig.MOODS['sodium'] = ((1.0, 0.72, 0.42), (1.0, 0.78, 0.55), (0.35, 0.45, 0.9), (0.85, 0.35, 1.0))
+SODIUM = (1.0, 0.5, 0.16)
+SPEED = 20.0          # m/s (45 mph: slab speed)
+TILE = 60.0           # scenery repeats every TILE metres
+
+
+def S():
+    return {s['id']: s for s in C.shots_for('ride')}
+
+
+def cyclic(obj, path, index, v0, v1, f0, f1):
+    """Key obj.path[index] from v0 at f0 to v1 at f1, linear, repeating forever (Cycles modifier with offset)."""
+    getattr(obj, path)[index] = v0
+    obj.keyframe_insert(path, index=index, frame=f0)
+    getattr(obj, path)[index] = v1
+    obj.keyframe_insert(path, index=index, frame=f1)
+    fc = obj.animation_data.action.fcurves.find(path, index=index)
+    for k in fc.keyframe_points:
+        k.interpolation = 'LINEAR'
+    mod = fc.modifiers.new('CYCLES')
+    mod.mode_before = mod.mode_after = 'REPEAT_OFFSET'
+
+
+# ----------------------------------------------------------------------------- the freeway (scrolls)
+def freeway(scroll):
+    made = []
+    L = 480.0
+    road = C.plane('fw_road', 30, L, (0, 0, 0))
+    mat = polyhaven.append_material(C.PH, 'asphalt_02', '2k')
+    for l in road.data.uv_layers[0].data:
+        l.uv = Vector((l.uv.x * 15, l.uv.y * L / 2))
+    road.data.materials.append(mat)
+    pb = [n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    pb.inputs['Coat Weight'].default_value = 0.5
+    pb.inputs['Coat Roughness'].default_value = 0.05
+    made.append(road)
+    white = C.mat('fw_white', (0.75, 0.75, 0.72), 0.35)
+    conc = C.mat('fw_barrier', (0.3, 0.3, 0.29), 0.7)
+    grey = C.mat('fw_pole', (0.22, 0.22, 0.23), 0.45, metal=0.7)
+    lens = K.emis('fw_lens', SODIUM, 9.0)
+    y = -L / 2
+    while y < L / 2:
+        for x in (-5.55, -1.85, 1.85, 5.55):
+            made.append(C.box(f'fw_dash{x}_{y:.0f}', (0.12, 3.0, 0.004), (x, y, 0.002), white))
+        y += 12.0
+    for sx in (-1, 1):
+        made.append(C.box(f'fw_jersey{sx}', (0.6, L, 0.5), (sx * 7.6, 0, 0.25), conc))
+        made.append(C.box(f'fw_jersey_top{sx}', (0.25, L, 0.35), (sx * 7.6, 0, 0.67), conc))
+    lamps = []
+    y = -L / 2
+    i = 0
+    while y < L / 2:
+        for sx in (-1, 1):
+            yy = y + (0 if sx < 0 else TILE / 4)
+            x = sx * 7.6
+            made.append(C.cyl(f'fw_pole{i}_{sx}', 0.1, 10.0, (x, yy, 5.85), grey, verts=12))
+            made.append(C.box(f'fw_arm{i}_{sx}', (2.4, 0.08, 0.08), (x - sx * 1.2, yy, 10.7), grey))
+            made.append(C.box(f'fw_head{i}_{sx}', (0.7, 0.3, 0.15), (x - sx * 2.5, yy, 10.75), grey))
+            made.append(C.box(f'fw_lens{i}_{sx}', (0.56, 0.22, 0.02), (x - sx * 2.5, yy, 10.66), lens))
+            if abs(yy) < 140:
+                Ld = bpy.data.lights.new(f'fw_L{i}_{sx}', 'SPOT')
+                Ld.energy, Ld.color, Ld.spot_size, Ld.spot_blend, Ld.shadow_soft_size = 6000, SODIUM, math.radians(120), 0.6, 0.3
+                lo = C.link(bpy.data.objects.new(f'fw_L{i}_{sx}', Ld))
+                lo.location = (x - sx * 2.5, yy, 10.55)
+                made.append(lo)
+        y += TILE / 2
+        i += 1
+    # an overpass crossing every tile (the camera rides under bridges)
+    dark = C.mat('fw_under', (0.1, 0.1, 0.1), 0.8)
+    y = -L / 2 + 20
+    while y < L / 2:
+        made.append(C.box(f'fw_bridge{y:.0f}', (40, 9, 1.0), (0, y, 7.2), dark))
+        for x in (-9.5, 9.5):
+            made.append(C.box(f'fw_bpier{y:.0f}_{x}', (1.0, 7, 6.7), (x, y, 3.35), conc))
+        strip = K.emis('fw_strip', (0.75, 1.0, 0.85), 5.0)
+        made.append(C.box(f'fw_bstrip{y:.0f}', (6, 0.1, 0.04), (0, y, 6.68), strip))
+        y += TILE
+    # traffic: tail lights in the next lanes, slowly being passed
+    red = K.emis('tail_red', (1.0, 0.02, 0.01), 18.0)
+    body = C.mat('traffic_body', (0.02, 0.02, 0.025), 0.3, metal=0.5)
+    for j, (x, y0) in enumerate(((-3.7, -18.0), (3.7, -45.0), (-3.7, -80.0))):
+        car = C.link(bpy.data.objects.new(f'traffic{j}', None))
+        car.location = (x, y0, 0)
+        for o in (C.box(f'traffic{j}_body', (1.8, 4.6, 0.8), (x, y0, 0.6), body, bevel=0.1),
+                  C.box(f'traffic{j}_cab', (1.5, 2.2, 0.55), (x, y0 + 0.3, 1.25), body, bevel=0.12),
+                  C.box(f'traffic{j}_tl', (0.3, 0.03, 0.1), (x - 0.65, y0 + 2.31, 0.75), red),
+                  C.box(f'traffic{j}_tr', (0.3, 0.03, 0.1), (x + 0.65, y0 + 2.31, 0.75), red)):
+            o.parent = car
+            o.matrix_parent_inverse = car.matrix_world.inverted()
+        car.keyframe_insert('location', index=1, frame=1)
+        car.location.y = y0 + 3.0 * edl.N_FRAMES / K.FPS          # we pass them at 3 m/s
+        car.keyframe_insert('location', index=1, frame=edl.N_FRAMES)
+        for fc in car.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
+    for o in made:
+        o.parent = scroll
+    cyclic(scroll, 'location', 1, 0.0, TILE, 1, 1 + int(TILE / SPEED * K.FPS))
+
+
+def skyline():
+    fac = C.facade_mat('sky_facade', f'{C.TEX}/windows.png', scale=(1 / 9, 1 / 9, 1 / 14), emit=1.6)
+    rnd = random.Random(7)
+    red = K.emis('beacon', (1.0, 0.05, 0.03), 30.0)
+    for i in range(30):
+        sx = rnd.choice((-1, 1))
+        x = sx * rnd.uniform(60, 220)
+        y = rnd.uniform(-250, 150)
+        w = rnd.uniform(14, 34)
+        h = rnd.uniform(30, 170)
+        C.box(f'tower{i}', (w, w, h), (x, y, h / 2), fac)
+        if h > 120:
+            C.sphere(f'beacon{i}', 1.0, (x, y, h + 1.5), red, seg=8)
+
+
+# ----------------------------------------------------------------------------- the car, Zach and the driver
+def zach_passenger(seat):
+    """Zach dressed, seated in the passenger seat; his chair built fitted to him, then lifted onto the roof."""
+    z = look05.build('zach')
+    slabchair.pose_legs(z)
+    parts = look05.dress(z)
+    bpy.context.view_layer.update()
+    shells = [o for o in parts if o.type == 'MESH' and o.name in ('rv_tee', 'rv_jeans', 'rv_shoes')]
+    chair = slabchair.build([z['mesh']] + shells)
+    chair_root = bpy.data.objects['rv_chair']
+    root = C._root('zach')
+    swang = C.link(bpy.data.objects.new('zach_swang', None))      # stands in for the chair swing (never moves here)
+    swang.parent = root
+    z['rig'].parent = swang
+    a = C.Actor('zach', z['rig'], root, eye=1.255, meshes=[z['mesh']] + shells)
+    a.z, a.swang, a.parts, a.chair, a.shells = z, swang, parts, chair, shells
+    a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.02)
+    bpy.context.view_layer.update()
+    a.measure()
+    return a, chair_root
+
+
+def roof_chair(chair_root, car_root):
+    deps = bpy.context.evaluated_depsgraph_get()
+    hit, loc, *_ = bpy.context.scene.ray_cast(deps, Vector((0, 0.25, 4.0)), Vector((0, 0, -1)))
+    roof = loc.z if hit else 1.42
+    chair_root.location = (0, 0.25, roof + 0.012)
+    chair_root.rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    base = bpy.data.objects['rv_base']
+    bb = [base.matrix_world @ Vector(c) for c in base.bound_box]
+    top = max(v.z for v in bb)
+    y0, y1 = min(v.y for v in bb), max(v.y for v in bb)
+    strap = C.mat('strap', (0.02, 0.02, 0.025), 0.7)
+    buckle = slabchair.chrome_mat('buckle')
+    for y in (y0 + 0.08, y1 - 0.08):
+        C.box(f'strap_top{y:.2f}', (0.62, 0.045, 0.006), (0, y, top + 0.003), strap)
+        for sx in (-1, 1):
+            p0 = Vector((sx * 0.31, y, top))
+            p1 = Vector((sx * 0.78, y, roof - 0.06))
+            mid, d = (p0 + p1) / 2, p1 - p0
+            o = C.box(f'strap{sx}_{y:.2f}', (d.length, 0.045, 0.006), mid, strap)
+            o.rotation_euler = (0, -math.atan2(d.z, d.x), 0)
+            C.box(f'buckle{sx}_{y:.2f}', (0.05, 0.06, 0.02), p0.lerp(p1, 0.35), buckle)
+    print('RIDE roof', round(roof, 3), 'chair base top', round(top, 3))
+    return roof
+
+
+def driver(seat):
+    d = C.person('Female_Adult_11', 'driver')
+    d.place((seat.x, seat.y), 180)
+    import f3kit
+    f3kit.sit(d, seat_z=seat.z - 0.02, arms='controller', lean=2.0, head=(0, 0, 0))
+    C.key_pose(d, 1)
+    return d
+
+
+def build():
+    import os
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'film3'))
+    sc = bpy.context.scene
+    sh = S()
+    sc.render.use_motion_blur = True
+    sc.render.motion_blur_shutter = 0.5
+    C.world_hdri('cobblestone_street_night', 0.18, rot_deg=0, visible=False)
+    scroll = C.link(bpy.data.objects.new('fw_scroll', None))
+    freeway(scroll)
+    skyline()
+    car = slabcar.build(trunk_open=True, interior=True)
+    car_root = car['root']
+    # wheels roll at road speed
+    for w in car['wheels']:
+        w.rotation_mode = 'XYZ'
+        w.rotation_euler.x = 0.0
+        w.keyframe_insert('rotation_euler', index=0, frame=1)
+        w.rotation_euler.x = -SPEED / slabcar.TYRE_R * edl.N_FRAMES / K.FPS
+        w.keyframe_insert('rotation_euler', index=0, frame=edl.N_FRAMES)
+        for fc in w.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
+    bpy.context.view_layer.update()
+    a, chair_root = zach_passenger(car['seats']['passenger'])
+    roof = roof_chair(chair_root, car_root)
+    drv = driver(car['seats']['driver'])
+    # interior: blue dash glow under his face, a dim dome light
+    C.area('dash_glow', (-0.4, -0.75, 0.98), (-0.4, -0.15, 1.3), 0.4, 6.0, (0.2, 0.45, 1.0))
+    C.point('dome', (0, 0.1, 1.3), 1.5, (1.0, 0.85, 0.7), 0.05)
+    for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 700), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 700)):
+        C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
+        bpy.data.objects[name].visible_camera = False
+
+    # ---- animation (in a car seat: no swang, just the head and the face)
+    still = dict(swang=0, sway=0, roll=0, hop=0)
+    K.groove(a, sh['r1']['t0'], sh['r3']['t0'], nod=5, grin=0.4, **still)
+    K.groove(a, sh['r3']['t0'], sh['r5']['t0'], nod=6, grin=1.0, head=(-12, 0, 0), **still)
+    K.hold(a, sh['r5']['t0'], sh['r6']['t0'], head=(0, 4, 0), grin=0.0, every=1.0, amp=0.6)
+    K.groove(a, sh['r6']['t0'], sh['r7']['t0'], nod=5, grin=0.6, **still)
+    K.groove(a, sh['r7']['t0'], sh['r8']['t0'], nod=0, grin=1.0, shake=(sh['r7']['t0'], sh['r7']['t1']), **still)
+    K.groove(a, sh['r8']['t0'], sh['r8']['t1'], nod=5, grin=0.6, **still)
+    K.chip(a, [sh['r3']['t0'] + 0.3, sh['r3']['t0'] + 0.6])
+
+    # ---- cameras (the car never moves: fixed positions are tracking shots)
+    bpy.context.view_layer.update()
+    sc.frame_set(sh['r5']['f0'])
+    watch = bpy.data.objects['rv_watch_case'].matrix_world.translation.copy()
+    eye = (zach._world_head(a.rig, 'Bip01 LEye') + zach._world_head(a.rig, 'Bip01 REye')) / 2
+    chair_c = Vector((0, 0.25, roof + 0.75))
+    print('RIDE eye', tuple(round(v, 2) for v in eye), 'watch', tuple(round(v, 2) for v in watch))
+    Z = dict(subject='zach', mood='sodium', light=0.25, height=1.45)
+    specs = {
+        'r1': dict(Z, look_at=(0, 0.1, 1.2), cam_at=(-5.2, -4.6, 1.5), cam_at1=(-4.8, -3.2, 1.7), lens=22, fstop=5.6,
+                   nolights=True),
+        'r2': dict(Z, look_at=(0.0, -1.0, 1.05), cam_at=(0.05, 0.72, 1.12), cam_at1=(0.0, 0.62, 1.12), lens=16, fstop=4.0,
+                   nolights=True),
+        'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.62, -0.12))),
+                   lens=12, nolights=True),
+        'r4': dict(Z, look_at=(-0.55, -1.9, 0.5), cam_at=(-1.6, -4.6, 0.32), cam_at1=(-1.3, -4.2, 0.3), lens=18, fstop=5.6,
+                   nolights=True),
+        'r5': dict(Z, look_at=tuple(watch + Vector((0.06, 0, 0))), cam_at=tuple(watch + Vector((0.16, -0.42, 0.2))),
+                   cam_at1=tuple(watch + Vector((0.13, -0.35, 0.17))), lens=50, fstop=2.8, nolights=True),
+        'r6': dict(Z, look_at=tuple(chair_c), cam_at=(-3.2, 4.0, 2.4), cam_at1=(-1.8, 2.2, 5.0), lens=22, fstop=5.6,
+                   nolights=True),
+        'r7': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.06))), cam_at=tuple(eye + Vector((0.22, -0.55, -0.05))),
+                   lens=12, nolights=True),
+        'r8': dict(Z, look_at=(0, 2.6, 1.0), cam_at=(0.6, 6.0, 1.3), cam_at1=(0.6, 11.0, 1.7), lens=28, fstop=5.6,
+                   nolights=True),
+    }
+    actors = {'zach': a, 'driver': drv}
+    C.build_cameras('ride', actors, specs, shake=0.3)
+    K.fisheye(['r3', 'r7'])
+    # clipping: Zach against the seat, dash, door and floor (car parts within a metre of him)
+    def near_him(o):
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        lo = [min(v[i] for v in bb) for i in range(3)]
+        hi = [max(v[i] for v in bb) for i in range(3)]
+        box = ((-0.95, 0.1), (-1.25, 0.45), (0.25, 1.65))
+        return all(lo[i] < box[i][1] and hi[i] > box[i][0] for i in range(3))
+    near = [o for o in car['parts'] if o.type == 'MESH' and near_him(o) and not o.name.startswith('rv_car_w')]
+    print('RIDE clip solids', [o.name for o in near])
+    K.clip_gate(a, near, every=12, label='ride')

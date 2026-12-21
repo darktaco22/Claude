@@ -308,11 +308,11 @@ def onlookers(sh):
     C.key_pose(on1, sh['h6']['f0'] + 4)
     C.key_pose(on1, sh['h7']['f1'])
     with C.posing(on1):
-        C.stand(on1, 'phone', (0, 12, 0)) if False else C._stand(on1, 'phone', (0, 12, 0))
-        hp = (C.hand_point(on1, 'L') + C.hand_point(on1, 'R')) / 2
+        C._stand(on1, 'phone', (0, 12, 0))
+        hp = (C.hand_point(on1, 'L')[0] + C.hand_point(on1, 'R')[0]) / 2
         phone = flip_phone('on1_phone', hp + Vector((0, -0.03, 0.04)))
         for o in phone:
-            C.bone_parent(o, on1.rig, 'Bip01 R Hand', o.matrix_world.copy())
+            K.on_bone(o, on1.rig, 'Bip01 R Hand')
     for o in phone:
         C.key_vis(o, [(sh['h6']['f0'] + 2, sh['h7']['f1'])])
     return on1, on2
@@ -337,7 +337,7 @@ def earpiece(a, i):
         led_m = K.emis(f'bt_led{i}', (0.15, 0.45, 1.0), 0.0)
         led = C.sphere(f'bt_led{i}', 0.0028, ear + Vector((-0.014, -0.045, -0.004)), led_m, seg=8)
         for o in (body, led):
-            C.bone_parent(o, a.rig, 'Bip01 Head', o.matrix_world.copy())
+            K.on_bone(o, a.rig, 'Bip01 Head')
     ks = [(1, 0.0)]
     f = 1 + i * 7
     while f < edl.N_FRAMES:
@@ -350,7 +350,7 @@ def crew(sh):
     out = []
     spots = [((-2.2, -4.0), 15, 'scratch', (-35, -4, 6)), ((-3.4, -3.4), 30, 'hips', (-40, -6, -5)),
              ((-1.1, -4.6), 5, 'hips', (-30, -8, 4))]
-    for i, (av, (xy, hd, arms, head)) in enumerate(zip(('Male_Adult_02', 'Male_Adult_13', 'Male_Adult_19'), spots)):
+    for i, (av, (xy, hd, arms, head)) in enumerate(zip(('Male_Adult_02', 'Male_Adult_13', 'Male_Adult_20'), spots)):
         a = C.person(av, f'crew{i}')
         a.place(xy, hd)
         C.stand(a, arms, head)
@@ -383,9 +383,9 @@ def cop(sh, zach_a):
     black = C.mat('flashlight', (0.02, 0.02, 0.02), 0.3, metal=0.5)
     with C.posing(c):
         C._stand(c, 'point', (0, 6, 0))
-        hp = C.hand_point(c, 'R')
+        hp = C.hand_point(c, 'R')[0]
         fl = C.cyl('cop_flashlight', 0.018, 0.24, hp + Vector((0, -0.06, 0)), black, rot=(90, 0, 0), verts=12)
-        C.bone_parent(fl, c.rig, 'Bip01 R Hand', fl.matrix_world.copy())
+        K.on_bone(fl, c.rig, 'Bip01 R Hand')
     L = bpy.data.lights.new('cop_beam', 'SPOT')
     L.energy, L.color, L.spot_size, L.spot_blend, L.shadow_soft_size = 0, (0.95, 0.97, 1.0), math.radians(14), 0.25, 0.01
     beam = C.link(bpy.data.objects.new('cop_beam', L))

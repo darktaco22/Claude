@@ -25,6 +25,27 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 - `lookdev.py`: lookdev stills + clipping report:
   `blender -b --factory-startup -P lookdev.py -- OUT 12` (`RV_ONLY=1,6` renders only those shots).
 
+- `edl.py`: 65 shots on the song grid (stage 0-20 s, street hook, shop verse lines 1-6, street verse lines 7-16,
+  ride hook 2, street outro), transitions for post, `beat(n)`, `beats_between()`.
+- `rvkit.py`: shared kit: `zach_rv()` (Zach dressed in the fitted chair; root -> swang empty -> chair + rig, so cine
+  cameras don't swing with the chair), `pose()` (head, grin, brow, eyes closed, eyes-only), `groove()` (swang/hop/nod
+  per beat, head shake), `hold()`, `still_chair()`, `chip()` (blue LED snapped onto the right temple), `fisheye()`,
+  `clip_gate()`.
+- `build.py`: `blender -b --factory-startup -P build.py -- SET OUT.blend` (film/common reused, edl registered).
+- Sets: `rv_stage.py` (light-bank wall, haze beams, cue sheet per beat), `rv_street.py` (freeway underpass, wet
+  asphalt, cobra lamps, skyline, storefront signs, slab at the curb, onlookers, Bluetooth crew, cop + strobes, ROME
+  sign, chair props: blinkers, umbrella drink, 90% battery screen, spinning spinners, rolling paths), `rv_shop.py`
+  (candy shop garage: slab on a lift, paint booth, robot drilling a swanga with slow-mo sparks, doctor, TV cursor,
+  LED marquee, wall clock 12:00, crew tiptoeing), `rv_ride.py` (scrolling freeway tile, chair strapped on the roof,
+  woman driver from behind, motion blur).
+- `bstill.sh SET...`: build + animatic stills + contact sheet (`WHICH=f1,f2` for chosen frames).
+- Workers: `render_worker.sh JOB...` (JOB = SET or SET:k/n), `setup.sh`, `render_frames.py` (also writes the
+  jewelry masks m_####.png). Launch with run_in_background, timeout 7200000; on exit 3 run it again.
+
+## State (2026-12-21)
+- Stage set built and checked (clipping clean, stills reviewed, s5/s11 fixed). Street, shop and ride first builds
+  in progress; then stills review, then workers.
+
 ## State (2026-12-20)
 - Look and chair done; lookdev v4/v5 clipping report clean. Sheets: `/root/zach_work/rv/lookdev4`, `lookdev5`.
 - Car built (lookdev `/root/zach_work/rv/car2`, graded `*_hype.png`).

@@ -400,3 +400,22 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Neon under AgX goes white:** emission strength 20+ desaturates to pastel. Strength ~7 keeps pink and blue
   saturated; put it on a satin black backing (roughness 0.4), not gloss, or it mirrors every rim light.
 
+
+### Rollin sets (2026-12-21)
+- **New objects have a stale `matrix_world`:** right after `C.sphere(...)`/`C.box(...)` the matrix is identity until
+  `view_layer.update()`. Passing `o.matrix_world.copy()` to `C.bone_parent` then puts the prop at the world origin
+  (the Neuralink chip, earpieces, flip phone, flashlight and clipboard all vanished this way). Use
+  `rvkit.on_bone(o, rig, bone)`, which updates first.
+- **Decals on skin vs. hair and hats:** a ray cast snaps a prop onto `zach_mesh0`, but beard curves (not hit by
+  ray casts) and the cap brim still hide it from the camera. Ray-cast only the skin mesh (loop past other hits), then
+  check a close-up test render; the visible temple on this avatar is in front of the sideburn, ~2.4 cm below the eye
+  bone, under the brim.
+- **Small LEDs under AgX:** strength 40 reads as a white dot; strength ~4 with a saturated colour (0.03, 0.3, 1.0)
+  reads blue. Keep the spill light tiny (0.05 W) or it blows out the skin around it.
+- **Chair swing on a child empty:** the actor root stays still and the chair (with the rig) swings under it, so cine
+  cameras that follow the root heading don't swing with every beat.
+- **Cyclic scenery for driving shots:** keep the car at the origin and scroll a repeating tile (period = lamp
+  spacing multiple) with a REPEAT_OFFSET Cycles modifier; every camera is then a tracking shot, and motion blur
+  streaks the passing lamps.
+- **Avatars:** only some Rocketbox folders have `Export/*.fbx` on this machine (Male_Adult_19 does not); check before
+  casting.
