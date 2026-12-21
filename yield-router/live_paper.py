@@ -632,7 +632,8 @@ LEAD = dict(every=60, min_5m=3.0, min_1h=5.0, slots=3, frac=0.05, strong_mult=1.
 
 
 _SWEEP_LINK = {}
-SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0)
+SWEEP = dict(every=600, min_6h=100.0, min_1h=50.0, min_mcap=20000, keep_h=6, max_watch=15, recheck_h=2, lead_6h=300.0,
+             max_6h=1e6, max_mcap=1e11)   # cycle 12-21 12:33: above these the price data is broken (FEELSGOOD +7.7e9%, mcap $46.6T)
 
 
 NEWS_OUTLETS = 2   # lab 12-20 20:03: the shared story word must be in headlines (without the outlet) from >= 2 outlets
@@ -1060,6 +1061,10 @@ def runner_sweep(S):
         if m in seen or m in SM or m in S['positions'] or (t.get('mcap') or 0) < SWEEP['min_mcap']: continue
         if sym.upper() in ('SOL', 'USDC', 'USDT', 'WSOL') or any(w in name.lower() for w in STOCK_WORDS): continue
         if not (s6 >= SWEEP['min_6h'] or s1 >= SWEEP['min_1h']): continue
+        # cycle 12-21 12:33: a broken price feed is no runner. 8 of 3,552 missed-runner rows are impossible: FEELSGOOD x6 (+2.0e9% to
+        # +7.7e9% in 6h, mcap $12T-$46.6T), GROOV +3.3e8%, '..' +1.3e6%. Linked, one would become a coin of the day and count toward a
+        # wave. The largest real runs logged are about +42,000% (Cheese), so +1,000,000% or a $100B memecoin means bad data.
+        if s6 > SWEEP['max_6h'] or s1 > SWEEP['max_6h'] or (t.get('mcap') or 0) > SWEEP['max_mcap']: continue
         seen[m] = t0; wave_rows.append((m, sym, name, s6))
         o = old.get(m)          # lab 12-19 02:03: a link lasts keep_h (6h) even after the 15-slot watch drops it (see below)
         if o and t0 - o.get('lt', o['t']) < SWEEP['keep_h'] * 3600 and not (str(o.get('topic', '')).startswith('news: ') and o.get('nv', 1) < NEWS_V):

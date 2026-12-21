@@ -7098,3 +7098,36 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - news_hits is unchanged, so NEWS_V stays 13 and the audit is clean.
 - **Kept.** Review 12-24.
 
+## 12-21 cycle 12:33 (12:38 written): a bad-data guard for the runner sweep; no other change
+- **Trades:** none since NIO's 12h time-limit sale at 09:41 (−$2.20; the test account lost $40.16 on its copy).
+  - Short-term value $946.44 since the reset (−$53.56). Test account $1,116.97.
+- **Runners today:** 77 linked, 54 missed (good data only).
+  - Since 11:03: 4 missed (Ganadi, WoW Token, SNIBBU, FROGBOY).
+  - Ganadi 가나디 (+1,245%) is a Korean meme dog the launch post calls 'the Korean doge'. The new Korean-name check found only 3 headlines (a Domino's merchandise tie-in and fan posts) and correctly did not link it. The other three have no story.
+  - Linked since 11:03: COLONY +1,085% (OpenAI agents), HACKED NRG +965% (@coinbureau alert), INSTAR +610%, Electrician +265%, MER +204% (AI agents), MEMEMAN (StonkFun wave), Timothée / MIRIN / Moneycoin / SPEPE (kept from earlier).
+- **Fast replay today ($50 each):** theme gate +$70.27, no gate +$88.08.
+  - The gap is FROGBOY +$14.12 (no story) and SOLC +$13.69 (its @toly-quote link came after the 00:34 entry), less Cheese −$10.
+  - The owner's rule stays: no buy without a trend link.
+- **Shadows:** all four plan.json segment rules still QUALIFY (micro: pullback 10%; small / mid / large: buy 20% under the peak).
+- **Crowd phases** (unchanged since 09:33):
+
+| Phase | Trades | Coins | Won | Total |
+|---|---|---|---|---|
+| birth | 36 | 32 | 42% | −$83.65 |
+| rising | 14 | 13 | 36% | −$27.80 |
+| crowd | 19 | 13 | 21% | −$127.95 |
+| late | 7 | 6 | 57% | +$11.18 |
+
+  - The crowd phase is already skipped by the owner's 6h fresh-story rule.
+- **Long-term, $/day since the start (today):**
+  - Operator (all) −$9.25 (+$2.05); value $843.61, parked $21.09.
+  - Its 5-min farm went into NVDA-USDC at 12:06 (55% APR expected).
+  - The research farm left SKHY for MU-USDC at 11:20.
+  - Carry book +$4.20 (+$1.01). spread3 +$3.35 (+$1.03). fast_switch +$8.02 (+$4.40). trend_lp +$11.82 (−$2.57). unhedged +$10.58 (−$3.57). unhedged_multi +$8.54 (−$12.14). unhedged_park −$3.67 (−$15.41). SOL allocator −$0.11 (−$9.26).
+  - The operator's support-break SOL short (entry 65.21, stop 69.45, target 49.85; SOL 57.80) is open as designed.
+  - BRK.Bx is still out (no Buffett story in today's topics).
+- **Bug fix:** 8 of 3,552 missed-runner rows are broken price data: FEELSGOOD x6 (+2.0e9% to +7.7e9% in 6h, mcap $12T to $46.6T), GROOV +3.3e8%, '..' +1.3e6%.
+  - The sweep now skips anything over +1,000,000% in 6h or 1h, or with a cap over $100B. The largest real run logged is +40,251%.
+  - If linked, such a coin would have become a coin of the day and counted toward a wave.
+  - Review 12-24.
+
