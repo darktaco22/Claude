@@ -1,36 +1,36 @@
 {
- "t": 1797860124,
+ "t": 1797862053,
  "market": {
   "BTC": {
-   "px": 45005.0,
-   "prev": 47169.0,
+   "px": 45243.3,
+   "prev": 46501.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0592,
+   "vs_support": 0.0648,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1482.8,
-   "prev": 1565.3,
-   "funding": 7.31
+   "px": 1489.01,
+   "prev": 1538.6,
+   "funding": 5.09
   },
   "SOL": {
-   "px": 57.6164,
-   "prev": 61.04,
-   "funding": 3.37,
+   "px": 57.72,
+   "prev": 60.342,
+   "funding": 4.69,
    "support": 52.214,
-   "vs_support": 0.1035,
+   "vs_support": 0.1055,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.904
+  "mvrv": 0.908
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.904 (BTC $45,005 vs realized $49,803)"
+   "MVRV 0.908 (BTC $45,243 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.4%/yr"
+   "SOL funding +4.7%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.62 vs support $52.21 (+10.3%)"
+   "SOL $57.72 vs support $52.21 (+10.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,005.00 vs support $42,489.00 (+5.9%)"
+   "BTC $45,243.30 vs support $42,489.00 (+6.5%)"
   ]
  },
  "news": {
@@ -63,51 +63,16 @@
    "google news: How a gold loss can push Bitcoin futures closer to liquidation on Binance"
   ],
   "Dip buying": [
-   "google news: Strategy Raises $629.5 Million From MSTR Sales, Buys Bitcoin and Repurchases STRC"
+   "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat"
   ],
   "Short squeeze / relief": [
    "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
    "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
-   "google news: Bitcoin (BTC) is again struggling to join the Wall Street recovery. Here's why",
-   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny"
+   "google news: Bitcoin (BTC) is again struggling to join the Wall Street recovery. Here's why"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797298053,
-   "mvrv": 0.897,
-   "btc": 45592.0,
-   "sol": 55.65,
-   "fund_btc": 4.89,
-   "fund_sol": -17.65,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797299061,
-   "mvrv": 0.897,
-   "btc": 45608.0,
-   "sol": 55.517,
-   "fund_btc": 6.49,
-   "fund_sol": -14.75,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797299967,
    "mvrv": 0.895,
@@ -5280,6 +5245,42 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797861095,
+   "mvrv": 0.905,
+   "btc": 45082.0,
+   "sol": 57.639,
+   "fund_btc": 10.46,
+   "fund_sol": 2.65,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797862053,
+   "mvrv": 0.908,
+   "btc": 45243.3,
+   "sol": 57.72,
+   "fund_btc": 10.95,
+   "fund_sol": 4.69,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]

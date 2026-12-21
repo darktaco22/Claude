@@ -7143,3 +7143,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - **audit.py:** the news-rules fingerprint now includes cjk_news_hits, cjk_name_hits and their patterns. A future edit to them must bump NEWS_V, as for news_hits. Re-locked at v13 (no rule changed).
 - **Trader** restarted at 13:49.
 
+## 12-21 lab 14:03 (14:09 written): the runner that tips a wave on now joins it
+- **Scoreboard since 11:03:**
+  - 17 new links and 11 missed (61 missed and 84 linked today).
+  - Fast replay: theme gate +$54.33, no gate +$33.79.
+  - False-link test: 11/40, all defensible.
+  - Pools: MU-USDC 2.3x / 3.7x. The research farm is in MU since 11:20 and the operator's farm in NVDA-USDC since 12:06; both lost a little leaving SKHY (−$5.37 / −$1.62).
+- **Misses:**
+  - 10 of the 11 have no story we can read. Ganadi (Korean meme dog) has 3 headlines: a merchandise tie-in and fan posts.
+  - One was linked too late: ROBODATA +473% (13:06), whose site reads 'The robot training data market on Solana'.
+- **Cause:** at 13:16 the sweep applied the linker's answer for ROBODATA (no link), checked wave_member while the robot wave was still off, and logged it missed. Only then did runner_wave_topics count ROBODATA from the same batch and turn the wave on ('3 runners in 24h').
+  - The sweep then left ROBODATA alone for its 2h recheck window.
+  - The same happened to 2HEARTS +653% when it tipped the stranger wave on (12-19 17:00): 2 of the 9 wave turn-ons in the logs.
+- **Fix:** runner_wave_topics runs before the linker's answers are applied; its topics still go to the linker as before.
+  - Test on the real ROBODATA input (cached profile, wave with MIMIC + KIN3TIQ): the new code links it ('part of the Robot training data wave') and writes no missed row. The old code writes the missed row.
+  - The regex a member must match is unchanged (80 non-runners at the 12-14 check: only real wave coins), so the false-link rate is unchanged.
+- **Kept.** Review 12-24.
+

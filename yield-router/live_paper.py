@@ -1120,6 +1120,16 @@ def runner_sweep(S):
     # its answer is applied at the next sweep, 10 min later.
     L = _SWEEP_LINK.pop('res', None) or {}
     pend = {m: (t, row) for m, t, row in (_SWEEP_LINK.pop('todo', None) or [])}
+    # cycle 12-18 18:33: a runner is counted at first sight, before the linker thread caches its site / launch post (10 min later), so a
+    # coin whose wave shows only on its site never counted (2SAKURAS 'two strangers start beefing' 17:48; BROK 'going onto Bitcoin as
+    # inscriptions' 12-12: 2 of the 89 missed runners with a cached profile). The linker's batch is checked again here.
+    # lab 12-21 14:03: waves are counted BEFORE the linker's answers are applied. The runner whose own site tips a wave on was checked
+    # by wave_member while the wave was still off, then logged missed and left alone for 2h: ROBODATA +473% (robot training data
+    # market) turned the robot wave on at 13:16 and was logged missed at that sweep; 2HEARTS +653% the stranger wave 12-19 17:00.
+    late_rows = [(m, row['sym'], row['name'], row['c6']) for m, (t, row) in pend.items()]
+    try: wave_tops = runner_wave_topics(S, wave_rows, late_rows)   # lab 12-14 14:03: every runner of this sweep counts toward a wave
+    except Exception:
+        wave_tops = []; event(S, 'runner wave error: ' + traceback.format_exc().strip().splitlines()[-1])
     late_miss = []
     for m, (t, row) in pend.items():
         if m in L and m not in S['positions']:
@@ -1158,12 +1168,7 @@ def runner_sweep(S):
     TF_ = S.setdefault('topic_first', {})   # audit 12-14 10:48: these topics had no first-seen time, so FRESH (no buy once a topic is
     for v in CU.values(): TF_.setdefault(v['topic'], v['t'])   # 6h old) read them as 'unknown age' and allowed buys for all 48h
     cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]
-    # cycle 12-18 18:33: a runner is counted at first sight, before the linker thread caches its site / launch post (10 min later), so a
-    # coin whose wave shows only on its site never counted (2SAKURAS 'two strangers start beefing' 17:48; BROK 'going onto Bitcoin as
-    # inscriptions' 12-12: 2 of the 89 missed runners with a cached profile). The linker's batch is checked again here.
-    late_rows = [(m, row['sym'], row['name'], row['c6']) for m, (t, row) in pend.items()]
-    try: cu += runner_wave_topics(S, wave_rows, late_rows)   # lab 12-14 14:03: every runner of this sweep counts toward a wave, linked or not
-    except Exception: event(S, 'runner wave error: ' + traceback.format_exc().strip().splitlines()[-1])
+    cu += wave_tops                                  # counted above, before the linker's answers (lab 12-21 14:03)
     own = {v['topic']: v['mint'] for v in CU.values()}
     queued = set()
     if unl and S.get('topics40') and not (_SWEEP_LINK.get('th') and _SWEEP_LINK['th'].is_alive()):
