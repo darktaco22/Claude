@@ -85,7 +85,7 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 | claude/rollin-r9 | street:3/7 | session_011y2L9eKVoqLJCkuRzamHz1 |
 | claude/rollin-r10 | street:4/7 | session_011y2L9ghXv6J5J36foPMode (21:13 start refused again: r6 container not yet released; started 21:38) |
 | claude/rollin-r11 | street:5/7 | session_011y2L9fpjitNUzEnvSEE2DD (started 21:38 after r5 finished) |
-| claude/rollin-r12 | street:6/7 | session_011y2L9fw9Sw8GAA6ecr2N76 (start refused: limit) |
+| claude/rollin-r12 | street:6/7 | session_011y2L9fw9Sw8GAA6ecr2N76 (started 22:57 after r2 finished) |
 | (parent session, local) | street:7/7 | `NOPUSH=1 ./render_worker.sh street:7/7`, frames in rollin/frames_jpg/09a38b71a2 (gitignored); r13 archived |
 
 After: `./collect.sh 09a38b71a2 12`, copy the local street:7/7 frames + masks from `frames_jpg/09a38b71a2/` into
