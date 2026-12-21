@@ -56,3 +56,16 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
 - Zach does not dance with his arms (ALS). The chair swangs and hops, his head nods, his face sells it.
 - The woman in the car is seen only from behind or the side and never named. No kids.
 - No real brands or logos; no voice cloning.
+
+## 2026-12-21 (evening): final-quality check and render plan
+
+- Full-quality test (16 samples + denoise, 720x1280, CPU, sharing the machine with a build): stage f74 98 s,
+  ride f2271 89 s, ride f2463 67 s. Graded with post_rv's hype look: holds up (sent to the user).
+- Budget ~70-90 s/frame x 2948 frames = ~60-70 CPU-hours. Plan: 12 workers, ~245 frames each
+  (stage:1/2 stage:2/2 shop:1/2 shop:2/2 ride street:1/7 .. street:7/7), branches claude/rollin-r1..r12,
+  each runs `./render_worker.sh JOB` with run_in_background + timeout 7200000 and is re-run on exit 3.
+  Then `./collect.sh VERSION 12` and `python3 post_rv.py /root/zach_work/rvw/frames OUT.mp4`.
+- Sets reviewed today: ride (sky, darker asphalt, overpass spacing, cabin lights; headliner patch was the dash
+  light), stage and shop rebuilt with the insert focus fix; street restaged (overpass moved to y 27-39, office
+  window skyline, chair-prop parent inverse, crew group, rear blinkers, mirror key + focus, still chair on v14a).
+- Accepted: ride jeans 0.6 cm into the seat cushion (hidden under the thigh; raising him breaks 2 cm headroom).
