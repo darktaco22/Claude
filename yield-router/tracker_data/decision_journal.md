@@ -1,4 +1,4 @@
-# Decision journal (updated 12-21 01:13 UTC)
+# Decision journal (updated 12-21 01:17 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -21,20 +21,20 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +26.07  experiment fast_switch: ANT-USDC for 81.2h, fees so far +30.74
+- +26.07  experiment fast_switch: ANT-USDC for 81.3h, fees so far +30.74
 - +19.62  operator trades: zone short SOL
-- +8.51  experiment spread3: ANT-SOL for 218.2h, fees so far +9.94
-- +5.29  experiment spread3: SOL-HYPE for 216.2h, fees so far +5.92
-- +1.03  operator hedged: ANT-SOL for 217.2h, fees so far +1.21
-- -0.02  operator hedged: WBTC-SOL for 17.2h, fees so far +0.06
-- -0.17  experiment spread3: WBTC-SOL for 17.2h, fees so far +0.54
-- -0.43  experiment unhedged_multi: HYPE-USDC for 0.2h
-- -0.65  experiment unhedged_multi: WBTC-SOL for 0.2h
-- -0.65  experiment unhedged_multi: SOL-USDC for 0.2h
-- -1.87  experiment unhedged: SOL-USDC for 0.2h
-- -1.88  experiment trend_lp: WBTC-SOL for 0.2h
-- -6.18  experiment unhedged_park: ANT-SOL for 48.2h, fees so far +6.54
-- -8.37  fast farm (5 min): WBTC-SOL for 6.2h, fees so far +0.52
+- +8.51  experiment spread3: ANT-SOL for 218.3h, fees so far +9.94
+- +5.29  experiment spread3: SOL-HYPE for 216.3h, fees so far +5.92
+- +1.03  operator hedged: ANT-SOL for 217.3h, fees so far +1.21
+- -0.02  operator hedged: WBTC-SOL for 17.3h, fees so far +0.06
+- -0.17  experiment spread3: WBTC-SOL for 17.3h, fees so far +0.54
+- -0.43  experiment unhedged_multi: HYPE-USDC for 0.3h
+- -0.65  experiment unhedged_multi: WBTC-SOL for 0.3h
+- -0.65  experiment unhedged_multi: SOL-USDC for 0.3h
+- -1.87  experiment unhedged: SOL-USDC for 0.3h
+- -1.88  experiment trend_lp: WBTC-SOL for 0.3h
+- -6.18  experiment unhedged_park: ANT-SOL for 48.3h, fees so far +6.54
+- -8.37  fast farm (5 min): WBTC-SOL for 6.3h, fees so far +0.52
 - -14.46  operator attention (5 min): SOL-HYPE for 11.6h, fees so far +1.20
 
 ## Consistency by book (all days so far)
