@@ -561,8 +561,13 @@ def build(trunk_open=True, interior=True, colour=GRAPE, name='rv_car'):
             k.cyl(f'rv_car_cone{sx}', 0.15, 0.05, c - n_ * 0.012, m['black'], tuple(rot), r2=0.05)
             k.cyl(f'rv_car_dust{sx}', 0.04, 0.03, c + n_ * 0.006, m['chrome'], tuple(rot))
         k.box('rv_car_trunkneon', (1.5, 0.015, 0.015), (0, 1.48, 0.98), m['blue'], bevel=0.005)
-        Lt = bpy.data.lights.new('rv_car_trunkglow', 'POINT')
-        Lt.energy, Lt.color, Lt.shadow_soft_size = 14, (1.0, 0.4, 0.85), 0.2
+        # a spot aimed back into the trunk and up at the lid: as a point light it shone forward through the rear
+        # window and printed a bright parallelogram on the headliner
+        Lt = bpy.data.lights.new('rv_car_trunkglow', 'SPOT')
+        Lt.energy, Lt.color, Lt.shadow_soft_size = 18, (1.0, 0.4, 0.85), 0.2
+        Lt.spot_size, Lt.spot_blend = math.radians(130), 0.5
         lo = k.obj('rv_car_trunkglow', Lt, (0, 2.5, 1.02), smooth=False)
+        lo.rotation_mode = 'XYZ'
+        lo.rotation_euler = Vector((0, 1, 0.6)).to_track_quat('-Z', 'Y').to_euler()
         lo.visible_camera = False
     return dict(root=root, parts=k.parts, seats=seats, wheels=wheels, lid=lid, lid_hinge=hinge, mats=m)

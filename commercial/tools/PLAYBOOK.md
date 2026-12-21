@@ -434,3 +434,7 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Light rigs on street sets:** a 900 W magenta kick plus haze turned the whole underpass purple and it read as a
   parking garage. Sodium (orange) leads; magenta/blue kicks at ~250 W are accents; keep the overpass back and high
   enough that sky and skyline show above it.
+- **Lights leak through glass into cabins:** a point light in an open trunk shone forward through the rear window
+  and printed a bright parallelogram on the headliner of the in-car shot. Practical lights near glass should be
+  spots aimed away from the cabin. When a bright shape shows up, ray-cast the pixel (`bpy_extras` view frame) to
+  name the surface, then list nonzero lights within a few metres on that frame.
