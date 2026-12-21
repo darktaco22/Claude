@@ -7056,3 +7056,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Review (due 12-22, done early with enough data): launches copying a runner's name (live/repeat_names.jsonl): 1,903 copies older
   than 6h (1,581 word, 322 exact), 3 ran +100% later (S&T 'squirrel' +776%, Simpsons +628%, BOB '=bob' +602%) = 0.16%, no better than
   any launch. No link rule; the log stays as measurement only. CHANGELOG outcome written for both repeat-name rows.
+
+## 12-21 audit 10:48 (10:49 written): clean
+- Watchdogs: trader running (pid 2793, relaunched 10:04 after its 2h chunk); tracker ran 09:41 (dispatched by the trader's watchdog,
+  success). `python3 audit.py`: no issues found. Last 300 events: no errors; no open positions or pending dips.
+- Code since the 07:48 audit: cjk_news_hits / story_hits / STORY_Q (lab 08:03). Per-item date errors are caught, the 1h cache and
+  NAME_HEADS key use the joined terms, a CJK 'news: ...' topic yields no [a-z0-9] words, so the topic-age lookup (line ~397) skips it
+  safely; decisions.py files it under 'news about the coin'. No CJK link has fired live yet. No bugs found.
+- Research farm's WBTC-SOL LP + SOL short (12-20 19:00 -> 05:31) closed -$13.04 on $0.70 fees: the SOL short hedges the SOL half,
+  the WBTC half carries BTC's price move (by design for SOL-paired pools, owner 12-02). 5-min farms: no churn (one exit 07:22 +$2.89,
+  one entry 08:03 SKHY-USDC).
