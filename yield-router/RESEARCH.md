@@ -7304,12 +7304,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Fast replay (finished 21:39): theme gate +$12.20 vs no gate +$14.42 on $50 each; the gate missed SOLC, Cheese, testicle and CCAT at the time
   (CCAT and SOLC are now covered by the wave); pixel +$22.20 caught on the AI wave; YOKAI had no candle history.
 
-## 12-21 audit 22:48 (22:53 written): clean
+## 12-21 audit 22:48 (22:49 written): clean
 - audit.py: no issues. Watchdogs: trader running (restarted 21:34); tracker last ran 21:42 (watchdog dispatch, success).
 - Reviewed since the 19:48 audit: named() any-script words (19:48), new-wave seeding (20:03), dead_hour farm entry guard (20:43), the
   @YokaiCapital wave pattern (21:33). No money bugs: the seed runs once per wave and keeps each runner's own time; dead_hour reads
   live/pool_paces.jsonl (cached 5 min, only snapshots up to 'now'); a pool missing from the snapshots is not judged (old behaviour).
 - Checked: the operator's 5-min farm has been in cash since the 20:41 NVDA exit. Not stuck: it only enters the lead story's pool or a
-  'hot' pool (story score > 0 or a 1.5x pace spike), and at 22:50 no lead story is set and no pool is hot except JUP-SOL, which entry_slow
+  'hot' pool (story score > 0 or a 1.5x pace spike), and at 22:49 no lead story is set and no pool is hot except JUP-SOL, which entry_slow
   blocks. The research twin (no hot filter) holds MET-SOL + SOL short since 21:35. Cash earns lending meanwhile.
 - Last 300 events and status.md: no errors. $ impact: none.
