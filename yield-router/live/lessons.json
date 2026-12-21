@@ -1,5 +1,5 @@
 {
- "updated": 1797729879,
+ "updated": 1797816266,
  "buckets": {
   "spike|story": {
    "n": 34,
@@ -11,12 +11,12 @@
    "verdict": "learning"
   },
   "fading|no story": {
-   "n": 65,
-   "avg": 0.001,
-   "won": 0.31,
+   "n": 67,
+   "avg": 0.0009,
+   "won": 0.3,
    "pools": 16,
-   "days": 15,
-   "usd": 19.12,
+   "days": 16,
+   "usd": 18.78,
    "verdict": "learning"
   },
   "fading|story": {
@@ -29,12 +29,12 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 46,
-   "avg": 0.0018,
-   "won": 0.52,
-   "pools": 10,
-   "days": 15,
-   "usd": 55.11,
+   "n": 47,
+   "avg": 0.0017,
+   "won": 0.51,
+   "pools": 11,
+   "days": 16,
+   "usd": 52.37,
    "verdict": "learning"
   },
   "steady|no story": {
@@ -47,12 +47,12 @@
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 32,
-   "avg": 0.0056,
-   "won": 0.44,
-   "pools": 15,
-   "days": 13,
-   "usd": 193.63,
+   "n": 40,
+   "avg": 0.0036,
+   "won": 0.4,
+   "pools": 16,
+   "days": 14,
+   "usd": 162.19,
    "verdict": "learning"
   }
  },
@@ -63,8 +63,8 @@
     "avg": 0.0009
    },
    "LP (unhedged)": {
-    "n": 21,
-    "avg": 0.0063
+    "n": 23,
+    "avg": 0.005
    },
    "ready": true,
    "best": "LP (unhedged)"
@@ -105,6 +105,14 @@
    "ready": false,
    "best": null
   },
+  "WBTC": {
+   "LP (unhedged)": {
+    "n": 4,
+    "avg": -0.0075
+   },
+   "ready": false,
+   "best": null
+  },
   "MET": {
    "LP (unhedged)": {
     "n": 4,
@@ -119,8 +127,8 @@
   },
   "HYPE": {
    "LP (unhedged)": {
-    "n": 12,
-    "avg": -0.0005
+    "n": 13,
+    "avg": -0.0009
    },
    "LP + SOL short": {
     "n": 1,
@@ -151,24 +159,16 @@
   },
   "cbBTC": {
    "LP (unhedged)": {
-    "n": 4,
-    "avg": 0.0012
-   },
-   "ready": false,
-   "best": null
-  },
-  "WBTC": {
-   "LP (unhedged)": {
-    "n": 1,
-    "avg": -0.0108
+    "n": 5,
+    "avg": 0.0017
    },
    "ready": false,
    "best": null
   },
   "JUP": {
    "LP + SOL short": {
-    "n": 4,
-    "avg": 0.0037
+    "n": 6,
+    "avg": 0.0022
    },
    "ready": false,
    "best": null
@@ -196,17 +196,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 70,
+   "n": 71,
    "avg": -0.0026
   },
   "2-8h": {
-   "n": 86,
+   "n": 87,
    "avg": -0.0015
   },
   ">8h": {
-   "n": 137,
-   "avg": 0.01
+   "n": 146,
+   "avg": 0.0091
   }
  },
- "decisions": 293
+ "decisions": 304
 }

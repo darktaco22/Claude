@@ -6865,3 +6865,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   fool, plushie, backpack, trump from a DJT stock name). Later runners linked: mostly the same coins running again (Memes Into Money x4, Asian
   Lives Matter x2, Dog Invest x2); new ones Satoshi Inu (good), Qubit Labs (good), World Of Trenches / Infinite Pirate Token (loose). Not
   clean: not applied. GARY stays a miss.
+
+## 12-21 daily review 01:24 (01:28 written): quiet day; three reviews kept; no bugs
+- 24h: 23 tracker runs, all succeeded (3 watchdog dispatches); trader up all day (restarts 23:06, 00:43 for the two linker fixes). No errors
+  in the trader logs (12-20..12-21) or status.md.
+- Decisions 12-20: best NIO +$10.46 / +$3.02, fast farm cbBTC-USDC +$2.80; worst trend_lp / unhedged WBTC-SOL -$8.13 / -$8.08 (day profit
+  lock after a one-hour SOL +2.1% / BTC +1.2% pop at 13:00 reversed by 14:00: real prices, not a glitch; the hourly lock sold near the low),
+  fast farm SOL-USDC -$7.33. Books: short-term +$13.48, carry +$3.30, fast_switch +$2.73, operator +$2.16, spread3 +$0.98; unhedged books
+  -$6.41..-$12.41, fast farm -$14.78, operator 5-min -$17.25.
+- Trend finder 12-20: 155 runners linked (59 by name / stem, 39 by the AI linker, 31 by viral / news-account / big-account posts, 17 kept
+  links, 5 news, 4 wave); 121 missed (97 under $100k, 18 $100k-1M, 6 over $1M: URG and UOX are fake reserve / dividend coins, PIPE no
+  story, FCR no profile, XACE / MEOWI no story). Fixes today: EVENT_WORDS (19:48), news outlet rule (20:03), ETH launchpad wave (21:33),
+  common-word prefix rule (23:03), real launch-post author (00:33).
+- Reviews due 12-21 (CHANGELOG): GATE kept (since 12-14 only NIO real, +$17.57; 498 kept-out signals -9.1% avg under the live rule);
+  test account kept ($1,147.35, +14.7% in 6.4 days, NIO only); sweep link memory kept (17 kept links 12-20, all sound).

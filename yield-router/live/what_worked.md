@@ -227,3 +227,19 @@ consistently bring in money." A decision kind earns more money only after severa
   story's token (ANT) while its pool is busy. The SOL-USDC farms (operator 5-min, fast farm) held one pool all day as SOL slipped and
   lost.
   - unhedged_multi is now 11 green days of 12. Still mostly the Anthropic story; two more stories before it gets more money.
+
+## 2026-12-20 (daily review 12-21, written 01:26)
+- Best decisions: short-term NIO +$10.46 (bought on SOL -1% in 15 min, trailing stop +16%) and NIO +$3.02 (12h time limit);
+  fast farm cbBTC-USDC LP +$2.80 (8.6h, fees $0.65, left when trading faded); operator 5-min JUP-SOL LP + SOL short +$1.37 (4.1h).
+- Worst: trend_lp / unhedged WBTC-SOL LP -$8.13 / -$8.08 and unhedged_multi -$3.73 (12h each, day profit lock: the books were up ~$21 at
+  the 13:00 hourly run when SOL +2.1% / BTC +1.2% in one hour, then the move reversed by 14:00 and the hourly lock sold at -$6);
+  fast farm SOL-USDC -$7.33 and operator 5-min SOL-USDC -$5.10 (19.4h, left on a fade).
+- Day by book (decision_days): short-term +$13.48, carry book +$3.30, fast_switch +$2.73, operator (all) +$2.16, spread3 +$0.98;
+  down: unhedged_multi -$6.41, unhedged -$8.02, trend_lp -$8.06, unhedged_park -$12.41, fast farm -$14.78, operator 5-min -$17.25.
+  Test account $1,147.35 (+14.7% since 12-14, NIO only).
+- Consistency, 20 days: spread3 17/20 (+$3.04 a day), carry book 15/20 (+$3.96), trend_lp 14/20 (+$12.54), fast_switch 14/20 (+$5.87),
+  unhedged 12/20 (+$12.17), unhedged_multi 11/14 (+$10.64); losing: operator 11/20 (-$4.06), operator 5-min 9/17 (-$4.27), fast farm 6/17
+  (-$7.38), short-term 7/16 (-$15.35).
+- Lesson: a quiet day with one sharp hour. The hedged books (spread3, carry book, fast_switch ANT-USDC) were flat-to-up; the unhedged books
+  gave a one-hour SOL/BTC pop back and the hourly lock sold near the low. NIO keeps paying on SOL dips (4 real trades since the gate +$17.57).
+  No kind gets more money on one day.
