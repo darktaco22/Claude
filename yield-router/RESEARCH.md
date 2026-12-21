@@ -7211,3 +7211,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   owner's 12-08 churn rule (a switch is also judged on the 24h pace: ANT ~26% vs the held NVDA ~37%); at the peak $800 there earned ~$0.50/h
   against ~$5 of switch costs, and the ANT attention book lost -$41.79 today. Ledger today: operator -$1.90, 5-min farm -$7.69, research farm
   -$21.91, carry book +$1.32, fast_switch +$8.68; coin books -$62.91 with SOL at $57.6.
+
+## 12-21 audit 18:23 self-audit MED (18:25 written): junk X-trend topic 'my 3'
+- The self-audit flagged 'my 3' in topics40 (X trends 'My 3', 156,600 posts). Root cause: whole X / Bluesky trend names become topics
+  after one check only, that the whole phrase is not a stop word (written for one-word names), so a name made of a stop word and a number
+  passed. The numbered-title extractor (sequels) already skipped it; the whole-name path in narrative_scan.viral_feeds and trend_pulse.phrases_of did not.
+- Fix: narrative_scan.named(): a whole trend name needs one word that is not a stop word or a number; used on both paths. 'my 3', 'the 15',
+  'i will read the book now' are dropped; 'gta 6', 'iceland polar bear', 'lance henriksen' kept. Over 2,079 remembered topics since 11-30,
+  the 11 made only of stop words / numbers ('the house', 'let me know', 'the 20%') linked no coin, so nothing is lost.
+- 'my 3' was removed from the saved topics40 while the trader was stopped (atomic write); trader restarted 18:25. $ impact: none (no coin had linked to it).

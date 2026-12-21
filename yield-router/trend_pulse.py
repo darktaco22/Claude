@@ -131,7 +131,7 @@ def phrases_of(feed, text):
     if feed == 'youtube trending':                      # a trending video title: its names ('gta 6', 'star wars') minus video words
         text = JUNK.sub(' ', text)
     ps = {p for p in NS.phrases(text) if ' ' in p}
-    if feed in ('x trends', 'bluesky') and 4 <= len(whole) <= 40 and whole not in NS.STOP: ps.add(whole)
+    if feed in ('x trends', 'bluesky') and 4 <= len(whole) <= 40 and whole not in NS.STOP and NS.named(whole): ps.add(whole)   # audit 12-21 18:23
     return ps
 
 

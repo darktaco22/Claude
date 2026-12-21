@@ -61,6 +61,13 @@ ROMAN = {'ii': 2, 'iii': 3, 'iv': 4, 'v': 5, 'vi': 6, 'vii': 7, 'viii': 8, 'ix':
                                                                                          # -> 'em 10', 'TRUMP SAYS I' -> 'says 1', 'MEETS XI' -> 'meets 11')
 
 
+def named(s):
+    """Audit 12-21 18:23: a whole X / Bluesky trend name is a topic only with one word that is not a stop word or a number: 'My 3'
+    (X trends, 156,600 posts) became the topic 'my 3' (only 'whole not in STOP' was checked, for the phrase as one word). Over 2,079
+    remembered topics since 11-30, the 11 made only of stop words / numbers ('the house', 'let me know', 'the 20%') linked no coin."""
+    return any(w not in STOP and not w.isdigit() for w in re.findall(r'[a-z0-9]+', (s or '').lower()))
+
+
 def sequels(text):
     """Numbered titles as one topic: an acronym or a Title-Case name of 2-4 words followed by a number (1-2 digits) or a Roman
     numeral -> '<initials> <n>' ('GTA 6', 'GTA VI', 'Grand Theft Auto VI' -> 'gta 6'; 'Final Fantasy VII' -> 'ff 7')."""
@@ -308,7 +315,7 @@ def topics():
         for feed, text, n in viral_feeds():
             whole = text.lstrip('#').lower()
             # whole meme / trend names and 2-word names only: title-case meme headlines leak common single words
-            ps = {p for p in phrases(text) if ' ' in p} | ({whole} if 4 <= len(whole) <= 40 and whole not in STOP else set())
+            ps = {p for p in phrases(text) if ' ' in p} | ({whole} if 4 <= len(whole) <= 40 and whole not in STOP and named(whole) else set())
             short = re.split(r'\s*[/(:]\s*', text)[0].strip().lower()        # 'Snow Leopard Paws at You / ...' -> first part
             if feed == 'know your meme':   # the meme's own name only ('Snow Leopard Paws at You'), not headline fragments
                 ps = {short} if 4 <= len(short) <= 40 and short not in STOP else set()
