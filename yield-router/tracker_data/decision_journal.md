@@ -1,4 +1,4 @@
-# Decision journal (updated 12-21 02:38 UTC)
+# Decision journal (updated 12-21 03:53 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_multi | +2.27 |
-| experiment fast_switch | +2.05 |
-| operator (all) | +1.62 |
-| fast farm (5 min) | +1.28 |
-| experiment spread3 | +0.28 |
-| operator attention (5 min) | +0.27 |
-| carry book | +0.23 |
-| experiment unhedged | +0.19 |
-| experiment trend_lp | +0.01 |
-| experiment unhedged_park | -7.42 |
+| operator attention (5 min) | +3.11 |
+| experiment fast_switch | +2.14 |
+| operator (all) | +1.47 |
+| experiment unhedged | +0.49 |
+| carry book | +0.36 |
+| experiment spread3 | +0.35 |
+| experiment unhedged_multi | +0.30 |
+| fast farm (5 min) | -2.49 |
+| experiment trend_lp | -4.43 |
+| experiment unhedged_park | -6.88 |
 
 ## Today's closed decisions, best first
 
@@ -23,36 +23,36 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +26.64  experiment fast_switch: ANT-USDC for 82.6h, fees so far +31.32
-- +19.13  operator trades: zone short SOL
-- +8.56  experiment spread3: ANT-SOL for 219.6h, fees so far +9.99
-- +5.31  experiment spread3: SOL-HYPE for 217.6h, fees so far +5.97
-- +2.21  experiment unhedged_multi: HYPE-USDC for 1.6h, fees so far +0.05
-- +1.04  operator hedged: ANT-SOL for 218.6h, fees so far +1.22
-- +0.18  experiment unhedged: SOL-USDC for 1.6h, fees so far +0.06
-- +0.06  experiment unhedged_multi: SOL-USDC for 1.6h, fees so far +0.02
-- +0.00  experiment trend_lp: WBTC-SOL for 1.6h, fees so far +0.07
-- +0.00  experiment unhedged_multi: WBTC-SOL for 1.6h, fees so far +0.02
-- -0.02  operator hedged: WBTC-SOL for 18.6h, fees so far +0.06
-- -0.15  experiment spread3: WBTC-SOL for 18.6h, fees so far +0.56
-- -0.27  operator attention (5 min): MU-USDC for 0.8h, fees so far +0.01
-- -4.12  experiment unhedged_park: ANT-SOL for 49.6h, fees so far +6.73
-- -7.09  fast farm (5 min): WBTC-SOL for 7.6h, fees so far +0.59
+- +26.73  experiment fast_switch: ANT-USDC for 83.9h, fees so far +31.42
+- +18.98  operator trades: zone short SOL
+- +8.59  experiment spread3: ANT-SOL for 220.9h, fees so far +10.02
+- +5.35  experiment spread3: SOL-HYPE for 218.9h, fees so far +5.99
+- +2.57  operator attention (5 min): MU-USDC for 2.1h, fees so far +0.05
+- +1.66  experiment unhedged_multi: HYPE-USDC for 2.9h, fees so far +0.08
+- +1.04  operator hedged: ANT-SOL for 219.9h, fees so far +1.22
+- +0.48  experiment unhedged: SOL-USDC for 2.9h, fees so far +0.11
+- +0.17  experiment unhedged_multi: SOL-USDC for 2.9h, fees so far +0.04
+- -0.01  operator hedged: WBTC-SOL for 19.9h, fees so far +0.06
+- -0.14  experiment spread3: WBTC-SOL for 19.9h, fees so far +0.57
+- -1.53  experiment unhedged_multi: WBTC-SOL for 2.9h, fees so far +0.05
+- -3.58  experiment unhedged_park: ANT-SOL for 50.9h, fees so far +6.82
+- -4.43  experiment trend_lp: WBTC-SOL for 2.9h, fees so far +0.13
+- -10.86  fast farm (5 min): WBTC-SOL for 8.9h, fees so far +0.65
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment trend_lp | 20 | +252.67 | +12.63 | 15/20 | -14.50 |
-| experiment unhedged | 20 | +245.43 | +12.27 | 13/20 | -53.91 |
-| experiment unhedged_multi | 14 | +152.90 | +10.92 | 12/14 | -6.41 |
-| experiment fast_switch | 20 | +118.04 | +5.90 | 14/20 | -12.92 |
-| experiment unhedged_park | 20 | +114.59 | +5.73 | 11/20 | -49.29 |
-| carry book | 20 | +79.32 | +3.97 | 15/20 | -11.16 |
-| experiment spread3 | 20 | +60.82 | +3.04 | 17/20 | -6.64 |
-| operator attention (5 min) | 18 | -72.37 | -4.02 | 10/18 | -45.03 |
-| operator (all) | 20 | -81.77 | -4.09 | 11/20 | -39.27 |
-| fast farm (5 min) | 18 | -124.10 | -6.89 | 7/18 | -72.90 |
+| experiment trend_lp | 20 | +248.23 | +12.41 | 14/20 | -14.50 |
+| experiment unhedged | 20 | +245.73 | +12.29 | 13/20 | -53.91 |
+| experiment unhedged_multi | 14 | +150.93 | +10.78 | 12/14 | -6.41 |
+| experiment fast_switch | 20 | +118.13 | +5.91 | 14/20 | -12.92 |
+| experiment unhedged_park | 20 | +115.13 | +5.76 | 11/20 | -49.29 |
+| carry book | 20 | +79.45 | +3.97 | 15/20 | -11.16 |
+| experiment spread3 | 20 | +60.89 | +3.04 | 17/20 | -6.64 |
+| operator attention (5 min) | 18 | -69.53 | -3.86 | 10/18 | -45.03 |
+| operator (all) | 20 | -81.92 | -4.10 | 11/20 | -39.27 |
+| fast farm (5 min) | 18 | -127.87 | -7.10 | 6/18 | -72.90 |
 | short-term (closed trades) | 16 | -245.53 | -15.35 | 7/16 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -162,14 +162,14 @@ Return by time held: 2-8h 87x avg -0.15%, <2h 71x avg -0.26%, >8h 147x avg +0.89
 | Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
 |---|---|---|---|---|---|---|---|
 | NIO (SOL falling) | 24 | 58% | +68.15 | learning | 2 | +32.9% | 100% |
-| AI / tech | 48 | 42% | +45.60 | learning | 276 | -5.7% | 38% |
+| AI / tech | 48 | 42% | +45.60 | learning | 277 | -5.8% | 38% |
 | games / film / music | 3 | 67% | +1.85 | learning | 21 | -11.5% | 24% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
-| no topic | 9 | 33% | -25.50 | avoid | 364 | -5.5% | 34% |
-| viral X post | 13 | 38% | -31.26 | learning | 853 | -10.3% | 33% |
-| news about the coin | 13 | 31% | -53.96 | avoid | 71 | -14.2% | 25% |
+| no topic | 9 | 33% | -25.50 | avoid | 366 | -5.6% | 34% |
+| viral X post | 13 | 38% | -31.26 | learning | 854 | -10.3% | 33% |
+| news about the coin | 13 | 31% | -53.96 | avoid | 72 | -14.3% | 25% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 52 | -7.2% | 35% |
-| other | 46 | 37% | -94.37 | learning | 294 | -6.6% | 32% |
+| other | 46 | 37% | -94.37 | learning | 295 | -6.6% | 32% |
 | crypto / finance | 14 | 21% | -98.44 | learning | 89 | +3.1% | 35% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
