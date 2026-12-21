@@ -7190,3 +7190,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Last 300 events: 0 errors. State: viral_seen pruned at 6h (985), events capped at 500; topic_first has 758 topics since 12-08 (~60 a day,
   ~50 kB). It is kept on purpose: pruning it would make old topics read as fresh again and loosen the 6h FRESH rule.
 - $ impact: none.
+
+## 12-21 lab 17:03 (17:13 written): no change kept; misses since 14:03 are mostly coins with no story
+- Scoreboard: runner sweep since 14:03 linked 32 new coins (THE VERDICT +2,297% on Netanyahu-trial news, GOD IS GOOD +1,676%, Christmas
+  +1,607%, BILLI +1,386% on @Bybit_Official, PolarBears +1,370% / Bears +942% on Iceland polar bear news, QBIT +475% post-quantum ...);
+  16 unique missed (75 missed, ~116 linked today). Fast replay: gate +$0.00 vs no gate +$72.80 (Cheese, SOLC, FROGBOY: no story then).
+  False-link test 17/40, all defensible.
+- The 16 misses: 11 with no outside story; CI (@axios, fixed at the 15:33 cycle); Anna's Archive rebuild +1,515% (Anna's Archive shut down:
+  21 headlines from 18 outlets, but 'anna' and 'archive' are both everyday words, so the strict one-story rule applies, and no word is in
+  30% of headlines; 'down' 6 of 21); america.gov +35% (the new government site: 2 headlines name it); PUFFLO +233% (3.0M-view post, 84h old:
+  the 72h origin-story rule); DOF 'Digital Oil Fund' +5,724% at $83M (fake RWA-style name, COTD_FAKE).
+- Of today's 75 misses: 27 have only a site, 18 only a bio, 27 a small post (under the viral bar, not a founder / news account), 3 a viral post.
+- Tried, not kept: feeding each topic's current Google News headlines to the alias model, since new products are not in its memory
+  (Anthropic's Rattle language: 77 articles, Rattle Client +12,866%, Rattlesnake +45%). On 12 topics it added useful aliases (pqc,
+  postquantum, trumpaccounts, norad, grinch) and junk (maartunn, deathcross, kakaopay, dagostino), dropped 'claudia', and still gave no
+  'rattle' (the top 8 Anthropic headlines were about its agents and IPO). Reverted (test harness only).
+- Measured, no rule: the linker is a model draw, so it can say yes for the fast watch and no for the sweep (RATTLESNAKE 16:09 yes / 16:39 no
+  on a different topic list). Since 12-19 only 3 missed runners had a yes in the 6h before (PARTY +112%, FROGBOY +26%, RATTLESNAKE +45%).
+- Long-term: ANT-USDC fees spiked from 14:32 (21x the 24h pace at 15:24, 6.7x at 17:06) and neither 5-min farm switched in. Correct by the
+  owner's 12-08 churn rule (a switch is also judged on the 24h pace: ANT ~26% vs the held NVDA ~37%); at the peak $800 there earned ~$0.50/h
+  against ~$5 of switch costs, and the ANT attention book lost -$41.79 today. Ledger today: operator -$1.90, 5-min farm -$7.69, research farm
+  -$21.91, carry book +$1.32, fast_switch +$8.68; coin books -$62.91 with SOL at $57.6.
