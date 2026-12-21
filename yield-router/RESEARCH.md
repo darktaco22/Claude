@@ -6942,3 +6942,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   13 false (6 'Super ...' coins -> 12-06 topic 'supe struggles', Animal Influencers -> anima, ZOO AI AGENCY -> agenc) and 1 sound
   ('santa clause' -> 'santa claus'). Allowing a final 's' or 'e' keeps that one: 13 changed, all false, 0 sound lost. Applied.
 - Left: 'Animated Cat' still matches 'anima' ('animated' is not in narrative_scan COMMON). Trader restarted; review 12-24.
+
+## 12-21 audit 04:48 (04:48 written): clean
+- audit.py: no issues. Trader up (NIO open, 0 pending dips), 0 errors in the last 300 events and the trader logs; tracker 03:48 run
+  succeeded (dispatched by the trader's watchdog).
+- Code since the 01:48 audit, all in the link path (none touches sizing, fills, stops or P&L): Ethereum-launchpad wave also matches Ink
+  launches (lab 02:03); story_match skips fake RWA-style names on the two-word path (02:59); own_post_story keeps a fresh launch post
+  that quotes an old founder post (cycle 03:33; age None on the quote still falls back to the old path, links stay shadow-only
+  'links @'); theme_of's plural cut is a final s or e (04:01; words are 4+ letters, so w[-1] is safe; 6,000 calls in 0.20 s).
+- State bounded: leaders 113 (48h), topic_first 787 (3 days), sweep_old 39 (6h), viral_stories 44 (24h), runner_names24 248. $ impact: none.
