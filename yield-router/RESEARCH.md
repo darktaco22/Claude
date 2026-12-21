@@ -6880,7 +6880,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Reviews due 12-21 (CHANGELOG): GATE kept (since 12-14 only NIO real, +$17.57; 498 kept-out signals -9.1% avg under the live rule);
   test account kept ($1,147.35, +14.7% in 6.4 days, NIO only); sweep link memory kept (17 kept links 12-20, all sound).
 
-## 12-21 audit 01:48 (01:49 written): clean
+## 12-21 audit 01:48 (01:48 written): clean
 - audit.py: no issues. Trader up (NIO $47, -1.2%; 0 pending dips), 0 errors in the last 300 events; tracker 01:13 run succeeded.
 - Code since the 22:48 audit: theme_of common-word prefix rule (lab 23:03) and the profile's real launch-post author (cycle 00:33). Neither
   touches sizing, fills, stops or P&L; theme_of stays fast (6,000 calls on 206 topics in 0.12 s); the common-word set loads once per process.
