@@ -1,5 +1,5 @@
 {
- "updated": 1797854961,
+ "updated": 1797859411,
  "buckets": {
   "spike|story": {
    "n": 34,
@@ -20,12 +20,12 @@
    "verdict": "learning"
   },
   "fading|story": {
-   "n": 65,
-   "avg": 0.0089,
+   "n": 66,
+   "avg": 0.0086,
    "won": 0.38,
    "pools": 10,
-   "days": 15,
-   "usd": 416.37,
+   "days": 16,
+   "usd": 404.08,
    "verdict": "learning"
   },
   "steady|story": {
@@ -38,12 +38,12 @@
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 37,
-   "avg": -0.0006,
-   "won": 0.35,
+   "n": 39,
+   "avg": -0.0014,
+   "won": 0.33,
    "pools": 13,
    "days": 12,
-   "usd": -63.56,
+   "usd": -77.97,
    "verdict": "avoid"
   },
   "spike|no story": {
@@ -63,16 +63,16 @@
     "avg": 0.0009
    },
    "LP (unhedged)": {
-    "n": 25,
-    "avg": 0.0037
+    "n": 26,
+    "avg": 0.0031
    },
    "ready": true,
    "best": "LP (unhedged)"
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 80,
-    "avg": 0.0114
+    "n": 81,
+    "avg": 0.0112
    },
    "LP + SOL short": {
     "n": 3,
@@ -107,8 +107,8 @@
   },
   "WBTC": {
    "LP (unhedged)": {
-    "n": 5,
-    "avg": -0.0056
+    "n": 6,
+    "avg": -0.0083
    },
    "LP + SOL short": {
     "n": 1,
@@ -208,9 +208,9 @@
    "avg": -0.0014
   },
   ">8h": {
-   "n": 148,
-   "avg": 0.0087
+   "n": 151,
+   "avg": 0.0083
   }
  },
- "decisions": 311
+ "decisions": 314
 }
