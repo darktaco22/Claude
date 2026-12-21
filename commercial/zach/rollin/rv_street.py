@@ -183,6 +183,7 @@ def chair_props(a, sh):
     sw = a.swang
     with K.posing(a):
         bpy.context.view_layer.update()
+        sw_inv = sw.matrix_world.inverted()        # posing does not always put the swang at the origin
         base = bpy.data.objects['rv_base']
         bb = [base.matrix_world @ Vector(c) for c in base.bound_box]
         fy, top = min(v.y for v in bb), max(v.z for v in bb)
@@ -195,11 +196,16 @@ def chair_props(a, sh):
         jx, jy0, jtop = joy.matrix_world.translation.x, min(v.y for v in jb), max(v.z for v in jb)
         made = []
         # amber blinkers on the front corners of the base (lane change on a thought)
+        by = max(v.y for v in bb)
         amber = K.emis('rv_blinker', (1.0, 0.45, 0.02), 0.0)
-        for sx in (-1, 1):
-            made.append(C.box(f'rv_blink{sx}', (0.05, 0.02, 0.03), (sx * 0.24, fy - 0.006, top - 0.03), amber))
-        bl = C.point('rv_blink_L', (0, fy - 0.08, top - 0.03), 0.0, (1.0, 0.45, 0.02), 0.03)
-        made.append(bl)
+        dim = C.mat('rv_blinker_off', (0.35, 0.12, 0.01), 0.3)
+        for sx in (-1, 1):                          # his left is +X (he faces -Y): only the left side blinks
+            m = amber if sx > 0 else dim
+            made.append(C.box(f'rv_blink{sx}', (0.05, 0.02, 0.03), (sx * 0.24, fy - 0.006, top - 0.03), m))
+            made.append(C.box(f'rv_blinkR{sx}', (0.05, 0.02, 0.03), (sx * 0.24, by + 0.006, top - 0.03), m))
+        bl = C.point('rv_blink_L', (0.24, fy - 0.08, top - 0.03), 0.0, (1.0, 0.45, 0.02), 0.03)
+        bl2 = C.point('rv_blink_L2', (0.24, by + 0.08, top - 0.03), 0.0, (1.0, 0.45, 0.02), 0.03)
+        made += [bl, bl2]
         # the umbrella drink on his left armrest ("hands been on vacation")
         glass = bpy.data.materials.new('rv_drink_glass')
         glass.use_nodes = True
@@ -234,7 +240,7 @@ def chair_props(a, sh):
     for o in made:
         mw = o.matrix_world.copy()
         o.parent = sw
-        o.matrix_parent_inverse = Matrix()          # made in swang space (posed at the origin): no inverse
+        o.matrix_parent_inverse = sw_inv            # made in world space while posed: undo the swang's pose-time matrix
     bpy.context.view_layer.update()
     # blink during the lane change
     ks, lk = [(1, 0.0)], [(1, 0.0)]
@@ -245,6 +251,7 @@ def chair_props(a, sh):
         t += 0.72
     K.key_socket(K.strength_socket(amber), ks)
     K.keys(bl.data, 'energy', lk, 'CONSTANT')
+    K.keys(bpy.data.objects['rv_blink_L2'].data, 'energy', lk, 'CONSTANT')
     for o in drink:
         C.key_vis(o, [(sh['v8a']['f0'], sh['v8b']['f1'])])
     return made
@@ -350,8 +357,8 @@ def earpiece(a, i):
 
 def crew(sh):
     out = []
-    spots = [((-2.2, -4.0), 15, 'scratch', (-35, -4, 6)), ((-3.4, -3.4), 30, 'hips', (-40, -6, -5)),
-             ((-1.1, -4.6), 5, 'hips', (-30, -8, 4))]
+    spots = [((-2.2, -4.0), 15, 'scratch', (-35, -4, 6)), ((-2.85, -4.5), 22, 'hips', (-40, -6, -5)),
+             ((-1.55, -4.55), 8, 'hips', (-30, -8, 4))]
     for i, (av, (xy, hd, arms, head)) in enumerate(zip(('Male_Adult_02', 'Male_Adult_13', 'Male_Adult_20'), spots)):
         a = C.person(av, f'crew{i}')
         a.place(xy, hd)
@@ -494,7 +501,7 @@ def zach_path(a, sh, mirror_spot):
 def build():
     sc = bpy.context.scene
     sh = S()
-    C.world_hdri('cobblestone_street_night', 0.25, rot_deg=40)
+    C.world_hdri('qwantani_night_puresky', 0.4, rot_deg=40, tint=(0.7, 0.78, 1.0))   # open night sky: the arcade HDRI read as a garage ceiling
     wet_asphalt(40, 160)
     lane_lines()
     sidewalks()
@@ -514,7 +521,7 @@ def build():
 
     a = K.zach_rv()
     # the mirror spot: his right temple faces the mirror so the chip shows in it
-    to_m = Vector((-1.35, -1.55))
+    to_m = Vector((-1.1, -1.3))
     spot = (m_at.x + to_m.x, m_at.y + to_m.y)
     right = (-to_m).normalized()
     fwd = Vector((-right.y, right.x))                      # facing = right turned 90 degrees CCW
@@ -602,7 +609,7 @@ def build():
         'h8': dict(Z, size='CU', angle='eye', bearing=-12, lens=65, fstop=2.0, frame='center'),
         'h9': dict(Z, size='WS', angle=-10, bearing=-38, lens=24, fstop=4.0, move='arc', amount=25, frame='left'),
         'h10': dict(Z, size='MCU', angle=-20, bearing=8, lens=12, frame='center'),
-        'v7a': dict(subject='crew0', **{'with': ['crew1', 'crew2']}, size='WS', angle='low', bearing=10, lens=28,
+        'v7a': dict(subject='crew0', **{'with': ['crew1', 'crew2']}, size='WS', angle='low', bearing=10, lens=24,
                     fstop=2.8, move='arc', amount=-25, mood='sodium', light=0.45, frame='center'),
         'v7b': dict(Z, size='CU', angle='eye', bearing=-25, lens=75, fstop=2.0, frame='right'),
         'v8a': dict(Z, look_at=tuple((lap + drink) / 2), cam_at=tuple((lap + drink) / 2 + Vector((0.25, -0.5, 0.25))),
@@ -617,7 +624,7 @@ def build():
                      frame='center'),
         'v11a': dict(Z, size='MS', angle='eye', bearing=-85, lens=35, fstop=2.8, move='track', frame='center'),
         'v11b': dict(Z, size='WS', angle='worm', bearing=4, lens=20, fstop=4.0, move='pull', amount=0.1, frame='center'),
-        'v12a': dict(Z, size='WS', angle=22, bearing=155, lens=28, fstop=4.0, move='track', frame='center'),   # from behind: blinkers + lane line
+        'v12a': dict(Z, size='MS', angle=14, bearing=150, lens=32, fstop=4.0, move='track', frame='center', look_offset=(0, 0, -0.25)),   # from behind: blinkers + lane line
         'v12b': dict(Z, size='WS', angle=62, bearing=-20, lens=24, fstop=5.6, frame='center'),
         'v13a': dict(Z, look_at=tuple(wheel), cam_at=tuple(wheel + Vector((-0.42, -0.22, -0.06))),
                      cam_at1=tuple(wheel + Vector((-0.36, -0.3, -0.05))), lens=20, fstop=8),
@@ -626,7 +633,7 @@ def build():
                      cam_at1=tuple(batt + Vector((0.015, -0.13, 0.12))), lens=50, fstop=4.0),
         'v14b': dict(Z, look_at=(-5.6, -5.0, 1.9), cam_at=(-4.4, -14.0, 0.9), cam_at1=(-4.6, -13.4, 0.9), lens=22, fstop=8),
         'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.15),
-                     lens=45, fstop=2.8),
+                     lens=45, fstop=4.0, focus=(cam_m - m_at).length * 0.93 + (temple - m_at).length),   # focus in the mirror
         'v15b': dict(Z, look_at=tuple(chip_p + f3 * 0.02), cam_at=tuple(chip_p + r3 * 0.55 + f3 * 0.18 - Vector((0, 0, 0.04))),
                      cam_at1=tuple(chip_p + r3 * 0.40 + f3 * 0.13 - Vector((0, 0, 0.03))), lens=70, fstop=2.8),
         'v16': dict(Z, look_at=(0.6, 1.5, 2.6), cam_at=(-3.2, -13.0, 0.3), cam_at1=(-2.8, -11.5, 0.28), lens=18, fstop=8),

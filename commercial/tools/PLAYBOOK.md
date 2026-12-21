@@ -422,9 +422,12 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Inserts focus on what they frame:** `cine.focus_distance` used the subject's eyes even for `look_at` inserts,
   so every hands/watch/screen insert was soft. Fixed in cine: with `look_at` (and no `focus`), focus is the distance
   to the look_at point (follows `look_at1` pans).
-- **Parent-inverse for props made in posed space:** props built while the actor is posed at the origin
-  (`rvkit.posing`) and then parented to the chair-swing empty need `matrix_parent_inverse = Matrix()`. Using the
-  swing's current inverse offset them by wherever the root stood on that frame (7 m: inserts showed bare asphalt).
+- **Parent-inverse for props made in posed space:** `posing()` zeroes `location` on the root and swing, but once
+  the root is keyed (path animation) the depsgraph re-applies the F-curves on `view_layer.update()`, so the
+  "posed" matrices are really the frame's animated ones. Neither `Matrix()` nor the swing's later inverse is safe:
+  capture `sw.matrix_world.inverted()` inside the posing block, right where the props are measured, and use that
+  (both guesses put the drink and battery 7 m away; inserts showed bare asphalt). Better still, build chair props
+  before keying any path.
 - **Car interiors need real proportions:** front seat cushion 0.34 m, floor 0.20 m, roof 1.44 m puts a seated
   Rocketbox adult's eyes at ~1.23 m. Closed body/roof shells can't use the parity inside test (everything in the
   cabin is "inside"); gate headroom with an upward ray from the cap top instead (`HEADROOM` line in rv_ride).

@@ -34,6 +34,7 @@ done
 PHY="$HERE/../../tools/polyhaven.py"
 python3 "$PHY" "$ZW/ph" tex asphalt_02 2k > /dev/null
 python3 "$PHY" "$ZW/ph" hdri cobblestone_street_night 2k > /dev/null
+python3 "$PHY" "$ZW/ph" hdri qwantani_night_puresky 2k > /dev/null
 
 # build each set (again when any source is newer than its .blend)
 for s in "$@"; do

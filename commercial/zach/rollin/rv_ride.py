@@ -172,7 +172,7 @@ def zach_passenger(seat):
     a = C.Actor('zach', z['rig'], root, eye=1.255, meshes=[z['mesh']] + shells)
     a.z, a.swang, a.parts, a.chair, a.shells = z, swang, parts, chair, shells
     a.legs = car_legs
-    a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.02)
+    a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.004)   # 2 cm lower sank the jeans 1.4 cm into the cushion
     bpy.context.view_layer.update()
     a.measure()
     return a, chair_root
@@ -213,6 +213,31 @@ def driver(seat):
     return d
 
 
+def cabin_lights(sh, eye, watch):
+    """Faces in the car: a soft magenta key off the dash for the in-car shots, the freeway lamps sweeping over the
+    windshield every lamp pass, and a small cool key for the watch insert (all hidden from camera)."""
+    def keyed(o, spans, e):
+        ks = [(1, 0.0)]
+        for f0, f1 in spans:
+            ks += [(f0 - 1, 0.0), (f0, e), (f1, e), (f1 + 1, 0.0)]
+        K.keys(o.data, 'energy', ks, 'CONSTANT')
+    face = C.area('cab_face', tuple(eye + Vector((0.32, -0.42, 0.02))), tuple(eye), 0.2, 0.0, (1.0, 0.5, 0.75))
+    face.visible_camera = False
+    keyed(face, [(sh[k]['f0'], sh[k]['f1']) for k in ('r3', 'r7')], 3.0)
+    w = C.area('cab_watch', tuple(watch + Vector((0.12, -0.25, 0.3))), tuple(watch), 0.15, 0.0, (0.85, 0.9, 1.0))
+    w.visible_camera = False
+    keyed(w, [(sh['r5']['f0'], sh['r5']['f1'])], 2.0)
+    # a lamp passes overhead every TILE/2 metres: a short sodium sweep through the windshield
+    lamp = C.area('cab_lamp', (-0.2, -1.6, 2.2), (-0.3, -0.3, 1.2), 0.6, 0.0, SODIUM)
+    lamp.visible_camera = False
+    period = (TILE / 2) / SPEED
+    ks, t = [(1, 0.0)], sh['r1']['t0']
+    while t < sh['r8']['t1']:
+        ks += [(K.fr(t), 0.0), (K.fr(t + 0.18), 60.0), (K.fr(t + 0.42), 0.0)]
+        t += period
+    K.keys(lamp.data, 'energy', ks, 'LINEAR')
+
+
 def build():
     import os
     import sys
@@ -221,7 +246,7 @@ def build():
     sh = S()
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5
-    C.world_hdri('cobblestone_street_night', 0.18, rot_deg=0, visible=False)
+    C.world_hdri('qwantani_night_puresky', 0.35, rot_deg=0, tint=(0.7, 0.78, 1.0))      # a real night sky, not a black box
     scroll = C.link(bpy.data.objects.new('fw_scroll', None))
     freeway(scroll, sh)
     skyline()
@@ -242,7 +267,7 @@ def build():
     roof = roof_chair(chair_root, car_root)
     drv = driver(car['seats']['driver'])
     # interior: blue dash glow under his face, a dim dome light
-    C.area('dash_glow', (-0.4, -0.95, 1.12), (-0.4, -0.25, 1.4), 0.25, 5.0, (0.2, 0.45, 1.0))      # behind the dash lens
+    C.area('dash_glow', (-0.4, -0.95, 1.12), (-0.4, -0.25, 1.4), 0.25, 12.0, (0.2, 0.45, 1.0))      # behind the dash lens
     bpy.data.objects['dash_glow'].visible_camera = False
     C.point('dome', (0, 0.1, 1.3), 0.4, (1.0, 0.85, 0.7), 0.05)
     for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 160), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 200)):
@@ -287,6 +312,7 @@ def build():
     }
     actors = {'zach': a, 'driver': drv}
     C.build_cameras('ride', actors, specs, shake=0.3)
+    cabin_lights(sh, eye, watch)
     K.fisheye(['r3', 'r7'])
     C.shot_lights('ride', actors, specs, mood='sodium', power=0.4, key_side=-1, height=1.4)
     # clipping: Zach against the seat, dash, door and floor (car parts within a metre of him)
