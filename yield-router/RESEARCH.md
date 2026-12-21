@@ -6885,3 +6885,17 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Code since the 22:48 audit: theme_of common-word prefix rule (lab 23:03) and the profile's real launch-post author (cycle 00:33). Neither
   touches sizing, fills, stops or P&L; theme_of stays fast (6,000 calls on 206 topics in 0.12 s); the common-word set loads once per process.
   State bounded (leaders 118 at 48h, topic_first 761 pruned at 3 days, sweep_old 58 at 6h). $ impact: none.
+
+## 12-21 lab 02:03 (02:07 written): the Ethereum-launchpad wave also covers Ink launches
+- Since the 23:03 lab the runner sweep linked 42 runners and logged 26 unique missed runners (17 on 12-21). Links checked and sound:
+  SLOP (AI slop, coin of the day 02:04), DISNEY (Christmas), runes-wave coins, PROBE, OPENFACE, PABLITO, Hatchroom, founder / big-account posts.
+- Misses: mostly no story at all (WEC 'World Energy Crisis' +1,270% $4.6M, HODL $154k, FROGBOY $125k, YIELDER, Hammy, Hoppy ...).
+  Cheese 치즈호랑이 +2,594% ($354k): its only story is a 452-follower launch post claiming a 1M-like Instagram cat; Google News has nothing
+  (Korean or English), so there is nothing we can verify. P27 'PROJECT 2027' ($30M) fails the rug checks (top holders 99%, no socials).
+- Fixable miss: InkLaunch +801% (22:25) and +787% (01:43), missed twice while the Ethereum-on-Solana launchpad wave was on. Its site:
+  'Launch on Ink with SOL or ETH | Create an ERC-20 token on Ink mainnet' (Ink = Kraken's Ethereum L2): the same cross-chain launchpad meta
+  the other way round. The wave's pattern now also matches 'launch on Ink', 'ERC-20 (token) on Ink' and 'InkLaunch'. Measured over
+  978 cached coin profiles and 2,601 logged runner names: only InkLaunch is added, 0 false matches ('Pink Frog', 'Shrink', 'Inkwell' do not
+  match). Trader restarted 02:06. Review 12-24.
+- Fast replay today ($50 each): theme gate +$64.82 vs no gate +$33.31. False-link test 15/40 linked, all defensible.
+- Pool spikes (TVL >= $300k): MU-USDC 6.8x / 4.9x, everything else <= 1.2x; the operator's 5-min farm is already in MU-USDC (01:49).

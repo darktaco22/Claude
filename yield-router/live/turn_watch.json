@@ -1,15 +1,56 @@
 {
- "t": 1797817320,
+ "t": 1797818252,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 46024.0,
+   "prev": 46990.0,
+   "funding": 2.36,
+   "support": 42489.0,
+   "vs_support": 0.0832,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1518.0,
+   "prev": 1562.7,
+   "funding": 8.95
+  },
+  "SOL": {
+   "px": 58.988,
+   "prev": 60.034,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1297,
+   "next": 52.214
+  },
   "fng": 14,
   "realized": 49767,
-  "realized_date": "2026-12-19"
+  "realized_date": "2026-12-19",
+  "mvrv": 0.925
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.925 (BTC $46,024 vs realized $49,767)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +2.4%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 14"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $58.99 vs support $52.21 (+13.0%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $46,024.00 vs support $42,489.00 (+8.3%)"
   ]
  },
  "news": {
@@ -30,23 +71,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797255259,
-   "mvrv": 0.922,
-   "btc": 46903.0,
-   "sol": 57.479,
-   "fund_btc": 10.95,
-   "fund_sol": 7.84,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797256210,
    "mvrv": 0.924,
@@ -5187,6 +5211,24 @@
    "fund_sol": null,
    "fng": 14,
    "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797818252,
+   "mvrv": 0.925,
+   "btc": 46024.0,
+   "sol": 58.988,
+   "fund_btc": 2.36,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 1,
