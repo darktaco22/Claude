@@ -1,44 +1,44 @@
 {
- "t": 1797813586,
+ "t": 1797814529,
  "market": {
   "BTC": {
-   "px": 46193.0,
-   "prev": 46992.0,
-   "funding": 0.09,
+   "px": 45966.0,
+   "prev": 46966.0,
+   "funding": -0.25,
    "support": 42489.0,
-   "vs_support": 0.0872,
+   "vs_support": 0.0818,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1529.3,
-   "prev": 1564.3,
-   "funding": 0.99
+   "px": 1523.3,
+   "prev": 1563.1,
+   "funding": -0.33
   },
   "SOL": {
-   "px": 59.125,
-   "prev": 60.207,
-   "funding": 6.82,
+   "px": 58.784,
+   "prev": 60.171,
+   "funding": 4.79,
    "support": 52.214,
-   "vs_support": 0.1324,
+   "vs_support": 0.1258,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49767,
   "realized_date": "2026-12-19",
-  "mvrv": 0.928
+  "mvrv": 0.924
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.928 (BTC $46,193 vs realized $49,767)"
+   "MVRV 0.924 (BTC $45,966 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +0.1%/yr"
+   "BTC funding -0.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.8%/yr"
+   "SOL funding +4.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,18 +46,16 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.12 vs support $52.21 (+13.2%)"
+   "SOL $58.78 vs support $52.21 (+12.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,193.00 vs support $42,489.00 (+8.7%)"
+   "BTC $45,966.00 vs support $42,489.00 (+8.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
   ],
@@ -65,28 +63,12 @@
    "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze"
+   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze",
+   "google news: When Will Bitcoin Price Recover? Four Previous Bear Markets Offer Clues"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797251490,
-   "mvrv": 0.921,
-   "btc": 46838.0,
-   "sol": 57.262,
-   "fund_btc": 10.95,
-   "fund_sol": 0.76,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797252431,
    "mvrv": 0.921,
@@ -5235,6 +5217,23 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1797814529,
+   "mvrv": 0.924,
+   "btc": 45966.0,
+   "sol": 58.784,
+   "fund_btc": -0.25,
+   "fund_sol": 4.79,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
    }
   }
  ]
