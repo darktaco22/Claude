@@ -982,7 +982,14 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # launches; 0 of 3,746 logged names ('Stonks' meme names do not match).
                 'StonkFun launchpad wave': (re.compile(r'stonkfun|stonk\.fun', re.I),
                  'Coins launched on StonkFun, the launchpad for Solana coins paired with anything (memes, stocks, currencies): ZOGE, '
-                 'Memestonk, Moneycoin')}
+                 'Memestonk, Moneycoin'),
+                # cycle 12-21 18:33: Solana Classic (an independent Proof-of-History mainnet with native SOLC; @YokaiCapital's launch post
+                # quoted @toly's 'solana-classic' idea) grew its own coins: SOLC +2,040% (00:30), then Classic Cat +111% (17:42, its site is
+                # the Solana Classic site), perc +350% (17:52, 'Perpetuals on Solana Classic') and Pump Classic +441% (18:14), all three
+                # missed. Of 682 cached profiles only these four match; of 2,807 logged names only SOLC / SCLASSIC 'Solana Classic'.
+                'Solana Classic wave': (re.compile(r'solana[\s-]*classic|\bsolc\b', re.I),
+                 'Coins built on or named after Solana Classic, the independent Proof-of-History fork with native SOLC (SOLC, Classic Cat, '
+                 'perc perpetuals, Pump Classic)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

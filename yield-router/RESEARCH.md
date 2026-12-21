@@ -7220,3 +7220,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'i will read the book now' are dropped; 'gta 6', 'iceland polar bear', 'lance henriksen' kept. Over 2,079 remembered topics since 11-30,
   the 11 made only of stop words / numbers ('the house', 'let me know', 'the 20%') linked no coin, so nothing is lost.
 - 'my 3' was removed from the saved topics40 while the trader was stopped (atomic write); trader restarted 18:25. $ impact: none (no coin had linked to it).
+
+## 12-21 cycle 18:33 (18:37 written): sixth runner wave 'Solana Classic wave'; books and segments unchanged
+- Trades since 15:33: one buy, NIO 17:47 on the bearish topic 'nasdaq-100' (main $47 at 0.000671363; test account $558 at 0.000678305), still open.
+- Phases unchanged: birth 36 trades / 32 coins / 42% won (-83.65), rising 14 / 13 / 36% (-27.80), crowd 19 / 13 / 21% (-127.95), late 7 / 6 / 57% (+11.18).
+- Segments: the plan.json rules still qualify. small set -0.3% (halves +0.5 / -1.1) vs pullback 10% +0.2% (+2.5 / -2.1): noise, no change.
+  mid set -0.0% vs trail +0.2%: no change. large +0.5%, micro -0.6%.
+- Ledger today (to 18:00): operator -0.74 (5-min farm -7.69), fast farm research -21.08, carry +1.52, spread3 +2.74, fast_switch +10.22,
+  trend_lp -12.75, unhedged +0.45, unhedged_multi -23.00, unhedged_park -21.38, SOL allocator -12.61, coin books -23.09, vault +1.30,
+  short-term -0.72. Operator: hedged farm ANT-SOL + WBTC-SOL, zone SOL short open (entry 65.208, stop 69.45, tp 49.854); SOL ~$57.6.
+- Runners since 17:03: 7 new links (MITNC +331% on the 'MIT + NO CLAUDE' license news, THE VERDICT, PolarBears, Bears, FASTERMP, MOUSE, ABCD),
+  12 missed (Meta, Cheese, bart, tigre, CCAT, 9LIVES, perc, ZEREBLAST +1,350%, 486, fungus, 2HEARTS +833%, PUMPC). 87 missed today.
+- New wave: Solana Classic, the independent Proof-of-History mainnet with native SOLC (@YokaiCapital's launch post quoted @toly's 'solana-classic'
+  idea). Its coins: SOLC +2,040% (00:30), Classic Cat +111% (17:42, site = the Solana Classic site), perc +350% (17:52, 'Perpetuals on Solana
+  Classic'), Pump Classic +441% (18:14). The last three were missed. Pattern 'solana[\s-]*classic|\bsolc\b' matches only these 4 of 682 cached
+  profiles and only SOLC / SCLASSIC 'Solana Classic' among 2,807 logged runner names. Test (cy1833/wave_sc.py): new code turns the wave on with
+  4 runners and wave_member links CCAT, perc and PUMPC; old code: wave off, no links. Audit clean. Trader restarted 18:37 ($948.76).
+- Fast replay 18:33: theme gate +$53.94 vs no gate +$95.10 on $50 each (Cheese and SOLC missed by the gate; PEARL, ANTG, pixel same both ways).
+  SOLC is now covered by the wave and its founder-quote rule; Cheese had no story we could find.
+- Review 12-24 (CHANGELOG 12-21 18:37).
