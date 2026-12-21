@@ -1,36 +1,36 @@
 {
- "t": 1797866836,
+ "t": 1797867753,
  "market": {
   "BTC": {
-   "px": 45094.0,
-   "prev": 46328.0,
+   "px": 45147.0,
+   "prev": 46321.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0613,
+   "vs_support": 0.0626,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1478.2,
-   "prev": 1529.8,
-   "funding": 4.25
+   "px": 1478.4,
+   "prev": 1530.1,
+   "funding": 8.68
   },
   "SOL": {
-   "px": 57.599,
-   "prev": 59.933,
-   "funding": 3.67,
+   "px": 57.6665,
+   "prev": 59.759,
+   "funding": 4.15,
    "support": 52.214,
-   "vs_support": 0.1031,
+   "vs_support": 0.1044,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.905
+  "mvrv": 0.907
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.905 (BTC $45,094 vs realized $49,803)"
+   "MVRV 0.907 (BTC $45,147 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.7%/yr"
+   "SOL funding +4.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,19 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.60 vs support $52.21 (+10.3%)"
+   "SOL $57.67 vs support $52.21 (+10.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,094.00 vs support $42,489.00 (+6.1%)"
+   "BTC $45,147.00 vs support $42,489.00 (+6.3%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil prices stable as caution remains over Middle East backdrop",
+   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
+  ],
   "Capitulation": [],
   "Dip buying": [
-   "google news: Strategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss",
+   "google news: MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss",
    "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat"
   ],
   "Short squeeze / relief": [
@@ -69,21 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797304734,
-   "mvrv": 0.892,
-   "btc": 45335.0,
-   "sol": 55.385,
-   "fund_btc": 2.22,
-   "fund_sol": -13.19,
-   "fng": 5,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {}
-  },
   {
    "t": 1797305648,
    "mvrv": 0.889,
@@ -5280,6 +5268,23 @@
     "BTC under its realized price (MVRV < 1)"
    ],
    "news": {
+    "Dip buying": 2,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1797867753,
+   "mvrv": 0.907,
+   "btc": 45147.0,
+   "sol": 57.6665,
+   "fund_btc": 10.95,
+   "fund_sol": 4.15,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
     "Dip buying": 2,
     "Short squeeze / relief": 3
    }
