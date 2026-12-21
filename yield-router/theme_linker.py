@@ -168,12 +168,32 @@ def theme_of(name, sym, st):
             tw = None
             for w in words:
                 if not w.startswith(stem): continue
-                if w not in _common(): return topic
+                # watch 12-21 07:00: nor a word that has been a trend topic of its own (tracker_data/trend_memory.jsonl): the coin of the
+                # day 'quant' took 'Quantum Inu', 'Post-Quantum Cat', 'Quantum Pepe' ('quantum' is its own news topic); 'fort' took
+                # 'Fortnite', 'look' took 'Looksmax'. Over 20 days of topics + 115 coins of the day: 9 links change, all false.
+                if w not in _common() and w not in _topic_words(): return topic
                 if tw is None: tw = set(re.findall(r'[a-z]+', fold(topic).lower()))
                 # audit 12-21 04:00: the 'plural' cut is only a final s or e ('clause' = 'claus'); any last letter let 'animal' match
                 # the coin of the day 'anima', 'agency' match 'agenc' (AgenC) and 'super' match 'supe struggles': 13 past links, all false.
                 if w in tw or (w[-1] in 'se' and w[:-1] in tw) or any(x.startswith(w) for x in tw): return topic
     return None
+
+
+_TOPICW = [0.0, frozenset()]
+def _topic_words():
+    """Words (5+ letters, not common) of every topic in the trend memory; reloaded when the file changes."""
+    f = os.path.join(HERE, 'tracker_data', 'trend_memory.jsonl')
+    try: mt = os.path.getmtime(f)
+    except OSError: return _TOPICW[1]
+    if mt != _TOPICW[0]:
+        ws = set()
+        try:
+            for l in open(f):
+                try: ws |= set(re.findall(r'[a-z]{5,}', fold(json.loads(l).get('topic') or '').lower()))
+                except Exception: pass
+        except OSError: return _TOPICW[1]
+        _TOPICW[:] = [mt, frozenset(ws - _common())]
+    return _TOPICW[1]
 
 
 _COMMON = None

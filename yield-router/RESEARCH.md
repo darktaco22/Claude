@@ -6996,3 +6996,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
     YIELDER, Squishy: small caps with no story found.
   - FEELSGOOD shows +2.5 billion % at a $15.9 trillion cap: a broken price / supply row, not a runner. Log noise only (no buy path
     reads it); queued for the lab to drop rows with impossible caps from the missed log.
+
+## 12-21 watch 07:00 (07:03 written): coin of the day 'quant' took every quantum coin
+- 07:00 'quant' became a coin of the day (Quant, BzK8x5y3..). Its prefix stem 'quant' linked any name starting with 'quant':
+  Quantum Cat, Quantum Inu, Post-Quantum Cat, Quantum Pepe, QUANTUM (67 logged names use 'quantum'). 'quantum' is not in
+  common_words.txt, so the 12-20 23:03 common-word guard did not stop it, and 'quantum' is its own news topic (DARKPOOL linked to it
+  today through quantum-safe crypto news). Adding 'quantum' to common_words.txt would drop the 'quantum' topic stem, so no.
+- Rejected: treat words that stand alone in 5+ coin names as common (17 words): it lost Claudia -> claude (the owner's example).
+- Kept: a prefix stem does not take a word that has been a trend topic of its own (5+ letter words of every topic in
+  tracker_data/trend_memory.jsonl, 651 words, minus common), unless it is the topic's own word / plural / cut. Harness px/run5.py over
+  20 days of topics + 115 coins of the day (with 'quant') x the logged names: links 4,092 -> 4,084, 9 changed, all false (QUANTUM, QI,
+  PQC, QEPE -> quant; Fortnite2, FORTNITE INFINITE -> fort; LOOKSMAX x2 -> look; SANTAHAT -> santahat instead of santa). Live checks:
+  Claudia -> claude, Quantum Cat -> 'quantum pepe', Buffet Dog -> warren buffett, Elonmoney -> elon musk, Santa Clause -> santa claus,
+  Quantlana / Quants -> quant. 2,000 calls 0.02 s. Trader restarted 07:03. Review 12-24.
