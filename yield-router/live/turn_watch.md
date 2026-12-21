@@ -1,29 +1,29 @@
-# Turnaround watch (updated 2026-12-21 17:18 UTC)
+# Turnaround watch (updated 2026-12-21 17:34 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.905 (BTC $45,077 vs realized $49,803)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.903 (BTC $44,983 vs realized $49,803)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +5.9%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +4.5%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 14
-- not yet: SOL at or under its near support: SOL $57.38 vs support $52.21 (+9.9%)
-- not yet: BTC at or under its near support: BTC $45,077.00 vs support $42,489.00 (+6.1%)
+- not yet: SOL at or under its near support: SOL $57.26 vs support $52.21 (+9.7%)
+- not yet: BTC at or under its near support: BTC $44,983.00 vs support $42,489.00 (+5.9%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 1
   - google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails
-- **Capitulation**: 1
+- **Capitulation**: 2
   - google news: The Crypto Winter Is Here
+  - google news: Michael Saylor's Plan Crisis-Proofs Strategy for Potential Crypto Winter - Strategy (NASDAQ:MSTR)
 - **Dip buying**: 3
   - google news: MicroStrategy Buys More Bitcoin Even With Crypto Headed for First Back-to-Back Annual Loss
   - google news: Strive Adds 40 Bitcoin to Its Treasury in a Much Quieter Week of Buying
   - google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat
-- **Short squeeze / relief**: 3
+- **Short squeeze / relief**: 2
   - google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets
   - google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why
-  - google news: Bitcoin Needs to Draw New Money to Drive Sustainable Recovery -- Market Talk
 - **Bottom talk**: 0
