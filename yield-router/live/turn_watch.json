@@ -1,56 +1,15 @@
 {
- "t": 1797816411,
+ "t": 1797817320,
  "market": {
-  "BTC": {
-   "px": 45884.0,
-   "prev": 46941.0,
-   "funding": 1.04,
-   "support": 42489.0,
-   "vs_support": 0.0799,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1515.7,
-   "prev": 1562.9,
-   "funding": 9.55
-  },
-  "SOL": {
-   "px": 58.677,
-   "prev": 60.007,
-   "funding": 10.95,
-   "support": 52.214,
-   "vs_support": 0.1238,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 14,
   "realized": 49767,
-  "realized_date": "2026-12-19",
-  "mvrv": 0.922
+  "realized_date": "2026-12-19"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.922 (BTC $45,884 vs realized $49,767)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +1.0%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 14"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $58.68 vs support $52.21 (+12.4%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $45,884.00 vs support $42,489.00 (+8.0%)"
   ]
  },
  "news": {
@@ -71,23 +30,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797254290,
-   "mvrv": 0.918,
-   "btc": 46682.0,
-   "sol": 57.119,
-   "fund_btc": 10.95,
-   "fund_sol": 4.67,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797255259,
    "mvrv": 0.922,
@@ -5229,6 +5171,22 @@
    "on": [
     "BTC under its realized price (MVRV < 1)"
    ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797817320,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 14,
+   "on": [],
    "news": {
     "Inflation cooling": 1,
     "Capitulation": 1,
