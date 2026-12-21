@@ -1,44 +1,44 @@
 {
- "t": 1797881252,
+ "t": 1797882177,
  "market": {
   "BTC": {
-   "px": 44742.0,
-   "prev": 46871.0,
-   "funding": 3.89,
+   "px": 44783.9,
+   "prev": 46890.0,
+   "funding": 0.97,
    "support": 42489.0,
-   "vs_support": 0.053,
+   "vs_support": 0.054,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1475.5,
-   "prev": 1552.0,
-   "funding": 2.21
+   "px": 1477.0,
+   "prev": 1553.1,
+   "funding": 2.48
   },
   "SOL": {
-   "px": 57.15,
-   "prev": 60.312,
-   "funding": 7.46,
+   "px": 57.239,
+   "prev": 60.384,
+   "funding": 10.41,
    "support": 52.214,
-   "vs_support": 0.0945,
+   "vs_support": 0.0962,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.898
+  "mvrv": 0.899
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.898 (BTC $44,742 vs realized $49,803)"
+   "MVRV 0.899 (BTC $44,784 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +3.9%/yr"
+   "BTC funding +1.0%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.5%/yr"
+   "SOL funding +10.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.15 vs support $52.21 (+9.4%)"
+   "SOL $57.24 vs support $52.21 (+9.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,742.00 vs support $42,489.00 (+5.3%)"
+   "BTC $44,783.90 vs support $42,489.00 (+5.4%)"
   ]
  },
  "news": {
@@ -72,30 +72,11 @@
    "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
    "google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?",
    "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
-   "google news: Arbitrum Breaks Crypto\u2019s Sacred Rule Again to Recover Binance Funds",
-   "google news: Bitcoin Needs to Draw New Money to Drive Sustainable Recovery -- Market Talk"
+   "google news: Arbitrum Breaks Crypto\u2019s Sacred Rule Again to Recover Binance Funds"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797596609,
-   "mvrv": 0.894,
-   "btc": 44520.1,
-   "sol": 55.356,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1797597531,
    "mvrv": 0.894,
@@ -5309,6 +5290,24 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1797882177,
+   "mvrv": 0.899,
+   "btc": 44783.9,
+   "sol": 57.239,
+   "fund_btc": 0.97,
+   "fund_sol": 10.41,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 3,
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 5
    }
   }
  ]
