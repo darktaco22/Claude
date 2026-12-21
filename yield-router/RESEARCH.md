@@ -7313,3 +7313,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'hot' pool (story score > 0 or a 1.5x pace spike), and at 22:49 no lead story is set and no pool is hot except JUP-SOL, which entry_slow
   blocks. The research twin (no hot filter) holds MET-SOL + SOL short since 21:35. Cash earns lending meanwhile.
 - Last 300 events and status.md: no errors. $ impact: none.
+
+## 12-21 lab 23:03 (23:08 written): Classic relaunch wave
+- Scoreboard: since 20:03 34 unique runners linked, 26 missed (117 missed rows today). Fast replay today: theme gate +$1.04, no gate +$4.95.
+  False links 14/40, all defensible. Pool spikes since 20:00 are small (JUP-SOL 3.1x, SPCX 3.0x, MET-SOL 2.5x); the research farm took MET-SOL
+  81 min after its spike, the operator farm stayed in cash after NVDA (20:41).
+- Biggest fixable miss: after Solana Classic ran, old coin names came back as '<name> Classic' (Pump Classic x4 +441/+201/+140/+104%, Pepe Classic
+  +77%, dogwifhat classic +57%, Bitcoin Classic +1,627%, Classic Cat; TOPBLAST's launch post: 'all these classic coins are running again').
+  The Solana Classic wave only takes coins whose text names Solana Classic / SOLC / @YokaiCapital, so 4 of them were logged missed.
+- Change: seventh runner wave 'Classic relaunch wave', regex `^[^;]*(?<!ethereum )\bclassic\b` on 'sym name profile' (only the part before the
+  profile's first ';', i.e. the coin's own name and symbol, not its site text). Test on a copy of live state: seeds 8 records (PUMPC x4, SOLC, CCAT,
+  PEPEC, WIFC) and turns on; wave_member links PEPEC, both Pump Classic copies, WIFC, MEMEC; site-only mentions (perc 'Perpetuals on Solana
+  Classic', YOKAI, Lampos, PUMP24, TOPBLAST) do not match; 'ETC Ethereum Classic', 'a classic arcade game', 'classicdog' do not match.
+  No 'classic' name ran in 2,390 missed runners from 12-02 to 12-20; none of the 40 non-runners in the false-link test has it. +4 of today's
+  missed linkable, 0 new false links. KEPT. Members still need every rug / safety check and the GATE. Review 12-24.
+- Trader restarted 23:05 ($947.40). No trades since NIO 17:47.
