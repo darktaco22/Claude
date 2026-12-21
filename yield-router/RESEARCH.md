@@ -6866,7 +6866,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Lives Matter x2, Dog Invest x2); new ones Satoshi Inu (good), Qubit Labs (good), World Of Trenches / Infinite Pirate Token (loose). Not
   clean: not applied. GARY stays a miss.
 
-## 12-21 daily review 01:24 (01:28 written): quiet day; three reviews kept; no bugs
+## 12-21 daily review 01:24 (01:26 written): quiet day; three reviews kept; no bugs
 - 24h: 23 tracker runs, all succeeded (3 watchdog dispatches); trader up all day (restarts 23:06, 00:43 for the two linker fixes). No errors
   in the trader logs (12-20..12-21) or status.md.
 - Decisions 12-20: best NIO +$10.46 / +$3.02, fast farm cbBTC-USDC +$2.80; worst trend_lp / unhedged WBTC-SOL -$8.13 / -$8.08 (day profit
