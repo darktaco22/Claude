@@ -69,3 +69,24 @@ Two-minute vertical (720x1280) 2005 Houston rap video for the Suno track `Dead_M
   light), stage and shop rebuilt with the insert focus fix; street restaged (overpass moved to y 27-39, office
   window skyline, chair-prop parent inverse, crew group, rear blinkers, mirror key + focus, still chair on v14a).
 - Accepted: ride jeans 0.6 cm into the seat cushion (hidden under the thigh; raising him breaks 2 cm headroom).
+
+## Render (started 2026-12-21 19:25 UTC), commit 28b3e00b, version **09a38b71a2**
+
+| branch | job | session |
+|---|---|---|
+| claude/rollin-r1 | stage:1/2 | session_011y2L9esJjErvUsfWfKnzpe |
+| claude/rollin-r2 | stage:2/2 | session_011y2L9emgtqXUwZxEvqThfY |
+| claude/rollin-r3 | shop:1/2 | session_011y2L9h62GrVPdkTTr5PVg8 |
+| claude/rollin-r4 | shop:2/2 | session_011y2L9g48PHMUSX4uwe7a3U |
+| claude/rollin-r5 | ride:1/2 | session_011y2L9h389TnuX2QByPLy4y |
+| claude/rollin-r6 | ride:2/2 | session_011y2L9iETJWHdCMNs3Ymp3G |
+| claude/rollin-r7 | street:1/7 | session_011y2L9fgb6R4x7RbcFmMHVL |
+| claude/rollin-r8 | street:2/7 | session_011y2L9hSFvozJMTWZetQYD7 |
+| claude/rollin-r9 | street:3/7 | session_011y2L9eKVoqLJCkuRzamHz1 |
+| claude/rollin-r10 | street:4/7 | session_011y2L9ghXv6J5J36foPMode (start refused: limit; message it once others end) |
+| claude/rollin-r11 | street:5/7 | session_011y2L9fpjitNUzEnvSEE2DD (start refused: limit) |
+| claude/rollin-r12 | street:6/7 | session_011y2L9fw9Sw8GAA6ecr2N76 (start refused: limit) |
+| (parent session, local) | street:7/7 | `NOPUSH=1 ./render_worker.sh street:7/7`, frames in rollin/frames_jpg/09a38b71a2 (gitignored); r13 archived |
+
+After: `./collect.sh 09a38b71a2 12`, copy the local street:7/7 frames + masks from `frames_jpg/09a38b71a2/` into
+`$ZW/rvw/frames/`, check 2948 frames, then `python3 post_rv.py /root/zach_work/rvw/frames OUT.mp4`.
