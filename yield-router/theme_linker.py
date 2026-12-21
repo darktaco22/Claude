@@ -170,7 +170,9 @@ def theme_of(name, sym, st):
                 if not w.startswith(stem): continue
                 if w not in _common(): return topic
                 if tw is None: tw = set(re.findall(r'[a-z]+', fold(topic).lower()))
-                if w in tw or w[:-1] in tw or any(x.startswith(w) for x in tw): return topic
+                # audit 12-21 04:00: the 'plural' cut is only a final s or e ('clause' = 'claus'); any last letter let 'animal' match
+                # the coin of the day 'anima', 'agency' match 'agenc' (AgenC) and 'super' match 'supe struggles': 13 past links, all false.
+                if w in tw or (w[-1] in 'se' and w[:-1] in tw) or any(x.startswith(w) for x in tw): return topic
     return None
 
 

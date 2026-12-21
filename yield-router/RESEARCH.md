@@ -6933,3 +6933,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   quote and an old launch post behave as before. Links stay shadow-only ('links @'). Trader restarted 03:35. Review 12-24.
 - Queued for the 05:03 lab: 'The Black Swan' news link (Swan +280%; the shared story was Maritana's Black Swan gold mine, the coin is a
   market-crash meme) and NYT two-word story match.
+
+## 12-21 watch 04:00 (04:01 written): theme_of's plural cut is a final s or e only
+- ANIMA +1,060% (AI agent NFT; linker -> AI wave, sound) became coin of the day 'anima'. theme_of's common-word prefix guard (lab 12-20
+  23:03) let a coin word through when it is the topic word plus ANY one letter ('w[:-1] in tw'), so 'Animal Farm' / 'Party Animal'
+  ('animal') would link to 'anima'.
+- Measured with the prefix harness (19 days of topics + 116 coins of the day x 3,376 names): allowing only a final 's' changed 14 links:
+  13 false (6 'Super ...' coins -> 12-06 topic 'supe struggles', Animal Influencers -> anima, ZOO AI AGENCY -> agenc) and 1 sound
+  ('santa clause' -> 'santa claus'). Allowing a final 's' or 'e' keeps that one: 13 changed, all false, 0 sound lost. Applied.
+- Left: 'Animated Cat' still matches 'anima' ('animated' is not in narrative_scan COMMON). Trader restarted; review 12-24.
