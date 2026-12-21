@@ -7009,3 +7009,12 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   PQC, QEPE -> quant; Fortnite2, FORTNITE INFINITE -> fort; LOOKSMAX x2 -> look; SANTAHAT -> santahat instead of santa). Live checks:
   Claudia -> claude, Quantum Cat -> 'quantum pepe', Buffet Dog -> warren buffett, Elonmoney -> elon musk, Santa Clause -> santa claus,
   Quantlana / Quants -> quant. 2,000 calls 0.02 s. Trader restarted 07:03. Review 12-24.
+
+## 12-21 audit 07:48 (07:49 written): clean
+- Watchdogs: trader running (pid 26146); tracker ran 07:15 (completed), no dispatch. `python3 audit.py`: no issues found.
+- Code since the 04:48 audit: news-link log (writes rows: MERS-CoV 07:43 with 4 headlines; all failures swallowed, no trading path),
+  StonkFun wave (regex on name / symbol / cached profile; wave on at 06:39 with 4 runners), theme_of topic-word guard (reloads
+  trend_memory.jsonl only when its mtime changes; 2,000 calls 0.02 s; frozenset swap is safe for the linker thread). No bugs found.
+- Last 300 events: no errors; state sizes bounded (topic_first 822, pruned after 3 days unless live; sweep_seen 36; viral_stories 46).
+- 5-min farm left MU-USDC 07:22 on 'pays under 3x lending' (trading 2% of its 24h pace): +$2.89 banked, exit cost $1.41; cash waits
+  for the next pool. Working as designed.
