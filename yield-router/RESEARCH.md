@@ -7038,3 +7038,20 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   Cheese, Kim Mani, Nyaa-Chan (varies between runs), pixel 0; English queries unchanged (16 profiles: all null in both prompts). A
   narrower 'LOCAL story only' wording turned Punch back into English (0), so the simpler wording was kept. Single-character terms
   ('猫') and one-term queries never link. news_hits and NEWS_V unchanged (audit: no issues). Kept; trader restarted 08:13. Review 12-24.
+
+## 12-21 cycle 09:33 (09:37 written): repeat-name review closed; no trades
+- No BUY / SELL since 06:33. NIO open since 12-20 21:41 (-3.9%, 12h time limit due ~09:41); test account $1,126.38 (+12.6%).
+  Short-term value $946.76 (-$53.24 since the reset). Tracker: the trader's watchdog dispatched it at 08:29 (success).
+- Phases unchanged (no new trades): birth 36 / 42% won / -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95,
+  late 7 / 57% / +$11.18. shadow.py segments: every cap rule in plan.json still QUALIFIES; no change.
+- Long-term (status 08:29): operator $842.64 (-8.16/day; today +$3.27, $1 met), carry book $1,079.88 (+4.14/day; today +$0.77),
+  spread3 $1,061.31 (+3.18), fast_switch $1,119.03 (+6.17), unhedged $1,238.81 (+12.38), trend_lp $1,247.22 (+12.81), unhedged_park
+  $1,101.50 (+5.26), unhedged_multi $1,144.34 (+11.28); SOL allocator $1,004.07 vs live SOL $736.96. Operator: 5-min farm in SKHY-USDC
+  since 08:03 (the top spike pool, 50x its pace), hedged farm ANT-SOL + WBTC-SOL, SOL zone short 65.21 -> 58.39 open. BRK.Bx: out,
+  0.0x trading, nothing to take. SOL trading 4h/24h 0.37 (quiet).
+- Runners: 47 missed today, 4 since 08:03 (FROGBOY and a FROGBOY copy +955%, calm pool, OUROBOROS, Pickles goat): no story in any
+  allowed source ('Pickles goat', 'Frogboy' 0 news). Fixes from today working live: Moneycoin +247% linked by the StonkFun wave
+  (09:12); MIRIN +2,694% (Kabosu / Doge), SIGIL (post-quantum), FINI (2M-view Dario post) linked.
+- Review (due 12-22, done early with enough data): launches copying a runner's name (live/repeat_names.jsonl): 1,903 copies older
+  than 6h (1,581 word, 322 exact), 3 ran +100% later (S&T 'squirrel' +776%, Simpsons +628%, BOB '=bob' +602%) = 0.16%, no better than
+  any launch. No link rule; the log stays as measurement only. CHANGELOG outcome written for both repeat-name rows.

@@ -1,25 +1,25 @@
 {
- "t": 1797844859,
+ "t": 1797845817,
  "market": {
   "BTC": {
-   "px": 45382.0,
-   "prev": 46488.0,
-   "funding": 8.21,
+   "px": 45391.0,
+   "prev": 46547.0,
+   "funding": 8.33,
    "support": 42489.0,
-   "vs_support": 0.0681,
+   "vs_support": 0.0683,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1497.2,
-   "prev": 1550.6,
+   "px": 1497.9,
+   "prev": 1552.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 58.0192,
-   "prev": 59.675,
-   "funding": 7.39,
+   "px": 58.057,
+   "prev": 59.755,
+   "funding": 6.36,
    "support": 52.214,
-   "vs_support": 0.1112,
+   "vs_support": 0.1119,
    "next": 52.214
   },
   "fng": 14,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.911 (BTC $45,382 vs realized $49,803)"
+   "MVRV 0.911 (BTC $45,391 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +8.2%/yr"
+   "BTC funding +8.3%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.4%/yr"
+   "SOL funding +6.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,41 +46,28 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.02 vs support $52.21 (+11.1%)"
+   "SOL $58.06 vs support $52.21 (+11.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,382.00 vs support $42,489.00 (+6.8%)"
+   "BTC $45,391.00 vs support $42,489.00 (+6.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Gas prices drop to $3.34 a gallon, lowest since March, White House memo hails"
+  "Inflation cooling": [],
+  "Capitulation": [
+   "google news: Maartunn says $8.8M of Hyperliquid Bitcoin longs face liquidation at $44,875",
+   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
   ],
-  "Capitulation": [],
   "Dip buying": [],
-  "Short squeeze / relief": [],
+  "Short squeeze / relief": [
+   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny",
+   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why"
+  ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797282714,
-   "mvrv": 0.913,
-   "btc": 46428.0,
-   "sol": 56.465,
-   "fund_btc": 5.33,
-   "fund_sol": -1.2,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797283639,
    "mvrv": 0.911,
@@ -5270,6 +5257,22 @@
    ],
    "news": {
     "Inflation cooling": 1
+   }
+  },
+  {
+   "t": 1797845817,
+   "mvrv": 0.911,
+   "btc": 45391.0,
+   "sol": 58.057,
+   "fund_btc": 8.33,
+   "fund_sol": 6.36,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
    }
   }
  ]
