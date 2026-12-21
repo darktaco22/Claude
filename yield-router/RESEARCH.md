@@ -7019,7 +7019,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - 5-min farm left MU-USDC 07:22 on 'pays under 3x lending' (trading 2% of its 24h pace): +$2.89 banked, exit cost $1.41; cash waits
   for the next pool. Working as designed.
 
-## 12-21 lab 08:03 (08:15 written): stories told in Japanese / Korean / Chinese news
+## 12-21 lab 08:03 (08:14 written): stories told in Japanese / Korean / Chinese news
 - Watchdogs: trader up; tracker 07:15 completed, no dispatch. Since 05:03: no BUY / SELL; 5-min farm left MU-USDC 07:22 (+$2.89
   banked), into SKHY-USDC 08:03; research farm in SKHY-USDC since 05:31.
 - Scoreboard: runner sweep since 05:03 linked 24 coins (DAUGHTER +5,895%, updog +1,065%, Timothée +693%, SLOP, BOB, CR7, MERS-CoV,
