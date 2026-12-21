@@ -856,7 +856,14 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                                  r'(?:ethereum|ink)\b|ethereum\s*tokens?\s*(?:at|on)\s*solana|twinned\s*on\s*ethereum|'
                                                                  r'meth\.markets|\blaunch(?:es|ing)?\s*on\s*ink\b|\binklaunch\b', re.I),
                  'Launchpads that bridge Ethereum and Solana: Ethereum tokens on Solana priced in and paired with ETH (ETHCH, mETH.markets), '
-                 'or ERC-20 tokens launched on Ink (Ethereum L2) paid with SOL (InkLaunch)')}
+                 'or ERC-20 tokens launched on Ink (Ethereum L2) paid with SOL (InkLaunch)'),
+                # cycle 12-21 06:33: StonkFun launches ('Launch Solana coins paired with anything': memes, stocks, currencies; the owner's
+                # STONK is its token) ran 5 times in 24h, all missed: ZOGE +897% (12-20 13:11) and +592% (12-21 05:26), Memestonk +108%,
+                # Moneycoin, and an A-to-Z name +192%. The site / description says StonkFun: 7 of 883 cached profiles match, all StonkFun
+                # launches; 0 of 3,746 logged names ('Stonks' meme names do not match).
+                'StonkFun launchpad wave': (re.compile(r'stonkfun|stonk\.fun', re.I),
+                 'Coins launched on StonkFun, the launchpad for Solana coins paired with anything (memes, stocks, currencies): ZOGE, '
+                 'Memestonk, Moneycoin')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
