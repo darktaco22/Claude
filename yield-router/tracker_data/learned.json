@@ -1,34 +1,50 @@
 {
  "source_weights": {
-  "bluesky": 1.849,
+  "bluesky": 1.675,
   "entertainment news": 0.5,
-  "google news": 1.174,
+  "google news": 1.21,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.827,
-  "apewisdom": 0.958,
-  "coingecko": 0.772,
+  "x trends": 0.732,
+  "apewisdom": 1.208,
+  "coingecko": 1.022,
   "hacker news": 2.0,
-  "telegram": 1.306,
-  "google trends": 1.041,
-  "polymarket": 0.928,
-  "4chan /biz/": 1.614,
-  "news": 1.791,
+  "telegram": 1.253,
+  "google trends": 0.932,
+  "polymarket": 0.764,
+  "4chan /biz/": 1.428,
+  "news": 1.8,
   "gaming news": 0.5,
-  "mastodon": 0.874,
-  "coinmarketcap search": 1.767,
-  "stocktwits": 1.856,
+  "mastodon": 0.825,
+  "coinmarketcap search": 1.517,
+  "stocktwits": 1.606,
   "lemmy": 2.0,
-  "youtube trending": 0.946,
-  "scheduled event": 1.677,
+  "youtube trending": 1.175,
+  "scheduled event": 1.927,
   "tiktok": 1.798,
   "spotify": 2.0,
   "yahoo trending": 2.0,
   "know your meme": 2.0,
-  "runner words": 1.75,
+  "runner words": 1.5,
   "urban dictionary": 2.0
  },
  "runner_words": {
+  "noah": {
+   "n": 2,
+   "added": 1797833946
+  },
+  "trynoah": {
+   "n": 2,
+   "added": 1797833946
+  },
+  "sakura": {
+   "n": 2,
+   "added": 1797833946
+  },
+  "inutility": {
+   "n": 2,
+   "added": 1797833946
+  },
   "snowball": {
    "n": 2,
    "added": 1797761062
@@ -45,22 +61,6 @@
    "n": 2,
    "added": 1797761062
   },
-  "trynoah": {
-   "n": 2,
-   "added": 1797761062
-  },
-  "noah": {
-   "n": 2,
-   "added": 1797761062
-  },
-  "sakura": {
-   "n": 2,
-   "added": 1797761062
-  },
-  "inutility": {
-   "n": 2,
-   "added": 1797761062
-  },
   "twostrangers": {
    "n": 2,
    "added": 1797457510
@@ -72,17 +72,9 @@
   "santahat": {
    "n": 2,
    "added": 1797270596
-  },
-  "marvin": {
-   "n": 2,
-   "added": 1797196817
-  },
-  "martian": {
-   "n": 2,
-   "added": 1797196817
   }
  },
- "updated": 1797761062,
- "matched_30d": 31,
- "runners_30d": 116
+ "updated": 1797833946,
+ "matched_30d": 34,
+ "runners_30d": 124
 }
