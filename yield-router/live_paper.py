@@ -856,6 +856,10 @@ def _sweep_lead(S, sym, name, c6, topic):
     for w in (sym, name if len((name or '').split()) == 1 else ''):
         w = re.sub(r'[^a-z0-9]', '', (w or '').lower())
         if len(re.sub(r'[^a-z]', '', w)) < 4 or w in common or re.sub(r'[0-9]+$', '', w) in common or w in STOP4: continue
+        try:
+            from theme_linker import TICKER_WORDS as _TW
+        except Exception: _TW = set()
+        if w in _TW: continue                         # audit 12-21 10:58: big Solana tickers never lead (see lead())
         # cycle 12-12 15:33: a runner named exactly after its topic leads too (it was skipped as 'already a topic', but topics drop off
         # the top 40 within hours while their copies keep running: 8 Starknet copies +467..+1,382% missed 12-08..12-12, Satoshi x4,
         # Warren Currency x4, Elon Reigns Again x2, 401K x2; 23 missed runners since 12-03 in all). The hourly check already let such
@@ -2053,6 +2057,12 @@ def nio_watch(S):
 def lead(S, sym, name, theme):
     """A theme coin that runs becomes a topic for 48h: its spin-offs and sister coins get matched to it directly."""
     nm = (name or sym or '').strip().lower()
+    # audit 12-21 10:58: never a big established Solana ticker (theme_linker.TICKER_WORDS: wif, bonk, popcat ...): an Etchy 'POPCAT' runner
+    # linked on 'bitcoin' became the coin of the day 'popcat', which would link the real $POPCAT and every Popcat copy for 48h
+    try:
+        from theme_linker import TICKER_WORDS as _TW
+    except Exception: _TW = set()
+    if re.sub(r'[^a-z0-9]', '', nm) in _TW: return
     if nm and len(nm) >= 4 and nm not in ('revival',) and not SLUR.search(f'{sym or ""} {nm}'):   # owner 12-14: no slur-named topics
         S.setdefault('leaders', {})[nm] = dict(name=nm, theme=theme, t=now())
         event(S, f"coin of the day: '{nm}' (theme '{theme}') is now a topic for 48h")

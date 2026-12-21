@@ -7066,3 +7066,13 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Research farm's WBTC-SOL LP + SOL short (12-20 19:00 -> 05:31) closed -$13.04 on $0.70 fees: the SOL short hedges the SOL half,
   the WBTC half carries BTC's price move (by design for SOL-paired pools, owner 12-02). 5-min farms: no churn (one exit 07:22 +$2.89,
   one entry 08:03 SKHY-USDC).
+
+## 12-21 watch 10:58 (11:01 written): big tickers can't become a coin of the day
+- **What happened:** at 10:58 the runner sweep linked POPCAT (mint 66FbTR47DkibuZWeNmhJ5VRvwAv3asTGihjEx1JFETCH). It is an Etchy launch, up +549% in 6h, linked to the topic 'bitcoin'. _sweep_lead then made 'popcat' a coin of the day for 48h. That would have linked the established $POPCAT and every copy of it.
+- **Cause:** _sweep_lead and lead() check length, COMMON / STOP and STOP4. They did not check theme_linker.TICKER_WORDS, the list that already stops big tickers from being topic acronyms.
+- **Fix:** both functions now skip a TICKER_WORDS name. With the trader stopped, I removed the live 'popcat' leader, its fast stem and its topics40 row (atomic write).
+- **Test:** POPCAT and BONK no longer lead; MIRIN and SIGIL still do.
+- **First time:** no other leader in the event log or in backups from the last 20 days was a big ticker.
+- **Same sweep, left as they are:** EMBERVANE +943% (an OpenAI agents story) and 2INSTAR +3,417%. Both are new names, not big tickers.
+- **Review:** 12-24.
+
