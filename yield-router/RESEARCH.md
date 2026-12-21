@@ -6912,3 +6912,24 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'United States Dollar Musk' (same FEMEN post) and RWA 'Real World ASSets' (Tether CEO quote), plus USPR; 0 sound links lost.
   NYT 'The New York Times' (a Fox post about Melania quoting the NYT) still links; noted for the next lab.
 - USPR removed from the live sweep watch (trader stopped, atomic write). Trader restarted 02:58. Review 12-24.
+
+## 12-21 cycle 03:33 (03:37 written): a fresh launch post quoting an old founder post is the coin's story
+- Trader up; no BUY/SELL since the 00:33 cycle (NIO open since 12-20 21:41, $47; test account NIO $579). Short-term value $946.87
+  since the 12-11 reset (-$53.04); test account $1,131.45. Tracker 02:34 run succeeded (dispatched by the trader's watchdog).
+- Long-term (status 02:00): operator $838.66 (-8.47/day; 5-min farm in MU-USDC, the top fee spike at 6.8x, since 01:49; hedged farm
+  ANT-SOL + WBTC-SOL; SOL zone short 65.21 -> 58.92 open), carry book $1,079.34 (+4.17/day), spread3 $1,060.81 (+3.19), fast_switch
+  $1,118.03 (+6.20), unhedged $1,245.43 (+12.89), trend_lp $1,252.68 (+13.27), unhedged_park $1,106.20 (+5.58), unhedged_multi
+  $1,152.91 (+12.19); SOL allocator $1,007.52 vs live SOL $737.94. No Berkshire position (BRK.Bx out since 12-02).
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18
+  (the FRESH 6h rule already skips crowd and late). Segments: no rule beats the plan in both halves; no change.
+- Fast replay today ($50 each): theme gate +$5.50, no gate -$20.16 (FROGBOY, Cheese, LAMPORT stops without the gate).
+- Missed since 02:00: SOLC 'Solana Classic' +2,040% ($165k), Orbit (a launchpad, $42k), A Horse Everyday (again), Simpsons ($28k),
+  NBC / USQR (fake banking-currency names, $86M / $6M). SOLC's launch post (@YokaiCapital 00:25, 13k views: 'Took this a little too
+  seriously @toly. I've been building Solana Classic') quotes @toly's May 2025 'if there isn't a solana-classic PoH version, @trentdotsol
+  will be deeply disappointed'. own_post_story took the quoted founder post's age (576 days) and the 72h rule dropped it.
+- Fix: a fresh (<= 72h) launch post that quotes an OLD founder post (FOUNDER_X) is kept as the story at its own age ('quotes Solana
+  co-founder Toly @toly'); old viral and news quotes keep the 72h origin-story rule. 3 of 3,358 cached posts have this shape (SOLC,
+  '@toly asked if memecoins could build a global movement', 'Alon's prophecy'). Tests: fresh founder quote, old viral quote, old news
+  quote and an old launch post behave as before. Links stay shadow-only ('links @'). Trader restarted 03:35. Review 12-24.
+- Queued for the 05:03 lab: 'The Black Swan' news link (Swan +280%; the shared story was Maritana's Black Swan gold mine, the coin is a
+  market-crash meme) and NYT two-word story match.
