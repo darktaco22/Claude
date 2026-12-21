@@ -757,6 +757,68 @@ def cjk_news_hits(q, hours=72):
     return n, head
 
 
+CJK_NAME_RX = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]{2,}')
+CJK_BOIL = re.compile(r'＜[^＞]*＞|<[^>]*>|【[^】]*】|\[[^\]]*\]')
+CJK_BOILW = {'画像', '写真', '動画', '速報', '記事', '一覧', '公開', '話題', '注目', '発表', '開始', '発売', '情報', '最新', '今日', '本日',
+             '사진', '영상', '속보', '기자', '뉴스', '新聞', '報導', '影片', '照片'}
+
+
+def cjk_name_hits(name, hours=72):
+    """Lab 12-21 11:03: the coin-first news check (news_hits) keeps only [a-z0-9], so a coin named in Japanese, Korean or Chinese was
+    never searched. Nikumaru (にくまる) ran +927% / +818% (12-20) and +95% (12-21 10:16): the Higashiyama Zoo's baby pygmy hippo was
+    named 'にくまる' on 12-20 (14 headlines from 9 outlets, 'カバ' / '物園' in 86%); English news 0, and the own-story model asked for
+    the mother's name (0). This searches Google News in the name's language for the quoted name. A link needs the name in every headline
+    (no coin / crypto headlines) and ONE shared story: a 2-character run outside the name, not boilerplate ('画像', '話題' ...), in >= 50%
+    of the headlines from >= 3 outlets, with >= 3 headlines from >= 3 outlets; a 2-character name needs the strict bar (>= 10 headlines,
+    >= 8 outlets, >= 75%), a 1-character name never links. 50 everyday names and big names (猫, 柴犬, 東京, 総理, 김치, 대통령, 特朗普,
+    ポムポムプリン ...): none link (the loose bar would have taken 総理, 김치, 赤目). Returns (count, a headline)."""
+    nm = (name or '').strip()
+    if len(nm) < 2 or not CJK_NAME_RX.fullmatch(nm): return 0, ''
+    key = 'cjkname|' + nm
+    c = NEWS_HITS.get(key)
+    if c and now() - c[0] < 3600: return c[1], c[2]
+    langs = (['hl=ko&gl=KR&ceid=KR:ko'] if re.search(r'[\uac00-\ud7af]', nm) else ['hl=ja&gl=JP&ceid=JP:ja'] if re.search(r'[\u3040-\u30ff]', nm)
+             else ['hl=ja&gl=JP&ceid=JP:ja', 'hl=zh-TW&gl=TW&ceid=TW:zh-Hant'])
+    heads = {}
+    try:
+        import email.utils, urllib.parse
+        for h in langs:
+            _guard_tick()
+            x = subprocess.run(['curl', '-sL', '-m', '12', 'https://news.google.com/rss/search?q=' + urllib.parse.quote('"' + nm + '"') + '+when:3d&' + h],
+                               capture_output=True, text=True).stdout
+            for t, d, src in re.findall(r'<item>.*?<title>(.*?)</title>.*?<pubDate>(.*?)</pubDate>.*?<source[^>]*>(.*?)</source>', x, re.S):
+                try:
+                    if now() - email.utils.parsedate_to_datetime(d).timestamp() > hours * 3600: continue
+                except Exception: continue
+                b = re.sub(r'<!\[CDATA\[|\]\]>', '', t).rsplit(' - ', 1)[0]
+                if nm in b and not CJK_SPAM.search(b): heads.setdefault(b, src.strip())
+    except Exception:
+        return 0, ''
+    cnt, who = {}, {}
+    for b, src in heads.items():
+        rest = CJK_BOIL.sub(' ', b).replace(nm, ' ')
+        for g in {rest[i:i + 2] for i in range(len(rest) - 1) if CJK_RX.match(rest[i]) and CJK_RX.match(rest[i + 1])} - CJK_BOILW:
+            cnt[g] = cnt.get(g, 0) + 1; who.setdefault(g, set()).add(src)
+    best = max(cnt, key=lambda g: (len(who[g]) >= 3, cnt[g]), default=None)
+    share = cnt[best] / len(heads) if best else 0
+    outlets = len(set(heads.values()))
+    if len(nm) == 2: ok = len(heads) >= 10 and outlets >= 8 and share >= 0.75 and len(who[best]) >= 3
+    else: ok = len(heads) >= 3 and outlets >= 3 and share >= 0.5 and len(who[best]) >= 3
+    n = len(heads) if ok else 0
+    head = next(iter(heads), '')
+    NAME_HEADS[nm] = (now(), [h[:110] for h in list(heads)[:4]])
+    NEWS_HITS[key] = (now(), n, head)
+    return n, head
+
+
+def cjk_name_news(name, sym):
+    """The CJK names in a coin's name and symbol, each through cjk_name_hits. Returns (the name that linked, count, a headline)."""
+    for w in dict.fromkeys(CJK_NAME_RX.findall(f"{name or ''} {sym or ''}")):
+        n, head = cjk_name_hits(w)
+        if n >= 3: return w, n, head
+    return None, 0, ''
+
+
 def _story_fits(q, p):
     """Lab 12-13 02:03: a ONE-word story query is often a surname or a place, so its headlines must share a word with the coin's own
     post. crackcoin's post quotes 'Hinton warns AI attacks could take down major banks'; the model's query 'Hinton' found 9 headlines in
@@ -1032,6 +1094,12 @@ def runner_sweep(S):
                     S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
                     _log_news_link(m, t, sym, name, q, n_news)
                     break
+        if not topic and CJK_NAME_RX.search(f"{name} {sym}"):    # lab 12-21 11:03: a name in Japanese / Korean / Chinese script (にくまる)
+            q, n_news, head = cjk_name_news(name, sym)
+            if q:
+                topic = f"news: {q}"; why = f"{n_news} news articles in 72h on '{q}': {head[:60]}"
+                S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
+                _log_news_link(m, t, sym, name, q, n_news)
         row = dict(t=t0, mint=m, sym=sym, name=name, c6=round(s6), c1=round(s1), mcap=round(t.get('mcap') or 0), topic=topic, why=why)
         if topic:
             SM[m] = dict(t=t0, mint=m, sym=sym, topic=topic, rank=ranks.get(topic, 5), strength=1, why=why, nv=NEWS_V)
@@ -1627,9 +1695,11 @@ def fast_watch(S):
             except Exception: pass
         if not topic and safe:                         # the coin's own name in the news (>= 3 articles in 72h) = a news topic
             if sh_only: _guard_tick()
-            n_news, head = news_hits(name)
+            n_news, head = news_hits(name); nq = name.lower()
+            if n_news < 3 and CJK_NAME_RX.search(f"{name} {sym}"):   # lab 12-21 11:03: Japanese / Korean / Chinese names (cjk_name_hits)
+                q_, n_news, head = cjk_name_news(name, sym); nq = q_ or nq
             if n_news >= 3:
-                topic = f"news: {name.lower()}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
+                topic = f"news: {nq}"; name = f"{name} [{n_news} news articles in 72h: {head}]"
                 S.setdefault('topic_first', {}).setdefault(topic, now()); S.setdefault('topic_states', {})[topic] = 'news (coin-first)'
         if safe and shadow_room(sh_only or 'fast', themed=bool(topic)):       # every safe spike is shadow-traded, themed or not, so pure momentum is measured without survivor bias
             try:

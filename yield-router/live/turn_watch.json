@@ -1,25 +1,25 @@
 {
- "t": 1797850664,
+ "t": 1797851582,
  "market": {
   "BTC": {
-   "px": 45140.0,
-   "prev": 46366.0,
+   "px": 45103.0,
+   "prev": 46403.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.0624,
+   "vs_support": 0.0615,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1492.0,
-   "prev": 1546.7,
-   "funding": 8.05
+   "px": 1488.3,
+   "prev": 1547.1,
+   "funding": 9.94
   },
   "SOL": {
-   "px": 57.862,
-   "prev": 59.618,
+   "px": 57.89,
+   "prev": 59.738,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1082,
+   "vs_support": 0.1087,
    "next": 52.214
   },
   "fng": 14,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.906 (BTC $45,140 vs realized $49,803)"
+   "MVRV 0.906 (BTC $45,103 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.86 vs support $52.21 (+10.8%)"
+   "SOL $57.89 vs support $52.21 (+10.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,140.00 vs support $42,489.00 (+6.2%)"
+   "BTC $45,103.00 vs support $42,489.00 (+6.2%)"
   ]
  },
  "news": {
@@ -63,30 +63,12 @@
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny",
-   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why"
+   "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
+   "google news: Bitcoin On Track For Worst December Since 2013 \u2013 Jay Woods Still Expects Crypto To Rebound In 2027 Despite Regulatory Scrutiny"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797288354,
-   "mvrv": 0.897,
-   "btc": 45611.0,
-   "sol": 55.16,
-   "fund_btc": -7.45,
-   "fund_sol": -8.16,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1797289290,
    "mvrv": 0.888,
@@ -5266,6 +5248,23 @@
    "mvrv": 0.906,
    "btc": 45140.0,
    "sol": 57.862,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797851582,
+   "mvrv": 0.906,
+   "btc": 45103.0,
+   "sol": 57.89,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 14,

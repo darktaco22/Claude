@@ -7076,3 +7076,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - **Same sweep, left as they are:** EMBERVANE +943% (an OpenAI agents story) and 2INSTAR +3,417%. Both are new names, not big tickers.
 - **Review:** 12-24.
 
+## 12-21 lab 11:03 (11:21 written): coin-first news for names written in Japanese, Korean or Chinese
+- **Scoreboard since 08:03:**
+  - 14 runners linked and 12 missed (55 missed today).
+  - Of the 12 misses, only Nikumaru (にくまる, +95% at 10:16) has a story we can read: the Higashiyama Zoo's baby pygmy hippo, named on 12-20.
+  - Pickles is a TikTok goat with no news. The other 10 are launchpads, sites or coins with no story.
+  - Fast replay: theme gate +$10.57, no gate +$0.57.
+  - False-link test: 14/40, all defensible.
+  - Pools: MU-USDC 2.2x is the only fee spike. Both farms are still in SKHY-USDC, which has faded to 0.08x.
+- **Cause:** news_hits keeps only a-z and 0-9, and the sweep skips names with fewer than 4 Latin letters, so a CJK name was never searched.
+  - The 08:03 own-story path asked the model for a query. It gave 'コユリ カバ' (the mother's name), which found 0 headlines.
+  - The quoted name 「にくまる」 finds 14 headlines from 9 outlets in 72h, with '物園' / 'カバ' in 86% of them. English news has 0.
+- **Fix:** live_paper.cjk_name_hits / cjk_name_news run on the CJK words of a runner's name and symbol, in the sweep and in the fast watch's coin-first check. The search uses the name's language.
+  - A link needs the name in every headline, no coin headlines, and one shared 2-character story word (outside the name, not boilerplate such as 画像 or 話題) in >= 50% of the headlines from >= 3 outlets, with >= 3 headlines from >= 3 outlets.
+  - A 2-character name needs the strict bar (>= 10 headlines, 8 outlets, 75%). A 1-character name (総) never links; the model's story query still covers that case.
+- **Measured:**
+  - 37 CJK-named missed runners since 12-04. The 12 inside today's news window give 1 link (Nikumaru).
+  - The +927% / +818% runs on 12-20 at 02:17 and 06:40 came before the first headline (08:52), so no news rule could catch them.
+  - Controls: 50 everyday, big-name and character names give 0 links (猫 犬 ねこ 柴犬 東京 日本 天皇 総理 大統領 侍 忍者 寿司 ラーメン 고양이 강아지 김치 대통령 아이돌 福 习近平 特朗普 马斯克 小米 ドラゴン 龍 パンダ ポムポムプリン 青鬼 ふわもこ はむにぎり リュウ ニセモノ 벨라 ...).
+  - The loose bar alone would have taken 総理 (Takaichi), 김치 (kimjang season) and 赤目 (Akame falls), hence the strict 2-character rule.
+  - news_hits is unchanged, so NEWS_V stays 13 and the audit is clean.
+- **Kept.** Review 12-24.
+

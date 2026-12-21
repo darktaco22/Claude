@@ -218,6 +218,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-21 08:03: a coin's own story told in Japanese / Korean / Chinese news links through cjk_news_hits (the model names it in that script; SOU 総 +660%: Soja mayor's rescued-kitten 'secretary', 55 Japanese articles, 0 English).
   Cycle 12-21 09:33: repeat-name review: launches copying a runner's name ran +100% 3 of 1,903 times (0.16%); no link rule, the log stays measurement only.
   Watch 12-21 11:01: big Solana tickers (theme_linker.TICKER_WORDS) never become a coin of the day (an Etchy 'POPCAT' +549% had made 'popcat' a leader for 48h).
+  Lab 12-21 11:03: coins NAMED in Japanese / Korean / Chinese get the coin-first news check in that script (cjk_name_hits; Nikumaru にくまる: Higashiyama Zoo's baby hippo, 14 headlines; 50 everyday names 0).
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
