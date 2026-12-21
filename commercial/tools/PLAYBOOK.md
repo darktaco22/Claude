@@ -453,3 +453,7 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Lock inserts (`spec['locked'] = True`):** handheld shake (shakify) on a camera 0.2-0.4 m from a prop moves
   the frame by centimetres, enough to lose a 5 cm battery screen or tip a mirror reflection over the subject's
   head. Aim reflective props from the camera's real position after `build_cameras`, not from the spec.
+- **Flat-shade mirrors:** a mirror made from a smooth-shaded cylinder cap reflects like a convex dome (the cap's
+  normals blend into the sides): the subject shrank to a speck among street lights. Set `use_smooth = False` on the
+  glass. For a readable side-mirror shot, go over the shoulder on a long lens (110 mm, ~1.4 m to the mirror) with
+  the mirror aimed at the bisector of camera and eye, focus = camera-mirror + mirror-eye.

@@ -229,13 +229,19 @@ def chair_props(a, sh):
         drink += [umb, stick]
         made += drink
         # battery screen on the joystick box (Battery on ninety)
-        scr = C.box('rv_batt_scr', (0.056, 0.026, 0.004), (jx, jy0 + 0.016, jtop + 0.004),
-                    C.mat('rv_batt_bezel', (0.01, 0.01, 0.012), 0.2), rot=(-35, 0, 0))
+        # one panel tilted 35 degrees toward the viewer, cells and "90%" on its face (centred text; the old text
+        # stood behind the bezel, which faced away, and only the bottoms of the digits showed)
+        tilt = math.radians(35)
+        v_ax, n_ax = Vector((0, math.cos(tilt), math.sin(tilt))), Vector((0, -math.sin(tilt), math.cos(tilt)))
+        c = Vector((jx, jy0 + 0.016, jtop + 0.008))
+        scr = C.box('rv_batt_scr', (0.056, 0.026, 0.004), tuple(c), C.mat('rv_batt_bezel', (0.01, 0.01, 0.012), 0.2),
+                    rot=(35, 0, 0))
         green = K.emis('rv_batt_green', (0.2, 1.0, 0.35), 4.0)
-        txt = C.text('rv_batt_txt', '90%', (jx + 0.006, jy0 + 0.0135, jtop + 0.0075), size=0.013, material=green,
-                     rot=(55, 0, 0), font=C.font(FONT))
-        cells = [C.box(f'rv_batt_cell{i}', (0.0035, 0.008, 0.002), (jx - 0.022 + i * 0.0045, jy0 + 0.0155, jtop + 0.007),
-                       green, rot=(-35, 0, 0)) for i in range(4)]
+        face_c = c + n_ax * 0.0024
+        txt = C.text('rv_batt_txt', '90%', tuple(face_c + Vector((0.012, 0, 0))), size=0.012, material=green,
+                     rot=(35, 0, 0), font=C.font(FONT))
+        cells = [C.box(f'rv_batt_cell{i}', (0.0035, 0.009, 0.001), tuple(face_c + Vector((-0.021 + i * 0.0048, 0, 0))),
+                       green, rot=(35, 0, 0)) for i in range(4)]
         made += [scr, txt] + cells
     for o in made:
         mw = o.matrix_world.copy()
@@ -288,8 +294,10 @@ def slab():
     mirror_glass = C.mat('rv_mirror_glass', (0.95, 0.95, 0.95), 0.0, metal=1.0)
     m_at = door + Vector((-0.17, 0, 0.12))
     C.cyl('rv_mirror_stalk', 0.012, 0.18, door + Vector((-0.08, 0, 0.06)), chrome, rot=(0, 60, 0), verts=10)
-    house = C.cyl('rv_mirror_house', 0.085, 0.045, m_at, chrome, verts=32)
-    face = C.cyl('rv_mirror_face', 0.076, 0.004, m_at, mirror_glass, verts=32)
+    house = C.cyl('rv_mirror_house', 0.108, 0.05, m_at, chrome, verts=40)      # a big bullet mirror
+    face = C.cyl('rv_mirror_face', 0.098, 0.004, m_at, mirror_glass, verts=40)
+    for p in face.data.polygons:
+        p.use_smooth = False          # smooth shading bent the flat glass into a convex dome: his face was a speck
     return car, m_at, house, face
 
 
@@ -581,16 +589,19 @@ def build():
     batt = bpy.data.objects['rv_batt_scr'].matrix_world.translation.copy()
     sc.frame_set(sh['v15a']['f0'])
     temple = zach._world_head(a.rig, 'Bip01 REye') + Vector((0, 0, 0.02))
-    cam_m = m_at + Vector((-0.2, -0.38, 0.04))         # street side of the mirror, Zach behind the camera
+    # over his right shoulder into the mirror (the rear-view shot): from the street side his face was a speck in it
+    head_c = zach._world_head(a.rig, 'Bip01 Head')
+    r3m, f3m = Vector((right.x, right.y, 0)), Vector((fwd.x, fwd.y, 0))
+    cam_m = head_c - f3m * 0.22 + r3m * 0.30 + Vector((0, 0, 0.05))   # clear of the headrest
     n = ((cam_m - m_at).normalized() + (temple - m_at).normalized()).normalized()
-    aim_disc(house, n, m_at, back=0.024)
+    aim_disc(house, n, m_at, back=0.027)
     aim_disc(face, n, m_at, back=0.0)
     # his face toward the mirror is in shadow: a soft key from the car side, on for the mirror shot only (the chip CU keeps its dark side for the LED),
     # hidden from camera and from reflections (the mirror must show him, not a light panel)
     mk_at = temple + (m_at - temple) * 0.45 + Vector((0, 0, 0.35))
     mk = C.area('mirror_key', tuple(mk_at), tuple(temple), 0.3, 0.0, (1.0, 0.8, 0.7))
     mk.visible_camera = mk.visible_glossy = False
-    K.keys(mk.data, 'energy', [(1, 0.0), (sh['v15a']['f0'] - 1, 0.0), (sh['v15a']['f0'], 30.0), (sh['v15a']['f1'], 30.0),
+    K.keys(mk.data, 'energy', [(1, 0.0), (sh['v15a']['f0'] - 1, 0.0), (sh['v15a']['f0'], 15.0), (sh['v15a']['f1'], 15.0),
                                (sh['v15a']['f1'] + 1, 0.0)], 'CONSTANT')
     sc.frame_set(sh['o3']['f0'])
     sign = bpy.data.objects['rv_car_sign2'].matrix_world.translation.copy()      # the car's trunk sign
@@ -640,8 +651,9 @@ def build():
         'v14a': dict(Z, look_at=tuple(batt), cam_at=tuple(batt + Vector((0.0, -0.2, 0.2))),
                      cam_at1=tuple(batt + Vector((0.0, -0.16, 0.16))), lens=50, fstop=5.6),
         'v14b': dict(Z, look_at=(-5.6, -5.0, 1.9), cam_at=(-4.4, -14.0, 0.9), cam_at1=(-4.6, -13.4, 0.9), lens=22, fstop=8),
-        'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.15),
-                     lens=40, fstop=5.6, focus=(cam_m - m_at).length * 0.93 + (temple - m_at).length),   # focus in the mirror
+        'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.04),
+                     lens=110, fstop=4.0, focus=(cam_m - m_at).length * 0.98 + (temple - m_at).length,   # focus in the mirror
+                     ignore=('zach',)),
         'v15b': dict(Z, look_at=tuple(chip_p + f3 * 0.02), cam_at=tuple(chip_p + r3 * 0.55 + f3 * 0.18 - Vector((0, 0, 0.04))),
                      cam_at1=tuple(chip_p + r3 * 0.40 + f3 * 0.13 - Vector((0, 0, 0.03))), lens=70, fstop=2.8),
         'v16': dict(Z, look_at=(0.6, 1.5, 2.6), cam_at=(-3.2, -13.0, 0.3), cam_at1=(-2.8, -11.5, 0.28), lens=18, fstop=8),
@@ -664,7 +676,7 @@ def build():
     cam_real = bpy.data.objects['cam_v15a'].matrix_world.translation.copy()
     temple_mid = zach._world_head(a.rig, 'Bip01 REye') + Vector((0, 0, 0.0))
     n = ((cam_real - m_at).normalized() + (temple_mid - m_at).normalized()).normalized()
-    aim_disc(house, n, m_at, back=0.024)
+    aim_disc(house, n, m_at, back=0.027)
     aim_disc(face, n, m_at, back=0.0)
     K.fisheye(['h5', 'h10'])
     C.shot_lights('street', actors, specs, mood='sodium', power=0.3, key_side=-1, height=1.3)
