@@ -7268,3 +7268,18 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   taken under the 24h-pace churn rule. Ledger today: operator (all) -$0.88, operator 5-min farm -$7.69, research farm -$23.46, fast_switch +$10.50,
   attention LP ANT2 +$27.44; short-term +$0.59. Below the $1 floor on the operator; far from $50.
 - Fast replay today: theme gate -$4.97 vs no gate +$42.94 ($50 each; SOLC, Cheese, testicle missed at the time). Trader restarted 20:05 ($947.02).
+
+## 12-21 self-audit MED 20:43 (20:46 written): attention farms entered a pool trading in bursts (NVDA-USDC)
+- Flag: the research fast farm entered NVDA-USDC 20:03 and was sold on 'trading fading' at 20:41 (-$2.38, $0 fees); the operator's 5-min farm
+  left the same pool at 20:41 too (-$7.57, $0.33 fees, held since 12:06).
+- Root cause: NVDA-USDC trades in bursts. Its last-hour pace was 0 in every snapshot from 18:16 to 19:24; one burst ~19:35 lifted the 30 min,
+  1h and 4h paces (2.7x / 1.35x / 1.01x of the 24h pace) over every entry_slow line, and when the burst left the 1h window the fade exit fired.
+  entry_slow looks only at the current snapshot, so a single burst passes it.
+- Fix: carry_variants.dead_hour: no entry (fade books = the two 5-min attention farms) into a pool whose last hour was under the fade exit's
+  1/3 line of its 24h pace in any 15-min snapshot of the last 2h (live/pool_paces.jsonl, written by the operator's farm; pools outside its top 20
+  are not judged). Replay of 7 days, matched by pool address: entries after a dead hour 8 (research: SPCX 12-18, JUP-SOL 12-20, SKHY 12-21,
+  NVDA 12-21; operator: MU 12-18, ANT-SOL 12-19, SKHY 12-21, NVDA 12-21), 0 won, -$33.09, fees $0.95. The other 12 won 5, -$22.58, fees $6.89.
+  Windows: 1h catches 7 (one fewer), 3h also blocks 2 winners; 2h kept. Tested: NVDA at 20:03 is blocked. Now blocked: the tokenized-stock pools
+  that went quiet tonight (MU, NVDA, GOOGL, SPCX, SKHY) and HYPE-USDC / ANT-USDC; SOL, HYPE-SOL, MET, JUP pools are open.
+- Trade-off: after a dead hour a real new spike waits up to 2h. Review 12-24 against what the blocked pools then paid (pool_paces).
+- audit.py's fade-gap check now counts entries after this fix. Trader restarted 20:46. $ impact: about -$4.70 a day avoided (both books, 7-day replay).

@@ -135,6 +135,28 @@ def entry_slow(c):
                                          or c.get('f1') is not None and c['f4'] < FADE * c['f24'] and c['f1'] < SPIKE_F1 * c['f24'])
 
 
+_PACES = [0.0, []]
+
+
+def dead_hour(c, now, back=7200):
+    """Audit 12-21 20:43: a pool whose last hour was dead (under the fade exit's 1/3 line of its 24h pace) in any 15-min pace snapshot of the
+    last 2h (live/pool_paces.jsonl) trades in bursts: one burst lifts the 30 min, 1h and 4h paces over every entry_slow line and the fade
+    exit sells it when the burst leaves the window. Both 5-min farms took NVDA-USDC on such a burst (research 20:03 at 1h 1.35x / 4h 1.01x /
+    30 min 2.7x; the pool's last hour had been 0 from 18:16 to 19:24) and the research farm was sold 38 min later (-$2.38, no fees).
+    7 days of decisions (pool_paces from 12-14): entries after a dead hour 8 (4 per book), 0 won, -$33.09, fees $0.95 (SPCX, JUP-SOL,
+    SKHY x2, NVDA x2, MU, ANT-SOL); the other 12 won 5, -$22.58, fees $6.89. A pool with no snapshot (not in the top 20) is not judged."""
+    if now - _PACES[0] > 300:
+        rows = []
+        try:
+            for ln in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'pool_paces.jsonl')):
+                try: d = json.loads(ln)
+                except Exception: continue
+                if (d.get('t') or 0) > now - 6 * 3600: rows += [(d['t'], r[1], r[3], r[5]) for r in d.get('p') or [] if len(r) >= 6]
+        except Exception: pass
+        _PACES[0], _PACES[1] = now, rows
+    return any(now - back <= t <= now and pool == c.get('pool') and f24 > 0 and f1 < f24 / 3 for t, pool, f1, f24 in _PACES[1])
+
+
 SPIKE_F1 = 1.5    # 12-18 14:35: a pool whose last 4h are already under the fade exit's 60% line is one quiet hour from a fade exit unless
 # its last hour is a fresh spike (>= 1.5x). The operator's 5-min farm took MU-USDC 13:07 at 1h 0.70x / 4h 0.58x and the day lock sold it
 # 1.4h later (-$8.69, fees $0.12). 7 days of pace snapshots, candidates passing the other checks: 4h < 0.6x without a spike -> 25% faded
@@ -382,7 +404,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     # Such an entry can only pay the round trip, so a pool must also clear the exit line on its own net.
     pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
-            and not (V.get('fade') and entry_slow(c))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line
+            and not (V.get('fade') and (entry_slow(c) or dead_hour(c, now)))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line; audit 12-21 20:43: nor after a dead hour
             and not (sol_dn and sol_paired(c))] \
         if not V.get('block') and not locked and not sol_pause and B.get('block_until', 0) < now and (B['cash'] >= 10 or B['holds']) else []
     RE = B.get('reentry') or {}
