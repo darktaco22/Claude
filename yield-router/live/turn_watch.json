@@ -1,40 +1,40 @@
 {
- "t": 1797887825,
+ "t": 1797888781,
  "market": {
   "BTC": {
-   "px": 44909.0,
-   "prev": 46662.0,
-   "funding": 2.76,
+   "px": 44821.0,
+   "prev": 46635.0,
+   "funding": 0.23,
    "support": 42489.0,
-   "vs_support": 0.057,
+   "vs_support": 0.0549,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1476.5,
-   "prev": 1546.6,
-   "funding": 8.93
+   "px": 1473.2,
+   "prev": 1548.4,
+   "funding": 6.3
   },
   "SOL": {
-   "px": 57.378,
-   "prev": 60.071,
+   "px": 57.34,
+   "prev": 60.039,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.0989,
+   "vs_support": 0.0982,
    "next": 52.214
   },
   "fng": 14,
   "realized": 49803,
   "realized_date": "2026-12-20",
-  "mvrv": 0.902
+  "mvrv": 0.9
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.902 (BTC $44,909 vs realized $49,803)"
+   "MVRV 0.900 (BTC $44,821 vs realized $49,803)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +2.8%/yr"
+   "BTC funding +0.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.38 vs support $52.21 (+9.9%)"
+   "SOL $57.34 vs support $52.21 (+9.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $44,909.00 vs support $42,489.00 (+5.7%)"
+   "BTC $44,821.00 vs support $42,489.00 (+5.5%)"
   ]
  },
  "news": {
@@ -67,32 +67,13 @@
    "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin Weakens as Stock Rebound Bypasses Digital Assets",
+   "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets",
    "google news: Bitcoin is again struggling to join the Wall Street recovery. Here's why",
-   "google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?",
-   "google news: Bitcoin Weakens as AI Stock Rebound Bypasses Digital Assets"
+   "google news: Bitcoin Is Down 60% From Its High. How Often Did BTC Recover After Similar Crashes?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797603045,
-   "mvrv": 0.884,
-   "btc": 44039.0,
-   "sol": 54.792,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1797603956,
    "mvrv": 0.889,
@@ -5303,6 +5284,24 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1797888781,
+   "mvrv": 0.9,
+   "btc": 44821.0,
+   "sol": 57.34,
+   "fund_btc": 0.23,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 3
    }
   }
  ]

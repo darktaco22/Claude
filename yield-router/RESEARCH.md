@@ -7283,3 +7283,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   that went quiet tonight (MU, NVDA, GOOGL, SPCX, SKHY) and HYPE-USDC / ANT-USDC; SOL, HYPE-SOL, MET, JUP pools are open.
 - Trade-off: after a dead hour a real new spike waits up to 2h. Review 12-24 against what the blocked pools then paid (pool_paces).
 - audit.py's fade-gap check now counts entries after this fix. Trader restarted 20:45. $ impact: about -$4.70 a day avoided (both books, 7-day replay).
+
+## 12-21 cycle 21:33 (21:36 written): Solana Classic wave takes @YokaiCapital launch posts; books and segments unchanged
+- Trades since 18:33: none. NIO (17:47, $47) still open at -0.1%; the test account's NIO stake $558 -> $554.76. Short-term $947.20 since the
+  reset -$52.55; test account $1,113.20 (+11.3% since 12-14).
+- Phases unchanged: birth 36 / 32 coins / 42% won (-83.65), rising 14 / 13 / 36% (-27.80), crowd 19 / 13 / 21% (-127.95, already skipped by
+  FRESH), late 7 / 6 / 57% (+11.18).
+- Segments: plan.json rules kept. small: set 'buy 20% under the peak' -0.3% (halves +0.6 / -1.2) vs pullback 10% +0.0% (+2.6 / -2.6); mid: set
+  -0.0% (+2.6 / -2.6) vs trail 10% +0.2% (+3.0 / -2.6): neither beats the set rule in both halves. large +0.5%, micro pullback -0.8%.
+- Long-term (status 20:29): operator $840.09 (day +$8.24 by its own table; attention farm $611 now in cash after the 20:41 NVDA exit, hedged
+  farm ANT-SOL + WBTC-SOL, SOL short 65.208 open, SOL $57.7), carry book $1,080.95 (+4.09/day), spread3 +3.21/day, fast_switch +6.40,
+  unhedged +12.37, trend_lp +11.82, unhedged_park +4.23, unhedged_multi +9.40, coin books $2,130.78 (+3.92/day), SOL allocator $995.34 vs
+  live SOL book $740.55. BRK.Bx attention LP stays out. The research farm took MET-SOL + SOL short at 21:35 (a steady pool; dead_hour lets it in).
+- Runners today: about 154 linked vs 108 missed. Since 20:03: 17 missed; the Solana Classic wave (on 20:12) linked perc +611%, Classic Cat +346%,
+  YOKAI +2,881% (the model; its post 'needs a token on solana classic!'). Still missed: Pump Classic +104% (21:05), launch post by @YokaiCapital
+  'PUMP Classic? bring it onchain!' with no Solana Classic words.
+- Change: the wave pattern also takes '@YokaiCapital' (the chain's launch account). 5 of 650 cached profiles name it, all Solana Classic coins;
+  the pattern now matches 7 of 642 (+ Lampos, a Solana Classic launchpad, already matched). Bare 'yokai' and 'classic' stay out (Pepe Classic,
+  bare-name Pump Classic copies). Trader restarted 21:34 ($947.20). Review 12-24.

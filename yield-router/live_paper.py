@@ -987,7 +987,10 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # quoted @toly's 'solana-classic' idea) grew its own coins: SOLC +2,040% (00:30), then Classic Cat +111% (17:42, its site is
                 # the Solana Classic site), perc +350% (17:52, 'Perpetuals on Solana Classic') and Pump Classic +441% (18:14), all three
                 # missed. Of 682 cached profiles only these four match; of 2,807 logged names only SOLC / SCLASSIC 'Solana Classic'.
-                'Solana Classic wave': (re.compile(r'solana[\s-]*classic|\bsolc\b', re.I),
+                # cycle 12-21 21:33: + launch posts by @YokaiCapital, the account that launched Solana Classic (Pump Classic +104% 21:05 'PUMP
+                # Classic? bring it onchain!' was missed; YOKAI +2,881% 'needs a token on solana classic!'). 5 of 650 cached profiles name it, all
+                # Solana Classic coins; bare 'yokai' (a Japanese spirit) and bare 'classic' (Pepe Classic = 'the original Pepe') stay out.
+                'Solana Classic wave': (re.compile(r'solana[\s-]*classic|\bsolc\b|@yokaicapital\b', re.I),
                  'Coins built on or named after Solana Classic, the independent Proof-of-History fork with native SOLC (SOLC, Classic Cat, '
                  'perc perpetuals, Pump Classic)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
