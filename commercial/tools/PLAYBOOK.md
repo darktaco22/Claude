@@ -204,6 +204,7 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Frames must be filed by edit hash (`frames_jpg/<hash>/`); a worker on a stale checkout otherwise mixes old frames in (this produced a giant Sarge on the phone screen).
 - Containers restart without warning. render_worker.sh pushes every 15 min and loops by itself; relaunching the same command resumes.
 - Workers will not take a range from a peer session without being told by the user; ask the user to nudge them if they sit idle.
+- Worker sessions refused at create time ("Too many tasks at once", org_container_limit) stay PENDING and start when they receive a message. A finished worker's container is not released the instant it is archived: a start message sent in the same second was refused again (r10, 21:13). Archive the finished worker first, then message the queued one; confirm with list_events kinds env_manager_log ("Environment runner started" vs "Too many tasks at once").
 
 ## Real-game study (Deployed rework 5)
 - Headless Chromium runs the game at about 1 fps, so mouse drags take ~30 s each. Play over the game's own websocket instead:
