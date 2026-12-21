@@ -1795,7 +1795,16 @@ def _json_get(url, timeout=12):
 # born; SHADOW-traded only (tag breaking=True, 'python3 shadow.py' reports it) until the data shows these pay.
 NEWS_X = {'kalshi', 'polymarket', 'polymarketintel', 'watcherguru', 'unusual_whales', 'bnonews', 'disclosetv', 'visegrad24', 'deitaone',
           'reuters', 'ap', 'cnn', 'bbcbreaking', 'spectatorindex', 'cointelegraph', 'coindesk', 'wublockchain', 'zerohedge',
-          'kobeissiletter', 'alx', 'marionawfal', 'firstsquawk', 'tier10k', 'collinrugg', 'dailyloud', 'popbase', 'pop_crave'}
+          'kobeissiletter', 'alx', 'marionawfal', 'firstsquawk', 'tier10k', 'collinrugg', 'dailyloud', 'popbase', 'pop_crave',
+          # cycle 12-21 15:33: news outlets under the 1M-follower bar, and big ones whose follower count fxtwitter often leaves out
+          # (1,702 of 3,460 cached posts have it). Three missed runners launched off their posts: CI 'compute inu' +1,454% (15:05,
+          # @axios 870k 'Wall Street's word of the year', 11,912 views), Justice for Quinn +978% (12-19, @Daily_MailUS 539k, 1,719 views)
+          # and Barreleye Fish +155% (12-18, @pubity 339k, 3,263 views). In the 7-day story window these 37 cached posts add no other
+          # two-word link among 2,347 missed runners; the one extra match (NYT Coin <- @FoxNews, 29M) already counts by followers.
+          'axios', 'yahoonews', 'yahoofinance', 'daily_mailus', 'dailymail', 'pubity', 'gatewaypundit', 'theblockco', 'decryptmedia',
+          'degeneratenews', 'nypost', 'nytimes', 'washingtonpost', 'wsj', 'business', 'bloomberg', 'cnbc', 'foxnews', 'nbcnews',
+          'cbsnews', 'abc', 'thehill', 'politico', 'newsweek', 'usatoday', 'latimes', 'tmz', 'guardian', 'ft', 'skynews', 'bbcworld',
+          'cnnbrk', 'time', 'forbes', 'businessinsider', 'techcrunch', 'theverge', 'espn', 'dexerto', 'theeconomist'}
 BREAKING_RE = re.compile(r'^\W*(BREAKING|JUST IN)\b')
 
 

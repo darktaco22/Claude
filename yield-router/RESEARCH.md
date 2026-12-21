@@ -7160,3 +7160,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - The regex a member must match is unchanged (80 non-runners at the 12-14 check: only real wave coins), so the false-link rate is unchanged.
 - **Kept.** Review 12-24.
 
+
+## 12-21 cycle 15:33 (15:41 written): news outlets under the 1M bar launched three missed runners; 40 outlets added to NEWS_X
+- Trades: none since NIO 09:41. Short-term $946.63 (since reset -$53.37), test account $1,116.97 (+11.7%). Phases unchanged (birth 36 trades -$83.65,
+  rising 14 -$27.80, crowd 19 -$127.95, late 7 +$11.18). All 4 plan.json segment rules still qualify.
+- Runners since the 14:03 lab: 3 missed. USELESS COIN +590% (a copy on an old @theunipcs post, right to stay unlinked), ROOTBIT (a Solana
+  programming-language site, no story) and CI 'compute inu' +1,454% at 15:05: its launch post is @axios 'Wall Street's word of the year'
+  (14:50, 11,912 views, 870,816 followers). @axios was not a NEWS_X account and is under the 1M-follower bar, so own_post_story dropped it.
+- Same cause, earlier: Jupiter X links of past missed runners show Justice for Quinn +978% (12-19, @Daily_MailUS 539k, 1,719 views) and
+  Barreleye Fish +155% (12-18, @pubity 339k, 3,263 views). The Justice For Poppy coins (+1,710% / +1,407% / +312%) link other people's posts.
+- fxtwitter leaves out the follower count on 1,758 of 3,460 cached posts, so even 1M+ outlets (Fox 29M, NYT, WSJ ...) are missed half the time.
+- Change: NEWS_X gets 40 news outlets (axios, Yahoo News / Finance, Daily Mail / US, Pubity, Gateway Pundit, The Block, Decrypt, DegenerateNews,
+  NY Post, NYT, WaPo, WSJ, Bloomberg / business, CNBC, Fox, NBC, CBS, ABC, The Hill, Politico, Newsweek, USA Today, LA Times, TMZ, Guardian, FT,
+  Sky, BBC World, CNN Breaking, TIME, Forbes, Business Insider, TechCrunch, The Verge, ESPN, Dexerto, The Economist). Harness (now() at each runner's
+  sweep time): old list links 0 of 3, new list 3 of 3.
+- False-link check: story memory also links OTHER coins on two shared post words. The 37 cached posts by these accounts, against 2,347 missed-runner
+  names inside the 7-day story window: 2 matches, Barreleye Fish (its own post) and NYT Coin +659% 1.3h after @FoxNews' 'Melania ... New York Times
+  opinion essay' (already counted by its 29M followers). Without the window there were 6 weak ones (Wall Street Bull, Bitcoin Panic ...), all outside it.
+- Not changed: stripping URLs from post words before story matching. It changes 38 matches both ways (URL words are sometimes the story:
+  'zetachain', 'bitcoin.org', knowyourmeme 'epic-face'), so no clear gain.
+- Fast replay (today, 6 runners with candles): gate +$28.60 vs no gate +$53.21; the gap is Cheese +17.69 and MIRIN +16.92 (no story) less FROGBOY -10.
+  No gate change (the gate is the owner's trend rule).
+- Trader restarted 15:39 (bgueebg31). Review 12-24: missed-runner rows whose launch post is a news outlet, and any false link from news posts.
