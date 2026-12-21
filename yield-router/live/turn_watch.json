@@ -1,25 +1,25 @@
 {
- "t": 1797814529,
+ "t": 1797815498,
  "market": {
   "BTC": {
-   "px": 45966.0,
-   "prev": 46966.0,
-   "funding": -0.25,
+   "px": 45960.0,
+   "prev": 47029.0,
+   "funding": 2.71,
    "support": 42489.0,
-   "vs_support": 0.0818,
+   "vs_support": 0.0817,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1523.3,
-   "prev": 1563.1,
-   "funding": -0.33
+   "px": 1518.8,
+   "prev": 1566.1,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 58.784,
-   "prev": 60.171,
-   "funding": 4.79,
+   "px": 58.82,
+   "prev": 60.284,
+   "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1258,
+   "vs_support": 0.1265,
    "next": 52.214
   },
   "fng": 14,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.924 (BTC $45,966 vs realized $49,767)"
+   "MVRV 0.924 (BTC $45,960 vs realized $49,767)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -0.2%/yr"
+   "BTC funding +2.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +4.8%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,45 +46,22 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.78 vs support $52.21 (+12.6%)"
+   "SOL $58.82 vs support $52.21 (+12.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $45,966.00 vs support $42,489.00 (+8.2%)"
+   "BTC $45,960.00 vs support $42,489.00 (+8.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: What Happens to Your Bitcoin and XRP Holdings if an Exchange Goes Bankrupt?"
-  ],
-  "Dip buying": [
-   "google news: Strategy Admits It Sold Too Much Preferred Stock to Buy Bitcoin. Does That Put Its Bitcoin Treasury at Risk?"
-  ],
-  "Short squeeze / relief": [
-   "google news: Bitcoin at $47,500 in December? Polymarket Odds Jump 17 Points to 79% After $313M Short Squeeze",
-   "google news: When Will Bitcoin Price Recover? Four Previous Bear Markets Offer Clues"
-  ],
+  "Capitulation": [],
+  "Dip buying": [],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797252431,
-   "mvrv": 0.921,
-   "btc": 46837.1,
-   "sol": 57.235,
-   "fund_btc": 10.95,
-   "fund_sol": 1.17,
-   "fng": 6,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1797253383,
    "mvrv": 0.919,
@@ -5235,6 +5212,19 @@
     "Dip buying": 1,
     "Short squeeze / relief": 2
    }
+  },
+  {
+   "t": 1797815498,
+   "mvrv": 0.924,
+   "btc": 45960.0,
+   "sol": 58.82,
+   "fund_btc": 2.71,
+   "fund_sol": 10.95,
+   "fng": 14,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {}
   }
  ]
 }
