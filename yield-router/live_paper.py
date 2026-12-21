@@ -1001,7 +1001,24 @@ def runner_wave_topics(S, rows=(), late=()):
     t0 = now(); RW = S.setdefault('runner_waves', {}); ON = S.setdefault('runner_wave_on', {})
     try:
         import theme_linker as TL_; prof = TL_._PROF
+        if not prof: prof = json.load(open(TL_.PROFILE_CACHE))   # lab 12-21 20:03: right after a restart the linker has not loaded it yet
     except Exception: prof = {}
+    # lab 12-21 20:03: a wave added to RUNNER_WAVES starts with no record, so the runners that made it a wave (counted before it existed)
+    # never counted and it could not turn on: the Solana Classic wave (cycle 18:33; SOLC 00:30, Classic Cat 17:42, perc 17:52, Pump Classic
+    # 18:14) had 0 entries at 20:03 and Pump Classic's copy was missed again at 19:20. A wave with no record is seeded once from the
+    # missed-runner log of its window, at each runner's own first time.
+    for w, (rx, _) in RUNNER_WAVES.items():
+        if w in RW: continue
+        H = RW[w] = {}
+        try:
+            for ln in open(os.path.join(OUT, 'missed_runners.jsonl')):
+                try: r = json.loads(ln)
+                except Exception: continue
+                m = r.get('mint'); pr = prof.get(m)
+                if not m or m in H or t0 - (r.get('t') or 0) > RUNNER_WAVE['hours'] * 3600: continue
+                if rx.search(f"{r.get('sym', '')} {r.get('name', '')} {pr.get('p', '') if isinstance(pr, dict) else ''}"):
+                    H[m] = [r['t'], r.get('sym', ''), round(r.get('c6') or 0)]
+        except Exception: pass
     for again, batch in ((False, rows), (True, late)):
         for m, sym, name, c6 in batch:
             pr = prof.get(m); txt = f"{sym} {name} {pr.get('p', '') if isinstance(pr, dict) else ''}"

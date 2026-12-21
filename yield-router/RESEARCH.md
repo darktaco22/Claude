@@ -7250,3 +7250,21 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   ([^\W_]+). Tested: 'my 3', 'the 20%', 'the 15', '🎄' still dropped; '방탄소년단', '#日本代表', 'café olé', 'gta 6' kept.
 - Slow loops: 2 since the 18:37 restart (99 s, 100 s; stop-check gaps 17 s and 38 s), one or two a day before; not a regression.
 - Last 300 events and status.md: no errors. $ impact: none (no coin had linked through a dropped name). Trader restarted 19:49.
+
+## 12-21 lab 20:03 (20:07 written): new runner waves seed themselves from the missed-runner log (Solana Classic wave was never on)
+- Scoreboard: 26 unique runners missed since 17:03 (96 today). 3 were Solana Classic coins (Classic Cat, perc, Pump Classic) plus a bare-name
+  Pump Classic copy (no site; correctly unlinked); the other 22 had no story we could find (Cheese 치즈호랑이, ZEREBLAST +1,350%, 2HEARTS copy ...).
+  New links include Trump Xmas +889% (coin of the day 'trumpxmas'), XMASCOIN +1,699%, PEPEMAS +588%, Anthropic +631%, FI +770%, ADA +615% (GPT-Ada).
+- Root cause found: the Solana Classic wave (cycle 18:33, live 18:37) had NO records at 20:03. Its runners were counted before the wave existed,
+  so it could not reach 3 runners and never turned on; Pump Classic's copy was logged missed again at 19:20. My 18:33 test seeded SOLC by hand,
+  which hid this; the StonkFun wave had needed a hand backfill for the same reason.
+- Fix (live_paper.runner_wave_topics): a wave with no record is seeded once from live/missed_runners.jsonl, runners of its 24h window matched on
+  symbol + name + cached profile, at their own first time; profiles are read from coin_profiles.json when the linker has not loaded them yet.
+- Test on a copy of live state: Solana Classic 0 -> 4 records (SOLC +399, CCAT +111, perc +350, PUMPC +441), 'runner wave on' fires, wave_member
+  links CCAT / perc / PUMPC; the five older waves unchanged (runes 25 -> 24 is the normal 48h prune); a second call does not reseed; 4 of 651
+  profiles match the pattern. False-link test 15/40, all defensible (tokenized stocks to their company, coins named for their topic). KEPT.
+- Pool spikes today (TVL >= $300k): GOOGL-USDC 23.9x (02:17), ANT-USDC 21x (15:24), SPCX-USDC 20.7x, NVDA-USDC 16.1x (from 04:37), MU-USDC 12.1x.
+  Research farm in NVDA at 20:03 (15.4h after its spike began), operator 5-min farm at 12:06 (7.5h). One-hour spikes (GOOGL, SPCX, ANT) were not
+  taken under the 24h-pace churn rule. Ledger today: operator (all) -$0.88, operator 5-min farm -$7.69, research farm -$23.46, fast_switch +$10.50,
+  attention LP ANT2 +$27.44; short-term +$0.59. Below the $1 floor on the operator; far from $50.
+- Fast replay today: theme gate -$4.97 vs no gate +$42.94 ($50 each; SOLC, Cheese, testicle missed at the time). Trader restarted 20:05 ($947.02).

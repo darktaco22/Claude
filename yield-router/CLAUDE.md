@@ -223,6 +223,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-21 14:03: waves are counted before the linker's answers are applied, so the runner that tips a wave on joins it at once (ROBODATA +473% robot wave 13:16, 2HEARTS +653% stranger wave 12-19 had been logged missed).
   Cycle 12-21 15:33: 40 more news outlets count as news accounts (NEWS_X: axios, Daily Mail US, Pubity, Yahoo News, The Block, NYT, WSJ, Fox ...): CI +1,454% (@axios), Justice for Quinn +978% (@Daily_MailUS), Barreleye Fish +155% (@pubity) had been missed.
   Cycle 12-21 18:33: sixth wave 'Solana Classic wave' (SOLC, Classic Cat, perc 'Perpetuals on Solana Classic', Pump Classic: coins on the independent PoH fork with native SOLC; 3 of the 4 had been missed).
+  Lab 12-21 20:03: a wave newly added to RUNNER_WAVES seeds itself once from missed_runners.jsonl (its 24h window), so the runners that made it a wave count (the Solana Classic wave had 0 records and never turned on; no hand backfill needed any more).
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
