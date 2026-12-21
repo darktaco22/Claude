@@ -1,14 +1,9 @@
 {
- "t": 1797807696.6460328,
+ "t": 1797819044.1487768,
  "events": [
   {
    "topic": "Starship Flight 16",
-   "event": "SpaceX Starship Flight 16 launch attempt, with planned double catch",
-   "date": "2026-12-21"
-  },
-  {
-   "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy's Libya campaign funding appeal",
+   "event": "SpaceX Starship Flight 16 launch attempt after pad abort",
    "date": "2026-12-21"
   },
   {
@@ -17,9 +12,19 @@
    "date": "2026-12-21"
   },
   {
-   "topic": "Kerry Willis memorial",
-   "event": "Memorial service for Dr. Kerry Willis, Morehead City",
-   "date": "2026-12-23"
+   "topic": "Sarkozy Libya appeal",
+   "event": "Paris court verdict in Sarkozy's Libya appeal",
+   "date": "2026-12-21"
+  },
+  {
+   "topic": "Harry Potter HBO",
+   "event": "HBO's Harry Potter series premieres with two episodes",
+   "date": "2026-12-25"
+  },
+  {
+   "topic": "Bitcoin options expiry",
+   "event": "About 209,588 BTC of options expire on Deribit",
+   "date": "2026-12-25"
   }
  ]
 }
