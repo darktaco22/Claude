@@ -439,3 +439,14 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   is real illumination). Spread and visible_glossy did not fix it; a tight SPOT aimed level at the face did. Put
   strong face keys for one shot on a light keyed to that shot only. Debug by rendering the frame tiny with each
   light group hidden and measuring the patch (the trunk light I blamed first was innocent).
+- **Review fresh sheets only:** I once reviewed split halves of a contact sheet left over from the previous build
+  and "found" bugs that were already fixed. Check timestamps, and delete derived images when the source is rebuilt.
+- **Overpass placement:** a freeway deck 11 m up the street filled the top of every wide shot looking up the
+  street and read as a parking-garage ceiling. At 27-39 m the wide shots see sky over the street and the overpass
+  reads as a bridge. The tiny neon-coloured window texture on the skyline looked like glitter walls; use
+  `windows_hou.png` (3 m bays, warm and fluorescent offices, dark floors) at scale (1/24, 1/24, 1/48).
+- **Mirror shots:** aim the mirror at the bisector of camera and subject, focus at camera-to-mirror plus
+  mirror-to-subject, stop down (f/5.6), and key the subject's mirror side with a light hidden from camera AND
+  glossy, keyed to that shot only. Unlit, the reflection is just street lamps.
+- **Inserts on things that move:** hold the chair still (`_quiet`) during inserts of small props (a 5 cm battery
+  screen); a 4-degree swang moved it out of a static insert frame.

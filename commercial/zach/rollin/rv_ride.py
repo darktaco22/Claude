@@ -140,7 +140,7 @@ def freeway(scroll, sh):
 
 
 def skyline():
-    fac = C.facade_mat('sky_facade', f'{C.TEX}/windows.png', scale=(1 / 9, 1 / 9, 1 / 14), emit=1.6)
+    fac = C.facade_mat('sky_facade', f'{C.TEX}/windows_hou.png', scale=(1 / 24, 1 / 24, 1 / 48), emit=1.4)   # 3 m bays, 3 m floors: real office towers
     rnd = random.Random(7)
     red = K.emis('beacon', (1.0, 0.05, 0.03), 30.0)
     for i in range(30):

@@ -90,28 +90,28 @@ def overpass():
     """The freeway deck overhead: concrete box girder, parapets, round piers, fluorescent strips underneath."""
     conc = C.mat('freeway_conc', (0.26, 0.255, 0.24), 0.75)
     dark = C.mat('freeway_under', (0.12, 0.12, 0.115), 0.8)
-    y0, y1, z = 11.0, 23.0, 8.2
+    y0, y1, z = 27.0, 39.0, 8.6           # far enough up the street that wide shots see sky above it (at 11 m it read as a garage ceiling)
     C.box('deck', (140, y1 - y0, 1.1), (0, (y0 + y1) / 2, z + 0.55), dark)
     for yy in (y0, y1):
         C.box(f'parapet{yy}', (140, 0.35, 1.0), (0, yy, z + 1.6), conc)
         C.box(f'fascia{yy}', (140, 0.12, 1.3), (0, yy, z + 0.45), conc)
     for x in (-7.6, 7.6):
-        for yy in (13.5, 20.5):
+        for yy in (y0 + 2.5, y1 - 2.5):
             C.cyl(f'pier{x}_{yy}', 0.65, z, (x, yy, z / 2), conc, verts=32)
         C.box(f'bent{x}', (2.2, y1 - y0 - 1.0, 0.9), (x, (y0 + y1) / 2, z - 0.4), conc)
     strip = K.emis('freeway_strip', (0.75, 1.0, 0.85), 6.0)
     for x in (-4.5, 0.0, 4.5):
-        C.box(f'strip{x}', (0.12, 1.4, 0.04), (x, 17.0, z - 0.03), strip)
-        p = C.point(f'strip{x}_L', (x, 17.0, z - 0.25), 250, (0.75, 1.0, 0.85), 0.3)
+        C.box(f'strip{x}', (0.12, 1.4, 0.04), (x, (y0 + y1) / 2, z - 0.03), strip)
+        p = C.point(f'strip{x}_L', (x, (y0 + y1) / 2, z - 0.25), 250, (0.75, 1.0, 0.85), 0.3)
     # a second, taller flyover far behind for depth (Houston interchange)
-    C.box('flyover', (160, 9, 0.9), (0, 48, 14.0), dark)
+    C.box('flyover', (160, 9, 0.9), (0, 66, 14.0), dark)
     for x in range(-60, 61, 20):
-        C.cyl(f'flypier{x}', 0.9, 14, (x, 48, 7), conc, verts=24)
+        C.cyl(f'flypier{x}', 0.9, 14, (x, 66, 7), conc, verts=24)
 
 
 def skyline():
     """Downtown towers behind the freeway, windows from a texture, a few rooftop beacons."""
-    fac = C.facade_mat('sky_facade', f'{C.TEX}/windows.png', scale=(1 / 9, 1 / 9, 1 / 14), emit=1.6)
+    fac = C.facade_mat('sky_facade', f'{C.TEX}/windows_hou.png', scale=(1 / 24, 1 / 24, 1 / 48), emit=1.4)   # 3 m bays, 3 m floors: real office towers
     rnd = random.Random(22)
     red = K.emis('beacon', (1.0, 0.05, 0.03), 30.0)
     for i in range(26):
@@ -560,7 +560,8 @@ def build():
     K.hold(a, sh['v15a']['t0'], sh['v16']['t0'], head=(0, 0, 0), grin=0.0, every=1.1, amp=0.7)
     K.groove(a, sh['v16']['t0'], sh['v16']['t1'], swang=8, nod=6, grin=0.8)
     # chair dead still while the cop is there and at the mirror (groove above keyed the chair through them)
-    quiet = [(sh['v7b']['t0'], sh['v8a']['t0']), (sh['v9a']['t0'], sh['v11a']['t0']), (sh['v15a']['t0'], sh['v16']['t0'])]
+    quiet = [(sh['v7b']['t0'], sh['v8a']['t0']), (sh['v9a']['t0'], sh['v11a']['t0']), (sh['v14a']['t0'], sh['v14b']['t0']),
+             (sh['v15a']['t0'], sh['v16']['t0'])]
     # ---- outro: slow and heavy
     K.groove(a, sh['o1']['t0'], sh['o4']['t1'], swang=11, sway=0.03, roll=2.0, nod=4, grin=lambda t: 0.9 if t < sh['o3']['t0'] else 0.5)
     _quiet(a, quiet)
@@ -580,10 +581,17 @@ def build():
     batt = bpy.data.objects['rv_batt_scr'].matrix_world.translation.copy()
     sc.frame_set(sh['v15a']['f0'])
     temple = zach._world_head(a.rig, 'Bip01 REye') + Vector((0, 0, 0.02))
-    cam_m = m_at + Vector((-0.32, -0.62, 0.05))         # street side of the mirror, Zach behind the camera
+    cam_m = m_at + Vector((-0.2, -0.38, 0.04))         # street side of the mirror, Zach behind the camera
     n = ((cam_m - m_at).normalized() + (temple - m_at).normalized()).normalized()
     aim_disc(house, n, m_at, back=0.024)
     aim_disc(face, n, m_at, back=0.0)
+    # his face toward the mirror is in shadow: a soft key from the car side, on for the mirror shot only (the chip CU keeps its dark side for the LED),
+    # hidden from camera and from reflections (the mirror must show him, not a light panel)
+    mk_at = temple + (m_at - temple) * 0.45 + Vector((0, 0, 0.35))
+    mk = C.area('mirror_key', tuple(mk_at), tuple(temple), 0.3, 0.0, (1.0, 0.8, 0.7))
+    mk.visible_camera = mk.visible_glossy = False
+    K.keys(mk.data, 'energy', [(1, 0.0), (sh['v15a']['f0'] - 1, 0.0), (sh['v15a']['f0'], 30.0), (sh['v15a']['f1'], 30.0),
+                               (sh['v15a']['f1'] + 1, 0.0)], 'CONSTANT')
     sc.frame_set(sh['o3']['f0'])
     sign = bpy.data.objects['rv_car_sign2'].matrix_world.translation.copy()      # the car's trunk sign
     sc.frame_set(sh['v15b']['f0'])
@@ -633,7 +641,7 @@ def build():
                      cam_at1=tuple(batt + Vector((0.015, -0.13, 0.12))), lens=50, fstop=4.0),
         'v14b': dict(Z, look_at=(-5.6, -5.0, 1.9), cam_at=(-4.4, -14.0, 0.9), cam_at1=(-4.6, -13.4, 0.9), lens=22, fstop=8),
         'v15a': dict(Z, look_at=tuple(m_at), cam_at=tuple(cam_m), cam_at1=tuple(cam_m + (m_at - cam_m) * 0.15),
-                     lens=45, fstop=4.0, focus=(cam_m - m_at).length * 0.93 + (temple - m_at).length),   # focus in the mirror
+                     lens=40, fstop=5.6, focus=(cam_m - m_at).length * 0.93 + (temple - m_at).length),   # focus in the mirror
         'v15b': dict(Z, look_at=tuple(chip_p + f3 * 0.02), cam_at=tuple(chip_p + r3 * 0.55 + f3 * 0.18 - Vector((0, 0, 0.04))),
                      cam_at1=tuple(chip_p + r3 * 0.40 + f3 * 0.13 - Vector((0, 0, 0.03))), lens=70, fstop=2.8),
         'v16': dict(Z, look_at=(0.6, 1.5, 2.6), cam_at=(-3.2, -13.0, 0.3), cam_at1=(-2.8, -11.5, 0.28), lens=18, fstop=8),
