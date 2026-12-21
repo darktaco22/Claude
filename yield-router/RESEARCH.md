@@ -6899,3 +6899,16 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   match). Trader restarted 02:06. Review 12-24.
 - Fast replay today ($50 each): theme gate +$64.82 vs no gate +$33.31. False-link test 15/40 linked, all defensible.
 - Pool spikes (TVL >= $300k): MU-USDC 6.8x / 4.9x, everything else <= 1.2x; the operator's 5-min farm is already in MU-USDC (01:49).
+
+## 12-21 watch 02:56 (02:59 written): fake-asset names no longer link to a viral post on two shared words
+- USPR 'United States Power Reserve' (+161%, 4 copies on Jupiter, two near $10M) linked at 02:56 to @Deep_world12's 1.1M-view post
+  ('In France, feminist activists from the group FEMEN march against the United States, Russia, fascism ...') because story_match
+  counts any two words of the post in the coin's name: 'united' + 'states'. False link.
+- Measured over 427 viral stories from the hourly state backups since 12-02 against 2,187 runner names (missed runners + cached
+  profiles, coin and story within 36h): 21 two-word story links. A rule 'at least one shared word outside narrative_scan COMMON'
+  drops 5: USDM, NYT, RWA (false) but also Vice City Estates (@gtaclipperlive 'Welcome to Vice City') and Asian Lives Matter
+  (@EndWokeness, the protest's own name), both sound: rejected.
+- Kept: skip the two-word path for names that match COTD_FAKE (the fake-RWA filter coins of the day already use). Drops USDM
+  'United States Dollar Musk' (same FEMEN post) and RWA 'Real World ASSets' (Tether CEO quote), plus USPR; 0 sound links lost.
+  NYT 'The New York Times' (a Fox post about Melania quoting the NYT) still links; noted for the next lab.
+- USPR removed from the live sweep watch (trader stopped, atomic write). Trader restarted 02:58. Review 12-24.

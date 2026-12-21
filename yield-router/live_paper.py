@@ -1741,7 +1741,7 @@ def story_match(S, m, t):
     # after @noclipepe's 2.4M-view 'GPT-6.3 Astra may have just solved Poseidon's Kiss' but has one name word. Over 2,253 missed runners
     # with today's 42 stories this adds only ASTRA 6.3 (x3 mints); 0 new matches among 100 top-traded coins.
     nw = set(re.findall(r'[a-z]{4,}', ((t.get('name') or '') + ' ' + (t.get('symbol') or '')).lower())) | _vers(f"{t.get('name')} {t.get('symbol')}")
-    terms = None
+    terms = None; fake = COTD_FAKE.search(f"{t.get('name') or ''} {t.get('symbol') or ''}".lower())
     for v in (S.get('viral_stories') or {}).values():
         if m in (v.get('mints') or ()): return v       # the coin links this viral post itself (cycle 12-09 18:33)
     for v in sorted((S.get('viral_stories') or {}).values(), key=lambda v: -(v.get('views') or 0)):
@@ -1750,7 +1750,10 @@ def story_match(S, m, t):
             if h in flat: return v
             if terms is None: terms = social_terms(m)
             if any(h in x or (len(x) >= 5 and x in h) for x in terms): return v
-        if len(nw & (set(v.get('words') or []) | set(v.get('vers') or []) | _vers(v.get('text')))) >= 2: return v
+        # audit 12-21 02:56: not for fake RWA-style names: USPR 'United States Power Reserve' linked to a 1.1M-view FEMEN-march post
+        # in France on 'united' + 'states'. Over 427 stories since 12-02 x 2,187 names this drops only USDM 'United States Dollar Musk'
+        # (same post) and RWA 'Real World ASSets' (a Tether CEO quote); the 16 other two-word links stay.
+        if not fake and len(nw & (set(v.get('words') or []) | set(v.get('vers') or []) | _vers(v.get('text')))) >= 2: return v
     return None
 
 

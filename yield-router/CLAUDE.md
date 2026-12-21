@@ -209,6 +209,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-20 23:03: a prefix stem never matches a common English word that is not the topic's own word (theme_of: 'justin' took 'Justice for ...', 'proto' took '... Protocol', 'mate' would take 'Material'); 27 past links changed, all false.
   Cycle 12-21 00:33: coin profiles name a launch post's REAL author (fxtwitter), not the handle in the coin's link (ROOTBIT's 'x.com/toly/...' was @0xSrMessi's post).
   Lab 12-21 02:03: the Ethereum-launchpad wave also matches ERC-20 launches on Ink ('Launch on Ink with SOL or ETH'; InkLaunch was missed twice while the wave was on).
+  Watch 12-21 02:56: fake RWA-style names (COTD_FAKE) never link to a viral post on two shared words (USPR 'United States Power Reserve' had linked to a FEMEN-march post on 'united' + 'states').
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).
