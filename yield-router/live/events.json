@@ -1,20 +1,15 @@
 {
- "t": 1797876551.603658,
+ "t": 1797887699.5575464,
  "events": [
   {
+   "topic": "Chelsea vs Aston Villa",
+   "event": "Premier League match, Chelsea hosts Aston Villa",
+   "date": "2026-12-21"
+  },
+  {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy appeal",
+   "event": "Paris court verdict in Sarkozy's Libya appeal",
    "date": "2026-12-21"
-  },
-  {
-   "topic": "Anthropic Nasdaq-100",
-   "event": "Anthropic joins Nasdaq-100 index",
-   "date": "2026-12-21"
-  },
-  {
-   "topic": "NORAD Santa tracking",
-   "event": "NORAD tracks Santa on Christmas Eve",
-   "date": "2026-12-24"
   }
  ]
 }
