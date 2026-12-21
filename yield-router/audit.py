@@ -320,8 +320,10 @@ def news_rules():
         src = open(os.path.join(HERE, 'live_paper.py')).read(); tree = ast.parse(src)
         # audit 12-19 13:48: news_hits calls _outcry_story (cycle 12:33) and the OUTCRY patterns; a change there changes the rules too
         # audit 12-19 16:48: and the COMPANY (lab 14:03) and CT_LINGO patterns it reads
-        f = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('news_hits', '_outcry_story')
-             or isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') in ('OUTCRY', 'OUTCRY_HARM', 'OUTCRY_SPAM', 'COMPANY', 'CT_LINGO')]
+        # audit 12-21 13:48: the CJK news checks (lab 08:03 cjk_news_hits, lab 11:03 cjk_name_hits) make 'news: ...' links too
+        f = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('news_hits', '_outcry_story', 'cjk_news_hits', 'cjk_name_hits')
+             or isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') in ('OUTCRY', 'OUTCRY_HARM', 'OUTCRY_SPAM', 'COMPANY', 'CT_LINGO',
+                                                                                  'CJK_SPAM', 'CJK_BOIL', 'CJK_BOILW', 'CJK_NAME_RX')]
         nv = next(n.value.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], 'id', '') == 'NEWS_V')
         sha = hashlib.sha1(''.join(ast.dump(n) for n in f).encode()).hexdigest()[:16]
         if '--lock-news' in sys.argv:

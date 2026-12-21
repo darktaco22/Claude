@@ -7131,3 +7131,15 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   - If linked, such a coin would have become a coin of the day and counted toward a wave.
   - Review 12-24.
 
+## 12-21 audit 13:48 (13:50 written): one latent bug fixed; audit.py covers the CJK news checks
+- **audit.py:** no issues. The last 300 events and status.md have no errors.
+- **Reviewed:** the code changed since 10:48 (big-ticker leader guard, cjk_name_hits / cjk_name_news, the sweep's bad-data guard).
+- **Bug: CJK coins of the day would be dropped wrongly.**
+  - recheck_news_leaders re-checks every 'news: ...' coin of the day once per NEWS_V bump. It sent a one-word CJK topic ('news: にくまる', made by cjk_name_hits) to story_hits, which sends any CJK text to cjk_news_hits.
+  - cjk_news_hits needs >= 2 terms, so it returns 0. The next NEWS_V bump would have dropped every such coin of the day with its topic and fast-watch stems.
+  - Fix: a one-word CJK topic is re-checked with cjk_name_hits; multi-term CJK and English topics are unchanged.
+  - Test: 'news: にくまる' kept; 'news: コユリ カバ' and 'news: fiona hippo' go to story_hits as before.
+  - $ impact: none yet. There is no CJK coin of the day now and NEWS_V is unchanged.
+- **audit.py:** the news-rules fingerprint now includes cjk_news_hits, cjk_name_hits and their patterns. A future edit to them must bump NEWS_V, as for news_hits. Re-locked at v13 (no rule changed).
+- **Trader** restarted at 13:49.
+

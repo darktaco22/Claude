@@ -661,7 +661,10 @@ def recheck_news_leaders(S):
     for k, v in list(L.items()):
         th = str(v.get('theme') or '')
         if not th.startswith('news: '): continue
-        n, head = story_hits(th[6:].split(' | ')[0])
+        q_ = th[6:].split(' | ')[0].strip()
+        # audit 12-21 13:48: a one-word CJK topic ('news: にくまる') came from cjk_name_hits; story_hits sends CJK to cjk_news_hits, which needs
+        # >= 2 terms and returns 0, so every such coin of the day would be dropped at the next NEWS_V bump
+        n, head = cjk_name_hits(q_) if CJK_NAME_RX.fullmatch(q_) else story_hits(q_)
         if n >= 3: continue
         del L[k]
         S['topics40'] = [x for x in S.get('topics40') or [] if not (x.get('topic') == k and 'coin of the day' in (x.get('sources') or []))]
