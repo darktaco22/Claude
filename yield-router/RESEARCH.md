@@ -6839,3 +6839,29 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   'jake lang', Happy Merchant -> 'gta merch', Buffer Dog -> 'buffet', Bullish Degen / Coin -> 'bull', Johnny Solana -> 'john'; Justice for
   Liang Jie Cai moves to 'jacky liang'. 0 sound links lost (Elonmoney, Bawkpad, EtchydotFun, Claudia, Quantum Cat, Mates, Warren Buffet,
   Trumpet). The outcry path for 'Justice for ...' names (own harm-word story) is separate and unchanged. Kept; trader restarted 23:06.
+
+## 12-21 cycle 00:33 (00:43 written): fake author handles in coin profiles fixed; multi-word coin of the day tried, not kept
+- Trades since 21:33: NIO bought 21:41 ($47; test account $579). No sells. Short-term account $946.71 at the 00:43 restart
+  (since the reset -5.3%); test account $1,147.35.
+- Long-term (status 23:57): operator $841.56 (-$8.36/day avg; today -$10.36; 5-min farm $621.69 in SOL-HYPE since 13:39, hedged farm $84.11
+  ANT-SOL / WBTC-SOL, parked $21.09, SOL short zone 65.208 untouched), carry book $1,079.11 (+$4.18/day; today +$3.37), spread3 $1,060.54
+  (+3.19/day), fast_switch $1,115.98 (+6.12), unhedged $1,245.24 (+12.94), trend_lp $1,252.67 (+13.33), unhedged_park $1,113.62 (+5.99),
+  unhedged_multi $1,150.64 (+12.09). SOL allocator $1,010.11 vs live SOL book $738.72. No Berkshire position. Operator: no churn (5-min farm
+  exits 12-19..12-20 were fades / payback; JUP-SOL re-allowed 22:50 after a 4.9% dip). Pool spikes now: MU-USDC 5.5x, PUMP-USDC 3.9x,
+  JUP-SOL 3.1x, SOL-USDC up to 3.2x.
+- Segments: plan.json rules still qualify; mid 'trail 10%' +0.2 (+3.3 / -2.9) vs plan -0.1 (+2.9 / -3.0), too small to switch; small
+  'pullback 10%' +0.4 (+0.2 / +0.7) vs plan -0.5 (+1.5 / -2.5), not better in both halves. No change.
+- Crowd phases unchanged: birth 36 / 42% / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95 (FRESH skips 6h+); late 7 / 57% / +$11.18.
+- Fast replay (last 24h, $50 each): theme gate +$110.52 (MEOWI +31.70, PEARL +27.98, SANTAMOUSE +16.01 ...), no gate +$79.17.
+- Missed since 23:03 (14): mostly under $80k with no story (Hoppy, Cheese / Pinky 'viral cat' launch posts by small accounts, daughter,
+  aura); XACE $1.9M and MEOWI $1.4M no story; BUTTHOLE 'earn Anthropic' reward token ($112k); GARY 'Gary Cardone' +1,952% ($70k) and ROOTBIT.
+- ROOTBIT (+610% / +140%): its X link 'x.com/toly/status/...' is a post by @0xSrMessi (12.9k followers); fxtwitter serves any status id under
+  any handle. own_post_story read the real author and correctly did not count it as a Toly post, but theme_linker's profile wrote 'launch post
+  by @toly' for the AI linker. Fixed: the profile uses the post's real author. Of 99 cached launch posts, 78 checked: 3 wrong (ROOTBIT @toly,
+  @IBM -> @IBMDeveloper, @4tlasfree -> @CatsuoAgenC); 4 cached profiles dropped (with Saylor Moon's '@elonmusk', 0 views). Kept.
+- GARY: GRANT ('Grant Cardone', +2,001%, news link 22:15) made no coin of the day: _sweep_lead takes only the symbol or a one-word name and
+  'grant' is a common word. Tried: a multi-word name as the coin of the day when the symbol is blocked. Replay over 641 sweep-linked runners
+  (12-02..12-21, saved trader logs): 131 had a blocked symbol; the names give leaders with generic stems (invest, retire, freeze, epic, pirate,
+  fool, plushie, backpack, trump from a DJT stock name). Later runners linked: mostly the same coins running again (Memes Into Money x4, Asian
+  Lives Matter x2, Dog Invest x2); new ones Satoshi Inu (good), Qubit Labs (good), World Of Trenches / Infinite Pirate Token (loose). Not
+  clean: not applied. GARY stays a miss.
