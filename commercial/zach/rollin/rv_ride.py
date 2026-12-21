@@ -146,6 +146,16 @@ def skyline():
 
 
 # ----------------------------------------------------------------------------- the car, Zach and the driver
+def car_legs(z):
+    """Legs for a car seat: the chair pose drops the calves straight down through the cushion's front edge, so
+    the knees open and the feet go forward onto the floor under the dash."""
+    slabchair.pose_legs(z)
+    rig = z['rig']
+    for s, sx in (('L', 1), ('R', -1)):
+        zach.aim(rig, f'Bip01 {s} Calf', (0.05 * sx, -1.35, -1))       # soles land on the carpet (z 0.22)
+        zach.aim(rig, f'Bip01 {s} Foot', (0.06 * sx, -1, -0.22))
+
+
 def zach_passenger(seat):
     """Zach dressed, seated in the passenger seat; his chair built fitted to him, then lifted onto the roof."""
     z = look05.build('zach')
@@ -161,6 +171,7 @@ def zach_passenger(seat):
     z['rig'].parent = swang
     a = C.Actor('zach', z['rig'], root, eye=1.255, meshes=[z['mesh']] + shells)
     a.z, a.swang, a.parts, a.chair, a.shells = z, swang, parts, chair, shells
+    a.legs = car_legs
     a.place((seat.x, seat.y), 180, z=seat.z - zach.SEAT_Z - 0.02)
     bpy.context.view_layer.update()
     a.measure()
@@ -231,10 +242,10 @@ def build():
     roof = roof_chair(chair_root, car_root)
     drv = driver(car['seats']['driver'])
     # interior: blue dash glow under his face, a dim dome light
-    C.area('dash_glow', (-0.4, -0.75, 0.98), (-0.4, -0.15, 1.3), 0.4, 6.0, (0.2, 0.45, 1.0))
+    C.area('dash_glow', (-0.4, -0.95, 1.12), (-0.4, -0.25, 1.4), 0.25, 5.0, (0.2, 0.45, 1.0))      # behind the dash lens
     bpy.data.objects['dash_glow'].visible_camera = False
-    C.point('dome', (0, 0.1, 1.3), 1.5, (1.0, 0.85, 0.7), 0.05)
-    for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 700), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 700)):
+    C.point('dome', (0, 0.1, 1.3), 0.4, (1.0, 0.85, 0.7), 0.05)
+    for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 160), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 200)):
         C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
         bpy.data.objects[name].visible_camera = False
 
@@ -258,25 +269,26 @@ def build():
     Z = dict(subject='zach', mood='sodium', light=0.25, height=1.45)
     specs = {
         'r1': dict(Z, look_at=(0, 0.1, 1.2), cam_at=(-5.2, -4.6, 1.5), cam_at1=(-4.8, -3.2, 1.7), lens=22, fstop=5.6,
+                   light_at=(0, 0, 0), light_h=1.6, light=0.6),
+        'r2': dict(Z, look_at=(0.0, -1.7, 1.22), cam_at=(0.0, 0.40, 1.43), cam_at1=(0.0, 0.32, 1.42), lens=16, fstop=4.0,
                    nolights=True),
-        'r2': dict(Z, look_at=(0.0, -1.5, 1.18), cam_at=(0.02, 0.58, 1.34), cam_at1=(0.0, 0.48, 1.33), lens=17, fstop=4.0,
-                   nolights=True),
-        'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.62, -0.12))),
+        'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.55, -0.10))),
                    lens=12, nolights=True),
-        'r4': dict(Z, look_at=(-0.55, -1.9, 0.5), cam_at=(-1.6, -4.6, 0.32), cam_at1=(-1.3, -4.2, 0.3), lens=18, fstop=5.6,
-                   nolights=True),
-        'r5': dict(Z, frame='center', look_at=tuple(watch + Vector((-0.03, 0, 0))), cam_at=tuple(watch + Vector((0.16, -0.42, 0.2))),
+        'r4': dict(Z, look_at=(-0.45, -2.3, 0.5), cam_at=(-1.85, -4.3, 0.26), cam_at1=(-1.7, -4.0, 0.25), lens=16, fstop=5.6,
+                   light_at=(0, -1.5, 0), light_h=1.2, light=0.5),
+        'r5': dict(Z, frame='center', look_at=tuple(watch), cam_at=tuple(watch + Vector((0.16, -0.42, 0.2))),
                    cam_at1=tuple(watch + Vector((0.13, -0.35, 0.17))), lens=50, fstop=2.8, nolights=True),
         'r6': dict(Z, look_at=tuple(chair_c), cam_at=(-3.2, 4.0, 2.4), cam_at1=(-1.8, 2.2, 5.0), lens=22, fstop=5.6,
-                   nolights=True),
+                   light_at=(0, 0.25, roof), light_h=1.0, light=0.5),
         'r7': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.06))), cam_at=tuple(eye + Vector((0.22, -0.55, -0.05))),
                    lens=12, nolights=True),
         'r8': dict(Z, look_at=(0, 2.6, 1.0), cam_at=(0.6, 6.0, 1.3), cam_at1=(0.6, 11.0, 1.7), lens=28, fstop=5.6,
-                   nolights=True),
+                   light_at=(0, 1.5, 0), light_h=1.4, light=0.5),
     }
     actors = {'zach': a, 'driver': drv}
     C.build_cameras('ride', actors, specs, shake=0.3)
     K.fisheye(['r3', 'r7'])
+    C.shot_lights('ride', actors, specs, mood='sodium', power=0.4, key_side=-1, height=1.4)
     # clipping: Zach against the seat, dash, door and floor (car parts within a metre of him)
     def near_him(o):
         bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
@@ -288,3 +300,13 @@ def build():
             and o.name not in ('rv_car_body', 'rv_car_greenhouse')]          # closed shells around the cabin
     print('RIDE clip solids', [o.name for o in near])
     K.clip_gate(a, near, every=12, label='ride')
+    # headroom: the roof shell is closed (the inside test can't use it), so measure from the top of his cap up
+    deps = bpy.context.evaluated_depsgraph_get()
+    worst = 9.0
+    for f in range(sh['r1']['f0'], sh['r8']['f1'], 12):
+        sc.frame_set(f)
+        top = max((o.matrix_world @ Vector(c)).z for o in bpy.data.objects if o.name.startswith('zach_cap') for c in o.bound_box)
+        hd = zach._world_head(a.rig, 'Bip01 Head')
+        hit, loc, *_ = sc.ray_cast(deps, Vector((hd.x, hd.y, top + 0.002)), Vector((0, 0, 1)))
+        worst = min(worst, (loc.z - top) if hit else 9.0)
+    print(f'HEADROOM ride: {worst * 100:.1f} cm between his cap and the roof' + ('' if worst > 0.02 else '  <-- TOO TIGHT'))

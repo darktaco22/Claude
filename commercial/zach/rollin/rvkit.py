@@ -115,7 +115,7 @@ def pose(a, frame, head=(0, 0, 0), grin=0.0, smile=0.6, brow=0.0, eyes_closed=Fa
     z = a.z
     with posing(a):
         zach.pose_seated(z, 'lap')
-        slabchair.pose_legs(z)
+        getattr(a, 'legs', slabchair.pose_legs)(z)          # sets can swap the leg pose (the car seat)
         if any(head):
             C.turn_head(a, *head)
         if grin > 0:

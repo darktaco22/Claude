@@ -311,6 +311,12 @@ def focus_distance(shot, u, t, where, pos, scene=None):
         return dist_to(a) * (1 - w) + dist_to(b) * w
     if isinstance(focus, (int, float)):
         return float(focus)
+    if 'look_at' in shot and 'focus' not in shot:          # inserts focus on what they frame, not on the subject's eyes
+        p = Vector(shot['look_at'])
+        if 'look_at1' in shot:
+            p0, p1 = shot.get('pan', (0.0, 1.0))
+            p = p.lerp(Vector(shot['look_at1']), ease(min(1.0, max(0.0, (u - p0) / max(1e-6, p1 - p0)))))
+        return (p - pos).length
     return dist_to(focus)
 
 

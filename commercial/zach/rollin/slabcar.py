@@ -492,17 +492,19 @@ def build(trunk_open=True, interior=True, colour=GRAPE, name='rv_car'):
     # --- interior
     seats = {}
     if interior:
-        k.box('rv_car_floor', (1.80, CABIN[1] - CABIN[0] + 0.2, 0.04), (0, (CABIN[0] + CABIN[1]) / 2, 0.30), m['carpet'],
+        k.box('rv_car_floor', (1.80, CABIN[1] - CABIN[0] + 0.2, 0.04), (0, (CABIN[0] + CABIN[1]) / 2, 0.20), m['carpet'],
               bevel=0)
         k.box('rv_car_dash', (1.78, 0.34, 0.20), (0, CABIN[0] + 0.12, 0.88), m['wood'], bevel=0.05)
         k.box('rv_car_dashpad', (1.78, 0.30, 0.06), (0, CABIN[0] + 0.10, 0.99), m['black'], bevel=0.03)
         k.box('rv_car_cluster', (0.42, 0.02, 0.11), (0.40, CABIN[0] + 0.30, 0.90), m['screen'], bevel=0.008)
         for sx, role in ((1, 'driver'), (-1, 'passenger')):
-            _seat(k, f'rv_car_front{sx}', sx * 0.40, -0.52, -0.02, 0.56, 1.13, 0.62, m, tilt=14)
-            seats[role] = Vector((sx * 0.40, -0.12, 0.60))
-            hr = k.box(f'rv_car_hr{sx}', (0.30, 0.10, 0.17), (sx * 0.40, 0.13, 1.22), m['tuft'], bevel=0.04)
-            k.box(f'rv_car_hrtv{sx}', (0.24, 0.02, 0.15), (sx * 0.40, 0.19, 1.22), m['black'], bevel=0.008)
-            k.box(f'rv_car_hrscr{sx}', (0.205, 0.004, 0.12), (sx * 0.40, 0.201, 1.22), m['screen'], bevel=0)
+            # seat height from a real sedan (hip ~0.47 m, eyes ~1.23 m): the first build sat him 20 cm higher and his
+            # cap went through the roof (1.44 m)
+            _seat(k, f'rv_car_front{sx}', sx * 0.40, -0.52, -0.02, 0.34, 0.98, 0.62, m, tilt=14)
+            seats[role] = Vector((sx * 0.40, -0.12, 0.38))
+            hr = k.box(f'rv_car_hr{sx}', (0.30, 0.10, 0.17), (sx * 0.40, 0.11, 1.07), m['tuft'], bevel=0.04)
+            k.box(f'rv_car_hrtv{sx}', (0.24, 0.02, 0.15), (sx * 0.40, 0.17, 1.07), m['black'], bevel=0.008)
+            k.box(f'rv_car_hrscr{sx}', (0.205, 0.004, 0.12), (sx * 0.40, 0.181, 1.07), m['screen'], bevel=0)
         _seat(k, 'rv_car_rear', 0, 0.42, 0.92, 0.55, 1.10, 1.62, m, tilt=18)
         seats['rear_l'] = Vector((0.40, 0.78, 0.58))
         seats['rear_r'] = Vector((-0.40, 0.78, 0.58))
