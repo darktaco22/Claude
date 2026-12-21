@@ -325,7 +325,11 @@ def _profile_fetch(mint, name='', sym='', links=()):
         if not m: continue
         if m.group(2):
             t = (_json(f'https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}') or {}).get('tweet') or {}
-            if t.get('text'): parts.append(f"launch post by @{m.group(1)} ({t.get('views') or 0} views): {_post_text(t['text'], 300)}")
+            # cycle 12-21 00:33: the author is the post's real one, not the handle in the link: fxtwitter serves a status id under any
+            # handle, so ROOTBIT's 'x.com/toly/status/...' (a post by @0xSrMessi, 12.9k followers) read 'launch post by @toly' and
+            # Saylor Moon's link claimed @elonmusk (0 views). own_post_story already uses the real author (narrative_scan.tweet).
+            au = (t.get('author') or {}).get('screen_name') or m.group(1)
+            if t.get('text'): parts.append(f"launch post by @{au} ({t.get('views') or 0} views): {_post_text(t['text'], 300)}")
             q = t.get('quote') or {}
             if q.get('text'): parts.append(f"it quotes @{(q.get('author') or {}).get('screen_name')} ({q.get('views') or 0} views): {_post_text(q['text'], 220)}")
         else:
