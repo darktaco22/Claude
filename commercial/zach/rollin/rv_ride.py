@@ -230,9 +230,9 @@ def cabin_lights(sh, eye, watch):
         for f0, f1 in spans:
             ks += [(f0 - 1, 0.0), (f0, e), (f1, e), (f1 + 1, 0.0)]
         K.keys(o.data, 'energy', ks, 'CONSTANT')
-    face = C.area('cab_face', tuple(eye + Vector((0.32, -0.42, 0.02))), tuple(eye), 0.2, 0.0, (1.0, 0.5, 0.75))
+    face = C.area('cab_face', tuple(eye + Vector((0.12, -0.36, -0.1))), tuple(eye), 0.15, 0.0, (1.0, 0.55, 0.8))   # close and low, like a dash screen: keyed to r3/r7 only
     face.visible_camera = False
-    keyed(face, [(sh[k]['f0'], sh[k]['f1']) for k in ('r3', 'r7')], 3.0)
+    keyed(face, [(sh[k]['f0'], sh[k]['f1']) for k in ('r3', 'r7')], 5.0)
     w = C.area('cab_watch', tuple(watch + Vector((0.12, -0.25, 0.3))), tuple(watch), 0.15, 0.0, (0.85, 0.9, 1.0))
     w.visible_camera = False
     keyed(w, [(sh['r5']['f0'], sh['r5']['f1'])], 2.0)
@@ -245,6 +245,9 @@ def cabin_lights(sh, eye, watch):
         ks += [(K.fr(t), 0.0), (K.fr(t + 0.18), 60.0), (K.fr(t + 0.42), 0.0)]
         t += period
     K.keys(lamp.data, 'energy', ks, 'LINEAR')
+    for o in (w, lamp):
+        o.visible_glossy = False                     # hidden lights must not show up as rectangles in vinyl and glass
+    # (the face light keeps its glossy: it is what makes the medallion read gold instead of a black disc)
 
 
 def build():
@@ -276,8 +279,14 @@ def build():
     roof = roof_chair(chair_root, car_root)
     drv = driver(car['seats']['driver'])
     # interior: blue dash glow under his face, a dim dome light
-    C.area('dash_glow', (-0.4, -0.95, 1.12), (-0.4, -0.25, 1.4), 0.25, 12.0, (0.2, 0.45, 1.0))      # behind the dash lens
-    bpy.data.objects['dash_glow'].visible_camera = False
+    # behind the dash lens: a tight spot on his face and chest. An area light there (even with a narrow spread) lit a
+    # hard-edged patch on the headliner behind him that the rear camera (r2) saw
+    Ld = bpy.data.lights.new('dash_glow', 'SPOT')
+    Ld.energy, Ld.color, Ld.spot_size, Ld.spot_blend, Ld.shadow_soft_size = 20.0, (0.2, 0.45, 1.0), math.radians(28), 0.5, 0.08
+    dg = C.link(bpy.data.objects.new('dash_glow', Ld))
+    dg.location = (-0.4, -0.95, 1.12)
+    dg.rotation_euler = (Vector((-0.4, -0.27, 1.12)) - dg.location).to_track_quat('-Z', 'Y').to_euler()
+    dg.visible_camera = dg.visible_glossy = False
     C.point('dome', (0, 0.3, 1.05), 0.3, (1.0, 0.85, 0.7), 0.05)      # below the headrests: at 1.3 m it burned a hot spot in the headliner
     for name, loc, col, e in (('kick_mag', (-6, 3, 2.5), (1.0, 0.15, 0.75), 160), ('kick_blue', (6, -4, 3.0), (0.2, 0.45, 1.0), 200)):
         C.area(name, loc, (0, 0, 1.0), 1.5, e, col)
