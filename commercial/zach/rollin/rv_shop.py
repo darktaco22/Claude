@@ -427,8 +427,8 @@ def build():
         'v4a': dict(subject='zach', look_at=tuple(tv_at), cam_at=tuple(tv_at + Vector((2.6, -0.9, -0.25))),
                     cam_at1=tuple(tv_at + Vector((2.1, -0.7, -0.2))), lens=35, fstop=2.8, nolights=True),
         'v4b': dict(subject='zach', size='MCU', angle='eye', bearing=0, lens=65, fstop=2.0, frame='center'),
-        'v5a': dict(subject='zach', look_at=tuple(marq_at), cam_at=tuple(marq_at + Vector((0.4, -3.2, -1.6))),
-                    cam_at1=tuple(marq_at + Vector((0.2, -2.8, -1.5))), lens=32, fstop=4.0, frame='center', nolights=True),
+        'v5a': dict(subject='zach', look_at=tuple(marq_at), cam_at=tuple(marq_at + Vector((1.5, -3.2, -1.6))),   # off-centre: the lift post split the car
+                    cam_at1=tuple(marq_at + Vector((1.2, -2.8, -1.5))), lens=32, fstop=4.0, frame='center', nolights=True),
         'v5b': dict(subject='zach', size='WS', angle='low', bearing=8, lens=18, fstop=4.0, frame='center',
                     look_offset=(0, 0, 1.0)),
         'v6a': dict(subject='zach', look_at=tuple(clock_look), cam_at=tuple(clock_at + Vector((1.5, 0.2, -0.25))),
