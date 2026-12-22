@@ -95,3 +95,6 @@ After: `./collect.sh 09a38b71a2 12`, copy the local street:7/7 frames + masks fr
 `$ZW/rvw/qc/part1_0001_0983.mp4` was sent to the user: -16.9 LUFS, true peak -2.7 dBFS, LRA 4.3. Contact sheet clean.
 Missing at that point: 984-1067, 1275-1315, 1775-1908, 1983-2139, 2155-2166, 2512-2600, 2636-2716.
 Re-run collect.sh once all workers are done (`cp -n` keeps the frames already copied, all from the same version).
+**00:22 UTC:** r4 done. Remaining: r3 (shop:1/2, 195/248), r10 (street:4/7, 140/232), r11 (street:5/7, 107/232), r12 (street:6/7, 54/232)
+plus local street:12/14 (80/116). Next local job: `NOPUSH=1 ./render_worker.sh street:20/28` (last quarter of street:5/7); archive
+r11 once its branch covers street:17/28..19/28, and r12 once it covers street:11/14.
