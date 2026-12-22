@@ -496,6 +496,9 @@ def build():
     C.ph('brass_vase_03', (-1.08, 0.25, 0.615), scale=0.6)
     gold = K.pbr('coin_gold', (1.0, 0.74, 0.36), 0.18, metal=1.0)
     cp = coin(Vector((-0.86, 0.06, 0.615)), gold)
+    import cine
+    C.PROPS['coin'] = ((-0.86, 0.06, 0.0), 0.0)        # a focus target for the rack in v20
+    cine.EYES['coin'] = 0.637
     bulb = string_lights(stone)
     for x, y in ((1.6, 1.8), (3.0, 0.1), (-3.5, -4.6), (-0.6, -4.6)):
         C.cyl('lantern', 0.08, 0.3, (x, y, 0.15), K.pbr('lantern_glass', (0.9, 0.8, 0.6), 0.1))

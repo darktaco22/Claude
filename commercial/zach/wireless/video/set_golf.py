@@ -175,7 +175,7 @@ def blades(around, n=9000, r=0.9, seed=3, near=None, near_n=0, near_r=(0.7, 0.35
     bm.to_mesh(me)
     bm.free()
     o = C.link(bpy.data.objects.new('blades', me))
-    me.materials.append(K.pbr('blade', (0.05, 0.15, 0.025), 0.6, noise=0.35, noise_scale=300))
+    me.materials.append(K.pbr('blade', (0.075, 0.19, 0.04), 0.75, noise=0.25, noise_scale=300))
     return o
 
 

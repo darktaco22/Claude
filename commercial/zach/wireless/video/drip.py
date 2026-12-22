@@ -140,7 +140,7 @@ def plat_mat(name='wd_plat', rough=0.1):
 
 
 # ----------------------------------------------------------------------------- shells
-def clean_edge(bm, teeth=3, relax=10):
+def clean_edge(bm, teeth=3, relax=10, snap=None, lr=None, ln=None, unit=1.0):
     """Clean hems: strip the saw teeth a vertex cut leaves (vertices holding a single face), then relax the open
     border along itself so it runs as a smooth line instead of following the body's triangles."""
     for _ in range(teeth):
@@ -148,6 +148,12 @@ def clean_edge(bm, teeth=3, relax=10):
         if not lone:
             break
         bmesh.ops.delete(bm, geom=lone, context='VERTS')
+    if snap:                              # put border vertices on the designed line (rest space x == bind space x)
+        for v in bm.verts:
+            if v.is_boundary:
+                x = snap(Vector(v[lr]), Vector(v[ln]).normalized())
+                if x is not None:
+                    v.co.x = x * unit
     for _ in range(relax):
         new = {}
         for v in bm.verts:
@@ -160,7 +166,7 @@ def clean_edge(bm, teeth=3, relax=10):
             v.co = co
 
 
-def shell(z, name, weight_fn, strength_cm, material, trim_fn=None, solid=0.25, subsurf=1, smooth=4, cuts=2):
+def shell(z, name, weight_fn, strength_cm, material, trim_fn=None, solid=0.25, subsurf=1, smooth=4, cuts=2, snap=None):
     """Copy the skinned body, subdivide it (`cuts`, so hems and openings are clean rather than following the coarse
     body triangles), keep vertices with weight > 0 and push them out by weight * strength (cm) along the posed
     normals. Weights are evaluated per vertex on the standing rest pose (rest_pose); 'trim' attribute from trim_fn."""
@@ -200,7 +206,7 @@ def shell(z, name, weight_fn, strength_cm, material, trim_fn=None, solid=0.25, s
         w[v] = weight_fn(bone, p, n)
         v[lt] = trim_fn(bone, p, n) if trim_fn else 0.0
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if w[v] <= 0], context='VERTS')
-    clean_edge(bm)
+    clean_edge(bm, relax=24, snap=snap, lr=lr, ln=ln, unit=1.0 / c.matrix_world.to_scale().x)
     for v in bm.verts:
         v[dl][pg] = w[v]
     bm.to_mesh(c.data)
@@ -287,12 +293,99 @@ def tee_w(bone, p, n):
 NECK_Z = [1.50]
 
 
+def button_band(z, card, name='wd_band', radius=0.0075, buttons=4):
+    """The cardigan's front bands: a ribbed tube swept along each side of the open V (the posed, displaced edge,
+    smoothed), with horn buttons down the left band. Bone-parented to the chest so it rides the breathing."""
+    rig = z['rig']
+    sol = [m for m in card.modifiers if m.type == 'SOLIDIFY']
+    for m in sol:
+        m.show_viewport = False
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    e = card.evaluated_get(dg)
+    me = e.to_mesh()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    e.to_mesh_clear()
+    for m in sol:
+        m.show_viewport = True
+    M = card.matrix_world
+    pts = [M @ v.co for v in bm.verts if v.is_boundary]
+    bm.free()
+    chest = rig.matrix_world @ rig.pose.bones['Bip01 Spine2'].head
+    front = [p for p in pts if p.y < chest.y - 0.04 and abs(p.x - chest.x) < 0.14 and 0.66 < p.z < NECK_Z[0] - 0.02]
+    mat = bpy.data.materials.get('wd_band_knit') or knit_mat('wd_band_knit', (0.075, 0.042, 0.022), (0.06, 0.032, 0.018))
+    horn = bpy.data.materials.new('wd_horn')
+    horn.use_nodes = True
+    hb = horn.node_tree.nodes['Principled BSDF']
+    hb.inputs['Base Color'].default_value = (0.05, 0.03, 0.018, 1)
+    hb.inputs['Roughness'].default_value = 0.25
+    hb.inputs['Coat Weight'].default_value = 0.6
+    out = []
+    for side in (1, -1):
+        ps = sorted([p for p in front if (p.x - chest.x) * side > 0], key=lambda p: -p.z)
+        if len(ps) < 6:
+            continue
+        # smooth: average neighbours in height bins of 1.5 cm, then a moving average
+        bins = {}
+        for p in ps:
+            bins.setdefault(round(p.z / 0.015), []).append(p)
+        line = [sum(v, Vector()) / len(v) for k, v in sorted(bins.items(), reverse=True)]
+        for _ in range(4):
+            line = [line[0]] + [(line[i - 1] + line[i] * 2 + line[i + 1]) / 4 for i in range(1, len(line) - 1)] + [line[-1]]
+        cu = bpy.data.curves.new(f'{name}{side}', 'CURVE')
+        cu.dimensions = '3D'
+        cu.bevel_depth = radius
+        cu.bevel_resolution = 3
+        sp = cu.splines.new('POLY')
+        sp.points.add(len(line) - 1)
+        for i, p in enumerate(line):
+            sp.points[i].co = (p.x - side * radius * 0.6, p.y - radius * 0.3, p.z, 1)
+        cu.use_fill_caps = True
+        o = bpy.data.objects.new(f'{name}{side}', cu)
+        bpy.context.scene.collection.objects.link(o)
+        cu.materials.append(mat)
+        o.scale = (1.0, 1.0, 1.0)
+        L5._bone_parent_keep(o, rig, 'Bip01 Spine2')
+        out.append(o)
+        if side == 1 and buttons:
+            for k in range(buttons):
+                u = 0.12 + 0.62 * k / max(1, buttons - 1)
+                p = line[min(len(line) - 1, int(u * (len(line) - 1)))]
+                b = bpy.data.objects.new(f'wd_button{k}', None)
+                bpy.ops.mesh.primitive_cylinder_add(radius=0.0065, depth=0.003, vertices=24,
+                                                    location=(p.x - side * radius * 0.6, p.y - radius * 1.25, p.z),
+                                                    rotation=(math.radians(90), 0, 0))
+                bt = bpy.context.object
+                bt.name = f'wd_button{k}'
+                bev = bt.modifiers.new('bev', 'BEVEL')
+                bev.width, bev.segments = 0.0012, 2
+                bt.data.materials.append(horn)
+                L5._bone_parent_keep(bt, rig, 'Bip01 Spine2')
+                out.append(bt)
+    return out
+
+
+def cardigan_snap(p, n):
+    """The cardigan's open front edge: border vertices on the chest go exactly onto the V."""
+    if n.y > -0.05 or not (0.86 < p.z < 1.52):
+        return None
+    half = 0.028 + 0.075 * _sm(1.18, 1.48, p.z)
+    if abs(abs(p.x) - half) > 0.05:
+        return None
+    return math.copysign(half, p.x)
+
+
 def cardigan_w(bone, p, n):
     if any(k in bone for k in FACE) or 'Neck' in bone or 'Hand' in bone or 'Finger' in bone:
         return 0
     if _vneck(p, n):
         return 0
     back = 0.45 if n.y > 0.35 else 1.0
+    if n.y < -0.2 and 0.86 < p.z < 1.5:          # the front edge rolls up thicker (sits well above the tee)
+        half = 0.028 + 0.075 * _sm(1.18, 1.48, p.z)
+        if abs(p.x) < half + 0.035:
+            return 1.55
     if any(k in bone for k in ('Spine', 'Clavicle')):
         return back * (0.75 + 0.5 * _sm(1.25, 0.98, p.z))
     if 'Pelvis' in bone:
@@ -823,13 +916,15 @@ def zach_drip(look='costa', name='zach'):
         tee = shell(z, 'wd_tee', tee_w, 1.0, fabric_mat('wd_cotton', (0.80, 0.77, 0.70), 0.9, 0.4), solid=0.2, smooth=14)
         parts.append(tee)
         card = shell(z, 'wd_cardigan', cardigan_w, 1.6,
-                     knit_mat('wd_knit', (0.36, 0.215, 0.085), (0.06, 0.032, 0.018)), trim_fn=cardigan_trim, solid=0.4)
+                     knit_mat('wd_knit', (0.36, 0.215, 0.085), (0.06, 0.032, 0.018)), trim_fn=cardigan_trim, solid=0.4,
+                     snap=None)
         trou = shell(z, 'wd_trousers', trousers_w, 2.2,
                      seam_mat('wd_trouser_m', (0.74, 0.70, 0.62), (0.62, 0.58, 0.51)), trim_fn=trousers_trim, solid=0.3)
         shoe = shell(z, 'wd_loafers', loafer_w, 0.6, fabric_mat('wd_suede', (0.14, 0.08, 0.045), 0.9, suede=True),
                      solid=0.2)
         parts += [card, trou, shoe]
         bpy.context.view_layer.update()
+        parts += button_band(z, card)
         parts += tennis_chain(z, tee)
         parts.append(bracelet(z, 'L'))
     else:
