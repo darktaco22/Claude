@@ -243,3 +243,19 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: a quiet day with one sharp hour. The hedged books (spread3, carry book, fast_switch ANT-USDC) were flat-to-up; the unhedged books
   gave a one-hour SOL/BTC pop back and the hourly lock sold near the low. NIO keeps paying on SOL dips (4 real trades since the gate +$17.57).
   No kind gets more money on one day.
+
+## 2026-12-21 (daily review 12-22, written 01:26)
+- Best decisions: operator 5-min MU-USDC LP +$2.89 (01:49-07:22, 5.6h; fees $0.08, so mostly Micron's price; left when it paid under 3x
+  lending); trend_lp WBTC-SOL LP +$2.54 (6h, fees $0.35, left when fees faded); unhedged SOL-USDC LP +$1.51 (6h, switched to HYPE-USDC).
+- Worst: operator 5-min SOL-HYPE LP -$13.92 (12-20 13:39 -> 12-21 01:49, 12.2h; fees $1.23 against the price loss, left on a fade);
+  fast farm WBTC-SOL LP + SOL short -$13.04 (10.5h, fees $0.70); unhedged_park ANT-SOL LP -$12.29 (60h, fees $7.94; sold by the
+  SOL -5.9% in 24h pause). Short-term: NIO -$2.20 (12h time limit); NIO bought again 17:47, open.
+- Day by book (decision_days): unhedged +$15.62, fast_switch +$11.37, operator (all) +$5.08, spread3 +$3.52, carry book +$2.24;
+  down: short-term -$2.20, operator 5-min -$5.48, trend_lp -$18.45, unhedged_multi -$22.69, fast farm -$24.97, unhedged_park -$28.69.
+  Test account $1,102.03 (+10.2% since 12-14, NIO only).
+- Consistency, 20 days: spread3 17/20 (+$3.20 a day), carry book 15/20 (+$4.07), trend_lp 14/20 (+$11.71), fast_switch 14/20 (+$6.37),
+  unhedged 13/20 (+$13.04), unhedged_multi 11/14 (+$9.14); losing: operator 11/20 (-$3.92), operator 5-min 9/19 (-$4.14), fast farm 6/19
+  (-$8.03), short-term 7/17 (-$14.57). Best repeated kind: trend_lp LP exits on 'fees fading', 21 decisions, 11 won, +$172.59.
+- Lesson: SOL fell 5.9% in 24h by 13:00; the losses came from price, not fees, in SOL-paired pools without a full hedge (SOL-HYPE, ANT-SOL,
+  WBTC-SOL), while the USDC / hedged books (fast_switch ANT-USDC, spread3, carry) stayed green. The 5-min farms lose on most days; the
+  hedged multi-pool books win on most days. No kind gets more money on one day.

@@ -7350,3 +7350,22 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Change: own_post_story counts a post that names pump.fun's company (Baton Corporation) like a pump.fun founder post. Test on a copy of live
   state: the Pilly runner links ('about pump.fun's company Baton Corporation'); 2 of 3,351 cached posts name it, both about Pilly; the bare
   word 'pump.fun' (246 posts) stays out. Links stay shadow-only. KEPT, review 12-25. Trader restarted 00:36 ($946.86).
+
+## 12-22 daily review 01:24 (01:26 written): 12-21 results; no new fix
+- Watchdogs: trader running (restarted 00:36 with the Baton Corporation link); the last 22 tracker runs since 12-21 01:00 all succeeded
+  (GitHub skipped hourly runs again; the trader's watchdog dispatched 19:15, 20:29, 21:42, 22:57, 00:51).
+- Decision journal (decisions.py writes live/decision_journal.md here): see live/what_worked.md 12-21. Hedged multi-pool books green most
+  days (spread3 17/20, carry 15/20); 5-min farms and short-term lose most days.
+- Trend finder 12-21: 122 unique runners missed (159 rows), roughly 170 linked (about 154 by 21:33 plus 34 unique since 20:03, overlapping).
+  Fixes during the day: Solana Classic wave + seeding + @YokaiCapital, Classic relaunch wave (23:03), Baton Corporation posts (00:33).
+  Replay of the last 24h ($50 each): theme gate +$40.32, no gate +$74.90. False links 14/40, all defensible (23:03; theme_linker unchanged
+  since). Missed with no story we can read: Instagram-cat coins (Cheese 치즈호랑이 +42,380% at its peak, Chad Cheese +819%), LANA +3,412%,
+  GLAB +2,310%, MAS +3,049%, SYBIL +1,599%, ZOL +1,769%, OBLIT +1,131%.
+- Topics: 160 in the list, mostly sound; a few title-like ones ('ai saberspark raised fist', 'new cartoon crush unlocked!') come from
+  YouTube trending and link nothing. No 'theme linker error', 'allocator:', 'news short:', 'attention lp:' or 'narrative screen:' events.
+- Shadow check: the 'link_mention' tag shows +13.0% (n=54) in shadow.py's summary, but over all 352 such shadows it is -3.9% (halves +1.3 /
+  -9.1%, green 2/12 days, -6.4% without DOG +858%), so it is not a setup to trade.
+- Short-term: $946.91 (since reset -$53.09, 34 closed trades -$69.00); 12-21 one closed trade (NIO -$2.20). Test account $1,102.03.
+- Long-term (23:33 / 00:51 runs): operator $835.87 (-$8.24/day all-time; +$5.08 on 12-21), carry $1,081.31, coin books $2,143.48 (NEET
+  $332.04, USELESS $234.66, STONK $143.29; no new ladder fills), SOL allocator $1,002.32 vs live SOL $743.16, ANT attention LP $1,275.98
+  (volume 3.3x TVL, stays), bad-news shorts $493.10 (3 open), pump shorts $433.65. Bugs: none found.
