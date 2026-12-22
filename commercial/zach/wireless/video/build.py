@@ -17,4 +17,5 @@ sc['set_name'] = name
 mod = importlib.import_module(f'set_{name}')
 r = mod.build()
 K.cameras(name, r['actors'], r['points'], r.get('shake', 0.2))
+K.restore_heavy()
 C.save(out)

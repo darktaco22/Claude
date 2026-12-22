@@ -119,6 +119,24 @@ def per_shot(set_name, sock, path, value_of):
                 k.interpolation = 'CONSTANT'
 
 
+HEAVY_OFF = []     # modifiers switched off in the viewport depsgraph while the set is built (restore_heavy before save)
+
+
+def lighten(objs):
+    for o in objs:
+        if o.type == 'MESH':
+            for m in o.modifiers:
+                if m.type in ('SUBSURF', 'DISPLACE', 'SMOOTH', 'SOLIDIFY', 'BEVEL', 'WIREFRAME') and m.show_viewport:
+                    m.show_viewport = False
+                    HEAVY_OFF.append(m)
+
+
+def restore_heavy():
+    for m in HEAVY_OFF:
+        m.show_viewport = True
+    HEAVY_OFF.clear()
+
+
 def zach_actor(look='costa', name='zach'):
     a = drip.zach_drip(look, name)
     act = C.Actor(name, a['rig'], a['root'], eye=1.25, meshes=[a['mesh']] + [p for p in a['parts'] if p and p.type == 'MESH'])
@@ -127,6 +145,7 @@ def zach_actor(look='costa', name='zach'):
     for o in act.meshes:
         o['cine_owner'] = name
     act.measure()
+    lighten([o for o in bpy.data.objects if o.name.startswith(('wd_', name))])
     return act
 
 
@@ -179,9 +198,20 @@ def cameras(set_name, actors, points, shake=0.2):
         if 'cam_at' in cam:
             cam.setdefault('shake_amt', shake * 0.6)
         specs[s['id']] = cam
-    for name in list(actors):
-        pass
-    return C.build_cameras(set_name, actors, specs, shake=shake)
+    # placing cameras steps every frame; skip the heavy cloth/shell modifiers in the viewport depsgraph meanwhile
+    # (renders use show_render, untouched)
+    off = []
+    for o in bpy.data.objects:
+        if o.type == 'MESH':
+            for m in o.modifiers:
+                if m.type in ('SUBSURF', 'DISPLACE', 'SMOOTH', 'SOLIDIFY', 'BEVEL', 'WIREFRAME') and m.show_viewport:
+                    m.show_viewport = False
+                    off.append(m)
+    try:
+        return C.build_cameras(set_name, actors, specs, shake=shake)
+    finally:
+        for m in off:
+            m.show_viewport = True
 
 
 def emis_mat(name, color, strength=5.0):
@@ -238,3 +268,180 @@ def world_point(obj, local=(0, 0, 0)):
 def bone_point(a, bone, offset=(0, 0, 0)):
     bpy.context.view_layer.update()
     return a.rig.matrix_world @ a.rig.pose.bones[bone].head + Vector(offset)
+
+
+def ph_mat(aid, scale=1.0, res='2k', tint=None, disp=False):
+    """A Poly Haven texture material, re-mapped to object-space box projection (boxes need no UVs) with `scale`
+    repeats per metre. tint multiplies the base colour."""
+    m = bpy.data.materials.get(f'{aid}_box')
+    if m:
+        return m
+    p = os.path.join(PH, aid, f'{aid}_{res}.blend')
+    with bpy.data.libraries.load(p, link=False) as (src, dst):
+        dst.materials = list(src.materials)
+    m = dst.materials[0]
+    m.name = f'{aid}_box'
+    nt = m.node_tree
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping')
+    mp.inputs['Scale'].default_value = (scale, scale, scale)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    for n in nt.nodes:
+        if n.bl_idname == 'ShaderNodeTexImage':
+            n.projection = 'BOX'
+            n.projection_blend = 0.25
+            nt.links.new(mp.outputs['Vector'], n.inputs['Vector'])
+    if not disp:
+        out = next(n for n in nt.nodes if n.bl_idname == 'ShaderNodeOutputMaterial')
+        for l in list(out.inputs['Displacement'].links):
+            nt.links.remove(l)
+    if tint:
+        b = next(n for n in nt.nodes if n.bl_idname == 'ShaderNodeBsdfPrincipled')
+        src = b.inputs['Base Color'].links[0].from_socket if b.inputs['Base Color'].links else None
+        if src:
+            mu = nt.nodes.new('ShaderNodeMix')
+            mu.data_type = 'RGBA'
+            mu.blend_type = 'MULTIPLY'
+            mu.inputs['Factor'].default_value = 1.0
+            mu.inputs['B'].default_value = (*tint, 1)
+            nt.links.new(src, mu.inputs['A'])
+            nt.links.new(mu.outputs['Result'], b.inputs['Base Color'])
+    return m
+
+
+def birds(n, centre, radius, f0, f1, seed=5, height=0.0, speed=0.35, size=0.35, drift=(0, 0, 0), name='bird'):
+    """A small flock: each bird a body and two flapping wings on a wheeling path (circles with noise). size = span."""
+    import random
+    rnd = random.Random(seed)
+    m = bpy.data.materials.get('bird_dark') or pbr('bird_dark', (0.02, 0.02, 0.02), 0.6)
+    out = []
+    for i in range(n):
+        root = C.link(bpy.data.objects.new(f'{name}{i}', None))
+        b = C.sphere(f'{name}{i}_body', size * 0.09, (0, 0, 0), m, seg=8)
+        b.scale = (2.6, 1, 1)
+        b.parent = root
+        wings = []
+        for s in (1, -1):
+            me = bpy.data.meshes.new(f'{name}_wing')
+            me.from_pydata([(0.06 * size, 0, 0), (-0.08 * size, 0, 0), (-0.14 * size, s * 0.5 * size, 0),
+                            (0.0, s * 0.42 * size, 0)], [], [(0, 1, 2, 3)])
+            w = C.link(bpy.data.objects.new(f'{name}{i}_wing', me))
+            me.materials.append(m)
+            w.parent = root
+            wings.append((w, s))
+        r = radius * rnd.uniform(0.4, 1.0)
+        ph0 = rnd.uniform(0, 2 * math.pi)
+        om = speed * rnd.uniform(0.7, 1.3) * (1 if rnd.random() < 0.8 else -1)
+        hz = rnd.uniform(0, 1.5) + height
+        flap = rnd.uniform(2.4, 3.4)
+        for f in range(f0, f1 + 1, 2):
+            t = (f - f0) / FPS
+            a = ph0 + om * t
+            p = Vector(centre) + Vector((r * math.cos(a), r * math.sin(a), hz + 0.6 * math.sin(t * 0.7 + i))) + Vector(drift) * t
+            root.location = p
+            root.rotation_euler = (math.radians(15 * math.sin(t * 1.3 + i)), 0, a + (math.pi / 2 if om > 0 else -math.pi / 2))
+            root.keyframe_insert('location', frame=f)
+            root.keyframe_insert('rotation_euler', frame=f)
+            glide = math.sin(t * 0.9 + i) > 0.4
+            for w, s in wings:
+                w.rotation_euler = (s * math.radians(8 if glide else 38 * math.sin(t * flap * 2 * math.pi)), 0, 0)
+                w.keyframe_insert('rotation_euler', frame=f)
+        out.append(root)
+    return out
+
+
+def palm(name, base, height=9.0, lean=(0.6, 0.2), fronds=18, seed=1, mat_trunk=None, mat_leaf=None):
+    """A fan of fronds on a ringed, leaning trunk. Returns (root, crown point, frond objects)."""
+    import random
+    import bmesh
+    rnd = random.Random(seed)
+    root = C.link(bpy.data.objects.new(name, None))
+    root.location = base
+    trunk = mat_trunk or bpy.data.materials.get('palm_trunk') or pbr('palm_trunk', (0.20, 0.17, 0.14), 0.9, noise=0.3,
+                                                                     noise_scale=30, bump=0.5)
+    leaf = mat_leaf or bpy.data.materials.get('palm_leaf') or pbr('palm_leaf', (0.05, 0.09, 0.03), 0.6)
+    bm = bmesh.new()
+    seg, rings = 12, 40
+    pts = []
+    for i in range(rings + 1):
+        u = i / rings
+        sp = Vector((lean[0] * u * u * height * 0.12, lean[1] * u * u * height * 0.12, u * height))
+        pts.append(sp)
+    vs = []
+    for i, sp in enumerate(pts):
+        u = i / rings
+        r = 0.22 * (1 - 0.35 * u) * (1.0 + 0.06 * (i % 2)) + (0.12 * (1 - u * 8) if u < 0.12 else 0)
+        ring = [bm.verts.new(sp + Vector((r * math.cos(2 * math.pi * j / seg), r * math.sin(2 * math.pi * j / seg), 0)))
+                for j in range(seg)]
+        vs.append(ring)
+    for a, b in zip(vs, vs[1:]):
+        for j in range(seg):
+            k = (j + 1) % seg
+            bm.faces.new((a[j], a[k], b[k], b[j]))
+    me = bpy.data.meshes.new(name + '_trunk')
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    t = C.link(bpy.data.objects.new(name + '_trunk', me))
+    me.materials.append(trunk)
+    t.parent = root
+    crown = pts[-1]
+    frs = []
+    for k in range(fronds):
+        az = 2 * math.pi * k / fronds + rnd.uniform(-0.15, 0.15)
+        up = rnd.uniform(-0.15, 0.75) if k % 3 else rnd.uniform(-0.6, 0.1)
+        L = rnd.uniform(2.6, 3.4)
+        bm = bmesh.new()
+        n = 22
+        spine = []
+        for i in range(n + 1):
+            u = i / n
+            el = up - 1.6 * u * u          # arcs up then droops
+            d = Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)))
+            spine.append(d)
+        p = Vector((0, 0, 0))
+        sp_pts = [p.copy()]
+        for i in range(1, n + 1):
+            p = p + spine[i] * (L / n)
+            sp_pts.append(p.copy())
+        side = Vector((-math.sin(az), math.cos(az), 0))
+        for i in range(1, n):
+            u = i / n
+            lw = 0.55 * math.sin(math.pi * min(1, u * 1.1)) + 0.05
+            for s in (1, -1):
+                droop = Vector((0, 0, -0.25 * lw))
+                a0 = bm.verts.new(sp_pts[i])
+                a1 = bm.verts.new(sp_pts[i] + side * s * lw + droop + spine[i] * 0.18)
+                a2 = bm.verts.new(sp_pts[i] + side * s * lw * 0.92 + droop + spine[i] * 0.26)
+                a3 = bm.verts.new(sp_pts[i] + spine[i] * 0.05)
+                bm.faces.new((a0, a1, a2, a3))
+        for i in range(n):
+            a = bm.verts.new(sp_pts[i] + Vector((0, 0, 0.02)))
+            b = bm.verts.new(sp_pts[i + 1] + Vector((0, 0, 0.02)))
+            c = bm.verts.new(sp_pts[i + 1] - Vector((0, 0, 0.02)))
+            d = bm.verts.new(sp_pts[i] - Vector((0, 0, 0.02)))
+            bm.faces.new((a, b, c, d))
+        me = bpy.data.meshes.new(name + '_frond')
+        bm.to_mesh(me)
+        bm.free()
+        fo = C.link(bpy.data.objects.new(name + '_frond', me))
+        me.materials.append(leaf)
+        fo.parent = root
+        fo.location = crown
+        frs.append(fo)
+    return root, Vector(base) + crown, frs
+
+
+def sway(objs, f0, f1, amp=4.0, period=3.0, seed=0, step=3):
+    """Wind: rock fronds about their attachment (keyed)."""
+    import random
+    rnd = random.Random(seed)
+    for o in objs:
+        ph0 = rnd.uniform(0, 6.3)
+        base = o.rotation_euler.copy()
+        for f in range(f0, f1 + 1, step):
+            t = f / FPS
+            o.rotation_euler = (base.x + math.radians(amp * math.sin(t * 2 * math.pi / period + ph0)),
+                                base.y + math.radians(amp * 0.6 * math.sin(t * 2 * math.pi / (period * 1.3) + ph0 * 2)), base.z)
+            o.keyframe_insert('rotation_euler', frame=f)

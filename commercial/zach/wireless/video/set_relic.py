@@ -35,6 +35,26 @@ def crystal_glow(mat):
     return b.inputs['Emission Strength']
 
 
+def _verts(o):
+    dg = bpy.context.evaluated_depsgraph_get()
+    e = o.evaluated_get(dg)
+    me = e.to_mesh()
+    pts = [e.matrix_world @ v.co for v in me.vertices]
+    e.to_mesh_clear()
+    return pts
+
+
+def centroid(o):
+    if o.type != 'MESH':
+        return o.matrix_world.translation.copy()
+    pts = _verts(o)
+    return sum(pts, Vector()) / max(1, len(pts))
+
+
+def nearest_vert(o, p):
+    return min(_verts(o), key=lambda v: (v - p).length)
+
+
 def bust_points(b):
     bpy.context.view_layer.update()
     rig = b['rig']
@@ -42,10 +62,10 @@ def bust_points(b):
     P = {}
     P['bust_face'] = Vector((0, -0.09, 1.66))
     P['bust_lips'] = Vector((0, -0.112, 1.60))
-    P['bust_chip'] = b['chip'].matrix_world.translation.copy()
-    P['bust_pendant'] = b['pendant'].matrix_world.translation.copy() + Vector((0, 0, 0.005))
-    P['bust_chain'] = Vector((0.0, -0.11, 1.45))
-    P['bust_chain1'] = Vector((-0.06, -0.08, 1.48))
+    P['bust_chip'] = centroid(b['chip'])
+    P['bust_pendant'] = centroid(b['pendant']) + Vector((0, 0, 0.005))
+    P['bust_chain'] = nearest_vert(b['chain'], Vector((0.07, -0.13, 1.46)))
+    P['bust_chain1'] = nearest_vert(b['chain'], Vector((-0.07, -0.13, 1.46)))
     P['bust_cheek'] = next(e for e, r in b['spots'] if e.name.endswith('cheek')).location.copy()
     P['bust_shoulder'] = next(e for e, r in b['spots'] if e.name.endswith('shoulder')).location.copy()
     cams = {
@@ -86,7 +106,7 @@ def build():
     top = bpy.data.objects['relic_top']
     # a hard sweep light for glints
     sw = bpy.data.lights.new('relic_sweep', 'SPOT')
-    sw.energy, sw.spot_size, sw.spot_blend, sw.shadow_soft_size = 0.0, math.radians(18), 0.4, 0.02
+    sw.energy, sw.spot_size, sw.spot_blend, sw.shadow_soft_size = 0.0, math.radians(14), 0.8, 0.02
     swo = C.link(bpy.data.objects.new('relic_sweep', sw))
     base = {o.name: o.data.energy for o in lights}
     warm = (1.0, 0.78, 0.5)
@@ -136,7 +156,7 @@ def build():
                 swo.rotation_euler = (Vector((0, -0.05, 1.62)) - Vector((x, -1.6, 2.2))).to_track_quat('-Z', 'Y').to_euler()
                 swo.keyframe_insert('location', frame=f)
                 swo.keyframe_insert('rotation_euler', frame=f)
-            sw.energy = 900.0
+            sw.energy = 420.0
         else:
             sw.energy = 0.0
         sw.keyframe_insert('energy', frame=f0)

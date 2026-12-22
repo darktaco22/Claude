@@ -14,10 +14,11 @@ sc.render.resolution_percentage = pct
 sc.cycles.samples = spp
 mk = sorted(sc.timeline_markers, key=lambda m: m.frame)
 frames = [int(x) for x in sc['frames'].split()]
-for m in mk:
+for i, m in enumerate(mk):
     if only and m.name not in only:
         continue
-    fr = [f for f in frames if f >= m.frame]
+    nxt = mk[i + 1].frame if i + 1 < len(mk) else 10 ** 9
+    fr = [f for f in frames if m.frame <= f < nxt]
     end = m.frame
     for f in fr:
         if f - end > 1:
