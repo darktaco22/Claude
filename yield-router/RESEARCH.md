@@ -7329,7 +7329,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   missed linkable, 0 new false links. KEPT. Members still need every rug / safety check and the GATE. Review 12-24.
 - Trader restarted 23:05 ($947.40). No trades since NIO 17:47.
 
-## 12-22 cycle 00:33 (00:41 written): posts about pump.fun's company count as pump.fun posts
+## 12-22 cycle 00:33 (00:39 written): posts about pump.fun's company count as pump.fun posts
 - Trades since 21:33: none (NIO open since 12-21 17:47: main at about -0.1%; test account $558 -> $543.60). Short-term $946.91 (since reset
   -$53.09). Test account $1,102.03 (+10.2%). Operator's 5-min farm: cash 20:41 -> PUMP-SOL LP + SOL short 00:06 (first entry since NVDA).
 - Status (23:33 run): operator $835.87 (-8.24/day; parked $21.09; SOL zone short 65.21 -> 57.96, target 49.85), carry $1,081.31 (+4.08/day),
