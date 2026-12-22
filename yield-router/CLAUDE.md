@@ -226,6 +226,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Lab 12-21 20:03: a wave newly added to RUNNER_WAVES seeds itself once from missed_runners.jsonl (its 24h window), so the runners that made it a wave count (the Solana Classic wave had 0 records and never turned on; no hand backfill needed any more).
   Cycle 12-21 21:33: the Solana Classic wave also takes launch posts by @YokaiCapital, the chain's launch account (Pump Classic +104% missed).
   Lab 12-21 23:03: seventh wave 'Classic relaunch wave' (Pepe Classic, dogwifhat classic, Pump Classic copies: old names relaunched as '<name> Classic'; matched on the coin's name only, Ethereum Classic out).
+  Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
 - Founder posts (lab 12-14 20:03): live_paper.FOUNDER_X (@a1lon9, @Pumpfun, @toly ...): a runner's launch post by or quoting one is its story at any
   view count (shadow-only 'links @' like viral own posts). HOLY AURA / Pick Your Lane / start calling ran off @a1lon9 posts of 2-12k views.
   Cycle 12-15 00:33: posts by NEWS_X news accounts (@Polymarket, @Kalshi ...) or 1M+ follower accounts count the same way (HOUSE, soluna).

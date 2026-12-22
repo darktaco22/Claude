@@ -864,8 +864,13 @@ def own_post_story(S, m, t):
         # 'BREAKING: U.S. home ...', 12k views) and soluna +1,123% (@Polymarket 'Solana now projected to plummet below $50') ran within
         # the hour; earlier CLOUDFLARE, PJN-1 (@Polymarket), Take the Ł (@litecoin). The viral watch only shadows them (big_post, <= 6h).
         hd = lambda x: re.sub(r'^@', '', str(x.get('author') or '')).lower()
+        # cycle 12-22 00:33: a post about pump.fun's own company counts like a pump.fun post: Pilly +2,022% / +1,793% / +1,295% (00:04-
+        # 00:15, three coins, all missed) ran on @villainonchain's 1.5k-view 'BATON CORPORATION REGISTERED A TRADEMARK CHARACTER DESIGN ...
+        # CALLED PILLY? Pumpfun is registered as Baton Corporation LTD in the UK'. 2 of 3,351 cached posts name Baton Corporation, both
+        # about Pilly; the bare word 'pump.fun' (246 posts, most just 'launched on pump.fun') stays out.
         founder = lambda x: FOUNDER_X.get(hd(x)) or ('news account' if hd(x) in NEWS_X else None) \
-            or ('1M+ followers' if (x.get('followers') or 0) >= VIRAL['big_followers'] else None)
+            or ('1M+ followers' if (x.get('followers') or 0) >= VIRAL['big_followers'] else None) \
+            or ("about pump.fun's company Baton Corporation" if re.search(r'\bbaton\s+corp', str(x.get('text') or ''), re.I) else None)
         if w and not viral(w) and not founder(w) and w.get('quote_url'):
             # lab 12-14 17:03: a small launch post that QUOTES a viral post is about that post: 'Steve Coin' +3,759% (fees paid to
             # @stevewilldoit) quoted his 2.0M-view 'taking investments in stevewilldoit llc'; DAREKATO +2,367% quoted @penguin_expo's
