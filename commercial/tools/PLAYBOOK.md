@@ -466,3 +466,22 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   For any shot with a dark-clothed or dark-haired figure, check mean luminance and look at the still at full size.
 - **Camera aim is a constraint:** cine cameras aim through a constraint on a target, so a test that only rotates the
   camera object changes nothing. Test framing by changing the spec (`look_at`, `cam_at`) and rebuilding.
+
+## "Wireless Drip" music video (`commercial/zach/wireless/video/`)
+- Rocketbox rigs have their origin at the pelvis: `T(-rig.location) @ matrix_world @ v.co` is not floor-based. For
+  rest-pose coordinates evaluate with `pose_position='REST'` and subtract the floor minimum (`drip.rest_pose`).
+- Clothing as a shell copied from the body: subdivide inside the shell (cuts=2) before deleting faces, so hems follow
+  the weight boundary smoothly instead of the body's coarse polygons; clear custom split normals and the
+  sharp/crease attributes on the copy, then subsurf → displace (vertex group) → smooth → solidify.
+- Camera placement steps every frame of every shot: heavy modifiers (subsurf/displace/solidify on clothes) make a
+  1000-frame set take 50+ minutes. Turn their `show_viewport` off while building (`wkit.lighten`), back on before save.
+- Animatic stills: take a shot's last frame from the next marker; contiguous shots otherwise merge into one range.
+- Objects built from world-space bmesh have their origin at 0: aim cameras at the geometry centroid, not
+  `matrix_world.translation`.
+- HDRI sun placement: the Mapping Z rotation that puts a sun at plate u into +Y is `90 - (u - 0.5) * 360` degrees
+  (checked against renders of venice_sunset / red_hill_curve). Strong low suns from 8k Poly Haven plates
+  (venice_sunset, sunset_fairway, red_hill_curve, golden_gate_hills) give photoreal backdrops that carry a modest
+  avatar; build only what is near the lens.
+- Grade per shot, not per frame: measure p2/p50/p98 on three frames of the shot and map them toward the chapter
+  target (75 %), with the curve slope capped (flat backdrops band when stretched). Reference targets measured on
+  the user's references are in the treatment.
