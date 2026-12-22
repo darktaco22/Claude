@@ -1099,7 +1099,7 @@ def runner_sweep(S):
     SM = {m: v for m, v in _sweep_ok(S).items() if t0 - v['t'] < SWEEP['keep_h'] * 3600}
     old = {m: v for m, v in (S.get('sweep_old') or {}).items() if t0 - v.get('lt', v['t']) < SWEEP['keep_h'] * 3600 and m not in SM}
     ranks = {x['topic']: i + 1 for i, x in enumerate(S.get('topic_scores') or [])}
-    st = S.get('fast_stems') or {}; found = []; unl = []; wave_rows = []
+    st = S.get('fast_stems') or {}; found = []; unl = []; wave_rows = []; own_rows = []
     for m, t in toks.items():
         _guard_tick()
         s6, s1 = (t.get('stats6h') or {}).get('priceChange') or 0, (t.get('stats1h') or {}).get('priceChange') or 0
@@ -1117,6 +1117,7 @@ def runner_sweep(S):
             SM[m] = dict(o, t=t0, lt=o.get('lt', o['t'])); old.pop(m, None)
             found.append(f"{sym} +{s6:.0f}% 6h ({o['why'][:60]}; kept from {time.strftime('%H:%M', time.gmtime(SM[m]['lt']))})")
             if not o.get('viral_own'): _sweep_lead(S, sym, name, s6, o['topic'])
+            else: own_rows.append(dict(mint=m, sym=sym, name=name, c6=round(s6), mcap=round(t.get('mcap') or 0)))
             continue
         topic = theme_of(name, sym, st) if st else None; why = None
         if topic: why = f"named after trending topic '{topic}'"
@@ -1157,6 +1158,7 @@ def runner_sweep(S):
             if why.startswith('links @'): SM[m]['viral_own'] = True   # audit 12-09 19:48: the viral watch's own finds stay shadow-only
             found.append(f"{sym} +{s6:.0f}% 6h ({why[:70]})")
             if not SM[m].get('viral_own'): _sweep_lead(S, sym, name, s6, topic)
+            else: own_rows.append(row)
         else: unl.append((m, t, row))
     # meaning-based link for the rest (12-02 lab: SlopCoin / AGI -> AI wave, STONKMAS -> christmas; 7 of 54 unexplained
     # runners, controls all defensible). The model call runs on a thread (up to a minute) so 30 s stops are never delayed;
@@ -1201,13 +1203,23 @@ def runner_sweep(S):
     # replay caught). Linked coins go through every normal check (rising, net buyers, safety, dip entry, FRESH).
     CU = S.setdefault('cotd_unlinked', {})
     for k in [k for k, v in CU.items() if t0 - v['t'] > 48 * 3600]: del CU[k]
-    for row in late_miss:
+    # cycle 12-22 03:33: a runner linked ONLY by its own launch post (viral_own, shadow-only) never became a coin of the day of any kind,
+    # so it was treated worse than a runner with no link at all: Pilly ran +10,788% to $624k on a 'Baton Corporation' post (linked 02:14),
+    # then a second Pilly (+2,219%) and 'fun' (+1,571%, launch post 'Pilly just went 1m ... everything pump related') were missed. It now
+    # becomes a no-story linker topic on the same terms. Linker A/B (2 draws): runners 0, 0 -> 2, 1 of 2; 40 top-traded controls 12, 12 ->
+    # 11, 12, none linked to 'pilly'. Everyday words and big tickers never lead from this path ('cooked', 'HOLD', 'Dream', 'SOLANA').
+    try:
+        import narrative_scan as _N; from theme_linker import TICKER_WORDS as _TW; _cw = _N.COMMON | _N.STOP | STOP4 | _TW
+    except Exception: _cw = set()
+    own_rows = [r for r in own_rows if (lambda w: w and w not in _cw and re.sub(r'[0-9]+$', '', w) not in _cw)(re.sub(r'[^a-z0-9]', '', (r.get('name') or '').lower()))]
+    for row in late_miss + own_rows:
         nm = re.sub(r'\s+', ' ', (row.get('name') or '').strip().lower())
         if (row.get('c6') or 0) >= 300 and 250_000 <= (row.get('mcap') or 0) <= 5_000_000 and len(re.sub(r'[^a-z]', '', nm)) >= 4 \
                 and not COTD_FAKE.search(nm) and not SLUR.search(f"{row.get('sym') or ''} {nm}") and nm not in CU and nm not in (S.get('leaders') or {}):
             CU[nm] = dict(t=t0, mint=row['mint'], topic=nm, sources=['coin of the day'],
                           example=f"${row['sym']} ({row.get('name')}) ran +{row['c6']:.0f}% in 6h to ${row['mcap'] / 1e3:,.0f}k mcap")
-            event(S, f"coin of the day (no story): '{nm}' ({row['sym']} +{row['c6']:.0f}% 6h, ${row['mcap'] / 1e3:,.0f}k) is a linker topic for 48h")
+            kind = 'its own post' if row in own_rows else 'no story'
+            event(S, f"coin of the day ({kind}): '{nm}' ({row['sym']} +{row['c6']:.0f}% 6h, ${row['mcap'] / 1e3:,.0f}k) is a linker topic for 48h")
     TF_ = S.setdefault('topic_first', {})   # audit 12-14 10:48: these topics had no first-seen time, so FRESH (no buy once a topic is
     for v in CU.values(): TF_.setdefault(v['topic'], v['t'])   # 6h old) read them as 'unknown age' and allowed buys for all 48h
     cu = [dict(topic=v['topic'], sources=v['sources'], example=v['example']) for v in CU.values()]

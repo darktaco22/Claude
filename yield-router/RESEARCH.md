@@ -7393,3 +7393,14 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   12-02 it matches 7 runners, about one a day; in the last 24h only ZOL (2 mints) and CRIME are real, and GROKAMI matched on a Monero
   donation address (false). Too thin for a wave.
 - Trader restarted 02:06 ($946.81). No trades since NIO 17:47. Tracker: watchdog dispatched 02:04, success.
+
+## 12-22 cycle 03:33 (03:44 written): runners linked only by their own post become linker topics
+- Trades: none since NIO (open 12-21 17:47, test account stake $558 -> $559.63). Short-term $946.71 (-$53.29 since the reset); test account $1,118.06.
+- Long-term: operator $839.59 (-7.99/day; today -$0.37 so far), 5-min farm in PUMP-SOL + SOL short (PUMP-SOL trading 2.8x its 24h pace, so it sits in the hot pool), fee farm ANT-SOL / WBTC-SOL. Carry book $1,081.59 (+4.06/day). Experiments per day: unhedged +13.24, trend_lp +12.20, unhedged_multi +9.46, fast_switch +6.38, unhedged_park +3.96, spread3 +3.21. Coin books $2,144.90 (+4.57/day). SOL allocator $1,004.05 vs live SOL $743.55. No Berkshire position (attention LP BRK.Bx out since earlier, no BRK pool held).
+- Crowd phases unchanged: birth 36 trades 42% won -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18.
+- Segments: the four rules in plan.json (micro pullback 10%, small / mid / large 20% under the peak) all still QUALIFY; no change.
+- Fast replay today: theme gate +$41.99 vs no gate +$80.91 ($50 each).
+- Missed since 00:33: 28 unique. Biggest: a second Pilly +2,219% ($39k), TOLCASH 'Toly Cash' +1,948% ($842k, no profile, now a no-story linker topic), OBLIT +1,837% (linked at 03:07 to the AI wave), fun +1,571%, LANA (fixed at 02:03), Tumi +1,095%, IShowSpeed +984% (55 articles in 72h but no single story: Japan trip, bullet-train sneaker, maid cafes; the strict one-word rule says no, as for MrBeast).
+- Cause found: a runner linked only by its own launch post (viral_own) never became a coin of the day of any kind, so it was treated worse than an unlinked one. Pilly ran +10,788% to $624k on the Baton Corporation post (linked 02:14, no topic); a second Pilly and 'fun' ('Pilly just went 1m ... everything pump related') were then missed.
+- Fix: such runners (+300% 6h, $250k-$5M) become no-story linker topics for 48h; everyday words (hold, dream, rock, fun, solana ...) and big tickers never lead from this path. Linker A/B, 2 draws: runners 0, 0 -> 2, 1 of 2; 40 top-traded controls 12, 12 -> 11, 12, none linked to 'pilly'. 8 days of sampled sweep state: Pilly is the only own-post runner with a missed same-name copy after it. Trader restarted 03:42 ($947.64). Review 12-25.
+- Queued for the lab: SOLCASH 'Solana Cash' linked to 'solc' by prefix and 'Toly Cash' ran too: check a 'Solana fork names' pattern (Classic, Cash) against prefix links.
