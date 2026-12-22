@@ -98,3 +98,5 @@ Re-run collect.sh once all workers are done (`cp -n` keeps the frames already co
 **00:22 UTC:** r4 done. Remaining: r3 (shop:1/2, 195/248), r10 (street:4/7, 140/232), r11 (street:5/7, 107/232), r12 (street:6/7, 54/232)
 plus local street:12/14 (80/116). Next local job: `NOPUSH=1 ./render_worker.sh street:20/28` (last quarter of street:5/7); archive
 r11 once its branch covers street:17/28..19/28, and r12 once it covers street:11/14.
+**01:59 UTC:** all 2948 frames + masks in `$ZW/rvw/frames` (local renders covered the tails of street 4/5/6). r10-r12 archived.
+Final post running: `python3 post_rv.py /root/zach_work/rvw/frames /root/zach_work/rvw/DeadManRollin_final.mp4 --jobs 4`.
