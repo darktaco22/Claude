@@ -20,7 +20,14 @@ import edl
 import gt_car
 
 SET = 'house'
-ROT = float(os.environ.get('HOUSE_ROT', 250.9))
+SUN_AZ = -75.0          # sun bearing from +Y (negative = toward -X): hard side light on Zach, clear of the house shadow
+ROT = float(os.environ.get('HOUSE_ROT', 250.9 + SUN_AZ))   # red_hill_curve: 250.9 puts its sun at +Y (probe-checked)
+SUN_EL = 34.0
+
+
+def sun_dir():
+    a, e = math.radians(SUN_AZ), math.radians(SUN_EL)
+    return Vector((math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)))
 SKY_ROT = 234.1
 CAR_PARK = (1.6, -9.0, -90)
 ZDRIVE = (-0.6, -8.6, 160)
@@ -178,7 +185,16 @@ def house(conc, floor, glass, black):
     B('rail_cap', (17, 0.06, 0.05), (0, 8.4, 1.06), black)
     # a concrete garden wall on the west, raking to the sun (palm shadows)
     w = B('garden_wall', (9.0, 0.35, 3.2), (-15.0, 3.0, 1.6), conc)
-    w.rotation_euler = (0, 0, math.radians(-28))
+    w.rotation_euler = (0, 0, math.radians(-SUN_AZ - 8))     # its face turned to the sun
+
+
+def _wall_palm(along, out):
+    """A palm planted `out` metres in front of the garden wall's sunny face, `along` metres along it."""
+    r = math.radians(-SUN_AZ - 8)
+    n = Vector((-math.sin(r), math.cos(r), 0))
+    t = Vector((math.cos(r), math.sin(r), 0))
+    p = Vector((-15.0, 3.0, 0)) + n * out + t * along
+    return (p.x, p.y, 0)
 
 
 def interior(floor, black):
@@ -309,7 +325,7 @@ def build():
     palms, fronds = {}, []
     for k, (p, h, ln) in enumerate((((5.2, -6.0, 0), 9.5, (0.5, -0.3)), ((5.4, -13.0, 0), 8.2, (0.3, 0.4)),
                                     ((-4.6, -11.5, 0), 10.5, (-0.6, 0.2)), ((-4.8, -18.0, 0), 8.8, (-0.3, -0.5)),
-                                    ((-16.5, 6.5, 0), 9.0, (0.4, 0.3)), ((-13.2, 7.6, 0), 7.4, (-0.2, 0.6)))):
+                                    (_wall_palm(-1.8, 3.4), 9.0, (0.4, 0.3)), (_wall_palm(1.6, 4.4), 7.4, (-0.2, 0.6)))):
         root, crown, frs = K.palm(f'palm{k}', p, h, ln, seed=k + 3)
         palms[k] = crown
         fronds += frs
@@ -378,10 +394,12 @@ def build():
         if 'palm_sway' in act or 'bird' in act or 'birds' in act or True:
             pass
         if 'bird' in act:      # one bird crosses the sun disc (m22) or the palms (x11)
-            sd = Vector((0, math.cos(math.radians(34)), math.sin(math.radians(34))))
+            sd = sun_dir()
             mid = Vector((0, 7.6, 1.0)) + sd * 25 if s['id'] == 'm22' else Vector((4.0, -6.0, 10.5))
             dur = (f1 - f0) / 24
-            K.birds(1, mid + Vector((12, 0, -0.75)), 0.3, f0, f1, seed=f0, drift=(-24 / max(0.5, dur), 0, 0),
+            side = Vector((sd.y, -sd.x, 0)).normalized()
+            K.birds(1, mid + side * 12 + Vector((0, 0, -0.75)), 0.3, f0, f1, seed=f0,
+                    drift=tuple(-side * 24 / max(0.5, dur)),
                     size=0.7, name=f'bird_{s["id"]}', speed=0.0)
         if 'birds' in act:
             K.birds(9, (0, 24, 14), 9.0, f0, f1, seed=f0, size=0.55, name=f'flock_{s["id"]}')
@@ -396,7 +414,7 @@ def build():
                 for k in fc.keyframe_points:
                     k.interpolation = 'CONSTANT'
 
-    sun = Vector((0, math.cos(math.radians(34)), math.sin(math.radians(34))))
+    sun = sun_dir()
 
     def points(s):
         sc.frame_set(s['f0'])

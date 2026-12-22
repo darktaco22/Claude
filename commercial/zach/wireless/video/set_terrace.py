@@ -372,10 +372,16 @@ def tablet(a):
     out = nt.nodes['Material Output']
     sel = nt.nodes.new('ShaderNodeValue')
     sel.name = 'screen_sel'
+    uvc = nt.nodes.new('ShaderNodeTexCoord')
+    flip = nt.nodes.new('ShaderNodeMapping')        # the plane is seen from its back: mirror u so text reads
+    flip.inputs['Location'].default_value = (1, 0, 0)
+    flip.inputs['Scale'].default_value = (-1, 1, 1)
+    nt.links.new(uvc.outputs['UV'], flip.inputs['Vector'])
     last = None
     for i, nm in enumerate(('home', 'live', 'texts', 'call')):
         im = nt.nodes.new('ShaderNodeTexImage')
         im.image = bpy.data.images.load(os.path.join(K.HERE, 'assets', f'tab_{nm}.png'), check_existing=True)
+        nt.links.new(flip.outputs['Vector'], im.inputs['Vector'])
         if last is None:
             last = im.outputs['Color']
             continue
@@ -576,8 +582,8 @@ def build():
         P['pend_cam1'] = P['pendant'] + local(a, (-0.03, -0.26, 0.02))
         P['chain_cam'] = P['chain'] + local(a, (0.25, -0.42, 0.06))
         P['chain_cam1'] = P['chain'] + local(a, (0.15, -0.36, 0.04))
-        P['wrist_cam'] = P['wrist'] + local(a, (0.22, -0.18, 0.12))
-        P['wrist_cam1'] = P['wrist'] + local(a, (0.16, -0.2, 0.10))
+        P['wrist_cam'] = P['wrist'] + local(a, (0.12, -0.14, 0.22))
+        P['wrist_cam1'] = P['wrist'] + local(a, (0.06, -0.17, 0.20))
         P['wheel_cam'] = P['wheel'] + local(a, (0.75, -0.5, 0.05))
         P['wheel_cam1'] = P['wheel'] + local(a, (0.7, -0.15, 0.08))
         if s['id'] in ROLL:   # the chair moves: aim at the wheel through the shot's motion
@@ -594,11 +600,12 @@ def build():
         P['door_cam'] = Vector((-2.0, -9.6, 1.4))
         P['door_cam1'] = Vector((-2.0, -9.0, 1.35))
         P['fire'] = Vector((2.3, 0.7, 0.55))
-        P['fire_cam'] = Vector((1.75, 0.0, 0.75))
+        P['fire'] = Vector((2.3, 0.7, 0.45))
+        P['fire_cam'] = P['fire'] + Vector((-0.95, -1.35, 0.32))      # far enough that the bowl and flames fit
         P['pend_fire_cam'] = P['pendant'] + (P['pendant'] - Vector((2.3, 0.7, 0.6))).normalized() * -0.0 + local(a, (0.08, -0.28, 0.02))
         P['coin'] = Vector((-0.86, 0.06, 0.64))
         P['coin_cam'] = Vector((-0.70, -0.20, 0.70))
-        P['coin_cam2'] = Vector((-1.1, 0.42, 0.72))
+        P['coin_cam2'] = Vector((-1.30, -0.22, 0.70))   # coin in the foreground, Zach behind it (rack)
         P['bird_cam'] = hd + Vector((0.1, 0.4, 5.5))
         P['bird_cam1'] = hd + Vector((0.1, 0.4, 7.5))
         return P

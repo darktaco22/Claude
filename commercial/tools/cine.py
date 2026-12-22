@@ -48,7 +48,7 @@ def eye_point(name, feet, heading, height=1.7):
     h = math.radians(heading)
     fwd = EYE_FWD.get(name, 0.0)
     return Vector(feet) + Vector((math.sin(h) * fwd, math.cos(h) * fwd, EYES.get(name, 0.92 * height)))
-THIRDS = {'left': (-1 / 3, 1 / 3), 'right': (1 / 3, 1 / 3), 'center': (0.0, 1 / 3), 'low_left': (-1 / 3, 0.0),
+THIRDS = {'left': (-1 / 3, 1 / 3), 'right': (1 / 3, 1 / 3), 'center': (0.0, 1 / 3), 'middle': (0.0, 0.0), 'low_left': (-1 / 3, 0.0),
           'low_right': (1 / 3, 0.0)}
 
 
