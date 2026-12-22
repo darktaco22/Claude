@@ -100,3 +100,10 @@ plus local street:12/14 (80/116). Next local job: `NOPUSH=1 ./render_worker.sh s
 r11 once its branch covers street:17/28..19/28, and r12 once it covers street:11/14.
 **01:59 UTC:** all 2948 frames + masks in `$ZW/rvw/frames` (local renders covered the tails of street 4/5/6). r10-r12 archived.
 Final post running: `python3 post_rv.py /root/zach_work/rvw/frames /root/zach_work/rvw/DeadManRollin_final.mp4 --jobs 4`.
+
+**DELIVERED 03:20 UTC 2026-12-22:** `$ZW/rvw/DeadManRollin_final.mp4` (2:02.8, 720x1280, 24 fps, 2947 video frames: the audio
+ends 0.4 frame early, so -shortest drops the last black fade frame). Audio -15.9 LUFS integrated, true peak -2.7 dBFS,
+LRA 4.3 LU (measured, not listened). Final QC caught shot r2 (back seat, frames 2209-2250) too dark, with the driver invisible:
+restaged (rear-seat centre under the roof, 14 mm) and lit (cab_r2_* spots + fill keyed to r2) in rv_ride.py. That changes the
+version hash, so the 42 frames were rendered from the rebuilt set into `$ZW/rvw/fix_r2/` and spliced into `$ZW/rvw/frames`
+(scratch script render_range.py); all other frames are version 09a38b71a2. Every worker session is archived.
