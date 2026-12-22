@@ -77,7 +77,7 @@ Whole world watchin', every stream is a statement
 Came up out the bottom with no stairs in the basement
 Chair sittin' candy like I'm pullin' up a spaceship
 Ice on my neck and my wrist, it's so blatant
-They was countin' on the fall, now they mad they still waitin'
+Every hater told me no, now they sittin' there waitin'
 I don't lift a finger, still I'm movin' with greatness
 Brain on the computer, that's the B-C-I
 Talkin' through the screen, you would think I'm A-I
@@ -94,7 +94,7 @@ I just went a little far away
 
 [Verse 3: smooth rap, flowing, a little faster]
 They said I was gone, I was locked in the zone
-Text the gang with my brain, never touchin' my phone
+Hands never move, but I'm still on the phone
 Screen light at night, got a glow on my dome
 Take the chair to the stars, take the stars to the throne
 Mind on remote, I can feel it in my bones
