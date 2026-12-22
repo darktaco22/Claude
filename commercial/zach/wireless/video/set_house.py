@@ -462,9 +462,9 @@ def build():
         P['car_rear'] = R @ Vector((-2.32, 0.0, 0.70))
         ls = R.to_3x3().inverted() @ sun
         sy = 1.0 if ls.y > 0 else -1.0                 # pass on the sunny flank, high, raking light on the paint
-        P['car_rear'] = R @ Vector((-1.75, 0.45 * sy, 0.78))
-        P['car_cam0'] = R @ Vector((-3.0, 1.35 * sy, 1.30))
-        P['car_cam1'] = R @ Vector((-2.1, 1.55 * sy, 1.22))
+        P['car_rear'] = R @ Vector((-2.15, 0.15 * sy, 0.66))        # the tail bar and the rear haunch
+        P['car_cam0'] = R @ Vector((-3.75, 1.75 * sy, 1.05))
+        P['car_cam1'] = R @ Vector((-3.95, 0.85 * sy, 0.95))
         P['car_light'] = R @ Vector((2.12, -0.56, 0.56))
         P['car_cam2'] = R @ Vector((2.9, -1.1, 0.62))
         P['car_cam3'] = R @ Vector((2.85, -0.4, 0.60))
@@ -488,6 +488,20 @@ def build():
         P['wrist'] = centroid(bpy.data.objects['wd_bangle']) if 'wd_bangle' in bpy.data.objects else P['hands']
         P['wrist_cam'] = P['wrist'] + Vector((0.25, -0.25, 0.15))
         P['wrist_cam1'] = P['wrist'] + Vector((0.18, -0.28, 0.10))
+        # m19: the Cuban links in hard sun (the noir sleeve hides the bangle)
+        cub = bpy.data.objects['wd_cuban']
+        dg = bpy.context.evaluated_depsgraph_get()
+        e = cub.evaluated_get(dg)
+        me = e.to_mesh()
+        cp = [e.matrix_world @ v.co for v in me.vertices]
+        e.to_mesh_clear()
+        Rz = a.root.matrix_world.to_3x3()
+        fwd = (Rz @ Vector((0, -1, 0))).normalized()
+        low = sorted(cp, key=lambda p: p.z)[: max(1, len(cp) // 8)]
+        P['cuban'] = sum(low, Vector()) / len(low)
+        sx = Rz @ Vector((1, 0, 0))
+        P['cuban_cam'] = P['cuban'] + fwd * 0.30 + sx * 0.10 + Vector((0, 0, 0.05))
+        P['cuban_cam1'] = P['cuban'] + fwd * 0.30 - sx * 0.04 + Vector((0, 0, 0.07))
         return P
     sc.frame_set(1)
     return dict(actors={'zach': a}, points=points, shake=0.18)

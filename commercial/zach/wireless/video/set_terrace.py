@@ -588,6 +588,8 @@ def build():
         P['chain_side'] = sum(side, Vector()) / len(side)
         P['chain_side_cam'] = P['chain_side'] + local(a, (-0.10, -0.26, -0.07))
         P['chain_side_cam1'] = P['chain_side'] + local(a, (-0.04, -0.27, -0.05))
+        P['chain_low_cam'] = P['chain'] + local(a, (-0.20, -0.30, -0.12))   # v5: low, from his right, into the sun
+        P['chain_low_cam1'] = P['chain'] + local(a, (-0.14, -0.33, -0.10))
         P['chain_cam'] = P['chain'] + local(a, (0.25, -0.42, 0.06))
         P['chain_cam1'] = P['chain'] + local(a, (0.15, -0.36, 0.04))
         P['wrist_cam'] = P['wrist'] + local(a, (0.12, -0.14, 0.22))
