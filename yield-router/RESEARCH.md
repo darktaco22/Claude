@@ -7328,3 +7328,25 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   No 'classic' name ran in 2,390 missed runners from 12-02 to 12-20; none of the 40 non-runners in the false-link test has it. +4 of today's
   missed linkable, 0 new false links. KEPT. Members still need every rug / safety check and the GATE. Review 12-24.
 - Trader restarted 23:05 ($947.40). No trades since NIO 17:47.
+
+## 12-22 cycle 00:33 (00:41 written): posts about pump.fun's company count as pump.fun posts
+- Trades since 21:33: none (NIO open since 12-21 17:47: main at about -0.1%; test account $558 -> $543.60). Short-term $946.91 (since reset
+  -$53.09). Test account $1,102.03 (+10.2%). Operator's 5-min farm: cash 20:41 -> PUMP-SOL LP + SOL short 00:06 (first entry since NVDA).
+- Status (23:33 run): operator $835.87 (-8.24/day; parked $21.09; SOL zone short 65.21 -> 57.96, target 49.85), carry $1,081.31 (+4.08/day),
+  spread3 +3.21/day, fast_switch +6.39, unhedged +13.38, trend_lp +12.25, unhedged_park +4.64, unhedged_multi +9.84, coin books $2,143.48
+  (+4.53/day), SOL allocator $1,002.32 vs live SOL $742.77 (3 weeks; the merge needs 4 weeks of beating it live). No Berkshire position (BRK.Bx
+  out since 12-02; Buffett not in today's top 40). Lead story 'nvidia' (NVDA-USDC: dead hour / slow, not entered).
+- Phases (unchanged, no new trades): birth 36 / 42% won / -$83.65; rising 14 / 36% / -$27.80; crowd 19 / 21% / -$127.95; late 7 / 57% / +$11.18.
+  Crowd and late are already skipped by the owner's 6h FRESH rule.
+- Segments: no change. Small caps: pullback 10% +2.6 / -2.3 vs the set rule +0.5 / -1.4 (better first half only); mid: trail 10% +3.0 / -2.6
+  vs +2.6 / -2.6 (not better in both); large and micro: the set rules are still best.
+- Fast replay (last 24h of runners, $50 each): theme gate +$40.32, no gate +$74.90 (BANTHROPIC +27.71 and pixel +22.61 caught; missed at the
+  time: testicle, Cheese, hCAT, SOLC, YOKAI).
+- Missed since 21:33: 23 unique. Pilly x3 +2,022 / +1,793 / +1,295% (00:04-00:15) was the biggest fixable: one launch post, @villainonchain
+  (1.5k views): 'BATON CORPORATION REGISTERED A TRADEMARK CHARACTER DESIGN ... CALLED PILLY? Pumpfun is registered as Baton Corporation LTD in
+  the UK'. No news anywhere (Google News en / ko / ja 0). The rest have no story we can find (LANA +3,412% quotes @mert, GLAB, OBLIT,
+  Nietzsche, So-kun, NANOSAT ...); Cheese 치즈호랑이 (Instagram cat, only price pages and one Korean DEX report) and Chad Cheese (now a coin of
+  the day) are an Instagram-cat meta we cannot read (Instagram needs a login).
+- Change: own_post_story counts a post that names pump.fun's company (Baton Corporation) like a pump.fun founder post. Test on a copy of live
+  state: the Pilly runner links ('about pump.fun's company Baton Corporation'); 2 of 3,351 cached posts name it, both about Pilly; the bare
+  word 'pump.fun' (246 posts) stays out. Links stay shadow-only. KEPT, review 12-25. Trader restarted 00:36 ($946.86).
