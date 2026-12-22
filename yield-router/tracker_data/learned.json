@@ -1,61 +1,65 @@
 {
  "source_weights": {
-  "bluesky": 1.425,
+  "bluesky": 1.194,
   "entertainment news": 0.5,
-  "google news": 1.264,
+  "google news": 1.223,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.797,
-  "apewisdom": 1.133,
-  "coingecko": 1.272,
-  "hacker news": 2.0,
-  "telegram": 1.21,
-  "google trends": 0.889,
-  "polymarket": 0.864,
-  "4chan /biz/": 1.382,
-  "news": 1.727,
+  "x trends": 0.775,
+  "apewisdom": 1.093,
+  "coingecko": 1.301,
+  "hacker news": 1.99,
+  "telegram": 1.267,
+  "google trends": 0.859,
+  "polymarket": 0.805,
+  "4chan /biz/": 1.41,
+  "news": 1.835,
   "gaming news": 0.5,
-  "mastodon": 0.712,
-  "coinmarketcap search": 1.267,
-  "stocktwits": 1.361,
+  "mastodon": 0.652,
+  "coinmarketcap search": 1.517,
+  "stocktwits": 1.262,
   "lemmy": 2.0,
-  "youtube trending": 1.335,
-  "scheduled event": 1.677,
+  "youtube trending": 1.305,
+  "scheduled event": 1.515,
   "tiktok": 1.798,
   "spotify": 2.0,
-  "yahoo trending": 1.75,
+  "yahoo trending": 1.614,
   "know your meme": 2.0,
-  "runner words": 1.25,
+  "runner words": 1.0,
   "urban dictionary": 2.0
  },
  "runner_words": {
   "trynoah": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "noah": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "sakura": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "pixel": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "inutility": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "classic": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
   },
   "solc": {
    "n": 2,
-   "added": 1797909578
+   "added": 1797982285
+  },
+  "meowi": {
+   "n": 2,
+   "added": 1797982285
   },
   "snowball": {
    "n": 2,
@@ -78,7 +82,7 @@
    "added": 1797457510
   }
  },
- "updated": 1797909578,
- "matched_30d": 36,
- "runners_30d": 131
+ "updated": 1797982285,
+ "matched_30d": 38,
+ "runners_30d": 138
 }
