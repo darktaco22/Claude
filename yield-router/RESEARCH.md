@@ -7394,7 +7394,7 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   donation address (false). Too thin for a wave.
 - Trader restarted 02:06 ($946.81). No trades since NIO 17:47. Tracker: watchdog dispatched 02:04, success.
 
-## 12-22 cycle 03:33 (03:44 written): runners linked only by their own post become linker topics
+## 12-22 cycle 03:33 (03:43 written): runners linked only by their own post become linker topics
 - Trades: none since NIO (open 12-21 17:47, test account stake $558 -> $559.63). Short-term $946.71 (-$53.29 since the reset); test account $1,118.06.
 - Long-term: operator $839.59 (-7.99/day; today -$0.37 so far), 5-min farm in PUMP-SOL + SOL short (PUMP-SOL trading 2.8x its 24h pace, so it sits in the hot pool), fee farm ANT-SOL / WBTC-SOL. Carry book $1,081.59 (+4.06/day). Experiments per day: unhedged +13.24, trend_lp +12.20, unhedged_multi +9.46, fast_switch +6.38, unhedged_park +3.96, spread3 +3.21. Coin books $2,144.90 (+4.57/day). SOL allocator $1,004.05 vs live SOL $743.55. No Berkshire position (attention LP BRK.Bx out since earlier, no BRK pool held).
 - Crowd phases unchanged: birth 36 trades 42% won -$83.65, rising 14 / 36% / -$27.80, crowd 19 / 21% / -$127.95, late 7 / 57% / +$11.18.
