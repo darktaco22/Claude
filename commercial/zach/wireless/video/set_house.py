@@ -410,12 +410,12 @@ def build():
             pass
         if 'bird' in act:      # one bird crosses the sun disc (m22) or the palms (x11)
             sd = sun_dir()
-            mid = Vector((0, 7.6, 1.0)) + sd * 25 if s['id'] == 'm22' else Vector((4.0, -6.0, 10.5))
+            mid = Vector((0, 7.6, 1.0)) + sd * 14 if s['id'] == 'm22' else Vector((4.0, -6.0, 10.5))
             dur = (f1 - f0) / 24
             side = Vector((sd.y, -sd.x, 0)).normalized()
             K.birds(1, mid + side * 12 + Vector((0, 0, -0.75)), 0.3, f0, f1, seed=f0,
                     drift=tuple(-side * 24 / max(0.5, dur)),
-                    size=0.7, name=f'bird_{s["id"]}', speed=0.0)
+                    size=1.1, name=f'bird_{s["id"]}', speed=0.0)
         if 'birds' in act:
             K.birds(9, (0, 24, 14), 9.0, f0, f1, seed=f0, size=0.55, name=f'flock_{s["id"]}')
     for fc in a.root.animation_data.action.fcurves:          # Zach holds his place through each shot

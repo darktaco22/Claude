@@ -160,9 +160,10 @@ def blades(around, n=9000, r=0.9, seed=3, near=None, near_n=0, near_r=(0.7, 0.35
     for i in range(n + near_n):
         if i < n:
             u = rnd.random()
-            p = around[0].lerp(around[1], u) + Vector((rnd.uniform(-r, r), rnd.uniform(-r, r) * 0.4, 0))
+            # gaussian spread: density fades out with no visible patch edge
+            p = around[0].lerp(around[1], u) + Vector((rnd.gauss(0, r * 0.6), rnd.gauss(0, r * 0.6), 0))
         else:
-            p = Vector(near) + Vector((rnd.uniform(-near_r[0], near_r[0]), rnd.uniform(-near_r[1], near_r[1]), 0))
+            p = Vector(near) + Vector((rnd.gauss(0, near_r[0] * 0.55), rnd.gauss(0, near_r[1] * 0.8), 0))
         h = rnd.uniform(0.004, 0.009)
         a = rnd.uniform(0, math.pi)
         dx, dy = math.cos(a) * 0.0012, math.sin(a) * 0.0012
@@ -185,7 +186,7 @@ def build():
     g = ground(green_mat())
     pin()
     bl = ball()
-    blades((BALL0, CUP), n=30000, near=BALL0 + Vector((0.1, 0.05, 0)), near_n=90000)
+    blades((BALL0, CUP), n=60000, near=BALL0 + Vector((0.1, 0.05, 0)), near_n=90000)
     # the afterglow: a soft warm area light low over the horizon at +Y (the plate's sun has set)
     glow = bpy.data.lights.new('afterglow', 'AREA')
     glow.size, glow.energy, glow.color = 12.0, 2500, (1.0, 0.62, 0.38)

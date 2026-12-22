@@ -6,7 +6,7 @@
 # new frames are converted, committed and pushed, so a container restart costs at most one slice.
 # Exit 3 (RELAUNCH) only when the 2 h cap is reached: run the same command again. Prints WORKER-DONE at the end.
 set -e
-T0=$(date +%s); BUDGET=${RENDER_BUDGET:-6600}; SLICE=${SLICE:-900}
+T0=$(date +%s); BUDGET=${RENDER_BUDGET:-6600}; SLICE=${SLICE:-900}; export SAMPLES=${SAMPLES:-32}   # final samples (32 + denoise, measured 2026-12-22)
 HERE=$(cd "$(dirname "$0")" && pwd); FILM="$HERE/../../film"; REPO=$(cd "$HERE/../../../.." && pwd); export ZW=${ZW:-/root/zach_work}
 B=${BLENDER:-/opt/blender/blender-4.2.3-linux-x64/blender}
 SETS=$(for j in "$@"; do echo "${j%%:*}"; done | sort -u | tr '\n' ' ')
