@@ -1,50 +1,50 @@
 {
- "t": 1797833992,
- "day": "2026-12-21",
+ "t": 1797909754,
+ "day": "2026-12-22",
  "watch": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
-   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
-   "sym": "RAY",
-   "name": "Raydium",
-   "age_d": 927,
-   "mcap": 339482364,
-   "holders": 266907,
-   "comebacks": 2,
-   "survived": false,
-   "steady": 1.0,
-   "days": 183,
-   "from_high": -0.49,
-   "score": 7.0,
-   "vs_sol_90": 0.37,
-   "vs_sol_180": 1.45,
-   "vs_sol_life": 1.45,
-   "dd_vs_sol": 1.03,
-   "holders_30d": null
-  },
   "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "sym": "USELESS",
    "name": "USELESS COIN",
-   "age_d": 590,
-   "mcap": 124734085,
-   "holders": 73109,
+   "age_d": 591,
+   "mcap": 117043280,
+   "holders": 73020,
+   "comebacks": 3,
+   "survived": false,
+   "steady": 1.0,
+   "days": 236,
+   "from_high": -0.66,
+   "score": 7.0,
+   "vs_sol_90": -0.21,
+   "vs_sol_180": 0.88,
+   "vs_sol_life": 3.34,
+   "dd_vs_sol": 1.44,
+   "holders_30d": null
+  },
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "sym": "RAY",
+   "name": "Raydium",
+   "age_d": 928,
+   "mcap": 326280343,
+   "holders": 266857,
    "comebacks": 2,
    "survived": false,
    "steady": 1.0,
-   "days": 183,
-   "from_high": -0.64,
-   "score": 6.0,
-   "vs_sol_90": -0.28,
-   "vs_sol_180": 0.98,
-   "vs_sol_life": 1.18,
-   "dd_vs_sol": 1.44,
+   "days": 237,
+   "from_high": -0.51,
+   "score": 7.0,
+   "vs_sol_90": 0.21,
+   "vs_sol_180": 1.38,
+   "vs_sol_life": 1.15,
+   "dd_vs_sol": 1.03,
    "holders_30d": null
   }
  },
  "checked": 5,
  "streak": {
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 2,
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 5
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 6,
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 3
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -107,6 +107,10 @@
    [
     "2026-12-21",
     266907
+   ],
+   [
+    "2026-12-22",
+    266857
    ]
   ],
   "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": [
@@ -165,6 +169,10 @@
    [
     "2026-12-19",
     560977
+   ],
+   [
+    "2026-12-22",
+    560692
    ]
   ],
   "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
@@ -219,6 +227,10 @@
    [
     "2026-12-14",
     93907
+   ],
+   [
+    "2026-12-22",
+    93726
    ]
   ],
   "31k88G5Mq7ptbRDf3AM13HAq6wRQHXHikR8hik7wPygk": [
@@ -263,6 +275,10 @@
    [
     "2026-12-21",
     73109
+   ],
+   [
+    "2026-12-22",
+    73020
    ]
   ],
   "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
@@ -291,6 +307,12 @@
    [
     "2026-12-21",
     22544
+   ]
+  ],
+  "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP": [
+   [
+    "2026-12-22",
+    50822
    ]
   ]
  }
