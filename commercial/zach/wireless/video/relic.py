@@ -241,15 +241,15 @@ def shades(rig):
     z 1.686, cornea plane y about -0.119). Built before posing, bone-parented to the head."""
     bm = bmesh.new()
     nx, nz = 40, 6
-    W, Hh, T = 0.078, 0.024, 0.005
+    W, Hh, T = 0.076, 0.0175, 0.004
     grid = {}
     for i in range(nx + 1):
         x = -W + 2 * W * i / nx
         wrap = -0.126 + 4.2 * x * x
         for j in range(nz + 1):
-            z = 1.689 - Hh + 2 * Hh * j / nz
+            z = 1.687 - Hh + 2 * Hh * j / nz
             # lower edge curves up toward the temples, a slight dip over the nose
-            lower = 1.689 - Hh + 0.012 * (abs(x) / W) ** 2.2 + (0.006 if abs(x) < 0.012 else 0)
+            lower = 1.687 - Hh + 0.010 * (abs(x) / W) ** 2.2 + (0.005 if abs(x) < 0.012 else 0)
             zz = max(z, lower) if j == 0 else z
             for s, dy in ((0, 0.0), (1, T)):
                 grid[i, j, s] = bm.verts.new((x, wrap + dy, zz if j else lower))
@@ -270,7 +270,7 @@ def shades(rig):
     for sx in (-1, 1):
         g = bmesh.ops.create_cube(bm, size=1.0)
         for v in g['verts']:
-            v.co = Vector((sx * 0.074 + v.co.x * 0.004, -0.035 + v.co.y * 0.11, 1.700 + v.co.z * 0.006))
+            v.co = Vector((sx * 0.074 + v.co.x * 0.004, -0.035 + v.co.y * 0.11, 1.697 + v.co.z * 0.005))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new('relic_shades')
     bm.to_mesh(me)
