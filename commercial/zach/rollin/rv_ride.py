@@ -245,6 +245,21 @@ def cabin_lights(sh, eye, watch):
         ks += [(K.fr(t), 0.0), (K.fr(t + 0.18), 60.0), (K.fr(t + 0.42), 0.0)]
         t += period
     K.keys(lamp.data, 'energy', ks, 'LINEAR')
+    # r2 (from the back seat): her dark hair and top vanished against the dark cabin, so two small spots rim the driver
+    # (blue, from her door, ahead of her) and Zach (magenta, from his door), plus a dim warm fill from the back seat
+    r2 = [(sh['r2']['f0'], sh['r2']['f1'])]
+    for name, loc, at, e, col in (('cab_r2_drv', (0.75, -0.42, 1.3), (0.4, -0.05, 1.12), 20.0, (0.45, 0.6, 1.0)),
+                                  ('cab_r2_zach', (-0.75, -0.45, 1.35), (-0.4, -0.15, 1.2), 10.0, (1.0, 0.45, 0.8))):
+        Ls = bpy.data.lights.new(name, 'SPOT')
+        Ls.color, Ls.spot_size, Ls.spot_blend, Ls.shadow_soft_size, Ls.energy = col, math.radians(40), 0.6, 0.05, 0.0
+        o = C.link(bpy.data.objects.new(name, Ls))
+        o.location = loc
+        o.rotation_euler = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+        o.visible_camera = o.visible_glossy = False
+        keyed(o, r2, e)
+    fill = C.area('cab_r2_fill', (0.0, 0.9, 1.05), (0.0, -0.2, 1.1), 0.6, 0.0, (1.0, 0.75, 0.55))
+    fill.visible_camera = fill.visible_glossy = False
+    keyed(fill, r2, 1.5)
     for o in (w, lamp):
         o.visible_glossy = False                     # hidden lights must not show up as rectangles in vinyl and glass
     # (the face light keeps its glossy: it is what makes the medallion read gold instead of a black disc)
@@ -313,7 +328,9 @@ def build():
     specs = {
         'r1': dict(Z, look_at=(0, 0.1, 1.2), cam_at=(-5.2, -4.6, 1.5), cam_at1=(-4.8, -3.2, 1.7), lens=22, fstop=5.6,
                    light_at=(0, 0, 0), light_h=1.6, light=0.6),
-        'r2': dict(Z, look_at=(0.0, -1.7, 1.22), cam_at=(0.0, 0.40, 1.43), cam_at1=(0.0, 0.32, 1.42), lens=16, fstop=4.0,
+        # from the back seat, high under the roof and wide: both heads clear the headrests (the first version sat 0.45 m
+        # behind them at 16 mm, cut both heads off at the frame edges and left the driver an invisible black shape)
+        'r2': dict(Z, look_at=(0.0, -1.7, 0.75), cam_at=(0.0, 0.62, 1.39), cam_at1=(0.0, 0.56, 1.39), lens=12, fstop=4.0,
                    nolights=True),
         'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.55, -0.10))),
                    lens=12, nolights=True),
