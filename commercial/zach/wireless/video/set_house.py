@@ -20,8 +20,8 @@ import edl
 import gt_car
 
 SET = 'house'
-ROT = float(os.environ.get('HOUSE_ROT', 70.9))
-SKY_ROT = 54.0
+ROT = float(os.environ.get('HOUSE_ROT', 250.9))
+SKY_ROT = 234.1
 CAR_PARK = (1.6, -9.0, -90)
 ZDRIVE = (-0.6, -8.6, 160)
 DESK = (-4.0, 2.2, 0)

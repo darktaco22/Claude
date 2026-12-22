@@ -19,7 +19,7 @@ import common as C
 import edl
 
 SET = 'terrace'
-SUN_ROT = float(os.environ.get('TERRACE_ROT', 54.1))     # venice_sunset: sun at u = 0.600, elevation 3.2 deg
+SUN_ROT = float(os.environ.get('TERRACE_ROT', 234.1))     # venice_sunset: sun at u = 0.600, elevation 3.2 deg
 STONE = (0.66, 0.58, 0.47)
 PLASTER = (0.74, 0.66, 0.55)
 

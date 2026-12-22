@@ -325,8 +325,10 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   the shot's frame (`frame_set`) when the actor moves between shots.
 - cine `focus=('rack', a, b, u0, u1)` takes actor names, not distances. Use a number for a fixed distance.
 - Poly Haven: fetch through `tools/polyhaven.py`. Plain urllib gets a 403 without its User-Agent.
-- To put an HDRI sun where you want it, find the brightest pixel (u) and rotate the world by `90 - (u - 0.5) * 360`
-  degrees to bring it to +Y. Then add a sun lamp at the same bearing for real shadows.
+- To put an HDRI sun where you want it, find the brightest pixel (u) and rotate the world by `270 - (u - 0.5) * 360`
+  degrees to bring it to +Y (Generated -> Mapping -> Environment, as in `wireless/video/wkit.hdri`). Verified by
+  render on 2026-12-22: the older `90 - ...` puts the sun at -Y. Check with a probe render (camera at the sun
+  elevation, 4 azimuths, read the peak pixel) before trusting any formula. Then add a sun lamp at the same bearing.
 - Bright white sets (clean room, factory, lounge) overexpose fast under AgX. Keep ceiling banks near 70 W per area
   light, floors at 0.25-0.35 albedo, and a darker rug or floor under top-down shots.
 - Keep every machine at least 3 m from a dialogue booth. Robot arms beside the actors block every OTS and push-in.
@@ -478,10 +480,14 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - Animatic stills: take a shot's last frame from the next marker; contiguous shots otherwise merge into one range.
 - Objects built from world-space bmesh have their origin at 0: aim cameras at the geometry centroid, not
   `matrix_world.translation`.
-- HDRI sun placement: the Mapping Z rotation that puts a sun at plate u into +Y is `90 - (u - 0.5) * 360` degrees
-  (checked against renders of venice_sunset / red_hill_curve). Strong low suns from 8k Poly Haven plates
-  (venice_sunset, sunset_fairway, red_hill_curve, golden_gate_hills) give photoreal backdrops that carry a modest
-  avatar; build only what is near the lens.
+- HDRI sun placement: the Mapping Z rotation that puts a sun at plate u into +Y is `270 - (u - 0.5) * 360`
+  degrees (verified by a probe render; the earlier `90 - ...` note was wrong and put every set's sun behind the lamps).
 - Grade per shot, not per frame: measure p2/p50/p98 on three frames of the shot and map them toward the chapter
   target (75 %), with the curve slope capped (flat backdrops band when stretched). Reference targets measured on
   the user's references are in the treatment.
+- Space sets: keep the sky black. A nebula over the whole sky reads as purple smoke; gather it in one tilted band
+  (dot product of the view direction with an axis), break it with dust-lane noise, and keep stars in two layers
+  (many faint, few bright, tinted blue-white to warm). For the Earth, a real public-domain NASA mosaic on the sphere
+  with explicit `atan2/asin` UV math beats any procedural land; `earth_rotation()` in `set_orbit.py` puts a chosen
+  lat/lon under the camera with north ahead.
+- Two avatars in one scene get `.001` material names: look materials up by base name (`name.split('.')[0]`).

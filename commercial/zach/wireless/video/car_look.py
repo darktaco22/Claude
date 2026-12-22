@@ -17,7 +17,7 @@ spp = int(argv[1]) if len(argv) > 1 else 32
 want = argv[2].split(',') if len(argv) > 2 else None
 os.makedirs(out, exist_ok=True)
 sc = K.new_scene(spp)
-K.hdri('red_hill_curve', '8k', strength=1.0, rot_deg=float(os.environ.get('ROT', 70.9)))
+K.hdri('red_hill_curve', '8k', strength=1.0, rot_deg=float(os.environ.get('ROT', 250.9)))
 C.box('ground', (60, 60, 0.1), (0, 0, -0.05), K.pbr('asphalt', (0.07, 0.07, 0.07), 0.8, noise=0.3, noise_scale=40, bump=0.2))
 car = gt_car.build('gt', (0, 0, 0), heading=float(os.environ.get('HEAD', -30)))
 for b in (car['drl'], car['tail']):

@@ -16,7 +16,7 @@ import common as C
 import edl
 
 SET = 'golf'
-ROT = float(os.environ.get('GOLF_ROT', 47.8))
+ROT = float(os.environ.get('GOLF_ROT', 227.8))
 HOME = (0.0, 0.0, 180)
 PLACE = {'v27': (0.0, 0.0, 60), 'x9': (0.0, 0.0, 200)}
 CUP = Vector((1.3, -1.6, 0.0))
