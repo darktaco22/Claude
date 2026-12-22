@@ -37,6 +37,15 @@ AERIAL = Vector((0, -700, 0))
 
 
 # ----------------------------------------------------------------------------- terrain helpers
+def centroid(o):
+    dg = bpy.context.evaluated_depsgraph_get()
+    e = o.evaluated_get(dg)
+    me = e.to_mesh()
+    pts = [e.matrix_world @ v.co for v in me.vertices]
+    e.to_mesh_clear()
+    return sum(pts, Vector()) / max(1, len(pts))
+
+
 def _h(x, y, seed=0):
     """Smooth deterministic hills (metres)."""
     v = 0.0
@@ -85,7 +94,7 @@ def aerial_site(mat_ground, mat_road):
             if dd < 14:
                 w = max(0.0, min(1.0, (dd - 5) / 9))
                 w = w * w * (3 - 2 * w)
-                z = bz - 0.15 + (z - bz) * w
+                z = bz - 0.5 + (z - bz) * w
             zs[i, j] = z
             grid[i, j] = bm.verts.new((x, y, z))
     for i in range(N):
@@ -106,8 +115,8 @@ def aerial_site(mat_ground, mat_road):
         q = path[min(k + 1, len(path) - 1)] - path[max(k - 1, 0)]
         side = Vector((-q.y, q.x, 0)).normalized()
         z = road_z(p)
-        a = bm.verts.new(p + side * 3.5 + Vector((0, 0, z)))
-        b = bm.verts.new(p - side * 3.5 + Vector((0, 0, z)))
+        a = bm.verts.new(p + side * 3.5 + Vector((0, 0, z + 0.1)))
+        b = bm.verts.new(p - side * 3.5 + Vector((0, 0, z + 0.1)))
         if prev:
             bm.faces.new((prev[0], prev[1], b, a))
         prev = (a, b)
@@ -125,8 +134,8 @@ def aerial_site(mat_ground, mat_road):
         if min((p.x - x) ** 2 + (p.y - y) ** 2 for p in path[::4]) < 64:
             continue
         z = _h(x, y) + 0.55 * (y + 140)
-        r = rnd.uniform(0.8, 2.6)
-        ico = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+        r = rnd.uniform(0.6, 2.2) * (1.6 if rnd.random() < 0.1 else 1.0)
+        ico = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
         for v in ico['verts']:
             v.co = v.co * Vector((1, 1, 0.7)) + Vector((x, y, z + r * 0.3))
     me = bpy.data.meshes.new('scrub')
@@ -145,7 +154,10 @@ def house(conc, floor, glass, black):
     B = C.box
     B('slab', (17, 12.5, 0.3), (0, 1.75, -0.15), floor)
     B('terrace', (17, 4.0, 0.3), (0, 6.5 + 0.5, -0.15), conc)
-    B('roof', (17, 9.0, 0.45), (0, 1.0, 3.825), conc)
+    B('roof', (14.9, 9.0, 0.45), (-1.05, 1.0, 3.825), conc)          # a slot over the stair lets a sun blade in
+    B('roof_e', (0.7, 9.0, 0.45), (8.15, 1.0, 3.825), conc)
+    B('roof_e2', (1.4, 4.0, 0.45), (7.1, 3.5, 3.825), conc)
+    B('roof_e3', (1.4, 1.2, 0.45), (7.1, -2.9, 3.825), conc)
     B('wall_s_w', (6.0, 0.35, 3.6), (-5.0, -3.2, 1.8), conc)             # drive side, a slot door at x -2..-1
     B('wall_s_e', (8.9, 0.35, 3.6), (3.55, -3.2, 1.8), conc)
     B('wall_s_top', (1.1, 0.35, 0.8), (-1.45, -3.2, 3.2), conc)
@@ -224,7 +236,7 @@ def interior(floor, black):
     # floating stair along the east wall: 16 cantilevered treads rising toward +Y to the upper floor slot
     for i in range(16):
         B('tread', (1.3, 0.30, 0.07), (7.45, -2.6 + i * 0.30, 0.22 * (i + 1)), wood, bevel=0.005)
-    B('stair_slot_edge', (1.4, 0.2, 0.45), (7.45, 2.4, 3.825), black)
+
     # furniture, lamps
     C.ph('modern_arm_chair_01', (2.0, 3.2, 0), rot_z=200)
     C.ph('modern_coffee_table_01', (3.2, 2.6, 0))
@@ -289,6 +301,9 @@ def build():
     C.box('drive', (7.0, 30.0, 0.06), (0.5, -18.0, 0.0), asph)
     C.box('court', (14.0, 8.0, 0.06), (0.0, -7.5, 0.005), asph)
     house(conc, floor, glass, black)
+    for o in bpy.data.objects:                 # sun through the glass (no caustics in Cycles): glass casts no shadow
+        if o.name.startswith(('glass', 'upper_slot', 'rail')) and o.type == 'MESH':
+            o.visible_shadow = False
     scr, cur, typed, tiles = interior(floor, black)
     # palms: along the drive, in the garden behind the raking wall
     palms, fronds = {}, []
@@ -338,7 +353,7 @@ def build():
         if 'aerial' in act:
             pts2 = [(p.x, p.y) for p in path]
             i0 = 40
-            seg = pts2[i0:i0 + 70]
+            seg = pts2[i0:i0 + 10]
             car2['root'].location.z = path[i0].z
             gt_car.drive(car2, seg, f0, f1, ease_in=False)
             for k in car2['root'].animation_data.action.fcurves:
@@ -362,10 +377,17 @@ def build():
                     t.keyframe_insert('hide_render', frame=f)
         if 'palm_sway' in act or 'bird' in act or 'birds' in act or True:
             pass
-        if 'bird' in act:
-            K.birds(1, (0, 30, 22), 1.0, f0, f1, seed=f0, drift=(-14, 0, 0), size=0.6, name=f'bird_{s["id"]}')
+        if 'bird' in act:      # one bird crosses the sun disc (m22) or the palms (x11)
+            sd = Vector((0, math.cos(math.radians(34)), math.sin(math.radians(34))))
+            mid = Vector((0, 7.6, 1.0)) + sd * 25 if s['id'] == 'm22' else Vector((4.0, -6.0, 10.5))
+            dur = (f1 - f0) / 24
+            K.birds(1, mid + Vector((12, 0, -0.75)), 0.3, f0, f1, seed=f0, drift=(-24 / max(0.5, dur), 0, 0),
+                    size=0.7, name=f'bird_{s["id"]}', speed=0.0)
         if 'birds' in act:
             K.birds(9, (0, 24, 14), 9.0, f0, f1, seed=f0, size=0.55, name=f'flock_{s["id"]}')
+    for fc in a.root.animation_data.action.fcurves:          # Zach holds his place through each shot
+        for k in fc.keyframe_points:
+            k.interpolation = 'CONSTANT'
     K.sway(fronds, 1, edl.N_FRAMES, amp=3.5, period=3.2, step=4)
     for idb in (w.node_tree, car['drl'].node_tree):
         ad = idb.animation_data
@@ -382,14 +404,18 @@ def build():
         P = {}
         R = car['root'].matrix_world
         crown = palms[0]
-        P['palm_top'] = crown
-        P['palm_cam'] = crown - sun * 15.5 + Vector((0.8, 0, 0))
-        P['palm_cam'].z = 0.35
+        base = Vector((crown.x, crown.y, 0)) if s['id'] == 'm1' else Vector((crown.x, crown.y, 0))
+        P['palm_top'] = crown + Vector((0, 0, 0.6))
+        P['palm_cam'] = Vector((5.2, -6.0, 0)) + Vector((-1.1, -1.5, 0.35))   # at the trunk, looking up it
         wall = bpy.data.objects['garden_wall']
         nrm = wall.matrix_world.to_3x3() @ Vector((0, 1, 0))
-        P['wall_shadow'] = wall.matrix_world @ Vector((0.5, 0.18, 1.7))
+        P['wall_shadow'] = wall.matrix_world @ Vector((0.5, 0.18, 0.15))
         P['wall_cam'] = P['wall_shadow'] + nrm * 3.6 + Vector((0.8, 0, -0.2))
         P['monitor'] = Vector((DESK[0] + 0.25, DESK[1] + 1.296, 1.22))
+        if s['id'] in ('m7',):          # ECU: the cursor arriving on the wallet
+            P['monitor'] = Vector((DESK[0] + 0.36, DESK[1] + 1.296, 1.17))
+        if s['id'] in ('m27',):         # ECU: the text typing itself
+            P['monitor'] = Vector((DESK[0] - 0.32, DESK[1] + 1.296, 1.03))
         P['mon_cam'] = Vector((DESK[0] - 0.9, DESK[1] + 0.2, 1.35))
         P['mon_cam2'] = Vector((DESK[0] + 0.05, DESK[1] + 0.85, 1.20))
         P['screens'] = Vector((-8.05, -0.5, 1.5))
@@ -400,9 +426,9 @@ def build():
         P['stairs_top'] = Vector((7.45, 2.4, 3.9))
         P['stairs_cam2'] = Vector((5.6, -2.5, 1.0))
         P['stairs_cam3'] = Vector((5.8, -2.2, 0.9))
-        P['car_rear'] = R @ Vector((-2.1, 0.0, 0.78))
-        P['car_cam0'] = R @ Vector((-2.9, -1.0, 1.05))
-        P['car_cam1'] = R @ Vector((-2.9, 1.0, 1.0))
+        P['car_rear'] = R @ Vector((-2.32, 0.0, 0.70))
+        P['car_cam0'] = R @ Vector((-3.05, -1.25, 0.88))
+        P['car_cam1'] = R @ Vector((-3.05, 1.25, 0.84))
         P['car_light'] = R @ Vector((2.12, -0.56, 0.56))
         P['car_cam2'] = R @ Vector((2.9, -1.1, 0.62))
         P['car_cam3'] = R @ Vector((2.85, -0.4, 0.60))
@@ -412,18 +438,18 @@ def build():
         P['wheels_cam'] = P['wheels'] + Vector((-2.2, -1.6, -0.05))
         P['car_go'] = Vector((0.6, -26, 0.6))
         P['car_go_cam'] = Vector((-1.6, -8.0, 1.1))
-        P['sun'] = Vector((0, 40, 40 * math.tan(math.radians(34)) + 1.0))
-        P['sun_cam'] = Vector((0, 0, 1.0))
+        P['sun_cam'] = Vector((0, 7.6, 1.0))
+        P['sun'] = P['sun_cam'] + sun * 60
         P['hands'] = K.bone_point(a, 'Bip01 R Hand', (0.05, 0, 0))
         P['hands_cam'] = P['hands'] + Vector((0.35, -0.55, 0.30))
-        P['road'] = path[75]
-        P['aerial_cam0'] = path[40] + Vector((-60, -40, 95))
-        P['aerial_cam1'] = path[60] + Vector((-30, -50, 110))
+        P['road'] = path[44]
+        P['aerial_cam0'] = path[40] + Vector((-55, -45, 85))
+        P['aerial_cam1'] = path[48] + Vector((-35, -50, 95))
         P['sky'] = Vector((0, 60, 55))
         P['sky_cam'] = Vector((0, 6.5, 1.3))
         P['sky_cam2'] = Vector((0.5, 6.0, 1.2))
         P['sky_cam3'] = Vector((0.5, 6.5, 4.0))
-        P['wrist'] = bpy.data.objects['wd_bangle'].matrix_world.translation.copy() if 'wd_bangle' in bpy.data.objects else P['hands']
+        P['wrist'] = centroid(bpy.data.objects['wd_bangle']) if 'wd_bangle' in bpy.data.objects else P['hands']
         P['wrist_cam'] = P['wrist'] + Vector((0.25, -0.25, 0.15))
         P['wrist_cam1'] = P['wrist'] + Vector((0.18, -0.28, 0.10))
         return P
