@@ -841,7 +841,12 @@ def _story_fits(q, p):
 
 
 FOUNDER_X = {'a1lon9': 'pump.fun co-founder Alon', 'pumpfun': 'pump.fun', 'pumpdotfun': 'pump.fun', 'toly': 'Solana co-founder Toly',
-             'aeyakovenko': 'Solana co-founder Toly'}   # lab 12-14 20:03: the owner's evergreen founders (12-03: 'Toly, Alon, pump.fun')
+             'aeyakovenko': 'Solana co-founder Toly',   # lab 12-14 20:03: the owner's evergreen founders (12-03: 'Toly, Alon, pump.fun')
+             'mert': 'Helius CEO Mert'}
+# lab 12-22 02:03: + @mert (Helius CEO, Solana's RPC company): LANA +3,412% (23:43) and a second LANA +1,125% were missed; the fresh launch
+# post (@lanaonrings 23:24, 'Meet LANA ... Mert introduced @LanaAI') quotes @mert's March 'block explorers will be dead by EOY' (105k views),
+# so the founder-quote rule keeps it at the launch post's age. RINA +425% (00:49, 'creator fees go directly to @mert', built on Helius) and
+# hCAT ('Born from the Helius Privacy Rings narrative') ran on the same ecosystem. 5 of 3,351 cached posts are by @mert, 4 quote him.
 
 
 def own_post_story(S, m, t):
