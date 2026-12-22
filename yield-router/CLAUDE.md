@@ -15,7 +15,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   by supply held, not launch count; launchpad bot wallets show thousands of launches), organic buyers,
   holders, liquidity floors, top-holder caps. Never loosen them to get trades; measure blocked coins in shadows only.
 - Speed matters: theme coins move in minutes (CLAUDIA +118% in 15 min). Fast watch every 30 s.
-- Real size: long-term $1,000 by weight (weekly $750 deposits until 12-08; owner 12-14: stopped); short-term $1,000 (owner 12-11: no deposits, reset to $1,000), sizes as % of the
+- Real size: long-term $1,000 by weight (weekly $750 deposits until 12-08; owner 12-14: stopped; owner 12-22: "shouldn't have 2000 in its account. Only 1,000": plan.json resize scaled every coin book back to $1,000 by a recorded withdrawal, P['withdrawn'], and the runner book no longer feeds it); short-term $1,000 (owner 12-11: no deposits, reset to $1,000), sizes as % of the
   account. Report P&L net of deposits. Research books ($1,000 paper each) are measurements, not the budget.
 - Long-term: only legitimate businesses rotate (tokenized stocks, revenue protocols, major chains:
   rotation_universe.json); memes stay with the short-term trader EXCEPT strong-community coins (NEET, USELESS) that

@@ -1,36 +1,36 @@
 {
- "t": 1797982069,
+ "t": 1797983041,
  "market": {
   "BTC": {
-   "px": 48350.0,
-   "prev": 44898.0,
+   "px": 47974.0,
+   "prev": 44962.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1379,
+   "vs_support": 0.1291,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1554.3,
-   "prev": 1481.0,
+   "px": 1546.7,
+   "prev": 1484.2,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.869,
-   "prev": 57.862,
+   "px": 60.499,
+   "prev": 57.892,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1658,
+   "vs_support": 0.1587,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49674,
   "realized_date": "2026-12-21",
-  "mvrv": 0.973
+  "mvrv": 0.966
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.973 (BTC $48,350 vs realized $49,674)"
+   "MVRV 0.966 (BTC $47,974 vs realized $49,674)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.87 vs support $52.21 (+16.6%)"
+   "SOL $60.50 vs support $52.21 (+15.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,350.00 vs support $42,489.00 (+13.8%)"
+   "BTC $47,974.00 vs support $42,489.00 (+12.9%)"
   ]
  },
  "news": {
@@ -64,27 +64,12 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
-   "google news: Bitcoin Outlook 2027: Will Prices Recover After the 2026 Crash?"
+   "google news: Bitcoin Outlook 2027: Will Prices Recover After the 2026 Crash?",
+   "google news: Bitcoin Briefly Reclaims $47,000 After $2,000 Rebound in Three Hours"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797633316,
-   "mvrv": 0.918,
-   "btc": 45691.0,
-   "sol": 57.73,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1797634272,
    "mvrv": 0.92,
@@ -5286,6 +5271,23 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1797983041,
+   "mvrv": 0.966,
+   "btc": 47974.0,
+   "sol": 60.499,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]

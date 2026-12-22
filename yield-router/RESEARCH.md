@@ -7408,3 +7408,10 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 ## 12-22 change 23:36 (23:36 written): multi-pool 5-min farm started; credit cut to 4 scheduled runs a day
 - Owner 'Start idea 1': fast_farm.run_multi runs the hourly unhedged_multi rules every 5 min as a separate $1,000 paper book (live/multi_farm.json). Test on a scratch file: first tick 3.1 s, $998.50 in ANT-SOL $361.69, ZEC-USDC $360.31, SOL-HYPE $171.35, WBTC-SOL $105.15; second tick 0.4 s on the shared fetch (the three farms now share one Meteora / perps / SOL fetch per tick, cached 120 s). Compare with the operator's 5-min farm (9 of 16 green) and the hourly unhedged_multi (11 of 12) at 01-05.
 - Owner credit cut ('Lean'): scheduled runs 25 a day -> 4 (09:33 / 21:33 trend + improvement, 04:48 audit, 01:24 review), no log Monitors.
+
+
+## 12-22 change 23:55 (23:55 written): long-term coin books back to $1,000 (owner)
+Owner: 'Does the longterm trader use the unhedged farm? It is the most profitable. Also the longterm trader shouldn't have 2000 in its account. Only 1,000 things get too complicated'.
+- Answer: no. The coin books' reserves (about two thirds of the money) sit in the hedged carry book (+8.5% since 12-02, 12/17 green); the coins themselves are spot plus hedged stacks. The operator's unhedged farm is its 5-min attention farm (one pool, attention rules): -12%. 'exp unhedged' (+26%, 10/17 green, worst day -$45.54) is a research book only.
+- Reset: plan.json resize to=1000; plan_engine.run applies it once (resize_tag): f = 1000 / total, every book's capital, spot units/cost, reserve, interest and stack coin/short/margin x f; P['withdrawn'] += total - 1000; P['resets'] keeps before/after/lifetime. Dry run on a copy of tracker_data/state.json: $2,175.08 -> $1,000.00, withdrawal $1,175.08, shares unchanged (SOL 34.49%, NEET 15.49%, ZEC 13.31%, USELESS 10.76%, PUMP 9.62%, JUP 9.49%, STONK 6.84%), ledger P&L net of deposits 1122.63 before and after; a second run does nothing.
+- Runner book feed off (flow_chaser feed false): its banked profit stays in the runner book so the long-term account stays at $1,000.

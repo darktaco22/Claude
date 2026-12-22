@@ -104,7 +104,9 @@
    "cap:large (>$10M)": "buy 20% under the peak, live rule",
    "cap:small ($100k-1M)": "buy 20% under the peak, live rule"
   },
-  "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere."
+  "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere.",
+  "feed": false,
+  "_feed": "owner 12-22: the runner book no longer feeds its banked profit into the long-term books (keeps them at $1,000); its profit stays banked in the runner book."
  },
  "_community": "Strong-community coins (owner: they lead in bull runs): accumulated like SOL. Support levels arm the buy, attention returning fires it (traction_gate); the reserve also buys in thirds as reversal stages fire. narrative_screen.py adds a coin that passes the screen 3 days running (max 5 community books).",
  "_coins_removed_12_01": {
@@ -141,5 +143,10 @@
  "_capital": "Real size (owner 12-01): $1,000 total split by coin weight, plus weekly deposits. Was $1,000 per coin (11 books) until 12-01.",
  "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits",
  "reserve_vehicle": "carry",
- "_reserve_vehicle_note": "owner 12-02: reserves sit in the carry book (best hedged pool or lending, carry_book.py); 'lending' to go back"
+ "_reserve_vehicle_note": "owner 12-02: reserves sit in the carry book (best hedged pool or lending, carry_book.py); 'lending' to go back",
+ "resize": {
+  "to": 1000,
+  "tag": "2026-12-22 owner: long-term account back to $1,000",
+  "_note": "owner 12-22: 'the longterm trader shouldn't have 2000 in its account. Only 1,000'. Applied once by plan_engine.run (resize_tag): a recorded withdrawal (P['withdrawn']) scales every coin book by the same factor; weights, levels, hedges and rules unchanged; the book ledger's P&L net of deposits is unchanged."
+ }
 }

@@ -301,6 +301,18 @@ def run(state, snap, gap_equity):
     vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, spot) for s, B in P['books'].items()}
     gap_equity = gap_equity if plan.get('gap_hedge_capital') else 0.0   # the funding-gap hedge is off at real size
     total = sum(vals.values()) + gap_equity
+    rz = plan.get('resize') or {}                     # owner 12-22: "the longterm trader shouldn't have 2000 in its account. Only 1,000"
+    if rz.get('to') and rz.get('tag') and P.get('resize_tag') != rz['tag'] and total > rz['to']:
+        f = rz['to'] / total; life = total - sum(B['capital'] for B in P['books'].values()); w = total - rz['to']
+        for B in P['books'].values():                 # every coin book keeps its weight, levels and rules; only the size changes
+            for k in ('capital', 'spot_units', 'spot_cost', 'reserve', 'interest'): B[k] = (B.get(k) or 0) * f
+            if B.get('stack'):
+                for k in ('coin', 'short', 'margin'): B['stack'][k] *= f
+        P['withdrawn'] = P.get('withdrawn', 0) + w; P['resize_tag'] = rz['tag']
+        P.setdefault('resets', []).append(dict(t=snap['t'], before=round(total, 2), after=rz['to'], withdrawn=round(w, 2), life=round(life, 2), tag=rz['tag']))
+        notes.append(f"account set to ${rz['to']:,.0f} (owner 12-22): recorded withdrawal ${w:,.2f} from ${total:,.2f}; every coin book scaled x{f:.4f}, rules unchanged")
+        vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, spot) for s, B in P['books'].items()}
+        total = sum(vals.values()) + gap_equity
     P['hist'] = (P['hist'] + [[snap['t'], round(total, 2)] + [round(vals[s], 2) for s in sorted(vals)]])[-24 * 120:]
     P['hist_cols'] = ['t', 'total'] + sorted(vals)
     P['events'] = (P['events'] + [[snap['t'], n] for n in notes])[-300:]
@@ -314,7 +326,12 @@ def lines(state, snap):
     plan = load_plan(); v = P['_view']; hl = snap.get('hl', {})
     cap_total = sum(B['capital'] for B in P['books'].values()) + plan.get('gap_hedge_capital', 0)
     days = max(1e-9, (P['last_t'] - P['started']) / 86400)
-    out = [f"**Total ${v['total']:,.2f}** from ${cap_total:,.0f} ({len(P['books'])} coin books by weight" + (f", incl. ${P.get('deposited', 0):,.0f} weekly deposits" if P.get('deposited') else '')
+    R = (P.get('resets') or [None])[-1]
+    if R:                                              # owner 12-22 reset to $1,000: P&L since the reset, plus the lifetime line
+        days = max(1e-9, (P['last_t'] - R['t']) / 86400); cap_total = R['after']
+    out = [(f"**Total ${v['total']:,.2f}** from ${R['after']:,.0f} at the {time.strftime('%m-%d', time.gmtime(R['t']))} reset (lifetime "
+            f"{R['life'] + v['total'] - R['after']:+.2f} net of deposits and the ${P.get('withdrawn', 0):,.2f} withdrawal; {len(P['books'])} coin books by weight" if R else
+            f"**Total ${v['total']:,.2f}** from ${cap_total:,.0f} ({len(P['books'])} coin books by weight" + (f", incl. ${P.get('deposited', 0):,.0f} weekly deposits" if P.get('deposited') else ''))
            + (f" + ${plan['gap_hedge_capital']:,.0f} funding-gap hedge" if plan.get('gap_hedge_capital') else '') + ")"
            + (f", avg **${(v['total'] - cap_total) / days:+.2f}/day** over {days:.1f} days." if days >= 1 else f". {days * 24:.0f} hours in.")
            + f" Lending rate {v['rate']['apy'] * 100:.2f}%. Reversal stages fired: {len(P['fired'])}/3"

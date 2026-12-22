@@ -34,7 +34,7 @@ def book_values(st, opa=None, ff=None, lp=None):
         # money put in from outside the books' own trading: weekly deposits, the $100 STONK book (owner 12-02) and the runner
         # book's banked profit fed into the coin books (flow_book: F['fed'])
         V['coin books (real)'] = tot
-        D['coin books (real)'] = (P.get('deposited', 0) or 0) + (100.0 if 'STONK' in (P.get('books') or {}) else 0) + (F.get('fed', 0) or 0)
+        D['coin books (real)'] = (P.get('deposited', 0) or 0) + (100.0 if 'STONK' in (P.get('books') or {}) else 0) + (F.get('fed', 0) or 0) - (P.get('withdrawn', 0) or 0)   # owner 12-22: back to $1,000 by a recorded withdrawal
     cb = st.get('carry_book') or {}
     if _f(cb.get('val')): V['carry book'] = cb['val']
     for k, B in (st.get('carry_variants') or {}).items():

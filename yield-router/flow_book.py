@@ -125,7 +125,7 @@ def run(state, lend_apy, alert=None):
         msg = (f"[narrative] bought {p['sym']} ${usd:.0f} at {p['price']:.4g}: topic '{p['topic']}', age {p['age_h']:.0f}h, "
                f"{p['holders']} holders, {p['buyers1h']} organic buyers in 1h, buy/sell {p['ratio1h']:.2f}")
         notes.append(msg); alert and alert('ladder', msg)
-    if F['banked'] >= 5 and now - F.get('last_feed', F['started']) >= C['feed_every_days'] * 86400:
+    if C.get('feed', True) and F['banked'] >= 5 and now - F.get('last_feed', F['started']) >= C['feed_every_days'] * 86400:   # owner 12-22: off (long-term stays $1,000)
         books = (state.get('plan') or {}).get('books') or {}
         if books:
             amt = F['banked']; each = amt / len(books)
