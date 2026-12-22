@@ -39,19 +39,19 @@ Bluetooth heart with the chrome on my wrist (chrome)
 Wireless (wireless), they said "no way" (no way)
 I just blinked and I told 'em "watch this" (watch this)
 
-[Verse 1: melodic rap, laid-back triplet flow]
-Woke up, cursor movin' 'fore I open my eyes (my eyes)
-Sent a text to the gang, never typed, it's a vibe (a vibe)
-Patient twenty-two, yeah, I'm the one in the trial (that's me)
-Every thought that I got, hit the screen like a file (like a file)
-A-L-S tried to stop me, so I switched up the drive (skrrt)
-Candy paint on the chair, got the swangas outside (outside)
-Glide like the slide on an 808 note (ooh)
-Let the chip do the talkin', I just let it float (float)
-Coin on my name, got my name in the code (D-M-R)
-Wrist on freezer, my mind on remote (ice)
-They was waitin' on the fall, now they waitin' on the post (on the post)
-The one they said won't make it, now I'm doin' the most (the most)
+[Verse 1: laid-back triplet flow, behind the beat, same rhyme every line, ad-lib echoes the last word]
+Woke up, the cursor was movin', I ain't open my eyes (my eyes)
+Sent a text to the gang with my brain, never typed, it's a vibe (a vibe)
+Twenty-two in the trial, they ain't think I'd survive (survive)
+Now the whole world watchin', every thought on the live (on the live)
+A-L-S tried to break me, so I switched up the drive (skrrt)
+Candy paint on the chair, got the swangas, they slide (they slide)
+Ice on my neck, it's a lake, I just dive in and glide (water)
+Mind on remote, got my wrist on the freezer, it's ice (it's ice)
+Coin got my name, D-M-R, put the code on the side (D-M-R)
+Drip to the floor and I can't even move, still I ride (still I ride)
+They was waitin' on the fall, now they waitin' outside (outside)
+Pull up no hands, I just think it, they think it's a lie (no cap)
 
 [Hook: sung, autotune, doubled]
 Wireless (wireless), drip on me, wireless (yeah)
@@ -63,19 +63,19 @@ Bluetooth heart with the chrome on my wrist (chrome)
 Wireless (wireless), they said "no way" (no way)
 I just blinked and I told 'em "watch this" (watch this)
 
-[Verse 2: darker, raspy melodic, slower]
-They wrote me off, said my time almost up (they did)
-Now I'm streamin' my brain, every day I show up (show up)
-Late night, monitor light on my face (glow)
-I'm a ghost in the wire, I'm all over the place (all over)
-Can't hold a cup, but I'm holdin' it down (holdin')
-Can't walk a step, but I'm runnin' the town (the town)
-Dead man rollin', and they still hear me loud (loud)
-Every move that I make, I make it from the cloud (the cloud)
-Pain in the body, but the spirit too strong (too strong)
-Turned the struggle to a chain, turned the hurt to a song (a song)
-Real ones know, I been here all along (all along)
-When they tell my story, tell 'em I ain't gone (I ain't gone)
+[Verse 2: raspy, short punchy phrases, lines repeated back to back, stretched vowels, building]
+They wrote me off (they wrote me off)
+Said my time was up (said my time was up)
+Now I'm streamin' my brain, every single day I show up (show up)
+Late night, screen light, face glow (glow)
+Ghost in the wire, everywhere I go (I go)
+Can't hold a cup, still holdin' it down (down)
+Can't walk a step, but I'm runnin' this town (town)
+Pain in my body, spirit too strong (strong)
+Turned the struggle to a chain, turned the hurt to a song
+I been here, I been here, I been here all along (all along)
+Tell 'em I ain't gone, tell 'em I ain't go-o-one (I ain't gone)
+Dead man rollin', yeah, I'm still on (still on)
 
 [Bridge: soft, falsetto, half-time]
 Ooh, no hands on the wheel (no hands)
@@ -109,3 +109,10 @@ And it's done (it's done)
 - Want it slower and spacier? Use Style B at 130 BPM and add "underwater, slowed".
 - Once a take is close, use Extend or Cover on that take instead of rerolling from scratch: it keeps the voice and
   the beat.
+
+## Flow notes
+- Verse 1 is a triplet flow: three syllables per beat, about 12 to 14 per bar, sitting slightly behind the beat. Every
+  line ends on the same "-ide/-ive/-ice" sound for all 12 bars, and the ad-lib repeats the line's last word.
+- Verse 2 is the opposite: short 4-6 syllable phrases, lines said twice, long vowels ("go-o-one"), voice
+  getting rawer toward the end.
+- If Suno rushes Verse 1, add "slow triplet flow" to the style; if Verse 2 comes out too smooth, add "raspy, pained".
