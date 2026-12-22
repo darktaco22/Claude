@@ -7369,3 +7369,11 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
 - Long-term (23:33 / 00:51 runs): operator $835.87 (-$8.24/day all-time; +$5.08 on 12-21), carry $1,081.31, coin books $2,143.48 (NEET
   $332.04, USELESS $234.66, STONK $143.29; no new ladder fills), SOL allocator $1,002.32 vs live SOL $743.16, ANT attention LP $1,275.98
   (volume 3.3x TVL, stays), bad-news shorts $493.10 (3 open), pump shorts $433.65. Bugs: none found.
+
+## 12-22 audit 01:48 (01:49 written): clean
+- audit.py: no issues. Watchdogs: trader running (restarted 00:36); tracker last ran 00:51 (watchdog dispatch, success).
+- Reviewed since the 22:48 audit: the Classic relaunch wave (23:03) and the Baton Corporation founder-post clause (00:33). The wave regex is
+  matched on the same 'sym name profile' text in the seed, the count and wave_member, and '^[^;]*' keeps it to the coin's name part (no
+  cached profile lacks the ';' separator). The Baton clause only adds a story label; age (72h), story memory and shadow-only links unchanged.
+- Last 300 events and status.md: no errors or slow loops. Farms: operator 5-min PUMP-SOL + SOL short ($611.52), research farm MET-SOL +
+  SOL short ($846.83). $ impact: none.
