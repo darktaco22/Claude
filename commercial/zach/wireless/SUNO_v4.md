@@ -1,6 +1,6 @@
 # Suno prompt: "Wireless Drip" v4 (four Gunna reference tracks measured)
 
-The user sent screen recordings of "so far ahead / empire", "fukumean" and "HIM ALL ALONG". Ads were skipped.
+The user sent screen recordings of "so far ahead / empire", "fukumean", "HIM ALL ALONG" and "bread & butter". Ads were skipped.
 Measured with word timestamps and librosa on the full mix, so the figures are approximate. Only rhythm, structure
 and rhyme technique are used. No lyrics are copied, quoted or stored.
 
@@ -10,6 +10,7 @@ and rhyme technique are used. No lyrics are copied, quoted or stored.
 | empire | ~86 (hats 172) | 5.0 | 14 | 2.8 s | runs of 4-6, letter rhymes |
 | fukumean | ~129 | 5.4 | 12 | 2.1 s | one sound for almost the whole verse (~18 lines) |
 | HIM ALL ALONG | ~129 | 5.5 | 8 | 2.4 s | one sound for the whole verse (~20 lines) |
+| bread & butter | ~86 (hats 172) | 5.8 | ~14 per bar | 7 pauses in 56 s | two-syllable runs of ~8, then a one-syllable run of ~12 |
 
 What all four have in common:
 - About 5 syllables a second while he is voicing.
@@ -17,6 +18,9 @@ What all four have in common:
 - The same rhyme sound held far longer than most rappers hold one. In the two biggest songs it lasts the whole verse.
 - Stacked repeats inside a line, like a list of one word said three times with small changes.
 - Almost no ad-libs.
+- Two modes. Half-sung (pitch range about an octave, G2-A3) and flat rap ("bread & butter": pitch inside about
+  four semitones, D#2-G2, a rapped hook, and a nonstop stream). v4 uses the half-sung mode for Verse 1 and the
+  flat-rap mode for Verse 2.
 - Lines last about one bar.
 
 Changes from v3:
@@ -28,7 +32,7 @@ Changes from v3:
 
 **Style of Music:**
 ```
-explicit lyrics, spacey melodic trap, otherworldly cosmic ambience, dreamy reverb guitar loop, floating synth pads, soft twinkling bells, dark gliding 808s, sparse crisp drums, 130 BPM, rolling hi-hats, low relaxed smooth male voice, half-sung melodic rap, short bouncy lines that land on the rhyme, smooth steady flow, calm and precise, sung hook with space, polished autotune, dry vocal up front, almost no ad-libs
+explicit lyrics, spacey melodic trap, otherworldly cosmic ambience, dreamy reverb guitar loop, floating synth pads, soft twinkling bells, dark gliding 808s, sparse crisp drums, 130 BPM, rolling hi-hats, low relaxed smooth male voice, half-sung melodic rap and flat low rapped verses, short bouncy lines that land on the rhyme, smooth steady flow, calm and precise, sung hook with space, polished autotune, dry vocal up front, almost no ad-libs
 ```
 
 **Exclude Styles:**
@@ -70,7 +74,7 @@ Wireless, out of this world
 Wireless, out of this world
 I just think it and it's mine
 
-[Verse 2: smooth rap, one line per bar, same rhyme sound held]
+[Verse 2: flat low rap, no singing, nonstop flow, barely any pauses]
 Woke up in the future, I'm the twenty-second patient
 Moved the cursor with my mind and the doctors call it amazin'
 Whole world watchin', every stream is a statement
