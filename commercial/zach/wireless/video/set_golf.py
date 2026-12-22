@@ -28,8 +28,10 @@ def green_mat():
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes['Principled BSDF']
-    b.inputs['Roughness'].default_value = 0.85
-    b.inputs['Sheen Weight'].default_value = 0.6
+    b.inputs['Roughness'].default_value = 0.9
+    b.inputs['Specular IOR Level'].default_value = 0.25
+    b.inputs['Sheen Weight'].default_value = 0.15
+    b.inputs['Sheen Tint'].default_value = (0.55, 0.8, 0.4, 1)
     tc = nt.nodes.new('ShaderNodeTexCoord')
     # mowing stripes: bands 1.2 m wide, alternate light/dark
     wv = nt.nodes.new('ShaderNodeTexWave')
@@ -51,8 +53,8 @@ def green_mat():
     nt.links.new(tc.outputs['Object'], big.inputs['Vector'])
     c1 = nt.nodes.new('ShaderNodeMix')
     c1.data_type = 'RGBA'
-    c1.inputs['A'].default_value = (0.06, 0.14, 0.035, 1)
-    c1.inputs['B'].default_value = (0.09, 0.19, 0.05, 1)
+    c1.inputs['A'].default_value = (0.045, 0.13, 0.022, 1)
+    c1.inputs['B'].default_value = (0.075, 0.19, 0.035, 1)
     nt.links.new(st.outputs[0], c1.inputs['Factor'])
     c2 = nt.nodes.new('ShaderNodeMix')
     c2.data_type = 'RGBA'
@@ -138,26 +140,30 @@ def ball():
     m = K.pbr('ball', (0.9, 0.9, 0.88), 0.3, coat=0.4)
     nt = m.node_tree
     vo = nt.nodes.new('ShaderNodeTexVoronoi')
-    vo.inputs['Scale'].default_value = 260.0
+    vo.inputs['Scale'].default_value = 650.0
     tc = nt.nodes.new('ShaderNodeTexCoord')
     nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
     bu = nt.nodes.new('ShaderNodeBump')
-    bu.inputs['Strength'].default_value = 0.5
+    bu.inputs['Strength'].default_value = 0.18
+    bu.inputs['Distance'].default_value = 0.0006
     bu.invert = True
     nt.links.new(vo.outputs['Distance'], bu.inputs['Height'])
     nt.links.new(bu.outputs['Normal'], nt.nodes['Principled BSDF'].inputs['Normal'])
     return C.sphere('ball', 0.0214, BALL0, m, seg=32)
 
 
-def blades(around, n=9000, r=0.9, seed=3):
+def blades(around, n=9000, r=0.9, seed=3, near=None, near_n=0, near_r=(0.7, 0.35)):
     """Short mown grass blades near the ball path (the low insert sees the turf at 4 cm)."""
     import random
     rnd = random.Random(seed)
     bm = bmesh.new()
-    for i in range(n):
-        u = rnd.random()
-        p = around[0].lerp(around[1], u) + Vector((rnd.uniform(-r, r), rnd.uniform(-r, r) * 0.4, 0))
-        h = rnd.uniform(0.006, 0.014)
+    for i in range(n + near_n):
+        if i < n:
+            u = rnd.random()
+            p = around[0].lerp(around[1], u) + Vector((rnd.uniform(-r, r), rnd.uniform(-r, r) * 0.4, 0))
+        else:
+            p = Vector(near) + Vector((rnd.uniform(-near_r[0], near_r[0]), rnd.uniform(-near_r[1], near_r[1]), 0))
+        h = rnd.uniform(0.004, 0.009)
         a = rnd.uniform(0, math.pi)
         dx, dy = math.cos(a) * 0.0012, math.sin(a) * 0.0012
         lean = Vector((rnd.uniform(-0.003, 0.003), rnd.uniform(-0.003, 0.003), 0))
@@ -169,7 +175,7 @@ def blades(around, n=9000, r=0.9, seed=3):
     bm.to_mesh(me)
     bm.free()
     o = C.link(bpy.data.objects.new('blades', me))
-    me.materials.append(K.pbr('blade', (0.07, 0.17, 0.04), 0.7))
+    me.materials.append(K.pbr('blade', (0.05, 0.15, 0.025), 0.6, noise=0.35, noise_scale=300))
     return o
 
 
@@ -179,13 +185,15 @@ def build():
     g = ground(green_mat())
     pin()
     bl = ball()
-    blades((BALL0, CUP), n=14000)
+    blades((BALL0, CUP), n=30000, near=BALL0 + Vector((0.1, 0.05, 0)), near_n=90000)
     # the afterglow: a soft warm area light low over the horizon at +Y (the plate's sun has set)
     glow = bpy.data.lights.new('afterglow', 'AREA')
     glow.size, glow.energy, glow.color = 12.0, 2500, (1.0, 0.62, 0.38)
     go = C.link(bpy.data.objects.new('afterglow', glow))
     go.location = (0, 40, 3)
     go.rotation_euler = (Vector((0, 0, 1)) - go.location).to_track_quat('-Z', 'Y').to_euler()
+    # a warm low key from the afterglow side (+Y): rims Zach for the frontal shots
+    rim = C.sun(energy=2.2, rot=(90 - 5, 0, 180), color=(1.0, 0.58, 0.32), angle=2.0)
     a = K.zach_actor('costa')
     shots = edl.shots_of(SET)
     for s in shots:

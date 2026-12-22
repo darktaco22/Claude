@@ -140,6 +140,26 @@ def plat_mat(name='wd_plat', rough=0.1):
 
 
 # ----------------------------------------------------------------------------- shells
+def clean_edge(bm, teeth=3, relax=10):
+    """Clean hems: strip the saw teeth a vertex cut leaves (vertices holding a single face), then relax the open
+    border along itself so it runs as a smooth line instead of following the body's triangles."""
+    for _ in range(teeth):
+        lone = [v for v in bm.verts if len(v.link_faces) <= 1]
+        if not lone:
+            break
+        bmesh.ops.delete(bm, geom=lone, context='VERTS')
+    for _ in range(relax):
+        new = {}
+        for v in bm.verts:
+            if not v.is_boundary:
+                continue
+            nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
+            if len(nb) == 2:
+                new[v] = v.co * 0.5 + (nb[0].co + nb[1].co) * 0.25
+        for v, co in new.items():
+            v.co = co
+
+
 def shell(z, name, weight_fn, strength_cm, material, trim_fn=None, solid=0.25, subsurf=1, smooth=4, cuts=2):
     """Copy the skinned body, subdivide it (`cuts`, so hems and openings are clean rather than following the coarse
     body triangles), keep vertices with weight > 0 and push them out by weight * strength (cm) along the posed
@@ -180,6 +200,7 @@ def shell(z, name, weight_fn, strength_cm, material, trim_fn=None, solid=0.25, s
         w[v] = weight_fn(bone, p, n)
         v[lt] = trim_fn(bone, p, n) if trim_fn else 0.0
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if w[v] <= 0], context='VERTS')
+    clean_edge(bm)
     for v in bm.verts:
         v[dl][pg] = w[v]
     bm.to_mesh(c.data)
