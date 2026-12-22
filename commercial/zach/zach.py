@@ -250,7 +250,7 @@ def _drop_hair_cards(mesh):
     """The avatar's long hair cards would poke through the cap: Zach's hair is short under it."""
     bm = bmesh.new()
     bm.from_mesh(mesh.data)
-    idx = next(i for i, s in enumerate(mesh.material_slots) if s.material.name.endswith('opacity'))
+    idx = next(i for i, s in enumerate(mesh.material_slots) if s.material and s.material.name.split('.')[0].endswith('opacity'))
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == idx], context='FACES')
     bm.to_mesh(mesh.data)
     bm.free()
@@ -352,7 +352,7 @@ def _beard_weights(mesh):
     for i in np.nonzero(wv > 0.02)[0]:
         g.add([int(i)], float(wv[i]), 'REPLACE')
     # rasterise the mask
-    head = next(i for i, s in enumerate(mesh.material_slots) if s.material.name.endswith('head'))
+    head = next(i for i, s in enumerate(mesh.material_slots) if s.material and s.material.name.split('.')[0].endswith('head'))
     me.calc_loop_triangles()
     uvl = me.uv_layers.active.data
     R = MASK_RES
@@ -425,7 +425,7 @@ def _beard_hair(mesh, density=3.2e6, seed=22):
     nrm = np.array([tuple(v.normal) for v in me.vertices]) @ R3.T
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
     Wb, Ws = to_world(basis), to_world(shaped)
-    head = next(i for i, sl in enumerate(mesh.material_slots) if sl.material.name.endswith('head'))
+    head = next(i for i, sl in enumerate(mesh.material_slots) if sl.material and sl.material.name.split('.')[0].endswith('head'))
     me.calc_loop_triangles()
     tris = np.array([tuple(t.vertices) for t in me.loop_triangles if t.material_index == head])
     near = _beard_w(Wb, grow=0.006) > 0
@@ -693,7 +693,7 @@ def _chest_print(mesh):
     mw = pr.matrix_world
     bm = bmesh.new()
     bm.from_mesh(pr.data)
-    body = next(i for i, s in enumerate(pr.material_slots) if s.material.name.endswith('body'))
+    body = next(i for i, s in enumerate(pr.material_slots) if s.material and s.material.name.split('.')[0].endswith('body'))
     keep = []
     for f in bm.faces:
         c = mw @ f.calc_center_median()
