@@ -7377,3 +7377,19 @@ experiments and fast farm. Cost of the bad switch: ~0.3% of $1,000 in move costs
   cached profile lacks the ';' separator). The Baton clause only adds a story label; age (72h), story memory and shadow-only links unchanged.
 - Last 300 events and status.md: no errors or slow loops. Farms: operator 5-min PUMP-SOL + SOL short ($611.52), research farm MET-SOL +
   SOL short ($846.83). $ impact: none.
+
+## 12-22 lab 02:03 (02:08 written): @mert (Helius CEO) counts as a founder account
+- Scoreboard: 28 unique runners missed since 23:03 (20 on 12-22 so far). Fast replay of the last 24h: theme gate +$21.39, no gate +$21.64.
+  False links 15/40, all defensible. Pool spikes since 23:00: PUMP-SOL 7.9x (from 00:17); the operator's 5-min farm was in at 00:06,
+  11 min before the first 1.5x snapshot. Ledger 12-22 so far: operator +$1.48, short-term -$1.25.
+- Biggest fixable miss: LANA +3,412% (23:43) and a second LANA +1,125%. Its fresh launch post (@lanaonrings 23:24) quotes Helius CEO @mert's
+  March post 'block explorers will be dead by EOY' (105k views); LANA is Helius's Lana AI. @mert was not a founder account, so the founder-
+  quote rule (cycle 12-21 03:33) did not apply. Same ecosystem: RINA +425% ('creator fees go directly to @mert'), hCAT ('Helius Privacy
+  Rings', 12-04 and 12-19).
+- Change: FOUNDER_X + 'mert': 'Helius CEO Mert'. Test on a copy of live state: own_post_story links LANA ('quotes Helius CEO Mert @mert'),
+  None without it. 5 of 3,351 cached posts are by @mert and 4 quote him (all Solana posts). theme_linker unchanged, so the false-link rate
+  is unchanged (15/40). Links stay shadow-only. KEPT, review 12-25.
+- Tried first, not kept: a privacy-coin wave (privacy layer / rings / native, private money, Monero, Zcash, stealth address ...). Since
+  12-02 it matches 7 runners, about one a day; in the last 24h only ZOL (2 mints) and CRIME are real, and GROKAMI matched on a Monero
+  donation address (false). Too thin for a wave.
+- Trader restarted 02:06 ($946.81). No trades since NIO 17:47. Tracker: watchdog dispatched 02:04, success.
