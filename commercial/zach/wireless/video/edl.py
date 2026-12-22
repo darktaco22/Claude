@@ -73,7 +73,7 @@ _CUTS = [
     ('v2', 'terrace', 66, ins('pendant', 'pend_cam', 100, 2.0, cam1='pend_cam1'), '', '"Patient twenty-two": ECU the iced 22, sea sparkle behind'),
     ('v3', 'terrace', 70, ins('chain', 'chain_cam', 85, 2.0, cam1='chain_cam1'), '', '"Ice on my neck, it\'s a lake": the tennis chain against the sea'),
     ('v4', 'terrace', 72, c('WS', 200, 'eye', 'arc', 14, 28, 4.0, 'right'), '', 'Wide from behind: Zach facing the sea, sun low'),
-    ('v5', 'terrace', 74, ins('wrist', 'wrist_cam', 100, 2.0, cam1='wrist_cam1', frame='middle'), '', '"Diamonds on the wrist look like rain": the bangle, sun flare'),
+    ('v5', 'terrace', 74, ins('chain_side', 'chain_side_cam', 100, 2.0, cam1='chain_side_cam1', frame='middle'), '', '"Diamonds on the wrist look like rain": the stones catch the sun, macro'),
     ('v6', 'terrace', 76, c('MCU', 55, 'eye', 'push', 0.1, 65, 1.8, 'left'), '', 'MCU by the window, curtain light on his face'),
     ('v7', 'terrace', 78, ins('wheel', 'wheel_cam', 50, 2.0, cam1='wheel_cam1'), 'roll', '"Candy on the chair, switchin\' lanes": the spoked wheel turning, glow ring'),
     ('v8', 'terrace', 80, c('MS', 80, 'low', 'track', 0.0, 35, 2.4, 'left'), 'roll', 'Tracking low beside the chair along the balustrade'),

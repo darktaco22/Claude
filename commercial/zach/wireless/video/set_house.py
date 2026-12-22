@@ -33,7 +33,7 @@ CAR_PARK = (1.6, -9.0, -90)
 ZDRIVE = (-0.6, -8.6, 160)
 DESK = (-4.0, 2.2, 0)
 PLACE = {
-    'm2': (0.0, -5.2, 180), 'm3': (0.0, -5.2, 95),
+    'm2': (-9.8, -3.5, 15), 'm3': (-9.8, -3.5, 15),        # west of the house in the sun: hard side light
     'm5': DESK, 'm6': DESK, 'm7': DESK, 'm8': DESK, 'm26': DESK, 'm27': DESK, 'x6': DESK,
     'm9': (-5.4, -0.6, 270), 'm10': (-5.4, -0.6, 270),
     'm11': (5.0, -2.4, 0), 'm12': (5.0, -2.4, 0),
@@ -87,17 +87,22 @@ def aerial_site(mat_ground, mat_road):
     bm = bmesh.new()
     grid = {}
     zs = {}
+    from mathutils.kdtree import KDTree
+    dense = []
+    for k in range(len(path) - 1):
+        a, b = path[k], path[k + 1]
+        n = max(1, int((b - a).length / 0.75))
+        dense += [a.lerp(b, t / n) for t in range(n)]
+    kd = KDTree(len(dense))
+    for k, p in enumerate(dense):
+        kd.insert((p.x, p.y, 0), k)
+    kd.balance()
     for i in range(N + 1):
         for j in range(N + 1):
             x, y = -N * S / 2 + i * S, -N * S / 2 + j * S
             z = _h(x, y) + 0.55 * (y + 140)
-            # nearest road point
-            best, bz = 1e9, 0
-            for p in path[::2]:
-                d = (p.x - x) ** 2 + (p.y - y) ** 2
-                if d < best:
-                    best, bz = d, road_z(p)
-            dd = math.sqrt(best)
+            co, idx, dd = kd.find((x, y, 0))
+            bz = road_z(dense[idx])
             if dd < 14:
                 w = max(0.0, min(1.0, (dd - 5) / 9))
                 w = w * w * (3 - 2 * w)
@@ -136,15 +141,17 @@ def aerial_site(mat_ground, mat_road):
     # scrub: dark bushes scattered on the slope (one mesh, many islands)
     rnd = random.Random(4)
     bm = bmesh.new()
-    for n in range(2600):
+    for n in range(7000):
         x, y = rnd.uniform(-200, 200), rnd.uniform(-200, 200)
-        if min((p.x - x) ** 2 + (p.y - y) ** 2 for p in path[::4]) < 64:
+        if kd.find((x, y, 0))[2] < 9:
             continue
         z = _h(x, y) + 0.55 * (y + 140)
-        r = rnd.uniform(0.6, 2.2) * (1.6 if rnd.random() < 0.1 else 1.0)
+        r = rnd.uniform(0.35, 1.5) * (1.7 if rnd.random() < 0.08 else 1.0)
         ico = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
-        for v in ico['verts']:
-            v.co = v.co * Vector((1, 1, 0.7)) + Vector((x, y, z + r * 0.3))
+        sq = rnd.uniform(0.45, 0.7)
+        for v in ico['verts']:                         # lumpy, squat chaparral clumps sunk into the slope
+            j = 1.0 + 0.32 * math.sin(v.co.x * 7.1 / r + n) * math.cos(v.co.y * 6.3 / r + 2 * n) * math.sin(v.co.z * 5.0 / r)
+            v.co = v.co * j * Vector((1, 1, sq)) + Vector((x, y, z + r * sq * 0.35))
     me = bpy.data.meshes.new('scrub')
     bm.to_mesh(me)
     bm.free()
@@ -259,9 +266,17 @@ def interior(floor, black):
     C.ph('sofa_03', (4.5, 0.3, 0), rot_z=180)
     C.ph('potted_plant_01', (-7.3, 4.4, 0), scale=1.3)
     lamp = bpy.data.lights.new('interior_fill', 'AREA')
-    lamp.size, lamp.energy, lamp.color = 6.0, 140, (1, 1, 1)
+    lamp.size, lamp.energy, lamp.color = 9.0, 420, (1, 1, 1)
     lo = C.link(bpy.data.objects.new('interior_fill', lamp))
     lo.location = (0, 0.5, 3.5)
+    for k, (at, aim) in enumerate((((DESK[0] - 0.5, 6.6, 2.6), (DESK[0], DESK[1] - 0.2, 1.1)),
+                                   ((-7.0, 6.4, 2.6), (-5.4, -0.6, 1.2)), ((6.0, 6.4, 3.0), (5.0, -1.5, 1.0)))):
+        wl = bpy.data.lights.new(f'window_key{k}', 'AREA')       # daylight through the glass wall
+        wl.shape, wl.size, wl.size_y = 'RECTANGLE', 3.2, 2.2
+        wl.energy, wl.color = 1100, (1.0, 0.98, 0.95)
+        wo = C.link(bpy.data.objects.new(f'window_key{k}', wl))
+        wo.location = at
+        wo.rotation_euler = (Vector(aim) - Vector(at)).to_track_quat('-Z', 'Y').to_euler()
     return scr, cur, typed, tiles
 
 
@@ -325,7 +340,7 @@ def build():
     palms, fronds = {}, []
     for k, (p, h, ln) in enumerate((((5.2, -6.0, 0), 9.5, (0.5, -0.3)), ((5.4, -13.0, 0), 8.2, (0.3, 0.4)),
                                     ((-4.6, -11.5, 0), 10.5, (-0.6, 0.2)), ((-4.8, -18.0, 0), 8.8, (-0.3, -0.5)),
-                                    (_wall_palm(-1.8, 3.4), 9.0, (0.4, 0.3)), (_wall_palm(1.6, 4.4), 7.4, (-0.2, 0.6)))):
+                                    (_wall_palm(-1.6, 10.0), 9.0, (0.4, 0.3)), (_wall_palm(1.4, 7.6), 7.4, (-0.2, 0.6)))):
         root, crown, frs = K.palm(f'palm{k}', p, h, ln, seed=k + 3)
         palms[k] = crown
         fronds += frs
@@ -445,8 +460,11 @@ def build():
         P['stairs_cam2'] = Vector((5.6, -2.5, 1.0))
         P['stairs_cam3'] = Vector((5.8, -2.2, 0.9))
         P['car_rear'] = R @ Vector((-2.32, 0.0, 0.70))
-        P['car_cam0'] = R @ Vector((-3.05, -1.25, 0.88))
-        P['car_cam1'] = R @ Vector((-3.05, 1.25, 0.84))
+        ls = R.to_3x3().inverted() @ sun
+        sy = 1.0 if ls.y > 0 else -1.0                 # pass on the sunny flank, high, raking light on the paint
+        P['car_rear'] = R @ Vector((-1.75, 0.45 * sy, 0.78))
+        P['car_cam0'] = R @ Vector((-3.0, 1.35 * sy, 1.30))
+        P['car_cam1'] = R @ Vector((-2.1, 1.55 * sy, 1.22))
         P['car_light'] = R @ Vector((2.12, -0.56, 0.56))
         P['car_cam2'] = R @ Vector((2.9, -1.1, 0.62))
         P['car_cam3'] = R @ Vector((2.85, -0.4, 0.60))

@@ -301,10 +301,10 @@ def fire(at):
     nt.links.new(nn.outputs[0], mask.inputs['Value'])
     hot = nt.nodes.new('ShaderNodeValToRGB')
     hot.color_ramp.elements[0].color = (1.0, 0.18, 0.02, 1)
-    hot.color_ramp.elements[1].color = (1.0, 0.8, 0.45, 1)
+    hot.color_ramp.elements[1].color = (1.0, 0.58, 0.22, 1)
     nt.links.new(mask.outputs['Result'], hot.inputs['Fac'])
     em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Strength'].default_value = 14.0
+    em.inputs['Strength'].default_value = 7.0
     nt.links.new(hot.outputs['Color'], em.inputs['Color'])
     tr = nt.nodes.new('ShaderNodeBsdfTransparent')
     mx = nt.nodes.new('ShaderNodeMixShader')
@@ -465,9 +465,11 @@ def zach_points(a):
             pts = [o.matrix_world @ Vector(cn) for cn in o.bound_box]
         return sum(pts, Vector()) / len(pts), pts
     P['pendant'], _ = obj_c('wd_22')
+    P['pendant'] = P['pendant'] + Vector((0, 0, 0.028))     # the medallion's face sits above its bound centre
     c, pts = obj_c('wd_tennis_stones')
     front = sorted(pts, key=lambda p: p.z)[: len(pts) // 6]
     P['chain'] = sum(front, Vector()) / len(front) + Vector((0, 0, 0.04))
+    P['_tennis'] = pts
     P['wrist'], _ = obj_c('wd_bangle')
     P['wheel'] = bpy.data.objects['zach_gt_drive1'].matrix_world.translation.copy()
     P['tablet'] = bpy.data.objects['tab_screen'].matrix_world.translation.copy()
@@ -580,6 +582,12 @@ def build():
         hd = P['zach_head']
         P['pend_cam'] = P['pendant'] + local(a, (0.06, -0.30, 0.03))
         P['pend_cam1'] = P['pendant'] + local(a, (-0.03, -0.26, 0.02))
+        # v5: the side run of the tennis chain, low and against the sun (the sleeve hides the bangle)
+        Rz = a.root.matrix_world.to_3x3()
+        side = sorted(P['_tennis'], key=lambda p: -(Rz.inverted() @ (p - P['chain'])).x)[:40]
+        P['chain_side'] = sum(side, Vector()) / len(side)
+        P['chain_side_cam'] = P['chain_side'] + local(a, (-0.10, -0.26, -0.07))
+        P['chain_side_cam1'] = P['chain_side'] + local(a, (-0.04, -0.27, -0.05))
         P['chain_cam'] = P['chain'] + local(a, (0.25, -0.42, 0.06))
         P['chain_cam1'] = P['chain'] + local(a, (0.15, -0.36, 0.04))
         P['wrist_cam'] = P['wrist'] + local(a, (0.12, -0.14, 0.22))

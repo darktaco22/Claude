@@ -183,7 +183,7 @@ def world():
     L(dm.outputs['Result'], g1.inputs[1])
     g2 = _n(nt, 'ShaderNodeMath')
     g2.operation = 'MULTIPLY'
-    g2.inputs[1].default_value = 0.26
+    g2.inputs[1].default_value = 0.18
     L(g1.outputs[0], g2.inputs[0])
     neb = nt.nodes.new('ShaderNodeMix')
     neb.data_type, neb.blend_type = 'RGBA', 'MULTIPLY'
@@ -238,7 +238,7 @@ def earth():
     tx.extension = 'EXTEND'
     L(earth_uv(nt, tc.outputs['Object']), tx.inputs['Vector'])
     hsv = nt.nodes.new('ShaderNodeHueSaturation')
-    hsv.inputs['Saturation'].default_value = 1.15
+    hsv.inputs['Saturation'].default_value = 0.92
     hsv.inputs['Value'].default_value = 0.9
     L(tx.outputs['Color'], hsv.inputs['Color'])
     L(hsv.outputs['Color'], b.inputs['Base Color'])
