@@ -300,6 +300,8 @@ def long_term():
     for n, B in (st.get('carry_variants') or {}).items(): farm(f'carry {n}', B)
     try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); farm('fast farm', FF)
     except Exception: pass
+    try: farm('multi farm 5m', json.load(open(os.path.join(HERE, 'live', 'multi_farm.json'))))   # owner 12-22 idea 1
+    except Exception: pass
     try:
         OA = json.load(open(os.path.join(HERE, 'live', 'op_attention.json'))); farm('operator attention 5m', OA)
         if OA.get('last_t') and NOW - OA['last_t'] > 1800: flag('HIGH', 'operator attention 5m', 'not updated for 30 min (live trader stopped?)')

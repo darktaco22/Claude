@@ -2564,6 +2564,7 @@ def main():
                     import fast_farm
                     for n_ in fast_farm.run(S['topic_scores']): event(S, n_)
                     for n_ in fast_farm.run_operator(S['topic_scores']): event(S, n_)   # the operator's attention farm, every 5 min
+                    for n_ in fast_farm.run_multi(S['topic_scores']): event(S, n_)      # owner 12-22 idea 1: multi-pool copy
                 except Exception:
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
             T['fast farms'] = round(time.time() - t_ff, 1)   # loop after a restart (05:08) named none of its steps

@@ -64,6 +64,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   hands that capital over once (lt_operator.fast_att), counts the book's value, and no longer runs its own attention
   farm; it keeps the hedged farm, zones, trend perps and the profit lock (the 5-min book honours its pause). Keep
   live/op_attention.json committed: the GitHub tracker reads it. live/fast_farm.json stays as the $1,000 research twin.
+- Owner 12-22 ('Start idea 1'): fast_farm.run_multi, a $1,000 paper copy of the 5-min farm on the hourly unhedged_multi
+  rules (up to 4 pools, shares by fee pace, each sold on its own when its trading fades), every 5 min (live/multi_farm.json,
+  book ledger 'multi farm 5m'). If it beats the operator's 5-min farm on green days and $/day over two weeks, the farm takes its rules.
 - Owner 12-02: "our trending tracker needs to keep improving... getting faster and having more sources to compare what's
   actually trending vs what is only getting slight noise." trend_pulse.py: new free sources (StockTwits trending,
   Yahoo Finance trending, ApeWisdom mention velocity for stocks and crypto, trends24 X trends, Google News business /
@@ -268,13 +271,14 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   State live/live_paper.json; log live/live_paper_log.md; shadows live/shadow.json + shadow_results.jsonl.
 - tracker.py: hourly GitHub Action (workflow on the default branch) -> long-term books (plan_engine.py, plan.json),
   SOL allocator book, attention LP, narrative watch, bad-news and pump shorts, runner post-mortem -> tracker_data/status.md.
-- Scheduled tasks: improvement cycle every 3h at :33 (trend finder first, operator adjustment check), overnight
-  trend-finder lab every 3h at :03 (hours 2,5,8,...: scoreboard live/trend_scoreboard.md, one measured fix, keep only if
-  it catches more runners without more false links), daily review 01:24 UTC. Both cycles re-dispatch the hourly
+- Scheduled tasks (owner 12-22 credit cut, 'Lean'): trend + improvement run twice a day (09:33 and 21:33 UTC: scoreboard
+  live/trend_scoreboard.md, one measured fix, keep only if it catches more runners without more false links), bug audit
+  once a day (04:48), daily review 01:24 UTC. The 3-hourly trend lab is disabled. No log Monitors: the trader's task exit
+  notification covers RELAUNCH (exit 3: relaunch at once) and crashes. Keep replies and tool calls few. Both cycles re-dispatch the hourly
   tracker when GitHub skips it (> 75 min since the last run).
 - Self-audit inside live_paper every 15 min (owner 12-02: "leave an automated bug checker going all day"): audit.py,
   each new HIGH/MED logged as an 'audit ...' event, which wakes the session to fix it.
-- Bug audit every 3h at :48 (hourly on 12-02 per the owner; back to 3h on 12-03 12:00 UTC): `python3 audit.py` (read-only money-leak checks on both traders, exit 1 on
+- Bug audit once a day at 04:48 (owner 12-22 credit cut; was every 3h): `python3 audit.py` (read-only money-leak checks on both traders, exit 1 on
   HIGH) plus a code review of the day's changes; fixes are dry-run on a copy of the saved state before committing.
 - Decision journal (owner 12-02: "note our most profitable decisions every day so we can determine what will
   consistently bring in money"): every book records each closed holding (carry_variants.record); decisions.py (run by

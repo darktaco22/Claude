@@ -122,6 +122,8 @@ def append(st):
         except Exception: lp = None
     V, D = book_values(st, j('live/op_attention.json'), j('live/fast_farm.json'), lp)
     if not V: return
+    mf = j('live/multi_farm.json')                      # owner 12-22 idea 1: the multi-pool 5-min copy
+    if mf and _f(mf.get('val')): V['multi farm 5m'] = mf['val']
     t = st.get('last_t') or int(time.time()); rows = load()
     rows = [r for r in rows if r['t'] // 3600 != t // 3600] + [dict(t=t, v=V, dep=D)]
     with open(LEDGER, 'w') as f:

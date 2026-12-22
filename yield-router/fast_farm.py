@@ -15,6 +15,19 @@ HERE = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(HERE, 'live'
 EVERY, CAP, LEND = 300, 1000.0, 0.055
 
 
+_IN = {}
+
+
+def _inputs():
+    """Pools, perps and the SOL price, fetched once per 5-min tick and shared by the three farms (cached 120 s), so the
+    multi-pool copy (owner 12-22) adds no extra Meteora / Hyperliquid calls."""
+    t = time.time()
+    if _IN.get('t') and t - _IN['t'] < 120 and _IN.get('UC') and _IN.get('P') and _IN.get('sol'): return _IN['UC'], _IN['P'], _IN['sol']
+    UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol()
+    if UC and P and sol: _IN.update(t=t, UC=UC, P=P, sol=sol)
+    return UC, P, sol
+
+
 def load():
     try: return json.load(open(F))
     except Exception: return dict(start=int(time.time()), val=CAP, cash=CAP, holds=[], last_t=None, skip={}, days={}, log=[])
@@ -26,7 +39,7 @@ def run(topics):
     if B['last_t'] and now - B['last_t'] < EVERY: return []
     hours = (now - B['last_t']) / 3600 if B['last_t'] else 0
     hours = min(hours, 6)
-    UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol(); notes = []
+    UC, P, sol = _inputs(); notes = []
     if not UC or not P or not sol: return []
     hot = lambda c: CV.topic_score(topics, LO.tok(c['name'])) > 0 or c['f4'] > 1.5 * c['f24'] or c.get('f1', 0) > 1.5 * c['f24']
     # trend lab 12-02: A/B vs the operator's 5-min farm (same rules), ranking a spike's first hour on that hour (spike_rank)
@@ -75,7 +88,7 @@ def run_operator(topics):
         return [f"[operator attention 5m] started with ${cap:,.2f} (70% of the operator's ${LO.value(O):,.2f}); the operator hands it over on its next hourly run"]
     if B['last_t'] and now - B['last_t'] < EVERY: return []
     hours = min((now - B['last_t']) / 3600, 6) if B['last_t'] else 0
-    UC = CV.unhedged_candidates(); P = CB.perps(); sol = CV._sol(); notes = []
+    UC, P, sol = _inputs(); notes = []
     if not UC or not P or not sol: return []
     derisk = O.get('derisk_until', 0) > now
     try:   # lab 12-12 20:03: pool fee-pace history (this farm's view every 15 min, kept 7 days) so a rule for spikes that last
@@ -114,4 +127,36 @@ def run_operator(topics):
     B['last_t'] = now
     B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), holds=[h['name'] for h in B['holds']])])[-2000:]
     json.dump(B, open(OPF, 'w'))
+    return notes
+
+
+# ---------- Owner 12-22 ("Start idea 1"): the multi-pool book's rules at the 5-minute farm's speed, as a separate $1,000 paper
+# copy beside the operator's 5-min farm (which stays as it is). Daily review 12-20: the hourly multi-pool book (carry_variants
+# 'unhedged_multi': up to 4 pools, one per token, shares by fee pace, max 50% each, each sold on its own when its trading
+# fades / the attention is gone, -10% stop, pays under 3x lending) was up 11 of 12 days (+$13/day) while the operator's 5-min
+# farm, one pool at a time, was up 9 of 16. Same rules as the hourly book, checked every 5 min instead of every hour.
+# Measurement only: if it beats the operator's 5-min farm on green days and $/day over two weeks, the farm takes its rules.
+# State: live/multi_farm.json (committed with live/; the book ledger reads it). Paper only.
+MF = os.path.join(HERE, 'live', 'multi_farm.json')
+
+
+def multi_load():
+    try: return json.load(open(MF))
+    except Exception: return None
+
+
+def run_multi(topics):
+    B = multi_load(); now = int(time.time()); notes = []
+    if B is None:
+        B = dict(start=now, val=CAP, cash=CAP, holds=[], last_t=None, skip={}, days={}, log=[])
+        notes.append(f"[multi farm 5m] started: ${CAP:,.0f} paper copy of the 5-min farm on the multi-pool book's rules (owner 12-22)")
+    if B['last_t'] and now - B['last_t'] < EVERY: return notes
+    hours = min((now - B['last_t']) / 3600, 6) if B['last_t'] else 0
+    UC, P, sol = _inputs()
+    if not UC or not P or not sol: return notes
+    sol_c = max((c for c in UC if c['name'] in ('SOL-USDC', 'USDC-SOL')), key=lambda c: c['tvl'], default=None)
+    CV.step('multi farm 5m', dict(CV.VARIANTS['unhedged_multi']), B, now, hours, LEND, [], UC, P, sol, notes, topics, sol_c)
+    B['last_t'] = now
+    B['log'] = (B['log'] + [dict(t=now, val=round(B['val'], 2), holds=[h['name'] for h in B['holds']])])[-2000:]
+    open(MF + '.tmp', 'w').write(json.dumps(B)); os.replace(MF + '.tmp', MF)
     return notes
