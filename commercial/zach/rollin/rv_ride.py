@@ -330,7 +330,7 @@ def build():
                    light_at=(0, 0, 0), light_h=1.6, light=0.6),
         # from the back seat, high under the roof and wide: both heads clear the headrests (the first version sat 0.45 m
         # behind them at 16 mm, cut both heads off at the frame edges and left the driver an invisible black shape)
-        'r2': dict(Z, look_at=(0.0, -1.7, 0.75), cam_at=(0.0, 0.62, 1.39), cam_at1=(0.0, 0.56, 1.39), lens=12, fstop=4.0,
+        'r2': dict(Z, look_at=(0.0, -1.7, 0.9), cam_at=(0.0, 0.62, 1.39), cam_at1=(0.0, 0.56, 1.39), lens=14, fstop=4.0,
                    nolights=True),
         'r3': dict(Z, look_at=tuple(eye + Vector((0, 0, -0.08))), cam_at=tuple(eye + Vector((0.05, -0.55, -0.10))),
                    lens=12, nolights=True),

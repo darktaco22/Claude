@@ -461,7 +461,7 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Dark shots get a full-size look before render, not a thumbnail glance:** the back-seat two-shot (r2) passed
   review as a small sheet tile and went to render with the driver invisible: dark hair and top on an unlit
   (`nolights`) cabin, the camera 0.45 m behind the heads at 16 mm cutting both off at the frame edges. Caught only
-  in the final cut. Fix: camera high under the roof at the rear-seat centre (12 mm) so heads clear the headrests,
+  in the final cut. Fix: camera high under the roof at the rear-seat centre (14 mm, aim 0.9 m) so heads clear the headrests,
   two small SPOT rims keyed to that shot (from each door, ahead of the head) plus a 1.5 W fill from the back seat.
   For any shot with a dark-clothed or dark-haired figure, check mean luminance and look at the still at full size.
 - **Camera aim is a constraint:** cine cameras aim through a constraint on a target, so a test that only rotates the
