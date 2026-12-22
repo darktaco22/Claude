@@ -38,7 +38,13 @@ targets: `TREATMENT.md`. Nothing visual is reused from "Dead Man Rollin'".
 ## Render (started 2026-12-22 23:15 UTC), commit 32ef19ab, version **233bd786ec**, 32 samples + OIDN
 
 Measured per frame at 20/48 samples: relic 25/47 s, terrace 39/80, golf 30/53, house 53/114, orbit 38/78.
-About 78 CPU-hours at 32 samples. Workers push to their own branches; collect with `./collect.sh 233bd786ec 16`.
+About 78 CPU-hours at 32 samples. Workers push to their own branches; collect with `./collect.sh 233bd786ec 9`.
+
+The account runs about 10 cloud sessions at once (the 9 workers + this one); more were refused at start, and archiving
+old idle sessions did not free a slot. So r10-r16 were archived unstarted and the rest of the work was queued onto the
+running workers as fine chunks (house in 24ths, orbit in 12ths, ~1.2 h each) so they all finish together:
+r1 house 9-11/24, r2 12-14, r3 15-17, r8 18-19, r9 20-21, r4 22-24; r5 orbit 1-3/12, r6 4-6, r7 7-8; parent 9-12.
+Each worker got the queue as a message: run it after its first job prints WORKER-DONE. Expected finish ~8 h after start.
 
 | branch | job | session |
 |---|---|---|
@@ -51,11 +57,4 @@ About 78 CPU-hours at 32 samples. Workers push to their own branches; collect wi
 | claude/wdrip-r7 | terrace:4/4 | session_011y2L9hftyeNbnaHkyaKkTt |
 | claude/wdrip-r8 | house:1/6 | session_011y2L9eZvDv4Nctfqcgm9iA |
 | claude/wdrip-r9 | house:2/6 | session_011y2L9iUVeWY5q2L7RiKK5j |
-| claude/wdrip-r10 | house:3/6 | session_011y2L9i8kktAX1AL1JQNrWJ (start refused: session limit; message it when a slot frees) |
-| claude/wdrip-r11 | house:4/6 | session_011y2L9hFGtSbY66LkC5w37s (refused, waiting) |
-| claude/wdrip-r12 | house:5/6 | session_011y2L9hNcekbCVtQrBfZc6U (refused, waiting) |
-| claude/wdrip-r13 | house:6/6 | session_011y2L9fnjRSNqeGCp6P4VMB (refused, waiting) |
-| claude/wdrip-r14 | orbit:1/3 | session_011y2L9g6CeXgGZQAdop8DU6 (refused, waiting) |
-| claude/wdrip-r15 | orbit:2/3 | session_011y2L9f67fbffQjBFr5mmEd (refused, waiting) |
-| claude/wdrip-r16 | orbit:3/3 | session_011y2L9gpxf6rs3CSM6vPHHZ (refused, waiting) |
-| (parent, local) | golf | `NOPUSH=1 ./render_worker.sh golf`, frames in frames_jpg/233bd786ec (gitignored) |
+| (parent, local) | golf, then orbit:9-12/12 | `NOPUSH=1 ./render_worker.sh ...`, frames in frames_jpg/233bd786ec (gitignored) |
