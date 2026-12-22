@@ -217,6 +217,9 @@ def bust():
             o.matrix_basis = mw
     root.location = BUST_AT
     root.rotation_euler = (math.radians(4), math.radians(-3), math.radians(8))
+    import cine
+    C.PROPS['bust'] = (tuple(BUST_AT), 180 - 8)       # cine subject for the bust shots (facing -Y like the relic set)
+    cine.EYES['bust'] = 1.69
     return b, root
 
 
