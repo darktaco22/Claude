@@ -26,4 +26,11 @@ targets: `TREATMENT.md`. Nothing visual is reused from "Dead Man Rollin'".
 - `stills.py` takes a shot's end from the next marker (shots of one set are often contiguous).
 - Point props by their geometry, not `matrix_world.translation`: relic objects are built in world space with the
   origin at 0 (`set_relic.centroid`).
-- Next: stills review of every set, fix, test-frame timing at final samples, workers, grade, encode, QC sheet.
+- HDRI rotation: `270 - (u - 0.5) * 360` puts the plate's sun at +Y (probe-checked). The house uses `SUN_AZ = -75`
+  (side light on Zach, clear of the house shadow); terrace and golf keep the sun at +Y behind Zach (backlit gold).
+- Orbit Earth: NASA public-domain mosaic `assets/earth_3840.jpg` (source in `assets/EARTH_SOURCE.txt`),
+  `earth_rotation()` puts the Bahamas and Florida under the camera.
+- Inserts that the costume hides were re-aimed: v5 is a chain macro, m19 the Cuban links (sleeves cover the bangle).
+- Stills reviewed (2026-12-22): relic, golf, orbit good; terrace and house good after the fixes above.
+- Next: test-frame timing at final samples, motion checks (roll, putt, car_away, typing, birds), workers, grade,
+  encode, QC sheet.
