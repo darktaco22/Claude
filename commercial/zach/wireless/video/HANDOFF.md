@@ -52,6 +52,10 @@ then house 24 · r6 relic:9/9 orbit:4/12 · r7 orbit 7,8,5/12 house 15 · r8 hou
 parent golf (done), orbit 9-12/12, then orbit:6/12. Progress per chunk: `python3 prog.py` logic in the parent session
 (git ls-tree per branch against edl.frames_of + PART slicing).
 
+Rebalanced again 05:51 UTC (3907/4781 done, all faster than estimated): r9 finished, so orbit:5/12 and 6/12 were split
+into 24ths. r7 restarted with orbit:8/12 orbit:9/24; r9 house:15/24 orbit:10/24; r8 then orbit:11/24 12/24; parent
+orbit:11/12 12/12. Expected finish ~07:30 UTC.
+
 | branch | job | session |
 |---|---|---|
 | claude/wdrip-r1 | relic:1/3 | session_011y2L9hwGhGokuhgRPxunGP |
