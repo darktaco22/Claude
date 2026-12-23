@@ -305,7 +305,7 @@ def run(state, snap, gap_equity):
     uv, prev = U.get('val'), P.get('farm_last')
     fresh = bool(uv and U.get('last_t') and snap['t'] - U['last_t'] < 2 * 3600)
     _FARM['ret'] = (uv / prev - 1) if fresh and prev and abs(uv / prev - 1) < 0.2 else None
-    if fresh: P['farm_last'] = uv
+    if fresh and hours: P['farm_last'] = uv                         # audit 12-23: a second run in the same hour (hours 0) keeps the base, so no farm return is skipped
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
         if sym not in P['books']:
             try:

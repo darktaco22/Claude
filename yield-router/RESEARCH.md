@@ -7432,3 +7432,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Short-term: 1 closed trade in 24h (NIO -$8.01); $939.54 since the 12-11 reset (-$60.46), lifetime -$259.63 net of deposits. Test account $995.11, NIO open.
 - Long-term: coin books reset to $1,000 at 12-23 00:00 (withdrawal $1,161.73 from $2,161.73; the 23:00 -> 00:00 hour itself was -$13.35, SOL fell, NIO fired 00:38); reserves now on the unhedged farm (vehicle 'unhedged' on all 7 books). 12-22 real money together +$31.97.
 - Bugs: audit 1 MED (unhedged_park switching loses, known); trader output clean; tracker runs 23:26 / 00:42 succeeded.
+
+## 12-23 audit 04:48 (04:50 written): audit.py 1 MED (unhedged_park switching loses, known), 0 high; no trader errors in the last 300 events
+- The long-term books fell $1,000 -> $972 over 00:00-03:00. Traced, not a bug: the unhedged farm (the reserves' new vehicle) entered ZEC-SOL at 01:00 and
+  lost 3.0% in its first hour ($1,259.11 -> $1,221.66). The reserves copy that return one hour later (SOL reserve $208.97 x -2.97% = -$6.22, as recorded).
+  Day so far: the reserves are -$20.84 on the farm, so nothing will be swept into saved at midnight unless it recovers. This is the cost side of the owner's 12-23 choice; review 12-30.
+- Fix (plan_engine): a second tracker run in the same clock hour (hours = 0) used to move the farm's base value forward without paying the return in between,
+  so that part of the farm's move was skipped. It now keeps the base until an hour is paid. $ impact so far: none (every run since 00:00 was in a new hour).
+- Multi farm 5m $969.45 and op 5-min farm $607.32, both updating every 5 min; the shared 120 s input cache is read-only in carry_variants.step.
