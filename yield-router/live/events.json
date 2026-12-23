@@ -1,9 +1,19 @@
 {
- "t": 1798016147.029364,
+ "t": 1798027560.21119,
  "events": [
   {
-   "topic": "Waterbury man memorial",
-   "event": "Celebration of life for Waterbury man, 35, scaffolding death",
+   "topic": "Christmas Eve supermoon",
+   "event": "December supermoon rises, closest full moon since 2018",
+   "date": "2026-12-24"
+  },
+  {
+   "topic": "Jumanji: Open World",
+   "event": "Film opens, aims for $50M Christmas debut",
+   "date": "2026-12-25"
+  },
+  {
+   "topic": "Waterbury man celebration",
+   "event": "Celebration of life, Danbury Ecuadorian Civic Center, 4-9pm",
    "date": "2026-12-23"
   }
  ]
