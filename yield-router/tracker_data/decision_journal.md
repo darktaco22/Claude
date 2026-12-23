@@ -1,4 +1,4 @@
-# Decision journal (updated 12-23 08:47 UTC)
+# Decision journal (updated 12-23 08:50 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
