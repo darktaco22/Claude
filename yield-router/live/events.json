@@ -1,20 +1,15 @@
 {
- "t": 1797982042.3006763,
+ "t": 1797993806.362738,
  "events": [
   {
-   "topic": "Riley Hammel",
-   "event": "Celebration of life at BC Arena, Dover-Eyota",
-   "date": "2026-12-23"
-  },
-  {
-   "topic": "Liang Jiecai",
-   "event": "Memorial services at Brooklyn funeral home",
-   "date": "2026-12-25"
-  },
-  {
    "topic": "Jumanji: Open World",
-   "event": "Christmas box office debut against Avengers: Doomsday",
+   "event": "Film opens in theaters on Christmas Day",
    "date": "2026-12-25"
+  },
+  {
+   "topic": "Waterbury man memorial",
+   "event": "Celebration of life, Danbury, 4-9 p.m.",
+   "date": "2026-12-23"
   }
  ]
 }
