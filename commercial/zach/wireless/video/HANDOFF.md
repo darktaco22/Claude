@@ -60,6 +60,11 @@ Third rebalance 06:28 UTC (4248/4781): last unstarted chunks halved into 48ths/2
 house:31/48; r3 house:48/48 orbit:24/24; r4 then house:32/48; r5 then house:47/48 (not 24/24); parent orbit:11/12
 orbit:23/24. Expected finish ~07:50 UTC.
 
+**RENDERED + GRADED 08:20 UTC 2026-12-23:** all 4781 frames collected (`$ZW/wdw/frames`), graded to 1080p
+(`$ZW/wdw/graded`, stats.json caches the per-shot levels). Master `$ZW/wdw/WirelessDrip_final.mp4` (1920x1080, 24 fps,
+4781 frames, 3:19.2, x264 CRF 16, AAC 320k from the Opus track, 874 MB); share copy `$ZW/wdw/WirelessDrip_share.mp4`
+(CRF 19, 10 Mbps cap). Audio unchanged: -15.6 LUFS integrated, true peak -3.3 dBFS, LRA 4.6 LU (not listened to).
+
 | branch | job | session |
 |---|---|---|
 | claude/wdrip-r1 | relic:1/3 | session_011y2L9hwGhGokuhgRPxunGP |
