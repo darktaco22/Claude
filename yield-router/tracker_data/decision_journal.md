@@ -1,4 +1,4 @@
-# Decision journal (updated 12-23 10:01 UTC)
+# Decision journal (updated 12-23 11:16 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment fast_switch | +3.83 |
-| operator (all) | +2.11 |
-| carry book | +0.26 |
-| experiment spread3 | -1.10 |
+| experiment fast_switch | +4.01 |
+| operator (all) | +1.97 |
+| carry book | +0.45 |
+| experiment spread3 | -1.00 |
 | operator attention (5 min) | -9.19 |
-| experiment unhedged_multi | -12.86 |
+| experiment unhedged_multi | -11.05 |
 | fast farm (5 min) | -22.61 |
-| experiment unhedged_park | -39.34 |
-| experiment unhedged | -42.04 |
-| experiment trend_lp | -45.28 |
+| experiment unhedged_park | -37.47 |
+| experiment unhedged | -39.76 |
+| experiment trend_lp | -42.35 |
 
 ## Today's closed decisions, best first
 
@@ -32,32 +32,32 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +19.30  operator trades: zone short SOL
-- +13.88  experiment spread3: ANT-SOL for 275.0h, fees so far +15.51
-- +2.14  experiment unhedged_multi: HYPE-USDC for 57.0h, fees so far +2.72
-- +1.69  operator hedged: ANT-SOL for 274.0h, fees so far +1.89
-- +1.64  experiment fast_switch: ZEC-SOL for 10.0h, fees so far +4.21
-- +0.22  experiment spread3: ZEC-SOL for 9.0h, fees so far +1.05
-- +0.02  operator hedged: ZEC-SOL for 9.0h, fees so far +0.12
-- -0.48  experiment spread3: ZEC-USDC for 7.0h, fees so far +0.17
-- -1.28  experiment unhedged_multi: ZEC-SOL for 8.0h, fees so far +0.93
-- -1.76  experiment trend_lp: ANT-USDC for 0.0h
-- -2.38  experiment unhedged_multi: MU-USDC for 39.0h, fees so far +0.36
-- -40.90  experiment unhedged_park: ZEC-SOL for 10.0h, fees so far +4.86
-- -42.05  experiment unhedged: ZEC-SOL for 9.0h, fees so far +4.35
+- +19.15  operator trades: zone short SOL
+- +13.89  experiment spread3: ANT-SOL for 276.3h, fees so far +15.52
+- +3.31  experiment unhedged_multi: HYPE-USDC for 58.3h, fees so far +2.75
+- +1.81  experiment fast_switch: ZEC-SOL for 11.3h, fees so far +4.36
+- +1.69  operator hedged: ANT-SOL for 275.3h, fees so far +1.89
+- +1.17  experiment trend_lp: ANT-USDC for 1.3h
+- +0.28  experiment spread3: ZEC-SOL for 10.3h, fees so far +1.10
+- +0.03  operator hedged: ZEC-SOL for 10.3h, fees so far +0.12
+- -0.46  experiment spread3: ZEC-USDC for 8.3h, fees so far +0.19
+- -0.63  experiment unhedged_multi: ZEC-SOL for 9.3h, fees so far +0.99
+- -2.38  experiment unhedged_multi: MU-USDC for 40.3h, fees so far +0.36
+- -39.03  experiment unhedged_park: ZEC-SOL for 11.3h, fees so far +5.04
+- -39.76  experiment unhedged: ZEC-SOL for 10.3h, fees so far +4.57
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 22 | +218.95 | +9.95 | 14/22 | -53.91 |
-| experiment unhedged_multi | 16 | +133.90 | +8.37 | 12/16 | -22.69 |
-| experiment trend_lp | 22 | +172.53 | +7.84 | 14/22 | -45.28 |
-| experiment fast_switch | 22 | +126.97 | +5.77 | 15/22 | -12.92 |
-| carry book | 22 | +85.64 | +3.89 | 17/22 | -11.16 |
-| experiment spread3 | 22 | +67.69 | +3.08 | 18/22 | -6.64 |
-| experiment unhedged_park | 22 | +7.82 | +0.36 | 11/22 | -49.29 |
-| operator (all) | 22 | -80.86 | -3.68 | 12/22 | -39.27 |
+| experiment unhedged | 22 | +221.23 | +10.06 | 14/22 | -53.91 |
+| experiment unhedged_multi | 16 | +135.71 | +8.48 | 12/16 | -22.69 |
+| experiment trend_lp | 22 | +175.46 | +7.98 | 14/22 | -42.35 |
+| experiment fast_switch | 22 | +127.15 | +5.78 | 15/22 | -12.92 |
+| carry book | 22 | +85.83 | +3.90 | 17/22 | -11.16 |
+| experiment spread3 | 22 | +67.79 | +3.08 | 18/22 | -6.64 |
+| experiment unhedged_park | 22 | +9.69 | +0.44 | 11/22 | -49.29 |
+| operator (all) | 22 | -81.00 | -3.68 | 12/22 | -39.27 |
 | operator attention (5 min) | 20 | -84.99 | -4.25 | 10/20 | -45.03 |
 | fast farm (5 min) | 20 | -168.05 | -8.40 | 7/20 | -72.90 |
 | short-term (closed trades) | 18 | -255.74 | -14.21 | 7/18 | -136.29 |
