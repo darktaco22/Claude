@@ -1,36 +1,36 @@
 {
- "t": 1798031427,
+ "t": 1798038049,
  "market": {
   "BTC": {
-   "px": 47291.0,
-   "prev": 45181.0,
+   "px": 46815.0,
+   "prev": 45461.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.113,
+   "vs_support": 0.1018,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1522.5,
-   "prev": 1463.8,
-   "funding": 10.89
+   "px": 1503.5,
+   "prev": 1473.5,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 59.082,
-   "prev": 57.069,
-   "funding": 3.83,
+   "px": 58.759,
+   "prev": 57.639,
+   "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1315,
+   "vs_support": 0.1253,
    "next": 52.214
   },
   "fng": 10,
   "realized": 49674,
   "realized_date": "2026-12-21",
-  "mvrv": 0.952
+  "mvrv": 0.942
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.952 (BTC $47,291 vs realized $49,674)"
+   "MVRV 0.942 (BTC $46,815 vs realized $49,674)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +3.8%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    true,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.08 vs support $52.21 (+13.2%)"
+   "SOL $58.76 vs support $52.21 (+12.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,291.00 vs support $42,489.00 (+11.3%)"
+   "BTC $46,815.00 vs support $42,489.00 (+10.2%)"
   ]
  },
  "news": {
@@ -63,147 +63,16 @@
    "google news: Bitcoin\u2019s Ghost of Christmas Past: Is the 2022 Crypto Winter Repeating Itself?"
   ],
   "Dip buying": [
-   "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat",
-   "google news: Bitcoin Recovery Looks Tough Without Sustained ETF Inflows -- Market Talk"
+   "google news: Strategy Buys More Bitcoin as Saylor Downplays Quantum Threat"
   ],
   "Short squeeze / relief": [
    "google news: Anthropic\u2019s quantum notes trigger a classic Bitcoin short squeeze to $49,500",
    "google news: Bitcoin, ETH, SOL, XRP 2027 Outlook: Why Bitwise Sees a Recovery",
-   "google news: Bitcoin Recovery Looks Tough Without Sustained ETF Inflows -- Market Talk"
+   "google news: Bitcoin slips below Tuesday\u2019s close as spot sellers take the lead after short squeeze"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797682501,
-   "mvrv": 0.947,
-   "btc": 47154.4,
-   "sol": 60.375,
-   "fund_btc": -2.66,
-   "fund_sol": 10.93,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1797683485,
-   "mvrv": 0.946,
-   "btc": 47121.0,
-   "sol": 60.29,
-   "fund_btc": -1.72,
-   "fund_sol": 10.95,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1797684450,
-   "mvrv": 0.948,
-   "btc": 47195.0,
-   "sol": 60.249,
-   "fund_btc": -0.72,
-   "fund_sol": 9.68,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 2
-   }
-  },
-  {
-   "t": 1797685444,
-   "mvrv": 0.949,
-   "btc": 47241.0,
-   "sol": 60.301,
-   "fund_btc": 10.95,
-   "fund_sol": 4.89,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 2
-   }
-  },
-  {
-   "t": 1797686352,
-   "mvrv": 0.949,
-   "btc": 47251.0,
-   "sol": 60.26,
-   "fund_btc": 10.95,
-   "fund_sol": 2.33,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 2
-   }
-  },
-  {
-   "t": 1797687297,
-   "mvrv": 0.948,
-   "btc": 47161.1,
-   "sol": 59.96,
-   "fund_btc": 10.95,
-   "fund_sol": 0.19,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 2
-   }
-  },
-  {
-   "t": 1797688288,
-   "mvrv": 0.95,
-   "btc": 47286.0,
-   "sol": 60.255,
-   "fund_btc": 10.95,
-   "fund_sol": 2.56,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 2
-   }
-  },
   {
    "t": 1797689191,
    "mvrv": 0.949,
@@ -5376,6 +5245,139 @@
     "Inflation cooling": 1,
     "Capitulation": 2,
     "Dip buying": 2,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798032367,
+   "mvrv": 0.952,
+   "btc": 47271.0,
+   "sol": 59.054,
+   "fund_btc": 10.95,
+   "fund_sol": 2.37,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798033269,
+   "mvrv": 0.946,
+   "btc": 46989.9,
+   "sol": 58.615,
+   "fund_btc": 10.95,
+   "fund_sol": 0.09,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798034218,
+   "mvrv": 0.944,
+   "btc": 46884.0,
+   "sol": 58.565,
+   "fund_btc": 10.95,
+   "fund_sol": 0.75,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798035190,
+   "mvrv": 0.944,
+   "btc": 46914.0,
+   "sol": 58.729,
+   "fund_btc": 10.95,
+   "fund_sol": 8.04,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 2,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798036149,
+   "mvrv": 0.941,
+   "btc": 46729.0,
+   "sol": 58.662,
+   "fund_btc": 10.95,
+   "fund_sol": 6.02,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798037097,
+   "mvrv": 0.938,
+   "btc": 46581.0,
+   "sol": 58.464,
+   "fund_btc": 10.95,
+   "fund_sol": 2.61,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798038049,
+   "mvrv": 0.942,
+   "btc": 46815.0,
+   "sol": 58.759,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Dip buying": 1,
     "Short squeeze / relief": 3
    }
   }
