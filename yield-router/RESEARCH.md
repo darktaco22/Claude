@@ -7447,7 +7447,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   (REFUTE +2,701%, SYRUP +1,960%, Unknown Inu, flipdotmoney, Hegochat, SEAL, CNN Cat); FCR / GTFS '+5,700% at $85M' look like broken price data.
 - The one cluster: Solana Genesis (solanagenesis.io, by @noahbrenowitz, an NVIDIA research scientist, 'seeing what emerged around Solana Classic'): SOLG +302% 02:04,
   Genesis Dog +186% 03:08, Genesis Cat +209% 04:10 (10.6k-view launch post), same creator wallet. GDOG and GCAT were missed; SOLG was linked only at 08:43.
-- Fix: seventh runner wave 'Solana Genesis wave' (solana genesis / solanagenesis / @noahbrenowitz anywhere; bare 'genesis' on the name only). Test: 3 of 3,756 missed
+- Fix: eighth runner wave 'Solana Genesis wave' (solana genesis / solanagenesis / @noahbrenowitz anywhere; bare 'genesis' on the name only). Test: 3 of 3,756 missed
   runners and 3 of 381 cached profiles match, all three Genesis coins; 1 of 100 top-traded (SOLG itself); the wave seeds itself and turns on at once; 40-coin false-link
   test 14/40 both with and without it. Wave members still pass every rug check and FRESH (6h from the wave's start). Review 12-25.
 - Segments: every live segment rule still QUALIFIES (micro pullback 10% -0.8%, small / mid / large 20% under the peak -0.7 / +0.1 / +0.3%); no change.
