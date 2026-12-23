@@ -1,4 +1,4 @@
-# Decision journal (updated 12-23 16:09 UTC)
+# Decision journal (updated 12-23 16:38 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -38,20 +38,20 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +20.49  operator trades: zone short SOL
-- +15.41  experiment spread3: ANT-SOL for 281.2h, fees so far +16.99
-- +4.60  experiment fast_switch: ZEC-SOL for 16.2h, fees so far +7.48
-- +3.91  experiment trend_lp: ZEC-USDC for 2.2h, fees so far +0.99
-- +2.52  experiment unhedged_multi: HYPE-USDC for 63.2h, fees so far +3.10
-- +1.88  operator hedged: ANT-SOL for 280.2h, fees so far +2.07
-- +1.25  experiment spread3: ZEC-SOL for 15.2h, fees so far +2.16
-- +0.14  operator hedged: ZEC-SOL for 15.2h, fees so far +0.24
-- +0.09  experiment spread3: ZEC-USDC for 13.2h, fees so far +0.78
-- -3.21  fast farm (5 min): HYPE-USDC for 2.6h, fees so far +0.23
-- -4.11  experiment unhedged_multi: MU-USDC for 45.2h, fees so far +0.59
-- -4.74  experiment unhedged_multi: ZEC-SOL for 14.2h, fees so far +2.23
-- -15.23  operator attention (5 min): ZEC-USDC for 2.5h, fees so far +0.72
-- -50.93  experiment unhedged_park: ZEC-SOL for 16.2h, fees so far +8.63
-- -54.30  experiment unhedged: ZEC-SOL for 15.2h, fees so far +8.95
+- +15.41  experiment spread3: ANT-SOL for 281.6h, fees so far +16.99
+- +4.60  experiment fast_switch: ZEC-SOL for 16.6h, fees so far +7.48
+- +3.91  experiment trend_lp: ZEC-USDC for 2.6h, fees so far +0.99
+- +2.52  experiment unhedged_multi: HYPE-USDC for 63.6h, fees so far +3.10
+- +1.88  operator hedged: ANT-SOL for 280.6h, fees so far +2.07
+- +1.25  experiment spread3: ZEC-SOL for 15.6h, fees so far +2.16
+- +0.14  operator hedged: ZEC-SOL for 15.6h, fees so far +0.24
+- +0.09  experiment spread3: ZEC-USDC for 13.6h, fees so far +0.78
+- -3.21  fast farm (5 min): HYPE-USDC for 3.1h, fees so far +0.23
+- -4.11  experiment unhedged_multi: MU-USDC for 45.6h, fees so far +0.59
+- -4.74  experiment unhedged_multi: ZEC-SOL for 14.6h, fees so far +2.23
+- -15.23  operator attention (5 min): ZEC-USDC for 3.0h, fees so far +0.72
+- -50.93  experiment unhedged_park: ZEC-SOL for 16.6h, fees so far +8.63
+- -54.30  experiment unhedged: ZEC-SOL for 15.6h, fees so far +8.95
 
 ## Consistency by book (all days so far)
 

@@ -206,7 +206,7 @@
      "short": 0.9584145495135009,
      "margin": 23.227698244601577,
      "hedge": 0.666667,
-     "last_px": 58.623,
+     "last_px": 58.637,
      "liqs": 0,
      "moves": 5
     },
@@ -274,7 +274,7 @@
      "short": 0.024786112666411984,
      "margin": 9.066340420450436,
      "hedge": 0.666667,
-     "last_px": 696.62,
+     "last_px": 702.8867,
      "liqs": 0,
      "moves": 6
     },
@@ -342,7 +342,7 @@
      "short": 5099.684896030903,
      "margin": 5.671988004581712,
      "hedge": 0.666667,
-     "last_px": 0.002594,
+     "last_px": 0.002596,
      "liqs": 0,
      "moves": 7
     },
@@ -380,7 +380,7 @@
      "short": 64.67541736906703,
      "margin": 6.740017733924625,
      "hedge": 0.666667,
-     "last_px": 0.18953,
+     "last_px": 0.18921,
      "liqs": 0,
      "moves": 4
     },
@@ -4649,6 +4649,17 @@
     66.04,
     104.48,
     128.92
+   ],
+   [
+    1798041600,
+    973.33,
+    93.04,
+    146.87,
+    94.53,
+    339.0,
+    66.0,
+    104.61,
+    129.28
    ]
   ],
   "events": [
@@ -4788,12 +4799,12 @@
   "_view": {
    "spot": {
     "SOL": 58.62,
-    "NEET": 0.02545,
-    "ZEC": 693.86,
-    "USELESS": 0.109,
-    "PUMP": 0.002592,
+    "NEET": 0.02602,
+    "ZEC": 703.53,
+    "USELESS": 0.1096,
+    "PUMP": 0.002593,
     "JUP": 0.1893,
-    "STONK": 0.05877
+    "STONK": 0.05865
    },
    "rate": {
     "apy": 0.042266500000000005,
@@ -4801,15 +4812,15 @@
     "ts": 1798015810.324896
    },
    "vals": {
-    "SOL": 338.9842550595358,
-    "NEET": 146.14628993957922,
-    "ZEC": 128.92445954070106,
-    "USELESS": 104.47700339415164,
-    "PUMP": 94.50946184071879,
-    "JUP": 93.06822107016852,
-    "STONK": 66.04202523722897
+    "SOL": 339.004407136066,
+    "NEET": 146.86593598316176,
+    "ZEC": 129.28296928658762,
+    "USELESS": 104.60877171001438,
+    "PUMP": 94.5277864668682,
+    "JUP": 93.03717688535346,
+    "STONK": 65.99916132248975
    },
-   "total": 972.151716082084,
+   "total": 973.3262087905412,
    "gap": 0.0
   },
   "fix_1205": true,
@@ -7027,138 +7038,142 @@
    [
     1798041600,
     690.75
+   ],
+   [
+    1798041600,
+    689.8
    ]
   ],
   "_view": {
-   "n_legit": 12,
+   "n_legit": 10,
    "n_consistent": 2,
-   "pos_val": 102.13225262167708,
+   "pos_val": 101.18257462377743,
    "top": [
     [
      "neet",
-     16.388938227767323,
-     7.195550961565913,
-     1.7525641581911862,
+     6.307708261146048,
+     7.838500038636595,
+     2.0496370172844545,
      0
     ],
     [
      "MASK",
-     2.212686396295983,
-     2.631462456351606,
-     1.4302182623373563,
-     0
-    ],
-    [
-     "PUMP",
-     0.96022614605603,
-     1.0289317073537732,
-     2.5267770674159165,
+     2.7392280533970554,
+     2.6323345364356214,
+     1.6352081047290858,
      0
     ],
     [
      "Pnut",
-     0.31235693119010566,
+     0.4997248763530438,
      11.803070797999931,
-     3.7137783340609247,
+     3.706688098401665,
+     0
+    ],
+    [
+     "PUMP",
+     0.9942541107986349,
+     1.02401356346322,
+     2.54839259080381,
      0
     ],
     [
      "USELESS",
-     0.5519889897870605,
-     0.7957879475361661,
-     2.3531172128818962,
-     0
+     0.5441665832522915,
+     0.7873211821476458,
+     2.3539211720454225,
+     1
     ],
     [
      "CATE",
-     1.4536945830857715,
-     0.30825197399849963,
-     0.4986303536441106,
+     1.4864790992906163,
+     0.3226559453385782,
+     0.4875797541727205,
      0
     ],
     [
-     "SI",
-     0.32565222580453007,
-     1.2131523717984627,
-     1.4570700396178637,
+     "JUP",
+     0.8851404290331342,
+     0.33160794554297696,
+     0.7974275360799483,
      0
     ],
     [
      "STONK",
-     0.4698639323977008,
-     0.3544362669390152,
-     0.9568509743355769,
+     0.6840225065249432,
+     0.4418956606747507,
+     0.9716231767987022,
      0
     ]
    ],
    "social": [
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
+    ],
+    [
+     "CLAUDIA",
+     3,
+     0,
+     0,
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ],
     [
      null,
-     2,
+     3,
      0,
      0,
-     "geckoterminal 1h, geckoterminal 6h"
-    ],
-    [
-     null,
-     2,
-     0,
-     0,
-     "geckoterminal 1h, geckoterminal 6h"
+     "geckoterminal 1h, geckoterminal 24h, geckoterminal 6h"
     ]
    ],
    "topics": [
     [
      "anthropic",
-     26.0,
-     "4chan /biz/, google news, hacker news, news, stocktwits, telegram"
+     28.3,
+     "4chan /biz/, google news, hacker news, news, stocktwits, telegram, yahoo trending"
     ],
     [
      "clint eastwood",
-     21.7,
-     "4chan /biz/, entertainment news, google news, lemmy, mastodon, x trends"
+     22.8,
+     "4chan /biz/, bluesky, entertainment news, google news, lemmy, mastodon, x trends"
     ],
     [
      "zcash",
@@ -7172,8 +7187,8 @@
     ],
     [
      "claude",
-     20.0,
-     "4chan /biz/, hacker news, news, telegram"
+     18.3,
+     "hacker news, news, telegram"
     ],
     [
      "avengers doomsday",
@@ -7201,8 +7216,16 @@
      "4chan /biz/, google news, telegram"
     ]
    ],
-   "nar_ok": [],
-   "nar_found": 119
+   "nar_ok": [
+    [
+     "CBUCKS",
+     "new cartoon crush unlocked!",
+     1870.1,
+     3169,
+     2.1636096426933973
+    ]
+   ],
+   "nar_found": 190
   },
   "market": "SOL $58.47 vs 20-day avg $58.72 (DOWN); memecoins trending in 48h: 1 (ZEC)",
   "fed": 202.44636835094323,
@@ -7271,7 +7294,7 @@
    "lend": 0.2651258313137735
   },
   "last_t": 1798041600,
-  "last_px": 58.623,
+  "last_px": 58.637,
   "day": "2026-12-23",
   "log": [
    {
@@ -33015,14 +33038,15 @@
  "last_topics": [
   {
    "topic": "anthropic",
-   "score": 26.0,
+   "score": 28.3,
    "sources": [
     "4chan /biz/",
     "google news",
     "hacker news",
     "news",
     "stocktwits",
-    "telegram"
+    "telegram",
+    "yahoo trending"
    ],
    "negative": false,
    "tone": "11 positive / 1 negative words",
@@ -33030,9 +33054,10 @@
   },
   {
    "topic": "clint eastwood",
-   "score": 21.7,
+   "score": 22.8,
    "sources": [
     "4chan /biz/",
+    "bluesky",
     "entertainment news",
     "google news",
     "lemmy",
@@ -33041,7 +33066,7 @@
    ],
    "negative": true,
    "tone": "0 positive / 1 negative words",
-   "mentions": 21
+   "mentions": 20
   },
   {
    "topic": "zcash",
@@ -33067,21 +33092,20 @@
     "telegram"
    ],
    "negative": true,
-   "tone": "0 positive / 1 negative words",
-   "mentions": 9
+   "tone": "0 positive / 2 negative words",
+   "mentions": 11
   },
   {
    "topic": "claude",
-   "score": 20.0,
+   "score": 18.3,
    "sources": [
-    "4chan /biz/",
     "hacker news",
     "news",
     "telegram"
    ],
    "negative": false,
    "tone": "3 positive / 0 negative words",
-   "mentions": 9
+   "mentions": 8
   },
   {
    "topic": "avengers doomsday",
@@ -33146,6 +33170,18 @@
    "mentions": 3
   },
   {
+   "topic": "doumbe",
+   "score": 11.9,
+   "sources": [
+    "google news",
+    "polymarket",
+    "telegram"
+   ],
+   "negative": false,
+   "tone": "3 positive / 0 negative words",
+   "mentions": 6
+  },
+  {
    "topic": "spacex",
    "score": 11.7,
    "sources": [
@@ -33190,17 +33226,6 @@
    ],
    "negative": false,
    "tone": "2 positive / 0 negative words",
-   "mentions": 3
-  },
-  {
-   "topic": "github",
-   "score": 9.3,
-   "sources": [
-    "hacker news",
-    "telegram"
-   ],
-   "negative": false,
-   "tone": "1 positive / 0 negative words",
    "mentions": 3
   },
   {
@@ -33286,32 +33311,22 @@
  ],
  "news_short": {
   "started": 1796161199,
-  "cash": 98.55352057410857,
+  "cash": 190.3234265824741,
   "positions": {
    "xyz:MSFT": {
     "t": 1797836400,
     "entry": 459.87,
-    "last": 456.05,
+    "last": 457.63,
     "usd": 100.0,
     "funding": 0.014936820000000002,
     "kind": "stock",
     "topic": "microsoft",
     "tone": "0 positive / 1 negative words"
    },
-   "xyz:ANT": {
-    "t": 1797865200,
-    "entry": 139.31,
-    "last": 149.46,
-    "usd": 100.0,
-    "funding": -0.08611365999999998,
-    "kind": "stock",
-    "topic": "anthropic",
-    "tone": "0 positive / 1 negative words"
-   },
    "xyz:NVDA": {
     "t": 1797951600,
     "entry": 136.31,
-    "last": 135.88,
+    "last": 136.0,
     "usd": 100.0,
     "funding": 0.026358439999999997,
     "kind": "stock",
@@ -33321,7 +33336,7 @@
    "xyz:AAPL": {
     "t": 1797991200,
     "entry": 340.54,
-    "last": 340.96,
+    "last": 341.09,
     "usd": 100.0,
     "funding": 0.003643370000000001,
     "kind": "stock",
@@ -33491,6 +33506,15 @@
     "move": 0.0111,
     "pnl": -1.15,
     "why": "72h limit"
+   },
+   {
+    "asset": "xyz:ANT",
+    "topic": "anthropic",
+    "t_in": 1797865200,
+    "t_out": 1798041600,
+    "move": 0.0805,
+    "pnl": -8.23,
+    "why": "stop +8%"
    }
   ],
   "seen": {
@@ -47926,8 +47950,8 @@
  "wallet": {
   "start": 1796711154.8328998,
   "cash": 0.0,
-  "lend": 34.95910157708403,
-  "banked": 67.07176420030197,
+  "lend": 34.959180724652335,
+  "banked": 67.07191605108757,
   "units": {
    "carry book": 0.03847567312707966,
    "spread3": 0.05816638875083924,
@@ -48113,7 +48137,7 @@
    "2026-12-23 wallet re-split: trend_lp 36%, unhedged 30%, SOL allocator 13%, fast_switch 8%, spread3 6%, carry book 4%, lending 3%; moved $114 (fees $0.45); banked $0.00"
   ],
   "moved_cost": 6.745946106271977,
-  "last_t": 1798042173.165236,
+  "last_t": 1798043897.841328,
   "share": {
    "carry book": 0.040511702623829984,
    "spread3": 0.060307628946092866,
@@ -48127,13 +48151,13 @@
   },
   "v_day": 1097.9129148953602,
   "intra": 0,
-  "val": 1071.5745864120993
+  "val": 1071.5748174104533
  },
  "wallet_signals": {
   "start": 1796711154.8328998,
   "cash": 0.0,
-  "lend": 1.1369481690664015e-13,
-  "banked": 60.61956835973401,
+  "lend": 1.1369507431223357e-13,
+  "banked": 60.61970560271827,
   "units": {
    "carry book": 0.02257669040577977,
    "spread3": 0.13116020981594173,
@@ -48333,7 +48357,7 @@
    "2026-12-23 01:23 wallet_signals intraday re-split (trend signals): trend_lp 32%, unhedged 27%, fast_switch 14%, spread3 14%, SOL allocator 10%, carry book 2%; moved $124 (fees $0.50)"
   ],
   "moved_cost": 24.86804229820399,
-  "last_t": 1798042173.165236,
+  "last_t": 1798043897.841328,
   "share": {
    "carry book": 0.024067551268719976,
    "spread3": 0.1380524749010718,
@@ -48348,32 +48372,32 @@
   "v_day": 1076.2537595698484,
   "intra": 1,
   "signals": {
-   "carry book": 0.75,
-   "spread3": 1.46,
-   "fast_switch": 0.75,
-   "unhedged": 0.75,
-   "trend_lp": 1.31,
+   "carry book": 0.76,
+   "spread3": 1.53,
+   "fast_switch": 0.76,
+   "unhedged": 0.76,
+   "trend_lp": 1.27,
    "SOL allocator": 1.0,
-   "fast farm": 1.03,
-   "operator 5m": 1.31
+   "fast farm": 1.06,
+   "operator 5m": 1.27
   },
   "why": {
    "carry book": "ZEC-SOL trading 0.6x its 24h pace, story score 21",
-   "spread3": "ANT-SOL trading 1.8x its 24h pace, story score 26; ZEC-SOL trading 0.6x its 24h pace, story score 21; ZEC-USDC trading 1.0x its 24h pace, story score 21",
+   "spread3": "ANT-SOL trading 2.0x its 24h pace, story score 28; ZEC-SOL trading 0.6x its 24h pace, story score 21; ZEC-USDC trading 1.0x its 24h pace, story score 21",
    "fast_switch": "ZEC-SOL trading 0.6x its 24h pace, story score 21",
    "unhedged": "ZEC-SOL trading 0.6x its 24h pace, story score 21",
    "trend_lp": "ZEC-USDC trading 1.0x its 24h pace, story score 21",
    "SOL allocator": "",
-   "fast farm": "HYPE-USDC trading 1.0x its 24h pace",
+   "fast farm": "HYPE-USDC trading 1.1x its 24h pace",
    "operator 5m": "ZEC-USDC trading 1.0x its 24h pace, story score 21"
   },
-  "val": 1053.0866637156107
+  "val": 1053.086800958595
  },
  "vault": {
   "start": 1796876587.651319,
   "cash": 0.0,
   "lend": 0.0,
-  "banked": 18.535953260879314,
+  "banked": 18.535995226363568,
   "units": {
    "spread3": 0.4706430787503015,
    "HYPE hedged LP": 0.48750145289555163
@@ -48573,7 +48597,7 @@
    "2026-12-23 vault re-split: spread3 50%, HYPE hedged LP 50%; moved $502 (fees $2.01); banked $1.33"
   ],
   "moved_cost": 14.119459719301457,
-  "last_t": 1798042173.165236,
+  "last_t": 1798043897.841328,
   "share": {
    "carry book": 0.0,
    "spread3": 0.5015135706953158,
@@ -48589,7 +48613,7 @@
   },
   "v_day": 1021.5392576573212,
   "intra": 0,
-  "val": 1023.2156706466546
+  "val": 1023.2157126121389
  },
  "playbook": {
   "started": 1796878800,
@@ -48653,8 +48677,8 @@
   },
   "last_t": 1798041600,
   "last_px": {
-   "BTC": 46647.0,
-   "SOL": 58.4555
+   "BTC": 46859.5,
+   "SOL": 58.7525
   },
   "day": "2026-12-23",
   "log": [
