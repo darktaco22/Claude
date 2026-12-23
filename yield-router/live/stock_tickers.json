@@ -11,6 +11,10 @@
 "anthropic",
 0
 ],
+"APLD": [
+"applied digital",
+0
+],
 "AVGO": [
 "broadcom",
 0
@@ -19,8 +23,16 @@
 "bloom energy",
 0
 ],
+"BLNK": [
+"blink energy",
+0
+],
 "BMNR": [
 "bitmine immersion",
+0
+],
+"CMRC": [
+"commerce.com",
 0
 ],
 "CRML": [
@@ -33,6 +45,10 @@
 ],
 "DIS": [
 "walt disney",
+0
+],
+"DJT": [
+"trump media &",
 0
 ],
 "EVGO": [
@@ -49,7 +65,11 @@
 ],
 "GPRO": [
 "gopro",
-1798061790
+1798068448
+],
+"GS": [
+"the goldman sachs",
+0
 ],
 "HUBG": [
 "hub",
@@ -74,6 +94,10 @@
 "PWR": [
 "quanta services",
 0
+],
+"RGP": [
+"resources connection",
+1798068448
 ],
 "SA": [
 "seabridge gold",
