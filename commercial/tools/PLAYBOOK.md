@@ -491,3 +491,18 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   with explicit `atan2/asin` UV math beats any procedural land; `earth_rotation()` in `set_orbit.py` puts a chosen
   lat/lon under the camera with north ahead.
 - Two avatars in one scene get `.001` material names: look materials up by base name (`name.split('.')[0]`).
+- Grass patches: a hard-edged blade-density boundary shows as a seam whenever the camera moves; scatter blades with a
+  gaussian density falloff from the patch centre (`set_golf.py`) and the edge disappears into the base turf.
+- No Workbench or EEVEE in these containers (no libEGL): previews and probes go through Cycles at low samples.
+- Never run 3 Blenders at once on a 4-core/15 GB box: the third one triggered an out-of-memory kill. Two is the cap.
+- Render farm limits (2026-12-22): the account runs about 10 cloud sessions at once; more starts are refused and
+  archiving idle sessions does not free a slot. Speed comes from balance, not more workers: cut sets into chunks
+  that nest (`PART=k/n`, so 3/3 = 7..9/9 and 16/24 = 31..32/48), measure each worker's real rate after an hour or
+  two (one relic chunk ran 2.5x slower than the rest), and split the slowest worker's chunk and hand the pieces to
+  whoever finishes first. Three rebalances took the 78 CPU-hour render from a projected 16 h to 9 h.
+- Workers launch the whole queue as one command, so moving a queued job means "stop your task, relaunch with this
+  list" (finished PNGs are skipped); jobs a worker has not launched yet can be changed by message alone.
+- Grade while rendering: once a shot's frames are all in, `look.py --ids` it; per-shot stats are cached in
+  stats.json, so the final pass only grades the last shots.
+- Don't pipe a worker through `| tail`: the pipe's status (0) hides exit 3 and the relaunch never happens. Save
+  `rc=$?` after the redirect and `exit $rc`.
