@@ -42,9 +42,15 @@ About 78 CPU-hours at 32 samples. Workers push to their own branches; collect wi
 
 The account runs about 10 cloud sessions at once (the 9 workers + this one); more were refused at start, and archiving
 old idle sessions did not free a slot. So r10-r16 were archived unstarted and the rest of the work was queued onto the
-running workers as fine chunks (house in 24ths, orbit in 12ths, ~1.2 h each) so they all finish together:
-r1 house 9-11/24, r2 12-14, r3 15-17, r8 18-19, r9 20-21, r4 22-24; r5 orbit 1-3/12, r6 4-6, r7 7-8; parent 9-12.
-Each worker got the queue as a message: run it after its first job prints WORKER-DONE. Expected finish ~8 h after start.
+running workers as fine chunks (house in 24ths, orbit in 12ths, ~1.2 h each).
+
+Rebalanced 02:50 UTC (2014/4781 frames done): r3's relic:3/3 runs ~120 s/frame (~16 h), so it was split into ninths
+(relic:3/3 = relic:7-9/9) and the queues were redistributed so all finish ~8.5 h later (~11:30 UTC). Each worker runs
+its next jobs after its current command prints WORKER-DONE:
+r1 house 9,10/24 · r2 house 11,16 · r3 (restarted) relic:7/9 8/9 house:17 · r4 house 22,23 · r5 (running orbit 1-3/12)
+then house 24 · r6 relic:9/9 orbit:4/12 · r7 orbit 7,8,5/12 house 15 · r8 house 18,19,12,13 · r9 house 20,21,14 ·
+parent golf (done), orbit 9-12/12, then orbit:6/12. Progress per chunk: `python3 prog.py` logic in the parent session
+(git ls-tree per branch against edl.frames_of + PART slicing).
 
 | branch | job | session |
 |---|---|---|
