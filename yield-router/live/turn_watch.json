@@ -1,36 +1,36 @@
 {
- "t": 1798016291,
+ "t": 1798018241,
  "market": {
   "BTC": {
-   "px": 47314.0,
-   "prev": 45523.0,
+   "px": 47185.0,
+   "prev": 45605.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1136,
+   "vs_support": 0.1105,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1521.6,
-   "prev": 1474.6,
-   "funding": 8.28
+   "px": 1519.6,
+   "prev": 1475.8,
+   "funding": 9.35
   },
   "SOL": {
-   "px": 59.103,
-   "prev": 57.503,
+   "px": 58.876,
+   "prev": 57.667,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1319,
+   "vs_support": 0.1276,
    "next": 52.214
   },
   "fng": 10,
   "realized": 49674,
   "realized_date": "2026-12-21",
-  "mvrv": 0.952
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.952 (BTC $47,314 vs realized $49,674)"
+   "MVRV 0.950 (BTC $47,185 vs realized $49,674)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,62 +46,30 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.10 vs support $52.21 (+13.2%)"
+   "SOL $58.88 vs support $52.21 (+12.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,314.00 vs support $42,489.00 (+11.4%)"
+   "BTC $47,185.00 vs support $42,489.00 (+11.1%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil prices up more than 3% on escalating Middle East attacks"
+  ],
   "Capitulation": [
-   "google news: Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave"
+   "google news: Bitcoin Price Jumps 10% After $600 Million Crypto Liquidation Wave",
+   "google news: Peter Schiff Says Strategy Should Sell Its Bitcoin And Become An ETF To 'Avoid Bankruptcy' \u2013 Saylor Is Buying Back Preferred Shares"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
-   "google news: Bitcoin Outlook 2027: Will Prices Recover After the 2026 Crash?",
-   "google news: ETF Alert | ChinaAMC Bitcoin ETF (03042) Gains Over 5% Amid Rising Interest in Quantum Security Research; Bitcoin Short Squeeze Drives Rebou"
+   "google news: Bitcoin Outlook 2027: Will Prices Recover After the 2026 Crash?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797667338,
-   "mvrv": 0.949,
-   "btc": 47271.0,
-   "sol": 60.22,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797668270,
-   "mvrv": 0.952,
-   "btc": 47418.0,
-   "sol": 60.344,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797669239,
    "mvrv": 0.948,
@@ -5352,6 +5320,42 @@
    "news": {
     "Capitulation": 1,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798017261,
+   "mvrv": 0.955,
+   "btc": 47417.0,
+   "sol": 59.169,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798018241,
+   "mvrv": 0.95,
+   "btc": 47185.0,
+   "sol": 58.876,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 2
    }
   }
  ]

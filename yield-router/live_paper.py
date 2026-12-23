@@ -1008,7 +1008,14 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # coins are running again'. In 2,390 missed runners since 12-02 no 'classic' name ran before 12-21 (9 rows, all today). Matched on
                 # the NAME / symbol only (the part before the first ';' of the profile), not site text ('a classic arcade game'); Ethereum Classic out.
                 'Classic relaunch wave': (re.compile(r'^[^;]*(?<!ethereum )\bclassic\b', re.I),
-                 "Old coin names relaunched as '<name> Classic' after Solana Classic ran (Pepe Classic, dogwifhat classic, Pump Classic, Bitcoin Classic)")}
+                 "Old coin names relaunched as '<name> Classic' after Solana Classic ran (Pepe Classic, dogwifhat classic, Pump Classic, Bitcoin Classic)"),
+                # cycle 12-23 09:33: Solana Genesis (solanagenesis.io: 'explore Solana token ecosystems and simulate community launches', by
+                # @noahbrenowitz, an NVIDIA research scientist, 'seeing what emerged around Solana Classic') grew its own coins: SOLG 'Solana
+                # Genesis' +302% (02:04), Genesis Dog +186% (03:08), Genesis Cat +209% (04:10, 10.6k-view launch post), all three missed. In 3,756
+                # missed runners since 12-02 these are the only names with 'genesis'; bare 'genesis' counts on the NAME only (before the first ';'),
+                # not site text ('genesis block').
+                'Solana Genesis wave': (re.compile(r'solana[\s-]*genesis|solanagenesis|@noahbrenowitz\b|^[^;]*\bgenesis\b', re.I),
+                 'Coins of Solana Genesis, the token-ecosystem launchpad that grew out of Solana Classic (SOLG, Genesis Dog, Genesis Cat)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

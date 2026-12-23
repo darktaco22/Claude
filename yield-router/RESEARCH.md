@@ -7440,3 +7440,16 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Fix (plan_engine): a second tracker run in the same clock hour (hours = 0) used to move the farm's base value forward without paying the return in between,
   so that part of the farm's move was skipped. It now keeps the base until an hour is paid. $ impact so far: none (every run since 00:00 was in a new hour).
 - Multi farm 5m $969.45 and op 5-min farm $607.32, both updating every 5 min; the shared 120 s input cache is read-only in carry_variants.step.
+
+## 12-23 cycle 09:33 (09:37 written): Solana Genesis wave
+- Since 12-22 21:33: 0 short-term trades closed (account ~$940; GATE keeps money on proven setups); 33 runner-sweep link events (DOOM +2,279%, DI +5,516% via @Kalshi,
+  LONELEGEND +1,287%, BLOOD +804%, MERS-CoV, 202⁶₇ +791% year-end 67 meme ...), about 60 unique runners missed (66 rows). Most misses have no shared story
+  (REFUTE +2,701%, SYRUP +1,960%, Unknown Inu, flipdotmoney, Hegochat, SEAL, CNN Cat); FCR / GTFS '+5,700% at $85M' look like broken price data.
+- The one cluster: Solana Genesis (solanagenesis.io, by @noahbrenowitz, an NVIDIA research scientist, 'seeing what emerged around Solana Classic'): SOLG +302% 02:04,
+  Genesis Dog +186% 03:08, Genesis Cat +209% 04:10 (10.6k-view launch post), same creator wallet. GDOG and GCAT were missed; SOLG was linked only at 08:43.
+- Fix: seventh runner wave 'Solana Genesis wave' (solana genesis / solanagenesis / @noahbrenowitz anywhere; bare 'genesis' on the name only). Test: 3 of 3,756 missed
+  runners and 3 of 381 cached profiles match, all three Genesis coins; 1 of 100 top-traded (SOLG itself); the wave seeds itself and turns on at once; 40-coin false-link
+  test 14/40 both with and without it. Wave members still pass every rug check and FRESH (6h from the wave's start). Review 12-25.
+- Segments: every live segment rule still QUALIFIES (micro pullback 10% -0.8%, small / mid / large 20% under the peak -0.7 / +0.1 / +0.3%); no change.
+- Crowd phases unchanged: birth -$83.65 (36), rising -$27.80 (14), crowd -$127.95 (19), late +$11.18 (7).
+- Books today so far: coin books -$44 (reserves on the unhedged farm, which is -$37 today: ZEC-SOL LP fell), carry book +$0.34, short-term -$5.47, hedged attention LPs all green.
