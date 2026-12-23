@@ -56,6 +56,10 @@ Rebalanced again 05:51 UTC (3907/4781 done, all faster than estimated): r9 finis
 into 24ths. r7 restarted with orbit:8/12 orbit:9/24; r9 house:15/24 orbit:10/24; r8 then orbit:11/24 12/24; parent
 orbit:11/12 12/12. Expected finish ~07:30 UTC.
 
+Third rebalance 06:28 UTC (4248/4781): last unstarted chunks halved into 48ths/24ths. r2 restarted house:11/24
+house:31/48; r3 house:48/48 orbit:24/24; r4 then house:32/48; r5 then house:47/48 (not 24/24); parent orbit:11/12
+orbit:23/24. Expected finish ~07:50 UTC.
+
 | branch | job | session |
 |---|---|---|
 | claude/wdrip-r1 | relic:1/3 | session_011y2L9hwGhGokuhgRPxunGP |
