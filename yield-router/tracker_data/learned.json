@@ -1,65 +1,77 @@
 {
  "source_weights": {
-  "bluesky": 1.194,
+  "bluesky": 1.354,
   "entertainment news": 0.5,
-  "google news": 1.223,
+  "google news": 1.264,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.775,
-  "apewisdom": 1.093,
-  "coingecko": 1.301,
-  "hacker news": 1.99,
-  "telegram": 1.267,
-  "google trends": 0.859,
-  "polymarket": 0.805,
-  "4chan /biz/": 1.41,
-  "news": 1.835,
+  "x trends": 0.788,
+  "apewisdom": 1.124,
+  "coingecko": 1.551,
+  "hacker news": 1.944,
+  "telegram": 1.281,
+  "google trends": 0.863,
+  "polymarket": 0.783,
+  "4chan /biz/": 1.369,
+  "news": 1.881,
   "gaming news": 0.5,
-  "mastodon": 0.652,
-  "coinmarketcap search": 1.517,
-  "stocktwits": 1.262,
+  "mastodon": 0.645,
+  "coinmarketcap search": 1.767,
+  "stocktwits": 1.294,
   "lemmy": 2.0,
-  "youtube trending": 1.305,
-  "scheduled event": 1.515,
+  "youtube trending": 1.055,
+  "scheduled event": 1.603,
   "tiktok": 1.798,
   "spotify": 2.0,
-  "yahoo trending": 1.614,
-  "know your meme": 2.0,
-  "runner words": 1.0,
+  "yahoo trending": 1.72,
+  "know your meme": 1.75,
+  "runner words": 0.823,
   "urban dictionary": 2.0
  },
  "runner_words": {
-  "trynoah": {
-   "n": 2,
-   "added": 1797982285
-  },
   "noah": {
    "n": 2,
-   "added": 1797982285
+   "added": 1798057339
+  },
+  "trynoah": {
+   "n": 2,
+   "added": 1798057339
   },
   "sakura": {
    "n": 2,
-   "added": 1797982285
+   "added": 1798057339
   },
   "pixel": {
    "n": 2,
-   "added": 1797982285
+   "added": 1798057339
   },
   "inutility": {
    "n": 2,
-   "added": 1797982285
-  },
-  "classic": {
-   "n": 2,
-   "added": 1797982285
+   "added": 1798057339
   },
   "solc": {
    "n": 2,
-   "added": 1797982285
+   "added": 1798057339
+  },
+  "classic": {
+   "n": 2,
+   "added": 1798057339
   },
   "meowi": {
    "n": 2,
-   "added": 1797982285
+   "added": 1798057339
+  },
+  "cat": {
+   "n": 2,
+   "added": 1798057339
+  },
+  "bcat": {
+   "n": 2,
+   "added": 1798057339
+  },
+  "grinch": {
+   "n": 2,
+   "added": 1798057339
   },
   "snowball": {
    "n": 2,
@@ -82,7 +94,7 @@
    "added": 1797457510
   }
  },
- "updated": 1797982285,
- "matched_30d": 38,
- "runners_30d": 138
+ "updated": 1798057339,
+ "matched_30d": 39,
+ "runners_30d": 148
 }
