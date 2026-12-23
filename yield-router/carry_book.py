@@ -18,6 +18,7 @@ Paper value per hour: LP x sqrt(change of token price x change of quote price) +
 pay/earn the real price move and hourly funding; perp fees 0.045% per trade, pool entry/exit 0.15%.
 """
 import json, os, time, math, subprocess
+import bunch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CAP, TARGET_DAY, MIN_TVL, SWITCH_PTS, STOP_FRAC = 1000.0, 1.0, 3e5, 0.30, 0.005
@@ -94,7 +95,7 @@ def candidates(lend_apy, keep=None):
         fee_apr = min(float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)) * 365 / (tvl + CAP)
         vol = daily_vol(perp, qperp)
         if vol is None: continue
-        hedge_loss = vol ** 2 / 8 * 365
+        hedge_loss = vol ** 2 / 8 * 365 * bunch.factor(r['address'])   # 12-23: x how bunched the pool's money is (was 1: money spread over all prices)
         funding = 0.5 * P[perp]['funding_h'] * 8760 + (0.5 * P[qperp]['funding_h'] * 8760 if qperp else 0)
         net = fee_apr + funding - hedge_loss - 365 * TAKER * 0.1
         out.append(dict(pool=r['address'], name=r['name'], perp=perp, qperp=qperp, flip=flip, tvl=round(tvl), fee_apr=fee_apr,
@@ -135,7 +136,9 @@ def run(state, lend_apy):
             fees = float((pl.get('fees') or {}).get('4h') or 0) / 4 * hours * lp / (float(pl['tvl']) + lp)
             short = -h['sx'] * (px - h['px']) - h['sq'] * (pq - h['pq'])
             fund = h['sx'] * px * P[h['perp']]['funding_h'] * hours + (h['sq'] * pq * P[h['qperp']]['funding_h'] * hours if h['qperp'] else 0)
-            h.update(lp=lp + fees, px=px, pq=pq); h['fees'] += fees; h['funding'] += fund
+            x = lp * bunch.frac(h, h['pool'], px / pq if pq else 0, now)   # owner 12-23 research: the real price-swing loss of bunched money
+            h['swing'] = h.get('swing', 0) + x
+            h.update(lp=lp + fees - x, px=px, pq=pq); h['fees'] += fees; h['funding'] += fund
             h['margin'] += short + fund
             B['val'] = h['lp'] + h['margin']
             if now - h['resized'] >= 86400:                  # daily: shorts = the pool's two halves again

@@ -7453,3 +7453,21 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Segments: every live segment rule still QUALIFIES (micro pullback 10% -0.8%, small / mid / large 20% under the peak -0.7 / +0.1 / +0.3%); no change.
 - Crowd phases unchanged: birth -$83.65 (36), rising -$27.80 (14), crowd -$127.95 (19), late +$11.18 (7).
 - Books today so far: coin books -$44 (reserves on the unhedged farm, which is -$37 today: ZEC-SOL LP fell), carry book +$0.34, short-term -$5.47, hedged attention LPs all green.
+
+## 12-23 owner question (15:33 written): "Does the recorded data not suggest anything at all to be more profitable? If not what are we missing?"
+- WHAT WE WERE MISSING: the pool books' loss from price swings was understated. Model: value = sqrt(price move) (money spread over all prices), fees = pool average
+  per dollar (money bunched at the price). Both cannot be true. Bunching c = constant-product dollars at the active bins / TVL, read on-chain (bins sum to 81-107% of
+  the reported TVL, so the reading is right): median 9.1 over 21 pools (0.3 to 52). The 12-02 note already warned of this ('real hedging loss can run above the full-range
+  estimate') and it was never fixed; my 12-22 / 12-23 answers calling unhedged 'the most profitable, +26%' rested on it.
+- Recorded -> redone with each pool's c of today (hourly moves): carry book +86 -> -43, fast_switch +128 -> -105, spread3 +69 -> -18, unhedged_park -17 -> -81, trend_lp +169 -> +106,
+  unhedged +200 -> +98, unhedged_multi +125 -> +88. Hedged pool books: ANT +86 -> +31, ZEC +104 -> +21, SOL +16 -> +1, BTC +16 -> +6, HYPE +27 -> +2, MU +35 -> +9; SKHY and ANT2 barely
+  change, but their c was read after the price had left the bunch. What is left in the unhedged books is largely coin price moves. Limit: c changes over time; only today's is known.
+- Which pools beat their real loss (hedged, +-20% around the price, last 10 days, hours within 5% of today's price, 29 pools): median -$0.10 a day per $1,000, mean -$0.68; best SOL-USDC (112k)
+  +1.10, ANT-SOL +1.05; worst BTC-SOL -10.76, ZEC-SOL -3.49, ZEC-USDC -2.82. A 30-day version showed +$299 a day for SOL-HYPE: an artefact (today's bins used for old prices), thrown out.
+- Price strategies on 3 years of Hyperliquid daily candles (120 coins, 50 of them delisted; 0.095% per $ traded): 1-day reversal -64%/yr, strong vs weak coins -17 to +19%, calm vs wild
+  +4%, BTC held +9%; each coin's own 3-6 week trend long and short +20 to +54%/yr at every look-back from 21 to 56 days and every weekday, all three years up for the blend, 68 of 100 coins
+  positive, +0.97 of 1.43 left without the best five; 12 majors only +19 to +50%; resampled chance of a true gain 96%. Long only or short only loses: it needs both sides.
+  Funding on the trend side, last 60 days: about +13%/yr received (not in the backtest numbers).
+- Built: trend_book.py (its own code: +30.5%/yr, worst drop -24%, $0.84 a day per $1,000, 53% green days) and bunch.py. First positions: all short, about 0.27x of the book.
+- Short-term trader: NIO +$57.9 on 27 trades; every other coin -$313.7 on 151 trades (54 won).
+- Open with the owner: the long-term cash (~$650) still follows the unhedged farm (owner's 12-23 choice).

@@ -11,6 +11,7 @@ Each holding: LP value x sqrt(token move x quote move) + real pool fees x our sh
 Hyperliquid (real funding). Moving costs 0.15% pool + 0.045% perp.
 """
 import re, os, json, math, time
+import bunch
 import copy
 import carry_book as CB
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -335,6 +336,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         lp = h['lp'] * math.sqrt(px / h['px'] * pq / h['pq'])
         fees = fee_rate_h(pl, hours) * hours * lp / (float(pl['tvl']) + lp)
         h['fees'] += fees; h['lp'] = lp + fees
+        x = h['lp'] * bunch.frac(h, h['pool'], px / pq if pq else 0, now)   # owner 12-23 research: the real price-swing loss of bunched money
+        h['lp'] -= x; h['swing'] = h.get('swing', 0) + x
         if V['hedged']:
             fund = h['sx'] * px * P[h['perp']]['funding_h'] * hours + (h['sq'] * pq * P[h['qperp']]['funding_h'] * hours if h['qperp'] else 0)
             h['margin'] += -h['sx'] * (px - h['px']) - h['sq'] * (pq - h['pq']) + fund

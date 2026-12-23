@@ -1,20 +1,10 @@
 {
- "t": 1798027560.21119,
+ "t": 1798038734.1538804,
  "events": [
   {
-   "topic": "Christmas Eve supermoon",
-   "event": "December supermoon rises, closest full moon since 2018",
-   "date": "2026-12-24"
-  },
-  {
-   "topic": "Jumanji: Open World",
-   "event": "Film opens, aims for $50M Christmas debut",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Waterbury man celebration",
-   "event": "Celebration of life, Danbury Ecuadorian Civic Center, 4-9pm",
-   "date": "2026-12-23"
+   "topic": "Anthropic Nasdaq 100",
+   "event": "Anthropic enters Nasdaq 100 index",
+   "date": "2026-12-28"
   }
  ]
 }

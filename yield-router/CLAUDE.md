@@ -271,6 +271,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   lock) or is −1% from where it parked. Compare it with unhedged before changing unhedged itself.
 - Real money: on hold until there is more data (see the 12-04 RESEARCH notes). Don't build an executor unless asked.
 
+## 12-23: pool-book results before 12-23 15:00 are overstated (owner asked "what are we missing?")
+- Every pool / farm / carry book paid itself the pool's average fees but only the price-swing loss of money spread over ALL prices. Real Meteora
+  pools are bunched near the price (median 9x, read on-chain), so the loss is ~9x bigger. bunch.py charges it from 12-23 on; older ledger values are NOT
+  rewritten. Do not quote the old 'hedged books green 17/18 days' or 'unhedged +26%' as evidence. Judge a pool by fees / real swing loss, never fees alone:
+  over the last 10 days the typical hedged pool made ~$0 a day per $1,000, the best ~$1.
+- trend_book.py: $1,000 paper, long / short 3-6 week trend of legitimate coins (no memes, SOL, ZEC). Best-tested edge so far; review 01-20.
+
 ## Running pieces
 - live_paper.py: short-term live paper trader (this session; run_in_background, timeout 7200000; exit 3 = relaunch). It also runs the
   owner's 12-14 test account (test_account.py, live/test_account.json, shown at the top of live_paper_log.md).

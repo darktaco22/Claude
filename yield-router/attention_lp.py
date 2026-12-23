@@ -13,6 +13,7 @@ rate the LP books go to lending; they return when fees are back above 5x. (Was: 
 out of a pool paying ~120% APR.) Paper only.
 """
 import json, os, time, subprocess, math
+import bunch
 
 TARGETS = {'ANT': dict(pool='3p56hq3LRGtzREyEqfr7RxTt9v4UHiTezY6YLpw4kM3E', perp='xyz:ANT', dex='xyz', topic='anthropic'),
            # 12-02: Berkshire's tokenized stock while Buffett's death is the top story (pool fees ~1,000% APR on the day).
@@ -81,11 +82,12 @@ def run(state, lend_apy):
         if not hours: continue
         lq = b.get('last_q', 1.0)
         r = math.sqrt(px / b['last_px'] * q / lq)             # LP value moves with sqrt(price of x * price of the quote token)
+        bf = bunch.frac(b, T['pool'], px / q if q else 0, now)   # owner 12-23 research: the real price-swing loss of bunched money
         for k in ('lp', 'hedged'):
             x = b[k]
             if x.get('na'): continue
             if x['out']: x['val'] *= (1 + lend_apy / 8760) ** hours; continue
-            x['val'] *= r
+            x['val'] *= r * (1 - bf)
             f = fees4 / 4 * hours * x['val'] / (tvl + x['val']); x['val'] += f; x['fees'] += f
         h = b['hedged']
         if not h['out'] and H:
