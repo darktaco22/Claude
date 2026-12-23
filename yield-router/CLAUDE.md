@@ -24,6 +24,11 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   own $100 book (plan.json, capital_total 1000 -> 1100), same rules as NEET, levels from support_levels. ISHOESPEED is
   short-term only (owner: "only short term for that one"). Coins under 8 days old judge attention on hourly bars.
 - Every vehicle is a daily choice (spot, LP, LP+hedge, hedge, USDC lending), like everything else.
+- Owner 12-23: "make the most profit possible, have something that takes profit off that everyday, and then saves that profit for the
+  support zones to buy." The coin books' reserves (SOL and ZEC included, owner's request) earn the unhedged farm (plan.json
+  reserve_vehicle 'unhedged' = carry_variants 'unhedged' hourly return); each UTC day the day's farm gain moves to the book's 'saved'
+  pot (USDC lending, never back in the farm); each support-level buy adds saved / levels still open to the normal ladder amount.
+  This is the one use of saved profit (the 'banked profit is never re-risked' rule still holds everywhere else). Review 12-30.
 - Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
   bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.
 - Owner 12-02: "This is paper money. We can take risk to find what works until we find it." Run bold ideas NOW as

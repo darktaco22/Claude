@@ -151,9 +151,21 @@ def hl_key(perp):
 CARRY_MOVE = 0.0015 + 0.00045        # pool entry/exit + perp fee when reserve cash moves in or out of the carry book
 
 
-def buy_spot(B, usd, px):
-    B['spot_units'] += usd * (1 - COST) / px; B['spot_cost'] += usd
+def buy_spot(B, usd, px, saved=0.0):
+    B['spot_units'] += (usd + saved) * (1 - COST) / px; B['spot_cost'] += usd + saved
     B['reserve'] -= usd * (1 + (CARRY_MOVE if B.get('in_carry') else 0))     # cash taken out of the carry pool pays the exit cost
+    B['saved'] = (B.get('saved') or 0) - saved                                # saved profit sits in lending: no pool exit cost
+
+
+# owner 12-23: "make the most profit possible, have something that takes profit off that everyday, and then saves that
+# profit for the support zones to buy". reserve_vehicle 'unhedged': the reserve earns the unhedged farm's hourly return
+# (carry_variants 'unhedged', the best long-run paper book: +26% 12-02..12-22, 10/17 green); every day its gain on the
+# reserve is taken off into B['saved'] (USDC lending, never back in the farm); each support-level buy adds the saved
+# profit's share (saved / levels still open) on top of the normal ladder amount.
+_FARM = {}
+def farm_return(rate, hours):
+    r = _FARM.get('ret')
+    return r if r is not None else rate['apy'] / (24 * 365) * hours
 
 
 def traction(mint):
@@ -189,14 +201,25 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     d = plan['defaults']; px = spot.get(sym)
     perp = hl_key(cfg.get('perp')); st = B['stack']
     # reserve interest
-    carry = (plan.get('reserve_vehicle') == 'carry')          # owner 12-02: reserves live in the carry book (hedged pool fees)
-    if carry and not B.get('in_carry'):
-        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True
-    elif not carry and B.get('in_carry'):
-        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = False
+    veh = plan.get('reserve_vehicle')                 # owner 12-02: 'carry' (hedged pool fees); owner 12-23: 'unhedged' (unhedged farm)
+    pooled = veh in ('carry', 'unhedged')
+    if pooled and (not B.get('in_carry') or B.get('vehicle', 'carry') != veh):
+        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True; B['vehicle'] = veh
+    elif not pooled and B.get('in_carry'):
+        c = B['reserve'] * CARRY_MOVE; B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = False; B['vehicle'] = None
+    day = time.strftime('%Y-%m-%d', time.gmtime(P['last_t']))
+    if B.get('sweep_day') != day:                     # owner 12-23: take the day's farm profit off, save it for the support levels
+        p = min(B.get('day_gain') or 0, B['reserve'])
+        if B.get('sweep_day') and p > 0.005:
+            B['reserve'] -= p; B['saved'] = (B.get('saved') or 0) + p * (1 - CARRY_MOVE); B['swept'] = (B.get('swept') or 0) + p
+            P['swept'] = P.get('swept', 0) + p
+        B['sweep_day'] = day; B['day_gain'] = 0.0
     if hours:
-        r = carry_return(rate, hours) if carry else rate['apy'] / (24 * 365) * hours
+        r = carry_return(rate, hours) if veh == 'carry' else farm_return(rate, hours) if veh == 'unhedged' else rate['apy'] / (24 * 365) * hours
         g = B['reserve'] * r; B['reserve'] += g; B['interest'] += g
+        if veh == 'unhedged': B['day_gain'] = (B.get('day_gain') or 0) + g
+        if B.get('saved'):
+            g = B['saved'] * rate['apy'] / (24 * 365) * hours; B['saved'] += g; B['interest'] += g
     # hedged stack
     if st and perp in hl:
         p, f = hl[perp]['px'], hl[perp]['funding_h']
@@ -244,18 +267,19 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
             if not (tr and tr['ok']): continue
             del armed[k]
         elif px > lvl and not sol_hit: continue
-        usd = min(B['capital'] * d['ladder_share'], B['reserve'] - floor)
+        usd = max(0.0, min(B['capital'] * d['ladder_share'], B['reserve'] - floor))
+        sv = max(0.0, B.get('saved') or 0) / max(1, len(B['levels']) - len(B['filled']))   # owner 12-23: saved profit buys at support
         B['filled'].append(i)
-        if usd < 1:
+        if usd + sv < 1:
             notes.append(f'{sym} level {fmt(lvl)} hit, reserve at floor'); continue
-        buy_spot(B, usd, px)
+        buy_spot(B, usd, px, saved=sv)
         why = f"its level ${fmt(lvl)}" if px <= lvl else f"SOL hit ${fmt(sol_levels[i])}"
         if gate and tr: why += f"; attention back: volume {tr['vol_ratio']:.1f}x, holders {tr['holders_24h']:+.1f}% 24h"
-        alert(plan, 'ladder', f"[plan] {sym}: ladder buy ${usd:,.0f} at ${fmt(px)} ({why}).", notes)
+        alert(plan, 'ladder', f"[plan] {sym}: ladder buy ${usd + sv:,.0f} at ${fmt(px)} ({why})" + (f", incl. ${sv:,.0f} of saved profit" if sv >= 1 else '') + ".", notes)
 
 
 def book_value(B, sym, cfg, hl, spot):
-    v = B['reserve'] + B['spot_units'] * spot.get(sym, 0)
+    v = B['reserve'] + (B.get('saved') or 0) + B['spot_units'] * spot.get(sym, 0)
     st = B['stack']
     k = hl_key(cfg.get('perp'))
     if st and k in hl: v += st['coin'] * hl[k]['px'] + st['margin']
@@ -277,6 +301,11 @@ def run(state, snap, gap_equity):
         P['fix_1205'] = True
     hours = max(0, min(6, (snap['t'] - P['last_t']) // 3600)); P['last_t'] = snap['t']
     _CARRY['ret'] = (state.get('carry_book') or {}).get('last_ret')   # set by carry_book.run on the previous hour
+    U = (state.get('carry_variants') or {}).get('unhedged') or {}       # owner 12-23: the unhedged farm's last hourly return
+    uv, prev = U.get('val'), P.get('farm_last')
+    fresh = bool(uv and U.get('last_t') and snap['t'] - U['last_t'] < 2 * 3600)
+    _FARM['ret'] = (uv / prev - 1) if fresh and prev and abs(uv / prev - 1) < 0.2 else None
+    if fresh: P['farm_last'] = uv
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
         if sym not in P['books']:
             try:
@@ -305,7 +334,7 @@ def run(state, snap, gap_equity):
     if rz.get('to') and rz.get('tag') and P.get('resize_tag') != rz['tag'] and total > rz['to']:
         f = rz['to'] / total; life = total - sum(B['capital'] for B in P['books'].values()); w = total - rz['to']
         for B in P['books'].values():                 # every coin book keeps its weight, levels and rules; only the size changes
-            for k in ('capital', 'spot_units', 'spot_cost', 'reserve', 'interest'): B[k] = (B.get(k) or 0) * f
+            for k in ('capital', 'spot_units', 'spot_cost', 'reserve', 'interest', 'saved', 'day_gain', 'swept'): B[k] = (B.get(k) or 0) * f
             if B.get('stack'):
                 for k in ('coin', 'short', 'margin'): B['stack'][k] *= f
         P['withdrawn'] = P.get('withdrawn', 0) + w; P['resize_tag'] = rz['tag']
@@ -346,7 +375,11 @@ def lines(state, snap):
         lv = ', '.join(f"{'✓' if i in B['filled'] else ''}{fmt(l)}{'*' if B['thin'][i] else ''}" + (f" ({(l / px - 1) * 100:+.0f}%)" if px and i not in B['filled'] else '')
                        for i, l in enumerate(B['levels']))
         out.append(f"| {sym} | ${v['vals'].get(sym, 0):,.2f} | ${naive:,.2f} | ${fmt(px) if px else '?'} (${fmt(B['start_px'])}) | "
-                   f"{'; '.join(hold) or 'none yet'} | ${B['reserve']:,.2f} | {lv} |")
+                   f"{'; '.join(hold) or 'none yet'} | ${B['reserve']:,.2f}" + (f" + ${B['saved']:,.2f} saved" if B.get('saved') else '') + f" | {lv} |")
+    if plan.get('reserve_vehicle') == 'unhedged':
+        out += ['', f"Reserve cash earns the unhedged farm (owner 12-23); each day's farm profit is taken off into 'saved' (USDC lending): "
+                    f"${sum(B.get('saved') or 0 for B in P['books'].values()):,.2f} saved now, ${P.get('swept', 0):,.2f} taken off so far. "
+                    "Each support-level buy adds the saved profit's share (saved / levels still open) to the normal ladder amount."]
     out += ['', "'vs bought at start' = value if the whole $1,000 had bought the coin on day 1. * = no trading history at that level. "
                 "Alts' level i also fires when SOL touches SOL's level i."]
     ev = P['events'][-10:]

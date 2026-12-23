@@ -142,8 +142,8 @@
  },
  "_capital": "Real size (owner 12-01): $1,000 total split by coin weight, plus weekly deposits. Was $1,000 per coin (11 books) until 12-01.",
  "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits",
- "reserve_vehicle": "carry",
- "_reserve_vehicle_note": "owner 12-02: reserves sit in the carry book (best hedged pool or lending, carry_book.py); 'lending' to go back",
+ "reserve_vehicle": "unhedged",
+ "_reserve_vehicle_note": "owner 12-23: 'make the most profit possible, have something that takes profit off that everyday, and then saves that profit for the support zones to buy': reserves earn the unhedged farm (carry_variants 'unhedged'), the day's farm profit moves to each book's 'saved' pot (lending), saved profit adds to every support-level buy. Was 'carry' (owner 12-02: best hedged pool or lending, carry_book.py); 'lending' also works.",
  "resize": {
   "to": 1000,
   "tag": "2026-12-22 owner: long-term account back to $1,000",
