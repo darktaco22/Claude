@@ -259,3 +259,11 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lesson: SOL fell 5.9% in 24h by 13:00; the losses came from price, not fees, in SOL-paired pools without a full hedge (SOL-HYPE, ANT-SOL,
   WBTC-SOL), while the USDC / hedged books (fast_switch ANT-USDC, spread3, carry) stayed green. The 5-min farms lose on most days; the
   hedged multi-pool books win on most days. No kind gets more money on one day.
+
+
+## 2026-12-22 (written 12-23 01:26)
+- Best: fast_switch ANT-USDC LP + hedge +$38.27 (held 127h, fees $46.90 carried it); unhedged ANT-SOL LP +$21.71 (12h, fees $3.85, price gain kept by the day profit lock); operator 5-min PUMP-SOL LP + SOL short +$2.57 (23.5h).
+- Worst: trend_lp HYPE-USDC -$19.15 (17h, fees $2.01, price fell; 'fees fading' exit); trend_lp PUMP-SOL -$18.35 (6h, fees $0.92); unhedged_park SKHY-USDC -$16.08 (4h, fees $0.03).
+- Books: unhedged_multi +18.82, fast farm +13.26, spread3 +4.73, carry +4.05, op 5-min +2.49; trend_lp -16.40, unhedged_park -46.16, operator -4.66, short-term -8.01.
+- Lesson: long hedged holds in a paying pool keep earning (fees, not price); short unhedged holds on a falling token lose (price beats a few hours of fees). Consistency leaders: spread3 18/21 days up, carry 16/21, unhedged_multi 12/15; unhedged has the most $ (+$261, 14/21).
+- Money: unhedged_multi already has its 5-min copy (review 01-05); the long-term reserves moved to the unhedged farm with a daily sweep (owner 12-23). No other change on one day.

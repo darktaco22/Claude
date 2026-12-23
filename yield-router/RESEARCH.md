@@ -7423,3 +7423,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Build: plan_engine reserve_vehicle 'unhedged' (farm_return = the unhedged book's last hourly value change, lending if stale > 2h or a > 20% jump); B['day_gain'] -> B['saved'] at the UTC day change; buy_spot(saved=...) spends saved profit first at a support level, sv = saved / open levels; book_value counts saved; the resize scales saved too.
 - Dry run (copy of tracker_data/state.json, 29 simulated hours, farm +0.4%/h then -0.3%/h): resize to $1,000, $38.89 taken off, SOL $49.90 hit its $50 level: buy $21 incl. $4 saved; ZEC / PUMP SOL-triggered buys took their shares too.
 - Risk to watch: the farm moves with SOL, so working cash falls when SOL nears a buy level; the saved pot is what stays whole. Review 12-30 vs the carry book.
+
+
+## 12-23 review 01:24 (01:26 written): daily review
+- Decisions 12-22: best fast_switch ANT-USDC hedged +$38.27 (127h, fees $46.90), unhedged ANT-SOL +$21.71, op 5-min PUMP-SOL +$2.57; worst trend_lp HYPE-USDC -$19.15, trend_lp PUMP-SOL -$18.35, unhedged_park SKHY-USDC -$16.08.
+- Trend finder 24h: the sweep linked 15 runners (Christmas, santahat, SNARKS / 404 to zcash, MERS-CoV news, Goonman viral post ...); 44 runners unlinked. Biggest misses: stan +2,805% ($79k), Pilly copy +2,219%, Anime Jesus +2,021%,
+  Toly Cash +1,948% ($842k, named after the owner's evergreen founder Toly; no topic), Mimic +1,582% (robot-data wave name; the wave was off, < 3 runners in 24h), fun +1,571%, LANA +1,125%. Not fixed here (lab queue: founder-name coins).
+- Short-term: 1 closed trade in 24h (NIO -$8.01); $939.54 since the 12-11 reset (-$60.46), lifetime -$259.63 net of deposits. Test account $995.11, NIO open.
+- Long-term: coin books reset to $1,000 at 12-23 00:00 (withdrawal $1,161.73 from $2,161.73; the 23:00 -> 00:00 hour itself was -$13.35, SOL fell, NIO fired 00:38); reserves now on the unhedged farm (vehicle 'unhedged' on all 7 books). 12-22 real money together +$31.97.
+- Bugs: audit 1 MED (unhedged_park switching loses, known); trader output clean; tracker runs 23:26 / 00:42 succeeded.
