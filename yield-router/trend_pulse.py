@@ -30,7 +30,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 HIST = os.path.join(HERE, 'live', 'topic_history.json')
 FAM = {'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors', 'x trends': 'social',
        'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment', 'know your meme': 'culture',
-       'bluesky': 'social', 'google news': 'press', 'news': 'press', 'google trends': 'search', 'wikipedia': 'search'}
+       'bluesky': 'social', 'google news': 'press', 'news': 'press', 'google trends': 'search', 'wikipedia': 'search',
+       'stock jump': 'markets'}                                     # cycle 12-23 21:33: a Yahoo-trending stock up JUMP % today
+JUMP = 25.0
+TICKERS = os.path.join(HERE, 'live', 'stock_tickers.json')          # {ticker: [company name, time of its last jump]}
 SUFFIX = re.compile(r'\b(inc|corp|corporation|co|company|holdings?|group|ltd|plc|technologies|technology|class [ab]|-)\.?$', re.I)
 
 
@@ -58,17 +61,56 @@ def _get(*a, follow=False, **k):
     return SS.get(*a, **k)
 
 
+def tickers():
+    try: return json.load(open(TICKERS))
+    except Exception: return {}
+
+
+def _stock_name(sym, known):
+    """Company name of a ticker StockTwits did not list (Yahoo's own name; each ticker is looked up once)."""
+    if sym in known: return known[sym][0]
+    d = _get(f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d')
+    try: m = d['chart']['result'][0]['meta']
+    except Exception: return ''
+    if m.get('instrumentType') != 'EQUITY': return ''
+    return _name(m.get('longName') or m.get('shortName'))
+
+
+def _moves(syms):
+    """{ticker: today's change in %}, 20 tickers a call."""
+    out = {}
+    for i in range(0, len(syms), 20):                                # Yahoo refuses more than 20 tickers a call
+        d = _get('https://query1.finance.yahoo.com/v8/finance/spark?symbols=' + ','.join(syms[i:i + 20]) + '&range=1d&interval=1d')
+        for s, r in (d.items() if isinstance(d, dict) else []):
+            try: out[s] = 100 * (float(r.get('fulldayPrice') or r['close'][-1]) / float(r['chartPreviousClose']) - 1)
+            except Exception: pass
+    return out
+
+
 def investor_feeds():
     """Yields (feed, text, weight, velocity). velocity = mentions now / 24h ago (ApeWisdom) or 0."""
-    names = {}
+    names = {}; T0 = tickers(); T = dict(T0)
     d = _get('https://api.stocktwits.com/api/2/trending/symbols.json')
     for s in ((d or {}).get('symbols') or [] if isinstance(d, dict) else [])[:30]:
         n = _name(s.get('title')); names[s.get('symbol', '').replace('.', '-')] = n
         if n: yield 'stocktwits', n, float(s.get('trending_score') or 0), 0.0
     d = _get('https://query1.finance.yahoo.com/v1/finance/trending/US?count=25')
-    for q in (((d or {}).get('finance') or {}).get('result') or [{}])[0].get('quotes', []) if isinstance(d, dict) else []:
-        n = names.get(q.get('symbol', ''))
-        if n: yield 'yahoo trending', n, 1.0, 0.0
+    # cycle 12-23 21:33: tickers StockTwits did not list had no name here and were dropped (17 of 25, GoPro at #1 among them): GoPro
+    # rose 40% by 18:30, 'The GoPro Bull' coins ran from 18:34 (+921%, +1,263%), the topic came at 21:04 from ApeWisdom. Now Yahoo's own
+    # name is used, and a trending stock up JUMP % today is a story by itself (second source family 'markets').
+    syms = [q.get('symbol', '') for q in ((((d or {}).get('finance') or {}).get('result') or [{}])[0].get('quotes', []) if isinstance(d, dict) else [])]
+    syms = [y for y in syms if re.fullmatch(r'[A-Z]{1,5}', y)]
+    mv = _moves(syms)
+    for y in syms:
+        n = names.get(y) or _stock_name(y, T)
+        if not n: continue
+        T.setdefault(y, [n, 0]); yield 'yahoo trending', n, 1.0, 0.0
+        if mv.get(y, 0) >= JUMP: T[y] = [n, int(time.time())]; yield 'stock jump', n, 1.0, 0.0
+    if T != T0:
+        try:
+            with open(TICKERS + '.tmp', 'w') as f: json.dump(T, f, indent=0, sort_keys=True)
+            os.replace(TICKERS + '.tmp', TICKERS)
+        except Exception: pass
     for kind in ('all-stocks', 'all-crypto'):
         d = _get(f'https://apewisdom.io/api/v1.0/filter/{kind}/page/1')
         for r in ((d or {}).get('results') or [] if isinstance(d, dict) else [])[:30]:
@@ -124,7 +166,7 @@ def fast_feeds():
 def phrases_of(feed, text):
     import narrative_scan as NS
     whole = text.lstrip('#').strip().lower()
-    if feed in ('stocktwits', 'yahoo trending', 'apewisdom'): return {whole} if len(whole) >= 3 else set()
+    if feed in ('stocktwits', 'yahoo trending', 'apewisdom', 'stock jump'): return {whole} if len(whole) >= 3 else set()
     if feed in ('spotify', 'know your meme'):            # artist / song / meme names are whole topics
         w = re.split(r'\s*[/:]\s*', whole)[0].strip()
         return {w} if 4 <= len(w) <= 40 and w not in NS.STOP else set()

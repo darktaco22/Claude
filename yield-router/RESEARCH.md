@@ -7471,3 +7471,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Built: trend_book.py (its own code: +30.5%/yr, worst drop -24%, $0.84 a day per $1,000, 53% green days) and bunch.py. First positions: all short, about 0.27x of the book.
 - Short-term trader: NIO +$57.9 on 27 trades; every other coin -$313.7 on 151 trades (54 won).
 - Open with the owner: the long-term cash (~$650) still follows the unhedged farm (owner's 12-23 choice).
+
+## 12-23 trend + improvement run 21:33 (21:40 written): GoPro stock jump seen 2.5 hours late
+- Since 09:33: 1 short-term trade closed (NIO -$7.38, stop -16%) and one NIO close at $0.00; test account NIO -$85.84. Crowd phases unchanged.
+- Runner sweep: 59 sweep events linked about 110 coins; about 80 unique coins missed (101 rows). Most missed ones have no story we can find (Horse x2, FLIP, QRM, FCR with broken prices, HumanityOS, RUSH, score.fun).
+- Largest group with one real story: GoPro (Tobi +311%, TOGI +2,323%, GPRO +1,263%). The stock crossed +25% between 18:30 and 19:00; our topic came at 21:04 (ApeWisdom + X trends).
+- Cause: investor_feeds() only knew a Yahoo ticker's name if StockTwits listed it too; 17 of 25 tickers were dropped, GoPro (#1) among them. Yahoo's price call also refuses more than 20 tickers, so it is made in batches.
+- Fix: Yahoo's own names, 'stock jump' (+25% today, trending) as a second source family, ticker match for 72h after a jump. All three GoPro names now link.
+- Checks: new topics with the change = same list as without (gopro only); 1,917 missed names: 1 link changes (GPRO, right); worst case, every one of the 25 tickers active: 2 matches, 1 false (USAR 'United States Asset Reserve'); 40-coin test 16 linked, none from the ticker rule, no false one seen.
+- Not known: when GoPro first appeared on Yahoo's list today (no history), so the gain in time is at most about 2 hours and could be less.
+- Long-term at 21:00: account $981.57 (since 00:00 at $1,000), trend book $997.05, operator $817.18, carry book $1,085.04, unhedged farm -$29.76 today.

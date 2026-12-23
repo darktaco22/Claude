@@ -116,7 +116,7 @@ FAMILY = {'news': 'press', 'google news': 'press', 'google trends': 'search', 'w
           '4chan /biz/': 'forum', 'telegram': 'social', 'x (j7)': 'social', 'polymarket': 'markets', 'coingecko': 'markets',
           'urban dictionary': 'culture', 'x trends': 'social', 'know your meme': 'culture', 'bluesky': 'social',
           'mastodon': 'social', 'tiktok': 'social', 'lemmy': 'forum', 'coinmarketcap search': 'markets', 'runner words': 'markets',
-          'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors',   # investors: trend_pulse.py (12-02)
+          'stocktwits': 'investors', 'yahoo trending': 'investors', 'apewisdom': 'investors', 'stock jump': 'markets',   # investors: trend_pulse.py (12-02)
           'youtube trending': 'entertainment', 'entertainment news': 'entertainment', 'spotify': 'entertainment',
           'wikipedia spike': 'search', 'scheduled event': 'calendar', 'gaming news': 'gaming'}   # gaming: 12-03 (Rockstar, Game Informer Vault)   # trend_pulse.wiki_spikes / events (12-02)
 

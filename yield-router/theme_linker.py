@@ -145,6 +145,11 @@ def stems(topics, coin=False):
         if m: out.setdefault('=' + m.group(1), t)
     for t in topics:                                              # cycle 12-08 18:33: code-like topics ('401k') match the exact word
         for w in re.findall(r'(?<![a-z0-9])[0-9]{3}[a-z](?![a-z0-9])', F[t].lower()): out.setdefault('=' + w, t)
+    try:                                                          # cycle 12-23 21:33: the ticker (4+ letters, no common word) of a stock that
+        for tk, (n, jump) in json.load(open(os.path.join(HERE, 'live', 'stock_tickers.json'))).items():   # jumped in the last 72h matches
+            w = tk.lower()                                        # exactly: 'GPRO' = topic 'gopro' (trend_pulse 'stock jump')
+            if n in F and time.time() - jump < 72 * 3600 and len(w) >= 4 and not (w in common or w in STOP4 or w in GENERIC or w in MASCOTS): out.setdefault('=' + w, n)
+    except Exception: pass
     return out
 
 
