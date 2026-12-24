@@ -1,4 +1,8 @@
 {
+"AAPL": [
+"apple",
+0
+],
 "ABVX": [
 "abivax soci\u00e9t\u00e9 anonyme",
 0
@@ -43,8 +47,16 @@
 "critical metals",
 0
 ],
+"CRWD": [
+"crowdstrike",
+0
+],
 "CRWV": [
 "coreweave",
+0
+],
+"CSCO": [
+"cisco systems",
 0
 ],
 "DIS": [
@@ -69,14 +81,22 @@
 ],
 "GPRO": [
 "gopro",
-1798087988
+1798094426
 ],
 "GS": [
 "the goldman sachs",
 0
 ],
+"HOOD": [
+"robinhood markets",
+0
+],
 "HUBG": [
 "hub",
+0
+],
+"MSFT": [
+"microsoft",
 0
 ],
 "NFLX": [
@@ -119,6 +139,10 @@
 "silicon valley acquisition",
 1798071965
 ],
+"TSLA": [
+"tesla",
+0
+],
 "USAR": [
 "usa rare earth",
 0
@@ -129,6 +153,10 @@
 ],
 "VERA": [
 "vera therapeutics",
+0
+],
+"VOO": [
+"vanguard s&p 500 etf",
 0
 ],
 "WELL": [
