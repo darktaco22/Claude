@@ -1,9 +1,14 @@
 {
- "t": 1798117256.8723812,
+ "t": 1798128833.586419,
  "events": [
   {
-   "topic": "Jake Paul boxing",
-   "event": "Jake Paul vs. Cedric Doumbe boxing fight, Dubai",
+   "topic": "Megaspeed Singapore charges",
+   "event": "Singapore to charge Megaspeed with criminal offences",
+   "date": "2026-12-28"
+  },
+  {
+   "topic": "Eagles vs Texans TNF",
+   "event": "Thursday Night Football, Texans at Eagles, 8:15 pm ET",
    "date": "2026-12-24"
   }
  ]

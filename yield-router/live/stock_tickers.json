@@ -47,12 +47,20 @@
 "broadcom",
 0
 ],
+"AXON": [
+"axon enterprise",
+0
+],
 "B": [
 "barrick mining",
 0
 ],
 "BE": [
 "bloom energy",
+0
+],
+"BEP": [
+"brookfield renewable partners l.p",
 0
 ],
 "BLNK": [
@@ -69,7 +77,7 @@
 ],
 "CMRC": [
 "commerce.com",
-1798127684
+1798128471
 ],
 "COIN": [
 "coinbase global",
@@ -107,8 +115,20 @@
 "trump media &",
 0
 ],
+"ENVX": [
+"enovix",
+0
+],
+"EOSE": [
+"eos energy enterprises",
+0
+],
 "EVGO": [
 "evgo",
+0
+],
+"FIVE": [
+"five below",
 0
 ],
 "FRMI": [
@@ -155,6 +175,14 @@
 "hub",
 0
 ],
+"IREN": [
+"iren limited",
+0
+],
+"MAAS": [
+"maase",
+1798134045
+],
 "MO": [
 "altria",
 0
@@ -179,6 +207,10 @@
 "nvidia",
 0
 ],
+"ONDS": [
+"ondas",
+0
+],
 "OPEN": [
 "opendoor",
 0
@@ -201,7 +233,7 @@
 ],
 "RGP": [
 "resources connection",
-1798127684
+1798134293
 ],
 "RTX": [
 "rtx",
@@ -243,6 +275,10 @@
 "energy fuels",
 0
 ],
+"V": [
+"visa",
+0
+],
 "VERA": [
 "vera therapeutics",
 0
@@ -263,9 +299,13 @@
 "whitefiber",
 0
 ],
+"XE": [
+"x-energy",
+0
+],
 "XIFR": [
 "xplr infrastructure",
-1798127684
+1798134293
 ],
 "YOU": [
 "clear secure",
