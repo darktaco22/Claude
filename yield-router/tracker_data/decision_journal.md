@@ -1,4 +1,4 @@
-# Decision journal (updated 12-24 22:02 UTC)
+# Decision journal (updated 12-24 23:16 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_multi | +34.55 |
-| experiment trend_lp | +26.13 |
-| experiment unhedged | +20.58 |
+| experiment unhedged_multi | +55.42 |
+| experiment trend_lp | +26.14 |
+| experiment unhedged | +20.59 |
 | fast farm (5 min) | +15.17 |
 | operator attention (5 min) | +3.41 |
-| experiment unhedged_park | +2.50 |
-| carry book | -3.25 |
-| experiment fast_switch | -3.53 |
-| operator (all) | -3.57 |
-| experiment spread3 | -3.96 |
+| experiment unhedged_park | +2.51 |
+| carry book | -3.43 |
+| experiment fast_switch | -3.59 |
+| experiment spread3 | -3.95 |
+| operator (all) | -6.17 |
 
 ## Today's closed decisions, best first
 
@@ -40,29 +40,29 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +30.24  experiment unhedged_multi: ZEC-SOL for 44.0h, fees so far +6.88
-- +16.33  experiment unhedged_multi: HYPE-USDC for 93.0h, fees so far +4.23
-- +15.52  fast farm (5 min): MET-SOL for 16.1h, fees so far +1.26
-- +15.23  operator trades: zone short SOL
-- -0.08  operator hedged: PUMP-SOL for 17.0h, fees so far +0.07
-- -0.08  operator hedged: PUMP-SOL for 6.0h, fees so far +0.01
-- -0.48  experiment spread3: PUMP-SOL for 26.0h, fees so far +0.77
-- -0.57  experiment spread3: PUMP-SOL for 17.0h, fees so far +0.45
-- -0.74  experiment spread3: SOL-HYPE for 0.0h
-- -2.00  experiment fast_switch: PUMP-SOL for 6.0h, fees so far +0.35
+- +49.29  experiment unhedged_multi: ZEC-SOL for 45.3h, fees so far +7.33
+- +18.16  experiment unhedged_multi: HYPE-USDC for 94.3h, fees so far +4.33
+- +15.52  fast farm (5 min): MET-SOL for 17.3h, fees so far +1.26
+- +12.64  operator trades: zone short SOL
+- -0.08  operator hedged: PUMP-SOL for 7.3h, fees so far +0.01
+- -0.09  operator hedged: PUMP-SOL for 18.3h, fees so far +0.07
+- -0.48  experiment spread3: PUMP-SOL for 27.3h, fees so far +0.81
+- -0.64  experiment spread3: SOL-HYPE for 1.3h, fees so far +0.10
+- -0.66  experiment spread3: PUMP-SOL for 18.3h, fees so far +0.48
+- -2.07  experiment fast_switch: PUMP-SOL for 7.3h, fees so far +0.48
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 23 | +246.30 | +10.71 | 15/23 | -53.91 |
-| experiment unhedged_multi | 17 | +177.79 | +10.46 | 13/17 | -22.69 |
-| experiment trend_lp | 23 | +221.51 | +9.63 | 15/23 | -22.43 |
-| experiment fast_switch | 23 | +127.99 | +5.56 | 15/23 | -12.92 |
-| carry book | 23 | +81.99 | +3.56 | 16/23 | -11.16 |
-| experiment spread3 | 23 | +64.74 | +2.81 | 18/23 | -6.64 |
-| experiment unhedged_park | 23 | +15.87 | +0.69 | 12/23 | -49.29 |
-| operator (all) | 23 | -85.02 | -3.70 | 12/23 | -39.27 |
+| experiment unhedged_multi | 17 | +198.66 | +11.69 | 13/17 | -22.69 |
+| experiment unhedged | 23 | +246.31 | +10.71 | 15/23 | -53.91 |
+| experiment trend_lp | 23 | +221.52 | +9.63 | 15/23 | -22.43 |
+| experiment fast_switch | 23 | +127.93 | +5.56 | 15/23 | -12.92 |
+| carry book | 23 | +81.81 | +3.56 | 16/23 | -11.16 |
+| experiment spread3 | 23 | +64.75 | +2.82 | 18/23 | -6.64 |
+| experiment unhedged_park | 23 | +15.88 | +0.69 | 12/23 | -49.29 |
+| operator (all) | 23 | -87.62 | -3.81 | 12/23 | -39.27 |
 | operator attention (5 min) | 21 | -89.85 | -4.28 | 11/21 | -45.03 |
 | fast farm (5 min) | 21 | -147.93 | -7.04 | 8/21 | -72.90 |
 | short-term (closed trades) | 19 | -263.12 | -13.85 | 7/19 | -136.29 |
