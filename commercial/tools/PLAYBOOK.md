@@ -533,3 +533,7 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Re-split by measured speed:** give a finished worker the tail of the slowest share. Grade and encode shot-aligned
   sections as their frames arrive, then join with `-c copy`; pad the audio (`apad`) or `-shortest` drops the last frame.
 - **`finish.py` `TRIM`** changes exposure per shot after rendering, so dim shots never need a new render.
+- **Check flashing by area, not by whole-frame average.** A flickering TV light strobed a face at 10 Hz while the average
+  said 0 flashes. `memeroyale_song/video/flash_check.py small.npy 9x16` (160x90 grey frames) finds it; `finish.py` `deflicker()` fixes it.
+- **Join sections picture-only, then add the song.** Sections with their own audio start the joined file ~21 ms late, and a
+  re-encode then repeats frame 1, putting every cut one frame off the beat. Count decoded frames before sending.

@@ -19,11 +19,29 @@ PUNCH = {'d2', 'h2', 'h6', 'x6', 'z5', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6'}
 W, H = 1920, 1080
 
 
+def deflicker(ids=('i2',), keep=0.2):
+    """Per-frame exposure (stops) that evens out a stepping TV light: the slow change stays, `keep` of the flicker stays."""
+    ev = {}
+    for m in E:
+        if m['id'] not in ids or m['f1'] < A or m['f0'] > B:
+            continue
+        fs = [f for f in range(m['f0'], m['f1'] + 1) if os.path.exists(f'{src}/f_{f:04d}.jpg')]
+        v = np.array([math.log2(max(1e-6, float(G.unpack(np.asarray(Image.open(f'{src}/f_{f:04d}.jpg').convert('L').resize((400, 225)))).mean()))) for f in fs])
+        k = np.hanning(27)[1:-1]
+        sm = np.convolve(np.pad(v, 12, mode='edge'), k / k.sum(), 'valid')
+        ev.update({f: float(d) for f, d in zip(fs, (sm - v) * (1 - keep))})
+    return ev
+
+
+DEFLICKER = deflicker()
+
+
 def one(f):
     m = next(s for s in E if s['f0'] <= f <= s['f1'])
     L = G.unpack(np.asarray(Image.open(f'{src}/f_{f:04d}.jpg').convert('L')))
     idx = np.asarray(Image.open(f'{src}/m_{f:04d}.png').convert('L').resize((L.shape[1], L.shape[0]), Image.BILINEAR), np.float32) / 255
     g = dict(m['grade'])
+    g['ev'] = g.get('ev', 0) + DEFLICKER.get(f, 0)
     fade, amt = g.pop('fade', 0), g.pop('grain', 0.026)
     y = G.finish(L, idx, f, size=(W, H), **g)
     if m['id'] in PUNCH:                              # a small push on every kick and clap, gone in a tenth of a second
