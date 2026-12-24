@@ -7,6 +7,10 @@
 "abivax soci\u00e9t\u00e9 anonyme",
 0
 ],
+"ACI": [
+"albertsons companies",
+0
+],
 "AG": [
 "first majestic silver",
 0
@@ -17,6 +21,10 @@
 ],
 "ALM": [
 "almonty industries",
+0
+],
+"AMC": [
+"amc entertainment",
 0
 ],
 "AMZN": [
@@ -55,8 +63,16 @@
 "bitmine immersion",
 0
 ],
+"BYD": [
+"boyd gaming",
+0
+],
 "CMRC": [
 "commerce.com",
+1798127684
+],
+"COIN": [
+"coinbase global",
 0
 ],
 "CRCL": [
@@ -77,6 +93,10 @@
 ],
 "CSCO": [
 "cisco systems",
+0
+],
+"CWEN": [
+"clearway energy",
 0
 ],
 "DIS": [
@@ -107,9 +127,13 @@
 "gamestop",
 0
 ],
+"GNRC": [
+"generac",
+0
+],
 "GPRO": [
 "gopro",
-1798121146
+1798122526
 ],
 "GPUS": [
 "hyperscale data",
@@ -133,6 +157,10 @@
 ],
 "MO": [
 "altria",
+0
+],
+"MRNA": [
+"moderna",
 0
 ],
 "MSFT": [
@@ -167,9 +195,13 @@
 "quanta services",
 0
 ],
+"QXL": [
+"quantum x labs",
+0
+],
 "RGP": [
 "resources connection",
-1798121146
+1798127684
 ],
 "RTX": [
 "rtx",
@@ -177,6 +209,10 @@
 ],
 "SA": [
 "seabridge gold",
+0
+],
+"SHOP": [
+"shopify",
 0
 ],
 "SMCI": [
@@ -229,7 +265,7 @@
 ],
 "XIFR": [
 "xplr infrastructure",
-1798121146
+1798127684
 ],
 "YOU": [
 "clear secure",
