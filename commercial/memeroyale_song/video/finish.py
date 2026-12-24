@@ -46,7 +46,7 @@ if __name__ == '__main__':
     p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-ss', f'{(A - 1) / FPS:.4f}', '-i', audio,
                           '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-maxrate', '30M', '-bufsize', '60M', '-pix_fmt', 'yuv420p',
                           '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_range=tv',
-                          '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+                          '-c:a', 'aac', '-b:a', '320k', '-af', 'apad', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     st = []
     with Pool(4) as pool:
         for f, b, mean, hi, blk in pool.imap(one, range(A, B + 1), chunksize=4):
