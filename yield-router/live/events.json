@@ -1,25 +1,15 @@
 {
- "t": 1798140484.5761049,
+ "t": 1798152153.4586535,
  "events": [
   {
    "topic": "Jake Paul boxing",
-   "event": "Jake Paul vs. Cedric Doumbe cruiserweight bout in Dubai",
+   "event": "Jake Paul vs. Cedric Doumbe cruiserweight fight in Dubai",
    "date": "2026-12-24"
   },
   {
-   "topic": "Bears vs Packers",
-   "event": "Chicago Bears vs. Green Bay Packers Christmas Day rivalry game",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Broncos vs Bills",
-   "event": "Denver Broncos vs. Buffalo Bills Christmas showdown in Denver",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Waterbury celebration of life",
-   "event": "Celebration of life for 35-year-old scaffolding collapse victim in Danbury",
-   "date": "2026-12-30"
+   "topic": "NORAD Santa tracker",
+   "event": "NORAD Santa tracker goes live for Christmas Eve",
+   "date": "2026-12-24"
   }
  ]
 }
