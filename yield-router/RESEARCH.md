@@ -7519,3 +7519,19 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   the whole farm by the next check and the lock fired at +$24.83, as designed.
 - 364 closed holdings, 68 day-lock exits: 4 were held under 12 min (-$11.05 together), and this is the first since 12-06. One $1.04 case is too
   thin to widen the entry margin. Look again if a second one appears.
+
+## 12-24 cycle 21:33 (21:37 written): new runner wave 'AI game-making wave'
+- Runners since 09:33: 63 sweep events, 144 links (93 names: Ultron +4,169%, ZECT +3,396%, Christmas Inu +2,385%, Christ +2,113%, Dream Begins +2,008%), 71 distinct missed (85 rows).
+- Biggest shared cause among the misses: coins of sites where anyone makes a game with AI and launches its coin. Imagine Game Studio (picked and passed, no topic), Playmint
+  (+18,904% in the postmortem, $790k), Loadout ('The Launchpad for Games', $5.3M), OOPS (+4,681%), Afterparty, Arcadia (built on Imagine). Two launch posts (xQc, vibe) say why:
+  streamers make Roblox games with Claude. No topic with 'game', 'roblox' or 'xqc' was in topic_history, so nothing could link.
+- Fix: a RUNNER_WAVES entry matched on game-MAKING words, not on 'game'. Seeded itself from the log: 6 runners in 24h, on at once.
+  Tests: 11 of 1,007 cached profiles match (all members); 8 of 2,623 missed coins link through wave_member (all members); 40-coin test 0 to the new wave (18 with, 19 without;
+  the one difference is a borderline AI-wave answer for AgenC); 13 plain game coins (RushB, Kintara, score.fun ...) 0 to the new wave. The profile cache only reaches back to 12-23, so
+  older days could be checked by name only (1 hit: BloxForge Game Studio 12-22, a member).
+- The linker itself still says no to most members; the sweep's own wave_member step is what links them. Real buys still need the proven bar (GATE), so this feeds shadow trades first.
+- Segment rules: all four in use still qualify. Mid cap 'trail 10%' (+0.3%) against ours (+0.2%) and small cap '10% pullback' (+0.2%) against ours (-0.6%) are too close to switch on.
+- Not fixed: 'Anime Jesus' (4 misses since 12-22) and 'GOD IS GOOD' (3) are not linked to Christmas, while 'Christ' and 'JESUS' were. The season ends tomorrow.
+- Books 08:00 -> 20:00: coin books $996.25 (+9.14, +13.68 today), unhedged $1,246.29 (+3.93), trend_lp $1,221.51 (+13.09), unhedged_multi $1,173.13 (+13.81), carry book $1,081.96 (+1.04),
+  spread3 $1,066.36 (-0.97), fast_switch $1,127.92 (-4.15), unhedged_park $1,005.36 (-12.16), trend book $989.74 (+0.79), operator $817.84 (+2.98), SOL allocator $1,016.53 (+0.33), wallet $1,091.61 (+3.58).
+- Short-term: 1 buy (NIO $46 at 15:17, still open), about $927. Crowd-phase table unchanged.

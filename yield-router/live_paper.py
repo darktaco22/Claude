@@ -1015,7 +1015,18 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # missed runners since 12-02 these are the only names with 'genesis'; bare 'genesis' counts on the NAME only (before the first ';'),
                 # not site text ('genesis block').
                 'Solana Genesis wave': (re.compile(r'solana[\s-]*genesis|solanagenesis|@noahbrenowitz\b|^[^;]*\bgenesis\b', re.I),
-                 'Coins of Solana Genesis, the token-ecosystem launchpad that grew out of Solana Classic (SOLG, Genesis Dog, Genesis Cat)')}
+                 'Coins of Solana Genesis, the token-ecosystem launchpad that grew out of Solana Classic (SOLG, Genesis Dog, Genesis Cat)'),
+                # cycle 12-24 21:33: 'make a game with AI, launch its coin': streamers such as xQc make Roblox games with Claude (launch posts of
+                # xQc and vibe). Imagine Game Studio +289% to $806k, Playmint +18,904% to $790k, Loadout ('The Launchpad for Games') +453% to $5.3M,
+                # OOPS +4,681%, Afterparty +112%, Arcadia (built on Imagine) +642%, all missed. Of 1,007 cached profiles 11 match, all members;
+                # of 4,026 logged misses only Imagine and BloxForge Game Studio (12-22) match by name. A plain game coin ('play our game') is not this wave.
+                'AI game-making wave': (re.compile(r'\b(?:mak(?:e|es|ing)|build(?:s|ing)?|creat(?:e|es|ing)|describe|pitch|prompt)\s+(?:(?:a|an|any|your|own|the|new|'
+                                                   r'real|multiplayer|roblox|video|3d|2d|browser|ai|playable|full|entire)\s+){0,4}games?\b|'
+                                                   r'\bgames?\s+(?:everyone|anyone|you)\s+(?:prompts?|makes?|builds?)|\bai\s+builds?\s+the\s+games?|'
+                                                   r'\bgame\s*(?:engine|studio)\b|\blaunchpad\s+for\s+games\b|\bpowered\s+by\s+imagine\b|@imaginegame|'
+                                                   r'\broblox\s+games?\s+with\b', re.I),
+                 'Sites and launchpads where anyone makes a video game with AI and launches its coin, after streamers such as xQc made Roblox games '
+                 'with Claude (Imagine Game Studio, Playmint, Loadout, OOPS, Afterparty)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
