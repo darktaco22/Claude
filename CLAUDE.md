@@ -46,6 +46,9 @@ Zach music video "Dead Man Rollin'" (2005 Houston, Suno track): state and plan a
 Zach music video "Wireless Drip" (16:9, stone relic / gold hour / black and white / orbit): state and plan are in
 `commercial/zach/wireless/video/HANDOFF.md`.
 
+"Meme Royale" music video (16:9, black and white, the game's memes): state and plan are in
+`commercial/memeroyale_song/video/HANDOFF.md`.
+
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 
 The user found the fights "extremely buggy" when they were judged by eye from contact sheets. Rule since 2026-11-30:

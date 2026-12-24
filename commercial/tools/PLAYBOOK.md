@@ -506,3 +506,22 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   stats.json, so the final pass only grades the last shots.
 - Don't pipe a worker through `| tail`: the pipe's status (0) hides exit 3 and the relaunch never happens. Save
   `rc=$?` after the redirect and `exit $rc`.
+
+## Lessons from "Meme Royale" (black and white, 88 small sets, 2026-12-24)
+
+- **Subdivision: turn the limit surface off.** `sub.use_limit_surface = False; sub.quality = 1`. With the default, a 12k-face
+  character cost 750 MB; a crowd of 13 took 10 GB and the kernel killed Blender. Off: 1.7 GB, 3x faster, no visible change.
+- **Weld glTF meshes before subdividing** (`remove_doubles`), or every UV seam opens into a crack.
+- **Motion blur + persistent data can segfault Embree** between frames (repeatable). Use `use_persistent_data = not motion_blur`.
+- **One small scene per shot, built in memory** (`@shot(id, bar0, bar1)`): 1-3 s to build, no .blend files to ship, and
+  a worker can take any frame range (`render_worker.sh 827-1311`).
+- **Check first / middle / last frame of every shot.** Middle stills looked right while lights slid off a title, a subject
+  walked out of the moon behind them, and a push-in lost the eyes.
+- **Hang a far backdrop on the lens-to-subject line** (moon at `cam + (subject - cam) * k`) and track; the silhouette then
+  stays inside it for the whole move.
+- **Glass over a subject:** without caustics a glass block shadows what is inside. Set `visible_shadow = False` on the glass.
+- **Shadow characters:** build a puppet from cylinders and balls in profile (camera-invisible) in front of a small hard spot. A
+  borrowed 3D character never read as a silhouette.
+- **Jewellery needs something to reflect.** In a black set, give facets a painted studio looked up by reflection vector.
+- **Black and white frames for git:** 8-bit log luma (14 stops, dithered) JPEG plus a mask PNG is 30-100 kB and still gradeable.
+- 8 samples + denoise + grain matched 16 samples at 1:1 in black and white, at half the time.

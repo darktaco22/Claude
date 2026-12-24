@@ -1,0 +1,1184 @@
+[
+{
+"id": "i1",
+"f0": 1,
+"f1": 78,
+"b0": 0,
+"b1": 1.6,
+"mb": false,
+"grade": {
+"ev": 0.2,
+"vig": 0.3
+},
+"note": ""
+},
+{
+"id": "i2",
+"f0": 79,
+"f1": 162,
+"b0": 1.6,
+"b1": 3.5,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "green"
+},
+"note": ""
+},
+{
+"id": "c1",
+"f0": 163,
+"f1": 240,
+"b0": 3.5,
+"b1": 5.25,
+"mb": false,
+"grade": {
+"ev": 0.1,
+"vig": 0.3
+},
+"note": ""
+},
+{
+"id": "t1",
+"f0": 241,
+"f1": 277,
+"b0": 5.25,
+"b1": 6.1,
+"mb": false,
+"grade": {
+"ev": 0.2
+},
+"note": ""
+},
+{
+"id": "c2",
+"f0": 278,
+"f1": 324,
+"b0": 6.1,
+"b1": 7.15,
+"mb": false,
+"grade": {
+"ev": 0.1,
+"grain": 0.02
+},
+"note": "Iced: a chain pulled across black."
+},
+{
+"id": "c3",
+"f0": 325,
+"f1": 361,
+"b0": 7.15,
+"b1": 8.0,
+"mb": false,
+"grade": {
+"ev": 0.0
+},
+"note": "The platoon as outlines only, waiting for the drums."
+},
+{
+"id": "d1",
+"f0": 362,
+"f1": 423,
+"b0": 8.0,
+"b1": 9.4,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"vig": 0.12
+},
+"note": ""
+},
+{
+"id": "d2",
+"f0": 424,
+"f1": 454,
+"b0": 9.4,
+"b1": 10.1,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "pan"
+},
+"note": ""
+},
+{
+"id": "d3",
+"f0": 455,
+"f1": 514,
+"b0": 10.1,
+"b1": 11.45,
+"mb": true,
+"grade": {
+"ev": 0.0
+},
+"note": ""
+},
+{
+"id": "d3b",
+"f0": 515,
+"f1": 541,
+"b0": 11.45,
+"b1": 12.05,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "red"
+},
+"note": ""
+},
+{
+"id": "d4",
+"f0": 542,
+"f1": 596,
+"b0": 12.05,
+"b1": 13.3,
+"mb": false,
+"grade": {
+"ev": 0.35
+},
+"note": "Ain't no elephant: the whale fills the room; everybody else is flat against the walls."
+},
+{
+"id": "d5",
+"f0": 597,
+"f1": 629,
+"b0": 13.3,
+"b1": 14.05,
+"mb": false,
+"grade": {
+"ev": 0.45
+},
+"note": ""
+},
+{
+"id": "d6",
+"f0": 630,
+"f1": 680,
+"b0": 14.05,
+"b1": 15.2,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": ""
+},
+{
+"id": "d7",
+"f0": 681,
+"f1": 718,
+"b0": 15.2,
+"b1": 16.05,
+"mb": false,
+"grade": {
+"ev": 0.55,
+"mix": "green"
+},
+"note": ""
+},
+{
+"id": "v1",
+"f0": 719,
+"f1": 769,
+"b0": 16.05,
+"b1": 17.2,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "ortho"
+},
+"note": "Cold wallet: the frozen ledger from the Cold Storage arena, side-lit in crystal."
+},
+{
+"id": "v2",
+"f0": 770,
+"f1": 813,
+"b0": 17.2,
+"b1": 18.2,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "ortho"
+},
+"note": "Three seconds, the whole arena stiff: fighters frozen mid-swing in blocks of ice."
+},
+{
+"id": "v3",
+"f0": 814,
+"f1": 857,
+"b0": 18.2,
+"b1": 19.2,
+"mb": false,
+"grade": {
+"ev": 0.25
+},
+"note": "Diamond hands: the mine's stone fist and its diamond."
+},
+{
+"id": "v4",
+"f0": 858,
+"f1": 902,
+"b0": 19.2,
+"b1": 20.2,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Holdin' since the dip: Bonk under a diamond twice his size, a single hard top light."
+},
+{
+"id": "v5",
+"f0": 903,
+"f1": 946,
+"b0": 20.2,
+"b1": 21.2,
+"mb": true,
+"grade": {
+"ev": 0.45,
+"mix": "green"
+},
+"note": "The magic in the mix: Pepe casts, lit by the orb."
+},
+{
+"id": "v6",
+"f0": 947,
+"f1": 990,
+"b0": 21.2,
+"b1": 22.2,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "red"
+},
+"note": "Whole team moving slow: one runner, nine exposures, after Marey's motion studies."
+},
+{
+"id": "v7",
+"f0": 991,
+"f1": 1035,
+"b0": 22.2,
+"b1": 23.2,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "flat"
+},
+"note": "Giga at the door: he is the door."
+},
+{
+"id": "v7b",
+"f0": 1036,
+"f1": 1053,
+"b0": 23.2,
+"b1": 23.62,
+"mb": false,
+"grade": {
+"ev": 0.4,
+"mix": "flat"
+},
+"note": "Jaw like a cliff."
+},
+{
+"id": "v8",
+"f0": 1054,
+"f1": 1079,
+"b0": 23.62,
+"b1": 24.2,
+"mb": true,
+"grade": {
+"ev": 0.35
+},
+"note": "Push him: three of them do, he looks ahead."
+},
+{
+"id": "v9",
+"f0": 1080,
+"f1": 1121,
+"b0": 24.2,
+"b1": 25.15,
+"mb": true,
+"grade": {
+"ev": 0.35
+},
+"note": "Baby hippo takes a run."
+},
+{
+"id": "v10",
+"f0": 1122,
+"f1": 1167,
+"b0": 25.15,
+"b1": 26.2,
+"mb": true,
+"grade": {
+"ev": 0.25,
+"mix": "flat"
+},
+"note": "...and splits the whole tower like a truck full of bricks."
+},
+{
+"id": "v11",
+"f0": 1168,
+"f1": 1212,
+"b0": 26.2,
+"b1": 27.2,
+"mb": true,
+"grade": {
+"ev": 0.1
+},
+"note": "Airdrop: it rains gold on the crew, backlit."
+},
+{
+"id": "v12",
+"f0": 1213,
+"f1": 1256,
+"b0": 27.2,
+"b1": 28.2,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "The only time you hate getting rich: Wojak up to his neck in it."
+},
+{
+"id": "v13",
+"f0": 1257,
+"f1": 1298,
+"b0": 28.2,
+"b1": 29.15,
+"mb": false,
+"grade": {
+"ev": 0.1,
+"mix": "red"
+},
+"note": ""
+},
+{
+"id": "v14",
+"f0": 1299,
+"f1": 1345,
+"b0": 29.15,
+"b1": 30.2,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "red"
+},
+"note": ""
+},
+{
+"id": "v15",
+"f0": 1346,
+"f1": 1391,
+"b0": 30.2,
+"b1": 31.25,
+"mb": false,
+"grade": {
+"ev": 0.4
+},
+"note": "Slerf asleep in the back of the whip; street lamps sweep over him."
+},
+{
+"id": "v16",
+"f0": 1392,
+"f1": 1429,
+"b0": 31.25,
+"b1": 32.1,
+"mb": true,
+"grade": {
+"ev": 0.25
+},
+"note": "Wake him up and the whole block flips."
+},
+{
+"id": "h1",
+"f0": 1430,
+"f1": 1486,
+"b0": 32.1,
+"b1": 33.4,
+"mb": false,
+"grade": {
+"vig": 0.12
+},
+"note": ""
+},
+{
+"id": "h2",
+"f0": 1487,
+"f1": 1517,
+"b0": 33.4,
+"b1": 34.1,
+"mb": false,
+"grade": {
+"ev": 0.35
+},
+"note": ""
+},
+{
+"id": "h3",
+"f0": 1518,
+"f1": 1573,
+"b0": 34.1,
+"b1": 35.35,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "flat"
+},
+"note": "Iced out: profiles in a row, a slow lateral move past five chains."
+},
+{
+"id": "h4",
+"f0": 1574,
+"f1": 1604,
+"b0": 35.35,
+"b1": 36.05,
+"mb": false,
+"grade": {
+"ev": 0.25
+},
+"note": "From straight above: the ring of memes turns like a Busby Berkeley number."
+},
+{
+"id": "h5",
+"f0": 1605,
+"f1": 1659,
+"b0": 36.05,
+"b1": 37.3,
+"mb": false,
+"grade": {
+"ev": 0.35
+},
+"note": "The whale again: the room has burst; the ceiling rests on his hat."
+},
+{
+"id": "h6",
+"f0": 1660,
+"f1": 1694,
+"b0": 37.3,
+"b1": 38.1,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "red"
+},
+"note": ""
+},
+{
+"id": "h7",
+"f0": 1695,
+"f1": 1768,
+"b0": 38.1,
+"b1": 39.75,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Hold it: the candle has grown to their height."
+},
+{
+"id": "w1",
+"f0": 1769,
+"f1": 1812,
+"b0": 39.75,
+"b1": 40.75,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "green"
+},
+"note": "Started in the basement, laptop hot."
+},
+{
+"id": "w2",
+"f0": 1813,
+"f1": 1849,
+"b0": 40.75,
+"b1": 41.6,
+"mb": false,
+"grade": {
+"ev": -0.35
+},
+"note": "Mama yellin': only her shadow, spoon in the air, on the stairwell wall."
+},
+{
+"id": "w3",
+"f0": 1850,
+"f1": 1870,
+"b0": 41.6,
+"b1": 42.07,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Backyard barbecue."
+},
+{
+"id": "w4",
+"f0": 1871,
+"f1": 1889,
+"b0": 42.07,
+"b1": 42.5,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Strip mall lot: one lamp, one car, the pawn sign."
+},
+{
+"id": "w5",
+"f0": 1890,
+"f1": 1938,
+"b0": 42.5,
+"b1": 43.6,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Real beef: two lines in the headlights."
+},
+{
+"id": "w6",
+"f0": 1939,
+"f1": 1985,
+"b0": 43.6,
+"b1": 44.65,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Plaza after dark, neon on my watch."
+},
+{
+"id": "w7",
+"f0": 1986,
+"f1": 2027,
+"b0": 44.65,
+"b1": 45.6,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "flat"
+},
+"note": "Muscle Beach, doin' curls with a yacht."
+},
+{
+"id": "w8",
+"f0": 2028,
+"f1": 2069,
+"b0": 45.6,
+"b1": 46.55,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Tradin' floor, yeah, I bought the top."
+},
+{
+"id": "w9",
+"f0": 2070,
+"f1": 2111,
+"b0": 46.55,
+"b1": 47.5,
+"mb": true,
+"grade": {
+"ev": 0.25
+},
+"note": "Hit the casino and I broke every slot."
+},
+{
+"id": "w10",
+"f0": 2112,
+"f1": 2162,
+"b0": 47.5,
+"b1": 48.65,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "ortho"
+},
+"note": "Cold storage: Pepe between walls of crystal, snow falling."
+},
+{
+"id": "w11",
+"f0": 2163,
+"f1": 2202,
+"b0": 48.65,
+"b1": 49.55,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "green"
+},
+"note": "That's my neck: the chain itself smokes with cold."
+},
+{
+"id": "w12",
+"f0": 2203,
+"f1": 2244,
+"b0": 49.55,
+"b1": 50.5,
+"mb": false,
+"grade": {
+"ev": 0.3
+},
+"note": "Penthouse pool and a whale on the dock."
+},
+{
+"id": "w13",
+"f0": 2245,
+"f1": 2288,
+"b0": 50.5,
+"b1": 51.5,
+"mb": false,
+"grade": {
+"ev": 0.2,
+"vig": 0.15
+},
+"note": "Now I own the block: Pepe on the ledge above the city he used to borrow wi-fi in."
+},
+{
+"id": "w14",
+"f0": 2289,
+"f1": 2337,
+"b0": 51.5,
+"b1": 52.6,
+"mb": false,
+"grade": {
+"ev": 0.25
+},
+"note": "Three-minute match and I'm watching the clock."
+},
+{
+"id": "w15",
+"f0": 2338,
+"f1": 2379,
+"b0": 52.6,
+"b1": 53.55,
+"mb": true,
+"grade": {
+"ev": 0.3
+},
+"note": "Copium full, let the whole deck drop: the game's own cards."
+},
+{
+"id": "w16",
+"f0": 2380,
+"f1": 2401,
+"b0": 53.55,
+"b1": 54.05,
+"mb": true,
+"grade": {
+"ev": 0.2,
+"mix": "flat"
+},
+"note": ""
+},
+{
+"id": "w17",
+"f0": 2402,
+"f1": 2427,
+"b0": 54.05,
+"b1": 54.65,
+"mb": true,
+"grade": {
+"ev": 0.2,
+"mix": "flat"
+},
+"note": ""
+},
+{
+"id": "w18",
+"f0": 2428,
+"f1": 2485,
+"b0": 54.65,
+"b1": 55.95,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "pan"
+},
+"note": "King go down, and the whole song stops: the bricks hang in the air."
+},
+{
+"id": "b1",
+"f0": 2486,
+"f1": 2551,
+"b0": 55.95,
+"b1": 57.45,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "green",
+"vig": 0.3
+},
+"note": "God: black, then one slit of light across his eyes."
+},
+{
+"id": "b2",
+"f0": 2552,
+"f1": 2609,
+"b0": 57.45,
+"b1": 58.75,
+"mb": false,
+"grade": {
+"white": 1.0,
+"ev": 0.0,
+"hal": 0.5,
+"vig": 0.1
+},
+"note": "Candle: a white line draws itself up out of black water. The first true white in the film."
+},
+{
+"id": "b3",
+"f0": 2610,
+"f1": 2664,
+"b0": 58.75,
+"b1": 60,
+"mb": false,
+"grade": {
+"white": 1.0,
+"ev": 0.0,
+"hal": 0.6,
+"vig": 0.05
+},
+"note": "The crew, tiny, in front of it; it grows until there is nothing but white."
+},
+{
+"id": "x1",
+"f0": 2665,
+"f1": 2722,
+"b0": 60,
+"b1": 61.3,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": "The world flips: black figures, long black shadows running at the camera."
+},
+{
+"id": "x2",
+"f0": 2723,
+"f1": 2757,
+"b0": 61.3,
+"b1": 62.1,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": ""
+},
+{
+"id": "x3",
+"f0": 2758,
+"f1": 2815,
+"b0": 62.1,
+"b1": 63.4,
+"mb": true,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": "Iced memes, whole platoon: marching on nothing."
+},
+{
+"id": "x4",
+"f0": 2816,
+"f1": 2844,
+"b0": 63.4,
+"b1": 64.05,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": "Black diamonds on a white bust."
+},
+{
+"id": "x5",
+"f0": 2845,
+"f1": 2901,
+"b0": 64.05,
+"b1": 65.35,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": "The whale fills the white: everyone else comes up to his watch chain."
+},
+{
+"id": "x6",
+"f0": 2902,
+"f1": 2935,
+"b0": 65.35,
+"b1": 66.1,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.08,
+"hal": 0.1,
+"lift": 0.0,
+"contrast": 1.15
+},
+"note": "The crew answers, high-key: their own greys against white."
+},
+{
+"id": "x7",
+"f0": 2936,
+"f1": 3010,
+"b0": 66.1,
+"b1": 67.8,
+"mb": false,
+"grade": {
+"white": 1.0,
+"vig": 0.04,
+"hal": 0.08,
+"lift": -0.25
+},
+"note": "Up to the moon again, reversed: black stairs, black moon, white sky."
+},
+{
+"id": "y1",
+"f0": 3011,
+"f1": 3092,
+"b0": 67.8,
+"b1": 69.65,
+"mb": false,
+"grade": {
+"ev": 0.2,
+"vig": 0.2,
+"contrast": 0.92,
+"white": 1.0
+},
+"note": "Mama, look up: one lit window, one light in a black sky."
+},
+{
+"id": "y2",
+"f0": 3093,
+"f1": 3174,
+"b0": 69.65,
+"b1": 71.5,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"vig": 0.12,
+"white": 1.0,
+"hal": 0.35,
+"contrast": 0.92
+},
+"note": "One green candle, burning all night: stars wheel behind it."
+},
+{
+"id": "y3",
+"f0": 3175,
+"f1": 3220,
+"b0": 71.5,
+"b1": 72.55,
+"mb": false,
+"grade": {
+"ev": 0.25,
+"mix": "green",
+"contrast": 0.95
+},
+"note": "They laughed at the frog: small under a lamp, their shadows on the wall."
+},
+{
+"id": "y4",
+"f0": 3221,
+"f1": 3273,
+"b0": 72.55,
+"b1": 73.75,
+"mb": false,
+"grade": {
+"ev": 0.35,
+"mix": "green",
+"white": 1.0,
+"contrast": 0.95
+},
+"note": "Now the frog gettin' fly: he leaves the ground."
+},
+{
+"id": "y5",
+"f0": 3274,
+"f1": 3366,
+"b0": 73.75,
+"b1": 75.85,
+"mb": false,
+"grade": {
+"ev": 0.15,
+"contrast": 0.9,
+"white": 1.0
+},
+"note": "Save me a plate, I'll be down when it's light: dawn crosses the kitchen table."
+},
+{
+"id": "z1",
+"f0": 3367,
+"f1": 3431,
+"b0": 75.85,
+"b1": 77.3,
+"mb": false,
+"grade": {
+"ev": -0.4,
+"white": 1.0,
+"vig": 0.12
+},
+"note": "He made it: Pepe on the moon with the flag, Earth behind."
+},
+{
+"id": "z2",
+"f0": 3432,
+"f1": 3504,
+"b0": 77.3,
+"b1": 78.95,
+"mb": true,
+"grade": {
+"ev": -0.4,
+"white": 1.0,
+"vig": 0.12
+},
+"note": "The whole platoon across the Sea of Tranquility."
+},
+{
+"id": "z3",
+"f0": 3505,
+"f1": 3537,
+"b0": 78.95,
+"b1": 79.7,
+"mb": false,
+"grade": {
+"ev": -0.3,
+"mix": "green",
+"white": 1.0,
+"vig": 0.12
+},
+"note": ""
+},
+{
+"id": "z4",
+"f0": 3538,
+"f1": 3592,
+"b0": 79.7,
+"b1": 80.95,
+"mb": false,
+"grade": {
+"ev": -0.3,
+"white": 1.0,
+"vig": 0.12
+},
+"note": "The whale has all the room he needs."
+},
+{
+"id": "z5",
+"f0": 3593,
+"f1": 3632,
+"b0": 80.95,
+"b1": 81.85,
+"mb": false,
+"grade": {
+"ev": -0.3,
+"white": 1.0,
+"vig": 0.12
+},
+"note": ""
+},
+{
+"id": "z6",
+"f0": 3633,
+"f1": 3692,
+"b0": 81.85,
+"b1": 83.2,
+"mb": false,
+"grade": {
+"ev": -0.4,
+"hal": 0.5,
+"white": 1.0,
+"vig": 0.12
+},
+"note": "Hold it: the god candle rises over the horizon like a sun."
+},
+{
+"id": "z7",
+"f0": 3693,
+"f1": 3721,
+"b0": 83.2,
+"b1": 83.85,
+"mb": false,
+"grade": {
+"ev": -0.2,
+"white": 1.0,
+"vig": 0.12
+},
+"note": ""
+},
+{
+"id": "z8",
+"f0": 3722,
+"f1": 3787,
+"b0": 83.85,
+"b1": 85.35,
+"mb": false,
+"grade": {
+"ev": -0.2,
+"hal": 0.4,
+"white": 1.0,
+"vig": 0.12
+},
+"note": "On top of it: Pepe on the wick, the Earth under him, and the camera falls away."
+},
+{
+"id": "r1",
+"f0": 3788,
+"f1": 3812,
+"b0": 85.35,
+"b1": 85.92,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "flat",
+"white": 1.0,
+"lift": 0.25,
+"vig": 0.2,
+"contrast": 1.0
+},
+"note": ""
+},
+{
+"id": "r2",
+"f0": 3813,
+"f1": 3831,
+"b0": 85.92,
+"b1": 86.34,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"mix": "pan",
+"white": 1.0,
+"lift": 0.0,
+"vig": 0.06,
+"contrast": 1.15
+},
+"note": ""
+},
+{
+"id": "r3",
+"f0": 3832,
+"f1": 3849,
+"b0": 86.34,
+"b1": 86.76,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "red",
+"white": 1.0,
+"lift": 0.25,
+"vig": 0.2,
+"contrast": 1.0
+},
+"note": ""
+},
+{
+"id": "r4",
+"f0": 3850,
+"f1": 3868,
+"b0": 86.76,
+"b1": 87.18,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"mix": "flat",
+"white": 1.0,
+"lift": 0.0,
+"vig": 0.06,
+"contrast": 1.15
+},
+"note": ""
+},
+{
+"id": "r5",
+"f0": 3869,
+"f1": 3887,
+"b0": 87.18,
+"b1": 87.6,
+"mb": false,
+"grade": {
+"ev": 0.3,
+"mix": "red",
+"white": 1.0,
+"lift": 0.25,
+"vig": 0.2,
+"contrast": 1.0
+},
+"note": ""
+},
+{
+"id": "r6",
+"f0": 3888,
+"f1": 3904,
+"b0": 87.6,
+"b1": 88.0,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"mix": "green",
+"white": 1.0,
+"lift": 0.0,
+"vig": 0.06,
+"contrast": 1.15
+},
+"note": ""
+},
+{
+"id": "o1",
+"f0": 3905,
+"f1": 3975,
+"b0": 88.0,
+"b1": 89.6,
+"mb": false,
+"grade": {
+"ev": -0.3,
+"white": 1.0,
+"vig": 0.2
+},
+"note": "Alone at the edge of the moon, looking home."
+},
+{
+"id": "o2",
+"f0": 3976,
+"f1": 4037,
+"b0": 89.6,
+"b1": 91.0,
+"mb": false,
+"grade": {
+"ev": 0.2,
+"vig": 0.3,
+"white": 1.0
+},
+"note": "The basement, empty chair; the set still glows."
+},
+{
+"id": "o3",
+"f0": 4038,
+"f1": 4093,
+"b0": 91.0,
+"b1": 99,
+"mb": false,
+"grade": {
+"ev": 0.0,
+"white": 0.9,
+"fade": 1.0
+},
+"note": "End card."
+}
+]
