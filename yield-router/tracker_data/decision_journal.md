@@ -1,4 +1,4 @@
-# Decision journal (updated 12-24 05:10 UTC)
+# Decision journal (updated 12-24 06:23 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| experiment unhedged_multi | +1.17 |
-| experiment fast_switch | +0.44 |
-| carry book | +0.22 |
-| operator (all) | -0.06 |
+| experiment unhedged_multi | +12.54 |
+| experiment unhedged | +5.35 |
+| experiment unhedged_park | +4.39 |
+| experiment fast_switch | +0.39 |
+| carry book | +0.27 |
 | operator attention (5 min) | -0.24 |
 | fast farm (5 min) | -0.36 |
 | experiment spread3 | -1.20 |
-| experiment unhedged_park | -4.35 |
-| experiment unhedged | -5.31 |
-| experiment trend_lp | -6.05 |
+| operator (all) | -1.77 |
+| experiment trend_lp | -7.83 |
 
 ## Today's closed decisions, best first
 
@@ -30,30 +30,31 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +18.59  operator trades: zone short SOL
-- +11.44  experiment unhedged_multi: HYPE-USDC for 76.2h, fees so far +3.56
-- +6.63  experiment fast_switch: ZEC-SOL for 29.2h, fees so far +10.08
-- +1.92  experiment spread3: ZEC-SOL for 28.2h, fees so far +3.05
-- +1.76  experiment unhedged_multi: ZEC-SOL for 27.2h, fees so far +3.28
-- +0.21  operator hedged: ZEC-SOL for 28.2h, fees so far +0.34
-- -0.08  operator hedged: PUMP-SOL for 0.2h
-- -0.48  experiment unhedged_park: ANT-SOL for 4.2h, fees so far +0.26
-- -0.58  experiment spread3: PUMP-SOL for 9.2h, fees so far +0.18
-- -0.58  experiment unhedged: ANT-SOL for 4.2h, fees so far +0.32
-- -0.66  experiment spread3: PUMP-SOL for 0.2h
+- +16.88  operator trades: zone short SOL
+- +14.29  experiment unhedged_multi: HYPE-USDC for 77.4h, fees so far +3.57
+- +10.28  experiment unhedged_multi: ZEC-SOL for 28.4h, fees so far +3.34
+- +10.08  experiment unhedged: ANT-SOL for 5.4h, fees so far +0.58
+- +8.26  experiment unhedged_park: ANT-SOL for 5.4h, fees so far +0.47
+- +6.57  experiment fast_switch: ZEC-SOL for 30.4h, fees so far +10.18
+- +1.90  experiment spread3: ZEC-SOL for 29.4h, fees so far +3.08
+- +0.21  operator hedged: ZEC-SOL for 29.4h, fees so far +0.34
+- -0.08  operator hedged: PUMP-SOL for 1.4h, fees so far +0.00
+- -0.57  experiment spread3: PUMP-SOL for 10.4h, fees so far +0.21
+- -0.65  experiment spread3: PUMP-SOL for 1.4h, fees so far +0.01
+- -1.78  experiment trend_lp: MET-SOL for 0.4h
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged | 23 | +220.41 | +9.58 | 14/23 | -53.91 |
-| experiment unhedged_multi | 17 | +144.41 | +8.49 | 13/17 | -22.69 |
-| experiment trend_lp | 23 | +189.33 | +8.23 | 14/23 | -22.43 |
-| experiment fast_switch | 23 | +131.96 | +5.74 | 16/23 | -12.92 |
-| carry book | 23 | +85.46 | +3.72 | 17/23 | -11.16 |
+| experiment unhedged | 23 | +231.07 | +10.05 | 15/23 | -53.91 |
+| experiment unhedged_multi | 17 | +155.78 | +9.16 | 13/17 | -22.69 |
+| experiment trend_lp | 23 | +187.55 | +8.15 | 14/23 | -22.43 |
+| experiment fast_switch | 23 | +131.91 | +5.74 | 16/23 | -12.92 |
+| carry book | 23 | +85.51 | +3.72 | 17/23 | -11.16 |
 | experiment spread3 | 23 | +67.50 | +2.93 | 18/23 | -6.64 |
-| experiment unhedged_park | 23 | +9.02 | +0.39 | 11/23 | -49.29 |
-| operator (all) | 23 | -81.51 | -3.54 | 12/23 | -39.27 |
+| experiment unhedged_park | 23 | +17.76 | +0.77 | 12/23 | -49.29 |
+| operator (all) | 23 | -83.22 | -3.62 | 12/23 | -39.27 |
 | operator attention (5 min) | 21 | -93.50 | -4.45 | 10/21 | -45.03 |
 | fast farm (5 min) | 21 | -163.46 | -7.78 | 7/21 | -72.90 |
 | short-term (closed trades) | 19 | -263.12 | -13.85 | 7/19 | -136.29 |
