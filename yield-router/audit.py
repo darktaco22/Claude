@@ -95,7 +95,9 @@ def short_term():
             ex_ = str(x.get('example') or '')
             if ex_.isascii() or ex_ == TL4_.fold(ex_): continue
             fw_ = set(re.findall(r'[a-z0-9]+', TL4_.fold(ex_).lower()))
-            if any(w not in fw_ for w in re.findall(r'[a-z0-9]+', str(x.get('topic') or '').lower())): cut_.append(x.get('topic'))
+            # 12-24 06:35: only a word that really ends or starts at an accented letter ('polymarket', not in a text naming 'Doumbé', is no cut)
+            if any(w not in fw_ and re.search(rf'[^\W\d_a-z]{w}|{w}[^\W\d_a-z]', ex_.lower())
+                   for w in re.findall(r'[a-z0-9]+', str(x.get('topic') or '').lower())): cut_.append(x.get('topic'))
         if cut_: flag('MED', 'short', f"topics cut at an accented letter (stems match the wrong coins): {', '.join(map(str, cut_[:5]))}")
     except Exception: pass
     if str(S.get('market') or '').startswith('market check failed') and NOW - S.get('last_scan', 0) < 3600:
