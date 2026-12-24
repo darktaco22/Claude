@@ -7481,3 +7481,14 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Checks: new topics with the change = same list as without (gopro only); 1,917 missed names: 1 link changes (GPRO, right); worst case, every one of the 25 tickers active: 2 matches, 1 false (USAR 'United States Asset Reserve'); 40-coin test 16 linked, none from the ticker rule, no false one seen.
 - Not known: when GoPro first appeared on Yahoo's list today (no history), so the gain in time is at most about 2 hours and could be less.
 - Long-term at 21:00: account $981.57 (since 00:00 at $1,000), trend book $997.05, operator $817.18, carry book $1,085.04, unhedged farm -$29.76 today.
+
+## 12-24 daily review 01:24 (01:45 written): chasing runners would lose even if we caught them all
+- Missed runners, bought when the sweep saw them and held to now (Jupiter prices, no exits, no costs): 0-1 days ago 114 coins, median -79%, mean -21% (-51% without
+  the best 3), 27 up; 1-2 days ago 29 coins, median -96%, mean -69%; 2-4 days ago 199 coins (cap 200), median -95%, mean -16% (-73%); 4-8 days ago 181, median -96%, mean -69%.
+- Shadow trades, first signal per coin (1,655 coins, 12-01 to 12-23): 958 signal x exit pairs with enough trades; 33 were positive to 12-14 without their best 5%.
+  Of the best 14, 3 were still positive after 12-14: 'passed every check, buy after a 10% pullback' +6.7% -> +3.3% (n 30 -> 24, 12 of 24 won, +0.2% without the best trade; it
+  is there twice, as passed=True and near_miss=False), and 'revival, 10% pullback' +0.8% (-1.8% without the best). link_mention (+27% -> -23%) did not hold.
+- Replay of the day's logged runners ($50 each): +$242.85 with the theme gate, +$370.32 without; it only holds coins known to have run, so it is not evidence of an edge.
+- The runner post-mortem's newest misses with a public name (MrBeast Coin, The Swiftie Era, X Payments) were at $1k-$5k market cap 3-5 hours later.
+- 40-coin false-link test: 15 linked, all right. Hourly tracker: last 30 runs succeeded.
+- Bug fixed: audit.py's vault check compared the lifetime gain with an empty vault (false MED at 01:11). 25 CHANGELOG reviews filled in.

@@ -267,3 +267,15 @@ consistently bring in money." A decision kind earns more money only after severa
 - Books: unhedged_multi +18.82, fast farm +13.26, spread3 +4.73, carry +4.05, op 5-min +2.49; trend_lp -16.40, unhedged_park -46.16, operator -4.66, short-term -8.01.
 - Lesson: long hedged holds in a paying pool keep earning (fees, not price); short unhedged holds on a falling token lose (price beats a few hours of fees). Consistency leaders: spread3 18/21 days up, carry 16/21, unhedged_multi 12/15; unhedged has the most $ (+$261, 14/21).
 - Money: unhedged_multi already has its 5-min copy (review 01-05); the long-term reserves moved to the unhedged farm with a daily sweep (owner 12-23). No other change on one day.
+
+
+## 2026-12-23 (daily review 12-24, written 01:45)
+- Best: trend_lp ZEC-USDC LP +$19.87 (5h, fees $1.37, so mostly ZEC's price); spread3 ANT-SOL LP + hedge +$14.75 (285h, fees $17.40 carried it);
+  spread3 SOL-HYPE LP + hedge +$6.56 (266h, fees $7.89).
+- Worst: trend_lp ZEC-SOL LP -$43.54 (6h, fees $3.63 against the price loss); fast farm ZEC-SOL LP + SOL short -$22.63 (5h, fees $1.99);
+  unhedged_park ZEC-USDC LP -$13.92 (1h). Short-term: NIO -$7.38 (stop -16%), NIO $0.00 (12h limit).
+- Books: fast_switch +$8.38, operator (all) +$1.52, spread3 -$0.09, carry book -$0.14; down: unhedged_multi -$3.52, short-term -$7.38, operator 5-min
+  -$17.46, fast farm -$17.66, trend_lp -$22.43, unhedged_park -$33.79, unhedged -$35.27. Long-term account $979.68 (-$20.32 on day 1).
+- Consistency, 22 days: spread3 18/22 up, carry book 16/22, unhedged_multi 12/16, fast_switch 15/22, unhedged and trend_lp 14/22; losing: short-term 7/19,
+  fast farm 7/20. Pool-book results before 12-23 15:00 are overstated (bunching).
+- Lesson: unhedged pool money lost on ZEC's fall in every book that held it; hours of fees do not cover a falling token. No kind gets more money.

@@ -57,7 +57,7 @@ def short_term():
             flag('MED', 'short', f"vault holds ${V_['usd']:.0f} but has not been checked for {(time.time() - V_.get('checked', 0)) / 3600:.0f}h")
         if V_.get('usd', 0) > 0 and V_.get('last_t') and time.time() - V_['last_t'] > 6 * 3600:
             flag('MED', 'short', f"vault holds ${V_['usd']:.0f} on a value {(time.time() - V_['last_t']) / 3600:.0f}h old (tracker not updating?)")
-        if abs(V_.get('gain', 0)) > 0.05 * max(V_.get('usd', 0), 100):
+        if V_.get('usd', 0) > 0 and abs(V_.get('gain', 0)) > 0.05 * max(V_['usd'], 100):   # daily 12-24: 'gain' is the lifetime total, kept when the vault is emptied
             flag('MED', 'short', f"vault gain ${V_['gain']:+.2f} is over 5% of its ${V_.get('usd', 0):.0f}: check the readings")
         # audit 12-10 04:55: churn. Each move costs 0.4%; the band rule makes a few a week (deposits, rare pull-outs), so more than 4 in
         # the last 24h means the band is not holding (moves follow every buy and sell again)

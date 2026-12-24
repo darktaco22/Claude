@@ -1,36 +1,36 @@
 {
- "t": 1798074421,
+ "t": 1798075361,
  "market": {
   "BTC": {
-   "px": 47114.0,
-   "prev": 47409.0,
+   "px": 47189.0,
+   "prev": 47349.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1089,
+   "vs_support": 0.1106,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1527.3,
-   "prev": 1523.7,
+   "px": 1530.2,
+   "prev": 1523.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.005,
-   "prev": 59.14,
-   "funding": -11.47,
+   "px": 59.123,
+   "prev": 59.153,
+   "funding": -8.75,
    "support": 52.214,
-   "vs_support": 0.1301,
+   "vs_support": 0.1323,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49636,
   "realized_date": "2026-12-22",
-  "mvrv": 0.949
+  "mvrv": 0.951
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $47,114 vs realized $49,636)"
+   "MVRV 0.951 (BTC $47,189 vs realized $49,636)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -11.5%/yr"
+   "SOL funding -8.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.01 vs support $52.21 (+13.0%)"
+   "SOL $59.12 vs support $52.21 (+13.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,114.00 vs support $42,489.00 (+10.9%)"
+   "BTC $47,189.00 vs support $42,489.00 (+11.1%)"
   ]
  },
  "news": {
@@ -60,35 +60,18 @@
   "Inflation cooling": [
    "google news: Oil prices fall after Trump says no near plan to strike Iran"
   ],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: Crypto Shakeout: $611M Liquidated Ahead of $9B BTC Options"
+  ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin Is Recovering. Why Is Crypto Market Sentiment Still in Extreme Fear?",
-   "google news: T. Rowe Price\u2019s Blue Macellari: Fed Pivot &amp; Quantum Upgrade Prime Bitcoin for a 2027 Rebound",
-   "google news: Bitcoin Has Plunged 47% in 2026. Here Are 3 Reasons It Can Rebound in 2027."
+   "google news: Bitcoin Has Plunged 47% in 2026. Here Are 3 Reasons It Can Rebound in 2027.",
+   "google news: T. Rowe Price\u2019s Blue Macellari: Fed Pivot &amp; Quantum Upgrade Prime Bitcoin for a 2027 Rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797725193,
-   "mvrv": 0.942,
-   "btc": 46900.0,
-   "sol": 60.0848,
-   "fund_btc": 10.95,
-   "fund_sol": 3.23,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 5
-   }
-  },
   {
    "t": 1797726136,
    "mvrv": 0.942,
@@ -5353,6 +5336,25 @@
    "news": {
     "Fed pivot": 1,
     "Inflation cooling": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798075361,
+   "mvrv": 0.951,
+   "btc": 47189.0,
+   "sol": 59.123,
+   "fund_btc": 10.95,
+   "fund_sol": -8.75,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Inflation cooling": 1,
+    "Capitulation": 1,
     "Short squeeze / relief": 3
    }
   }
