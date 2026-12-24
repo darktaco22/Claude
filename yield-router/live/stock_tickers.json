@@ -7,6 +7,10 @@
 "almonty industries",
 0
 ],
+"ANET": [
+"arista networks",
+0
+],
 "ANT": [
 "anthropic",
 0
@@ -65,7 +69,7 @@
 ],
 "GPRO": [
 "gopro",
-1798068448
+1798074978
 ],
 "GS": [
 "the goldman sachs",
@@ -97,7 +101,7 @@
 ],
 "RGP": [
 "resources connection",
-1798068448
+1798074718
 ],
 "SA": [
 "seabridge gold",
@@ -106,6 +110,10 @@
 "SMCI": [
 "super micro computer",
 0
+],
+"SVAQ": [
+"silicon valley acquisition",
+1798071965
 ],
 "USAR": [
 "usa rare earth",
