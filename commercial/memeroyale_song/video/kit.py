@@ -657,8 +657,10 @@ def cast(specs):
 def chain(a, z=None, drop=0.24, link_r=0.022, pendant=True, m=None, frame=None):
     """An iced Cuban chain fitted to a character's body: points round the neck at height z (m, character scale 1) are
     ray-cast onto the skin, the front hangs in a U by `drop`, and links are laid along it. One mesh, stuck to the chest
-    bone. Fit at the current frame."""
+    bone. Fitted in the REST pose (chest square and centred); posed, the bone carries it: fitting to a turned or leaning
+    pose left chains hanging beside the body."""
     sc = bpy.context.scene
+    a.arm.data.pose_position = 'REST'
     if frame is not None:
         sc.frame_set(int(frame))
     m = m or pave()
@@ -670,9 +672,12 @@ def chain(a, z=None, drop=0.24, link_r=0.022, pendant=True, m=None, frame=None):
     zn, hw = NECK.get(a.uid, (z or 1.05, 0.17))
     z = z or zn
     Mr = M.to_3x3()
+    nb = a.arm.pose.bones.get('mixamorig:Neck')
+    c0 = inv @ (a.arm.matrix_world @ nb.matrix.translation) if nb else Vector((0, 0, z))
+    C = Vector((c0.x, c0.y * 0.6, 0))
 
     def skin(o, d):
-        h, _, _, _ = tree.ray_cast(M @ Vector(o), (Mr @ Vector(d)).normalized(), 2.2 * s)
+        h, _, _, _ = tree.ray_cast(M @ (Vector(o) + Vector((C.x, 0, 0))), (Mr @ Vector(d)).normalized(), 2.2 * s)
         return inv @ h if h else None
     n, loop = 96, []
     for i in range(n):
@@ -690,6 +695,8 @@ def chain(a, z=None, drop=0.24, link_r=0.022, pendant=True, m=None, frame=None):
             p = skin((d.x * 2, d.y * 2, z + 0.02), (-d.x, -d.y, 0))
             r = min(hw * 1.25, Vector((p.x, p.y, 0)).length if p else hw)
             loop.append(Vector((d.x * (r + link_r), d.y * (r + link_r), z + 0.02)))
+    for q in loop:
+        q.x += C.x
     for _ in range(5):                                   # smooth depth steps (collars, lapels), never into the skin
         ys = [q.y for q in loop]
         for i in range(n):
@@ -712,7 +719,7 @@ def chain(a, z=None, drop=0.24, link_r=0.022, pendant=True, m=None, frame=None):
     for k in range(cnt):
         c, nx = at(k / cnt), at((k + 0.5) / cnt)
         tan = (nx - at((k - 0.5) / cnt)).normalized()
-        out = Vector((c.x, c.y, 0)).normalized()
+        out = Vector((c.x - C.x, c.y, 0)).normalized()
         side = tan.cross(out).normalized()
         rot = Matrix((tan, side, out)).transposed().to_4x4()
         tw = Matrix.Rotation(R(28), 4, 'X')
@@ -753,6 +760,8 @@ def chain(a, z=None, drop=0.24, link_r=0.022, pendant=True, m=None, frame=None):
         pend['actor'] = a.name
         index(pend, 2)
         a.stick(pend, bone)
+    a.arm.data.pose_position = 'POSE'
+    bpy.context.view_layer.update()
     return o, pend
 
 
