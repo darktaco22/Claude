@@ -11,6 +11,10 @@ from reg import BAR, FPS, N_FRAMES, T0
 src, audio, out = sys.argv[1:4]
 A, B = map(int, sys.argv[4].split('-')) if len(sys.argv) > 4 else (1, N_FRAMES)
 E = json.load(open(HERE + '/edl.json'))
+# exposure trims chosen from rendered frames (stops, added to the shot's ev); here so the render version stays the same
+TRIM = dict(v11=0.5, w6=0.5, w13=0.4, z1=0.6, z2=0.5)
+for _s in E:
+    _s['grade']['ev'] = _s['grade'].get('ev', 0) + TRIM.get(_s['id'], 0)
 PUNCH = {'d2', 'h2', 'h6', 'x6', 'z5', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6'}
 W, H = 1920, 1080
 
