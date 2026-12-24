@@ -269,7 +269,7 @@ consistently bring in money." A decision kind earns more money only after severa
 - Money: unhedged_multi already has its 5-min copy (review 01-05); the long-term reserves moved to the unhedged farm with a daily sweep (owner 12-23). No other change on one day.
 
 
-## 2026-12-23 (daily review 12-24, written 01:45)
+## 2026-12-23 (daily review 12-24, written 01:33)
 - Best: trend_lp ZEC-USDC LP +$19.87 (5h, fees $1.37, so mostly ZEC's price); spread3 ANT-SOL LP + hedge +$14.75 (285h, fees $17.40 carried it);
   spread3 SOL-HYPE LP + hedge +$6.56 (266h, fees $7.89).
 - Worst: trend_lp ZEC-SOL LP -$43.54 (6h, fees $3.63 against the price loss); fast farm ZEC-SOL LP + SOL short -$22.63 (5h, fees $1.99);

@@ -7482,7 +7482,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Not known: when GoPro first appeared on Yahoo's list today (no history), so the gain in time is at most about 2 hours and could be less.
 - Long-term at 21:00: account $981.57 (since 00:00 at $1,000), trend book $997.05, operator $817.18, carry book $1,085.04, unhedged farm -$29.76 today.
 
-## 12-24 daily review 01:24 (01:45 written): chasing runners would lose even if we caught them all
+## 12-24 daily review 01:24 (01:33 written): chasing runners would lose even if we caught them all
 - Missed runners, bought when the sweep saw them and held to now (Jupiter prices, no exits, no costs): 0-1 days ago 114 coins, median -79%, mean -21% (-51% without
   the best 3), 27 up; 1-2 days ago 29 coins, median -96%, mean -69%; 2-4 days ago 199 coins (cap 200), median -95%, mean -16% (-73%); 4-8 days ago 181, median -96%, mean -69%.
 - Shadow trades, first signal per coin (1,655 coins, 12-01 to 12-23): 958 signal x exit pairs with enough trades; 33 were positive to 12-14 without their best 5%.
