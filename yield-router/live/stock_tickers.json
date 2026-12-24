@@ -11,8 +11,16 @@
 "first majestic silver",
 0
 ],
+"AGLT": [
+"agility robotics",
+0
+],
 "ALM": [
 "almonty industries",
+0
+],
+"AMZN": [
+"amazon.com",
 0
 ],
 "ANET": [
@@ -101,7 +109,11 @@
 ],
 "GPRO": [
 "gopro",
-1798107827
+1798114479
+],
+"GPUS": [
+"hyperscale data",
+0
 ],
 "GS": [
 "the goldman sachs",
@@ -205,6 +217,10 @@
 ],
 "WELL": [
 "welltower",
+0
+],
+"WYFI": [
+"whitefiber",
 0
 ],
 "YOU": [
