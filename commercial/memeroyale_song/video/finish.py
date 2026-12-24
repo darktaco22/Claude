@@ -54,7 +54,7 @@ if __name__ == '__main__':
     god = next(s for s in E if s['id'] == 'b2')['f0']
     early = st[st[:, 0] < god]
     if len(early):
-        print('max 99.9 % white before the candle: %.3f (limit 0.93) at frame %d' % (early[:, 2].max(), early[early[:, 2].argmax(), 0]))
+        print('max 99.9 %% white before the candle: %.3f (limit 0.93) at frame %d' % (early[:, 2].max(), early[early[:, 2].argmax(), 0]))
     # flashes as in WCAG 2.3.1: opposing changes of 10 % relative luminance, pairs per second
     lum = st[:, 1] ** 2.2
     ext, last, d = [], lum[0], 0
