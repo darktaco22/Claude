@@ -9,7 +9,7 @@ import kit as K
 from kit import R, fbar
 from reg import shot
 from shots_a import (CHAINED, DEG, EARTH, LINE, MOON, basement_stairs, candle_circle, climb_light, crew, crt_scene, cu, diamond, flicker,  # noqa: F401
-                     gem_mat, ice_mat, ins, march, shard, shout, small_room, stairway, title)
+                     gem_mat, ice_mat, ins, march, shard, shout, small_room, stairway, title, screen)
 
 
 def solo(s, uid, clip='idle', chain=True, heading=180, pos=(0, 0, 0), scale=1.0, groove=0.8, dark=False, speed=1.0):
@@ -1017,13 +1017,12 @@ def o1(s):
 @shot('o2', 89.6, 91.0, ev=0.2, vig=0.3, white=1.0)
 def o2(s):
     """The basement, empty chair; the set still glows."""
-    crt_scene(s)
+    tv = crt_scene(s)
+    screen(s, tv, 13, up=True)
     ch = K.prop('basement', 'gaming_chair', (-1.45, -1.2, 0), 150, height=1.45)
     K.box('white', (0.9, 0.05, 1.9), (2.6, 3.0, 2.2), K.emis('door_w', 2.0))
-    g = K.area('tube', (-0.08, -0.62, 0.95), (-0.5, -3, 0.4), 0.55, 60, 0.42)
-    flicker(g, s.f0, s.f1, 60, 13, 0.35)
     K.spot('dr', (2.6, 2.8, 2.6), (-0.8, -1.4, 0.3), 1500, 40, 0.1, 0.05)
-    K.spot('glass', (-0.5, -3.6, 2.6), (-0.05, 0, 0.8), 220, 34, 1.0)
+    K.spot('edge', (3.5, 3.5, 3.0), (0, 0, 0.9), 900, 30)
     return ins((-0.1, 0, 0.95), (0.8, -4.4, 1.0), (0.9, -5.0, 1.05), 34, 4.0, shake_amt=0.08)
 
 
