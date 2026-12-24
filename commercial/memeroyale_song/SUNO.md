@@ -1,6 +1,7 @@
-# "Meme Royale" song: Suno sheet v2 (2026-12-24)
+# "Meme Royale" song: Suno sheet v3 (2026-12-24)
 
 Lyrics: `lyrics.txt` (clean; "Meem" is a pronunciation spelling). Title: Meme Royale. v2: the user disliked "mama room" in the hook; it is now "Out the basement, up to the moon".
+v3: the characters are MEMES, never "cartoons" (user correction); hook line 2 is now "Iced out memes, the whole platoon".
 
 **Style of Music**
 ```
