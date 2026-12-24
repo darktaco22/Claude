@@ -7501,3 +7501,14 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - unhedged_park: when parked cash moved into a pool the log said 'down 100% since parking' (6 of 9 park_log rows) and parking stopped for the day. No money was lost in the books. Fixed.
 - Left for the improvement cycle: unhedged_park's 5 switches in 7 days cost $20.72 and earned $5.98 less in fees (research book; a rule, not a bug). A 4h minimum hold would have stopped only 1 of the 5.
 - Review of the day's other code changes: no further money bug. Trader: 0 errors in the last 300 events.
+
+## 12-24 cycle 09:33 (09:36 written): no change; switching pools only breaks even
+- Finder: 108 new links (80 names) and 67 distinct misses since 21:33. Nine days of misses (599 coins) looked up: 252 have no website, 111 no X link; about 8 have a news
+  article or official page as their website (Polly penguin, MERS, Marin, Hechi, JUNE / OpenAI ...), $20k-$52k caps, and the linker already reads those pages. No rule would cover more than ~1%.
+- News links since 12-21: 12 names, 11 the coin's own story, 1 not (Battleworld: a game maker's coin linked to Marvel). No 'news must be the coin's story' rule needed.
+- Segment rules: all four still qualify (micro 10% pullback -0.6%, small 20% under the peak -0.3%, mid +0.3%, large +0.0%, against -6.0 to -8.6% buying at the signal). Mid 'trail 10%' +0.5% is not
+  a real difference. Unchanged.
+- Pool switches, all unhedged-type books since 12-02 (33 distinct): $116 more fees than the old pool's own rate for $107 of moving costs, 10 of 33 paid back. Pools left within 4h: 11 switches earned $11
+  for $35. Hedged: spread3 $38 for $52 (39), fast_switch $60 for $97 (24). So switching does not add money anywhere. A 4h minimum hold for unhedged_park / trend_lp would touch only 2 of unhedged_park's
+  switches, and trend_lp's 2h switch into ANT-SOL (12-18) was its best trade (+$94, price), so no rule change on this data. Fees only; price moves not counted.
+- Short-term trader: no trades since 21:33, $927.83. Crowd-phase table unchanged.
