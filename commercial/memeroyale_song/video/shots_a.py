@@ -39,17 +39,42 @@ def crt_scene(s, on=True):
     return tv
 
 
+def screen(s, tv, seed, strength=3.2, up=False):
+    """The picture on the tube is the light: it flickers and spills on the floor. up: mirror the set, so its chart climbs."""
+    rd = random.Random(seed)
+    lv = [(f, 0.62 + 0.38 * rd.random()) for f in range(s.f0, s.f1 + 2, 2)]
+    m = K.emis(f'tube{seed}', strength)
+    for o in K.children(tv):
+        if o.type == 'MESH' and o.name.startswith('fx_glow_screen'):
+            o.data = o.data.copy()
+            o.data.materials.clear()
+            o.data.materials.append(m)
+            for p in o.data.polygons:
+                p.material_index = 0
+    for n in m.node_tree.nodes:
+        k = n.inputs.get('Emission Strength') or (n.inputs.get('Strength') if n.type == 'EMISSION' else None)
+        if k:
+            for f, v in lv:
+                k.default_value = strength * v
+                k.keyframe_insert('default_value', frame=f)
+    if up:
+        tv.scale.x *= -1
+    x = 0.08 if up else -0.08
+    g = K.area('tube', (x, -0.70, 0.95), (x, -3, 0.2), 0.62, 60, 0.46)
+    g.visible_camera = False
+    K.keyv(g.data, 'energy', [(f, 110 * v) for f, v in lv], interp='CONSTANT')
+    return g
+
+
 # ================================================================ intro: a screen in the dark
 @shot('i1', 0, 1.6, ev=0.2, vig=0.3)
 def i1(s):
-    crt_scene(s)
+    tv = crt_scene(s)
     K.world(0.0)
     # the tube glows: a card of light just in front of the glass, plus what it throws on the floor
-    g = K.area('tube', (-0.08, -0.62, 0.95), (-0.08, -3, 0.4), 0.55, 60, 0.42)
-    flicker(g, s.f0, s.f1, 70, 3, 0.3)
-    f = K.spot('glass', (-0.5, -3.6, 2.6), (-0.05, 0, 0.8), 260, 34, 1.0)
-    K.keyv(f.data, 'energy', [(s.f0, 0), (s.f0 + 6, 0), (s.f0 + 8, 300), (s.f0 + 11, 40), (s.f0 + 14, 340), (s.f1, 340)], interp='LINEAR')
-    K.spot('edge', (3.5, 3.5, 3.0), (0, 0, 0.9), 700, 25)
+    screen(s, tv, 3)
+    K.spot('edge', (3.5, 3.5, 3.0), (0, 0, 0.9), 1500, 30)
+    K.spot('edge2', (-4.5, 2.6, 2.2), (0, 0, 0.9), 900, 30)
     return ins((-0.05, 0, 0.85), (0.5, -3.9, 0.6), (0.22, -2.5, 0.85), 50, 2.8)
 
 
