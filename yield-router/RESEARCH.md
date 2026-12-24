@@ -7512,3 +7512,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   for $35. Hedged: spread3 $38 for $52 (39), fast_switch $60 for $97 (24). So switching does not add money anywhere. A 4h minimum hold for unhedged_park / trend_lp would touch only 2 of unhedged_park's
   switches, and trend_lp's 2h switch into ANT-SOL (12-18) was its best trade (+$94, price), so no rule change on this data. Fees only; price moves not counted.
 - Short-term trader: no trades since 21:33, $927.83. Crowd-phase table unchanged.
+
+## 12-24 audit flag 18:44 (19:37 written): multi farm 5m, PUMP-SOL sold by the day lock 6 min after entry (-$1.04): no change
+- Not the old same-step bug (12-02, 12-03, 12-06, all fixed). At 18:35 the farm sold ANT-SOL (+$11.21) and put $260 into PUMP-SOL with the day at
+  +$27.62 against a lock line of +$25.12 (half the +$50.24 best). The entry check allows for the costs and passed. Prices then took $2.79 off
+  the whole farm by the next check and the lock fired at +$24.83, as designed.
+- 364 closed holdings, 68 day-lock exits: 4 were held under 12 min (-$11.05 together), and this is the first since 12-06. One $1.04 case is too
+  thin to widen the entry margin. Look again if a second one appears.
