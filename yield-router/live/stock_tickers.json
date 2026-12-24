@@ -75,13 +75,21 @@
 "fermi",
 0
 ],
+"FTNT": [
+"fortinet",
+0
+],
 "GE": [
 "ge aerospace",
 0
 ],
+"GME": [
+"gamestop",
+0
+],
 "GPRO": [
 "gopro",
-1798094426
+1798101011
 ],
 "GS": [
 "the goldman sachs",
@@ -115,6 +123,10 @@
 "opendoor",
 0
 ],
+"PANW": [
+"palo alto networks",
+0
+],
 "PWR": [
 "quanta services",
 0
@@ -122,6 +134,10 @@
 "RGP": [
 "resources connection",
 1798074718
+],
+"RTX": [
+"rtx",
+0
 ],
 "SA": [
 "seabridge gold",

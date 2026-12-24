@@ -1,4 +1,15 @@
 {
- "t": 1798083864.4785328,
- "events": []
+ "t": 1798094921.029581,
+ "events": [
+  {
+   "topic": "Thursday Night Football",
+   "event": "Texans vs Eagles Christmas Eve game",
+   "date": "2026-12-24"
+  },
+  {
+   "topic": "Jumanji: Open World",
+   "event": "Jumanji: Open World opening weekend",
+   "date": "2026-12-25"
+  }
+ ]
 }
