@@ -584,12 +584,13 @@ def park_pick(state, B, now, sol, notes, name):
     if pk:                                                 # parked last hour: profit lock / stop
         c = B['cash']; pk['peak'] = max(pk.get('peak', pk['entry']), c)
         why = None
+        # audit 12-24: cash that has just moved into a pool is not a loss (it was logged as 'down 100% since parking' and blocked parking for the day)
+        if B['holds']: B['park'] = None; return
         if pk['peak'] > pk['entry'] and c < pk['peak']: why = f"profit lock (best +${pk['peak'] - pk['entry']:.2f}, kept +${c - pk['entry']:.2f})"
         elif c < pk['entry'] * (1 - PARK_STOP): why = f"down {1 - c / pk['entry']:.1%} since parking"
-        if why or B['holds']:
-            if why:
-                B['park_done'] = day; notes.append(f"[carry {name}] unparked from the {pk['book']}: {why}; lending for the rest of the day")
-                B.setdefault('park_log', []).append(dict(t=now, book=pk['book'], entry=round(pk['entry'], 2), out=round(c, 2), why=why)); B['park_log'] = B['park_log'][-60:]
+        if why:
+            B['park_done'] = day; notes.append(f"[carry {name}] unparked from the {pk['book']}: {why}; lending for the rest of the day")
+            B.setdefault('park_log', []).append(dict(t=now, book=pk['book'], entry=round(pk['entry'], 2), out=round(c, 2), why=why)); B['park_log'] = B['park_log'][-60:]
             B['park'] = None
             return
         if B.get('park_day', [None])[0] == day: return    # same day: stay with the day's book

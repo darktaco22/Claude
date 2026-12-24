@@ -219,6 +219,11 @@ def farm(book, B, cap=1000.0):
         elif hv / h['entry'] - 1 > 0.5: flag('MED', book, f"{h['name']} up {hv / h['entry'] - 1:.0%}: check the pool price")
         if h.get('margin', 1) < 0: flag('HIGH', book, f"{h['name']} hedge margin negative ${h['margin']:.2f} (liquidation in reality)")
         if h.get('recentres', 0) >= 4: flag('MED', book, f"{h['name']} re-centred {h['recentres']} times (range too tight, 0.15% each)")
+    try:                                              # audit 12-24: SOL-HYPE read c 1.0 (true 18): its loss was ~18x too small and three books moved in
+        for h in B.get('holds') or ([B['hold']] if B.get('hold') else []):
+            e = __import__('bunch')._load().get(h.get('pool'))
+            if e and e.get('ok') and e['c'] <= 1.0: flag('MED', book, f"{h.get('name')}: price-swing loss reading is at its floor (c {e['c']}); check bunch.measure for this pool")
+    except Exception as x: flag('MED', book, f'bunch check failed: {x}')
     if B.get('cash', 0) < -0.5: flag('HIGH', book, f"negative cash ${B['cash']:.2f}")
     for c in (B.get('closed') or [])[-50:]:          # entered and day-locked in the same step: churn (12-02 22:03 PUMP-SOL, -$4.07)
         if NOW - c.get('t', 0) < 86400 and 'day profit lock' in (c.get('why') or '') and c.get('t', 0) - c.get('since', 0) < 600:
@@ -299,6 +304,7 @@ def long_term():
         for d, x in sorted(O['days'].items())[-2:]:
             if x < -10: flag('HIGH', 'operator', f"{d}: ${x:+.2f} (big loss day: find the cause)")
     for n, B in (st.get('carry_variants') or {}).items(): farm(f'carry {n}', B)
+    farm('carry book', st.get('carry_book') or {})          # audit 12-24: was not checked here (it held SOL-HYPE on the wrong loss reading)
     try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); farm('fast farm', FF)
     except Exception: pass
     try: farm('multi farm 5m', json.load(open(os.path.join(HERE, 'live', 'multi_farm.json'))))   # owner 12-22 idea 1

@@ -59,8 +59,10 @@ def measure(pool, pl=None, sol=None, span=0.05):
             k = i * 70 + j - act
             if abs(k) <= n:
                 x, y = struct.unpack_from('<QQ', a, 56 + 144 * j); near += x / 10 ** xd * px * (1 + step) ** k + y / 10 ** yd
-    q = (sol or 0) if pl['token_y'].get('symbol') == 'SOL' else 1.0
-    if not q: q = float(_curl('https://dlmm.datapi.meteora.ag/pools/5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6')['current_price'])
+    # audit 12-24: `near` is in quote tokens. SOL-HYPE is quoted in HYPE ($68), read as $1: c 1.0 instead of ~18, so its loss was ~18x too small
+    # and three hedged books moved into it. The quote token's own $ price now counts for every pool; without one the read fails (median used).
+    q = sol if sol and pl['token_y'].get('symbol') == 'SOL' else float(pl['token_y']['price'])
+    if q <= 0: raise ValueError('no quote price')
     return 4 * near * q / (2 * n + 1) / (step * float(pl['tvl']))
 
 

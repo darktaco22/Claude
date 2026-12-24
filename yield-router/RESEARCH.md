@@ -7492,3 +7492,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The runner post-mortem's newest misses with a public name (MrBeast Coin, The Swiftie Era, X Payments) were at $1k-$5k market cap 3-5 hours later.
 - 40-coin false-link test: 15 linked, all right. Hourly tracker: last 30 runs succeeded.
 - Bug fixed: audit.py's vault check compared the lifetime gain with an empty vault (false MED at 01:11). 25 CHANGELOG reviews filled in.
+
+## 12-24 audit 04:48 (04:52 written): SOL-HYPE's loss was read 18x too small; parking bug
+- bunch.measure counted quote tokens other than SOL as $1. SOL-HYPE is quoted in HYPE ($68.48): c 1.0 saved, true 18.24. The new pool ranking (12-23 15:33)
+  therefore put it first and spread3 ($267 LP), the carry book ($865) and the operator's hedged farm ($33) moved in at 19:00-20:00. Missed loss to 03:00 about $0.32
+  (the pair barely moved); at the right reading it nets -47% a year. Now uses the quote token's own $ price; the saved reading is corrected. Of 27 pools only this one had such a quote.
+  The other low readings are real: PUMP-USDC, one SOL-USDC and BRK.Bx-SOL have almost no money near the price and almost no fees.
+- unhedged_park: when parked cash moved into a pool the log said 'down 100% since parking' (6 of 9 park_log rows) and parking stopped for the day. No money was lost in the books. Fixed.
+- Left for the improvement cycle: unhedged_park's 5 switches in 7 days cost $20.72 and earned $5.98 less in fees (research book; a rule, not a bug). A 4h minimum hold would have stopped only 1 of the 5.
+- Review of the day's other code changes: no further money bug. Trader: 0 errors in the last 300 events.
