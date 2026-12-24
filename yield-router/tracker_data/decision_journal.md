@@ -1,4 +1,4 @@
-# Decision journal (updated 12-24 10:03 UTC)
+# Decision journal (updated 12-24 10:16 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -31,19 +31,19 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +26.25  experiment unhedged_multi: ZEC-SOL for 32.1h, fees so far +4.01
-- +25.64  experiment unhedged: ANT-SOL for 9.1h, fees so far +1.83
-- +21.00  experiment unhedged_park: ANT-SOL for 9.1h, fees so far +1.50
-- +16.09  experiment unhedged_multi: HYPE-USDC for 81.1h, fees so far +3.64
+- +26.25  experiment unhedged_multi: ZEC-SOL for 32.3h, fees so far +4.01
+- +25.64  experiment unhedged: ANT-SOL for 9.3h, fees so far +1.83
+- +21.00  experiment unhedged_park: ANT-SOL for 9.3h, fees so far +1.50
+- +16.09  experiment unhedged_multi: HYPE-USDC for 81.3h, fees so far +3.64
 - +14.59  operator trades: zone short SOL
-- +14.45  experiment trend_lp: PUMP-SOL for 2.1h, fees so far +0.46
-- +8.52  fast farm (5 min): MET-SOL for 4.1h, fees so far +0.27
-- +5.54  experiment fast_switch: ZEC-SOL for 34.1h, fees so far +11.22
-- +1.54  experiment spread3: ZEC-SOL for 33.1h, fees so far +3.44
-- +0.17  operator hedged: ZEC-SOL for 33.1h, fees so far +0.38
-- -0.10  operator hedged: PUMP-SOL for 5.1h, fees so far +0.03
-- -0.68  experiment spread3: PUMP-SOL for 14.1h, fees so far +0.43
-- -0.75  experiment spread3: PUMP-SOL for 5.1h, fees so far +0.19
+- +14.45  experiment trend_lp: PUMP-SOL for 2.3h, fees so far +0.46
+- +8.52  fast farm (5 min): MET-SOL for 4.3h, fees so far +0.27
+- +5.54  experiment fast_switch: ZEC-SOL for 34.3h, fees so far +11.22
+- +1.54  experiment spread3: ZEC-SOL for 33.3h, fees so far +3.44
+- +0.17  operator hedged: ZEC-SOL for 33.3h, fees so far +0.38
+- -0.10  operator hedged: PUMP-SOL for 5.3h, fees so far +0.03
+- -0.68  experiment spread3: PUMP-SOL for 14.3h, fees so far +0.43
+- -0.75  experiment spread3: PUMP-SOL for 5.3h, fees so far +0.19
 
 ## Consistency by book (all days so far)
 
