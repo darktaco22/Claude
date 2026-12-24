@@ -109,7 +109,7 @@
 ],
 "GPRO": [
 "gopro",
-1798114479
+1798121146
 ],
 "GPUS": [
 "hyperscale data",
@@ -121,6 +121,10 @@
 ],
 "HOOD": [
 "robinhood markets",
+0
+],
+"HSAI": [
+"hesai",
 0
 ],
 "HUBG": [
@@ -165,7 +169,7 @@
 ],
 "RGP": [
 "resources connection",
-1798074718
+1798121146
 ],
 "RTX": [
 "rtx",
@@ -222,6 +226,10 @@
 "WYFI": [
 "whitefiber",
 0
+],
+"XIFR": [
+"xplr infrastructure",
+1798121146
 ],
 "YOU": [
 "clear secure",
