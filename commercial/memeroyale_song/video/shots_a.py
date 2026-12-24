@@ -584,6 +584,8 @@ def v7b(s):
     """Jaw like a cliff."""
     a = K.Actor('giga', 'giga')
     a.play('idle', s.f0, s.f1)
+    bpy.context.scene.frame_set(s.f0)
+    K.chain(a, drop=0.22, link_r=0.017)
     K.spot('k', (4.5, 1.3, 2.3), (0, 0, 1.5), 1500, 14, radius=0.015)
     K.spot('u', (-2.0, 3.6, 1.0), (0, 0, 1.5), 700, 14)
     return cu('giga', 'CU', -82, 85, 2.8, 'center', -14, 'push', 0.06, nosolve=True, scale=1.15)

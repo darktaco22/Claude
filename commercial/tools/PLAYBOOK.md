@@ -525,3 +525,11 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Jewellery needs something to reflect.** In a black set, give facets a painted studio looked up by reflection vector.
 - **Black and white frames for git:** 8-bit log luma (14 stops, dithered) JPEG plus a mask PNG is 30-100 kB and still gradeable.
 - 8 samples + denoise + grain matched 16 samples at 1:1 in black and white, at half the time.
+- **Fit props in the rest pose.** Chains fitted to a turned or leaning pose hung beside the body. Set
+  `arm.data.pose_position = 'REST'`, fit round the neck bone, parent to Spine2, then switch back to `'POSE'`.
+- **Look at real frames at full size in the first half hour of a render.** The chain bug was invisible on contact sheets
+  and cost 39 re-rendered shots.
+- **Check wardrobe across neighbouring shots** (v7, v7b, v8): the close-up in the middle had lost the chain.
+- **Re-split by measured speed:** give a finished worker the tail of the slowest share. Grade and encode shot-aligned
+  sections as their frames arrive, then join with `-c copy`; pad the audio (`apad`) or `-shortest` drops the last frame.
+- **`finish.py` `TRIM`** changes exposure per shot after rendering, so dim shots never need a new render.
