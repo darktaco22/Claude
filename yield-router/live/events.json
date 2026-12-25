@@ -1,20 +1,10 @@
 {
- "t": 1798186018.5903232,
+ "t": 1798197271.418874,
  "events": [
   {
-   "topic": "Harry Potter HBO series",
-   "event": "HBO's Harry Potter and the Philosopher's Stone premieres on HBO Max",
+   "topic": "NFL and NBA Christmas",
+   "event": "Eight NFL and NBA games fill Christmas Day",
    "date": "2026-12-25"
-  },
-  {
-   "topic": "Bitcoin Ethereum options expiry",
-   "event": "$10.83B in BTC and ETH options expire at 08:00 UTC",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Megaspeed criminal charges",
-   "event": "Singapore charges Megaspeed over Nvidia chip-smuggling scandal",
-   "date": "2026-12-28"
   }
  ]
 }
