@@ -51,6 +51,10 @@
 "axon enterprise",
 0
 ],
+"AXP": [
+"american express",
+0
+],
 "B": [
 "barrick mining",
 0
@@ -185,7 +189,7 @@
 ],
 "HUMA": [
 "humacyte",
-0
+1798160584
 ],
 "IREN": [
 "iren limited",
@@ -193,6 +197,10 @@
 ],
 "KKR": [
 "kkr &",
+0
+],
+"MA": [
+"mastercard",
 0
 ],
 "MAAS": [
@@ -259,9 +267,17 @@
 "quantum x labs",
 0
 ],
+"RCAT": [
+"red cat",
+0
+],
 "RGP": [
 "resources connection",
 1798142820
+],
+"RR": [
+"richtech robotics",
+0
 ],
 "RTX": [
 "rtx",
@@ -345,7 +361,11 @@
 ],
 "XIFR": [
 "xplr infrastructure lp",
-1798154941
+1798161415
+],
+"XNDU": [
+"xanadu quantum technologies limited",
+0
 ],
 "YOU": [
 "clear secure",
