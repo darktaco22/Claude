@@ -7549,3 +7549,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Linker: the 169 coin names linked in 24h read by eye (names and reasons, not each site), 1 clearly false (Doomscroll -> 'doom'); 40-coin test 16 linked, 2 wrong (Metaplex, MetaDAO -> 'meta'). Fix: short-word rule (CHANGELOG). MetaDAO is
   the linker's own answer, not fixed.
 - Tracker: last 21 runs succeeded. Trader: 0 errors. Audit: 2 known MED, 0 high.
+
+## 12-25 audit 04:48 (04:49 written): clean, no money bug
+- audit.py: 0 high, 2 known MED. unhedged_park: 5 pool switches in 7 days cost $20.72 and brought $6.49 LESS in fees (a twin experiment, reviewed 12-30). multi farm 5m:
+  PUMP-SOL bought 12-24 18:35 with the money of a pool that had just locked its profit, sold 18:41 by the day lock (-$1.04): the day was not yet under half its best
+  at the buy, so the 'no entry when the lock would fire at once' check was right to pass it; one case, no rule change.
+- Code of the last 24h reviewed (short-word rule, AI game-making wave, bunch quote price, park_pick, audit checks): no fault found.
+- Pool-loss readings at or near the floor (ANT-USDC, MU-USDC, SOL-USDC 0.8% bins): checked on-chain. The bins read add up to the pool's own token balance (ANT 59.2 of
+  59.2, MU 943.5 of 943.8, SOL 4,106 of 4,173) and only 2-4% of their money sits within 5% of the price, so the low loss is real, not the 12-24 quote-price bug. No book holds them.
+- Trader: last 300 events without an error; no open position; state files 0.05-13 MB. Tracker: last 20 runs succeeded.
