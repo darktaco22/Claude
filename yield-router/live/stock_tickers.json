@@ -139,6 +139,10 @@
 "clearway energy",
 0
 ],
+"DELL": [
+"dell",
+0
+],
 "DIS": [
 "walt disney",
 0
@@ -235,6 +239,10 @@
 "jpmorgan nasdaq equity premium income etf",
 0
 ],
+"JNJ": [
+"johnson & johnson",
+0
+],
 "KKR": [
 "kkr &",
 0
@@ -251,6 +259,10 @@
 "eastman kodak",
 0
 ],
+"LLY": [
+"eli lilly and",
+0
+],
 "MA": [
 "mastercard",
 0
@@ -265,6 +277,10 @@
 ],
 "MO": [
 "altria",
+0
+],
+"MPT": [
+"medical properties trust",
 0
 ],
 "MRK": [
@@ -297,6 +313,10 @@
 ],
 "NKE": [
 "nike",
+0
+],
+"NOW": [
+"servicenow",
 0
 ],
 "NUAI": [
@@ -367,6 +387,10 @@
 "resources connection",
 1798142820
 ],
+"RKLB": [
+"rocket lab",
+0
+],
 "RR": [
 "richtech robotics",
 0
@@ -383,12 +407,20 @@
 "seabridge gold",
 0
 ],
+"SCHD": [
+"schwab us dividend equity etf",
+0
+],
 "SHOP": [
 "shopify",
 0
 ],
 "SMCI": [
 "super micro computer",
+0
+],
+"SOUN": [
+"soundhound ai",
 0
 ],
 "SPCX": [
@@ -429,6 +461,10 @@
 ],
 "UEC": [
 "uranium energy",
+0
+],
+"UPS": [
+"united parcel service",
 0
 ],
 "USAR": [
