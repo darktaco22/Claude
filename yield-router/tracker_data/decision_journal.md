@@ -1,4 +1,4 @@
-# Decision journal (updated 12-25 05:02 UTC)
+# Decision journal (updated 12-25 06:15 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,17 +6,17 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator attention (5 min) | +0.94 |
-| carry book | +0.82 |
+| operator attention (5 min) | +1.06 |
+| carry book | +0.98 |
 | short-term (closed trades) | +0.78 |
-| experiment fast_switch | +0.50 |
-| experiment unhedged_multi | -0.25 |
-| operator (all) | -0.46 |
-| experiment unhedged_park | -0.98 |
+| experiment fast_switch | +0.55 |
+| experiment unhedged_multi | -0.24 |
 | experiment spread3 | -1.09 |
-| experiment trend_lp | -2.25 |
+| operator (all) | -1.57 |
+| experiment trend_lp | -2.24 |
 | experiment unhedged | -2.29 |
-| fast farm (5 min) | -11.52 |
+| experiment unhedged_park | -5.99 |
+| fast farm (5 min) | -9.40 |
 
 ## Today's closed decisions, best first
 
@@ -31,30 +31,30 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +12.19  operator trades: zone short SOL
-- +0.93  operator attention (5 min): SOL-HYPE for 3.4h, fees so far +0.15
-- -0.08  operator hedged: PUMP-SOL for 13.0h, fees so far +0.03
-- -0.10  operator hedged: PUMP-SOL for 24.0h, fees so far +0.10
-- -0.54  experiment spread3: PUMP-SOL for 33.0h, fees so far +1.04
-- -0.71  experiment spread3: PUMP-SOL for 24.0h, fees so far +0.61
-- -0.74  experiment spread3: PUMP-USDC for 0.0h
-- -2.25  experiment fast_switch: PUMP-SOL for 13.0h, fees so far +1.17
-- -11.52  fast farm (5 min): PUMP-SOL for 3.8h, fees so far +0.27
+- +11.08  operator trades: zone short SOL
+- +1.06  operator attention (5 min): SOL-HYPE for 4.6h, fees so far +0.16
+- -0.08  operator hedged: PUMP-SOL for 14.3h, fees so far +0.03
+- -0.10  operator hedged: PUMP-SOL for 25.3h, fees so far +0.10
+- -0.54  experiment spread3: PUMP-SOL for 34.3h, fees so far +1.06
+- -0.72  experiment spread3: PUMP-SOL for 25.3h, fees so far +0.62
+- -0.73  experiment spread3: PUMP-USDC for 1.3h, fees so far +0.01
+- -2.19  experiment fast_switch: PUMP-SOL for 14.3h, fees so far +1.22
+- -9.41  fast farm (5 min): PUMP-SOL for 5.0h, fees so far +0.29
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 18 | +199.46 | +11.08 | 13/18 | -22.69 |
+| experiment unhedged_multi | 18 | +199.47 | +11.08 | 13/18 | -22.69 |
 | experiment unhedged | 24 | +244.03 | +10.17 | 15/24 | -53.91 |
-| experiment trend_lp | 24 | +219.28 | +9.14 | 15/24 | -22.43 |
-| experiment fast_switch | 24 | +127.75 | +5.32 | 16/24 | -12.92 |
-| carry book | 24 | +81.69 | +3.40 | 17/24 | -11.16 |
+| experiment trend_lp | 24 | +219.29 | +9.14 | 15/24 | -22.43 |
+| experiment fast_switch | 24 | +127.80 | +5.33 | 16/24 | -12.92 |
+| carry book | 24 | +81.85 | +3.41 | 17/24 | -11.16 |
 | experiment spread3 | 24 | +63.19 | +2.63 | 18/24 | -6.64 |
-| experiment unhedged_park | 24 | +14.90 | +0.62 | 12/24 | -49.29 |
-| operator (all) | 24 | -88.08 | -3.67 | 12/24 | -39.27 |
-| operator attention (5 min) | 22 | -88.90 | -4.04 | 12/22 | -45.03 |
-| fast farm (5 min) | 22 | -162.20 | -7.37 | 8/22 | -72.90 |
+| experiment unhedged_park | 24 | +9.89 | +0.41 | 12/24 | -49.29 |
+| operator (all) | 24 | -89.19 | -3.72 | 12/24 | -39.27 |
+| operator attention (5 min) | 22 | -88.78 | -4.04 | 12/22 | -45.03 |
+| fast farm (5 min) | 22 | -160.08 | -7.28 | 8/22 | -72.90 |
 | short-term (closed trades) | 20 | -262.34 | -13.12 | 8/20 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -171,7 +171,7 @@ Return by time held: 2-8h 117x avg -0.21%, <2h 76x avg -0.28%, >8h 182x avg +0.8
 | viral X post | 13 | 38% | -31.26 | learning | 1076 | -9.1% | 35% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 93 | -13.1% | 27% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 81 | -7.3% | 36% |
-| other | 46 | 37% | -94.37 | learning | 437 | -7.7% | 32% |
+| other | 46 | 37% | -94.37 | learning | 438 | -7.7% | 32% |
 | crypto / finance | 14 | 21% | -98.44 | learning | 151 | -2.7% | 32% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
