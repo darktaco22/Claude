@@ -280,6 +280,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   pools are bunched near the price (median 9x, read on-chain), so the loss is ~9x bigger. bunch.py charges it from 12-23 on; older ledger values are NOT
   rewritten. Do not quote the old 'hedged books green 17/18 days' or 'unhedged +26%' as evidence. Judge a pool by fees / real swing loss, never fees alone:
   over the last 10 days the typical hedged pool made ~$0 a day per $1,000, the best ~$1.
+- 12-25: hedged pool books go in only when the lead over lending repays the way in and out in 2 days (carry_book.entry_bar, ~84% a year net) and leave only when
+  the 24h pace pays less than lending. The old single 3x-lending line cost $4-7 a day per $1,000 in moves (replay, RESEARCH 12-25). Review 01-01.
 - trend_book.py: $1,000 paper, long / short 3-6 week trend of legitimate coins (no memes, SOL, ZEC). Best-tested edge so far; review 01-20.
 
 ## Running pieces

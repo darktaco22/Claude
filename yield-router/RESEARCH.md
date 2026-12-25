@@ -7569,3 +7569,15 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Books today so far: carry +0.16, SOL allocator +4.54, operator +0.19, coin books -0.86, vault -5.42 (03:00, $3.99 of it the move), trend book -3.83, fast farm -15.08
   (PUMP-SOL closed 06:25 for -$13.78, trading faded), multi farm +1.33 (day lock 09:08). Segment rules: all four still in plan.json qualify, no change (newer halves all negative).
 - Trades: NIO +$0.78 (12h limit). Account $926.42. Phase table unchanged.
+
+## 12-25 audit flag 17:05 (18:58 written): hedged books bought at the line they sell at
+- Flag: operator hedged farm left and re-entered PUMP-SOL within 3h. Cost there $0.36, but the same rule runs four books. Since 12-23 15:00 they left 23 pools on 'pays under 3x lending'
+  or its carry twin; on 12-25 alone spread3 made 6 exits (-$8.76 on $2.06 of fees), fast_switch 2 (-$9.33 on $1.65).
+- Cause: in and out at the same 3x lending line (15% a year net). A round trip costs 0.4%, so a 15% pool needs about 11 days to repay it, and min(4h, 24h) fees cross the line within hours.
+  The line was harmless before 12-23, when the swing loss was understated and every pool looked far above it.
+- Replay (scratchpad hyst.py, hyst2.py, hyst3.py): 42 pools, 29 days hourly, real fees, bunched swing loss, funding, costs, stops. $ a day per $1,000 (first half, second half):
+  spread3 live -4.51 (-4.31, -4.70), new +0.25 (+0.42, +0.08), 125 to 20 entries, cost 5.85 to 0.98 a day; operator hedged -4.66 to +0.28 (+0.71, -0.15); carry -5.14 to -0.46 (+0.33, -1.25);
+  fast_switch -6.92 to -2.06, with a 48h switch payback -0.46. Lending alone +0.13.
+- Not one lucky number: payback bars of 4, 3, 2, 1.5, 1 and 0.7 days all beat the live line in both halves for every book. Dropping any one pool: new -0.10 to +0.39, live -4.98 to -4.30. 2 days chosen because
+  switches already use it. Limits: each pool's size and bunching are today's, held constant; the pools are today's list.
+- What it means: after real losses hedged pools are worth holding only on rare fee spikes. The last 10 days of the new rule are about lending (+0.10). It stops a leak; it is not a profit engine.

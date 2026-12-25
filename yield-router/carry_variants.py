@@ -21,7 +21,7 @@ VARIANTS = {
     # have and the moves cost $43.55 (-$23.84). The carry book's own 12-05 churn guard now applies here too: a switch must repay
     # its 0.39% round trip within 2 days (pay_h 48: >= ~71 APR points better) and lead on two hourly checks running (confirm).
     'spread3': dict(hedged=True, n=3, switch=0.30, stop=0.005, pay_h=48, confirm=True),
-    'fast_switch': dict(hedged=True, n=1, switch=0.15, stop=None),
+    'fast_switch': dict(hedged=True, n=1, switch=0.15, stop=None, pay_h=48),   # 12-25: a switch must repay itself in 2 days here too (replay -2.06 -> -0.46 $/day)
     'unhedged': dict(hedged=False, n=1, switch=0.50, stop=0.10),
     'trend_lp': dict(hedged=False, n=1, switch=0.50, stop=0.10, rising=True),
     # owner 12-05: "Once the unhedged cashes out it can put it into something like operator on bearish days like today ...
@@ -169,7 +169,7 @@ QUIET_F30 = 0.05   # audit 12-18 11:51: the fast farm entered ANT-USDC 11:05 on 
 # hour (5%); all others 2 of 1,847 (0.1%). The check only waits for trading to show again (a resumed spike enters 5-15 min later).
 
 
-def held_cand(h, C):
+def held_cand(h, C, P=None):
     """A held pool that left the candidate list (12-02: BRK.Bx-SOL TVL $295k, just under the $300k entry floor) is judged
     on its own data, not treated as paying nothing. Hedged rows keep their perp fields from the holding."""
     pl = CB._pool(h['pool'])
@@ -177,8 +177,10 @@ def held_cand(h, C):
     tvl = float(pl['tvl']); f = pl.get('fees') or {}
     f4, f24 = float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)
     f1, f30 = float(f.get('1h') or 0) * 24, float(f.get('30m') or 0) * 48
-    fee = min(f4, f24) * 365 / (tvl + CB.CAP)
-    return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, f1=f1, f30=f30, net=fee,
+    fee = min(f4, f24) * 365 / (tvl + CB.CAP); rest = 0.0
+    if P and h.get('perp') in P and (not h.get('qperp') or h['qperp'] in P):   # 12-25: a hedged pool off the list also pays its swing loss (was fees only)
+        hs = CB.hedge_side(h['perp'], h.get('qperp'), h['pool'], P); rest = hs[0] - hs[1] - 365 * CB.TAKER * 0.1 if hs else 0.0
+    return dict(pool=h['pool'], name=h['name'], tvl=round(tvl), fee_apr=fee, f4=f4, f24=f24, f1=f1, f30=f30, net=fee + rest, net24=f24 * 365 / (tvl + CB.CAP) + rest,
                 net_now=min(f1, f4) * 365 / (tvl + CB.CAP), off_list=True,   # fees decide stay vs leave
                 net_spike=(f1 if f1 > 1.5 * f24 else min(f1, f4)) * 365 / (tvl + CB.CAP))
 
@@ -368,7 +370,7 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     by = {c['pool']: c for c in C}
     for h in B['holds']:                 # held pools off the list are scored on their own data (switches and exits alike)
         if h['pool'] not in by:
-            hc = held_cand(h, C)
+            hc = held_cand(h, C, P if V['hedged'] else None)
             if hc: by[h['pool']] = hc
     # owner 12-06 approved: pause the unhedged experiments while SOL is falling (> 5% down in 24h): leave SOL-paired pools and
     # take no new entries; the original 'unhedged' stays the untouched control (owner 12-04)
@@ -386,6 +388,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
         elif not c:                                   # pool missing from one data pull (API hiccup): hold up to 3 hours
             if h['missing'] >= 3: why = 'no pool data for 3 hours'
         elif V.get('rising') and c['f4'] < 0.5 * c['f24']: why = 'fees fading (4h rate under half the 24h rate)'
+        elif V['hedged']:                             # 12-25: in at entry_bar, out only when the whole day's pace pays less than lending (replay in RESEARCH)
+            if c.get('net24', c['net']) < lend_apy: why = 'pays under lending on its 24h pace'
         elif c['net'] < 3 * lend_apy: why = 'pays under 3x lending'
         if why:
             out = hv * (1 - CB.POOL_COST - (2 * CB.TAKER if V['hedged'] or h.get('ssol') else 0))
@@ -405,7 +409,8 @@ def step(name, V, B, now, hours, lend_apy, HC, UC, P, sol, notes, topics=None, s
     # (min of the 4h and 24h pace) was already under the 'pays under 3x lending' exit line: the research farm went into JUP-SOL
     # at 08:02 on a 1.97x spike hour (28% shown, net 14.2%) and the exit sold it at the next check, 6 min later (-$3.24, no fees).
     # Such an entry can only pay the round trip, so a pool must also clear the exit line on its own net.
-    pick = [c for c in C if c.get(key, c['net']) >= 3 * lend_apy and c['net'] >= 3 * lend_apy and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
+    bar = CB.entry_bar(lend_apy) if V['hedged'] else 3 * lend_apy
+    pick = [c for c in C if c.get(key, c['net']) >= bar and c['net'] >= bar and B['skip'].get(c['pool'], 0) < now and (not V.get('rising') or c['f4'] > c['f24'])
             and (not V.get('entry_ok') or V['entry_ok'](c)) and (not V.get('learn') or lesson_ok(c, topics, now))
             and not (V.get('fade') and (entry_slow(c) or dead_hour(c, now)))   # cycle 12-09 06:33 / audit 07:48: no entry at or near the fade-exit line; audit 12-21 20:43: nor after a dead hour
             and not (sol_dn and sol_paired(c))] \

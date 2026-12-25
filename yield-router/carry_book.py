@@ -13,7 +13,7 @@ Every hour it scores every candidate and holds the best one (or USDC lending):
                    - hedge costs (daily resize).
   switch      only if the best candidate beats the current holding by 30+ points of APR (moving costs ~0.3%).
   safety      a vehicle that has lost more than 0.5% of the book since entry is left for lending and skipped for 24h;
-              if nothing nets 3x lending, the book lends.
+              if nothing repays its own way in and out within 2 days (entry_bar), the book lends.
 Paper value per hour: LP x sqrt(change of token price x change of quote price) + real pool fees x our share; shorts
 pay/earn the real price move and hourly funding; perp fees 0.045% per trade, pool entry/exit 0.15%.
 """
@@ -73,6 +73,22 @@ def daily_vol(name, quote_perp=None):
     return vol
 
 
+PAY_DAYS = 2
+def entry_bar(lend_apy):
+    """Net APR a hedged pool must show before a book goes in from lending: its lead over lending repays the way in and out within 2 days, as
+    every switch already must. 12-25: books went in at 3x lending (15%, about 11 days to repay 0.4%) and out on the first hour under the
+    same line; replay on 42 pools x 29 days: spread3 -$4.51 a day per $1,000 that way, +$0.25 with this bar and the 24h exit (24h net < lending)."""
+    return lend_apy + (2 * POOL_COST + 3 * TAKER) * 365 / PAY_DAYS
+
+
+def hedge_side(perp, qperp, pool, P):
+    """(funding, price-swing loss) per year of a hedged pool dollar; None without a volatility reading."""
+    vol = daily_vol(perp, qperp)
+    if vol is None: return None
+    return (0.5 * P[perp]['funding_h'] * 8760 + (0.5 * P[qperp]['funding_h'] * 8760 if qperp else 0),
+            vol ** 2 / 8 * 365 * bunch.factor(pool))   # 12-23: x how bunched the pool's money is (was 1: money spread over all prices)
+
+
 def candidates(lend_apy, keep=None):
     """Hedged pools ranked by net APR. Returns (pools, perps); perps is {} when either feed failed (no data, not 'nothing pays').
     keep: the pool the book holds; it stays on the list under the $300k entry floor, marked off_list (scored, never entered)."""
@@ -93,13 +109,11 @@ def candidates(lend_apy, keep=None):
         if perp not in P or (qperp and qperp not in P): continue
         tvl = float(r['tvl']); f = r.get('fees') or {}
         fee_apr = min(float(f.get('4h') or 0) * 6, float(f.get('24h') or 0)) * 365 / (tvl + CAP)
-        vol = daily_vol(perp, qperp)
-        if vol is None: continue
-        hedge_loss = vol ** 2 / 8 * 365 * bunch.factor(r['address'])   # 12-23: x how bunched the pool's money is (was 1: money spread over all prices)
-        funding = 0.5 * P[perp]['funding_h'] * 8760 + (0.5 * P[qperp]['funding_h'] * 8760 if qperp else 0)
-        net = fee_apr + funding - hedge_loss - 365 * TAKER * 0.1
+        hs = hedge_side(perp, qperp, r['address'], P)
+        if hs is None: continue
+        funding, hedge_loss = hs; rest = funding - hedge_loss - 365 * TAKER * 0.1; net = fee_apr + rest
         out.append(dict(pool=r['address'], name=r['name'], perp=perp, qperp=qperp, flip=flip, tvl=round(tvl), fee_apr=fee_apr,
-                        funding=funding, hedge_loss=hedge_loss, net=net, price=float(r['current_price']), off_list=tvl < MIN_TVL))
+                        funding=funding, hedge_loss=hedge_loss, net=net, net24=float(f.get('24h') or 0) * 365 / (tvl + CAP) + rest, price=float(r['current_price']), off_list=tvl < MIN_TVL))
     out.sort(key=lambda c: -c['net'])
     return out, P
 
@@ -157,7 +171,7 @@ def run(state, lend_apy):
     # other pool books (12-02 BRK.Bx-SOL), not as paying nothing (cur_net -1 forced a move): 12-19 12:38 ANT-SOL at $267k TVL (fees still
     # ~79% APR) -> SOL-HYPE cost $4.61, ~5 days to repay against the 2-day rule, and SOL-HYPE itself sits at $301k.
     E = [c for c in C if not c.get('off_list')]
-    best = E[0] if E and E[0]['net'] >= 3 * lend_apy else None
+    best = E[0] if E and E[0]['net'] >= entry_bar(lend_apy) else None
     cur = next((c for c in C if h and c['pool'] == h['pool']), None)
     if cur and cur.get('off_list') and cur['tvl'] < MIN_TVL / 2: cur = None   # a pool that lost over half the floor is left, as before
     cur_net = cur['net'] if cur else (lend_apy if not h else -1)
@@ -177,9 +191,9 @@ def run(state, lend_apy):
         B['val'] = v
         notes.append(f"[carry] into {best['name']} LP + hedge: expected {best['net']:.0%} APR (fees {best['fee_apr']:.0%}, funding "
                      f"{best['funding']:+.0%}, hedging loss -{best['hedge_loss']:.0%})")
-    elif not best and h and cur_net < 3 * lend_apy:   # audit 12-19 13:48: not out of a held off-list pool that still pays 3x lending
+    elif h and (cur['net24'] if cur else -1) < lend_apy:   # 12-25: out only when the whole day's pace pays less than lending (was 3x lending on min(4h, 24h))
         B['val'] *= 1 - POOL_COST - 2 * TAKER
-        notes.append(f"[carry] left {h['name']}: nothing pays 3x lending, back to USDC lending"); B['hold'] = h = None
+        notes.append(f"[carry] left {h['name']}: its 24h pace pays less than lending, back to USDC lending"); B['hold'] = h = None
     B['last_ret'] = (B['val'] / v0 - 1) if hours else None    # the plan's reserves earn this (plan_engine.carry_return)
     day = time.strftime('%Y-%m-%d', time.gmtime(now - 3600))   # costs of moving count in the day's P&L too
     B['days'][day] = round(B['days'].get(day, 0) + B['val'] - v0, 4)
