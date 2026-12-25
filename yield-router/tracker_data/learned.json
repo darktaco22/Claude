@@ -1,104 +1,112 @@
 {
  "source_weights": {
-  "bluesky": 1.309,
+  "bluesky": 1.293,
   "entertainment news": 0.5,
-  "google news": 1.265,
+  "google news": 1.313,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.767,
-  "apewisdom": 1.063,
-  "coingecko": 1.489,
-  "hacker news": 1.986,
-  "telegram": 1.27,
-  "google trends": 0.877,
-  "polymarket": 0.705,
-  "4chan /biz/": 1.406,
+  "x trends": 0.837,
+  "apewisdom": 1.105,
+  "coingecko": 1.432,
+  "hacker news": 1.933,
+  "telegram": 1.239,
+  "google trends": 0.99,
+  "polymarket": 0.668,
+  "4chan /biz/": 1.422,
   "news": 2.0,
   "gaming news": 0.5,
-  "mastodon": 0.682,
+  "mastodon": 0.636,
   "coinmarketcap search": 2.0,
-  "stocktwits": 1.794,
+  "stocktwits": 1.891,
   "lemmy": 2.0,
-  "youtube trending": 0.862,
-  "scheduled event": 1.671,
+  "youtube trending": 0.648,
+  "scheduled event": 1.921,
   "tiktok": 1.798,
   "spotify": 2.0,
   "yahoo trending": 2.0,
-  "know your meme": 1.886,
-  "runner words": 0.857,
+  "know your meme": 2.0,
+  "runner words": 0.744,
   "urban dictionary": 2.0,
-  "stock jump": 1.5
+  "stock jump": 1.75
  },
  "runner_words": {
-  "pixel": {
-   "n": 2,
-   "added": 1798149745
-  },
   "inutility": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
+  },
+  "instar": {
+   "n": 2,
+   "added": 1798224919
+  },
+  "sixm": {
+   "n": 2,
+   "added": 1798224919
   },
   "classic": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "solc": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "meowi": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "bcat": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "cat": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "grinch": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "load": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "loadout": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "studio": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "imagine": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "poppy": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "justice": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "playmint": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "kekius": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "maximus": {
    "n": 2,
-   "added": 1798149745
+   "added": 1798224919
   },
   "dough": {
+   "n": 2,
+   "added": 1798224919
+  },
+  "pixel": {
    "n": 2,
    "added": 1798149745
   },
@@ -131,7 +139,7 @@
    "added": 1797761062
   }
  },
- "updated": 1798149745,
- "matched_30d": 43,
- "runners_30d": 163
+ "updated": 1798224919,
+ "matched_30d": 44,
+ "runners_30d": 172
 }
