@@ -1,4 +1,4 @@
-# Decision journal (updated 12-25 22:38 UTC)
+# Decision journal (updated 12-25 22:51 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -47,8 +47,8 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +11.57  operator trades: zone short SOL
-- -1.70  operator attention (5 min): SOL-HYPE for 21.0h, fees so far +0.95
-- -8.39  fast farm (5 min): SOL-HYPE for 16.2h, fees so far +1.00
+- -1.70  operator attention (5 min): SOL-HYPE for 21.2h, fees so far +0.95
+- -8.39  fast farm (5 min): SOL-HYPE for 16.4h, fees so far +1.00
 
 ## Consistency by book (all days so far)
 
