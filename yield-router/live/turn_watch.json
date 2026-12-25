@@ -1,36 +1,36 @@
 {
- "t": 1798174739,
+ "t": 1798181424,
  "market": {
   "BTC": {
-   "px": 49345.0,
-   "prev": 47185.0,
+   "px": 49683.0,
+   "prev": 47611.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1614,
+   "vs_support": 0.1693,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1563.6,
-   "prev": 1531.3,
-   "funding": -2.1
+   "px": 1572.2,
+   "prev": 1540.4,
+   "funding": 3.98
   },
   "SOL": {
-   "px": 61.327,
-   "prev": 59.117,
+   "px": 61.661,
+   "prev": 59.524,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1745,
+   "vs_support": 0.1809,
    "next": 52.214
   },
   "fng": 15,
   "realized": 49444,
   "realized_date": "2026-12-23",
-  "mvrv": 0.998
+  "mvrv": 1.005
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.998 (BTC $49,345 vs realized $49,444)"
+   false,
+   "MVRV 1.005 (BTC $49,683 vs realized $49,444)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,159 +46,28 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.33 vs support $52.21 (+17.4%)"
+   "SOL $61.66 vs support $52.21 (+18.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,345.00 vs support $42,489.00 (+16.1%)"
+   "BTC $49,683.00 vs support $42,489.00 (+16.9%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Bitcoin nears $50,000 in holiday rebound as oil prices slip, tech fears ease"
+  ],
   "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
+   "google news: Bitcoin nears $50,000 in holiday rebound as oil prices slip, tech fears ease",
    "google news: Coinbase, Circle and Block compared amid crypto equity rebound",
    "google news: Strategy Soars 8% as Bitcoin Rebound Lifts Crypto Stocks"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797825780,
-   "mvrv": 0.916,
-   "btc": 45605.0,
-   "sol": 59.018,
-   "fund_btc": -3.74,
-   "fund_sol": 10.59,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797826708,
-   "mvrv": 0.914,
-   "btc": 45465.0,
-   "sol": 58.978,
-   "fund_btc": -5.68,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797827683,
-   "mvrv": 0.916,
-   "btc": 45571.0,
-   "sol": 59.116,
-   "fund_btc": -7.25,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797828608,
-   "mvrv": 0.918,
-   "btc": 45683.8,
-   "sol": 59.225,
-   "fund_btc": -4.8,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797829525,
-   "mvrv": 0.917,
-   "btc": 45620.0,
-   "sol": 59.196,
-   "fund_btc": -0.51,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797830427,
-   "mvrv": 0.915,
-   "btc": 45558.0,
-   "sol": 59.04,
-   "fund_btc": -2.41,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1797831436,
-   "mvrv": 0.915,
-   "btc": 45526.0,
-   "sol": 58.952,
-   "fund_btc": -2.78,
-   "fund_sol": 10.41,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1797832389,
    "mvrv": 0.919,
@@ -5178,6 +5047,98 @@
    ],
    "news": {
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798175651,
+   "mvrv": 1.002,
+   "btc": 49531.0,
+   "sol": 61.5219,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798176585,
+   "mvrv": 1.005,
+   "btc": 49707.0,
+   "sol": 61.619,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798177537,
+   "mvrv": 1.006,
+   "btc": 49738.0,
+   "sol": 61.698,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798178472,
+   "mvrv": 1.005,
+   "btc": 49715.0,
+   "sol": 61.75,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798179445,
+   "mvrv": 1.006,
+   "btc": 49749.0,
+   "sol": 61.71,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798180439,
+   "mvrv": 1.006,
+   "btc": 49758.0,
+   "sol": 61.801,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798181424,
+   "mvrv": 1.005,
+   "btc": 49683.0,
+   "sol": 61.661,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
