@@ -1,40 +1,40 @@
 {
- "t": 1798188005,
+ "t": 1798190898,
  "market": {
   "BTC": {
-   "px": 49789.0,
-   "prev": 48026.0,
-   "funding": 10.95,
+   "px": 50005.0,
+   "prev": 48180.0,
+   "funding": 4.94,
    "support": 42489.0,
-   "vs_support": 0.1718,
+   "vs_support": 0.1769,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1583.5,
-   "prev": 1565.5,
-   "funding": -0.72
+   "px": 1593.7,
+   "prev": 1571.2,
+   "funding": -0.62
   },
   "SOL": {
-   "px": 61.744,
-   "prev": 60.252,
+   "px": 61.875,
+   "prev": 60.435,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1825,
+   "vs_support": 0.185,
    "next": 52.214
   },
   "fng": 15,
   "realized": 49444,
   "realized_date": "2026-12-23",
-  "mvrv": 1.007
+  "mvrv": 1.011
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.007 (BTC $49,789 vs realized $49,444)"
+   "MVRV 1.011 (BTC $50,005 vs realized $49,444)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +4.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,75 +46,35 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.74 vs support $52.21 (+18.2%)"
+   "SOL $61.88 vs support $52.21 (+18.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,789.00 vs support $42,489.00 (+17.2%)"
+   "BTC $50,005.00 vs support $42,489.00 (+17.7%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Bitcoin nears $50,000 in holiday rebound as oil prices slip, tech fears ease"
+  ],
   "Capitulation": [],
-  "Dip buying": [],
-  "Short squeeze / relief": [],
-  "Bottom talk": []
+  "Dip buying": [
+   "google news: Why Is Bitcoin Going Up? ETF Inflows and 3.6% Rebound"
+  ],
+  "Short squeeze / relief": [
+   "google news: Bitcoin nears $50k as crypto extends Christmas rebound",
+   "google news: Bitcoin nears $50,000 in holiday rebound as oil prices slip, tech fears ease",
+   "google news: ZEC Surges 15% to Lead Crypto as Santa Rally Sparks Short Squeeze; Anthropic Tops $160 to Hit Record High",
+   "google news: Bitcoin MVRV Z-Score stays negative for 21 days despite price recovery",
+   "google news: Coinbase, Circle and Block compared amid crypto equity rebound",
+   "google news: Why Is Bitcoin Going Up? ETF Inflows and 3.6% Rebound"
+  ],
+  "Bottom talk": [
+   "google news: Fidelity's Jurrien Timmer Admits 30% Error in Judging Bitcoin Bear Market Bottom"
+  ]
  },
  "history": [
-  {
-   "t": 1797839125,
-   "mvrv": 0.922,
-   "btc": 45939.7,
-   "sol": 58.979,
-   "fund_btc": 2.11,
-   "fund_sol": 2.56,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 2
-   }
-  },
-  {
-   "t": 1797840050,
-   "mvrv": 0.921,
-   "btc": 45880.0,
-   "sol": 59.053,
-   "fund_btc": -20.85,
-   "fund_sol": -7.52,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 2
-   }
-  },
-  {
-   "t": 1797840994,
-   "mvrv": 0.918,
-   "btc": 45716.0,
-   "sol": 58.875,
-   "fund_btc": -3.11,
-   "fund_sol": 5.12,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1797841948,
    "mvrv": 0.915,
@@ -5103,6 +5063,55 @@
    "fng": 15,
    "on": [],
    "news": {}
+  },
+  {
+   "t": 1798188953,
+   "mvrv": 1.012,
+   "btc": 50046.0,
+   "sol": 62.017,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798189898,
+   "mvrv": 1.011,
+   "btc": 49967.0,
+   "sol": 61.857,
+   "fund_btc": 5.35,
+   "fund_sol": 5.23,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 6,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798190898,
+   "mvrv": 1.011,
+   "btc": 50005.0,
+   "sol": 61.875,
+   "fund_btc": 4.94,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 6,
+    "Bottom talk": 1
+   }
   }
  ]
 }

@@ -1026,7 +1026,14 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                    r'\bgame\s*(?:engine|studio)\b|\blaunchpad\s+for\s+games\b|\bpowered\s+by\s+imagine\b|@imaginegame|'
                                                    r'\broblox\s+games?\s+with\b', re.I),
                  'Sites and launchpads where anyone makes a video game with AI and launches its coin, after streamers such as xQc made Roblox games '
-                 'with Claude (Imagine Game Studio, Playmint, Loadout, OOPS, Afterparty)')}
+                 'with Claude (Imagine Game Studio, Playmint, Loadout, OOPS, Afterparty)'),
+                # cycle 12-25 09:33: 'Help Somebody', the giving campaign of JellyJelly (app of Venmo co-founder @iqramband): 6 coins ran in 9h and were
+                # logged missed (JellyJelly +873% 22:45, a second one 23:05, wobbles +1,717%, JellyTerminal +11,320% to $261k, Racct +1,871%, HELP
+                # +240%); only Jelly Accounts linked, to 'trump'. Replay: on at 23:05, the 4 later ones link. Of 2,663 missed coins + 1,026
+                # profiles only these match (bare 'jelly' is out: Jellykit is another story).
+                'JellyJelly / Help Somebody wave': (re.compile(r'\bjelly\s*jelly\b|\bhelp[\s-]*somebody\b|@iqramband\b|\bjelly\s*(?:terminal|coins?|accounts?)\b', re.I),
+                 "Coins around JellyJelly, the app of Venmo co-founder Iqram Magdon-Ismail (@iqramband), and its 'Help Somebody' campaign that gives kids "
+                 'their first stock portfolios (Help Somebody, JellyTerminal, Jelly Accounts, Wobbles)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

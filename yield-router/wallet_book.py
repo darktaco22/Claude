@@ -93,16 +93,20 @@ def _ledger_returns():
     except Exception: return {}
 
 
-def split_green(rets, avenues, n=2, min_days=3, min_green=0.6):
+def split_green(rets, avenues, n=2, min_days=3, min_green=0.6, keep=()):
     """Vault rule: the n avenues with the most green days in the last LOOK days (then the best average), equal shares; each
-    needs min_days of record, a min_green share of green days and a positive average. Rest lending."""
+    needs min_days of record, a min_green share of green days and a positive average. Rest lending.
+    keep (12-25 09:33): avenues held now stay while they still qualify; only a free slot goes to the top of the ranking. Hedged pools tie
+    on green days (four at 7/7 on 12-25), so the top two changed almost daily and each full move cost 0.4% ($4.00), about four days of their
+    gain: $22.12 of fees in 15 days against $12.82 of profit. Replay 12-04..12-24, 18 start days: +$1.90 a day vs +$0.49, better from 18/18."""
     ok = []
     for a in avenues:
         r = [x for _, x in sorted((rets.get(a) or {}).items())][-LOOK:]
         if len(r) < min_days: continue
         g = sum(1 for x in r if x > 0) / len(r); m = sum(r) / len(r)
         if g >= min_green and m > 0: ok.append((g, m, a))
-    pick = [a for *_, a in sorted(ok, reverse=True)[:n]]
+    ok.sort(reverse=True); pick = [a for *_, a in ok if a in keep][:n]
+    pick += [a for *_, a in ok if a not in pick][:n - len(pick)]
     w = {a: (1 / n if a in pick else 0.0) for a in avenues}
     w['lending'] = max(0.0, 1 - sum(w.values()))
     return w, {a: w[a] for a in avenues}
@@ -218,7 +222,7 @@ def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
         v0 = val(); gain = v0 - W.get('v_day', v0)
         bank = BANK * gain if gain > 0 else 0.0              # keep half of the day's profit, never re-risked
         W['banked'] += bank
-        w, _ = (split_green(W['rets'], list(V)) if cfg.get('rule') == 'green2' else split(W['rets'], list(V), Ms))
+        w, _ = (split_green(W['rets'], list(V), keep=[a for a, u in W['units'].items() if u * V.get(a, 0) > 1]) if cfg.get('rule') == 'green2' else split(W['rets'], list(V), Ms))
         moved, cost = _resplit(W, V, w, v0 - W['banked'], MIN_MOVE, not W['day'])
         if W['day']: W['days'][W['day']] = round(gain, 2)
         W['snap'] = dict(V); W['day'] = day; W['v_day'] = val(); W['intra'] = 0
@@ -259,7 +263,7 @@ def lines(st):
         L += [f"**{key}: ${v:,.2f}** from $1,000 ({v - START:+.2f}, {(v - START) / d:+.2f}/day over {d:.1f} days); banked "
               f"${W['banked']:.2f}; moving fees so far ${W.get('moved_cost', 0):.2f}. "
               + ("Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics)." if VARIANTS[key]['signals']
-                 else "Split = the 2 hedged avenues with the most green days, 50% each (12-10)." if VARIANTS[key].get('rule') == 'green2'
+                 else "Split = 2 hedged avenues, 50% each: one is kept while most of its last 7 days are green and it earns, else the one with the most green days replaces it (12-25)." if VARIANTS[key].get('rule') == 'green2'
                  else "Split = 7-day record only (control)."), '',
               '| Avenue | Share | $ in it | Avg day (last 7) | Trend signal |', '|---|---|---|---|---|']
         for a, u in sorted(W['units'].items(), key=lambda kv: -kv[1] * V.get(kv[0], 0)):

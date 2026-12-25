@@ -238,6 +238,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-23 21:33: a Yahoo-trending stock up 25%+ today is a topic at once ('stock jump', trend_pulse.py), and its ticker links for 72h (GPRO = GoPro). Yahoo's price call takes at most 20 tickers.
   Cycle 12-24 21:33: ninth wave 'AI game-making wave' (Playmint, Loadout, Imagine Game Studio, OOPS: anyone makes a game with AI and launches its coin; matched on game-MAKING words, a plain game coin is out).
   Review 12-25 01:32: a match word of 4 letters or fewer takes a longer word only as word + meme affix (theme_linker.AFFIX); 'Metaplex' had linked to 'meta', 'Doomscrolling' to 'doom'. Others go to the linker.
+  Cycle 12-25 09:33: tenth wave 'JellyJelly / Help Somebody wave' (@iqramband's app and giving campaign: JellyTerminal, wobbles, Racct, HELP; bare 'jelly' is out).
   Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
   Lab 12-22 02:03: @mert (Helius CEO) is a founder account too (LANA +3,412%: a fresh launch post quoting his March 'block explorers will be dead' post was missed).
   Cycle 12-22 03:33: a runner linked only by its own launch post (+300% 6h, $250k-$5M) becomes a no-story linker topic for 48h like an unlinked one (Pilly +10,788% on its Baton post; a second Pilly and 'fun' were missed after it).
@@ -440,7 +441,7 @@ remembered, any matches to similar conditions of previous bear markets need to b
   top of status.md; `python3 book_ledger.py backfill` rebuilds from git), edge_map.py (short-term setups judged by green days;
   live/edge_map.md; run it in the improvement cycle). Vault: wallet_book 'vault' (2 hedged books with the most green days) holds
   the short-term trader's idle cash above a 40% float (live_paper.VAULT, guard -0.3% day / 1% under peak -> lending 24h); banked
-  profit stays in lending. Review 12-13.
+  profit stays in lending. Review 12-13. 12-25: the vault keeps a hedged book while it still qualifies (daily moves had cost $22 on $13 of profit).
 - Forward strategy books (12-10, playbook_book.py, hourly tracker): BTC and SOL x 'cycle + trend' / 'trend 1.5x' / 'hold',
   $1,000 paper each, the backtest's own rules and inputs; in the book ledger. Review 12-17.
 - Setup miner (RESEARCH 12-10 04:24): no short-term condition holds up out of sample yet (best -$6 vs -$1,107 for every signal);

@@ -7558,3 +7558,14 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Pool-loss readings at or near the floor (ANT-USDC, MU-USDC, SOL-USDC 0.8% bins): checked on-chain. The bins read add up to the pool's own token balance (ANT 59.2 of
   59.2, MU 943.5 of 943.8, SOL 4,106 of 4,173) and only 2-4% of their money sits within 5% of the price, so the low loss is real, not the 12-24 quote-price bug. No book holds them.
 - Trader: last 300 events without an error; no open position; state files 0.05-13 MB. Tracker: last 20 runs succeeded.
+
+## 12-25 cycle 09:33 (09:36 written): JellyJelly wave; the vault stops moving its money every day
+- Runners since 12-24 21:33: 40 coins linked by the sweep (cca +2,090%, alivo +1,955%, PEPEMAS +1,411%, SHIBMAS +1,035%), 64 distinct missed (83 rows), most with no
+  shared story. The one cluster: 6 coins of JellyJelly's 'Help Somebody' campaign (@iqramband, Venmo co-founder). New wave; replay links the 4 that ran after 23:05.
+  40-coin test after it: 15 linked, 0 to the new wave, 1 known wrong (MetaDAO -> 'meta'); Metaplex no longer links (short-word rule).
+- Vault: 7 full or half moves in 15 days cost $22.12, more than its whole profit ($12.82). Keeping a book while it qualifies: +$1.90 vs +$0.49 a day in the replay, 18/18 start
+  days (overlapping windows, one 3-week stretch, pool returns before 12-23 overstated for both). 'Move if it repays in 3 / 5 / 7 days' was worse (+$1.01 / +$0.92 / +$0.92).
+  The short-term trader's part is about $584 of it. This saves fees; it does not make the hedged pools earn more (about $1 a day per $1,000 at best).
+- Books today so far: carry +0.16, SOL allocator +4.54, operator +0.19, coin books -0.86, vault -5.42 (03:00, $3.99 of it the move), trend book -3.83, fast farm -15.08
+  (PUMP-SOL closed 06:25 for -$13.78, trading faded), multi farm +1.33 (day lock 09:08). Segment rules: all four still in plan.json qualify, no change (newer halves all negative).
+- Trades: NIO +$0.78 (12h limit). Account $926.42. Phase table unchanged.
