@@ -179,6 +179,10 @@
 "ge aerospace",
 0
 ],
+"GM": [
+"general motors",
+0
+],
 "GME": [
 "gamestop",
 0
@@ -255,6 +259,10 @@
 "altria",
 0
 ],
+"MRK": [
+"merck &",
+0
+],
 "MRNA": [
 "moderna",
 0
@@ -269,6 +277,10 @@
 ],
 "MU": [
 "micron",
+0
+],
+"MUX": [
+"mcewen",
 0
 ],
 "NFLX": [
@@ -385,6 +397,14 @@
 ],
 "TSLA": [
 "tesla",
+0
+],
+"TTWO": [
+"take-two interactive software",
+0
+],
+"TXN": [
+"texas instruments incorporated",
 0
 ],
 "UEC": [

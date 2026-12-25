@@ -1,10 +1,15 @@
 {
- "t": 1798208341.6434693,
+ "t": 1798219497.7896276,
  "events": [
   {
-   "topic": "Sarkozy Libya appeal",
-   "event": "Verdict in Sarkozy appeal over Libya campaign funding",
-   "date": "2026-12-28"
+   "topic": "Harry Potter HBO series",
+   "event": "HBO series premieres on HBO Max",
+   "date": "2026-12-25"
+  },
+  {
+   "topic": "Christmas Day NFL NBA",
+   "event": "Eight NFL and NBA games on Christmas Day",
+   "date": "2026-12-25"
   }
  ]
 }
