@@ -1,36 +1,36 @@
 {
- "t": 1798230821,
+ "t": 1798233666,
  "market": {
   "BTC": {
-   "px": 49263.9,
-   "prev": 48339.0,
+   "px": 49464.0,
+   "prev": 48484.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1595,
+   "vs_support": 0.1642,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1572.9,
-   "prev": 1538.3,
-   "funding": 8.05
+   "px": 1574.6,
+   "prev": 1546.4,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 60.824,
-   "prev": 59.919,
-   "funding": -6.84,
+   "px": 60.914,
+   "prev": 60.255,
+   "funding": -18.42,
    "support": 52.214,
-   "vs_support": 0.1649,
+   "vs_support": 0.1666,
    "next": 52.214
   },
   "fng": 15,
   "realized": 49448,
   "realized_date": "2026-12-24",
-  "mvrv": 0.996
+  "mvrv": 1.0
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.996 (BTC $49,264 vs realized $49,448)"
+   false,
+   "MVRV 1.000 (BTC $49,464 vs realized $49,448)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -6.8%/yr"
+   "SOL funding -18.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,81 +46,24 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.82 vs support $52.21 (+16.5%)"
+   "SOL $60.91 vs support $52.21 (+16.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,263.90 vs support $42,489.00 (+16.0%)"
+   "BTC $49,464.00 vs support $42,489.00 (+16.4%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Bitcoin reclaims $50,000 on Christmas Day as short liquidations mount"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
-   "google news: Bitcoin\u2019s Biggest Crashes Ranked \u2014 How Long Did BTC Take to Recover?",
    "google news: Will Crypto Recover in 2027? Matt Hougan Says Path Is Clear"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797882177,
-   "mvrv": 0.899,
-   "btc": 44783.9,
-   "sol": 57.239,
-   "fund_btc": 0.97,
-   "fund_sol": 10.41,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 3,
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1797883107,
-   "mvrv": 0.9,
-   "btc": 44825.0,
-   "sol": 57.207,
-   "fund_btc": 0.84,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 3,
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1797884056,
-   "mvrv": 0.899,
-   "btc": 44783.0,
-   "sol": 57.1672,
-   "fund_btc": -1.47,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 3,
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 5
-   }
-  },
   {
    "t": 1797884973,
    "mvrv": 0.896,
@@ -5019,6 +4962,54 @@
    "news": {
     "Capitulation": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798231748,
+   "mvrv": 0.999,
+   "btc": 49414.0,
+   "sol": 60.892,
+   "fund_btc": 8.84,
+   "fund_sol": -12.48,
+   "fng": 15,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 1
+   }
+  },
+  {
+   "t": 1798232752,
+   "mvrv": 0.999,
+   "btc": 49395.0,
+   "sol": 60.842,
+   "fund_btc": 10.95,
+   "fund_sol": -17.93,
+   "fng": 15,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798233666,
+   "mvrv": 1.0,
+   "btc": 49464.0,
+   "sol": 60.914,
+   "fund_btc": 10.95,
+   "fund_sol": -18.42,
+   "fng": 15,
+   "on": [
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
    }
   }
  ]

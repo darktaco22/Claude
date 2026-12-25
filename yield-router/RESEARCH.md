@@ -7581,3 +7581,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Not one lucky number: payback bars of 4, 3, 2, 1.5, 1 and 0.7 days all beat the live line in both halves for spread3, fast_switch and carry (pools of $300k+). Dropping any one pool: new -0.10 to +0.39, live -4.98 to -4.30. 2 days chosen because
   switches already use it. Limits: each pool's size and bunching are today's, held constant; the pools are today's list.
 - What it means: after real losses hedged pools are worth holding only on rare fee spikes. The last 10 days of the new rule are about lending (+0.10). It stops a leak; it is not a profit engine.
+
+## 12-25 cycle 21:33 (21:36 written): snowball coins wave
+- Trades since 09:33: 1, NIO +$9.11 (half at +26%, rest on the trail at +14%). Short-term $935.81. Segment rules: all four still qualify, no change. Phase table unchanged.
+- Sweep since 09:33: 52 events, 86 names linked (HELP +14,674%, GOAT +5,362%, RACCT +5,194%, Christmas +2,158%, CATS +2,074%), 57 distinct missed (70 rows). The JellyJelly wave added at 09:33 has 14 runners.
+- Fix: 'Snowball coins wave' (creator fees roll back into the coin). Members in a day: neuronball, JellyBall, Staking Protocol, lock, Pulley missed; ZECBall (zcash), nousball (AI), XMasBall (christmas) linked elsewhere; Ladder 12-23.
+  Only the mechanism's phrases count. 13 of 907 profiles, 6 of 2,704 missed coins, all members. On at 11:14 in the replay, 4 of 6 link. 40-coin test 17 linked, 0 to it.
+- Not done, queued: 'next Neiro' dog Fuku (Fukucoin +1,952%, FUKU +1,181%, Fuku-chan +3,174%, Chiitan +789%, all missed 15:08-21:05; story: a stray cared for by Neiro's earlier keeper, said to have
+  caught the Doge owner's eye, not verified). Two would link with a wave. GTA 6 multiplayer (SixM, FasterMP): 3 rows in 3 days.
+- Books today (tracker 21:21): SOL allocator -0.96, coin books -3.04, carry -2.20, spread3 -8.38, fast_switch -7.23, vault -5.42, operator -5.26, trend book -1.17, multi farm +1.42, fast farm -29.81.
+  spread3 and fast_switch lost it on the moves stopped at 18:52.

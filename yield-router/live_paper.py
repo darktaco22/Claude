@@ -1033,7 +1033,17 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # profiles only these match (bare 'jelly' is out: Jellykit is another story).
                 'JellyJelly / Help Somebody wave': (re.compile(r'\bjelly\s*jelly\b|\bhelp[\s-]*somebody\b|@iqramband\b|\bjelly\s*(?:terminal|coins?|accounts?)\b', re.I),
                  "Coins around JellyJelly, the app of Venmo co-founder Iqram Magdon-Ismail (@iqramband), and its 'Help Somebody' campaign that gives kids "
-                 'their first stock portfolios (Help Somebody, JellyTerminal, Jelly Accounts, Wobbles)')}
+                 'their first stock portfolios (Help Somebody, JellyTerminal, Jelly Accounts, Wobbles)'),
+                # cycle 12-25 21:33: 'snowball' coins, which feed their own creator fees back into the coin (bots that buy, burn or lock it). In a day
+                # neuronball, JellyBall +426%, lock +1,879%, PULLEY +512%, Staking Protocol and Ladder (+1,269% 12-23) were logged missed while ZECBall,
+                # nousball and XMasBall ran under other topics. Only the mechanism's own phrases count: bare 'snowball' took Club Penguin 2 (snowball
+                # fights) and Snowball The Squirrel.
+                'Snowball coins wave': (re.compile(r'\b(?:neuron|nous|jelly|zec|xmas)\s?ball\b|\bsnowball\s+(?:engine|technology|made\s+of|launchpad|mechanism)\b|'
+                                                   r'\bgravitational\s+snowball\b|\bcreator\s+fees?\s+(?:buy|roll)\b|\bbuys?\s+(?:it|itself|the\s+coin)\s+back\s+and\s+burns?\b|'
+                                                   r'\b(?:paid\s+for\s+by|using\s+only|funded\s+by)\s+(?:its\s+own\s+)?creator\s+fees?\b|'
+                                                   r'\bbuys?\s+(?:the|every)\s+(?:dip|step\s+down)\b[^|]{0,30}\bburns?\b', re.I),
+                 'Snowball coins: the coin\'s own creator fees roll back into it, a bot buying, burning or locking the coin as it trades '
+                 '(neuronball, nousball, JellyBall, ZECBall, Pulley, Ladder, lock)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
