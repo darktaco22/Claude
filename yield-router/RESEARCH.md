@@ -7546,6 +7546,6 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Shadow group 'ordinary news, buy after a 10% pullback' looks good (+4.0% on 185 signals, both halves up) but 3 coins make it (QWOJAK +551%, ADAM +211%): 94 entries +7.9%,
   -0.9% without the best 3; weeks -8.4 / +17.2 / -6.7%. Not used.
 - Test account $914.66 (-8.5%; it was +10.2% on 12-22): three NIO losses at half size (-$102.90, -$85.89, -$40.21). NIO still clears the bar (28 trades, +3.6% avg, halves +6.2 / +1.1).
-- Linker: 207 link events' names checked, 1 false (Doomscroll -> 'doom'); 40-coin test 16 linked, 2 wrong (Metaplex, MetaDAO -> 'meta'). Fix: short-word rule (CHANGELOG). MetaDAO is
+- Linker: the 169 coin names linked in 24h read by eye (names and reasons, not each site), 1 clearly false (Doomscroll -> 'doom'); 40-coin test 16 linked, 2 wrong (Metaplex, MetaDAO -> 'meta'). Fix: short-word rule (CHANGELOG). MetaDAO is
   the linker's own answer, not fixed.
 - Tracker: last 21 runs succeeded. Trader: 0 errors. Audit: 2 known MED, 0 high.
