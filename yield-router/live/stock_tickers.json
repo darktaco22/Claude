@@ -47,6 +47,10 @@
 "applied digital",
 0
 ],
+"APP": [
+"applovin",
+0
+],
 "AVGO": [
 "broadcom",
 0
@@ -97,6 +101,10 @@
 ],
 "CRCL": [
 "circle",
+0
+],
+"CRM": [
+"salesforce",
 0
 ],
 "CRML": [
@@ -199,8 +207,16 @@
 "iren limited",
 0
 ],
+"JEPQ": [
+"jpmorgan nasdaq equity premium income etf",
+0
+],
 "KKR": [
 "kkr &",
+0
+],
+"KO": [
+"the coca-cola",
 0
 ],
 "KODK": [
@@ -251,6 +267,10 @@
 "nvidia",
 0
 ],
+"NVO": [
+"novo nordisk a/s",
+0
+],
 "O": [
 "realty income",
 0
@@ -269,6 +289,10 @@
 ],
 "PANW": [
 "palo alto networks",
+0
+],
+"PFE": [
+"pfizer",
 0
 ],
 "PWR": [
@@ -373,10 +397,14 @@
 ],
 "XIFR": [
 "xplr infrastructure lp",
-1798182030
+1798186017
 ],
 "XNDU": [
 "xanadu quantum technologies limited",
+0
+],
+"XRX": [
+"xerox",
 0
 ],
 "YOU": [
