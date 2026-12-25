@@ -1,36 +1,36 @@
 {
- "t": 1798233666,
+ "t": 1798234656,
  "market": {
   "BTC": {
-   "px": 49464.0,
-   "prev": 48484.0,
+   "px": 49808.0,
+   "prev": 48463.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1642,
+   "vs_support": 0.1723,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1574.6,
-   "prev": 1546.4,
+   "px": 1586.2,
+   "prev": 1546.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.914,
-   "prev": 60.255,
-   "funding": -18.42,
+   "px": 61.198,
+   "prev": 60.247,
+   "funding": -13.84,
    "support": 52.214,
-   "vs_support": 0.1666,
+   "vs_support": 0.1721,
    "next": 52.214
   },
   "fng": 15,
   "realized": 49448,
   "realized_date": "2026-12-24",
-  "mvrv": 1.0
+  "mvrv": 1.007
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.000 (BTC $49,464 vs realized $49,448)"
+   "MVRV 1.007 (BTC $49,808 vs realized $49,448)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -18.4%/yr"
+   "SOL funding -13.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.91 vs support $52.21 (+16.7%)"
+   "SOL $61.20 vs support $52.21 (+17.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,464.00 vs support $42,489.00 (+16.4%)"
+   "BTC $49,808.00 vs support $42,489.00 (+17.2%)"
   ]
  },
  "news": {
@@ -59,29 +59,12 @@
   "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
+   "google news: Bitcoin\u2019s Biggest Crashes Ranked \u2014 How Long Did BTC Take to Recover?",
    "google news: Will Crypto Recover in 2027? Matt Hougan Says Path Is Clear"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1797884973,
-   "mvrv": 0.896,
-   "btc": 44610.0,
-   "sol": 56.864,
-   "fund_btc": -0.96,
-   "fund_sol": 10.95,
-   "fng": 14,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 3,
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1797885906,
    "mvrv": 0.896,
@@ -5010,6 +4993,21 @@
    ],
    "news": {
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798234656,
+   "mvrv": 1.007,
+   "btc": 49808.0,
+   "sol": 61.198,
+   "fund_btc": 10.95,
+   "fund_sol": -13.84,
+   "fng": 15,
+   "on": [
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Short squeeze / relief": 2
    }
   }
  ]
