@@ -153,6 +153,9 @@ def stems(topics, coin=False):
     return out
 
 
+AFFIX = frozenset('''s x c e z ai coin coins token cash money cat cats dog dogs doge inu pepe frog bull bear chad mas xmas claus moon mars sol eth btc zec bot gpt
+    agent agents fun pad launch market markets terminal swap dex pay bank fi verse world land city club army cult gang king queen lord god baby mini mega super
+    man men boy girl guy wif hat ball tree house mouse claw killer hunter army classic dao lab labs hub vault store art game games post pro max maxi mania fi'''.split())
 def theme_of(name, sym, st):
     name, sym = fold(name), fold(sym)                    # 12-20 17:30: 'Timothée Camelet' -> 'timothee', 'Schrödinger' -> 'schrodinger'
     raw = re.findall(r'[a-z]+[0-9]*', f'{name} {sym}'.lower())
@@ -173,6 +176,12 @@ def theme_of(name, sym, st):
             tw = None
             for w in words:
                 if not w.startswith(stem): continue
+                # review 12-25: a stem of 4 letters or fewer takes a longer word only as word + meme affix ('xmastree', 'zecterminal', 'NVDAx'):
+                # 'meta' took 'Metaplex', 'doom' 'Doomscrolling', 'supe struggles' 'Superbowl', 'cate' 'Caterpillar', 'bank' 'Bankrupt',
+                # 'tori' 'Torino'. Other words are left to the linker, which reads the meaning.
+                if len(stem) <= 4 and w != stem:
+                    if tw is None: tw = set(re.findall(r'[a-z]+', fold(topic).lower()))
+                    if w not in tw and not any(w.startswith(x) and w[len(x):] in AFFIX for x in {stem} | {x for x in tw if x.startswith(stem)}): continue
                 # watch 12-21 07:00: nor a word that has been a trend topic of its own (tracker_data/trend_memory.jsonl): the coin of the
                 # day 'quant' took 'Quantum Inu', 'Post-Quantum Cat', 'Quantum Pepe' ('quantum' is its own news topic); 'fort' took
                 # 'Fortnite', 'look' took 'Looksmax'. Over 20 days of topics + 115 coins of the day: 9 links change, all false.

@@ -7535,3 +7535,17 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Books 08:00 -> 20:00: coin books $996.25 (+9.14, +13.68 today), unhedged $1,246.29 (+3.93), trend_lp $1,221.51 (+13.09), unhedged_multi $1,173.13 (+13.81), carry book $1,081.96 (+1.04),
   spread3 $1,066.36 (-0.97), fast_switch $1,127.92 (-4.15), unhedged_park $1,005.36 (-12.16), trend book $989.74 (+0.79), operator $817.84 (+2.98), SOL allocator $1,016.53 (+0.33), wallet $1,091.61 (+3.58).
 - Short-term: 1 buy (NIO $46 at 15:17, still open), about $927. Crowd-phase table unchanged.
+
+## 12-25 daily review 01:24 (01:32 written): since the pool loss is counted properly, every gain came from rising prices
+- Books from 12-23 16:00 (pool-loss fix) to 12-25 00:00, while SOL held +4.2% and BTC +5.1%: unhedged_multi +6.3%, multi farm 5m +4.3%, trend_lp +4.0%, unhedged +3.3%;
+  hedged: carry book -0.6%, spread3 -0.6%, fast_switch -0.2%, vault -1.0%. Trend book (mostly short) -1.6%. No book made money without price risk in these 32 hours.
+- Long-term reserves (~$660) in the unhedged farm since 12-23 00:00: about -1.2% (-$9); first daily sweep $3.18. From 12-23 16:00 on, the farm made about $26 more on $650 than
+  half trend book + half lending would have. 32 hours, one rising market: no verdict.
+- 12-24 decisions: 18 closed. Best trend_lp PUMP-SOL +$39.27, unhedged ANT-SOL +$25.28; worst unhedged ZEC-SOL -$40.01, unhedged_park ZEC-SOL -$39.22, trend_lp ANT-SOL -$28.01.
+- Missed runners of the last 24h, bought at the sweep and held (4-24h, 99 coins): median -68%, mean -45% (-54% without the best 3), 12 up.
+- Shadow group 'ordinary news, buy after a 10% pullback' looks good (+4.0% on 185 signals, both halves up) but 3 coins make it (QWOJAK +551%, ADAM +211%): 94 entries +7.9%,
+  -0.9% without the best 3; weeks -8.4 / +17.2 / -6.7%. Not used.
+- Test account $914.66 (-8.5%; it was +10.2% on 12-22): three NIO losses at half size (-$102.90, -$85.89, -$40.21). NIO still clears the bar (28 trades, +3.6% avg, halves +6.2 / +1.1).
+- Linker: 207 link events' names checked, 1 false (Doomscroll -> 'doom'); 40-coin test 16 linked, 2 wrong (Metaplex, MetaDAO -> 'meta'). Fix: short-word rule (CHANGELOG). MetaDAO is
+  the linker's own answer, not fixed.
+- Tracker: last 21 runs succeeded. Trader: 0 errors. Audit: 2 known MED, 0 high.

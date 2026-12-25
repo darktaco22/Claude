@@ -237,6 +237,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-23 09:33: eighth wave 'Solana Genesis wave' (SOLG, Genesis Dog, Genesis Cat: coins of solanagenesis.io, which grew out of Solana Classic; 'genesis' alone counts on the name only).
   Cycle 12-23 21:33: a Yahoo-trending stock up 25%+ today is a topic at once ('stock jump', trend_pulse.py), and its ticker links for 72h (GPRO = GoPro). Yahoo's price call takes at most 20 tickers.
   Cycle 12-24 21:33: ninth wave 'AI game-making wave' (Playmint, Loadout, Imagine Game Studio, OOPS: anyone makes a game with AI and launches its coin; matched on game-MAKING words, a plain game coin is out).
+  Review 12-25 01:32: a match word of 4 letters or fewer takes a longer word only as word + meme affix (theme_linker.AFFIX); 'Metaplex' had linked to 'meta', 'Doomscrolling' to 'doom'. Others go to the linker.
   Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
   Lab 12-22 02:03: @mert (Helius CEO) is a founder account too (LANA +3,412%: a fresh launch post quoting his March 'block explorers will be dead' post was missed).
   Cycle 12-22 03:33: a runner linked only by its own launch post (+300% 6h, $250k-$5M) becomes a no-story linker topic for 48h like an unlinked one (Pilly +10,788% on its Baton post; a second Pilly and 'fun' were missed after it).

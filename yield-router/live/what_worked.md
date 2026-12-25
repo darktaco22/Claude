@@ -279,3 +279,13 @@ consistently bring in money." A decision kind earns more money only after severa
 - Consistency, 22 days: spread3 18/22 up, carry book 16/22, unhedged_multi 12/16, fast_switch 15/22, unhedged and trend_lp 14/22; losing: short-term 7/19,
   fast farm 7/20. Pool-book results before 12-23 15:00 are overstated (bunching).
 - Lesson: unhedged pool money lost on ZEC's fall in every book that held it; hours of fees do not cover a falling token. No kind gets more money.
+
+
+## 2026-12-24 (daily review 12-25, written 01:32)
+- Best: trend_lp PUMP-SOL LP +$39.27 (7h, fees $1.24, so PUMP's price); unhedged ANT-SOL LP +$25.28 (17h, fees $6.53; day profit lock); trend_lp MET-SOL LP +$20.90 (2h).
+- Worst: unhedged ZEC-SOL LP -$40.01 (24h, fees $12.17 against ZEC's fall); unhedged_park ZEC-SOL LP -$39.22; trend_lp ANT-SOL LP -$28.01 (3h). Short-term: nothing closed, NIO open.
+- Books: unhedged_multi +$56.47, trend_lp +$26.15, multi farm 5m +$24.48, unhedged +$20.60, coin books +$20.04, fast farm +$16.46; down: trend book -$11.65, spread3 -$4.42,
+  carry book -$4.37, fast_switch -$4.27, operator -$2.22.
+- Consistency, 23 days: spread3 18/23 up, carry book 16/23, unhedged_multi 13/17, unhedged / trend_lp / fast_switch 15/23; losing: short-term 7/19, fast farm 8/21. Days before
+  12-23 15:00 are overstated.
+- Lesson: the winners all held coins on a day SOL and ZEC rose; the hedged books lost a little. Fees alone paid for nothing. No kind gets more money.
