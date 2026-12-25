@@ -1,14 +1,19 @@
 {
- "t": 1798219497.7896276,
+ "t": 1798230774.1443832,
  "events": [
   {
+   "topic": "Sarkozy Libya appeal",
+   "event": "Paris court verdict in Sarkozy appeal",
+   "date": "2026-12-28"
+  },
+  {
    "topic": "Harry Potter HBO series",
-   "event": "HBO series premieres on HBO Max",
+   "event": "Harry Potter series two-episode premiere on HBO Max",
    "date": "2026-12-25"
   },
   {
-   "topic": "Christmas Day NFL NBA",
-   "event": "Eight NFL and NBA games on Christmas Day",
+   "topic": "Packers vs Bears",
+   "event": "Packers vs Bears NFL Christmas game at Soldier Field",
    "date": "2026-12-25"
   }
  ]

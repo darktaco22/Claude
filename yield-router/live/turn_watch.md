@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-25 18:42 UTC)
+# Turnaround watch (updated 2026-12-25 20:33 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- not yet: BTC under its realized price (MVRV < 1): MVRV 1.000 (BTC $49,437 vs realized $49,448)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.996 (BTC $49,264 vs realized $49,448)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +2.0%/yr
+- FIRING: SOL funding capitulation (< -5%/yr): SOL funding -6.8%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 15
-- not yet: SOL at or under its near support: SOL $61.07 vs support $52.21 (+17.0%)
-- not yet: BTC at or under its near support: BTC $49,437.00 vs support $42,489.00 (+16.4%)
+- not yet: SOL at or under its near support: SOL $60.82 vs support $52.21 (+16.5%)
+- not yet: BTC at or under its near support: BTC $49,263.90 vs support $42,489.00 (+16.0%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -20,5 +20,5 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Dip buying**: 0
 - **Short squeeze / relief**: 2
   - google news: Bitcoin’s Biggest Crashes Ranked — How Long Did BTC Take to Recover?
-  - google news: Bitcoin’s Christmas rebound above $50,000 brings $56,500 into focus
+  - google news: Will Crypto Recover in 2027? Matt Hougan Says Path Is Clear
 - **Bottom talk**: 0
