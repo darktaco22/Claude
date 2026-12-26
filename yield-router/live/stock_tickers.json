@@ -1,4 +1,8 @@
 {
+"AA": [
+"alcoa",
+0
+],
 "AAOI": [
 "applied optoelectronics",
 0
@@ -37,6 +41,10 @@
 ],
 "AGLT": [
 "agility robotics",
+0
+],
+"AGNC": [
+"agnc investment",
 0
 ],
 "ALM": [
@@ -123,6 +131,10 @@
 "bitmine immersion",
 0
 ],
+"BMY": [
+"bristol-myers squibb",
+0
+],
 "BUG": [
 "global x funds",
 0
@@ -137,6 +149,18 @@
 ],
 "CAT": [
 "caterpillar",
+0
+],
+"CCL": [
+"carnival",
+0
+],
+"CEG": [
+"constellation energy",
+0
+],
+"CLX": [
+"the clorox",
 0
 ],
 "CMRC": [
@@ -307,6 +331,14 @@
 "international business machines",
 0
 ],
+"IBRX": [
+"immunitybio",
+0
+],
+"INTC": [
+"intel",
+0
+],
 "IONQ": [
 "ionq",
 0
@@ -411,6 +443,10 @@
 "nike",
 0
 ],
+"NLY": [
+"annaly capital management",
+0
+],
 "NOK": [
 "nokia oyj",
 0
@@ -459,6 +495,10 @@
 "oracle",
 0
 ],
+"OXY": [
+"occidental petroleum",
+0
+],
 "PANW": [
 "palo alto networks",
 0
@@ -503,6 +543,10 @@
 "resources connection",
 1798142820
 ],
+"RGTI": [
+"rigetti computing",
+0
+],
 "RIVN": [
 "rivian automotive",
 0
@@ -537,6 +581,10 @@
 ],
 "SMCI": [
 "super micro computer",
+0
+],
+"SOFI": [
+"sofi",
 0
 ],
 "SOUN": [
@@ -619,6 +667,10 @@
 "vanguard s&p 500 etf",
 0
 ],
+"VRT": [
+"vertiv",
+0
+],
 "VST": [
 "vistra",
 0
@@ -633,6 +685,10 @@
 ],
 "WELL": [
 "welltower",
+0
+],
+"WIX": [
+"wix.com",
 0
 ],
 "WMT": [
@@ -669,6 +725,10 @@
 ],
 "YOU": [
 "clear secure",
+0
+],
+"ZS": [
+"zscaler",
 0
 ]
 }
