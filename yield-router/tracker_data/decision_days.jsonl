@@ -237,14 +237,22 @@
 {"day": "2026-12-24", "book": "fast farm (5 min)", "usd": 12.42}
 {"day": "2026-12-24", "book": "operator (all)", "usd": -6.17}
 {"day": "2026-12-24", "book": "operator attention (5 min)", "usd": 3.42}
-{"day": "2026-12-25", "book": "carry book", "usd": -1.26}
-{"day": "2026-12-25", "book": "experiment fast_switch", "usd": -6.54}
-{"day": "2026-12-25", "book": "experiment spread3", "usd": -7.9}
-{"day": "2026-12-25", "book": "experiment trend_lp", "usd": -2.13}
-{"day": "2026-12-25", "book": "experiment unhedged", "usd": -2.17}
-{"day": "2026-12-25", "book": "experiment unhedged_multi", "usd": -0.13}
+{"day": "2026-12-25", "book": "carry book", "usd": -1.25}
+{"day": "2026-12-25", "book": "experiment fast_switch", "usd": -6.53}
+{"day": "2026-12-25", "book": "experiment spread3", "usd": -7.89}
+{"day": "2026-12-25", "book": "experiment trend_lp", "usd": -2.12}
+{"day": "2026-12-25", "book": "experiment unhedged", "usd": -2.16}
+{"day": "2026-12-25", "book": "experiment unhedged_multi", "usd": -0.12}
 {"day": "2026-12-25", "book": "experiment unhedged_park", "usd": -5.89}
-{"day": "2026-12-25", "book": "fast farm (5 min)", "usd": -22.16}
-{"day": "2026-12-25", "book": "operator (all)", "usd": -1.78}
-{"day": "2026-12-25", "book": "operator attention (5 min)", "usd": -1.69}
+{"day": "2026-12-25", "book": "fast farm (5 min)", "usd": -19.47}
+{"day": "2026-12-25", "book": "operator (all)", "usd": -0.95}
+{"day": "2026-12-25", "book": "operator attention (5 min)", "usd": 0.24}
 {"day": "2026-12-25", "book": "short-term (closed trades)", "usd": 9.89}
+{"day": "2026-12-26", "book": "carry book", "usd": 0.01}
+{"day": "2026-12-26", "book": "experiment fast_switch", "usd": 0.01}
+{"day": "2026-12-26", "book": "experiment spread3", "usd": 0.01}
+{"day": "2026-12-26", "book": "experiment trend_lp", "usd": -1.82}
+{"day": "2026-12-26", "book": "experiment unhedged", "usd": -1.86}
+{"day": "2026-12-26", "book": "experiment unhedged_multi", "usd": -1.79}
+{"day": "2026-12-26", "book": "experiment unhedged_park", "usd": -1.48}
+{"day": "2026-12-26", "book": "operator (all)", "usd": 0.02}
