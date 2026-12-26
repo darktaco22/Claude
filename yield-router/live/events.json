@@ -1,13 +1,18 @@
 {
- "t": 1798276035.7440083,
+ "t": 1798287365.0326605,
  "events": [
   {
    "topic": "Sarkozy Libya appeal",
-   "event": "Paris court delivers appeal verdict in Sarkozy Libya case",
+   "event": "Paris court verdict on Sarkozy's Libya funding appeal",
    "date": "2026-12-28"
   },
   {
-   "topic": "Binance Asia migration",
+   "topic": "Canada auto tariffs",
+   "event": "Deadline for higher US duties on Canadian vehicles",
+   "date": "2027-01-01"
+  },
+  {
+   "topic": "Binance Asia move",
    "event": "Notified users move to Bhutan-registered Binance Asia",
    "date": "2027-01-01"
   }
