@@ -318,7 +318,7 @@ class d10(Shot):
     def cast(s):
         kn = [('LeftUpLeg', (.18, -.55, -.80)), ('RightUpLeg', (-.18, -.55, -.80)), ('LeftLeg', (.05, .92, -.35)), ('RightLeg', (-.05, .92, -.35))]
         sh = lambda n: [('LeftArm', (.30, -.78, -.52)), ('RightArm', (-.30, -.78, -.52)), ('LeftForeArm', (-.10, -.86, -.48 + .10 * math.sin(n * .7))), ('RightForeArm', (.10, -.86, -.48 + .10 * math.sin(n * .7)))]
-        return [P('pepe', (.0, -.85, 0), 0, clip='die', ph=43 if u == 'popcat' else 62, sp=0, id=1, face='hurt'),
+        return [P('pepe', (.0, -.85, 0), 0, clip='die', ph=62, sp=0, id=1, face='hurt'),
                 P('apu', (-.75, .15, -.30), 105, id=2, scale=.8, clip='idle', aims=lambda n: kn + sh(n if 18 < n < 60 else 18), turn=lambda n: {'Spine1': (16, 0, 0), 'Head': (6 - 10 * ease((n - 60) / 10), 0, 0)}, face=talk('d10', 'APU', 'cry'))]
 
     def fx(s, c):
