@@ -229,7 +229,7 @@ class c06(Duel):
             E.sparks(L.c, x, y, 8, k / 15, 16, 620, 'ffd0e0', 13)
             E.focus(L.c, x, y, c.slow, 'ffffff', 60, 560, 200, a=max(0, .8 - k / 14))
             z = E.V.pop(c.n, s.HIT + 3)
-            E.big(L, 'ドガッ', 1470, 850, 240 * z, 'fff3cf', out2='e8433f', rot=-10)
+            E.big(L, 'ドガッ', 1530, 880, 230 * min(z, 1.2), 'fff3cf', out2='e8433f', rot=-10)
         img = E.over(img, L, c.chars if k < 0 else None)
         c.bump(s.HIT, 60, 10, 4)
         if k > 0:

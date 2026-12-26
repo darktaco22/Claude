@@ -252,7 +252,7 @@ class b07(Shot):
             z = E.V.pop(c.n, f, 11)
             if z:
                 q = ((330, 260), (1520, 300), (1610, 780), (380, 800))[i]
-                E.big(L, 'ポンッ', *q, 190 * z, 'ffffff', out2='ff4a9a', rot=(-10, 8, -6, 10)[i])
+                E.big(L, 'ポンッ', *q, 190 * min(z, 1.12), 'ffffff', out2='ff4a9a', rot=(-10, 8, -6, 10)[i])
         img = E.over(img, L, c.m[..., 1] * .0)
         return c.finish(img)
 
