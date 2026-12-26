@@ -1,15 +1,10 @@
 {
- "t": 1798253502.2289486,
+ "t": 1798264744.8132377,
  "events": [
   {
    "topic": "Anthropic Nasdaq-100 entry",
    "event": "Anthropic joins the Nasdaq-100 index",
    "date": "2026-12-28"
-  },
-  {
-   "topic": "Canada auto tariff deadline",
-   "event": "Deadline for threatened increase in Canadian auto duties",
-   "date": "2027-01-01"
   }
  ]
 }
