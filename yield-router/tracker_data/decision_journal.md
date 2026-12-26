@@ -1,4 +1,4 @@
-# Decision journal (updated 12-26 02:30 UTC)
+# Decision journal (updated 12-26 03:00 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -24,15 +24,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +12.47  operator trades: zone short SOL
-- -0.12  operator attention (5 min): SOL-HYPE for 24.9h, fees so far +1.16
-- -0.44  experiment unhedged_multi: SOL-USDC for 1.5h, fees so far +0.01
-- -0.55  experiment unhedged_multi: ANT-SOL for 1.5h, fees so far +0.01
-- -0.69  experiment unhedged_multi: SOL-HYPE for 1.5h, fees so far +0.02
-- -0.95  experiment unhedged_multi: ZEC-SOL for 1.5h, fees so far +0.05
-- -2.19  experiment unhedged_park: ZEC-SOL for 1.5h, fees so far +0.11
-- -2.67  experiment trend_lp: ZEC-SOL for 1.5h, fees so far +0.13
-- -2.73  experiment unhedged: ZEC-SOL for 1.5h, fees so far +0.13
-- -6.18  fast farm (5 min): SOL-HYPE for 20.1h, fees so far +1.30
+- -0.12  operator attention (5 min): SOL-HYPE for 25.4h, fees so far +1.16
+- -0.44  experiment unhedged_multi: SOL-USDC for 2.0h, fees so far +0.01
+- -0.55  experiment unhedged_multi: ANT-SOL for 2.0h, fees so far +0.01
+- -0.69  experiment unhedged_multi: SOL-HYPE for 2.0h, fees so far +0.02
+- -0.95  experiment unhedged_multi: ZEC-SOL for 2.0h, fees so far +0.05
+- -2.19  experiment unhedged_park: ZEC-SOL for 2.0h, fees so far +0.11
+- -2.67  experiment trend_lp: ZEC-SOL for 2.0h, fees so far +0.13
+- -2.73  experiment unhedged: ZEC-SOL for 2.0h, fees so far +0.13
+- -6.18  fast farm (5 min): SOL-HYPE for 20.6h, fees so far +1.30
 
 ## Consistency by book (all days so far)
 
