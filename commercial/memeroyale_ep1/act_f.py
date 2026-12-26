@@ -478,6 +478,8 @@ class f12(Shot):
     def fx(s, c):
         E, f = X(), F()
         img = c.base()
+        l = img.max(2, keepdims=True)                          # the sky whips past: lower its highlights so it does not strobe
+        img = img * E.np.where(l > .50, (.50 + .42 * (l - .50)) / E.np.maximum(l, 1e-3), 1) * (1 - c.chars[..., None]) + img * c.chars[..., None]
         L, T = E.Layer(), E.Layer()
         f.ribbon(L, c, [path(c.n - 14 + i) - (0, .7, 0) for i in range(14)], .15, ('4aff8a', 'e0ffd8'))
         g = np.random.default_rng(21)
@@ -500,9 +502,9 @@ class f12(Shot):
                 R.append((at, c.n))
         for at, n in sorted(R, key=lambda q: -c.cam.z(q[0](q[1]))):
             p = at(n)
-            back = [at(n - 9 + k) for k in range(10)]
+            back = [q for q in (at(n - 7 + k) for k in range(8)) if c.cam.z(q) > 2.2]      # never a white sheet across the lens (flash limit)
             tgt = L if c.cam.z(p) > c.cam.z(path(c.n)) else T
-            f.ribbon(tgt, c, back, .24, ('c8d8d0', 'f4fff0'))
+            f.ribbon(tgt, c, back, .13, ('4a9c8c', '9ad8bc'))
             f.candle3(tgt, c, p, at(n + .5) - at(n - .5), 1.5, .42)
         for i, (t, dx, dz) in enumerate(((20, 2.4, 1.0), (33, -2.6, -1.2), (47, 2.0, -1.6), (60, -2.2, 1.6))):
             k = c.n - t
@@ -667,11 +669,11 @@ class f17(Shot):
 
     def cast(s):
         hd = [('LeftArm', (.55, -.70, .20)), ('RightArm', (-.55, -.70, .20)), ('LeftForeArm', (.10, -.60, .80)), ('RightForeArm', (-.10, -.60, .80))]
-        return [P('whale', (0, 0, -215), lambda n: 180 + 5 * math.sin(n * 1.3), scale=205, id=1, sp=.4, aims=hd, turn=lambda n: {'Head': (-6, 0, 7 * math.sin(n * 1.2))})]
+        return [P('whale', (0, 0, -215), lambda n: 180 + 4 * math.sin(n * .55), scale=205, id=1, sp=.4, aims=hd, turn=lambda n: {'Head': (-6, 0, 7 * math.sin(n * .6))})]
 
     def fx(s, c):
         E = X()
-        img = c.behind(None, E.V.speedbg(c, [(0, '0e4a48'), (1, '4ad88a')], ['ffffff', 'b8ffb0'], 90, 30))
+        img = c.behind(None, E.V.speedbg(c, [(0, '1a6458'), (1, '4ad88a')], ['5cc89a', '86e0a8'], 90, 26))
         img = c.eyeglow(img, 'whale', 'ff6040', 1.6)
         L = E.Layer()
         g = np.random.default_rng(3)

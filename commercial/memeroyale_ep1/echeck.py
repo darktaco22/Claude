@@ -1,4 +1,4 @@
-"""python3 echeck.py : over the finished clips, in film order: frame counts, blank frames, flashes by area (WCAG 2.3.1, 11 % of the picture, 3 a second), and frozen stretches."""
+"""python3 echeck.py [SHOT,SHOT] : over the finished clips, in film order: frame counts, blank frames, flashes by area (WCAG 2.3.1, 11 % of the picture, 3 a second), and frozen stretches."""
 import os
 import sys
 from multiprocessing import Pool
@@ -8,6 +8,7 @@ import numpy as np
 import core
 E = os.environ.get('EP', '/root/ep1') + '/clips/'
 core.load()
+ORDER = sys.argv[1].split(',') if len(sys.argv) > 1 else core.ORDER       # some shots only, joined as if cut together
 
 
 def load(s):
@@ -21,13 +22,13 @@ def load(s):
 
 if __name__ == '__main__':
     with Pool(4) as p:
-        R = dict(p.map(load, core.ORDER, chunksize=1))
-    bad = {s: (len(R[s]), core.SHOTS[s].n) for s in core.ORDER if len(R[s]) != core.SHOTS[s].n}
+        R = dict(p.map(load, ORDER, chunksize=1))
+    bad = {s: (len(R[s]), core.SHOTS[s].n) for s in ORDER if len(R[s]) != core.SHOTS[s].n}
     print('clips with a wrong length:', bad)
     if any(a == 0 for a, _ in bad.values()):
         sys.exit(1)
-    A = np.concatenate([R[s] for s in core.ORDER])
-    nm = [f'{s}:{i}' for s in core.ORDER for i in range(len(R[s]))]
+    A = np.concatenate([R[s] for s in ORDER])
+    nm = [f'{s}:{i}' for s in ORDER for i in range(len(R[s]))]
     print('frames', len(A), round(len(A) / 24, 2), 's')
     lin = np.where(A <= .04045, A / 12.92, ((A + .055) / 1.055) ** 2.4)
     Y = lin @ np.array([.0722, .7152, .2126], np.float32)
