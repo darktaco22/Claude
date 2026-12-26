@@ -211,7 +211,7 @@ class k01(Card):
     size, subj, set, SIDE, SETSHADOW = 'WS', 'stall', 'stall', 1, False
     look = dict(sun=(330, 40))
     TEXT = (('BASED ON THE GAME', 'MEME ROYALE'), ('EPISODE ONE', 'THE RED CANDLE'), ('RAMEN', 'KET'))
-    CAM = [(0, (-.9, 2.2, 1.75), (-.05, -.65, 1.12), 28, 0), (1, (-.75, 2.15, 1.75), (.08, -.65, 1.12), 28, 0, 'lin')]
+    CAM = [(0, (-1.25, 2.2, 1.75), (-.50, -.65, 1.14), 24, 0), (1, (-1.12, 2.15, 1.75), (-.42, -.65, 1.14), 24, 0, 'lin')]
 
     def cast(s):
         g = lambda u, x, **k: A.guest(u, x, **k)

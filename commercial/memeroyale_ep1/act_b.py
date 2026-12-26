@@ -443,18 +443,18 @@ class b13(Shot):
             E.focus(L.c, x, y, c.slow, 'ffffff', 60, 620, 200, a=.6 * (1 - k / 16))
         g = E.V.pop(c.n, H + 1)
         if g:
-            E.big(L, 'ドドドド', 960, 175, 230 * g, 'fff3cf', out2='6a4ac8', rot=-3)
+            E.big(L, 'ドドドド', 1240, 130, 170 * min(g, 1.3), 'fff3cf', out2='6a4ac8', rot=-3)
         c.shake(6 if k < 0 else 14 * math.exp(-k / 9) + 3)
         return c.finish(E.over(img, L))
 
 
 class _split(Shot):
-    size, subj, rate, light = 'CU', 'trio', 2, 'flat'
+    size, subj, rate, light, turn = 'CU', 'trio', 2, 'flat', None
     set = None
     bars = .75
 
     def cast(s):
-        return [P(s.uid, (0, 0, 0), 0, clip=s.clip, ph=s.ph, sp=1.1)]
+        return [P(s.uid, (0, 0, 0), 0, clip=s.clip, ph=s.ph, sp=1.1, turn=s.turn)]
 
 
 @shot
@@ -492,7 +492,8 @@ class b14(_split):
 
 @plate('b14')
 class b14b(_split):
-    uid, clip, ph, look = 'floki', 'attack2', 7, dict(sun=(20, 36))
+    uid, clip, ph, look = 'floki', 'attack2', staticmethod(lambda n: 7 + 1.1 * min(n, 16)), dict(sun=(20, 36))
+    turn = dict(Head=(-34, 0, 0), Spine2=(-8, 0, 0))
     CAM = [(0, (.2, 2.0, .75), (0, 0, 1.05), 36, 5), (1, (.18, 1.85, .75), (0, 0, 1.07), 36, 5, 'lin')]
 
 

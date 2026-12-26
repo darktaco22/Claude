@@ -509,7 +509,7 @@ class c15(Duel):
     """Right in front of him. Very low. Smiling."""
     bars, size, subj, rate = .5, 'MCU', 'both', 2
     look = dict(sun=(200, 34), rim=('8dff9a', 90, 8))
-    CAM = [(0, (-1.35, -1.75, .42), (.12, 0, 1.0), 24, 11), (1, (-1.25, -1.6, .40), (.12, 0, 1.02), 24, 11, 'lin')]
+    CAM = [(0, (.62, -1.75, .34), (-.16, 0, .84), 25, 9), (1, (.56, -1.55, .32), (-.18, 0, .84), 25, 9, 'lin')]
     SHEET = dict(pepe=[(0, 'dash', (-1.2, 0, 0), dict(face='angry')), (5, 'upwind_m', (-.44, 0, 0), dict(face='smile'), 'out'), (21, 'upwind_m', (-.42, 0, 0), dict(face='smile'))], troll=[(0, 'cool', (.42, 0, 0)), (7, 'shocked', (.46, 0, 0), {}, 'out'), (21, 'shocked', (.48, 0, 0))])
 
     def fx(s, c):

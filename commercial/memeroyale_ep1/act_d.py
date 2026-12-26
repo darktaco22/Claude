@@ -313,7 +313,7 @@ class d10(Shot):
     bars, size, subj, light, rate = 1.75, 'MS', 'apu+pepe', 'ash', 2
     look = dict(sun=(120, 34))
     setk = dict(rubble=1.6)
-    CAM = [(0, (2.0, -1.55, 1.75), (-.15, -.1, .30), 34, 0), (1, (1.75, -1.35, 1.55), (-.22, -.05, .34), 35, 0, 'lin')]
+    CAM = [(0, (2.15, -1.35, 1.85), (-.12, -.52, .30), 30, 0), (1, (1.98, -1.22, 1.70), (-.14, -.50, .32), 31, 0, 'lin')]
 
     def cast(s):
         kn = [('LeftUpLeg', (.18, -.55, -.80)), ('RightUpLeg', (-.18, -.55, -.80)), ('LeftLeg', (.05, .92, -.35)), ('RightLeg', (-.05, .92, -.35))]
@@ -329,7 +329,7 @@ class d10(Shot):
         k = c.n - 6
         if 0 <= k < 60:
             z = E.V.pop(c.n, 6)
-            E.text(L.c, '-99%', 1480, 330 - k * .8, 170 * z, 'ff5a5a', out='17131f', ow=20, out2='fff4dc', ow2=36, a=min(1, (60 - k) / 14), skew=.1)
+            E.text(L.c, '-99%', 1640, 330 - k * .8, 170 * z, 'ff5a5a', out='17131f', ow=20, out2='fff4dc', ow2=36, a=min(1, (60 - k) / 14), skew=.1)
         return E.over(img, L)
 
 

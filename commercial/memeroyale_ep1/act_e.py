@@ -35,7 +35,7 @@ def GK(name):
         flick0=dict(aims=a(R, (-.05, -.90, -.10), (.55, -.70, .30)) + a(L, (.36, .04, -.93), (.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (4, 0, -26), 'Head': (0, 0, 20)}, big={'RightHand': 1.25}),
         flick1=dict(aims=a(R, (-.72, -.30, .62), (-.45, -.10, .88)) + a(L, (.36, .04, -.93), (.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (-6, 0, 24), 'Head': (-4, 0, -18)}, big={'RightHand': 1.25}),
         down=dict(aims=down + poses.STAND, turn={'Head': (20, 0, 0), 'Spine': (4, 0, 0)}),
-        offer=dict(aims=a(R, (-.20, -.72, -.62), (.02, -.86, -.50), (.0, -.92, -.38)) + a(L, (.34, .02, -.94), (.20, -.18, -.96)) + poses.STAND, turn={'Head': (18, 0, 0), 'Spine': (16, 0, 0)}, big={'RightHand': 1.2}),
+        offer=dict(aims=a(R, (-.20, -.66, -.72), (.02, -.78, -.62), (.0, -.86, -.50)) + a(L, (.34, .02, -.94), (.20, -.18, -.96)) + poses.STAND, turn={'Head': (18, 0, 0), 'Spine': (16, 0, 0)}, big={'RightHand': 1.2}),
     )[name]
     return dict(clip='idle', ph=20, **q)
 
@@ -59,7 +59,10 @@ class e01(Shot):
         m = (e[0] + e[1]) / 2 + (0, .30 * np.linalg.norm(e[1] - e[0]))
         u = E.acc((c.n - 3) / 28, 1.7)
         L = E.Layer()
-        f.beam(L, m, m + (np.array([960, 1900]) - m) * min(1, .1 + u * 1.6), 50, 60 + 2600 * u, seed=c.seed)
+        q = m + (np.array([960, 1900]) - m) * min(1, .1 + u * 1.6)
+        f.beam(L, m, q, 50, 60 + 2600 * u, seed=c.seed)
+        if q[1] < 1500:                                        # its head: a ball of fire, not a cut end
+            f.blast(L, q[0], q[1], 50 + 1500 * u, c.seed, ('d01c2c', 'ff5a30', 'ffc060', 'fffbe8'))
         E.focus(L.c, 960, 560, c.slow, 'ff5a30', 60, 700, 200, a=.6)
         img = c.glow(E.over(img, L), (960, 600), 300 + 1300 * u, 'ff5028', .75, False)
         c.shake(5 + 16 * u)
@@ -297,10 +300,10 @@ class e09(Shot):
         C_ = s.CLASP
         si = [('LeftUpLeg', (.25, -.96, .05)), ('RightUpLeg', (-.25, -.96, .10)), ('LeftLeg', (.05, -.85, -.50)), ('RightLeg', (-.05, -.70, -.70))]
         a = dict(clip='idle', ph=0, aims=[('LeftArm', (.55, .62, -.55)), ('RightArm', (-.55, .62, -.55)), ('LeftForeArm', (.10, .20, -.97)), ('RightForeArm', (-.10, .20, -.97))] + si, turn={'Head': (-24, 0, 0)}, hips=(0, 0, -.42))
-        b = dict(clip='idle', ph=0, aims=[('LeftArm', (.55, .62, -.55)), ('LeftForeArm', (.10, .20, -.97)), ('RightArm', (-.02, -.86, .46)), ('RightForeArm', (.10, -.86, .50))] + si, turn={'Head': (-28, 0, 0), 'Spine1': (12, 0, 0)}, hips=(0, 0, -.26))
-        u = dict(clip='idle', ph=0, aims=poses.arm('Right', (-.05, -.90, .30), (.10, -.92, .36)) + poses.arm('Left', (.40, .10, -.91), (.18, -.20, -.96)) + poses.STAND, turn={'Head': (-14, 0, 0)}, hips=(0, 0, -.09))
+        b = dict(clip='idle', ph=0, aims=[('LeftArm', (.55, .62, -.55)), ('LeftForeArm', (.10, .20, -.97)), ('RightArm', (-.02, -.72, .70)), ('RightForeArm', (.06, -.74, .68))] + si, turn={'Head': (-28, 0, 0), 'Spine1': (12, 0, 0)}, hips=(0, 0, -.26))
+        u = dict(clip='idle', ph=0, aims=poses.arm('Right', (-.05, -.78, .60), (.08, -.82, .55)) + poses.arm('Left', (.40, .10, -.91), (.18, -.20, -.96)) + poses.STAND, turn={'Head': (-14, 0, 0)}, hips=(0, 0, -.09))
         return [P('giga', (0, 0, 0), 180, id=1, scale=G, face=lambda n: 'serious' if n < C_ else 'smirk', keys=[(0, GK('down')), (12, GK('offer'), 'io'), (C_, GK('offer')), (C_ + 10, dict(GK('offer'), turn={'Head': (12, 0, 0), 'Spine': (4, 0, 0)}), 'io')]),
-                P('pepe', (-.50, -1.40, 0), 0, id=2, face=lambda n: 'sad' if n < 14 else 'calm' if n < C_ + 4 else 'smile', keys=[(0, a), (14, a), (C_ - 2, b, 'io'), (C_ + 2, b), (C_ + 12, u, 'io'), (55, u)])]
+                P('pepe', lambda n: (-.50, mix(-1.40, -1.06, ease((n - 14) / 10)) + .10 * ease((n - C_ - 1) / 10), 0), 0, id=2, face=lambda n: 'sad' if n < 14 else 'calm' if n < C_ + 4 else 'smile', keys=[(0, a), (14, a), (C_ - 2, b, 'io'), (C_ + 2, b), (C_ + 12, u, 'io'), (55, u)])]
 
     def fx(s, c):
         E, f = X(), F()

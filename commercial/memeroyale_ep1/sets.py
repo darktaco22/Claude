@@ -153,13 +153,14 @@ def car(i, x, y, yaw, col, look):
     boxes(f'cl{i}', [P(sx * .6, -2.06, .34, .06, .56, .74) for sx in (-1, 1)], l)
 
 
-def street(E, look, great=True, rubble=0, cars=True, signs=True, poles=True):
+def street(E, look, great=True, rubble=0, cars=True, signs=True, poles=True, road=True):
     """A shopping street running north, 14 m of road, crossing at the origin, wires overhead."""
     lit = 23 if look in ('night', 'hope', 'red') else 22
-    plane('road', -7, 7, -100, 230, 0, mat('road', idm=20, tex='road'), 20, -10, 0)
-    plane('zebra', -7, 7, -2.2, 2.2, .012, mat('zebra', idm=20, tex='zebra'), 20, -10, 0)
-    walk = mat('walk', 'b0a8b8', 22)
-    boxes('walk', [(-9, 65, 4, 330, 0, .16), (9, 65, 4, 330, 0, .16)], walk)
+    if road:                                                  # off for aerial views: slivers of it between the roofs turn into ink dashes
+        plane('road', -7, 7, -100, 230, 0, mat('road', idm=20, tex='road'), 20, -10, 0)
+        plane('zebra', -7, 7, -2.2, 2.2, .012, mat('zebra', idm=20, tex='zebra'), 20, -10, 0)
+        walk = mat('walk', 'b0a8b8', 22)
+        boxes('walk', [(-9, 65, 4, 330, 0, .16), (9, 65, 4, 330, 0, .16)], walk)
     rng = np.random.default_rng(11)
     fac = [mat(f'fac{v}', idm=24, tex=f'fac_{look}_{v}') for v in range(4)]
     B, SH, RF = [[] for _ in range(4)], [], []

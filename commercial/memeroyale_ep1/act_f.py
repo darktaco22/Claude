@@ -560,7 +560,7 @@ class f13(Shot):
 class f14(Shot):
     """Every light in the city lets go of its window and goes up."""
     bars, size, subj, light, rate = 1.25, 'EWS', 'city', 'hope', 4
-    setk = dict(cars=False)
+    setk = dict(cars=False, poles=False, road=False, signs=False)
     CAM = [(0, (-70, -230, 90), (8, 60, 92), 22, -3), (1, (-60, -215, 70), (8, 60, 156), 22, 2, 'io')]
 
     def fx(s, c):
@@ -780,7 +780,7 @@ class f20(Shot):
 class f21d(Shot):
     """The same city a moment later: dawn."""
     light, rate = 'dawn', 4
-    setk = dict(cars=False, poles=False)
+    setk = dict(cars=False, poles=False, road=False, signs=False)
     CAM = [(0, (-70, -230, 92), (6, 60, 104), 22, 2), (1, (-74, -246, 98), (6, 60, 122), 22, 0, 'out2')]
 
 
@@ -788,7 +788,7 @@ class f21d(Shot):
 class f21(Shot):
     """Green, all the way up. And the sky opens."""
     bars, size, subj, light, rate = 2.0, 'EWS', 'city', 'hope', 4
-    setk = dict(cars=False, poles=False)
+    setk = dict(cars=False, poles=False, road=False, signs=False)
     CAM = f21d.CAM
 
     def fx(s, c):
