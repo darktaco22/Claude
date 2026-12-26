@@ -168,3 +168,48 @@ def inklines(img, h='ffffff', bg='05060a', k=1.0):
         e = np.maximum(e, np.hypot(gx, gy))
     e = np.clip((e - .16) * 3.4 * k, 0, 1)[..., None]
     return hexc(bg) * (1 - e) + hexc(h) * e
+
+
+def candle3(L, c, p, d, ln, w, cols=('ff4a48', 'b81430', 'ffb0a0'), wick=.5, a=1.0):
+    """A trading candle as a solid bar at world point p along d (length ln, width w in metres): lit face, shaded side, wicks."""
+    p, d = np.array(p, float), np.array(d, float)
+    d = d / np.linalg.norm(d)
+    e = [p - d * ln * (.5 + wick), p - d * ln / 2, p + d * ln / 2, p + d * ln * (.5 + wick)]
+    if min(c.cam.z(q) for q in e) < .25:
+        return
+    s = [np.array(c.cam(q)) for q in e]
+    n = s[2] - s[1]
+    k = np.linalg.norm(n)
+    if k < 1e-3:
+        n, k = np.array([0, 1.0]), 1.0
+    n = np.array([-n[1], n[0]]) / k
+    r = [w / 2 * c.cam.scale(q) for q in e]
+    if max(r) < .8:
+        return
+    q = lambda a_, b_, f: [s[a_] + n * r[a_] * f, s[b_] + n * r[b_] * f, s[b_] - n * r[b_] * f, s[a_] - n * r[a_] * f]
+    lw = max(1.5, min(9, max(r) * .16))
+    L.c.drawPath(poly(q(0, 3, .14)), stroke(INK, lw, a))
+    L.c.drawPath(poly(q(0, 3, .14)), fill(cols[2], a))
+    L.c.drawPath(poly(q(1, 2, 1)), stroke(INK, lw * 1.6, a))
+    L.c.drawPath(poly(q(1, 2, 1)), fill(cols[0], a))
+    L.c.drawPath(poly([s[1] + n * r[1] * .25, s[2] + n * r[2] * .25, s[2] + n * r[2], s[1] + n * r[1]]), fill(cols[1], a))
+    L.c.drawPath(poly([s[1] - n * r[1] * .98, s[2] - n * r[2] * .98, s[2] - n * r[2] * .74, s[1] - n * r[1] * .74]), fill(cols[2], a))
+
+
+GREEN = ('4aff8a', '14a050', 'e0ffd8')
+
+
+def ribbon(L, c, pts, w, cols):
+    """A smoke or light trail through world points, thin at its old end (pts[0])."""
+    s = [(np.array(c.cam(p)), c.cam.scale(p)) for p in pts if c.cam.z(p) > .2]
+    if len(s) < 3:
+        return
+    P, Q = [], []
+    for i, (q, z) in enumerate(s):
+        a, b = s[max(0, i - 1)][0], s[min(len(s) - 1, i + 1)][0]
+        n = np.array([-(b - a)[1], (b - a)[0]]) / (np.linalg.norm(b - a) + 1e-6)
+        k = w * min(z, 900) * (i / (len(s) - 1)) ** .7
+        P.append(q + n * k)
+        Q.append(q - n * k)
+    for f, h in zip((1.0, .55), cols):
+        L.c.drawPath(poly([q + (p - q) * (.5 + f / 2) for p, q in zip(P, Q)] + [q + (p - q) * (.5 - f / 2) for p, q in zip(P, Q)][::-1]), fill(h))

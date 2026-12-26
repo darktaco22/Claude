@@ -30,7 +30,7 @@ def f(a):
 
 if __name__ == '__main__':
     core.load()
-    J = [(s, d) for s in sys.argv[4].split(',') if s not in core.EXTRA for d in core.stills(s, int(sys.argv[3]))]
+    J = [(s, d) for s in sys.argv[4].split(',') if s not in core.EXTRA for d in ([int((i + .6) / int(sys.argv[3]) * core.make(s).n) for i in range(int(sys.argv[3]))] if core.SHOTS[s].rate == 999 else core.stills(s, int(sys.argv[3])))]
     with Pool(4) as p:
         o = p.map(f, J, chunksize=1)
     c = int(sys.argv[2])

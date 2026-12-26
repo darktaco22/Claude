@@ -334,6 +334,25 @@ def moon(E, look):
     mesh('moon', v, f, [(0, 0)] * (4 * len(f)), mat('moon', 'c8ccd8', 21))
 
 
+def air(E, look, dz=-150, great=True):
+    """High over the city: only the skyline, far below."""
+    skyline(look, dz, great, near=60, clear=11 if great else 0)
+
+
+SLOPE = .55                                                   # the fallen tower: metres up a metre along
+
+
+def tower(E, look, dz=-60):
+    """A tower that fell against its neighbour: its window side is the road up."""
+    skyline(look, dz)
+    v = [(x, y, y * SLOPE + z) for y in (-70, 34) for x, z in ((-6, 0), (6, 0), (6, -13), (-6, -13))]
+    f = [(0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7), (4, 5, 6, 7)]
+    L = 104 * math.hypot(1, SLOPE) / 24
+    uv = [(0, 0), (.5, 0), (.5, L), (0, L)] + [(0, 0), (.5, 0), (.5, L), (0, L)] * 2 + [(.004, .004)] * 4
+    mesh('fallen', v, f, uv, mat('fallen', idm=24, tex=f'fac_{look}_1'))
+    boxes('fallrim', [(sx * 6, 0, .1, .1, 0, .1) for sx in (-1, 1)], mat('fallrim', '2a2440', 22, grain=False))
+
+
 def build(E, name, look, **k):
     if name:
         globals()[name](E, look, **k)
