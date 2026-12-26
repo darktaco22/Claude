@@ -43,3 +43,6 @@ if __name__ == '__main__':
         x = ar[max(0, a - 12):max(1, min(len(ar), b - 12))]
         if len(x) and x.max() > .05:
             print('  ', n, a, b, 'area %.0f %%' % (x.max() * 100))
+    if '-v' in sys.argv:                                     # share of the picture that swings at each frame
+        for n, (a, b) in shots.SPAN.items():
+            print('  ', n, ' '.join('%d' % (100 * ev[i].mean()) for i in range(a, b)))

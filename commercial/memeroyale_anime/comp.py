@@ -40,6 +40,7 @@ class C:
         s.d = s.S.hold(n)
         s.t = n // 2                                         # effects clock: twos
         s.seed = s.S.f0 * 7 + s.t
+        s.slow = s.S.f0 * 7 + n // 4                         # speed lines on fours: on twos they strobe (check.py)
         s.J, s.rgb, s.a, s.m = s.load(s.d)
         s.cam = X.Cam(s.J)
         s.dx = s.dy = s.rot = 0.0
@@ -89,7 +90,7 @@ def impact(c, cx, cy, img=None, hot='ffffff', seed=0, bg='0c0a14'):
     """The impact frame: ink-black field, white wedges into the hit, the fighters as bare white shapes with their ink."""
     L = Layer()
     L.c.clear(X.col(bg))
-    focus(L.c, cx, cy, 77 + seed + c.n, h=hot, n=64, r0=250, jitter=260, width=2.0)
+    focus(L.c, cx, cy, 77 + seed, h=hot, n=64, r0=250, jitter=260, width=2.0)
     out = over(np.zeros((H, W, 3), np.float32), L)
     lum = c.rgb @ np.array([.3, .59, .11], np.float32)
     ch = np.where(lum > .33, 1.0, 0.0).astype(np.float32)
@@ -99,7 +100,7 @@ def impact(c, cx, cy, img=None, hot='ffffff', seed=0, bg='0c0a14'):
     out = out * (1 - edge) + hexc(bg) * edge
     out = out * (1 - m) + (ch * hexc('fffdf5') + (1 - ch) * hexc(bg)) * m
     L = Layer()
-    X.burst(L.c, cx, cy, 210, 5 + seed + c.n, cols=('0c0a14', hot, 'ffffff'), n=11)
+    X.burst(L.c, cx, cy, 210, 5 + seed, cols=('0c0a14', hot, 'ffffff'), n=11)
     return over(out, L, None)
 
 
@@ -182,7 +183,7 @@ def ghost(c, img, layer, matte, dx, dy, tint, a):
 def speedbg(c, cols, streak, ang=0.0, n=70, thick=(3, 34)):
     img = grad(cols)
     L = Layer()
-    X.streaks(L.c, c.seed, streak, n=n, ang=ang, thick=thick)
+    X.streaks(L.c, c.slow, streak, n=n, ang=ang, thick=thick)
     return over(img, L)
 
 
@@ -222,7 +223,7 @@ def est(c):
 def peyes(c):
     img = c.base()
     L = Layer()
-    focus(L.c, W / 2, H * .5, c.seed, n=70, r0=880, jitter=150, a=.92, ry=.55)
+    focus(L.c, W / 2, H * .5, c.slow, n=70, r0=880, jitter=150, a=.92, ry=.55)
     img = over(img, L)
     if 9 <= c.n < 15:                                        # a glint on the eye
         G = Layer()
@@ -238,7 +239,7 @@ def gjaw(c):
     img = c.base()
     L = Layer()
     if c.n < 7:
-        focus(L.c, W * .55, H * .5, c.seed, n=60, r0=900, jitter=150, a=.85, ry=.6)
+        focus(L.c, W * .55, H * .5, c.slow, n=60, r0=900, jitter=150, a=.85, ry=.6)
     if 8 <= c.n < 15:
         x, y = c.px('giga', 'Head')
         s = c.cam.scale(c.j('giga', 'Head'))
@@ -261,7 +262,7 @@ def dashP(c):
     for i, a in ((3, .25), (2, .4), (1, .55)):
         img = ghost(c, img, c.rgb, c.m[..., 0], -110 * i, 14 * i, '8cf0a0', a)
     L = Layer()
-    X.streaks(L.c, c.seed + 5, ['ffffff'], n=9, ang=-5, thick=(3, 9), length=(700, 1800))
+    X.streaks(L.c, c.slow + 5, ['ffffff'], n=9, ang=-5, thick=(3, 9), length=(700, 1800))
     c.shake(7)
     return c.finish(over(img, L), .35)
 
@@ -270,7 +271,7 @@ def dashG(c):
     img = grad([(0, 'f4f1ea'), (1, 'd8d4de')])
     L = Layer()
     x, y = c.px('giga', 'Spine1')
-    focus(L.c, x, y, c.seed, n=120, r0=360, jitter=260, width=1.25)
+    focus(L.c, x, y, c.slow, n=120, r0=360, jitter=260, width=1.25)
     img = over(img, L)
     img = c.rgb + (1 - c.a) * img
     F = Layer()
@@ -301,7 +302,7 @@ def leap(c):
     L = Layer()
     xs, ys = c.px('pepe', 'Spine1')
     xg, yg = c.px('giga', 'Spine1')
-    focus(L.c, W / 2, H * .42, c.seed, h='fff0d8', n=80, r0=640, jitter=200, a=.8)
+    focus(L.c, W / 2, H * .42, c.slow, h='fff0d8', n=80, r0=640, jitter=200, a=.5)
     trail(c, L, 'pepe', 'Spine1', (-5.6, 0, .15), .34, ('1f9a4c', '58e070', 'e8ffd8'))
     trail(c, L, 'giga', 'Spine1', (5.6, 0, .1), .30, ('8a86a8', 'd8d8e4', 'ffffff'))
     img = over(img, L, c.chars)
@@ -318,14 +319,14 @@ def clash(c):
     if c.d == 0:
         x, y = (p + g) / 2
         if c.n < 3:
-            c.shake(26)
+            c.zoom = 1.0
             return c.finish(impact(c, x, y, hot='ffffff'), .2)
         img = c.base()
         k = c.n - 3
         dark = .42 * max(0, 1 - k / 13)
         img = img * (1 - dark * (1 - c.chars[..., None])) + hexc('3a1a6a') * dark * (1 - c.chars[..., None])
         B = Layer()
-        focus(B.c, x, y, c.seed, h='fff3cf', n=60, r0=330 + k * 14, jitter=260, a=.9)
+        focus(B.c, x, y, c.slow, h='fff3cf', n=60, r0=330 + k * 14, jitter=260, a=.5)
         for i, h in enumerate(('58e070', 'ffffff', 'ffd060')):
             ring(B.c, x, y, 130 + (k + 2 * i) * 62 - i * 90, 26 - k, h, 1, .92, i) if k < 14 and 130 + (k + 2 * i) * 62 - i * 90 > 0 else None
         img = over(img, B, c.chars)
@@ -339,7 +340,7 @@ def clash(c):
         X.sparks(F.c, x, y, 5, (k % 14) / 14, n=26, r=760, w=13)
         fx, fy = c.cam((0, 0, 0))
         debris(F, 9, fx, fy + 60, .06 + k * .035, n=20, spread=820, up=520)
-        c.shake(18 * max(.25, 1 - k / 16))
+        c.shake(12 * max(.25, 1 - k / 16))
         c.zoom = 1 + .008 * (k // 2)
         return c.finish(over(img, F), .5)
     img = c.base()
@@ -397,13 +398,13 @@ def rush(c):
     big = c.d == 27
     bg = grad([(0, '7a1f5a'), (.5, 'e8556a'), (1, '7a1f5a')])
     B = Layer()
-    focus(B.c, x - 60, y, c.seed, h='ffd9a0', n=110, r0=280, jitter=320, width=1.1, a=.9)
+    focus(B.c, x - 60, y, c.S.f0 + c.n // 6, h='ffa98a', n=110, r0=280, jitter=320, width=1.1, a=.62)
     bg = over(bg, B)
     img = c.rgb + (1 - c.a) * c.base() * 0 + (1 - c.chars[..., None]) * 0
     keep = c.chars[..., None]
     img = c.rgb * keep + bg * (1 - keep)
     F = Layer()
-    g = np.random.default_rng(c.S.f0 + c.n)                     # drawn fists change every frame
+    g = np.random.default_rng(c.S.f0 + c.t)                     # drawn fists on twos, hit sparks on fours
     if not big:
         for i in range(9):
             ty, tx = y + g.uniform(-.24, .50) * s, x - g.uniform(.02, .22) * s
@@ -411,17 +412,18 @@ def rush(c):
             r = g.uniform(.060, .100) * s
             swoosh(F, (sx, sy), (tx, ty), r * .95, g.uniform(-.08, .08), '3f8f3a', '9be87a', c.seed + i)
             fist(F, tx, ty, r * 1.12, g)
+        g = np.random.default_rng(c.S.f0 + 500 + c.n // 4)
         for i in range(3):
             tx, ty = x - g.uniform(-.05, .16) * s, y + g.uniform(-.20, .5) * s
-            X.burst(F.c, tx, ty, g.uniform(.10, .24) * s, int(g.integers(999)), cols=('e8433f', 'ffc93c', 'ffffff'), n=9)
-        c.shake(13)
+            X.burst(F.c, tx, ty, g.uniform(.09, .20) * s, int(g.integers(999)), cols=('e8433f', 'ffc93c', 'ffffff'), n=9)
+        c.shake(9)
     else:
         k = c.n - 27
         hx, hy = c.px('pepe', 'RightHand')
-        X.burst(F.c, hx + 30, hy + 70, 235 - k * 14, c.seed, n=14)
+        X.burst(F.c, hx + 30, hy + 70, 235 - k * 14, c.slow, n=14)
         ring(F.c, hx + 30, hy, 260 + k * 110, 24 - k * 3, 'ffffff')
         X.sparks(F.c, hx, hy, 3, min(.95, .1 + k * .13), n=22, r=700, w=13)
-        c.shake(22 - 3 * k)
+        c.shake(12 - 2 * k)
         c.zoom = 1.05
     img = over(img, F)
     if not big and c.n >= 3:
@@ -440,7 +442,7 @@ def swing(c):
         x, y = c.px('giga', 'RightHand')
         dark = min(.55, c.n * .12)
         img = img * (1 - dark * (1 - c.m[..., 1:2])) + hexc('2a0f3a') * dark * (1 - c.m[..., 1:2])
-        focus(F.c, x, y, c.seed, h='ffffff', n=70, r0=330, jitter=260, a=.75)
+        focus(F.c, x, y, c.slow, h='ffffff', n=70, r0=330, jitter=260, a=.75)
         X.burst(F.c, x, y, 70 + 30 * (c.t % 2), c.seed, cols=('e8433f', 'ffc93c', 'ffffff'), n=8)
         c.zoom = 1 + .02 * c.t
         return c.finish(over(img, F, c.m[..., 1] * .0), .5)
@@ -459,7 +461,7 @@ def swing(c):
     F.c.drawPath(poly([(hx, hy - 4), (lx, hy + 60), (hx, hy + 16)]), fill('ffffff', max(0, 1 - k / 9)))
     img = over(img, F)
     G = Layer()
-    X.streaks(G.c, c.seed, ['ffffff', 'ffe0c0'], n=34, ang=4, y0=60, y1=700, thick=(3, 12), length=(500, 1700), a=max(0, .9 - k * .08))
+    X.streaks(G.c, c.slow, ['ffffff', 'ffe0c0'], n=34, ang=4, y0=60, y1=700, thick=(3, 12), length=(500, 1700), a=max(0, .9 - k * .08))
     img = over(img, G, c.chars)
     D = Layer()
     fx, fy = c.cam((-1.4, .3, 0))
@@ -493,7 +495,7 @@ def vanish(c):
     J0, l0, a0, m0 = c.load(0)
     if c.n < 3:
         F = Layer()
-        X.streaks(F.c, c.seed, ['c8ffb8', 'ffffff'], n=20, ang=0, y0=400, y1=1000, thick=(3, 9), length=(300, 900))
+        X.streaks(F.c, c.slow, ['c8ffb8', 'ffffff'], n=20, ang=0, y0=400, y1=1000, thick=(3, 9), length=(300, 900))
         return c.finish(over(img, F, c.chars), .4)
     if c.n < 6:
         only = l0 * m0[..., :1]
@@ -503,7 +505,7 @@ def vanish(c):
         return c.finish(over(img, T), .5)
     F = Layer()
     x, y = c.px('giga', 'Head', 1)
-    focus(F.c, x, y + 120, c.seed, n=70, r0=640, jitter=160, a=.8)
+    focus(F.c, x, y + 120, c.slow, n=70, r0=640, jitter=160, a=.8)
     img = over(img, F, c.chars)
     T = Layer()
     k = pop(c.n, 6)
@@ -516,7 +518,7 @@ def dive(c):
         img = c.base()
         x, y = c.px('pepe', 'Spine')
         B = Layer()
-        focus(B.c, x, y, c.seed, h='fff0d8', n=90, r0=300, jitter=300, a=.55)
+        focus(B.c, x, y, c.slow, h='fff0d8', n=90, r0=300, jitter=300, a=.55)
         img = over(img, B, c.chars)
         F = Layer()
         s = c.cam.scale(c.j('pepe', 'Spine'))
@@ -540,16 +542,16 @@ def dive(c):
         img = c.base()
         L = Layer()
         trail(c, L, 'pepe', 'Spine1', (-3.4, 0, 5.2), .55, ('1f9a4c', '58e070', 'ffffff'))
-        X.streaks(L.c, c.seed, ['ffffff'], n=30, ang=58, thick=(3, 14))
+        X.streaks(L.c, c.slow, ['ffffff'], n=30, ang=58, thick=(3, 14))
         return c.finish(over(img, L, c.chars), .5)
     if c.n < 14:
-        c.shake(30)
+        c.zoom = 1.0
         return c.finish(impact(c, x, y, hot='b8ff9a', seed=9), .2)
     k = c.n - 14
     img = c.base()
     B = Layer()
     trail(c, B, 'pepe', 'Spine1', (-3.4, 0, 5.2), .5 * max(.05, 1 - k / 9), ('1f9a4c', '58e070', 'e8ffd8')) if k < 8 else None
-    focus(B.c, x, y, c.seed, h='fff3cf', n=60, r0=380 + 20 * k, jitter=260, a=.85)
+    focus(B.c, x, y, c.slow, h='fff3cf', n=60, r0=380 + 20 * k, jitter=260, a=.85)
     for i, h in enumerate(('58e070', 'ffffff')):
         ring(B.c, x, y, 160 + k * 120 + i * 90, max(3, 28 - k * 3), h, 1, .85, i)
     img = over(img, B, c.chars)
@@ -583,12 +585,12 @@ def punch(c):
         x, y = c.px('giga', 'RightHand')
         dark = .2 + c.n * .09
         img = img * (1 - dark * (1 - c.m[..., 1:2])) + hexc('2a0f3a') * dark * (1 - c.m[..., 1:2])
-        focus(F.c, x, y, c.seed, h='ffffff', n=60, r0=260, jitter=300, a=.85)
+        focus(F.c, x, y, c.slow, h='ffffff', n=60, r0=260, jitter=300, a=.5)
         c.zoom = 1 + .015 * c.n
         return c.finish(over(img, F, c.m[..., 1]), .45)
     x, y = (np.array(c.px('giga', 'RightHand')) * .55 + np.array(c.px('giga', 'RightHand', 1)) * .45)
     if c.n < 8:
-        c.shake(34)
+        c.zoom = 1.0
         return c.finish(impact(c, x, y, hot='ffffff', seed=20), .2)
     if c.d == 5:
         k = c.n - 8
@@ -612,12 +614,12 @@ def punch(c):
         X.sparks(F.c, x, y, 4, min(.95, .1 + k * .1), n=22, r=620, w=12)
         fx, fy = c.cam((-.6, 0, 0))
         debris(F, 33, fx - 300, fy + 60, .08 + k * .05, n=18, spread=900, up=520)
-        c.shake(17)
+        c.shake(10)
         c.zoom = 1 + .012 * (k // 2)
         return c.finish(over(img, F), .45)
     k = c.n - 16
     B = Layer()
-    X.streaks(B.c, c.seed, ['ffffff', 'ffe0c0'], n=46, ang=-6, thick=(3, 16), length=(500, 1900), a=.9)
+    X.streaks(B.c, c.slow, ['ffffff', 'ffe0c0'], n=46, ang=-6, thick=(3, 16), length=(500, 1900), a=.5)
     img = over(img, B, c.chars)
     hx, hy = c.px('giga', 'RightHand')
     px, py = c.px('pepe', 'Spine')
@@ -637,7 +639,7 @@ def fly(c):
     img = c.base()
     B, F = Layer(), Layer()
     x, y = c.px('pepe', 'Spine')
-    focus(B.c, x, y, c.seed, h='fff0d8', n=100, r0=230, jitter=300, a=.8)
+    focus(B.c, x, y, c.slow, h='fff0d8', n=100, r0=230, jitter=300, a=.45)
     img = over(img, B, c.chars)
     ax, ay = c.cam((-.6, 0, 1.25))
     puffs = []
@@ -674,7 +676,7 @@ def slide(c):
     fx = c.cam((-2.6, 0, 0))
     for i in range(5):
         F.c.drawLine(x + 30, y - 22 + i * 12, fx[0] + 600, fx[1] + 60 + i * 16, stroke('fff0dc', 5 - .6 * i, fade))
-    X.streaks(F.c, c.seed, ['fff0d8'], n=26, ang=-6, thick=(3, 12), a=.8 * fade)
+    X.streaks(F.c, c.slow, ['fff0d8'], n=26, ang=-6, thick=(3, 12), a=.8 * fade)
     img = over(img, F, c.chars)
     smoke(G.c, X.dust(4, x + 170, y, 330, 105, min(1, .12 + c.n * .055), n=15, dirx=330))
     c.shake(8 * fade)
@@ -691,7 +693,7 @@ def draw(c):
         dk = min(.45, c.n * .06)
         img = img * (1 - dk * (1 - c.chars[..., None])) + hexc('1a2a5e') * dk * (1 - c.chars[..., None])
         if c.n >= 6:
-            focus(B.c, x, y, c.seed, h='ffe08a', n=46, r0=200, jitter=120, width=2.6, a=.75, ry=1)
+            focus(B.c, x, y, c.slow, h='ffe08a', n=46, r0=200, jitter=120, width=2.6, a=.75, ry=1)
             ring(B.c, x, y, 240 + 12 * (c.t % 2), 10, 'ffe9a0', .9)
         img = over(img, B, c.chars)
         if 6 <= c.n < 13:
@@ -711,7 +713,7 @@ def throw(c):
     B = Layer()
     ys, xs = np.nonzero(c.m[..., 2] > .5)
     x, y = (xs.mean(), ys.mean()) if len(xs) else (W / 2, H / 2)
-    focus(B.c, x, y, c.seed, h='fff3cf', n=90, r0=300, jitter=300, a=.9)
+    focus(B.c, x, y, c.slow, h='fff3cf', n=90, r0=300, jitter=300, a=.9)
     img = over(img, B)
     img = c.rgb + (1 - c.a) * img
     c.shake(9)
@@ -793,12 +795,12 @@ def charge(c):
     img = speedbg(c, [(0, 'ff7a9a'), (.5, 'ffd0c0'), (1, 'ff7a9a')], ['ffffff', 'e84a7a', 'ffb0c0'], n=6)
     B = Layer()
     x, y = c.px('moodeng', 'Head')
-    focus(B.c, x, y, c.seed, h='ffffff', n=110, r0=400, jitter=260, width=1.4)
+    focus(B.c, x, y, c.slow, h='ffffff', n=110, r0=400, jitter=260, width=1.4)
     img = c.rgb + (1 - c.a) * over(img, B)
     F = Layer()
     smoke(F.c, X.dust(c.t % 4 + 60, x - 60, H + 40, 1000, 170, .28 + .07 * (c.t % 3), n=16))
     sfx(F, 'ドドドド', 420, 250, 190, -9, h='ffffff', out2='e84a7a')
-    c.shake(17)
+    c.shake(10)
     return c.finish(over(img, F), .3)
 
 
@@ -810,7 +812,7 @@ def stop(c):
     x, y = c.px('giga', 'RightHand', 1)
     if k < 0:
         B = Layer()
-        X.streaks(B.c, c.seed, ['ffffff', 'ffd0c0'], n=34, thick=(3, 14), a=.85)
+        X.streaks(B.c, c.slow, ['ffffff', 'ffd0c0'], n=34, thick=(3, 14), a=.85)
         img = over(img, B, c.chars)
         fx, fy = c.px('moodeng', 'LeftFoot')
         smoke(F.c, X.dust(c.t % 4, fx - 200, fy + 30, 420, 110, .3 + .06 * (c.t % 3), n=13))
@@ -820,7 +822,7 @@ def stop(c):
         B = Layer()
         ring(B.c, x, y, 110 + k * 125, max(3, 22 - 2 * k), 'ffffff', 1, 1)
         if k < 6:
-            X.streaks(B.c, c.seed, ['ffffff'], n=22, thick=(3, 10), a=.8 * (1 - k / 6))
+            X.streaks(B.c, c.slow, ['ffffff'], n=22, thick=(3, 10), a=.8 * (1 - k / 6))
         img = over(img, B, c.chars)
         fx, fy = c.cam((shots.GIGA_X, 0, 0))
         smoke(F.c, X.dust(91, fx + 60, fy + 20, 380, 84, min(1, .15 + k * .075), n=13, dirx=300))
@@ -887,7 +889,7 @@ def aura(c):
     B = Layer()
     x, y = c.px('pepe', 'Spine')
     fx, fy = c.cam((shots.PEPE_X, 0, 0))
-    focus(B.c, x, y, c.seed, h='58e070', n=70, r0=380, jitter=300, a=.35 + .3 * u)
+    focus(B.c, x, y, c.slow, h='58e070', n=70, r0=380, jitter=300, a=.35 + .3 * u)
     img = over(img, B, c.chars)
     img = over(img, X.aura(c.m[..., 0], c.n // 2 * 2, 190 + 150 * u, 52 + 26 * u), c.chars)
     F = Layer()
@@ -911,8 +913,8 @@ def aura(c):
 def name(c):
     img = grad([(0, '04140c'), (.5, '0e5a34'), (1, '04140c')])
     B = Layer()
-    focus(B.c, W * .32, H * .55, c.seed, h='58e070', n=120, r0=320, jitter=260, a=.9)
-    focus(B.c, W * .32, H * .55, c.seed + 4, h='04140c', n=60, r0=420, jitter=260)
+    focus(B.c, W * .32, H * .55, c.slow, h='58e070', n=120, r0=320, jitter=260, a=.9)
+    focus(B.c, W * .32, H * .55, c.slow + 4, h='04140c', n=60, r0=420, jitter=260)
     img = c.rgb + (1 - c.a) * over(img, B)
     img = over(img, X.aura(c.m[..., 0], c.n + 90, 260, 60), c.chars)
     T = Layer()
@@ -953,7 +955,7 @@ def slam(c):
     if c.n < 4:
         x, y = c.px('pepe', 'LeftHand')
         img = dark(c, img, '061a2a', .6)
-        focus(B.c, x, y, c.seed, h='58e070', n=80, r0=300, jitter=260)
+        focus(B.c, x, y, c.slow, h='58e070', n=80, r0=300, jitter=260)
         img = over(img, B, c.chars)
         img = over(img, X.aura(c.m[..., 0], c.n, 260, 60), c.chars)
         return c.finish(img, .5)
@@ -980,7 +982,7 @@ def gcu(c):
     u = min(1, c.n / 12)
     img = dark(c, img, '061a2a', .35 + .2 * u)
     y = np.linspace(0, 1, H)[:, None, None]
-    fl = .75 + .25 * (c.t % 2)
+    fl = .88 + .12 * (c.n // 4 % 2)
     img = 1 - (1 - np.clip(img, 0, 1)) * (1 - np.clip((y - .35) / .65, 0, 1) ** 1.6 * u * fl * hexc('58ff7a')).astype(np.float32)
     F = Layer()
     floaters(F, 71, W / 2, H + 60, 1100, 1150, c.n, n=26, size=36)
@@ -1006,15 +1008,15 @@ def erupt(c):
         ring(F.c, x, y, .8 * s, 9, '58e070', 1, .25)
         return c.finish(over(img, F, c.chars), .6)
     if c.n < 7:
-        c.shake(38)
+        c.zoom = 1.0
         return c.finish(impact(c, x, y - 1.2 * s, hot='8cff8a', seed=40), .3)
     k = c.n - 7
     img = c.base()
     img = dark(c, img, '0a4a2a', max(.15, .6 - k * .02))
     ww = s * (.9 + 1.15 * (1 - .7 ** (k + 1)))
     B = Layer()
-    focus(B.c, x, y - 2 * s, c.seed, h='b8ff9a', n=90, r0=ww + 160, jitter=300, a=.8)
-    candle(B, x, -500, y + 10, ww * .62, c.t, 1, 0)
+    focus(B.c, x, y - 2 * s, c.slow, h='b8ff9a', n=90, r0=ww + 160, jitter=300, a=.45)
+    candle(B, x, -500, y + 10, ww * .62, c.n // 4, 1, 0)
     img = over(img, B, c.m[..., 0])
     gm = c.m[..., 1:2]                                       # Giga as a dark shape inside the white
     img = img * (1 - gm) + hexc('0e3a24') * gm
@@ -1028,7 +1030,7 @@ def erupt(c):
         X.bolt(F.c, (x + sd * ww * .6, yy), (x + sd * (ww + g.uniform(200, 520)), yy + g.uniform(-240, 240)), c.seed + i, w=12)
     debris(F, 81, x, y, .10 + k * .035, n=30, spread=1150, up=780, size=34)
     smoke(F.c, X.dust(82, x, y + 30, 900, 165, min(.75, .1 + k * .035), n=24), lit='e6ffd8', mid='8cc8a0', ink='1f4a3a')
-    c.shake(26 * max(.35, 1 - k / 26))
+    c.shake(13 * max(.35, 1 - k / 26))
     T = Layer()
     if k > 3:
         sfx(T, 'ドォォォン', 640, 350, 190, -8, h='ffffff', out2='2fae5a')
@@ -1046,7 +1048,7 @@ def far(c):
     img = img * (1 - .30 * u) + hexc('0a3a3a') * .30 * u
     img = 1 - (1 - np.clip(img, 0, 1)) * (1 - a * .55 * u * hexc('58ff7a'))
     B = Layer()
-    focus(B.c, x, (top + y) / 2, c.seed, h='d8ffb8', n=70, r0=560, jitter=260, a=.55)
+    focus(B.c, x, (top + y) / 2, c.slow, h='d8ffb8', n=70, r0=560, jitter=260, a=.55)
     # rings torn in the cloud deck
     for i in range(3):
         yy = top + (y - top) * (.12 + .27 * i)

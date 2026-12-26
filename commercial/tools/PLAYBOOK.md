@@ -551,3 +551,5 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Effects must not cover the reaction.** Keep sound lettering and bursts off the face that carries the joke.
 - **Cel smoke:** big circles look like marshmallows. A core with 7-13 smaller lobes, one outline and lit caps reads as drawn.
 - **Smoke at partial opacity over a character looks like glass.** Put it fully in front or fully behind.
+- **Speed lines strobe.** Redrawn on twos at full contrast they put 26 % of the picture over the flash limit. Hold them for fours, soften them where
+  they cover the whole frame, and never shake a black and white impact frame. `memeroyale_anime/check.py DIR -v` shows which frames swing.
