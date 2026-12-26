@@ -7626,3 +7626,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Books since midnight: short-term +6.48 (942.29), test account $1,078.22 with NIO open (+$78 on $500), long-term account -14.74 (985.57), unhedged -24.66, trend_lp -24.17, unhedged_multi -19.76, unhedged_park -19.77, multi farm
   -18.26, fast farm -14.14, operator -6.44, SOL allocator -3.45, trend book +3.84, bad-news shorts +2.79, hedged books and vault flat (lending).
 - GitHub's secret scanner refused the 07:01 push: a coin address in repeat_names.jsonl looked like a cloud key ID. Dropped the row from the unpushed commit (never use the bypass link).
+
+## 12-26 cycle 21:33 (21:35 written): the DexScreener boycott coins; segment rules unchanged
+- Sweep 09:33 to 21:33: 57 events, 83 names linked (FlyTrader +13,018%, VANCE +3,457%, UBERDRIVER +2,373%, GOT +2,186%, ELFP +1,927%), 66 coins logged missed (77 rows). Largest misses: a Freenet copy +5,733%, HATTIE +2,630%, UBI +2,407%, IQ276 +2,237%, mewzilla +1,666%, Dex +1,624%. (TAPP's '+383,717%, $2.8B' row is a bad price, not a runner.)
+- Cause with the most coins: 8 of 66 were rival or parody DexScreener sites, launched as traders boycotted its paid listings. The story was on X only ('Boycott dexscreener is becoming a massive movement'); Google News had nothing, so no feed carried it. Second: 'didi camel', an Instagram / TikTok joke, 4 copies in 75 minutes, all under $50k. The rest are single ideas.
+- Fix: 'DexScreener boycott wave' (CHANGELOG). Its bare name never counts, because many coin sites link to their DexScreener chart.
+- Segment rules: the four in use still qualify. Small caps now do slightly better on a 10% pullback (+0.7% vs -0.3% a signal, n=681), too small a gap to switch on; no segment clearly makes money.
+- Trades: NIO closed at its 12h limit, +$4.52 on the short-term account and +$35.36 on the test account (11 closed, 5 won, $1,034.93). Phases table unchanged.
+- Books since midnight (20:00): short-term +4.50 (940.31), long-term account -12.19 (988.12; -3.10 a day since the 12-23 reset), unhedged -17.30, trend_lp -28.89, fast farm -16.50, unhedged_park -13.86, unhedged_multi -13.52, multi farm -11.96, operator -8.80, SOL allocator -0.18, trend book +3.60, bad-news shorts +1.12, hedged books and vault flat (lending).

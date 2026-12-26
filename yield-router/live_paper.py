@@ -1061,7 +1061,18 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # cycle 12-26 09:33: trading bots run by the mapped brain of a fruit fly (FlyWire): Fly Market Making +2,835% to $170k (04:50), flytrader
                 # +1,720% (05:12) and FlyTrader +2,089% (05:33), all missed in 45 minutes, no topic. A plain 'fly' does not count.
                 'Fruit-fly brain trading wave': (re.compile(r'\bfly\s?wire\b|\bdrosophila\b|\bfruit[\s-]*fl(?:y|ies)\b|\bfly[\s-]*trader|\bfly\s+market\s*mak|@flymarketmaking\b', re.I),
-                 'Bots that trade or make markets on Solana with the mapped brain of a fruit fly, the FlyWire connectome (Fly Market Making, FlyTrader, Theseus Fly)')}
+                 'Bots that trade or make markets on Solana with the mapped brain of a fruit fly, the FlyWire connectome (Fly Market Making, FlyTrader, Theseus Fly)'),
+                # cycle 12-26 21:33: 'Boycott dexscreener is becoming a massive movement' (paid $300 listings): free rival chart sites and parodies launched
+                # their own coins. Dux +596% and Dexless +614% (10:22), DexData +323% to $294k, unpaiddex +617%, Dex +1,624% to $126k, Dexfreener x2 (+1,039%,
+                # +1,409%), ChudDex +299%, all missed in 6h, no topic. Of 978 profiles only these 8 match. Many coin sites link to DexScreener, so its bare
+                # name never counts; 'Dex' alone does not either.
+                'DexScreener boycott wave': (re.compile(r"\bboycott(?:s|ed|ing)?\s+(?:the\s+)?dex|\bdexless\b|\bdux\s?scre|\bdex\s?freener|\bunpaid\s?dex|\bchud\s?dex\b|"
+                                                        r"\bdexdata\b|@dexdotmarket\b|\bgets?\s+its\s+own\s+dex\b|\bno\s+more\s+paying\s+\$?300\b|\btoken\s+info\s+updates?\s+cost\s+\$0|"
+                                                        r"(?:\balternatives?\s+to|\breplac(?:e|es|ing)|\binstead\s+of|\bbetter\s+than|\bditch(?:ing)?|\bleav(?:e|ing)|"
+                                                        r"\bstop\s+(?:using|paying(?:\s+for)?))\s+dex\s?(?:screener|paid)\b|"
+                                                        r"\bdex\s?screener\s+(?:alternative|killer|competitor|replacement|(?:has|have)\s+done\s+nothing|is\s+(?:dead|over|a\s+scam))\b", re.I),
+                 'Traders boycott DexScreener over paid listings, and free rival chart sites and parodies launch their own coins (Dexless, DuxScrenr, DexData, '
+                 'unpaiddex, Dexfreener, ChudDex)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
