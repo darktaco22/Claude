@@ -203,6 +203,10 @@ def video(fighters, t1, cam):
 
 def main():
     mod = load_fight(FIGHT)
+    if hasattr(mod, 'posed'):                                    # hand-posed anime fight: held drawings, its own checks
+        import posed
+        posed.run(mod.posed(), OUT, PASSES, stage, render_sheet)
+        return
     log = []
     for k in range(1, PASSES + 1):
         reset_engine()

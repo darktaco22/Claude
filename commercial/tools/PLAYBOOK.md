@@ -537,3 +537,17 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   said 0 flashes. `memeroyale_song/video/flash_check.py small.npy 9x16` (160x90 grey frames) finds it; `finish.py` `deflicker()` fixes it.
 - **Join sections picture-only, then add the song.** Sections with their own audio start the joined file ~21 ms late, and a
   re-encode then repeats frame 1, putting every cut one frame off the beat. Count decoded frames before sending.
+
+## Lessons from the anime test (Pepe vs Giga Chad, 2026-12-26)
+
+- **Anime timing is a count, not a frame rate.** Keep the file at 24 fps and hold drawings: threes for calm, twos for action, one frame for the
+  strike, 6-12 frames for the hit. Never interpolate between poses. 684 frames needed only about 240 renders.
+- **Run three clocks.** Characters on their X-sheet, effects on twos, camera shake on ones. Holding everything together looks like a slow computer.
+- **Step the 3D camera with the drawing.** A smooth camera round held poses gives away the 3D.
+- **Hand-pose anime fights.** Motion capture looked timid. Poses written as limb directions, with a stretched forearm (1.3-1.6x) and a
+  big fist (1.5x), read at once. `memetrix3/posed.py` reviews them (qa.py's pop and slide checks do not apply to held drawings).
+- **"Nearest face normal" lies about inside and outside on open cloth.** Confirm with ray parity (`posed.inside`), or a correct pose fails forever.
+- **Impact frame:** 3 frames of black field, white wedges, the fighters reduced to two tones, then the hold with rings, sparks and debris.
+- **Effects must not cover the reaction.** Keep sound lettering and bursts off the face that carries the joke.
+- **Cel smoke:** big circles look like marshmallows. A core with 7-13 smaller lobes, one outline and lit caps reads as drawn.
+- **Smoke at partial opacity over a character looks like glass.** Put it fully in front or fully behind.

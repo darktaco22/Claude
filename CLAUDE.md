@@ -46,6 +46,9 @@ Zach music video "Dead Man Rollin'" (2005 Houston, Suno track): state and plan a
 Zach music video "Wireless Drip" (16:9, stone relic / gold hour / black and white / orbit): state and plan are in
 `commercial/zach/wireless/video/HANDOFF.md`.
 
+Meme Royale anime test "Pepe vs Giga Chad" (28.5 s, cel-shaded, held drawings): how it works and how to re-render are in
+`commercial/memeroyale_anime/HANDOFF.md`.
+
 "Meme Royale" music video (16:9, black and white, the game's memes): state and plan are in
 `commercial/memeroyale_song/video/HANDOFF.md`.
 
@@ -61,6 +64,7 @@ Each pass solves the choreography (`choreo.solve`), checks every frame (`qa.chec
 knees, foot sliding, skinned-mesh overlap, strike contact), renders the worst frames from three angles, and turns
 knobs (`choreo.TUNE`) for the next pass. Read `review.md` and look at every `pass*_worst.jpg` before reporting; after
 the user sees a result, run the review again on whatever they flagged. Choreography lives in `fights/*.py` (build()).
+Hand-posed anime fights (held drawings) provide `posed()` instead; the same command then runs `memetrix3/posed.py`.
 
 ## Episode 3 autopilot
 
