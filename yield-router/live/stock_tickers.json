@@ -235,6 +235,10 @@
 "eos energy enterprises",
 0
 ],
+"EPD": [
+"enterprise products partners l.p",
+0
+],
 "ET": [
 "energy transfer lp",
 0
@@ -263,6 +267,14 @@
 "ge vernova",
 0
 ],
+"GFS": [
+"globalfoundries",
+0
+],
+"GIS": [
+"general mills",
+0
+],
 "GLD": [
 "spdr gold shares etf",
 0
@@ -284,6 +296,10 @@
 0
 ],
 "GOOG": [
+"alphabet",
+0
+],
+"GOOGL": [
 "alphabet",
 0
 ],
@@ -371,12 +387,20 @@
 "kla",
 0
 ],
+"KMB": [
+"kimberly-clark",
+0
+],
 "KO": [
 "the coca-cola",
 0
 ],
 "KODK": [
 "eastman kodak",
+0
+],
+"LEN": [
+"lennar",
 0
 ],
 "LLY": [
@@ -501,6 +525,10 @@
 ],
 "PANW": [
 "palo alto networks",
+0
+],
+"PATH": [
+"uipath",
 0
 ],
 "PEP": [
@@ -689,6 +717,10 @@
 ],
 "WIX": [
 "wix.com",
+0
+],
+"WM": [
+"waste management",
 0
 ],
 "WMT": [
