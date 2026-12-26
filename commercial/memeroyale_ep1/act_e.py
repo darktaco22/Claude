@@ -31,6 +31,7 @@ def GK(name):
         stand=dict(aims=down + poses.STAND, turn={'Head': (-2, 0, 0)}),
         land=dict(aims=a(L, (.60, .10, -.78), (.40, -.20, -.90)) + a(R, (-.60, .10, -.78), (-.40, -.20, -.90)) + poses.WIDE, hips=(0, 0, -.16), turn={'Spine': (12, 0, 0)}),
         stop=dict(aims=a(R, (-.20, -.97, .10), (-.05, -.99, .10), (0, -.35, .94)) + a(L, (.36, .04, -.93), (.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (0, 0, -16), 'Head': (0, 0, 12)}, big={'RightHand': 1.25}),
+        stopL=dict(aims=a(L, (.16, -.98, .12), (.03, -.99, .12), (0, -.35, .94)) + a(R, (-.36, .04, -.93), (-.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (4, 0, 14), 'Head': (4, 0, -8)}, big={'LeftHand': 1.35}),
         flick0=dict(aims=a(R, (-.05, -.90, -.10), (.55, -.70, .30)) + a(L, (.36, .04, -.93), (.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (4, 0, -26), 'Head': (0, 0, 20)}, big={'RightHand': 1.25}),
         flick1=dict(aims=a(R, (-.72, -.30, .62), (-.45, -.10, .88)) + a(L, (.36, .04, -.93), (.22, -.12, -.97)) + poses.WIDE, turn={'Spine': (-6, 0, 24), 'Head': (-4, 0, -18)}, big={'RightHand': 1.25}),
         down=dict(aims=down + poses.STAND, turn={'Head': (20, 0, 0), 'Spine': (4, 0, 0)}),
@@ -116,35 +117,34 @@ class e03(Shot):
     CAM = [(0, (-3.7, -1.25, .55), (0, -.05, 1.25), 25, -7), (1, (-3.2, -1.9, .50), (0, .10, 1.30), 25, -3, 'lin')]
 
     def cast(s):
-        return [P('giga', (0, 0, 0), 0, id=1, scale=G, face='serious', keys=[(0, GK('stop')), (76, GK('stop'))]),
+        return [P('giga', (0, 0, 0), 0, id=1, scale=G, face='serious', keys=[(0, GK('stopL')), (76, GK('stopL'))]),
                 P('apu', (-.35, -1.75, -.35), 0, id=2, scale=.8, face='shock', clip='idle', aims=[('LeftUpLeg', (.30, -.90, .30)), ('RightUpLeg', (-.30, -.90, .25)), ('LeftLeg', (.05, -.55, -.83)), ('RightLeg', (-.05, -.6, -.8)), ('LeftArm', (.6, -.5, .3)), ('RightArm', (-.6, -.5, .3)), ('LeftForeArm', (-.1, -.4, .9)), ('RightForeArm', (.1, -.4, .9))])]
 
     def fx(s, c):
         E, f = X(), F()
         img = c.base()
-        h = np.array(c.j('giga', 'RightHand', 1)) + (0, .12, 0)
+        h = np.array(c.j('giga', 'LeftHand', 1)) + (0, .16, 0)
         p, far = np.array(c.cam(h)), np.array(c.cam(h + (0, 14, 6)))
         L = E.Layer()
         f.beam(L, far, p + (far - p) * .02, 330, 250, seed=c.seed)
         img = E.over(img, L, c.m[..., 1])
         L = E.Layer()
-        f.blast(L, p[0] - 60, p[1], 235, c.seed, ('ff3a28', 'ff8a40', 'ffd890', 'fffbe8'))
+        f.blast(L, p[0] - 110, p[1], 215, c.seed, ('ff3a28', 'ff8a40', 'ffd890', 'fffbe8'))
         img = E.over(img, L, c.m[..., 1])
         L = E.Layer()                                          # it splits on his palm and runs past him
         g = np.random.default_rng(c.seed)
         for i in range(15):
             a = -1.25 + 2.5 * i / 14
             q = h + np.array([math.sin(a) * 1.5, -5.5, math.cos(a) * 1.7 * (1 if abs(a) < 1.3 else .2)]) * g.uniform(.85, 1.2)
-            m = h + np.array([math.sin(a) * 1.05, -1.0, math.cos(a) * 1.15])
-            P_ = [np.array(c.cam(h + (m - h) * t * 2 if t < .5 else m + (q - m) * (t - .5) * 2)) for t in np.linspace(0, 1, 9) if c.cam.z(m + (q - m) * max(0, (t - .5) * 2)) > .4]
-            for w, col in ((52, 'ff3028'), (30, 'ff9a50'), (12, 'fff6d8')):
-                for u, v in zip(P_, P_[1:]):
-                    L.c.drawLine(*map(float, u), *map(float, v), E.stroke(col, w * g.uniform(.7, 1.1), .9))
+            m = h + np.array([math.sin(a) * 1.05, -.6, math.cos(a) * 1.15])
+            w3 = [h * (1 - t) ** 2 + (2 * m - (h + q) / 2) * 2 * t * (1 - t) + q * t * t for t in np.linspace(1, .03, 22)]     # one smooth curve round him
+            f.ribbon(L, c, w3, .055, ('ff3028', 'ff9a50'))
+            f.ribbon(L, c, w3, .022, ('ffd890', 'fff6d8'))
         img = E.over(img, L, c.m[..., 1] * (1 - 0))
-        img = c.glow(img, tuple(p), 460, 'ffb070', .8, False)
+        img = c.glow(img, tuple(p), 380, 'ffa060', .42, False)
         L = E.Layer()
-        E.V.burst(L.c, p[0], p[1], 105, c.seed, cols=('ff5a30', 'ffd090', 'ffffff'), n=15) if hasattr(E.V, 'burst') else E.burst(L.c, p[0], p[1], 105, c.seed, cols=('ff5a30', 'ffd090', 'ffffff'), n=15)
-        img = E.over(img, L, c.m[..., 1] * .9)
+        E.V.burst(L.c, p[0] - 40, p[1], 120, c.seed, cols=('ff5a30', 'ffd090', 'ffffff'), n=15) if hasattr(E.V, 'burst') else E.burst(L.c, p[0] - 40, p[1], 120, c.seed, cols=('ff5a30', 'ffd090', 'ffffff'), n=15)
+        img = E.over(img, L, c.m[..., 1] )
         c.shake(7)
         img = c.finish(c.motes(img, 'ember', 60, 7, None, 3), bloom=.8)
         return img + (1 - img) * max(0, 1 - c.n / 6) * .8
@@ -266,9 +266,10 @@ class e08(Shot):
         z = c.cam.scale(ch)
         L = E.Layer()
         L.c.save()
-        L.c.translate(x + .012 * z, y)
+        x, y = x + .052 * z, y - .012 * z                      # on the jaw, not over its edge
+        L.c.translate(x, y)
         L.c.rotate(-24 - 4)
-        w, h = .046 * z, .017 * z
+        w, h = .036 * z, .0135 * z
         rr = E.skia.RRect.MakeRectXY(E.skia.Rect.MakeLTRB(-w, -h, w, h), h, h)
         L.c.drawRRect(rr, E.stroke('17131f', 5))
         L.c.drawRRect(rr, E.fill('f0c8a0'))

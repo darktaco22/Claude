@@ -204,7 +204,7 @@ class a08(Stall):
     """'You're the greatest meme in the world!'"""
     bars, size, subj, rate = 1.5, 'MS', 'apu+pepe', 2
     look = dict(sun=(300, 40))
-    CAM = [(0, (-3.05, .15, 1.12), (-.98, -1.10, 1.02), 36, 0), (1, (-2.90, .10, 1.12), (-.98, -1.08, 1.03), 38, 0, 'lin')]
+    CAM = [(0, (-3.20, .10, 1.10), (-1.16, -1.34, 1.00), 35, 0), (1, (-3.05, .06, 1.10), (-1.18, -1.34, 1.00), 37, 0, 'lin')]
 
     def cast(s):
         up = lambda n: [('LeftArm', (.8, -.2, .45 + .25 * math.sin(n * .5))), ('RightArm', (-.8, -.2, .45 - .25 * math.sin(n * .5))), ('LeftForeArm', (.3, -.35, .9)), ('RightForeArm', (-.3, -.35, .9))]

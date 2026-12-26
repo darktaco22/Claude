@@ -1,5 +1,5 @@
 """python3 clips.py all|SHOT[,SHOT...] : composite whole shots straight into $EP/clips/<shot>.mkv (near-lossless), long ones first, only shots whose plates are complete.
-Clips newer than their plates and the act files are kept. FORCE=1 redoes them. JOBS workers."""
+Clips newer than their plates are kept. FORCE=1 redoes them. JOBS workers."""
 import glob
 import os
 import subprocess
@@ -29,7 +29,7 @@ def fresh(s):
     if not os.path.exists(p) or os.environ.get('FORCE'):
         return False
     t = os.path.getmtime(p)
-    src = [sys.modules[core.SHOTS[s].__module__].__file__] + glob.glob(f'{LAYD}/{s}/*_c.png')
+    src = glob.glob(f'{LAYD}/{s}/*_c.png')                     # after an effects edit use FORCE=1 on that shot
     return all(os.path.getmtime(q) < t for q in src)
 
 
