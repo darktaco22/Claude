@@ -553,3 +553,18 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Smoke at partial opacity over a character looks like glass.** Put it fully in front or fully behind.
 - **Speed lines strobe.** Redrawn on twos at full contrast they put 26 % of the picture over the flash limit. Hold them for fours, soften them where
   they cover the whole frame, and never shake a black and white impact frame. `memeroyale_anime/check.py DIR -v` shows which frames swing.
+
+## Lessons from Meme Royale episode 1 (119 anime shots, 2026-12-26)
+
+- **One small class per shot, one registry.** Cast, camera keys, light and effects of a shot sit together; render, comp, sound and checks all read the
+  same registry, so a re-cut moves everything.
+- **Camera on ones, characters on twos.** Render each drawing once with a margin and move the plate between drawings (a homography through the subject's plane).
+  This removed the choppy look without adding a single render.
+- **Put giants by angle, not by size.** A 700 m Whale left the frame in 4 shots. Work out atan(height / distance) of the head first, then aim the lens there.
+- **A light on a dark face must come from the front-low side.** `sun` is the direction light comes from: a candle held by a character facing north is sun 0, not 180.
+- **2D beams need a head and no visible ends.** Aim them past the frame edge and cover the near end with a burst.
+- **Homing candles (many-missile chase):** store each path relative to the hero after the miss, not to the place of the miss, or the swarm is left behind.
+- **Look at the review pictures even when the numbers pass.** The uppercut had contact and no overlap, and the hero was waist-deep in the floor.
+- **Blows with the far arm hide the fighter's face.** Mirror the pose so the striking arm is on the camera's side.
+- **Write the score in the song's key and chord loop** (measure it from the stems: bass root per half bar), then stems and orchestra can overlap anywhere.
+- **Measure every voice line against what is under it** and lift only the ones below +5 dB.

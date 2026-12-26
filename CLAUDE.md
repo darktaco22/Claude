@@ -52,6 +52,9 @@ Meme Royale anime test "Pepe vs Giga Chad" (28.5 s, cel-shaded, held drawings): 
 "Meme Royale" music video (16:9, black and white, the game's memes): state and plan are in
 `commercial/memeroyale_song/video/HANDOFF.md`.
 
+Meme Royale episode 1 "The Red Candle" (4 min 15 s anime episode, 119 shots): how it works, render and re-render steps are in
+`commercial/memeroyale_ep1/HANDOFF.md`.
+
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 
 The user found the fights "extremely buggy" when they were judged by eye from contact sheets. Rule since 2026-11-30:

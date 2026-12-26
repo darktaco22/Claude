@@ -1,0 +1,33 @@
+# Handoff: MEME ROYALE episode 1, "The Red Candle" (4 min 15 s, 16:9, 24 fps, 119 shots)
+
+The user asked for a full 3-5 minute episode after the test in `../memeroyale_anime`: story, lots of characters, cinematic anime cameras, action, effects,
+"as professional as a true anime". Notes that rule it: the test was "a little too choppy" (so twos for characters, ones for fast action and every
+camera move), its sound was fine, and the drawn style must stay. Characters are memes, never "cartoons".
+
+Read first: `TREATMENT.md` (story), `ANIME_BIBLE.md` (researched rules for timing, cameras, fights, effects).
+
+## How it works
+Everything is timed in bars of the user's song (`core.BAR` = 1.8453 s). `core.load()` puts the shots of `act_a, act_op, act_b ... act_g` in order.
+A shot is a small class: `bars`, `set`, `light`, `rate` (frames per drawing), `CAM` keys, `cast()`, and `fx(c)` for the 2D side.
+
+1. `erender.py` (Blender): one flat data render per drawing, painted by `ecel.py` -> `$EP/lay/<shot>/NNNN_{c,m}.png` + `.json` (joints, eyes).
+2. `ecomp.py` / `clips.py`: moves the plate with the camera on ones, adds sky (`esky.py`), drawn effects (`efx.py`), finishing, subtitles -> `$EP/clips/<shot>.mkv`.
+3. `escore.py` (MIDI score, needs `fluidsynth fluid-soundfont-gm` and `mido`), `esound.py` (song stems + effects + voices), `voices.py` (Kokoro).
+4. `finish.sh OUT.mp4`: clips, `echeck.py` (lengths, blanks, flash safety), sound, encode.
+
+Textures (once): `export.py`, `paint_all.py`, `efaces.py`, `art.py` into `/root/ep1` (not in git; rebuild in a new container).
+
+## Render
+    EP=/root/ep1 LAY=lay RES=2560x1440 PART=0/2 blender -b --factory-startup --python-use-system-env -P erender.py -- all      # and PART=1/2 beside it
+Tracked background job, 3385 drawings, about 3 hours on 4 cores with two Blenders. Exit 3 means run it again. One shot again: `FRESH=1 ... -- b05`.
+Quick look: `ACTS=act_c ./still.sh OUT.jpg 4 3 c05,c06`. Frames of finished clips: `sheet.py OUT.jpg 6 12 f12` (`RUN=start,step` for consecutive ones).
+
+## Fights
+The Troll duel (c05, c06, c09, c15, c16) is hand-posed (`poses.py`) and goes through the 3-pass review after ANY pose change:
+`blender -b -P ../memetrix3/review.py -- ../memetrix3/fights/ep1_troll.py OUTDIR --passes 4` (writes `duel_nudges.json`).
+Last run: 1 issue left on pass 4 (3.4 cm of robe overlap in c06, inside the speed lines).
+
+## Good to know
+- Heading 0 = north (+y), 180 = facing a camera in the south. `turn` z positive turns left. The Whale as a backdrop: scale 420 at (0, 640, z).
+- Troll and Whale have no hand bones; `ekit.Rig.joints()` makes them up.
+- Voices are synthetic stock voices, nobody is imitated. Effects are synthesised. The score is original.
