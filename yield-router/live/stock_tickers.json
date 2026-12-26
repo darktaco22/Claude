@@ -1,6 +1,14 @@
 {
+"AAOI": [
+"applied optoelectronics",
+0
+],
 "AAPL": [
 "apple",
+0
+],
+"AB": [
+"alliancebernstein holding l.p",
 0
 ],
 "ABBV": [
@@ -135,6 +143,10 @@
 "commerce.com",
 1798128471
 ],
+"COHR": [
+"coherent",
+0
+],
 "COIN": [
 "coinbase global",
 0
@@ -227,6 +239,10 @@
 "ge vernova",
 0
 ],
+"GLD": [
+"spdr gold shares etf",
+0
+],
 "GLW": [
 "corning incorporated",
 0
@@ -271,6 +287,10 @@
 "robinhood markets",
 0
 ],
+"HPE": [
+"hewlett packard enterprise",
+0
+],
 "HSAI": [
 "hesai",
 0
@@ -282,6 +302,10 @@
 "HUMA": [
 "humacyte",
 1798160584
+],
+"IBM": [
+"international business machines",
+0
 ],
 "IONQ": [
 "ionq",
@@ -387,6 +411,10 @@
 "nike",
 0
 ],
+"NOK": [
+"nokia oyj",
+0
+],
 "NOW": [
 "servicenow",
 0
@@ -433,6 +461,10 @@
 ],
 "PANW": [
 "palo alto networks",
+0
+],
+"PEP": [
+"pepsico",
 0
 ],
 "PFE": [
@@ -518,6 +550,10 @@
 "SVAQ": [
 "silicon valley acquisition",
 1798071965
+],
+"T": [
+"at&t",
+0
 ],
 "TEM": [
 "tempus ai",
