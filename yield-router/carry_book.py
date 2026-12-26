@@ -67,7 +67,7 @@ def daily_vol(name, quote_perp=None):
     ts = sorted(t for t in a if b is None or t in b)
     px = [a[t] / (b[t] if b else 1) for t in ts]
     rets = [math.log(px[i] / px[i - 1]) for i in range(1, len(px))]
-    if len(rets) < 10: return None
+    if len(rets) < 10: return C[key]['vol'] if key in C else None   # audit 12-26: a failed candle call keeps yesterday's reading; None dropped the pool from the list
     m = sum(rets) / len(rets); vol = math.sqrt(sum((r - m) ** 2 for r in rets) / (len(rets) - 1))
     C[key] = dict(t=time.time(), vol=vol); os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(C, open(CACHE, 'w'))
     return vol
@@ -173,14 +173,19 @@ def run(state, lend_apy):
     E = [c for c in C if not c.get('off_list')]
     best = E[0] if E and E[0]['net'] >= entry_bar(lend_apy) else None
     cur = next((c for c in C if h and c['pool'] == h['pool']), None)
-    if cur and cur.get('off_list') and cur['tvl'] < MIN_TVL / 2: cur = None   # a pool that lost over half the floor is left, as before
+    small = bool(cur and cur.get('off_list') and cur['tvl'] < MIN_TVL / 2)   # a pool that lost over half the floor is left, as before
+    if small: cur = None
+    # audit 12-26: a held pool missing from one data pull (no volatility reading, a short pool page) is held for up to 3 hours, as in the
+    # other pool books. It counted as paying -100%, so the book sold it at once (0.4%, about $4, and as much again to come back).
+    if h: h['missing'] = 0 if cur or small else h.get('missing', 0) + (1 if hours else 0)
+    blind = bool(h and not cur and not small and h['missing'] < 3)
     cur_net = cur['net'] if cur else (lend_apy if not h else -1)
     # 12-05 churn: cbBTC-USDC -> cbBTC-SOL -> cbBTC-USDC in 2 hours cost $8.25 (each move ~0.44% = $4.4) on a noisy 4h fee pace.
     # A move out of a pool now needs (a) the gain to repay the move within 2 days and (b) the same leader on two hourly checks.
     need = SWITCH_PTS if not h else max(SWITCH_PTS, (2 * POOL_COST + 3 * TAKER) * 365 / 2)
     lead_ok = not h or B.get('lead') == (best and best['pool'])
     B['lead'] = best and best['pool'] if best and h and best['pool'] != h['pool'] else None
-    if best and (not h or best['pool'] != h['pool']) and best['net'] - cur_net >= need and lead_ok:
+    if best and (not h or best['pool'] != h['pool']) and best['net'] - cur_net >= need and lead_ok and not blind:
         if h: B['val'] *= 1 - POOL_COST - 2 * TAKER
         v = B['val'] * (1 - POOL_COST - TAKER)
         px, pq = P[best['perp']]['px'], (P[best['qperp']]['px'] if best['qperp'] else 1.0)
@@ -191,7 +196,7 @@ def run(state, lend_apy):
         B['val'] = v
         notes.append(f"[carry] into {best['name']} LP + hedge: expected {best['net']:.0%} APR (fees {best['fee_apr']:.0%}, funding "
                      f"{best['funding']:+.0%}, hedging loss -{best['hedge_loss']:.0%})")
-    elif h and (cur['net24'] if cur else -1) < lend_apy:   # 12-25: out only when the whole day's pace pays less than lending (was 3x lending on min(4h, 24h))
+    elif h and not blind and (cur['net24'] if cur else -1) < lend_apy:   # 12-25: out only when the whole day's pace pays less than lending (was 3x lending on min(4h, 24h))
         B['val'] *= 1 - POOL_COST - 2 * TAKER
         notes.append(f"[carry] left {h['name']}: its 24h pace pays less than lending, back to USDC lending"); B['hold'] = h = None
     B['last_ret'] = (B['val'] / v0 - 1) if hours else None    # the plan's reserves earn this (plan_engine.carry_return)

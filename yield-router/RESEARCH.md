@@ -7606,3 +7606,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   +1,776%, Tap Perps): 2 missed runners, needs a third.
 - Shadows finished in 24h: 107. Passed every check with a theme (52): live rule -17.5%, buy 20% under the peak -0.6%, 10% pullback -5.6%. Nothing new qualifies; the gate stays.
 - Tracker: 30 of 30 last runs succeeded. Audit: 1 MED (unhedged_park: 5 switches in 7 days cost $20.72 for $6.49 less fees; review 12-30), 0 high.
+
+## 12-26 audit 04:48 (04:49 written): carry book sold on missing data; farm fell with ZEC and SOL
+- Audit: 0 high, 1 MED (unhedged_park: 5 switches in 7 days cost $20.72 for $6.49 less fees; review 12-30). Tracker 4 of 4 runs fine (newest 04:14), trader up, no errors in its last 300 events.
+- Fixed (carry_book.run): a held pool missing from one data pull was sold at once (about $4 out, $4 back in). Now held up to 3 hours like the other pool books. No open hedged pool at the moment, so $0 today.
+- Checked, not a bug: the unhedged books lost 2.2% between 02:00 and 04:00 (unhedged $1,241.44 -> $1,214.29). All three single-pool books hold ZEC-SOL; ZEC fell $817.82 -> $799.83 and SOL $61.30 -> $59.92.
+  The long-term account's reserve follows the farm one tracker run later, so about -$14 is still to show in it.
+- Farm against the split put to the owner, 12-23 16:00 to 12-26 04:00: farm +0.63%, trend book -1.38%. On $650: about +$4 (stay) against -$4 (split); at 01:00 it was +$19 against -$6.
+- File sizes: tracker_data/narrative_snapshots.jsonl 20 MB, about 0.7 MB a day; GitHub refuses files over 100 MB, months away. The 58 MB copy in live/ is not in git.
