@@ -1,20 +1,25 @@
 {
- "t": 1798230774.1443832,
+ "t": 1798241951.0015333,
  "events": [
   {
-   "topic": "Sarkozy Libya appeal",
-   "event": "Paris court verdict in Sarkozy appeal",
-   "date": "2026-12-28"
-  },
-  {
    "topic": "Harry Potter HBO series",
-   "event": "Harry Potter series two-episode premiere on HBO Max",
+   "event": "HBO's new Harry Potter series premieres on HBO Max",
    "date": "2026-12-25"
   },
   {
-   "topic": "Packers vs Bears",
-   "event": "Packers vs Bears NFL Christmas game at Soldier Field",
+   "topic": "Bills vs. Broncos",
+   "event": "Bills and Broncos play Christmas Day NFL game in Denver",
    "date": "2026-12-25"
+  },
+  {
+   "topic": "Disney Parks parade",
+   "event": "Disney Parks Magical Christmas Day Parade livestream",
+   "date": "2026-12-25"
+  },
+  {
+   "topic": "Canada auto tariffs",
+   "event": "Trump's threatened increase in Canadian auto tariffs takes effect",
+   "date": "2027-01-01"
   }
  ]
 }
