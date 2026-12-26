@@ -1,36 +1,36 @@
 {
- "t": 1798288646,
+ "t": 1798289641,
  "market": {
   "BTC": {
-   "px": 49208.0,
-   "prev": 50304.0,
+   "px": 49247.0,
+   "prev": 50248.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1581,
+   "vs_support": 0.1591,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1571.0,
-   "prev": 1608.7,
-   "funding": 5.37
+   "px": 1572.6,
+   "prev": 1608.0,
+   "funding": 6.59
   },
   "SOL": {
-   "px": 59.916,
-   "prev": 62.316,
+   "px": 59.964,
+   "prev": 62.214,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1475,
+   "vs_support": 0.1484,
    "next": 52.214
   },
   "fng": 15,
   "realized": 49442,
   "realized_date": "2026-12-25",
-  "mvrv": 0.995
+  "mvrv": 0.996
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.995 (BTC $49,208 vs realized $49,442)"
+   "MVRV 0.996 (BTC $49,247 vs realized $49,442)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.92 vs support $52.21 (+14.8%)"
+   "SOL $59.96 vs support $52.21 (+14.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,208.00 vs support $42,489.00 (+15.8%)"
+   "BTC $49,247.00 vs support $42,489.00 (+15.9%)"
   ]
  },
  "news": {
@@ -61,29 +61,12 @@
    "google news: EL SALVADOR ACCUMULATES $1.53M IN BITCOIN IN 30 DAYS \ud83c\uddf8\ud83c\uddfb"
   ],
   "Short squeeze / relief": [
-   "google news: Bitcoin price in 2027 and how much ground BTC could realistically recover"
+   "google news: Bitcoin price in 2027 and how much ground BTC could realistically recover",
+   "google news: Bitcoin Rally Faces Weak Spot Demand Despite $50K Recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798003839,
-   "mvrv": 0.946,
-   "btc": 46993.0,
-   "sol": 58.233,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Capitulation": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798004764,
    "mvrv": 0.948,
@@ -4890,6 +4873,22 @@
    "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798289641,
+   "mvrv": 0.996,
+   "btc": 49247.0,
+   "sol": 59.964,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 15,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
    }
   }
  ]
