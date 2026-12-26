@@ -568,3 +568,13 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Blows with the far arm hide the fighter's face.** Mirror the pose so the striking arm is on the camera's side.
 - **Write the score in the song's key and chord loop** (measure it from the stems: bass root per half bar), then stems and orchestra can overlap anywhere.
 - **Measure every voice line against what is under it** and lift only the ones below +5 dB.
+- **A rig's hand bone can end in mid-air.** The handshake "matched" by bone tips and showed a 30 cm gap. Measure wrists (`RightHand[0]`, target about
+  .15-.20 m apart) and mark the joints on a real frame once.
+- **Check title cards for faces.** Clips turn and lunge: hold the pose the card is about (`act_op.HOLD`), and view first, middle and last frame.
+- **Aerial shots: no poles, signs, road or cars.** Ink outlines slivers of them between the roofs as stray dashes (`street(poles=False, road=False, ...)`).
+- **Fast camera + bright clouds strobes.** The chase broke the flash limit 4x through white trails and cloud tops, not explosions. Lower the
+  highlights of the background for that shot, use mid-tone trails, and drop trail points close to the lens.
+- **Head shakes stay under 3 a second** for a big bright character: a tremble on twos is a strobe.
+- **Oversized first frame of lettering:** clamp it to the frame AND cap its overshoot (about 1.2x), or it lands on the face.
+- **Dry-run every shot's `cast()` and `cam()` in plain Python before a long render** (`preflight.py`): finds all name errors in seconds.
+

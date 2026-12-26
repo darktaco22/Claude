@@ -22,6 +22,9 @@ Textures (once): `export.py`, `paint_all.py`, `efaces.py`, `art.py` into `/root/
 Tracked background job, 3385 drawings, about 3 hours on 4 cores with two Blenders. Exit 3 means run it again. One shot again: `FRESH=1 ... -- b05`.
 Quick look: `ACTS=act_c ./still.sh OUT.jpg 4 3 c05,c06`. Frames of finished clips: `sheet.py OUT.jpg 6 12 f12` (`RUN=start,step` for consecutive ones).
 
+Run `python3 preflight.py` before any long render. After an effects-only edit: `FORCE=1 python3 clips.py SHOT`, then `finish.sh`.
+Status 2026-12-26: rendered, all 119 shots reviewed, flash check under the limit, delivered as `MemeRoyale_Ep1_The_Red_Candle.mp4`.
+
 ## Fights
 The Troll duel (c05, c06, c09, c15, c16) is hand-posed (`poses.py`) and goes through the 3-pass review after ANY pose change:
 `blender -b -P ../memetrix3/review.py -- ../memetrix3/fights/ep1_troll.py OUTDIR --passes 4` (writes `duel_nudges.json`).

@@ -10,7 +10,9 @@ import core
 core.load()
 print('\n'.join(f"file '$EP/clips/{s}.mkv'" for s in core.ORDER))
 P
-ffmpeg -y -v error -f concat -safe 0 -i $EP/list.txt -i $EP/mix.wav -map 0:v -map 1:a -af "loudnorm=I=-14:TP=-1.5:LRA=14,aresample=48000,apad" \
+I=$(ffmpeg -hide_banner -nostats -i $EP/mix.wav -af ebur128 -f null - 2>&1 | awk '/^ *I:/{v=$2} END{print v}')
+G=$(python3 -c "print(round(-14.0 - ($I), 2))"); echo "mix $I LUFS, one gain of $G dB for the whole film, then a peak limiter"
+ffmpeg -y -v error -f concat -safe 0 -i $EP/list.txt -i $EP/mix.wav -map 0:v -map 1:a -af "volume=${G}dB,alimiter=limit=0.82:attack=4:release=60:level=disabled,aresample=48000,apad" \
   -vf "setpts=N/24/TB,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -r 24 -c:v libx264 -preset slow -crf ${CRF:-17} -tune animation -maxrate 24M -bufsize 48M \
   -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -shortest -movflags +faststart "$1"
 ffprobe -v error -count_frames -show_entries stream=codec_type,nb_read_frames,duration,width,height -of csv "$1"; ls -la "$1"

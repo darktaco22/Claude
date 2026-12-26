@@ -310,12 +310,12 @@ def song(stems, full):
     out = np.zeros((N, 2))
     b = lambda s: S[s].b0
     take = lambda p, sb, bars, a, z: read(p, T0 + sb * BAR - a, bars * BAR + a + z)
-    lay(out, take(full, 76, 7.75, .012, .25), b('o01'), .012, .25, .95)                       # the opening: the last, biggest chorus
+    lay(out, take(full, 76, 7.75, .012, .25), b('o01'), .012, .25, 1.3)                       # the opening: the last, biggest chorus
     U = [f'{stems}/{q}.wav' for q in ('drums', 'bass', 'other')]
     for fb, sb, n, use, g in ((29.75, 60, 8, U, .60), (37.75, 40, 8.5, U, .58), (52, 24, 3, U[:2], .52), (57, 25, 1, U[:2], .55), (61, 28, 2, U[:2], .55), (84.75, 48, 2.5, U[:2], .42), (97, 60, 8, U, .56), (105, 48, 1.75, U, .56), (110, 78, 1.75, U[:2], .45)):
         for q in use:
             lay(out, take(q, sb, n, .012, .06), fb, .012, .06, g)
-    lay(out, take(full, 68, 7.5, .35, .9), 126.0, .35, .9, 1.35)                                # credits: "Mama, look up, I'm the light in the sky"
+    lay(out, take(full, 68, 7.5, .35, .9), 126.0, .35, .9, 1.9)                                # credits: "Mama, look up, I'm the light in the sky"
     return out
 
 
@@ -337,7 +337,7 @@ def voices():
         out[t:t + m, 1] += x[:m] * G.get(who, 1) * np.sin((p + 1) * np.pi / 4) * 1.414
         L = len(x) - int(wet[0] * SR)
         a, z = max(0, t - int(.08 * SR)), min(N, t + L + int(.10 * SR))
-        d[a:z] = 1.5 if i in HARD else 1
+        d[a:z] = 1.85 if i in ('p8', 'p9') else 1.5 if i in HARD else 1
     k = int(.09 * SR)
     d = np.convolve(d, np.hanning(k) / np.hanning(k).sum(), 'same')
     return out, d
