@@ -2,7 +2,7 @@
 # finish.sh OUT.mp4 : composite every frame, mix the sound, encode, check. Needs $ANI/lay from render.py.
 set -e
 cd "$(dirname "$0")"; ANI=${ANI:-/root/ani}; STEMS=${STEMS:-/root/mrv/song/stems/htdemucs/song}
-python3 comp.py all $ANI/out
+[ -n "$SKIP_COMP" ] || python3 comp.py all $ANI/out
 python3 check.py $ANI/out
 python3 sound.py $STEMS $ANI/mix.wav
 ffmpeg -y -v error -framerate 24 -i $ANI/out/%04d.png -i $ANI/mix.wav -map 0:v -map 1:a -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad" \

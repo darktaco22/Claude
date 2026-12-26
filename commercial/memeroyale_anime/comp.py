@@ -407,14 +407,14 @@ def rush(c):
     g = np.random.default_rng(c.S.f0 + c.t)                     # drawn fists on twos, hit sparks on fours
     if not big:
         for i in range(9):
-            ty, tx = y + g.uniform(-.24, .50) * s, x - g.uniform(.02, .22) * s
-            sx, sy = tx - g.uniform(.45, .95) * s, ty + g.uniform(-.10, .28) * s
+            ty, tx = y + g.uniform(-.30, .17) * s, x - g.uniform(.02, .22) * s
+            sx, sy = tx - g.uniform(.45, .95) * s, ty + g.uniform(.0, .34) * s
             r = g.uniform(.060, .100) * s
             swoosh(F, (sx, sy), (tx, ty), r * .95, g.uniform(-.08, .08), '3f8f3a', '9be87a', c.seed + i)
             fist(F, tx, ty, r * 1.12, g)
         g = np.random.default_rng(c.S.f0 + 500 + c.n // 4)
         for i in range(3):
-            tx, ty = x - g.uniform(-.05, .16) * s, y + g.uniform(-.20, .5) * s
+            tx, ty = x - g.uniform(-.05, .16) * s, y + g.uniform(-.26, .15) * s
             X.burst(F.c, tx, ty, g.uniform(.09, .20) * s, int(g.integers(999)), cols=('e8433f', 'ffc93c', 'ffffff'), n=9)
         c.shake(9)
     else:
