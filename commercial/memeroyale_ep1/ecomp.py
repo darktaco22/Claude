@@ -116,9 +116,9 @@ class C:
         if not e:
             return []
         q = []
-        for p in e[:2]:
+        for p, d in zip(e[:2], e[2:]):
             v = s.cam.loc - np.array(p)
-            if np.dot(v / np.linalg.norm(v), e[2]) > .12 and s.cam.z(p) > .1:
+            if np.dot(v / np.linalg.norm(v), d) > .12 and s.cam.z(p) > .1:
                 q.append(s.cam(p))
         return q
 

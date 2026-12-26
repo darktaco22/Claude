@@ -52,7 +52,7 @@ def shadow_col(c):
 
 
 # where the eyes sit, in the rest pose (left, right mirrored)
-EYEP = dict(pepe=(.093, -.20, 1.236), giga=(.031, -.10, 1.581), apu=(.110, -.24, 1.318), whale=(.31, -.16, 1.33), wojak=(.045, -.10, 1.50), troll=(.05, -.12, 1.60))
+EYEP = dict(pepe=(.093, -.20, 1.236), giga=(.031, -.10, 1.581), apu=(.110, -.24, 1.318), whale=(.31, -.19, 1.415), wojak=(.045, -.11, 1.575), troll=(.05, -.12, 1.60))
 SIT = [('LeftUpLeg', (.22, -.95, -.10)), ('RightUpLeg', (-.22, -.95, -.10)), ('LeftLeg', (.05, -.05, -1)), ('RightLeg', (-.05, -.05, -1))]
 val = lambda v, n: v(n) if callable(v) else v
 
@@ -73,7 +73,13 @@ class Rig:
         """One key pose, cached: dict(clip, ph, aims, turn, hips)."""
         k = repr(q)
         if k not in s.cache:
-            s.cache[k] = A.key(s.t, q.get('clip', s.p['clip']), q.get('ph', s.p['ph']), q.get('aims', ()), q.get('hips', (0, 0, 0)), q.get('turn'))
+            d = A.key(s.t, q.get('clip', s.p['clip']), q.get('ph', s.p['ph']), q.get('aims', ()), q.get('hips', (0, 0, 0)), q.get('turn'))
+            for b, g in (q.get('big') or {}).items():
+                if A.PRE + b not in d:
+                    continue
+                l, r = d[A.PRE + b][:2]
+                d[A.PRE + b] = (l, r, g if isinstance(g, tuple) else (g, g, g))
+            s.cache[k] = d
         return s.cache[k]
 
     def pose(s, n):
@@ -92,7 +98,12 @@ class Rig:
                 q = s.spec(a[1])
             else:
                 w = core.EASE[b[2] if len(b) > 2 else 'io']((n - a[0]) / (b[0] - a[0]))
-                q = A.blend(s.spec(a[1]), s.spec(b[1]), w)
+                qa, qb = s.spec(a[1]), s.spec(b[1])
+                q = A.blend(qa, qb, w)
+                for k in q:                                   # stretched limbs stretch and settle too
+                    ga, gb = (v[2] if len(v) > 2 else (1, 1, 1) for v in (qa.get(k, ()), qb.get(k, ())))
+                    if ga != gb:
+                        q[k] = (q[k][0], q[k][1], tuple(x + (y - x) * min(1, max(0, w)) for x, y in zip(ga, gb)))
         else:
             act = t.clips[p['clip']]
             a0, a1 = act.frame_range
@@ -110,7 +121,12 @@ class Rig:
 
     def joints(s):
         M = s.arm.matrix_world
-        return {b.name.split(':')[1]: [list(M @ b.head), list(M @ b.tail)] for b in s.arm.pose.bones}
+        J = {b.name.split(':')[-1]: [list(M @ b.head), list(M @ b.tail)] for b in s.arm.pose.bones}
+        for q in ('Left', 'Right'):                           # rigs without hand bones: the end of the forearm
+            if q + 'Hand' not in J and q + 'ForeArm' in J:
+                a, b = J[q + 'ForeArm']
+                J[q + 'Hand'] = [[u + (v - u) * .80 for u, v in zip(a, b)], b]
+        return J
 
     def eyes(s):
         """World eye points and the way the face looks."""
@@ -122,5 +138,5 @@ class Rig:
         L = s.t.lean.matrix_world.inverted() @ s.arm.matrix_world
         B = M @ L.inverted()
         o = [list(B @ Vector((sx * e[0], e[1], e[2]))) for sx in (1, -1)]
-        d = B.to_3x3() @ Vector((0, -1, 0))
-        return o + [list(d.normalized())]
+        k = 1.7 if s.p['uid'] == 'whale' else 0                # a whale's eyes look out sideways
+        return o + [list((B.to_3x3() @ Vector((sx * k, -1, 0))).normalized()) for sx in (1, -1)]

@@ -37,7 +37,12 @@ def limb_mask(mesh, limb):
     """Vertices ruled by a limb's end bone (Hand, or Foot with its toes)."""
     want = [limb] + ([limb.replace('Foot', 'ToeBase')] if 'Foot' in limb else [])
     idx = {g.index for g in mesh.vertex_groups if g.name.split(':')[-1] in want}
-    return np.array([bool(v.groups) and max(v.groups, key=lambda q: q.weight).group in idx for v in mesh.data.vertices])
+    m = np.array([bool(v.groups) and max(v.groups, key=lambda q: q.weight).group in idx for v in mesh.data.vertices])
+    if not m.any() and 'Hand' in limb:                       # a rig without hand bones: the outer end of the forearm (rest pose, arms out)
+        m = limb_mask(mesh, limb.replace('Hand', 'ForeArm'))
+        x = np.abs(np.array([v.co.x for v in mesh.data.vertices]))
+        m &= x > np.quantile(x[m], .55)
+    return m
 
 
 def arm_mask(mesh, limb):

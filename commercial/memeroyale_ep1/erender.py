@@ -55,6 +55,9 @@ for nm in names:
         lt = dict(S.lt, ink=S.ink)
         d = A.sun(*lt['sun'])
         sets.build(E, S.set, lt['look'], **S.setk)
+        for o in bpy.data.objects:                            # house fronts never block the key light
+            if not S.SETSHADOW or o.name.split('.')[0] in ('b0', 'b1', 'b2', 'b3', 'shops', 'roofs') or o.name.startswith('sky'):
+                o.visible_shadow = False
         rigs = [E.Rig(p, i) for i, p in enumerate(S.cast())]
         S.rigs = {r.name: r for r in rigs}
         S.prep(E)

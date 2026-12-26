@@ -308,12 +308,16 @@ def key(actor, clip, f, aims=(), hips=(0, 0, 0), turn=None):
         m.translation += Vector(hips)
         P[PRE + 'Hips'].matrix = m
     for b, r in (turn or {}).items():
+        if PRE + b not in P:
+            continue
         up()
         m = P[PRE + b].matrix.copy()
         t = m.translation.copy()
         rot = Matrix.Rotation(R(r[2]), 3, 'Z') @ Matrix.Rotation(R(r[1]), 3, 'Y') @ Matrix.Rotation(R(r[0]), 3, 'X')
         P[PRE + b].matrix = Matrix.Translation(t) @ (rot @ m.to_3x3()).to_4x4()
     for a in aims:
+        if PRE + a[0] not in P:                               # some rigs have no hand bones
+            continue
         up()
         m = P[PRE + a[0]].matrix.copy()
         t = m.translation.copy()

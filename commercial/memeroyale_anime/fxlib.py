@@ -72,6 +72,11 @@ def text(c, s, x, y, size, h, out=None, ow=0, face='en', skew=0.0, a=1.0, space=
     return tot
 
 
+def text_w(s, face='en'):
+    """Width of a word at size 1."""
+    return skia.Font(dict(en=ANTON, jp=JP, serif=SERIF)[face], 100).measureText(s) / 100
+
+
 def focus(c, cx, cy, seed, h='17131f', n=90, r0=520, jitter=170, width=1.0, a=1.0, ry=.72):
     """Focus lines: ink wedges from the frame edge toward a clear oval round (cx, cy)."""
     g = np.random.default_rng(seed)

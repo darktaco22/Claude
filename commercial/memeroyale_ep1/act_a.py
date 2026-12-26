@@ -7,7 +7,7 @@ from talk import talk
 SIT = [('LeftUpLeg', (.25, -.95, -.10)), ('RightUpLeg', (-.25, -.95, -.10)), ('LeftLeg', (.05, -.10, -1)), ('RightLeg', (-.05, -.10, -1))]
 LEAN = [('LeftArm', (.55, -.45, -.70)), ('RightArm', (-.55, -.45, -.70)), ('LeftForeArm', (-.35, -.92, .10)), ('RightForeArm', (.35, -.92, .10))]        # forearms on the counter
 CUP = [('LeftArm', (.55, -.45, -.70)), ('LeftForeArm', (-.35, -.92, .10)), ('RightArm', (-.40, -.62, -.66)), ('RightForeArm', (.35, -.72, .62))]
-SEAT = -.10
+SEAT = .12
 
 
 def X():
@@ -59,7 +59,7 @@ def shine(c, L, x, y, h='ffe89a', n=4, r0=200):
 
 
 class Stall(Shot):
-    set, light, rate = 'stall', 'ramen', 3
+    set, light, rate, SETSHADOW = 'stall', 'ramen', 3, False
 
     def warm(s, c, img):
         """Pools of lamp light and the lanterns' halo."""
@@ -122,11 +122,11 @@ class a03(Stall):
 class a04(Stall):
     """Pepe over the bowl: 'I gave him everything I had.'"""
     bars, size, subj = 1.25, 'MCU', 'pepe'
-    look = dict(sun=(28, 44))
-    CAM = [(0, (-1.02, 1.02, 1.22), (-.50, -.66, 1.06), 44, 2), (1, (-.92, .82, 1.20), (-.50, -.66, 1.07), 44, 2, 'lin')]
+    look = dict(sun=(330, 38))
+    CAM = [(0, (-1.10, 1.05, 1.28), (-.52, -.66, 1.27), 44, 2), (1, (-.98, .84, 1.27), (-.52, -.66, 1.28), 44, 2, 'lin')]
 
     def cast(s):
-        return [guest('pepe', -.5, turn={'Spine1': (10, 0, 0), 'Head': (9, 0, 5)}, face=talk('a04', 'PEPE', 'sad')), guest('chillguy', .55, ph=20)]
+        return [guest('pepe', -.5, turn={'Spine1': (6, 0, 0), 'Head': (-3, 0, 10)}, face=talk('a04', 'PEPE', 'sad')), guest('chillguy', .55, ph=20)]
 
     def fx(s, c):
         x, y = c.cam((-.5, .22, 1.16))
@@ -158,11 +158,11 @@ class a05(Stall):
 class a06(Stall):
     """Chill Guy, mouth never moving. The line the whole story hangs on."""
     bars, size, subj = 1.75, 'MS', 'chill'
-    look = dict(sun=(40, 40))
-    CAM = [(0, (2.30, 1.10, 1.30), (.35, -.62, 1.16), 46, 0), (1, (2.12, .98, 1.28), (.38, -.62, 1.17), 46, 0, 'lin')]
+    look = dict(sun=(330, 40))
+    CAM = [(0, (-1.25, 1.35, 1.42), (.36, -.62, 1.38), 42, 0), (1, (-1.12, 1.18, 1.40), (.40, -.62, 1.39), 44, 0, 'lin')]
 
     def cast(s):
-        return [guest('pepe', -.5, turn=lambda n: {'Spine1': (10, 0, 0), 'Head': (12 - 9 * ease((n - 48) / 10), 0, -26 * ease((n - 48) / 10))}, face=lambda n: 'sad' if n < 50 else 'calm'),
+        return [guest('pepe', -.5, turn=lambda n: {'Spine1': (10, 0, 0), 'Head': (6 - 9 * ease((n - 48) / 10), 0, -26 * ease((n - 48) / 10))}, face=lambda n: 'sad' if n < 50 else 'calm'),
                 P('chillguy', (.55, -.62, SEAT), 0, keys=[(0, dict(aims=SIT + CUP, turn={'Head': (0, 0, 8)})), (17, dict(aims=SIT + CUP, turn={'Head': (6, 0, 14)})),
                                                          (22, dict(aims=SIT + LEAN, turn={'Head': (0, 0, 26)}), 'out2'), (70, dict(aims=SIT + LEAN, ph=12, turn={'Head': (2, 0, 28)}))])]
 
@@ -175,12 +175,12 @@ class a06(Stall):
 class a07(Stall):
     """Apu comes flying in, low and wide."""
     bars, size, subj, rate = 1.25, 'MLS', 'apu', 2
-    look = dict(sun=(20, 34))
-    CAM = [(0, (-1.55, -.55, .42), (-1.75, -2.6, .72), 20, -4), (.35, (-1.50, -.50, .42), (-1.62, -2.0, .74), 20, 3, 'out2'), (1, (-1.50, -.42, .44), (-1.62, -2.0, .76), 21, 3, 'lin')]
+    look = dict(sun=(30, 38))
+    CAM = [(0, (-.95, -1.45, .34), (-2.1, -4.4, .80), 19, -4), (.35, (-.95, -1.40, .34), (-1.75, -2.9, .80), 19, 3, 'out2'), (1, (-.98, -1.30, .36), (-1.75, -2.9, .82), 20, 3, 'lin')]
 
     def cast(s):
         up = [('LeftArm', (.75, -.25, .62)), ('RightArm', (-.75, -.25, .62)), ('LeftForeArm', (.35, -.30, .90)), ('RightForeArm', (-.35, -.30, .90))]
-        return [P('apu', lambda n: (mix(-2.1, -1.62, snap(n / 12, 3)), mix(-7.5, -1.85, snap(n / 12, 3)), .10 * abs(math.sin(n * .42)) if n > 13 else 0), 0, scale=.72, clip='run',
+        return [P('apu', lambda n: (mix(-2.6, -1.72, snap(n / 12, 3)), mix(-9, -2.75, snap(n / 12, 3)), .10 * abs(math.sin(n * .42)) if n > 13 else 0), 28, scale=.72, clip='run',
                   ph=lambda n: n * 2.4 if n < 12 else 4, face=talk('a07', 'APU', 'star'), aims=lambda n: up if n > 9 else ())]
 
     def fx(s, c):
@@ -191,7 +191,7 @@ class a07(Stall):
             E.streaks(L.c, c.slow, ['ffe0a0', 'ffffff'], 26, 86, a=.5 * (1 - c.n / 12))
             img = E.over(img, L, c.chars)
         if 8 <= c.n < 30:
-            x, y = c.cam((-1.62, -1.85, 0))
+            x, y = c.cam((-1.72, -2.75, 0))
             L = E.Layer()
             E.smoke(L.c, E.dust(5, x, y, 420, 95, (c.n // 2 * 2 - 8) / 22), lit='d8d4ec', mid='9a98c4', ink='3a3868')
             img = E.over(img, L, c.chars)
@@ -203,13 +203,13 @@ class a07(Stall):
 class a08(Stall):
     """'You're the greatest meme in the world!'"""
     bars, size, subj, rate = 1.5, 'MS', 'apu+pepe', 2
-    look = dict(sun=(330, 40))
-    CAM = [(0, (-3.05, -1.95, .92), (-1.02, -1.02, .86), 40, 0), (1, (-2.85, -2.05, .92), (-1.0, -1.0, .87), 42, 0, 'lin')]
+    look = dict(sun=(300, 40))
+    CAM = [(0, (-3.05, .15, 1.12), (-.98, -1.10, 1.02), 36, 0), (1, (-2.90, .10, 1.12), (-.98, -1.08, 1.03), 38, 0, 'lin')]
 
     def cast(s):
         up = lambda n: [('LeftArm', (.8, -.2, .45 + .25 * math.sin(n * .5))), ('RightArm', (-.8, -.2, .45 - .25 * math.sin(n * .5))), ('LeftForeArm', (.3, -.35, .9)), ('RightForeArm', (-.3, -.35, .9))]
-        return [P('pepe', (-.5, -.62, SEAT), 325, aims=SIT + LEAN, sp=.6, turn={'Head': (14, 0, 22)}, face=lambda n: 'sad' if n < 34 else 'smile'),
-                P('apu', (-1.62, -1.55, 0), 48, scale=.72, sp=1.6, aims=up, hips=lambda n: (0, 0, .05 * abs(math.sin(n * .5))), face=talk('a08', 'APU', 'star')), guest('chillguy', .55, ph=30)]
+        return [P('pepe', (-.5, -.62, SEAT), 318, aims=SIT + LEAN, sp=.6, turn={'Head': (6, 0, 30)}, face=lambda n: 'sad' if n < 34 else 'smile'),
+                P('apu', (-1.55, -1.75, .10), 22, scale=.72, sp=1.6, aims=up, hips=lambda n: (0, 0, .05 * abs(math.sin(n * .5))), face=talk('a08', 'APU', 'star')), guest('chillguy', .55, ph=30)]
 
     def fx(s, c):
         E = X()
@@ -236,7 +236,7 @@ class a09(Stall):
                 f = c.n - (3 + k * 20) - i * 4
                 if 0 <= f < 22:
                     u = E.snap(f / 22, 2)
-                    E.ring(L.c, x, y, r0 * u * .92, 6 * (1 - u) + 1.5, 'fff0b0', .9 * (1 - u * .6), .56, i)
+                    E.ring(L.c, x, y, r0 * u * .92, 16 * (1 - u) + 4, 'fff6d0', .9 * (1 - u * .6), .56, i)
         c.bump(3, 0, 16, 2.4)
         c.bump(23, 0, 16, 2.4)
         if c.n > 3:
@@ -248,11 +248,11 @@ class a09(Stall):
 class a10(Stall):
     """The cook looks up. The lanterns stutter."""
     bars, size, subj = 1.0, 'MCU', 'ket'
-    look = dict(sun=(200, 40))
-    CAM = [(0, (.62, -.55, 1.40), (-.14, 1.28, 1.36), 40, 0), (1, (.56, -.42, 1.38), (-.14, 1.28, 1.38), 40, 0, 'lin')]
+    look = dict(sun=(160, 40))
+    CAM = [(0, (.12, -.62, 1.36), (-.13, 1.28, 1.34), 42, 0), (1, (.10, -.50, 1.35), (-.13, 1.28, 1.36), 42, 0, 'lin')]
 
     def cast(s):
-        return [cook(turn=lambda n: {'Head': (-26 * ease((n - 14) / 8), 0, -12 * ease((n - 14) / 8))})]
+        return [cook(turn=lambda n: {'Head': (10 - 30 * ease((n - 14) / 6), 0, 14 * ease((n - 14) / 6))})]
 
     def fx(s, c):
         img = s.warm(c, c.base())
@@ -285,21 +285,21 @@ class a11(Shot):
 class a12(Shot):
     """It rises behind the Great Candle, and keeps rising."""
     bars, size, subj, light, rate = 2.5, 'EWS', 'whale', 'night', 2
-    look = dict(sun=(196, 30), haze=('3a4a86', 210, .80), far=.62)
-    CAM = [(0, (1.3, -11, .7), (0, 60, 14), 21, 0), (.35, (1.2, -10.4, .7), (0, 60, 25), 21, 0), (1, (1.0, -9.6, .7), (0, 60, 33), 20, 0, 'io')]
+    look = dict(sun=(14, 34), haze=('141a46', 210, .80), far=.62)
+    CAM = [(0, (1.3, -11, .7), (0, 60, 14), 21, 0), (.30, (1.2, -10.4, .7), (0, 60, 22), 21, 0), (1, (1.0, -9.6, .6), (0, 60, 37), 19, 0, 'io')]
     PLANE = 60
 
     def cast(s):
         return [P('pepe', (0, -2, 0), 0, turn={'Head': (-20, 0, 0)}), P('apu', (-1.1, -1.6, 0), 4, scale=.72), P('chillguy', (1.15, -2.3, 0), 356),
-                P('whale', lambda n: (0, 520, mix(-420, -70, ease(n / 84))), 180, scale=205, id=19, sp=.5)]
+                P('whale', lambda n: (0, 640, mix(-640, -10, ease(n / 96))), 180, scale=420, id=19, sp=.5)]
 
     def fx(s, c):
         E = X()
         img = c.candle_glow(c.base(), '4dffa0', .6)
-        k = E.ease((c.n - 60) / 30)
+        k = E.ease((c.n - 70) / 24)
         if k > .1:
-            img = c.eyeglow(img, 'whale', 'ff3020', 1.2 * k)
-        c.shake(1.5 + 5 * E.ease(c.n / 84))
+            img = c.eyeglow(img, 'whale', 'ff3020', 1.5 * k)
+        c.shake(1.5 + 5 * E.ease(c.n / 96))
         return c.finish(c.motes(img, 'paper', 10, 4, None, 1.4))
 
 
@@ -308,8 +308,8 @@ class a13(Shot):
     """An eye opens."""
     bars, size, subj, light, rate = .75, 'ECU', 'whale', 'red', 2
     set = None
-    look = dict(sun=(140, 30), haze=None, lit=(.8, .8, .95))
-    CAM = [(0, (150, -270, 20), (58, -40, 58), 78, 8), (1, (146, -250, 24), (58, -40, 58), 86, 8, 'lin')]
+    look = dict(sun=(225, 24), haze=None, lit=(.72, .72, .9))
+    CAM = [(0, (-250, -210, 66), (-52, -44, 66), 62, -6), (1, (-236, -196, 66), (-52, -44, 66), 72, -6, 'lin')]
 
     def cast(s):
         return [P('whale', (0, 0, -205), 180, scale=205, id=1, sp=.4)]
@@ -321,7 +321,7 @@ class a13(Shot):
         if k > 0:
             for x, y in c.eye('whale'):
                 L = E.Layer()
-                L.c.drawPath(E.poly([(x - 120, y), (x, y - 46 * k), (x + 120, y), (x, y + 40 * k)]), E.fill('ff2a18'))
+                L.c.drawPath(E.poly([(x - 62, y), (x, y - 50 * k), (x + 62, y), (x, y + 50 * k)]), E.fill('ff2a18'))
                 L.c.drawPath(E.poly([(x - 14, y), (x, y - 40 * k), (x + 14, y), (x, y + 36 * k)]), E.fill('fff4c0'))
                 img = E.over(c.glow(img, (x, y), 330 * k, 'ff2010', .85, False), L)
                 img = c.flare(img, x, y, 'ff4030', .9 * k, .7)
@@ -334,8 +334,8 @@ class a14(Shot):
     """'SELL.'"""
     bars, size, subj, light, rate = 1.25, 'CU', 'whale', 'red', 2
     set = None
-    look = dict(sun=(200, 12), haze=None, lit=(1.0, .82, .82), rim=('ff5a3a', 270, 8))
-    CAM = [(0, (-60, -330, -70), (0, 0, 30), 34, -7), (1, (-50, -300, -66), (0, 0, 34), 34, -7, 'lin')]
+    look = dict(sun=(150, 20), haze=None, lit=(1.0, .82, .82), rim=('ff5a3a', 270, 8))
+    CAM = [(0, (-190, -330, -40), (-10, -10, 30), 38, 6), (1, (-172, -298, -40), (-10, -10, 36), 38, 6, 'lin')]
 
     def cast(s):
         return [P('whale', (0, 0, -215), 180, scale=205, id=1, sp=.4, turn=lambda n: {'Head': (8 * snap((n - 8) / 6), 0, 0)})]
@@ -348,8 +348,8 @@ class a14(Shot):
             L = E.Layer()
             E.focus(L.c, 960, 520, c.slow, '1c0818', 70, 640, 200, a=.75)
             z = 1 + .9 * (1 - E.snap(k / 4))
-            E.big(L, '売', 470, 470, 560 * z, 'fff0dc', out2='d01c2c', rot=-7)
-            E.big(L, 'SELL.', 1400, 760, 300 * z, 'fff0dc', out2='d01c2c', rot=-4, face='en')
+            E.big(L, '売', 400, 420, 520 * z, 'fff0dc', out2='d01c2c', rot=-7)
+            E.big(L, 'SELL.', 1490, 800, 280 * z, 'fff0dc', out2='d01c2c', rot=-4, face='en')
             img = E.over(img, L)
             c.shake(9 * math.exp(-k / 14))
         c.bump(9, 10, 44, 3.5)

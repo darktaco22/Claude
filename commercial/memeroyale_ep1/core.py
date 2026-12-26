@@ -1,13 +1,15 @@
 """Episode core, plain python: the song grid, the shot registry, cameras (on ones), light set-ups, easing. Blender and the compositor both use it."""
 import importlib
+import json
 import math
+import os
 
 import numpy as np
 BPM = 130.06
 BAR = 4 * 60 / BPM                                          # 1.8453 s
 FPS = 24
 OVER = 2048 / 1920                                          # plates carry a margin so the camera can move on ones between drawings
-ACTS = ['act_a', 'act_op', 'act_b', 'act_c', 'act_d', 'act_e', 'act_f', 'act_g']
+ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g').split(',')                # ACTS=... : other shot files (tests)
 SHOTS, ORDER, EXTRA = {}, [], []
 
 
@@ -139,6 +141,7 @@ class Shot:
     look = {}                                               # overrides on the light
     setk = {}                                               # arguments for the set builder
     CAM = [(0, (0, -6, 1.5), (0, 0, 1), 35, 0)]             # (u 0..1, position, look point, lens, roll[, easing into this key])
+    SETSHADOW = True                                          # False: the set lets the key light through (interiors)
     HAND = 0.0                                              # hand-held amount, metres
     LAG = 0
 
@@ -181,3 +184,55 @@ class Shot:
 
     def fx(s, c):
         return c.finish(c.base())
+
+
+# ------------------------------------------------------------------ hand-posed fights, with in-betweens
+_nud = None
+
+
+def nudge(k, who):
+    """Positions settled by the fight review (memetrix3/fights/ep1_troll.py)."""
+    global _nud
+    if _nud is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'duel_nudges.json')
+        _nud = json.load(open(p)) if os.path.exists(p) else {}
+    return _nud.get(k, {}).get(who, (0, 0, 0))
+
+
+class Duel(Shot):
+    """SHEET = {fighter: [(frame, pose, (x, y, z), dict(pitch, h, face, roll), ease into this key)]}, along the x axis. HITS = {frame: (attacker, limb, struck, bone, offset)}."""
+    set, light, rate = 'roof', 'red', 1
+    SHEET, HITS = {}, {}
+    H0 = dict(pepe=90, troll=270, giga=270)
+
+    def track(s, who, f, d):
+        """Value of a field at a frame, eased like the pose."""
+        K = s.SHEET[who]
+
+        def at(k):
+            if f == 'pos':
+                return tuple(a + b for a, b in zip(k[2], nudge(f'{s.name}:{k[0]}', who)))
+            return (k[3] if len(k) > 3 else {}).get(f, d)
+
+        def g(n):
+            a = b = K[0]
+            for k in K:
+                if k[0] <= n:
+                    a = b = k
+                else:
+                    b = k
+                    break
+            if a is b or f == 'face':
+                return at(a)
+            return mix(at(a), at(b), EASE[b[4] if len(b) > 4 else 'io']((n - a[0]) / (b[0] - a[0])))
+        return g
+
+    def fighter(s, who, name=None, **k):
+        import poses
+        t = lambda f, d: s.track(who, f, d)
+        q = dict(name=name or who, keys=[(a[0], poses.key(who, a[1]), a[4] if len(a) > 4 else 'io') for a in s.SHEET[who]], fist=True, pitch=t('pitch', 0), roll=t('roll', 0), face=t('face', 'angry') if who == 'pepe' else None)
+        q.update(k)
+        return P(who, t('pos', 0), t('h', s.H0[who]), **q)
+
+    def cast(s):
+        return [s.fighter(w) for w in s.SHEET]
