@@ -1,10 +1,15 @@
 {
- "t": 1798264744.8132377,
+ "t": 1798276035.7440083,
  "events": [
   {
-   "topic": "Anthropic Nasdaq-100 entry",
-   "event": "Anthropic joins the Nasdaq-100 index",
+   "topic": "Sarkozy Libya appeal",
+   "event": "Paris court delivers appeal verdict in Sarkozy Libya case",
    "date": "2026-12-28"
+  },
+  {
+   "topic": "Binance Asia migration",
+   "event": "Notified users move to Bhutan-registered Binance Asia",
+   "date": "2027-01-01"
   }
  ]
 }

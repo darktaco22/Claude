@@ -7614,3 +7614,15 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   The long-term account's reserve follows the farm one tracker run later, so about -$14 is still to show in it.
 - Farm against the split put to the owner, 12-23 16:00 to 12-26 04:00: farm +0.63%, trend book -1.38%. On $650: about +$4 (stay) against -$4 (split); at 01:00 it was +$19 against -$6.
 - File sizes: tracker_data/narrative_snapshots.jsonl 20 MB, about 0.7 MB a day; GitHub refuses files over 100 MB, months away. The 58 MB copy in live/ is not in git.
+
+## 12-26 cycle 09:33 (09:37 written): Cuba story and fruit-fly bots; the 'news dip' edge is not real
+- Sweep 01:29 to 09:33: 36 events, 48 names linked (PEPE++ +5,469%, BIBLE +3,077%, JAMES +2,799%, OPENNEON +2,517%, TIRED +2,091%), 34 coins missed (41 rows; CTO, JESUS and OPENNEON linked at another time). Largest misses:
+  BAILZO +4,122%, korvane +3,383%, FMM +2,835% to $170k, Scanny +2,603%, mmm +2,440%, FlyTrader +2,089%, CUBAN +2,010%.
+- Causes: 5 of 34 rode Trump's and the CIA chief's Cuba warnings; the feeds carried only 'cuban' (Google trends, Polymarket), never a story. 3 rode one meta (bots run by a fruit fly's mapped brain). The rest are single ideas.
+- Fix: two groups in RUNNER_WAVES (CHANGELOG). 40-coin test 12 linked, 0 to the new ones.
+- Automatic groups (three runners share a rare word) tried on the stored coin texts: they reach back only to 12-24, and most hits were Christmas words. Not usable yet; runner_words.jsonl now logs the words, replay 01-02.
+- Segment table: 'news (score < 14)' with a 10% pullback shows +3.9% per signal, both halves up (n=202). Checked against the real-buy bar: 161 of the 202 are coins that FAILED a safety check. The 27 that passed: 21 fills, +1.4%,
+  halves +14.8 / -10.7, without the best coin -2.4%. Not an edge; the same goes for 'revival' (its coins are not tied to a story). Rules in use (micro 10% pullback, the rest 20% under the peak) still qualify; no change.
+- Books since midnight: short-term +6.48 (942.29), test account $1,078.22 with NIO open (+$78 on $500), long-term account -14.74 (985.57), unhedged -24.66, trend_lp -24.17, unhedged_multi -19.76, unhedged_park -19.77, multi farm
+  -18.26, fast farm -14.14, operator -6.44, SOL allocator -3.45, trend book +3.84, bad-news shorts +2.79, hedged books and vault flat (lending).
+- GitHub's secret scanner refused the 07:01 push: a coin address in repeat_names.jsonl looked like a cloud key ID. Dropped the row from the unpushed commit (never use the bypass link).

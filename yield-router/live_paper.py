@@ -1051,7 +1051,17 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # (18:50, 21:05, 23:13), Stupid Inu +1,043% (22:32) and TONIC +692% (23:02) were all logged missed. Of 941 profiles and 4,215 missed
                 # coins only these three carry the word.
                 'Bonkit launchpad wave': (re.compile(r'\bbonkit\b', re.I),
-                 'Coins launched on Bonkit, a new Solana launchpad of the Bonk family (Bonk Bat, Stupid Inu, Tonic)')}
+                 'Coins launched on Bonkit, a new Solana launchpad of the Bonk family (Bonk Bat, Stupid Inu, Tonic)'),
+                # cycle 12-26 09:33: Trump ('in its last moments of life') and the CIA chief ('a Maduro-style operation') warn Cuba. Our feeds only had
+                # 'cuban' (Google trends, Polymarket), never a story: CTO linked through Trump, but VIVA CUBA LIBRE +1,439% and +843%, Mark Cuban +2,010%
+                # (launch post 'Cuba is making headlines'), Free Cuba +508% and a CTO +151% were missed in 6h. 'Mark Cuban' alone does not count.
+                'Cuba takeover story': (re.compile(r'\bcuba\b(?!\s+gooding)|(?<!mark )\bcubans?\b', re.I),
+                 "Trump and the CIA chief warn Cuba's leadership it could be next after Venezuela; takeover speculation about Cuba (Cuba Take Over, "
+                 'Viva Cuba Libre, Free Cuba)'),
+                # cycle 12-26 09:33: trading bots run by the mapped brain of a fruit fly (FlyWire): Fly Market Making +2,835% to $170k (04:50), flytrader
+                # +1,720% (05:12) and FlyTrader +2,089% (05:33), all missed in 45 minutes, no topic. A plain 'fly' does not count.
+                'Fruit-fly brain trading wave': (re.compile(r'\bfly\s?wire\b|\bdrosophila\b|\bfruit[\s-]*fl(?:y|ies)\b|\bfly[\s-]*trader|\bfly\s+market\s*mak|@flymarketmaking\b', re.I),
+                 'Bots that trade or make markets on Solana with the mapped brain of a fruit fly, the FlyWire connectome (Fly Market Making, FlyTrader, Theseus Fly)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
@@ -1114,6 +1124,26 @@ def wave_member(S, m, sym, name):
 
 
 COTD_FAKE = re.compile(r'reserve|fund|trust|\boil\b|gold|asset|venture|treasury|united states|national')   # lab 12-14 05:03: fake RWA tokens
+
+
+_RW_DONE = set()
+def runner_words_log(rows, late, linked, t0):
+    """cycle 12-26 09:33, measurement only: the plain words of every sweep runner's name, site and launch post, once per coin, in
+    live/runner_words.jsonl. Fourteen waves were added by hand after 3+ runners had been missed; the coin texts are kept only ~2 days, so an
+    automatic 'three runners share a rare word' rule could not be replayed. Letters-only words: no keys, links or addresses in the public repo."""
+    fn = os.path.join(OUT, 'runner_words.jsonl')
+    try:
+        import theme_linker as TL_; new = []
+        if not _RW_DONE and os.path.exists(fn): _RW_DONE.update(json.loads(l)['mint'] for l in open(fn))
+        for m, sym, name, c6 in list(rows) + list(late):
+            pr = TL_._PROF.get(m); p = pr.get('p') if isinstance(pr, dict) else None
+            if m in _RW_DONE or not p: continue
+            _RW_DONE.add(m); w = list(dict.fromkeys(re.findall(r'(?<![\w/.@])[a-z]{3,15}(?![\w/])', p.lower())))[:80]
+            new.append(json.dumps(dict(t=round(t0), mint=m, name=(name or '')[:40], c6=round(c6 or 0), linked=(linked.get(m) or {}).get('topic'), w=' '.join(w)), ensure_ascii=False) + '\n')
+        if new:
+            with open(fn, 'a') as f: f.writelines(new)
+            if os.path.getsize(fn) > 3_000_000: L_ = open(fn).readlines()[-5000:]; open(fn, 'w').writelines(L_)
+    except Exception: pass
 
 
 def runner_sweep(S):
@@ -1327,6 +1357,7 @@ def runner_sweep(S):
     old.update({m: v for m, v in SM.items() if m not in S['sweep_matches']})
     S['sweep_old'] = {m: v for m, v in old.items() if t0 - v.get('lt', v['t']) < SWEEP['keep_h'] * 3600 and m not in S['sweep_matches']}
     if found: event(S, 'runner sweep: linked ' + '; '.join(found[:6]))
+    runner_words_log(wave_rows, late_rows, SM, t0)
     try: repeat_name_watch(S, wave_rows, t0)
     except Exception: event(S, 'repeat-name watch error: ' + traceback.format_exc().strip().splitlines()[-1])
 

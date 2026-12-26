@@ -241,6 +241,9 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-25 09:33: tenth wave 'JellyJelly / Help Somebody wave' (@iqramband's app and giving campaign: JellyTerminal, wobbles, Racct, HELP; bare 'jelly' is out).
   Cycle 12-25 21:33: eleventh wave 'Snowball coins wave' (neuronball, JellyBall, Pulley, Ladder, lock: a coin's own creator fees buy, burn or lock it; bare 'snowball' is out).
   Review 12-26 01:29: twelfth wave 'Bonkit launchpad wave' (Bonk Bat, Stupid Inu, TONIC; the word 'bonkit'); the Genesis wave also takes launchpads that copy Solana's start ('500M at genesis').
+  Cycle 12-26 09:33: 13th and 14th groups 'Cuba takeover story' (Cuba / Cuban; 'Mark Cuban' alone is out) and 'Fruit-fly brain trading wave' (FlyWire bots: FMM, FlyTrader); live/runner_words.jsonl logs
+  every runner's plain words so an automatic 'three runners share a rare word' rule can be replayed (review 01-02).
+  Push refused for a 'secret': check it; a coin address can look like a key. Drop that row from the unpushed commit, never use GitHub's bypass link.
   Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
   Lab 12-22 02:03: @mert (Helius CEO) is a founder account too (LANA +3,412%: a fresh launch post quoting his March 'block explorers will be dead' post was missed).
   Cycle 12-22 03:33: a runner linked only by its own launch post (+300% 6h, $250k-$5M) becomes a no-story linker topic for 48h like an unlinked one (Pilly +10,788% on its Baton post; a second Pilly and 'fun' were missed after it).
