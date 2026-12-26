@@ -240,6 +240,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Review 12-25 01:32: a match word of 4 letters or fewer takes a longer word only as word + meme affix (theme_linker.AFFIX); 'Metaplex' had linked to 'meta', 'Doomscrolling' to 'doom'. Others go to the linker.
   Cycle 12-25 09:33: tenth wave 'JellyJelly / Help Somebody wave' (@iqramband's app and giving campaign: JellyTerminal, wobbles, Racct, HELP; bare 'jelly' is out).
   Cycle 12-25 21:33: eleventh wave 'Snowball coins wave' (neuronball, JellyBall, Pulley, Ladder, lock: a coin's own creator fees buy, burn or lock it; bare 'snowball' is out).
+  Review 12-26 01:29: twelfth wave 'Bonkit launchpad wave' (Bonk Bat, Stupid Inu, TONIC; the word 'bonkit'); the Genesis wave also takes launchpads that copy Solana's start ('500M at genesis').
   Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
   Lab 12-22 02:03: @mert (Helius CEO) is a founder account too (LANA +3,412%: a fresh launch post quoting his March 'block explorers will be dead' post was missed).
   Cycle 12-22 03:33: a runner linked only by its own launch post (+300% 6h, $250k-$5M) becomes a no-story linker topic for 48h like an unlinked one (Pilly +10,788% on its Baton post; a second Pilly and 'fun' were missed after it).

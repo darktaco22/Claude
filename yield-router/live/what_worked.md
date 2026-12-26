@@ -289,3 +289,13 @@ consistently bring in money." A decision kind earns more money only after severa
 - Consistency, 23 days: spread3 18/23 up, carry book 16/23, unhedged_multi 13/17, unhedged / trend_lp / fast_switch 15/23; losing: short-term 7/19, fast farm 8/21. Days before
   12-23 15:00 are overstated.
 - Lesson: the winners all held coins on a day SOL and ZEC rose; the hedged books lost a little. Fees alone paid for nothing. No kind gets more money.
+
+
+## 2026-12-25 (daily review 12-26, written 01:29)
+- Best: unhedged_multi ZEC-SOL LP +$49.14 (51h, fees $7.93, so mostly ZEC's price; earned on 12-24, closed on 12-25 by the day profit lock); unhedged_multi HYPE-USDC LP +$19.10 (100h, fees $4.42);
+  fast farm MET-SOL LP + SOL short +$12.77 (18h, fees $1.38). Short-term: NIO +$9.11 (3.2h) and +$0.78 (12h limit).
+- Worst: fast farm PUMP-SOL LP + SOL short -$13.78 (5h, fees $0.33); fast_switch WBTC-SOL -$4.74 (3h, fees $0.15) and PUMP-SOL -$4.59 (21h, fees $1.50), both LP + hedge, nearly all moving costs.
+- Books: short-term +$8.22, SOL allocator +$1.56, multi farm 5m +$1.42, vault +$0.87, coin books +$0.59; down: fast farm -$23.51, unhedged_park -$7.90, spread3 -$7.89, fast_switch -$6.53, trend book -$2.94,
+  unhedged -$2.16, trend_lp -$2.12, carry book -$1.25, operator -$0.71.
+- Consistency, 24 days: spread3 18/24 up, carry book 16/24, unhedged_multi 13/18, unhedged / trend_lp / fast_switch 15/24; losing: operator 12/24, short-term 8/20, fast farm 8/22. Days before 12-23 15:00 are overstated.
+- Lesson: hedged pools held for hours lost their moving costs every time (14 of 14 exits, -$20.40); the 12-25 18:52 rule now asks for the round trip back in 2 days. NIO is still the only short-term kind that pays. No kind gets more money.

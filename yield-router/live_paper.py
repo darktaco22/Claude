@@ -1014,7 +1014,10 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # Genesis' +302% (02:04), Genesis Dog +186% (03:08), Genesis Cat +209% (04:10, 10.6k-view launch post), all three missed. In 3,756
                 # missed runners since 12-02 these are the only names with 'genesis'; bare 'genesis' counts on the NAME only (before the first ';'),
                 # not site text ('genesis block').
-                'Solana Genesis wave': (re.compile(r'solana[\s-]*genesis|solanagenesis|@noahbrenowitz\b|^[^;]*\bgenesis\b', re.I),
+                # review 12-26 01:29: + launchpads that copy Solana's own start ('500M at genesis', 'launch your coin like Solana was launched'):
+                # SOLG +234% (18:19) and Genesis +574% (21:49), both missed. Of 941 profiles only these two match the new words.
+                'Solana Genesis wave': (re.compile(r'solana[\s-]*genesis|solanagenesis|@noahbrenowitz\b|^[^;]*\bgenesis\b|\b\d+m\s+at\s+genesis\b|'
+                                                   r'\blaunch(?:es|ed)?\s+(?:(?:your|a)\s+coin\s+)?(?:like|the\s+way)\s+(?:how\s+)?(?:og\s+)?sol(?:ana)?\b', re.I),
                  'Coins of Solana Genesis, the token-ecosystem launchpad that grew out of Solana Classic (SOLG, Genesis Dog, Genesis Cat)'),
                 # cycle 12-24 21:33: 'make a game with AI, launch its coin': streamers such as xQc make Roblox games with Claude (launch posts of
                 # xQc and vibe). Imagine Game Studio +289% to $806k, Playmint +18,904% to $790k, Loadout ('The Launchpad for Games') +453% to $5.3M,
@@ -1043,7 +1046,12 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                    r'\b(?:paid\s+for\s+by|using\s+only|funded\s+by)\s+(?:its\s+own\s+)?creator\s+fees?\b|'
                                                    r'\bbuys?\s+(?:the|every)\s+(?:dip|step\s+down)\b[^|]{0,30}\bburns?\b', re.I),
                  'Snowball coins: the coin\'s own creator fees roll back into it, a bot buying, burning or locking the coin as it trades '
-                 '(neuronball, nousball, JellyBall, ZECBall, Pulley, Ladder, lock)')}
+                 '(neuronball, nousball, JellyBall, ZECBall, Pulley, Ladder, lock)'),
+                # review 12-26 01:29: Bonkit, a new launchpad in the Bonk family (its page title is '<coin> | bonkit'): Bonk Bat +2,251% to $175k
+                # (18:50, 21:05, 23:13), Stupid Inu +1,043% (22:32) and TONIC +692% (23:02) were all logged missed. Of 941 profiles and 4,215 missed
+                # coins only these three carry the word.
+                'Bonkit launchpad wave': (re.compile(r'\bbonkit\b', re.I),
+                 'Coins launched on Bonkit, a new Solana launchpad of the Bonk family (Bonk Bat, Stupid Inu, Tonic)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

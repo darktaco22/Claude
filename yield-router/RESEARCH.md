@@ -7591,3 +7591,18 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   caught the Doge owner's eye, not verified). Two would link with a wave. GTA 6 multiplayer (SixM, FasterMP): 3 rows in 3 days.
 - Books today (tracker 21:21): SOL allocator -0.96, coin books -3.04, carry -2.20, spread3 -8.38, fast_switch -7.23, vault -5.42, operator -5.26, trend book -1.17, multi farm +1.42, fast farm -29.81.
   spread3 and fast_switch lost it on the moves stopped at 18:52.
+
+## 12-26 daily review 01:24 (01:29 written): Bonkit wave, a flat day
+- Real accounts on 12-25: short-term +$8.22 (now $935.90), NIO made +$9.89 on two trades (+$9.11 sold at +26% and +14%, +$0.78 at the 12h limit). Coin books +$0.59 ($1,000.31).
+- Books on 12-25: operator 5-min +0.24, multi farm +1.42, SOL allocator +1.56, vault +0.87, unhedged_multi -0.12, operator -0.71, carry -1.25, trend_lp -2.12, unhedged -2.16, trend book -2.94,
+  fast_switch -6.53, unhedged_park -7.90, spread3 -7.89, fast farm -23.51. spread3 and fast_switch: lost before the 18:52 rule; no moves since, both sit in lending.
+- Fees against moves: 14 hedged exits on 12-25 (spread3 7, fast_switch 2, operator 5), all before the new rule, lost $20.40 after $4.17 of fees; none won.
+- Farm against the split put to the owner: since the trend book began (12-23 16:00 to 12-26 01:00) the unhedged farm made +2.95%, the trend book -1.93%. On $650 that is +$19.18 against -$6.16 for half trend, half
+  lending. 2.4 days that rose; it says nothing about a falling week, where the farm falls with its coins.
+- Sweep, 24h: 97 events, 137 names linked (HELP +14,674%, GOAT +7,458%, RACCT +5,194%, PEPE++ +2,939%, Christmas +2,158%), 108 names missed (162 rows), 8 of them linked at another time. Largest misses: TAPP +13,080%,
+  JellyTerminal +11,320% (before its wave), Solana 2099 +10,172%, Help Eva +4,013%, Replicators +3,385%, Fuku-chan +3,174%, Marmaduke +2,373%, Bonk Bat +2,251%.
+- Fix: Bonkit wave + wider Genesis words (CHANGELOG). 'Stock jump' source reviewed: 8 topics since GoPro, 0 coins, kept.
+- Fuku / 'next Neiro': no new copy since 21:05 (4 coins in 6h, then Fuku-chan -37%), no news in English or Japanese. Not added; add only if new copies run. Watch: one-tap price games (TAPP to $885k, trace 'Draw Solana'
+  +1,776%, Tap Perps): 2 missed runners, needs a third.
+- Shadows finished in 24h: 107. Passed every check with a theme (52): live rule -17.5%, buy 20% under the peak -0.6%, 10% pullback -5.6%. Nothing new qualifies; the gate stays.
+- Tracker: 30 of 30 last runs succeeded. Audit: 1 MED (unhedged_park: 5 switches in 7 days cost $20.72 for $6.49 less fees; review 12-30), 0 high.
