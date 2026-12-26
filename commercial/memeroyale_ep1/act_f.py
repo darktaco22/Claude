@@ -780,7 +780,7 @@ class f20(Shot):
 class f21d(Shot):
     """The same city a moment later: dawn."""
     light, rate = 'dawn', 4
-    setk = dict(cars=False)
+    setk = dict(cars=False, poles=False)
     CAM = [(0, (-70, -230, 92), (6, 60, 104), 22, 2), (1, (-74, -246, 98), (6, 60, 122), 22, 0, 'out2')]
 
 
@@ -788,7 +788,7 @@ class f21d(Shot):
 class f21(Shot):
     """Green, all the way up. And the sky opens."""
     bars, size, subj, light, rate = 2.0, 'EWS', 'city', 'hope', 4
-    setk = dict(cars=False)
+    setk = dict(cars=False, poles=False)
     CAM = f21d.CAM
 
     def fx(s, c):
@@ -818,6 +818,8 @@ class f21(Shot):
         img = E.over(img, L)
         img = c.glow(img, (x, y - 200), 300 + w * 1.2, '9affb0', .75 * min(1, w / 200), False)
         L = E.Layer()
+        if w > 3:                                             # cloud at its foot, not a cut edge
+            E.smoke(L.c, [(x + (w * .5 + 190) * u, y + 26 + 22 * math.sin(i * 2.1) - 40 * (1 - abs(u)), (120 + 34 * math.sin(i * 1.7)) * min(1, .35 + w / 500)) for i, u in enumerate(np.linspace(-1, 1, 9))], lit='f4ffe8', mid='9af0b8', ink='1f7a4c')
         for i in range(3):
             t = k - 2 - i * 7
             if 0 < t < 40:

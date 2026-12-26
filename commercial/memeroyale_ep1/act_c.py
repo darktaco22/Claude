@@ -429,9 +429,9 @@ class c12(Ring):
         k = E.snap((c.n - 24) / 8)
         if k > 0:
             p = E.np.array(c.j('t2', 'Hips')) * (1, 1, 0)
-            x, y = c.cam(p + (1.6, .2, 0))
+            x, y = c.cam(p + (.75, .10, 0))
             d = E.np.zeros((E.H, E.W), E.np.float32)
-            E.cv2.circle(d, (int(x), int(y)), int(430 + 1400 * (1 - k)), 1.0, -1)
+            E.cv2.circle(d, (int(x), int(y)), int(1.75 * c.cam.scale(p) + 1400 * (1 - k)), 1.0, -1)
             d = E.cv2.GaussianBlur(d, (0, 0), 30)[..., None]
             img = img * (1 - .62 * k * (1 - d))
         img = c.finish(img)

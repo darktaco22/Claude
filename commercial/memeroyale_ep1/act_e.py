@@ -300,7 +300,7 @@ class e09(Shot):
         b = dict(clip='idle', ph=0, aims=[('LeftArm', (.55, .62, -.55)), ('LeftForeArm', (.10, .20, -.97)), ('RightArm', (-.02, -.86, .46)), ('RightForeArm', (.10, -.86, .50))] + si, turn={'Head': (-28, 0, 0), 'Spine1': (12, 0, 0)}, hips=(0, 0, -.26))
         u = dict(clip='idle', ph=0, aims=poses.arm('Right', (-.05, -.90, .30), (.10, -.92, .36)) + poses.arm('Left', (.40, .10, -.91), (.18, -.20, -.96)) + poses.STAND, turn={'Head': (-14, 0, 0)}, hips=(0, 0, -.09))
         return [P('giga', (0, 0, 0), 180, id=1, scale=G, face=lambda n: 'serious' if n < C_ else 'smirk', keys=[(0, GK('down')), (12, GK('offer'), 'io'), (C_, GK('offer')), (C_ + 10, dict(GK('offer'), turn={'Head': (12, 0, 0), 'Spine': (4, 0, 0)}), 'io')]),
-                P('pepe', lambda n: (-.50, mix(-1.40, -1.20, ease((n - C_) / 10)), 0), 0, id=2, face=lambda n: 'sad' if n < 14 else 'calm' if n < C_ + 4 else 'smile', keys=[(0, a), (14, a), (C_ - 2, b, 'io'), (C_ + 2, b), (C_ + 12, u, 'io'), (55, u)])]
+                P('pepe', (-.50, -1.40, 0), 0, id=2, face=lambda n: 'sad' if n < 14 else 'calm' if n < C_ + 4 else 'smile', keys=[(0, a), (14, a), (C_ - 2, b, 'io'), (C_ + 2, b), (C_ + 12, u, 'io'), (55, u)])]
 
     def fx(s, c):
         E, f = X(), F()

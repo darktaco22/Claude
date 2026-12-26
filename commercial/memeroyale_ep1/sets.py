@@ -153,7 +153,7 @@ def car(i, x, y, yaw, col, look):
     boxes(f'cl{i}', [P(sx * .6, -2.06, .34, .06, .56, .74) for sx in (-1, 1)], l)
 
 
-def street(E, look, great=True, rubble=0, cars=True, signs=True):
+def street(E, look, great=True, rubble=0, cars=True, signs=True, poles=True):
     """A shopping street running north, 14 m of road, crossing at the origin, wires overhead."""
     lit = 23 if look in ('night', 'hope', 'red') else 22
     plane('road', -7, 7, -100, 230, 0, mat('road', idm=20, tex='road'), 20, -10, 0)
@@ -192,14 +192,15 @@ def street(E, look, great=True, rubble=0, cars=True, signs=True):
     boxes('shops', SH, mat('shops', idm=24, tex=f'shop_{look}'), 24, 4)
     boxes('roofs', RF, mat('roofs', dict(night='24386c', red='4a1830', dead='2c2838', hope='184a58', dawn='c89cb0')[look], 24))
     dk = mat('pole', dict(dawn='6a5a80').get(look, '2a2448'), 22, grain=False)
-    boxes('poles', [(sd * 7.6, y, .22, .22, 0, 8.6) for sd in (-1, 1) for y in range(-66, 200, 22)] +
-          [(sd * 7.6, y, 1.9, .10, 7.6 + dz, 7.7 + dz) for sd in (-1, 1) for y in range(-66, 200, 22) for dz in (0, .55)], dk)
-    for sd in (-1, 1):
-        for ox in (-.85, 0, .85):
-            pts = [(sd * 7.6 + ox, y + u * 22, 8.2 - .55 * 4 * u * (1 - u)) for y in range(-66, 150, 22) for u in (0, .25, .5, .75)]
-            wire(f'w{sd}{ox}', pts, .022, dk)
-    for y in (-22, 22, 66):
-        wire(f'x{y}', [(-7.6 + 15.2 * u, y + 3 * u, 8.3 - .7 * 4 * u * (1 - u)) for u in np.linspace(0, 1, 9)], .022, dk)
+    if poles:                                                 # off for aerial views: their ink breaks up between the roofs
+        boxes('poles', [(sd * 7.6, y, .22, .22, 0, 8.6) for sd in (-1, 1) for y in range(-66, 200, 22)] +
+              [(sd * 7.6, y, 1.9, .10, 7.6 + dz, 7.7 + dz) for sd in (-1, 1) for y in range(-66, 200, 22) for dz in (0, .55)], dk)
+        for sd in (-1, 1):
+            for ox in (-.85, 0, .85):
+                pts = [(sd * 7.6 + ox, y + u * 22, 8.2 - .55 * 4 * u * (1 - u)) for y in range(-66, 150, 22) for u in (0, .25, .5, .75)]
+                wire(f'w{sd}{ox}', pts, .022, dk)
+        for y in (-22, 22, 66):
+            wire(f'x{y}', [(-7.6 + 15.2 * u, y + 3 * u, 8.3 - .7 * 4 * u * (1 - u)) for u in np.linspace(0, 1, 9)], .022, dk)
     if cars:
         for i, (x, y, r, c) in enumerate(((-5.6, 14, 4, 'd8584a'), (5.7, 24, 183, '4a8ac8'), (-5.5, -19, -3, 'e8c04a'), (5.6, 46, 176, 'e8e0dc'), (-5.7, 58, 2, '6ab87a'))):
             if rubble and i % 2 == 0:
