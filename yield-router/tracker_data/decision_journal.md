@@ -1,4 +1,4 @@
-# Decision journal (updated 12-26 09:52 UTC)
+# Decision journal (updated 12-26 11:11 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator (all) | +3.64 |
-| carry book | +0.06 |
-| experiment fast_switch | +0.06 |
-| experiment spread3 | +0.05 |
-| operator attention (5 min) | -9.58 |
-| fast farm (5 min) | -13.45 |
-| experiment unhedged_multi | -19.76 |
-| experiment unhedged_park | -19.77 |
-| experiment trend_lp | -24.17 |
-| experiment unhedged | -24.66 |
+| operator (all) | +2.99 |
+| carry book | +0.07 |
+| experiment fast_switch | +0.07 |
+| experiment spread3 | +0.07 |
+| operator attention (5 min) | -8.99 |
+| fast farm (5 min) | -12.62 |
+| experiment unhedged_park | -14.50 |
+| experiment unhedged_multi | -15.02 |
+| experiment trend_lp | -17.74 |
+| experiment unhedged | -18.10 |
 
 ## Today's closed decisions, best first
 
@@ -25,30 +25,30 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +16.03  operator trades: zone short SOL
-- -0.77  operator attention (5 min): ZEC-USDC for 0.4h, fees so far +0.01
-- -1.08  fast farm (5 min): ZEC-USDC for 0.4h, fees so far +0.01
-- -2.98  experiment unhedged_multi: ANT-SOL for 8.9h, fees so far +0.06
-- -4.75  experiment unhedged_multi: SOL-HYPE for 8.9h, fees so far +0.14
-- -8.84  experiment unhedged_multi: ZEC-SOL for 8.9h, fees so far +0.28
-- -19.78  experiment unhedged_park: ZEC-SOL for 8.9h, fees so far +0.65
-- -24.18  experiment trend_lp: ZEC-SOL for 8.9h, fees so far +0.79
-- -24.67  experiment unhedged: ZEC-SOL for 8.9h, fees so far +0.81
+- +15.38  operator trades: zone short SOL
+- -0.18  operator attention (5 min): ZEC-USDC for 1.7h, fees so far +0.08
+- -0.26  fast farm (5 min): ZEC-USDC for 1.7h, fees so far +0.12
+- -2.66  experiment unhedged_multi: ANT-SOL for 10.2h, fees so far +0.08
+- -3.36  experiment unhedged_multi: SOL-HYPE for 10.2h, fees so far +0.16
+- -5.82  experiment unhedged_multi: ZEC-SOL for 10.2h, fees so far +0.34
+- -14.51  experiment unhedged_park: ZEC-SOL for 10.2h, fees so far +0.75
+- -17.75  experiment trend_lp: ZEC-SOL for 10.2h, fees so far +0.91
+- -18.11  experiment unhedged: ZEC-SOL for 10.2h, fees so far +0.93
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 19 | +179.83 | +9.46 | 13/19 | -22.69 |
-| experiment unhedged | 25 | +219.50 | +8.78 | 15/25 | -53.91 |
-| experiment trend_lp | 25 | +195.24 | +7.81 | 15/25 | -24.17 |
-| experiment fast_switch | 25 | +120.78 | +4.83 | 16/25 | -12.92 |
-| carry book | 25 | +79.68 | +3.19 | 17/25 | -11.16 |
-| experiment spread3 | 25 | +56.44 | +2.26 | 19/25 | -7.89 |
-| experiment unhedged_park | 25 | -9.78 | -0.39 | 12/25 | -49.29 |
-| operator (all) | 25 | -84.93 | -3.40 | 13/25 | -39.27 |
-| operator attention (5 min) | 23 | -100.71 | -4.38 | 11/23 | -45.03 |
-| fast farm (5 min) | 23 | -185.73 | -8.08 | 8/23 | -72.90 |
+| experiment unhedged_multi | 19 | +184.57 | +9.71 | 13/19 | -22.69 |
+| experiment unhedged | 25 | +226.06 | +9.04 | 15/25 | -53.91 |
+| experiment trend_lp | 25 | +201.67 | +8.07 | 15/25 | -22.43 |
+| experiment fast_switch | 25 | +120.79 | +4.83 | 16/25 | -12.92 |
+| carry book | 25 | +79.69 | +3.19 | 17/25 | -11.16 |
+| experiment spread3 | 25 | +56.46 | +2.26 | 19/25 | -7.89 |
+| experiment unhedged_park | 25 | -4.51 | -0.18 | 12/25 | -49.29 |
+| operator (all) | 25 | -85.58 | -3.42 | 13/25 | -39.27 |
+| operator attention (5 min) | 23 | -100.12 | -4.35 | 11/23 | -45.03 |
+| fast farm (5 min) | 23 | -184.90 | -8.04 | 8/23 | -72.90 |
 | short-term (closed trades) | 20 | -253.23 | -12.66 | 8/20 | -136.29 |
 
 ## Which kinds of decision pay (all closed decisions)
@@ -161,17 +161,17 @@ Return by time held: 2-8h 126x avg -0.23%, <2h 76x avg -0.28%, >8h 190x avg +0.7
 | AI / tech | 48 | 42% | +45.60 | learning | 417 | -5.6% | 38% |
 | games / film / music | 3 | 67% | +1.85 | learning | 30 | -10.1% | 27% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
-| no topic | 9 | 33% | -25.50 | avoid | 472 | -5.2% | 35% |
-| viral X post | 13 | 38% | -31.26 | learning | 1140 | -9.3% | 34% |
+| no topic | 9 | 33% | -25.50 | avoid | 473 | -5.1% | 35% |
+| viral X post | 13 | 38% | -31.26 | learning | 1142 | -9.4% | 34% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 97 | -13.2% | 27% |
-| calendar / holiday | 4 | 0% | -54.93 | learning | 98 | -7.4% | 35% |
-| other | 46 | 37% | -94.37 | learning | 489 | -8.1% | 31% |
-| crypto / finance | 14 | 21% | -98.44 | learning | 161 | -2.8% | 34% |
+| calendar / holiday | 4 | 0% | -54.93 | learning | 99 | -7.6% | 34% |
+| other | 46 | 37% | -94.37 | learning | 495 | -7.8% | 32% |
+| crypto / finance | 14 | 21% | -98.44 | learning | 162 | -2.5% | 34% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
 | top 3 story | 6 | 0% | -80.86 | learning | 52 | -7.2% |
-| story #4-10 | 65 | 40% | -40.82 | learning | 270 | -13.2% |
+| story #4-10 | 65 | 40% | -40.82 | learning | 275 | -12.9% |
 | story #11+ | 8 | 38% | -19.93 | learning | 34 | -14.5% |
 
 ## Viral watch lessons (1136 outcomes: real viral buys + every viral find shadow-traded under the viral rule)
