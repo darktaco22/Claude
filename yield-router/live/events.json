@@ -1,24 +1,14 @@
 {
- "t": 1798241951.0015333,
+ "t": 1798253502.2289486,
  "events": [
   {
-   "topic": "Harry Potter HBO series",
-   "event": "HBO's new Harry Potter series premieres on HBO Max",
-   "date": "2026-12-25"
+   "topic": "Anthropic Nasdaq-100 entry",
+   "event": "Anthropic joins the Nasdaq-100 index",
+   "date": "2026-12-28"
   },
   {
-   "topic": "Bills vs. Broncos",
-   "event": "Bills and Broncos play Christmas Day NFL game in Denver",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Disney Parks parade",
-   "event": "Disney Parks Magical Christmas Day Parade livestream",
-   "date": "2026-12-25"
-  },
-  {
-   "topic": "Canada auto tariffs",
-   "event": "Trump's threatened increase in Canadian auto tariffs takes effect",
+   "topic": "Canada auto tariff deadline",
+   "event": "Deadline for threatened increase in Canadian auto duties",
    "date": "2027-01-01"
   }
  ]
