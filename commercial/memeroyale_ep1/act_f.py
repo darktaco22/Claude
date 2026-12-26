@@ -184,7 +184,7 @@ class f05(_hit):
     CAM = [(0, (-.5, -3.5, .55), (.15, 0, 1.05), 30, -7), (1, (-.4, -3.1, .55), (.05, 0, 1.08), 30, 6, 'io')]
 
     def cast(s):
-        return [P('bonk', (0, 0, 0), 190, id=1, keys=[(0, dict(clip='attack1', ph=6)), (8, dict(clip='attack1', ph=8)), (s.HIT, dict(clip='attack1', ph=13), 'in_'), (15, dict(clip='attack1', ph=16), 'lin'), (20, dict(clip='attack1', ph=19), 'out2'), (33, dict(clip='attack1', ph=20))])]
+        return [P('bonk', (0, 0, 0), 190, id=1, keys=[(0, dict(clip='attack1', ph=6)), (8, dict(clip='attack1', ph=8)), (s.HIT, dict(clip='attack1', ph=16.6), 'in_'), (14, dict(clip='attack1', ph=17.6), 'lin'), (20, dict(clip='attack1', ph=19), 'out2'), (33, dict(clip='attack1', ph=20))])]
 
     def fx(s, c):
         E, f = X(), F()
@@ -193,9 +193,9 @@ class f05(_hit):
         L = E.Layer()
         h = np.array([.15, -.95, 1.15])
         if k < 0:
-            fire(c, L, h + np.array([.75, -.30, .40]) * (-k) * .30, (-.75, .30, -.40), 1.5, .5)
+            fire(c, L, h + np.array([.75, -.30, .40]) * (1.75 - k * .30), (-.75, .30, -.40), 1.5, .5)
         else:
-            fire(c, L, h + np.array([.55, 1.6, .85]) * k * .8, (.55, 1.6, .85), 1.5, .5)
+            fire(c, L, h + np.array([.55, 1.6, .85]) * (1.0 + k * .8), (.55, 1.6, .85), 1.5, .5)
             if k > 10:
                 u, v = c.cam(h + np.array([.55, 1.6, .85]) * 14)
                 f.star(L, u, v, 150 * math.sin(min(1, (k - 10) / 9) * math.pi), n=4)
@@ -207,7 +207,7 @@ class f05(_hit):
         L = E.Layer()
         z = E.V.pop(c.n, s.HIT)
         if z:
-            E.big(L, 'カキーン！', 620, 900, 250 * min(z, 1.3), 'fff3cf', out2='1f9a4c', rot=-6)
+            E.big(L, 'カキーン！', 640, 900, 215 * min(z, 1.3), 'fff3cf', out2='1f9a4c', rot=-6)
         c.bump(s.HIT, 40, -20, 5)
         img = E.over(img, L)
         return c.finish(c.flash(img, s.HIT, a=.45, dec=1.2))
@@ -440,7 +440,7 @@ class f11(Shot):
             L = E.Layer()
             z = E.V.pop(c.n, s.REL)
             if z:
-                E.big(L, 'ブォンッ', 1430, 850, 260 * min(z, 1.3), 'fff3cf', out2='1f9a4c', rot=-8)
+                E.big(L, 'ブォンッ', 1330, 850, 240 * min(z, 1.3), 'fff3cf', out2='1f9a4c', rot=-8)
             img = E.over(img, L)
         c.bump(s.REL, 0, -50, 5)
         c.shake(3)

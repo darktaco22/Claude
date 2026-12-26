@@ -102,8 +102,10 @@ class e02(Shot):
             E.smoke(L.c, E.dust(8, x, y + 40, 1000, 150, k / 28, 13), lit='d8c8d4', mid='8a7488', ink='2a1c30')
             E.ring(L.c, x, y, 200 + 150 * k, 50 * max(0, 1 - k / 9), 'fff0e0', 1, .24)
             z = E.V.pop(c.n, s.LAND + 1)
-            E.big(L, 'ドンッ', 1390, 270, 220 * z, 'fff3cf', out2='e8433f', rot=8)
             img = E.over(img, L, c.chars * (1 if k > 3 else 0))
+            L = E.Layer()
+            E.big(L, 'ドンッ', 1620, 250, 210 * z, 'fff3cf', out2='e8433f', rot=8)
+            img = E.over(img, L)
         c.bump(s.LAND, 0, 70, 4)
         return c.finish(img)
 

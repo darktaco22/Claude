@@ -239,6 +239,7 @@ class b07(Shot):
         img = eyes(c, c.base())
         x, y = c.px('popcat', 'Head')
         y -= .16 * c.cam.scale(c.j('popcat', 'Head'))
+        x += .19 * c.cam.scale(c.j('popcat', 'Head'))           # the mouth, not the ear
         L = E.Layer()
         for i, f in enumerate(s.POPS):
             k = c.n - f
@@ -410,13 +411,13 @@ class b13(Shot):
     bars, size, subj, rate = 1.25, 'WS', 'moodeng', 1
     look = dict(sun=(200, 40))
     HIT = 22
-    CAM = [(0, (.7, -3.6, .30), (0, 6, 1.3), 17, 7), (.5, (.6, -3.2, .28), (0, 5, 1.2), 17, 7), (1, (.3, -2.2, .28), (0, 4, 1.0), 16, -5, 'io')]
+    CAM = [(0, (.7, -3.6, .30), (0, 6, 1.3), 17, 7), (.42, (.6, -3.3, .28), (-.1, 5, 1.25), 17, 7), (.62, (.55, -3.6, .26), (-.45, 3, 1.35), 17, -5, 'io'), (1, (.5, -3.7, .26), (-.55, 3, 1.40), 17, -7, 'lin')]
 
     def cast(s):
         H = s.HIT
         k = lambda n: max(0, n - H)
-        o = [P('moodeng', lambda n: (-.35 - 1.9 * ease((n - H + 2) / 20), 13.5 - n * .50 if n < H + 12 else 13.5 - (H + 12) * .5 - (n - H - 12) * .22, .16 * abs(math.sin(n * .5))), 180, clip='run', sp=1.2, scale=1.25)]
-        for i, (a, b) in enumerate(((-.4, 1.9), (-1.2, 2.8), (.5, 2.6), (-.4, 3.6), (1.3, 3.6), (-2.0, 3.7))):
+        o = [P('moodeng', lambda n: (-.35 - .55 * ease((n - H) / 24), 13.5 - n * .48 if n < H else 13.5 - H * .48 - 2.6 * (1 - math.exp(-(n - H) / 13)), .16 * abs(math.sin(n * .5))), 180, clip='run', sp=1.2, scale=1.25)]
+        for i, (a, b) in enumerate(((-1.75, 1.7), (-1.55, 2.8), (.95, 1.9), (.75, 2.7), (1.55, 3.6), (-2.5, 3.7))):
             t = 2 - (b - 1.9)
             q = lambda n, b=b: max(0, n - H + (b - 1.9) * 2)
             o.append(ph(f'w{i}', (lambda n, a=a, b=b, q=q: (a + (a + .4) * .16 * q(n) + .02 * q(n) * (1 if a > -.4 else -1), b - .10 * q(n), .30 * q(n) - .010 * q(n) ** 2)), 0, clip='ready' if i % 2 else 'hit', ph=i, aims=REACH,
@@ -438,7 +439,7 @@ class b13(Shot):
             return E.V.impact(c, x, y, hot='ffffff')
         L = E.Layer()
         if 0 < k < 16:
-            E.burst(L.c, x, y, 420 * E.snap(k / 5), c.seed, n=15) if k < 5 else None
+            E.burst(L.c, x, y, 420 * E.snap(k / 4), c.seed, n=15) if k < 3 else None
             E.focus(L.c, x, y, c.slow, 'ffffff', 60, 620, 200, a=.6 * (1 - k / 16))
         g = E.V.pop(c.n, H + 1)
         if g:

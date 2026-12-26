@@ -304,7 +304,13 @@ def subtitle(img, s, a=1.0):
 
 
 def big(L, jp, x, y, size, h='fff3cf', out='17131f', out2='e8433f', rot=0.0, skew=.12, sx=1.0, face='jp', space=0):
-    """Impact lettering, thick double outline."""
+    """Impact lettering, thick double outline. Kept inside the frame, also while it overshoots."""
+    import fxlib
+    half = (fxlib.text_w(jp, face) * size + space * (len(jp) - 1)) * sx / 2 + size * .16
+    r_ = math.radians(rot)
+    hw, hh = half * abs(math.cos(r_)) + size * .5 * abs(math.sin(r_)), half * abs(math.sin(r_)) + size * .5 * abs(math.cos(r_))
+    x = 960 if hw > 930 else min(max(x, hw + 30), 1890 - hw)
+    y = 540 if hh > 510 else min(max(y, hh + 30), 1050 - hh)
     L.c.save()
     L.c.translate(x, y)
     L.c.rotate(rot)
