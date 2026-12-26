@@ -1,0 +1,126 @@
+"""Episode kit: akit (the anime renderer's Blender side) for the whole cast, plus sets, dupes, giants and the Paper Hands."""
+import json
+import os
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector  # noqa: F401
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (HERE, HERE + '/../memeroyale_anime'):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import akit as A  # noqa: E402
+from akit import *  # noqa: E402,F401,F403
+K = A.K
+EP = os.environ.get('EP', '/root/ep1')
+A.W = EP
+A.DECAL['apu'], A.HEADZ['apu'] = (-.32, 1.55, .64), 1.02
+SM = dict(whale=(24, 40), bonk=(14, 26), popcat=(14, 26), slerf=(16, 24), goat=(10, 20), lmao=(10, 20), wojak=(10, 20), troll=(8, 16))
+
+
+class Toon(A.Toon):
+    """Any cast member. shadow='ff2030' turns them into a Paper Hand: flat black-red with a coloured eye glow drawn in the comp."""
+
+    def __init__(self, uid, pos=(0, 0, 0), heading=180.0, scale=1.0, face=None, idm=1, name=None, shadow=None):
+        info = json.load(open(f'{EP}/mesh/{uid}.json'))
+        A.SMOOTH.setdefault(uid, SM.get(uid, (10, 20)))
+        name = name or uid
+        self.main = next(i for i, m in enumerate(info) if m['img'])
+        self._pick = True
+        super().__init__(name, uid, pos, heading, scale, face, idm)
+        for i, o in enumerate(self.meshes):
+            if o is not self.o:
+                c = np.clip(np.array(info[i]['col']) ** (1 / 2.2), 0, 1)
+                m = A.paint(f'{name}_p{i}', '%02x%02x%02x' % tuple(int(x * 255) for x in (shadow_col(c) if shadow else c)), idm)
+                o.data.materials.clear()
+                o.data.materials.append(m)
+        if shadow:
+            m = A.paint(f'{name}_shadow', '2a0d1c', idm)
+            self.shadow_mat = m
+            nt = m.node_tree                                 # keep the smoothed normals
+            at = nt.nodes.new('ShaderNodeAttribute')
+            at.attribute_name = 'sn'
+            sn = next(n for n in nt.nodes if n.type == 'OUTPUT_AOV' and n.aov_name == 'sn')
+            nt.links.new(A.vec01(nt, at.outputs['Vector']), sn.inputs['Color'])
+            self.o.data.materials.clear()
+            self.o.data.materials.append(m)
+
+
+def shadow_col(c):
+    return (.35, .08, .14)
+
+
+# where the eyes sit, in the rest pose (left, right mirrored)
+EYEP = dict(pepe=(.093, -.20, 1.236), giga=(.031, -.10, 1.581), apu=(.110, -.24, 1.318), whale=(.31, -.16, 1.33), wojak=(.045, -.10, 1.50), troll=(.05, -.12, 1.60))
+SIT = [('LeftUpLeg', (.22, -.95, -.10)), ('RightUpLeg', (-.22, -.95, -.10)), ('LeftLeg', (.05, -.05, -1)), ('RightLeg', (-.05, -.05, -1))]
+val = lambda v, n: v(n) if callable(v) else v
+
+
+class Rig:
+    """An actor from a core.P spec: built once, posed for any frame."""
+
+    def __init__(s, p, i):
+        s.p, s.name = p, p['name']
+        g = p['scale']
+        s.t = Toon(p['uid'], (0, 0, 0), 180, val(g, 0), face=val(p['face'], 0) or ('calm' if p['uid'] == 'pepe' else None), idm=p['id'] or (i + 1 if i < 9 else 10 + i % 9), name=p['name'], shadow=p['shadow'])
+        s.cache = {}
+        if p['fist'] and p['uid'] in ('pepe', 'giga'):
+            A.fists(s.t, 0 if p['fist'] is True else p['fist'])
+        s.arm = s.t.arm
+
+    def spec(s, q):
+        """One key pose, cached: dict(clip, ph, aims, turn, hips)."""
+        k = repr(q)
+        if k not in s.cache:
+            s.cache[k] = A.key(s.t, q.get('clip', s.p['clip']), q.get('ph', s.p['ph']), q.get('aims', ()), q.get('hips', (0, 0, 0)), q.get('turn'))
+        return s.cache[k]
+
+    def pose(s, n):
+        import core
+        p, t = s.p, s.t
+        if p['keys']:
+            K_ = p['keys']
+            a = b = K_[0]
+            for k in K_:
+                if k[0] <= n:
+                    a = b = k
+                else:
+                    b = k
+                    break
+            if a is b:
+                q = s.spec(a[1])
+            else:
+                w = core.EASE[b[2] if len(b) > 2 else 'io']((n - a[0]) / (b[0] - a[0]))
+                q = A.blend(s.spec(a[1]), s.spec(b[1]), w)
+        else:
+            act = t.clips[p['clip']]
+            a0, a1 = act.frame_range
+            f = val(p['ph'], n) + (0 if callable(p['ph']) else n * p['sp'])
+            f = min(f, a1) if p['clip'] in K.ONE_SHOT else a0 + (f % max(1, a1 - a0))
+            q = A.key(t, p['clip'], f, val(p['aims'], n), val(p['hips'], n), val(p['turn'], n))
+        A.put(t, q)
+        g = val(p['scale'], n)
+        t.root.scale = (g, g, g)
+        pos = val(p['pos'], n)
+        h = val(p['hide'], n)
+        A.place(t, (0, 0, -500) if h else pos, val(p['h'], n), val(p['pitch'], n), val(p['roll'], n))
+        if t.decal is not None and p['face']:
+            t.face(val(p['face'], n))
+
+    def joints(s):
+        M = s.arm.matrix_world
+        return {b.name.split(':')[1]: [list(M @ b.head), list(M @ b.tail)] for b in s.arm.pose.bones}
+
+    def eyes(s):
+        """World eye points and the way the face looks."""
+        e = EYEP.get(s.p['uid'])
+        if e is None:
+            return None
+        pb = s.arm.pose.bones[A.PRE + 'Head']
+        M = s.arm.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()
+        L = s.t.lean.matrix_world.inverted() @ s.arm.matrix_world
+        B = M @ L.inverted()
+        o = [list(B @ Vector((sx * e[0], e[1], e[2]))) for sx in (1, -1)]
+        d = B.to_3x3() @ Vector((0, -1, 0))
+        return o + [list(d.normalized())]

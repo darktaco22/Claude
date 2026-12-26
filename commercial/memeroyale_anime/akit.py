@@ -43,6 +43,7 @@ def scene(res=RES):
         a = vl.aovs.add()
         a.name, a.type = n, t
     IDS.clear()
+    clip_pose.pc = {}                                         # curves of the last scene are freed memory
     return sc
 
 
@@ -110,7 +111,7 @@ class Toon(K.Actor):
     def __init__(self, name, uid, pos=(0, 0, 0), heading=180.0, scale=1.0, face=None, idm=None):
         super().__init__(name, uid, pos, heading, scale)
         self.idm = idm or {'pepe': 1, 'giga': 2, 'moodeng': 3}[uid]
-        self.o = o = self.meshes[0]
+        self.o = o = self.meshes[getattr(self, 'main', 0)]
         me = o.data
         n = len(me.vertices)
         co = np.empty(n * 3)
@@ -184,7 +185,7 @@ class Toon(K.Actor):
             nt.links.new(front.outputs[0], hy.inputs[1])
             nt.links.new(hy.outputs[0], tag.inputs[0])
             nt.links.new(tag.outputs[0], A['idm'].inputs['Value'])
-            self.face(face or {'pepe': 'calm', 'giga': 'smirk'}[uid])
+            self.face(face or {'pepe': 'calm', 'giga': 'smirk'}.get(uid, 'happy'))
         nt.links.new(col, A['alb'].inputs['Color'])
         nt.links.new(vec01(nt, at['sn'].outputs['Vector']), A['sn'].inputs['Color'])
         me.materials.clear()
