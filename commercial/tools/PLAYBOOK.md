@@ -598,3 +598,23 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   Never lift shadows to remove a flicker: it looks like fog.
 - **Giant voices: shift the voice 4 semitones at most and add an octave-down layer under 420 Hz.** Pitched down 8 with a long echo, whisper heard "Sell" as "So" and
   "Again" as "Okay". Transcribe every treated line again, not only the raw takes.
+
+
+## Lessons from episode 1, third cut (creative cameras, relay battles, sound; 2026-12-27)
+
+User notes that rule it: no hi-hats under the episode, music and effects never fall away under speech, close and inventive fight cameras, teamwork that moves the camera,
+more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes must have life.
+
+- **Every fight moment gets its own camera idea,** not one style repeated: fixed to the bat, the victim's eyes, under the hand, over a shoulder, a crash zoom, a round
+  while time stands still. Engine: `Shot.CUTS` (several cameras in a shot) and `core.Mount(f)` (the camera is solved from the posed bodies).
+- **Aim close-ups at the face, not at a joint.** Heads differ in shape, so a camera set from the head bone filmed chins and backs of heads. `ekit.EYEC` holds the point
+  between the eyes of every character, `act_v3.ecu()` frames it.
+- **Relay battles** (`act_brawl.Relay`): a target is thrown from hero to hero (ground, air, walls, roofs, wires) and the camera rides the target. Data only: who, when, where.
+  Measure the angle between lens and nose at each blow (0 = in the face): over 80 degrees we are filming a back. Turn the hero, not the camera, to keep the best background.
+- **Effects go behind the hero.** Paper, dust, cracks and fire in front of the one who did it hide the only thing worth seeing. Behind the bodies, plus a few pieces in front.
+- **Nobody crosses the lens before the blow:** extras between camera and hero are pushed out to the side (`packer.clear`).
+- **Tumbling targets make whole turns** between two hits, so they arrive upright and the contact stays the reviewed one.
+- **Contacts of many fighters: review each blow once** (`memetrix3/review_relay.sh`, about 40 s for 17 fighters). It writes `reach.json`; choreography is built on it.
+- **Never duck music more than about 3 dB under speech,** and put a soft bed end to end. Make room with a small dip at 0.9-4.2 kHz, and lift a buried shout by itself.
+- **A song with drums under an orchestral score sounds like two radios.** Theme song in the opening and the credits only.
+- **Clustered flat textures eat eyes.** Paint eyes back with their own colours and add the highlight by hand (`eyes3.py`).

@@ -264,6 +264,23 @@ class Relay(Shot):
             E_.append((q['t'], c, V(*fl), fr, ground, d))
         s.pack += [(t, c, fl, u) for t, c, fl, _, _, _ in E_]
 
+        def clear(p, n, t):
+            """Nobody runs across the lens in front of the one we are looking at: he is pushed out to the side, except at the blow itself."""
+            n = min(s.n - 1, max(0, n))
+            f_ = min((v for v in s.VIEW if isinstance(v[1], str)), key=lambda v: abs(v[0] - n))[1]
+            a = s.focus(f_, n) - cams[n]
+            v = p - cams[n]
+            q = float(v @ a) / float(a @ a)
+            if not .02 < q < .97:
+                return p
+            r = v - a * q
+            sd = V(-a[1], a[0], 0)
+            sd = sd / (np.linalg.norm(sd) + 1e-6)
+            o = float(r @ sd)
+            w = min(1.0, abs(n - t) / 3) if u == f_ else 1.0
+            need = .35 + 1.0 * q
+            return p + sd * (math.copysign(need, o if abs(o) > .05 else i % 2 - .5) - o) * w if abs(o) < need else p
+
         def fn(n):
             e = next((e for j, e in enumerate(E_) if n <= e[0] + 11 and (j == 0 or n > E_[j - 1][0] + 11)), None)
             if e is None:
@@ -274,10 +291,11 @@ class Relay(Shot):
                 p = c + fr * k
                 if ground:
                     p[2] = 1.0 + (c[2] - 1.0) * max(0, 1 - k / 4)
-                return p, 0, k > 13
+                return clear(p, n, t), 0, k > 13
             k = n - t
             p = c + fl * k - V(0, 0, .012 * k * k)
             p[2] = max(.5, p[2])
+            p = clear(p, n, t)
             if np.linalg.norm(p - cams[min(s.n - 1, n)]) < 1.1:       # never through the lens
                 return p, 0, True
             return p, 30 * k, k > 10
@@ -353,13 +371,13 @@ class Relay(Shot):
         img = E.over(img, BK, c.chars)
         for q in s._fires:                                     # behind them, and a low lick of it in front
             img = s.burn(c, img, *q, c.chars)
-            img = c.glow(img, c.cam(q[0]), min(900, c.cam.scale(q[0]) * 2.4), 'ff8a2a', .35 * min(1, q[4]), False) if c.cam.z(q[0]) > .5 else img
+            img = c.glow(img, c.cam(q[0]), min(900, c.cam.scale(q[0]) * 2.4), 'ff6a1a', .16 * min(1, q[4]), False) if c.cam.z(q[0]) > .5 else img
             img = s.burn(c, img, q[0], q[1] * .13, q[2] * 1.5, q[3] + 1, q[4], None)
         img = E.over(img, FR, None)
         for t, p, d, u, q in M:                                # light on everything round a big one
             k = n - t
             if q['main'] and 0 <= k < 7 and vis(p):
-                img = c.glow(img, c.cam(p), min(900, c.cam.scale(p) * 1.6), HUE[u][1], .55 * (1 - k / 7), False)
+                img = c.glow(img, c.cam(p), min(900, c.cam.scale(p) * 1.6), HUE[u][1], (.55 if u != 'thisisfine' else .15) * (1 - k / 7), False)
                 if k == 0:
                     img = c.flash(img, t, a=.35, dec=1.0)
         L = E.Layer()
@@ -462,7 +480,7 @@ class Relay(Shot):
                 zz = min(520, c.cam.scale(v)) * m
                 f.ice(L, t + i, *c.cam(v), zz * .42, zz * (1.25 - .07 * i) * E.snap((k + 1 - i * .25) / 4) * (1 - max(0, k - 9) / 6), 3, .25 * math.cos(a), 1) if k > i * .25 else None
         if u == 'thisisfine':
-            s._fires.append((V(p[0], p[1], max(0, p[2] - 1.0)), 3.6 * m, 1.0 * m, t, (1 - max(0, k - 8) / 8) * E.snap((k + 2) / 5)))
+            s._fires.append((V(p[0], p[1], max(0, p[2] - 1.0)), 3.4 * m, .62 * m, t, (1 - max(0, k - 8) / 8) * E.snap((k + 2) / 5)))
         if u in ('bonk', 'moodeng', 'floki', 'slerf', 'goat') and p[2] < 3 and k < 15:
             f.cracks3d(c, s._bk, (p[0], p[1], 0), 2.6 * m if not big else 3.6, E.snap((k + 1) / 5), t, 10, hue[0])
             if big and k > 0:

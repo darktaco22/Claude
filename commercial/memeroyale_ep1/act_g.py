@@ -215,7 +215,7 @@ class k01(Card):
 
     def cast(s):
         g = lambda u, x, **k: A.guest(u, x, **k)
-        return [g('pepe', 1.5, face='happy', turn={'Head': (4, 0, 14)}), g('chillguy', .55, ph=9, turn={'Head': (6, 0, 0)}), P('apu', (-.42, -.62, .22), 350, scale=.8, clip='idle', aims=A.SIT + A.LEAN, face='happy'),
+        return [g('pepe', 1.5, face='happy', turn={'Head': (4, 0, 14)}), g('chillguy', .55, ph=9, turn={'Head': (6, 0, -34)}), P('apu', (-.42, -.62, .22), 350, scale=.8, clip='idle', aims=A.SIT + A.LEAN, face='happy'),
                 P('whale', (.46, .21, 1.01), 20, id=1, scale=.135)]
 
 

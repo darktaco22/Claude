@@ -309,7 +309,7 @@ def stall(E, look, sway=0.0):
 
 def bowl(name, c, s=1.0, idm=22):
     x, y, z = c
-    n = 24
+    n = 72
     r0, r1, h = .075 * s, .15 * s, .10 * s
     v = [(x + math.cos(i / n * 6.2832) * r, y + math.sin(i / n * 6.2832) * r, z + q) for r, q in ((r0, 0), (r1, h), (r1 * .9, h * .86)) for i in range(n)]
     f = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]

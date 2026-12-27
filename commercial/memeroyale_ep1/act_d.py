@@ -52,7 +52,7 @@ class d01(Shot):
     bars, size, subj, light, rate = 1.25, 'MCU', 'whale', 'red', 2
     set = None
     look = dict(sun=(200, 6), haze=None, lit=(1.0, .72, .70), rim=('ff5a3a', 270, 9))
-    CAM = [(0, (70, -330, -30), (0, -40, 48), 40, -5), (1, (62, -300, -30), (0, -40, 50), 40, -8, 'lin')]
+    CAM = [(0, (175, -285, 20), (6, -40, 62), 40, -7), (1, (120, -245, 6), (4, -40, 58), 40, -12, 'lin')]
 
     def cast(s):
         return [P('whale', (0, 0, -215), 180, scale=205, id=1, sp=.4, turn=lambda n: {'Head': (-10 * ease(n / 20), 0, 0)})]

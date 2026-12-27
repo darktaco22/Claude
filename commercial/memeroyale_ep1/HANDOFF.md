@@ -1,10 +1,18 @@
-# Handoff: MEME ROYALE episode 1, "The Red Candle" (second cut: 4 min 45 s, 16:9, 24 fps, 138 shots)
+# Handoff: MEME ROYALE episode 1, "The Red Candle" (third cut: about 5 min 5 s, 16:9, 24 fps, 141 shots)
 
 The user asked for a full 3-5 minute episode after the test in `../memeroyale_anime`: story, lots of characters, cinematic anime cameras, action, effects,
 "as professional as a true anime". Notes that rule it: the test was "a little too choppy" (so twos for characters, ones for fast action and every
 camera move), its sound was fine, and the drawn style must stay. Characters are memes, never "cartoons".
 
 Read first: `TREATMENT.md` (story), `ANIME_BIBLE.md` (researched rules for timing, cameras, fights, effects).
+
+## Third cut (2026-12-27)
+User notes: hi-hats out, music and effects never vanish under speech, closer and more inventive fight cameras, relay fights where teamwork moves the camera and every
+location is used, no circle of heroes, more effects (the user writes the flash warning, so the flash guard is off), This Is Fine needs eyes.
+- `act_v3.py`: new cameras (`CUTS`, `Mount`) and effects for both big fights, new shots bff and c7d. `act_v4.py`: the same for the rest of the film. `act_brawl.py`: relay battles bg1, bg2.
+- `eyes3.py`: eyes painted into the textures (called by `paint_all.py`). `parts.sh LAY SHOT FROM TO STEP`: one long shot in two Blenders.
+- Sound: song only in opening and credits, `escore.bed()` under everything, music ducks 2.5 dB at most, `esound.strike()` = one sound a hero.
+- `todo.py` lists the shots that have to be rendered again. Relay blows: `../memetrix3/review_relay.sh` (writes `reach.json`), new duels: `../memetrix3/review_ep1.sh bff c7d`.
 
 ## Second cut (2026-12-27)
 The user found the first cut's voices poor and its fights too slow ("in anime they are much quicker, with lots more going on"). Changes:

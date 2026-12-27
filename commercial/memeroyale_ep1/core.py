@@ -9,7 +9,7 @@ BPM = 130.06
 BAR = 4 * 60 / BPM                                          # 1.8453 s
 FPS = 24
 OVER = 2048 / 1920                                          # plates carry a margin so the camera can move on ones between drawings
-ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g,act_x,act_v3,act_brawl').split(',')                # ACTS=... : other shot files (tests)
+ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g,act_x,act_v3,act_brawl,act_v4').split(',')                # ACTS=... : other shot files (tests)
 SHOTS, ORDER, EXTRA = {}, [], []
 
 

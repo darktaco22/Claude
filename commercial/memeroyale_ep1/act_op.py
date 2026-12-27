@@ -53,7 +53,7 @@ CARDS = [
     ('chillguy', 'チルガイ', 'CHILL GUY', 'idle', 0, ('ffb85a', 'e87a3a'), ((-1.4, 2.2, 1.1), (.10, 0, 1.10), 42, 0), 1, {}),
     ('bonk', 'ボンク', 'BONK', 'attack1', 8, ('ffd23a', 'f08a1a'), ((1.0, 1.9, .5), (-.05, 0, .98), 30, 9), 0, {}),
     ('swordcat', 'ソードキャット', 'SWORDCAT', 'attack2', 9, ('5a8ae8', '2a3a9a'), ((-1.0, 2.1, .6), (.0, 0, 1.0), 32, -7), 1, {}),
-    ('popcat', 'ポップキャット', 'POPCAT', 'ready', 10, ('ff7a8a', 'b8305a'), ((-1.7, 3.6, 1.0), (0, .25, 1.12), 32, 5), 0, {}),
+    ('popcat', 'ポップキャット', 'POPCAT', 'ready', 10, ('ff7a8a', 'b8305a'), ((-1.2, 2.55, .85), (0, .30, 1.16), 31, 7), 0, {}),
     ('pudgy', 'パジー', 'PUDGY', 'ready', 5, ('8ad8ff', '3a8ad8'), ((-.9, 2.1, .7), (0, 0, .92), 36, -6), 1, {}),
     ('thisisfine', 'ディス・イズ・ファイン', 'THIS IS FINE', 'idle', 10, ('ff8a2a', 'c8301a'), ((.7, 2.0, 1.0), (0, 0, 1.05), 40, 0), 0, {}),
     ('moodeng', 'ムーデン', 'MOO DENG', 'run', 4, ('c8a0ff', '6a4ac8'), ((2.3, 5.2, .55), (0, .35, .98), 33, -5), 1, {}),
@@ -93,10 +93,13 @@ def card(i, uid, kana, name, clip, ph, cols, cam, side, more):
             px = 960 + sx * (485 + 500 * (1 - u))
             sz = min(330, 830 / E.X.text_w(name))
             E.text(L.c, name, px, 560, sz, 'ffffff', out=E.V.X and '17131f', ow=sz * .10, face='en', skew=.12)
-            bg = E.over(bg, L)
+            bg = E.over(bg, L) if uid != 'swordcat' else bg     # her blade crosses the name: there it stands in front
+            NM = L
             m = c.chars
             sh = E.cv2.warpAffine(m, E.np.float32([[1, 0, -sx * 26], [0, 1, 14]]), (E.W, E.H))[..., None]       # hard offset shadow, like a sticker
             img = c.rgb + (1 - c.a) * (bg * (1 - sh * .55) + E.hexc('17131f') * sh * .55)
+            if uid == 'swordcat':
+                img = E.over(img, NM)
             L = E.Layer()
             sk = min(96, 820 / len(kana))
             E.text(L.c, kana, px, 800, sk, cols[0] if uid not in ('troll', 'whale') else 'ff5a5a', out='17131f', ow=sk * .22, face='jp', skew=.12)
