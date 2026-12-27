@@ -1,4 +1,4 @@
-# Decision journal (updated 12-27 22:10 UTC)
+# Decision journal (updated 12-27 23:24 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -7,15 +7,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | Book | $ today |
 |---|---|
 | experiment trend_lp | +7.23 |
-| experiment unhedged_multi | +3.04 |
-| experiment unhedged | +1.31 |
+| experiment unhedged_multi | +3.05 |
+| experiment unhedged | +1.32 |
+| operator (all) | +1.22 |
 | operator attention (5 min) | +1.05 |
+| experiment fast_switch | +0.13 |
 | carry book | +0.12 |
-| experiment fast_switch | +0.12 |
 | experiment spread3 | +0.12 |
-| experiment unhedged_park | -0.09 |
+| experiment unhedged_park | -0.08 |
 | fast farm (5 min) | -0.34 |
-| operator (all) | -1.19 |
 
 ## Today's closed decisions, best first
 
@@ -30,20 +30,20 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +14.85  operator trades: zone short SOL
+- +17.26  operator trades: zone short SOL
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 20 | +185.72 | +9.29 | 14/20 | -22.69 |
-| experiment unhedged | 26 | +225.91 | +8.69 | 16/26 | -53.91 |
+| experiment unhedged_multi | 20 | +185.73 | +9.29 | 14/20 | -22.69 |
+| experiment unhedged | 26 | +225.92 | +8.69 | 16/26 | -53.91 |
 | experiment trend_lp | 26 | +190.27 | +7.32 | 16/26 | -36.37 |
-| experiment fast_switch | 26 | +120.98 | +4.65 | 17/26 | -12.92 |
+| experiment fast_switch | 26 | +120.99 | +4.65 | 17/26 | -12.92 |
 | carry book | 26 | +79.88 | +3.07 | 18/26 | -11.16 |
 | experiment spread3 | 26 | +56.64 | +2.18 | 20/26 | -7.89 |
-| experiment unhedged_park | 26 | -5.78 | -0.22 | 12/26 | -49.29 |
-| operator (all) | 26 | -86.09 | -3.31 | 13/26 | -39.27 |
+| experiment unhedged_park | 26 | -5.77 | -0.22 | 12/26 | -49.29 |
+| operator (all) | 26 | -83.68 | -3.22 | 14/26 | -39.27 |
 | operator attention (5 min) | 24 | -103.84 | -4.33 | 12/24 | -45.03 |
 | fast farm (5 min) | 24 | -191.95 | -8.00 | 8/24 | -72.90 |
 | short-term (closed trades) | 21 | -248.71 | -11.84 | 9/21 | -136.29 |
