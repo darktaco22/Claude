@@ -1,36 +1,36 @@
 {
- "t": 1798363948,
+ "t": 1798370598,
  "market": {
   "BTC": {
-   "px": 49772.0,
-   "prev": 49081.0,
+   "px": 49755.0,
+   "prev": 49270.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1714,
+   "vs_support": 0.171,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1595.4,
-   "prev": 1567.7,
-   "funding": -0.71
+   "px": 1593.4,
+   "prev": 1572.2,
+   "funding": -3.68
   },
   "SOL": {
-   "px": 60.4935,
-   "prev": 60.038,
+   "px": 60.315,
+   "prev": 59.941,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1586,
+   "vs_support": 0.1551,
    "next": 52.214
   },
   "fng": 16,
   "realized": 49435,
   "realized_date": "2026-12-26",
-  "mvrv": 1.007
+  "mvrv": 1.006
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.007 (BTC $49,772 vs realized $49,435)"
+   "MVRV 1.006 (BTC $49,755 vs realized $49,435)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,19 +46,19 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.49 vs support $52.21 (+15.9%)"
+   "SOL $60.31 vs support $52.21 (+15.5%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,772.00 vs support $42,489.00 (+17.1%)"
+   "BTC $49,755.00 vs support $42,489.00 (+17.1%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: My 2027 Outlook: A Major Market Pivot Is Coming"
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: \u2018Oracle Or SoftBank Goes Bankrupt Probably\u2019 Would Mean The AI Bubble Has Popped: Arthur Hayes Favors Crypto And Gold For 5x Returns"
+  ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin\u2019s On-Chain Cost Basis Hits a 363-Day Low of $49,528 Despite Price Recovery",
@@ -69,132 +69,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798079202,
-   "mvrv": 0.95,
-   "btc": 47154.0,
-   "sol": 59.093,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798080188,
-   "mvrv": 0.95,
-   "btc": 47154.0,
-   "sol": 59.095,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798081159,
-   "mvrv": 0.95,
-   "btc": 47149.0,
-   "sol": 59.091,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1798082087,
-   "mvrv": 0.95,
-   "btc": 47132.0,
-   "sol": 59.016,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1798083001,
-   "mvrv": 0.948,
-   "btc": 47066.0,
-   "sol": 59.005,
-   "fund_btc": 10.95,
-   "fund_sol": 7.79,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1798083999,
-   "mvrv": 0.949,
-   "btc": 47090.0,
-   "sol": 59.025,
-   "fund_btc": 10.95,
-   "fund_sol": 6.16,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5
-   }
-  },
-  {
-   "t": 1798084937,
-   "mvrv": 0.95,
-   "btc": 47156.1,
-   "sol": 59.073,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 5
-   }
-  },
   {
    "t": 1798085888,
    "mvrv": 0.951,
@@ -4796,6 +4670,112 @@
    "on": [],
    "news": {
     "Fed pivot": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798364872,
+   "mvrv": 1.007,
+   "btc": 49765.0,
+   "sol": 60.4313,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798365843,
+   "mvrv": 1.005,
+   "btc": 49678.0,
+   "sol": 60.292,
+   "fund_btc": 8.18,
+   "fund_sol": 10.33,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798366799,
+   "mvrv": 1.006,
+   "btc": 49747.0,
+   "sol": 60.297,
+   "fund_btc": 10.43,
+   "fund_sol": 6.44,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798367717,
+   "mvrv": 1.007,
+   "btc": 49783.0,
+   "sol": 60.399,
+   "fund_btc": 10.95,
+   "fund_sol": 8.51,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798368694,
+   "mvrv": 1.007,
+   "btc": 49757.0,
+   "sol": 60.326,
+   "fund_btc": 10.95,
+   "fund_sol": 10.49,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798369690,
+   "mvrv": 1.008,
+   "btc": 49838.0,
+   "sol": 60.4,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798370598,
+   "mvrv": 1.006,
+   "btc": 49755.0,
+   "sol": 60.315,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Capitulation": 1,
     "Short squeeze / relief": 2,
     "Bottom talk": 1
    }
