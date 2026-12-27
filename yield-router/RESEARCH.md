@@ -7645,7 +7645,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Not fixed: single-idea coins; topics that are single words or names ('mica', 'tick', 'denis') and football teams still sit in the top 40.
 
 ## 12-27 audit 04:48 (04:49 written): clean, nothing to fix
-- Audit: 0 high, 1 known MED (unhedged_park: 5 switches in 7 days cost $20.72 for $6.49 less fees). All five were on 12-21 to 12-24, none since; its exit is a rule, not a bug, so it waits for the 12-30 review.
+- Audit: 0 high, 1 known MED (unhedged_park: 5 switches in 7 days cost $20.72 for $6.49 less fees). All five were from 12-22 to 12-24, none since; its exit is a rule, not a bug, so it waits for the 12-30 review.
 - Code of the last 24h read again (carry book's missing-data hold, runner word log, five new or wider coin groups): no bugs. No held pool is missing data. The four newest groups linked 4 coins since 02:25 (DEX, FMM, 1SOL, $1PILLY), all real members, none bought.
 - No errors in the trader's last 300 events, its logs or the status page; seen-lists are pruned; largest file pushed to GitHub is 14.6 MB (limit 100 MB).
 - A container restart stopped the trader from about 03:57 to 03:59; relaunched, state files intact, nothing open. Tracker: last 3 runs succeeded (newest 04:26).
