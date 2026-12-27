@@ -1,36 +1,36 @@
 {
- "t": 1798356427,
+ "t": 1798363028,
  "market": {
   "BTC": {
-   "px": 49516.8,
-   "prev": 49001.0,
+   "px": 49809.0,
+   "prev": 49148.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1654,
+   "vs_support": 0.1723,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1585.5,
-   "prev": 1559.3,
+   "px": 1597.2,
+   "prev": 1569.0,
    "funding": -0.09
   },
   "SOL": {
-   "px": 60.153,
-   "prev": 59.731,
+   "px": 60.434,
+   "prev": 60.061,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.152,
+   "vs_support": 0.1574,
    "next": 52.214
   },
   "fng": 16,
   "realized": 49435,
   "realized_date": "2026-12-26",
-  "mvrv": 1.002
+  "mvrv": 1.008
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.002 (BTC $49,517 vs realized $49,435)"
+   "MVRV 1.008 (BTC $49,809 vs realized $49,435)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.15 vs support $52.21 (+15.2%)"
+   "SOL $60.43 vs support $52.21 (+15.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,516.80 vs support $42,489.00 (+16.5%)"
+   "BTC $49,809.00 vs support $42,489.00 (+17.2%)"
   ]
  },
  "news": {
@@ -58,9 +58,7 @@
    "google news: My 2027 Outlook: A Major Market Pivot Is Coming"
   ],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Beyond Bitcoin: Why Wall Street Is Warming to Hyperliquid's HYPE in the Crypto Winter"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin price in 2027 and how much ground BTC could realistically recover",
@@ -71,130 +69,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798071591,
-   "mvrv": 0.948,
-   "btc": 47034.5,
-   "sol": 59.156,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798072525,
-   "mvrv": 0.949,
-   "btc": 47100.0,
-   "sol": 59.135,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798073485,
-   "mvrv": 0.947,
-   "btc": 46984.1,
-   "sol": 58.949,
-   "fund_btc": 10.95,
-   "fund_sol": 6.65,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798074421,
-   "mvrv": 0.949,
-   "btc": 47114.0,
-   "sol": 59.005,
-   "fund_btc": 10.95,
-   "fund_sol": -11.47,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798075361,
-   "mvrv": 0.951,
-   "btc": 47189.0,
-   "sol": 59.123,
-   "fund_btc": 10.95,
-   "fund_sol": -8.75,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798076328,
-   "mvrv": 0.949,
-   "btc": 47115.0,
-   "sol": 59.115,
-   "fund_btc": 10.95,
-   "fund_sol": -3.21,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798077302,
-   "mvrv": 0.949,
-   "btc": 47119.0,
-   "sol": 59.118,
-   "fund_btc": 10.95,
-   "fund_sol": 0.18,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798078228,
    "mvrv": 0.951,
@@ -4821,6 +4695,110 @@
    "news": {
     "Fed pivot": 1,
     "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798357328,
+   "mvrv": 1.004,
+   "btc": 49618.0,
+   "sol": 60.317,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798358310,
+   "mvrv": 1.003,
+   "btc": 49579.0,
+   "sol": 60.2302,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798359287,
+   "mvrv": 1.004,
+   "btc": 49630.0,
+   "sol": 60.265,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798360205,
+   "mvrv": 1.007,
+   "btc": 49761.9,
+   "sol": 60.526,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798361169,
+   "mvrv": 1.007,
+   "btc": 49774.0,
+   "sol": 60.483,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 1,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798362077,
+   "mvrv": 1.006,
+   "btc": 49729.0,
+   "sol": 60.429,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {}
+  },
+  {
+   "t": 1798363028,
+   "mvrv": 1.008,
+   "btc": 49809.0,
+   "sol": 60.434,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
     "Short squeeze / relief": 2,
     "Bottom talk": 1
    }
