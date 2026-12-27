@@ -1060,7 +1060,8 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                  'Viva Cuba Libre, Free Cuba)'),
                 # cycle 12-26 09:33: trading bots run by the mapped brain of a fruit fly (FlyWire): Fly Market Making +2,835% to $170k (04:50), flytrader
                 # +1,720% (05:12) and FlyTrader +2,089% (05:33), all missed in 45 minutes, no topic. A plain 'fly' does not count.
-                'Fruit-fly brain trading wave': (re.compile(r'\bfly\s?wire\b|\bdrosophila\b|\bfruit[\s-]*fl(?:y|ies)\b|\bfly[\s-]*trader|\bfly\s+market\s*mak|@flymarketmaking\b', re.I),
+                # review 12-27 01:24: + its bee copies: Bee Market Making +1,327% (00:49) was missed; BeeBrain only linked through the linker.
+                'Fruit-fly brain trading wave': (re.compile(r'\bfly\s?wire\b|\bdrosophila\b|\bfruit[\s-]*fl(?:y|ies)\b|\bfly[\s-]*trader|\b(?:fly|bee)\s+market\s*mak|\bbee\s?brain\b|@flymarketmaking\b', re.I),
                  'Bots that trade or make markets on Solana with the mapped brain of a fruit fly, the FlyWire connectome (Fly Market Making, FlyTrader, Theseus Fly)'),
                 # cycle 12-26 21:33: 'Boycott dexscreener is becoming a massive movement' (paid $300 listings): free rival chart sites and parodies launched
                 # their own coins. Dux +596% and Dexless +614% (10:22), DexData +323% to $294k, unpaiddex +617%, Dex +1,624% to $126k, Dexfreener x2 (+1,039%,
@@ -1072,7 +1073,13 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                                                         r"\bstop\s+(?:using|paying(?:\s+for)?))\s+dex\s?(?:screener|paid)\b|"
                                                         r"\bdex\s?screener\s+(?:alternative|killer|competitor|replacement|(?:has|have)\s+done\s+nothing|is\s+(?:dead|over|a\s+scam))\b", re.I),
                  'Traders boycott DexScreener over paid listings, and free rival chart sites and parodies launch their own coins (Dexless, DuxScrenr, DexData, '
-                 'unpaiddex, Dexfreener, ChudDex)')}
+                 'unpaiddex, Dexfreener, ChudDex)'),
+                # review 12-27 01:24: 'just buy $1 worth of this coin' ($1, 2 rows, $1.2M -> $1.7M) grew copies in 7 hours: One Dollar Pilly +209% to $361k,
+                # Believe In $1 +199% to $219k, 'just buy 1SOL worth of this coin' twice (+61%, and +248% -> +1,026% to $2.1M), all missed, no topic. The
+                # largest coins missed that day. Counts on the phrase or on '$1' in the NAME (before the first ';'), never on site text ('a $1 fee').
+                'Just buy $1 wave': (re.compile(r"\bjust\s+buy\s+(?:just\s+)?\S{1,8}\s+(?:\S{1,8}\s+)?worth\b|\bbelieve\s+in\s+\$1(?![\d.,]*\d|[kmb]\b)|\b1pilly\b|"
+                                                r"^[^;]*(?<![\w$.])\${1,2}1(?![\d.,]*\d|\w)", re.I),
+                 "Coins built on the 'just buy $1 worth of this coin' joke: if everyone buys a dollar, it goes up ($1, 1SOL, Believe In $1, One Dollar Pilly)")}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
