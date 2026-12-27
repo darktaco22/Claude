@@ -7649,3 +7649,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Code of the last 24h read again (carry book's missing-data hold, runner word log, five new or wider coin groups): no bugs. No held pool is missing data. The four newest groups linked 4 coins since 02:25 (DEX, FMM, 1SOL, $1PILLY), all real members, none bought.
 - No errors in the trader's last 300 events, its logs or the status page; seen-lists are pruned; largest file pushed to GitHub is 14.6 MB (limit 100 MB).
 - A container restart stopped the trader from about 03:57 to 03:59; relaunched, state files intact, nothing open. Tracker: last 3 runs succeeded (newest 04:26).
+
+## 12-27 cycle 09:33 (09:43 written): coins that are launch tools get a group
+- Sweep 01:24 to 09:23: 34 events, 41 names linked (Hedwig +4,611%, TESTNET +2,166%, Tesla +1,367%, Happyfeet +1,290%), 32 coins missed (44 rows). NOVA +323,288% and TAPP +208,468% are bad prices.
+- Misses: 7 of the 32 are launch tools or creator-fee machines (PLUG, EARLY, Whale, DOUGH, FORK, PERQ, SIDOOR): the largest shared cause, now the 17th group. The rest are single ideas (3dDamien +2,382%, 10M MCAP BEFORE 2027 +2,040%, organoid +1,026%).
+- Checked and left alone: '2027' coins. The linker already ties most of them to 'new year' (9 of 12 named after it); GOAT '10M MCAP BEFORE 2027' is a market-cap joke. Didi camel: no new copies since 12-26 17:54.
+- 40-coin test with the group on: 12 linked, 0 to the group. The linked ones are the usual names (cbBTC, ZEC, HYPE, ANT, TRUMP); SKYNET -> anthropic is right (its site says so).
+- fast_replay today on $50 each: story gate +$10.35 (Hedwig on 'harry potter'), without it +$71.64 on 4 coins. One day, no evidence.
+- Segment rules: all four live ones still qualify. Small caps: 'pullback 10%' +1.0% vs our 'buy 20% under the peak' -0.3% (n=702, better in both halves; gap 1.0 -> 1.3 points since the last run). Still inside the noise of single trades (about +-1.5), so not switched; look again at the next run.
+- Group on at 09:44 with 12 members on record. No real trades, nothing open. Crowd-phase table unchanged.

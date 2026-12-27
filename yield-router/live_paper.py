@@ -1079,7 +1079,20 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # largest coins missed that day. Counts on the phrase or on '$1' in the NAME (before the first ';'), never on site text ('a $1 fee').
                 'Just buy $1 wave': (re.compile(r"\bjust\s+buy\s+(?:just\s+)?\S{1,8}\s+(?:\S{1,8}\s+)?worth\b|\bbelieve\s+in\s+\$1(?![\d.,]*\d|[kmb]\b)|\b1pilly\b|"
                                                 r"^[^;]*(?<![\w$.])\${1,2}1(?![\d.,]*\d|\w)", re.I),
-                 "Coins built on the 'just buy $1 worth of this coin' joke: if everyone buys a dollar, it goes up ($1, 1SOL, Believe In $1, One Dollar Pilly)")}
+                 "Coins built on the 'just buy $1 worth of this coin' joke: if everyone buys a dollar, it goes up ($1, 1SOL, Believe In $1, One Dollar Pilly)"),
+                # cycle 12-27 09:33: coins that are a launch tool or a creator-fee machine themselves, eight runners in 17h and the largest shared cause of
+                # misses: KNOTPAD (26 13:20), PAIR +560%, IMP +1,549%, FORK +563%, PLUG +891%, PERQ, Whale +520%, EARLY +615%; before that Dough $320k,
+                # Ladder +2,904%, Heartbeat $1.6M, Playmint $791k. Of 895 profiles 31 match, 17 of them runners we missed. The words must stand in the coin's
+                # own site, description or bio, never in a launch post; UsePaid's 'creator-fee records' pages do not count.
+                'New coin launchers and fee machines wave': (re.compile(
+                    r"\b(?:site|description|bio):(?:(?! ; )[\s\S])*?(?:"
+                    r"\b(?:launch|create|deploy)\s+(?:an?|your|any)\s+(?:new\s+)?(?:solana\s+|pump\.?fun\s+)?(?:token|coin|memecoin)s?\b|"
+                    r"\b(?:first|people'?s|solana|fair|native|agent|own|is\s+an?|pair)\s+(?:[^\s;|]+\s+){0,2}launch\s?pad\b|"
+                    r"\bprogrammable\s+coins?\b|\bevery\s+coin\s+gets\b|"
+                    r"\b(?:where|turns?|splits?|funded|pays?|buys?|burns?|earn(?:s|ed)?)\b[^|;]{0,60}\bcreator[\s-]+fees?\b(?!\s*(?:(?:&|and)\s+activity|records))|"
+                    r"\bcreator[\s-]+fees?\b(?!\s*(?:(?:&|and)\s+activity|records))[^|;]{0,80}\b(?:buy|bought|burn|pay|split|holders?|stakers?|liquidity|spent))", re.I),
+                 "Coins that are themselves a new tool to launch Solana coins, or a machine that turns creator fees into buybacks, burns or payouts to holders "
+                 '(Dough, Ladder, Plug, Whale, Pair, Early)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.
