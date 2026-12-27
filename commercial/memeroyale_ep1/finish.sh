@@ -3,12 +3,14 @@
 set -e
 cd "$(dirname "$0")"; export EP=${EP:-/root/ep1} LAY=${LAY:-lay}; SONG=${SONG:-/root/mrv/song}
 python3 clips.py all 2>&1 | grep -v -i fontconfig
-python3 echeck.py
+python3 eguard.py 2>&1 | grep -v -i fontconfig                 # softens what still strobes, into $EP/clips_g
+G=1 python3 echeck.py
 [ -n "$KEEPMIX" ] || { python3 escore.py $EP/score.wav; python3 esound.py $EP/score.wav $SONG/stems/htdemucs/song $SONG/song.wav $EP/mix.wav; }
 python3 - > $EP/list.txt <<P
-import core
+import core, os
 core.load()
-print('\n'.join(f"file '$EP/clips/{s}.mkv'" for s in core.ORDER))
+g = lambda s: '$EP/clips_g/%s.mkv' % s if os.path.exists('$EP/clips_g/%s.mkv' % s) else '$EP/clips/%s.mkv' % s
+print('\n'.join("file '%s'" % g(s) for s in core.ORDER))
 P
 I=$(ffmpeg -hide_banner -nostats -i $EP/mix.wav -af ebur128 -f null - 2>&1 | awk '/^ *I:/{v=$2} END{print v}')
 G=$(python3 -c "print(round(-14.0 - ($I), 2))"); echo "mix $I LUFS, one gain of $G dB for the whole film, then a peak limiter"

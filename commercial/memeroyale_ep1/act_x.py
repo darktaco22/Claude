@@ -237,7 +237,7 @@ class Pov(Shot):
         E = X()
         img = trail(c, neon(c, c.base(), .3), ks=(1, 2), tint='8cff8a', a=.35)
         L = E.Layer()
-        E.focus(L.c, 960, 500, c.seed, 'ffffff', 60, 620, 220, a=.55)
+        E.focus(L.c, 960, 500, c.seed // 2, 'ffffff', 60, 620, 220, a=.32)
         img = E.over(img, L, c.chars)
         L = E.Layer()
         for i, f in enumerate(s.PUNCH):
@@ -700,14 +700,14 @@ class cge(_air):
         k = c.n - s.HIT
         x, y = c.px('pepe', 'RightHand', 1)
         if 0 <= k < 4:
-            return E.V.impact(c, x, y, hot='ffffff' if k % 2 == 0 else '8cff8a', seed=k // 2)
+            return E.V.impact(c, x, y, hot='ffffff' if k < 2 else '8cff8a', seed=0)
         img = upwind(c, ang=4 if k > 0 else 40, n=80)
         L = E.Layer()
         img = trail(c, img, tint=s.TINT)
         if k > 0:
             hx, hy = c.cam((.35, 0, 1.45))
             if k < 16:
-                E.burst(L.c, hx, hy, 210 + 7 * k, c.seed // 2, cols=('1f9a4c', '8cff8a', 'ffffff'), n=13)
+                E.burst(L.c, hx, hy, 210 + 7 * k, 5, cols=('1f9a4c', '8cff8a', 'ffffff'), n=13)
             for i in range(4):
                 q = k - 4 - i * 4
                 if q > 0:
@@ -1182,25 +1182,27 @@ class f9b(_bar):
     TXT = ('フンッ', 'ドドド', 'フンッ', 'ドドド', 'ドガッ')
 
     def front(s, c, img):
-        """Too many arms: a new fan of them every other frame, out past the lens on both sides."""
+        """Too many arms: all of them pumping, out past the lens on both sides."""
         E = X()
         if c.n < 3:
             return img
         L = E.Layer()
         x, y = c.px(s.WHO, 'Spine2')
-        E.focus(L.c, x, y, c.seed, 'ffffff', 44, 560, 200, a=.45)
+        E.focus(L.c, x, y, c.seed // 2, 'ffffff', 44, 560, 200, a=.25)
         img = E.over(img, L, c.chars)
         L = E.Layer()
-        g = np.random.default_rng(c.n // 2 + 3)
-        u = (c.n % 2) * .4 + .6
+        m = [c.load(q)[0]['joints'][s.WHO]['Spine2'][0] for q in range(max(0, c.n - 8), min(s.n, c.n + 9))]
+        ax, ay = c.cam(np.mean(m, 0))                          # the fan hangs on where he is on average, not on every jolt of his chest
         Q = []
-        for i in range(9):
+        for i in range(10):                                    # every arm stays in its lane for sixteen frames and pumps there: new lanes every frame strobe (flash limit)
+            q = c.n + 3 * i
+            g = np.random.default_rng(q // 16 * 31 + i)
             sd = 1 if i % 2 else -1
-            a = g.uniform(-.75, .85)
-            d = g.uniform(430, 860) * u
-            Q.append((g.uniform(58, 118) * (.75 + .25 * u), x + sd * 95, y - 10, x + sd * (95 + math.cos(a) * d), y + math.sin(a) * d * .85))
+            a = -.78 + 1.6 * (i // 2 + g.uniform(.1, .9)) / 5 + .03 * math.sin(c.n * 2.3 + i)
+            d = g.uniform(560, 860) * (.66, .98, 1.0, .97, .90, .84, .78, .70)[q % 8]
+            Q.append((g.uniform(62, 116), x + sd * 95, y - 10, ax + sd * (95 + math.cos(a) * d), ay + math.sin(a) * d * .85))
         for i, (R, sx, sy, px, py) in enumerate(sorted(Q)):
-            armfist(L, sx, sy, px, py, R, i)
+            armfist(L, sx, sy, px, py, R, i, ('cfe6c4', '86b09a', '14262a'))
         return E.over(img, L, c.chars * (1 - np.clip(np.abs(np.arange(c.chars.shape[1]) - x)[None, :] / 150 - .7, 0, 1)))
 
     CAM = [(0, (.35, -2.35, 1.20), (0, 0, 1.36), 21, -9), (.5, (0, -2.05, 1.25), (0, 0, 1.40), 20, 4, 'lin'), (1, (-.35, -1.85, 1.35), (0, 0, 1.44), 19, 10, 'lin')]

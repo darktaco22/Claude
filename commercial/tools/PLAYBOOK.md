@@ -593,3 +593,6 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
   for the inserts. Sound cues hang on shots and move by themselves. Clips can change by one frame from rounding: `clips.py` checks the length.
 - **Voices: describe the character and direct the line** (`vdesign.py`, Qwen3-TTS VoiceDesign, Apache-2.0, local CPU, about 1 minute for 6 lines alone and 4-8 with
   renders beside it). Take 3 or more, let whisper check the words, choose the set that sounds like one person (`vpick.py`). One-word lines are unstable: give them more words.
+- **Fast fights strobe by nature.** 12 of the 21 new shots broke the flash limit (worst 50 % of the picture). First fix the drawing: arms of a barrage stay in lanes and
+  pump over 8 frames, speed lines hold for fours, the fan hangs on the average place of the body. Then `eguard.py` softens only the highlights that still flicker.
+  Never lift shadows to remove a flicker: it looks like fog.

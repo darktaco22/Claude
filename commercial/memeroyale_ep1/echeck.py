@@ -12,7 +12,8 @@ ORDER = sys.argv[1].split(',') if len(sys.argv) > 1 else core.ORDER       # some
 
 
 def load(s):
-    v, o = cv2.VideoCapture(E + s + '.mkv'), []
+    g = E.replace('/clips/', '/clips_g/') + s + '.mkv'          # G=1: what the flash guard made of it
+    v, o = cv2.VideoCapture(g if os.environ.get('G') and os.path.exists(g) else E + s + '.mkv'), []
     while True:
         ok, im = v.read()
         if not ok:

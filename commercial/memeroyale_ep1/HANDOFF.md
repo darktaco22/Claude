@@ -21,7 +21,7 @@ A shot is a small class: `bars`, `set`, `light`, `rate` (frames per drawing), `C
 1. `erender.py` (Blender): one flat data render per drawing, painted by `ecel.py` -> `$EP/lay/<shot>/NNNN_{c,m}.png` + `.json` (joints, eyes).
 2. `ecomp.py` / `clips.py`: moves the plate with the camera on ones, adds sky (`esky.py`), drawn effects (`efx.py`), finishing, subtitles -> `$EP/clips/<shot>.mkv`.
 3. `escore.py` (MIDI score, needs `fluidsynth fluid-soundfont-gm` and `mido`), `esound.py` (song stems + effects + voices), `voices.py` (Kokoro).
-4. `finish.sh OUT.mp4`: clips, `echeck.py` (lengths, blanks, flash safety), sound, encode.
+4. `finish.sh OUT.mp4`: clips, `eguard.py` (dims only the highlights that strobe, into `$EP/clips_g`), `echeck.py` (lengths, blanks, flash safety), sound, encode.
 
 Textures (once): `export.py`, `paint_all.py`, `efaces.py`, `art.py` into `/root/ep1` (not in git; rebuild in a new container).
 
