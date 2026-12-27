@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bpy
 import numpy as np
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 import core
 import ekit as E
 import sets
@@ -84,6 +84,19 @@ for nm in names:
             cam.matrix_world = M
             cam.data.lens = c['lens'] / core.OVER
             bpy.context.view_layer.update()
+            hid = {}                                            # eyes something stands in front of (a glow is drawn on top, it must know)
+            dg = bpy.context.evaluated_depsgraph_get()
+            o = Vector(c['loc'])
+            for w, e in J['eyes'].items():
+                if e and w[0] in 'wv' and w[1:].isdigit():
+                    for i in (0, 1):
+                        v = Vector(e[i]) - o
+                        d_ = v.length
+                        if d_ > .4:
+                            hid.setdefault(w, []).append(int(sc.ray_cast(dg, o, v / d_, distance=d_ - .16)[0]))
+                        else:
+                            hid.setdefault(w, []).append(0)
+            J['hid'] = hid
             A.shade_all()
             sc.render.filepath = f'{out}/{n:04d}.exr'
             bpy.ops.render.render(write_still=True)

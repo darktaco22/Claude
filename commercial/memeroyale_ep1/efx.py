@@ -239,7 +239,7 @@ def shards3d(c, L, p, n, t, seed=0, v=3.2, up=3.0, size=.10, cols=('c08aa8', '6a
             q.append((c.cam.z(w), w, s, k, a0, rad, i))
     for z, w, s, k, a0, rad, i in sorted(q, key=lambda e: -e[0]):
         x, y = c.cam(w)
-        r = min(420, c.cam.scale(w) * s)
+        r = min(105, c.cam.scale(w) * s)
         if r < 1.5 or not (-r < x < E.W + r and -r < y < E.H + r):
             continue
         P = [(x + math.cos(a0 + j / k * 6.283) * r * rad[j], y + math.sin(a0 + j / k * 6.283) * r * rad[j]) for j in range(k)]

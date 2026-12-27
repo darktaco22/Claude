@@ -99,7 +99,12 @@ def b05_bat(s, n, k, J):
     a = (g + t) / 2 - J_(J, 'bonk', 'Head')                    # away from the head, square to the bat
     a = a - d * (a @ d) + UP * .35 * (1 - abs(d[2]))
     a = a / np.linalg.norm(a)
-    return cam(g + (t - g) * .28 + a * .17, t + d * .9 + a * .03, 14, 8 * math.sin(k * .9), .35)
+    u = ease((k - 2) / 2.5)                                    # wound up: his face over the bat. Coming down: the enemy rushes up at us
+    h = J_(J, 'w0', 'Head')
+    v = h - t
+    v = v / max(.01, np.linalg.norm(v))
+    p0, p1 = g + (t - g) * .28 + a * .17, g + (t - g) * .45 - v * .30 + UP * .16
+    return cam(mix(p0, p1, u), mix(t + d * .9 + a * .03, h * .7 + t * .3, u), mix(14, 15, u), 8 * math.sin(k * .9), .35)
 
 
 def b05_fly(s, n, k, J):
@@ -605,7 +610,7 @@ def bfd_over(s, c, img):
         y = (i - 1) * 30
         f.shards3d(c, L, (0, y + 1.0, .9), 26, (k + .5) / 24, i, 4.6, 3.2, .08, (('ffe08a', '8a5a1a'), ('ff9a5a', '7a2030'), ('8ad8ff', '1a4a8a'))[i])
         f.cracks3d(c, L, (0, y + .6, 0), 2.8, snap((k + 1) / 3), i, 9)
-    return E.over(img, L)
+    return E.over(img, L, c.chars)
 
 
 add('bfd', bfd_over, CUTS=[(0, bfd_cam), (7, bfd_cam), (14, bfd_cam)])
@@ -761,7 +766,7 @@ def c04_over(s, c, img):
     return E.over(img, L, c.chars)
 
 
-add('c04', c04_over, CUTS=[(0, [(0, (-3.55, -.95, .16), (-4.45, 0, .34), 26, 10), (1, (-3.65, -.85, .14), (-4.45, 0, .36), 26, 5, 'lin')]), (14, Mount(c04_face))])
+add('c04', c04_over, CUTS=[(0, [(0, (-2.75, -1.35, .14), (-4.45, 0, .86), 22, 12), (1, (-3.05, -1.15, .12), (-4.45, 0, .90), 22, 5, 'lin')]), (14, Mount(c04_face))])
 
 
 # fifteen that miss: 1 close alongside; 2 over his shoulder, the grin moves and nothing else does; 3 over the grin, his face
@@ -785,7 +790,7 @@ def c05_over(s, c, img):
     return E.over(img, L, c.chars)
 
 
-add('c05', c05_over, CUTS=[(0, [(0, (-.2, -2.7, .55), (.1, 0, 1.10), 25, -9), (1, (.6, -2.1, .60), (.15, 0, 1.18), 23, 4, 'lin')]), (19, ots('pepe', 'troll', .42, .60, .10, 24, 6)), (38, ots('troll', 'pepe', .44, .62, .02, 24, -8))])
+add('c05', c05_over, CUTS=[(0, [(0, (-.2, -2.7, .55), (.1, 0, 1.10), 25, -9), (1, (.6, -2.1, .60), (.15, 0, 1.18), 23, 4, 'lin')]), (19, ots('pepe', 'troll', .86, .55, .10, 25, 6)), (38, ots('troll', 'pepe', .82, .60, -.05, 25, -8))])
 
 
 def _run(K):
@@ -794,7 +799,7 @@ def _run(K):
         q = keys(K, k / max(1, m - 1))
         x = s.PATH(max(0, n - s.LAG))
         kick = sum(math.exp(-(n - h) / 1.6) * (1 if s.HITS[h][0] == 'pepe' else -1) for h in s.HITS if 0 <= n - h < 6)
-        return cam((x + q['loc'][0] + .05 * kick, q['loc'][1], q['loc'][2]), (x + q['look'][0] + .09 * kick, q['look'][1], q['look'][2]), q['lens'], q['roll'] + .9 * kick)
+        return cam((x + q['loc'][0] + .05 * kick, q['loc'][1], q['loc'][2]), (x + q['look'][0] + .09 * kick, q['look'][1], q['look'][2]), q['lens'] * 1.14, q['roll'] + .9 * kick)
     return f
 
 
@@ -808,7 +813,7 @@ def clash_over(s, c, img):
     if s.set == 'roof':
         img = f.aura(c, img, c.m[..., 1], height=110, width=24, a=.7)
         img = f.aura(c, img, c.m[..., 2], (('7a1a48', .5), ('ff5a8a', .7), ('ffe0ec', .9)), 100, 22, .6, 6)
-    L = E.Layer()
+    L, FL = E.Layer(), E.Layer()
     for i, h in enumerate(sorted(s.HITS)):
         k = c.n - h
         if 0 <= k < 14:
@@ -819,8 +824,8 @@ def clash_over(s, c, img):
             p = J[q[0]][q[1]][1 if 'Hand' in q[1] else 0]
             f.shards3d(c, L, p, 14, (k + .5) / 24, i, 3.4, 2.4, .05, ('ffe0b0', '8a3a5a'))
             if s.set == 'roof' and i % 2 == 0:
-                f.cracks3d(c, L, (p[0], p[1], 0), 1.6, snap(k / 4), i, 7)
-    return E.over(img, L, None)
+                f.cracks3d(c, FL, (p[0], p[1], 0), 1.6, snap(k / 4), i, 7)
+    return E.over(E.over(img, FL, c.chars), L, None)
 
 
 # the first real exchange: 1 low; 2 between them, on the forearm that stops the leg; 3 the two fists
@@ -831,7 +836,7 @@ add('c5b', clash_over, CUTS=[(0, _run([(0, (.7, -2.25, .40), (0, 0, 1.12), 22, 9
 # nothing there; then the foot: 1 the big one; 2 his face, and who is standing behind it; 3 on the floor beside the kick
 def c06_behind(s, n, k, J):
     h = J_(J, 'pepe', 'Eye')
-    return cam(h + V(.92 - .012 * k, -.38, .02), h + V(-.55, .10, .04), 23, 8 - .5 * k)
+    return cam(h + V(.86 - .012 * k, -.72, -.12), h + V(-.55, .26, .08), 23, 8 - .5 * k)
 
 
 def c06_over(s, c, img):
@@ -919,7 +924,7 @@ class c7d(Fast):
     def round(s, n, k, m):
         u = ease(k / (m - 1))
         a = math.radians(178 - 236 * u)
-        return cam((math.sin(a) * mix(2.0, 1.75, u), math.cos(a) * mix(2.0, 1.75, u), mix(1.0, 1.55, math.sin(math.pi * u))), (0, 0, 1.24), 23, 12 * math.sin(u * 6.28), .08)
+        return cam((math.sin(a) * mix(2.0, 1.75, u), math.cos(a) * mix(2.0, 1.75, u), mix(1.0, 1.95, math.sin(math.pi * u) ** .8)), (0, 0, 1.24), 23, 12 * math.sin(u * 6.28), .08)
     CUTS = [(0, _run([(0, (.8, -2.3, .45), (0, 0, 1.12), 23, -10), (1, (.0, -2.0, .75), (0, 0, 1.15), 24, 4, 'lin')])), (14, round), (34, [(0, (0, -2.6, .35), (0, 0, 1.15), 22, -6), (1, (0, -3.6, .35), (0, 0, 1.2), 22, 5, 'out2')])]
 
     def fx(s, c):
@@ -935,7 +940,7 @@ class c7d(Fast):
             m = c.chars[..., None]
             cold = g * np.array([.42, .46, .82], np.float32) * .85
             img = img * (1 - w * (1 - m)) + cold * w * (1 - m)
-            img = img * (1 - .25 * w * m) + g * .25 * w * m
+            img = img * (1 - m) + np.clip(img * (1 + .45 * w) + .05 * w, 0, 1) * m
             img = f.aura(c, img, c.m[..., 1], height=120, width=26, a=.9 * (1 - .5 * w))
             img = f.aura(c, img, c.m[..., 2], (('7a1a48', .5), ('ff5a8a', .7), ('ffe0ec', .9)), 120, 26, .9 * (1 - .5 * w), 6)
             L = E.Layer()
@@ -947,6 +952,8 @@ class c7d(Fast):
                     if min(c.cam.z(p) for p in pts) > .2:
                         L.c.drawPath(E.poly([c.cam(p) for p in pts]), E.stroke('ffffff', 9 * a, .9 * a))
                         L.c.drawPath(E.poly([c.cam(p) for p in pts]), E.stroke(col, 4 * a, a))
+            img = E.over(img, L, c.chars)
+            L = E.Layer()
             zs = sorted(s.BITS, key=lambda b: -c.cam.z(b[:3]))
             for i, (a, b, z, r, t) in enumerate(zs):
                 if c.cam.z((a, b, z)) < .35:
@@ -988,7 +995,7 @@ def c7c_a(s, n, k, m):
     return cam((math.sin(a) * 2.2, math.cos(a) * 2.2, mix(1.35, .8, u)), (0, 0, 1.14), 23, mix(-11, 5, u))
 
 
-add('c7c', clash_over, CUTS=[(0, c7c_a), (12, ots('troll', 'pepe', .46, .55, .06, 22, 9)), (20, ots('pepe', 'troll', .44, .60, .06, 23, -8)), (28, [(0, (.35, -1.85, .38), (-.05, 0, 1.05), 22, 12), (.4, (.15, -1.5, .62), (-.05, 0, 1.02), 24, 7), (1, (-.4, -2.1, .4), (-.35, 0, 1.0), 22, -8, 'out2')])])
+add('c7c', clash_over, CUTS=[(0, c7c_a), (12, ots('troll', 'pepe', .62, .55, .04, 23, 9)), (20, ots('pepe', 'troll', .80, .55, .06, 25, -8)), (28, [(0, (.35, -1.85, .38), (-.05, 0, 1.05), 22, 12), (.4, (.15, -1.5, .62), (-.05, 0, 1.02), 24, 7), (1, (-.4, -2.1, .4), (-.35, 0, 1.0), 22, -8, 'out2')])])
 
 
 # five against one: three sides, close
@@ -1004,7 +1011,7 @@ def c9a_top(s, n, k, m):
     return cam((0, -.05, mix(4.0, 3.3, k / m)), (0, 0, .8), 24, mix(-60, 60, k / m))
 
 
-add('c9a', clash_over, CUTS=[(0, c9a_cam((-.7, -2.15, .50), (0, .05, 1.10), 23, 11, 3)), (12, c9a_top), (22, ots('troll', 'pepe', .44, .62, .02, 22, 8)), (32, c9a_cam((.2, -2.2, .30), (0, .05, 1.08), 22, -11, 9))])
+add('c9a', clash_over, CUTS=[(0, c9a_cam((-.7, -2.15, .50), (0, .05, 1.10), 23, 11, 3)), (12, c9a_top), (22, ots('troll', 'pepe', .74, .60, -.02, 24, 8)), (32, c9a_cam((.2, -2.2, .30), (0, .05, 1.08), 22, -11, 9))])
 
 
 # through the ones that are not there: the smoke of them, thinner

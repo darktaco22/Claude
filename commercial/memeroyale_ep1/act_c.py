@@ -521,7 +521,7 @@ class c16(Duel):
             img = E.over(img, L, c.m[..., 1] * .0 + c.chars * (k < 24))
         L = E.Layer()
         z = E.V.pop(c.n, s.HIT + 5)
-        if z:
+        if z and s.seg(c.n)[0] == 0:
             E.big(L, 'ドゴォォン！', 960, 905, 210 * z, 'fff3cf', out2='1f9a4c', rot=-4)
         c.bump(s.HIT, 0, -70, 5)
         c.shake(18 * math.exp(-max(0, k) / 9) if k >= 0 else 0)

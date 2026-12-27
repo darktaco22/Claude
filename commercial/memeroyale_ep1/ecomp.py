@@ -122,7 +122,9 @@ class C:
         if not e:
             return []
         q = []
-        for p, d in zip(e[:2], e[2:]):
+        for p, d, hid in zip(e[:2], e[2:], s.J.get('hid', {}).get(who) or (0, 0)):
+            if hid:
+                continue
             v = s.cam.loc - np.array(p)
             if np.dot(v / np.linalg.norm(v), d) > .12 and s.cam.z(p) > .1:
                 q.append(s.cam(p))

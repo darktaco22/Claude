@@ -131,7 +131,11 @@ class e03(Shot):
         h = np.array(c.j('giga', 'LeftHand', 1)) + (0, .16, 0)
         p, far = np.array(c.cam(h)), np.array(c.cam(h + (0, 14, 6)))
         L = E.Layer()
-        f.beam(L, far, p + (far - p) * .02, 330, 250, seed=c.seed)
+        if s.seg(c.n)[0] < 2:
+            f.beam(L, far, p + (far - p) * .02, 330, 250, seed=c.seed)
+        else:                                                  # seen from behind him: the whole mouth of it, coming straight at us
+            for i, (r, h_) in enumerate(((900, '7a1420'), (700, 'd8301f'), (520, 'ff7a30'), (360, 'ffc070'), (230, 'fff0d0'))):
+                E.burst(L.c, p[0], p[1] - 20, r * (1 + .03 * math.sin(c.seed + i)), c.seed + i, cols=(h_, h_, h_), n=26)
         img = E.over(img, L, c.m[..., 1])
         L = E.Layer()
         f.blast(L, p[0] - 110, p[1], 215, c.seed, ('ff3a28', 'ff8a40', 'ffd890', 'fffbe8'))

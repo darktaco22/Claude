@@ -98,7 +98,7 @@ class _:
     def cam(s, n):
         q = _.old(s, n)
         p = np.array(FF.path(n)) + V(0, .6, .5)
-        k = mix(.52, 1.0, ease((n - 20) / 26))                  # close behind him first
+        k = mix(.36, .86, ease((n - 26) / 30))                  # close behind him first
         q['loc'] = tuple(p + (np.array(q['loc']) - p) * k)
         return q
 
