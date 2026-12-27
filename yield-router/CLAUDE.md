@@ -247,6 +247,7 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   Cycle 12-26 21:33: 15th group 'DexScreener boycott wave' (free rival chart sites and parodies: Dexless, DexData, Dexfreener). DexScreener's bare name never counts: many coin sites link to it.
   Review 12-27 01:24: 16th group 'Just buy $1 wave' ($1, 1SOL, Believe In $1, One Dollar Pilly): the phrase, or '$1' in the name only, never site text. The fruit-fly group also takes bee copies.
   Cycle 12-27 09:33: 17th group 'New coin launchers and fee machines wave' (Dough, Ladder, Plug, Whale, Pair): coins that are a launch tool or recycle creator fees. The words count only in the coin's own site, description or bio.
+  Cycle 12-27 21:33: 18th group 'SatRush mining wave' (minecat, Satoshiba, The Rush Whale, Catoshi Rush, Rushpad): coins paired with RUSH, the Solana game that mines Bitcoin. 'Rush' alone never counts.
   Cycle 12-22 00:33: a launch post naming pump.fun's company Baton Corporation counts as a pump.fun post (Pilly x3 +2,022 / +1,793 / +1,295% ran on a 1.5k-view 'Baton Corporation registered a trademark ... called Pilly' post).
   Lab 12-22 02:03: @mert (Helius CEO) is a founder account too (LANA +3,412%: a fresh launch post quoting his March 'block explorers will be dead' post was missed).
   Cycle 12-22 03:33: a runner linked only by its own launch post (+300% 6h, $250k-$5M) becomes a no-story linker topic for 48h like an unlinked one (Pilly +10,788% on its Baton post; a second Pilly and 'fun' were missed after it).

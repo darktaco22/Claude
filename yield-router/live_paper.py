@@ -1092,7 +1092,12 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                     r"\b(?:where|turns?|splits?|funded|pays?|buys?|burns?|earn(?:s|ed)?)\b[^|;]{0,60}\bcreator[\s-]+fees?\b(?!\s*(?:(?:&|and)\s+activity|records))|"
                     r"\bcreator[\s-]+fees?\b(?!\s*(?:(?:&|and)\s+activity|records))[^|;]{0,80}\b(?:buy|bought|burn|pay|split|holders?|stakers?|liquidity|spent))", re.I),
                  "Coins that are themselves a new tool to launch Solana coins, or a machine that turns creator fees into buybacks, burns or payouts to holders "
-                 '(Dough, Ladder, Plug, Whale, Pair, Early)')}
+                 '(Dough, Ladder, Plug, Whale, Pair, Early)'),
+                # cycle 12-27 21:33: SatRush (a Solana game that mines Bitcoin, coin RUSH) asked for 'something new and unique paired to' RUSH, and coins
+                # paired with it ran within 5 hours: minecat +6,566% (16:15, the biggest miss of the day), SATOSHIBA, The Rush Whale +552%, a second
+                # minecat +1,168%, Catoshi Rush, Rushpad. Of 670 profiles only these 6 match and all 6 ran. 'Rush' alone never counts (gold rush).
+                'SatRush mining wave': (re.compile(r'\bsat[\s_]?rush|\brush[\s-]+paired\b|\bpaired\s+with\s+\$?rush\b', re.I),
+                 "Coins paired with RUSH or built around SatRush, the Solana game that mines Bitcoin (minecat, Satoshiba, The Rush Whale, Catoshi Rush, Rushpad)")}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

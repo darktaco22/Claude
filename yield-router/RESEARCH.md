@@ -7658,3 +7658,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - fast_replay today on $50 each: story gate +$10.35 (Hedwig on 'harry potter'), without it +$71.64 on 4 coins. One day, no evidence.
 - Segment rules: all four live ones still qualify. Small caps: 'pullback 10%' +1.0% vs our 'buy 20% under the peak' -0.3% (n=702, better in both halves; gap 1.0 -> 1.3 points since the last run). Still inside the noise of single trades (about +-1.5), so not switched; look again at the next run.
 - Group on at 09:44 with 12 members on record. No real trades, nothing open. Crowd-phase table unchanged.
+
+## 12-27 cycle 21:33 (21:38 written): coins paired with RUSH (SatRush) get a group
+- Sweep 09:23 to 21:30: 21 runners linked (TESTNET +2,652%, NFL +2,095%, Rushpad +1,342%), 57 coins missed (68 rows). Lampos +406,888% is a bad price.
+- Largest shared story: SatRush, a Solana game that mines Bitcoin. Its team asked for 'something new and unique paired to' RUSH; six such coins ran between 16:15 and 20:46, minecat +6,566% first. 3 of the 6 were missed. Now the 18th group; the other three keep running under better words.
+- Same-name copies: 8 of 65 coins missed today copy a runner of the 24h before (Clark x3, minecat, mewzilla, Max and two more). It was 5-16% a day over the last ten days, against 13% measured on 12-19. No link rule: on 12-21 only 3 of 1,903 logged copies ran.
+- Looked at and left alone: viral cats (Catzilla, mewzilla x2, Purrito, DabUp). 31 coins match cat words, 14 of them missed runners; no shared story, so a group would only say 'cat'. Pope Leo's new dog Max ran twice (+1,603%, +1,303% at 20:15) on real Italian TV news: check at the next run whether the news feeds carry it.
+- fast_replay today on $50 each: story gate +$34.17 (Snape on 'harry potter'), without it +$43.71. One day, no evidence.
+- Segment rules: all four live ones still qualify. Small caps: 'pullback 10%' +0.9% vs our 'buy 20% under the peak' -0.4% (n=718, gap 1.3 points, unchanged). Still inside the noise, not switched.
+- NIO bought 13:37 on SOL -1.0% in 15 min ($47 real, $517 test account), open. Crowd-phase table unchanged.
