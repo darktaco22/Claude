@@ -1,4 +1,4 @@
-# Decision journal (updated 12-27 14:30 UTC)
+# Decision journal (updated 12-27 14:34 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -25,12 +25,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +14.58  operator trades: zone short SOL
-- +10.53  experiment trend_lp: cbBTC-SOL for 15.5h, fees so far +0.93
+- +10.53  experiment trend_lp: cbBTC-SOL for 15.6h, fees so far +0.93
 - +4.26  fast farm (5 min): cbBTC-SOL for 16.1h, fees so far +0.46
 - +3.03  operator attention (5 min): cbBTC-SOL for 16.1h, fees so far +0.32
-- -2.32  experiment unhedged_multi: SOL-HYPE for 37.5h, fees so far +0.55
-- -2.57  experiment unhedged_multi: ANT-SOL for 37.5h, fees so far +0.28
-- -3.57  experiment unhedged_multi: ZEC-SOL for 37.5h, fees so far +1.06
+- -2.32  experiment unhedged_multi: SOL-HYPE for 37.6h, fees so far +0.55
+- -2.57  experiment unhedged_multi: ANT-SOL for 37.6h, fees so far +0.28
+- -3.57  experiment unhedged_multi: ZEC-SOL for 37.6h, fees so far +1.06
 
 ## Consistency by book (all days so far)
 
