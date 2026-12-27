@@ -1,44 +1,44 @@
 {
- "t": 1798350678,
+ "t": 1798356427,
  "market": {
   "BTC": {
-   "px": 49248.0,
-   "prev": 48976.0,
-   "funding": 7.7,
+   "px": 49516.8,
+   "prev": 49001.0,
+   "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1591,
+   "vs_support": 0.1654,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1578.25,
-   "prev": 1560.3,
-   "funding": -0.84
+   "px": 1585.5,
+   "prev": 1559.3,
+   "funding": -0.09
   },
   "SOL": {
-   "px": 59.962,
-   "prev": 59.887,
-   "funding": 1.94,
+   "px": 60.153,
+   "prev": 59.731,
+   "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1484,
+   "vs_support": 0.152,
    "next": 52.214
   },
   "fng": 16,
   "realized": 49435,
   "realized_date": "2026-12-26",
-  "mvrv": 0.996
+  "mvrv": 1.002
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.996 (BTC $49,248 vs realized $49,435)"
+   false,
+   "MVRV 1.002 (BTC $49,517 vs realized $49,435)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.7%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +1.9%/yr"
+   "SOL funding +10.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.96 vs support $52.21 (+14.8%)"
+   "SOL $60.15 vs support $52.21 (+15.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,248.00 vs support $42,489.00 (+15.9%)"
+   "BTC $49,516.80 vs support $42,489.00 (+16.5%)"
   ]
  },
  "news": {
@@ -64,119 +64,13 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin price in 2027 and how much ground BTC could realistically recover",
-   "google news: Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound",
-   "google news: Bitcoin Rally Faces Weak Spot Demand Despite $50K Recovery"
+   "google news: Bitcoin Stuck Below $50,000 as Fed Rate Bets, Thin Liquidity Cap Year-End Rebound"
   ],
   "Bottom talk": [
    "google news: How Reliable Is Bitcoin Options Max Pain for Predicting BTC\u2019s Price?"
   ]
  },
  "history": [
-  {
-   "t": 1798065820,
-   "mvrv": 0.948,
-   "btc": 47067.0,
-   "sol": 58.986,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798066806,
-   "mvrv": 0.947,
-   "btc": 47027.0,
-   "sol": 58.89,
-   "fund_btc": 10.95,
-   "fund_sol": 9.78,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798067779,
-   "mvrv": 0.949,
-   "btc": 47094.0,
-   "sol": 59.13,
-   "fund_btc": 10.95,
-   "fund_sol": 10.42,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Inflation cooling": 1
-   }
-  },
-  {
-   "t": 1798068746,
-   "mvrv": 0.949,
-   "btc": 47112.0,
-   "sol": 59.177,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798069718,
-   "mvrv": 0.947,
-   "btc": 47026.0,
-   "sol": 59.143,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 10,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "Extreme fear (F&G <= 10)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798070685,
-   "mvrv": 0.949,
-   "btc": 47107.0,
-   "sol": 59.215,
-   "fund_btc": 10.95,
-   "fund_sol": 9.98,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798071591,
    "mvrv": 0.948,
@@ -4825,6 +4719,109 @@
     "Fed pivot": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798351648,
+   "mvrv": 0.996,
+   "btc": 49250.0,
+   "sol": 59.956,
+   "fund_btc": 10.95,
+   "fund_sol": -4.46,
+   "fng": 16,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798352634,
+   "mvrv": 0.996,
+   "btc": 49244.0,
+   "sol": 59.925,
+   "fund_btc": 10.95,
+   "fund_sol": -0.54,
+   "fng": 16,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798353598,
+   "mvrv": 0.998,
+   "btc": 49320.0,
+   "sol": 60.149,
+   "fund_btc": 10.95,
+   "fund_sol": 3.86,
+   "fng": 16,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798354527,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 3,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798355495,
+   "mvrv": 0.999,
+   "btc": 49410.0,
+   "sol": 60.119,
+   "fund_btc": 8.07,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798356427,
+   "mvrv": 1.002,
+   "btc": 49516.8,
+   "sol": 60.153,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 16,
+   "on": [],
+   "news": {
+    "Fed pivot": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2,
     "Bottom talk": 1
    }
   }
