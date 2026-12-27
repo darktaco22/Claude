@@ -12,6 +12,9 @@ location is used, no circle of heroes, more effects (the user writes the flash w
 - `act_v3.py`: new cameras (`CUTS`, `Mount`) and effects for both big fights, new shots bff and c7d. `act_v4.py`: the same for the rest of the film. `act_brawl.py`: relay battles bg1, bg2.
 - `eyes3.py`: eyes painted into the textures (called by `paint_all.py`). `parts.sh LAY SHOT FROM TO STEP`: one long shot in two Blenders.
 - Sound: song only in opening and credits, `escore.bed()` under everything, music ducks 2.5 dB at most, `esound.strike()` = one sound a hero.
+- Status: rendered, composited and encoded 2026-12-27 (`finish.sh`, `KEEPMIX=1` when only pictures changed). The mix was measured (no holes, no sudden falls), not listened to.
+- Adding a shot can make a later shot one frame longer (rounding): its last drawing is then missing. `clips.py` says `ready N of 141`; run `erender.py -- <shot>` without FRESH.
+- Effects over a face were the last thing found: blade trails (`efx.edge`) go behind the people, `J['hid']` hides the glow of an eye that something stands in front of.
 - `todo.py` lists the shots that have to be rendered again. Relay blows: `../memetrix3/review_relay.sh` (writes `reach.json`), new duels: `../memetrix3/review_ep1.sh bff c7d`.
 
 ## Second cut (2026-12-27)

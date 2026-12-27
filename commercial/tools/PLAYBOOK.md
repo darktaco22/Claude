@@ -612,6 +612,9 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
 - **Relay battles** (`act_brawl.Relay`): a target is thrown from hero to hero (ground, air, walls, roofs, wires) and the camera rides the target. Data only: who, when, where.
   Measure the angle between lens and nose at each blow (0 = in the face): over 80 degrees we are filming a back. Turn the hero, not the camera, to keep the best background.
 - **Effects go behind the hero.** Paper, dust, cracks and fire in front of the one who did it hide the only thing worth seeing. Behind the bodies, plus a few pieces in front.
+- **A glow has to know what stands in front of it.** Eyes drawn over the picture shone through a bat and through other people. `erender.py` casts a ray from the lens to each eye
+  (`J['hid']`). **A weapon trail** is a curve through the drawings, only the outer part of the blade, behind the people, and only during the swing: a full strip in the wind-up is a card over a face.
+- **Look at finished clips, not only stills:** a sheet of every fourth frame of every fight showed the trails and a grey wash that the stills had missed.
 - **Nobody crosses the lens before the blow:** extras between camera and hero are pushed out to the side (`packer.clear`).
 - **Tumbling targets make whole turns** between two hits, so they arrive upright and the contact stays the reviewed one.
 - **Contacts of many fighters: review each blow once** (`memetrix3/review_relay.sh`, about 40 s for 17 fighters). It writes `reach.json`; choreography is built on it.

@@ -295,15 +295,17 @@ def edge(c, L, who, cols=('ffffff', 'ff3a50'), k=5, bone='prop', a=.9, wide=1.0)
     if len(J) < 2:
         return
     M = []
-    for (i, a0), (j, b0) in zip(J, J[1:]):                     # rounded between drawings
-        for q in range(4):
-            u = q / 4
-            M.append((i + u * (j - i), [[x + (y - x) * u for x, y in zip(a0[e], b0[e])] for e in (0, 1)]))
+    N = [np.array(b, float) for _, b in J]
+    for q0, ((i, _), (j, _)) in enumerate(zip(J, J[1:])):      # a curve through the drawings (Catmull-Rom), not corners
+        p0, p1, p2, p3 = N[max(0, q0 - 1)], N[q0], N[q0 + 1], N[min(len(N) - 1, q0 + 2)]
+        for q in range(8):
+            u = q / 8
+            M.append((i + u * (j - i), .5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u ** 3)))
     M.append(J[-1])
     for w, h, al in ((1.0, cols[1], a * .75), (.45, cols[0], a)):
         T, B = [], []
         for i, b in M:
-            f = max(0, 1 - i / (k + .5)) * w * wide
+            f = .62 * max(0, 1 - i / (k + .5)) ** .8 * w * wide     # the outer part of the blade only: a full strip reads as a card
             t, g = np.array(b[1], float), np.array(b[0], float)
             T.append(c.cam(t))
             B.append(c.cam(t + (g - t) * min(1, f)))

@@ -525,16 +525,16 @@ def bfa_cam(s, n, k, m):
 
 def bfa_over(s, c, img):
     E, f = X(), F()
-    L = E.Layer()
-    for u in ('bonk1', 'bonk7', 'swordcat2'):
+    L, T = E.Layer(), E.Layer()
+    for u in ('bonk1', 'bonk7', 'swordcat2'):                  # trails behind the people, blows in front
         if u in c.J['joints']:
-            f.edge(c, L, u, ('fff6d0', 'ffb02a') if u[0] == 'b' else ('ffffff', 'ff3a50'), 5)
+            f.edge(c, T, u, ('fff6d0', 'ffb02a') if u[0] == 'b' else ('ffffff', 'ff3a50'), 5)
     for i, (u, y, t, q, p) in enumerate(s.ROW):
         k = c.n - t
         if 0 <= k < 13:
             f.shards3d(c, L, (.1, y + 1.1, 1.0), 15, (k + .5) / 24, i, 3.6, 2.6, .055, ('ffd0a0', '7a2038'))
             f.cracks3d(c, L, (.1, y + .5, 0), 1.7, snap(k / 4), i, 7) if i % 2 else None
-    return E.over(img, L, None)
+    return E.over(E.over(img, T, c.chars), L, None)
 
 
 add('bfa', bfa_over, CUTS=[(0, bfa_cam)])
@@ -676,7 +676,10 @@ class bff(Fast):
         if n >= 10:
             img = f.aura(c, img, height=150, width=30, a=.9)
         L = E.Layer()
-        f.edge(c, L, 'bonk', ('fff6d0', 'ffb02a'), 5)
+        if i == 0 and n >= 10:                                 # the bat's path: the swing only, never over his face
+            q = E.Layer()
+            f.edge(c, q, 'bonk', ('fff6d0', 'ffb02a'), 3)
+            img = E.over(img, q, c.chars)
         if i == 0 and n >= 10:
             f.shards3d(c, L, (-2.2, 0, 1.2), 30, (n - 9) / 24, 3, 4.6, 3.0, .07, ('ffd23a', 'c8402a'))
         for j, x in enumerate(s.XW):                           # one after another, like a bowling lane
