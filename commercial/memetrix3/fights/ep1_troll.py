@@ -5,8 +5,8 @@ import os
 import sys
 H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'memeroyale_ep1')
 sys.path.insert(0, H)
-SHOTS = os.environ.get('DUELS', 'c05,c5b,c06,c7b,c7c,c9a,c15,c16').split(',')
-PAIR = ('pepe', 'troll')
+SHOTS = os.environ.get('DUELS', 'c05,c5b,c06,c7b,c7c,c9a,cgb,cge,c15,c16').split(',')
+PAIR = ('pepe', 'wojak') if SHOTS[0] == 'bfb' else ('pepe', 'troll')
 
 
 def settle(S, nm, N, R, show):
