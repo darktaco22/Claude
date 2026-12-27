@@ -1,4 +1,4 @@
-# Decision journal (updated 12-27 02:03 UTC)
+# Decision journal (updated 12-27 03:17 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,16 +6,16 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator (all) | +0.28 |
-| experiment spread3 | +0.01 |
-| experiment fast_switch | +0.01 |
-| carry book | +0.01 |
+| operator (all) | +0.79 |
+| carry book | +0.02 |
+| experiment fast_switch | +0.02 |
+| experiment spread3 | +0.02 |
 | operator attention (5 min) | -0.13 |
 | fast farm (5 min) | -0.19 |
-| experiment trend_lp | -1.59 |
-| experiment unhedged_park | -2.44 |
-| experiment unhedged_multi | -2.74 |
-| experiment unhedged | -3.04 |
+| experiment unhedged_park | -4.00 |
+| experiment unhedged_multi | -4.33 |
+| experiment trend_lp | -4.97 |
+| experiment unhedged | -4.99 |
 
 ## Today's closed decisions, best first
 
@@ -23,28 +23,28 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +16.33  operator trades: zone short SOL
-- +0.37  fast farm (5 min): cbBTC-SOL for 3.6h, fees so far +0.07
-- +0.26  operator attention (5 min): cbBTC-SOL for 3.6h, fees so far +0.05
-- -0.62  experiment trend_lp: cbBTC-SOL for 3.1h, fees so far +0.09
-- -3.84  experiment unhedged_multi: ANT-SOL for 25.1h, fees so far +0.18
-- -4.73  experiment unhedged_multi: SOL-HYPE for 25.1h, fees so far +0.30
-- -7.89  experiment unhedged_multi: ZEC-SOL for 25.1h, fees so far +0.81
-- -18.13  experiment unhedged_park: ZEC-SOL for 25.1h, fees so far +1.57
-- -22.61  experiment unhedged: ZEC-SOL for 25.1h, fees so far +1.96
+- +16.84  operator trades: zone short SOL
+- +0.37  fast farm (5 min): cbBTC-SOL for 4.8h, fees so far +0.07
+- +0.26  operator attention (5 min): cbBTC-SOL for 4.8h, fees so far +0.05
+- -3.99  experiment unhedged_multi: ANT-SOL for 26.3h, fees so far +0.19
+- -4.00  experiment trend_lp: cbBTC-SOL for 4.3h, fees so far +0.15
+- -5.27  experiment unhedged_multi: SOL-HYPE for 26.3h, fees so far +0.31
+- -8.79  experiment unhedged_multi: ZEC-SOL for 26.3h, fees so far +0.82
+- -19.69  experiment unhedged_park: ZEC-SOL for 26.3h, fees so far +1.59
+- -24.56  experiment unhedged: ZEC-SOL for 26.3h, fees so far +1.98
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 20 | +179.94 | +9.00 | 13/20 | -22.69 |
-| experiment unhedged | 26 | +221.56 | +8.52 | 15/26 | -53.91 |
-| experiment trend_lp | 26 | +181.45 | +6.98 | 15/26 | -36.37 |
-| experiment fast_switch | 26 | +120.87 | +4.65 | 17/26 | -12.92 |
-| carry book | 26 | +79.77 | +3.07 | 18/26 | -11.16 |
-| experiment spread3 | 26 | +56.53 | +2.17 | 20/26 | -7.89 |
-| experiment unhedged_park | 26 | -8.13 | -0.31 | 12/26 | -49.29 |
-| operator (all) | 26 | -84.62 | -3.25 | 14/26 | -39.27 |
+| experiment unhedged_multi | 20 | +178.35 | +8.92 | 13/20 | -22.69 |
+| experiment unhedged | 26 | +219.61 | +8.45 | 15/26 | -53.91 |
+| experiment trend_lp | 26 | +178.07 | +6.85 | 15/26 | -36.37 |
+| experiment fast_switch | 26 | +120.88 | +4.65 | 17/26 | -12.92 |
+| carry book | 26 | +79.78 | +3.07 | 18/26 | -11.16 |
+| experiment spread3 | 26 | +56.54 | +2.17 | 20/26 | -7.89 |
+| experiment unhedged_park | 26 | -9.69 | -0.37 | 12/26 | -49.29 |
+| operator (all) | 26 | -84.11 | -3.23 | 14/26 | -39.27 |
 | operator attention (5 min) | 24 | -105.02 | -4.38 | 11/24 | -45.03 |
 | fast farm (5 min) | 24 | -191.80 | -7.99 | 8/24 | -72.90 |
 | short-term (closed trades) | 21 | -248.71 | -11.84 | 9/21 | -136.29 |
