@@ -81,7 +81,7 @@ def flames(img, t, base, height, cols=(('8a1a20', 1), ('e8482a', 1), ('ffb03a', 
 
 def ice(L, seed, x, y, w, h, n=9, lean=0.0, grow=1.0):
     """A row of ice crystals standing on y."""
-    g = np.random.default_rng(seed)
+    g = np.random.default_rng(abs(int(seed)))
     for i in range(n):
         px = x + (i / max(1, n - 1) - .5) * w + g.uniform(-.3, .3) * w / n
         hh, ww = h * g.uniform(.35, 1) * grow, w / n * g.uniform(.5, 1.0)
