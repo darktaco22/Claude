@@ -307,4 +307,4 @@ consistently bring in money." A decision kind earns more money only after severa
 - Books: short-term +$4.55, trend book +$1.97, bad-news shorts +$1.62, hedged books +$0.13 each (lending); down: trend_lp -$36.37 (its worst day), fast farm -$21.79, unhedged -$19.56, unhedged_multi -$16.91, unhedged_park -$15.68,
   coin books -$14.14, multi farm 5m -$13.83, operator -$11.85, SOL allocator -$1.71.
 - Consistency, 25 days: spread3 19/25 up, carry book 17/25, fast_switch 16/25, unhedged_multi 13/19, unhedged / trend_lp 15/25; losing: operator 13/25, unhedged_park 12/25, short-term 9/21, fast farm 8/23. Days before 12-23 15:00 are overstated.
-- Lesson: every pool held without a full hedge lost 9 to 24 times its fees when SOL, ZEC and HYPE slipped. NIO is still the only short-term kind that pays. No kind gets more money.
+- Lesson: the five larger pools without a full hedge lost 7 to 36 times their fees when SOL, ZEC and HYPE slipped. NIO is still the only short-term kind that pays. No kind gets more money.

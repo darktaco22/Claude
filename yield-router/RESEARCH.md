@@ -7635,7 +7635,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Trades: NIO closed at its 12h limit, +$4.52 on the short-term account and +$35.36 on the test account (11 closed, 5 won, $1,034.93). Phases table unchanged.
 - Books since midnight (20:00): short-term +4.50 (940.31), long-term account -12.19 (988.12; -3.10 a day since the 12-23 reset), unhedged -17.30, trend_lp -28.89, fast farm -16.50, unhedged_park -13.86, unhedged_multi -13.52, multi farm -11.96, operator -8.80, SOL allocator -0.18, trend book +3.60, bad-news shorts +1.12, hedged books and vault flat (lending).
 
-## 12-27 daily review 01:24 (01:32 written): '$1' coins; the farm's worst day since the reset
+## 12-27 daily review 01:24 (01:32 written): '$1' coins; unhedged pools lose on a small dip
 - Runners 12-26 (UTC day): 80 sweep events, 104 names linked (FlyTrader +13,018%, VANCE +3,457%, UBERDRIVER +2,373%); 121 coins logged missed (145 rows). HELP's +576,558% is a bad price. Since 21:34: 27 missed, most of them single ideas (Cryptokoin +3,714%, Ligma +1,891%).
 - Fix: 'Just buy $1 wave' and the bee copies of the fruit-fly bots (CHANGELOG). It went live at 01:32 with 5 members counted.
 - fast_replay today: 3 coins, none passed the story gate. Without the gate $1 +$19.38 and CLARUS -$10.00 on $50 each: two trades, no evidence.
