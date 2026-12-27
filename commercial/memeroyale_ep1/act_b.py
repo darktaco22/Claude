@@ -443,7 +443,7 @@ class b13(Shot):
             E.focus(L.c, x, y, c.slow, 'ffffff', 60, 620, 200, a=.6 * (1 - k / 16))
         g = E.V.pop(c.n, H + 1)
         if g:
-            E.big(L, 'ドドドド', 1240, 130, 170 * min(g, 1.3), 'fff3cf', out2='6a4ac8', rot=-3)
+            E.big(L, 'ドドドド', 1240, 215, 170 * min(g, 1.3), 'fff3cf', out2='6a4ac8', rot=-3)
         c.shake(6 if k < 0 else 14 * math.exp(-k / 9) + 3)
         return c.finish(E.over(img, L))
 
