@@ -422,7 +422,7 @@ def song(stems, full):
 
 def voices():
     out, d = np.zeros((N, 2)), np.zeros(N)
-    HARD = dict(w1=1.35, f1=1.4, t1=1.25, p3=1.2, p4=1.4, p5=1.5, g3=1.45, p8=1.6, p9=1.5, y1=1.5, y2=1.45, y3=1.5, y4=1.8, y5=1.35, y6=1.7, y7=1.9, y8=1.3, y9=1.6, y10=2.0)       # lines inside the loudest music: up, and everything else further down
+    HARD = dict(w1=1.35, f1=1.4, t1=1.25, p3=1.2, p4=1.4, p5=1.5, g3=1.45, p8=1.75, p9=1.5, y1=1.5, y2=1.45, y3=1.5, y4=1.8, y5=1.35, y6=1.7, y7=1.9, y8=1.3, y9=2.3, y10=2.5)       # lines inside the loudest music: up, and everything else further down
     G = dict(NARR=1.0, WHALE=1.25, CROWD=1.2)
     P = dict(p1=-.1, c1=.15, c2=.15, g3=-.25, p8=.25, a5=0)
     for l in script.LINES:
