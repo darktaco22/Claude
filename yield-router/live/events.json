@@ -1,10 +1,25 @@
 {
- "t": 1798367380.0151062,
+ "t": 1798378359.7895608,
  "events": [
   {
+   "topic": "Canada auto tariffs",
+   "event": "Trump's higher duties on Canadian vehicles and auto parts take effect",
+   "date": "2027-01-01"
+  },
+  {
+   "topic": "Binance contract shift",
+   "event": "Binance moves some user contracts from Abu Dhabi to Bhutan",
+   "date": "2027-01-01"
+  },
+  {
    "topic": "Sarkozy Libya appeal",
-   "event": "Verdict in appeal over alleged Libyan campaign funding",
+   "event": "Paris court verdict in Sarkozy's Libya campaign funding appeal",
    "date": "2026-12-28"
+  },
+  {
+   "topic": "HGTV renovation couples",
+   "event": "Home Town, Fixer Upper, Fixer to Fabulous return with premieres",
+   "date": "2026-12-27"
   }
  ]
 }
