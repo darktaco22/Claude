@@ -47,8 +47,9 @@ def limb_mask(mesh, limb):
 
 def arm_mask(mesh, limb):
     side = 'Left' if limb.startswith('Left') else 'Right'
-    keys = ('Arm', 'ForeArm', 'Hand') if 'Hand' in limb else ('Leg', 'Foot', 'ToeBase')
-    idx = {g.index for g in mesh.vertex_groups if g.name.split(':')[-1] in [side + k for k in keys]}
+    keys = ('Arm', 'ForeArm', 'Hand') if 'Hand' in limb or 'Arm' in limb else ('UpLeg', 'Leg', 'Foot', 'ToeBase') if limb.endswith('Leg') else ('Leg', 'Foot', 'ToeBase')
+    want = ['Head', 'Neck', 'HeadTop_End'] if limb == 'Head' else [side + k for k in keys]
+    idx = {g.index for g in mesh.vertex_groups if g.name.split(':')[-1] in want}
     return np.array([bool(v.groups) and max(v.groups, key=lambda q: q.weight).group in idx for v in mesh.data.vertices])
 
 
@@ -145,7 +146,9 @@ def run(spec, out, passes, stage, render_sheet, tune=None):
                     if abs(z) > L['floor'] * .3:
                         d['nudge'][k][2] -= z
                         moved = True
-                if r['gap'] is not None and abs(r['gap']) > L['gap'] * .5:
+                if d.get('fixed') and r['gap'] is not None:                      # settled exactly beforehand
+                    pass
+                elif r['gap'] is not None and abs(r['gap']) > L['gap'] * .5:
                     at, _, de = d['contact'][:3]
                     s = 1 if B[de][2].matrix_world.translation.x > B[at][2].matrix_world.translation.x else -1
                     d['nudge'][at][0] += s * max(-.04, min(.04, (r['gap'] + .002) * (.9 if it < 3 else .5)))

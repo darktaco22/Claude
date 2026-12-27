@@ -154,46 +154,6 @@ class c04(Duel):
 
 
 @shot
-class c05(Duel):
-    """Six punches. Hands behind his back."""
-    bars, size, subj = 1.25, 'MS', 'both'
-    look = dict(sun=(150, 34))
-    CAM = [(0, (-.15, -4.0, 1.05), (-.05, 0, 1.08), 34, -4), (1, (.75, -3.7, .95), (.65, 0, 1.12), 34, 5, 'lin')]
-    N = [6, 14, 21, 28, 35, 43]
-    SHEET = dict(pepe=[(0, 'hookwind_m', (-1.25, 0, 0)), (6, 'punchL', (-.92, 0, 0), {}, 'out'), (9, 'punchL', (-.90, 0, 0)), (14, 'punchR', (-.72, 0, 0), {}, 'out'), (17, 'punchR', (-.70, 0, 0)), (21, 'upR_m', (-.52, 0, 0), {}, 'out'), (24, 'upR_m', (-.50, 0, 0)),
-                       (28, 'punchR', (-.30, 0, 0), {}, 'out'), (31, 'punchR', (-.28, 0, 0)), (35, 'punchL', (-.12, 0, 0), {}, 'out'), (38, 'punchL', (-.10, 0, 0)), (43, 'upR_m', (.10, 0, 0), {}, 'out'), (54, 'upR_m', (.13, 0, 0))],
-                 troll=[(0, 'dodge0', (.30, 0, 0)), (5, 'dodgeR', (.42, -.24, 0), {}, 'out'), (9, 'dodgeR', (.42, -.24, 0)), (13, 'dodgeL', (.62, .24, 0), {}, 'out'), (17, 'dodgeL', (.62, .24, 0)), (20, 'dodgeB', (.92, 0, 0), {}, 'out'), (24, 'dodgeB', (.92, 0, 0)),
-                        (27, 'dodgeR', (1.05, -.24, 0), {}, 'out'), (31, 'dodgeR', (1.05, -.24, 0)), (34, 'dodgeL', (1.25, .24, 0), {}, 'out'), (38, 'dodgeL', (1.25, .24, 0)), (42, 'dodgeB', (1.56, 0, 0), {}, 'out'), (54, 'dodgeB', (1.60, 0, 0))])
-
-    def fx(s, c):
-        E = X()
-        bg = E.V.speedbg(c, [(0, '3a1040'), (.55, 'a82a50'), (1, 'ff7a5a')], ['ffb0a0', 'ffffff', '7a1a48'], -4, 60)
-        k = E.np.clip(c.n / 6, 0, 1)
-        img = c.behind(None, c.sky() * (1 - k) + bg * k) if k < 1 else c.rgb * c.chars[..., None] + bg * (1 - c.chars[..., None])
-        L = E.Layer()
-        for i, f in enumerate(s.N):
-            q = c.n - f
-            if -2 <= q < 5:
-                side = 'Right' if i in (1, 3) else 'Left'
-                E.V.smear(c, L, 'pepe', side, 'fff3d8', '8cff8a', prev=max(0, f - 5), w=.10, back=1.15) if q < 3 else None
-                x, y = c.px('pepe', side + 'Hand')
-                E.ring(L.c, x + 40, y, 60 + q * 60, 22 * max(0, 1 - q / 5), 'ffffff', .9, 1.4)
-        img = E.over(img, L, c.m[..., 2])
-        for i, f in enumerate(s.N):                            # where he just was
-            q = c.n - f
-            if 0 <= q < 6:
-                p, m = c.load(max(0, f - 6))[1::2] if False else (c.rgb, c.m[..., 2])
-                img = E.V.ghost(c, img, p * m[..., None], m, (60 if i % 2 else -60) * (1 - q / 6), -10, 'ff5a8a', .5 * (1 - q / 6))
-        L = E.Layer()
-        for i, f in enumerate(s.N):
-            z = E.V.pop(c.n, f, 6)
-            if z:
-                E.big(L, 'スッ', (1500, 1620, 1450, 1640, 1500, 1580)[i], (250, 420, 200, 330, 500, 240)[i], 130 * z, 'fff3cf', out2='4a1238', rot=(-8, 6)[i % 2])
-        c.shake(4)
-        return c.finish(E.over(img, L))
-
-
-@shot
 class c06(Duel):
     """The big one hits nothing. Then the foot, from behind."""
     bars, size, subj = 1.0, 'MS', 'both'

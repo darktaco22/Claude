@@ -9,7 +9,7 @@ BPM = 130.06
 BAR = 4 * 60 / BPM                                          # 1.8453 s
 FPS = 24
 OVER = 2048 / 1920                                          # plates carry a margin so the camera can move on ones between drawings
-ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g').split(',')                # ACTS=... : other shot files (tests)
+ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g,act_x').split(',')                # ACTS=... : other shot files (tests)
 SHOTS, ORDER, EXTRA = {}, [], []
 
 
@@ -39,6 +39,19 @@ def stills(name, k):
     return sorted({S.hold(int((i + .5) / k * S.n)) for i in range(k)})
 
 
+def place():
+    """Shots with `after` or `instead` move to their place in the cut (act_x: the fast fights)."""
+    for n in [q for q in ORDER if SHOTS[q].__dict__.get('after') or SHOTS[q].__dict__.get('instead')]:
+        a, i = SHOTS[n].__dict__.get('after'), SHOTS[n].__dict__.get('instead')
+        if (a or i) not in ORDER:
+            continue
+        ORDER.remove(n)
+        k = ORDER.index(a or i)
+        ORDER.insert(k + (1 if a else 0), n)
+        if i:
+            ORDER.remove(i)
+
+
 def load():
     """Import every act that exists; give each shot its first bar and frames."""
     if not SHOTS:
@@ -48,6 +61,7 @@ def load():
             except ModuleNotFoundError as e:
                 if e.name != a:
                     raise
+        place()
     b = 0.0
     for n in ORDER:
         c = SHOTS[n]

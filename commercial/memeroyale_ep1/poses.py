@@ -101,12 +101,59 @@ def mirror(p):
     return q
 
 
+# ------------------------------------------------------------------ fast fighting: moves every fighter can do (directions, so they fit any body)
+LUNGE = LL((.18, -.80, -.57), (.04, .22, -.97), (.1, -.97, -.2)) + RL((-.22, .62, -.75), (-.06, .50, -.86), (-.3, -.8, -.5))
+AIR1 = LL((.20, -.93, -.10), (.05, .62, -.78), (.05, -.2, -.97)) + RL((-.18, .42, -.89), (-.05, .85, -.52), (0, .6, -.8))
+AIR2 = LL((.18, .42, -.89), (.05, .85, -.52), (0, .6, -.8)) + RL((-.20, -.93, -.10), (-.05, .62, -.78), (-.05, -.2, -.97))
+STAND1 = LL((.14, .08, -.98), (.04, .16, -.98), (.1, -.97, -.2))                                    # the leg he stands on while the other one kicks
+G2 = arm(L, (.42, -.50, -.75), (-.20, -.62, .76))                                                 # the hand that stays home
+_a1, _id, _ht = ('attack1', 12), ('idle', 20), ('hit', 6)
+FAST = dict(
+    jabR=dict(clip=_a1, aims=arm(RR, (-.05, -.99, .06), (.09, -.99, .06)) + arm(L, (.60, .60, -.50), (.10, -.45, .88)) + LUNGE, turn={'Spine': (12, 0, -32), 'Head': (-10, 0, 24)}, big=STR(RR, 1.45, 1.55)),
+    jabL=dict(clip=_a1, aims=arm(L, (.05, -.99, .02), (-.09, -.99, .02)) + arm(RR, (-.60, .60, -.50), (-.10, -.45, .88)) + LUNGE, turn={'Spine': (12, 0, 32), 'Head': (-10, 0, -24)}, big=STR(L, 1.45, 1.55)),
+    bodyR=dict(clip=_a1, hips=(0, 0, -.10), aims=arm(RR, (-.02, -.95, -.28), (.10, -.99, -.02)) + G2 + LUNGE, turn={'Spine': (22, 0, -36), 'Head': (-16, 0, 26)}, big=STR(RR, 1.4, 1.55)),
+    hookR=dict(clip=_a1, aims=arm(RR, (-.25, -.95, .12), (.72, -.68, .10)) + arm(L, (.55, .62, -.55), (.15, -.40, .90)) + LUNGE, turn={'Spine': (8, 0, -48), 'Head': (0, 0, 38)}, big=STR(RR, 1.3, 1.6)),
+    elbowR=dict(clip=_a1, aims=arm(RR, (-.10, -.97, .20), (.82, .40, .40)) + G2 + LUNGE, turn={'Spine': (10, 0, -42), 'Head': (-4, 0, 34)}, big={'RightForeArm': 1.25}),
+    kneeR=dict(clip=_a1, aims=arm(L, (.62, .20, -.72), (.30, -.10, .90)) + arm(RR, (-.62, .62, -.40), (-.35, .35, .80)) + RL((-.06, -.93, .36), (-.02, .52, -.85), (0, .1, -.99)) + STAND1, turn={'Spine': (-10, 0, 0), 'Head': (12, 0, 0)}, big={'RightLeg': 1.12}),
+    roundR=dict(clip=('attack3', 14), aims=arm(L, (.60, -.55, .10), (.10, -.55, .80)) + arm(RR, (-.72, .60, -.20), (-.60, .55, -.40)) + RL((-.18, -.96, .20), (.12, -.97, .22), (.1, -.60, .78)) + STAND1, turn={'Spine': (-20, 0, -26), 'Head': (12, 0, 24)}, big={'RightFoot': 1.45}),
+    heelR=dict(clip=('attack3', 14), hips=(0, 0, -.05), aims=arm(L, (.75, .30, .30), (.65, -.10, .75)) + arm(RR, (-.62, .55, .45), (-.45, .55, .65)) + RL((-.10, -.90, .42), (-.02, -.90, .44), (0, -.30, .95)) + STAND1, turn={'Spine': (-34, 0, 14), 'Head': (24, 0, -10)}, big={'RightFoot': 1.45}),
+    butt=dict(clip=_a1, aims=arm(L, (.45, .72, -.50), (.30, .55, -.75)) + arm(RR, (-.45, .72, -.50), (-.30, .55, -.75)) + LUNGE, turn={'Spine': (40, 0, 0), 'Head': (14, 0, 0)}),
+    blockH=dict(clip=_id, hips=(0, .04, -.08), aims=arm(L, (.36, -.78, -.12), (-.30, -.22, .93)) + arm(RR, (-.36, -.78, -.12), (.30, -.22, .93)) + WIDE, turn={'Spine': (4, 0, 0), 'Head': (8, 0, 0)}),
+    blockX=dict(clip=_id, hips=(0, .06, -.14), aims=arm(L, (.22, -.90, -.18), (-.66, -.40, .62)) + arm(RR, (-.22, -.86, -.02), (.66, -.46, .58)) + WIDE, turn={'Spine': (14, 0, 0), 'Head': (6, 0, 0)}),
+    blockK=dict(clip=_id, aims=arm(L, (.40, -.72, -.55), (-.20, -.50, .84)) + arm(RR, (-.40, -.40, -.82), (.10, -.80, .58)) + LL((.20, -.94, .22), (.05, -.10, -.99), (.05, -.8, -.5)) + RL((-.16, .06, -.98), (-.05, .14, -.98), (-.1, -.97, -.2)), turn={'Spine': (12, 0, 10), 'Head': (0, 0, 0)}),
+    bob=dict(clip=_id, hips=(0, .04, -.30), aims=GUARD_L + GUARD_R + LL((.45, -.80, -.38), (.05, .52, -.85), (.15, -.95, -.2)) + RL((-.48, -.50, -.72), (-.05, .62, -.78), (-.2, -.9, -.3)), turn={'Spine': (30, 14, 0), 'Head': (-18, 0, 0)}),
+    slipR=dict(clip=_id, hips=(-.12, .02, -.10), aims=GUARD_L + GUARD_R + WIDE, turn={'Spine': (2, 30, -12), 'Head': (0, -20, 8)}),
+    leanB=dict(clip=_id, hips=(0, .12, -.12), aims=arm(L, (.62, -.10, -.78), (.35, -.70, -.40)) + arm(RR, (-.62, -.10, -.78), (-.35, -.70, -.40)) + WIDE, turn={'Spine': (-36, 0, 0), 'Head': (20, 0, 0)}),
+    airR=dict(clip=_a1, aims=arm(RR, (-.05, -.99, .02), (.09, -.99, .02)) + arm(L, (.62, .66, -.30), (.20, -.20, .95)) + AIR1, turn={'Spine': (12, 0, -34), 'Head': (-12, 0, 26)}, big=STR(RR, 1.55, 1.7)),
+    airL=dict(clip=_a1, aims=arm(L, (.05, -.99, .02), (-.09, -.99, .02)) + arm(RR, (-.62, .66, -.30), (-.20, -.20, .95)) + AIR1, turn={'Spine': (12, 0, 34), 'Head': (-12, 0, -26)}, big=STR(L, 1.55, 1.7)),
+    airUp=dict(clip=_a1, aims=arm(RR, (-.05, -.88, .42), (.08, -.80, .58)) + arm(L, (.62, .60, -.45), (.15, -.35, .90)) + AIR1, turn={'Spine': (0, 0, -36), 'Head': (-16, 0, 26)}, big=STR(RR, 1.5, 1.7)),
+    airDn=dict(clip=_a1, aims=arm(L, (.10, -.92, -.36), (-.05, -.94, -.34)) + arm(RR, (-.45, .60, .55), (-.10, .15, .98)) + AIR1, turn={'Spine': (24, 0, 34), 'Head': (-10, 0, -26)}, big=STR(L, 1.5, 1.7)),
+    airWind=dict(clip=_a1, aims=arm(RR, (-.55, .80, .20), (-.20, .35, .92)) + arm(L, (.25, -.95, .10), (.02, -.98, .20)) + AIR2, turn={'Spine': (4, 0, 42), 'Head': (-10, 0, -34)}, big={'RightHand': 1.7}),
+    hitF=dict(clip=_ht, aims=arm(L, (.80, -.20, -.40), (.60, -.60, .10)) + arm(RR, (-.80, -.10, -.40), (-.60, -.50, .20)) + WIDE, turn={'Spine': (-14, 0, 24), 'Head': (-12, 0, 40)}),
+    hitB=dict(clip=_ht, hips=(0, .14, -.06), aims=arm(L, (.80, -.52, -.05), (.70, -.70, -.05)) + arm(RR, (-.80, -.52, -.05), (-.70, -.70, -.05)) + WIDE, turn={'Spine': (34, 0, 0), 'Head': (4, 0, 0)}),
+    airF=dict(clip=_ht, aims=arm(L, (.75, .10, .35), (.60, .30, .70)) + arm(RR, (-.78, -.20, .10), (-.62, -.50, .50)) + LL((.24, -.62, -.72), (.05, .40, -.90), (.05, -.6, -.8)) + RL((-.22, -.20, -.95), (-.05, .52, -.85), (-.05, -.4, -.9)), turn={'Spine': (-12, 0, 26), 'Head': (-14, 0, 42)}),
+    airB=dict(clip=_ht, aims=arm(L, (.70, -.68, .05), (.55, -.80, .10)) + arm(RR, (-.70, -.68, .05), (-.55, -.80, .10)) + LL((.24, -.86, -.35), (.05, -.30, -.95), (.05, -.95, .1)) + RL((-.24, -.72, -.55), (-.05, -.10, -.99), (-.05, -.95, .1)), turn={'Spine': (32, 0, 0), 'Head': (6, 0, 0)}),
+    airH=dict(clip=_ht, aims=arm(L, (.76, .30, -.40), (.66, .35, -.10)) + arm(RR, (-.76, .25, -.45), (-.66, .30, -.20)) + LL((.20, -.35, -.92), (.05, .55, -.83), (.05, -.3, -.95)) + RL((-.20, -.05, -.99), (-.05, .60, -.80), (-.05, -.2, -.98)), turn={'Spine': (-22, 0, -8), 'Head': (-40, 0, -14)}),
+    wall=dict(clip=_id, hips=(0, 0, -.30), aims=arm(RR, (-.30, .10, -.95), (-.10, -.30, -.95)) + arm(L, (.55, .75, -.10), (.40, .80, .30)) + LL((.30, -.92, .10), (.05, .45, -.89), (.1, -.95, -.2)) + RL((-.32, -.85, -.10), (-.05, .50, -.86), (-.1, -.95, -.2)), turn={'Spine': (30, 0, 0), 'Head': (-40, 0, 0)}),
+    povR=dict(clip=_a1, aims=arm(RR, (.10, -.93, .34), (.12, -.95, .30)) + arm(L, (.62, .30, -.55), (.10, -.50, .85)) + LUNGE, turn={'Spine': (14, 0, -34), 'Head': (-12, 0, 28)}, big={'RightForeArm': (1.15, 1.35, 1.15), 'RightHand': (2.0, 1.5, 2.0)}),
+    povL=dict(clip=_a1, aims=arm(L, (-.10, -.93, .34), (-.12, -.95, .30)) + arm(RR, (-.62, .30, -.55), (-.10, -.50, .85)) + LUNGE, turn={'Spine': (14, 0, 34), 'Head': (-12, 0, -28)}, big={'LeftForeArm': (1.15, 1.35, 1.15), 'LeftHand': (2.0, 1.5, 2.0)}),
+    fly=dict(clip=_a1, aims=arm(RR, (-.08, -.75, .65), (.04, -.72, .69)) + arm(L, (.45, .85, -.20), (.30, .90, -.25)) + LL((.14, .20, -.97), (.03, .60, -.80), (0, .5, -.86)) + RL((-.14, -.60, -.78), (-.03, .80, -.60), (0, .4, -.9)), turn={'Spine': (6, 0, -20), 'Head': (-34, 0, 12)}, big=STR(RR, 1.3, 1.5)),
+)
+AIRBORNE = {'airR', 'airL', 'airUp', 'airDn', 'airWind', 'airF', 'airB', 'airH', 'wall', 'fly'}
+for _w in ('pepe', 'troll', 'giga', 'wojak'):
+    POSES.setdefault(_w, {}).update({k: dict(v) for k, v in FAST.items()})
+    POSES[_w].setdefault('fist', dict(POSES['pepe']['fist'], turn={'Spine': (10, 0, -24)}))
+POSES['wojak']['reach'] = dict(clip=_id, aims=arm(L, (.30, -.93, .05), (.05, -.95, .25)) + arm(RR, (-.30, -.93, .15), (-.05, -.98, .05)) + LUNGE, turn={'Spine': (14, 0, 0)})
+
+
 for _w in POSES:
     for _n in list(POSES[_w]):
         POSES[_w][_n + '_m'] = mirror(POSES[_w][_n])
 GROUNDED = {'pepe': {'upperhit', 'guard', 'guard2', 'land', 'crouch', 'punchR', 'punchL', 'upR', 'hook', 'hookwind', 'upwind', 'knee', 'knee2', 'kneeup', 'facehit', 'belly', 'pant', 'pant2'},
             'troll': {'cool', 'cool2', 'point', 'laugh1', 'laugh2', 'dodge0', 'dodgeR', 'dodgeL', 'dodgeB', 'kick', 'kickwind', 'punch', 'low', 'shocked'}}
 
+for _w in ('pepe', 'troll', 'giga', 'wojak'):
+    GROUNDED.setdefault(_w, set()).update(set(FAST) - AIRBORNE | ({'reach'} if _w == 'wojak' else set()))
 for _w in GROUNDED:
     GROUNDED[_w] |= {q + '_m' for q in GROUNDED[_w]}
 
