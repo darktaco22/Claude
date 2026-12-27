@@ -626,7 +626,14 @@ class bg2(Relay):
                 a, r = i / 26 * 6.283 + c.n * .05, z * (.8 + 6 * (((i * 7 + c.n) % 13) / 13))
                 h = list(HUE.values())[i % len(HUE)][1]
                 L.c.drawPath(E.poly([(x + math.cos(a) * r, y + math.sin(a) * r), (x + math.cos(a + .05) * r * 1.5, y + math.sin(a + .05) * r * 1.5), (x + math.cos(a - .01) * r * 1.02, y + math.sin(a - .01) * r * 1.02)]), E.fill(h, .9))
-            return E.over(c.glow(img, (x, y), z * 3 * (1 + k / 13), 'ffffff', .7, False), L)
+            u = 1 + k / 13
+            for i in range(5):                                 # the street goes dark, the light is all at that point
+                t = i * 1.257 + c.seed * 1.7
+                E.X.bolt(L.c, (x, y), (x + math.cos(t) * z * (1 + 3 * u), y + math.sin(t) * z * (1 + 3 * u)), i + c.seed * 13, 3 + 9 * u, ('b8ffb0', '58ff7a')[i % 2], depth=6)
+            m = c.chars[..., None]
+            img = img * (1 - (.45 - .30 * m) * u)
+            img = c.glow(img, (x, y), z * (1.2 + 1.6 * u), '3aff6a', .55, False)
+            return E.over(c.glow(img, (x, y), z * .7 * u + 4, 'f0ffe0', .8, False), L, c.chars * .85)
         if k < 46:
             e = 1 - k / 46
             for i, h in enumerate(('58ff7a', 'ffd23a', 'ff5a6a', '4a9aff', 'e85aff', 'ffffff')):       # the shell goes out over the roofs, ring in ring
