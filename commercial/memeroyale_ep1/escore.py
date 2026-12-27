@@ -7,7 +7,9 @@ import sys
 import mido
 
 import core
+import cut
 core.load()
+NEW = [False]                                               # False: bars below are the first cut's (cut.M moves them); True: bars of the film as it is
 BAR = core.BAR
 TPB = 480                                                     # ticks a beat, 4 beats a bar
 N0 = dict(C=0, Db=1, D=2, Eb=3, E=4, F=5, Gb=6, G=7, Ab=8, A=9, Bb=10, B=11)
@@ -43,10 +45,12 @@ class Tr:
     def n(s, bar, dur, p, v=80):
         """bar, dur in film bars; p a name or midi number."""
         p = note(p) if isinstance(p, str) else p
+        bar = bar if NEW[0] else cut.M(bar)
         a, z = int(bar * 4 * TPB), int((bar + dur) * 4 * TPB) - 4
         s.ev += [(a, 1, mido.Message('note_on', channel=s.c, note=p, velocity=int(max(1, min(127, v))))), (max(a + 20, z), 0, mido.Message('note_off', channel=s.c, note=p))]
 
     def cc(s, bar, val, num=11):
+        bar = bar if NEW[0] else cut.M(bar)
         s.ev.append((int(bar * 4 * TPB), 0, mido.Message('control_change', channel=s.c, control=num, value=int(val))))
 
     def ramp(s, a, z, v0, v1, k=16):
@@ -161,7 +165,9 @@ TUNE = 'F4:2 Bb4:2 C5:2 Db5:2  Db5:3 C5:1 Bb4:4  Gb4:2 Bb4:2 Eb5:2 Db5:2  C5:6 -
 TUNE2 = 'F4:2 Bb4:2 C5:2 Db5:2  F5:3 Eb5:1 Db5:4  Eb5:2 Db5:2 C5:2 Bb4:2  A4:2 C5:2 F5:4'
 MAJ = 'Ab4:2 Db5:2 Eb5:2 F5:2  Eb5:3 C5:1 Ab4:4  Db5:2 C5:2 Bb4:2 F5:2  Gb5:3 F5:1 Eb5:2 Db5:2'
 MAJ_END = 'Ab4:2 Db5:2 Eb5:2 F5:2  Ab5:3 F5:1 Eb5:4  Db5:16'
-B = {n: core.SHOTS[n].b0 for n in core.ORDER}
+B = {n: cut.W(core.SHOTS[n].b0) for n in core.ORDER}            # first-cut bar of a shot (None: a shot of the second cut)
+NB = {n: core.SHOTS[n].b0 for n in core.ORDER}
+NF = lambda s, f: NB[s] + f / 24 / BAR
 F = lambda s, f: B[s] + f / 24 / BAR                             # film bar of a frame in a shot
 
 # ---------------------------------------------------------------- A: night, the stall
@@ -268,17 +274,42 @@ strT.n(49, 1.25, 'Bb3', 64), strT.n(50.25, 1.25, 'B3', 64)
 mel(fag, 50.25, 'Bb2:1 Db3:1 E3:1 F3:1 E3:1 Db3:1 B2:2 Bb2:2', 92)
 strT.n(51.5, .5, 'C6', 80)
 D_ = ['Bbm', 'Bbm', 'Gb', 'Gb', 'Ebm', 'Ebm', 'F', 'F']
-ost(stac, 52.0, 3.0, D_, 58, 94, (0, 2, 3, 2, 1, 2, 3, 2))
-drumz(52.0, 3.0, 'X.x.X.x.X.x.XxXx', 108)
-mel(koto, 52.75, 'Bb4:1 F4:1 Bb4:1 Db5:1 C5:1 Bb4:1 Db5:1 F5:1 Gb5:1 F5:1', 100)
-for t_, p in ((F('c06', 27), 'E3'), (F('c09', 7), 'Bb2'), (F('c09', 22), 'B2'), (F('c09', 37), 'C3'), (F('c07', 2), 'Bb2')):
+NEW[0] = True                                                  # ---- c04 to c9a, written for the second cut: twice the notes
+a = NB['c04']
+ost(stac, a, .75, D_, 58, 92, (0, 2, 3, 2, 1, 2, 3, 2))
+drumz(a, .75, 'X.x.X.x.X.xxXXXX', 108)
+a = NB['c05']                                                  # he hits nothing: koto and strings run, sixteenths, no melody
+ost(stac, a, 3.5, D_, 58, 100, (0, 2, 3, 2, 1, 2, 3, 2, 0, 3, 2, 3, 1, 3, 2, 3), .5)
+drumz(a, 3.5, 'XxxXxxXxxXxxXxXx', 112)
+bass(tba, a, 3.5, D_, 34, 96, .5, (0, 0, 12, 0))
+mel(koto, a, 'Bb4:.5 F4:.5 Bb4:.5 Db5:.5 C5:.5 Bb4:.5 Db5:.5 F5:.5 Gb5:.5 F5:.5 Db5:.5 C5:.5 Bb4:.5 F4:.5 Gb4:.5 A4:.5 Bb4:.5 Db5:.5 F5:.5 Bb5:.5', 104)
+mel(brs, NB['c5b'], 'Bb3:.5 -:.5 Bb3:.5 -:.5 Db4:1 Bb3:.5 -:.5 E4:1 F4:1', 108)
+for f_ in (4, 7, 11, 17, 20, 23, 27):
+    brs.n(NF('c5b', f_), .08, 'F4', 110)
+for t_, p in ((NF('c06', 27), 'E3'), (NF('c07', 2), 'Bb2'), (NF('c7a', 13), 'F3'), (NF('c7c', 34), 'E2')):
     for tr, o in ((trb, 0), (tba, -12), (horn, 7)):
-        tr.n(t_, .2, note(p) + o, 118)
-    cym(t_, 90)
-mel(fag, 55.75, 'E3:1 F3:1 E3:1 Db3:1 E3:1 G3:1 A3:1 Bb3:1 B3:2', 100)
+        tr.n(t_, .2, note(p) + o, 120)
+    cym(t_, 100)
+a = NB['c7a']                                                  # off the wall: the tune at last, over a double-time floor
+swell(a, NF('c7a', 13) - a, 110)
+ost(stac, a, 2.6, LOOP, 60, 106, (0, 1, 2, 3, 2, 1, 2, 3, 0, 2, 3, 2, 1, 2, 3, 2), .5)
+bass(tba, a, 2.6, LOOP, 34, 104, .5, (0, 0, 0, 0))
+drumz(a, 2.6, 'XxXxXxxXXxXxXxXX', 118)
+mel(horn, NB['c7b'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:3 Eb5:1 Db5:2 F5:2', 118), mel(vio, NB['c7b'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:3 Eb5:1 Db5:2 F5:2', 112, 12)
+pad(chr_, NB['c7b'], 1.7, LOOP[4:], 60, 92)
+for i in range(10):
+    glock.n(NF('c7b', 2 + 4 * i), .1, ['Bb5', 'F6', 'Db6', 'Bb6'][i % 4], 70)
+cym(NB['c7b'], 112), cym(NB['c7c'], 104)
+mel(fag, NB['c08'], 'E3:1 F3:1 E3:1 Db3:1 E3:1 G3:1 A3:1 Bb3:1 B3:2', 100)
 for k in range(10):
-    glock.n(55.75 + k / 8, .1, ['E6', 'Bb5', 'F6', 'B5', 'Db6'][k % 5], 58)
-drumz(57.0, 1.0, 'X...X...X...X...', 116)
+    glock.n(NB['c08'] + k / 8, .1, ['E6', 'Bb5', 'F6', 'B5', 'Db6'][k % 5], 58)
+drumz(NB['c9a'], 1.0, 'X.xXxxXxXxXxXXXX', 118)
+ost(stac, NB['c9a'], 1.0, ['Bbm', 'E'], 58, 104, (0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1, 3, 0, 3, 1, 3), .5)
+for i, f_ in enumerate(core.SHOTS['c9a'].N):
+    for tr, o in ((trb, 0), (tba, -12), (horn, 7)):
+        tr.n(NF('c9a', f_), .07, note(('Bb2', 'B2', 'Bb2', 'C3', 'B2', 'Db3', 'C3', 'D3', 'Db3', 'Eb3', 'E3')[i]) + o, 100 + 2 * i)
+cym(NF('c9a', 38), 118)
+NEW[0] = False
 cel.n(58.0, .75, 'Bb2', 70), cel.n(58.0, .75, 'Db3', 60)
 strT.n(58.75, 1.0, 'F5', 44)                                    # silence; one held note; his eyes
 mel(shak, 59.75, 'F4:2 Bb4:2 C5:6', 70)
@@ -297,6 +328,52 @@ ost(stac, t_, 2, ['Gb', 'Gb', 'Ab', 'Ab'], 58, 96)
 cym(t_, 122), cym(F('c17', 16), 110)
 mel(flt, 65.4, 'Db5:2 F5:2 Ab5:3', 70)
 strT.n(65.9, .85, 'Bb2', 86), strT.n(65.9, .85, 'E3', 86)
+
+NEW[0] = True                                                  # ---- up in the air: the tune, higher every bar, over a floor that never stops
+a = NB['cga']
+UPW = ['Gb', 'Gb', 'Ab', 'Ab', 'Bbm', 'Bbm', 'Db', 'Ab']
+swell(a, .5, 120)
+ost(stac, a, 2.5, UPW, 60, 108, (0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 2, 3), .5)
+bass(tba, a, 2.5, UPW, 34, 108, .5, (0, 0, 0, 0))
+drumz(a, 2.5, 'XxXxXxXxXxXxXXXX', 122)
+roll(dr, NB['cgb'], 1.5, 38, 40, 92, 32)
+mel(horn, NB['cgb'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:2 Gb5:1 F5:1 Ab5:4', 122), mel(vio, NB['cgb'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:2 Gb5:1 F5:1 Ab5:4', 118, 12)
+pad(chr_, NB['cgb'], 1.5, UPW[2:], 60, 108), pad(brs, NB['cgb'], 1.5, UPW[2:], 53, 96)
+cym(NB['cgb'], 118), cym(NB['cgc'], 108)
+t_ = NF('cge', 7)                                              # everything stops for one breath, then the hit
+roll(timp, NB['cgd'], .5, 'F2', 30, 120)
+ost(harp, NB['cgd'], .5, ['Ab'], 58, 90, (0, 1, 2, 3, 4, 5, 6, 7), .5)
+strT.n(NB['cgd'], .5, 'Ab5', 90), strT.n(NB['cgd'], .5, 'Bb5', 84)
+for p in ('Bb3', 'Db4', 'F4', 'Bb4'):
+    brs.n(t_, .8, p, 124), chr_.n(t_, .8, note(p) + 12, 118)
+for p in ('Bb1', 'F2', 'Bb2'):
+    tba.n(t_, .8, p, 124)
+mel(vio, t_, 'F5:1 Bb5:1 Db6:4', 116), cym(t_, 127), drumz(t_, .7, 'X..xX.x.XXXX', 124)
+
+a = NB['bfa']                                                  # ---- the street: second half of the tune, brass on every blow
+ost(stac, a, 4, LOOP, 60, 100, (0, 1, 2, 3, 2, 1, 2, 3, 0, 2, 3, 2, 1, 2, 3, 2), .5)
+bass(tba, a, 4, LOOP, 34, 96, .5, (0, 0, 12, 0))
+drumz(a, 4, 'XxxXxxXxXxxXxxXX', 114)
+mel(horn, a, TUNE2, 112), mel(vio, a, TUNE2, 106, 12)
+pad(chr_, a + 2, 2, LOOP[4:], 60, 96)
+for i, q in enumerate(core.SHOTS['bfa'].ROW):
+    brs.n(NF('bfa', q[2]), .09, ('F4', 'Bb4', 'Db5')[i % 3], 112)
+mel(koto, NB['bfc'], 'Bb4:.5 Db5:.5 F5:.5 Bb5:.5 F5:.5 Gb5:.5 F5:.5 Db5:.5', 108)
+for q in ('bfa', 'bfb', 'bfe'):
+    cym(NB[q], 108)
+swell(NB['bfe'] + .4, .6, 118)
+
+a = NB['f9a']                                                  # ---- up the tower: the charge again, an octave higher and with the choir
+ost(stac, a, 4, LOOP, 62, 106, (0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 2, 3), .5)
+bass(tba, a, 4, LOOP, 34, 106, .5, (0, 0, 0, 0))
+drumz(a, 3.75, 'XxXxXxxXXxXxXxXX', 120)
+mel(horn, a, TUNE, 120), mel(vio, a, TUNE, 114, 12), mel(brs, a + 2, 'Bb4:2 Db5:2 Gb5:2 F5:2 F5:6', 108)
+pad(chr_, a, 4, LOOP, 60, 108)
+for q in ('f9a', 'f9b', 'f9c', 'f9d'):
+    cym(NB[q], 114)
+roll(dr, NB['f9b'], 1.5, 38, 30, 84, 32)
+cym(NF('f9d', 54), 124), timp.n(NF('f9d', 54), .5, 'Bb1', 124)
+NEW[0] = False
 
 # ---------------------------------------------------------------- D: the dump
 whale(66.75, 2.0, 108, .5)

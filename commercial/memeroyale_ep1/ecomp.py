@@ -337,7 +337,7 @@ def lines_at(f):
             if l[1] in core.SHOTS:
                 a = core.SHOTS[l[1]].f0 + l[2] * 24
                 _vo.append((a, a + env[l[0]]['dur'] * 24 + 8, l[5] if len(l) > 5 else l[4]))
-    return [t for a, b, t in _vo if a <= f < b]
+    return [t for a, b, t in _vo if a <= f < b and t]
 
 
 def one(a):

@@ -10,6 +10,7 @@ from scipy.signal import butter, resample_poly, sosfiltfilt
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path += [HERE, HERE + '/../memeroyale_anime']
 import core  # noqa: E402
+import cut  # noqa: E402
 import script  # noqa: E402
 from sound import bell, boom, charge, env, filt, hit, jab, noise, slidewhistle, sweep, ting, tone, verb, whoosh, zap  # noqa: E402
 SR, BAR, T0 = 48000, core.BAR, .297
@@ -196,15 +197,11 @@ def effects():
     put(hit(1.0, .4), 'c01', 16, .5)
     put(verb(ting(3000, .9), 1.2, .5), 'c03', 6, .14)
     put(whoosh(.6, 250, 5200, .75), 'c04', 18, .6, peak=.7), put(hit(.8), 'c04', 8, .4)
-    for k in range(7):
-        put(whoosh(.16, 700, 3600, .5), 'c05', 5 + 7.5 * k, .42, .3 * (-1) ** k)
     put(whoosh(.35, 300, 4200, .8), 'c06', 12, .5, peak=.8), put(whoosh(.2, 5000, 900, .2), 'c06', 14, .32, .4)
     put(big_(1.4), 'c06', 27, .95, dk=.6)
     put(filt(noise(1.0), 300, 2600) * env(SR, .02, .35), 'c07', 2, .42), put(crash(.8), 'c07', 3, .28)
     for k in range(5):
         put(whoosh(.16, 1200, 5200, .4), 'c08', 6 + 5 * k, .24, .2 * (k - 2)), put(zap(.2), 'c08', 6 + 5 * k, .06)
-    for k, f in enumerate((7, 22, 37)):
-        put(big_(1.0 + .1 * k), 'c09', f, .85, .3 * (-1) ** k, dk=.5), put(whoosh(.22, 400, 4200, .9), 'c09', f, .35, peak=.9)
     put(hit(.6, .3), 'c10', 4, .35)
     put(sweep(.6, 58, 40) * env(int(.6 * SR), .004, .12), 'c11', 8, .35), put(sweep(.6, 58, 40) * env(int(.6 * SR), .004, .12), 'c11', 26, .35)
     put(verb(bell(116, 2.4), 2, .5), 'c12', 8, .30)
@@ -287,6 +284,108 @@ def effects():
     put(verb(boom(3.0, 1.5), 2.6, .5), 'h02', 86, .55)
 
 
+def knock(w=1.0):
+    """A blow stopped by a forearm: wood and cloth, with a short ring."""
+    n = int(.22 * SR)
+    return (sweep(.22, 420 * w, 150, .3) * env(n, .001, .03) + .8 * filt(noise(.22), 700, 5200) * env(n, .001, .012) + .25 * ting(1900 * w, .22)[:n])
+
+
+def smack(i=0, w=1.0):
+    """One of many: short, dry, a different body each time."""
+    n = int(.22 * SR)
+    return (1.0 * sweep(.22, (190, 230, 165, 210)[i % 4] * w, 55, .35) * env(n, .001, .045) + .9 * filt(noise(.22), 500, (5200, 7400, 4300, 6500)[i % 4]) * env(n, .0008, .016))
+
+
+def flurry(s, g=.62, air=.22):
+    """Every blow of a reviewed fight, from its own hit table."""
+    H = S[s].HITS
+    for i, (f, q) in enumerate(sorted(H.items())):
+        pose = next(e[1] for e in S[s].SHEET[q[2]] if e[0] == f)
+        p = .3 * (-1) ** i
+        put(whoosh(.13, 900, 5200, .85), s, f, air, -p, peak=.9)
+        put(knock(1 + .1 * (i % 3)) if 'block' in pose else smack(i), s, f, g, p, dk=.16)
+
+
+def fights():
+    # the roof, first half
+    for i, f in enumerate(S['c05'].N):
+        put(whoosh(.13, 1000 + 160 * (i % 4), 6200, .6), 'c05', f, .50, .35 * (-1) ** i, peak=.6)
+        if i % 3 == 2:
+            put(whoosh(.10, 5200, 1400, .3), 'c05', f, .22, .5)
+    for i, f in enumerate(S['c5a'].PUNCH):
+        put(whoosh(.20, 260, 3800, .8), 'c5a', f, .62, .5 * (-1) ** i, peak=.8)
+    flurry('c5b', .60)
+    put(verb(hit(1.3, .6) + .5 * ting(1500, .6), 1.3, .35), 'c5b', 27, .85, dk=.5)
+    put(whoosh(.25, 300, 2600), 'c7a', 0, .35), put(hit(1.2, .4), 'c7a', 6, .65, .4), put(crash(.8), 'c7a', 6, .28, .4)
+    put(charge(.28, 90, 420), 'c7a', 6, .3), put(big_(1.5), 'c7a', 13, .90, .3, dk=.5), put(crash(1.1), 'c7a', 14, .34, .4), put(whoosh(.8, 200, 5600, .3), 'c7a', 13, .6)
+    for i in range(10):
+        f, p = 2 + 4 * i, .11 * (i * 37 % 13 - 6)
+        put(verb(smack(i, 1.2) + .5 * knock(1.2), .9, .3), 'c7b', f, .72, p, dk=.22), put(boom(.6, 1.3), 'c7b', f, .26, p)
+        put(whoosh(.12, 2400, 8200, .5), 'c7b', f + 2, .30, -p)
+    flurry('c7c', .66)
+    put(big_(1.7, 1.0), 'c7c', 34, 1.0, dk=.7), put(boom(1.4, 1.3), 'c7c', 34, .45)
+    flurry('c9a', .74)
+    for i, f in enumerate(S['c9a'].N):
+        put(whoosh(.10, 3800, 900, .3), 'c9a', max(0, f - 2), .20, .5 * (-1) ** i)
+    put(big_(1.6, 1.0), 'c9a', 38, .95, dk=.6)
+    # up in the air
+    put(verb(hit(1.5, .6), 1.2, .3), 'cga', 4, .85, dk=.5), put(whoosh(1.2, 200, 6000, .4), 'cga', 4, .7), put(crash(.8), 'cga', 5, .25)
+    flurry('cgb', .58, .14)
+    put(wind(dur('cgb', 'cgc', 'cgd', 'cge'), 400, 2600), 'cgb', 0, .26)
+    for i in range(7):
+        put(boom(.8, 1.2), 'cgb', 4 + 8 * i, .30, .2 * (-1) ** i)
+    for i in range(8):
+        put(verb(boom(1.0, 1.1), 1.8, .5), 'cgc', max(0, 3 * i - 2), .34, .4 * np.sin(i * 2.3), dk=.10)
+    put(charge(.95, 90, 1100), 'cgd', 0, .55), put(zap(.5), 'cgd', 2, .14), put(zap(.4), 'cgd', 12, .18)
+    put(whoosh(.30, 200, 5200, .95), 'cge', 7, .6, peak=.95), put(verb(hit(1.9, 1.2), 1.8, .45), 'cge', 7, 1.0, dk=.8), put(boom(2.6, 1.3), 'cge', 8, .75), put(whoosh(1.3, 5200, 260, .1), 'cge', 21, .55, .5)
+    # the street
+    for i, (u, y, t, q, p) in enumerate(S['bfa'].ROW):
+        pn = .3 * (-1) ** i
+        put(whoosh(.16, 600, 5000, .9), 'bfa', t, .30, pn, peak=.9)
+        if u == 'bonk':
+            put(verb(sweep(.3, 900, 340, .5) * env(int(.3 * SR), .001, .07) + hit(1.2, .3), 1, .25), 'bfa', t, .80, pn, dk=.25)
+        elif u == 'swordcat':
+            put(slice_(.35), 'bfa', t, .60, pn, dk=.2)
+        elif u == 'popcat':
+            put(pop_(), 'bfa', t, .70, pn), put(hit(.9, .3), 'bfa', t, .45, pn, dk=.25)
+        elif u == 'thisisfine':
+            put(whoosh(.5, 160, 2200, .3), 'bfa', t, .50, pn), put(smack(i), 'bfa', t, .5, pn)
+        else:
+            put(smack(i, .9) + .6 * np.pad(hit(1.0, .18), (0, int(.22 * SR)))[:int(.22 * SR)], 'bfa', t, .80, pn, dk=.25)
+        put(paper(.4), 'bfa', t + 2, .10, -pn)
+    put(steps(dur('bfa'), 11, 60, 600, 2), 'bfa', 0, .26)
+    flurry('bfb', .72)
+    for i in range(5):
+        put(slice_(.3), 'bfc', 3 + 3 * i, .50, .5 * (-1) ** i, dk=.12)
+    for i in range(5):
+        put(paper(.6), 'bfc', 14 + i // 2, .18, .3 * (-1) ** i)
+    put(verb(ting(2600, .9), 1.2, .5), 'bfc', 15, .30)
+    for i, (f, w) in enumerate(((3, 1.5), (10, 1.0), (17, .9))):
+        put(big_(w, .5), 'bfd', f, .75, .3 * (i - 1), dk=.3), put(whoosh(.2, 300, 3600, .9), 'bfd', f, .35, peak=.9)
+    put(slice_(.3), 'bfd', 10, .30)
+    for i in range(6):
+        for j, t in enumerate(S['bfe'].T(S['bfe'], i)):
+            put(smack(i + j, .9 + .05 * i), 'bfe', t, .52, .5 * np.sin(i + j), dk=.12), put(whoosh(.12, 900, 5000, .85), 'bfe', t, .16, -.5 * np.sin(i + j), peak=.9)
+    put(whoosh(1.7, 200, 1900, .5), 'bfe', 0, .30)
+    for j in range(3):
+        put(big_(1.1, .6), 'bfe', 3 + 14 * j, .5, dk=.25)
+
+    # the finale
+    def shatter(s, f, g=.6, p=0.0, i=0):
+        put(smack(i, .85), s, f, g, p, dk=.14), put(crash(.45), s, f, g * .36, p)
+    for i, t in enumerate(sorted(S['f9a'].HG + S['f9a'].HP)):
+        shatter('f9a', t, .75, .35 * (-1) ** i, i), put(whoosh(.18, 400, 4600, .9), 'f9a', t, .30, .35 * (-1) ** i, peak=.9)
+    put(wind(dur('f9a', 'f9b', 'f9c', 'f9d'), 300, 1800), 'f9a', 0, .26)
+    for s_ in ('f9b', 'f9c'):
+        for i, t in enumerate(S[s_].HITS_):
+            shatter(s_, t, .62 if s_ == 'f9b' else .70, .3 * (-1) ** i, i)
+        put(boom(1.0, 1.2), s_, S[s_].HITS_[0], .45)
+    for i, t in enumerate(sorted(S['f9d'].HG + S['f9d'].HP)):
+        shatter('f9d', t, .58, .5 * (-1) ** i, i)
+    put(whoosh(2.4, 200, 2600, .8), 'f9d', 0, .30, peak=.85)
+    put(verb(hit(1.8, 1.1), 1.6, .4), 'f9d', 54, 1.0, dk=.6), put(boom(2.2, 1.3), 'f9d', 54, .6), put(crash(1.4), 'f9d', 55, .4)
+
+
 def read(p, a=0, d=None):
     r = sf.info(p).samplerate
     x, r = sf.read(p, start=int(max(0, a) * r), stop=None if d is None else int((a + d) * r), always_2d=True)
@@ -312,16 +411,18 @@ def song(stems, full):
     take = lambda p, sb, bars, a, z: read(p, T0 + sb * BAR - a, bars * BAR + a + z)
     lay(out, take(full, 76, 7.75, .012, .25), b('o01'), .012, .25, 1.3)                       # the opening: the last, biggest chorus
     U = [f'{stems}/{q}.wav' for q in ('drums', 'bass', 'other')]
-    for fb, sb, n, use, g in ((29.75, 60, 8, U, .60), (37.75, 40, 8.5, U, .58), (52, 24, 3, U[:2], .52), (57, 25, 1, U[:2], .55), (61, 28, 2, U[:2], .55), (84.75, 48, 2.5, U[:2], .42), (97, 60, 8, U, .56), (105, 48, 1.75, U, .56), (110, 78, 1.75, U[:2], .45)):
+    M = cut.M                                                  # film bar (second cut), song bar, how many
+    for fb, sb, n, use, g in ((29.75, 60, 8, U, .60), (37.75, 40, 12.5, U, .58), (S['c04'].b0, 24, 7.75, U[:2], .54), (S['c9a'].b0, 25, 1, U[:2], .55), (S['c14'].b0 - .75, 28, 2, U[:2], .55), (S['cga'].b0, 76.5, 2.5, U[:2], .52),
+                              (M(84.75), 48, 2.5, U[:2], .42), (M(97), 60, 12, U, .56), (M(105), 48, 1.75, U, .56), (M(110), 78, 1.75, U[:2], .45)):
         for q in use:
             lay(out, take(q, sb, n, .012, .06), fb, .012, .06, g)
-    lay(out, take(full, 68, 7.5, .35, .9), 126.0, .35, .9, 1.9)                                # credits: "Mama, look up, I'm the light in the sky"
+    lay(out, take(full, 68, 7.5, .35, .9), M(126.0), .35, .9, 1.9)                                # credits: "Mama, look up, I'm the light in the sky"
     return out
 
 
 def voices():
     out, d = np.zeros((N, 2)), np.zeros(N)
-    HARD = dict(w1=1.35, f1=1.4, t1=1.25, p3=1.2, p4=1.4, p5=1.5, g3=1.45, p8=1.6, p9=1.5)       # lines inside the loudest music: up, and everything else further down
+    HARD = dict(w1=1.35, f1=1.4, t1=1.25, p3=1.2, p4=1.4, p5=1.5, g3=1.45, p8=1.6, p9=1.5, y1=1.5, y2=1.45, y3=1.5, y4=1.8, y5=1.35, y6=1.7, y7=1.9, y8=1.3, y9=1.6, y10=2.0)       # lines inside the loudest music: up, and everything else further down
     G = dict(NARR=1.0, WHALE=1.25, CROWD=1.2)
     P = dict(p1=-.1, c1=.15, c2=.15, g3=-.25, p8=.25, a5=0)
     for l in script.LINES:
@@ -337,7 +438,7 @@ def voices():
         out[t:t + m, 1] += x[:m] * G.get(who, 1) * np.sin((p + 1) * np.pi / 4) * 1.414
         L = len(x) - int(wet[0] * SR)
         a, z = max(0, t - int(.08 * SR)), min(N, t + L + int(.10 * SR))
-        d[a:z] = 1.85 if i in ('p8', 'p9') else 1.5 if i in HARD else 1
+        d[a:z] = 1.85 if i in ('p8', 'p9', 'y4', 'y6', 'y7', 'y10') else 1.5 if i in HARD else 1
     k = int(.09 * SR)
     d = np.convolve(d, np.hanning(k) / np.hanning(k).sum(), 'same')
     return out, d
@@ -350,6 +451,7 @@ def rms(x):
 if __name__ == '__main__':
     score, stems, full, dst = sys.argv[1:]
     effects()
+    fights()
     sc = read(score)
     sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
     sg = song(stems, full)
@@ -362,7 +464,7 @@ if __name__ == '__main__':
         quiet[a:z] = 0
         quiet[a:a + k] = np.linspace(1, 0, k)
     bars = np.arange(N) / SR / BAR                              # the quiet scenes sit a little closer
-    q = np.interp(bars, [0, 11.5, 12.5, 74.7, 75.2, 82.2, 82.5, 87.9, 88.3, 92.6, 93.2, 117.3, 118, 125.5, 126], [1.8, 1.8, 1, 1, 1.6, 1.6, 1, 1, 1.5, 1.5, 1, 1, 1.6, 1.6, 1])
+    q = np.interp(bars, [cut.M(v) for v in (0, 11.5, 12.5, 74.7, 75.2, 82.2, 82.5, 87.9, 88.3, 92.6, 93.2, 117.3, 118, 125.5, 126)], [1.8, 1.8, 1, 1, 1.6, 1.6, 1, 1, 1.5, 1.5, 1, 1, 1.6, 1.6, 1])
     sc = sc * q[:, None]
     mus = (sc * 2.1 + sg) * (1 - duck * .8)[:, None] * (1 - .50 * vd)[:, None] * quiet[:, None]
     f = (fx * .40 * (1 - .42 * vd)[:, None] + amb * .55)

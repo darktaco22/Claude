@@ -578,3 +578,18 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Oversized first frame of lettering:** clamp it to the frame AND cap its overshoot (about 1.2x), or it lands on the face.
 - **Dry-run every shot's `cast()` and `cam()` in plain Python before a long render** (`preflight.py`): finds all name errors in seconds.
 
+
+## Lessons from episode 1, second cut (fast fights and acted voices, 2026-12-27)
+
+- **Speed is blows per second, not faster clips.** The first cut landed 6 punches in 2.3 s and read as slow. Now: a blow every 2-4 frames, both sides
+  attacking, the fight travels, then one held breath of 6-10 frames before the heavy one (`act_x.flurry`).
+- **Fast fights are written as tables of poses** (`poses.FAST`: 28 moves for four characters). One key pose per blow, bodies snap over between them.
+- **Exact contact beats nudging.** Poses are rigid, so one ray cast per blow from the striking skin into the struck skin along the line of the fight gives
+  the distance (`ep1_troll.settle`). 92 issues became 0-4 in one pass. It also reports `EARLY`: another body part gets there first, so change the pose.
+- **What sells the speed:** ghosts of the last 3 drawings in one tint, a tilting camera that runs 1-2 frames behind, a small kick of the camera along every blow,
+  drawn extra fists with arms in a barrage, whip blur on the 3 frames beside a cut, a small burst per blow (big ones break the flash limit and hide the fighters).
+- **Floating fists look like icons.** A drawn fist needs an arm or a smear that leads back to the shoulder.
+- **Re-cutting scored film:** keep the old score on the old bars and move it with a bar map (`cut.py`); insert whole multiples of the chord loop; write new bars only
+  for the inserts. Sound cues hang on shots and move by themselves. Clips can change by one frame from rounding: `clips.py` checks the length.
+- **Voices: describe the character and direct the line** (`vdesign.py`, Qwen3-TTS VoiceDesign, Apache-2.0, local CPU, about 1 minute for 6 lines alone and 4-8 with
+  renders beside it). Take 3 or more, let whisper check the words, choose the set that sounds like one person (`vpick.py`). One-word lines are unstable: give them more words.

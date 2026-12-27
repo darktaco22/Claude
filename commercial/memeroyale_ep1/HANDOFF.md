@@ -1,10 +1,18 @@
-# Handoff: MEME ROYALE episode 1, "The Red Candle" (4 min 15 s, 16:9, 24 fps, 119 shots)
+# Handoff: MEME ROYALE episode 1, "The Red Candle" (second cut: 4 min 45 s, 16:9, 24 fps, 138 shots)
 
 The user asked for a full 3-5 minute episode after the test in `../memeroyale_anime`: story, lots of characters, cinematic anime cameras, action, effects,
 "as professional as a true anime". Notes that rule it: the test was "a little too choppy" (so twos for characters, ones for fast action and every
 camera move), its sound was fine, and the drawn style must stay. Characters are memes, never "cartoons".
 
 Read first: `TREATMENT.md` (story), `ANIME_BIBLE.md` (researched rules for timing, cameras, fights, effects).
+
+## Second cut (2026-12-27)
+The user found the first cut's voices poor and its fights too slow ("in anime they are much quicker, with lots more going on"). Changes:
+- `act_x.py`: 21 fast fight shots, slotted in with `after = 'c05'` / `instead = 'c09'` (`core.place`). Poses in `poses.FAST`.
+- `vdesign.py` (acted voices from written descriptions) -> `vscore.py` (checks) -> `vpick.py` (chooses, treats, writes `$EP/vo`). `voices.py` (Kokoro) now only makes the crowd's "Hold!".
+  After new voices: re-render every shot that uses `talk(` (mouths) and re-composite every shot with a line (subtitles).
+- `cut.py`: old bar -> new bar for the score and the song. `esound.fights()`: one sound a blow, from the hit tables.
+- Fight review: `../memetrix3/review_ep1.sh "c5b,c7c" "c05,c9a" "c7b" "bfb" "cge,cgb"` (four passes, exact contact by ray cast).
 
 ## How it works
 Everything is timed in bars of the user's song (`core.BAR` = 1.8453 s). `core.load()` puts the shots of `act_a, act_op, act_b ... act_g` in order.
@@ -26,7 +34,7 @@ Run `python3 preflight.py` before any long render. After an effects-only edit: `
 Status 2026-12-26: rendered, all 119 shots reviewed, flash check under the limit, delivered as `MemeRoyale_Ep1_The_Red_Candle.mp4`.
 
 ## Fights
-The Troll duel (c05, c06, c09, c15, c16) is hand-posed (`poses.py`) and goes through the 3-pass review after ANY pose change:
+The duels (c05, c5b, c06, c7b, c7c, c9a, cgb, cge, c15, c16, bfb) are hand-posed (`poses.py`) and goes through the 3-pass review after ANY pose change:
 `blender -b -P ../memetrix3/review.py -- ../memetrix3/fights/ep1_troll.py OUTDIR --passes 4` (writes `duel_nudges.json`).
 Last run: 1 issue left on pass 4 (3.4 cm of robe overlap in c06, inside the speed lines).
 

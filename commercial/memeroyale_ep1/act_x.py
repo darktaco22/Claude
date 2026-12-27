@@ -377,8 +377,8 @@ class c7b(Duel):
 
     def fx(s, c):
         E = X()
-        i = (c.n - 2) // 4
-        k = (c.n - 2) % 4
+        i = min(9, (c.n - 2) // 4)
+        k = c.n - 2 - 4 * i if c.n >= 2 else (c.n - 2) % 4
         up = c.n >= 2 and k < 3
         img = neon(c, c.base() if up else c.rgb * (1 - c.m[..., 0:1]) + (1 - c.a) * c.sky() + 0, .35)
         if not up:                                             # between two meetings they are only light

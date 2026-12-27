@@ -28,6 +28,9 @@ def fresh(s):
     p = f'{OUT}/{s}.mkv'
     if not os.path.exists(p) or os.environ.get('FORCE'):
         return False
+    n = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().strip(',')
+    if n != str(core.make(s).n):                               # a re-cut moves the rounding: one frame more or less
+        return False
     t = os.path.getmtime(p)
     src = glob.glob(f'{LAYD}/{s}/*_c.png')                     # after an effects edit use FORCE=1 on that shot
     return all(os.path.getmtime(q) < t for q in src)

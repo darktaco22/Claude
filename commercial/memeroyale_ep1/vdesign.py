@@ -60,6 +60,15 @@ L = dict(
     y9=('GIGA', 'Hmph!', 'Short powerful grunt of effort, one mighty blow.'),
     y10=('GIGA', 'Go!', 'Short, deep, commanding shout.'),
 )
+# second tries for lines that came out wrong: other words around them, same character (takes 5, 6, 7)
+RETAKE = dict(
+    w1=('Sell. Everything.', 'A slow, heavy, bottomless command from a giant. Extremely low pitch, never shouting.'),
+    w3=('Again. Do it again.', 'Impatient, cold, extremely low pitch, slow, a giant speaking.'),
+    w4=('Wait. Wait! No, wait!', 'A giant with an extremely deep bass voice, suddenly afraid, pleading, still very low pitch.'),
+    p5=('Ah-poo! Ah-poo!', 'He screams the name of his little friend across a street, terrified for him, raw voice.'),
+    p9=('Hold! Hold! Hoooold!', 'Roaring battle scream at full power, raw voice, the last word very long.'),
+    y1=('Haaah! Haaaaaaah!', 'Furious, explosive battle cry while charging, raw voice.'),
+)
 if __name__ == '__main__':
     import soundfile as sf
     import torch
@@ -70,7 +79,11 @@ if __name__ == '__main__':
     m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.bfloat16)
     ids = sys.argv[1].split(',') if len(sys.argv) > 1 else list(L)
     T0 = time.time()
-    for k in range(int(os.environ.get('TAKES', 4))):
+    again = bool(os.environ.get('RETAKES'))
+    if again:
+        L.update({i: (L[i][0], *RETAKE[i]) for i in RETAKE})
+        ids = [i for i in ids if i in RETAKE]
+    for k in range(5, 8) if again else range(int(os.environ.get('TAKES', 4))):
         B = [i for i in ids if not os.path.exists(f'{OUT}/{i}_{k}.wav')]
         for q in range(0, len(B), 6):
             b, t = B[q:q + 6], time.time()
