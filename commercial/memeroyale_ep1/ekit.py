@@ -126,6 +126,22 @@ class Rig:
             if q + 'Hand' not in J and q + 'ForeArm' in J:
                 a, b = J[q + 'ForeArm']
                 J[q + 'Hand'] = [[u + (v - u) * .80 for u, v in zip(a, b)], b]
+        for b in ('Head', 'Spine2', 'LeftHand', 'RightHand'):   # which way they are turned (columns: the bone's x, y along it, z)
+            pb = s.arm.pose.bones.get(A.PRE + b)
+            if pb:
+                J[b + ':R'] = [list(r) for r in (M @ pb.matrix).to_3x3().normalized()]
+        o = next((o for q in ('prop_blade', 'prop_bat', 'prop_haft') for o in s.t.meshes if o.name.startswith(q)), None)
+        if o:                                                 # the weapon: [grip, tip]
+            if not hasattr(s, 'ends'):
+                v = np.array([list(p.co) for p in o.data.vertices])
+                c = v.mean(0)
+                ax = np.linalg.svd(v - c, full_matrices=False)[2][0]
+                t = (v - c) @ ax
+                s.ends = [Vector(c + ax * t.min()), Vector(c + ax * t.max())]
+            e = [np.array(o.matrix_world @ q) for q in s.ends]
+            h = np.array(J['RightHand'][0]) if 'RightHand' in J else e[0]
+            e.sort(key=lambda q: np.linalg.norm(q - h))
+            J['prop'] = [e[0].tolist(), e[1].tolist()]
         return J
 
     def eyes(s):

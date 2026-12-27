@@ -1,5 +1,5 @@
 """The second cut's bar map. The score and the song were laid on the first cut's bars; INS says where bars were put in (old bar, how many)."""
-INS = [(46.25, 4.0), (54.0, 1.25), (55.75, 2.75), (64.25, 4.0), (102.75, 4.0)]
+INS = [(46.25, 5.0), (54.0, 1.25), (55.75, 3.75), (64.25, 4.0), (102.75, 4.0)]
 
 
 def M(b):

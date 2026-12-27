@@ -62,7 +62,7 @@ for nm in names:
         S.rigs = {r.name: r for r in rigs}
         S.prep(E)
         cam = K.link(bpy.data.objects.new('cam', bpy.data.cameras.new('cam')))
-        cam.data.clip_start, cam.data.clip_end = .05, 6000
+        cam.data.clip_start, cam.data.clip_end = getattr(S, 'NEAR', .05), 6000
         sc.camera = cam
         lt = {k: v for k, v in lt.items() if k not in ('look', 'sky')}
         t2 = time.time()
@@ -73,14 +73,18 @@ for nm in names:
             for r in rigs:
                 r.pose(n)
             S.move(E, n)
-            c = S.cam(n)
+            bpy.context.view_layer.update()
+            J = dict(joints={r.name: r.joints() for r in rigs}, eyes={r.name: r.eyes() for r in rigs})
+            mt = S.mount(n)
+            c = S.cam(n) if mt is None else mt(S, n, n - S.seg(n)[1], J['joints'])
+            if mt is not None:
+                c = J['cam'] = {k: (float(v) if np.isscalar(v) else [float(q) for q in v]) for k, v in c.items()}
             M = Matrix(core.lookat(c['loc'], c['look'], c.get('roll', 0)).tolist()).to_4x4()
             M.translation = c['loc']
             cam.matrix_world = M
             cam.data.lens = c['lens'] / core.OVER
             bpy.context.view_layer.update()
             A.shade_all()
-            J = dict(joints={r.name: r.joints() for r in rigs}, eyes={r.name: r.eyes() for r in rigs})
             sc.render.filepath = f'{out}/{n:04d}.exr'
             bpy.ops.render.render(write_still=True)
             json.dump(J, open(f'{out}/{n:04d}.jtmp', 'w'))

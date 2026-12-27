@@ -67,9 +67,10 @@ class C:
         s.seed = s.S.f0 * 7 + s.t
         s.slow = s.S.f0 * 7 + n // 4
         s.light = s.S.light
-        s.cam = Cam(s.S.cam(n))
+        q = s.S.cam(n)
+        s.cam, s.fish = Cam(q), q.get('fish', 0)
         s.dx = s.dy = s.rot = 0.0
-        s.zoom = 1.0
+        s.zoom, s.ca = 1.0, 0.0
         if name in core.SHOTS and getattr(s.S, 'plates', True):
             s.J, s.rgb, s.a, s.m = s.load(s.d)
         else:
@@ -87,8 +88,13 @@ class C:
         m = cv2.imread(p + '_m.png', -1).astype(np.float32) / 255
         k = 4
         c[:, :k, 3] = c[:, k:k + 1, 3]                        # resize halo at the plate's edge
+        J = json.load(open(p + '.json'))
+        fixed = 'cam' in J or s.S.seg(d)[0] != s.S.seg(s.n)[0]        # a mounted camera's drawing, or one from before a cut: as it is
         ca, cb = s.S.cam(d), s.S.cam(s.n)
-        if ca == cb:
+        if 'cam' in J and d == s.d:
+            s.cam = Cam(J['cam'])
+            s.fish = J['cam'].get('fish', 0)
+        if fixed or ca == cb:
             x, y = (OW - W) // 2, (OH - H) // 2
             c, m = c[y:y + H, x:x + W], m[y:y + H, x:x + W]
         else:
@@ -98,7 +104,7 @@ class C:
             M = cv2.getPerspectiveTransform(np.float32(q), np.float32([B(A.ray(x, y, D)) for x, y in q]))
             c = np.clip(cv2.warpPerspective(c, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 0, 1)
             m = cv2.warpPerspective(m, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        return json.load(open(p + '.json')), c[:, :, 2::-1], c[:, :, 3:], m
+        return J, c[:, :, 2::-1], c[:, :, 3:], m
 
     def b(s, bars):
         """Frame inside the shot, from bars after its start."""
@@ -151,6 +157,7 @@ class C:
 
     # ---- camera events
     def shake(s, amp, seed=0):
+        s.ca = max(s.ca, (amp - 9) * .9)
         V.C.shake(s, amp, seed)
 
     def bump(s, f, dx, dy, dec=3.0):
@@ -266,6 +273,8 @@ class C:
     # ---- finishing
     def finish(s, img, bloom=None, vig=None, raw=False, light=None):
         p = FIN[light or s.light]
+        if hasattr(s.S, 'over') and s.name in core.ORDER:       # effects added on top of the shot's own, before the finishing
+            img = s.S.over(s, img)
         if not raw:
             (ct, at), (cb, ab), bl, th, di, vg = p
             y = np.linspace(0, 1, H, dtype=np.float32)[:, None, None]
@@ -281,11 +290,21 @@ class C:
             if vg:
                 yy, xx = np.ogrid[-1:1:H * 1j, -1:1:W * 1j]
                 img = img * (1 - vg * np.clip((xx ** 2 * .7 + yy ** 2 * .6) - .25, 0, 1) ** 1.4)[..., None].astype(np.float32)
+        if s.fish:                                              # an action camera's bent edges: the corners stay, the middle swells
+            y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+            x, y = (x - W / 2) / (W / 2), (y - H / 2) / (W / 2)
+            r2, R = x * x + y * y, 1 + (H / W) ** 2
+            k = (1 + s.fish * r2) / (1 + s.fish * R)
+            img = cv2.remap(img.astype(np.float32), (x * k + 1) * W / 2, y * k * W / 2 + H / 2, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         z = s.zoom * (1 + (abs(s.dx) + abs(s.dy)) / W * 2.6 + abs(s.rot) * .022)
         if z != 1 or s.dx or s.dy or s.rot:
             M = cv2.getRotationMatrix2D((W / 2, H / 2), s.rot, z)
             M[:, 2] += (s.dx, s.dy)
             img = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if s.ca >= 1:                                           # colour fringes on the big hits
+            q, k = img.copy(), int(s.ca)
+            q[:, k:, 0], q[:, :-k, 2] = img[:, :-k, 0], img[:, k:, 2]
+            img = q
         return np.clip(img, 0, 1)
 
 
@@ -336,7 +355,9 @@ def lines_at(f):
         for l in script.LINES:
             if l[1] in core.SHOTS:
                 a = core.SHOTS[l[1]].f0 + l[2] * 24
-                _vo.append((a, a + env[l[0]]['dur'] * 24 + 8, l[5] if len(l) > 5 else l[4]))
+                e_ = env[l[0]]['env']
+                last = max([i for i, v in enumerate(e_) if v > .12] or [len(e_) - 1]) * 2000 / 48000        # a line leaves with the voice, not with the file
+                _vo.append((a, a + (last + .30) * 24, l[5] if len(l) > 5 else l[4]))
     return [t for a, b, t in _vo if a <= f < b and t]
 
 

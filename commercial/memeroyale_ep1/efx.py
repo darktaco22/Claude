@@ -1,5 +1,7 @@
 """Drawn effects of the episode, on top of the test film's (comp.py, fxlib.py). All flat shapes, on twos unless a frame clock is passed."""
+import json
 import math
+import os
 
 import cv2
 import numpy as np
@@ -8,6 +10,11 @@ import fxlib as X
 from fxlib import H, W, Layer, fill, hexc, over, poly, stroke
 
 INK = '17131f'
+
+
+def _E():
+    import ecomp
+    return ecomp
 
 
 def paper(L, seed, x, y, u, n=26, spread=520, up=420, size=30, cols=('fff4ec', 'ffb8b0', 'd8566a')):
@@ -213,3 +220,125 @@ def ribbon(L, c, pts, w, cols):
         Q.append(q - n * k)
     for f, h in zip((1.0, .55), cols):
         L.c.drawPath(poly([q + (p - q) * (.5 + f / 2) for p, q in zip(P, Q)] + [q + (p - q) * (.5 - f / 2) for p, q in zip(P, Q)][::-1]), fill(h))
+
+
+# ------------------------------------------------------------------ third cut: things that live in the scene's own space, so a moving camera moves past them
+def shards3d(c, L, p, n, t, seed=0, v=3.2, up=3.0, size=.10, cols=('c08aa8', '6a3a62'), grav=6.0, near=.35):
+    """Chunks thrown out of a world point, t seconds ago. Real parallax: the ones that come at the lens get huge."""
+    E = _E()
+    g = np.random.default_rng(seed)
+    q = []
+    for i in range(n):
+        a, r, z = g.uniform(0, 6.283), g.uniform(.25, 1) * v, g.uniform(.2, 1) * up
+        w = np.array([p[0] + math.cos(a) * r * t, p[1] + math.sin(a) * r * t, p[2] + z * t - .5 * grav * t * t])
+        s, k, a0 = size * g.uniform(.4, 1.6), int(g.integers(3, 6)), g.uniform(0, 6) + t * g.uniform(-9, 9)
+        rad = [g.uniform(.6, 1.2) for _ in range(k)]
+        if w[2] < .02:
+            w[2] = .02
+        if c.cam.z(w) > near:
+            q.append((c.cam.z(w), w, s, k, a0, rad, i))
+    for z, w, s, k, a0, rad, i in sorted(q, key=lambda e: -e[0]):
+        x, y = c.cam(w)
+        r = min(420, c.cam.scale(w) * s)
+        if r < 1.5 or not (-r < x < E.W + r and -r < y < E.H + r):
+            continue
+        P = [(x + math.cos(a0 + j / k * 6.283) * r * rad[j], y + math.sin(a0 + j / k * 6.283) * r * rad[j]) for j in range(k)]
+        L.c.drawPath(E.poly(P), E.stroke('17131f', min(7, 2 + r * .06)))
+        L.c.drawPath(E.poly(P), E.fill(cols[1]))
+        L.c.drawPath(E.poly([P[0], P[1], (x, y)]), E.fill(cols[0]))
+
+
+def cracks3d(c, L, p, r, u, seed=0, n=9, hot=None):
+    """The floor breaks open round a world point: jagged arms with a dark bed and a lit edge, r metres long, u 0..1 grown."""
+    E = _E()
+    g = np.random.default_rng(seed)
+    for i in range(n):
+        a = i / n * 6.283 + g.uniform(-.25, .25)
+        R, x, y = r * g.uniform(.55, 1.1) * u, p[0], p[1]
+        pts, k = [(x, y)], 9
+        for j in range(k):
+            a += g.uniform(-.42, .42)
+            x, y = x + math.cos(a) * R / k, y + math.sin(a) * R / k
+            pts.append((x, y))
+        up, dn = [], []
+        for j, (x, y) in enumerate(pts):
+            w = .075 * r ** .5 * (1 - j / k) + .004
+            nx, ny = -math.sin(a) * w, math.cos(a) * w
+            for q, sg in ((up, 1), (dn, -1)):
+                P = (x + nx * sg, y + ny * sg, .01)
+                if c.cam.z(P) < .25:
+                    break
+                q.append(c.cam(P))
+        if len(up) > 1 and len(dn) > 1:
+            pg = up + dn[::-1]
+            L.c.drawPath(E.poly(pg), E.stroke(hot or 'e8b0b8', 5, .8))
+            L.c.drawPath(E.poly(pg), E.fill('1c0c20'))
+
+
+def past(c, n):
+    """Joints of an earlier drawing of this piece of the shot (None before the cut)."""
+    n = c.S.hold(n) if n >= 0 else -1
+    if n < c.S.seg(c.n)[1] or n < 0:
+        return None
+    p = f'{_E().EP}/{_E().LAY}/{c.name}/{n:04d}.json'
+    if not os.path.exists(p):
+        return None
+    return json.load(open(p))['joints']
+
+
+def edge(c, L, who, cols=('ffffff', 'ff3a50'), k=5, bone='prop', a=.9, wide=1.0):
+    """The path of a real edge through the air: the quad strip its [grip, tip] swept in the last k frames."""
+    E = _E()
+    J = [(i, past(c, c.n - i)) for i in range(k + 1)]
+    J = [(i, j[who][bone]) for i, j in J if j and who in j and bone in j[who]]
+    J = [(i, b) for i, b in J if c.cam.z(b[0]) > .15 and c.cam.z(b[1]) > .15]
+    if len(J) < 2:
+        return
+    M = []
+    for (i, a0), (j, b0) in zip(J, J[1:]):                     # rounded between drawings
+        for q in range(4):
+            u = q / 4
+            M.append((i + u * (j - i), [[x + (y - x) * u for x, y in zip(a0[e], b0[e])] for e in (0, 1)]))
+    M.append(J[-1])
+    for w, h, al in ((1.0, cols[1], a * .75), (.45, cols[0], a)):
+        T, B = [], []
+        for i, b in M:
+            f = max(0, 1 - i / (k + .5)) * w * wide
+            t, g = np.array(b[1], float), np.array(b[0], float)
+            T.append(c.cam(t))
+            B.append(c.cam(t + (g - t) * min(1, f)))
+        L.c.drawPath(E.poly(T + B[::-1]), E.fill(h, al))
+
+
+def aura(c, img, matte=None, cols=(('1f9a4c', .5), ('58e070', .8), ('e8ffd0', 1.0)), height=170, width=40, a=1.0, seed=3):
+    """Drawn flame round a fighter, behind them, on twos."""
+    m = c.m[..., 1] if matte is None else matte
+    q = X.aura(m, c.t * 2, height, width, cols, seed)
+    k = q[..., 3:] * (1 - c.chars[..., None]) * a
+    return img * (1 - k) + q[..., :3] * k
+
+
+def clouds(c, L, k=1.0, seed=0, lit='ffe8e0', mid='c86a90', ink='4a1a48', n=7, ang=90, sp=70, side=True):
+    """Clouds torn past the lens (screen space, on ones)."""
+    E = _E()
+    g = np.random.default_rng(seed)
+    dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    for i in range(n):
+        r = g.uniform(60, 190) * k
+        s = sp * (r / 110)
+        q = (g.uniform(0, 1) * 2400 + c.n * s) % 2400 - 600
+        o = g.uniform(-1, 1)
+        o = math.copysign(.55 + abs(o) * .5, o) if side else o
+        x, y = E.W / 2 + dx * (q - 600) - dy * o * 960, E.H / 2 + dy * (q - 600) + dx * o * 700
+        E.smoke(L.c, [(x + j * r * .7 * (1 if j % 2 else -1) * .8, y + (j % 3) * r * .30, r * (1 - j * .13)) for j in range(4)], lit=lit, mid=mid, ink=ink)
+
+
+def fringe(img, px):
+    """Colours come apart for a frame on a big hit."""
+    if px < 1:
+        return img
+    px = int(px)
+    out = img.copy()
+    out[:, px:, 0] = img[:, :-px, 0]
+    out[:, :-px, 2] = img[:, px:, 2]
+    return out

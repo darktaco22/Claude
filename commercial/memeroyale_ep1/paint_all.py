@@ -67,6 +67,17 @@ def one(uid):
     cv2.setRNGSeed(3)
     _, _, cen = cv2.kmeans(sub, K, None, (3, 60, .1), 5, cv2.KMEANS_PP_CENTERS)
     c = ((f[:, None] - cen[None]) ** 2).sum(-1).argmin(1)
+    # small things in the face (white of an eye, a pupil, teeth) are too few texels to win a cluster: those far from their colour get clusters of their own
+    fz = (Pt[:, 2] > FACEZ) & (Pt[:, 1] < .06)
+    med = np.stack([np.median(lab[c == j], 0) if (c == j).any() else cen[j] / (.55, 1.15, 1.15) for j in range(K)])
+    err = np.abs(lab - med[c]) * np.array([.9, 1, 1], np.float32)
+    lost = fz & (err.max(1) > 19)
+    if lost.sum() > 60:
+        _, _, more = cv2.kmeans(f[lost].astype(np.float32), 3, None, (3, 60, .1), 5, cv2.KMEANS_PP_CENTERS)
+        cen = np.concatenate([cen, more])
+        near = ((f[lost][:, None] - more[None]) ** 2).sum(-1).argmin(1) + K
+        c[lost] = near
+        K += 3
     pal = np.stack([np.percentile(lab[c == j], 62, axis=0) if (c == j).any() else cen[j] for j in range(K)]).astype(np.float32)
     rgb = cv2.cvtColor(pal[None], cv2.COLOR_LAB2RGB)[0]
     hsv = cv2.cvtColor(np.clip(rgb, 0, 1)[None].astype(np.float32), cv2.COLOR_RGB2HSV)[0]          # anime paint: cleaner, brighter

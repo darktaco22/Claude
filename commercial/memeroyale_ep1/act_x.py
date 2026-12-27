@@ -62,7 +62,7 @@ def trail(c, img, who_matte=None, ks=(1, 2, 3), tint='ff5a8a', a=.42):
     E = X()
     live = c.chars[..., None]
     for k in ks[::-1]:
-        if c.n - k < 0:
+        if c.n - k < c.S.seg(c.n)[1]:                            # nothing from before a cut
             continue
         _, rgb, al, m = c.load(c.S.hold(c.n - k))
         q = m[..., 0:1] * (1 - live) * a * (1 - (k - 1) / (len(ks) + 1))

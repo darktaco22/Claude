@@ -152,12 +152,25 @@ def roll(tr, a, bars, p, v0, v1, sub=32):
 
 
 def cym(a, v=100):
-    dr.n(a, 1, 49, v)
+    """One orchestral crash on a big moment. No rides, hats or cymbal rolls anywhere: they hiss over the music (user, third cut)."""
+    dr.n(a, 1, 49, v * .72)
 
 
-def swell(a, bars, v=90):                                    # reversed-cymbal feel: a roll into the bar line
-    roll(dr, a, bars, 59 if False else 51, 10, v * .5, 32)
-    roll(dr, a + bars * .4, bars * .6, 49, 6, v * .55, 24)
+def swell(a, bars, v=90):
+    """A rise into the bar line: timpani on the dominant and tremolo strings, no cymbals."""
+    roll(timp, a, bars, 'F2', 14, v * .92, 24)
+    for p, q in (('F4', .55), ('C5', .45), ('F5', .5)):
+        for i in range(4):
+            strT.n(a + bars * i / 4, bars / 4, p, v * q * (.35 + .65 * i / 3))
+
+
+# the bed: soft strings and a low held note under everything, so the music never has a hole in it
+bedS, bedL = S.add(49, 100, 64, rev=100), S.add(43, 96, 64, rev=80)
+
+
+def bed(a, bars, prog, v=56, half=.5, lo=50):
+    pad(bedS, a, bars, prog, lo, v, half)
+    bass(bedL, a, bars, prog, 34, v + 6, half)
 
 
 # the tune: "hold"  (8 bars of eighths, over LOOP / HOPE / DAWN)
@@ -336,7 +349,6 @@ swell(a, .5, 120)
 ost(stac, a, 2.5, UPW, 60, 108, (0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 2, 3), .5)
 bass(tba, a, 2.5, UPW, 34, 108, .5, (0, 0, 0, 0))
 drumz(a, 2.5, 'XxXxXxXxXxXxXXXX', 122)
-roll(dr, NB['cgb'], 1.5, 38, 40, 92, 32)
 mel(horn, NB['cgb'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:2 Gb5:1 F5:1 Ab5:4', 122), mel(vio, NB['cgb'], 'F4:1 Bb4:1 C5:1 Db5:1 F5:2 Gb5:1 F5:1 Ab5:4', 118, 12)
 pad(chr_, NB['cgb'], 1.5, UPW[2:], 60, 108), pad(brs, NB['cgb'], 1.5, UPW[2:], 53, 96)
 cym(NB['cgb'], 118), cym(NB['cgc'], 108)
@@ -371,7 +383,6 @@ mel(horn, a, TUNE, 120), mel(vio, a, TUNE, 114, 12), mel(brs, a + 2, 'Bb4:2 Db5:
 pad(chr_, a, 4, LOOP, 60, 108)
 for q in ('f9a', 'f9b', 'f9c', 'f9d'):
     cym(NB[q], 114)
-roll(dr, NB['f9b'], 1.5, 38, 30, 84, 32)
 cym(NF('f9d', 54), 124), timp.n(NF('f9d', 54), .5, 'Bb1', 124)
 NEW[0] = False
 
@@ -520,6 +531,22 @@ strL.cc(136, 110)
 for i, t_ in enumerate((14, 42, 48, 56, 60)):
     trb.n(F('h02', t_), .25, ['Bb2', 'E3', 'F3', 'A3', 'Bb3'][i], 84 + 6 * i), timp.n(F('h02', t_), .25, 'Bb1', 100)
 whale(F('h02', 78), .33, 118, .33, False)
+
+# ---------------------------------------------------------------- the bed, end to end (third cut: the song's own band is gone from the episode, this carries the harmony)
+bed(12.0, 6.0, ['Bbm', 'Bbm', 'E', 'E'], 58), bed(18.0, 4.1, ['Bbm', 'Bbm', 'E', 'E'], 66)
+bed(b0, 46.25 - b0, LOOP, 76)
+bed(46.25, 5.75, ['Bbm', 'Bbm', 'E', 'E'], 60)
+bed(57.0, 4.0, ['Bbm', 'Bbm', 'Gb', 'Gb'], 52), bed(61.0, 2.0, D_, 74), bed(63.0, 1.26, ['Gb', 'Gb', 'Ab', 'Ab'], 78), bed(64.25, 2.5, ['Db', 'Db', 'Bbm', 'E'], 60)
+bed(66.75, 6.2, ['Bbm', 'Bbm', 'E', 'E'], 74)
+bed(72.2, 1.05, ['Bbm'], 58), strT.n(72.2, 1.1, 'F5', 52), strT.n(72.2, 1.1, 'Bb5', 46)         # d07: the world goes white, one held note goes on
+bed(73.25, 1.75, ['Bbm'], 66), bed(82.4, 2.3, ['Bbm', 'E'], 74), bed(84.7, 3.4, GI, 74)
+bed(96.0, 1.0, ['F'], 74), bed(b1, 9.75, LOOP, 78), bed(106.75, 3.25, UPP, 64), bed(110, 2.6, GOD, 78), bed(112.6, 1.85, ['Gb', 'Gb', 'Ab', 'Ab'], 78)
+bed(114.4, 1.05, ['Ab'], 62), strT.n(114.4, 1.03, 'Eb5', 50), strT.n(114.4, 1.03, 'Ab5', 54)     # f20: the line on the chart
+bed(133.3, 3.9, ['Bbm'], 50)
+NEW[0] = True
+bed(NB['c04'], .75, D_, 74), bed(NB['c05'], 3.5, D_, 76), bed(NB['c7a'] - .8, .8, ['F'], 70), bed(NB['c7a'], 2.8, LOOP, 78), bed(NB['c08'], NB['c9a'] - NB['c08'], ['Bbm', 'E'], 62), bed(NB['c9a'], 1.1, ['Bbm', 'E'], 76)
+bed(NB['cga'], 2.5, UPW, 78), bed(NB['cgd'], .5, ['Ab'], 70), bed(NB['cge'], 1.0, ['Bbm'], 78), bed(NB['bfa'], 4, LOOP, 78), bed(NB['f9a'], 4, LOOP, 78)
+NEW[0] = False
 
 if __name__ == '__main__':
     out = sys.argv[1]

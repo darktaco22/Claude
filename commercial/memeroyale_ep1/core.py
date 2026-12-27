@@ -9,7 +9,7 @@ BPM = 130.06
 BAR = 4 * 60 / BPM                                          # 1.8453 s
 FPS = 24
 OVER = 2048 / 1920                                          # plates carry a margin so the camera can move on ones between drawings
-ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g,act_x').split(',')                # ACTS=... : other shot files (tests)
+ACTS = __import__('os').environ.get('ACTS', 'act_a,act_op,act_b,act_c,act_d,act_e,act_f,act_g,act_x,act_v3').split(',')                # ACTS=... : other shot files (tests)
 SHOTS, ORDER, EXTRA = {}, [], []
 
 
@@ -78,6 +78,33 @@ def load():
 def make(name):
     load()
     return SHOTS[name]()
+
+
+# ------------------------------------------------------------------ cameras by cuts and by mounts
+class Mount:
+    """A camera fixed to something that moves: f(shot, n, k, J) -> dict(loc, look, lens, roll). J = joints of every actor in this drawing ('prop' = [grip, tip] of a
+    weapon, name + ':R' = 3x3 of Head / Spine2 / hands). Solved in Blender and kept in the drawing's json, so the picture is never re-projected (rate 1)."""
+
+    def __init__(s, f):
+        s.f = f
+
+
+def keys(K, u):
+    """Value of a list of (u, loc, look, lens, roll[, ease]) at u."""
+    a = b = K[0]
+    for k in K:
+        if k[0] <= u:
+            a = b = k
+        else:
+            b = k
+            break
+    w = 0 if a is b else EASE[b[5] if len(b) > 5 else 'io']((u - a[0]) / (b[0] - a[0]))
+    loc, look, lens, roll = (mix(x, y, w) for x, y in zip(a[1:5], b[1:5]))
+    return dict(loc=loc, look=look, lens=lens, roll=roll)
+
+
+def J_(J, who, bone, tail=0):
+    return np.asarray(J[who][bone][tail], float)
 
 
 # ------------------------------------------------------------------ easing
@@ -158,9 +185,39 @@ class Shot:
     SETSHADOW = True                                          # False: the set lets the key light through (interiors)
     HAND = 0.0                                              # hand-held amount, metres
     LAG = 0
+    CUTS = None                                             # [(first frame, camera)]: cuts inside the shot. camera: CAM keys over that piece, f(s, n, k, m) -> dict, a Mount, or None (the shot's own)
 
     def __init__(s):
         s.name = type(s).__name__
+        if s.CUTS:
+            own, hold = s.cam, s.hold
+            s.cam = lambda n: s.cutcam(n, own)
+            s.hold = lambda n: max(s.seg(n)[1], hold(n))
+
+    def seg(s, n):
+        """(which piece, its first frame, its last + 1) at frame n."""
+        if not s.CUTS:
+            return 0, 0, s.n
+        i = max(j for j, c in enumerate(s.CUTS) if c[0] <= max(0, n))
+        return i, s.CUTS[i][0], s.CUTS[i + 1][0] if i + 1 < len(s.CUTS) else s.n
+
+    def mount(s, n):
+        c = s.CUTS[s.seg(n)[0]][1] if s.CUTS else None
+        return c.f if isinstance(c, Mount) else None
+
+    def cutcam(s, n, own):
+        i, a, b = s.seg(n)
+        c = s.CUTS[i][1]
+        if c is None:
+            return own(n)
+        if isinstance(c, Mount):
+            return dict(loc=(0, -6, 1.5), look=(0, 0, 1), lens=35, roll=0)
+        if callable(c):
+            return c(s, n, n - a, b - a)
+        q = keys(c, (n - a) / max(1, b - a - 1))
+        if s.HAND:
+            q['loc'] = tuple(v + wob(n, s.HAND * w, p) for v, w, p in zip(q['loc'], (1, 1, .7), (1, 5, 9)))
+        return q
 
     @property
     def lt(s):

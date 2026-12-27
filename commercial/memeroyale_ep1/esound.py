@@ -14,6 +14,7 @@ import cut  # noqa: E402
 import script  # noqa: E402
 from sound import bell, boom, charge, env, filt, hit, jab, noise, slidewhistle, sweep, ting, tone, verb, whoosh, zap  # noqa: E402
 SR, BAR, T0 = 48000, core.BAR, .297
+VG = 1.0                                                       # voices over the rest
 END = core.load()
 FR = core.fr(END)
 N = int(FR / 24 * SR)
@@ -409,20 +410,39 @@ def song(stems, full):
     out = np.zeros((N, 2))
     b = lambda s: S[s].b0
     take = lambda p, sb, bars, a, z: read(p, T0 + sb * BAR - a, bars * BAR + a + z)
-    lay(out, take(full, 76, 7.75, .012, .25), b('o01'), .012, .25, 1.3)                       # the opening: the last, biggest chorus
-    U = [f'{stems}/{q}.wav' for q in ('drums', 'bass', 'other')]
+    lay(out, take(full, 76, 7.75, .05, 1.1), b('o01'), .05, 1.1, 1.3)                          # the opening: the last, biggest chorus; it rings out under the first bars of the fight
+    # nothing of the song between the opening and the credits: its hi-hats cloud the score (user, third cut)
     M = cut.M                                                  # film bar (second cut), song bar, how many
-    for fb, sb, n, use, g in ((29.75, 60, 8, U, .60), (37.75, 40, 12.5, U, .58), (S['c04'].b0, 24, 7.75, U[:2], .54), (S['c9a'].b0, 25, 1, U[:2], .55), (S['c14'].b0 - .75, 28, 2, U[:2], .55), (S['cga'].b0, 76.5, 2.5, U[:2], .52),
-                              (M(84.75), 48, 2.5, U[:2], .42), (M(97), 60, 12, U, .56), (M(105), 48, 1.75, U, .56), (M(110), 78, 1.75, U[:2], .45)):
-        for q in use:
-            lay(out, take(q, sb, n, .012, .06), fb, .012, .06, g)
-    lay(out, take(full, 68, 7.5, .35, .9), M(126.0), .35, .9, 1.9)                                # credits: "Mama, look up, I'm the light in the sky"
+    lay(out, take(full, 68, 7.5, .9, 1.4), M(126.0), .9, 1.4, 1.9)                                # credits: "Mama, look up, I'm the light in the sky"
     return out
+
+
+def slow(x, sec):
+    """Smooth a control curve (seconds), fast enough for a mix of minutes."""
+    k = 480
+    y = x[:len(x) // k * k].reshape(-1, k).mean(1)
+    w = np.hanning(max(3, int(sec * SR / k) | 1))
+    y = np.convolve(np.pad(y, len(w), 'edge'), w / w.sum(), 'same')[len(w):-len(w)]
+    return np.interp(np.arange(len(x)), (np.arange(len(y)) + .5) * k, y)
+
+
+def ride(x, target, sec=.9, up=9, down=9, floor=-46):
+    """Hand on the fader: bring the slow loudness of x to `target` (dB, a curve or a number), by no more than up/down dB."""
+    lv = 10 * np.log10(slow((x ** 2).mean(1), sec) + 1e-12)
+    g = np.clip(target - lv, -down, up)
+    g = np.where(lv < floor, np.minimum(g, up), g)
+    return x * (10 ** (slow(g, sec) / 20))[:, None]
+
+
+def dip(x, k, db=5.0, lo=900, hi=4200):
+    """Make room for speech in the band speech lives in, only while someone speaks (k 0..1). The rest of the music goes on untouched."""
+    band = sosfiltfilt(butter(1, (lo, hi), 'bandpass', fs=SR, output='sos'), x, axis=0)
+    return x - band * ((1 - 10 ** (-db / 20)) * k)[:, None]
 
 
 def voices():
     out, d = np.zeros((N, 2)), np.zeros(N)
-    HARD = dict(w1=1.35, f1=1.4, t1=1.25, p3=1.2, p4=1.4, p5=1.5, g3=1.45, p8=1.75, p9=1.5, y1=1.5, y2=1.45, y3=1.5, y4=1.8, y5=1.35, y6=1.7, y7=1.9, y8=1.3, y9=2.3, y10=2.5)       # lines inside the loudest music: up, and everything else further down
+    HARD = dict(y4=1.25, y6=1.25, y7=1.25, y9=1.3, y10=1.35, p8=1.2, p9=1.25)        # shouted lines
     G = dict(NARR=1.0, WHALE=1.25, CROWD=1.2)
     P = dict(p1=-.1, c1=.15, c2=.15, g3=-.25, p8=.25, a5=0)
     for l in script.LINES:
@@ -438,9 +458,8 @@ def voices():
         out[t:t + m, 1] += x[:m] * G.get(who, 1) * np.sin((p + 1) * np.pi / 4) * 1.414
         L = len(x) - int(wet[0] * SR)
         a, z = max(0, t - int(.08 * SR)), min(N, t + L + int(.10 * SR))
-        d[a:z] = 1.85 if i in ('p8', 'p9', 'y4', 'y6', 'y7', 'y10') else 1.5 if i in HARD else 1
-    k = int(.09 * SR)
-    d = np.convolve(d, np.hanning(k) / np.hanning(k).sum(), 'same')
+        d[a:z] = 1
+    d = slow(d, .30)
     return out, d
 
 
@@ -456,32 +475,46 @@ if __name__ == '__main__':
     sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
     sg = song(stems, full)
     vo, vd = voices()
-    a, z = int(S['d07'].f0 / 24 * SR), int(S['d08'].f0 / 24 * SR)
-    quiet = np.ones(N)                                          # the two silences are real: no reverb tails
-    for s in ('d07', 'f20'):
-        a, z = int(S[s].f0 / 24 * SR), int((S[s].f1) / 24 * SR)
-        k = int(.07 * SR)
-        quiet[a:z] = 0
-        quiet[a:a + k] = np.linspace(1, 0, k)
-    bars = np.arange(N) / SR / BAR                              # the quiet scenes sit a little closer
-    q = np.interp(bars, [cut.M(v) for v in (0, 11.5, 12.5, 74.7, 75.2, 82.2, 82.5, 87.9, 88.3, 92.6, 93.2, 117.3, 118, 125.5, 126)], [1.8, 1.8, 1, 1, 1.6, 1.6, 1, 1, 1.5, 1.5, 1, 1, 1.6, 1.6, 1])
-    sc = sc * q[:, None]
-    mus = (sc * 2.1 + sg) * (1 - duck * .8)[:, None] * (1 - .50 * vd)[:, None] * quiet[:, None]
-    f = (fx * .40 * (1 - .42 * vd)[:, None] + amb * .55)
-    for s in ('d07', 'f20'):                                    # effects of the shot before stop too
-        a = int(S[s].f0 / 24 * SR)
-    mix = mus * .62 + f + vo * .92
+    bars = np.arange(N) / SR / BAR
+    M = cut.M
+    # the plan of the music's loudness (dB rms), scene by scene: quiet scenes sit back, fights drive, nothing ever drops out
+    T = [(0, -28), (11.5, -28), (13, -25), (15, -22), (21.5, -20), (22, -18), (29.5, -18), (30, -19.5), (46, -19), (46.6, -23), (52, -22), (52.4, -19), (57.7, -20), (58.2, -26), (60.4, -25), (61, -19), (64.2, -18.5), (65, -23), (66.7, -21),
+         (72.0, -18.5), (72.6, -25), (73.2, -20), (74.8, -26), (75.4, -28), (82.2, -27), (82.6, -21), (87.9, -20.5), (88.4, -27.5), (92.4, -26.5), (93.2, -21), (96.8, -19.5), (106.7, -19), (107.2, -23), (110, -18.5), (112.6, -18.5), (114.3, -18.5), (114.7, -23.5), (115.4, -19), (117.4, -21),
+         (118.2, -26.5), (125.4, -26.5), (126.2, -18), (133.3, -18.5), (134.2, -27), (138, -25)]
+    tg = np.interp(bars, [M(k) for k, _ in T], [v for _, v in T])
+    lvl = lambda x, db: x * 10 ** (db / 20)
+    sc = ride(sc, tg, 1.1, 14, 14)
+    k = np.zeros(N)                                            # where the song plays it is the song's turn; the score bridges both joins
+    for a_, z_ in ((S['o01'].b0, S['o01'].b0 + 7.75), (M(126.0), M(126.0) + 7.6)):
+        k[int(a_ * BAR * SR):int(z_ * BAR * SR)] = 1
+    k = slow(k, .5)
+    sg = ride(sg, -17.5, 2.5, 6, 6)
+    mus = sc * (1 - .9 * k)[:, None] + sg
+    mus = mus * (10 ** (-(2.5 * vd + 2.0 * np.minimum(1, duck)) / 20))[:, None]              # 2.5 dB under a voice, 2 dB under the biggest hits: felt, not heard
+    mus = dip(mus, vd)
+    fb = fx * .40
+    pk = slow(np.abs(fb).max(1), .02)                           # the effects bus: peaks held in, bodies kept
+    fb = fb * np.minimum(1, (.42 / np.maximum(pk, .42)) ** .6)[:, None]
+    am = ride(amb * .55, -40, 1.5, 6, 20)
+    f = dip(fb * (10 ** (-1.5 * vd / 20))[:, None], vd, 4.0) + am
+    vo = ride(vo, -15.5, .5, 12, 12, -40) if False else vo
+    mix = mus + f + vo * VG
     mix = sosfiltfilt(butter(2, 28, 'highpass', fs=SR, output='sos'), mix, axis=0)
-    mix = np.tanh(mix * 1.15) / 1.15
+    mix = np.tanh(mix * 1.05) / 1.05
     e = int(.4 * SR)
     mix[-e:] *= np.linspace(1, 0, e)[:, None]
     sf.write(dst, mix * min(1, .89 / np.abs(mix).max()), SR, subtype='PCM_24')
-    print('sound %.2f s | score %.1f song %.1f effects %.1f voices %.1f dB rms' % (N / SR, rms(sc * 2.1 * .62), rms(sg * .62), rms(f), rms(vo * .92)))
-    for n in core.ORDER:                                        # level of voice over everything else, line by line
-        pass
-    for l in script.LINES:
+    print('sound %.2f s | score %.1f song %.1f effects %.1f voices %.1f dB rms' % (N / SR, rms(sc), rms(sg), rms(f), rms(vo * VG)))
+    for l in script.LINES:                                      # level of voice over everything else, line by line, and what is left of the bed under it
         s, at = l[1], l[2]
         a = int((S[s].f0 / 24 + at) * SR)
         z = min(N, a + int(1.0 * SR))
-        v, o = rms(vo[a:z] * .92), rms((mus * .62 + f)[a:z])
-        print(l[0], s, 'voice %.1f under %.1f  -> %+.1f' % (v, o, v - o), '' if v - o > 5 else '  LOW')
+        v, o = rms(vo[a:z] * VG), rms((mus + f)[a:z])
+        b0 = rms((mus + f)[max(0, a - SR):a])
+        print('%-4s %-4s voice %.1f over %.1f dB (%+.1f); music and effects go from %.1f to %.1f' % (l[0], s, v, o, v - o, b0, o), '' if v - o > 3 else ' LOW')
+    # holes: 0.4 s windows of music + effects without the voices
+    w = int(.4 * SR)
+    lv = [(i * .2, rms((mus + f)[int(i * .2 * SR):int(i * .2 * SR) + w]), rms(mus[int(i * .2 * SR):int(i * .2 * SR) + w])) for i in range(int((N / SR - .8) / .2))]
+    bad = [(t, a, b) for t, a, b in lv if b < -36 and t > 1.0]
+    fall = [(lv[i][0], lv[i][2] - lv[i + 3][2]) for i in range(len(lv) - 3) if lv[i][2] - lv[i + 3][2] > 11]
+    print('quietest music window %.1f dB at %.1f s; holes %d %s; sudden falls %s' % (*min((b, t) for t, a, b in lv if 1 < t < N / SR - 3), len(bad), [round(t, 1) for t, _, _ in bad][:40], [(round(t, 1), round(d)) for t, d in fall][:40]))
