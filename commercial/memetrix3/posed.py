@@ -91,8 +91,9 @@ def measure(spec, d):
     skip = {k: np.zeros(len(S[k][0]), bool) for k in B}
     if d.get('contact'):
         at, limb, de = d['contact'][:3]
-        r['gap'] = float(depths(S[at][0][limb_mask(B[at][1], limb)], T[de]).min())
-        skip[at] = arm_mask(B[at][1], limb)
+        hit = skin(B[at][3])[0] if limb == 'prop' else S[at][0][limb_mask(B[at][1], limb)]           # a weapon is a mesh of its own (4th entry of the body)
+        r['gap'] = float(depths(hit, T[de]).min())
+        skip[at] = arm_mask(B[at][1], 'RightHand' if limb == 'prop' else limb)
     lo = {k: S[k][0].min(0) for k in B}
     hi = {k: S[k][0].max(0) for k in B}
     if all(lo[a][i] < hi[b][i] and lo[b][i] < hi[a][i] for i in range(3)):

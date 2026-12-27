@@ -53,6 +53,9 @@ def shadow_col(c):
 
 # where the eyes sit, in the rest pose (left, right mirrored)
 EYEP = dict(pepe=(.093, -.20, 1.236), giga=(.031, -.10, 1.581), apu=(.110, -.24, 1.318), whale=(.31, -.19, 1.415), wojak=(.045, -.11, 1.575), troll=(.05, -.12, 1.60))
+# the middle of the face, between the eyes, in the rest pose: what a close-up aims at (joints 'Eye': [point, a metre ahead of it])
+EYEC = dict({k: (0, v[1], v[2]) for k, v in EYEP.items() if k != 'whale'}, bonk=(0, -.30, 1.37), popcat=(0, -.80, 1.42), cate=(0, -.35, 1.40), goat=(0, -.30, 1.47), walter=(0, -.30, 1.40), lmao=(0, -.25, 1.47), swordcat=(0, -.25, 1.38), pudgy=(0, -.30, 1.10),
+            chillguy=(0, -.25, 1.38), thisisfine=(.045, -.25, 1.335), pnut=(0, -.20, 1.30), toshi=(0, -.25, 1.21), michi=(0, -.25, 1.27), pippin=(0, -.25, 1.27), floki=(0, -.25, 1.24), slerf=(0, -.25, 1.20), triplet=(0, -.20, 1.42), moodeng=(0, -1.25, 1.15))
 SIT = [('LeftUpLeg', (.22, -.95, -.10)), ('RightUpLeg', (-.22, -.95, -.10)), ('LeftLeg', (.05, -.05, -1)), ('RightLeg', (-.05, -.05, -1))]
 val = lambda v, n: v(n) if callable(v) else v
 
@@ -130,6 +133,10 @@ class Rig:
             pb = s.arm.pose.bones.get(A.PRE + b)
             if pb:
                 J[b + ':R'] = [list(r) for r in (M @ pb.matrix).to_3x3().normalized()]
+        e = EYEC.get(s.p['uid'])
+        if e and 'Head' in J:
+            T = s.face_matrix()
+            J['Eye'] = [list(T @ Vector(e)), list(T @ Vector(e) + (T.to_3x3() @ Vector((0, -1, 0))).normalized())]
         o = next((o for q in ('prop_blade', 'prop_bat', 'prop_haft') for o in s.t.meshes if o.name.startswith(q)), None)
         if o:                                                 # the weapon: [grip, tip]
             if not hasattr(s, 'ends'):
@@ -143,6 +150,12 @@ class Rig:
             e.sort(key=lambda q: np.linalg.norm(q - h))
             J['prop'] = [e[0].tolist(), e[1].tolist()]
         return J
+
+    def face_matrix(s):
+        """Rest pose -> world, as the head carries it."""
+        pb = s.arm.pose.bones[A.PRE + 'Head']
+        M = s.arm.matrix_world @ pb.matrix @ pb.bone.matrix_local.inverted()
+        return M @ (s.t.lean.matrix_world.inverted() @ s.arm.matrix_world).inverted()
 
     def eyes(s):
         """World eye points and the way the face looks."""

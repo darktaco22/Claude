@@ -28,6 +28,17 @@ def fwd(J, who, bone='Head'):
     return f / n if n > .15 else V(0, 1, 0)
 
 
+def ecu(J, who, dist, az=0.0, up=0.0, lens=34, roll=0.0, fish=0.0, dx=0.0, dz=0.0):
+    """A close-up that finds the face: dist metres in front of the eyes, az degrees round to the side, up metres higher; dx, dz slide the picture."""
+    e, d = J_(J, who, 'Eye'), J_(J, who, 'Eye', 1) - J_(J, who, 'Eye')
+    d = d * V(1, 1, .35)
+    d = d / np.linalg.norm(d)
+    a = math.radians(az)
+    d = V(d[0] * math.cos(a) + d[1] * math.sin(a), d[1] * math.cos(a) - d[0] * math.sin(a), d[2])
+    r = V(-d[1], d[0], 0)
+    return cam(e + d * dist + UP * up, e + r * dx + UP * dz, lens, roll, fish)
+
+
 def add(name, over=None, **k):
     """Change a shot of the earlier cuts: new cameras (CUTS), values, and effects laid over its own."""
     c = S[name]
@@ -67,9 +78,8 @@ def b04_bat(s, n, k, J):
     g, t = J_(J, 'bonk', 'prop'), J_(J, 'bonk', 'prop', 1)
     h = J_(J, 'bonk', 'Head', 1)
     u = ease(k / 20)
-    p = t + (g - t) * u * .75
-    side = V(.30, .55, .05) * (1 - .1 * u)
-    return cam(p + side, mix(tuple(t + (g - t) * .3), tuple(h - V(0, 0, .10)), ease(k / 13)), 26, 14 - 10 * u, .1)
+    q = ecu(J, 'bonk', mix(1.75, .95, u), mix(-38, -16, u), mix(.35, .02, u), 30, 14 - 12 * u, .1)
+    return dict(q, look=mix(tuple(t + (g - t) * .3), q['look'], ease(k / 9)))
 
 
 def b04_over(s, c, img):
@@ -86,7 +96,10 @@ add('b04', b04_over, CUTS=[(0, Mount(b04_bat))], rate=1)
 def b05_bat(s, n, k, J):
     g, t = J_(J, 'bonk', 'prop'), J_(J, 'bonk', 'prop', 1)
     d = (t - g) / np.linalg.norm(t - g)
-    return cam(g - d * .34 + UP * .17, t + d * 1.1 + UP * .02, 15, 10 * math.sin(k * .9), .32)
+    a = (g + t) / 2 - J_(J, 'bonk', 'Head')                    # away from the head, square to the bat
+    a = a - d * (a @ d) + UP * .35 * (1 - abs(d[2]))
+    a = a / np.linalg.norm(a)
+    return cam(g + (t - g) * .28 + a * .17, t + d * .9 + a * .03, 14, 8 * math.sin(k * .9), .35)
 
 
 def b05_fly(s, n, k, J):
@@ -161,7 +174,7 @@ class b07(S['b07']):
     after = instead = None
     POPS = B7
     rate = 1
-    CUTS = [(0, Mount(b07_pov)), (19, [(0, (-1.55, -1.45, .85), (.25, 2.0, 1.05), 21, 8), (1, (-1.35, -1.25, .75), (.25, 2.2, 1.15), 21, 3, 'lin')]), (37, Mount(b07_mouth))]
+    CUTS = [(0, Mount(b07_pov)), (19, [(0, (-1.75, -.65, 1.75), (.35, 2.2, 1.0), 21, 9), (1, (-1.55, -.45, 1.60), (.35, 2.4, 1.10), 21, 3, 'lin')]), (37, Mount(b07_mouth))]
 
     def cast(s):
         k = lambda n: max([0] + [math.exp(-(n - f) / 3) for f in s.POPS if n >= f])
@@ -172,7 +185,7 @@ class b07(S['b07']):
         def me(n):                                             # my own arms, in front of my own eyes
             c = b07_pov(s, min(n, B70), n, {'popcat': {'Head': [[-.5, -.15, 1.05], [0, 0, 0]]}})
             d = V(*c['look']) - V(*c['loc'])
-            return tuple(V(*c['loc']) - d / np.linalg.norm(d) * V(1, 1, 0) * .30 - UP * 1.60)
+            return tuple(V(*c['loc']) - d / np.linalg.norm(d) * V(1, 1, 0) * .34 - UP * 1.42)
         o.append(B.ph('w1', me, 197, clip='attack1', ph=8, sp=0, aims=[('LeftArm', (.16, -.96, -.08)), ('RightArm', (-.16, -.96, -.02)), ('LeftForeArm', (-.10, -.93, .30)), ('RightForeArm', (.10, -.90, .36))], hide=lambda n: n > B70 + 1, scale=1.0))
         for i, (x, y, z, t) in enumerate(((.55, 1.9, .55, 0), (-.45, 2.7, .30, 2), (1.25, 2.9, .75, 3), (.1, 3.9, .15, 5))):       # the next four are in the air when it comes
             f0 = B71 + t
@@ -247,9 +260,8 @@ S['b07'] = b07
 
 # Swordcat: 1 the eyes; 2 the ring from above, spinning up
 def b08_eyes(s, n, k, J):
-    h = J_(J, 'swordcat', 'Head') * .55 + J_(J, 'swordcat', 'Head', 1) * .45
     u = snap(k / 14, 2)
-    return cam(h + V(.10, mix(-1.25, -.80, u), -.02), h + V(0, 0, .03), 40, mix(9, 5, u))
+    return ecu(J, 'swordcat', mix(1.05, .62, u), 8, -.02, 40, mix(9, 5, u))
 
 
 def b08_top(s, n, k, m):
@@ -275,22 +287,14 @@ add('b08', b08_over, CUTS=[(0, Mount(b08_eyes)), (15, b08_top)])
 
 # the blade goes home: 1 along the steel; 2 the hilt; 3 behind the cat, they come apart
 def b10_steel(s, n, k, J):
-    g, t = J_(J, 'swordcat', 'prop'), J_(J, 'swordcat', 'prop', 1)
-    h = J_(J, 'swordcat', 'Head', 1) - UP * .15
-    d = (t - g) / np.linalg.norm(t - g)
-    u = k / 14
-    return cam(t + d * .10 + V(.10, .42, .10) - d * .5 * u, mix(tuple(g), tuple(h), .55), 24, 10 - 8 * u)
-
-
-def b10_hilt(s, n, k, J):
-    h = J_(J, 'swordcat', 'RightHand')
-    return cam(h + V(-.25, .85 - .012 * k, .12), h + V(.04, -.05, .03), 38, -9)
+    u = ease(k / 24)
+    return ecu(J, 'swordcat', mix(1.25, .60, u), mix(-34, -12, u), mix(-.10, .0, u), 36, mix(14, 4, u))
 
 
 class b10(S['b10']):
     after = instead = None
     LATE = 8
-    CUTS = [(0, Mount(b10_steel)), (14, Mount(b10_hilt)), (32, [(0, (-.80, 2.0, .42), (.28, -1.2, 1.0), 26, -7), (1, (-.70, 1.75, .40), (.28, -1.2, 1.05), 26, -3, 'lin')])]
+    CUTS = [(0, Mount(b10_steel)), (28, [(0, (-.45, 2.75, .40), (.42, -1.2, 1.08), 26, -7), (1, (-.40, 2.35, .38), (.42, -1.2, 1.12), 26, -3, 'lin')])]
     rate = 1
 
     def cast(s):
@@ -306,8 +310,8 @@ S['b10'] = b10
 
 def b10_over(s, c, img):
     E, f = X(), F()
-    if s.seg(c.n)[0] == 2:
-        k = c.n - 32
+    if s.seg(c.n)[0] == 1:
+        k = c.n - 28
         L = E.Layer()
         for i, (a, b) in enumerate(((-1.7, -2.3), (-.65, -3.4), (.9, -2.6), (2.0, -3.6), (.2, -4.8), (-2.6, -4.6))):
             u = (k - 4 - 2 * i) / 22
@@ -343,26 +347,15 @@ add('b11', b11_over, CUTS=[(0, None), (21, [(0, (.42, 9.9, .16), (-.15, 0, .85),
 
 # This is fine: 1 fire in his eyes; 2 the man himself; 3 from behind, the whole street burning round one small hat
 def b12_eyes(s, n, k, J):
-    h = J_(J, 'thisisfine', 'Head')
-    return cam(h + V(.06, 1.12 - .018 * k, .30), h + V(-.01, 0, .29), 36, 5 - .3 * k)
+    return ecu(J, 'thisisfine', .98 - .016 * k, -10, .0, 34, 5 - .3 * k)
 
 
 def b12_over(s, c, img):
     E, f = X(), F()
     j, a, b = s.seg(c.n)
     k = c.n - a
-    if j == 0:                                                 # the street in his eyes
-        L = E.Layer()
-        h = V(*c.j('thisisfine', 'Head'))
-        for sx in (-1, 1):
-            x, y = c.cam(h + V(.142 * sx + .02, .27, .31))
-            r = .050 * c.cam.scale(h)
-            for i in range(4):
-                w = r * (.5 - .09 * i)
-                hh = r * (1.2 + .3 * math.sin(c.t * 1.9 + i * 2 + sx))
-                X0 = x + (i - 1.5) * r * .42
-                L.c.drawPath(E.poly([(X0 - w, y + r * .9), (X0 - w * .3, y - hh * .2), (X0 + w * .1 * math.sin(c.t + i), y - hh), (X0 + w * .5, y), (X0 + w, y + r * .9)]), E.fill(('ff6a2a', 'ffb03a')[i % 2], .95))
-        return E.over(img, L, None)
+    if j == 0:
+        return c.glow(img, (960, 1000), 1100, 'ff8a2a', .30, False)
     if j == 2:
         q = c.glow(img, (960, 420), 900, 'ff9a3a', .25, False, c.chars)
         L = E.Layer()
@@ -374,15 +367,14 @@ def b12_over(s, c, img):
     return img
 
 
-add('b12', b12_over, look=dict(sun=(200, 30), rim=('ffd25a', 90, 11), shade=('c0583a', '6a2440'), stint=(.34, .20, .34), haze=('4a1030', 80, .9)), HAND=.006,
+add('b12', b12_over, look=dict(sun=(48, 26), rim=('ffd25a', 90, 11), shade=('c0583a', '6a2440'), stint=(.34, .20, .34), haze=('4a1030', 80, .9)), HAND=.006,
     CUTS=[(0, Mount(b12_eyes)), (12, [(0, (.32, 2.35, .80), (0, -1.6, 1.08), 34, -6), (1, (.22, 1.85, .80), (0, -1.4, 1.10), 34, -2, 'lin')]), (40, [(0, (.95, -3.6, .32), (-.1, 2.5, 1.7), 19, 8), (1, (.70, -3.9, .26), (-.1, 2.5, 1.85), 19, 2, 'lin')])])
 
 
 # Moo Deng: 1 they see it coming; 2 the camera is on her head
-def b13_head(s, n, k, J):
-    h = J_(J, 'moodeng', 'Head')
-    w = .05 * abs(math.sin(n * .5))
-    return cam(h + V(.10 * math.sin(n * .8), 1.15, .95 + w), h + V(.15 * math.sin(n * .3), -4, .25), 15, 5 * math.sin(n * .7), .35)
+def b13_face(s, n, k, J):
+    u = k / 30
+    return ecu(J, 'moodeng', mix(1.55, 1.9, u), mix(-26, 14, ease(u)), -.28, 21, mix(-12, 8, u), .2, dz=.10)
 
 
 def b13_over(s, c, img):
@@ -399,45 +391,91 @@ def b13_over(s, c, img):
     return E.over(img, L, c.chars if k < 0 else None)
 
 
-add('b13', b13_over, look=dict(sun=(200, 40), shade=('9a6a90', '5a3a64'), rim=('ffd0b0', 60, 7)), CUTS=[(0, None), (23, Mount(b13_head))])
+add('b13', b13_over, look=dict(sun=(200, 40), shade=('9a6a90', '5a3a64'), rim=('ffd0b0', 60, 7)), CUTS=[(0, [(0, (.55, -.9, .22), (-.2, 6, 1.15), 19, 9), (1, (.35, -.5, .20), (-.35, 4, 1.05), 17, -6, 'in_')]), (24, Mount(b13_face))])
 
 
 # the six of them: six crash zooms on the beat, then round them at arm's length
+LINE6 = [('pepe', 0.0, 0), ('bonk', -1.35, 0), ('swordcat', 1.30, 0), ('thisisfine', -2.60, 0), ('popcat', 2.55, 0), ('chillguy', -3.9, 0)]
+COL6 = ('8cff8a', 'ffd23a', 'ff5a6a', 'ff8a2a', 'ff8ac8', 'ffb07a')
+
+
 def b15_face(s, n, k, J):
     i = min(5, n // 5)
-    u, a, r, _ = B.TEAM[i]
-    A_ = math.radians(a + (14, -16, 12, -40, 15, -14)[i])
-    d = V(math.sin(A_), math.cos(A_), 0)
+    u = LINE6[i][0]
     q = n - 5 * i
-    h = J_(J, u, 'Head') * .5 + J_(J, u, 'Head', 1) * .5 + (V(0, 0, .05) if u != 'thisisfine' else V(0, 0, .02))
-    return cam(h + d * mix(2.1, 1.02, snap((q + 1) / 3, 2)) - UP * .06, h, 34, (13, -13)[i % 2] * (1 - .4 * q / 5))
+    return ecu(J, u, mix(2.0, (.95, 1.15, .85, 1.0, .95, .95)[i], snap((q + 1) / 3, 2)), (14, -16, 18, -18, 22, -24)[i], -.06, 34, (13, -13)[i % 2] * (1 - .4 * q / 5))
 
 
-def b15_round(s, n, k, m):
+def b15_go(s, n, k, m):
     u = k / m
-    a = math.radians(-120 + 250 * ease(u))
-    return cam((math.sin(a) * 2.75, math.cos(a) * 2.75, mix(.40, 1.35, u)), (0, 0, 1.02), 21, mix(-11, 9, u))
+    return cam((mix(.9, -.4, u), mix(4.3, 4.6, snap(u, 2)), .24), (mix(-.3, -1.6, ease(u)), 0, mix(1.35, 1.15, ease(u * 1.3))), mix(21, 26, ease(u)), mix(-9, 3, u))
 
 
-COL6 = ('8cff8a', 'ffd23a', 'ff8a9a', 'ffb07a', 'ffd0e8', 'ff8a2a')
+class b15(S['b15']):
+    """Six faces, six crash zooms. Then they are gone, each a different way: over the lens, up the wall, past your ear. Two of them do not run for anybody."""
+    after = instead = None
+    look = dict(sun=(300, 34))
+    GO = dict(pepe=35, bonk=38, swordcat=41, popcat=44)
+    WAY = dict(pepe=lambda k: (.02 * k, .46 * k, .34 * k - .010 * k * k), bonk=lambda k: (-.05 * k - .004 * k * k, .52 * k, .10 * abs(math.sin(k * .5))), swordcat=lambda k: (.44 * k, .34 * k, .20 * k), popcat=lambda k: (.12 * k, .40 * k, max(0, .42 * k - .022 * k * k)))
+    CUTS = [(0, Mount(b15_face)), (30, b15_go)]
+
+    def cast(s):
+        import poses
+        o = []
+        for i, (u, x, h) in enumerate(LINE6):
+            t = s.GO.get(u)
+            if t:
+                w = s.WAY[u]
+                pos = lambda n, x=x, w=w, t=t: tuple(a + b for a, b in zip((x, 0, 0), w(max(0, n - t))))
+                if u == 'pepe':
+                    K = dict(keys=[(0, poses.key('pepe', 'guard')), (t - 4, poses.key('pepe', 'guard')), (t - 1, poses.key('pepe', 'crouch')), (t + 3, poses.key('pepe', 'fly'), 'lin'), (90, poses.key('pepe', 'fly'))], face='shout', fist=True)
+                else:
+                    K = dict(keys=[(0, dict(clip='ready', ph=6)), (t - 3, dict(clip='ready', ph=12))] + [(t + 2 * j, dict(clip='run', ph=(3 * j) % 15), 'lin') for j in range(1, 14)])
+                o.append(P(u, pos, h, id=i + 1, pitch=lambda n, t=t, u=u: 0 if n < t else min(58 if u == 'pepe' else 22, 14 * (n - t)), roll=lambda n, t=t, u=u: 0 if n < t or u != 'swordcat' else 24, hide=lambda n, t=t, pos=pos: pos(n)[1] > 5.4 and abs(pos(n)[0]) < 1.6 and pos(n)[2] < 1.2, **K))
+            else:
+                o.append(P(u, lambda n, x=x: (x + (.9 if x > -3 else .6) * ease((n - 50) / 30), .024 * max(0, n - 48), 0), h, id=i + 1, clip='walk' if u == 'chillguy' else 'idle', ph=i * 9, sp=.8))
+        for i in range(8):
+            o.append(B.ph(f'w{i}', (lambda n, i=i: (-6 + 1.7 * i, -9 - 1.3 * (i % 3) + .06 * max(0, n - 30), 0)), 0, clip='walk', ph=i * 5, sp=1, aims=B.REACH, hide=lambda n: n < 30))
+        return o
+
+    def fx(s, c):
+        E, f = X(), F()
+        n = c.n
+        img = B.eyes(c, c.base())
+        if n < 30:
+            i = n // 5
+            q = n - 5 * i
+            bg = E.V.speedbg(c, [(0, '1c0818'), (.55, '5a1236'), (1, COL6[i])], ['ffffff', COL6[i], '1c0818'], (18, -18)[i % 2], 60)
+            m = c.chars[..., None]
+            img = bg * (1 - m) + img * m
+            img = f.aura(c, img, c.chars, ((COL6[i], .35), (COL6[i], .5), ('ffffff', .7)), 120, 26, .8)
+            img = c.finish(img)
+            return f.fringe(img + (1 - img) * (.65 if q == 0 else 0), 10 - 3 * q)
+        L = E.Layer()
+        for j, (u, t) in enumerate(s.GO.items()):              # the road breaks where each of them stood; a coloured line where they went
+            k = n - t
+            if k < 0:
+                continue
+            x = next(a for b_, a, _ in LINE6 if b_ == u)
+            if k < 40:
+                f.cracks3d(c, L, (x, 0, 0), 1.7, snap((k + 1) / 5), j, 9, COL6[('pepe', 'bonk', 'swordcat', '', 'popcat').index(u)])
+                f.shards3d(c, L, (x, 0, 0), 24, (k + .5) / 24, j, 2.6, 4.4, .07) if k < 20 else None
+                X_, Y_ = c.cam((x, 0, .1))
+                E.smoke(L.c, E.dust(j, X_, Y_, 340, 80, min(1, k / 22), 8), lit='ffd8c8', mid='c87a88', ink='4a1a38') if k < 22 else None
+            col = dict(pepe=('0f7a3a', '58ff7a'), bonk=('c8701a', 'ffd23a'), swordcat=('7a0c28', 'ff3a50'), popcat=('b81a7a', 'ff8ac8'))[u]
+            pts = [V(x, 0, .9) + V(*s.WAY[u](q)) for q in range(max(0, k - 14), k + 1)]
+            pts = [p for p in pts if c.cam.z(p) > .5]
+            if len(pts) > 2 and k < 30:
+                f.ribbon(L, c, pts, .26 * max(0, 1 - k / 30), col)
+                f.ribbon(L, c, pts, .08 * max(0, 1 - k / 30), (col[1], 'ffffff'))
+        img = E.over(img, L, c.chars)
+        for t in s.GO.values():
+            c.bump(t, 0, 26, 3)
+        c.shake(3 + 12 * sum(math.exp(-(n - t) / 3) for t in s.GO.values() if n >= t))
+        return c.finish(c.motes(img, 'ember', 40, 7, None, 1.4))
 
 
-def b15_over(s, c, img):
-    E, f = X(), F()
-    if s.seg(c.n)[0] == 0:
-        i = min(5, c.n // 5)
-        q = c.n - 5 * i
-        bg = E.V.speedbg(c, [(0, '1c0818'), (.55, '5a1236'), (1, COL6[i])], ['ffffff', COL6[i], '1c0818'], (18, -18)[i % 2], 60)
-        m = c.chars[..., None]
-        img = bg * (1 - m) + img * m
-        return img + (1 - img) * (.55 if q == 0 else 0)
-    img = f.aura(c, img, c.chars, (('7a1a3a', .35), ('ff7a4a', .5), ('fff0c0', .8)), 120, 26, .8)
-    L = E.Layer()
-    f.shards3d(c, L, (0, 0, 0), 30, .25 + .1 * math.sin(c.n * .08), 9, 6, 5, .05)
-    return E.over(img, L, c.chars)
-
-
-add('b15', b15_over, CUTS=[(0, Mount(b15_face)), (30, b15_round)])
+S['b15'] = b15
 
 
 # the Troll: a crash zoom, from the street to his teeth
@@ -575,37 +613,6 @@ for _c in (bfd_cam,):                                         # n counts over th
     pass
 
 
-# back to back: 1 round; 2 straight down, a wheel; 3 round again, low
-def bfe_a(s, n, k, m):
-    a = math.radians(-60 + 150 * k / m)
-    return cam((math.sin(a) * 2.75, math.cos(a) * 2.75, .55), (0, 0, 1.08), 20, -10 + 8 * k / m)
-
-
-def bfe_top(s, n, k, m):
-    return cam((0, -.02, mix(5.6, 4.3, k / m)), (0, 0, .5), 25, mix(-40, 95, k / m))
-
-
-def bfe_b(s, n, k, m):
-    a = math.radians(110 + 170 * k / m)
-    return cam((math.sin(a) * 2.7, math.cos(a) * 2.7, mix(.35, 1.2, k / m)), (0, 0, 1.08), 20, 12 - 20 * k / m)
-
-
-def bfe_over(s, c, img):
-    E, f = X(), F()
-    L = E.Layer()
-    f.edge(c, L, 'bonk', ('fff6d0', 'ffb02a'), 5)
-    f.edge(c, L, 'swordcat', ('ffffff', 'ff3a50'), 5)
-    for j in range(3):
-        k = c.n - (3 + 14 * j)
-        if 0 <= k < 16:
-            f.cracks3d(c, L, (0, 0, 0), 4.2, snap(k / 5), j, 12, 'ffd0a0')
-            f.shards3d(c, L, (0, 0, .1), 22, k / 24, j, 5.0, 3.4, .08)
-    return E.over(img, L, c.chars)
-
-
-add('bfe', bfe_over, CUTS=[(0, bfe_a), (15, bfe_top), (28, bfe_b)])
-
-
 # ------------------------------------------------------------------ new: Bonk bats Pepe into the crowd
 @shot
 class bff(Fast):
@@ -715,9 +722,8 @@ def c01_fall(s, n, k, J):
 
 
 def c01_face(s, n, k, J):
-    h = J_(J, 'pepe', 'Head')
     u = ease(k / 18)
-    return cam(h + V(.95 - .1 * u, -.62, -.16), h + V(0, 0, .12), 32, -10 + 5 * u)
+    return ecu(J, 'pepe', mix(1.15, .85, u), mix(34, 22, u), -.12, 32, -10 + 5 * u)
 
 
 def c01_over(s, c, img):
@@ -738,8 +744,8 @@ add('c01', c01_over, rate=1, CUTS=[(0, Mount(c01_fall)), (15, [(0, (3.75, -.10, 
 
 # the launch: 1 the foot; 2 running backwards in front of him
 def c04_face(s, n, k, J):
-    h = J_(J, 'pepe', 'Head')
-    return cam(h + V(1.30 - .012 * k, -.50, -.30), h + V(-.10, .02, .06), 17, -12 + 1.1 * k, .25)
+    h = J_(J, 'pepe', 'Eye')
+    return cam(h + V(1.05 - .012 * k, -.46, -.26), h + V(-.12, .02, -.10), 17, -12 + 1.1 * k, .25)
 
 
 def c04_over(s, c, img):
@@ -762,7 +768,7 @@ add('c04', c04_over, CUTS=[(0, [(0, (-3.55, -.95, .16), (-4.45, 0, .34), 26, 10)
 def ots(a, b, side=-.36, back=.62, up=.20, lens=23, roll=0.0, fish=.1):
     """Over a's shoulder at b."""
     def f(s, n, k, J):
-        p, q = J_(J, a, 'Head'), J_(J, b, 'Head')
+        p, q = J_(J, a, 'Eye') * V(0, 0, 1) + J_(J, a, 'Head') * V(1, 1, 0), J_(J, b, 'Eye') - UP * .08
         d = (q - p) * V(1, 1, 0)
         d /= np.linalg.norm(d) + 1e-9
         n_ = V(-d[1], d[0], 0)
@@ -824,8 +830,8 @@ add('c5b', clash_over, CUTS=[(0, _run([(0, (.7, -2.25, .40), (0, 0, 1.12), 22, 9
 
 # nothing there; then the foot: 1 the big one; 2 his face, and who is standing behind it; 3 on the floor beside the kick
 def c06_behind(s, n, k, J):
-    h = J_(J, 'pepe', 'Head')
-    return cam(h + V(.98 - .012 * k, -.40, .0), h + V(-.55, .06, .06), 24, 8 - .5 * k)
+    h = J_(J, 'pepe', 'Eye')
+    return cam(h + V(.92 - .012 * k, -.38, .02), h + V(-.55, .10, .04), 23, 8 - .5 * k)
 
 
 def c06_over(s, c, img):
@@ -906,8 +912,8 @@ class c7d(Fast):
     bars, size, subj, after = 1.0, 'MS', 'both', 'c7b'
     look = dict(sun=(155, 32), rim=('ffffff', 60, 6))
     STOP, GO = 14, 34
-    SHEET, HITS = flurry([(3, 't', 'roundR', 'bob', None, None, None, 1.25), (6, 'p', 'airUp', 'hitF', 'RightHand', *head(1), .92), (9, 't', 'kneeR', 'blockX', 'RightLeg', 'RightForeArm', (.08, 0, .02), .62),
-                          (14, 'p', 'jabR', 'jabR', 'RightHand', *head(1, 0, .10), .95, dict(hold=19, face='grit'))], start=('guard', 'jabL', 1.4), end=(43, 'airB', 'airB', 3.4, 'hurt'))
+    SHEET, HITS = flurry([(3, 't', 'roundR', 'bob', None, None, None, 1.25), (6, 'p', 'airUp', 'hitF', 'RightHand', *head(1), .92), (9, 't', 'kneeR', 'blockX', 'RightLeg', 'RightForeArm', (.08, 0, .02), .62, dict(pp=-8)),
+                          (14, 'p', 'jabR', 'jabR', 'RightHand', *head(1, 0, .10), .95, dict(hold=19, face='grit', pp=-8))], start=('guard', 'jabL', 1.4), end=(43, 'airB', 'airB', 3.4, 'hurt'))
     BITS = [(SEEDS.uniform(-1.9, 1.9), SEEDS.uniform(-1.9, 1.9), SEEDS.uniform(.15, 2.3), SEEDS.uniform(.015, .07), SEEDS.uniform(0, 6)) for _ in range(90)]
 
     def round(s, n, k, m):
@@ -1071,8 +1077,8 @@ S['cgb'].ground = sky_ground
 
 
 def cgb_face(s, n, k, J):
-    h, t = J_(J, 'pepe', 'Head'), J_(J, 'troll', 'Head')
-    return cam(h + V(-.10, -.62, .26), t + V(0, 0, .06), 22, 12 * math.sin(k * .3), .2)
+    h, t = J_(J, 'pepe', 'Eye'), J_(J, 'troll', 'Eye')
+    return cam(h + V(-.25, -.62, .10), t + V(0, 0, -.04), 22, 12 * math.sin(k * .3), .2)
 
 
 def cgb_over(s, c, img):
@@ -1092,8 +1098,8 @@ add('cgb', cgb_over, CUTS=[(0, _run([(0, (.7, -2.6, .1), (.05, 0, 1.10), 24, -14
 
 # the last one: 1 beside it; 2 what it does to a grin; 3 where he goes
 def cge_face(s, n, k, J):
-    t = J_(J, 'troll', 'Head')
-    return cam(t + V(-.30 + .01 * k, -.98 + .012 * k, .10), t + V(.02, 0, .10), 27, 14 - 1.4 * k, .12)
+    t = J_(J, 'troll', 'Eye')
+    return cam(t + V(-.42 + .01 * k, -.92 + .012 * k, .06), t + V(.06, 0, .0), 27, 14 - 1.4 * k, .12)
 
 
 def cge_over(s, c, img):

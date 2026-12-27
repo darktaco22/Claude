@@ -14,7 +14,7 @@ import cut  # noqa: E402
 import script  # noqa: E402
 from sound import bell, boom, charge, env, filt, hit, jab, noise, slidewhistle, sweep, ting, tone, verb, whoosh, zap  # noqa: E402
 SR, BAR, T0 = 48000, core.BAR, .297
-VG = 1.0                                                       # voices over the rest
+VG = 1.25                                                      # voices over the rest
 END = core.load()
 FR = core.fr(END)
 N = int(FR / 24 * SR)
@@ -178,9 +178,9 @@ def effects():
     put(wind(dur('b08')), 'b08', 0, .2)
     for k, f in enumerate((3, 9, 15, 20, 25, 29)):
         put(slice_(.4), 'b09', f, .40, .5 * (-1) ** k)
-    put(verb(filt(noise(.10), 2000, 8000) * env(int(.1 * SR), .001, .015) + .6 * ting(2600, .1), 1.2, .5), 'b10', 24, .45)     # the hilt clicks
+    put(verb(filt(noise(.10), 2000, 8000) * env(int(.1 * SR), .001, .015) + .6 * ting(2600, .1), 1.2, .5), 'b10', 28, .5)     # the hilt clicks
     for k in range(6):
-        put(paper(.9), 'b10', 26 + 2 * k, .18, .3 * (-1) ** k)
+        put(paper(.9), 'b10', 30 + 2 * k, .20, .3 * (-1) ** k)
     put(filt(noise(dur('b11')), 1800, 7000), 'b11', 0, .16), put(whoosh(1.2, 300, 3800, .4), 'b11', 2, .35)
     for k in range(4):
         put(hit(.8, .3), 'b11', 9 + 9 * k, .45, .3 * (-1) ** k, dk=.2)
@@ -190,7 +190,10 @@ def effects():
     put(big_(1.5, .9), 'b13', 22, .95, dk=.6), put(crash(), 'b13', 23, .35)
     for k in range(3):
         put(hit(.9), 'b14', 3 * k, .42, .4 * (k - 1)), put(slice_(.3), 'b14', 3 * k, .2, .4 * (k - 1))
-    put(whoosh(1.6, 200, 1800, .5), 'b15', 4, .28), put(steps(dur('b15'), 8, 50, 500, 2), 'b15', 0, .18)
+    put(steps(dur('b15'), 8, 50, 500, 2), 'b15', 0, .18)
+    for k in range(6):                                         # six faces, six slams
+        put(whoosh(.16, 500, 5200, .9), 'b15', 5 * k + 1, .34, .35 * (-1) ** k, peak=.9), put(verb(hit(.9 + .1 * k, .3), .9, .3), 'b15', 5 * k, .50 + .05 * k, .2 * (-1) ** k, dk=.15)
+    put(big_(1.6, .9), 'b15', 30, .9, dk=.4), put(whoosh(.9, 240, 5600, .3), 'b15', 30, .55), put(crash(.8), 'b15', 31, .28)
     put(wind(dur('b16', 'b17')), 'b16', 0, .22, bus=amb)
     put(whoosh(.6, 200, 3800, .4), 'b17', 32, .55, dk=.3), put(crash(.7), 'b17', 33, .3)
     # C
@@ -297,6 +300,27 @@ def smack(i=0, w=1.0):
     return (1.0 * sweep(.22, (190, 230, 165, 210)[i % 4] * w, 55, .35) * env(n, .001, .045) + .9 * filt(noise(.22), 500, (5200, 7400, 4300, 6500)[i % 4]) * env(n, .0008, .016))
 
 
+def strike(u, s, t, p, g, i=0):
+    """One hero's blow, in their own voice."""
+    d = .22 if g > .5 else 0
+    put(whoosh(.15, 700, 5000, .9), s, t, g * .4, p, peak=.9)
+    if u == 'bonk':
+        put(verb(sweep(.3, 900, 340, .5) * env(int(.3 * SR), .001, .07) + hit(1.2, .3), 1, .25), s, t, g, p, dk=d)
+    elif u in ('swordcat', 'toshi', 'michi', 'floki'):
+        put(slice_(.35), s, t, g * .75, p, dk=d), put(smack(i, 1.1), s, t, g * .5, p)
+    elif u == 'popcat':
+        put(pop_(), s, t, g * .9, p), put(verb(hit(.9, .35), .9, .3), s, t, g * .7, p, dk=d)
+    elif u == 'thisisfine':
+        put(fire_(.7), s, t - 3, g * .6, p), put(smack(i, .8), s, t, g * .7, p, dk=d)
+    elif u == 'pudgy':
+        put(ting(2900 + 200 * (i % 3), .8), s, t, g * .22, p), put(hit(.9, .3), s, t, g * .8, p, dk=d), put(crash(.4), s, t + 1, g * .25, p)
+    elif u in ('moodeng', 'slerf', 'goat', 'cate'):
+        put(verb(hit(1.6, .6), 1.2, .3), s, t, g, p, dk=d), put(boom(1.0, 1.1), s, t, g * .5, p)
+    else:
+        put(smack(i, .9), s, t, g, p, dk=d), put(boom(.6, 1.2), s, t, g * .3, p)
+    put(paper(.4), s, t + 2, g * .14, -p)
+
+
 def flurry(s, g=.62, air=.22):
     """Every blow of a reviewed fight, from its own hit table."""
     H = S[s].HITS
@@ -364,12 +388,30 @@ def fights():
     for i, (f, w) in enumerate(((3, 1.5), (10, 1.0), (17, .9))):
         put(big_(w, .5), 'bfd', f, .75, .3 * (i - 1), dk=.3), put(whoosh(.2, 300, 3600, .9), 'bfd', f, .35, peak=.9)
     put(slice_(.3), 'bfd', 10, .30)
+    put(whoosh(.3, 300, 4600, .9), 'bff', 6, .5, peak=.9)
+    flurry('bff', .8)
+    # the relays: every blow has its owner's sound, big ones shake the room, and whoever is thrown is heard flying
+    for s_ in ('bg1', 'bg2'):
+        Q = core.make(s_)
+        for i, (t, u, main) in enumerate(sorted((q['t'], u, bool(q['main'])) for u, K in Q.BEATS.items() for q in K if q['who'] != '-')):
+            strike(u, s_, t, float(np.clip(Q.hero(u, t)[0][0] / 9, -.7, .7)), (.86 if main else .30), i)
+        for by in Q.PASS.values():
+            for (t0, _), (t1, _) in zip(by['by'], by['by'][1:]):
+                if t1 - t0 > 5:
+                    put(whoosh((t1 - t0) / 24, 500, 3400, .7), s_, t0, .30, .4 * (-1) ** t0, peak=None)
+        for t in Q.IMPACT:
+            put(boom(.8, 1.3), s_, t if isinstance(t, (int, float)) else t[0], .40, dk=.25)
+        put(steps(dur(s_), 11, 60, 600, 2), s_, 0, .20)
+    put(charge(1.0, 90, 1200), 'bg2', 146, .5), put(zap(.5), 'bg2', 160, .16)
+    put(verb(hit(2.0, 1.3), 1.8, .45), 'bg2', 170, 1.0, dk=.8), put(boom(2.8, 1.4), 'bg2', 171, .8), put(crash(1.8), 'bg2', 172, .4), put(whoosh(1.4, 5200, 240, .1), 'bg2', 172, .5)
     for i in range(6):
-        for j, t in enumerate(S['bfe'].T(S['bfe'], i)):
-            put(smack(i + j, .9 + .05 * i), 'bfe', t, .52, .5 * np.sin(i + j), dk=.12), put(whoosh(.12, 900, 5000, .85), 'bfe', t, .16, -.5 * np.sin(i + j), peak=.9)
-    put(whoosh(1.7, 200, 1900, .5), 'bfe', 0, .30)
-    for j in range(3):
-        put(big_(1.1, .6), 'bfe', 3 + 14 * j, .5, dk=.25)
+        put(paper(1.2), 'bg2', 180 + 6 * i, .13, .6 * np.sin(2.3 * i))
+    # the cross counter
+    flurry('c7d', .74)
+    put(verb(hit(1.9, .9), 1.8, .45), 'c7d', 14, .95, dk=.5), put(verb(ting(1200, 1.4), 2.0, .6), 'c7d', 15, .22)
+    for f in (18, 27):
+        put(sweep(.5, 55, 38) * env(int(.5 * SR), .004, .11), 'c7d', f, .42)
+    put(whoosh(.8, 240, 2400, .95), 'c7d', 15, .35, peak=None), put(verb(hit(1.9, 1.1), 1.6, .4), 'c7d', 34, 1.0, dk=.6), put(boom(2.0, 1.3), 'c7d', 34, .6), put(crash(1.0), 'c7d', 35, .4)
 
     # the finale
     def shatter(s, f, g=.6, p=0.0, i=0):
@@ -463,24 +505,36 @@ def voices():
     return out, d
 
 
+def job(f):
+    globals()[f]()
+    return fx.astype(np.float32), amb.astype(np.float32), duck.astype(np.float32)
+
+
 def rms(x):
     return 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)
 
 
 if __name__ == '__main__':
     score, stems, full, dst = sys.argv[1:]
-    effects()
-    fights()
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing as mp
+    with ProcessPoolExecutor(3, mp_context=mp.get_context('fork')) as ex:       # side by side: half the wait
+        jobs, vj = [ex.submit(job, f) for f in ('effects', 'fights')], ex.submit(voices)
+        for j in jobs:
+            q = j.result()
+            fx += q[0]
+            amb += q[1]
+            duck = np.maximum(duck, q[2])
+        vo, vd = vj.result()
     sc = read(score)
     sc = np.pad(sc, ((0, max(0, N - len(sc))), (0, 0)))[:N]
     sg = song(stems, full)
-    vo, vd = voices()
     bars = np.arange(N) / SR / BAR
     M = cut.M
     # the plan of the music's loudness (dB rms), scene by scene: quiet scenes sit back, fights drive, nothing ever drops out
     T = [(0, -28), (11.5, -28), (13, -25), (15, -22), (21.5, -20), (22, -18), (29.5, -18), (30, -19.5), (46, -19), (46.6, -23), (52, -22), (52.4, -19), (57.7, -20), (58.2, -26), (60.4, -25), (61, -19), (64.2, -18.5), (65, -23), (66.7, -21),
          (72.0, -18.5), (72.6, -25), (73.2, -20), (74.8, -26), (75.4, -28), (82.2, -27), (82.6, -21), (87.9, -20.5), (88.4, -27.5), (92.4, -26.5), (93.2, -21), (96.8, -19.5), (106.7, -19), (107.2, -23), (110, -18.5), (112.6, -18.5), (114.3, -18.5), (114.7, -23.5), (115.4, -19), (117.4, -21),
-         (118.2, -26.5), (125.4, -26.5), (126.2, -18), (133.3, -18.5), (134.2, -27), (138, -25)]
+         (118.2, -26.5), (125.4, -26.5), (126.2, -18), (133.3, -18.5), (135.4, -27), (138, -25)]
     tg = np.interp(bars, [M(k) for k, _ in T], [v for _, v in T])
     lvl = lambda x, db: x * 10 ** (db / 20)
     sc = ride(sc, tg, 1.1, 14, 14)
@@ -498,6 +552,15 @@ if __name__ == '__main__':
     am = ride(amb * .55, -40, 1.5, 6, 20)
     f = dip(fb * (10 ** (-1.5 * vd / 20))[:, None], vd, 4.0) + am
     vo = ride(vo, -15.5, .5, 12, 12, -40) if False else vo
+    up = np.zeros(N)                                           # shouts in the thick of it: that line alone goes up until it stands 4 dB clear (5 dB at most); the battle is not turned down for it
+    for l in script.LINES:
+        a = int((S[l[1]].f0 / 24 + l[2]) * SR)
+        z = min(N, a + int(1.0 * SR))
+        d_ = rms(vo[a:z] * VG) - rms((mus + f)[a:z])
+        if d_ < 4:
+            z = min(N, a + int(sf.info(f"{os.environ.get('EP', '/root/ep1')}/vo/{l[0]}.wav").duration * SR))
+            up[max(0, a - int(.05 * SR)):z] = min(5, 4 - d_)
+    vo = vo * (10 ** (slow(up, .08) / 20))[:, None]
     mix = mus + f + vo * VG
     mix = sosfiltfilt(butter(2, 28, 'highpass', fs=SR, output='sos'), mix, axis=0)
     mix = np.tanh(mix * 1.05) / 1.05

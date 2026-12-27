@@ -362,18 +362,60 @@ for p in ('Bb1', 'F2', 'Bb2'):
     tba.n(t_, .8, p, 124)
 mel(vio, t_, 'F5:1 Bb5:1 Db6:4', 116), cym(t_, 127), drumz(t_, .7, 'X..xX.x.XXXX', 124)
 
-a = NB['bfa']                                                  # ---- the street: second half of the tune, brass on every blow
-ost(stac, a, 4, LOOP, 60, 100, (0, 1, 2, 3, 2, 1, 2, 3, 0, 2, 3, 2, 1, 2, 3, 2), .5)
-bass(tba, a, 4, LOOP, 34, 96, .5, (0, 0, 12, 0))
-drumz(a, 4, 'XxxXxxXxXxxXxxXX', 114)
-mel(horn, a, TUNE2, 112), mel(vio, a, TUNE2, 106, 12)
-pad(chr_, a + 2, 2, LOOP[4:], 60, 96)
+a = NB['bfa']                                                  # ---- the street, 14 bars: tune, climb, the joke, then major until Pepe's blast
+ost(stac, a, 8, LOOP, 60, 100, (0, 1, 2, 3, 2, 1, 2, 3, 0, 2, 3, 2, 1, 2, 3, 2), .5)
+bass(tba, a, 8, LOOP, 34, 96, .5, (0, 0, 12, 0))
+drumz(a, 8, 'XxxXxxXxXxxXxxXX', 112)
+mel(horn, a, 'F4:2 Bb4:2 C5:2 Db5:2  F5:3 Eb5:1 Db5:4  Eb5:2 Db5:2 C5:2 A4:2', 112), mel(vio, a, 'F4:2 Bb4:2 C5:2 Db5:2  F5:3 Eb5:1 Db5:4  Eb5:2 Db5:2 C5:2 A4:2', 106, 12)
+pad(chr_, a + 2, 1, LOOP[4:], 60, 96)
 for i, q in enumerate(core.SHOTS['bfa'].ROW):
     brs.n(NF('bfa', q[2]), .09, ('F4', 'Bb4', 'Db5')[i % 3], 112)
 mel(koto, NB['bfc'], 'Bb4:.5 Db5:.5 F5:.5 Bb5:.5 F5:.5 Gb5:.5 F5:.5 Db5:.5', 108)
-for q in ('bfa', 'bfb', 'bfe'):
+g = NB['bg1']                                                  # first relay: the tune passes from horn to brass to strings, as the targets pass from hand to hand
+mel(horn, g, 'F4:2 Bb4:2 C5:2 Db5:2', 116), mel(brs, g + 1, 'Db5:3 C5:1 Bb4:4', 108), mel(vio, g + 2, 'Gb5:2 Bb5:2 Eb6:2 Db6:2', 112), mel(horn, g + 3, 'Eb5:2 Db5:2 C5:4', 116)
+mel(koto, g + 2, 'Gb4:.5 Bb4:.5 Db5:.5 Eb5:.5 Gb5:.5 Eb5:.5 Db5:.5 Bb4:.5 Ab4:.5 C5:.5 Eb5:.5 F5:.5 Ab5:.5 F5:.5 Eb5:.5 C5:.5', 100)
+for tr in (horn, brs):
+    mel(tr, g + 4, 'F4:1 A4:1 C5:1 Db5:1 C5:1 Db5:1 F5:2', 114)
+ost(stac, g + 4, 1, ['F'], 62, 108, (0, 1, 2, 3, 1, 2, 3, 4), .5)
+mel(vio, g + 4, 'F5:1 A5:1 C6:1 Db6:1 C6:1 Db6:1 F6:2', 110)
+pad(chr_, g, 5, LOOP, 60, 98)
+g = NB['bff']                                                  # Pepe is the ball
+mel(fag, g, 'Bb2:1 E3:1 F3:1 -:1', 100)
+drumz(g, 1, 'X...X...X.X.XXXX', 112)
+swell(g + .4, .6, 118)
+g = NB['bg2']                                                  # second relay, up on the roofs: major
+UPR = ['Db', 'Db', 'Ab', 'Ab', 'Bbm', 'Bbm', 'Gb', 'Gb']
+hit_ = NF('bg2', 170) - g
+ost(stac, g, hit_ - .1, UPR, 62, 108, (0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 2, 3), .5)
+bass(tba, g, hit_ - .1, UPR, 36, 106, .5, (0, 0, 0, 0))
+drumz(g, hit_ - .1, 'XxXxXxxXXxXxXxXX', 118)
+mel(horn, g, 'Ab4:2 Db5:2 Eb5:2 F5:2  Eb5:3 C5:1 Ab4:4  Db5:2 F5:2 Bb5:2 Ab5:2', 118), mel(vio, g, 'Ab4:2 Db5:2 Eb5:2 F5:2  Eb5:3 C5:1 Ab4:4  Db5:2 F5:2 Bb5:2 Ab5:2', 114, 12)
+pad(chr_, g, hit_, UPR, 60, 106), pad(brs, g + 2, hit_ - 2.1, UPR[4:], 53, 88)
+swell(g + 3, hit_ - 3, 124)
+for i in range(6):                                             # five thrown at once: a run up to the blow
+    brs.n(g + 3 + i / 8, .1, ('Gb4', 'Bb4', 'Db5', 'Eb5', 'Gb5', 'Ab5')[i], 112)
+for tr, ps in ((brs, ('Ab3', 'Db4', 'F4', 'Ab4')), (horn, ('F4', 'Ab4', 'Db5')), (tba, ('Db2', 'Ab2')), (chr_, ('Db5', 'F5', 'Ab5'))):
+    for p in ps:
+        tr.n(g + hit_, .95, p, 122)
+timp.n(g + hit_, .5, 'Db2', 126)
+mel(vio, g + hit_ + .12, 'Ab5:1 Db6:2 F6:4', 112)
+ost(harp, g + hit_ + .1, 5 - hit_ - .1, ['Db'], 60, 88, (4, 3, 2, 1, 5, 4, 3, 2))
+for s_ in ('bg1', 'bg2'):                                      # brass on the big ones
+    for q in sorted((q['t'], u) for u, K in core.SHOTS[s_].BEATS.items() for q in K if q['main'] and q['t'] < 165):
+        c_ = chord((LOOP if s_ == 'bg1' else UPR)[int((NF(s_, q[0]) - NB[s_]) * 2) % 8])
+        for k, p in enumerate(c_[:3]):
+            brs.n(NF(s_, q[0]), .09, 58 + (p - 58) % 12 + (12 if k == 2 else 0), 114)
+for q in ('bfa', 'bfb', 'bg1', 'bg2'):
     cym(NB[q], 108)
-swell(NB['bfe'] + .4, .6, 118)
+cym(g + hit_, 126)
+a = NB['c7d']                                                  # time stops: one chord held in the air, a slow bell, and then everything lands
+for p in ('Bb4', 'E5', 'F5', 'A5'):
+    strT.n(a + .30, .48, p, 92)
+bell_.n(NF('c7d', 15), .5, 'Bb3', 84), bell_.n(NF('c7d', 25), .4, 'E4', 74)
+roll(timp, NF('c7d', 24), (34 - 24) / 24 / BAR, 'F2', 20, 118)
+for tr, o in ((trb, 0), (tba, -12), (horn, 7)):
+    tr.n(NF('c7d', 34), .2, note('Bb2') + o, 122)
+drumz(a, .31, 'XxXxX', 112)
 
 a = NB['f9a']                                                  # ---- up the tower: the charge again, an octave higher and with the choir
 ost(stac, a, 4, LOOP, 62, 106, (0, 1, 2, 3, 2, 1, 2, 3, 0, 1, 2, 3, 2, 3, 2, 3), .5)
@@ -542,10 +584,10 @@ bed(72.2, 1.05, ['Bbm'], 58), strT.n(72.2, 1.1, 'F5', 52), strT.n(72.2, 1.1, 'Bb
 bed(73.25, 1.75, ['Bbm'], 66), bed(82.4, 2.3, ['Bbm', 'E'], 74), bed(84.7, 3.4, GI, 74)
 bed(96.0, 1.0, ['F'], 74), bed(b1, 9.75, LOOP, 78), bed(106.75, 3.25, UPP, 64), bed(110, 2.6, GOD, 78), bed(112.6, 1.85, ['Gb', 'Gb', 'Ab', 'Ab'], 78)
 bed(114.4, 1.05, ['Ab'], 62), strT.n(114.4, 1.03, 'Eb5', 50), strT.n(114.4, 1.03, 'Ab5', 54)     # f20: the line on the chart
-bed(133.3, 3.9, ['Bbm'], 50)
+bed(78.6, 4.0, ['Bbm', 'Gb', 'Gb', 'Ab'], 58), bed(130.8, 6.6, ['Bbm'], 60)
 NEW[0] = True
 bed(NB['c04'], .75, D_, 74), bed(NB['c05'], 3.5, D_, 76), bed(NB['c7a'] - .8, .8, ['F'], 70), bed(NB['c7a'], 2.8, LOOP, 78), bed(NB['c08'], NB['c9a'] - NB['c08'], ['Bbm', 'E'], 62), bed(NB['c9a'], 1.1, ['Bbm', 'E'], 76)
-bed(NB['cga'], 2.5, UPW, 78), bed(NB['cgd'], .5, ['Ab'], 70), bed(NB['cge'], 1.0, ['Bbm'], 78), bed(NB['bfa'], 4, LOOP, 78), bed(NB['f9a'], 4, LOOP, 78)
+bed(NB['cga'], 2.5, UPW, 78), bed(NB['cgd'], .5, ['Ab'], 70), bed(NB['cge'], 1.0, ['Bbm'], 78), bed(NB['bfa'], 8, LOOP, 78), bed(NB['bff'], 1, ['Bbm', 'F'], 70), bed(NB['bg2'], 5, UPR, 78), bed(NB['c7d'], 1.0, ['Bbm', 'F'], 72), bed(NB['f9a'], 4, LOOP, 78)
 NEW[0] = False
 
 if __name__ == '__main__':

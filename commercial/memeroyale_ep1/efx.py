@@ -266,12 +266,12 @@ def cracks3d(c, L, p, r, u, seed=0, n=9, hot=None):
             nx, ny = -math.sin(a) * w, math.cos(a) * w
             for q, sg in ((up, 1), (dn, -1)):
                 P = (x + nx * sg, y + ny * sg, .01)
-                if c.cam.z(P) < .25:
+                if c.cam.z(P) < .7:                              # a crack at the lens turns into a black rag
                     break
                 q.append(c.cam(P))
         if len(up) > 1 and len(dn) > 1:
             pg = up + dn[::-1]
-            L.c.drawPath(E.poly(pg), E.stroke(hot or 'e8b0b8', 5, .8))
+            L.c.drawPath(E.poly(pg), E.stroke(hot or 'e8b0b8', min(5, .02 * c.cam.scale(p) if c.cam.z(p) > .5 else 5), .8))
             L.c.drawPath(E.poly(pg), E.fill('1c0c20'))
 
 

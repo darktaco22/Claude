@@ -105,6 +105,8 @@ def one(uid):
     i = distance_transform_edt(ok2 == 0, return_distances=False, return_indices=True)
     cls = cls[i[0], i[1]]
     cv2.imwrite(f'{EP}/tex/{uid}_flat.png', (pal[cls][:, :, ::-1] * 255).astype(np.uint8))
+    import eyes3
+    eyes3.eyes(uid)
     return uid
 
 
