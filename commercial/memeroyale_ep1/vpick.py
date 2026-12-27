@@ -17,11 +17,12 @@ SC = json.load(open(EP + '/vq/score.json'))
 core.load()
 #        semitones, treatment
 FX = dict(NARR=(-1, 'highpass=f=65,equalizer=f=180:t=q:w=1:g=2,aecho=0.8:0.5:45|80:0.08|0.05'), GIGA=(-1, 'highpass=f=50,equalizer=f=130:t=q:w=1:g=4,equalizer=f=3000:t=q:w=1:g=2'),
-          WHALE=(None, 'highpass=f=30,equalizer=f=90:t=q:w=1:g=6,asoftclip=type=tanh:threshold=0.6,aecho=0.8:0.7:90|190|330:0.30|0.20|0.14'), CROWD=(0, 'aecho=0.8:0.6:18|31|47:0.5|0.4|0.3'))
+          WHALE=(-4, 'highpass=f=35,equalizer=f=90:t=q:w=1:g=6,equalizer=f=2600:t=q:w=.8:g=4,treble=g=4:f=5000,asoftclip=type=tanh:threshold=0.8,aecho=0.9:0.6:110|230:0.12|0.07'),
+          CROWD=(0, 'aecho=0.8:0.6:18|31|47:0.5|0.4|0.3'))
 PLAIN = (0, 'highpass=f=85,equalizer=f=3200:t=q:w=1:g=2')
-LOW = 74.0                                                     # Hz: where the Whale's voice is put
-PICK = dict(n1=1, a1=1, y7=1, p4=2, t3=0, x1=0, w2=1, w1=5, w3=7, w4=5, p5=5, p9=6, y1=6)                                                      # id: take
-CUT = dict(w1=(0, .95), w3=(0, 1.0), p5=(0, 1.0), p9=(2.15, 3.45), y1=(0, 1.35))                                                       # id: (from, to) seconds inside the take: one word out of several
+PICK = dict(n1=1, a1=1, y7=1, p4=2, t3=0, x1=0, w2=1, w1=1, w3=7, w4=5, p5=5, p9=6, y1=6)                                                      # id: take
+CUT = dict(w1=(0, 1.15), w3=(0, 1.0), w4=(0, 1.02), p5=(0, 1.0), p9=(2.15, 3.45), y1=(0, 1.35))                                                       # id: (from, to) seconds inside the take: one word out of several
+FROM = dict(w1='w2')                                          # the first word of another line said it best
 MAXLEN = dict(n1=5.9, a1=2.15, a3=2.75, k1=2.0, t3=1.85, w2=2.6, p7=1.55, y5=3.1, y2=2.70, y8=1.80, y3=.85, y7=1.75, y1=1.0, y9=.5, g3=.70, p8=.95, w4=1.35, p9=1.30, w1=1.6, p5=1.0, w3=1.15, y4=.88, a2=2.4, y6=1.2, t2=2.15)
 
 
@@ -36,7 +37,7 @@ def feat(x, sr):
 
 
 def load(i, k):
-    x, sr = sf.read(f'{EP}/vq/{i}_{k}.wav')
+    x, sr = sf.read(f'{EP}/vq/{FROM.get(i, i)}_{k}.wav')
     x = x if x.ndim == 1 else x.mean(1)
     if i in CUT:
         x = x[int(CUT[i][0] * sr):int(CUT[i][1] * sr)]
@@ -112,10 +113,6 @@ if __name__ == '__main__':
             continue
         x, sr = load(i, best[i])
         st, af = FX.get(who, PLAIN)
-        if st is None:
-            f0 = SC.get(f'{i}_{best[i]}', {}).get('f0') or 110
-            f0 = f0 if f0 < 260 else f0 / 4 if f0 > 420 else f0 / 2           # the tracker hears overtones of a growl
-            st = float(np.clip(12 * np.log2(LOW / f0), -8, 0))
         r = 2 ** (st / 12)
         d = len(x) / sr
         m = MAXLEN.get(i)
@@ -126,7 +123,9 @@ if __name__ == '__main__':
             x[-z:] *= np.linspace(1, 0, z)
         q = f'{EP}/vo/{i}.raw.wav'
         sf.write(q, x / (np.abs(x).max() + 1e-9) * .8, sr)
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f'asetrate={int(sr * r)},aresample=48000,atempo={tempo / r:.4f},{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{EP}/vo/{i}.wav'], check=True)
+        if who == 'WHALE':                                     # the giant: the words stay clear (pitching them far down turned "Sell" into "So"), the size comes from an octave under them
+            af = f'asplit[a][b];[b]asetrate=24000,aresample=48000,atempo=2,lowpass=f=420,volume=1.5[c];[a][c]amix=inputs=2:normalize=0,{af}'
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-filter_complex', f'asetrate={int(sr * r)},aresample=48000,atempo={tempo / r:.4f},{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{EP}/vo/{i}.wav'], check=True)
         os.remove(q)
         x, _ = sf.read(f'{EP}/vo/{i}.wav')
         e = [float(np.sqrt(np.mean(x[a:a + 2000] ** 2))) for a in range(0, len(x), 2000)]

@@ -31,7 +31,8 @@ Tracked background job, 3385 drawings, about 3 hours on 4 cores with two Blender
 Quick look: `ACTS=act_c ./still.sh OUT.jpg 4 3 c05,c06`. Frames of finished clips: `sheet.py OUT.jpg 6 12 f12` (`RUN=start,step` for consecutive ones).
 
 Run `python3 preflight.py` before any long render. After an effects-only edit: `FORCE=1 python3 clips.py SHOT`, then `finish.sh`.
-Status 2026-12-26: rendered, all 119 shots reviewed, flash check under the limit, delivered as `MemeRoyale_Ep1_The_Red_Candle.mp4`.
+Status 2026-12-27: second cut finished as `MemeRoyale_Ep1_The_Red_Candle_v2.mp4` (6,831 frames, -14 LUFS, worst flash second under 11 %).
+First cut, 2026-12-26: rendered, all 119 shots reviewed, flash check under the limit, delivered as `MemeRoyale_Ep1_The_Red_Candle.mp4`.
 
 ## Fights
 The duels (c05, c5b, c06, c7b, c7c, c9a, cgb, cge, c15, c16, bfb) are hand-posed (`poses.py`) and goes through the 3-pass review after ANY pose change:

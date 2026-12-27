@@ -596,3 +596,5 @@ See `README.md` in this folder: camera shake, Poly Haven loader, scatter, fire s
 - **Fast fights strobe by nature.** 12 of the 21 new shots broke the flash limit (worst 50 % of the picture). First fix the drawing: arms of a barrage stay in lanes and
   pump over 8 frames, speed lines hold for fours, the fan hangs on the average place of the body. Then `eguard.py` softens only the highlights that still flicker.
   Never lift shadows to remove a flicker: it looks like fog.
+- **Giant voices: shift the voice 4 semitones at most and add an octave-down layer under 420 Hz.** Pitched down 8 with a long echo, whisper heard "Sell" as "So" and
+  "Again" as "Okay". Transcribe every treated line again, not only the raw takes.
