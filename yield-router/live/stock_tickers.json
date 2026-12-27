@@ -223,6 +223,10 @@
 "cisco systems",
 0
 ],
+"CVS": [
+"cvs health",
+0
+],
 "CVX": [
 "chevron",
 0
@@ -265,6 +269,10 @@
 ],
 "ET": [
 "energy transfer lp",
+0
+],
+"ETN": [
+"eaton",
 0
 ],
 "EVGO": [
@@ -685,6 +693,10 @@
 ],
 "SNDK": [
 "sandisk",
+0
+],
+"SNOW": [
+"snowflake",
 0
 ],
 "SOFI": [
