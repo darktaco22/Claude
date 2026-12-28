@@ -1037,16 +1037,6 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 'JellyJelly / Help Somebody wave': (re.compile(r'\bjelly\s*jelly\b|\bhelp[\s-]*somebody\b|@iqramband\b|\bjelly\s*(?:terminal|coins?|accounts?)\b', re.I),
                  "Coins around JellyJelly, the app of Venmo co-founder Iqram Magdon-Ismail (@iqramband), and its 'Help Somebody' campaign that gives kids "
                  'their first stock portfolios (Help Somebody, JellyTerminal, Jelly Accounts, Wobbles)'),
-                # cycle 12-25 21:33: 'snowball' coins, which feed their own creator fees back into the coin (bots that buy, burn or lock it). In a day
-                # neuronball, JellyBall +426%, lock +1,879%, PULLEY +512%, Staking Protocol and Ladder (+1,269% 12-23) were logged missed while ZECBall,
-                # nousball and XMasBall ran under other topics. Only the mechanism's own phrases count: bare 'snowball' took Club Penguin 2 (snowball
-                # fights) and Snowball The Squirrel.
-                'Snowball coins wave': (re.compile(r'\b(?:neuron|nous|jelly|zec|xmas)\s?ball\b|\bsnowball\s+(?:engine|technology|made\s+of|launchpad|mechanism)\b|'
-                                                   r'\bgravitational\s+snowball\b|\bcreator\s+fees?\s+(?:buy|roll)\b|\bbuys?\s+(?:it|itself|the\s+coin)\s+back\s+and\s+burns?\b|'
-                                                   r'\b(?:paid\s+for\s+by|using\s+only|funded\s+by)\s+(?:its\s+own\s+)?creator\s+fees?\b|'
-                                                   r'\bbuys?\s+(?:the|every)\s+(?:dip|step\s+down)\b[^|]{0,30}\bburns?\b', re.I),
-                 'Snowball coins: the coin\'s own creator fees roll back into it, a bot buying, burning or locking the coin as it trades '
-                 '(neuronball, nousball, JellyBall, ZECBall, Pulley, Ladder, lock)'),
                 # review 12-26 01:29: Bonkit, a new launchpad in the Bonk family (its page title is '<coin> | bonkit'): Bonk Bat +2,251% to $175k
                 # (18:50, 21:05, 23:13), Stupid Inu +1,043% (22:32) and TONIC +692% (23:02) were all logged missed. Of 941 profiles and 4,215 missed
                 # coins only these three carry the word.
@@ -1096,8 +1086,16 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # cycle 12-27 21:33: SatRush (a Solana game that mines Bitcoin, coin RUSH) asked for 'something new and unique paired to' RUSH, and coins
                 # paired with it ran within 5 hours: minecat +6,566% (16:15, the biggest miss of the day), SATOSHIBA, The Rush Whale +552%, a second
                 # minecat +1,168%, Catoshi Rush, Rushpad. Of 670 profiles only these 6 match and all 6 ran. 'Rush' alone never counts (gold rush).
-                'SatRush mining wave': (re.compile(r'\bsat[\s_]?rush|\brush[\s-]+paired\b|\bpaired\s+with\s+\$?rush\b', re.I),
-                 "Coins paired with RUSH or built around SatRush, the Solana game that mines Bitcoin (minecat, Satoshiba, The Rush Whale, Catoshi Rush, Rushpad)")}
+                # review 12-28 01:24: a third minecat (+1,081%, 23:03) had no site or post, so the name counts too.
+                'SatRush mining wave': (re.compile(r'\bsat[\s_]?rush|\brush[\s-]+paired\b|\bpaired\s+with\s+\$?rush\b|\bminecat\b', re.I),
+                 "Coins paired with RUSH or built around SatRush, the Solana game that mines Bitcoin (minecat, Satoshiba, The Rush Whale, Catoshi Rush, Rushpad)"),
+                # review 12-28 01:24: coins on the streamer Clavicular and looksmaxing come back in bursts, each time missed: 12-06 (The Market Mover,
+                # Quanticular, Testicular), 12-09 (six coins), 12-19 (Clavicular Coin x4, to +2,478%), and 12-28 from 00:25: LOOKSMAX $616k, Involuntary
+                # Celibate, Quanticular x2 (+1,339%), Looksmaxing King $458k, minutes after a post of the streamer with 745,000 views. 16 of 2,890 missed
+                # coins match, all members; replay over 25 days: 10 of their 27 runs would have had the topic. 'mog' and 'maxxing' alone do not count.
+                'Looksmaxing / Clavicular wave': (re.compile(r'\blooks[\s-]?max|\bclavicular\b|\bquanticular\b|\bincels?\b|\binvoluntary\s+celibate', re.I),
+                 'Coins about looksmaxing and the streamer Clavicular (@clavicular), his posts and his jokes (Looksmax, Clavicular Coin, Quanticular, '
+                 'The Market Mover, Testicular, Involuntary Celibate)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

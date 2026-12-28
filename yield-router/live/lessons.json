@@ -1,5 +1,5 @@
 {
- "updated": 1798334675,
+ "updated": 1798421086,
  "buckets": {
   "spike|story": {
    "n": 43,
@@ -20,39 +20,39 @@
    "verdict": "learning"
   },
   "fading|story": {
-   "n": 83,
-   "avg": 0.008,
-   "won": 0.4,
+   "n": 86,
+   "avg": 0.0073,
+   "won": 0.38,
    "pools": 11,
-   "days": 21,
-   "usd": 460.66,
+   "days": 22,
+   "usd": 421.67,
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 63,
-   "avg": 0.0018,
-   "won": 0.51,
+   "n": 64,
+   "avg": 0.0016,
+   "won": 0.5,
    "pools": 14,
-   "days": 21,
-   "usd": 75.97,
+   "days": 22,
+   "usd": 72.88,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 47,
-   "avg": -0.0013,
-   "won": 0.32,
-   "pools": 13,
-   "days": 16,
-   "usd": -111.01,
+   "n": 49,
+   "avg": -0.0012,
+   "won": 0.33,
+   "pools": 14,
+   "days": 17,
+   "usd": -104.47,
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 59,
+   "n": 61,
    "avg": 0.0011,
-   "won": 0.37,
-   "pools": 17,
-   "days": 20,
-   "usd": 120.87,
+   "won": 0.39,
+   "pools": 18,
+   "days": 21,
+   "usd": 122.48,
    "verdict": "learning"
   }
  },
@@ -63,16 +63,16 @@
     "avg": 0.0009
    },
    "LP (unhedged)": {
-    "n": 29,
-    "avg": 0.0007
+    "n": 30,
+    "avg": 0.0005
    },
    "ready": true,
    "best": "LP + SOL short"
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 93,
-    "avg": 0.0098
+    "n": 94,
+    "avg": 0.0096
    },
    "LP + SOL short": {
     "n": 3,
@@ -83,8 +83,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 37,
-    "avg": -0.006
+    "n": 40,
+    "avg": -0.0066
    },
    "LP + SOL short": {
     "n": 1,
@@ -167,8 +167,12 @@
   },
   "cbBTC": {
    "LP (unhedged)": {
-    "n": 5,
-    "avg": 0.0017
+    "n": 6,
+    "avg": 0.0025
+   },
+   "LP + SOL short": {
+    "n": 2,
+    "avg": 0.0015
    },
    "ready": false,
    "best": null
@@ -216,9 +220,9 @@
    "avg": -0.0024
   },
   ">8h": {
-   "n": 192,
-   "avg": 0.0071
+   "n": 200,
+   "avg": 0.0066
   }
  },
- "decisions": 398
+ "decisions": 406
 }

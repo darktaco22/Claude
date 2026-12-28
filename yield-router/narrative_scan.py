@@ -260,6 +260,7 @@ COMMON |= set('bull bulls bullish bullrun bearish dump dumps dip dips rekt fomo 
 # linked 'The White Bullfrog' (+3,078%) as a coin of the day; 11 of 1,517 logged coin names start with 'bull' (Bully, Bullseyes, ...), none
 # about a story. Multi-word topics keep the word in their phrase ('chicago bulls' still matches as a phrase).
 COMMON |= set('reward rewards airdrop airdrops giveaway giveaways presale whitelist referral referrals cashback staking callout callouts'.split())
+COMMON |= set('props happening'.split())   # review 12-28: everyday words from Telegram posts; 'props' took the PUMP coin in the 40-coin test
 # review 12-13 01:24: crypto promo words are no themes either: 'rewards' (#15, google trends + a Telegram post 'anyone can earn Callout
 # Rewards') linked WHAT THE CRAP (a Heartbeat-pad coin) as 'trend watch #10' that 'passes every check' (only the lessons skipped it);
 # 'callouts' was a coin of the day from the junk topic 'while'. Of 1,558 logged coin names only 2 'Callout' coins lose a link (to that one).

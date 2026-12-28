@@ -308,3 +308,11 @@ consistently bring in money." A decision kind earns more money only after severa
   coin books -$14.14, multi farm 5m -$13.83, operator -$11.85, SOL allocator -$1.71.
 - Consistency, 25 days: spread3 19/25 up, carry book 17/25, fast_switch 16/25, unhedged_multi 13/19, unhedged / trend_lp 15/25; losing: operator 13/25, unhedged_park 12/25, short-term 9/21, fast farm 8/23. Days before 12-23 15:00 are overstated.
 - Lesson: the five larger pools without a full hedge lost 7 to 36 times their fees when SOL, ZEC and HYPE slipped. NIO is still the only short-term kind that pays. No kind gets more money.
+
+
+## 2026-12-27 (daily review 12-28, written 01:39)
+- Best closed: trend_lp cbBTC-SOL LP +$8.19 (21h, fees $1.55, the rest price); operator farm cbBTC-SOL LP + SOL short +$1.44 (22.6h, fees $0.65); fast farm the same pool +$0.17. Open: the operator's SOL short (support break) +$17.
+- Worst closed: unhedged ZEC-SOL LP -$18.33 (33h, fees $2.28); unhedged_park the same pool -$14.70; unhedged_multi ZEC-SOL -$5.96 and ANT-SOL -$3.09 (43h). Most of that loss was from 12-26.
+- Books: trend_lp +$7.23, runner book +$6.87, unhedged_multi +$3.05, operator +$2.52, multi farm 5m +$2.29, bad-news shorts +$2.14, short-term +$2.04 (NIO, open at midnight), unhedged +$1.32, trend book +$1.14, hedged books +$0.12 each (lending); down: coin books -$5.97, SOL allocator -$2.54, unhedged_park -$1.07.
+- Consistency, 26 days: spread3 20/26 up, carry book 18/26, fast_switch 17/26, unhedged_multi 14/20, unhedged / trend_lp 16/26; losing: operator 14/26, unhedged_park 12/26, short-term 9/21, fast farm 8/24. Days before 12-23 15:00 are overstated.
+- Lesson: the day profit lock closed the farms' pools before 14:00 with small gains kept, but only after the open ZEC pools had lost 4 to 8 times their fees. Size matters for NIO: the same trade made +1.2% at $47 and -1.8% at $517. No kind gets more money.

@@ -7667,3 +7667,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - fast_replay today on $50 each: story gate +$34.17 (Snape on 'harry potter'), without it +$43.71. One day, no evidence.
 - Segment rules: all four live ones still qualify. Small caps: 'pullback 10%' +0.9% vs our 'buy 20% under the peak' -0.4% (n=718, gap 1.3 points, unchanged). Still inside the noise, not switched.
 - NIO bought 13:37 on SOL -1.0% in 15 min ($47 real, $517 test account), open. Crowd-phase table unchanged.
+
+## 12-28 daily review 01:24 (01:39 written): looksmaxing coins get a group; NIO's size costs the test account
+- Runners 12-27 (UTC day): 103 coins logged missed (140 rows); of 148 runners with a site or post 45 were linked (RushWorld +2,244% and RushInu +1,753% by the SatRush group within two hours of its start). Since 21:30: 26 missed.
+- Fix: 'Looksmaxing / Clavicular wave' (five coins from 00:25 to 01:08, two of them above $450k; earlier bursts on 12-06, 12-09, 12-19). Topic 'viral story: @clavicular' existed at 01:21 but links only coins that quote the post.
+- Dropped: 'Snowball coins wave' (covered by the fee-machine group). JellyJelly group, short-word rule, real-money gate and test account reviewed (CHANGELOG): all kept.
+- Topic quality: 'props' and 'happening' out. Checked and left alone: two-word pieces of one headline ('altman adding', 'adding prepper', 'prepper amenities') take only 0.5% of the first 40 slots over 8.5 days, and no runner was linked on one.
+- Not fixed: Clark (five same-name coins 15:42 to 21:50, the last +862% to $110k), brand copies (BMW, Porsche, NFL), single ideas. Same-name copies stay without a rule (12-21: 3 of 1,903 ran).
+- NIO by size, 9 trades since 12-20: $47 originals sum +17.3%, the test account's $460-580 copies -0.6%, so 2.0 points less a trade.
+- Farm vs the split put to the owner, $650 from 12-23 16:00 to 12-28 00:00: farm +$10.35, split -$4.95 (trend book -1.58%).
+- Tracker: 25 of 25 runs succeeded. No errors in the trader logs or status page. fast_replay today hung on one coin's site (officialcubacoin.com) and was stopped; the 21:33 run's result stands (story gate +$34.17, without +$43.71 on $50 each).
