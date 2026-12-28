@@ -7716,3 +7716,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   data the rule's drops were about a quarter larger, so expect up to $250. A brake at -20% did not help. Chosen: 1.5x, with a cut to 0.5x at -30% (never reached in a test).
 - Hyperliquid's own vault (HLP), weekly values: +19.6% 2023, +79% 2024, +19% 2025, +10.4% 2026, now 7.5% a year against 4.4% lending. The vaults bot checks it.
 - New bots: vaults (HLP, hedged JLP, funding gaps between exchanges, option premium) and growth (new independent price effects, best mix at a drop under 35%).
+
+## 12-28 events bot 02:46 (02:46 written): new listings, delistings, calendar: nothing passes
+- Short coins 1-90 days old below their average price since listing (689 Binance perps, dead ones in, about 780 settings tried): +33% a year in 2020-24, +0.6% in 2025-26 with a
+  39% drop; shorts now pay 13.5% a year in funding. Hyperliquid did the opposite (-0.6%, then +28%), so it is not dependable, and only 8 coins listed there in 2026.
+- Shorting 4 days before a delisting won 71% but one trade lost 328%. Fed, inflation and option-expiry days: nothing. Unlocks: no free dated source.
+- Year-end bounce of the biggest 90-day losers (12-28 to 01-10): bot 5 of 6 years, +3.9% on average; own check with other cut-offs 3 to 4 of 6, 2023 and 2024 mostly negative.
+  Not started: one more case cannot settle it. Scripts: scratchpad/bots/events/, scratchpad/verify/yearend.py.
