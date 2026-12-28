@@ -12,7 +12,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from script import L, LINES
+from script import EXTRA, L, LINES
 D, V = '/root/rej/vq', '/root/rej/vo'
 P = D + '/score.json'
 PICK = {}
@@ -83,8 +83,8 @@ def score():
 
 def choose(show=True):
     S, out = json.load(open(P)), {}
-    for w in dict.fromkeys(x[1] for x in LINES):
-        ids = [x[0] for x in LINES if x[1] == w]
+    for w in dict.fromkeys(x[1] for x in LINES + EXTRA):
+        ids = [x[0] for x in LINES + EXTRA if x[1] == w]
         C = {i: sorted(int(k.rsplit('_', 1)[1]) for k in S if k.rsplit('_', 1)[0] == i) for i in ids}
         C = {i: [PICK[i]] if i in PICK else c for i, c in C.items()}
         F = {(i, k): (feat(*load(i, k)), S[f'{i}_{k}']) for i in ids for k in C[i]}

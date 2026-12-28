@@ -158,7 +158,24 @@ S = [
     ('h02', 'PEPE', "We're not even on your store!", 'Screaming, terrified.', 0),
     ('*', 1.6, 'SNIP. Black'),
 ]
+# voices inside the stage business (radio.py and the film place them)
+WHO.update(FAN='Male, twenties, obsessed fan, hysterical.' + TONE, MOM='Female, forties, protective suburban mother, horrified.' + TONE, WOMAN='Female, twenties, hysterical fan.' + TONE,
+           BRO='Male, twenty five, Californian fraternity boy, relaxed vocal fry, on a phone call at work.' + TONE)
+EXTRA = [
+    ('x01', 'FAN', 'No! No, my phone!', 'Sobbing, devastated.'),
+    ('x02', 'WOMAN', 'Take my money! Take it!', 'Screaming with joy and despair.'),
+    ('x03', 'WOMAN', 'Aaaaaaah!', 'A long scream of pure horror.'),
+    ('x04', 'MOM', "Don't look at him, sweetie!", 'Horrified, shielding her child.'),
+    ('x05', 'BRO', "Sir, do not hang up. Read me the numbers.", 'Bored, friendly.'),
+    ('x06', 'BRO', "Your grandson's in jail, dude.", 'Casual, sympathetic.'),
+    ('x07', 'BRO', "No ma'am, the gift cards are for the government.", 'Patient, casual.'),
+    ('x08', 'FAN', 'Yeah! Woo!', 'Cheering at the top of his lungs.'),
+    ('x09', 'WOMAN', 'Yes! Yes!', 'Cheering, overjoyed.'),
+    ('x10', 'APU', 'Yay!', 'Cheering, overjoyed.'),
+    ('x11', 'PEPE', 'Aaah! My fucking leg!', 'Screaming in pain.'),
+    ('x12', 'TERNUS', 'Whoa! Oh no! Not again!', 'Yanked away into the air, dismayed.'),
+]
 LINES = [x for x in S if isinstance(x, tuple) and x[0] != '*']
-L = {x[0]: x[1:4] for x in LINES}
+L = {x[0]: x[1:4] for x in LINES + EXTRA}
 if __name__ == '__main__':
     print(len(LINES), 'lines,', sum(len(x[2].split()) for x in LINES), 'words, business', sum(x[1] for x in S if x[0] == '*'), 's')

@@ -8,3 +8,10 @@ We take the technique (construction paper cut-outs, stop motion, flapping mouths
 - `sheet.sh OUT.jpg COLS f f f`: quick looks. `mix.py OUT.wav`: voices of episode 1 (`/root/ep1/vo`), its ramen shop music, paper and pop sounds; reads its timing from `paper.py`.
 - Render: `blender -b --factory-startup --python-use-system-env -P paper.py -- /root/paper/f` (`SPP=8`, about 15 s a drawing at 1080p on the whole machine; one Blender uses all cores).
 - The paper grain is baked once into an image: noise nodes made it three times slower.
+
+## Episode "REJECTED" (about 6 minutes, started 2026-12-28)
+The memes try to get the game into the app stores: Apple (Ternus on Tim Cook's strings, thirty percent, a leg), Google (paradise, then Sundar and a gift card scam), a basement of testers,
+and as the last hope Solana HQ with Toly, who is far too clever for them. Swearing, dark and crude humour; real company names, paper signs instead of official logos, original voices for the CEOs.
+Agreed with the user: Sundar has a clear Indian accent, played straight. The callers are Stanford bros and the joke is that Google knows every search: no "Indians are scammers" joke.
+- `rejected/script.py` lines, acting, stage business. `voices.py` takes (qtts venv, float32, run again on exit 3) -> `pick.py score|plan|make` -> `radio.py OUT.wav` (radio play + `/root/rej/time.json`, the film's clock).
+- Order: voices and radio play first, the user listens, then puppets and sets.
