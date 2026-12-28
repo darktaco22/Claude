@@ -1,44 +1,44 @@
 {
- "t": 1798433020,
+ "t": 1798433993,
  "market": {
   "BTC": {
-   "px": 48341.0,
-   "prev": 49225.0,
-   "funding": 8.08,
+   "px": 48327.0,
+   "prev": 49174.0,
+   "funding": 8.02,
    "support": 42489.0,
-   "vs_support": 0.1377,
+   "vs_support": 0.1374,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1556.91,
-   "prev": 1578.1,
-   "funding": 5.64
+   "px": 1558.02,
+   "prev": 1577.1,
+   "funding": 5.15
   },
   "SOL": {
-   "px": 59.101,
-   "prev": 59.879,
-   "funding": -8.79,
+   "px": 59.226,
+   "prev": 59.889,
+   "funding": -7.96,
    "support": 52.214,
-   "vs_support": 0.1319,
+   "vs_support": 0.1343,
    "next": 52.214
   },
   "fng": 13,
-  "realized": 49435,
-  "realized_date": "2026-12-26",
+  "realized": 49429,
+  "realized_date": "2026-12-27",
   "mvrv": 0.978
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.978 (BTC $48,341 vs realized $49,435)"
+   "MVRV 0.978 (BTC $48,327 vs realized $49,429)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +8.1%/yr"
+   "BTC funding +8.0%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -8.8%/yr"
+   "SOL funding -8.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.10 vs support $52.21 (+13.2%)"
+   "SOL $59.23 vs support $52.21 (+13.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,341.00 vs support $42,489.00 (+13.8%)"
+   "BTC $48,327.00 vs support $42,489.00 (+13.7%)"
   ]
  },
  "news": {
@@ -62,28 +62,12 @@
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown",
-   "google news: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash's fund takes the crown"
+   "google news: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash's fund takes the crown",
+   "google news: Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798145345,
-   "mvrv": 0.978,
-   "btc": 48351.7,
-   "sol": 60.015,
-   "fund_btc": 10.95,
-   "fund_sol": -14.56,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798146292,
    "mvrv": 0.981,
@@ -4675,6 +4659,23 @@
    "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798433993,
+   "mvrv": 0.978,
+   "btc": 48327.0,
+   "sol": 59.226,
+   "fund_btc": 8.02,
+   "fund_sol": -7.96,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]

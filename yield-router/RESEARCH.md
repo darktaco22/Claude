@@ -7760,3 +7760,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Attention on liquid coins (volume, Wikipedia views, our own topics, about 170 variants): the best made +24% a year in 2020-24 and -11% in 2025-26. Our topics follow the last 24 h of price, they do not lead it.
 - Automatic runner groups: tag 6.5% of missed runners at first sight (hand-made groups 4.3%), 1.8% of the others. Label only, no profit, 126 lines of code: not added. Look again on 01-02.
 - Pair rule: AI cloud started as a paper book, crypto stocks failed (CHANGELOG 04:58, scratchpad/verify/groups.py). Memory group plus the Korea fund: no better. Metals, oil, China, US chips, optics: fail (stocks bot).
+
+## 12-28 growth bot 05:01 (05:01 written): one weak new source out of about 145; best mix is still trend plus chip pairs
+- Order flow (crowd's long/short accounts, share of taker buying): see CHANGELOG 05:01, my check scratchpad/verify/flow_check.py. In 2025-26 most of its profit was funding, and Hyperliquid pays less of it.
+- No edge: low volatility, biggest up day, skew, size, close pairs, volume shocks, open interest, group trend, near the 365-day high (weak), alts against BTC, growing fees.
+- Size: trend at 1.5x (30% yearly swing) is the most to run. If the true edge is 60% of the tested one, a drop over 35% within three years has a 6% chance at 20% swing, 31% at 30%, 63% at 40%.
+  The long-term cash already runs 1.5x; no more.
+- Income per $1,000 at 60% of the test: trend $0.35 a day, chip pairs $1.29 (5 bp cost). Two thirds of any plan above $1 a day hangs on the chip pairs, so their live days decide.
