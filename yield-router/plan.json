@@ -144,6 +144,9 @@
  "reset_tag": "2026-12-01 real size: $1,000 + weekly deposits",
  "reserve_vehicle": "split",
  "_reserve_vehicle_note": "owner 12-28: 'All of the 1, 2, 3s that you had earlier, go ahead and do' = half of the reserves follow trend_book.py, half earn USDC lending ('split'); the day's gain still moves to each book's 'saved' pot, which adds to every support-level buy. Was 'unhedged' (owner 12-23), before that 'carry'; 'lending' also works.",
+ "reserve_trend": 1.5,
+ "reserve_lend": 0.25,
+ "_reserve_trend_note": "owner 12-28 'We must reach higher profitability. Even if it means taking calculated risk': 1.5x the trend book on the reserves, 25% of them lent. Replay 2020-26: about $0.55 a day on the $1,000 account, worst drop about $200. Back to 0.5x by itself if the trend book falls 30% from its high.",
  "resize": {
   "to": 1000,
   "tag": "2026-12-22 owner: long-term account back to $1,000",

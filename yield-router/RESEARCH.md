@@ -7708,3 +7708,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   Sharpe (1.09), with less money (+14.8% against +21.7%) and a smaller drop (-9% against -13%).
 - Trend rule on S&P 500, Nasdaq 100, EUR, GBP, JPY, oil, gas, gold: loses (see CHANGELOG 02:40). Lab book stopped.
 - Scripts: scratchpad/verify/carry_check.py, macro_check.py, trend_check.py.
+
+## 12-28 calculated risk 02:45 (02:45 written): more trend exposure, profit-taking fixed, two more bots
+- Owner: "keep searching for new strategies and improvements. We must reach higher profitability. Even if it means taking calculated risk."
+- Replay of the $650 reserve on the trend rule (Binance, costs and funding in), $ a day to 2024 / since 2025, worst $ drop: 0.5x 0.25 / 0.23, -67; 1x 0.44 / 0.41, -134;
+  1.5x 0.59 / 0.55, -198; 2x 0.75 / 0.70, -253 (profit taken only above earlier losses). Skimming every up day: 0.19 / 0.16 at 0.5x, 0.30 / 0.21 at 1.5x. On Hyperliquid
+  data the rule's drops were about a quarter larger, so expect up to $250. A brake at -20% did not help. Chosen: 1.5x, with a cut to 0.5x at -30% (never reached in a test).
+- Hyperliquid's own vault (HLP), weekly values: +19.6% 2023, +79% 2024, +19% 2025, +10.4% 2026, now 7.5% a year against 4.4% lending. The vaults bot checks it.
+- New bots: vaults (HLP, hedged JLP, funding gaps between exchanges, option premium) and growth (new independent price effects, best mix at a drop under 35%).

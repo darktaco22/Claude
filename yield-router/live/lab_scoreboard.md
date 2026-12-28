@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-28 02:40 UTC)
+# What $1,000 in each paper book is worth (12-28 02:45 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -55,7 +55,7 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 
 | Test | Since | Instead of | Next check |
 |---|---|---|---|
-| Long-term cash: half trend, half lending | 12-28 | the unhedged farm | 01-03 |
+| Long-term cash: 1.5x trend, a quarter lent | 12-28 | the unhedged farm | 01-04 |
 | Test account: a quarter per trade | 12-28 | half per trade | 01-04 |
 | Trend book (long and short, legit coins) | 12-23 | new | 01-20 |
 | Trend, double size | 12-28 | trend book size | 01-04 |

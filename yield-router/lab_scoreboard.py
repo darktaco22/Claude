@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'liv
 SINCE_FIX = '2026-12-24'
 NOTPOOL = ('SOL allocator', 'playbook', 'trend book', 'bad-news', 'pump shorts', 'runner book', 'short-term trader', 'coin books', 'lab ')
 CLOSED = {'fast farm (research)': 'closed 12-28', 'lab trend, coins + stocks + commodities': 'stopped 12-28'}
-TESTS = [('Long-term cash: half trend, half lending', '12-28', 'the unhedged farm', '01-03'),
+TESTS = [('Long-term cash: 1.5x trend, a quarter lent', '12-28', 'the unhedged farm', '01-04'),
          ('Test account: a quarter per trade', '12-28', 'half per trade', '01-04'),
          ('Trend book (long and short, legit coins)', '12-23', 'new', '01-20')]
 f = os.path.join(HERE, 'live', 'lab_tests.json')            # tests added later: [[name, start, instead of, check date], ...]

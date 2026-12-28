@@ -35,7 +35,8 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   "The most important part of this is becoming profitable and making the most that we can out of $1,000 ... No more, no less": every test is a $1,000 paper book.
   Same day, "All of the 1, 2, 3s that you had earlier, go ahead": (1) test account at most 25% per trade; (2) fast farm research book retired; (3) the coin
   books' reserves: half follow trend_book.py, half USDC lending (plan.json reserve_vehicle 'split', plan_engine.split_return); this replaces the unhedged
-  farm of 12-23, the daily sweep into 'saved' for the support levels stays. Bots' brief and queue: scratchpad/bots/. Lab books: one module per strategy in labs/ (see labs/__init__.py), run hourly by tracker.py; scoreboard: `python3 lab_scoreboard.py`.
+  farm of 12-23, the daily sweep into 'saved' for the support levels stays. Bots' brief and queue: scratchpad/bots/. Later on 12-28: "We must reach higher profitability. Even if it means taking calculated risk" = the reserves carry 1.5x the trend book (plan.json
+  reserve_trend / reserve_lend; back to 0.5x at -30%), and the daily sweep takes only profit above earlier losses. Lab books: one module per strategy in labs/ (see labs/__init__.py), run hourly by tracker.py; scoreboard: `python3 lab_scoreboard.py`.
 - Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
   bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.
 - Owner 12-02: "This is paper money. We can take risk to find what works until we find it." Run bold ideas NOW as

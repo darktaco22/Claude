@@ -153,7 +153,8 @@ CARRY_MOVE = 0.0015 + 0.00045        # pool entry/exit + perp fee when reserve c
 
 def buy_spot(B, usd, px, saved=0.0):
     B['spot_units'] += (usd + saved) * (1 - COST) / px; B['spot_cost'] += usd + saved
-    B['reserve'] -= usd * (1 + (move_cost(B) if B.get('in_carry') else 0))     # cash taken out of the carry pool pays the exit cost
+    o = B['reserve']; B['reserve'] -= usd * (1 + (move_cost(B) if B.get('in_carry') else 0))
+    if B.get('owed') and o > 0: B['owed'] *= max(0.0, B['reserve'] / o)     # the loss still to be earned back shrinks with the money     # cash taken out of the carry pool pays the exit cost
     B['saved'] = (B.get('saved') or 0) - saved                                # saved profit sits in lending: no pool exit cost
 
 
@@ -165,16 +166,20 @@ def buy_spot(B, usd, px, saved=0.0):
 _FARM = {}
 # owner 12-28 ("All of the 1, 2, 3s that you had earlier, go ahead and do"): vehicle 'split' = half the reserve follows trend_book (long and
 # short the 3-6 week trend of legitimate coins, hourly return, one tracker run later like the farm), half sits in USDC lending. The daily
-# profit sweep into 'saved' stays. Moving cash in or out costs the trend half's trades: at most 1.5x exposure x 0.095% x half.
-SPLIT_MOVE = 0.0007
-_TREND = {}
+# profit sweep into 'saved' stays.
+# owner 12-28 02:40 ("We must reach higher profitability. Even if it means taking calculated risk"): the reserve carries plan 'reserve_trend' times
+# the trend book (1.5 = a 30% yearly swing on the reserve, margin = the 75% not lent) and lends 'reserve_lend' of it. Replay 2020-07..2026-11 on
+# $650: $0.59 / $0.55 a day (to 2024 / since) against $0.19 / $0.16 at 0.5 + 0.5; worst drop $198 against $28. If the trend book ever falls
+# TREND_BREAK from its high (more than in any test), the exposure goes back to 0.5. TREND_TURN = cost per 1x of exposure moved: 0.095% x 0.75 gross.
+TREND_TURN, TREND_BREAK = 0.0007, 0.30
+_TREND = {'x': 0.5, 'lend': 0.5}
 def split_return(rate, hours):
-    lend = rate['apy'] / (24 * 365) * hours; r = _TREND.get('ret')
-    return 0.5 * (r if r is not None else lend) + 0.5 * lend
+    lend = rate['apy'] / (24 * 365) * hours; r = _TREND.get('ret')      # no fresh trend value: that hour counts later (the base is kept)
+    return _TREND['x'] * (r or 0) + _TREND['lend'] * lend
 
 
 def move_cost(B):
-    return SPLIT_MOVE if B.get('vehicle') == 'split' else CARRY_MOVE
+    return TREND_TURN * (B.get('tx') or 0.5) if B.get('vehicle') == 'split' else CARRY_MOVE
 
 
 def farm_return(rate, hours):
@@ -218,13 +223,17 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     veh = plan.get('reserve_vehicle')                 # owner 12-02: 'carry' (hedged pool fees); owner 12-23: 'unhedged' (unhedged farm)
     pooled = veh in ('carry', 'unhedged', 'split')
     if pooled and (not B.get('in_carry') or B.get('vehicle', 'carry') != veh):
-        c = B['reserve'] * ((move_cost(B) if B.get('in_carry') else 0) + (SPLIT_MOVE if veh == 'split' else CARRY_MOVE))   # leave the old vehicle, enter the new one
-        B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True; B['vehicle'] = veh
+        c = B['reserve'] * ((move_cost(B) if B.get('in_carry') else 0) + (TREND_TURN * _TREND['x'] if veh == 'split' else CARRY_MOVE))   # leave the old vehicle, enter the new one
+        B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True; B['vehicle'] = veh; B['tx'] = _TREND['x'] if veh == 'split' else None
+    elif veh == 'split' and (B.get('tx') or 0.5) != _TREND['x']:   # owner 12-28: exposure changed, pay for the extra trades
+        c = B['reserve'] * TREND_TURN * abs(_TREND['x'] - (B.get('tx') or 0.5)); B['reserve'] -= c; B['interest'] -= c; B['tx'] = _TREND['x']
     elif not pooled and B.get('in_carry'):
         c = B['reserve'] * move_cost(B); B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = False; B['vehicle'] = None
     day = time.strftime('%Y-%m-%d', time.gmtime(P['last_t']))
     if B.get('sweep_day') != day:                     # owner 12-23: take the day's farm profit off, save it for the support levels
-        p = min(B.get('day_gain') or 0, B['reserve'])
+        dg = B.get('day_gain') or 0                   # 12-28: only real profit is taken off: earlier losses ('owed') are earned back first. Skimming
+        p = min(max(0.0, dg - (B.get('owed') or 0)) if veh == 'split' else dg, B['reserve'])   # every up day halved the replay's profit
+        if veh == 'split': B['owed'] = max(0.0, (B.get('owed') or 0) - dg)
         if B.get('sweep_day') and p > 0.005:
             B['reserve'] -= p; B['saved'] = (B.get('saved') or 0) + p * (1 - move_cost(B)); B['swept'] = (B.get('swept') or 0) + p
             P['swept'] = P.get('swept', 0) + p
@@ -325,6 +334,11 @@ def run(state, snap, gap_equity):
     tfresh = bool(tv and TB.get('last_t') and snap['t'] - TB['last_t'] < 2 * 3600)
     _TREND['ret'] = (tv / tp - 1) if tfresh and tp and abs(tv / tp - 1) < 0.1 else None
     if tfresh and (hours or not tp): P['trend_last'] = tv
+    if tfresh: P['trend_peak'] = max(P.get('trend_peak') or 0, tv)
+    brk = bool(tv and P.get('trend_peak') and tv / P['trend_peak'] - 1 < -TREND_BREAK)
+    _TREND.update(x=0.5 if brk else plan.get('reserve_trend', 0.5), lend=0.5 if brk else plan.get('reserve_lend', 0.5))
+    if brk and not P.get('trend_broke'): notes.append(f"reserve: trend book {tv / P['trend_peak'] - 1:.0%} from its high, exposure cut to 0.5x")
+    P['trend_broke'] = brk
     for sym, cfg in plan['coins'].items():           # open books for new coins (SOL first: alts use its levels)
         if sym not in P['books']:
             try:
@@ -353,7 +367,7 @@ def run(state, snap, gap_equity):
     if rz.get('to') and rz.get('tag') and P.get('resize_tag') != rz['tag'] and total > rz['to']:
         f = rz['to'] / total; life = total - sum(B['capital'] for B in P['books'].values()); w = total - rz['to']
         for B in P['books'].values():                 # every coin book keeps its weight, levels and rules; only the size changes
-            for k in ('capital', 'spot_units', 'spot_cost', 'reserve', 'interest', 'saved', 'day_gain', 'swept'): B[k] = (B.get(k) or 0) * f
+            for k in ('capital', 'spot_units', 'spot_cost', 'reserve', 'interest', 'saved', 'day_gain', 'owed', 'swept'): B[k] = (B.get(k) or 0) * f
             if B.get('stack'):
                 for k in ('coin', 'short', 'margin'): B['stack'][k] *= f
         P['withdrawn'] = P.get('withdrawn', 0) + w; P['resize_tag'] = rz['tag']
@@ -400,8 +414,8 @@ def lines(state, snap):
                     f"${sum(B.get('saved') or 0 for B in P['books'].values()):,.2f} saved now, ${P.get('swept', 0):,.2f} taken off so far. "
                     "Each support-level buy adds the saved profit's share (saved / levels still open) to the normal ladder amount."]
     if plan.get('reserve_vehicle') == 'split':
-        out += ['', "Reserve cash (owner 12-28): half follows the trend book (long and short the 3-6 week trend of legitimate coins), half earns USDC lending. "
-                    f"Each day's gain is taken off into 'saved' (lending) for the support levels: ${sum(B.get('saved') or 0 for B in P['books'].values()):,.2f} saved now, ${P.get('swept', 0):,.2f} taken off so far."]
+        out += ['', "Reserve cash (owner 12-28, calculated risk): "
+                    f"{_TREND['x']:g}x the trend book (long and short the 3-6 week trend of legitimate coins), {_TREND['lend']:.0%} in USDC lending. Real profit (above earlier losses) is taken off every day into 'saved' (lending) for the support levels: ${sum(B.get('saved') or 0 for B in P['books'].values()):,.2f} saved now, ${P.get('swept', 0):,.2f} taken off so far."]
     out += ['', "'vs bought at start' = value if the whole $1,000 had bought the coin on day 1. * = no trading history at that level. "
                 "Alts' level i also fires when SOL touches SOL's level i."]
     ev = P['events'][-10:]
