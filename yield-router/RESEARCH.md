@@ -7942,3 +7942,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 46 variants on ten old years (opening move with high volume, gap, last hour, leaving the usual band, days after news). Frozen: gap over 2 usual daily moves followed from 10:00 to the close. Before costs +37.7 bp a trade 2016-21, +9.2 (error 16) 2022 to 2026 Q1, -20.7 on Hyperliquid since July;
   after 3 bp a side +$0.39, -0.01 and -0.51 a day per $1,000. Opening move +5, last hour +1 to +3, band 0 to +3 bp: below the cost of 4 to 6. Report: scratchpad/bots/daymom.
 - Trap: names picked from the SAME month's volume list lift the later years from +9 to +30 bp. The ten-year pair test (oldcheck.py) uses the list of the month before; only 36 of 4,960 picks were left out because the name was missing a month later, so its numbers stand.
+
+## 12-28 drift for 1 to 5 days after big stock news 22:41 (22:41 written, own test): no
+- Big-news day: opening gap over 3 usual daily moves and volume over 3x; bought or shorted the next morning in the direction of the gap; result minus the group's average, before costs (scratchpad/verify/news5.py).
+- 5 days: 2016-21 +33.6 bp (error 14, 1,834 trades; the bot had +36), 2022 to 2026 Q1 +12.6 (error 19, 1,378 trades), about the cost of a hedged trade. 1 day: +14.6, then -13.7. 3 days: +18.2, then +10.4. By year for 5 days: from -62 (2022) to +112 (2021). Dropped.
