@@ -7902,3 +7902,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   betting against 10-day moves (sector neutral) 2000-02 +0.58, 2008-09 +0.28, 2016-26 -0.01 at a -28% drop; daily pair rule 2016-26 +0.04 (2020 +0.22, 2025 +0.33, 2026 +0.21), in volatile times +0.29; on Hyperliquid since 07-13 -0.03 and +0.01.
 - My +$0.17 to +0.81 for fading 1-20 day moves was luck: the same bets made -0.08 to +0.07 a day over 2016-26. Dropped.
 - What it says about the live pairs: the daily form earns 3 to 10% of what the 24-hour form shows. Daily bars cannot judge the 24-hour rule, so our pair profit rests on 5.5 months of data (Binance since March: flat until July). No bigger sizes, no slower pair books.
+
+## 12-28 how long the random twin needs 19:04 (19:04 written, own test): 60 days, not 14
+- Hourly replay 07-13 to 12-28 with real costs and funding: picked pairs +$3.54 a day per $1,000, 16 random books -1.02 on average (best +0.30); none beat the picked one. So the weekly picking did add value.
+- But the daily difference swings by $28.6: the picked book led in 51% of single days, 67% of weeks, 75% of two-week windows, 82% of months, 92% of 60-day windows. A random lead of $23 or more after one day happens in 10% of cases.
+- The comparison auto pairs against random twin is therefore decided on 02-26 (60 days), not 01-11. Code: scratchpad/verify/twin.py.
+- Two hours without a trade in the four auto books (17:00 to 19:00) checked against the prices: no signal was missed.
