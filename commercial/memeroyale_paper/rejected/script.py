@@ -28,7 +28,7 @@ S = [
     ('a07', 'PEPE', "It's a mobile game, Apu. That was always the fucking plan.", 'Slowly losing patience, stressing the word always.', .3),
     ('*', 1.4, 'the table wobbles, a coffee cup slides'),
     ('a08', 'PEPE', "What's that under the table?", 'Annoyed, noticing something.', .2),
-    ('a09', 'CHILL', 'Solana Seeker. Won it in a raffle. Great table leg.', 'Deadpan, quietly proud.', .3),
+    ('a09', 'CHILL', 'Solana Seeker. I won it at a raffle. Great table leg.', 'Deadpan, quietly proud.', .3),
     '2 APPLE',
     ('*', 1.8, 'white temple, choir'),
     ('b01', 'TERNUS', "Our new iPhone! It's the same phone. But now your old one makes you sad.", 'On a big stage, glowing with awe, sincere.', .1),

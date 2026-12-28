@@ -15,7 +15,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import EXTRA, L, LINES
 D, V = '/root/rej/vq', '/root/rej/vo'
 P = D + '/score.json'
-PICK = {}
+PICK = dict(q03=1, f04=0, b02=0, c0=2, d17=1, a05=1, d20=2, g01=0, a04=1, x11=0, x12=0, x03=1)
+CUT = dict(x03=1.7, x11=2.9)                                   # seconds kept, faded
 NUM = {'a.m.': 'am', '3:14': 'three fourteen', '3:15': 'three fifteen', '3:16': 'three sixteen', '$500': 'five hundred dollars', '30%': 'thirty percent', '400': 'four hundred', '9': 'nine', '12': 'twelve', '14': 'fourteen', '15': 'fifteen', '11': 'eleven', '$11': 'eleven dollars', '3': 'three', '4': 'four', '5': 'five', '1': 'one', '0': 'zero', '0.': 'zero', 'dapp': 'dap', 'dap': 'dap', 'okay': 'ok'}
 PLAIN = 'highpass=f=85,equalizer=f=3200:t=q:w=1:g=2'
 FX = dict(COOK='highpass=f=60,equalizer=f=160:t=q:w=1:g=3,aecho=0.8:0.55:90|210:0.16|0.09', CARD='highpass=f=60,equalizer=f=150:t=q:w=1:g=3', APU='highpass=f=140,equalizer=f=3500:t=q:w=1:g=2')
@@ -115,6 +116,9 @@ def make():
     env = {}
     for i, k in choose(False).items():
         x, sr = load(i, k)
+        if i in CUT:
+            x = x[:int(CUT[i] * sr)]
+            x[-sr // 4:] *= np.linspace(1, 0, sr // 4)
         q = f'{V}/{i}.raw.wav'
         sf.write(q, x / (np.abs(x).max() + 1e-9) * .8, sr)
         af = FXL.get(i, FX.get(L[i][0], PLAIN))
