@@ -7889,3 +7889,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 14 twin groups (SK Hynix twice, funds against holdings, 3x against 1x, two oils, two indices), 5 rules: none beat zero to 09-30. At equal daily swing they earn the same before costs (+0.54 against +0.48 a day) but need 4 times the position and pay 5 times the cost.
 - Best three in October to December +$1.10 a day at -8.1%, one hour late -2.52. Gaps are often real: SK Hynix's two listings closed only 4 of the 10 largest gaps by half within 5 days.
 - Payouts: see CHANGELOG 17:13, code scratchpad/verify/guard.py, exdiv.py. No published December payout date found for the memory fund DRAM; its funding is normal now (0.000% an hour).
+
+## 12-28 resting orders, extreme funding, fast trends 18:04 (18:04 written): no edge; one correction
+- Resting orders on both sides of wide stock markets (maker bot): on 2 hours of real trades a fill kept +0.8 to 0.9 bp at once, but -0.1 to +0.15 bp after 10 s to 1 min, before the 0.3 bp fee. Own strict orders lost $1.79 in 1.3 h. 70 candle and 32 tape variants, every frozen
+  rule lost in the check. Limit: one US session in Christmas week. KIOXIA (widest gap) open: only 7 and 9 fills.
+- Taking the paid side of extreme funding on the stock markets (own test, scratchpad/verify/fund_trend.py): over 0.02% an hour -$3.67 a day, over 0.05% +0.98 but -1.03 one hour late, over 0.1% -0.27; hedged all negative.
+- Following each stock's own move of 1 to 20 days: -$0.59 to -1.40 a day at every speed. Against it: +0.17 to +0.81 at -8 to -15%, both halves positive in 4 of 6 speeds. Too short a sample; the bot 'slowrev' tests it on many years of US stocks.
+- Correction to 06:37: the auto pairs lost $52 on 12-15 and 12-16 in ALL pairs together; the only pair with EWY (CRWV/EWY) lost $7.4 of it, $9.8 over the week. The payout was not the reason for those two bad days.
