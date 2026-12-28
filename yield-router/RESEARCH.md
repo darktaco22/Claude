@@ -7951,3 +7951,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Since 02:00 the double-size account made +$36.00, the trend book +$8.19, more than four times as much. Recomputed from Hyperliquid prices coin by coin (at today's sizes): +38.0 and +8.6, so the books are right.
 - VVV rose 14.3% and made +$22.7 of the double-size result, PUMP +5.7% made +$8.7. The double-size account went straight to its targets on its first day, the trend book moves 1/7 a day, so it holds only a fifth to an eighth of that in VVV, HYPE and PUMP.
 - The two become comparable (2 to 1) after about 01-04. One day and one coin say nothing about the rule.
+
+## 12-28 the pair rule in other markets 23:22 (23:22 written): crypto companies, commodities, indices and funds fail; Asia against US names on paper
+- $ a day per $1,000 at 5% legs, true cost of each leg plus 1 bp a side (scratchpad/bots/otherpairs, 18 planned variants):
+  crypto companies against BTC / ETH: 2021 +0.15, 2022 to 2026 Q1 -0.16, Hyperliquid July to December +0.28; companies against each other +0.56, -0.57 (worst drop 59%), +0.11; commodities, indices and funds -0.36, -0.58, -0.42, a loss in every year.
+- Asia against Asia: -0.55 (July to September), +0.01 (October to December). Asia against close US names: +0.65, +2.20; better than random US partners, spreads twice as wide -0.15 / +0.72. No old data except TSM (+13 bp before costs, about zero after).
+- True cost a side: BTC 5.1 bp, MSTR 10.6, BMNR 13.8, KIOXIA 10.3, GIGADEV and HYUNDAI 7.9, TSM 3.6, SOFTBANK 34.
+- Live as its own paper account 'asia pairs'; not part of the all in one accounts.

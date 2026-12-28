@@ -15,14 +15,18 @@ import itertools, json, math, os, subprocess, time
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'chip_pairs.json')
 CHIPS, CLOUD = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM'), ('CRWV', 'NBIS', 'IREN')
+# 12-28 23:20 (scratchpad/bots/otherpairs): Asian names against their closest US names, a hint only: July-September +$0.65, October-December +$2.20 a day at 5% legs and 1 bp more
+# than the measured cost, but the best of five groups and six months of data; TSM pairs on old years only pay their cost. SOFTBANK left out (half spread 33 bp).
+ASIA = tuple('KIOXIA/MU KIOXIA/SNDK SMSN/SNDK SKHX/SNDK CXMT/MU CXMT/SNDK GIGADEV/MU GIGADEV/SNDK TSM/NVDA TSM/AVGO TSM/AMD TSM/SMH TSM/ASML HYUNDAI/TSLA UNITREE/TSLA'.split())
 # name -> (LEG, stop under the peak, most exposure, coins). 'cloud pairs' (12-28): CoreWeave, Nebius, IREN, the same rule; at 4 bp and 10% legs +$0.63 a day
 # since June, both halves and all 7 nearby settings positive, unrelated to the chip pairs (0.08); random groups of 3 US tech stocks lose $0.2-0.4 a day.
 BOOKS = {'chip pairs': (0.10, 0.12, 2.0, CHIPS), 'chip pairs, double size': (0.20, 0.22, 4.0, CHIPS), 'cloud pairs': (0.20, 0.25, 2.0, CLOUD),
-         'chip pairs, calm bigger': (0.10, 0.12, 3.0, CHIPS)}
+         'chip pairs, calm bigger': (0.10, 0.12, 3.0, CHIPS), 'asia pairs': (0.05, 0.10, 2.0, tuple(dict.fromkeys(n for p in ASIA for n in p.split('/'))))}
+LIST = {'asia pairs': ASIA}      # books with a fixed list; the others trade every pair of their coins
 # legs times (usual 24 h swing of the pairs / this pair's swing at entry), kept within 0.5 to 2 (on average 1.5): 07-13 to 12-28 +$3.65 a day at a worst drop of 5.2%
 # against +2.68 at 5.4% with equal legs (12-28, scratchpad/verify/calm3.py)
 CALM = ('chip pairs, calm bigger',)
-COINS = CHIPS + CLOUD
+COINS = tuple(dict.fromkeys(n for B in BOOKS.values() for n in B[3]))
 STEP = {'cloud pairs': 900}      # seconds between checks, default one hour; 900 = 15-minute closes over the same 24 h
 CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
 FEE = {True: 0.00009, False: 0.0009}
@@ -116,8 +120,8 @@ def load():
 def tick():
     """Called often by the live trader; works once per full hour, for the books in STEP once per quarter hour. Returns event notes."""
     S = load(); notes = []; M = None
-    for step in (3600, 900):
-        now = int(time.time()) // step * step; K = [k for k in BOOKS if STEP.get(k, 3600) == step and (S.get(k) or {}).get('last_t') != now]
+    for step, listed in ((3600, False), (900, False), (3600, True)):      # listed books last and on their own: a late Asian candle never holds up the chip pairs
+        now = int(time.time()) // step * step; K = [k for k in BOOKS if STEP.get(k, 3600) == step and (k in LIST) == listed and (S.get(k) or {}).get('last_t') != now]
         if not K or time.time() - now < 8: continue
         try: M = M or prices()
         except Exception: return notes                  # no prices: nothing is decided or marked, the next try catches up
@@ -129,7 +133,7 @@ def tick():
 
 
 def run(state, key, now, M, H):
-    LEG, KILL, MAX_GROSS, NAMES = BOOKS[key]; PAIRS = [f'{a}/{b}' for a, b in itertools.combinations(NAMES, 2)]; notes = []
+    LEG, KILL, MAX_GROSS, NAMES = BOOKS[key]; PAIRS = LIST.get(key) or [f'{a}/{b}' for a, b in itertools.combinations(NAMES, 2)]; notes = []
     B = state.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, costs_strict=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[]))
     if B['last_t'] == now: return notes
     if not M: return notes
@@ -183,7 +187,7 @@ def lines(key):
     if not B or not B.get('last_t'): return ['Not started yet.']
     days = max(1 / 24, (B['last_t'] - B['start']) / 86400)
     out = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({B['val'] - CAP:+.2f} over {days:.1f} days, {(B['val'] - CAP) / days if days >= 1 else B['val'] - CAP:+.2f} {'a day' if days >= 1 else 'so far'}; funding ${B['funding']:+.2f}, trading costs ${B['costs']:.2f} on ${B['traded']:,.0f} traded). "
-           f"With the strict 0.095% cost it would be ${B['strict']:,.2f}. {'AI-cloud' if key == 'cloud pairs' else 'Memory-chip'} stocks against each other: buys the one that fell behind, shorts the one that ran ahead, closes when they meet again. "
-           f"{B['closed']} pair trades closed, {len(B['pairs'])} open." + (' **Stopped (12% under its peak).**' if B['stopped'] else '')]
+           f"With the strict 0.095% cost it would be ${B['strict']:,.2f}. {'Asian stocks against their closest US names' if key == 'asia pairs' else 'AI-cloud stocks against each other' if key == 'cloud pairs' else 'Memory-chip stocks against each other'}: buys the one that fell behind, shorts the one that ran ahead, closes when they meet again. "
+           f"{B['closed']} pair trades closed, {len(B['pairs'])} open." + (f' **Stopped ({BOOKS[key][1]:.0%} under its peak).**' if B['stopped'] else '')]
     if not B['pos']: return out + ['', 'No position right now: no two of them are far enough apart.']
     return out + ['', '| Stock perp | Side | Size |', '|---|---|---|'] + [f"| {n} | {'long' if p['units'] > 0 else 'short'} | ${abs(p['units'] * p['px']):,.0f} |" for n, p in sorted(B['pos'].items(), key=lambda x: -abs(x[1]['units'] * x[1]['px']))]
