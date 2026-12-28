@@ -1,9 +1,71 @@
 {
- "t": 1798350335,
- "day": "2026-12-27",
- "watch": {},
- "checked": 3,
- "streak": {},
+ "t": 1798424891,
+ "day": "2026-12-28",
+ "watch": {
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "sym": "neet",
+   "name": "NotInEmploymentEducationTraining",
+   "age_d": 610,
+   "mcap": 28848346,
+   "holders": 37473,
+   "comebacks": 3,
+   "survived": false,
+   "steady": 1.0,
+   "days": 183,
+   "from_high": -0.42,
+   "score": 8.0,
+   "vs_sol_90": 0.27,
+   "vs_sol_180": 0.7,
+   "vs_sol_life": 0.74,
+   "dd_vs_sol": 1.19,
+   "holders_30d": null
+  },
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": {
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "sym": "CARDS",
+   "name": "Collector Crypt",
+   "age_d": 488,
+   "mcap": 132132606,
+   "holders": 63645,
+   "comebacks": 4,
+   "survived": false,
+   "steady": 1.0,
+   "days": 364,
+   "from_high": -0.61,
+   "score": 7.0,
+   "vs_sol_90": 0.5,
+   "vs_sol_180": -0.13,
+   "vs_sol_life": 4.52,
+   "dd_vs_sol": 1.19,
+   "holders_30d": null
+  },
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "sym": "USELESS",
+   "name": "USELESS COIN",
+   "age_d": 597,
+   "mcap": 111297148,
+   "holders": 73673,
+   "comebacks": 2,
+   "survived": false,
+   "steady": 0.99,
+   "days": 183,
+   "from_high": -0.68,
+   "score": 5.989071038251366,
+   "vs_sol_90": -0.06,
+   "vs_sol_180": 0.83,
+   "vs_sol_life": 0.77,
+   "dd_vs_sol": 1.44,
+   "holders_30d": null
+  }
+ },
+ "checked": 4,
+ "streak": {
+  "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": 1,
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": 1,
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 1
+ },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
    [
@@ -17,6 +79,10 @@
    [
     "2026-12-18",
     36281
+   ],
+   [
+    "2026-12-28",
+    37473
    ]
   ],
   "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3": [
@@ -41,6 +107,10 @@
    [
     "2026-12-23",
     47016
+   ],
+   [
+    "2026-12-28",
+    46996
    ]
   ],
   "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": [
@@ -217,6 +287,10 @@
    [
     "2026-12-27",
     63615
+   ],
+   [
+    "2026-12-28",
+    63645
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
@@ -301,6 +375,10 @@
    [
     "2026-12-24",
     73383
+   ],
+   [
+    "2026-12-28",
+    73673
    ]
   ],
   "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
