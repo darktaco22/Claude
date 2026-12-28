@@ -7924,5 +7924,5 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 
 ## 12-28 today's pair variations on ten old years 21:04 (21:04 written, own test): calm sizing has no support, skipping loners a little
 - 58,512 trades 2016 to 2026-03 (scratchpad/verify/oldvar.py), 8 bp a trade charged, return per risk (yearly): equal legs 0.62, calm pairs bigger 0.43, jumpy pairs bigger 0.81; calm better than equal only in 2021, 2023 and 2024. The gain seen on Hyperliquid since July was luck of the sample.
-- Loners (the mover's group went less than 40% of its way): 42% of trades, +9.6 bp against +13.4 for the rest; without them 0.78 instead of 0.62, better in 7 of 11 years, worse in 2016, 2022, 2025 and 2026.
+- Loners (the mover's group went less than 40% of its way): 42% of trades, +9.6 bp against +13.4 for the rest; without them 0.78 instead of 0.62, better in 6 of 11 years, worse in 2016, 2019, 2022, 2025 and 2026.
 - The two 'calm bigger' accounts and 'no loners' run on to their review dates as plain tests; none of them goes into the all in one accounts before that.
