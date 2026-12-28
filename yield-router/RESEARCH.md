@@ -7788,3 +7788,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - See CHANGELOG 06:17; my check scratchpad/verify/speed_check.py agrees within 5%. 5 minutes adds nothing over 15. The gain sits in the entries, not the exits.
 - Largest pair losses came from unscheduled news (a stake in Nebius 07-20: -23%; SK Hynix buyback 08-19: -16%), not from report days.
 - Size with 60% of the measured gain kept, the leg at which one year in 20 drops over 25%: chips 18%, cloud 14%, auto 5.5%, all in one exactly at today's sizes. Do not raise any of them.
+
+## 12-28 auto pairs with real funding 06:35 (06:35 written): the result stands
+- All 86 markets with their paid funding, 07-13 to 12-28, hourly, live setting: +$3.54 a day per $1,000 (before +3.66 with funding missing for most), worst drop -11.9%, 64% green days; Jul-Sep +2.29, Oct-Dec +4.66. Funding costs $0.04 a day.
+- 1 h late +2.40; 3 bp more cost +2.06 (drop -18%); 9.5 bp +0.29; without the chip five +2.62. Twenty random pair sets: +0.52 on average, best +1.54. Chance of a mean above zero 99.8%.
+- 15-minute checks 11-08 to 12-27 with funding: +7.30 against +4.96 hourly. Scripts: scratchpad/verify/autopairs3.py, ap_cfg_f.py, speed_f.py.
