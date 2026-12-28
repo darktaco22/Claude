@@ -7778,3 +7778,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - HLP: 66% of its 2025-26 profit came from two liquidation waves; without the best two weeks 2026 made +3.3% a year. Locked 4 days; one manipulated coin could cost about 9%.
 - Public vaults: of 36 that ever held $1M after six months the median lost 16% over the next year. Funding gap Hyperliquid against Binance at 3x: -2.3% a year. Puts on BTC and ETH: -5.9%.
 - Mix of the four books that passed: CHANGELOG 05:44, scratchpad/verify/mix.py. Correlation chip / auto 0.41, the rest between -0.11 and 0.23.
+
+## 12-28 calendar bot 05:54 (05:54 written): stock-index calendar effects earn too little, nothing started
+- $ a day per $1,000 at a 20% worst drop, 2015-24 and 2025-26: turn of the month 0.02 / 0.16, before holidays 0.06 / 0.05, year end -0.01 / 0.05, Fed day 0.04 / -0.14, after a big fall 0.01-0.02 / 0.03-0.04,
+  volatility timing 0.06 / 0.03. Best of 12: buying a 5-day low above the 200-day average, 0.08-0.10 / 0.16-0.22, about lending; on the perps since March it made nothing. One such pass out of 12 comes by luck a third of the time.
+- Industry momentum and reversal: nothing after costs. Funding is cheap on the index perps: SP500 -0.2% a year, XYZ100 +5.1%.
