@@ -12,8 +12,24 @@ from refs import REF
 from script import L
 OUT, B = os.environ.get('OUT', '/root/rej/vq3'), int(os.environ.get('BATCH', 6))
 CAST = dict(APU=1, BONK=1, CARD=1)
+CAST.update({k: int(v) for k, v in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 AS = dict(FAN='BONK', WOMAN='APU', MOM='APU', BRO='KYLE')
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1:2] == ['try']:
+    # locked.py try WHO=k,k,k id,id : the same lines in several references -> OUT/<id>_<k>.wav
+    os.makedirs(OUT, exist_ok=True)
+    torch.set_num_threads(4)
+    m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+    for spec, ids in zip(sys.argv[2::2], sys.argv[3::2]):
+        w, ks = spec.split('=')
+        for k in ks.split(','):
+            v = m.create_voice_clone_prompt(ref_audio=f'/root/rej/ref/{w}_{k}.wav', ref_text=REF[w])[0]
+            b, t = ids.split(','), time.time()
+            torch.manual_seed(77 + int(k))
+            x, sr = m.generate_voice_clone(text=[L[i][1] for i in b], language=['English'] * len(b), voice_clone_prompt=[v] * len(b), max_new_tokens=150, do_sample=True, temperature=.8, top_p=1.0, repetition_penalty=1.05)
+            for i, y in zip(b, x):
+                sf.write(f'{OUT}/{i}_{k}.wav', y, sr)
+            print(w, k, [round(len(y) / sr, 1) for y in x], round(time.time() - t), 's', flush=True)
+elif __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     torch.set_num_threads(4)
     m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)

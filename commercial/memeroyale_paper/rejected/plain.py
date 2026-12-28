@@ -11,7 +11,7 @@ WHO = dict(
     COOK='Man in his sixties with a mild Southern accent, slow, quiet, polite, completely emotionless.' + T,
     SUNDAR='Indian man in his fifties with a strong natural Indian accent. Ordinary speaking voice, polite, mild, matter of fact, like a friendly bank clerk. Not theatrical.',
     KYLE='Twenty three year old Californian frat bro, vocal fry, lazy, sounds half asleep at work.' + T,
-    TOLY='Nerdy programmer in his forties, very fast, flat, slightly nasal, mumbles, excited only about technical details, no pauses.' + T,
+    TOLY='Man, deep male voice, mid forties, low pitched chest voice, bearded systems engineer. Talks fast, flat, mumbling, no pauses.' + T,
     DOG='Guy in his forties, mild, pleasant, dull suburban dad voice.' + T,
     TESTER='Polite tired guy in his thirties.' + T,
     FAN='Random guy in his twenties in a crowd.' + T, WOMAN='Random woman in her thirties in a crowd.' + T, MOM='Annoyed suburban mother, nasal, Midwestern.' + T, BRO='Twenty five year old frat bro on a phone call at work, vocal fry, bored.' + T)

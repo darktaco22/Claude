@@ -4,8 +4,6 @@ import os
 import sys
 
 import soundfile as sf
-import torch
-from qwen_tts import Qwen3TTSModel
 
 from plain import WHO
 REF = dict(
@@ -22,6 +20,8 @@ REF = dict(
     TESTER="Um, hi. So I've been here for a while now, and overall it's been okay. The food is not great. I would say three out of five.",
     CARD="The following program contains strong language and poor judgment. It should not be viewed by children, lawyers, or anybody who works in an office.")
 if __name__ == '__main__':
+    import torch
+    from qwen_tts import Qwen3TTSModel
     O = '/root/rej/ref'
     os.makedirs(O, exist_ok=True)
     torch.set_num_threads(4)
