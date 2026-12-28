@@ -1,8 +1,20 @@
 {
 "t0": 1797254438.9938788,
 "capital": 1000.0,
-"cash": 1035.5336900000002,
-"positions": {},
+"cash": 776.6036900000001,
+"positions": {
+"J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump": {
+"sym": "TripleT",
+"setup": "fast",
+"t": 1798495226.1370695,
+"usd": 258.88,
+"usd0": 258.88,
+"units": 113417.513906,
+"entry": 0.002282539892512181,
+"realized": -0.05,
+"mark": 258.88
+}
+},
 "trades": [
 {
 "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
@@ -192,7 +204,8 @@
 "12-27 20:53 setup now proven: fast (real: 10 trades (needs 20); size 15%)",
 "12-28 01:37 test account sold all NIO (time limit 12h): $508.27 back, P&L $-9.19; value $1,025.69",
 "12-28 07:11 test account bought NIO $154 (15% of $1,026) at 0.000638724, impact 1.02% - NIO (SOL-down coin)",
-"12-28 13:39 test account sold all NIO (SOL back at its 4h high ($59.26)): $163.75 back, P&L $+9.90; value $1,035.53"
+"12-28 13:39 test account sold all NIO (SOL back at its 4h high ($59.26)): $163.75 back, P&L $+9.90; value $1,035.53",
+"12-28 22:00 test account bought TripleT $259 (25% of $1,036) at 0.00228254, impact 1.52% - fast"
 ],
 "setups": {
 "narrative": {
