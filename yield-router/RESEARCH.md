@@ -7847,3 +7847,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-28 which pair entries pay 13:46 (13:46 written): no feature is strong enough to change the live rule
 - 13 features on trades before October (volume shock, jump or drift, who moved, size of z, past of the pair, funding, premium): best t 1.8, a ridge model adds nothing. High volume was better, not worse.
 - Frozen rule 'no loners': details CHANGELOG 13:46; passes on Hyperliquid (93% / 87% chance to be better per drop), fails on Binance (13%), so only a paper twin. 63 variants, one look. Next if it wins: 7% legs.
+
+## 12-28 when the pairs pay 14:36 (14:36 written): smaller moves explain the flat spring; no market timing
+- Binance March to July about zero, and new 2 h candles of Hyperliquid show the same (+$0.04 a day): 16 trades a day before 07-13, 25 after; move at entry 150 against 236 bp at the same 11.5 bp cost; share that came back 12% against 13%.
+  So expect weak months again when stocks move little.
+- Sizing by market state (dispersion, swings, correlation, own streaks): 72 variants, nothing better than luck.
+- Constant leg with 60% of the edge: 4% (limit 3.8 to 4.4%) keeps one year in 20 under a 25% drop. All in one runs 3.5%, the auto test 5%.
+- Calm pairs bigger: CHANGELOG 14:36, own check scratchpad/verify/calm.py.

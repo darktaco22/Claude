@@ -1,4 +1,4 @@
-"""Auto pairs (12-28): two $1,000 PAPER books, run by live_paper.py every 15 minutes in a background thread. The chip-pair rule without hand-picked pairs:
+"""Auto pairs (12-28): four $1,000 PAPER books, run by live_paper.py every 15 minutes in a background thread. The chip-pair rule without hand-picked pairs:
 once a week the book looks only at the past LOOK days of Hyperliquid's cheap-fee 'xyz' markets (stocks, funds, commodities; at least MINVOL $ a day),
 keeps the pairs whose hourly moves correlate over CORR and takes the TOP pairs on which the rule itself did best (return / swing after costs).
 Rule per pair: 24 h z-score of log(a / b) on closed 15-minute bars beyond 2: short the leader, buy the laggard, LEG of the book per side; close at the mean or after 72 h. A pair that
@@ -11,7 +11,8 @@ except ImportError: np = None              # the hourly GitHub run only reads th
 import chip_pairs as CP
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'auto_pairs.json')
-BOOKS = ('auto pairs', 'auto pairs, random twin', 'auto pairs, no loners')      # the third skips a pair when the leg that moved moved without its group
+BOOKS = ('auto pairs', 'auto pairs, random twin', 'auto pairs, no loners', 'auto pairs, calm bigger')      # the third skips a pair when the leg that moved moved without its group
+CALM = (0.6, 0.5, 2.0)                   # fourth book: leg = LEG x 0.6 x (usual 24 h swing of the week's picks / this pair's swing at entry), the ratio kept within 0.5 to 2; 0.6 = same average size at 15-minute checks (12-28, scratchpad/bots/regime)
 LONE = 0.4                               # its 5 closest names went less than this share of its way (12-28, scratchpad/bots/filter)
 CAP, LOOK, CORR, TOP, LEG, MINVOL, WIN, Z_IN, HOLD, KILL, MIN_TRADE = 1000.0, 42, 0.5, 30, 0.05, 3e6, 24, 2.0, 72, 0.22, 0.01
 BAR = 900; BARS = WIN * 3600 // BAR      # live signals: 15-minute closes over the same 24 h, checked every 15 minutes (the weekly pick stays on hourly candles)
@@ -79,6 +80,15 @@ def loner(X, peers, a, b, h):
     return bool(g and d and sum(g) / len(g) / d < LONE)
 
 
+def swing(C, pairs, days=14):
+    """Median over the pairs of their average 24 h swing (standard deviation of log(a / b)) in the last days; C: {name: hourly closes, nan = missing}."""
+    o = []
+    for a, b in pairs:
+        s = np.log(np.asarray(C[a][-days * 24:], float) / np.asarray(C[b][-days * 24:], float)); v = [x for x in (np.std(s[i - 24:i], ddof=1) for i in range(24, len(s) + 1)) if x == x]
+        if v: o.append(sum(v) / len(v))
+    return float(np.median(o)) if o else None
+
+
 # ---------- live ----------
 def load(): return json.load(open(F)) if os.path.exists(F) else {}
 
@@ -115,7 +125,7 @@ def choose(S, M, now):
     f = np.tile([(fd.get(n) or [0, 1])[0] / max(24, (fd.get(n) or [0, 1])[1]) for n in N], (len(H), 1)); cost = [M[n]['c'] for n in N]
     P = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost); R = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost, rng=random.Random(now))
     if not P or not R: return False
-    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picks'][BOOKS[2]] = S['picks'][BOOKS[0]]; nm = sorted({n for p in P for n in p}); S['peers'] = closest(nm, A[:, [N.index(n) for n in nm], 1]); S['picked'] = now; S['px'] = {}      # 15-minute closes are fetched right after
+    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picks'][BOOKS[2]] = S['picks'][BOOKS[3]] = S['picks'][BOOKS[0]]; S['swing'] = swing({n: A[:, i, 1] for i, n in enumerate(N)}, P); nm = sorted({n for p in P for n in p}); S['peers'] = closest(nm, A[:, [N.index(n) for n in nm], 1]); S['picked'] = now; S['px'] = {}      # 15-minute closes are fetched right after
     S['fund'] = {n: [v[0] / 2, v[1] / 2] for n, v in fd.items()}; return True
 
 
@@ -141,9 +151,11 @@ def step(S, key, M, now):
             if z is not None and SK[k][0] * z > 0: del SK[k]
         elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']:
             if key == BOOKS[2] and loner(X, S.get('peers') or {}, a, b, h): SK[k] = [-1 if z > 0 else 1, now]
-            else: B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1
+            else:
+                B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1; sd = np.nanstd(s, ddof=1)
+                if key == BOOKS[3]: B['pairs'][k].append(round(CALM[0] * min(CALM[2], max(CALM[1], S['swing'] / sd)), 3) if S.get('swing') and sd > 0 else 1.0)
     w = {}
-    for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] = w.get(a, 0) + s * LEG; w[b] = w.get(b, 0) - s * LEG
+    for k, q in B['pairs'].items(): a, b = k.split('/'); s = q[0] * (q[2] if len(q) > 2 else 1); w[a] = w.get(a, 0) + s * LEG; w[b] = w.get(b, 0) - s * LEG
     val, turn = B['val'], 0.0
     for n in set(w) | set(B['pos']):
         if n not in M:
@@ -173,6 +185,10 @@ def hour(now):
         S['picks'][BOOKS[2]] = S['picks'][BOOKS[0]]; nm = sorted({n for p in S['picks'][BOOKS[0]] for n in p.split('/')}); D = {}
         for n in nm: D[n] = candles(n, now - LOOK * 86400, now); time.sleep(4)
         S['peers'] = closest(nm, np.array([[D[n].get(q, (np.nan,) * 2)[1] for n in nm] for q in range(now // 3600 - LOOK * 24, now // 3600)])); M = ctx()
+    if BOOKS[3] not in S['picks'] or 'swing' not in S:      # once, on a state written before the fourth book: the usual swing of this week's picks
+        S['picks'][BOOKS[3]] = S['picks'][BOOKS[0]]; P = [p.split('/') for p in S['picks'][BOOKS[0]]]; D = {}
+        for n in sorted({n for p in P for n in p}): D[n] = candles(n, now - 14 * 86400, now); time.sleep(4)
+        S['swing'] = swing({n: [D[n].get(q, (np.nan,) * 2)[1] for q in range(now // 3600 - 14 * 24, now // 3600)] for n in D}, P); M = ctx()
     X = S['px']; read = False; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
     for n in need:                                       # real closes once an hour and after a gap (as many calls as before); in between the live mid price, no extra call
         v = X.setdefault(n, {}); gap = any(str(q) not in v for q in range(h - BARS, h - 1))

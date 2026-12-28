@@ -328,7 +328,7 @@ def write_outputs(state, snap):
              '## Lab books (every tested strategy, $1,000 each, paper)', '', *__import__('labs').lines(state), '',
              '### Funding income (small Hyperliquid coins)', '', *__import__('carry2_book').lines(state), '',
              '### All in one: every tested strategy on the same $1,000', '', *__import__('combo_book').lines(), '',
-             '### Chip-stock pairs (live trader, right after every full hour)', '', *__import__('chip_pairs').lines('chip pairs'), '', *__import__('chip_pairs').lines('chip pairs, double size'), '', *__import__('chip_pairs').lines('cloud pairs'), '', *__import__('auto_pairs').lines('auto pairs'), '', *__import__('auto_pairs').lines('auto pairs, random twin'), '', *__import__('auto_pairs').lines('auto pairs, no loners'), '',
+             '### Chip-stock pairs (live trader, right after every full hour)', '', *__import__('chip_pairs').lines('chip pairs'), '', *__import__('chip_pairs').lines('chip pairs, double size'), '', *__import__('chip_pairs').lines('cloud pairs'), '', *__import__('auto_pairs').lines('auto pairs'), '', *__import__('auto_pairs').lines('auto pairs, random twin'), '', *__import__('auto_pairs').lines('auto pairs, no loners'), '', *__import__('auto_pairs').lines('auto pairs, calm bigger'), '',
              '## LONG-TERM: strategy books, forward test (owner 12-10: bull-market preparation rules measured live; paper)', '',
              *__import__('playbook_book').lines(state), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',
