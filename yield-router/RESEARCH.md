@@ -7819,3 +7819,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 
 ## 12-28 trend cycle 10:10 (10:10 written): no change
 - 55 missed runners since 21:38; the new looksmaxing group covers 5, all before 01:39. The other 29 share no theme. Shadow trades of all entry rules still lose or break even (best: buy 20% under the peak, 0.0%), so catching more of them would not earn more.
+
+## 12-28 pre-IPO names 11:05 (11:05 written, own test): no edge
+- Same name on two Hyperliquid side markets: listed stocks 0 to 27 bp apart, inside the spreads. Pair rule on Anthropic (io against para, 63 days) +$0.50 a day per $1,000, but -0.12 in the second half and -0.09 filled 1 h late; Anthropic against OpenAI +0.03; Unitree xyz against para +0.04. Polymarket and Anduril: spreads of 40 to 280 bp. Dropped.
+- Auto pairs picked again at 10:15 with all stocks: Intel in 10 of 30 pairs.
