@@ -7740,3 +7740,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   -10.6% drop. Months June to December: +105, +191, +88, +33, +57, +124, +34 $. Without any one of the five still +1.65 to +2.04. A filter on high funding does not help.
 - Dropped: 6-12 month trend on indexes and commodities (+1.2% a year 2001-24), weekend holding, overnight, US open, funding twins, buying stocks after news jumps (-1.1% the next day).
 - Carry: cash and carry never beat lending in 2025-26; a basket of three lending vaults adds about $0.02 a day per $1,000, not worth the extra contracts; calendar effects none.
+
+## 12-28 NIO bot 04:52 (04:52 written): exits changed, no other short-term setup passes
+- My replay (scratchpad/verify/nio.py) agrees with the bot's: see CHANGELOG 04:52. SOL-back windows of 1 to 12 h all help; 5 minutes late still +1.2% a trade in the last window.
+- NIO's trading fell from $1-3M a day to $0.05-0.15M. Speed decides: 1 min after the trigger +6.1%, 30 min +1.3%.
+- Shorting SOL or BTC on the same trigger: 2 of 1,080 variants positive in design, -0.18% a trade in 2025-26. Buying SOL after -4% in 15 min: +3.6% in design, -0.14% after.
+- Shadow trades mined: 13,632 combinations, best corrected chance of luck 0.99; those picked on the first half lost 7.6% a trade in the second. One to log only: coins older than
+  30 days bought 20% under their peak (+11.2% a trade since 12-10, but +2.2% when filled 9 minutes late).

@@ -2229,8 +2229,10 @@ def viral_watch(S):
 # The move is simultaneous: buying 1h after the drop lost money, so the triggers are fast: SOL down >= 1% inside 15 min
 # (checked every 30 s) or a new bearish crypto/market topic from the trend finder (bad news usually comes before SOL drops).
 # Owner: stick to NIO; other coins only when the bearish news itself makes a trend-linked coin (the normal theme path).
-NIO = dict(mint='7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump', sym='NIO', frac=0.05, drop=0.01, win=900, tp1=0.25, trail=0.10,
-           stop=-0.15, max_h=12, cool=4 * 3600)
+NIO = dict(mint='7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump', sym='NIO', frac=0.10, drop=0.01, win=900, tp1=0.25, trail=0.10,
+           stop=-0.20, max_h=12, cool=4 * 3600, back_win=4 * 3600, news=False)
+# 12-28 (NIO bot + separate replay on 1-minute bars since 10-21): stop -15% -> -20%, sell all once SOL is back at its 4 h high (the reason for the
+# trade is gone), size 5% -> 10%, news triggers only shadow-traded. Dec 15-28: old exits -1.2% a trade, new +1.5%; Dec 1-14 +4.1% -> +7.9%.
 SOL_MINT = 'So11111111111111111111111111111111111111112'
 BEAR_WORDS = re.compile(r'(?i)\b(crypto\w*|bitcoin|btc|solana|sol|ethereum|eth|markets?|stocks?|nasdaq|liquidat\w*|crash\w*|sell-?off|hack\w*|exploit\w*|sec|bans?|tariffs?|recession|fed|rate cuts?|rate hikes?|bear\w*)\b')
 
@@ -2288,8 +2290,12 @@ def nio_watch(S):
     d = get(f'https://lite-api.jup.ag/price/v3?ids={SOL_MINT}')
     try: px = float(d[SOL_MINT]['usdPrice'])
     except Exception: return
-    t = now(); h = [x for x in S.get('sol_hist', []) if t - x[0] <= NIO['win']] + [[t, px]]; S['sol_hist'] = h
-    hi = max(x[1] for x in h); drop = px / hi - 1
+    t = now(); h = [x for x in S.get('sol_hist', []) if t - x[0] <= NIO['back_win']] + [[t, px]]; S['sol_hist'] = h
+    hi = max(x[1] for x in h if t - x[0] <= NIO['win']); drop = px / hi - 1
+    p = S['positions'].get(NIO['mint'])
+    if p and p['kind'] == 'nio' and px >= max(x[1] for x in h) and t - h[0][0] >= 0.9 * NIO['back_win'] and max(b[0] - a[0] for a, b in zip(h, h[1:])) <= 1800:
+        val, _ = sell_value(NIO['mint'], p['units'], p['usd'])      # needs a nearly full 4 h window: after a long pause the high would be too low
+        if val is not None: close_part(S, NIO['mint'], 1.0, val, f'SOL back at its 4h high (${px:.2f})')
     if 'bear_topics' not in S: return                 # wait for the first scan
     if 'nio_seen' not in S: S['nio_seen'] = dict(topics=list(S['bear_topics']), last=0)   # topics already up at start are old news
     seen = S['nio_seen']
@@ -2298,12 +2304,13 @@ def nio_watch(S):
     why = (f"SOL {drop * 100:.1f}% in {NIO['win'] // 60} min (${hi:.2f} -> ${px:.2f})" if drop <= -NIO['drop']
            else f"bearish news: '{new_bear[0]}'" if new_bear else None)
     if not why or NIO['mint'] in S['positions'] or t - seen['last'] < NIO['cool']: return
-    seen['last'] = t
+    last0 = seen['last']; seen['last'] = t
     if shadow_room('nio'):          # every trigger is also shadow-traded under all rule sets
         try:
             import shadow; shadow.add(SH, NIO['mint'], dict(sym='NIO', kind='nio', tags=dict(nio=True, themed=True, topic='SOL falling',
                                                                                               trigger='sol' if drop <= -NIO['drop'] else 'news')), buy_fill(NIO['mint'], 50))
         except Exception: pass
+    if drop > -NIO['drop'] and not NIO['news']: seen['last'] = last0; return      # news alone: shadow only, no cooldown for the real trigger
     open_pos(S, 'nio', NIO['mint'], 'NIO', size(S, NIO['frac']), f"topic 'SOL falling' (owner's SOL-down coin): {why}")
     p = S['positions'].get(NIO['mint'])
     if p: p.update(stop=NIO['stop'], tp1=NIO['tp1'], frac=0.5, tp2=None, trail=NIO['trail'], max_h=NIO['max_h'])

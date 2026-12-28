@@ -186,14 +186,14 @@ def on_buy(S, event, mint, p, buy_fill):
     if v < TA['floor']:
         if A.get('on', True): ev(f"value ${v:,.2f} is under ${TA['floor']:,.0f}: the test failed, no new trades")
         return
-    usd = round(min(A['cash'] - TA['fee'], st['frac'] * v), 2)
+    usd = round(min(A['cash'] - TA['fee'], min(st['frac'], 0.15 if p['kind'] == 'nio' else 1) * v), 2)      # 12-28: NIO's pool is small ($94k), $250 lost its edge
     if usd < 10: ev(f"skip {p['sym']}: ${A['cash']:.2f} cash"); return
     f = buy_fill(mint, usd)
     if not f: ev(f"skip {p['sym']}: no Jupiter route for ${usd:.0f}"); return
     if f['impact'] > TA['max_impact']: ev(f"skip {p['sym']}: price impact {f['impact'] * 100:.1f}% for ${usd:.0f}"); return
     A['cash'] -= usd + TA['fee']
     A['positions'][mint] = dict(sym=p['sym'], setup=key, t=now(), usd=usd, usd0=usd, units=f['units'], entry=f['price'], realized=-TA['fee'], mark=usd)
-    msg = f"test account bought {p['sym']} ${usd:.0f} ({st['frac']:.0%} of ${v:,.0f}) at {f['price']:.6g}, impact {f['impact'] * 100:.2f}% - {key}"
+    msg = f"test account bought {p['sym']} ${usd:.0f} ({usd / v:.0%} of ${v:,.0f}) at {f['price']:.6g}, impact {f['impact'] * 100:.2f}% - {key}"
     ev(msg); event(S, msg); save()
 
 
