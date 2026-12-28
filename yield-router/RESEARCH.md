@@ -7908,3 +7908,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - But the daily difference swings by $28.6: the picked book led in 51% of single days, 67% of weeks, 75% of two-week windows, 82% of months, 92% of 60-day windows. A random lead of $23 or more after one day happens in 10% of cases.
 - The comparison auto pairs against random twin is therefore decided on 02-26 (60 days), not 01-11. Code: scratchpad/verify/twin.py.
 - Two hours without a trade in the four auto books (17:00 to 19:00) checked against the prices: no signal was missed.
+
+## 12-28 positioning of other traders on stock perps 20:24 (20:24 written): no edge
+- 5 signals x 3 holding times on Binance and OKX numbers, Hyperliquid prices and costs, 06-12 to 09-30, one hour late, $ a day per $1,000 at 1x: against the crowd -0.98 / -0.89, top traders against crowd 0.00 / -0.21, with the takers -0.25 to -0.84,
+  price move x open interest -0.06 / +0.25. All lose without their best 10 days; the signs that work on crypto do not carry over. October to December not opened. The two crypto books run on unchanged.
+- For later use: OKX's public statistics cover 55 of our 57 stock names without a key; its time stamp is the bar's start while the value is from the bar's end.
