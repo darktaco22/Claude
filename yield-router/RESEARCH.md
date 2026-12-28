@@ -7800,3 +7800,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Its warning about EWY (-9.7% in one hour on 12-15 after four hours with a frozen price and -0.31% funding an hour) checked in our auto pairs: it cost us money there (12-15 and 12-16: -$52), so the tested profit is not inflated;
   without EWY +$3.94 a day instead of +3.54. Skipping a pair after a spread jump of 3 / 4 / 6 / 8% or under heavy funding: +2.6 to +3.7, no clear gain, not added.
 - Without its best 5 days of 169 the hourly auto pairs make +$2.06 a day, without the best 10 +$1.09. scratchpad/verify/ewy.py.
+
+## 12-28 basket bot 06:48 (06:48 written): the pair rule stays as it is, but expect less than the backtest
+- Each stock against its 5 closest peers with trade bands: Jul-Sep +$1.95 a day at -3% drop (live rule +2.24, -11.8%), then Oct-Dec +1.41 at -10.9% (live +4.82, -6.4%) and -0.01 at 3 bp more cost. Half / half brings nothing. Dropped.
+- Dependence on Kioxia (own check, scratchpad/verify/kiox.py): re-picked without it the live rule makes +$2.86 a day instead of +3.54 (Oct-Dec +3.18 instead of +4.66). Its order book at 06:47: half spread 2.3 bp; even at 20 bp a side the total stays +3.06. Not a fill problem, kept.
+- On Binance prices the same pairs made only +0.8 to +1.3 a day in Oct-Dec. Planning number for the hourly rule: +$1 to +3 a day per $1,000, not +4.8.
+- Hyperliquid's low-fee side markets: xyz 141 markets ($1.1B a day), io 31 ($20M), para 27 ($4M), all others closed. None lists the main crypto coins, so fast crypto rules cannot get the low fee.
