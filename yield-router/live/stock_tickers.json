@@ -75,6 +75,10 @@
 "arista networks",
 0
 ],
+"ANF": [
+"abercrombie & fitch",
+0
+],
 "ANT": [
 "anthropic",
 0
@@ -175,6 +179,10 @@
 "caterpillar",
 0
 ],
+"CBRS": [
+"cerebras systems",
+0
+],
 "CCL": [
 "carnival",
 0
@@ -217,7 +225,7 @@
 ],
 "CRML": [
 "critical metals",
-0
+1798474149
 ],
 "CRWD": [
 "crowdstrike",
@@ -257,6 +265,10 @@
 ],
 "DJT": [
 "trump media &",
+0
+],
+"DLTR": [
+"dollar tree",
 0
 ],
 "DRAM": [
@@ -345,7 +357,7 @@
 ],
 "GPRO": [
 "gopro",
-1798122526
+1798475042
 ],
 "GPUS": [
 "hyperscale data",
@@ -441,6 +453,10 @@
 ],
 "KODK": [
 "eastman kodak",
+0
+],
+"KSS": [
+"kohl's",
 0
 ],
 "LEN": [
@@ -785,6 +801,10 @@
 ],
 "UEC": [
 "uranium energy",
+0
+],
+"UNG": [
+"united states natural gas fund",
 0
 ],
 "UNH": [

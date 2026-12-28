@@ -7872,3 +7872,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Hourly 07-13 to 12-28: 24 h +$3.54 a day at -11.9%, half 12 h and half 24 h +3.68 at -9.0% (83% chance to be better per drop). At 3 bp more cost 2.06 against 1.87, one hour late 2.40 against 2.36.
 - Every 15 minutes since 11-08: 24 h +7.30 at -9.8%, mixed +7.52 at -9.6%; at 3 bp more 5.08 against 4.52. A difference of $0.1 to 0.2 a day could not be seen live within a year, so no extra account. Code: scratchpad/verify/mixw.py, mixw15.py.
 - Random twin's +$25 between 14:00 and 15:00 checked against candles: real moves (TSLA -2%, CBRS -4% in the first half hour after the US open), no error.
+
+## 12-28 premium of stock perps as a signal 16:25 (16:25 written): no edge
+- 36 planned variants (level and 1 h / 4 h change of the premium, richest against cheapest fifth of 60 names, held 1 to 24 h, home market open or closed): none passed on data to 09-30.
+- Best failure, looked at once: closed home market, 24 h, following the premium: +$0.35 a day to 09-30, -2.72 October to December at -22.5%. Beside the pairs at half size it cuts +4.69 to +3.33.
+- Home market open: fading the premium earns $4.1 a day before $6.2 of costs, and only when traded at once. Closed: the oracle creeps to the perp's own last average, so the premium holds no news.

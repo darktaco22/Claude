@@ -1,15 +1,20 @@
 {
- "t": 1798463848.640497,
+ "t": 1798475085.7006552,
  "events": [
   {
-   "topic": "Sarkozy appeal verdict",
-   "event": "Paris court verdict in Sarkozy Libya funding appeal",
-   "date": "2026-12-28"
+   "topic": "HBO Harry Potter series",
+   "event": "Episode 3 premieres, series moves to Sundays",
+   "date": "2027-01-03"
   },
   {
-   "topic": "Harry Potter HBO series",
-   "event": "Episode 3 premieres on HBO, series moves to Sundays",
-   "date": "2027-01-03"
+   "topic": "Waterbury man memorial",
+   "event": "Celebration of life for 35-year-old scaffolding victim",
+   "date": "2026-12-30"
+  },
+  {
+   "topic": "Nvidia Blackwell China ban",
+   "event": "Blackwell chip sales to China ban takes effect",
+   "date": "2027-01-01"
   }
  ]
 }
