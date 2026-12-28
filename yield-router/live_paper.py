@@ -2675,6 +2675,10 @@ def main():
                     for n_ in fast_farm.run_multi(S['topic_scores']): event(S, n_)      # owner 12-22 idea 1: multi-pool copy
                 except Exception:
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
+            try:                                             # owner 12-28: chip-stock pairs, two $1,000 paper books, once right after every full hour
+                import chip_pairs
+                for n_ in chip_pairs.tick(): event(S, n_)
+            except Exception: event(S, 'chip pairs error: ' + traceback.format_exc().strip().splitlines()[-1])
             T['fast farms'] = round(time.time() - t_ff, 1)   # loop after a restart (05:08) named none of its steps
             guard(force=True)                                # every loop: fast-moving kinds' stops (low caps swing fast: 30 s checks)
             if now() - last_c >= CHECK_SEC:

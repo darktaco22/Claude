@@ -7734,3 +7734,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - For information: the $1 fee per hedge move takes most of the ZEC and SOL books' profit in the replay (ZEC +54% to +5% a year). Untouched: the owner keeps those books as they are.
 - Open: the 'reclaim' stage exists for a single day (plan_engine.stage_update); if that check is missed the hedges stay on.
 - First day of the bots: eight at once used up the session's 5-hour limit in an hour (03:00 to 04:20 nothing ran, trader down 03:53 to 04:43). From now on 3 at a time.
+
+## 12-28 stocks bot and carry bot 04:50 (04:50 written): chip-stock pairs pass, the rest does not
+- Chip pairs: see CHANGELOG 04:50. My code (scratchpad/verify/chips.py): 2 bp +3.00 a day (Sharpe 6.3), 5 bp +2.15, 9.5 bp +0.87; 1 h late +2.14, 3 h late +1.60; 20% legs +6.00 with a
+  -10.6% drop. Months June to December: +105, +191, +88, +33, +57, +124, +34 $. Without any one of the five still +1.65 to +2.04. A filter on high funding does not help.
+- Dropped: 6-12 month trend on indexes and commodities (+1.2% a year 2001-24), weekend holding, overnight, US open, funding twins, buying stocks after news jumps (-1.1% the next day).
+- Carry: cash and carry never beat lending in 2025-26; a basket of three lending vaults adds about $0.02 a day per $1,000, not worth the extra contracts; calendar effects none.

@@ -309,6 +309,11 @@ def long_term():
     farm('carry book', st.get('carry_book') or {})          # audit 12-24: was not checked here (it held SOL-HYPE on the wrong loss reading)
     try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); FF.get('retired') or farm('fast farm', FF)
     except Exception: pass
+    try:
+        for k, B in json.load(open(os.path.join(HERE, 'live', 'chip_pairs.json'))).items():
+            if NOW - (B.get('last_t') or 0) > 2.5 * 3600: flag('MED', k, f"last hourly step {(NOW - (B.get('last_t') or 0)) / 3600:.1f}h ago")
+            if B.get('stopped'): flag('MED', k, 'stopped at its loss limit')
+    except Exception: pass
     try: farm('multi farm 5m', json.load(open(os.path.join(HERE, 'live', 'multi_farm.json'))))   # owner 12-22 idea 1
     except Exception: pass
     try:

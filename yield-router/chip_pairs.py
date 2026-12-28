@@ -1,0 +1,133 @@
+"""Chip pairs (stocks bot 12-28, checked with separate code): two $1,000 PAPER books run by live_paper.py right after every full hour.
+Five Hyperliquid 'xyz' perps move together because the companies make the same thing: SKHX (SK Hynix, Seoul), SKHY (SK Hynix, US listing),
+SMSN (Samsung), MU (Micron), DRAM (memory-chip fund). They trade 24/7 on their own order books while Seoul and New York open and close in
+turn, so one of them often runs ahead of the others for some hours and comes back.
+
+Rule (closed hourly candles only, all 10 pairs): when the price ratio of two of them is more than 2 standard deviations from its own 24-hour
+mean, short the one that ran ahead and buy the other, LEG of the book per side; close when the ratio is back at its mean, or after 72 hours.
+Positions of all pairs are netted per coin; the total is capped (on average 0.7x the book at 10% legs, 1.5x at 20%).
+Costs charged: the market's own fee (0.009% in growth mode, read live every hour; else 0.09%) + half the live impact spread + 0.5 bp. 'strict' is
+a second value with the house cost of 0.095% on every $ traded: the edge lives on the cheap fee (06-02 to 12-28: +$3.00 a day per $1,000 at 2 bp,
++2.15 at 5 bp, +0.87 at 9.5 bp; October to December +2.41, +1.47, +0.07; one hour late +2.14).
+Safety: no new pairs in a coin whose fee is no longer the cheap one; a stock split rescales the position; at twice the worst drop of the test
+(12% under the peak at 10% legs, 22% at 20%) a book closes everything and stops. Evidence: RESEARCH.md 12-28. Paper only."""
+import itertools, json, math, os, subprocess, time
+
+F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'chip_pairs.json')
+BOOKS = {'chip pairs': (0.10, 0.12, 2.0), 'chip pairs, double size': (0.20, 0.22, 4.0)}     # name -> (LEG, stop under the peak, most exposure)
+COINS = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM')
+CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
+FEE = {True: 0.00009, False: 0.0009}
+PAIRS = [f'{a}/{b}' for a, b in itertools.combinations(COINS, 2)]
+SPLITS = (2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50, 100)
+
+
+def post(body, timeout=20):
+    for wait in (0, 6):                                 # one retry: the feed is shared and sometimes answers 'too many calls'
+        time.sleep(wait)
+        r = subprocess.run(['curl', '-s', '-m', str(timeout), '-H', 'Content-Type: application/json', '-d', json.dumps(body), 'https://api.hyperliquid.xyz/info'], capture_output=True, text=True)
+        try: d = json.loads(r.stdout)
+        except Exception: d = None
+        if d: return d
+
+
+def prices():
+    """{coin: (mark, hourly funding, cost per $ traded, cheap fee?)}"""
+    m, ctx = post({"type": "metaAndAssetCtxs", "dex": "xyz"}); out = {}
+    for a, c in zip(m['universe'], ctx):
+        n = a['name'].split(':')[-1]
+        if n not in COINS or a.get('isDelisted') or not c.get('markPx'): continue
+        px = float(c['markPx']); im = c.get('impactPxs'); half = (float(im[1]) - float(im[0])) / px / 2 if im else 0.0005; g = a.get('growthMode') == 'enabled'
+        out[n] = (px, float(c.get('funding') or 0), FEE[g] + max(0.0, half) + SLIP, g)
+    return out
+
+
+def closes(now):
+    """{coin: {hour start: close}} of the closed hourly candles before `now` (the running hour is left out)."""
+    H = {}
+    for n in COINS:
+        d = post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h", "startTime": (now - (N + 4) * 3600) * 1000, "endTime": now * 1000}})
+        if isinstance(d, list) and d: H[n] = {int(c['t']) // 1000: float(c['c']) for c in d if int(c['t']) // 1000 < now}
+        time.sleep(0.2)
+    return H
+
+
+def zscore(H, a, b, now):
+    """How far log(a / b) is from its mean over the last N closed hours, in standard deviations. None when an hour is missing."""
+    ts = [now - 3600 * k for k in range(N, 0, -1)]
+    if any(t not in H.get(x, {}) for x in (a, b) for t in ts): return None
+    s = [math.log(H[a][t] / H[b][t]) for t in ts]
+    if max(abs(s[i] - s[i - 1]) for i in range(1, N)) > 0.3: return None      # a split inside the window: wait until it has passed
+    m = sum(s) / N; v = math.sqrt(sum((x - m) ** 2 for x in s) / (N - 1))
+    return (s[-1] - m) / v if v > 0 else None
+
+
+def load():
+    try: return json.load(open(F))
+    except Exception: return {}
+
+
+def tick():
+    """Called often by the live trader; works once per full hour (both books share one set of prices and candles). Returns event notes."""
+    now = int(time.time()) // 3600 * 3600; S = load(); notes = []
+    if time.time() - now < 8 or all((S.get(k) or {}).get('last_t') == now for k in BOOKS): return notes
+    try: M = prices()
+    except Exception: return notes                      # no prices: nothing is decided or marked, the next try catches up
+    H = closes(now) if M else {}
+    if sum(now - 3600 in h for h in H.values()) < 3 and time.time() - now < 900: return notes      # last hour's candles are not all out yet: try again
+    for k in BOOKS: notes += run(S, k, now, M, H)
+    json.dump(S, open(F, 'w')); return notes
+
+
+def run(state, key, now, M, H):
+    LEG, KILL, MAX_GROSS = BOOKS[key]; notes = []
+    B = state.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, costs_strict=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[]))
+    if B['last_t'] == now: return notes
+    if not M: return notes
+    hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0
+    for n, p in B['pos'].items():                       # a coin missing from the feed keeps its last price until it is back
+        if n not in M: continue
+        px, f = M[n][:2]; r = px / p['px']
+        k = next((q for s in SPLITS for q in (s, 1 / s) if abs(r * q - 1) < 0.05), None) if not 0.6 < r < 1.6 else None
+        if k: p['units'] *= k; p['px'] /= k; notes.append(f'[{key}] {n}: price {r:.3f}x in one step, treated as a stock split')
+        x = p['units'] * (px - p['px']) - p['units'] * px * f * hours        # positive funding: longs pay, shorts are paid
+        B['val'] += x; B['strict'] += x; B['funding'] -= p['units'] * px * f * hours; p['px'] = px
+    B['last_t'] = now; B['peak'] = max(B['peak'], B['val'])
+    if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL):
+        B['stopped'] = now; notes.append(f"[{key}] stopped: {100 * (1 - B['val'] / B['peak']):.0f}% under its peak, twice the worst drop of the test. Everything is closed.")
+    if B['stopped']: H = {}
+    new, done = [], []
+    for k in PAIRS:
+        a, b = k.split('/'); z = zscore(H, a, b, now); s = B['pairs'].get(k)
+        if s:                                           # [side of the first coin, hour opened]
+            both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
+            if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
+        elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] for n in (a, b)): B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
+    B['opened'] += len(new); B['closed'] += len(done); w = dict.fromkeys(COINS, 0.0)
+    for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] += s * LEG; w[b] -= s * LEG
+    g = sum(map(abs, w.values())); f = min(1, MAX_GROSS / g) if g else 1; val, turn = B['val'], 0.0
+    for n in COINS:
+        if n not in M:
+            if not w[n]: B['pos'].pop(n, None)
+            continue
+        px, _, c, _ = M[n]; old = (B['pos'].get(n) or {}).get('units', 0.0); units = val * w[n] * f / px; t = abs(units - old) * px
+        if t < MIN_TRADE * val and w[n]: continue
+        if t: B['val'] -= t * c; B['costs'] += t * c; B['strict'] -= t * STRICT; B['costs_strict'] += t * STRICT; turn += t
+        if units: B['pos'][n] = dict(units=units, px=px)
+        else: B['pos'].pop(n, None)
+    B['traded'] += turn; B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
+    if new or done:
+        say = lambda k: '{1} over {0}'.format(*k.split('/')) if B['pairs'][k][0] < 0 else '{0} over {1}'.format(*k.split('/'))
+        notes.append(f"[{key}] {'bought ' + ', '.join(map(say, new)) if new else ''}{'; ' if new and done else ''}{'closed ' + ', '.join(done) if done else ''} (traded ${turn:,.0f}, book ${B['val']:,.2f})")
+    return notes
+
+
+def lines(key):
+    B = load().get(key)
+    if not B or not B.get('last_t'): return ['Not started yet.']
+    days = max(1 / 24, (B['last_t'] - B['start']) / 86400)
+    out = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({B['val'] - CAP:+.2f} over {days:.1f} days, {(B['val'] - CAP) / days if days >= 1 else B['val'] - CAP:+.2f} {'a day' if days >= 1 else 'so far'}; funding ${B['funding']:+.2f}, trading costs ${B['costs']:.2f} on ${B['traded']:,.0f} traded). "
+           f"With the strict 0.095% cost it would be ${B['strict']:,.2f}. Memory-chip stocks against each other: buys the one that fell behind, shorts the one that ran ahead, closes when they meet again. "
+           f"{B['closed']} pair trades closed, {len(B['pairs'])} open." + (' **Stopped (12% under its peak).**' if B['stopped'] else '')]
+    if not B['pos']: return out + ['', 'No position right now: no two of them are far enough apart.']
+    return out + ['', '| Stock perp | Side | Size |', '|---|---|---|'] + [f"| {n} | {'long' if p['units'] > 0 else 'short'} | ${abs(p['units'] * p['px']):,.0f} |" for n, p in sorted(B['pos'].items(), key=lambda x: -abs(x[1]['units'] * x[1]['px']))]

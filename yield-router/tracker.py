@@ -326,6 +326,8 @@ def write_outputs(state, snap):
              '## LONG-TERM: trend book, long and short (owner 12-23; paper)', '',
              *__import__('trend_book').lines(state), '',
              '## Lab books (every tested strategy, $1,000 each, paper)', '', *__import__('labs').lines(state), '',
+             '### Funding income (small Hyperliquid coins)', '', *__import__('carry2_book').lines(state), '',
+             '### Chip-stock pairs (live trader, right after every full hour)', '', *__import__('chip_pairs').lines('chip pairs'), '', *__import__('chip_pairs').lines('chip pairs, double size'), '',
              '## LONG-TERM: strategy books, forward test (owner 12-10: bull-market preparation rules measured live; paper)', '',
              *__import__('playbook_book').lines(state), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',
@@ -440,6 +442,11 @@ def once():
         msg += ''.join('; ' + n for n in trend_book.run(state))
     except Exception as e:
         print('trend book:', e, file=sys.stderr)
+    try:
+        import carry2_book              # 12-28: funding income on small Hyperliquid coins, $1,000 paper test
+        msg += ''.join('; ' + n for n in carry2_book.run(state))
+    except Exception as e:
+        print('funding income:', e, file=sys.stderr)
     try:
         import labs                     # owner 12-28: every tested strategy as its own $1,000 paper book
         msg += ''.join('; ' + n for n in labs.run(state))

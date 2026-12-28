@@ -42,6 +42,7 @@ def book_values(st, opa=None, ff=None, lp=None):
     if _f((st.get('trend_book') or {}).get('val')): V['trend book'] = st['trend_book']['val']   # owner 12-23
     for n, B in (st.get('labs') or {}).items():                                              # owner 12-28: lab books, $1,000 each
         if isinstance(B, dict) and _f(B.get('val')): V[f'lab {n}'] = B['val']
+    if _f((st.get('carry2_book') or {}).get('val')): V['lab funding income'] = st['carry2_book']['val']
     if _f((st.get('allocator') or {}).get('val')): V['SOL allocator'] = st['allocator']['val']
     for k, B in ((st.get('playbook') or {}).get('books') or {}).items():
         if isinstance(B, dict) and _f(B.get('val')): V[f'playbook {k}'] = B['val']
@@ -127,6 +128,8 @@ def append(st):
     if not V: return
     mf = j('live/multi_farm.json')                      # owner 12-22 idea 1: the multi-pool 5-min copy
     if mf and _f(mf.get('val')): V['multi farm 5m'] = mf['val']
+    for k, B in (j('live/chip_pairs.json') or {}).items():  # owner 12-28: chip-stock pairs, run by the live trader
+        if isinstance(B, dict) and _f(B.get('val')): V[f'lab {k}'] = B['val']
     t = st.get('last_t') or int(time.time()); rows = load()
     rows = [r for r in rows if r['t'] // 3600 != t // 3600] + [dict(t=t, v=V, dep=D)]
     with open(LEDGER, 'w') as f:
