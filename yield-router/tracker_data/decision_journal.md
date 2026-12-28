@@ -1,4 +1,4 @@
-# Decision journal (updated 12-28 06:00 UTC)
+# Decision journal (updated 12-28 06:19 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -8,10 +8,10 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 |---|---|
 | operator (all) | +1.48 |
 | short-term (closed trades) | +0.56 |
+| carry book | +0.04 |
 | experiment fast_switch | +0.04 |
 | experiment spread3 | +0.04 |
-| carry book | +0.03 |
-| operator attention (5 min) | -2.19 |
+| operator attention (5 min) | -2.70 |
 | fast farm (5 min) | -3.53 |
 | experiment unhedged_park | -17.73 |
 | experiment trend_lp | -21.52 |
@@ -26,14 +26,14 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +18.73  operator trades: zone short SOL
-- -2.20  operator attention (5 min): ZEC-USDC for 5.0h, fees so far +0.14
-- -2.40  experiment unhedged_multi: ZEC-USDC for 5.0h, fees so far +0.07
-- -4.40  experiment unhedged_multi: ANT-SOL for 5.0h, fees so far +0.12
-- -5.56  experiment unhedged_multi: cbBTC-SOL for 5.0h, fees so far +0.14
-- -9.63  experiment unhedged_multi: PUMP-SOL for 5.0h, fees so far +0.09
-- -17.74  experiment unhedged_park: cbBTC-SOL for 5.0h, fees so far +0.44
-- -21.54  experiment trend_lp: cbBTC-SOL for 5.0h, fees so far +0.54
-- -22.18  experiment unhedged: cbBTC-SOL for 5.0h, fees so far +0.55
+- -2.40  experiment unhedged_multi: ZEC-USDC for 5.3h, fees so far +0.07
+- -2.70  operator attention (5 min): ZEC-USDC for 5.3h, fees so far +0.15
+- -4.40  experiment unhedged_multi: ANT-SOL for 5.3h, fees so far +0.12
+- -5.56  experiment unhedged_multi: cbBTC-SOL for 5.3h, fees so far +0.14
+- -9.63  experiment unhedged_multi: PUMP-SOL for 5.3h, fees so far +0.09
+- -17.74  experiment unhedged_park: cbBTC-SOL for 5.3h, fees so far +0.44
+- -21.54  experiment trend_lp: cbBTC-SOL for 5.3h, fees so far +0.54
+- -22.18  experiment unhedged: cbBTC-SOL for 5.3h, fees so far +0.55
 
 ## Consistency by book (all days so far)
 
@@ -43,11 +43,11 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment unhedged | 27 | +203.75 | +7.55 | 16/27 | -53.91 |
 | experiment trend_lp | 27 | +168.75 | +6.25 | 16/27 | -36.37 |
 | experiment fast_switch | 27 | +121.03 | +4.48 | 18/27 | -12.92 |
-| carry book | 27 | +79.91 | +2.96 | 19/27 | -11.16 |
+| carry book | 27 | +79.92 | +2.96 | 19/27 | -11.16 |
 | experiment spread3 | 27 | +56.68 | +2.10 | 21/27 | -7.89 |
 | experiment unhedged_park | 27 | -23.50 | -0.87 | 12/27 | -49.29 |
 | operator (all) | 27 | -82.20 | -3.04 | 15/27 | -39.27 |
-| operator attention (5 min) | 25 | -106.02 | -4.24 | 12/25 | -45.03 |
+| operator attention (5 min) | 25 | -106.53 | -4.26 | 12/25 | -45.03 |
 | fast farm (5 min) | 25 | -195.46 | -7.82 | 8/25 | -72.90 |
 | short-term (closed trades) | 22 | -248.15 | -11.28 | 10/22 | -136.29 |
 
@@ -162,7 +162,7 @@ Return by time held: 2-8h 130x avg -0.24%, <2h 77x avg -0.29%, >8h 200x avg +0.6
 | games / film / music | 3 | 67% | +1.85 | learning | 30 | -10.1% | 27% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
 | no topic | 9 | 33% | -25.50 | avoid | 510 | -4.7% | 35% |
-| viral X post | 13 | 38% | -31.26 | learning | 1251 | -9.3% | 34% |
+| viral X post | 13 | 38% | -31.26 | learning | 1252 | -9.3% | 34% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 103 | -11.0% | 29% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 107 | -9.1% | 32% |
 | other | 46 | 37% | -94.37 | learning | 573 | -8.7% | 31% |
