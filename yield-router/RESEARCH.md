@@ -7691,3 +7691,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   312 trades, 38% won, -0.23% each, so the open +$17 one is luck. ETH ones +0.91% (t 1.7), watch only. SOL rules stay as the owner set them.
 - Clock effects and BTC-leads-alts: smaller than the 0.19% round trip. Entry filters do not help the trend book; its weekly start day alone moves the Sharpe 0.58-0.98.
 - Started: lab book 'buy after a Bitcoin crash hour'. Next bot: events (new listings, delistings, unlocks). Files: scratchpad/bots/intraday/REPORT.md.
+
+## 12-28 trend bot 02:30 (02:30 written): the trend edge is real, but +15 to +22% a year, not +30%
+- Now with funding, costs and dead coins, Binance 2020-07 to 2026-11. Live rule: +21.5% a year to 2024, +21.6% in 2025-26; on Hyperliquid 2024-26 +15.6%.
+  About $0.45-0.60 a day per $1,000. Worst drops 19-33%. 2022 and 2024 were flat. Funding costs 2-3% a year in bull years, 7% in 2021.
+- My own separate code: 1/7 a day +20.8% to 2024 (drop -24%), +21.7% in 2025-26 (drop -13%, Sharpe 1.09); the seven weekly start days +11% to +37% in 2025-26.
+- The +30.5% of 12-23 came from one of the luckiest start days. Correction to every place that quotes it.
+- About 410 variants designed on 2020-24: every trend signal works, the best new one (range + continuous strength) only tied in 2025-26 (+22.9% against +21.7%,
+  55% chance of being better) and lost on Hyperliquid. Not used. Applied: 1/7 a day.
+- Risk: 30% swing makes $0.71-0.93 a day with drops of 32-41%; 40% makes $0.84-1.22 with 41-50%. $1 a day per $1,000 needs that much risk from this rule alone.
