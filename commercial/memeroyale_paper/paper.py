@@ -434,6 +434,17 @@ def env(k):
     return e / e.max()
 
 
+def flap(e):
+    """Mouths for a line: 0 shut, 1 half, 2 open. A dip, or a third equal drawing, closes it a step: a mouth that stays open does not talk."""
+    o = []
+    for i, v in enumerate(e):
+        m = 0 if v < .16 else 1 if v < .55 else 2
+        if i and m == 2 and o[-1] == 2 and (v < e[i - 1] or o[-2:] == [2, 2]):
+            m = 1
+        o.append(m)
+    return o
+
+
 #       line, who, starts (s)
 LINES = [('c1', 'chill', .85), ('p1', 'pepe', 2.25), ('p2', 'pepe', 4.35), ('c2', 'chill', 6.0), ('a1', 'apu', 8.0)]
 POP = 11.75
@@ -485,14 +496,14 @@ def main():
         if os.path.exists(p):
             continue
         # who talks, how wide
-        lvl = {}
+        lvl, lip = {}, {}
         for k, who, t0 in LINES:
             i = int(round((t - t0) * FPS / HOLD))
             if 0 <= i < len(E[k]):
-                lvl[who] = E[k][i]
+                lvl[who], lip[who] = E[k][i], flap(E[k])[i]
         for j, (nm, q) in enumerate(W.items()):
             e = lvl.get(nm, 0)
-            m = 'shut' if e < .16 else 'half' if e < .50 else 'open'
+            m = ('shut', 'half', 'open')[lip.get(nm, 0)]
             blink = (d + j * 11) % 27 == 0 and e < .5
             if nm == 'pop':
                 m = 'open' if t >= POP and (t < POP + .40 or .75 <= t - POP < 1.0 or t - POP > 1.25) else 'shut'
