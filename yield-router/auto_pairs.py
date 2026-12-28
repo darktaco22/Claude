@@ -149,7 +149,7 @@ def step(S, key, M, now):
             if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1
         elif k in SK:
             if z is not None and SK[k][0] * z > 0: del SK[k]
-        elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']:
+        elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap'] and max(abs(M[a]['f']), abs(M[b]['f'])) < CP.PAYOUT:
             if key == BOOKS[2] and loner(X, S.get('peers') or {}, a, b, h): SK[k] = [-1 if z > 0 else 1, now]
             else:
                 B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1; sd = np.nanstd(s, ddof=1)

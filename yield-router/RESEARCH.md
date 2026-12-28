@@ -7884,3 +7884,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Live +$3.54 at -11.9%, worst day -6.3%; capped at 30% +3.48 at -11.5%; capped at 20% and rebalanced +3.43 at -10.1%, worst day -4.9%; surplus hedged with the three closest names +3.28 at -10.6%.
 - The paper books stay as they are, so the running comparisons stay clean. Rule to take over if real money ever follows them: at most 30% of the account in one stock, since a 25% overnight jump against a 55% position would cost 14%, against 30% only 7.5%.
   Code: scratchpad/verify/single.py.
+
+## 12-28 near-identical pairs 17:13 (17:13 written): no edge in twins, a payout guard added
+- 14 twin groups (SK Hynix twice, funds against holdings, 3x against 1x, two oils, two indices), 5 rules: none beat zero to 09-30. At equal daily swing they earn the same before costs (+0.54 against +0.48 a day) but need 4 times the position and pay 5 times the cost.
+- Best three in October to December +$1.10 a day at -8.1%, one hour late -2.52. Gaps are often real: SK Hynix's two listings closed only 4 of the 10 largest gaps by half within 5 days.
+- Payouts: see CHANGELOG 17:13, code scratchpad/verify/guard.py, exdiv.py. No published December payout date found for the memory fund DRAM; its funding is normal now (0.000% an hour).

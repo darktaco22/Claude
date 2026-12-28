@@ -26,6 +26,7 @@ COINS = CHIPS + CLOUD
 STEP = {'cloud pairs': 900}      # seconds between checks, default one hour; 900 = 15-minute closes over the same 24 h
 CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
 FEE = {True: 0.00009, False: 0.0009}
+PAYOUT = 0.001      # no new pair while a leg's funding is over 0.1% an hour: that is how a coming dividend shows (EWY 12-15: -0.31% an hour before it fell 9%)
 SPLITS = (2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50, 100)
 
 
@@ -145,7 +146,7 @@ def run(state, key, now, M, H):
         if s:                                           # [side of the first coin, hour opened]
             both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
             if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
-        elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] for n in (a, b)):
+        elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] and abs(M[n][1]) < PAYOUT for n in (a, b)):
             B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
             if key in CALM:                             # third number: this pair's size factor, fixed at entry
                 v = sd([math.log(H[a][now - 3600 * j] / H[b][now - 3600 * j]) for j in range(N, 0, -1)]); B['pairs'][k].append(round(min(2.0, max(0.5, B['swing'][0] / v)), 3) if B.get('swing') and v > 0 else 1.0)
