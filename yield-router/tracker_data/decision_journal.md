@@ -1,49 +1,47 @@
-# Decision journal (updated 12-27 23:50 UTC)
+# Decision journal (updated 12-28 01:11 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
-## Today (2026-12-27): $ per book
+## Today (2026-12-28): $ per book
 
 | Book | $ today |
 |---|---|
-| experiment trend_lp | +7.23 |
-| experiment unhedged_multi | +3.05 |
-| experiment unhedged | +1.32 |
-| operator (all) | +1.22 |
-| operator attention (5 min) | +1.06 |
-| experiment fast_switch | +0.13 |
-| carry book | +0.12 |
-| experiment spread3 | +0.12 |
-| experiment unhedged_park | -0.08 |
-| fast farm (5 min) | -0.33 |
+| experiment spread3 | +0.01 |
+| experiment fast_switch | +0.01 |
+| carry book | +0.01 |
+| operator (all) | -1.08 |
+| experiment unhedged_park | -1.46 |
+| experiment trend_lp | -1.77 |
+| experiment unhedged_multi | -1.77 |
+| experiment unhedged | -1.83 |
 
 ## Today's closed decisions, best first
 
-- +8.19  experiment trend_lp: cbBTC-SOL LP (unhedged) held 21.0h, fees +1.55 (exit: day profit lock (day +$9.00 vs best +$22.72))
-- +1.44  operator attention (5 min): cbBTC-SOL LP + SOL short held 22.6h, fees +0.65 (exit: day profit lock (day +$2.29 vs best +$5.01))
-- +0.17  fast farm (5 min): cbBTC-SOL LP + SOL short held 15.2h, fees +0.48 (exit: day profit lock (day +$1.36 vs best +$5.18))
-- -1.65  experiment unhedged_multi: SOL-HYPE LP (unhedged) held 43.0h, fees +0.76 (exit: day profit lock (day +$4.81 vs best +$21.91))
-- -3.09  experiment unhedged_multi: ANT-SOL LP (unhedged) held 43.0h, fees +0.39 (exit: day profit lock (day +$4.81 vs best +$21.91))
-- -5.96  experiment unhedged_multi: ZEC-SOL LP (unhedged) held 43.0h, fees +1.33 (exit: day profit lock (day +$4.81 vs best +$21.91))
-- -14.70  experiment unhedged_park: ZEC-SOL LP (unhedged) held 33.0h, fees +1.83 (exit: day profit lock (day +$2.47 vs best +$6.11))
-- -18.33  experiment unhedged: ZEC-SOL LP (unhedged) held 33.0h, fees +2.28 (exit: day profit lock (day +$3.08 vs best +$7.62))
+- none closed yet today
 
 ## Open now (unrealized, best first)
 
-- +17.26  operator trades: zone short SOL
+- +16.17  operator trades: zone short SOL
+- -0.43  experiment unhedged_multi: PUMP-SOL for 0.2h
+- -0.44  experiment unhedged_multi: ZEC-USDC for 0.2h
+- -0.45  experiment unhedged_multi: ANT-SOL for 0.2h
+- -0.46  experiment unhedged_multi: cbBTC-SOL for 0.2h
+- -1.47  experiment unhedged_park: cbBTC-SOL for 0.2h
+- -1.79  experiment trend_lp: cbBTC-SOL for 0.2h
+- -1.84  experiment unhedged: cbBTC-SOL for 0.2h
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 20 | +185.73 | +9.29 | 14/20 | -22.69 |
-| experiment unhedged | 26 | +225.92 | +8.69 | 16/26 | -53.91 |
-| experiment trend_lp | 26 | +190.27 | +7.32 | 16/26 | -36.37 |
-| experiment fast_switch | 26 | +120.99 | +4.65 | 17/26 | -12.92 |
-| carry book | 26 | +79.88 | +3.07 | 18/26 | -11.16 |
-| experiment spread3 | 26 | +56.64 | +2.18 | 20/26 | -7.89 |
-| experiment unhedged_park | 26 | -5.77 | -0.22 | 12/26 | -49.29 |
-| operator (all) | 26 | -83.68 | -3.22 | 14/26 | -39.27 |
+| experiment unhedged_multi | 21 | +183.96 | +8.76 | 14/21 | -22.69 |
+| experiment unhedged | 27 | +224.09 | +8.30 | 16/27 | -53.91 |
+| experiment trend_lp | 27 | +188.50 | +6.98 | 16/27 | -36.37 |
+| experiment fast_switch | 27 | +121.00 | +4.48 | 18/27 | -12.92 |
+| carry book | 27 | +79.89 | +2.96 | 19/27 | -11.16 |
+| experiment spread3 | 27 | +56.65 | +2.10 | 21/27 | -7.89 |
+| experiment unhedged_park | 27 | -7.23 | -0.27 | 12/27 | -49.29 |
+| operator (all) | 27 | -84.76 | -3.14 | 14/27 | -39.27 |
 | operator attention (5 min) | 24 | -103.83 | -4.33 | 12/24 | -45.03 |
 | fast farm (5 min) | 24 | -191.94 | -8.00 | 8/24 | -72.90 |
 | short-term (closed trades) | 21 | -248.71 | -11.84 | 9/21 | -136.29 |
