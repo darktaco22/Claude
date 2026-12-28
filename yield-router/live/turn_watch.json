@@ -1,36 +1,36 @@
 {
- "t": 1798434907,
+ "t": 1798435874,
  "market": {
   "BTC": {
-   "px": 48305.0,
-   "prev": 49196.0,
+   "px": 48317.0,
+   "prev": 49221.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1369,
+   "vs_support": 0.1372,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1555.1,
-   "prev": 1576.7,
-   "funding": 10.48
+   "px": 1554.5,
+   "prev": 1577.9,
+   "funding": 8.1
   },
   "SOL": {
-   "px": 59.16,
-   "prev": 59.874,
-   "funding": -13.66,
+   "px": 59.131,
+   "prev": 59.918,
+   "funding": -12.96,
    "support": 52.214,
-   "vs_support": 0.133,
+   "vs_support": 0.1325,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49429,
   "realized_date": "2026-12-27",
-  "mvrv": 0.977
+  "mvrv": 0.978
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.977 (BTC $48,305 vs realized $49,429)"
+   "MVRV 0.978 (BTC $48,317 vs realized $49,429)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -13.7%/yr"
+   "SOL funding -13.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.16 vs support $52.21 (+13.3%)"
+   "SOL $59.13 vs support $52.21 (+13.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,305.00 vs support $42,489.00 (+13.7%)"
+   "BTC $48,317.00 vs support $42,489.00 (+13.7%)"
   ]
  },
  "news": {
@@ -62,29 +62,12 @@
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown",
-   "google news: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash's fund takes the crown",
-   "google news: Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade"
+   "google news: Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade",
+   "google news: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash's fund takes the crown"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798147202,
-   "mvrv": 0.98,
-   "btc": 48454.0,
-   "sol": 60.111,
-   "fund_btc": 10.95,
-   "fund_sol": -11.71,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Inflation cooling": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798148140,
    "mvrv": 0.98,
@@ -4668,6 +4651,23 @@
    "sol": 59.16,
    "fund_btc": 10.95,
    "fund_sol": -13.66,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798435874,
+   "mvrv": 0.978,
+   "btc": 48317.0,
+   "sol": 59.131,
+   "fund_btc": 10.95,
+   "fund_sol": -12.96,
    "fng": 13,
    "on": [
     "BTC under its realized price (MVRV < 1)",

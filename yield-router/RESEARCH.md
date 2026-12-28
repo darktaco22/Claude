@@ -7773,3 +7773,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Correlation alone as the picker loses (-$0.8 a day); past result alone is weak (+0.5 to +1.9, drops to -24%); both together work.
 - Crypto pairs with the same picker: +$0.13 a day 2023-24, -1.08 in 2025-26 (drop -65%): dropped.
 - The same stock on two Hyperliquid markets (xyz and io) is only 2 to 4 bp apart: nothing to earn after costs.
+
+## 12-28 vaults bot 05:44 (05:44 written): only the house vault beats lending, and only a little
+- HLP: 66% of its 2025-26 profit came from two liquidation waves; without the best two weeks 2026 made +3.3% a year. Locked 4 days; one manipulated coin could cost about 9%.
+- Public vaults: of 36 that ever held $1M after six months the median lost 16% over the next year. Funding gap Hyperliquid against Binance at 3x: -2.3% a year. Puts on BTC and ETH: -5.9%.
+- Mix of the four books that passed: CHANGELOG 05:44, scratchpad/verify/mix.py. Correlation chip / auto 0.41, the rest between -0.11 and 0.23.

@@ -89,6 +89,7 @@ def values(state): return {f'lab {k}': B['val'] for k, B in (state.get('labs') o
 
 def lines(state):
     S = state.get('labs') or {}; T = {m.NAME: getattr(m, 'TEXT', '') for m in modules()}
+    T.update({'HLP vault': "Hyperliquid's own market-making vault (money locked 4 days)", 'JLP pool, hedged': "Jupiter's trading pool with its coins shorted"})
     if not S: return ['No lab books yet.']
     out = ['Every strategy under test runs here with its own $1,000 (paper), with real funding and trading costs. A new test starts by itself; losers are stopped.', '',
            '| Test | $1,000 is now | Days | Funding | Costs | Positions | What it does |', '|---|---|---|---|---|---|---|']

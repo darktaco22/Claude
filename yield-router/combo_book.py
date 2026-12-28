@@ -1,0 +1,46 @@
+"""Everything on one $1,000 (12-28; the owner judges by one $1,000 account): PAPER, follows the hourly returns of the proven and tested books at fixed sizes,
+as one cross-margined account would. The trend rule at full size, the chip pairs at 10% legs, the cloud pairs at 10% legs, the auto pairs at 0.7.
+About 3.3x the money in positions at the average, long and short nearly equal. Test 07-13 to 11-30: +$6.59 a day, worst drop -9%; with half the edge gone
++$3.29, -12%. Only live days count. The books pay their own costs and funding. At 25% under its peak it stops. Run by live_paper.py; reads files only."""
+import json, os, subprocess, time
+
+HERE = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(HERE, 'live', 'combo.json')
+W = {'trend book': 1.0, 'chip pairs': 1.0, 'cloud pairs': 0.5, 'auto pairs': 0.7}; CAP, KILL = 1000.0, 0.25
+
+
+def load(): return json.load(open(F)) if os.path.exists(F) else {}
+
+
+def values():
+    V = {}; j = lambda p: json.load(open(os.path.join(HERE, p))) if os.path.exists(os.path.join(HERE, p)) else {}
+    for p in ('live/chip_pairs.json', 'live/auto_pairs.json'):
+        for k, B in j(p).items():
+            if k in W and isinstance(B, dict) and B.get('val'): V[k] = B['val']
+    try:                                                     # the newest saved hourly run (audit.py fetches it every 15 min), else the local copy
+        st = json.loads(subprocess.run(['git', 'show', 'origin/claude/exciting-ramanujan-n6kenn:yield-router/tracker_data/state.json'], cwd=HERE, capture_output=True, text=True, timeout=30).stdout)
+    except Exception: st = j('tracker_data/state.json')
+    t = (st.get('trend_book') or {}).get('val')              # a value that comes late is counted when it comes
+    if t: V['trend book'] = t
+    return V
+
+
+def tick():
+    now = int(time.time()) // 3600 * 3600; B = load()
+    if time.time() - now < 420 or B.get('last_t') == now: return []            # 7 minutes past the hour: the books have made their step
+    V = values(); B = B or dict(start=now, val=CAP, peak=CAP, last={}, parts={}, stopped=None, log=[]); notes = []
+    for k, v in V.items():
+        a = B['last'].get(k); x = W[k] * (v / a - 1) if a else 0.0
+        if abs(x) > 0.3: notes.append(f'[all in one] {k} jumped {v / a - 1:+.0%} in one step, not counted'); x = 0.0
+        if not B['stopped']: d = B['val'] * x; B['parts'][k] = round(B['parts'].get(k, 0) + d, 4); B['step'] = B.get('step', 0) + d
+        B['last'][k] = v
+    B['val'] += B.pop('step', 0); B['peak'] = max(B['peak'], B['val']); B['last_t'] = now
+    if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f'[all in one] stopped {KILL:.0%} under its peak')
+    B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]; json.dump(B, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes
+
+
+def lines():
+    try: B = load()
+    except Exception as e: return [f'State file unreadable ({e}).']
+    if not B: return ['Not started yet.']
+    d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
+    return [f"**${B['val']:,.2f}** from $1,000 ({B['val'] - CAP:+.2f} over {d:.1f} days). From: " + ', '.join(f'{k} ${v:+.2f}' for k, v in B['parts'].items()) + '.' + (' **Stopped.**' if B['stopped'] else '')]
