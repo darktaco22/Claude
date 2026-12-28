@@ -450,7 +450,7 @@ def flap(e):
 LINES = [('c1', 'chill', .85), ('p1', 'pepe', 2.25), ('p2', 'pepe', 4.35), ('c2', 'chill', 6.0), ('a1', 'apu', 8.0)]
 POP = 11.75
 END = 14.25
-CUTS = [(0, (0, 0, 16), (.10, 0, 15.6)), (2.12, (-.75, .28, 7.4), (-.75, .28, 7.0)), (5.75, (-1.9, .55, 8.6), (-1.9, .55, 8.4)), (7.3, (-.2, -.25, 14.2), (.1, -.25, 13.8)),
+CUTS = [(0, (0, 0, 16), (.10, 0, 15.6)), (2.12, (-.75, .28, 7.4), (-.75, .28, 7.0)), (5.75, (-1.9, .55, 8.6), (-1.9, .55, 8.4)), (7.3, (-.2, -.55, 14.4), (.1, -.40, 13.8)),
         (10.55, (4.7, .20, 4.6), (4.7, .20, 4.2)), (12.05, (.1, 0, 15.6), (.1, 0, 15.6))]
 
 
@@ -527,7 +527,9 @@ def main():
         u = min(1, max(0, (t - 7.3) / 1.375))
         x = -9 + 11.2 * u
         hop = abs(math.sin(d * math.pi / 3)) if 0 < u < 1 else (abs(math.sin(d * math.pi / 2)) * .5 if 'apu' in lvl else 0)
-        a.root.location = (x, a.at[1] + .42 * hop - .85 * (1 - u ** 5), a.at[2])         # along the kerb, below their faces
+        low = 1.35 * min(1, (1 - u) / .10)                      # down in the road until he is past Pepe, then a jump up the kerb
+        shut = CUTS[4][0] <= t < CUTS[5][0]                     # not half a face at the edge of Pop Cat's close-up
+        a.root.location = (x, a.at[1] + (.26 if u < .9 else .42) * hop - low - 50 * shut, a.at[2])
         a.root.rotation_euler[2] = math.radians((7 if d % 2 else -7) * (1 if 0 < u < 1 else .35 if 'apu' in lvl else 0))
         up = 1 if 'apu' in lvl else 0
         a.armL.rotation_euler[2] = math.radians(-8 - up * (92 if d % 2 else 66))        # out to the sides, beside the face
