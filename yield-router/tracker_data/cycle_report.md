@@ -1,23 +1,23 @@
-Cycle memory (2026-12-26): BTC $49,267, phase **CAPITULATION** -> playbook **ACCUMULATE + PROTECT**
+Cycle memory (2026-12-27): BTC $49,161, phase **CAPITULATION** -> playbook **ACCUMULATE + PROTECT**
 
 Late-bear lows: the cheapest prices of a cycle come with the most fear. Keep every day positive and bank profits in USDC (the war chest); buy core coins only at support levels and in stages; keep hedges; no leverage. Target 0.10% of the whole book a day ($1+), positive every day, never give back gains.
 
-Today: drop from the high -61%, vs 200-day avg -28%, vs 200-week avg -28%, MVRV 1.00, fear & greed (30d) 9.63, 30-day return -18%, 90-day return -42%, stablecoin supply 90d -8%, attention vs past year +16%, funding %/yr -7.63, days since halving 980
+Today: drop from the high -61%, vs 200-day avg -28%, vs 200-week avg -29%, fear & greed (30d) 9.77, 30-day return -18%, 90-day return -41%, stablecoin supply 90d -8%, attention vs past year +17%, funding %/yr -7.63, days since halving 981
 
 Most similar days of earlier cycles (nothing from the last 365 days) and what came next:
 
 | Day | Match | Where it was in its cycle | BTC +30d | +90d | +180d | +365d | worst drop in 90d | SOL +90d | SOL +365d |
 |---|---|---|---|---|---|---|---|---|---|
-| 2014-12-16 | 0.31 | bear: 344 days after the 2014-01-06 top, 29 days before the 2015-01-14 bottom | -35% | -11% | -29% | +38% | -47% | - | - |
-| 2022-07-08 | 0.37 | bear: 242 days after the 2021-11-08 top, 124 days before the 2022-11-09 bottom | +6% | -8% | -23% | +39% | -15% | -14% | -43% |
-| 2015-04-02 | 0.39 | after the low: 78 days after the 2015-01-14 bottom, 989 days before the 2017-12-16 top | -7% | +2% | -6% | +64% | -13% | - | - |
-| 2022-12-15 | 0.44 | after the low: 36 days after the 2022-11-09 bottom, 1026 days before the 2025-10-06 top | +21% | +41% | +49% | +142% | -5% | +38% | +421% |
-| 2018-12-20 | 0.46 | after the low: 5 days after the 2018-12-15 bottom, 845 days before the 2021-04-13 top | -9% | -1% | +122% | +77% | -17% | - | - |
-| 2015-09-14 | 0.48 | after the low: 243 days after the 2015-01-14 bottom, 824 days before the 2017-12-16 top | +10% | +88% | +78% | +164% | -2% | - | - |
+| 2022-07-08 | 0.40 | bear: 242 days after the 2021-11-08 top, 124 days before the 2022-11-09 bottom | +6% | -8% | -23% | +39% | -15% | -14% | -43% |
+| 2022-12-16 | 0.43 | after the low: 37 days after the 2022-11-09 bottom, 1025 days before the 2025-10-06 top | +26% | +51% | +51% | +154% | -1% | +61% | +500% |
+| 2018-12-20 | 0.48 | after the low: 5 days after the 2018-12-15 bottom, 845 days before the 2021-04-13 top | -9% | -1% | +122% | +77% | -17% | - | - |
+| 2019-12-19 | 0.60 | after the low: 369 days after the 2018-12-15 bottom, 481 days before the 2021-04-13 top | +25% | -24% | +33% | +222% | -31% | - | - |
+| 2023-09-15 | 0.65 | after the low: 310 days after the 2022-11-09 bottom, 752 days before the 2025-10-06 top | +2% | +61% | +174% | +125% | -2% | +294% | +614% |
+| 2022-02-03 | 0.66 | bear: 87 days after the 2021-11-08 top, 279 days before the 2022-11-09 bottom | +6% | +7% | -38% | -37% | +0% | -8% | -76% |
 
-Across these matches: BTC a year later +71% median (6/6 up), 90 days later +0%; worst drop within 90 days -47% (median -14%). Evidence for the playbook, not a forecast: each match is one past episode.
+Across these matches: BTC a year later +101% median (5/6 up), 90 days later +3%; worst drop within 90 days -31% (median -8%). Evidence for the playbook, not a forecast: each match is one past episode.
 
-**Daily targets by phase** (share of the whole real book: long-term $985 + short-term $940 = $1,925; no weekly deposits since 12-14 (owner), so the war chest grows only from profit):
+**Daily targets by phase** (share of the whole real book: long-term $980 + short-term $941 = $1,921; no weekly deposits since 12-14 (owner), so the war chest grows only from profit):
 
 | Phase | Per day | Today |
 |---|---|---|
@@ -71,4 +71,4 @@ Story memory, last cycle (Hyperliquid perps listed then, median coin per family;
 - recovery 2026-08..2026-11 (BTC +7%): privacy +35% (ZEC +70%), L2s / bridges / BTC layers +8% (INIT +149%), L1s +6% (NEAR +107%); last: memes -17%
 Lessons: right after a cycle low BTC leads and most alts lag for months (2023-01..08: BTC +20%, alts -27%); the alt window came in the second recovery leg (2023-10..2024-02: every family up, +61% to +162%, most of it in the first 30 days); once BTC sat near its high most alts fell (2024-04..08, 2025-01..03); AI held up best in bears and capitulation, privacy (ZEC) led 2025 and the 2026 relief rally.
 
-**MATCH with earlier bear markets (late bear / around the cycle low):** 2014-12-16 (bear: 344 days after the 2014-01-06 top, 29 days before the 2015-01-14 bottom); 2022-07-08 (bear: 242 days after the 2021-11-08 top, 124 days before the 2022-11-09 bottom); 2015-04-02 (after the low: 78 days after the 2015-01-14 bottom, 989 days before the 2017-12-16 top); 2022-12-15 (after the low: 36 days after the 2022-11-09 bottom, 1026 days before the 2025-10-06 top); 2018-12-20 (after the low: 5 days after the 2018-12-15 bottom, 845 days before the 2021-04-13 top); 2015-09-14 (after the low: 243 days after the 2015-01-14 bottom, 824 days before the 2017-12-16 top)
+**MATCH with earlier bear markets (late bear / around the cycle low):** 2022-07-08 (bear: 242 days after the 2021-11-08 top, 124 days before the 2022-11-09 bottom); 2022-12-16 (after the low: 37 days after the 2022-11-09 bottom, 1025 days before the 2025-10-06 top); 2018-12-20 (after the low: 5 days after the 2018-12-15 bottom, 845 days before the 2021-04-13 top); 2019-12-19 (after the low: 369 days after the 2018-12-15 bottom, 481 days before the 2021-04-13 top); 2023-09-15 (after the low: 310 days after the 2022-11-09 bottom, 752 days before the 2025-10-06 top); 2022-02-03 (bear: 87 days after the 2021-11-08 top, 279 days before the 2022-11-09 bottom)
