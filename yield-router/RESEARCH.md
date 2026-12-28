@@ -7836,3 +7836,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-28 pair window length 13:06 (13:06 written, own test): 24 hours stays
 - Auto pairs hourly, $ a day per $1,000 (at 3 bp more cost): 8 h +1.87 (-0.02), 12 h +3.82 (+1.69), 16 h +3.53 (+1.65), 24 h +3.54 (+2.06), 48 h +1.84 (+0.92), 72 h +0.28, 120 h +0.13, 240 h +0.36. Closing after 24 or 48 h instead of 72: the same.
 - Every 15 minutes since 11-08: 8 h +8.43 (+3.47), 12 h +7.73 (+3.96), 18 h +7.96 (+5.16), 24 h +7.30 (+5.08), 36 h +6.21 (+4.54). A broad good range from 12 to 24 h, so the setting is no lucky pick; the edge is gone after two to three days. scratchpad/verify/slow.py, fastw.py, fast15.py.
+
+## 12-28 zero-fee exchange bot 13:07 (13:07 written): free trading does not save the fast crypto rules
+- Lighter charges standard accounts nothing (orders wait 0.3 s): $200 costs 0.2 bp on BTC and ETH, 1.2 bp median on the 25 busiest coins, 0.6 bp on stocks. Paradex 2 bp and hardly traded, Extended 3.5 bp.
+- Net a day per $1,000 at spread + 1 bp, 2024-25 / 2026: crypto auto pairs every 15 min -0.85 / -1.36, hourly -0.57 / -1.40, leftover-move reversal 1 h -12.9 / -9.2, 4 h -2.84 / -2.56, 24 h -1.32 / -0.14, late-day direction -0.50 / -0.93.
+  30 of 31 variants lose; at zero cost the 15-minute crypto pairs make +1.19 then +0.59 with drops of 40% and 32%. Fast crypto rules are closed on every venue.
+- Stock pairs on Lighter's own prices: chips +2.61 (Hyperliquid +2.73, same trades), auto +1.07 (too few liquid stocks). Only a backup venue.
+- Korean memory leads US chips (own code, scratchpad/verify/klead.py): +7 bp a trade before costs, -0.07 / -0.23 a day after; held 6 h +14 to +25 bp, +0.22 / +0.04 a day; 1 h late negative. Dropped.
