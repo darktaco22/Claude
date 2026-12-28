@@ -7754,3 +7754,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - labs: with only the stock feed answering, a book's daily decision was marked done without trading. Now nothing is decided unless the main market answered.
 - New audit check: trend book, funding income and lab books that fall 3 h behind the tracker.
 - MED unhedged_park (5 switches, $20.72 of costs for $6.49 less in fees, 12-21 to 12-24): not a bug. It copies the untouched control 'unhedged', which has no switching guard. Review 12-30.
+
+## 12-28 runners bot 04:58 (04:58 written): nothing tradable; pair rule on more stock groups
+- Buying runners: -46% on average after 24 h, -10% for coins of $1M and more; the best of 2,344 rules is no better than luck. We see a runner a median 14.5 minutes after launch, already up 690%.
+- Attention on liquid coins (volume, Wikipedia views, our own topics, about 170 variants): the best made +24% a year in 2020-24 and -11% in 2025-26. Our topics follow the last 24 h of price, they do not lead it.
+- Automatic runner groups: tag 6.5% of missed runners at first sight (hand-made groups 4.3%), 1.8% of the others. Label only, no profit, 126 lines of code: not added. Look again on 01-02.
+- Pair rule: AI cloud started as a paper book, crypto stocks failed (CHANGELOG 04:58, scratchpad/verify/groups.py). Memory group plus the Korea fund: no better. Metals, oil, China, US chips, optics: fail (stocks bot).

@@ -327,7 +327,7 @@ def write_outputs(state, snap):
              *__import__('trend_book').lines(state), '',
              '## Lab books (every tested strategy, $1,000 each, paper)', '', *__import__('labs').lines(state), '',
              '### Funding income (small Hyperliquid coins)', '', *__import__('carry2_book').lines(state), '',
-             '### Chip-stock pairs (live trader, right after every full hour)', '', *__import__('chip_pairs').lines('chip pairs'), '', *__import__('chip_pairs').lines('chip pairs, double size'), '',
+             '### Chip-stock pairs (live trader, right after every full hour)', '', *__import__('chip_pairs').lines('chip pairs'), '', *__import__('chip_pairs').lines('chip pairs, double size'), '', *__import__('chip_pairs').lines('cloud pairs'), '',
              '## LONG-TERM: strategy books, forward test (owner 12-10: bull-market preparation rules measured live; paper)', '',
              *__import__('playbook_book').lines(state), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',

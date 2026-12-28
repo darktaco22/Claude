@@ -14,11 +14,13 @@ Safety: no new pairs in a coin whose fee is no longer the cheap one; a stock spl
 import itertools, json, math, os, subprocess, time
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'chip_pairs.json')
-BOOKS = {'chip pairs': (0.10, 0.12, 2.0), 'chip pairs, double size': (0.20, 0.22, 4.0)}     # name -> (LEG, stop under the peak, most exposure)
-COINS = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM')
+CHIPS, CLOUD = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM'), ('CRWV', 'NBIS', 'IREN')
+# name -> (LEG, stop under the peak, most exposure, coins). 'cloud pairs' (12-28): CoreWeave, Nebius, IREN, the same rule; at 4 bp and 10% legs +$0.63 a day
+# since June, both halves and all 7 nearby settings positive, unrelated to the chip pairs (0.08); random groups of 3 US tech stocks lose $0.2-0.4 a day.
+BOOKS = {'chip pairs': (0.10, 0.12, 2.0, CHIPS), 'chip pairs, double size': (0.20, 0.22, 4.0, CHIPS), 'cloud pairs': (0.20, 0.25, 2.0, CLOUD)}
+COINS = CHIPS + CLOUD
 CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
 FEE = {True: 0.00009, False: 0.0009}
-PAIRS = [f'{a}/{b}' for a, b in itertools.combinations(COINS, 2)]
 SPLITS = (2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50, 100)
 
 
@@ -74,13 +76,13 @@ def tick():
     try: M = prices()
     except Exception: return notes                      # no prices: nothing is decided or marked, the next try catches up
     H = closes(now) if M else {}
-    if sum(now - 3600 in h for h in H.values()) < 3 and time.time() - now < 900: return notes      # last hour's candles are not all out yet: try again
+    if sum(now - 3600 in h for h in H.values()) < 6 and time.time() - now < 900: return notes      # last hour's candles are not all out yet: try again
     for k in BOOKS: notes += run(S, k, now, M, H)
     json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes      # whole file or nothing: the trader is often stopped mid-loop
 
 
 def run(state, key, now, M, H):
-    LEG, KILL, MAX_GROSS = BOOKS[key]; notes = []
+    LEG, KILL, MAX_GROSS, NAMES = BOOKS[key]; PAIRS = [f'{a}/{b}' for a, b in itertools.combinations(NAMES, 2)]; notes = []
     B = state.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, costs_strict=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[]))
     if B['last_t'] == now: return notes
     if not M: return notes
@@ -103,10 +105,10 @@ def run(state, key, now, M, H):
             both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
             if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
         elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] for n in (a, b)): B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
-    B['opened'] += len(new); B['closed'] += len(done); w = dict.fromkeys(COINS, 0.0)
+    B['opened'] += len(new); B['closed'] += len(done); w = dict.fromkeys(NAMES, 0.0)
     for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] += s * LEG; w[b] -= s * LEG
     g = sum(map(abs, w.values())); f = min(1, MAX_GROSS / g) if g else 1; val, turn = B['val'], 0.0
-    for n in COINS:
+    for n in NAMES:
         if n not in M:
             if not w[n]: B['pos'].pop(n, None)
             continue
@@ -128,7 +130,7 @@ def lines(key):
     if not B or not B.get('last_t'): return ['Not started yet.']
     days = max(1 / 24, (B['last_t'] - B['start']) / 86400)
     out = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({B['val'] - CAP:+.2f} over {days:.1f} days, {(B['val'] - CAP) / days if days >= 1 else B['val'] - CAP:+.2f} {'a day' if days >= 1 else 'so far'}; funding ${B['funding']:+.2f}, trading costs ${B['costs']:.2f} on ${B['traded']:,.0f} traded). "
-           f"With the strict 0.095% cost it would be ${B['strict']:,.2f}. Memory-chip stocks against each other: buys the one that fell behind, shorts the one that ran ahead, closes when they meet again. "
+           f"With the strict 0.095% cost it would be ${B['strict']:,.2f}. {'AI-cloud' if key == 'cloud pairs' else 'Memory-chip'} stocks against each other: buys the one that fell behind, shorts the one that ran ahead, closes when they meet again. "
            f"{B['closed']} pair trades closed, {len(B['pairs'])} open." + (' **Stopped (12% under its peak).**' if B['stopped'] else '')]
     if not B['pos']: return out + ['', 'No position right now: no two of them are far enough apart.']
     return out + ['', '| Stock perp | Side | Size |', '|---|---|---|'] + [f"| {n} | {'long' if p['units'] > 0 else 'short'} | ${abs(p['units'] * p['px']):,.0f} |" for n, p in sorted(B['pos'].items(), key=lambda x: -abs(x[1]['units'] * x[1]['px']))]
