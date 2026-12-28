@@ -1,0 +1,168 @@
+"""Auto pairs (12-28): two $1,000 PAPER books, run by live_paper.py after every full hour in a background thread. The chip-pair rule without hand-picked pairs:
+once a week the book looks only at the past LOOK days of Hyperliquid's cheap-fee 'xyz' markets (stocks, funds, commodities; at least MINVOL $ a day),
+keeps the pairs whose hourly moves correlate over CORR and takes the TOP pairs on which the rule itself did best (return / swing after costs).
+Rule per pair: 24 h z-score of log(a / b) beyond 2: short the leader, buy the laggard, LEG of the book per side; close at the mean or after 72 h. A pair that
+is no longer picked keeps its open trade until its own exit. Positions are netted per market.
+'auto pairs, random twin' trades randomly chosen pairs that pass the same filters: only if the first book beats its twin does the picking add anything.
+Costs: live fee (growth mode 0.009%) + half the live spread + 0.5 bp; 'strict' = 0.095%. Evidence: RESEARCH.md 12-28. Paper only."""
+import itertools, json, math, os, random, threading, time
+try: import numpy as np
+except ImportError: np = None              # the hourly GitHub run only reads this book (lines) and has no numpy
+import chip_pairs as CP
+
+F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'auto_pairs.json')
+BOOKS = ('auto pairs', 'auto pairs, random twin')
+CAP, LOOK, CORR, TOP, LEG, MINVOL, WIN, Z_IN, HOLD, KILL, MIN_TRADE = 1000.0, 42, 0.5, 30, 0.05, 3e6, 24, 2.0, 72, 0.22, 0.01
+_T = dict(th=None, notes=[], tried=0)
+
+
+# ---------- the rule (also used by the backtest scratchpad/verify/autopairs3.py) ----------
+def zscores(S):
+    """S: hours x pairs, log price ratios. z of the last value against its own WIN hours; NaN when an hour is missing or a jump over 25% sits inside."""
+    T, P = S.shape; Z = np.full((T, P), np.nan)
+    if T < WIN: return Z
+    c1 = np.cumsum(np.vstack([np.zeros(P), np.nan_to_num(S)]), 0); c2 = np.cumsum(np.vstack([np.zeros(P), np.nan_to_num(S) ** 2]), 0)
+    d = np.abs(np.diff(S, axis=0, prepend=S[:1])); bad = np.cumsum(np.vstack([np.zeros(P), np.isnan(S) | (np.nan_to_num(d) > .25)]), 0)
+    m = (c1[WIN:] - c1[:-WIN]) / WIN; v = ((c2[WIN:] - c2[:-WIN]) / WIN - m * m) * WIN / (WIN - 1); ok = (bad[WIN:] - bad[:-WIN]) == 0
+    with np.errstate(all='ignore'): Z[WIN - 1:] = np.where(ok & (v > 1e-12), (S[WIN - 1:] - m) / np.sqrt(np.maximum(v, 1e-12)), np.nan)
+    return Z
+
+
+def signals(Z):
+    """Side of the first market per hour (-1, 0, 1), decided at that hour's close."""
+    T, P = Z.shape; W = np.zeros((T, P), np.int8); p = np.zeros(P, np.int8); t0 = np.zeros(P, int)
+    for t in range(T):
+        z = Z[t]; ok = ~np.isnan(z); zz = np.where(ok, z, 0)
+        out = (p != 0) & ((t - t0 > HOLD) | (ok & (p * zz > 0))); new = (p == 0) & ok & (np.abs(zz) > Z_IN)
+        p = np.where(out, 0, np.where(new, -np.sign(zz).astype(np.int8), p)).astype(np.int8); t0 = np.where(new, t, t0); W[t] = p
+    return W
+
+
+def pick(names, C, O, fund, vol, cost, top=TOP, corr=CORR, minvol=MINVOL, rng=None):
+    """names; C, O, fund, vol: hours x markets for the last LOOK days (closes, opens, hourly funding, $ volume); cost per $ per market.
+    Returns [(a, b)] best first, or random ones that pass the same filters when rng is given."""
+    T = len(C); days = max(1, T // 24); q = np.nan_to_num(vol)[-min(14, days) * 24:]; liq = np.median(q.reshape(-1, 24, len(names)).sum(1), 0)
+    keep = [i for i in range(len(names)) if liq[i] >= minvol and cost[i] < .0008 and np.isfinite(C[:, i]).mean() > .5]
+    if len(keep) < 4: return []
+    lc = np.log(C[:, keep]); r = np.diff(lc, axis=0); r = np.where(np.abs(r) < .25, r, np.nan); a, b = np.triu_indices(len(keep), 1)
+    good = np.isfinite(r); r0 = np.where(good, r, 0); g = good.astype(float); n = g.T @ g; sx = r0.T @ g; sxy = r0.T @ r0; sx2 = (r0 ** 2).T @ g
+    with np.errstate(all='ignore'): cc = (sxy / n - sx / n * (sx / n).T) / np.sqrt((sx2 / n - (sx / n) ** 2) * ((sx2 / n - (sx / n) ** 2).T))
+    m = (cc[a, b] > corr) & (n[a, b] > T * .5); a, b = a[m], b[m]
+    if not len(a): return []
+    P = [(names[keep[i]], names[keep[j]]) for i, j in zip(a, b)]
+    if rng is not None: return rng.sample(P, min(top, len(P)))
+    W = signals(zscores(lc[:, a] - lc[:, b])); K = np.array(keep); o = O[:, K]; ret = np.zeros_like(o); ret[:-1] = o[1:] / o[:-1] - 1; ret = np.nan_to_num(ret); ret[np.abs(ret) > .35] = 0
+    x = ret - np.nan_to_num(fund[:, K]); pos = np.vstack([np.zeros((1, W.shape[1])), W[:-1]]); c = np.asarray(cost)[K]
+    pl = pos * (x[:, a] - x[:, b]) - np.abs(np.diff(np.vstack([np.zeros((1, W.shape[1])), pos]), axis=0)) * (c[a] + c[b])
+    d = pl[-days * 24:].reshape(days, 24, -1).sum(1); mean, sd = d.mean(0), d.std(0); s = np.where((sd > 0) & (mean > 0) & ((d != 0).mean(0) >= .35), mean / np.maximum(sd, 1e-12), -1)
+    return [P[i] for i in np.argsort(-s)[:top] if s[i] > 0]
+
+
+# ---------- live ----------
+def load(): return json.load(open(F)) if os.path.exists(F) else {}
+
+
+def ctx():
+    m, c = CP.post({"type": "metaAndAssetCtxs", "dex": "xyz"}); out = {}
+    for a, x in zip(m['universe'], c):
+        if a.get('isDelisted') or not x.get('markPx'): continue
+        im = x.get('impactPxs'); px = float(x['markPx']); half = (float(im[1]) - float(im[0])) / px / 2 if im else .003; g = a.get('growthMode') == 'enabled'
+        out[a['name'].split(':')[-1]] = dict(px=px, mid=float(x.get('midPx') or px), f=float(x.get('funding') or 0), c=CP.FEE[g] + max(0., half) + CP.SLIP, cheap=g, v=float(x.get('dayNtlVlm') or 0))
+    return out
+
+
+def candles(n, start, now):
+    """{hour: (open, close, $ volume)} of closed hours."""
+    d = CP.post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h", "startTime": start * 1000, "endTime": now * 1000}})
+    return {int(x['t']) // 3600000: (float(x['o']), float(x['c']), float(x['v']) * float(x['c'])) for x in d if int(x['t']) // 1000 < now} if isinstance(d, list) else {}
+
+
+def choose(S, M, now):
+    """Weekly: candles of every market that may qualify, then the picks of both books. Average funding is taken from the hourly log (S['fund']), 0 before."""
+    N = sorted((n for n, x in M.items() if x['cheap'] and x['v'] >= MINVOL / 3 and x['c'] < .0008), key=lambda n: -M[n]['v'])[:80]; D = {}
+    for n in N:
+        D[n] = candles(n, now - LOOK * 86400, now); time.sleep(4)
+    N = [n for n in N if len(D[n]) > 24 * LOOK * .5]
+    if len(N) < 15: return False
+    H = range(now // 3600 - LOOK * 24, now // 3600); A = np.array([[D[n].get(h, (np.nan,) * 3) for n in N] for h in H]); fd = S.get('fund') or {}
+    f = np.tile([(fd.get(n) or [0, 1])[0] / max(24, (fd.get(n) or [0, 1])[1]) for n in N], (len(H), 1)); cost = [M[n]['c'] for n in N]
+    P = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost); R = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost, rng=random.Random(now))
+    if not P or not R: return False
+    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picked'] = now; S['px'] = {n: {str(h): D[n][h][1] for h in list(H)[-WIN - 6:] if h in D[n]} for n in N}
+    S['fund'] = {n: [v[0] / 2, v[1] / 2] for n, v in fd.items()}; return True
+
+
+def step(S, key, M, now):
+    B = S.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[])); h = now // 3600
+    if B['last_t'] == now: return []
+    hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0; notes = []
+    for n, p in B['pos'].items():
+        if n not in M: continue
+        px = M[n]['px']; r = px / p['px']; k = next((q for s in CP.SPLITS for q in (s, 1 / s) if abs(r * q - 1) < .05), None) if not .6 < r < 1.6 else None
+        if k: p['units'] *= k; p['px'] /= k; notes.append(f'[{key}] {n}: price {r:.3f}x in one step, treated as a stock split')
+        fu = -p['units'] * px * M[n]['f'] * hours; x = p['units'] * (px - p['px']) + fu; B['val'] += x; B['strict'] += x; B['funding'] += fu; p['px'] = px
+    B['last_t'] = now; B['peak'] = max(B['peak'], B['val'])
+    if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f"[{key}] stopped: {KILL:.0%} under its peak, everything is closed")
+    X = S['px']; Z = {}; P = list(dict.fromkeys(list(B['pairs']) + S['picks'][key])); no = nc = 0
+    for k in P:
+        a, b = k.split('/'); s = [math.log(X[a][str(q)] / X[b][str(q)]) if str(q) in X.get(a, {}) and str(q) in X.get(b, {}) else np.nan for q in range(h - WIN, h)]
+        z = zscores(np.array(s)[:, None])[-1, 0]; z = None if z != z else float(z); o = B['pairs'].get(k); live = a in M and b in M
+        if o:
+            if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1
+        elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']: B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1
+    w = {}
+    for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] = w.get(a, 0) + s * LEG; w[b] = w.get(b, 0) - s * LEG
+    val, turn = B['val'], 0.0
+    for n in set(w) | set(B['pos']):
+        if n not in M:
+            if not w.get(n): B['pos'].pop(n, None)
+            continue
+        px = M[n]['px']; old = (B['pos'].get(n) or {}).get('units', 0.0); units = val * w.get(n, 0) / px; t = abs(units - old) * px
+        if t < MIN_TRADE * val and abs(w.get(n, 0)) > 1e-9: continue
+        if t: B['val'] -= t * M[n]['c']; B['costs'] += t * M[n]['c']; B['strict'] -= t * CP.STRICT; turn += t
+        if abs(w.get(n, 0)) > 1e-9: B['pos'][n] = dict(units=units, px=px)
+        else: B['pos'].pop(n, None)
+    B['opened'] += no; B['closed'] += nc; B['traded'] += turn; B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
+    if no or nc: notes.append(f"[{key}] {no} pairs opened, {nc} closed, {len(B['pairs'])} open (traded ${turn:,.0f}, book ${B['val']:,.2f})")
+    return notes
+
+
+def hour(now):
+    S = load(); M = ctx(); h = now // 3600; fd = S.setdefault('fund', {})
+    if S.get('last') != now:
+        for n, x in M.items():
+            if x['v'] >= MINVOL / 3: q = fd.setdefault(n, [0.0, 0]); q[0] += x['f']; q[1] += 1
+        S['last'] = now
+    if not S.get('picks') or now - S.get('picked', 0) >= 7 * 86400 - 1800:
+        if not choose(S, M, now) and not S.get('picks'): json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return ['[auto pairs] too few candles for the weekly pick, trying again next hour']
+        M = ctx()
+    X = S['px']; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
+    for n in need:                                       # the hour that just closed, and anything missed while the trader was down
+        v = X.setdefault(n, {})
+        if any(str(q) not in v for q in range(h - WIN, h)): v.update({str(q): c[1] for q, c in candles(n, now - (WIN + 4) * 3600, now).items()}); time.sleep(.5)
+        if str(h - 1) not in v and time.time() - now < 600 and n in M: v[str(h - 1)] = M[n]['mid']      # an hour without a trade has no candle: the mid price
+    S['px'] = {n: {q: p for q, p in X[n].items() if int(q) >= h - WIN - 6} for n in need}; notes = []
+    for k in BOOKS: notes += step(S, k, M, now)
+    json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes
+
+
+def tick():
+    """Called every loop by the live trader; never blocks it. Works once per full hour and returns the notes of the finished step."""
+    out, _T['notes'] = _T['notes'], []; now = int(time.time()) // 3600 * 3600
+    if (_T['th'] and _T['th'].is_alive()) or time.time() - now < 20 or _T['tried'] == now: return out
+    _T['tried'] = now
+    def go():
+        try: _T['notes'] += hour(now)
+        except Exception as e: _T['notes'].append(f'auto pairs error: {type(e).__name__}: {e}')
+    if all((load().get(k) or {}).get('last_t') == now for k in BOOKS): return out
+    _T['th'] = threading.Thread(target=go, daemon=True); _T['th'].start(); return out
+
+
+def lines(key):
+    try: S = load()
+    except Exception as e: return [f'State file unreadable ({e}).']
+    B = S.get(key)
+    if not B or not B.get('last_t'): return ['Not started yet.']
+    d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
+    return [f"**{key}: ${B['val']:,.2f}** ({B['val'] - CAP:+.2f} over {d:.1f} days; funding ${B['funding']:+.2f}, costs ${B['costs']:.2f}, at 0.095% cost ${B['strict']:,.2f}). {B['closed']} pair trades closed, {len(B['pairs'])} open. "
+            + ('Randomly chosen pairs, the control.' if 'twin' in key else 'Pairs chosen weekly from past results only: ' + ', '.join(S['picks'][key][:8]) + ' ...') + (' **Stopped.**' if B['stopped'] else '')]

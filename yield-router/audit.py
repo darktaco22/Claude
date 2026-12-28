@@ -313,7 +313,9 @@ def long_term():
     try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); FF.get('retired') or farm('fast farm', FF)
     except Exception: pass
     try:
-        for k, B in json.load(open(os.path.join(HERE, 'live', 'chip_pairs.json'))).items():
+        PB = json.load(open(os.path.join(HERE, 'live', 'chip_pairs.json'))); p_ = os.path.join(HERE, 'live', 'auto_pairs.json')
+        if os.path.exists(p_): PB.update({k: B for k, B in json.load(open(p_)).items() if k.startswith('auto pairs')})
+        for k, B in PB.items():
             if NOW - (B.get('last_t') or 0) > 2.5 * 3600: flag('MED', k, f"last hourly step {(NOW - (B.get('last_t') or 0)) / 3600:.1f}h ago")
             if B.get('stopped'): flag('MED', k, 'stopped at its loss limit')
     except FileNotFoundError: pass

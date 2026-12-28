@@ -7767,3 +7767,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Size: trend at 1.5x (30% yearly swing) is the most to run. If the true edge is 60% of the tested one, a drop over 35% within three years has a 6% chance at 20% swing, 31% at 30%, 63% at 40%.
   The long-term cash already runs 1.5x; no more.
 - Income per $1,000 at 60% of the test: trend $0.35 a day, chip pairs $1.29 (5 bp cost). Two thirds of any plan above $1 a day hangs on the chip pairs, so their live days decide.
+
+## 12-28 pairs bot + own test 05:23 (05:23 written): pairs that pick themselves
+- See CHANGELOG 05:23; scripts scratchpad/verify/autopairs3.py (live code) and autopairs2.py (second implementation). At 0.095% cost it loses ($-0.48 a day): it lives on the cheap fee, like the chip pairs.
+- Correlation alone as the picker loses (-$0.8 a day); past result alone is weak (+0.5 to +1.9, drops to -24%); both together work.
+- Crypto pairs with the same picker: +$0.13 a day 2023-24, -1.08 in 2025-26 (drop -65%): dropped.
+- The same stock on two Hyperliquid markets (xyz and io) is only 2 to 4 bp apart: nothing to earn after costs.

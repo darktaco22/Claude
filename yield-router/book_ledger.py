@@ -130,6 +130,8 @@ def append(st):
     if mf and _f(mf.get('val')): V['multi farm 5m'] = mf['val']
     for k, B in (j('live/chip_pairs.json') or {}).items():  # owner 12-28: chip-stock pairs, run by the live trader
         if isinstance(B, dict) and _f(B.get('val')): V[f'lab {k}'] = B['val']
+    for k in ('auto pairs', 'auto pairs, random twin'):
+        if _f(((j('live/auto_pairs.json') or {}).get(k) or {}).get('val')): V[f'lab {k}'] = j('live/auto_pairs.json')[k]['val']
     t = st.get('last_t') or int(time.time()); rows = load()
     rows = [r for r in rows if r['t'] // 3600 != t // 3600] + [dict(t=t, v=V, dep=D)]
     with open(LEDGER, 'w') as f:
