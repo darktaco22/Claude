@@ -325,6 +325,7 @@ def write_outputs(state, snap):
              *__import__('allocator_book').lines(state, (state['plan'].get('_view') or {}).get('vals', {}).get('SOL')), '',
              '## LONG-TERM: trend book, long and short (owner 12-23; paper)', '',
              *__import__('trend_book').lines(state), '',
+             '## Lab books (every tested strategy, $1,000 each, paper)', '', *__import__('labs').lines(state), '',
              '## LONG-TERM: strategy books, forward test (owner 12-10: bull-market preparation rules measured live; paper)', '',
              *__import__('playbook_book').lines(state), '',
              '## LONG-TERM: narrative coins to watch (like NEET)', '',
@@ -439,6 +440,11 @@ def once():
         msg += ''.join('; ' + n for n in trend_book.run(state))
     except Exception as e:
         print('trend book:', e, file=sys.stderr)
+    try:
+        import labs                     # owner 12-28: every tested strategy as its own $1,000 paper book
+        msg += ''.join('; ' + n for n in labs.run(state))
+    except Exception as e:
+        print('labs:', e, file=sys.stderr)
     try:
         import playbook_book            # owner 12-10: the backtested bull-preparation rules (cycle + trend, trend 1.5x) run forward on BTC and SOL
         msg += ''.join('; ' + n for n in playbook_book.run(state, plan_engine.lending_rate()['apy'], len(state['plan'].get('fired') or {})))

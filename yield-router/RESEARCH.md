@@ -7677,3 +7677,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - NIO by size, 9 trades since 12-20: $47 originals sum +17.3%, the test account's $460-580 copies -0.6%, so 2.0 points less a trade.
 - Farm vs the split put to the owner, $650 from 12-23 16:00 to 12-28 00:00: farm +$10.35, split -$4.95 (trend book -1.58%).
 - Tracker: 25 of 25 runs succeeded. No errors in the trader logs or status page. fast_replay today hung on one coin's site (officialcubacoin.com) and was stopped; the 21:33 run's result stands (story gate +$34.17, without +$43.71 on $50 each).
+
+## 12-28 owner go-ahead 02:07 (02:07 written): three ideas applied, six research bots, lab books
+- Owner: test and apply every idea without asking, bring results; max usage until January 3; judge everything on $1,000.
+- Applied: long-term cash half trend / half lending (moved for $1.70), test account at most 25% a trade, fast farm research book closed at $804.54.
+- Started: six bots (trend with funding 2020-2026, NIO full history, carry + lending basket, stocks + commodities, intraday, trend finder) and lab books.
+- $1,000 since 12-24, the honest window for pool books: BTC hold $1,068, multi-pool farm $1,015, unhedged farm $992, coin books $998, trend book $987.

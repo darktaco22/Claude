@@ -40,6 +40,8 @@ def book_values(st, opa=None, ff=None, lp=None):
     for k, B in (st.get('carry_variants') or {}).items():
         if isinstance(B, dict) and _f(B.get('val')): V[f'exp {k}'] = B['val']
     if _f((st.get('trend_book') or {}).get('val')): V['trend book'] = st['trend_book']['val']   # owner 12-23
+    for n, B in (st.get('labs') or {}).items():                                              # owner 12-28: lab books, $1,000 each
+        if isinstance(B, dict) and _f(B.get('val')): V[f'lab {n}'] = B['val']
     if _f((st.get('allocator') or {}).get('val')): V['SOL allocator'] = st['allocator']['val']
     for k, B in ((st.get('playbook') or {}).get('books') or {}).items():
         if isinstance(B, dict) and _f(B.get('val')): V[f'playbook {k}'] = B['val']
