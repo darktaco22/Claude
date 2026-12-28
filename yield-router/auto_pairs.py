@@ -11,7 +11,8 @@ except ImportError: np = None              # the hourly GitHub run only reads th
 import chip_pairs as CP
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'auto_pairs.json')
-BOOKS = ('auto pairs', 'auto pairs, random twin')
+BOOKS = ('auto pairs', 'auto pairs, random twin', 'auto pairs, no loners')      # the third skips a pair when the leg that moved moved without its group
+LONE = 0.4                               # its 5 closest names went less than this share of its way (12-28, scratchpad/bots/filter)
 CAP, LOOK, CORR, TOP, LEG, MINVOL, WIN, Z_IN, HOLD, KILL, MIN_TRADE = 1000.0, 42, 0.5, 30, 0.05, 3e6, 24, 2.0, 72, 0.22, 0.01
 BAR = 900; BARS = WIN * 3600 // BAR      # live signals: 15-minute closes over the same 24 h, checked every 15 minutes (the weekly pick stays on hourly candles)
 _T = dict(th=None, notes=[], tried=0)
@@ -59,6 +60,25 @@ def pick(names, C, O, fund, vol, cost, top=TOP, corr=CORR, minvol=MINVOL, rng=No
     return [P[i] for i in np.argsort(-s)[:top] if s[i] > 0]
 
 
+def closest(names, C, k=7):
+    """{name: its k closest names, best first} by the correlation (at least 0.2) of hourly moves; C: hours x names, closes."""
+    r = np.diff(np.log(C), axis=0); g = (np.isfinite(r) & (np.abs(np.nan_to_num(r, nan=9.)) < .25)).astype(float); r0 = np.where(g > 0, np.nan_to_num(r), 0); n = g.T @ g; sx = r0.T @ g; q = (r0 ** 2).T @ g
+    with np.errstate(all='ignore'): c = (r0.T @ r0 / n - sx / n * (sx / n).T) / np.sqrt((q / n - (sx / n) ** 2) * (q / n - (sx / n) ** 2).T)
+    c = np.where((n >= 200) & np.isfinite(c), c, -9); np.fill_diagonal(c, -9)
+    return {a: [names[j] for j in np.argsort(-c[i])[:k] if c[i, j] > .2] for i, a in enumerate(names)}
+
+
+def loner(X, peers, a, b, h):
+    """True when the leg further from its own 24 h mean moved alone (news of one company tends not to come back)."""
+    def dev(n):
+        v = [math.log(X[n][str(q)]) for q in range(h - BARS, h) if str(q) in X.get(n, {})]
+        return v[-1] - sum(v) / len(v) if len(v) >= BARS * 5 // 6 else None
+    da, db = dev(a), dev(b)
+    if da is None or db is None: return False
+    m, d = (a, da) if abs(da) >= abs(db) else (b, db); g = [x for x in map(dev, [n for n in peers.get(m, []) if n not in (a, b)][:5]) if x is not None]
+    return bool(g and d and sum(g) / len(g) / d < LONE)
+
+
 # ---------- live ----------
 def load(): return json.load(open(F)) if os.path.exists(F) else {}
 
@@ -95,7 +115,7 @@ def choose(S, M, now):
     f = np.tile([(fd.get(n) or [0, 1])[0] / max(24, (fd.get(n) or [0, 1])[1]) for n in N], (len(H), 1)); cost = [M[n]['c'] for n in N]
     P = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost); R = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost, rng=random.Random(now))
     if not P or not R: return False
-    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picked'] = now; S['px'] = {}      # 15-minute closes are fetched right after
+    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picks'][BOOKS[2]] = S['picks'][BOOKS[0]]; nm = sorted({n for p in P for n in p}); S['peers'] = closest(nm, A[:, [N.index(n) for n in nm], 1]); S['picked'] = now; S['px'] = {}      # 15-minute closes are fetched right after
     S['fund'] = {n: [v[0] / 2, v[1] / 2] for n, v in fd.items()}; return True
 
 
@@ -111,12 +131,17 @@ def step(S, key, M, now):
     B['last_t'] = now; B['peak'] = max(B['peak'], B['val'])
     if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f"[{key}] stopped: {KILL:.0%} under its peak, everything is closed")
     X = S['px']; Z = {}; P = list(dict.fromkeys(list(B['pairs']) + S['picks'][key])); no = nc = 0
+    B['skip'] = SK = {k: v for k, v in (B.get('skip') or {}).items() if k in P and now - v[1] <= HOLD * 3600}      # skipped pairs stay out until their own exit
     for k in P:
         a, b = k.split('/'); s = [math.log(X[a][str(q)] / X[b][str(q)]) if str(q) in X.get(a, {}) and str(q) in X.get(b, {}) else np.nan for q in range(h - BARS, h)]
         z = zscores(np.array(s)[:, None], BARS)[-1, 0]; z = None if z != z else float(z); o = B['pairs'].get(k); live = a in M and b in M
         if o:
             if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1
-        elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']: B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1
+        elif k in SK:
+            if z is not None and SK[k][0] * z > 0: del SK[k]
+        elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']:
+            if key == BOOKS[2] and loner(X, S.get('peers') or {}, a, b, h): SK[k] = [-1 if z > 0 else 1, now]
+            else: B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1
     w = {}
     for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] = w.get(a, 0) + s * LEG; w[b] = w.get(b, 0) - s * LEG
     val, turn = B['val'], 0.0
@@ -144,6 +169,10 @@ def hour(now):
     if not S.get('picks') or now - S.get('picked', 0) >= 7 * 86400 - 1800:
         if not choose(S, M, now) and not S.get('picks'): json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return ['[auto pairs] too few candles for the weekly pick, trying again next hour']
         M = ctx()
+    if BOOKS[2] not in S['picks'] or 'peers' not in S:       # once, on a state written before 12-28: the closest names of this week's picks
+        S['picks'][BOOKS[2]] = S['picks'][BOOKS[0]]; nm = sorted({n for p in S['picks'][BOOKS[0]] for n in p.split('/')}); D = {}
+        for n in nm: D[n] = candles(n, now - LOOK * 86400, now); time.sleep(4)
+        S['peers'] = closest(nm, np.array([[D[n].get(q, (np.nan,) * 2)[1] for n in nm] for q in range(now // 3600 - LOOK * 24, now // 3600)])); M = ctx()
     X = S['px']; read = False; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
     for n in need:                                       # real closes once an hour and after a gap (as many calls as before); in between the live mid price, no extra call
         v = X.setdefault(n, {}); gap = any(str(q) not in v for q in range(h - BARS, h - 1))

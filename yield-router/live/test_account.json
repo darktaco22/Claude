@@ -1,21 +1,8 @@
 {
 "t0": 1797254438.9938788,
 "capital": 1000.0,
-"cash": 871.7870660000002,
-"positions": {
-"7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": {
-"sym": "NIO",
-"setup": "NIO (SOL-down coin)",
-"t": 1798441890.7595718,
-"usd": 153.85,
-"usd0": 153.85,
-"units": 240870.854087,
-"entry": 0.0006387240190730216,
-"realized": -0.05,
-"mark": 163.33226427419967,
-"px": 0.0006780906095646001
-}
-},
+"cash": 1035.5336900000002,
+"positions": {},
 "trades": [
 {
 "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
@@ -160,6 +147,18 @@
 "reason": "time limit 12h",
 "hours": 12.0,
 "px_in": 0.0005796534873872424
+},
+{
+"mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
+"sym": "NIO",
+"setup": "NIO (SOL-down coin)",
+"t_in": 1798441890.7595718,
+"t_out": 1798465185.032656,
+"usd0": 153.85,
+"pnl": 9.85,
+"reason": "SOL back at its 4h high ($59.26)",
+"hours": 6.47,
+"px_in": 0.0006387240190730216
 }
 ],
 "events": [
@@ -192,7 +191,8 @@
 "12-27 13:37 test account bought NIO $517 (50% of $1,035) at 0.000579653, impact 1.40% - NIO (SOL-down coin)",
 "12-27 20:53 setup now proven: fast (real: 10 trades (needs 20); size 15%)",
 "12-28 01:37 test account sold all NIO (time limit 12h): $508.27 back, P&L $-9.19; value $1,025.69",
-"12-28 07:11 test account bought NIO $154 (15% of $1,026) at 0.000638724, impact 1.02% - NIO (SOL-down coin)"
+"12-28 07:11 test account bought NIO $154 (15% of $1,026) at 0.000638724, impact 1.02% - NIO (SOL-down coin)",
+"12-28 13:39 test account sold all NIO (SOL back at its 4h high ($59.26)): $163.75 back, P&L $+9.90; value $1,035.53"
 ],
 "setups": {
 "second wave": {
@@ -201,7 +201,7 @@
 "real": "6 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 25 trades over 15 days, avg -9.7%, halves +3.4% / -21.8%, green 4/15 days, without its best coin -12.6%",
 "rule": null,
-"since": 1798459700.3870764
+"since": 1798463353.2529984
 },
 "NIO (SOL-down coin)": {
 "ok": true,
@@ -217,7 +217,7 @@
 "real": "21 trades over 5 days, avg +0.7%, halves -3.3% / +4.3%, green 3/5 days, without its best coin -2.8%",
 "shadow": null,
 "rule": null,
-"since": 1798459700.3871562
+"since": 1798463353.2530773
 },
 "narrative rule cap:micro (<$100k)": {
 "ok": false,
@@ -225,7 +225,7 @@
 "real": "2 trades (needs 20)",
 "shadow": "pullback 10% then live rule: 7 trades (needs 20)",
 "rule": null,
-"since": 1798459700.3871627
+"since": 1798463353.2530837
 },
 "viral": {
 "ok": false,
@@ -233,7 +233,7 @@
 "real": "4 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 286 trades over 23 days, avg -7.4%, halves -6.1% / -8.8%, green 8/23 days, without its best coin -8.2%",
 "rule": null,
-"since": 1798459700.3898451
+"since": 1798463353.2560349
 },
 "lowcap": {
 "ok": false,
@@ -241,7 +241,7 @@
 "real": "12 trades (needs 20)",
 "shadow": null,
 "rule": null,
-"since": 1798459700.3898506
+"since": 1798463353.2560408
 },
 "fast": {
 "ok": true,
@@ -257,7 +257,7 @@
 "real": "4 trades (needs 20)",
 "shadow": "buy 20% under the peak, live rule: 7 trades (needs 20)",
 "rule": null,
-"since": 1798459700.3903015
+"since": 1798463353.2565854
 },
 "trend watch": {
 "ok": false,
@@ -265,7 +265,7 @@
 "real": "59 trades over 7 days, avg -3.6%, halves +0.2% / -7.2%, green 1/7 days, without its best coin -6.5%",
 "shadow": "live: -25 / half +25 / +50 / 24h: 100 trades over 22 days, avg -9.7%, halves -10.9% / -8.4%, green 6/22 days, without its best coin -10.9%",
 "rule": null,
-"since": 1798459700.3914127
+"since": 1798463353.2578053
 },
 "top story": {
 "ok": false,
@@ -273,7 +273,7 @@
 "real": "5 trades (needs 20)",
 "shadow": "live: -25 / half +25 / +50 / 24h: 2 trades (needs 20)",
 "rule": null,
-"since": 1798459700.3914237
+"since": 1798463353.2578187
 },
 "narrative rule cap:mid ($1-10M)": {
 "ok": false,
@@ -281,17 +281,17 @@
 "real": "2 trades (needs 20)",
 "shadow": "buy 20% under the peak, live rule: 2 trades (needs 20)",
 "rule": null,
-"since": 1798459700.3914273
+"since": 1798463353.2578225
 },
 "trend watch 1h >= +50% rule": {
 "ok": false,
 "frac": 0.0,
 "real": "26 trades over 4 days, avg -3.8%, halves -1.3% / -6.3%, green 1/4 days, without its best coin -5.8%",
-"shadow": "buy 20% under the peak, live rule: 132 trades over 23 days, avg -2.8%, halves -0.1% / -5.5%, green 12/23 days, without its best coin -3.4%",
+"shadow": "buy 20% under the peak, live rule: 133 trades over 23 days, avg -3.0%, halves -0.1% / -5.9%, green 12/23 days, without its best coin -3.6%",
 "rule": null,
-"since": 1798459700.3916032
+"since": 1798463353.258016
 }
 },
-"setups_t": 1798459700.3916063,
+"setups_t": 1798463353.2580197,
 "on": true
 }

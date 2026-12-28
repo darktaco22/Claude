@@ -7843,3 +7843,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   30 of 31 variants lose; at zero cost the 15-minute crypto pairs make +1.19 then +0.59 with drops of 40% and 32%. Fast crypto rules are closed on every venue.
 - Stock pairs on Lighter's own prices: chips +2.61 (Hyperliquid +2.73, same trades), auto +1.07 (too few liquid stocks). Only a backup venue.
 - Korean memory leads US chips (own code, scratchpad/verify/klead.py): +7 bp a trade before costs, -0.07 / -0.23 a day after; held 6 h +14 to +25 bp, +0.22 / +0.04 a day; 1 h late negative. Dropped.
+
+## 12-28 which pair entries pay 13:46 (13:46 written): no feature is strong enough to change the live rule
+- 13 features on trades before October (volume shock, jump or drift, who moved, size of z, past of the pair, funding, premium): best t 1.8, a ridge model adds nothing. High volume was better, not worse.
+- Frozen rule 'no loners': details CHANGELOG 13:46; passes on Hyperliquid (93% / 87% chance to be better per drop), fails on Binance (13%), so only a paper twin. 63 variants, one look. Next if it wins: 7% legs.
