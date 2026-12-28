@@ -7793,3 +7793,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - All 86 markets with their paid funding, 07-13 to 12-28, hourly, live setting: +$3.54 a day per $1,000 (before +3.66 with funding missing for most), worst drop -11.9%, 64% green days; Jul-Sep +2.29, Oct-Dec +4.66. Funding costs $0.04 a day.
 - 1 h late +2.40; 3 bp more cost +2.06 (drop -18%); 9.5 bp +0.29; without the chip five +2.62. Twenty random pair sets: +0.52 on average, best +1.54. Chance of a mean above zero 99.8%.
 - 15-minute checks 11-08 to 12-27 with funding: +7.30 against +4.96 hourly. Scripts: scratchpad/verify/autopairs3.py, ap_cfg_f.py, speed_f.py.
+
+## 12-28 cheap-market bot 06:37 (06:37 written): five fast rules on the low-fee stock markets, none passes
+- $ a day per $1,000, June-Sept / Oct-Dec: ranking by leftover 24h move +0.71 / -0.24; fading 3-deviation hours -1.25 / +0.31 (loses at +3 bp); Korean ETFs against Samsung + SK Hynix +2.28 / +0.25;
+  short after funding over 0.05% an hour +0.85 / -0.35; Korean memory leads US chips by 12-16 bp in 3 h, the round trip costs 9-13.
+- Its warning about EWY (-9.7% in one hour on 12-15 after four hours with a frozen price and -0.31% funding an hour) checked in our auto pairs: it cost us money there (12-15 and 12-16: -$52), so the tested profit is not inflated;
+  without EWY +$3.94 a day instead of +3.54. Skipping a pair after a spread jump of 3 / 4 / 6 / 8% or under heavy funding: +2.6 to +3.7, no clear gain, not added.
+- Without its best 5 days of 169 the hourly auto pairs make +$2.06 a day, without the best 10 +$1.09. scratchpad/verify/ewy.py.
