@@ -131,6 +131,7 @@ def append(st):
     for k, B in (j('live/chip_pairs.json') or {}).items():  # owner 12-28: chip-stock pairs, run by the live trader
         if isinstance(B, dict) and _f(B.get('val')): V[f'lab {k}'] = B['val']
     if _f((j('live/combo.json') or {}).get('val')): V['lab all in one'] = j('live/combo.json')['val']
+    if _f((j('live/combo_careful.json') or {}).get('val')): V['lab all in one, careful'] = j('live/combo_careful.json')['val']
     for k in ('auto pairs', 'auto pairs, random twin', 'auto pairs, no loners', 'auto pairs, calm bigger'):
         if _f(((j('live/auto_pairs.json') or {}).get(k) or {}).get('val')): V[f'lab {k}'] = j('live/auto_pairs.json')[k]['val']
     t = st.get('last_t') or int(time.time()); rows = load()

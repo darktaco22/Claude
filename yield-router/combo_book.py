@@ -1,14 +1,17 @@
 """Everything on one $1,000 (12-28; the owner judges by one $1,000 account): PAPER, follows the hourly returns of the proven and tested books at fixed sizes,
 as one cross-margined account would. The trend rule at full size, the chip pairs at 10% legs, the cloud pairs at 10% legs, the auto pairs at 0.7.
 About 3.3x the money in positions at the average, long and short nearly equal. Test 07-13 to 11-30: +$6.59 a day, worst drop -9%; with half the edge gone
-+$3.29, -12%. Only live days count. The books pay their own costs and funding. At 25% under its peak it stops. Run by live_paper.py; reads files only."""
++$3.29, -12%. Only live days count. The books pay their own costs and funding. At 25% under its peak it stops. Run by live_paper.py; reads files only.
+'all in one, careful' (12-28 evening): the same with half the pair money. On US stocks 2016 to 2026 the pair rule earned only a quarter of what 2026 shows (scratchpad
+bots/oldpairs and verify/oldcheck.py). At that level the bold account makes +$1.7 a day with a 38% chance of a 25% drop within a year, the careful one +$1.1 with 4%."""
 import json, os, subprocess, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(HERE, 'live', 'combo.json')
 W = {'trend book': 1.0, 'chip pairs': 1.0, 'cloud pairs': 0.5, 'auto pairs': 0.7}; CAP, KILL = 1000.0, 0.25
+BOOKS = {'all in one': (F, W), 'all in one, careful': (os.path.join(HERE, 'live', 'combo_careful.json'), {'trend book': 1.0, 'chip pairs': 0.5, 'cloud pairs': 0.25, 'auto pairs': 0.35})}
 
 
-def load(): return json.load(open(F)) if os.path.exists(F) else {}
+def load(name='all in one'): p = BOOKS[name][0]; return json.load(open(p)) if os.path.exists(p) else {}
 
 
 def values():
@@ -25,21 +28,27 @@ def values():
 
 
 def tick():
-    now = int(time.time()) // 3600 * 3600; B = load()
-    if time.time() - now < 420 or B.get('last_t') == now: return []            # 7 minutes past the hour: the books have made their step
-    V = values(); B = B or dict(start=now, val=CAP, peak=CAP, last={}, parts={}, stopped=None, log=[]); notes = []
+    now = int(time.time()) // 3600 * 3600
+    if time.time() - now < 420: return []            # 7 minutes past the hour: the books have made their step
+    K = [k for k in BOOKS if load(k).get('last_t') != now]
+    if not K: return []
+    V = values(); return [n for k in K for n in run(k, V, now)]
+
+
+def run(name, V, now):
+    F, W = BOOKS[name]; B = load(name) or dict(start=now, val=CAP, peak=CAP, last={}, parts={}, stopped=None, log=[]); notes = []
     for k, v in V.items():
         a = B['last'].get(k); x = W[k] * (v / a - 1) if a else 0.0
-        if abs(x) > 0.3: notes.append(f'[all in one] {k} jumped {v / a - 1:+.0%} in one step, not counted'); x = 0.0
+        if abs(x) > 0.3: notes.append(f'[{name}] {k} jumped {v / a - 1:+.0%} in one step, not counted'); x = 0.0
         if not B['stopped']: d = B['val'] * x; B['parts'][k] = round(B['parts'].get(k, 0) + d, 4); B['step'] = B.get('step', 0) + d
         B['last'][k] = v
     B['val'] += B.pop('step', 0); B['peak'] = max(B['peak'], B['val']); B['last_t'] = now
-    if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f'[all in one] stopped {KILL:.0%} under its peak')
+    if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f'[{name}] stopped {KILL:.0%} under its peak')
     B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]; json.dump(B, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes
 
 
-def lines():
-    try: B = load()
+def lines(name='all in one'):
+    try: B = load(name)
     except Exception as e: return [f'State file unreadable ({e}).']
     if not B: return ['Not started yet.']
     d = max(1 / 24, (B['last_t'] - B['start']) / 86400)

@@ -7913,3 +7913,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 5 signals x 3 holding times on Binance and OKX numbers, Hyperliquid prices and costs, 06-12 to 09-30, one hour late, $ a day per $1,000 at 1x: against the crowd -0.98 / -0.89, top traders against crowd 0.00 / -0.21, with the takers -0.25 to -0.84,
   price move x open interest -0.06 / +0.25. All lose without their best 10 days; the signs that work on crypto do not carry over. October to December not opened. The two crypto books run on unchanged.
 - For later use: OKX's public statistics cover 55 of our 57 stock names without a key; its time stamp is the bar's start while the value is from the bar's end.
+
+## 12-28 did the 24-hour pair rule work before 2026 20:48 (20:48 written): yes, but about a quarter as well, and not every year
+- Data: free 1-minute bars of all US stocks 2015-11 to 2026-03 incl. delisted ones, 4:00 to 20:00 New York, each week the 45 most volatile of the 150 busiest names (resembles today's perp list). Gross bp a trade by year, bot / own simpler code (scratchpad/verify/oldcheck.py):
+  2016 +19 / +11, 2017 +1 / -2, 2018 +21 / +3, 2019 -8 / -1, 2020 +24 / +22, 2021 +31 / +24, 2022 +14 / +17, 2023 +2 / +2, 2024 -2 / -5, 2025 +19 / +26, 2026 Q1 +20 / +36. A trade costs 8 bp (2 bp a side) to 12 bp.
+- Large calm names and US hours alone never covered the cost. July to December 2026 (+36 to +54) is as good as the best half year since 2016. A good quarter does not foretell the next month (correlation 0.09), so no switching on and off.
+- Entries outside 9:30 to 16:00 New York: +21 before and +26 after the session against +7 inside (own code, 58,000 trades); on Hyperliquid 2026 the US session earned too, so the rule stays open around the clock for now.
+- US chip names against each other had no edge 2022 to 2026 (-17 and -4 bp); the Korean memory names have no old data. So the chip pairs are as unproven as the auto pairs.
+- Planning numbers from now on: auto pairs +$0.7 a day per $1,000 at 5% legs (2 bp a side), bad years -$1 to -1.8. Leg size with a 5% chance of a 25% drop in a year at that edge: about 2%. Mix risk: scratchpad/verify/mixrisk.py.

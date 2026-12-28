@@ -1,15 +1,10 @@
-# Turnaround watch (updated 2026-12-28 20:23 UTC)
+# Turnaround watch (updated 2026-12-28 20:38 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.985 (BTC $48,710 vs realized $49,429)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 13
-- not yet: SOL at or under its near support: SOL $59.57 vs support $52.21 (+14.1%)
-- not yet: BTC at or under its near support: BTC $48,710.30 vs support $42,489.00 (+14.6%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -18,7 +13,8 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Capitulation**: 1
   - google news: Bitcoin pullback reflects capitulation, not a bottom signal: VanEck's Sigel
 - **Dip buying**: 0
-- **Short squeeze / relief**: 2
+- **Short squeeze / relief**: 3
+  - google news: Bitcoin’s Mining Difficulty Has Fallen 14.6% in 2026. Could the Unusual Mining Slowdown Affect BTC’s Next Recovery?
   - google news: Bitcoin's Mining Difficulty Has Fallen 14.6% in 2026. Could the Unusual Mining Slowdown Affect BTC's Next Recovery?
   - google news: Grant Cardone Hints at 2027 Bitcoin Rebound but Bloomberg Analyst Sticks to $10,000 Call
 - **Bottom talk**: 0
