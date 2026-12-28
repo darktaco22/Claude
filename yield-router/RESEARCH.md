@@ -7926,3 +7926,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 58,512 trades 2016 to 2026-03 (scratchpad/verify/oldvar.py), 8 bp a trade charged, return per risk (yearly): equal legs 0.62, calm pairs bigger 0.43, jumpy pairs bigger 0.81; calm better than equal only in 2021, 2023 and 2024. The gain seen on Hyperliquid since July was luck of the sample.
 - Loners (the mover's group went less than 40% of its way): 42% of trades, +9.6 bp against +13.4 for the rest; without them 0.78 instead of 0.62, better in 6 of 11 years, worse in 2016, 2019, 2022, 2025 and 2026.
 - The two 'calm bigger' accounts and 'no loners' run on to their review dates as plain tests; none of them goes into the all in one accounts before that.
+
+## 12-28 improving the pair rule on old years 21:18 (21:18 written): the live rule stays
+- Design on 2016-2021, 23 single changes and 4 combinations: pick by similarity or volatility, 15 or 60 pairs, z 2.5 or 3, minimum distance in bp, half-way exit, 24 h limit, market state: no gain that holds.
+- Frozen: open only on signals outside 9:30-16:00 New York. 2022 to 2026 Q1 at 3 bp a side and one bar late -$0.03 a day at -38% against the live rule's -0.46 at -68%; Hyperliquid hourly since July +1.27 against +2.36. Fails.
+  Since 2022, with a real trade in both names, only +6 bp a trade and +1 bp when filled 15 minutes later: part of the off-hours profit is stale prices.
+- The 9% of trades that never come back cannot be told apart at entry.
+- From now on every finished pair trade is written to live/pair_trades.jsonl (book, pair, opened, hours, result before costs), to judge opening times on our own record.

@@ -101,6 +101,13 @@ def funding(n, t0, t1, f):
     return _PAID[n, t0, t1]
 
 
+def note_trade(folder, key, B, k, side, t0, now, pa, pb):
+    """One line per finished pair trade in live/pair_trades.jsonl: when it was opened, how long it ran and what the spread made before costs, in hundredths of a percent."""
+    a = (B.get('px0') or {}).pop(k, None)
+    if a and all(a) and pa and pb:
+        with open(os.path.join(folder, 'pair_trades.jsonl'), 'a') as f: f.write(json.dumps(dict(book=key, pair=k, side=side, opened=t0, hours=round((now - t0) / 3600, 2), bp=round(side * (pa / a[0] - pb / a[1]) * 1e4, 1))) + '\n')
+
+
 def load():
     """{} only when there is no file yet; an unreadable file raises, so a damaged file can never restart the books at $1,000."""
     return json.load(open(F)) if os.path.exists(F) else {}
@@ -145,9 +152,9 @@ def run(state, key, now, M, H):
         a, b = k.split('/'); z = zscore(H, a, b, now, STEP.get(key, 3600)); s = B['pairs'].get(k)
         if s:                                           # [side of the first coin, hour opened]
             both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
-            if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
+            if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]; note_trade(os.path.dirname(F), key, B, k, s[0], s[1], now, *[M[n][0] if n in M else None for n in (a, b)])
         elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] and abs(M[n][1]) < PAYOUT for n in (a, b)):
-            B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
+            B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k); B.setdefault('px0', {})[k] = [M[a][0], M[b][0]]
             if key in CALM:                             # third number: this pair's size factor, fixed at entry
                 v = sd([math.log(H[a][now - 3600 * j] / H[b][now - 3600 * j]) for j in range(N, 0, -1)]); B['pairs'][k].append(round(min(2.0, max(0.5, B['swing'][0] / v)), 3) if B.get('swing') and v > 0 else 1.0)
     B['opened'] += len(new); B['closed'] += len(done); w = dict.fromkeys(NAMES, 0.0)

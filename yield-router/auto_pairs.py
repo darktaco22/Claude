@@ -146,13 +146,13 @@ def step(S, key, M, now):
         a, b = k.split('/'); s = [math.log(X[a][str(q)] / X[b][str(q)]) if str(q) in X.get(a, {}) and str(q) in X.get(b, {}) else np.nan for q in range(h - BARS, h)]
         z = zscores(np.array(s)[:, None], BARS)[-1, 0]; z = None if z != z else float(z); o = B['pairs'].get(k); live = a in M and b in M
         if o:
-            if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1
+            if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1; CP.note_trade(os.path.dirname(F), key, B, k, o[0], o[1], now, *[M[n]['px'] if n in M else None for n in (a, b)])
         elif k in SK:
             if z is not None and SK[k][0] * z > 0: del SK[k]
         elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap'] and max(abs(M[a]['f']), abs(M[b]['f'])) < CP.PAYOUT:
             if key == BOOKS[2] and loner(X, S.get('peers') or {}, a, b, h): SK[k] = [-1 if z > 0 else 1, now]
             else:
-                B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1; sd = np.nanstd(s, ddof=1)
+                B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1; B.setdefault('px0', {})[k] = [M[a]['px'], M[b]['px']]; sd = np.nanstd(s, ddof=1)
                 if key == BOOKS[3]: B['pairs'][k].append(round(CALM[0] * min(CALM[2], max(CALM[1], S['swing'] / sd)), 3) if S.get('swing') and sd > 0 else 1.0)
     w = {}
     for k, q in B['pairs'].items(): a, b = k.split('/'); s = q[0] * (q[2] if len(q) > 2 else 1); w[a] = w.get(a, 0) + s * LEG; w[b] = w.get(b, 0) - s * LEG
