@@ -1,40 +1,40 @@
 {
- "t": 1798472363,
+ "t": 1798473270,
  "market": {
   "BTC": {
-   "px": 48737.0,
-   "prev": 49882.0,
-   "funding": 10.95,
+   "px": 48568.0,
+   "prev": 49919.0,
+   "funding": 9.65,
    "support": 42489.0,
-   "vs_support": 0.147,
+   "vs_support": 0.1431,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1543.7,
-   "prev": 1594.8,
-   "funding": 10.95
+   "px": 1540.6,
+   "prev": 1598.1,
+   "funding": 10.01
   },
   "SOL": {
-   "px": 59.108,
-   "prev": 60.704,
+   "px": 58.8624,
+   "prev": 60.74,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.132,
+   "vs_support": 0.1273,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49429,
   "realized_date": "2026-12-27",
-  "mvrv": 0.986
+  "mvrv": 0.983
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.986 (BTC $48,737 vs realized $49,429)"
+   "MVRV 0.983 (BTC $48,568 vs realized $49,429)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +10.9%/yr"
+   "BTC funding +9.7%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.11 vs support $52.21 (+13.2%)"
+   "SOL $58.86 vs support $52.21 (+12.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,737.00 vs support $42,489.00 (+14.7%)"
+   "BTC $48,568.00 vs support $42,489.00 (+14.3%)"
   ]
  },
  "news": {
@@ -60,7 +60,8 @@
    "google news: Bitcoin pullback reflects capitulation, not a bottom signal: VanEck's Sigel"
   ],
   "Dip buying": [
-   "google news: Should You Buy Bitcoin While It's Under $50,000?"
+   "google news: Should You Buy Bitcoin While It's Under $50,000?",
+   "google news: Bitcoin Nears Holders\u2019 Average Buy Price As Whales Scoop Up 80,000 BTC \u2014 Is A Year-End Rally Coming?"
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown"
@@ -68,19 +69,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798177537,
-   "mvrv": 1.006,
-   "btc": 49738.0,
-   "sol": 61.698,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798178472,
    "mvrv": 1.005,
@@ -4717,6 +4705,23 @@
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798473270,
+   "mvrv": 0.983,
+   "btc": 48568.0,
+   "sol": 58.8624,
+   "fund_btc": 9.65,
+   "fund_sol": 10.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
     "Short squeeze / relief": 1
    }
   }

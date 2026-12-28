@@ -7867,3 +7867,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - First 15 minutes after the open: 2.3 (3.4), 6.6 (7.8), 2.9 (5.6). One name in ten costs twice the average. $5,000 orders: 2.0, 5.2, 3.1 bp.
 - The lower charge from the fills bot (0.65 x impact spread + 0.1 bp) would undercount the cloud names at the open (5.1 against 6.6), so it is not used. The present charge leaves a cushion of about $0.3 a day per $1,000 for the chips,
   $0.5 for cloud, $1.0 to $1.5 for the auto pairs (1 bp = $0.32, 0.33, 0.75 a day). Check: scratchpad/verify/uscost.py.
+
+## 12-28 pair look-back mixed 12 h and 24 h 16:04 (16:04 written): too little gain, no change
+- Hourly 07-13 to 12-28: 24 h +$3.54 a day at -11.9%, half 12 h and half 24 h +3.68 at -9.0% (83% chance to be better per drop). At 3 bp more cost 2.06 against 1.87, one hour late 2.40 against 2.36.
+- Every 15 minutes since 11-08: 24 h +7.30 at -9.8%, mixed +7.52 at -9.6%; at 3 bp more 5.08 against 4.52. A difference of $0.1 to 0.2 a day could not be seen live within a year, so no extra account. Code: scratchpad/verify/mixw.py, mixw15.py.
+- Random twin's +$25 between 14:00 and 15:00 checked against candles: real moves (TSLA -2%, CBRS -4% in the first half hour after the US open), no error.
