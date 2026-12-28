@@ -7896,3 +7896,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Taking the paid side of extreme funding on the stock markets (own test, scratchpad/verify/fund_trend.py): over 0.02% an hour -$3.67 a day, over 0.05% +0.98 but -1.03 one hour late, over 0.1% -0.27; hedged all negative.
 - Following each stock's own move of 1 to 20 days: -$0.59 to -1.40 a day at every speed. Against it: +0.17 to +0.81 at -8 to -15%, both halves positive in 4 of 6 speeds. Too short a sample; the bot 'slowrev' tests it on many years of US stocks.
 - Correction to 06:37: the auto pairs lost $52 on 12-15 and 12-16 in ALL pairs together; the only pair with EWY (CRWV/EWY) lost $7.4 of it, $9.8 over the week. The payout was not the reason for those two bad days.
+
+## 12-28 slow reversal and daily pairs on 26 years of US stocks 18:12 (18:12 written): no lasting edge, and a warning about our pairs
+- 100 most traded S&P 500 members of each month, daily bars 2000 to 2026-12-24, 3 bp a side, next open, 22 variants, one frozen per question. $ a day per $1,000 at 1x:
+  betting against 10-day moves (sector neutral) 2000-02 +0.58, 2008-09 +0.28, 2016-26 -0.01 at a -28% drop; daily pair rule 2016-26 +0.04 (2020 +0.22, 2025 +0.33, 2026 +0.21), in volatile times +0.29; on Hyperliquid since 07-13 -0.03 and +0.01.
+- My +$0.17 to +0.81 for fading 1-20 day moves was luck: the same bets made -0.08 to +0.07 a day over 2016-26. Dropped.
+- What it says about the live pairs: the daily form earns 3 to 10% of what the 24-hour form shows. Daily bars cannot judge the 24-hour rule, so our pair profit rests on 5.5 months of data (Binance since March: flat until July). No bigger sizes, no slower pair books.
