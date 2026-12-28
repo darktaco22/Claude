@@ -11,7 +11,7 @@ import numpy as np
 import soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import L, S
-SR, V = 48000, '/root/rej/vo'
+SR, V = 48000, '/root/rej/vo3'
 g = np.random.default_rng(5)
 T = lambda d: np.arange(int(d * SR)) / SR
 db = lambda v: 10 ** (v / 20)

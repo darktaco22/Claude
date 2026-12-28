@@ -11,7 +11,7 @@ from qwen_tts import Qwen3TTSModel
 from refs import REF
 from script import L
 OUT, B = os.environ.get('OUT', '/root/rej/vq3'), int(os.environ.get('BATCH', 6))
-CAST = dict(APU=1, BONK=1, CARD=1)
+CAST = dict(APU=1, BONK=1, CARD=1, TOLY=0)                     # Toly: the user's pick
 CAST.update({k: int(v) for k, v in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 AS = dict(FAN='BONK', WOMAN='APU', MOM='APU', BRO='KYLE')
 if __name__ == '__main__' and sys.argv[1:2] == ['try']:

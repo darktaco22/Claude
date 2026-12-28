@@ -10,27 +10,52 @@ from kokoro_onnx.tokenizer import Tokenizer
 
 from refs import REF
 from script import L
-MAP = [('ɚ', 'əɾ'), ('ɝ', 'əɾ'), ('ɜːɹ', 'əɾ'), ('ɜː', 'əɾ'), ('eɪ', 'eː'), ('oʊ', 'oː'), ('əʊ', 'oː'), ('θ', 't̪ʰ'), ('ð', 'd̪'), ('w', 'ʋ'), ('v', 'ʋ'), ('ɹ', 'ɾ'), ('ɾ', 'ɾ'), ('ɔː', 'ɔː'), ('æ', 'æ'), ('ʌ', 'ʌ')]
+MAP = [('eɪ', 'eː'), ('oʊ', 'oː'), ('əʊ', 'oː'), ('θ', 't̪ʰ'), ('ð', 'd̪'), ('w', 'ʋ'), ('v', 'ʋ')]
+VOW = 'ɑɐæəɛɪiɔoʊuʌeɚɝaɜ'
 
 
 def indian(p):
+    """An r is tapped before a vowel only. Before another consonant it is dropped and the vowel is long: a tap squeezed in there ("ca-r-ds") came out as a murmur."""
+    p = p.replace('ɐ ˈɛm', 'ˈeː ˈɛm')                          # A M
     p = p.replace('ɾ', 'T')                                    # the American tap in "city" is a t
     p = re.sub(r't(?!ʃ)', 'ʈ', p)
     p = re.sub(r'd(?!ʒ)', 'ɖ', p)
     p = p.replace('T', 'ʈ').replace('ᵻ', 'ɪ')
-    for a, b in MAP:
-        p = p.replace(a, b)
+    nx = rf'(?=[ˈˌ]?[{VOW}])'
+    p = re.sub(rf'[ɚɝ]ɹ?{nx}', 'əɾ', p)
+    p = re.sub(r'ɜːɹ?|ɝ', 'ɜː', p).replace('ɚ', 'ə')
+    p = re.sub(rf'ɹ{nx}', 'ɾ', p)
+    p = p.replace('jʊɹ', 'jɔː').replace('ɪɹ', 'ɪə').replace('ɛɹ', 'eː').replace('ɹ', '')
+    for x, y in MAP:
+        p = p.replace(x, y)
     return p
+
+
+def clean(x, sr):
+    """This engine whistles at sr / 5 (4800 Hz, 14 dB over its surroundings) under all speech, and is harsh above that."""
+    from scipy.signal import filtfilt, iirnotch
+    for f, q in ((sr / 5, 28), (2 * sr / 5, 40)):
+        x = filtfilt(*iirnotch(f, q, sr), x)
+    X, f = np.fft.rfft(x), np.fft.rfftfreq(len(x), 1 / sr)
+    return np.fft.irfft(X / np.sqrt(1 + (f / 7600) ** 8), len(x))
 
 
 if __name__ == '__main__':
     K = Kokoro('/root/zach_work/kokoro/kokoro-v1.0.onnx', '/root/zach_work/kokoro/voices-v1.0.bin')
     tk = Tokenizer()
-    if len(sys.argv) > 2:                                      # sundar.py OUTDIR id,id : lines straight from these voices
-        for k, v in ((3, 'hm_omega'), (4, 'hm_psi')):
+    if len(sys.argv) > 2:                                      # sundar.py OUTDIR id,id : lines straight from the voice the user picked, at three speeds (takes)
+        GAP = dict(d08=.45, d09=.40, d10=.45, d12=.40, d16=.22, d17=.35, d22=.35)
+        for k, sp in ((0, .98), (1, 1.04)):
             for i in sys.argv[2].split(','):
-                x, sr = K.create(indian(tk.phonemize(L[i][1].replace('a.m.', 'A M'), 'en-us')), voice=v, speed=1.0, is_phonemes=True)
-                sf.write(f'{sys.argv[1]}/{i}_{k}.wav', x, sr)
+                out = []                                       # sentence by sentence, with real pauses between them
+                for q in re.split(r'(?<=[.?!]) ', L[i][1].replace('a.m.', 'A M.')):
+                    x, sr = K.create(indian(tk.phonemize(q, 'en-us')).replace('kɾˈɪ', 'kʰɾˈɪ'), voice='hm_omega', speed=sp, is_phonemes=True)
+                    on = np.where(np.abs(x) > .015 * np.abs(x).max())[0]
+                    x = np.array(x[max(0, on[0] - 240):on[-1] + 700], float)
+                    x[:120] *= np.linspace(0, 1, 120)
+                    x[-600:] *= np.linspace(1, 0, 600)
+                    out += [x, np.zeros(int(GAP.get(i, .25) * sr))]
+                sf.write(f'{sys.argv[1]}/{i}_{k}.wav', clean(np.concatenate(out[:-1]), sr), sr)
         sys.exit()
     for k, (v, s) in enumerate((('hm_omega', 1.0), ('hm_psi', 1.0)), 5):
         p = indian(tk.phonemize(REF['SUNDAR'], 'en-us'))

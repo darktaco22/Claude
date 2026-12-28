@@ -15,12 +15,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import EXTRA, L, LINES
 D, V = os.environ.get('VQ', '/root/rej/vq3'), os.environ.get('VO', '/root/rej/vo3')
 P = D + '/score.json'
-PICK = dict(q03=1, f04=0, b02=0, c0=2, d17=1, a05=1, d20=2, g01=0, a04=1, x11=0, x12=0, x03=1)
+PICK = dict(x03=1)
+FAST = {w: 1.09 for w in ('PEPE', 'CHILL', 'APU', 'BONK', 'DOG', 'KYLE', 'BRO', 'TESTER')}   # a little fast and high, like tape: the memes. The CEOs stay as the user picked them
 CUT = dict(x03=1.7, x11=2.9)                                   # seconds kept, faded
 NUM = {'a.m.': 'am', '3:14': 'three fourteen', '3:15': 'three fifteen', '3:16': 'three sixteen', '$500': 'five hundred dollars', '30%': 'thirty percent', '400': 'four hundred', '9': 'nine', '12': 'twelve', '14': 'fourteen', '15': 'fifteen', '11': 'eleven', '$11': 'eleven dollars', '3': 'three', '4': 'four', '5': 'five', '1': 'one', '0': 'zero', '0.': 'zero', 'dapp': 'dap', 'dap': 'dap', 'okay': 'ok'}
 PLAIN = 'highpass=f=85,equalizer=f=3200:t=q:w=1:g=2'
-FX = dict(COOK='highpass=f=60,equalizer=f=160:t=q:w=1:g=3,aecho=0.8:0.55:90|210:0.16|0.09', CARD='highpass=f=60,equalizer=f=150:t=q:w=1:g=3', APU='highpass=f=140,equalizer=f=3500:t=q:w=1:g=2')
-FXL = dict(b01='highpass=f=120,equalizer=f=2500:t=q:w=1:g=3,aecho=0.8:0.6:70|160:0.22|0.12', d24='highpass=f=400,lowpass=f=3200,aecho=0.8:0.6:140|300:0.25|0.15', b11=FX['COOK'], b08='highpass=f=110')
+FX = dict(COOK='highpass=f=60,equalizer=f=160:t=q:w=1:g=2', SUNDAR='highpass=f=75,equalizer=f=3000:t=q:w=1:g=1,aecho=0.85:0.5:11|23:0.10|0.06', CARD='highpass=f=60,equalizer=f=150:t=q:w=1:g=3', APU='highpass=f=140,equalizer=f=3500:t=q:w=1:g=2')
+FXL = dict(b01='highpass=f=120,equalizer=f=2500:t=q:w=1:g=3,aecho=0.8:0.6:70|160:0.22|0.12', d24='highpass=f=260,lowpass=f=4200,aecho=0.8:0.6:140|300:0.25|0.15', b11='highpass=f=60,aecho=0.8:0.55:90|210:0.16|0.09', b08='highpass=f=110')
 
 
 def words(s):
@@ -122,7 +123,7 @@ def make():
         q = f'{V}/{i}.raw.wav'
         sf.write(q, x / (np.abs(x).max() + 1e-9) * .8, sr)
         af = FXL.get(i, FX.get(L[i][0], PLAIN))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f'aresample=48000,{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{V}/{i}.wav'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f'asetrate={int(sr * FAST.get(L[i][0], 1))},aresample=48000,{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{V}/{i}.wav'], check=True)
         os.remove(q)
         env[i] = round(sf.info(f'{V}/{i}.wav').duration, 3)
     json.dump(env, open(V + '/len.json', 'w'))
