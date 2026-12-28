@@ -15,3 +15,5 @@ and as the last hope Solana HQ with Toly, who is far too clever for them. Sweari
 Agreed with the user: Sundar has a clear Indian accent, played straight. The callers are Stanford bros and the joke is that Google knows every search: no "Indians are scammers" joke.
 - `rejected/script.py` lines, acting, stage business. `voices.py` takes (qtts venv, float32, run again on exit 3) -> `pick.py score|plan|make` -> `radio.py OUT.wav` (radio play + `/root/rej/time.json`, the film's clock).
 - Order: voices and radio play first, the user listens, then puppets and sets.
+- Voices, second style (the user: the first "still feels a bit anime styled"): `plain.py` (flat, everyday, no acting), `refs.py` (one invented reference voice a character, VoiceDesign) -> `locked.py`
+  (every line in that voice, Qwen3-TTS 0.6B Base in `/root/qtts/base`) -> `/root/rej/vq3`; `sample.py` = A plain / B sped up 9 %. Waiting for the user's choice, then all 110 lines and `radio.py` again (it still reads `/root/rej/vo`; the new ones go to `vo3`).

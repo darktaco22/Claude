@@ -1,4 +1,4 @@
-"""/root/qtts/bin/python locked.py [id,id] : every line in its character's own recorded reference (refs.py), Qwen3-TTS 0.6B Base -> /root/rej/vq2/<id>_<take>.wav. The references are our own invented
+"""/root/qtts/bin/python locked.py [id,id] : every line in its character's own recorded reference (refs.py), Qwen3-TTS 0.6B Base -> /root/rej/vq3/<id>_<take>.wav. The references are our own invented
 voices, never a real person's recording. CAST = which reference take won. TAKES=0,1,2  HEAT=.9. Exit 3 = out of budget, run again."""
 import os
 import sys
@@ -10,8 +10,8 @@ from qwen_tts import Qwen3TTSModel
 
 from refs import REF
 from script import L
-OUT, B = os.environ.get('OUT', '/root/rej/vq2'), int(os.environ.get('BATCH', 6))
-CAST = dict()
+OUT, B = os.environ.get('OUT', '/root/rej/vq3'), int(os.environ.get('BATCH', 6))
+CAST = dict(APU=1, BONK=1, CARD=1)
 AS = dict(FAN='BONK', WOMAN='APU', MOM='APU', BRO='KYLE')
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
