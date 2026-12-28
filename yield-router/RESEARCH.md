@@ -7946,3 +7946,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-28 drift for 1 to 5 days after big stock news 22:41 (22:41 written, own test): no
 - Big-news day: opening gap over 3 usual daily moves and volume over 3x; bought or shorted the next morning in the direction of the gap; result minus the group's average, before costs (scratchpad/verify/news5.py).
 - 5 days: 2016-21 +33.6 bp (error 14, 1,834 trades; the bot had +36), 2022 to 2026 Q1 +12.6 (error 19, 1,378 trades), about the cost of a hedged trade. 1 day: +14.6, then -13.7. 3 days: +18.2, then +10.4. By year for 5 days: from -62 (2022) to +112 (2021). Dropped.
+
+## 12-28 why 'trend, double size' leads the trend book 23:04 (23:04 written, own check): start and one coin, no bug
+- Since 02:00 the double-size account made +$36.00, the trend book +$8.19, more than four times as much. Recomputed from Hyperliquid prices coin by coin (at today's sizes): +38.0 and +8.6, so the books are right.
+- VVV rose 14.3% and made +$22.7 of the double-size result, PUMP +5.7% made +$8.7. The double-size account went straight to its targets on its first day, the trend book moves 1/7 a day, so it holds only a fifth to an eighth of that in VVV, HYPE and PUMP.
+- The two become comparable (2 to 1) after about 01-04. One day and one coin say nothing about the rule.

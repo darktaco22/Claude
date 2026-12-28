@@ -1,10 +1,30 @@
 {
- "t": 1798486625.1090844,
+ "t": 1798497832.715109,
  "events": [
   {
-   "topic": "HBO Harry Potter series",
+   "topic": "Sarkozy Libya Appeal",
+   "event": "Paris court verdict in Sarkozy appeal",
+   "date": "2026-12-28"
+  },
+  {
+   "topic": "Grok 4.8 Launch",
+   "event": "Musk's Grok 4.8 model expected to launch",
+   "date": "2026-12-29"
+  },
+  {
+   "topic": "Tesla Cybercab Deadline",
+   "event": "Tesla Cybercab sales deadline expires New Year's Eve",
+   "date": "2026-12-31"
+  },
+  {
+   "topic": "Harry Potter HBO Series",
    "event": "Episode 3 premieres on HBO",
    "date": "2027-01-03"
+  },
+  {
+   "topic": "GoPro Merger Vote",
+   "event": "GoPro shareholders vote on Starman Optical merger",
+   "date": "2027-01-04"
   }
  ]
 }
