@@ -7700,3 +7700,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - About 410 variants designed on 2020-24: every trend signal works, the best new one (range + continuous strength) only tied in 2025-26 (+22.9% against +21.7%,
   55% chance of being better) and lost on Hyperliquid. Not used. Applied: 1/7 a day.
 - Risk: 30% swing makes $0.71-0.93 a day with drops of 32-41%; 40% makes $0.84-1.22 with 41-50%. $1 a day per $1,000 needs that much risk from this rule alone.
+
+## 12-28 own checks 02:40 (02:40 written): funding income and trend on stocks / commodities
+- Funding income (long the coins whose longs are paid, short the ones whose shorts are paid, carry bot's frozen rule, my own code): 2020-04 to 2024 +37.0% a year,
+  Sharpe 1.78; 2025-26 only +6.7%, Sharpe 0.47, drop -22%. The funding still came in (+25% a year) but prices took 11% and costs 7% of it. Trading one day late: -8.4%;
+  at 0.2% cost per $: -1.1%. 2026 so far -3%. Not good enough for the $1,000 accounts. Correlation with the trend book 0.09, but a 50/50 mix only ties it on
+  Sharpe (1.09), with less money (+14.8% against +21.7%) and a smaller drop (-9% against -13%).
+- Trend rule on S&P 500, Nasdaq 100, EUR, GBP, JPY, oil, gas, gold: loses (see CHANGELOG 02:40). Lab book stopped.
+- Scripts: scratchpad/verify/carry_check.py, macro_check.py, trend_check.py.

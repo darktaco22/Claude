@@ -1,53 +1,55 @@
-# What $1,000 in each paper book is worth (12-28 02:27 UTC)
+# What $1,000 in each paper book is worth (12-28 02:40 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
 | Book | Since 12-24 | $ a day | Up days | Worst drop | Since its start | Days |
 |---|---|---|---|---|---|---|
-| playbook BTC hold | $1,068 | +13.56 | 4/5 | -0.0% | $1,041 | 19 |
-| attention LP ZEC | $1,057 | +11.44 | 2/5 | -1.0% | $1,109 (overstated) | 27 |
-| exp unhedged_multi | $1,034 | +6.80 | 3/5 | -1.6% | $1,186 (overstated) | 21 |
-| playbook SOL hold | $1,033 | +6.68 | 3/5 | -1.1% | $1,008 | 19 |
-| playbook BTC trend 1.5x | $1,023 | +4.52 | 4/5 | -0.0% | $1,015 | 19 |
-| playbook BTC cycle + trend | $1,023 | +4.52 | 4/5 | -0.0% | $1,015 | 19 |
-| multi farm 5m | $1,015 | +2.91 | 3/5 | -1.6% | $1,008 (overstated) | 6 |
-| attention LP HYPE | $1,013 | +2.65 | 3/5 | -0.8% | $1,077 (overstated) | 19 |
-| short-term trader (real) | $1,013 | +2.59 | 3/5 | -0.8% | $743 | 28 |
-| playbook SOL trend 1.5x | $1,012 | +2.40 | 3/5 | -0.3% | $1,007 | 19 |
-| playbook SOL cycle + trend | $1,012 | +2.40 | 3/5 | -0.3% | $1,007 | 19 |
-| SOL allocator | $1,011 | +2.10 | 3/5 | -0.4% | $1,020 | 28 |
-| bad-news shorts | $1,009 | +1.74 | 3/5 | -0.3% | $980 | 28 |
-| runner book | $1,008 | +1.65 | 2/5 | -0.2% | $905 | 29 |
-| attention LP BTC | $1,005 | +1.01 | 3/5 | -1.5% | $1,002 (overstated) | 19 |
-| attention LP SOL | $1,005 | +0.96 | 3/5 | -1.5% | $1,006 (overstated) | 19 |
-| attention LP ANT | $1,005 | +0.96 | 5/5 | 0.0% | $1,327 (overstated) | 28 |
+| playbook BTC hold | $1,052 | +10.40 | 3/5 | -1.4% | $1,026 | 19 |
+| attention LP ZEC | $1,052 | +10.40 | 2/5 | -1.5% | $1,103 (overstated) | 27 |
+| exp unhedged_multi | $1,025 | +5.03 | 3/5 | -2.1% | $1,176 (overstated) | 21 |
+| playbook SOL hold | $1,022 | +4.36 | 2/5 | -1.8% | $997 | 19 |
+| playbook BTC trend 1.5x | $1,017 | +3.49 | 3/5 | -0.5% | $1,010 | 19 |
+| playbook BTC cycle + trend | $1,017 | +3.49 | 3/5 | -0.5% | $1,010 | 19 |
+| bad-news shorts | $1,013 | +2.66 | 4/5 | -0.2% | $985 | 28 |
+| short-term trader (real) | $1,011 | +2.27 | 3/5 | -0.8% | $742 | 28 |
+| attention LP HYPE | $1,009 | +1.85 | 3/5 | -0.8% | $1,073 (overstated) | 19 |
+| playbook SOL trend 1.5x | $1,008 | +1.65 | 2/5 | -0.6% | $1,003 | 19 |
+| playbook SOL cycle + trend | $1,008 | +1.65 | 2/5 | -0.6% | $1,003 | 19 |
+| SOL allocator | $1,007 | +1.41 | 2/5 | -0.6% | $1,017 | 28 |
+| multi farm 5m | $1,007 | +1.38 | 3/5 | -1.9% | $1,000 (overstated) | 6 |
+| runner book | $1,004 | +0.74 | 1/5 | -0.2% | $901 | 29 |
 | attention LP+hedge HYPE | $1,003 | +0.61 | 5/5 | 0.0% | $1,030 (overstated) | 19 |
-| attention LP+hedge ZEC | $1,002 | +0.32 | 4/5 | -0.3% | $1,107 (overstated) | 27 |
-| wallet_signals | $1,001 | +0.28 | 2/5 | -0.7% | $1,067 (overstated) | 21 |
-| attention LP+hedge BTC | $1,001 | +0.20 | 5/5 | 0.0% | $1,017 (overstated) | 19 |
-| attention LP+hedge SOL | $1,001 | +0.15 | 4/5 | -0.0% | $1,017 (overstated) | 19 |
+| attention LP ANT | $1,002 | +0.47 | 4/5 | -0.2% | $1,324 (overstated) | 28 |
+| attention LP+hedge ZEC | $1,002 | +0.31 | 4/5 | -0.3% | $1,107 (overstated) | 27 |
+| attention LP+hedge BTC | $1,001 | +0.16 | 4/5 | -0.0% | $1,017 (overstated) | 19 |
+| attention LP+hedge SOL | $1,001 | +0.13 | 4/5 | -0.0% | $1,017 (overstated) | 19 |
 | attention LP+hedge SKHY | $1,001 | +0.10 | 5/5 | 0.0% | $1,014 (overstated) | 19 |
 | attention LP SKHY | $1,001 | +0.10 | 5/5 | 0.0% | $925 (overstated) | 19 |
-| attention LP BRK.Bx | $1,001 | +0.10 | 5/5 | 0.0% | $1,031 (overstated) | 27 |
 | attention LP ANT2 | $1,001 | +0.10 | 5/5 | 0.0% | $1,206 (overstated) | 19 |
+| attention LP BRK.Bx | $1,001 | +0.10 | 5/5 | 0.0% | $1,031 (overstated) | 27 |
 | attention LP+hedge ANT2 | $1,001 | +0.10 | 5/5 | 0.0% | $1,022 (overstated) | 19 |
-| attention LP+hedge MU | $1,000 | +0.06 | 4/5 | -0.0% | $1,036 (overstated) | 19 |
+| attention LP SOL | $1,000 | +0.05 | 2/5 | -1.6% | $1,001 (overstated) | 19 |
+| attention LP+hedge MU | $1,000 | +0.03 | 3/5 | -0.0% | $1,036 (overstated) | 19 |
 | pump shorts | $1,000 | +0.00 | 0/5 | 0.0% | $867 | 28 |
-| wallet | $1,000 | -0.01 | 2/5 | -0.7% | $1,085 (overstated) | 21 |
-| attention LP+hedge ANT | $1,000 | -0.04 | 4/5 | -0.1% | $1,085 (overstated) | 28 |
-| coin books (real) | $998 | -0.48 | 1/5 | -1.7% | $1,090 | 28 |
+| lab trend, double size | $1,000 | +0.00 | 0/1 | 0.0% | $1,000 | 1 |
+| lab trend, coins + stocks + commodities (stopped 12-28) | $1,000 | +0.00 | 0/1 | 0.0% | $1,000 | 1 |
+| attention LP+hedge ANT | $1,000 | -0.03 | 4/5 | -0.1% | $1,085 (overstated) | 28 |
+| wallet_signals | $999 | -0.11 | 1/5 | -0.8% | $1,065 (overstated) | 21 |
+| wallet | $999 | -0.26 | 1/5 | -0.7% | $1,084 (overstated) | 21 |
+| attention LP BTC | $998 | -0.42 | 2/5 | -2.0% | $995 (overstated) | 19 |
 | carry book | $995 | -0.97 | 3/5 | -0.5% | $1,082 (overstated) | 27 |
 | vault | $993 | -1.49 | 2/5 | -0.9% | $1,014 (overstated) | 19 |
-| exp trend_lp | $992 | -1.57 | 2/5 | -3.4% | $1,190 (overstated) | 27 |
-| exp unhedged | $992 | -1.63 | 2/5 | -2.0% | $1,226 (overstated) | 27 |
+| coin books (real) | $993 | -1.50 | 1/5 | -2.2% | $1,084 | 28 |
+| trend book | $990 | -1.91 | 3/5 | -1.4% | $986 | 6 |
 | exp fast_switch | $990 | -1.91 | 3/5 | -1.0% | $1,123 (overstated) | 27 |
 | exp spread3 | $989 | -2.26 | 3/5 | -1.2% | $1,059 (overstated) | 27 |
-| trend book | $987 | -2.51 | 2/5 | -1.4% | $983 | 6 |
-| operator 5-min farm | $987 | -2.60 | 2/5 | -2.5% | $844 (overstated) | 27 |
-| operator (all) | $986 | -2.73 | 1/5 | -1.5% | $806 (overstated) | 27 |
-| attention LP MU | $984 | -3.29 | 4/5 | -1.7% | $1,050 (overstated) | 19 |
-| fast farm (research) (closed 12-28) | $969 | -6.17 | 1/5 | -5.2% | $809 (overstated) | 27 |
-| exp unhedged_park | $969 | -6.24 | 1/5 | -3.1% | $897 (overstated) | 24 |
+| operator (all) | $987 | -2.51 | 1/5 | -1.5% | $806 (overstated) | 27 |
+| operator 5-min farm | $986 | -2.85 | 2/5 | -2.5% | $843 (overstated) | 27 |
+| exp trend_lp | $981 | -3.85 | 2/5 | -3.8% | $1,177 (overstated) | 27 |
+| exp unhedged | $980 | -3.91 | 2/5 | -2.9% | $1,212 (overstated) | 27 |
+| attention LP MU | $978 | -4.49 | 3/5 | -2.2% | $1,044 (overstated) | 19 |
+| fast farm (research) (closed 12-28) | $965 | -7.02 | 1/5 | -5.6% | $806 (overstated) | 27 |
+| exp unhedged_park | $958 | -8.46 | 1/5 | -4.2% | $886 (overstated) | 24 |
 
 ## Running tests
 
@@ -57,5 +59,4 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | Test account: a quarter per trade | 12-28 | half per trade | 01-04 |
 | Trend book (long and short, legit coins) | 12-23 | new | 01-20 |
 | Trend, double size | 12-28 | trend book size | 01-04 |
-| Trend, coins + stocks + commodities | 12-28 | coins only | 01-04 |
 | Buy after a Bitcoin crash hour | 12-28 | cash | 01-20 |

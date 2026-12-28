@@ -5,12 +5,12 @@ if it works, it works. Bring that to me"). One module per strategy with
   EVERY                      hours between decisions
   decide(B, M, now)          -> {coin: weight of the book, + long / - short} or None (no decision now: keep the positions)
 The engine below marks every hour with live Hyperliquid prices and funding, trades to the target and charges COST per $ traded. A module that fails
-leaves its book untouched and prints the error; it never stops the tracker. Switched off = listed in OFF (value frozen, history kept)."""
+leaves its book untouched and prints the error; it never stops the tracker. Switched off = listed in OFF: positions are sold once with costs, then the value is frozen and the history kept."""
 import importlib, os, pkgutil, time
 import short_pumps as SP
 
 CAP, COST, MAX_GROSS = 1000.0, 0.00095, 3.0
-OFF = {}                                                     # name -> why it was stopped
+OFF = {'trend, coins + stocks + commodities': '12-28: the 3-6 week rule lost about 3% a year on indexes, oil, gold and currencies in 2001-24'}   # name -> why
 
 
 def markets():
@@ -62,7 +62,7 @@ def trade(B, M, w, now, cost=COST):
 
 def run(state, M=None):
     now = int(time.time()) // 3600 * 3600; S = state.setdefault('labs', {}); notes = []
-    mods = [m for m in modules() if m.NAME not in OFF]
+    mods = [m for m in modules() if m.NAME not in OFF or (S.get(m.NAME) or {}).get('pos')]
     if not mods or all((S.get(m.NAME) or {}).get('last_t') == now for m in mods): return notes
     M = M or markets()
     if not M: return notes
@@ -71,6 +71,9 @@ def run(state, M=None):
         if B['last_t'] == now: continue
         try:
             mark(B, M, now)
+            if m.NAME in OFF:
+                t = trade(B, M, {}, now, getattr(m, 'COST', COST)); B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]
+                notes.append(f"[lab {m.NAME}] stopped, sold ${t:,.0f}, final value ${B['val']:,.2f}"); continue
             if B['dec'] is None or now - B['dec'] >= m.EVERY * 3600:
                 w = m.decide(B, M, now)
                 if w is not None:
