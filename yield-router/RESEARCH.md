@@ -7783,3 +7783,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - $ a day per $1,000 at a 20% worst drop, 2015-24 and 2025-26: turn of the month 0.02 / 0.16, before holidays 0.06 / 0.05, year end -0.01 / 0.05, Fed day 0.04 / -0.14, after a big fall 0.01-0.02 / 0.03-0.04,
   volatility timing 0.06 / 0.03. Best of 12: buying a 5-day low above the 200-day average, 0.08-0.10 / 0.16-0.22, about lending; on the perps since March it made nothing. One such pass out of 12 comes by luck a third of the time.
 - Industry momentum and reversal: nothing after costs. Funding is cheap on the index perps: SP500 -0.2% a year, XYZ100 +5.1%.
+
+## 12-28 pair speed and risk bot 06:17 (06:17 written): 15-minute checks pay, risk rules do not
+- See CHANGELOG 06:17; my check scratchpad/verify/speed_check.py agrees within 5%. 5 minutes adds nothing over 15. The gain sits in the entries, not the exits.
+- Largest pair losses came from unscheduled news (a stake in Nebius 07-20: -23%; SK Hynix buyback 08-19: -16%), not from report days.
+- Size with 60% of the measured gain kept, the leg at which one year in 20 drops over 25%: chips 18%, cloud 14%, auto 5.5%, all in one exactly at today's sizes. Do not raise any of them.

@@ -1,7 +1,7 @@
-"""Auto pairs (12-28): two $1,000 PAPER books, run by live_paper.py after every full hour in a background thread. The chip-pair rule without hand-picked pairs:
+"""Auto pairs (12-28): two $1,000 PAPER books, run by live_paper.py every 15 minutes in a background thread. The chip-pair rule without hand-picked pairs:
 once a week the book looks only at the past LOOK days of Hyperliquid's cheap-fee 'xyz' markets (stocks, funds, commodities; at least MINVOL $ a day),
 keeps the pairs whose hourly moves correlate over CORR and takes the TOP pairs on which the rule itself did best (return / swing after costs).
-Rule per pair: 24 h z-score of log(a / b) beyond 2: short the leader, buy the laggard, LEG of the book per side; close at the mean or after 72 h. A pair that
+Rule per pair: 24 h z-score of log(a / b) on closed 15-minute bars beyond 2: short the leader, buy the laggard, LEG of the book per side; close at the mean or after 72 h. A pair that
 is no longer picked keeps its open trade until its own exit. Positions are netted per market.
 'auto pairs, random twin' trades randomly chosen pairs that pass the same filters: only if the first book beats its twin does the picking add anything.
 Costs: live fee (growth mode 0.009%) + half the live spread + 0.5 bp; 'strict' = 0.095%. Evidence: RESEARCH.md 12-28. Paper only."""
@@ -13,11 +13,12 @@ import chip_pairs as CP
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'auto_pairs.json')
 BOOKS = ('auto pairs', 'auto pairs, random twin')
 CAP, LOOK, CORR, TOP, LEG, MINVOL, WIN, Z_IN, HOLD, KILL, MIN_TRADE = 1000.0, 42, 0.5, 30, 0.05, 3e6, 24, 2.0, 72, 0.22, 0.01
+BAR = 900; BARS = WIN * 3600 // BAR      # live signals: 15-minute closes over the same 24 h, checked every 15 minutes (the weekly pick stays on hourly candles)
 _T = dict(th=None, notes=[], tried=0)
 
 
 # ---------- the rule (also used by the backtest scratchpad/verify/autopairs3.py) ----------
-def zscores(S):
+def zscores(S, WIN=WIN):
     """S: hours x pairs, log price ratios. z of the last value against its own WIN hours; NaN when an hour is missing or a jump over 25% sits inside."""
     T, P = S.shape; Z = np.full((T, P), np.nan)
     if T < WIN: return Z
@@ -71,10 +72,10 @@ def ctx():
     return out
 
 
-def candles(n, start, now):
-    """{hour: (open, close, $ volume)} of closed hours."""
-    d = CP.post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h", "startTime": start * 1000, "endTime": now * 1000}})
-    return {int(x['t']) // 3600000: (float(x['o']), float(x['c']), float(x['v']) * float(x['c'])) for x in d if int(x['t']) // 1000 < now} if isinstance(d, list) else {}
+def candles(n, start, now, bar=3600):
+    """{bar number: (open, close, $ volume)}; bar = 3600 or 900 seconds."""
+    d = CP.post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h" if bar == 3600 else "15m", "startTime": start * 1000, "endTime": now * 1000}})
+    return {int(x['t']) // 1000 // bar: (float(x['o']), float(x['c']), float(x['v']) * float(x['c'])) for x in d if int(x['t']) // 1000 < now} if isinstance(d, list) else {}
 
 
 def choose(S, M, now):
@@ -88,14 +89,14 @@ def choose(S, M, now):
     f = np.tile([(fd.get(n) or [0, 1])[0] / max(24, (fd.get(n) or [0, 1])[1]) for n in N], (len(H), 1)); cost = [M[n]['c'] for n in N]
     P = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost); R = pick(N, A[:, :, 1], A[:, :, 0], f, A[:, :, 2], cost, rng=random.Random(now))
     if not P or not R: return False
-    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picked'] = now; S['px'] = {n: {str(h): D[n][h][1] for h in list(H)[-WIN - 6:] if h in D[n]} for n in N}
+    S['picks'] = {BOOKS[0]: [f'{a}/{b}' for a, b in P], BOOKS[1]: [f'{a}/{b}' for a, b in R]}; S['picked'] = now; S['px'] = {}      # 15-minute closes are fetched right after
     S['fund'] = {n: [v[0] / 2, v[1] / 2] for n, v in fd.items()}; return True
 
 
 def step(S, key, M, now):
-    B = S.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[])); h = now // 3600
+    B = S.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[])); h = now // BAR
     if B['last_t'] == now: return []
-    hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0; notes = []
+    hours = min(24, (now - B['last_t']) / 3600) if B['last_t'] else 0; notes = []
     for n, p in B['pos'].items():
         if n not in M: continue
         px = M[n]['px']; r = px / p['px']; k = next((q for s in CP.SPLITS for q in (s, 1 / s) if abs(r * q - 1) < .05), None) if not .6 < r < 1.6 else None
@@ -105,8 +106,8 @@ def step(S, key, M, now):
     if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f"[{key}] stopped: {KILL:.0%} under its peak, everything is closed")
     X = S['px']; Z = {}; P = list(dict.fromkeys(list(B['pairs']) + S['picks'][key])); no = nc = 0
     for k in P:
-        a, b = k.split('/'); s = [math.log(X[a][str(q)] / X[b][str(q)]) if str(q) in X.get(a, {}) and str(q) in X.get(b, {}) else np.nan for q in range(h - WIN, h)]
-        z = zscores(np.array(s)[:, None])[-1, 0]; z = None if z != z else float(z); o = B['pairs'].get(k); live = a in M and b in M
+        a, b = k.split('/'); s = [math.log(X[a][str(q)] / X[b][str(q)]) if str(q) in X.get(a, {}) and str(q) in X.get(b, {}) else np.nan for q in range(h - BARS, h)]
+        z = zscores(np.array(s)[:, None], BARS)[-1, 0]; z = None if z != z else float(z); o = B['pairs'].get(k); live = a in M and b in M
         if o:
             if (live and (B['stopped'] or (z is not None and o[0] * z > 0) or now - o[1] > HOLD * 3600)) or now - o[1] > (HOLD + 24) * 3600: del B['pairs'][k]; nc += 1
         elif k in S['picks'][key] and not B['stopped'] and z is not None and abs(z) > Z_IN and live and M[a]['cheap'] and M[b]['cheap']: B['pairs'][k] = [-1 if z > 0 else 1, now]; no += 1
@@ -122,13 +123,14 @@ def step(S, key, M, now):
         if t: B['val'] -= t * M[n]['c']; B['costs'] += t * M[n]['c']; B['strict'] -= t * CP.STRICT; turn += t
         if abs(w.get(n, 0)) > 1e-9: B['pos'][n] = dict(units=units, px=px)
         else: B['pos'].pop(n, None)
-    B['opened'] += no; B['closed'] += nc; B['traded'] += turn; B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
+    B['opened'] += no; B['closed'] += nc; B['traded'] += turn
+    if now % 3600 == 0: B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
     if no or nc: notes.append(f"[{key}] {no} pairs opened, {nc} closed, {len(B['pairs'])} open (traded ${turn:,.0f}, book ${B['val']:,.2f})")
     return notes
 
 
 def hour(now):
-    S = load(); M = ctx(); h = now // 3600; fd = S.setdefault('fund', {})
+    S = load(); M = ctx(); h = now // BAR; fd = S.setdefault('fund', {})
     if S.get('last') != now:
         for n, x in M.items():
             if x['v'] >= MINVOL / 3: q = fd.setdefault(n, [0.0, 0]); q[0] += x['f']; q[1] += 1
@@ -137,18 +139,18 @@ def hour(now):
         if not choose(S, M, now) and not S.get('picks'): json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return ['[auto pairs] too few candles for the weekly pick, trying again next hour']
         M = ctx()
     X = S['px']; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
-    for n in need:                                       # the hour that just closed, and anything missed while the trader was down
-        v = X.setdefault(n, {})
-        if any(str(q) not in v for q in range(h - WIN, h)): v.update({str(q): c[1] for q, c in candles(n, now - (WIN + 4) * 3600, now).items()}); time.sleep(.5)
+    for n in need:                                       # real closes once an hour and after a gap (as many calls as before); in between the live mid price, no extra call
+        v = X.setdefault(n, {}); gap = any(str(q) not in v for q in range(h - BARS, h - 1))
+        if gap or now % 3600 == 0: v.update({str(q): c[1] for q, c in candles(n, now - ((WIN + 4) if gap else 2) * 3600, now, BAR).items()}); time.sleep(2 if gap else .5)
         if str(h - 1) not in v and time.time() - now < 600 and n in M: v[str(h - 1)] = M[n]['mid']      # an hour without a trade has no candle: the mid price
-    S['px'] = {n: {q: p for q, p in X[n].items() if int(q) >= h - WIN - 6} for n in need}; notes = []
+    S['px'] = {n: {q: p for q, p in X[n].items() if int(q) >= h - BARS - 6} for n in need}; notes = []
     for k in BOOKS: notes += step(S, k, M, now)
     json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes
 
 
 def tick():
-    """Called every loop by the live trader; never blocks it. Works once per full hour and returns the notes of the finished step."""
-    out, _T['notes'] = _T['notes'], []; now = int(time.time()) // 3600 * 3600
+    """Called every loop by the live trader; never blocks it. Works once per quarter hour and returns the notes of the finished step."""
+    out, _T['notes'] = _T['notes'], []; now = int(time.time()) // BAR * BAR
     if (_T['th'] and _T['th'].is_alive()) or time.time() - now < 20 or _T['tried'] == now: return out
     _T['tried'] = now
     def go():

@@ -19,6 +19,7 @@ CHIPS, CLOUD = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM'), ('CRWV', 'NBIS', 'IREN')
 # since June, both halves and all 7 nearby settings positive, unrelated to the chip pairs (0.08); random groups of 3 US tech stocks lose $0.2-0.4 a day.
 BOOKS = {'chip pairs': (0.10, 0.12, 2.0, CHIPS), 'chip pairs, double size': (0.20, 0.22, 4.0, CHIPS), 'cloud pairs': (0.20, 0.25, 2.0, CLOUD)}
 COINS = CHIPS + CLOUD
+STEP = {'cloud pairs': 900}      # seconds between checks, default one hour; 900 = 15-minute closes over the same 24 h
 CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
 FEE = {True: 0.00009, False: 0.0009}
 SPLITS = (2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50, 100)
@@ -44,19 +45,19 @@ def prices():
     return out
 
 
-def closes(now):
-    """{coin: {hour start: close}} of the closed hourly candles before `now` (the running hour is left out)."""
+def closes(now, names, step):
+    """{coin: {bar start: close}} of the closed candles (step 3600 or 900 s) before `now` (the running one is left out)."""
     H = {}
-    for n in COINS:
-        d = post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h", "startTime": (now - (N + 4) * 3600) * 1000, "endTime": now * 1000}})
+    for n in names:
+        d = post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h" if step == 3600 else "15m", "startTime": (now - (N + 4) * 3600) * 1000, "endTime": now * 1000}})
         if isinstance(d, list) and d: H[n] = {int(c['t']) // 1000: float(c['c']) for c in d if int(c['t']) // 1000 < now}
         time.sleep(0.2)
     return H
 
 
-def zscore(H, a, b, now):
-    """How far log(a / b) is from its mean over the last N closed hours, in standard deviations. None when an hour is missing."""
-    ts = [now - 3600 * k for k in range(N, 0, -1)]
+def zscore(H, a, b, now, step=3600):
+    """How far log(a / b) is from its mean over the last 24 hours of closed bars, in standard deviations. None when a bar is missing."""
+    N = 24 * 3600 // step; ts = [now - step * k for k in range(N, 0, -1)]
     if any(t not in H.get(x, {}) for x in (a, b) for t in ts): return None
     s = [math.log(H[a][t] / H[b][t]) for t in ts]
     if max(abs(s[i] - s[i - 1]) for i in range(1, N)) > 0.3: return None      # a split inside the window: wait until it has passed
@@ -70,14 +71,17 @@ def load():
 
 
 def tick():
-    """Called often by the live trader; works once per full hour (both books share one set of prices and candles). Returns event notes."""
-    now = int(time.time()) // 3600 * 3600; S = load(); notes = []
-    if time.time() - now < 8 or all((S.get(k) or {}).get('last_t') == now for k in BOOKS): return notes
-    try: M = prices()
-    except Exception: return notes                      # no prices: nothing is decided or marked, the next try catches up
-    H = closes(now) if M else {}
-    if sum(now - 3600 in h for h in H.values()) < 6 and time.time() - now < 900: return notes      # last hour's candles are not all out yet: try again
-    for k in BOOKS: notes += run(S, k, now, M, H)
+    """Called often by the live trader; works once per full hour, for the books in STEP once per quarter hour. Returns event notes."""
+    S = load(); notes = []; M = None
+    for step in (3600, 900):
+        now = int(time.time()) // step * step; K = [k for k in BOOKS if STEP.get(k, 3600) == step and (S.get(k) or {}).get('last_t') != now]
+        if not K or time.time() - now < 8: continue
+        try: M = M or prices()
+        except Exception: return notes                  # no prices: nothing is decided or marked, the next try catches up
+        names = [n for n in COINS if any(n in BOOKS[k][3] for k in K)]; H = closes(now, names, step) if M else {}
+        if sum(now - step in h for h in H.values()) < .75 * len(names) and time.time() - now < step / 4: continue      # the last candles are not all out yet: try again
+        for k in K: notes += run(S, k, now, M, H)
+    if M is None: return notes
     json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes      # whole file or nothing: the trader is often stopped mid-loop
 
 
@@ -86,7 +90,7 @@ def run(state, key, now, M, H):
     B = state.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, costs_strict=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[]))
     if B['last_t'] == now: return notes
     if not M: return notes
-    hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0
+    hours = min(24, (now - B['last_t']) / 3600) if B['last_t'] else 0
     for n, p in B['pos'].items():                       # a coin missing from the feed keeps its last price until it is back
         if n not in M: continue
         px, f = M[n][:2]; r = px / p['px']
@@ -100,7 +104,7 @@ def run(state, key, now, M, H):
     if B['stopped']: H = {}
     new, done = [], []
     for k in PAIRS:
-        a, b = k.split('/'); z = zscore(H, a, b, now); s = B['pairs'].get(k)
+        a, b = k.split('/'); z = zscore(H, a, b, now, STEP.get(key, 3600)); s = B['pairs'].get(k)
         if s:                                           # [side of the first coin, hour opened]
             both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
             if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
@@ -117,7 +121,8 @@ def run(state, key, now, M, H):
         if t: B['val'] -= t * c; B['costs'] += t * c; B['strict'] -= t * STRICT; B['costs_strict'] += t * STRICT; turn += t
         if units: B['pos'][n] = dict(units=units, px=px)
         else: B['pos'].pop(n, None)
-    B['traded'] += turn; B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
+    B['traded'] += turn
+    if now % 3600 == 0: B['log'] = (B['log'] + [[now, round(B['val'], 2), round(B['strict'], 2)]])[-24 * 120:]
     if new or done:
         say = lambda k: '{1} over {0}'.format(*k.split('/')) if B['pairs'][k][0] < 0 else '{0} over {1}'.format(*k.split('/'))
         notes.append(f"[{key}] {'bought ' + ', '.join(map(say, new)) if new else ''}{'; ' if new and done else ''}{'closed ' + ', '.join(done) if done else ''} (traded ${turn:,.0f}, book ${B['val']:,.2f})")
