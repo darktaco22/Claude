@@ -1,44 +1,44 @@
 {
- "t": 1798458926,
+ "t": 1798462753,
  "market": {
   "BTC": {
-   "px": 48091.0,
-   "prev": 49995.0,
-   "funding": 6.73,
+   "px": 48303.0,
+   "prev": 49773.0,
+   "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1318,
+   "vs_support": 0.1368,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1528.4,
-   "prev": 1597.5,
-   "funding": 0.44
+   "px": 1534.62,
+   "prev": 1592.1,
+   "funding": 2.89
   },
   "SOL": {
-   "px": 58.507,
-   "prev": 60.557,
-   "funding": -1.97,
+   "px": 58.802,
+   "prev": 60.46,
+   "funding": -0.88,
    "support": 52.214,
-   "vs_support": 0.1205,
+   "vs_support": 0.1262,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49429,
   "realized_date": "2026-12-27",
-  "mvrv": 0.973
+  "mvrv": 0.977
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.973 (BTC $48,091 vs realized $49,429)"
+   "MVRV 0.977 (BTC $48,303 vs realized $49,429)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +6.7%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -2.0%/yr"
+   "SOL funding -0.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.51 vs support $52.21 (+12.0%)"
+   "SOL $58.80 vs support $52.21 (+12.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,091.00 vs support $42,489.00 (+13.2%)"
+   "BTC $48,303.00 vs support $42,489.00 (+13.7%)"
   ]
  },
  "news": {
@@ -62,66 +62,12 @@
   ],
   "Short squeeze / relief": [
    "The Block: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown",
-   "google news: Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade",
-   "google news: Bitcoin Price Falls Below $50K Again: Is the Recovery Losing Momentum?"
+   "google news: Bitcoin Price Falls Below $50K Again: Is the Recovery Losing Momentum?",
+   "google news: Short Sellers Target ASST, MSTR, IBIT \u2013 But Bitcoin\u2019s Rebound In December Has Complicated The Trade"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798164418,
-   "mvrv": 1.003,
-   "btc": 49590.0,
-   "sol": 61.594,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798165372,
-   "mvrv": 1.0,
-   "btc": 49441.0,
-   "sol": 61.551,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798166317,
-   "mvrv": 1.002,
-   "btc": 49554.0,
-   "sol": 61.577,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798167229,
-   "mvrv": 0.998,
-   "btc": 49361.0,
-   "sol": 61.415,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798168192,
    "mvrv": 0.996,
@@ -4682,6 +4628,70 @@
    "sol": 58.507,
    "fund_btc": 6.73,
    "fund_sol": -1.97,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798459903,
+   "mvrv": 0.974,
+   "btc": 48136.1,
+   "sol": 58.5014,
+   "fund_btc": 5.29,
+   "fund_sol": -4.59,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798460831,
+   "mvrv": 0.975,
+   "btc": 48179.0,
+   "sol": 58.5624,
+   "fund_btc": 6.52,
+   "fund_sol": -3.6,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798461821,
+   "mvrv": 0.978,
+   "btc": 48331.0,
+   "sol": 58.801,
+   "fund_btc": 10.13,
+   "fund_sol": -2.95,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798462753,
+   "mvrv": 0.977,
+   "btc": 48303.0,
+   "sol": 58.802,
+   "fund_btc": 10.95,
+   "fund_sol": -0.88,
    "fng": 13,
    "on": [
     "BTC under its realized price (MVRV < 1)"
