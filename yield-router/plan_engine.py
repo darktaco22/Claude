@@ -15,6 +15,8 @@ import json, os, sys, time, subprocess, urllib.request, statistics
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'tracker_data')
 COST, TRANSFER = 0.001, 1.0
+OWNER_FIXED = ('SOL', 'ZEC')      # the owner keeps these books exactly as they are (levels, hedges, sizes)
+PERP_COST = 0.00095       # taker 0.045% + slippage 0.05% per $ of short traded
 LEV_LO, LEV_HI, LEV_LIQ = 1.5, 3.0, 8.0
 
 
@@ -132,8 +134,8 @@ def open_book(plan, sym, cfg, hl, spot, t):
     if not px: return None
     levels, thin = (cfg['levels'], [False] * len(cfg['levels'])) if cfg.get('levels') else compute_levels(sym, cfg, px)
     B = dict(capital=cap, opened=t, start_px=px, levels=levels, thin=thin, filled=[], spot_units=0.0, spot_cost=0.0,
-             reserve=cap * (d['reserve_share_hedged'] if cfg.get('perp') else 1.0), interest=0.0, stack=None)
-    perp = hl_key(cfg.get('perp'))
+             reserve=cap * (d['reserve_share_hedged'] if cfg.get('perp') and not cfg.get('no_hedge') else 1.0), interest=0.0, stack=None)
+    perp = None if cfg.get('no_hedge') else hl_key(cfg.get('perp'))     # C8
     if perp and perp in hl:
         p = hl[perp]['px']; usd = cap - B['reserve']; coin = usd * 2 / 3 / p * (1 - COST)
         B['stack'] = dict(coin=coin, short=coin, margin=usd / 3, hedge=1.0, last_px=p, liqs=0, moves=0)
@@ -151,8 +153,8 @@ def hl_key(perp):
 CARRY_MOVE = 0.0015 + 0.00045        # pool entry/exit + perp fee when reserve cash moves in or out of the carry book
 
 
-def buy_spot(B, usd, px, saved=0.0):
-    B['spot_units'] += (usd + saved) * (1 - COST) / px; B['spot_cost'] += usd + saved
+def buy_spot(B, usd, px, saved=0.0, cost=COST):
+    B['spot_units'] += (usd + saved) * (1 - cost) / px; B['spot_cost'] += usd + saved
     o = B['reserve']; B['reserve'] -= usd * (1 + (move_cost(B) if B.get('in_carry') else 0))
     if B.get('owed') and o > 0: B['owed'] *= max(0.0, B['reserve'] / o)     # the loss still to be earned back shrinks with the money     # cash taken out of the carry pool pays the exit cost
     B['saved'] = (B.get('saved') or 0) - saved                                # saved profit sits in lending: no pool exit cost
@@ -207,6 +209,31 @@ def traction(mint):
     return cached(f'traction_{mint[:8]}.json', 3600, make) or None
 
 
+# coin plan bot 12-28: cfg 'trend_gate': 50 (PUMP, JUP) -> support-level and stage buys wait until the coin's last closed day is over its own 50-day
+# average, and the coin is sold on the first check after a close under it. None (no fresh candles, too little history) = neither buy nor sell.
+# NEET, USELESS and STONK keep the owner's rule (arm at support, buy when attention returns, hold for the bull): no trend gate, no selling.
+def trend_up(sym, cfg):
+    n = cfg['trend_gate']; today = int(time.time()) // 86400
+    def make():
+        C = curl_json('https://api.hyperliquid.xyz/info', {"type": "candleSnapshot", "req": {"coin": cfg['perp'], "interval": "1d", "startTime": (today - n - 15) * 86400000, "endTime": today * 86400000}})
+        c = {x['t'] // 86400000: float(x['c']) for x in C if x['t'] // 86400000 < today}; last = sorted(c)[-n:]
+        if len(last) < n or last[-1] < today - 1: raise ValueError(f'{sym}: {len(last)} closed days, last {last[-1:]}')
+        return dict(day=last[-1], close=c[last[-1]], ma=sum(c[k] for k in last) / n)
+    r = cached(f'trend_{sym}.json', 3 * 3600, make)
+    return r['close'] > r['ma'] if r.get('ma') and r.get('day', 0) >= today - 2 else None
+
+
+def sell_spot(B, px, cost):
+    usd = B['spot_units'] * px * (1 - cost); B['reserve'] += usd * (1 - (move_cost(B) if B.get('in_carry') else 0)); B['banked_pl'] = B.get('banked_pl', 0) + usd - B['spot_cost']
+    B['spot_units'] = 0.0; B['spot_cost'] = 0.0; return usd
+
+
+def close_stack(B, p, cost):
+    """Sell the hedged coin, close the short, everything back to the cash reserve."""
+    st = B['stack']; usd = st['coin'] * p * (1 - cost) + st['margin'] - st['short'] * p * PERP_COST
+    B['reserve'] += usd * (1 - (move_cost(B) if B.get('in_carry') else 0)); B['stack'] = None; return usd
+
+
 _CARRY = {}
 
 
@@ -217,8 +244,12 @@ def carry_return(rate, hours):
 
 
 def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
-    d = plan['defaults']; px = spot.get(sym)
+    d = plan['defaults']; px = spot.get(sym); cost = cfg.get('spot_cost', COST); tg = cfg.get('trend_gate') if cfg.get('perp') else None
+    B['stage_due'] = B.get('stage_due', 0) + new_stages        # a stage that fires without a price (or against the coin's trend) is bought later, not lost
     perp = hl_key(cfg.get('perp')); st = B['stack']
+    if st and cfg.get('no_hedge') and perp in hl:              # small books hold no hedged part
+        st['margin'] += -st['short'] * (hl[perp]['px'] - st['last_px'])
+        notes.append(f"[plan] {sym}: hedged part closed into cash, ${close_stack(B, hl[perp]['px'], cost):,.2f}"); st = None
     # reserve interest
     veh = plan.get('reserve_vehicle')                 # owner 12-02: 'carry' (hedged pool fees); owner 12-23: 'unhedged' (unhedged farm)
     pooled = veh in ('carry', 'unhedged', 'split')
@@ -259,17 +290,31 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
         total = st['coin'] * p + st['margin']; target = st['hedge'] * st['coin']
         lev = st['short'] * p / st['margin'] if st['short'] > 0 and st['margin'] > 0 else 0
         if st['hedge'] > 0 and (lev > LEV_HI or lev < LEV_LO or abs(st['short'] - target) > 0.05 * st['coin']):
-            nv = total / (1 + st['hedge'] / 2); delta = nv - st['coin'] * p
+            nv = total / (1 + st['hedge'] / 2); delta = nv - st['coin'] * p; m = total - nv - TRANSFER
+            if sym not in OWNER_FIXED and (m <= 0 or st['hedge'] * nv / m > LEV_HI * 0.97):   # too small for the $1 fee: the short would still be over 3x, so every hour would pay $1 again
+                notes.append(f"[plan] {sym}: hedged part too small for the $1 transfer fee, closed into cash, ${close_stack(B, p, cost):,.2f}"); st = None
+        if st is None: pass
+        elif st['hedge'] > 0 and (lev > LEV_HI or lev < LEV_LO or abs(st['short'] - target) > 0.05 * st['coin']):
             st['coin'] += (delta - abs(delta) * COST) / p; st['margin'] = total - nv - TRANSFER; st['short'] = st['hedge'] * st['coin']; st['moves'] += 1
         elif st['hedge'] == 0 and (st['margin'] > 1 or st['short'] > 0):
             st['coin'] += max(0, st['margin']) * (1 - COST) / p; st['margin'] = 0; st['short'] = 0
     if not px: return
+    old = B.get('seen_px'); B['seen_px'] = px
+    if not cfg.get('perp') and old and not 1 / 3 < px / old < 3:    # no perp to check against: a 3x jump in an hour must be seen twice before we trade on it
+        notes.append(f"[plan] {sym}: price jumped {fmt(old)} -> {fmt(px)}, no trades until it is confirmed"); return
+    up = trend_up(sym, cfg) if tg else None
+    if tg and up is False and B['spot_units'] > 0:              # out when the coin's own trend turns; touched levels may buy again at the next upturn
+        notes.append(f"[plan] {sym}: closed under its {tg}-day average, sold for ${sell_spot(B, px, cost):,.2f} at ${fmt(px)}")
+        for i in B['filled']: B.setdefault('armed', {})[str(i)] = int(time.time())
+        B['filled'] = []
     floor = B['capital'] * d['floor_share']
     # stage buys from the reserve
-    for _ in range(new_stages):
+    due = B['stage_due'] if not tg or up else 0
+    B['stage_due'] -= due
+    for _ in range(due):
         spend = max(0.0, (B['reserve'] - floor) / max(1, 4 - len(P['fired'])))
         if spend >= 5:
-            buy_spot(B, spend, px)
+            buy_spot(B, spend, px, cost=cost)
             alert(plan, 'reserve', f"[plan] {sym}: stage buy ${spend:,.0f} at ${fmt(px)} (unhedged).", notes)
     # ladder
     sol_levels = (P['books'].get('SOL') or {}).get('levels', [])
@@ -279,16 +324,18 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     for i, lvl in enumerate(B['levels']):
         if i in B['filled']: continue
         sol_hit = sym != 'SOL' and cfg.get('sol_trigger', True) and i < len(sol_levels) and spot.get('SOL') and spot['SOL'] <= sol_levels[i]
-        if gate:
+        if gate or tg:
             k = str(i)
-            if (px <= lvl or sol_hit) and k not in armed:
+            if (px <= lvl or (sol_hit and (tg or px <= lvl * 1.25))) and k not in armed:     # no arm that the next lines would delete at once
                 armed[k] = int(time.time())
-                alert(plan, 'ladder', f"[plan] {sym}: level {i + 1} armed at ${fmt(px)} ({'its level' if px <= lvl else 'SOL at its level'}); "
-                      f"buys when attention returns (volume >= 1.5x its 30-day median, price above its 7-day average, holders growing).", notes)
+                alert(plan, 'ladder', f"[plan] {sym}: level {i + 1} armed at ${fmt(px)} ({'its level' if px <= lvl else 'SOL at its level'}); " +
+                      (f"buys when its close is over its {tg}-day average." if tg and not gate else
+                       f"buys when attention returns (volume >= 1.5x its 30-day median, price above its 7-day average, holders growing)" + (f" and its close is over its {tg}-day average." if tg else '.')), notes)
             if k not in armed: continue
-            if time.time() - armed[k] > 30 * 86400 or px > lvl * 1.25:
+            if not tg and (time.time() - armed[k] > 30 * 86400 or px > lvl * 1.25):
                 del armed[k]; continue                                # stale: attention never came back near the level
-            if not (tr and tr['ok']): continue
+            if gate and not (tr and tr['ok']): continue
+            if tg and not up: continue
             del armed[k]
         elif px > lvl and not sol_hit: continue
         usd = max(0.0, min(B['capital'] * d['ladder_share'], B['reserve'] - floor))
@@ -296,17 +343,17 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
         B['filled'].append(i)
         if usd + sv < 1:
             notes.append(f'{sym} level {fmt(lvl)} hit, reserve at floor'); continue
-        buy_spot(B, usd, px, saved=sv)
+        buy_spot(B, usd, px, saved=sv, cost=cost)
         why = f"its level ${fmt(lvl)}" if px <= lvl else f"SOL hit ${fmt(sol_levels[i])}"
         if gate and tr: why += f"; attention back: volume {tr['vol_ratio']:.1f}x, holders {tr['holders_24h']:+.1f}% 24h"
         alert(plan, 'ladder', f"[plan] {sym}: ladder buy ${usd + sv:,.0f} at ${fmt(px)} ({why})" + (f", incl. ${sv:,.0f} of saved profit" if sv >= 1 else '') + ".", notes)
 
 
 def book_value(B, sym, cfg, hl, spot):
-    v = B['reserve'] + (B.get('saved') or 0) + B['spot_units'] * spot.get(sym, 0)
+    v = B['reserve'] + (B.get('saved') or 0) + B['spot_units'] * (spot.get(sym) or 0)
     st = B['stack']
     k = hl_key(cfg.get('perp'))
-    if st and k in hl: v += st['coin'] * hl[k]['px'] + st['margin']
+    if st: v += st['coin'] * (hl[k]['px'] if k in hl else st['last_px']) + st['margin']   # also when Hyperliquid does not answer
     return v
 
 
@@ -314,6 +361,7 @@ def run(state, snap, gap_equity):
     plan = load_plan(); notes = []
     hl = snap.get('hl', {}); spot = spot_prices(plan, hl); rate = lending_rate()
     P = state.get('plan')
+    if P: hold = P.setdefault('last_spot', {}); hold.update(spot)
     if P and plan.get('reset_tag') and P.get('reset_tag') != plan['reset_tag']:    # plan restarted (e.g. new capital): archive the old books
         state.setdefault('plan_archive', {})[P.get('reset_tag') or 'before 2026-12-01 ($1,000 per coin)'] = dict(
             total=P.get('_view', {}).get('total'), started=P.get('started'), ended=snap['t'], events=P.get('events', [])[-50:])
@@ -332,7 +380,7 @@ def run(state, snap, gap_equity):
     if fresh and hours: P['farm_last'] = uv                         # audit 12-23: a second run in the same hour (hours 0) keeps the base, so no farm return is skipped
     TB = state.get('trend_book') or {}; tv, tp = TB.get('val'), P.get('trend_last')      # owner 12-28: the trend book's last hourly return
     tfresh = bool(tv and TB.get('last_t') and snap['t'] - TB['last_t'] < 2 * 3600)
-    _TREND['ret'] = (tv / tp - 1) if tfresh and tp and abs(tv / tp - 1) < 0.1 else None
+    _TREND['ret'] = (tv / tp - 1) if tfresh and tp and abs(tv / tp - 1) < 0.5 else None    # was 0.1, which threw away real 10% moves; 50% in one run is a broken number
     if tfresh and (hours or not tp): P['trend_last'] = tv
     if tfresh: P['trend_peak'] = max(P.get('trend_peak') or 0, tv)
     brk = bool(tv and P.get('trend_peak') and tv / P['trend_peak'] - 1 < -TREND_BREAK)
@@ -360,7 +408,8 @@ def run(state, snap, gap_equity):
     for sym, B in P['books'].items():
         cfg = plan['coins'].get(sym)
         if cfg: update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new, notes)
-    vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, spot) for s, B in P['books'].items()}
+    P.setdefault('last_spot', {}).update(spot); val_px = P['last_spot']   # no answer from DexScreener = the last known price, never $0
+    vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, val_px) for s, B in P['books'].items()}
     gap_equity = gap_equity if plan.get('gap_hedge_capital') else 0.0   # the funding-gap hedge is off at real size
     total = sum(vals.values()) + gap_equity
     rz = plan.get('resize') or {}                     # owner 12-22: "the longterm trader shouldn't have 2000 in its account. Only 1,000"
@@ -373,7 +422,7 @@ def run(state, snap, gap_equity):
         P['withdrawn'] = P.get('withdrawn', 0) + w; P['resize_tag'] = rz['tag']
         P.setdefault('resets', []).append(dict(t=snap['t'], before=round(total, 2), after=rz['to'], withdrawn=round(w, 2), life=round(life, 2), tag=rz['tag']))
         notes.append(f"account set to ${rz['to']:,.0f} (owner 12-22): recorded withdrawal ${w:,.2f} from ${total:,.2f}; every coin book scaled x{f:.4f}, rules unchanged")
-        vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, spot) for s, B in P['books'].items()}
+        vals = {s: book_value(B, s, plan['coins'].get(s, {}), hl, val_px) for s, B in P['books'].items()}
         total = sum(vals.values()) + gap_equity
     P['hist'] = (P['hist'] + [[snap['t'], round(total, 2)] + [round(vals[s], 2) for s in sorted(vals)]])[-24 * 120:]
     P['hist_cols'] = ['t', 'total'] + sorted(vals)

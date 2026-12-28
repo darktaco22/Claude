@@ -29,7 +29,8 @@
    "traction_gate": true,
    "_traction_gate": "Owner's rule for narrative coins: a support level (its own or SOL's) only arms the buy; it fires when attention returns (plan_engine.traction). Strong long-running narrative; news often comes after the pump starts.",
    "community": true,
-   "weight": 0.15
+   "weight": 0.15,
+   "spot_cost": 0.003
   },
   "ZEC": {
    "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
@@ -42,26 +43,36 @@
    "traction_gate": true,
    "community": true,
    "why": "strong community (narrative_screen 12-01): 3 comebacks of +100%, 71k holders, +179% vs SOL since launch; accumulated at support levels once attention returns, held for the bull run",
-   "weight": 0.1
+   "weight": 0.1,
+   "spot_cost": 0.003
   },
   "PUMP": {
    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
    "perp": "PUMP",
    "why": "pump.fun revenue $27M/mo, 50% buybacks",
-   "weight": 0.1
+   "weight": 0.1,
+   "no_hedge": true,
+   "trend_gate": 50,
+   "spot_cost": 0.003,
+   "_trend_gate": "coin plan bot 12-28: no hedged part (the $1 transfer fee ate it at this size), buys at support only while the last close is over the coin's own 50-day average, sold after a close under it"
   },
   "JUP": {
    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
    "perp": "JUP",
    "why": "best bear-market resilience; unlocks ended Jun 2026",
-   "weight": 0.1
+   "weight": 0.1,
+   "no_hedge": true,
+   "trend_gate": 50,
+   "spot_cost": 0.003,
+   "_trend_gate": "coin plan bot 12-28: no hedged part (the $1 transfer fee ate it at this size), buys at support only while the last close is over the coin's own 50-day average, sold after a close under it"
   },
   "STONK": {
    "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
    "capital": 100.0,
    "traction_gate": true,
    "community": true,
-   "why": "owner's pick 12-02 ('add to long-term alongside NEET'): STONK, StonkFun launchpad token (since 2026-08-12, ~$62M mcap, $589k liquidity, Meteora). Same rules as NEET: a support level arms the buy, it fires when attention returns; unhedged (no perp), the rest earns lending."
+   "why": "owner's pick 12-02 ('add to long-term alongside NEET'): STONK, StonkFun launchpad token (since 2026-08-12, ~$62M mcap, $589k liquidity, Meteora). Same rules as NEET: a support level arms the buy, it fires when attention returns; unhedged (no perp), the rest earns lending.",
+   "spot_cost": 0.003
   }
  },
  "alerts": {

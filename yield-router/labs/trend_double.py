@@ -8,6 +8,7 @@ def decide(B, M, now):
     H, day = T.candles(T.legit())
     if len(H) < 10: return None
     w = T.weights(H, day, target=0.40, max_gross=3.0)
+    keep = {n: p['units'] * p['px'] / B['val'] for n, p in B['pos'].items() if n not in H} if B['val'] > 0 else {}   # no candles today: leave it alone
     if not B['pos'] or B['val'] <= 0: return w                # first day: go straight to the target
     cur = {n: p['units'] * p['px'] / B['val'] for n, p in B['pos'].items()}
-    return {n: cur.get(n, 0) + (w.get(n, 0) - cur.get(n, 0)) / 7 if abs(w.get(n, 0)) + abs(cur.get(n, 0)) > 0.004 else 0 for n in set(cur) | set(w)}
+    return {n: cur.get(n, 0) + (w.get(n, 0) - cur.get(n, 0)) / 7 if abs(w.get(n, 0)) + abs(cur.get(n, 0)) > 0.004 else 0 for n in (set(cur) | set(w)) - set(keep)} | keep

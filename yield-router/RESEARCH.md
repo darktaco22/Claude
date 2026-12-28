@@ -7723,3 +7723,14 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Shorting 4 days before a delisting won 71% but one trade lost 328%. Fed, inflation and option-expiry days: nothing. Unlocks: no free dated source.
 - Year-end bounce of the biggest 90-day losers (12-28 to 01-10): bot 5 of 6 years, +3.9% on average; own check with other cut-offs 3 to 4 of 6, 2023 and 2024 mostly negative.
   Not started: one more case cannot settle it. Scripts: scratchpad/bots/events/, scratchpad/verify/yearend.py.
+
+## 12-28 coin plan bot 04:46 (04:46 written): buying small coins at support loses, waiting for their own trend helps
+- Whole $1,000 account, SOL and ZEC unchanged, 2021-24 a year / 2025-26 a year / worst drop 2025-26: as it ran +25% / -10.0% / -33%; without the hedges of PUMP and JUP
+  +41% / -1.4% / -25%; support buys only over the coin's own 50-day average, sold under it +44% / +7.0% / -23%; no coin buys at all +37% / +8.6% / -22%.
+- After an 80% fall the typical mid-size coin lost another 60% in the next year; 11% were above the buy price.
+- Own check: mid-size coins held only over their 50-day average made +85% a year (simple, after costs) in 2020-24 against +17% under it, but lost in 2025-26 either way.
+  So the filter is a bull-market option, not income. Chosen for PUMP and JUP because the owner wants support buys ready for the bull; the three community coins stay on his rule
+  (attention gate; those buys are up 33-50% so far).
+- For information: the $1 fee per hedge move takes most of the ZEC and SOL books' profit in the replay (ZEC +54% to +5% a year). Untouched: the owner keeps those books as they are.
+- Open: the 'reclaim' stage exists for a single day (plan_engine.stage_update); if that check is missed the hedges stay on.
+- First day of the bots: eight at once used up the session's 5-hour limit in an hour (03:00 to 04:20 nothing ran, trader down 03:53 to 04:43). From now on 3 at a time.

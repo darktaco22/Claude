@@ -69,18 +69,22 @@ def run(state):
     if B['last_t'] == now: return notes
     try:
         m, ctx = SP.post({"type": "metaAndAssetCtxs"}, timeout=20)
-        M = {a['name']: (float(c['markPx']), float(c.get('funding') or 0), float(c.get('dayNtlVlm') or 0)) for a, c in zip(m['universe'], ctx) if c.get('markPx')}
+        M = {a['name']: (float(c['markPx']), float(c.get('funding') or 0), float(c.get('dayNtlVlm') or 0)) for a, c in zip(m['universe'], ctx) if c.get('markPx') and not a.get('isDelisted')}
+        dead = {a['name'] for a in m['universe'] if a.get('isDelisted')}
     except Exception: return notes                       # no prices: nothing is decided or marked, the next good hour catches up
     hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0
     for n, p in B['pos'].items():                        # a coin missing from the feed keeps its last price until it is back
         if n not in M: continue
         px, f, _ = M[n]; fund = -p['units'] * px * f * hours     # positive funding: longs pay, shorts are paid
         B['val'] += p['units'] * (px - p['px']) + fund; B['funding'] += fund; p['px'] = px
+    for n in [n for n in B['pos'] if n in dead or n not in coins()]:     # delisted, or dropped from the list: closed at the last price
+        p = B['pos'].pop(n); c = abs(p['units'] * p['px']) * 0.00195; B['val'] -= c; B['costs'] += c; notes.append(f'[trend book] {n} closed (delisted or off the list)')
     B['last_t'] = now; day = now // 86400
     if B['rebal'] != day and B['val'] > 0:
         ask = [n for n in coins() if n in M or n in B['pos']]
         H, last = candles(ask); H = {n: d for n, d in H.items() if last in d}
         w = target(H, last) if len(H) >= 10 and len(H) >= 0.8 * len(ask) else {}
+        if not w and now // 3600 % 6 == 0: notes.append(f'[trend book] only {len(H)} of {len(ask)} candle series, no trades until the feed is back')
         if w:                                            # part of a feed is no reason to trade: try again next hour
             val, new, turn, cost, did = B['val'], dict(B['pos']), 0.0, 0.0, []
             for n in set(new) | set(w):
