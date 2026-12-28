@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-28 04:50 UTC)
+# What $1,000 in each paper book is worth (12-28 05:05 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -64,3 +64,6 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | Chip-stock pairs, 10% legs | 12-28 | cash | 12-31 |
 | Chip-stock pairs, 20% legs | 12-28 | 10% legs | 12-31 |
 | Funding income on small coins | 12-28 | cash | 01-15 |
+| AI-cloud stock pairs | 12-28 | cash | 12-31 |
+| Against the crowd (Binance flow) | 12-28 | cash | 01-28 |
+| With the impatient buyers | 12-28 | against the crowd | 01-28 |

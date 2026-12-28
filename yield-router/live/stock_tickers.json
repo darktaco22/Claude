@@ -631,6 +631,10 @@
 "qualcomm incorporated",
 0
 ],
+"QQQ": [
+"invesco qqq trust series 1",
+0
+],
 "QS": [
 "quantumscape",
 0
@@ -719,8 +723,16 @@
 "direxion daily semiconductor bull 3x shares",
 0
 ],
+"SOXX": [
+"ishares semiconductor etf",
+0
+],
 "SPCX": [
 "space exploration",
+0
+],
+"SPY": [
+"spdr s&p 500 etf trust",
 0
 ],
 "SVAQ": [
