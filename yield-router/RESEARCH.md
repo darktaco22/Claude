@@ -7854,3 +7854,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Sizing by market state (dispersion, swings, correlation, own streaks): 72 variants, nothing better than luck.
 - Constant leg with 60% of the edge: 4% (limit 3.8 to 4.4%) keeps one year in 20 under a 25% drop. All in one runs 3.5%, the auto test 5%.
 - Calm pairs bigger: CHANGELOG 14:36, own check scratchpad/verify/calm.py.
+
+## 12-28 leveraged chip funds for funding 15:04 (15:04 written): no income there
+- Own code (scratchpad/verify/lev.py), 06-20 to 12-28, 1x total: long SOXL and SOXS together -$2.57 a day, drop -54% (Jul-Sep +0.86, Oct-Dec -6.53); SOXS 0.5 with SMH 1.5 -$3.92 a day, drop -61%. Funding on these funds is about zero to 4 bp a day and mostly paid by longs, so it does not cover the decay. Dropped.
+
+## 12-28 calm sizing for chip and cloud pairs 15:05 (15:05 written): helps the chips, not the cloud names
+- Chips, 10% average legs: +$2.68 a day at -5.4% becomes +2.43 at -3.5%; jumpy pairs bigger +2.88 at -12.6%. At 15% average legs +3.65 at -5.2% (scratchpad/verify/calm2.py, calm3.py; swing reference 7, 14 or 28 days: +3.71, +3.65, +3.69).
+- Cloud names: +1.23 at -12.6% becomes +1.13 at -12.4%. Nothing gained, unchanged.

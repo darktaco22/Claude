@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-28 14:04 UTC)
+# What $1,000 in each paper book is worth (12-28 15:05 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -84,3 +84,5 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | HLP vault (Hyperliquid's own vault) | 12-28 | lending | 02-28 |
 | JLP pool, hedged | 12-28 | lending | 02-28 |
 | Auto pairs, no loners (skips a stock that moved without its group) | 12-28 | auto pairs | 01-25 |
+| Auto pairs, calm pairs bigger | 12-28 | auto pairs | 02-22 |
+| Chip pairs, calm pairs bigger | 12-28 | chip pairs | 01-25 |

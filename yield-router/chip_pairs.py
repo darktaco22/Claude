@@ -1,4 +1,4 @@
-"""Chip pairs (stocks bot 12-28, checked with separate code): two $1,000 PAPER books run by live_paper.py right after every full hour.
+"""Chip pairs (stocks bot 12-28, checked with separate code): $1,000 PAPER books run by live_paper.py right after every full hour.
 Five Hyperliquid 'xyz' perps move together because the companies make the same thing: SKHX (SK Hynix, Seoul), SKHY (SK Hynix, US listing),
 SMSN (Samsung), MU (Micron), DRAM (memory-chip fund). They trade 24/7 on their own order books while Seoul and New York open and close in
 turn, so one of them often runs ahead of the others for some hours and comes back.
@@ -17,7 +17,11 @@ F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'chip_pairs
 CHIPS, CLOUD = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM'), ('CRWV', 'NBIS', 'IREN')
 # name -> (LEG, stop under the peak, most exposure, coins). 'cloud pairs' (12-28): CoreWeave, Nebius, IREN, the same rule; at 4 bp and 10% legs +$0.63 a day
 # since June, both halves and all 7 nearby settings positive, unrelated to the chip pairs (0.08); random groups of 3 US tech stocks lose $0.2-0.4 a day.
-BOOKS = {'chip pairs': (0.10, 0.12, 2.0, CHIPS), 'chip pairs, double size': (0.20, 0.22, 4.0, CHIPS), 'cloud pairs': (0.20, 0.25, 2.0, CLOUD)}
+BOOKS = {'chip pairs': (0.10, 0.12, 2.0, CHIPS), 'chip pairs, double size': (0.20, 0.22, 4.0, CHIPS), 'cloud pairs': (0.20, 0.25, 2.0, CLOUD),
+         'chip pairs, calm bigger': (0.10, 0.12, 3.0, CHIPS)}
+# legs times (usual 24 h swing of the pairs / this pair's swing at entry), kept within 0.5 to 2 (on average 1.5): 07-13 to 12-28 +$3.65 a day at a worst drop of 5.2%
+# against +2.68 at 5.4% with equal legs (12-28, scratchpad/verify/calm3.py)
+CALM = ('chip pairs, calm bigger',)
 COINS = CHIPS + CLOUD
 STEP = {'cloud pairs': 900}      # seconds between checks, default one hour; 900 = 15-minute closes over the same 24 h
 CAP, N, Z_IN, HOLD, MIN_TRADE, STRICT, SLIP = 1000.0, 24, 2.0, 72, 0.01, 0.00095, 0.00005      # MIN_TRADE 1% = $10, Hyperliquid's smallest order
@@ -61,8 +65,24 @@ def zscore(H, a, b, now, step=3600):
     if any(t not in H.get(x, {}) for x in (a, b) for t in ts): return None
     s = [math.log(H[a][t] / H[b][t]) for t in ts]
     if max(abs(s[i] - s[i - 1]) for i in range(1, N)) > 0.3: return None      # a split inside the window: wait until it has passed
-    m = sum(s) / N; v = math.sqrt(sum((x - m) ** 2 for x in s) / (N - 1))
+    m = sum(s) / N; v = sd(s)
     return (s[-1] - m) / v if v > 0 else None
+
+
+def sd(s): m = sum(s) / len(s); return math.sqrt(sum((x - m) ** 2 for x in s) / (len(s) - 1))
+
+
+def usual_swing(now, names, days=14):
+    """Median over all pairs of their average 24 h swing (standard deviation of log(a / b), hourly closes) in the last days. None without enough data."""
+    H = {}
+    for n in names:
+        d = post({"type": "candleSnapshot", "req": {"coin": 'xyz:' + n, "interval": "1h", "startTime": (now - (days * 24 + N) * 3600) * 1000, "endTime": now * 1000}}); time.sleep(0.2)
+        H[n] = {int(c['t']) // 1000: float(c['c']) for c in d if int(c['t']) // 1000 < now} if isinstance(d, list) else {}
+    o = []
+    for a, b in itertools.combinations(names, 2):
+        s = [math.log(H[a][t] / H[b][t]) for t in sorted(set(H[a]) & set(H[b]))]; v = [sd(s[i - N:i]) for i in range(N, len(s) + 1) if max(abs(x - y) for x, y in zip(s[i - N + 1:i], s[i - N:i - 1])) < 0.3]
+        if len(v) >= 100: o.append(sum(v) / len(v))
+    return sorted(o)[len(o) // 2] if len(o) > 1 else None
 
 
 _PAID = {}
@@ -116,15 +136,21 @@ def run(state, key, now, M, H):
     if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL):
         B['stopped'] = now; notes.append(f"[{key}] stopped: {100 * (1 - B['val'] / B['peak']):.0f}% under its peak, twice the worst drop of the test. Everything is closed.")
     if B['stopped']: H = {}
+    if key in CALM and not B['stopped'] and now - (B.get('swing') or [0])[-1] >= 86400:      # once a day; without an answer yesterday's number stays
+        u = usual_swing(now, NAMES)
+        if u: B['swing'] = [u, now]
     new, done = [], []
     for k in PAIRS:
         a, b = k.split('/'); z = zscore(H, a, b, now, STEP.get(key, 3600)); s = B['pairs'].get(k)
         if s:                                           # [side of the first coin, hour opened]
             both = a in M and b in M                    # never close one leg only; a coin gone for a day too long is written off at its last price
             if (both and (B['stopped'] or (z is not None and s[0] * z > 0) or now - s[1] > HOLD * 3600)) or now - s[1] > (HOLD + 24) * 3600: done.append(k); del B['pairs'][k]
-        elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] for n in (a, b)): B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
+        elif z is not None and abs(z) > Z_IN and all(n in M and M[n][3] for n in (a, b)):
+            B['pairs'][k] = [-1 if z > 0 else 1, now]; new.append(k)
+            if key in CALM:                             # third number: this pair's size factor, fixed at entry
+                v = sd([math.log(H[a][now - 3600 * j] / H[b][now - 3600 * j]) for j in range(N, 0, -1)]); B['pairs'][k].append(round(min(2.0, max(0.5, B['swing'][0] / v)), 3) if B.get('swing') and v > 0 else 1.0)
     B['opened'] += len(new); B['closed'] += len(done); w = dict.fromkeys(NAMES, 0.0)
-    for k, (s, _) in B['pairs'].items(): a, b = k.split('/'); w[a] += s * LEG; w[b] -= s * LEG
+    for k, q in B['pairs'].items(): a, b = k.split('/'); x = q[0] * LEG * (q[2] if len(q) > 2 else 1); w[a] += x; w[b] -= x
     g = sum(map(abs, w.values())); f = min(1, MAX_GROSS / g) if g else 1; val, turn = B['val'], 0.0
     for n in NAMES:
         if n not in M:
