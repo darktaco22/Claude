@@ -167,7 +167,8 @@ def text(parent, s, x, y, z, size, h, font=ANTON, thick=.006, border=None):
     return o
 
 
-# ------------------------------------------------------------ puppets. Feet at (0, 0), layers a few hundredths apart so that every sheet throws a shadow
+# ------------------------------------------------------------ puppets. Feet at (0, 0), layers a few hundredths apart so that every sheet throws a shadow.
+# Order: body < arms < head. Nothing of a body may lie over a face, its own or a neighbour's.
 class Puppet:
     def __init__(s, at, scale=1):
         s.root = joint(None, at)
@@ -207,7 +208,7 @@ def pepe(at, scale=1):
         hand(j, q * .42, -.98, G)
         cut(j, [(-.17, .10), (.17, .10), (q * .42 + .25, -.85), (q * .42 - .25, -.85)], V, .07)
         cut(j, [(q * .42 - .26, -.80), (q * .42 + .26, -.80), (q * .42 + .27, -.93), (q * .42 - .27, -.93)], O, .08)
-    h = s.head = joint(b, (0, 1.85, .14))
+    h = s.head = joint(b, (0, 1.85, .25))
     cut(h, blob((-1.16, .58), (-1.05, .16), (-.5, -.10), (.4, -.12), (1.06, .10), (1.22, .55), (1.05, 1.1), (.3, 1.34), (-.7, 1.28), (-1.08, 1.0)), G)
     cut(h, blob((-.62, .82), (-.62, 1.28), (0, 1.42), (.16, 1.0), (0, .74)), G, .014)
     cut(h, blob((.28, .82), (.30, 1.30), (.86, 1.40), (1.18, 1.05), (1.0, .72)), G, .014)
@@ -249,7 +250,7 @@ def apu(at, scale=.80):
         hand(j, q * .40, -.90, G)
         cut(j, [(-.17, .10), (.17, .10), (q * .40 + .25, -.78), (q * .40 - .25, -.78)], W, .07)
         cut(j, [(q * .40 - .26, -.72), (q * .40 + .26, -.72), (q * .40 + .27, -.85), (q * .40 - .27, -.85)], O, .08)
-    h = s.head = joint(b, (0, 1.75, .14))
+    h = s.head = joint(b, (0, 1.75, .25))
     cut(h, blob((-1.18, .60), (-1.0, .10), (-.4, -.12), (.4, -.12), (1.02, .10), (1.20, .60), (1.10, 1.25), (.55, 1.62), (0, 1.46), (-.5, 1.62), (-1.08, 1.28)), G)
     for x in (-.48, .50):
         cut(h, ell(x, .98, .43, .47), 'ffffff', .020)
@@ -282,7 +283,7 @@ def chill(at, scale=1):
     s.armL, s.armR = joint(b, (-.62, 1.74, .10)), joint(b, (.62, 1.74, .10))
     for j, q in ((s.armL, -1), (s.armR, 1)):                   # hands in his pockets
         cut(j, blob((-.14, .14), (.16, .12), (q * .34 + .10, -.42), (q * .10 + .16, -.90), (q * .10 - .16, -.90), (q * .34 - .16, -.40)), W, .07)
-    h = s.head = joint(b, (.05, 1.86, .14))
+    h = s.head = joint(b, (.05, 1.86, .25))
     for x, r in ((.42, 8), (.86, -10)):
         cut(h, ell(x, 1.80, .19, .32, r), T, -.012)
         cut(h, ell(x, 1.76, .10, .20, r), 'a8642a', .0)
@@ -310,13 +311,13 @@ def bonk(at, scale=.92):
     cut(b, blob((-.52, 1.95), (.52, 1.95), (.74, 1.1), (.66, .20), (0, .14), (-.66, .20), (-.74, 1.1)), A, .05)
     cut(b, blob((-.30, 1.75), (.30, 1.75), (.44, 1.0), (.32, .34), (-.32, .34), (-.44, 1.0)), C, .062)
     s.armL, s.armR = joint(b, (-.50, 1.70, .10)), joint(b, (.50, 1.70, .10))
-    bat = joint(s.armR, (.30, -.86, .03))
-    bat.rotation_euler[2] = math.radians(-24)
+    bat = joint(s.armL, (-.30, -.86, .03))                     # in the hand away from the others
+    bat.rotation_euler[2] = math.radians(20)
     cut(bat, blob((-.07, -.35), (.07, -.35), (.09, .4), (.20, 1.5), (.14, 1.86), (-.14, 1.86), (-.20, 1.5), (-.09, .4)), 'd9b27c', .02)
     for j, q in ((s.armL, -1), (s.armR, 1)):
         cut(j, blob((-.16, .12), (.16, .12), (q * .34 + .18, -.80), (q * .30, -.98), (q * .30 - .18, -.80)), A, .07)
         cut(j, ell(q * .30, -.88, .20, .18), C, .08)
-    h = s.head = joint(b, (0, 1.82, .14))
+    h = s.head = joint(b, (0, 1.82, .25))
     for q in (-1, 1):
         cut(h, [(q * .28, 1.28), (q * .98, 1.05), (q * .86, 1.92)], A, -.01)
         cut(h, [(q * .50, 1.32), (q * .82, 1.20), (q * .78, 1.66)], C, .004)
@@ -478,7 +479,7 @@ def main():
     sc.camera = cam
     city()
     pop = stall()
-    W = dict(chill=chill((-3.45, -2.65, -.84), .98), pepe=pepe((-.45, -2.75, -.62), .98), apu=apu((-9, -2.95, -.25), .80), bonk=bonk((-6.30, -2.40, -.84), .86), pop=pop)
+    W = dict(chill=chill((-3.45, -2.65, -.84), .98), pepe=pepe((-.45, -2.75, -.62), .98), apu=apu((-9, -2.95, -.25), .80), bonk=bonk((-6.15, -2.40, -.84), .86), pop=pop)
     card = joint(None, (4.7, 3.05, -.2))
     text(card, 'POP!', 0, 0, 0, 1.9, 'ff5a8a', border=.05)
     card.rotation_euler[2] = math.radians(8)
@@ -521,16 +522,16 @@ def main():
         pe.hat.rotation_euler[2] = math.radians(0)
         pe.hat.location = (0, 1.16, .09)
         # Bonk taps his bat
-        bo.armR.rotation_euler[2] = math.radians(10 if d % 6 < 3 else 2)
+        bo.armL.rotation_euler[2] = math.radians(-8 if d % 6 < 3 else 0)
         # Apu waddles in, hopping
         u = min(1, max(0, (t - 7.3) / 1.375))
-        x = -9 + 10.55 * u
+        x = -9 + 11.2 * u
         hop = abs(math.sin(d * math.pi / 3)) if 0 < u < 1 else (abs(math.sin(d * math.pi / 2)) * .5 if 'apu' in lvl else 0)
-        a.root.location = (x, a.at[1] + .42 * hop, a.at[2])
+        a.root.location = (x, a.at[1] + .42 * hop - .85 * (1 - u ** 5), a.at[2])         # along the kerb, below their faces
         a.root.rotation_euler[2] = math.radians((7 if d % 2 else -7) * (1 if 0 < u < 1 else .35 if 'apu' in lvl else 0))
         up = 1 if 'apu' in lvl else 0
-        a.armL.rotation_euler[2] = math.radians(-8 - up * (118 if d % 2 else 96))
-        a.armR.rotation_euler[2] = math.radians(8 + up * (118 if d % 2 else 96))
+        a.armL.rotation_euler[2] = math.radians(-8 - up * (92 if d % 2 else 66))        # out to the sides, beside the face
+        a.armR.rotation_euler[2] = math.radians(8 + up * (92 if d % 2 else 66))
         # Pop Cat pops: everybody jumps, the hat takes off and comes down crooked
         k = t - POP
         card.hide_render = not 0 <= k < .9

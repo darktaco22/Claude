@@ -621,3 +621,10 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
 - **Never duck music more than about 3 dB under speech,** and put a soft bed end to end. Make room with a small dip at 0.9-4.2 kHz, and lift a buried shout by itself.
 - **A song with drums under an orchestral score sounds like two radios.** Theme song in the opening and the credits only.
 - **Clustered flat textures eat eyes.** Paint eyes back with their own colours and add the highlight by hand (`eyes3.py`).
+
+## Cut-paper puppets (memeroyale_paper, 2026-12-28)
+
+- Layer order is body < arms < head. The user saw at once that arms lay over faces. Look at every pose for sheets over a face: own arms, a neighbour's prop, somebody running past.
+- Bake the paper grain into one image; noise nodes in every material made the render three times slower.
+- Give every sheet its own tiny z offset (coplanar sheets make black specks) and keep puppets close to the layer behind them, or the shadows float.
+- Mouths driven by loudness alone stay open through a whole line. Close them a step on every dip and on a third equal drawing (`flap()`).
