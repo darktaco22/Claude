@@ -7861,3 +7861,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-28 calm sizing for chip and cloud pairs 15:05 (15:05 written): helps the chips, not the cloud names
 - Chips, 10% average legs: +$2.68 a day at -5.4% becomes +2.43 at -3.5%; jumpy pairs bigger +2.88 at -12.6%. At 15% average legs +3.65 at -5.2% (scratchpad/verify/calm2.py, calm3.py; swing reference 7, 14 or 28 days: +3.71, +3.65, +3.69).
 - Cloud names: +1.23 at -12.6% becomes +1.13 at -12.4%. Nothing gained, unchanged.
+
+## 12-28 trading costs in the US session 15:51 (15:51 written): lower than charged, the charge stays
+- Order books 14:30 to 15:50 UTC (first 80 minutes of the US session, one Monday), market order of $200, fee included, a side: chips 1.6 bp (charged 2.6), cloud 3.6 (5.2), auto names 2.1 (4.1). At night 1.3 (2.2), 2.0 (3.9), 1.7 (3.1).
+- First 15 minutes after the open: 2.3 (3.4), 6.6 (7.8), 2.9 (5.6). One name in ten costs twice the average. $5,000 orders: 2.0, 5.2, 3.1 bp.
+- The lower charge from the fills bot (0.65 x impact spread + 0.1 bp) would undercount the cloud names at the open (5.1 against 6.6), so it is not used. The present charge leaves a cushion of about $0.3 a day per $1,000 for the chips,
+  $0.5 for cloud, $1.0 to $1.5 for the auto pairs (1 bp = $0.32, 0.33, 0.75 a day). Check: scratchpad/verify/uscost.py.
