@@ -7747,3 +7747,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Shorting SOL or BTC on the same trigger: 2 of 1,080 variants positive in design, -0.18% a trade in 2025-26. Buying SOL after -4% in 15 min: +3.6% in design, -0.14% after.
 - Shadow trades mined: 13,632 combinations, best corrected chance of luck 0.99; those picked on the first half lost 7.6% a trade in the second. One to log only: coins older than
   30 days bought 20% under their peak (+11.2% a trade since 12-10, but +2.2% when filled 9 minutes late).
+
+## 12-28 audit 04:48 (04:54 written): two bugs in tonight's new code, no money lost
+- chip_pairs.py saved its state straight into the file and read a damaged file as 'no file': a stop in the middle of a save would have restarted both books at $1,000. Now written whole or not at all;
+  an unreadable file raises and the audit flags it.
+- labs: with only the stock feed answering, a book's daily decision was marked done without trading. Now nothing is decided unless the main market answered.
+- New audit check: trend book, funding income and lab books that fall 3 h behind the tracker.
+- MED unhedged_park (5 switches, $20.72 of costs for $6.49 less in fees, 12-21 to 12-24): not a bug. It copies the untouched control 'unhedged', which has no switching guard. Review 12-30.

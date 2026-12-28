@@ -63,8 +63,8 @@ def zscore(H, a, b, now):
 
 
 def load():
-    try: return json.load(open(F))
-    except Exception: return {}
+    """{} only when there is no file yet; an unreadable file raises, so a damaged file can never restart the books at $1,000."""
+    return json.load(open(F)) if os.path.exists(F) else {}
 
 
 def tick():
@@ -76,7 +76,7 @@ def tick():
     H = closes(now) if M else {}
     if sum(now - 3600 in h for h in H.values()) < 3 and time.time() - now < 900: return notes      # last hour's candles are not all out yet: try again
     for k in BOOKS: notes += run(S, k, now, M, H)
-    json.dump(S, open(F, 'w')); return notes
+    json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes      # whole file or nothing: the trader is often stopped mid-loop
 
 
 def run(state, key, now, M, H):
@@ -123,7 +123,8 @@ def run(state, key, now, M, H):
 
 
 def lines(key):
-    B = load().get(key)
+    try: B = load().get(key)
+    except Exception as e: return [f'State file unreadable ({e}).']
     if not B or not B.get('last_t'): return ['Not started yet.']
     days = max(1 / 24, (B['last_t'] - B['start']) / 86400)
     out = [f"**${B['val']:,.2f}** from ${CAP:,.0f} ({B['val'] - CAP:+.2f} over {days:.1f} days, {(B['val'] - CAP) / days if days >= 1 else B['val'] - CAP:+.2f} {'a day' if days >= 1 else 'so far'}; funding ${B['funding']:+.2f}, trading costs ${B['costs']:.2f} on ${B['traded']:,.0f} traded). "

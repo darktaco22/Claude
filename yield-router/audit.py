@@ -265,6 +265,9 @@ def long_term():
     CBk = st.get('carry_book') or {}                    # audit 12-19 10:48: a carry hour skipped on missing prices must not leave its old
     if CBk.get('last_t') and NOW - CBk['last_t'] > 2 * 3600 and CBk.get('last_ret') is not None:   # return for the plan to count again
         flag('MED', 'carry', f"carry book last ran {(NOW - CBk['last_t']) / 3600:.1f}h ago but its last return is still set (plan reserves would reuse it)")
+    for k, B in [('trend book', st.get('trend_book')), ('funding income', st.get('carry2_book'))] + [(f'lab {n}', x) for n, x in (st.get('labs') or {}).items()]:
+        if B and B.get('last_t') and (st.get('last_t') or 0) - B['last_t'] > 3 * 3600 and B.get('pos'):      # audit 12-28: these books only print their errors
+            flag('MED', k, f"last hourly step {((st.get('last_t') or 0) - B['last_t']) / 3600:.1f}h before the tracker's (error in its step?)")
     O = st.get('lt_operator')
     if O:
         if O['last_t'] and NOW - O['last_t'] > 2.5 * 3600: flag('HIGH', 'operator', f"last hourly run {(NOW - O['last_t']) / 3600:.1f}h ago (tracker skipped?)")
@@ -313,7 +316,8 @@ def long_term():
         for k, B in json.load(open(os.path.join(HERE, 'live', 'chip_pairs.json'))).items():
             if NOW - (B.get('last_t') or 0) > 2.5 * 3600: flag('MED', k, f"last hourly step {(NOW - (B.get('last_t') or 0)) / 3600:.1f}h ago")
             if B.get('stopped'): flag('MED', k, 'stopped at its loss limit')
-    except Exception: pass
+    except FileNotFoundError: pass
+    except Exception as x: flag('HIGH', 'chip pairs', f'state unreadable: {x}')
     try: farm('multi farm 5m', json.load(open(os.path.join(HERE, 'live', 'multi_farm.json'))))   # owner 12-22 idea 1
     except Exception: pass
     try:

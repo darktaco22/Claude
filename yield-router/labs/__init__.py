@@ -65,7 +65,7 @@ def run(state, M=None):
     mods = [m for m in modules() if m.NAME not in OFF or (S.get(m.NAME) or {}).get('pos')]
     if not mods or all((S.get(m.NAME) or {}).get('last_t') == now for m in mods): return notes
     M = M or markets()
-    if not M: return notes
+    if 'BTC' not in M: return notes                         # audit 12-28: with only the stock feed up, a day's decision was marked done without trading
     for m in mods:
         B = S.setdefault(m.NAME, dict(start=now, val=CAP, pos={}, last_t=None, dec=None, funding=0.0, costs=0.0, log=[]))
         if B['last_t'] == now: continue
