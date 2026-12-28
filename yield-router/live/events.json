@@ -1,20 +1,10 @@
 {
- "t": 1798475085.7006552,
+ "t": 1798486625.1090844,
  "events": [
   {
    "topic": "HBO Harry Potter series",
-   "event": "Episode 3 premieres, series moves to Sundays",
+   "event": "Episode 3 premieres on HBO",
    "date": "2027-01-03"
-  },
-  {
-   "topic": "Waterbury man memorial",
-   "event": "Celebration of life for 35-year-old scaffolding victim",
-   "date": "2026-12-30"
-  },
-  {
-   "topic": "Nvidia Blackwell China ban",
-   "event": "Blackwell chip sales to China ban takes effect",
-   "date": "2027-01-01"
   }
  ]
 }
