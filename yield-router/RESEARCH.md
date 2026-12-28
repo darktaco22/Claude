@@ -7823,3 +7823,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-28 pre-IPO names 11:05 (11:05 written, own test): no edge
 - Same name on two Hyperliquid side markets: listed stocks 0 to 27 bp apart, inside the spreads. Pair rule on Anthropic (io against para, 63 days) +$0.50 a day per $1,000, but -0.12 in the second half and -0.09 filled 1 h late; Anthropic against OpenAI +0.03; Unitree xyz against para +0.04. Polymarket and Anduril: spreads of 40 to 280 bp. Dropped.
 - Auto pairs picked again at 10:15 with all stocks: Intel in 10 of 30 pairs.
+
+## 12-28 pairs by time of day 12:04 (12:04 written, own test): no time worth leaving out
+- Auto pairs, profit per trade after costs, July-Sept / Oct-Dec in bp: US session 20 / 39, after the US close 97 / 70 (few trades), Asia 25 / 21, Europe 4 / 52, weekend -2 / 31.
+- Leaving out entries in any of these windows lowers the income from +$3.54 a day to +2.76 to +3.39. The weak windows of the first half were good in the second. Rule stays open around the clock. scratchpad/verify/sess.py.
+- The plan's one-time correction of $3.62 is booked (11:00 run, plan $977.40).
