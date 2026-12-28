@@ -7828,3 +7828,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Auto pairs, profit per trade after costs, July-Sept / Oct-Dec in bp: US session 20 / 39, after the US close 97 / 70 (few trades), Asia 25 / 21, Europe 4 / 52, weekend -2 / 31.
 - Leaving out entries in any of these windows lowers the income from +$3.54 a day to +2.76 to +3.39. The weak windows of the first half were good in the second. Rule stays open around the clock. scratchpad/verify/sess.py.
 - The plan's one-time correction of $3.62 is booked (11:00 run, plan $977.40).
+
+## 12-28 event market bot 13:05 (13:05 written): no repeatable profit
+- After costs, to June 2026 / July-Dec 2026: buying 90-97c favourites -2.3% / -6.9% a bet, 97-99c -1.1% / -2.4%; BTC, ETH and SOL price strikes against a volatility-based fair chance +3.9c / -4.2c a share ($1,000 to $742);
+  following 10c hourly jumps +4.5c / -2.0c. Sets that must add up to 100%: 14 locked-in cases in two scans of 170,000 markets, worth cents. scratchpad/bots/predict/REPORT.md. Dropped.
+
+## 12-28 pair window length 13:06 (13:06 written, own test): 24 hours stays
+- Auto pairs hourly, $ a day per $1,000 (at 3 bp more cost): 8 h +1.87 (-0.02), 12 h +3.82 (+1.69), 16 h +3.53 (+1.65), 24 h +3.54 (+2.06), 48 h +1.84 (+0.92), 72 h +0.28, 120 h +0.13, 240 h +0.36. Closing after 24 or 48 h instead of 72: the same.
+- Every 15 minutes since 11-08: 8 h +8.43 (+3.47), 12 h +7.73 (+3.96), 18 h +7.96 (+5.16), 24 h +7.30 (+5.08), 36 h +6.21 (+4.54). A broad good range from 12 to 24 h, so the setting is no lucky pick; the edge is gone after two to three days. scratchpad/verify/slow.py, fastw.py, fast15.py.
