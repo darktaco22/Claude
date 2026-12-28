@@ -8,8 +8,10 @@ import soundfile as sf
 import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qwen_tts import Qwen3TTSModel
-from script import L, WHO
-OUT = '/root/rej/vq'
+import plain
+from script import L
+WHO, ACT = plain.WHO, plain.ACT
+OUT = os.environ.get('OUT', '/root/rej/vq2')
 BUDGET = float(os.environ.get('BUDGET', 6600))
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
@@ -26,8 +28,8 @@ if __name__ == '__main__':
             b, t = todo[q:q + B], time.time()
             n = max(len(L[i][1]) for i in b)
             torch.manual_seed(900 + 31 * k + sum(map(ord, ''.join(b))))
-            w, sr = m.generate_voice_design(text=[L[i][1] for i in b], language=['English'] * len(b), instruct=[WHO[L[i][0]] + ' ' + L[i][2] for i in b],
-                                            max_new_tokens=int(30 + 1.35 * n), do_sample=True, temperature=.9, top_p=1.0, repetition_penalty=1.05)
+            w, sr = m.generate_voice_design(text=[L[i][1] for i in b], language=['English'] * len(b), instruct=[WHO[L[i][0]] + ' ' + ACT[i] for i in b],
+                                            max_new_tokens=int(30 + 1.35 * n), do_sample=True, temperature=float(os.environ.get('HEAT', .8)), top_p=1.0, repetition_penalty=1.05)
             for i, x in zip(b, w):
                 sf.write(f'{OUT}/{i}_{k}.wav', x, sr)
             print(k, b, [round(len(x) / sr, 1) for x in w], round(time.time() - t), 's', round(time.time() - T0), 's total', flush=True)

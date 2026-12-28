@@ -1,0 +1,40 @@
+"""/root/qtts/bin/python locked.py [id,id] : every line in its character's own recorded reference (refs.py), Qwen3-TTS 0.6B Base -> /root/rej/vq2/<id>_<take>.wav. The references are our own invented
+voices, never a real person's recording. CAST = which reference take won. TAKES=0,1,2  HEAT=.9. Exit 3 = out of budget, run again."""
+import os
+import sys
+import time
+
+import soundfile as sf
+import torch
+from qwen_tts import Qwen3TTSModel
+
+from refs import REF
+from script import L
+OUT, B = os.environ.get('OUT', '/root/rej/vq2'), int(os.environ.get('BATCH', 6))
+CAST = dict()
+AS = dict(FAN='BONK', WOMAN='APU', MOM='APU', BRO='KYLE')
+if __name__ == '__main__':
+    os.makedirs(OUT, exist_ok=True)
+    torch.set_num_threads(4)
+    m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+    P, T0 = {}, time.time()
+    ids = sys.argv[1].split(',') if len(sys.argv) > 1 else list(L)
+
+    def voice(w):
+        w = AS.get(w, w)
+        if w not in P:
+            P[w] = m.create_voice_clone_prompt(ref_audio=f'/root/rej/ref/{w}_{CAST.get(w, 0)}.wav', ref_text=REF[w])[0]
+        return P[w]
+    for k in map(int, os.environ.get('TAKES', '0,1').split(',')):
+        todo = sorted((i for i in ids if not os.path.exists(f'{OUT}/{i}_{k}.wav')), key=lambda i: len(L[i][1]))
+        for q in range(0, len(todo), B):
+            if time.time() - T0 > float(os.environ.get('BUDGET', 6600)):
+                print('RELAUNCH')
+                sys.exit(3)
+            b, t = todo[q:q + B], time.time()
+            torch.manual_seed(500 + 31 * k + sum(map(ord, ''.join(b))))
+            w, sr = m.generate_voice_clone(text=[L[i][1] for i in b], language=['English'] * len(b), voice_clone_prompt=[voice(L[i][0]) for i in b],
+                                           max_new_tokens=int(30 + 1.35 * max(len(L[i][1]) for i in b)), do_sample=True, temperature=float(os.environ.get('HEAT', .9)), top_p=1.0, repetition_penalty=1.05)
+            for i, x in zip(b, w):
+                sf.write(f'{OUT}/{i}_{k}.wav', x, sr)
+            print(k, b, [round(len(x) / sr, 1) for x in w], round(time.time() - t), 's', round(time.time() - T0), 's total', flush=True)

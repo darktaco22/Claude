@@ -13,7 +13,7 @@ import soundfile as sf
 from scipy.signal import resample_poly
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import EXTRA, L, LINES
-D, V = '/root/rej/vq', '/root/rej/vo'
+D, V = os.environ.get('VQ', '/root/rej/vq2'), os.environ.get('VO', '/root/rej/vo2')
 P = D + '/score.json'
 PICK = dict(q03=1, f04=0, b02=0, c0=2, d17=1, a05=1, d20=2, g01=0, a04=1, x11=0, x12=0, x03=1)
 CUT = dict(x03=1.7, x11=2.9)                                   # seconds kept, faded
