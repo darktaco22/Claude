@@ -7683,3 +7683,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Applied: long-term cash half trend / half lending (moved for $1.70), test account at most 25% a trade, fast farm research book closed at $804.54.
 - Started: six bots (trend with funding 2020-2026, NIO full history, carry + lending basket, stocks + commodities, intraday, trend finder) and lab books.
 - $1,000 since 12-24, the honest window for pool books: BTC hold $1,068, multi-pool farm $1,015, unhedged farm $992, coin books $998, trend book $987.
+
+## 12-28 intraday bot 02:27 (02:27 written): no short-term price rule passed
+- About 550 variants on 30 legit coins, 15-minute bars, designed on 2020-24, two frozen rules looked at once on 2025-01..2026-11, net of costs and funding.
+- Trend only near a fresh 20-day high or low: Sharpe 1.51 in design, -0.29 after. Buy alts after BTC -2% in 15 min: 1.24, then 0.05. Not deployed.
+- Support zones: no better than random entries in the same coin and year (support longs -0.39% a trade in design, -0.83% after). SOL support-break shorts since 2020:
+  312 trades, 38% won, -0.23% each, so the open +$17 one is luck. ETH ones +0.91% (t 1.7), watch only. SOL rules stay as the owner set them.
+- Clock effects and BTC-leads-alts: smaller than the 0.19% round trip. Entry filters do not help the trend book; its weekly start day alone moves the Sharpe 0.58-0.98.
+- Started: lab book 'buy after a Bitcoin crash hour'. Next bot: events (new listings, delistings, unlocks). Files: scratchpad/bots/intraday/REPORT.md.

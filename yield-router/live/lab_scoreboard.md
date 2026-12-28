@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-28 02:07 UTC)
+# What $1,000 in each paper book is worth (12-28 02:27 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -58,3 +58,4 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | Trend book (long and short, legit coins) | 12-23 | new | 01-20 |
 | Trend, double size | 12-28 | trend book size | 01-04 |
 | Trend, coins + stocks + commodities | 12-28 | coins only | 01-04 |
+| Buy after a Bitcoin crash hour | 12-28 | cash | 01-20 |

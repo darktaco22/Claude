@@ -1,62 +1,19 @@
 {
- "t": 1798422693,
+ "t": 1798424577,
  "market": {
-  "BTC": {
-   "px": 48760.7,
-   "prev": 49262.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.1476,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1561.7,
-   "prev": 1579.6,
-   "funding": -4.95
-  },
-  "SOL": {
-   "px": 59.232,
-   "prev": 59.798,
-   "funding": -10.96,
-   "support": 52.214,
-   "vs_support": 0.1344,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 13,
   "realized": 49435,
-  "realized_date": "2026-12-26",
-  "mvrv": 0.986
+  "realized_date": "2026-12-26"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.986 (BTC $48,761 vs realized $49,435)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -11.0%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 13"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.23 vs support $52.21 (+13.4%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $48,760.70 vs support $42,489.00 (+14.8%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Bitcoin Price Faces Historic 2-Year Losing Streak Amid Quantum Security Fears, BTC Miner AI Pivots, and Corporate Treasury Exits"
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [],
@@ -67,39 +24,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798137777,
-   "mvrv": 0.984,
-   "btc": 48638.0,
-   "sol": 60.239,
-   "fund_btc": 6.27,
-   "fund_sol": 5.57,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798138737,
-   "mvrv": 0.984,
-   "btc": 48632.0,
-   "sol": 60.085,
-   "fund_btc": 7.77,
-   "fund_sol": -1.25,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1798139655,
    "mvrv": 0.979,
@@ -4683,6 +4607,36 @@
    ],
    "news": {
     "Fed pivot": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798423637,
+   "mvrv": 0.986,
+   "btc": 48730.0,
+   "sol": 59.452,
+   "fund_btc": 10.95,
+   "fund_sol": -12.07,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Fed pivot": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798424577,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 13,
+   "on": [],
+   "news": {
     "Short squeeze / relief": 2
    }
   }
