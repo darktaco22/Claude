@@ -64,7 +64,11 @@ def load(): return json.load(open(F)) if os.path.exists(F) else {}
 
 
 def ctx():
-    m, c = CP.post({"type": "metaAndAssetCtxs", "dex": "xyz"}); out = {}
+    for k in range(4):                                      # runs in a background thread, so it can wait for a busy feed (12-28 11:45: a refused call cost a whole step)
+        d = CP.post({"type": "metaAndAssetCtxs", "dex": "xyz"})
+        if d: break
+        time.sleep(15)
+    m, c = d; out = {}
     for a, x in zip(m['universe'], c):
         if a.get('isDelisted') or not x.get('markPx'): continue
         im = x.get('impactPxs'); px = float(x.get('midPx') or x['markPx']); half = (float(im[1]) - float(im[0])) / px / 2 if im else .003; g = a.get('growthMode') == 'enabled'
