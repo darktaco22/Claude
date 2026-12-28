@@ -2684,9 +2684,10 @@ def main():
                     event(S, 'fast farm error: ' + traceback.format_exc().strip().splitlines()[-1])
             try:                                             # owner 12-28: chip-stock pairs, two $1,000 paper books, once right after every full hour
                 import chip_pairs, auto_pairs, combo_book
-                for n_ in chip_pairs.tick(): event(S, n_)
-                for n_ in combo_book.tick(): event(S, n_)        # everything on one $1,000
-                for n_ in auto_pairs.tick(): event(S, n_)        # weekly self-picked pairs and their random twin, in a background thread
+                for m_ in (chip_pairs, combo_book, auto_pairs):  # combo = everything on one $1,000; auto = weekly self-picked pairs and their random twin, in a background thread
+                    try:
+                        for n_ in m_.tick(): event(S, n_)
+                    except Exception: event(S, f'{m_.__name__} error: ' + traceback.format_exc().strip().splitlines()[-1])   # one broken book must not stop the others
             except Exception: event(S, 'chip pairs error: ' + traceback.format_exc().strip().splitlines()[-1])
             T['fast farms'] = round(time.time() - t_ff, 1)   # loop after a restart (05:08) named none of its steps
             guard(force=True)                                # every loop: fast-moving kinds' stops (low caps swing fast: 30 s checks)

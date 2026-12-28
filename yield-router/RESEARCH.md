@@ -7806,3 +7806,16 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Dependence on Kioxia (own check, scratchpad/verify/kiox.py): re-picked without it the live rule makes +$2.86 a day instead of +3.54 (Oct-Dec +3.18 instead of +4.66). Its order book at 06:47: half spread 2.3 bp; even at 20 bp a side the total stays +3.06. Not a fill problem, kept.
 - On Binance prices the same pairs made only +0.8 to +1.3 a day in Oct-Dec. Planning number for the hourly rule: +$1 to +3 a day per $1,000, not +4.8.
 - Hyperliquid's low-fee side markets: xyz 141 markets ($1.1B a day), io 31 ($20M), para 27 ($4M), all others closed. None lists the main crypto coins, so fast crypto rules cannot get the low fee.
+
+## 12-28 bug hunt 10:06 (10:06 written): six money errors fixed, none large
+- Details CHANGELOG 10:06 and scratchpad/bots/bughunt/REPORT.md. Real margin for all in one: at most 4.8x in positions, 48% initial margin; 14 of 28 stock markets are isolated-only (SMSN, CRWV, NBIS, IREN, KIOXIA, AMD, TSM), each needs about 20% of its size set aside. One stock jumping 15% costs at most $86 of $1,000, no liquidation.
+- Outage 07:15 to 10:03: the 5-hour usage limit was used up after 2.5 hours by about nine bot jobs; the trader ended by itself at 08:08 and stood still for two hours. New limit: at most 2 bots at once and about one new job an hour.
+
+## 12-28 real fills bot 10:09 (10:09 written): the assumed trading costs hold
+- 97 order-book rounds on 23 stocks, 06:29 to 08:26 (no US session), bp a side assumed / measured: chips 2.0 / 1.3, cloud 4.0 / 2.0, auto 3.0 / 2.1. With measured costs since 11-08: chips +$2.66 a day, cloud (20% legs) +2.05, auto (15 min) +7.98.
+  Charges stay as they are until the US session is measured (14:25 to 15:35 UTC today).
+- Room: the edge halves at about $560k for chips and auto, $115k for cloud (extrapolated above $50k an order).
+- Limit orders first, then market after 5 or 15 minutes: chips -0.04 to -0.28 a day, cloud -0.58 to -0.78, auto +0.05 to -0.27. Dropped.
+
+## 12-28 trend cycle 10:10 (10:10 written): no change
+- 55 missed runners since 21:38; the new looksmaxing group covers 5, all before 01:39. The other 29 share no theme. Shadow trades of all entry rules still lose or break even (best: buy 20% under the peak, 0.0%), so catching more of them would not earn more.

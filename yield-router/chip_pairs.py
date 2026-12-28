@@ -40,7 +40,7 @@ def prices():
     for a, c in zip(m['universe'], ctx):
         n = a['name'].split(':')[-1]
         if n not in COINS or a.get('isDelisted') or not c.get('markPx'): continue
-        px = float(c['markPx']); im = c.get('impactPxs'); half = (float(im[1]) - float(im[0])) / px / 2 if im else 0.0005; g = a.get('growthMode') == 'enabled'
+        px = float(c.get('midPx') or c['markPx']); im = c.get('impactPxs'); half = (float(im[1]) - float(im[0])) / px / 2 if im else 0.0005; g = a.get('growthMode') == 'enabled'
         out[n] = (px, float(c.get('funding') or 0), FEE[g] + max(0.0, half) + SLIP, g)
     return out
 
@@ -63,6 +63,21 @@ def zscore(H, a, b, now, step=3600):
     if max(abs(s[i] - s[i - 1]) for i in range(1, N)) > 0.3: return None      # a split inside the window: wait until it has passed
     m = sum(s) / N; v = math.sqrt(sum((x - m) ** 2 for x in s) / (N - 1))
     return (s[-1] - m) / v if v > 0 else None
+
+
+_PAID = {}
+def funding(n, t0, t1, f):
+    """Funding per $ held from t0 to t1. Steps of an hour or more: the rates really paid (the rate shown seconds after the hour is already the next
+    hour's first guess); quarter-hour steps, or when the history does not answer: the rate seen now."""
+    h = (t1 - t0) / 3600 if t0 else 0
+    if h < 1: return f * h
+    if (n, t0, t1) not in _PAID:
+        d = post({"type": "fundingHistory", "coin": 'xyz:' + n, "startTime": (t0 + 60) * 1000}); time.sleep(0.2)
+        r = [float(x['fundingRate']) for x in d if x['time'] < (t1 + 60) * 1000] if isinstance(d, list) else []
+        if not r: return f * min(24, h)
+        if len(_PAID) > 500: _PAID.clear()
+        _PAID[n, t0, t1] = sum(r) + f * max(0, h - len(r))
+    return _PAID[n, t0, t1]
 
 
 def load():
@@ -90,14 +105,13 @@ def run(state, key, now, M, H):
     B = state.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, costs_strict=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[]))
     if B['last_t'] == now: return notes
     if not M: return notes
-    hours = min(24, (now - B['last_t']) / 3600) if B['last_t'] else 0
     for n, p in B['pos'].items():                       # a coin missing from the feed keeps its last price until it is back
         if n not in M: continue
-        px, f = M[n][:2]; r = px / p['px']
+        px = M[n][0]; fu = funding(n, B['last_t'], now, M[n][1]); r = px / p['px']
         k = next((q for s in SPLITS for q in (s, 1 / s) if abs(r * q - 1) < 0.05), None) if not 0.6 < r < 1.6 else None
         if k: p['units'] *= k; p['px'] /= k; notes.append(f'[{key}] {n}: price {r:.3f}x in one step, treated as a stock split')
-        x = p['units'] * (px - p['px']) - p['units'] * px * f * hours        # positive funding: longs pay, shorts are paid
-        B['val'] += x; B['strict'] += x; B['funding'] -= p['units'] * px * f * hours; p['px'] = px
+        x = p['units'] * (px - p['px']) - p['units'] * px * fu        # positive funding: longs pay, shorts are paid
+        B['val'] += x; B['strict'] += x; B['funding'] -= p['units'] * px * fu; p['px'] = px
     B['last_t'] = now; B['peak'] = max(B['peak'], B['val'])
     if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL):
         B['stopped'] = now; notes.append(f"[{key}] stopped: {100 * (1 - B['val'] / B['peak']):.0f}% under its peak, twice the worst drop of the test. Everything is closed.")

@@ -67,8 +67,8 @@ def ctx():
     m, c = CP.post({"type": "metaAndAssetCtxs", "dex": "xyz"}); out = {}
     for a, x in zip(m['universe'], c):
         if a.get('isDelisted') or not x.get('markPx'): continue
-        im = x.get('impactPxs'); px = float(x['markPx']); half = (float(im[1]) - float(im[0])) / px / 2 if im else .003; g = a.get('growthMode') == 'enabled'
-        out[a['name'].split(':')[-1]] = dict(px=px, mid=float(x.get('midPx') or px), f=float(x.get('funding') or 0), c=CP.FEE[g] + max(0., half) + CP.SLIP, cheap=g, v=float(x.get('dayNtlVlm') or 0))
+        im = x.get('impactPxs'); px = float(x.get('midPx') or x['markPx']); half = (float(im[1]) - float(im[0])) / px / 2 if im else .003; g = a.get('growthMode') == 'enabled'
+        out[a['name'].split(':')[-1]] = dict(px=px, mid=px, f=float(x.get('funding') or 0), c=CP.FEE[g] + max(0., half) + CP.SLIP, cheap=g, v=float(x.get('dayNtlVlm') or 0))
     return out
 
 
@@ -83,6 +83,8 @@ def choose(S, M, now):
     N = sorted((n for n, x in M.items() if x['cheap'] and x['v'] >= MINVOL / 3 and x['c'] < .0008), key=lambda n: -M[n]['v'])[:80]; D = {}
     for n in N:
         D[n] = candles(n, now - LOOK * 86400, now); time.sleep(4)
+    for k in range(2):                                      # a refused call must not cost a market its week (12-28: INTC, CBRS, RKLB were missing)
+        for n in [n for n in N if len(D[n]) <= 24 * LOOK * .5 and M[n]['v'] >= MINVOL]: time.sleep(15); D[n] = candles(n, now - LOOK * 86400, now) or D[n]
     N = [n for n in N if len(D[n]) > 24 * LOOK * .5]
     if len(N) < 15: return False
     H = range(now // 3600 - LOOK * 24, now // 3600); A = np.array([[D[n].get(h, (np.nan,) * 3) for n in N] for h in H]); fd = S.get('fund') or {}
@@ -96,12 +98,12 @@ def choose(S, M, now):
 def step(S, key, M, now):
     B = S.setdefault(key, dict(start=now, val=CAP, strict=CAP, peak=CAP, pos={}, pairs={}, last_t=None, funding=0.0, costs=0.0, traded=0.0, opened=0, closed=0, stopped=None, log=[])); h = now // BAR
     if B['last_t'] == now: return []
-    hours = min(24, (now - B['last_t']) / 3600) if B['last_t'] else 0; notes = []
+    notes = []
     for n, p in B['pos'].items():
         if n not in M: continue
         px = M[n]['px']; r = px / p['px']; k = next((q for s in CP.SPLITS for q in (s, 1 / s) if abs(r * q - 1) < .05), None) if not .6 < r < 1.6 else None
         if k: p['units'] *= k; p['px'] /= k; notes.append(f'[{key}] {n}: price {r:.3f}x in one step, treated as a stock split')
-        fu = -p['units'] * px * M[n]['f'] * hours; x = p['units'] * (px - p['px']) + fu; B['val'] += x; B['strict'] += x; B['funding'] += fu; p['px'] = px
+        fu = -p['units'] * px * CP.funding(n, B['last_t'], now, M[n]['f']); x = p['units'] * (px - p['px']) + fu; B['val'] += x; B['strict'] += x; B['funding'] += fu; p['px'] = px
     B['last_t'] = now; B['peak'] = max(B['peak'], B['val'])
     if not B['stopped'] and B['val'] < B['peak'] * (1 - KILL): B['stopped'] = now; notes.append(f"[{key}] stopped: {KILL:.0%} under its peak, everything is closed")
     X = S['px']; Z = {}; P = list(dict.fromkeys(list(B['pairs']) + S['picks'][key])); no = nc = 0
@@ -138,12 +140,13 @@ def hour(now):
     if not S.get('picks') or now - S.get('picked', 0) >= 7 * 86400 - 1800:
         if not choose(S, M, now) and not S.get('picks'): json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return ['[auto pairs] too few candles for the weekly pick, trying again next hour']
         M = ctx()
-    X = S['px']; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
+    X = S['px']; read = False; need = {n for k in BOOKS for p in S['picks'][k] + list((S.get(k) or {}).get('pairs') or {}) for n in p.split('/')}
     for n in need:                                       # real closes once an hour and after a gap (as many calls as before); in between the live mid price, no extra call
         v = X.setdefault(n, {}); gap = any(str(q) not in v for q in range(h - BARS, h - 1))
-        if gap or now % 3600 == 0: v.update({str(q): c[1] for q, c in candles(n, now - ((WIN + 4) if gap else 2) * 3600, now, BAR).items()}); time.sleep(2 if gap else .5)
+        if gap or now % 3600 == 0: read = True; v.update({str(q): c[1] for q, c in candles(n, now - ((WIN + 4) if gap else 2) * 3600, now, BAR).items()}); time.sleep(2 if gap else .5)
         if str(h - 1) not in v and time.time() - now < 600 and n in M: v[str(h - 1)] = M[n]['mid']      # an hour without a trade has no candle: the mid price
     S['px'] = {n: {q: p for q, p in X[n].items() if int(q) >= h - BARS - 6} for n in need}; notes = []
+    if read: M = ctx()                                   # an order can only go out now
     for k in BOOKS: notes += step(S, k, M, now)
     json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes
 

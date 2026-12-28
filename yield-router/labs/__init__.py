@@ -42,11 +42,11 @@ def mark(B, M, now):
     B['last_t'] = now
 
 
-def trade(B, M, w, now, cost=COST):
+def trade(B, M, w, now, cost=None):
     """Trade to weights w (share of the book). Coins without a live price are left as they are. Returns $ traded."""
     g = sum(map(abs, w.values()))
     if g > MAX_GROSS: w = {n: x * MAX_GROSS / g for n, x in w.items()}
-    val, new, turn = max(B['val'], 0), {}, 0.0
+    val, new, turn, c = max(B['val'], 0), {}, 0.0, 0.0
     for n in set(B['pos']) | set(w):
         old = B['pos'].get(n)
         if n not in M:
@@ -54,9 +54,9 @@ def trade(B, M, w, now, cost=COST):
             continue
         units = val * w.get(n, 0) / M[n][0]; d = abs(units - (old or {}).get('units', 0)) * M[n][0]
         if old and w.get(n) and d < 5 and units * old['units'] > 0: new[n] = old; continue          # not worth a $5 trade
-        turn += d
+        turn += d; c += d * (cost or (COST if M[n][2] >= 5e6 or ':' in n else 0.00195))      # thin coins cost more, as in trend_book
         if units: new[n] = dict(units=units, px=M[n][0])
-    c = turn * cost; B['val'] -= c; B['costs'] += c; B['pos'] = new; B['turn'] = B.get('turn', 0) + turn
+    B['val'] -= c; B['costs'] += c; B['pos'] = new; B['turn'] = B.get('turn', 0) + turn
     return turn
 
 
@@ -72,12 +72,12 @@ def run(state, M=None):
         try:
             mark(B, M, now)
             if m.NAME in OFF:
-                t = trade(B, M, {}, now, getattr(m, 'COST', COST)); B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]
+                t = trade(B, M, {}, now, getattr(m, 'COST', None)); B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]
                 notes.append(f"[lab {m.NAME}] stopped, sold ${t:,.0f}, final value ${B['val']:,.2f}"); continue
             if B['dec'] is None or now - B['dec'] >= m.EVERY * 3600:
                 w = m.decide(B, M, now)
                 if w is not None:
-                    t = trade(B, M, w, now, getattr(m, 'COST', COST)); B['dec'] = now
+                    t = trade(B, M, w, now, getattr(m, 'COST', None)); B['dec'] = now
                     if t > 0: notes.append(f"[lab {m.NAME}] {sum(p['units'] > 0 for p in B['pos'].values())} long, {sum(p['units'] < 0 for p in B['pos'].values())} short, traded ${t:,.0f}")
         except Exception as e: notes.append(f"[lab {m.NAME}] failed: {type(e).__name__}: {e}")
         B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]

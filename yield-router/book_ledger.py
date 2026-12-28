@@ -191,7 +191,7 @@ def daily(rows=None):
         for t, v in series: byday.setdefault(day_of(t), []).append(v)
         prev = None
         for d, vals in byday.items():
-            start = prev if prev is not None else vals[0]
+            start = prev if prev is not None else 1000.0 if b.startswith('lab ') or b in ('trend book', 'multi farm 5m') else vals[0]     # opening costs count too
             best = max(vals) - start; pnl = vals[-1] - start
             out[b][d] = dict(pnl=pnl, start=start, best=best, giveback=max(0.0, best - pnl), hours=len(vals))
             prev = vals[-1]

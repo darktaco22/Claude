@@ -175,9 +175,9 @@ _FARM = {}
 # TREND_BREAK from its high (more than in any test), the exposure goes back to 0.5. TREND_TURN = cost per 1x of exposure moved: 0.095% x 0.75 gross.
 TREND_TURN, TREND_BREAK = 0.0007, 0.30
 _TREND = {'x': 0.5, 'lend': 0.5}
-def split_return(rate, hours):
+def split_return(rate, hours, x):       # x = the exposure held while that return was made (the trend book's value comes one run late)
     lend = rate['apy'] / (24 * 365) * hours; r = _TREND.get('ret')      # no fresh trend value: that hour counts later (the base is kept)
-    return _TREND['x'] * (r or 0) + _TREND['lend'] * lend
+    return x * (r or 0) + _TREND['lend'] * lend
 
 
 def move_cost(B):
@@ -253,6 +253,7 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     # reserve interest
     veh = plan.get('reserve_vehicle')                 # owner 12-02: 'carry' (hedged pool fees); owner 12-23: 'unhedged' (unhedged farm)
     pooled = veh in ('carry', 'unhedged', 'split')
+    held = (B.get('tx') or 0.5) if B.get('in_carry') and B.get('vehicle') == 'split' else 0.0     # exposure since the last run; a change made now earns from now on
     if pooled and (not B.get('in_carry') or B.get('vehicle', 'carry') != veh):
         c = B['reserve'] * ((move_cost(B) if B.get('in_carry') else 0) + (TREND_TURN * _TREND['x'] if veh == 'split' else CARRY_MOVE))   # leave the old vehicle, enter the new one
         B['reserve'] -= c; B['interest'] -= c; B['in_carry'] = True; B['vehicle'] = veh; B['tx'] = _TREND['x'] if veh == 'split' else None
@@ -270,7 +271,8 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
             P['swept'] = P.get('swept', 0) + p
         B['sweep_day'] = day; B['day_gain'] = 0.0
     if hours:
-        r = carry_return(rate, hours) if veh == 'carry' else farm_return(rate, hours) if veh == 'unhedged' else split_return(rate, hours) if veh == 'split' else rate['apy'] / (24 * 365) * hours
+        r = carry_return(rate, hours) if veh == 'carry' else farm_return(rate, hours) if veh == 'unhedged' else split_return(rate, hours, B.get('txp', held)) if veh == 'split' else rate['apy'] / (24 * 365) * hours
+        if veh == 'split': B['txp'] = held
         g = B['reserve'] * r; B['reserve'] += g; B['interest'] += g
         if veh in ('unhedged', 'split'): B['day_gain'] = (B.get('day_gain') or 0) + g
         if B.get('saved'):
@@ -404,6 +406,10 @@ def run(state, snap, gap_equity):
             B['reserve'] += add * (1 - (move_cost(B) if B.get('in_carry') else 0)); B['capital'] += add
         P['last_deposit'] = snap['t']; P['deposited'] = P.get('deposited', 0) + dep['weekly']
         notes.append(f"weekly deposit ${dep['weekly']:,.0f} added to the books' USDC reserves (total deposited ${P['deposited']:,.0f})")
+    if not P.get('fix_1228x') and P.get('trend_last'):   # bughunt 12-28: trend gains credited before the reserves were in the trend book ($3.62)
+        for s_, e in {'SOL': 1.1342, 'NEET': 0.6344, 'ZEC': 0.4727, 'USELESS': 0.4482, 'PUMP': 0.3403, 'JUP': 0.3403, 'STONK': 0.2507}.items():
+            if s_ in P['books']: B = P['books'][s_]; B['reserve'] -= e; B['interest'] -= e; B['day_gain'] = (B.get('day_gain') or 0) - e
+        P['fix_1228x'] = True; notes.append('[plan] corrected: $3.62 of trend gains from before the reserves were in the trend book taken out')
     new = stage_update(plan, P, notes)
     for sym, B in P['books'].items():
         cfg = plan['coins'].get(sym)
