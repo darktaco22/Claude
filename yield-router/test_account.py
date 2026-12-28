@@ -14,8 +14,8 @@ How it trades
   have >= 20 trades over >= 4 days, are positive in total and in both halves (oldest / newest), still positive without their
   best coin (setups with several coins), and green on at least half of the days. Rechecked every hour; a setup that stops
   qualifying takes no new trades (open ones run to their exit).
-- Size: half-Kelly from the proven record (mean / variance of its per-trade returns, halved), between 10% and 50% of this
-  account's value; at most 4 open. The main account uses 4-5%.
+- Size: half-Kelly from the proven record (mean / variance of its per-trade returns, halved), between 10% and 25% of this
+  account's value (50% until 12-28); at most 4 open. The main account uses 4-5%.
 - Below $500 (half of the account lost) it stops buying and reports that the test failed.
 State: live/test_account.json (small, committed; atomic writes, hourly backup).
 """
@@ -23,7 +23,9 @@ import collections, json, os, re, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live')
 STATE = os.path.join(OUT, 'test_account.json'); SHADOWS = os.path.join(OUT, 'shadow_results.jsonl')
-TA = dict(capital=1000.0, slots=4, min_frac=0.10, max_frac=0.50, floor=500.0, min_n=20, min_days=4, max_impact=0.05,
+# owner 12-28: a quarter instead of half per trade. On the 9 NIO copies since 12-20 the $460-580 fills earned 2.0 points less a trade than the
+# $47 originals (price impact, about $10 a trade).
+TA = dict(capital=1000.0, slots=4, min_frac=0.10, max_frac=0.25, floor=500.0, min_n=20, min_days=4, max_impact=0.05,
           fee=0.05, every=3600, stake_guess=50.0, goal=2000.0)
 SH_BAD = ('blocked', 'near_miss', 'stale_story', 'rebuy_blocked', 'revival')
 PLAIN = ('fast', 'lowcap', 'viral', 'second wave', 'top story', 'trend watch', 'breaking', 'narrative', 'runner')

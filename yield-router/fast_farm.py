@@ -15,6 +15,23 @@ HERE = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(HERE, 'live'
 EVERY, CAP, LEND = 300, 1000.0, 0.055
 
 
+# owner 12-28 ("All of the 1, 2, 3s that you had earlier, go ahead and do"): the research twin is closed. -$192 since 12-02, up on 8 of 24
+# days. The operator's 5-min farm (run_operator) and the multi-pool copy (run_multi) go on.
+RETIRED = True
+
+
+def retire(B, now):
+    """Sell what is left once (exit costs paid, journal rows written) and freeze the book."""
+    if B.get('retired'): return []
+    for h in list(B['holds']):
+        out = (h['lp'] + h.get('margin', 0)) * (1 - CB.POOL_COST - (2 * CB.TAKER if h.get('perp') or h.get('ssol') else 0))
+        B['holds'].remove(h); B['cash'] += out; CV.record(B, 'fast farm', h, out, 'book retired (owner 12-28)', now)
+    v = B['cash'] + (B.get('banked') or 0); day = time.strftime('%Y-%m-%d', time.gmtime(now))
+    B['days'][day] = round(B['days'].get(day, 0) + v - B['val'], 4); B['val'] = v; B['retired'] = B['last_t'] = now
+    json.dump(B, open(F, 'w'))
+    return [f"[fast farm] research book retired at ${v:,.2f} (owner 12-28)"]
+
+
 _IN = {}
 
 
@@ -36,6 +53,7 @@ def load():
 def run(topics):
     """topics: [{'topic','score'}] from the live trend finder. Returns event notes."""
     B = load(); now = int(time.time())
+    if RETIRED: return retire(B, now)
     if B['last_t'] and now - B['last_t'] < EVERY: return []
     hours = (now - B['last_t']) / 3600 if B['last_t'] else 0
     hours = min(hours, 6)

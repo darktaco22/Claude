@@ -1,36 +1,36 @@
 {
- "t": 1798421712,
+ "t": 1798422693,
  "market": {
   "BTC": {
-   "px": 48869.0,
-   "prev": 49276.0,
+   "px": 48760.7,
+   "prev": 49262.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1502,
+   "vs_support": 0.1476,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1566.7,
-   "prev": 1579.5,
-   "funding": -3.68
+   "px": 1561.7,
+   "prev": 1579.6,
+   "funding": -4.95
   },
   "SOL": {
-   "px": 59.48,
-   "prev": 59.795,
-   "funding": -10.18,
+   "px": 59.232,
+   "prev": 59.798,
+   "funding": -10.96,
    "support": 52.214,
-   "vs_support": 0.1392,
+   "vs_support": 0.1344,
    "next": 52.214
   },
   "fng": 13,
   "realized": 49435,
   "realized_date": "2026-12-26",
-  "mvrv": 0.989
+  "mvrv": 0.986
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.989 (BTC $48,869 vs realized $49,435)"
+   "MVRV 0.986 (BTC $48,761 vs realized $49,435)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -10.2%/yr"
+   "SOL funding -11.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.48 vs support $52.21 (+13.9%)"
+   "SOL $59.23 vs support $52.21 (+13.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,869.00 vs support $42,489.00 (+15.0%)"
+   "BTC $48,760.70 vs support $42,489.00 (+14.8%)"
   ]
  },
  "news": {
@@ -58,12 +58,8 @@
    "google news: Bitcoin Price Faces Historic 2-Year Losing Streak Amid Quantum Security Fears, BTC Miner AI Pivots, and Corporate Treasury Exits"
   ],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Bitcoin Needs to Top $50,625 for Major Short Liquidations; $50,000 Alone Isn\u2019t Enough"
-  ],
-  "Dip buying": [
-   "google news: 'No signal is a signal too' - Before you buy Bitcoin above $50K, know which game you\u2019re playing"
-  ],
+  "Capitulation": [],
+  "Dip buying": [],
   "Short squeeze / relief": [
    "The Block: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash\u2019s fund takes the crown",
    "google news: Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash's fund takes the crown"
@@ -71,23 +67,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798136876,
-   "mvrv": 0.987,
-   "btc": 48780.0,
-   "sol": 60.521,
-   "fund_btc": 2.03,
-   "fund_sol": 10.64,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Inflation cooling": 2,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798137777,
    "mvrv": 0.984,
@@ -4687,6 +4666,23 @@
     "Fed pivot": 1,
     "Capitulation": 1,
     "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798422693,
+   "mvrv": 0.986,
+   "btc": 48760.7,
+   "sol": 59.232,
+   "fund_btc": 10.95,
+   "fund_sol": -10.96,
+   "fng": 13,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Fed pivot": 1,
     "Short squeeze / relief": 2
    }
   }

@@ -307,7 +307,7 @@ def long_term():
             if x < -10: flag('HIGH', 'operator', f"{d}: ${x:+.2f} (big loss day: find the cause)")
     for n, B in (st.get('carry_variants') or {}).items(): farm(f'carry {n}', B)
     farm('carry book', st.get('carry_book') or {})          # audit 12-24: was not checked here (it held SOL-HYPE on the wrong loss reading)
-    try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); farm('fast farm', FF)
+    try: FF = json.load(open(os.path.join(HERE, 'live', 'fast_farm.json'))); FF.get('retired') or farm('fast farm', FF)
     except Exception: pass
     try: farm('multi farm 5m', json.load(open(os.path.join(HERE, 'live', 'multi_farm.json'))))   # owner 12-22 idea 1
     except Exception: pass

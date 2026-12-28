@@ -29,6 +29,13 @@ Work on branch claude/exciting-ramanujan-n6kenn; push there only; merge FETCH_HE
   reserve_vehicle 'unhedged' = carry_variants 'unhedged' hourly return); each UTC day the day's farm gain moves to the book's 'saved'
   pot (USDC lending, never back in the farm); each support-level buy adds saved / levels still open to the normal ladder amount.
   This is the one use of saved profit (the 'banked profit is never re-risked' rule still holds everywhere else). Review 12-30.
+- Owner 12-28 (standing order): "I don't want you asking me anymore for should we try test 1, 2, or 3 ... As soon as you come up with something new that we should
+  try, I want you to try it ... if it works, it works. Bring that to me." So: test every idea at once, put in what passes, undo what fails, report results,
+  NEVER ask whether to try something. Always have research running in the background with several bots (max usage until January 3; after that the light schedule).
+  "The most important part of this is becoming profitable and making the most that we can out of $1,000 ... No more, no less": every test is a $1,000 paper book.
+  Same day, "All of the 1, 2, 3s that you had earlier, go ahead": (1) test account at most 25% per trade; (2) fast farm research book retired; (3) the coin
+  books' reserves: half follow trend_book.py, half USDC lending (plan.json reserve_vehicle 'split', plan_engine.split_return); this replaces the unhedged
+  farm of 12-23, the daily sweep into 'saved' for the support levels stays. Bots' brief and queue: scratchpad/bots/.
 - Ideas the owner raised to keep testing: buy the dip under the real peak (shadow variants), attention LP (ANT),
   bad-news perp shorts (paper), pump shorts, rotation into trending businesses with safety nets.
 - Owner 12-02: "This is paper money. We can take risk to find what works until we find it." Run bold ideas NOW as

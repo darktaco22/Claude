@@ -79,6 +79,7 @@ def values(st):
     for sym, b in (st.get('attention_lp') or {}).items():  # attention_lp's pool + short on the same token (12-10 vault)
         h = (b or {}).get('hedged') or {}
         if h and not h.get('na'): v[f'{sym} hedged LP'] = h.get('val')
+    if (_json('live/fast_farm.json') or {}).get('retired'): v.pop('fast farm')      # owner 12-28: closed book, no avenue any more
     return {k: x for k, x in v.items() if isinstance(x, (int, float)) and x > 0}
 
 
