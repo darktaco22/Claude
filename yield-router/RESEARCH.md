@@ -7877,3 +7877,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 36 planned variants (level and 1 h / 4 h change of the premium, richest against cheapest fifth of 60 names, held 1 to 24 h, home market open or closed): none passed on data to 09-30.
 - Best failure, looked at once: closed home market, 24 h, following the premium: +$0.35 a day to 09-30, -2.72 October to December at -22.5%. Beside the pairs at half size it cuts +4.69 to +3.33.
 - Home market open: fading the premium earns $4.1 a day before $6.2 of costs, and only when traded at once. Closed: the oracle creeps to the perp's own last average, so the premium holds no news.
+
+## 12-28 one stock too large in the auto pairs 17:04 (17:04 written, own test): a cap costs nothing, but does not earn anything either
+- Pairs that share a stock add up: the largest single name is 25% of the book at the median, over 40% in 5% of the hours, 55% at most (07-13 to 12-28). Today: Intel short at 49%.
+- Names held above 25% earned +$0.56 a day, the rest +4.45. Worst name-days: SOXL -$64 (09-21), NBIS -61 (11-13), CRWV -49 (12-16), MRVL -47 (10-29).
+- Live +$3.54 at -11.9%, worst day -6.3%; capped at 30% +3.48 at -11.5%; capped at 20% and rebalanced +3.43 at -10.1%, worst day -4.9%; surplus hedged with the three closest names +3.28 at -10.6%.
+- The paper books stay as they are, so the running comparisons stay clean. Rule to take over if real money ever follows them: at most 30% of the account in one stock, since a 25% overnight jump against a 55% position would cost 14%, against 30% only 7.5%.
+  Code: scratchpad/verify/single.py.
