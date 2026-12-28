@@ -7933,3 +7933,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   Since 2022, with a real trade in both names, only +6 bp a trade and +1 bp when filled 15 minutes later: part of the off-hours profit is stale prices.
 - The 9% of trades that never come back cannot be told apart at entry.
 - From now on every finished pair trade is written to live/pair_trades.jsonl (book, pair, opened, hours, result before costs), to judge opening times on our own record.
+
+## 12-28 trend cycle 21:33 (21:34 written): no change
+- 55 distinct runners missed since 10:10, no shared theme except GoPro / Togi (a streamer who buys GoPro stock; coins TOGI and GPRO ran on 12-09, 12-19, 12-23 and 12-28). A group rule would have caught 2 of the 11 misses in 25 days, so none was added. Watch: a group that stays on between bursts would need fewer than 3 coins; test that for all groups together instead of for one.
+- Trades since 10:10: one, NIO +$6.29 at 13:39. Crowd phases, all trades: under 2 h -$83.65 (36 trades), 2-6 h -$27.80 (14), 6-24 h -$127.95 (19), over 1 day +$11.18 (7).
