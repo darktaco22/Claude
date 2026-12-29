@@ -4,3 +4,4 @@
 {"book": "auto pairs, no loners", "pair": "SP500/CRCL", "side": 1, "opened": 1798517700, "hours": 3.5, "bp": 113.8}
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": -1, "opened": 1798517700, "hours": 3.5, "bp": 110.6}
 {"book": "auto pairs, calm bigger", "pair": "SP500/CRCL", "side": 1, "opened": 1798517700, "hours": 3.5, "bp": 113.8}
+{"book": "asia pairs", "pair": "KIOXIA/SNDK", "side": 1, "opened": 1798506000, "hours": 9.0, "bp": 149.3}

@@ -8082,3 +8082,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Cause: the topic 'new year' was there all along, but the model's answers come back per ticker. With several $2027 coins in one batch the last answer went to all of them. Fixed with numbered tickers, plus a note that a coin named after the coming year counts. Test: 8 of 8 runners in two draws (before 0, 0 and 7), Claude's 2027 coins stay with Claude.
 - A group rule for New Year (3 runners in 24 h) would not have been on in time: never more than two in a day before today.
 - False-link test 13 of 40, none newly wrong. The trader's exit rules stay: nothing in shadow.py segments is above zero.
+
+## 12-29 holding US indexes, with and without the fear curve as a switch 10:04 (10:04 written): no
+- Own test (verify/vixs.py), S&P 500 and Nasdaq 100 at a 20% swing, 3 bp and 3% a year of funding. Return per risk 2008-16 / 2017-26, Nasdaq: always 0.55 / 0.68 (+$0.32 / +$0.42 a day, worst drop -32%), only while VIX is under the 3-month VIX 0.44 / 0.52, only above the 200-day average 0.31 / 0.74, both 0.18 / 0.65. S&P the same picture, lower (0.34 / 0.48 always). The fear curve switch costs money every time: it sells after the fall and buys after the bounce.
+- Nasdaq held as a sixth part of the mix (verify/mix7.py), same risk: +1.42 -> +1.44 a day over 2020-26, +1.15 -> +1.16 since 2024. Not added. In place of the slow market trend it is worse (+1.28 / +0.90).

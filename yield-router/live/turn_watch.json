@@ -1,36 +1,36 @@
 {
- "t": 1798536310,
+ "t": 1798538235,
  "market": {
   "BTC": {
-   "px": 48767.1,
-   "prev": 48335.0,
+   "px": 48685.0,
+   "prev": 48314.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1478,
+   "vs_support": 0.1458,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1561.2,
-   "prev": 1536.8,
+   "px": 1559.4,
+   "prev": 1535.8,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.97,
-   "prev": 58.817,
+   "px": 59.865,
+   "prev": 58.709,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1485,
+   "vs_support": 0.1465,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.989
+  "mvrv": 0.987
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.989 (BTC $48,767 vs realized $49,330)"
+   "MVRV 0.987 (BTC $48,685 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.97 vs support $52.21 (+14.8%)"
+   "SOL $59.87 vs support $52.21 (+14.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,767.10 vs support $42,489.00 (+14.8%)"
+   "BTC $48,685.00 vs support $42,489.00 (+14.6%)"
   ]
  },
  "news": {
@@ -65,38 +65,12 @@
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
    "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
    "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
-   "google news: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-   "google news: Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000"
+   "google news: Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000",
+   "google news: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798242129,
-   "mvrv": 1.01,
-   "btc": 49942.0,
-   "sol": 61.437,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798243104,
-   "mvrv": 1.009,
-   "btc": 49873.0,
-   "sol": 61.355,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798244047,
    "mvrv": 1.006,
@@ -4777,6 +4751,38 @@
    "mvrv": 0.989,
    "btc": 48767.1,
    "sol": 59.97,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798537297,
+   "mvrv": 0.986,
+   "btc": 48641.0,
+   "sol": 59.731,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798538235,
+   "mvrv": 0.987,
+   "btc": 48685.0,
+   "sol": 59.865,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 12,
