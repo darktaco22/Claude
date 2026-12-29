@@ -8071,3 +8071,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - As a sixth part (own test, verify/mix6.py, same risk): +1.42 -> +1.48 a day over 2020-26, +1.15 -> +1.14 since 2024. No.
 - Part B, ranking 89 Hyperliquid stock and market perps by funding: 7 days -0.13 / -0.40 a day, 21 days +0.07 / +0.05: fails. Oil's high funding is only the move to the next futures contract: a long is paid about what the price then loses.
 - Whole markets without oil and gas, 21 days: +1.42 / +0.29 a day in the two halves of March to December (checked by me with the bot's engine, verify/pth.py), picked after the look. Runs as 'paid to hold, whole markets' on paper from today.
+
+## 12-29 can the month before tell when the pair rule pays? 09:04 (09:04 written): no
+- Own test (verify/pairswitch.py), hot US names 2016 to 2026-03, 2.5 bp a side. The result of one month says nothing about the next: link -0.01 (luck gives up to 0.14), quarters -0.05.
+- $ a day per $1,000, 2016-21 / 2022-26: always on +0.42 / +0.06; only after 63 good days of its own +0.26 / +0.23; of random pairs +0.18 / +0.25; bigger when it swings more +0.45 to 0.51 / +0.07 to 0.18; smaller then +0.36 to 0.40 / -0.04 to +0.06. 17 lines looked at; what helps in one half hurts in the other. The pairs stay on.
+- Useful on the side: over those ten years the weekly pick made +$0.27 a day, random hot pairs -$0.23 (2022-26 -0.79). The random twin's lead on paper (two days) is luck.
