@@ -1,17 +1,32 @@
-# SAVE BRAYDEN, new script (version 3)
+# SAVE BRAYDEN, new script (version 4)
 *About 7 minutes instead of 11. Adults only. Parody: the company bosses are paper caricatures with made-up voices.*
 
 **Rules this time.** People talk like people: they interrupt, they defend something stupid, they mean it. No pause after every joke. Three loud moments in the whole episode, marked **LOUD**; everything else is normal talking, and Mom never raises her voice.
 
-**Who gets made fun of:** little kids (dumb), old people (phones), bosses (only care about themselves), suburban parents, Stanford bros, crypto guys who can't stop explaining, hospitals that love money, and people who are terrified of looking racist.
+**Never made fun of:** the people who play the game. Brayden is 27, he has a job, he thinks the game looks good, and he is the only normal person in the whole episode. The game has crypto in it, so everybody who plays it is over 18, and the script says so.
+
+**Who gets made fun of:** the makers of the game, old people (phones), bosses (only care about themselves), suburban parents, Stanford bros, crypto guys who can't stop explaining, hospitals that love money, and people who are terrified of looking racist.
 
 **Bonk** is a con man and never sorry. **Pepe** is the sane one who goes along with it anyway. **Apu** believes everybody. **Chill Guy** knew the answer the whole time.
 
 ---
 
 ## 1. THE OFFICE
-Same scene as before (you laughed at this one), but everybody talks normally until the one scream.
+Same scene as before (you laughed at this one), but everybody talks normally until the one scream. Three things change:
 
+*The game has three players because nobody can get it on a phone, not because it is bad:*
+**CHILL:** I quit in March.
+**PEPE:** You quit?
+**CHILL:** Yeah. I couldn't get it on my phone.
+
+*Brayden on the news:*
+**BONK:** His name is Brayden. He's twenty-seven. And all he wants, before he dies, is to play Meme Royale, on his phone, by Friday.
+**DIANE:** Oh my God. By Friday?
+**BONK:** He just got a dog, Diane!
+**APU:** He just got a *dog!*
+
+*And the end:*
+**PEPE:** You made up a dying guy?
 **CHILL:** That's actually a good point.
 **PEPE:** No, it's NOT! **LOUD (1)**
 
@@ -19,39 +34,44 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 
 ## 2. THE HOSPITAL
 
-**BONK:** Hi, yeah, we're looking for a kid.
+**BONK:** Hi, yeah, we're looking for a guy.
 **NURSE:** Are you family?
 **BONK:** No, no, just looking. What've you got that's dying?
-**NURSE:** Sir, this is a children's hospital.
-**BONK:** Right, so you'd have a bunch. It's gotta be a Brayden, though.
+**NURSE:** Sir, this is a hospital.
+**BONK:** Right, so you'd have a bunch. He's gotta be over eighteen, though. There's crypto in it.
+**PEPE:** We're not monsters.
+**BONK:** And it's gotta be a Brayden.
 **NURSE:** I've got nine Braydens.
 **BONK:** Oh, great. Which one's the worst?
 
-*Room 204. Brayden in bed with a pudding. Mom, Dad. Grandma in the next bed, on a machine that beeps.*
+*Room 204. Brayden, 27, beard, ice pack on his cheek, on his phone. Mom, Dad. Grandma in the next bed, on a machine that beeps.*
 
-**BRAYDEN:** Hi! I'm Brayden!
+**BRAYDEN:** Hey. Can I help you?
 **BONK:** Oh, he's perfect. What's wrong with you, buddy?
-**BRAYDEN:** I'm gluten-free!
-**DAD:** He had his tonsils out.
-**BONK:** Okay. And how long do they give him?
-**DAD:** Till about four. Then we're going to Applebee's.
+**BRAYDEN:** I had my wisdom teeth out.
+**BONK:** Okay. And how long do they give you?
+**BRAYDEN:** Till about four.
+**DAD:** Then we're going to Applebee's.
 **BONK:** Shit.
 **GRANDMA:** I'm dying.
-**BONK:** That's great, ma'am. Does he have, like, a limp?
-**DAD:** Who are you people?
-**PEPE:** I'm so sorry, we're leaving. He went on the news and told everybody your son's dying, and people sent money, and it's disgusting, and we're going.
-**DAD:** It *is* disgusting. What kind of a person sends money to that? ...How much money?
+**BONK:** That's great, ma'am. Do you have, like, a limp?
+**BRAYDEN:** Who are you people?
+**PEPE:** I'm so sorry, we're leaving. He went on the news and told everybody you're dying, and that you wanna play our game, and people sent money, and it's disgusting, and we're going.
+**BRAYDEN:** Wait, Meme Royale? That looks sick. When's that coming to phones?
+**PEPE:** *(nobody has ever said this to him)* ...Thank you.
+**DAD:** No, he's right, it *is* disgusting. What kind of a person sends money to that? ...How much money?
 **BONK:** Two hundred and sixty grand.
 
 *Dad looks at Mom.*
 
 **DAD:** Lie down, Brayden.
-**BRAYDEN:** But I feel good.
-**MOM:** No, you don't, sweetie. You're dying.
-**BRAYDEN:** Do I still have school?
-**MOM:** No.
-**BRAYDEN:** Yes! I'm dying!
-**DAD:** Give me a cough. *(cough)* No, that's a cold. Give me one where you get to meet John Cena.
+**BRAYDEN:** Dad, I'm twenty-seven. I'm fine.
+**MOM:** No, you're not, sweetie. You're dying.
+**BRAYDEN:** I have work tomorrow.
+**MOM:** Not anymore.
+**DAD:** Give me a cough.
+**BRAYDEN:** No.
+**DAD:** Oh my God. He can't even cough.
 **GRANDMA:** I really am dying.
 **MOM:** Not now, Mom, he's working.
 
@@ -62,50 +82,50 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 
 **JOHN:** Hey, guys, come on in. I'm John, I'm the new CEO. That's Tim, he's retired, he's just getting his plant.
 **TIM:** Pretend I'm not here.
-**BONK:** Okay, so we got this dying kid, and his last wish is our game on his phone by Friday.
+**BONK:** Okay, so we got this dying guy, he's twenty-seven, and his last wish is our game on his phone by Friday.
 **JOHN:** Oh my God. What kind of phone?
 **BONK:** I don't know, like a twelve?
 **JOHN:** Oh, no. Tim, he has a twelve.
-**TIM:** That poor boy.
+**TIM:** That poor man.
 **PEPE:** He's also dying.
 **JOHN:** No, yeah, that too. Of course. We'll put it up right now.
 **TIM:** Thirty percent.
 **JOHN:** Right, sorry, and then we just take thirty percent.
 **PEPE:** It's a free game, though. It doesn't make any money.
 **JOHN:** Oh, well, then it's thirty percent of nothing, so that's...
-**TIM:** What's the boy got?
-**BONK:** Tonsils.
-**TIM:** No, I mean, like, a bike.
+**TIM:** What's he got?
+**BONK:** Wisdom teeth.
+**TIM:** No, I mean, like, a car.
 **JOHN:** Tim.
 **TIM:** I'm just making conversation, John. I'm retired.
-**BONK:** Yeah, he's got a bike.
+**BONK:** Yeah, he's got a Civic.
 **PEPE:** Why would you tell him that?
-**JOHN:** Nobody's taking the kid's bike! Tim, you said I could do this one by myself.
-**TIM:** And you're doing great. Ask him how many gears.
-**JOHN:** ...How many gears is it?
+**JOHN:** Nobody's taking the guy's car. Tim, you said I could do this one by myself.
+**TIM:** And you're doing great. Ask him how many miles.
+**JOHN:** ...How many miles is on it?
 **PEPE:** You guys have four trillion dollars!
-**TIM:** And how do you think we got that? One bike at a time.
-**PEPE:** He's eight! He's dying!
-**TIM:** So he's not really using it.
+**TIM:** And how do you think we got that? One Civic at a time.
+**PEPE:** He's twenty-seven! He's dying!
+**TIM:** So he's not really driving it.
 **CHILL:** That's actually a good point.
-**JOHN:** Okay, you know what? No. I'm the CEO. It says it on the door. And I say we are not taking thirty percent of a dying kid's bike.
+**JOHN:** Okay, you know what? No. I'm the CEO. It says it on the door. And I say we are not taking thirty percent of a dying man's car.
 **TIM:** You're right, John.
 **JOHN:** I am?
-**TIM:** You can't sell thirty percent of a bike. We'd have to take the whole thing.
+**TIM:** You can't sell thirty percent of a car. We'd have to take the whole thing.
 **JOHN:** Yeah. Yeah, we're gonna need the whole thing.
 **PEPE:** Oh my God. Fine. Is the game up?
 **JOHN:** It's in review. It takes about six weeks.
 **PEPE:** He's got till Friday!
 **TIM:** Well, there's a way to speed that up.
 **PEPE:** What?
-**TIM:** Does he have a helmet?
+**TIM:** Is he an organ donor?
 
 ---
 
 ## 4. ROOM 204 AGAIN
-*Everything in the room is being carried out by men in black turtlenecks. The bike goes past. The helmet goes past.*
+*Everything in the room is being carried out by men in black turtlenecks. Out of the window: a Civic rolls past. Then a truck.*
 
-**BRAYDEN:** They took my bike.
+**BRAYDEN:** They took my car.
 **DAD:** They took my *truck.*
 **MOM:** I thought you guys were getting him a game.
 **PEPE:** We are. Bonk, is it up?
@@ -113,8 +133,11 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 **APU:** Which one of us?
 **BONK:** It just says frog.
 **PEPE:** That's discrimination.
+**BRAYDEN:** Can I just, like, download it? I'm an adult. I have a credit card.
+**BONK:** Lie down, buddy.
 **TURTLENECK MAN:** *(holding Grandma's plug)* Is anybody using this charger?
-**MOM:** No, go ahead.
+**BRAYDEN:** That's not a charger.
+**MOM:** Don't be rude, Brayden. Go ahead.
 
 *The beeping gets slower.*
 
@@ -131,7 +154,7 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 **CHILL:** I think somebody was sick.
 **SUNDAR:** My friends! You are having a good time, yes?
 **PEPE:** Dude, this is incredible. How is this all free?
-**SUNDAR:** Free? No, no, you have already paid. Mister Bonk! Monday, nine fourteen: dying kid near me. Nine fifteen: dying kid near me, open now. Nine sixteen: dying kid, cheap.
+**SUNDAR:** Free? No, no, you have already paid. Mister Bonk! Monday, nine fourteen: dying guy near me. Nine fifteen: dying guy near me, open now. Nine sixteen: dying guy, cheap.
 **BONK:** I was comparing!
 **SUNDAR:** Mister Apu! Is it okay to poop on a slide.
 **APU:** You never answered.
@@ -185,7 +208,7 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 ## 6. THE CURB
 *Night. All four in bathrobes.*
 
-**PEPE:** So Apple's got the bike, and Google's got the money, and it's Thursday. That's it. That's every phone there is.
+**PEPE:** So Apple's got the car, and Google's got the money, and it's Thursday. That's it. That's every phone there is.
 **CHILL:** Not mine.
 **PEPE:** What do you mean, not yours?
 **CHILL:** Mine's a Seeker. It's got its own store. The Solana one.
@@ -197,11 +220,13 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 ---
 
 ## 7. SOLANA
-**TOLY:** Yep. Approved.
+**TOLY:** He's over eighteen, right?
+**PEPE:** He's twenty-seven.
+**TOLY:** Cool. Approved.
 **PEPE:** What do you mean?
 **TOLY:** It's up. It's a good game.
-**PEPE:** Okay, what do you want? He doesn't have the bike anymore.
-**TOLY:** I don't want a bike.
+**PEPE:** Okay, what do you want? He doesn't have the car anymore.
+**TOLY:** I don't want a car.
 **BONK:** There's a grandma.
 **TOLY:** I'm good. Hey, what are you guys doing about quantum, though?
 **PEPE:** Is that the sequel?
@@ -233,6 +258,7 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 ---
 
 ## 8. DON'T LOOK AT BRAYDEN
+*Outside the door of Room 204.*
 **DOCTOR:** I just need to see if he's alive.
 **PEPE:** He is. And he's also dead. And if you open that door, you're the one who picked.
 **DOCTOR:** That's not how medicine works.
@@ -250,14 +276,14 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 
 *The door opens. It's Brayden. He's fine.*
 
-**BRAYDEN:** Can I go home now?
+**BRAYDEN:** Can I go home now? I have a dog.
 **EVERYBODY:** DON'T LOOK AT HIM! **LOUD (3)**
 **PEPE:** *(hands on his eyes)* Brayden? Buddy? Did you get to play the game?
 **BRAYDEN:** Yeah, I've had it since Friday.
 **PEPE:** And?
-**BRAYDEN:** It's kinda shit.
+**BRAYDEN:** Dude, it's really good.
 
-*All four open their eyes. A long, flat beeeeep.*
+*All four open their eyes. Pepe is about to cry. A long, flat beeeeep.*
 
 **APU:** You looked.
 **PEPE:** *You* looked.
@@ -273,8 +299,20 @@ Same scene as before (you laughed at this one), but everybody talks normally unt
 ---
 
 ## 9. THE OFFICE
-**PEPE:** Alright. So we lost the money, and a bike, and a grandma. But when we started, we had three players. And today, we have three players.
-**APU:** Yay!
-**BRAYDEN:** I quit.
+**PEPE:** Alright. So we lost the money, and a car, and a grandma. But when we started, we had three players. And today...
 
-*The counter flips to 2. A man in a turtleneck unplugs it and carries it out.*
+*The counter flips to 4.*
+
+**APU:** Yay!
+**PEPE:** That's Brayden.
+**BRAYDEN:** *(on the phone, dog on his lap)* Yeah, I told some people.
+
+*The counter goes to 9. To 400. To 41,000. Nobody breathes. Pepe takes off his hat.*
+
+**PEPE:** We did it.
+
+*Tim is standing next to the counter with his box.*
+
+**TIM:** Pretend I'm not here.
+
+*He unscrews one of the digits, puts it in the box, and leaves.*
