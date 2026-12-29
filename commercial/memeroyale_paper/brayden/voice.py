@@ -91,7 +91,7 @@ def moody():
         base = S[f'{i}_{PICKS[i]}']['f0'] or 150
         if q:
             up = {k: 12 * np.log2((v['f0'] or base) / base) for k, v in q.items()}
-            out[i] = max(q, key=lambda k: 5 * min(q[k]['match'], .93) - .6 * max(0, q[k]['hole'] - .6) + (-.05 * max(-8, up[k]) if m == 'LOW' else .06 * min(12, up[k]) + .04 * min(6, q[k]['move'])))
+            out[i] = max(q, key=lambda k: 5 * min(q[k]['match'], .93) - .6 * max(0, q[k]['hole'] - .6) + (-.05 * max(-8, up[k]) if m == 'LOW' else .06 * min(12, up[k]) - .10 * max(0, up[k] - 13) + .04 * min(6, q[k]['move'])))
             if len(sys.argv) > 1 and sys.argv[1] == 'plan':
                 print('MOOD', i, L_[i][0], m, 'take', out[i], *(f"[{k}: {v['match']} {v['sec']}s {up[k]:+.0f}st mv{v['move']}]" for k, v in sorted(q.items())), '|', q[out[i]]['heard'])
     return out
