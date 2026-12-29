@@ -17,14 +17,16 @@ LATER = ('SPCX', 'CBRS')      # US stocks without a year of their own prices yet
 
 
 def series(file, candles):
-    """{day number: close} on weekdays, old days from the file, later ones from the perp; stock splits taken out going back from today."""
+    """{day number: close} on weekdays, old days from the file, later ones from the perp; stock splits taken out going back from today.
+    A real crash or jump comes with a rush of trading, a split does not: over 3 times the usual $ volume it stays in."""
     last = max(file, default=-1); s = dict(file); s.update({d: c[0] for d, c in candles.items() if d > last and (d + 3) % 7 < 5})
     ds = sorted(s); out, f = {}, 1.0
     for i in range(len(ds) - 1, -1, -1):
         out[ds[i]] = s[ds[i]] * f
         if i:
             r = s[ds[i]] / s[ds[i - 1]]
-            if ds[i] > last and not 0.55 < r < 1.8: f *= next((q for k in SPLITS for q in (k, 1 / k) if abs(r / q - 1) < 0.07), 1.0)
+            v = [candles[u][1] for u in ds[max(0, i - 20):i] if u in candles]; rush = ds[i] in candles and len(v) >= 5 and candles[ds[i]][1] > 3 * statistics.median(v)
+            if ds[i] > last and not 0.55 < r < 1.8 and not rush: f *= next((q for k in SPLITS for q in (k, 1 / k) if abs(r / q - 1) < 0.07), 1.0)
     return out
 
 

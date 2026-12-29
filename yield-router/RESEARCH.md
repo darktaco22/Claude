@@ -7998,3 +7998,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - B acts on 7% of days before 2016 and 3 to 5% since (2002-03, 2008-09, early 2020, 2023), so it rests on four episodes. It is insurance, not extra income.
 - Trap found: verify/mom12.py run() includes leveraged and volatility funds unless ban=LEV is passed; with them the rule falls to 0.35. The first run of this test had them in and was repeated.
 - Options premium was already tested by the vaults bot (fails since 2025), not repeated. New bot 'stockmix': seven other published slow stock rules (low risk, lottery, 52-week high, same month, residual momentum, group reversal, volume) as a second and third leg beside momentum.
+
+## 12-29 seven other published stock rules beside momentum 02:17 (02:17 written): no gain, nothing deployed
+- Bot stockmix, rules frozen before the runs, same machinery, 3 bp and funding; recomputed from its daily results: same figures. Return per risk 1996-2005 / 2006-2015 / hold-out 2017 to 2026-03:
+  momentum 0.90 / 0.50 / 0.57; residual momentum 0.78 / 0.53 / 0.53; 52-week high 0.58 / 0.51 / 0.24; same calendar month 0.90 / 0.58 / 0.29; low risk, lottery effect, group reversal, high volume: zero or losing.
+- Momentum with the three that pass: 0.58 in the hold-out (momentum alone 0.57), worst drop in the old years 47% instead of 49%. Residual momentum is the same bet (link 0.89). Only the same-month rule is independent (0.12 to 0.23), too weak on newer years (75% chance above zero).
+- xyz:VIX is delisted on Hyperliquid: queue 40 (volatility income) closed.
