@@ -8086,3 +8086,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 holding US indexes, with and without the fear curve as a switch 10:04 (10:04 written): no
 - Own test (verify/vixs.py), S&P 500 and Nasdaq 100 at a 20% swing, 3 bp and 3% a year of funding. Return per risk 2008-16 / 2017-26, Nasdaq: always 0.55 / 0.68 (+$0.32 / +$0.42 a day, worst drop -32%), only while VIX is under the 3-month VIX 0.44 / 0.52, only above the 200-day average 0.31 / 0.74, both 0.18 / 0.65. S&P the same picture, lower (0.34 / 0.48 always). The fear curve switch costs money every time: it sells after the fall and buys after the bounce.
 - Nasdaq held as a sixth part of the mix (verify/mix7.py), same risk: +1.42 -> +1.44 a day over 2020-26, +1.15 -> +1.16 since 2024. Not added. In place of the slow market trend it is worse (+1.28 / +0.90).
+
+## 12-29 five-part account: weights and size if each part earns only its planned return 10:04 (10:04 written): weights stay, size noted
+- Own calculation (verify/plan5.py). Planned return per risk, fixed before the run and my own cautious guesses: trend 0.35, pairs 0.35, strong against weak stocks 0.5, crowd 0.25, slow market trend 0.35 (the test years showed far more). Swings and links as measured 2020-07 to 2026-03, one simulated year with the 25% stop.
+- Weights: the best ones for the plan give 0.78 return per risk against 0.76 for the live ones. No reason to change.
+- Size (total swing a year: middle year / average year / chance of hitting the stop): 20% +$135 / +$155 / 10%; 25% +$154 / +$187 / 24%; 31% (live) +$140 / +$220 / 44%; 45% +$29 / +$245 / 78%. More size than about 25% lifts only the average, not the typical year.
+- On the plan no size reaches $1 a day ($365 a year) in a typical year; the best is about $0.42. $1 a day needs the edge of the test years to hold (they gave +$1.42), or another independent source.
+- The paper account keeps its size: its results can be rescaled, and it started today. Size about 0.8 of today's is the one to use if the live edge turns out to be the planned one (review 02-26).
