@@ -8036,3 +8036,6 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 insiders' own trades 05:51 (05:51 written): no edge, nothing deployed
 - Bot insider, SEC Form 4 since 2006, counted from the day after publication, 60 volatile names, 3 bp. Return per risk 2006-16 / 2017 to 2026-03: three or more insiders buying within 30 days 0.39 / 0.03; one buy over $100,000 -0.12 / -0.14; unusual selling 0.15 / -0.33; net buyers against net sellers -0.04 / -0.78. The 150 busiest names fail too (best 0.36 / 0.18).
 - Why: insiders sell winners and buy losers, so these books bet against momentum (links -0.3 to -0.5). Turning them round is no fix either.
+
+## 12-29 each stock's own slow trend 06:05 (06:05 written): weaker than the ranking, no change
+- Own test (verify/ts/ts.py, corrected engine, all funds left out), votes of 3, 6 and 12 months on the 60 volatile busy names. Return per risk 1996-2015 / 2017 to 2026-03: ranking rule (live) 0.70 / 0.56; own trend, long or short 0.48 / 0.12; own trend, half long half short 0.61 / 0.42. Links with the ranking 0.6 to 0.8: the same bet, done worse.
