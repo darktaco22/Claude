@@ -26,7 +26,7 @@ sys.modules['script'] = m
 sys.path.insert(0, os.path.join(H, '..', 'rejected'))
 import pick
 PICKS = json.load(open(os.path.join(H, 'picks.json')))          # the calm lines, chosen once
-PICK = dict(a21=13)                                             # overrules the choice
+PICK = dict(a03=5, a06=7, a08=7, a09=6, a11=5, a17=5, a18=6, a19=5, a21=13, n01=6, n03=5)      # scene 1 as sent to the user; overrules the choice
 HOLD = dict(a21=2.6)                                            # the last vowel is held this many times longer
 
 
