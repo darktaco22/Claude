@@ -1,0 +1,68 @@
+"""12-29: strong against weak US stocks on Hyperliquid's cheap-fee 'xyz' market. Past 12 months without the last one: long the best fifth, short the worst
+fifth, equal risk, the average of the last 20 trading days' answers (1/20 moves a day), sized to a 20% yearly swing.
+Evidence (scratchpad/bots/stockmom, own code verify/mom12.py), 60 volatile busy stocks 2016-12 to 2026-03, delisted ones in, 3 bp a side and funding paid: return per risk 0.67
+(bot) and 0.57 (own), +$0.33 to 0.37 a day per $1,000, worst drop 21-27%, 2023 lost, no link to the coin trend or the pairs. NOT proven: big calm S&P 500 stocks 0.0 in 2000-15, 0.2 since.
+stock_closes.json: split-adjusted closes to 2026-12-24 for the time before a stock's perp was listed; later days come from the perp's own candles.
+SPCX is not in it: before June 2026 that ticker was another fund; it joins once its perp has a year of candles."""
+import json, math, os, statistics, time
+from labs import _trend as T
+NAME, EVERY, COST = 'strong against weak stocks', 24, 0.0004
+TEXT = 'Buys the US stocks that did best over the past year (last month left out) and shorts the worst ones, a little adjusted every day'
+SHARE, RENEW, TARGET, MAX_GROSS, MIN_VOL = 0.2, 20, 0.20, 2.5, 2e6
+SPLITS = (2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 40, 50, 100)
+LATER = ('SPCX', 'CBRS')      # US stocks without a year of their own prices yet
+
+
+def series(file, candles):
+    """{day number: close} on weekdays, old days from the file, later ones from the perp; stock splits taken out going back from today."""
+    last = max(file, default=-1); s = dict(file); s.update({d: c[0] for d, c in candles.items() if d > last and (d + 3) % 7 < 5})
+    ds = sorted(s); out, f = {}, 1.0
+    for i in range(len(ds) - 1, -1, -1):
+        out[ds[i]] = s[ds[i]] * f
+        if i:
+            r = s[ds[i]] / s[ds[i - 1]]
+            if ds[i] > last and not 0.55 < r < 1.8: f *= next((q for k in SPLITS for q in (k, 1 / k) if abs(r / q - 1) < 0.07), 1.0)
+    return out
+
+
+def answer(S, day):
+    """{name: weight} of one day's list, long and short side each half of the book; uses closes up to `day` only."""
+    past = {}
+    for n, s in S.items():
+        a, b = (next((s[u] for u in range(day - k, day - k - 8, -1) if u in s), None) for k in (365, 30)); d = [u for u in sorted(s) if u <= day][-61:]
+        if a and b and len(d) == 61 and day - d[-1] < 6:
+            v = statistics.pstdev(math.log(s[y] / s[x]) for x, y in zip(d, d[1:]))
+            if v > 0: past[n] = (b / a, v)
+    r = sorted(past, key=lambda n: past[n][0]); k = round(len(r) * SHARE); w = {}
+    if len(r) < 15: return {}
+    for side, g in ((-1, r[:k]), (1, r[-k:])):
+        t = sum(1 / past[n][1] for n in g); w.update({n: side * 0.5 / past[n][1] / t for n in g})
+    return w
+
+
+def weights(S, day):
+    days = [u for u in range(day, day - 40, -1) if (u + 3) % 7 < 5][:RENEW]; W = {}
+    A = [a for a in (answer(S, u) for u in days) if a]
+    if len(A) < RENEW: return {}
+    for a in A:
+        for n, x in a.items(): W[n] = W.get(n, 0) + x / RENEW
+    back = [u for u in range(day - 90, day + 1) if (u + 3) % 7 < 5]; p = []
+    for x, y in zip(back, back[1:]):
+        if sum(x in S[n] and y in S[n] for n in W) > 0.8 * len(W): p.append(sum(w * (S[n][y] / S[n][x] - 1) for n, w in W.items() if x in S[n] and y in S[n]))      # holidays: no closes, no day
+    vol = statistics.pstdev(p[-60:]) * math.sqrt(252) if len(p) >= 40 else 0; g = sum(map(abs, W.values()))
+    k = min(MAX_GROSS / g, TARGET / vol) if vol and g else 0
+    return {n: x * k for n, x in W.items()}
+
+
+def decide(B, M, now):
+    F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stock_closes.json'))); num = [int(time.mktime(time.strptime(d + ' UTC', '%Y-%m-%d %Z')) - time.timezone) // 86400 for d in F.pop('days')]
+    names = [n for n in (*F, *LATER) if 'xyz:' + n in M]; need = min(400, max(40, now // 86400 - num[-1] + 10)); q = ['xyz:' + n for n in names]
+    H, day = T.candles(q, days=need)
+    if len(H) < len(q): time.sleep(20); H, day = T.candles(q, days=need)      # the feed answers 'too many calls' now and then; answered names are kept
+    if len(H) < 0.8 * len(names): return None                  # the feed gave up half way: try again next hour
+    S = {}
+    for n in names:
+        c = H.get('xyz:' + n) or {}; v = [c[u][1] for u in range(day - 29, day + 1) if u in c]
+        if v and sum(v) / len(v) >= MIN_VOL: S[n] = series({d: x for d, x in zip(num, F.get(n, [])) if x}, c)
+    w = weights(S, day)
+    return {'xyz:' + n: x for n, x in w.items()} if w else None

@@ -7966,3 +7966,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Size by the last 60 days' risk (trend 20%, pairs 10% swing): +0.86 / -31% / 1.28 against +0.75 / -30% / 1.15 with fixed half pairs: too small a gain to change anything.
 - So: the careful all in one stays as it is; expect about +$0.75 a day from such a mix in ordinary years, not +1.1. More needs either 2026's pair strength to last (live record decides, 02-26) or drops of 40-50%.
 - Queue item 32 closed without a bot: the first trend bot had already tried 410 versions of the trend rule.
+
+## 12-29 slow momentum of single stocks 00:28 (00:28 written): fails on big calm stocks, a lead on volatile ones; on paper now
+- 22 variants on S&P 500 members: all fail in 2000-15 (best 0.33 return per risk without funding and failures). Frozen rule (12 months without the last, best against worst fifth): 0.00 in 2000-15, 0.21 in 2016-26 with failed companies charged. Best fifth alone and each stock's own direction die from funding (longs of winners pay 7.6% a year, shorts of losers receive 8.8%).
+- 60 most volatile of the 150 busiest stocks (list of the month before, delisted names in), 2016-12 to 2026-03: bot 0.67, +$0.37 a day, drop -21%. Own code (scratchpad/verify/mom12.py), without leveraged and volatility funds: 0.57, +$0.33, -27%, chance above zero 96%;
+  $ a day by year 2017 +0.24, 2018 +0.44, 2019 +0.16, 2020 +0.72, 2021 +0.44, 2022 +0.23, 2023 -0.48, 2024 +0.89, 2025 +0.09, 2026 Q1 +0.27. 40 names 0.55, 100 names 0.64, 9 months 0.49, 6 months 0.29, no size rule 0.32, two days late at 6 bp 0.52. With the funds in 0.35.
+- Added at equal risk to trend and pairs 2020 to 2026-03 the yearly $ per $ of worst drop rises from 0.49 to 0.80 (bot).
+- Bot's Hyperliquid 2026 figure (+$0.63 a day) is not usable: SPCX was a different fund under that ticker before June 2026, so its 12-month 'gain' was false. SPCX is left out of the live account until its perp has a year of prices.
+- First positions: long MRNA, MU, AMD, DELL, SNDK, MRVL, LITE; short HOOD, COIN, ORCL, USAR, IREN, MSTR, CRWV: in effect memory and AI hardware against crypto companies.
