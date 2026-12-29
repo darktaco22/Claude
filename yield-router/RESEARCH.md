@@ -8191,3 +8191,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 'All prices' does not come from this error but is unproven: +1.78% since 2026-08 (t 1.4), last in line +0.33%; its correction was fitted on the faulty table.
 - Everything else read from obs_p.parquet for Polymarket (pmcal, pmmaker, predmkt) is unsafe; those results were all 'no', nothing live hangs on them. Kalshi numbers use another list and stand.
 - Lesson for every test: the list of markets itself must be free of later knowledge (final volume, closing time, survivors). A first check from now on: count the rows against the exchange's own full list for a few days.
+
+## 12-29 do the other live rules rest on a list with later knowledge? 18:04 (18:04 written): no, one is slightly flattered
+- After the temperature error I went through the lists behind every part of the all-in-one mix. Stock momentum: 60 names from the list of the month before, delisted ones in. Pairs: names picked weekly from what traded before; old years with delisted stocks. Crowd rule: the 100 most traded perps of the day before, dead coins in. Slow market trend: 13 fixed whole markets.
+- Coin trend: the 24 live names were picked in 2026, so their past is flattered. The clean list (30 most traded at each moment, dead coins in; bots/trend) gives +$0.72 a day per $1,000 in 2020-24 (24 names: 0.61) and +$0.44 in 2025-26 (24 names: 0.59), worst drops 15% and 13%. So the trend rule stands on a clean list too; plan with about $0.45 a day, not 0.60.
