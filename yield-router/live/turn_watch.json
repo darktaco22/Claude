@@ -1,5 +1,5 @@
 {
- "t": 1798578043,
+ "t": 1798580158,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
@@ -15,37 +15,14 @@
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Crypto liquidations hit $258 million as longs overtake shorts within two hours"
-  ],
-  "Dip buying": [
-   "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
-  ],
+  "Capitulation": [],
+  "Dip buying": [],
   "Short squeeze / relief": [
-   "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-   "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery",
-   "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
-   "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
-   "google news: Move Long-Term Crypto Off the Exchange \u2013 but Test Your Recovery Phrase First"
+   "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798283980,
-   "mvrv": 0.997,
-   "btc": 49300.2,
-   "sol": 60.041,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 2
-   }
-  },
   {
    "t": 1798284926,
    "mvrv": 0.996,
@@ -4812,6 +4789,19 @@
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798580158,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 1
    }
   }
  ]
