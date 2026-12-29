@@ -29,6 +29,8 @@ def kin(o, h):
 
 
 for p in todo:
+    if os.path.exists(f'{D}/{p["name"]}.png'):                    # somebody else was quicker
+        continue
     N[0] = 0
     for o in [o for o in bpy.data.objects if o.type != 'CAMERA']:
         bpy.data.objects.remove(o)
