@@ -107,9 +107,17 @@
 "ast spacemobile",
 0
 ],
+"AVAH": [
+"aveanna healthcare",
+0
+],
 "AVGO": [
 "broadcom",
 0
+],
+"AXMVV": [
+"axiom solutions international",
+1798553179
 ],
 "AXON": [
 "axon enterprise",
@@ -138,6 +146,10 @@
 "BB": [
 "blackberry limited",
 0
+],
+"BDAI": [
+"biddance ai systems",
+1798553179
 ],
 "BE": [
 "bloom energy",
@@ -303,6 +315,10 @@
 "dollar tree",
 0
 ],
+"DNLI": [
+"denali therapeutics",
+0
+],
 "DRAM": [
 "roundhill etf trust",
 0
@@ -401,7 +417,7 @@
 ],
 "GPRO": [
 "gopro",
-1798549343
+1798553179
 ],
 "GPUS": [
 "hyperscale data",
@@ -531,6 +547,10 @@
 "lululemon athletica",
 0
 ],
+"LZM": [
+"lifezone metals limited",
+1798550162
+],
 "MA": [
 "mastercard",
 0
@@ -569,6 +589,10 @@
 ],
 "MRNA": [
 "moderna",
+0
+],
+"MRSH": [
+"marsh & mclennan companies",
 0
 ],
 "MRVL": [
@@ -899,6 +923,10 @@
 "uranium energy",
 0
 ],
+"UNFI": [
+"united natural foods",
+0
+],
 "UNG": [
 "united states natural gas fund",
 0
@@ -1009,7 +1037,7 @@
 ],
 "XRX": [
 "xerox",
-1798549343
+1798553179
 ],
 "YOU": [
 "clear secure",
