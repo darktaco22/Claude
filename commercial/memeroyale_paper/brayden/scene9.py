@@ -10,12 +10,12 @@ K = CAST['BRAYDEN'] = Puppet('BRAY', 2.75, Y - .55, k=.88, sit=1, emo='blank', a
 
 
 def office(t, q, s):
-    n = '3' if t < FL + 1.05 else '2'
+    n = '3' if t < FL + 1.45 else '2'
     return [flat('office', (-8.6, -5.4, 8.9, 5.0), 300, count=n, door=0, tv=0), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS) + 240)] + stack(q)
 
 
 def sign(t, q, s):
-    return [flat('office', (-2.6, .8, 2.4, 3.7), 420, count='3' if t < FL + 1.05 else '2', door=0, tv=0)]
+    return [flat('office', (-2.6, .8, 2.4, 3.7), 420, count='3' if t < FL + 1.45 else '2', door=0, tv=0)]
 
 
 def end(t, q, s):
@@ -38,16 +38,16 @@ P.at(Z('i03', .2), look='BRAYDEN', emo='blank').at(FL + .75, look=(.03, .085))
 U.at(Z('i03', .2), look='BRAYDEN', emo='shock').at(FL + .8, look=(-.03, .085))
 B.at(Z('i03', .25), look='BRAYDEN', emo='sus').at(FL + .85, look=(-.07, .07))
 C.at(Z('i03', .35), look=(.08, -.02), arms=(8, 66)).at(FL + 2.0, arms='D')
-P.at(FL + 1.7, look=(0, 0), emo='sad')
-P.blinks.append((FL + 2.05, .25))
+P.at(FL + 2.0, look=(0, 0), emo='sad')
+P.blinks.append((FL + 2.35, .25))
 finish()
 shot(0, 'office', (0, (0, -.15, 14.4)), (2.2, (0, -.35, 13.4)))
 shot(A('i01', -.12), 'office', (-2.5, -1.6, 6.4), hide=('CHILL', 'APU'))
 shot(W('i01', 13, -.12), 'office', (W('i01', 13), (-1.0, -1.2, 9.4)), (Z('i01'), (-1.0, -1.35, 8.2)))
 shot(A('i02', -.15), 'office', (.55, -1.7, 5.4), only=('APU',))
-shot(Z('i02', .45), 'office', (2.4, -1.75, 6.4), only=('BRAYDEN', 'APU', 'BONK'))
-shot(A('i03', -.75), 'office', (2.75, -2.2, 4.4), only=('BRAYDEN',))
-shot(Z('i03', .35), 'office', (.2, -.6, 13.6))
-shot(FL + .60, 'sign', (-.1, 2.35, 3.6))
-shot(FL + 1.65, 'office', (FL + 1.65, (-2.5, -1.65, 5.6)), (BK, (-2.5, -1.65, 4.8)), only=('PEPE',))
+shot(Z('i02', .25), 'office', (2.4, -1.75, 6.4), only=('BRAYDEN', 'APU', 'BONK'))
+shot(A('i03', -.65), 'office', (2.75, -2.2, 4.4), only=('BRAYDEN',))
+shot(Z('i03', .15), 'office', (.2, -.6, 13.6))
+shot(FL + .95, 'sign', (-.1, 2.35, 3.6))
+shot(FL + 2.05, 'office', (FL + 2.05, (-2.5, -1.65, 5.6)), (BK, (-2.5, -1.65, 4.8)), only=('PEPE',))
 shot(BK, 'end', (0, 0, 13.6))

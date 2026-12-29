@@ -38,7 +38,7 @@ if __name__ == '__main__':
     if sys.argv[1] in ('refs', 'say'):
         import torch
         from qwen_tts import Qwen3TTSModel
-        torch.set_num_threads(4)
+        torch.set_num_threads(int(os.environ.get("THR", 2)))
     if sys.argv[1] == 'refs':
         m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.float32)
         ids = sys.argv[2].split(',') if len(sys.argv) > 2 else list(REF)

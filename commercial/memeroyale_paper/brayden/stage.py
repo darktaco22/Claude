@@ -1,4 +1,4 @@
-"""Lays the parts on the table, frame by frame. python3 stage.py LAYERDIR OUT.mp4 WAV  |  stage.py LAYERDIR stills OUTDIR.   RES=1920x1080, JOBS=4
+"""Lays the parts on the table, frame by frame. python3 stage.py LAYERDIR OUT.mp4 WAV  |  WAV '-' = no sound  |  stage.py LAYERDIR stills OUTDIR.   SC=scene.   RES=1920x1080, JOBS=4
 Parts are kept in linear light with smaller copies (for wide shots) and moved with sub-pixel accuracy. The game on the screens is always the real one; the film opens on COLD."""
 import json
 import os
@@ -151,8 +151,8 @@ if STILL:
     for fr in F:
         cv2.imwrite(f'{ARG}/s{SC}_{fr[0]:07.3f}.jpg', frame(fr))
     sys.exit()
-p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-i', ARG, '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
-                      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
+p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', *(['-i', ARG, '-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-shortest'] if ARG != '-' else []), '-map', '0:v', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
+                      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 for f in COLD:
     for q in film(f):
         p.stdin.write((q if q.shape[:2] == (H, W) else cv2.resize(q, (W, H), interpolation=cv2.INTER_AREA)).tobytes())

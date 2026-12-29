@@ -2,10 +2,10 @@
 from show import *
 from ward import BED, ROOM, beats, door_plate
 Y = -3.75
-C = CAST['CHILL'] = Puppet('CHILL', -7.45, Y, emo='blank')
-P = CAST['PEPE'] = Puppet('PEPE', -5.75, Y - .06, emo='worried')
-U = CAST['APU'] = Puppet('APU', -4.15, Y, emo='sad')
-B = CAST['BONK'] = Puppet('BONK', -2.55, Y - .06, emo='innocent')
+C = CAST['CHILL'] = Puppet('CHILL', -7.0, Y, emo='blank')
+P = CAST['PEPE'] = Puppet('PEPE', -5.4, Y - .06, emo='worried')
+U = CAST['APU'] = Puppet('APU', -3.9, Y, emo='sad')
+B = CAST['BONK'] = Puppet('BONK', -2.4, Y - .06, emo='innocent')
 K = CAST['BRAYDEN'] = Puppet('BRAY', 1.6, -2.75, emo='sad', made=1, arms=(20, 14))
 M = CAST['MOM'] = Puppet('MOM', 3.75, -2.5, k=.95, emo='mad')
 G = CAST['GRANDMA'] = Puppet('GRANDMA', 6.0, -3.85, emo='blank', arms=(20, 20))

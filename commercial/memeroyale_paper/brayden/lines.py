@@ -109,7 +109,7 @@ SCENES[4] = [
      ('d01', 'BRAYDEN', "Some men in turtlenecks took my dad.", .3),
      ('d02', 'MOM', "When do I get my husband back?!", .7),
      ('d03', 'BONK', "So it's more of a subscription.", 1.1),
-     ('d04', 'PEPE', "Okay, but the game's up. Right? Tell me the game is at least up.", .9),
+     ('d04', 'PEPE', "Okay, but the game's up. Right? Tell me the game is at least up.", 1.5),
      ('d05', 'BONK', "Thank you for your submission. Rejected. Reason: frog.", 1.1),
      ('d06', 'APU', "Which frog?", 1.5),
      ('d07', 'GRANDMA', "They could've taken me.", 1.4),
@@ -184,7 +184,7 @@ SCENES[7] = [
      ('g13', 'APU', "It's me?!", 1.2),
      ('g14', 'BONK', "I'd kick its ass.", .5),
      ('g15', 'TOLY', "You couldn't find it! It's in every state at once until somebody looks! Okay, it's like this. You put a cat in a box.", .25),
-     ('g16', 'APU', "Why?!", .5),
+     ('g16', 'APU', "Why?!", 1.1),
      ('g17', 'TOLY', "And as long as the box is closed, the cat's alive and it's dead. It's both. It only dies when you look.", .35),
      ('g18', 'CHILL', "What'd the cat do?", 1.4),
      ('*', 1.9, 'phone'),
@@ -239,7 +239,7 @@ SCENES[8] = [
      ('*', 2.2, 'cook'),
      ('h19', 'DAD', "I love it at Apple!", 0),
      ('h20', 'COOK', "So. About the funeral.", 1.3),
-     ('h21', 'TERNUS', "Thirty percent!", .7),
+     ('h21', 'TERNUS', "Thirty percent!", 1.1),
      ('*', 1.6, 'end')]
 SCENES[9] = [
      ('*', 2.2, 'open'),

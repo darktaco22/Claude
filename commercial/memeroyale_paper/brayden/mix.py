@@ -1,4 +1,5 @@
-"""python3 mix.py (after clock.py): score, sounds and voices of Scene 1 -> /root/bray/scene1.wav. Helpers come out of rejected/radio.py."""
+"""python3 mix.py SCENE (after clock.py): score, sounds and voices of one scene -> /root/bray/film/raw<n>.wav (everything at one fixed level; master.py joins and levels the episode).
+Scene 1 is written here, scenes 2-9 in score.py. Helpers come out of rejected/radio.py."""
 import json
 import os
 import re
@@ -9,25 +10,43 @@ import numpy as np
 import soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
+SC = os.environ['SC'] = sys.argv[1]
+os.makedirs(os.environ.get('BRAY', '/root/bray') + '/film', exist_ok=True)
 from lines import L, S
-V = '/root/bray/vo2'
+B0 = os.environ.get('BRAY', '/root/bray')
+V = B0 + '/vo2'
 R = open(os.path.join(H, '..', 'rejected', 'radio.py')).read()
 SR, g = 48000, np.random.default_rng(5)
 T = lambda d: np.arange(int(d * SR)) / SR
 db = lambda v: 10 ** (v / 20)
-J = json.load(open('/root/bray/time.json'))                     # clock.py made it
+J = json.load(open(f'{B0}/time{SC}.json'))                # clock.py made it
 BZ, END = J['biz'], J['end']
 AT = {i: v[0] for i, v in J['lines'].items()}
 N = int(END * SR)
 fx, mus, voc = (np.zeros((N, 2)) for _ in range(3))
 exec(R[R.index('def put('):R.index('def scissors')])
-exec(R[R.index('def crash'):R.index('# ------------------------------------------------------------ score')])
-exec(R[R.index('N0 = dict'):R.index('def comp(')].replace('/root/rej/', '/root/bray/'))
-exec(R[R.index('def comp('):R.index('def tune(')])
+exec(R[R.index('def scissors'):R.index('def rain')])
+exec(R[R.index('def crowd'):R.index('# ------------------------------------------------------------ score')])
+exec(R[R.index('N0 = dict'):R.index('def comp(')].replace('/root/rej/cue_', f'/root/bray/cue{SC}_'))
+import math
+exec(R[R.index('def comp('):R.index('sc = list(SC.items())')])
+pans = dict(PEPE=-.10, CHILL=-.22, APU=.05, BONK=.18) if SC == '1' else dict(PEPE=-.05, CHILL=-.18, APU=-.10, BONK=.12, DAD=-.08, MOM=.10, GRANDMA=.16, SUNDAR=.14, TOLY=.10, DOCTOR=.12, COOK=.08, TERNUS=.02)
 for i, a in AT.items():
     x, _ = sf.read(f'{V}/{i}.wav')
-    pan = dict(PEPE=-.10, CHILL=-.22, APU=.05, BONK=.18).get(L[i][0], 0)
-    put(voc, x, a, 1.0, pan)
+    if re.search('[a-z]$', i):                                     # the chorus behind a line they all shout
+        x = x * .6
+    put(voc, x, a, 1.0, pans.get(L[i][0], 0))
+
+
+def save():
+    sf.write(f'{B0}/film/raw{SC}.wav', (voc + fx + mus) * .5, SR, subtype='FLOAT')
+    print('scene', SC, round(END, 2), 's')
+
+
+if SC != '1':
+    exec(open(os.path.join(H, 'score.py')).read())
+    save()
+    sys.exit()
 # room, street
 put(fx, sm(band(BZ['open'] + 2.25, 60, 700), .1, .1), 0, .020)                      # the street
 for q in (.35, .62, 1.55, 1.75):
@@ -52,12 +71,6 @@ P5 = ('G', 'C', 'G', 'D')
 cue('open', 0, 3.3, 104, [(24, 96, comp(P5, 1, 55, .5, 66)), (24, 80, lambda b, n: [(.5, .3, p, 48) for p in tri(P5[(b // 4) % 4], 55)]), (32, 100, bass(P5, 36, 80)), (105, 84, lambda b, n: [(0, .45, (67, 71, 74, 71, 72, 76, 79, 76)[b % 8] + 12, 76), (.5, .45, (69, 74, 71, 67, 74, 72, 76, 72)[b % 8] + 12, 62)])], -27, .02, .9)
 cue('news', BZ['news'], z + .25, 132, [(61, 90, lambda b, n: [(0, .5, p, 92) for p in (60, 67, 72)] if b in (0, 1) else [(0, 2, p, 88) for p in (63, 70, 75)] if b == 2 else []), (48, 92, pad(('Cm', 'Ab', 'Cm', 'G'), 55, 60)), (0, 76, lambda b, n: [(0, 1, tri(('Cm', 'Ab', 'Cm', 'G')[(b // 4) % 4], 72)[b % 3], 58)]), (42, 84, lambda b, n: [(0, 4, (67, 68, 67, 71)[(b // 4) % 4], 66)] if b % 4 == 0 else [])], -29, .02, .25)
 put(fx, sm(band(.25, 500, 5000)), scene1.W('n01', 17, -.15), .12), put(fx, thud(.2, 120), scene1.W('n01', 17, .07), .16)          # the phone drops in
-bus = voc + fx + mus
-sf.write('/root/bray/s1_raw.wav', bus * .7, SR)
-o = subprocess.run(['ffmpeg', '-hide_banner', '-y', '-i', '/root/bray/s1_raw.wav', '-af', 'loudnorm=I=-14.5:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-q = json.loads(o[o.rindex('{'):])
-# one plain gain and a limiter: the pauses stay as quiet as they are (loudnorm would pump them up)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/root/bray/s1_raw.wav', '-af', f"volume={-14.5 - float(q['input_i']):.2f}dB,alimiter=limit=.82:attack=2:release=80:level=0", '-ar', '48000', '/root/bray/scene1.wav'], check=True)
 # the cold open: the real game's own sound, cut off dead by the street
 c = []
 for f in ('o1.mov', 'o2.mov'):
@@ -71,8 +84,6 @@ for f in ('o1.mov', 'o2.mov'):
     c.append(x)
 c = np.concatenate(c)
 c *= db(-14.5) / np.sqrt((c ** 2).mean())
-c = np.tanh(c / .8) * .8
-x, _ = sf.read('/root/bray/scene1.wav')
-sf.write('/root/bray/scene1.wav', np.concatenate([c, x]), SR)
+sf.write('/root/bray/film/cold.wav', np.tanh(c / .8) * .8, SR, subtype='FLOAT')
 print('cold open', round(len(c) / SR, 2), 's')
-print('END', END, 'in', q['input_i'], q['input_tp'], q['input_lra'])
+save()
