@@ -8024,3 +8024,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 share issuance and short interest 04:37 (04:37 written): nothing deployed; funding of the stock rule checked
 - Bot slowdata: short the biggest issuers of new shares, long the shrinking ones: 0.20 (2010-19), -0.01 (2020 to 2026-03), worst drop 59%; on the 150 busiest names 0.30, then -0.13. With momentum 0.62 against 0.67 for momentum alone. Short interest: open files start 2022-09 and cover a third of our names, not testable.
 - Funding of the stock rule (own check): the test lets longs pay 7.6% and shorts receive 8.8% a year. If shorts received nothing it would fall to 0.30, but both sides trade on the same markets: no funding on either side gives 0.57, the same as the full assumption. Real figures of 86 stock markets by month, median: +12% in June, +6 to 8% August to November, +4.6% in December. Today's longs pay about 5.5%, today's shorts receive about 6.2% over the last 30 days: it cancels out.
+
+## 12-29 audit 04:49
+- audit.py: 0 high, 1 medium (unhedged_park switches cost more than they earned; review 12-30). No error in the last 300 events; 8 of 8 tracker runs fine. No 'stops waited' warning since the pair step went into the background at 01:07.
+- Fixed from the code review of the last 24 h: late candles were fetched again in every loop (now once a minute); at 04:37 stock splits in the lab accounts. No money was lost by either.

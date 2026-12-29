@@ -137,9 +137,10 @@ def step_all():
         now = int(time.time()) // step * step; K = [k for k in BOOKS if STEP.get(k, 3600) == step and (k in LIST) == listed and (S.get(k) or {}).get('last_t') != now]
         if not K or time.time() - now < 8: continue
         try: M = M or prices()
-        except Exception: return notes                  # no prices: nothing is decided or marked, the next try catches up
+        except Exception: _BG['t'] = time.time() + 20; return notes      # no prices: nothing is decided or marked, the next try (30 s later) catches up
         names = [n for n in COINS if any(n in BOOKS[k][3] for k in K)]; H = closes(now, names, step) if M else {}
-        if sum(now - step in h for h in H.values()) < .75 * len(names) and time.time() - now < step / 4: continue      # the last candles are not all out yet: try again
+        if sum(now - step in h for h in H.values()) < .75 * len(names) and time.time() - now < step / 4:      # the last candles are not all out yet: look again in a minute, not in every loop (audit 12-29: each look costs up to 16 calls of the shared limit)
+            _BG['t'] = time.time() + 50; continue
         for k in K: notes += run(S, k, now, M, H)
     if M is None: return notes
     json.dump(S, open(F + '.tmp', 'w')); os.replace(F + '.tmp', F); return notes      # whole file or nothing: the trader is often stopped mid-loop
