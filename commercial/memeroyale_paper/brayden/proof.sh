@@ -1,7 +1,7 @@
 #!/bin/bash
 # proof.sh N : after voices.py say -> choose takes, treat, time, stills, sound, picture of ONE scene -> /root/bray/film/proof<N>.mp4 (levelled like the episode). Run it with run_in_background.
 cd "$(dirname "$0")"; set -e; N=$1; F=/root/bray/film; export THR=4 MALLOC_ARENA_MAX=2; P=${PY:-python3}
-[ -n "$SKIPVOICE" ] || { $P voice.py score | tail -2; $P voice.py plan | tail -45; $P voice.py make | tail -2; $P words.py | grep -v "missed 0" || true; }
+[ -n "$SKIPVOICE" ] || { $P voice.py score | tail -2; $P voice.py plan ; $P voice.py make | tail -2; $P words.py | grep -v "missed 0" || true; }
 SC=$N python3 clock.py; python3 mix.py $N
 rm -f $F/s$N.mp4; ./render.sh "$N"
 o=$(ffmpeg -hide_banner -y -i $F/raw$N.wav -af loudnorm=I=-14.5:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | grep '"input_i"' | grep -o '[-0-9.]*')

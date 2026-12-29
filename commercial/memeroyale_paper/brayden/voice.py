@@ -88,6 +88,8 @@ LEVEL = dict(k02=-1.5, k07=-1.5, k10=-1, k20=1, k24=2.5, k26=2.5, k29=1, k30=-1.
 
 
 def moody():
+    for i in [i for i in MOODS if i not in lines.EVERY]:           # lines of older scripts
+        del MOODS[i]
     """The best mood take of every line in mood.MOODS: words right first, then the most of the mood."""
     S, out = json.load(open(pick.P)), {}
     for i, (m, *_) in MOODS.items():
@@ -112,7 +114,7 @@ def last(i):
 
 
 L_ = lines.EVERY
-pick.PICK, pick.CUT = {**PICKS, **moody(), **PICK}, {}
+pick.PICK, pick.CUT = {**{i: k for i, k in PICKS.items() if i in lines.EVERY}, **moody(), **PICK}, {}
 pick.LAST = {i: f',volume={g}dB,alimiter=limit=.95:attack=1:release=60:level=0' for i, g in LEVEL.items()} if CALM else {i: last(i) for i in MOODS}
 pick.FAST = dict(PEPE=1.05, CHILL=1.04, APU=1.08, BONK=1.05, BONKTV=1.05, BRAYDEN=1.05, NURSE=1.03, NURSETEL=1.03, DAD=1.03, MOM=1.04, MAN=1.05, WOMAN=1.05, GUY=1.05, BRO=1.05)
 pick.FX['NURSETEL'] = 'highpass=f=420,lowpass=f=3300,equalizer=f=1500:t=q:w=1:g=4'
