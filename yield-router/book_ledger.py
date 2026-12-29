@@ -137,7 +137,6 @@ def append(st):
     if _f((j('live/weather.json') or {}).get('val')): V['lab temperature markets'] = j('live/weather.json')['val']
     if _f((j('live/weather_patient.json') or {}).get('val')): V['lab temperature markets, patient'] = j('live/weather_patient.json')['val']
     if _f((j('live/weather_all.json') or {}).get('val')): V['lab temperature markets, all prices'] = j('live/weather_all.json')['val']
-    if _f((j('live/weather_busy.json') or {}).get('val')): V['lab temperature markets, busy'] = j('live/weather_busy.json')['val']
     for k in ('auto pairs', 'auto pairs, random twin', 'auto pairs, no loners', 'auto pairs, calm bigger'):
         if _f(((j('live/auto_pairs.json') or {}).get(k) or {}).get('val')): V[f'lab {k}'] = j('live/auto_pairs.json')[k]['val']
     t = st.get('last_t') or int(time.time()); rows = load()
