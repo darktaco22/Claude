@@ -1,36 +1,36 @@
 {
- "t": 1798573275,
+ "t": 1798574210,
  "market": {
   "BTC": {
-   "px": 47777.0,
-   "prev": 48532.0,
+   "px": 47837.0,
+   "prev": 48574.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1245,
+   "vs_support": 0.1259,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1524.3,
-   "prev": 1547.3,
-   "funding": 1.8
+   "px": 1531.64,
+   "prev": 1549.0,
+   "funding": 3.49
   },
   "SOL": {
-   "px": 58.7392,
-   "prev": 59.136,
+   "px": 58.9821,
+   "prev": 59.202,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.125,
+   "vs_support": 0.1296,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.969
+  "mvrv": 0.97
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.969 (BTC $47,777 vs realized $49,330)"
+   "MVRV 0.970 (BTC $47,837 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.74 vs support $52.21 (+12.5%)"
+   "SOL $58.98 vs support $52.21 (+13.0%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,777.00 vs support $42,489.00 (+12.4%)"
+   "BTC $47,837.00 vs support $42,489.00 (+12.6%)"
   ]
  },
  "news": {
@@ -63,27 +63,13 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery",
+   "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
    "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
    "google news: Move Long-Term Crypto Off the Exchange \u2013 but Test Your Recovery Phrase First"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798279170,
-   "mvrv": 0.987,
-   "btc": 48812.0,
-   "sol": 59.715,
-   "fund_btc": 9.03,
-   "fund_sol": -2.37,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798280156,
    "mvrv": 0.989,
@@ -4844,6 +4830,22 @@
    "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798574210,
+   "mvrv": 0.97,
+   "btc": 47837.0,
+   "sol": 58.9821,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
