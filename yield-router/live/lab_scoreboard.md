@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-29 12:08 UTC)
+# What $1,000 in each paper book is worth (12-29 13:04 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -106,3 +106,4 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | Paid to hold, whole markets: long the lowest funding, short the highest, no oil | 12-29 | trend book | 03-29 |
 | Temperature markets: tomorrow's steps bought at 85-97c at the real offer | 12-29 | cash | 02-27 |
 | Temperature markets, patient: a waiting bid one tick above the best, filled by real trades only | 12-29 | temperature markets | 02-27 |
+| Temperature markets, all prices: waiting bids 2c under a corrected last price, any step and side | 12-29 | temperature markets, patient | 02-27 |
