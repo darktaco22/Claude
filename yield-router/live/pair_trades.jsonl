@@ -5,3 +5,5 @@
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": -1, "opened": 1798517700, "hours": 3.5, "bp": 110.6}
 {"book": "auto pairs, calm bigger", "pair": "SP500/CRCL", "side": 1, "opened": 1798517700, "hours": 3.5, "bp": 113.8}
 {"book": "asia pairs", "pair": "KIOXIA/SNDK", "side": 1, "opened": 1798506000, "hours": 9.0, "bp": 149.3}
+{"book": "auto pairs, random twin", "pair": "XYZ100/DRAM", "side": 1, "opened": 1798503300, "hours": 12.0, "bp": 88.7}
+{"book": "auto pairs, random twin", "pair": "MSFT/ORCL", "side": 1, "opened": 1798515000, "hours": 8.75, "bp": 59.2}

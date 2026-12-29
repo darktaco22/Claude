@@ -8122,3 +8122,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Polymarket: weather newer +2.29% (t 8.9), one cent worse +1.27%, but -0.10% on the older rows; sport LOST -1.98%; politics, culture, economy, coins: nothing sure.
 - Paying the offer on the same rows: Kalshi sport +0.74%, weather +1.40%, all others about zero or below. Whoever waits earns what the hurried one pays.
 - Why it may be false: it assumes the first place in the queue; the Kalshi tape ends 2026-01-25; planned ends of games may be moved. Bot kmaker checks this on 2026-02 to 2026-12.
+
+## 12-29 temperature markets against weather forecasts (bot wxcast, queue 65) 12:19 (12:19 written): forecasts no; corrected price with a waiting bid goes live
+- Do Polymarket's temperature prices lag behind public forecasts (ECMWF 00Z, GFS 06Z of the day before, for US cities NBM; proven online before 12:00 UTC)? No. Squared error x1000 after 2026-08: price 100.2, forecast 115.5, mixture 100.5. Trading on the forecast alone -6.30% a trade (t -4.4). Six hours before the end the same.
+- Its best row used no forecast at all: buy any offer at least 2c under a corrected last price; reported +4.23% (t 3.6) on 3,335 events of the cities it could match.
+- Own check on ALL cities (verify/wxcal.py), paying the offer: +1.69% (t 1.6) on 5,801 events after 2026-08, +0.26% at the dearest fill of the hour, one cent worse -0.30%; own fit +2.21% (t 1.4) / +0.36%. So paying the offer does not hold up; not live.
+- The same correction with a WAITING bid (verify/wxcal2.py; fit 0.068 + 1.097 x logit, before 2026-08 only): before +6.81% (t 4.5), after +4.37% (t 3.5, 5,975 events), last 60 days +6.26% (t 3.8), one cent worse +1.57% / +1.34%, months after: +0.5 +1.0 +7.1 +5.9 +6.2. Only Yes +4.90%, only No +3.12%, without the 85-97c favourites +4.20%. Asked edge 1c / 3c / 5c: +2.02 / +4.38 / +4.85%. Without the correction (control) +0.19%.
+- Fills stand 3 to 4 cents under the last price: this is pay for waiting in wide markets, so everything hangs on the place in the queue. Live as 'temperature markets, all prices', filled only by real trades.
