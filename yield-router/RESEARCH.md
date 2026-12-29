@@ -8004,3 +8004,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   momentum 0.90 / 0.50 / 0.57; residual momentum 0.78 / 0.53 / 0.53; 52-week high 0.58 / 0.51 / 0.24; same calendar month 0.90 / 0.58 / 0.29; low risk, lottery effect, group reversal, high volume: zero or losing.
 - Momentum with the three that pass: 0.58 in the hold-out (momentum alone 0.57), worst drop in the old years 47% instead of 49%. Residual momentum is the same bet (link 0.89). Only the same-month rule is independent (0.12 to 0.23), too weak on newer years (75% chance above zero).
 - xyz:VIX is delisted on Hyperliquid: queue 40 (volatility income) closed.
+
+## 12-29 a third source for the all in one 03:04 (03:04 written): the stock rule earns when the others do not
+- verify/joint3.py, trend (coins) + pairs (US stocks, 2.5 bp) + stock momentum with the crash brake, same days 2020-07 to 2026-03. $ a day per $1,000 / worst drop / return per risk, then 2023-26:
+  trend 1: +0.51 / -24% / 0.86; +0.38 / 0.65. Trend 1 + pairs half: +0.75 / -30% / 1.15; +0.36 / 0.56. With momentum at half +0.90 / -35% / 1.27; +0.55 / 0.81. With momentum at full +1.05 / -42% / 1.22; +0.75 / 0.90.
+  Trend 1 + momentum 1 without pairs: +0.81 / -33% / 0.99; +0.76 / 0.97. All three at full: +1.29 / -52% / 1.32.
+- Links with trend -0.01, with pairs -0.03; by month -0.12 and -0.20. The chance that half momentum really raises the return per risk is 79%, not more: six years are short.
+- Every mix over $1 a day fell more than 25% at some point, so the 25% stop would have closed it once in these years. Full momentum size taken on purpose (owner: calculated risk); the careful version runs beside it.
