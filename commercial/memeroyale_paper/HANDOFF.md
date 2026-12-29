@@ -46,3 +46,4 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
 - **The user on Scene 1 (2026-12-29): "Just work on their animations"**: hands up and down as they talk, little jumps and wiggles when upset, comedic pauses, emotions, camera shots like the Amazon clip; "separate cut outs of a side
   and back profile depending on the direction they are facing"; use the camera more. Done in the pipeline above. Next scenes use the same engine.
 - **The user (2026-12-29): Apple, Google and Solana sets must resemble the real headquarters.** Photos researched, features and links in `brayden/PLACES.md`.
+- **Scene 1 with the acting pass sent 2026-12-29** (1:34, `/root/bray/scene1_act.mp4`, new ending: they all walk out, Pepe last). Waiting for: is the acting right, and the go for scenes 2-9.
