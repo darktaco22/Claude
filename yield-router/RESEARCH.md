@@ -8032,3 +8032,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 sizing the all in one 05:04 (05:04 written): fixed sizes stay
 - Own test (verify/mixsize.py) on trend 1 + pairs half + stock rule 1, 2020-07 to 2026-03, compared at the same yearly swing (31%). $ a day per $1,000 / worst drop / return per risk: fixed +1.05 / -42% / 1.22; sized by its own last 60 days +1.05 / -40% / 1.22 (30 days 1.15, 120 days 1.20); each part by its own swing +1.06 / -42% / 1.23; half size after a 15% loss until half of it is made good +0.98 / -39% / 1.14, and 0.54 instead of 0.90 in 2023-26.
 - Cutting size after losses costs the recovery; the parts already size themselves. The way to a smaller drop is another independent source, not a sizing rule.
+
+## 12-29 insiders' own trades 05:51 (05:51 written): no edge, nothing deployed
+- Bot insider, SEC Form 4 since 2006, counted from the day after publication, 60 volatile names, 3 bp. Return per risk 2006-16 / 2017 to 2026-03: three or more insiders buying within 30 days 0.39 / 0.03; one buy over $100,000 -0.12 / -0.14; unusual selling 0.15 / -0.33; net buyers against net sellers -0.04 / -0.78. The 150 busiest names fail too (best 0.36 / 0.18).
+- Why: insiders sell winners and buy losers, so these books bet against momentum (links -0.3 to -0.5). Turning them round is no fix either.

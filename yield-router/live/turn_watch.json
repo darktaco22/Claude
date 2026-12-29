@@ -1,116 +1,26 @@
 {
- "t": 1798520351,
+ "t": 1798523159,
  "market": {
-  "BTC": {
-   "px": 49196.8,
-   "prev": 48327.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.1579,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1581.3,
-   "prev": 1557.9,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 60.2054,
-   "prev": 59.212,
-   "funding": 6.17,
-   "support": 52.214,
-   "vs_support": 0.1531,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28",
-  "mvrv": 0.997
+  "realized_date": "2026-12-28"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.997 (BTC $49,197 vs realized $49,330)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +6.2%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $60.21 vs support $52.21 (+15.3%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $49,196.80 vs support $42,489.00 (+15.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Bitcoin pullback reflects capitulation, not a bottom signal: VanEck's Sigel"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798225998,
-   "mvrv": 0.998,
-   "btc": 49349.0,
-   "sol": 60.855,
-   "fund_btc": 10.95,
-   "fund_sol": -6.28,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798226952,
-   "mvrv": 0.999,
-   "btc": 49393.0,
-   "sol": 60.9306,
-   "fund_btc": 10.95,
-   "fund_sol": -3.62,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798227881,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798228866,
    "mvrv": 1.0,
@@ -4779,6 +4689,41 @@
    "news": {
     "Capitulation": 1
    }
+  },
+  {
+   "t": 1798521275,
+   "mvrv": 0.997,
+   "btc": 49167.0,
+   "sol": 60.19,
+   "fund_btc": 10.95,
+   "fund_sol": 1.53,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {}
+  },
+  {
+   "t": 1798522236,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {}
+  },
+  {
+   "t": 1798523159,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {}
   }
  ]
 }
