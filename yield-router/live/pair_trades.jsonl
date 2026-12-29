@@ -26,3 +26,4 @@
 {"book": "auto pairs, random twin", "pair": "SMSN/NBIS", "side": 1, "opened": 1798555500, "hours": 1.0, "bp": 142.6}
 {"book": "auto pairs, random twin", "pair": "DRAM/CRCL", "side": 1, "opened": 1798556400, "hours": 1.5, "bp": 137.1}
 {"book": "auto pairs, random twin", "pair": "NVDA/MRVL", "side": -1, "opened": 1798554600, "hours": 3.0, "bp": 97.6}
+{"book": "auto pairs, random twin", "pair": "AMD/MRVL", "side": -1, "opened": 1798555500, "hours": 3.75, "bp": 56.1}

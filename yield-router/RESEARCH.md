@@ -8195,3 +8195,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 do the other live rules rest on a list with later knowledge? 18:04 (18:04 written): no, one is slightly flattered
 - After the temperature error I went through the lists behind every part of the all-in-one mix. Stock momentum: 60 names from the list of the month before, delisted ones in. Pairs: names picked weekly from what traded before; old years with delisted stocks. Crowd rule: the 100 most traded perps of the day before, dead coins in. Slow market trend: 13 fixed whole markets.
 - Coin trend: the 24 live names were picked in 2026, so their past is flattered. The clean list (30 most traded at each moment, dead coins in; bots/trend) gives +$0.72 a day per $1,000 in 2020-24 (24 names: 0.61) and +$0.44 in 2025-26 (24 names: 0.59), worst drops 15% and 13%. So the trend rule stands on a clean list too; plan with about $0.45 a day, not 0.60.
+
+## 12-29 waiting bids on Kalshi favourites, all samples read 19:01 (19:01 written; bot kmaker, last samples loaded and read by me): no, idea closed
+- Weather 1 day, second sample (declared before reading, stopped by the clock limit 19:00 with 148 days): +1.14% an event (t 2.1, 1,679 events), last 60 days -0.94%, August to November falling. Both samples together (235 days, 2,503 events): +1.34% (t 2.9), last 60 days +0.45%, about $3.30 a day per $1,000 with a worst drop of $597. Mark (+1.5%, t above 3, last 60 days up) missed on every count but one.
+- Sport 7 days (320 days, all of it): +0.75% (t 0.3, 202 events), last 60 days -5.3%, $0.04 a day. Sport 1 day: +1.98% (t 1.6), see above.
+- Why old numbers were better: first place in the queue still shows +2.05% (t 4.6), but bids that never got filled would have won 97.5% (+3.1%), filled ones less: whoever waits gets the worse half. Paying the offer +0.02%.
+- Six variants. Nothing deployed. kalshi_patient.py stays in the bot's folder.
