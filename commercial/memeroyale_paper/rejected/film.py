@@ -315,6 +315,7 @@ def s3():
         s.at(t0 + 1.42, f'ball{i}', hide=0, x=-1.6 + i * .3, y=-2.6)
         s.go(t0 + 1.42, f'ball{i}', .5, dx=(i - 4) * .5, dy=1.4 + (i % 3) * .5, hop=0, rock=0)
         s.go(t0 + 1.92, f'ball{i}', .4, dx=(i - 4) * .2, dy=-2.6, hop=0, rock=0)
+        s.at(t0 + 2.36, f'ball{i}', hide=1)
     s.go(t0 + 1.42, 'BONK', .5, dy=.5, hop=.3, rock=8, step=1)
     # Pepe, on one leg and a crutch
     s.at(t0 + 2.85, 'PEPE', x=-5.7, y=2.5, z=2.2, scale=.62, mood='shock', dir=0, stare=1)

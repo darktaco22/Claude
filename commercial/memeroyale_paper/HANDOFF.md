@@ -15,5 +15,13 @@ and as the last hope Solana HQ with Toly, who is far too clever for them. Sweari
 Agreed with the user: Sundar has a clear Indian accent, played straight. The callers are Stanford bros and the joke is that Google knows every search: no "Indians are scammers" joke.
 - `rejected/script.py` lines, acting, stage business. `voices.py` takes (qtts venv, float32, run again on exit 3) -> `pick.py score|plan|make` -> `radio.py OUT.wav` (radio play + `/root/rej/time.json`, the film's clock).
 - Order: voices and radio play first, the user listens, then puppets and sets.
-- Voices, second style (the user: the first "still feels a bit anime styled"): `plain.py` (flat, everyday, no acting), `refs.py` (one invented reference voice a character, VoiceDesign) -> `locked.py`
-  (every line in that voice, Qwen3-TTS 0.6B Base in `/root/qtts/base`) -> `/root/rej/vq3`; `sample.py` = A plain / B sped up 9 %. Waiting for the user's choice, then all 110 lines and `radio.py` again (it still reads `/root/rej/vo`; the new ones go to `vo3`).
+- Voices, second style (the user: the first "still feels a bit anime styled"): `plain.py` (flat, no acting), `refs.py` (one invented reference voice a character) -> `locked.py` (every line in that voice,
+  Qwen3-TTS 0.6B Base in `/root/qtts/base`) -> `/root/rej/vq3` -> `pick.py score|make` -> `/root/rej/vo3`. The user picked **Toly 2** (`TOLY_0`) and **Sundar A** (`sundar.py`: Kokoro hm_omega with English
+  phonemes turned into Indian English; the engine's 4.8 kHz whistle is notched out, an r before a consonant is dropped, "a.m." is "A M"). Memes play 9 % fast (`FAST` in pick.py), CEOs at normal speed.
+
+### Picture (2026-12-29): the user asked to understand that show's animation style first -> `rejected/STYLE.md` (sources and our rules). Read it before touching a shot.
+- `cut.py` engine: flat sheets with emission only, no lamps, a hard shadow card under each sheet; class `Doll` (mouth, lid, brow and pose swaps). `cast.py`: everybody. `sets.py`: all places, 40 units apart in a scene.
+- `stage.py`: runs a scene from states over time: `at` (pop to a state), `go` (rocking walk, or a slide), `cut` (camera), `line` (mouth from the sound, blink before speaking). 12 drawings a second, equal drawings rendered once.
+- `film.py -- <scene 1-8> OUT ["T('a01',.5);B('YANK')"]`: every shot; with times it makes stills. Everything hangs on `/root/rej/time.json`, written by `radio.py OUT.wav`: change a voice or a pause, run radio.py, then render again.
+- `render.sh`: all parts to `/root/rej/film/s<scene>_<part>.mkv`, about 2 s a drawing at 1080p; exit 3 = run again; delete a part to redo it. `join.sh` puts picture and sound together.
+- The show's 5 minutes minimum is the user's rule: 5:06 now. No characters, town, logo or voices of the other show; company names on handmade signs.
