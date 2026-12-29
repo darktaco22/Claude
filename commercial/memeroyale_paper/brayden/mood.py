@@ -105,7 +105,7 @@ if __name__ == '__main__':
             q = key(i)
             if q not in P:
                 w, mood = q.split('-')
-                a = m.create_voice_clone_prompt(ref_audio=f'{R0}{q}_{BEST[q]}.wav', ref_text=TEXT[mood])[0]
+                a = m.create_voice_clone_prompt(ref_audio=f'{R0}{q}_{BEST[q]}.wav', ref_text=TEXT[mood].replace(' Not in my whole life.', '') if q == 'TERNUS-LOW' else TEXT[mood])[0]          # his recording stops before the last sentence: the clone would say it
                 b = m.create_voice_clone_prompt(ref_audio=f'{R0}{w}_{CALM.get(w, 0)}.wav', ref_text=CR[w])[0]
                 a.ref_spk_embedding = MIX * b.ref_spk_embedding + (1 - MIX) * a.ref_spk_embedding
                 P[q] = a
