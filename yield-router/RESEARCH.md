@@ -8212,3 +8212,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The cloud machine was replaced at about 21:30. Kept: everything pushed by 21:04. The trader was restarted at 21:35 from its own backup (short-term state of 20:42, other accounts of 21:04); its steps between then and 21:35 are missing.
 - Lost with the old machine: the research workspace outside the repository (shared brief, question queue, backtest scripts and data, the false-link test setup) and the two running tests, Hyperliquid accounts (75) and regional price gaps (78), both without a result. Paths starting with scratchpad/ in this file point to files that no longer exist; the results written here stand.
 - Runners since 09:38: 58 distinct missed, 0 with a topic, no shared theme among the newest. Short-term trader: no trade closed in the backup since 09:33.
+
+## 12-29 option prices as a size switch for the trend book 22:12 (22:12 written; question 80, by me): no
+- Deribit's volatility index (BTC and ETH averaged) against trend_book.target on the 24 coins, Hyperliquid daily closes, 0.095% on what is traded, funding left out. Three switches (size x1.3 / x0.7), both signs, plan written first; design 2023-03 to 2024-12, kept days 2025-01 to 2026-12-28.
+- Return per risk in the design: base 0.60; options cheap against the real swing 0.50 / 0.60; low level 0.65 / 0.48; falling over 7 days 0.44 / 0.58 (bigger / smaller when true). Best gain 0.04, the mark was 0.15.
+- Picked one (bigger when options are cheaper than their yearly median) on the kept days: 1.53 against 1.36, worst drop -15% against -13%, 14 of 24 months better. Gain too small in the design: not used.
+- The base numbers flatter the book (coins of today, no funding); only the difference counts here.
