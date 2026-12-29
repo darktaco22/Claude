@@ -37,7 +37,11 @@ def mark(B, M, now):
     hours = min(24, (now - B['last_t']) // 3600) if B['last_t'] else 0
     for n, p in B['pos'].items():                            # a coin missing from the feed keeps its last price until it is back
         if n not in M: continue
-        px, f = M[n][:2]; fund = -p['units'] * px * f * hours
+        px, f = M[n][:2]; r = px / p['px']
+        if n.startswith('xyz:') and not 0.6 < r < 1.6:                      # a stock split is not a gain or loss (same rule as the pair books)
+            k = next((q for z in (2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 50, 100) for q in (z, 1 / z) if abs(r * q - 1) < 0.05), None)
+            if k: p['units'] *= k; p['px'] /= k
+        fund = -p['units'] * px * f * hours
         B['val'] += p['units'] * (px - p['px']) + fund; B['funding'] += fund; p['px'] = px
     B['last_t'] = now
 

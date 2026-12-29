@@ -26,7 +26,7 @@ def series(file, candles):
         if i:
             r = s[ds[i]] / s[ds[i - 1]]
             v = [candles[u][1] for u in ds[max(0, i - 20):i] if u in candles]; rush = ds[i] in candles and len(v) >= 5 and candles[ds[i]][1] > 3 * statistics.median(v)
-            if ds[i] > last and not 0.55 < r < 1.8 and not rush: f *= next((q for k in SPLITS for q in (k, 1 / k) if abs(r / q - 1) < 0.07), 1.0)
+            if ds[i] > last and not 0.55 < r < 1.8 and not rush: f *= min((q for k in SPLITS for q in (k, 1 / k) if abs(r / q - 1) < (0.07 if k == 2 else 0.15)), key=lambda q: abs(math.log(r / q)), default=1.0)      # TSLA 5:1 came with +12%
     return out
 
 
