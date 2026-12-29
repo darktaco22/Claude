@@ -136,6 +136,8 @@ def state(t):
         n_ = int((t - c[0]) * 8)
         P['DIANE'] = dict(m=talk.get('DIANE', ('shut', 0))[0], look=(.07, -.03), turn=.7, blink=blink('DIANE', t), nod=talk.get('DIANE', (0, 0))[1])
         P['BONK'] = dict(m=talk.get('BONK', ('sad', 0))[0], look=(-.06, .03) if t > A('n02') else (0, 0), turn=-.6 if t > A('n02') else 0, blink=blink('BONK', t), cry=n_ % 9, nod=talk.get('BONK', (0, 0))[1])
+        d = t - A('n01') - J['phone']                            # the phone drops in on "Meme Royale"
+        P['phone'] = None if d < 0 else round(4.4 * (1 - min(1, d / .25)) ** 2, 3)
         P['money'] = 184200 + int((t - c[0]) * 6) * 1370
     elif c[1] in ('office', 'sign'):
         for q, x in POS.items():
@@ -177,8 +179,8 @@ def layers(s):
     if w == 'street':
         return [(('street', cam), 0)]
     if w == 'news':
-        return [(('newsback', cam), 0)] + [((q, cam, 'news', tuple(sorted(P[q].items()))), P[q]['m'] not in ('shut', 'sad')) for q in ('DIANE', 'BONK')] + [(('newsfront', cam, P['money']), 0)]
-    return [(('office', cam, P['count'], P['door'], P['tv']), 0)] + [((q, cam, 'office', tuple(sorted(P[q].items()))), P[q]['m'] not in ('shut', 'sad')) for q in FN if q in P]
+        return [(('newsback', cam), 0)] + ([(('phone', cam), 0)] if P['phone'] is not None else []) + [((q, cam, 'news', tuple(sorted(P[q].items()))), P[q]['m'] not in ('shut', 'sad')) for q in ('DIANE', 'BONK')] + [(('newsfront', cam, P['money']), 0)]
+    return [(('office', 'game', cam, P['count'], P['door'], P['tv']), 0)] + [((q, cam, 'office', tuple(sorted(P[q].items()))), P[q]['m'] not in ('shut', 'sad')) for q in FN if q in P]
 
 
 name = lambda k: hashlib.md5(repr(k).encode()).hexdigest()[:16]
@@ -195,7 +197,9 @@ def build(k):
     if k[0] == 'street':
         X.street()
     elif k[0] == 'office':
-        X.office(k[2], k[3], 1 if k[4] else None)
+        X.office(k[3], k[4], 1 if k[5] else None)
+    elif k[0] == 'phone':
+        X.phone()
     elif k[0] in ('newsback', 'newsfront'):
         X.news()
         if k[0] == 'newsfront':
@@ -222,7 +226,7 @@ def build(k):
             x, y = a.pop('x'), a.pop('y')
             fn(f, x, y, **a)
             b = (x - 2.1, y - .4, x + 2.1, y + 4.2)
-    return k[1], b
+    return next(q for q in k if isinstance(q, tuple)), b
 
 
 if __name__ == '__main__':
@@ -238,11 +242,19 @@ if __name__ == '__main__':
     for t in ts:
         s = state(t)
         fr = []
+        px = lambda v: round(v / s[1][2] * r.resolution_x)
+        rect = lambda q, c, up: [round((v - c[i % 2]) * (1, -1)[i % 2] / c[2] * r.resolution_x + (r.resolution_x, r.resolution_y)[i % 2] / 2 - (px(up) if i % 2 else 0)) for i, v in enumerate(q)]
         for k, talk in layers(s):
             n = name(k)
             want.setdefault(n, k)
             h = hash((int(t * 12), k[0])) if talk else 4          # a cut-out that is touched moves a hair
+            if k[0] == 'phone':
+                fr.append((n, 0, -px(s[2]['phone'])))
+                fr.append(('phone.mp4', *rect(X.PHONE, s[1], s[2]['phone']), int((t - A('n01') - J['phone']) * FPS)))
+                continue
             fr.append((n, h % 3 - 1, h // 3 % 3 - 1))
+            if k[0] == 'office' and s[1][2] > 5:
+                fr.append(('monitor.mp4', *rect(X.MONITOR, s[1], 0), int(t * FPS)))
         frames.append((t, round(s[3] / s[1][2] * r.resolution_x), fr))
     i, n = map(int, os.environ.get('PART', '0/1').split('/'))
     if i == 0:

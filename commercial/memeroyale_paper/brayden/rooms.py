@@ -105,14 +105,12 @@ def office(count='3', door=0.0, tv=None):
     B(j, -3.0, -1.9, -1.9, -1.0, '9aa0a4')
     for i in range(3):
         B(j, -2.95, -1.86 + i * .29, -1.95, -1.61 + i * .29, 'aeb4b8', .006)
-    screen(j, -4.2, -.45, 1.35, .95, '1d2a3a')
-    for i in range(6):
+    screen(j, -4.2, -.45, 1.35, .95, '1d2a3a' if tv is None else 'd8322c')
+    if tv is not None:
+        T(j, 'NEWS', -3.52, .03, .32, 'ffffff')
+    for i in range(6 if tv is None else 0):
         B(j, -4.05, .32 - i * .10, -4.05 + (.6, .9, .4, .75, .5, .3)[i], .36 - i * .10, ('6ad08a', 'e0e0e0')[i % 2], 0)
-    screen(j, -.95, -.45, 1.35, .95, '5a3aa0' if tv is None else 'd8322c')
-    if tv is None:
-        T(j, 'GAME OVER', -.27, .03, .22, 'f6cf3c')
-    else:
-        T(j, 'NEWS', -.27, .03, .32, 'ffffff')
+    screen(j, -.95, -.45, 1.35, .95, '24303a')                                                    # the real game runs here: comp.py lays the footage in
     for x, c in ((-2.55, 'd8322c'), (-2.36, '3a78c8'), (-1.35, '4aa850')):                          # cans
         B(j, x, -.72, x + .15, -.42, c, .008, .03)
         P(j, ell(x + .075, -.42, .075, .02), 'd0d4d8', .004)
@@ -230,4 +228,21 @@ def street():
         P(q, ell(x, .36, .20, .20), 'a8acb0', .006)
     B(q, 1.9, .72, 2.18, .90, 'f4e8a0', .006)
     B(q, .30, 1.26, .62, 1.50, 'f0a030', .006)
+    return j
+
+
+MONITOR = (-.89, -.39, .34, .44)                                 # world rectangles the real game is laid into
+PHONE = (-1.02, -.02, .58, 2.82)
+
+
+def phone():
+    """A paper phone that drops into the news picture; the game on it is the real one."""
+    x0, y0, x1, y1 = PHONE
+    j = joint(None, (0, 0, 0))
+    B(j, x0 - .13, y0 - .30, x1 + .13, y1 + .22, '2a2c36', .030, .16)
+    B(j, x0 - .02, y0 - .02, x1 + .02, y1 + .02, '101218', .006)
+    B(j, (x0 + x1) / 2 - .16, y1 + .09, (x0 + x1) / 2 + .16, y1 + .13, '5a5e6a', .004)
+    P(j, ell((x0 + x1) / 2, y0 - .16, .08, .08), '5a5e6a', .006)
+    for y in (1.9, 1.5):
+        B(j, x1 + .11, y, x1 + .17, y + .28, '3a3c48', .006)
     return j

@@ -33,6 +33,9 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
 - **The user on the look (2026-12-29): "Everything needs to look like it was cut out of construction paper", characters and settings.** `brayden/look.py` `P()`: every piece is snipped (short straight cuts, `snip`),
   has a tight shadow, a light cut edge and strong paper fibre; `T()` glues every letter on separately, a little crooked; `torn()` tears a sheet so the white core shows; tape on posters. Walls and floors in `rooms.py`
   are separate sheets and tiles. No black outlines, no printed-looking type, no flat digital shapes anywhere.
+- **The user (2026-12-29): "You can use real meme royale gameplay in it. So the game is realistic but everything else needs to be South Park styled."** Whenever the game is seen (monitor, phones, news, cold open) it is real
+  footage: `comp.py` lays it into paper screens (`rooms.MONITOR`, `rooms.PHONE`). Clips in `/root/bray/game`, cut from `output/meme-royale-seeker-blender.mp4` (wide, cinematic: 4.0-6.05 God Candle, 15.0-16.9 victory) and
+  `output/meme-royale-noob-vs-pro.mp4` / `meme-royale-tip2-splash.mp4` (phone layout with the real HUD, 2.4-8.6 and 12.7-19; the two captions are taken out with `delogo=x=420:y=90:w=250:h=130,delogo=x=670:y=510:w=310:h=120`).
 - Learned from three recordings the user sent: dialogue shots hold 7-19 s (fast cuts only in a montage), bodies almost still, a hand glides 3-4 frames and stays, mouths change every second frame, listeners only move their eyes,
   walking is a stiff rock. Each scene is ONE insane idea said with total seriousness that gets worse, in long natural runs of speech, not a string of one-liners.
 - Scene 1 as a moving, voiced test: `lines.py` (script and pauses) -> `say.py 0,1` (qtts venv) + `voice.py diane|score|plan|make` -> `mix.py` (clock `/root/bray/time.json` + `/root/bray/scene1.wav`)
