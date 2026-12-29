@@ -393,6 +393,26 @@ def pose(p, t, eye_on, place=None):
     return q
 
 
+def elbowroom(P, who):
+    """Shoulder to shoulder nobody waves a hand into the neighbour's face: that forearm stays low. P: name -> pose, who: name -> puppet kind."""
+    for c, p in P.items():
+        if p['view'] != 'front' or p.get('hold'):
+            continue
+        g, arms = who[c] in GROWN, list(p['arms'])
+        for i, s in ((0, -1), (3, 1)):
+            for d, o in P.items():
+                dx = (o['x'] - p['x']) * s
+                if d == c or (who[d] in GROWN) != g or not 0 < dx < (1.35 if g else 1.45) * p['k'] + 1.02 * o['k'] or abs(o['y'] - p['y']) > 1.0 or arms[i + 1] < 74:
+                    continue
+                arms[i:i + 3] = min(arms[i], 26), 70, 14
+                if p.get('hands'):
+                    h = list(p['hands'])
+                    h[i > 0] = h[i > 0] and 'flat'
+                    p['hands'] = tuple(h)
+        p['arms'] = np.array(arms)
+    return P
+
+
 def lay(who, q, base=None):
     """The parts of one puppet, from the bottom up: (name, window, 2x3 matrix into the world). q['hold'] = (side -1/1, prop, turn with the arm 0/1, size)."""
     g = int(who in GROWN)

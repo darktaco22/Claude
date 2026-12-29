@@ -43,6 +43,7 @@ def frame(t):
     for c, p in CAST.items():
         if p.get('on', t) and c not in s['hide'] and (s['only'] is None or c in s['only'] or c == s['front']):
             q[c] = pose(p, t, talk if talk != c else other(t, c), place)
+    act.elbowroom(q, {c: CAST[c].who for c in q})
     o = SETS[s['room']](t, q, s)
     x0, y0, x1, y1 = PARTS[o[0][1]]['win']                       # never past the edge of the set
     w = min(cam[2], x1 - x0 - .04, (y1 - y0 - .04) * 16 / 9)

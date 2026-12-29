@@ -1436,11 +1436,15 @@ def dress(space):
     for n, f in DRESS.items():
         s = space.get(n)
         if callable(s) and getattr(s, '__module__', '') == space['__name__'] and not hasattr(s, 'bare'):
-            def g(*a, s=s, f=f, **k):
-                b = inspect.signature(s).bind(*a, **k)
-                b.apply_defaults()
-                j = s(*a, **k)
-                f(j, **b.arguments)
-                return j
+            def wrap(s_, f_):                                    # a set may have arguments called s or f itself
+                def g(*a, **k):
+                    b = inspect.signature(s_).bind(*a, **k)
+                    b.apply_defaults()
+                    j = s_(*a, **k)
+                    f_(j, **b.arguments)
+                    return j
+                return g
+
+            g = wrap(s, f)
             g.bare, g.__module__, g.__name__ = s, space['__name__'], n
             space[n] = g

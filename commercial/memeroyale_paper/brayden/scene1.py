@@ -257,6 +257,7 @@ def frame(t):
         p = CAST[c]
         if p.get('on', t):
             q[c] = pose(p, t, who if who != c else (last_other(t, c)))
+    act.elbowroom(q, {c: c for c in q})
     if s[1] == 'low':
         p = q['BONK']
         p.update(x=.35 + (p['x'] - 3.7) * 2.5, y=-5.35, k=2.42, view='front')
