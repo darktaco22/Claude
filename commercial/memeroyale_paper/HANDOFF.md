@@ -42,3 +42,4 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
   -> `play.py -- LAYERDIR` (Blender; `PART=i/n`, `PYTHONHASHSEED=0`) -> `comp.py LAYERDIR OUT.mp4 WAV`. Rooms and every drawing of a character are rendered once as transparent layers and put together afterwards.
   `play.py -- DIR "A('a05',.6);IN+.3"` + `comp.py DIR stills OUTDIR` for stills.
 - Reusable from `rejected/`: voices (Toly 2, Sundar A), `radio.py`, `pick.py`.
+- **Scene 1 delivered 2026-12-29 (1:07, `/root/bray/scene1.mp4`), waiting for the user's verdict on writing and look.** Then rework scenes 2-8 of `SCRIPT.md` by the same rules before building them. `brayden/render.sh OUT.mp4` does everything after `mix.py`.
