@@ -59,3 +59,6 @@ Vocal range (2026-12-29, user: "Need more vocal range too. Like when he says 'no
 match is kept (`choose`), `say TAKES` records the 75 lines in `MOODS` as takes 5 and up (sound of the mood recording, identity of the calm one). `MOODS` = mood, dB against normal talk, push 0-1 (rasp, bite, walls). Calm lines are frozen in `picks.json`. `voice.py plan|make` does the rest;
 `act.py` reads the same table: from +5 dB the head and fists shake and the mouth stays huge, from -2 dB down the body goes small. Then `post.sh` and `render.sh`. Chill Guy, Cook, the nurse, Brayden and Sundar stay flat on purpose.
 Order on this machine: the voice model alone or beside at most two Blenders, in bfloat16 (float32 was killed for memory three times). `/root/bray/film` is a link to `/dev/shm/film`.
+
+**Full episode "SAVE BRAYDEN" (2026-12-29, 10:55, 1080p24, all nine scenes with elbows, detail pass and vocal range).** Rendered; final checks and delivery as `Save_Brayden_1080p.mp4` and `Save_Brayden_phone.mp4` (720p); the masters are in `/dev/shm/film` and vanish with a VM restart: then `post.sh`, `render.sh "1 2 3 4 5 6 7 8 9"`, `join.sh`.
+Waiting for the user's notes. To change one shot: edit `scene<n>.py`, delete `/root/bray/film/s<n>.mp4`, `render.sh "<n>"`, `join.sh`. Idea told to the user: publish it only after the app stores have approved the game.
