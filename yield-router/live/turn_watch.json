@@ -1,63 +1,22 @@
 {
- "t": 1798571413,
+ "t": 1798572336,
  "market": {
-  "BTC": {
-   "px": 47905.0,
-   "prev": 48465.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.1275,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1531.0,
-   "prev": 1541.1,
-   "funding": 2.84
-  },
-  "SOL": {
-   "px": 59.058,
-   "prev": 59.014,
-   "funding": 10.95,
-   "support": 52.214,
-   "vs_support": 0.1311,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28",
-  "mvrv": 0.971
+  "realized_date": "2026-12-28"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.971 (BTC $47,905 vs realized $49,330)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.06 vs support $52.21 (+13.1%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $47,905.00 vs support $42,489.00 (+12.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck\u2019s Matthew Sigel"
+   "google news: Bitcoin Capitulation Paid Off After 6 Months, Not 3: VanEck"
   ],
   "Dip buying": [
    "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
@@ -71,21 +30,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798277310,
-   "mvrv": 0.993,
-   "btc": 49090.0,
-   "sol": 60.045,
-   "fund_btc": 10.95,
-   "fund_sol": 0.4,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798278241,
    "mvrv": 0.991,
@@ -4841,6 +4785,21 @@
    "on": [
     "BTC under its realized price (MVRV < 1)"
    ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798572336,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
    "news": {
     "Capitulation": 1,
     "Dip buying": 1,
