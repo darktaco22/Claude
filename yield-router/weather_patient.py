@@ -6,10 +6,13 @@ joins the best bid and counts only trades below its price. Found after a look at
 
 'temperature markets, all prices' (12-29): the same waiting bid on ANY step and side at 5 to 95c, as long as the bid stays 2c under the corrected price 1/(1+exp(-(0.068+1.097*logit(last)))), fitted on
 events before 2026-08 (own check verify/wxcal2.py after a lead of bots/wxcast). After 2026-08, 5,975 events: +4.37% a trade (t 3.5), last 60 days +6.26% (t 3.8), one cent worse +1.57% / +1.34%; without the
-correction +0.19%. Complete trades with sizes on 71 random days (verify/feedbase.py): 'patient' +1.73% a trade (t 3.7), but -1.2% in 2026-11 to 12. $5 a step, up to 4 random steps an event. When the first seller comes while the best bid stands over the limit, the step is dropped, as in the test. Same judgement."""
+correction +0.19%. $5 a step, up to 4 random steps an event. When the first seller comes while the best bid stands over the limit, the step is dropped, as in the test. Same judgement.
+
+STOPPED 12-29 17:50: 'patient' (STOP): the old trades missed every step that ended above $20,000 of volume. On all steps of 268 days +0.24% a trade (t 1.1), last in line +0.10%. No new bids; open steps are paid out.
+'all prices' stays an unproven test: on the same complete data +1.78% since 2026-08 (t 1.4), last in line +0.33%; its correction was fitted on the faulty table, too."""
 import json, math, os, random, threading, time
 import weather_book as W
-BOOKS = {'temperature markets, patient': 'weather_patient', 'temperature markets, all prices': 'weather_all'}; FIRST, SECOND = BOOKS
+BOOKS = {'temperature markets, patient': 'weather_patient', 'temperature markets, all prices': 'weather_all'}; FIRST, SECOND = BOOKS; STOP = (FIRST,)
 D = 'https://data-api.polymarket.com/v2/trades'; LOW, HOURS, POLL = 0.80, 12, 300; A, S_, EDGE, STEP = 0.068, 1.097, 0.02, 5.0; _T = {k: dict(th=None, notes=[], tried=0) for k in BOOKS}
 
 
@@ -106,7 +109,8 @@ def step(name, now):
     if hourly and (B['pos'] or B['all']):
         d = W.settle(B, now, path(name)[:-5] + '_log.jsonl')
         if d: notes.append(f"[{name}] {d} settled, account ${B['val']:,.2f}")
-    if 12 <= now % 86400 / 3600 < 14 and B['last_day'] != now // 86400: notes.append(enter(name, B, now)); B['poll'] = 0
+    if name in STOP: B['bids'] = []
+    elif 12 <= now % 86400 / 3600 < 14 and B['last_day'] != now // 86400: notes.append(enter(name, B, now)); B['poll'] = 0
     if B['bids']: poll(B, int(time.time()) if B.get('poll') else now)
     B['val'] = W.CAP + B['real'] + sum(p['now'] - p['cost'] for p in B['pos'])
     if hourly: B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]
@@ -120,7 +124,7 @@ def tick():
         n, T['notes'] = T['notes'], []; out += n
         if time.time() - T['tried'] < POLL or any(t['th'] and t['th'].is_alive() for t in _T.values()): continue          # one at a time
         B = load(name)
-        if not (B.get('bids') or now // 3600 != B.get('last_t', 0) // 3600 or (12 <= now % 86400 / 3600 < 14 and B.get('last_day') != now // 86400)): continue
+        if not (B.get('bids') or now // 3600 != B.get('last_t', 0) // 3600 or (name not in STOP and 12 <= now % 86400 / 3600 < 14 and B.get('last_day') != now // 86400)): continue
         T['tried'] = now
         def go(name=name, T=T):
             try: T['notes'] += step(name, now)
@@ -134,5 +138,5 @@ def lines(name=FIRST):
     except Exception as e: return [f'State file unreadable ({e}).']
     if not B: return ['Not started yet.']
     m, t, n = W.stat(B['sum']); d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
-    return [f"**${B['val']:,.2f}** from $1,000 ({B['val'] - W.CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}), {len(B['bids'])} bids standing. "
+    return [('STOPPED 12-29 (no edge on complete data), open steps are paid out. ' if name in STOP else '') + f"**${B['val']:,.2f}** from $1,000 ({B['val'] - W.CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}), {len(B['bids'])} bids standing. "
             f"All signals: {n} events settled, {m:+.2f}% a trade, t {t:.1f}. " + ('Same steps as above, bought with a waiting bid instead of the offer.' if name == FIRST else 'Any step and side at 5 to 95c, bid at least 2c under the corrected last price.')]

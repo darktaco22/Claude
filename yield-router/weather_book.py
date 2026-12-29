@@ -2,10 +2,12 @@
 that costs 85 to 97 cents (nearly always No on one step). $20 for each $1,000 per event, split over its steps, at most half the account tied up, events in random order.
 Lead of bots/predmkt, own check verify/wx.py on 9,049 events: +0.80% a trade at the first offer (last 60 days +1.00%), +0.07% at the dearest fill of that hour, -0.31% one cent worse.
 So it hangs on one cent, which only real offers can settle. Every qualifying offer is also logged on paper ('all'), not only the ones the account takes. Judge: 60 days and 2,500 events,
-at least +1.0% a trade and t above 3, otherwise out. Read-only public calls (gamma-api, clob); no orders. Run by live_paper.py in a background thread."""
+at least +1.0% a trade and t above 3, otherwise out.
+STOPPED 12-29 17:50: that lead came from a table without the steps that ended above $20,000 of volume (known only later; favourites lose 13% there). On every step of 268 days (bots/wxwhen, verify/leak2.py):
++0.43% (t 2.0) at the first offer, +0.24% (t 1.1) with a waiting bid. No new buys; open steps are paid out. Read-only public calls (gamma-api, clob); no orders. Run by live_paper.py in a background thread."""
 import gzip, json, os, random, threading, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, 'live', 'weather.json'); LOG = os.path.join(HERE, 'live', 'weather_log.jsonl')
-NAME = 'temperature markets'; CAP, STAKE, TIED, LO, HI, MIN_VOL = 1000.0, 0.02, 0.5, 0.85, 0.97, 100.0
+NAME = 'temperature markets'; OPEN = False; CAP, STAKE, TIED, LO, HI, MIN_VOL = 1000.0, 0.02, 0.5, 0.85, 0.97, 100.0
 G, C = 'https://gamma-api.polymarket.com/', 'https://clob.polymarket.com/'; _T = dict(th=None, notes=[], tried=0)
 
 
@@ -108,7 +110,7 @@ def step(now):
     if B['pos'] or B['all']:
         d = settle(B, now)
         if d: notes.append(f"[{NAME}] {d} settled, account ${B['val']:,.2f}")
-    if 12 <= now % 86400 / 3600 < 14 and B['last_day'] != now // 86400: notes.append(enter(B, now)); B['val'] = CAP + B['real'] + sum(p['now'] - p['cost'] for p in B['pos'])
+    if OPEN and 12 <= now % 86400 / 3600 < 14 and B['last_day'] != now // 86400: notes.append(enter(B, now)); B['val'] = CAP + B['real'] + sum(p['now'] - p['cost'] for p in B['pos'])
     B['last_t'] = now; B['log'] = (B['log'] + [[now, round(B['val'], 2)]])[-24 * 120:]; save(B); return notes
 
 
@@ -116,7 +118,7 @@ def tick():
     """Called every loop by the live trader; never blocks it. Works once an hour, at 12:00 UTC at once."""
     out, _T['notes'] = _T['notes'], []; now = int(time.time()); B = load() if time.time() - _T['tried'] > 300 else None
     if B is None or (_T['th'] and _T['th'].is_alive()): return out
-    due = now // 3600 != B.get('last_t', 0) // 3600 or (12 <= now % 86400 / 3600 < 14 and B.get('last_day') != now // 86400)
+    due = now // 3600 != B.get('last_t', 0) // 3600 or (OPEN and 12 <= now % 86400 / 3600 < 14 and B.get('last_day') != now // 86400)
     if not due: return out
     _T['tried'] = now
     def go():
@@ -141,5 +143,5 @@ def lines():
     except Exception as e: return [f'State file unreadable ({e}).']
     if not B: return ['Not started yet.']
     m, t, n = stat(B['sum']); d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
-    return [f"**${B['val']:,.2f}** from $1,000 ({B['val'] - CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}). "
+    return [('' if OPEN else 'STOPPED 12-29 (no edge on complete data), open steps are paid out. ') + f"**${B['val']:,.2f}** from $1,000 ({B['val'] - CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}). "
             f"All qualifying offers: {n} events settled, {m:+.2f}% a trade, t {t:.1f}. Tomorrow's temperature steps bought at 85-97c at the real offer."]
