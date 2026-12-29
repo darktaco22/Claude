@@ -20,7 +20,7 @@ m.LINES, m.EXTRA, m.L = [x for x in lines.S if x[0] != '*'], [], lines.L
 sys.modules['script'] = m
 sys.path.insert(0, os.path.join(H, '..', 'rejected'))
 import pick
-pick.PICK, pick.CUT = {}, {}
+pick.PICK, pick.CUT = dict(a08=0, a14=1), {}
 pick.FAST = dict(PEPE=1.10, CHILL=1.07, APU=1.10, BONK=1.10, BONKTV=1.10)
 pick.FXL = {}
 {'score': pick.score, 'plan': pick.choose, 'make': pick.make}[sys.argv[1]]()
