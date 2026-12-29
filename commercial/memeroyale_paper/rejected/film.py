@@ -253,7 +253,7 @@ def s2(dark=False):
     s.cut(T('b16', -.4), 80, 12.8, 4.6, (80, 12.8, 3.9))
     s.at(T('b16', -.4), 'COOK', tilt=0, mood='flat', stare=1)
     c = B('giant scissors. SNIP')
-    snip(s, c + .15, 77.25, -1.4, 'PEPE')
+    snip(s, c + .15, 77.05, -1.4, 'PEPE')
     s.cut(c - .02, 78.6, -.2, 13)
     s.at(c, 'PEPE', mood='shock', lookup=1, arms=DOWN, dir=0)
     s.at(c + .86, 'PEPE', peg=1, mouth='open', mood='shock', arms=(150, 150))
@@ -276,20 +276,20 @@ def snip(s, t, x, y, who, k=1.0, leg=True, z=6):
     s.go(t, 'snip', .42, y=y + 2.2, hop=0, rock=0)
     s.at(t + .70, 'bl1', rot=0)
     s.at(t + .70, 'bl2', rot=0)
-    s.go(t + 1.35, 'snip', .3, y=y + 13, hop=0, rock=0)
+    s.go(t + 1.0, 'snip', .25, y=y + 13, hop=0, rock=0)
     if leg:
-        g = s.prop('leg', joint(None, (x, y, z + .5)), hide=1)
+        g = s.prop('leg', joint(None, (x, y, .6)), hide=1)       # behind everybody: never over a face
         sheet(g, box(-.17, .1, .17, .8), '5140ae')
         sheet(g, np.r_[ell(0, 0, .37, .27, 0, 0, 180)], '58a83a')
         sheet(g, ell(0, .8, .17, .07), 'e0453c', sh=0)
         s.at(t + .72, 'leg', hide=0, y=y - 2.2)
-        s.go(t + .72, 'leg', .9, dx=-3.6, dy=4.0, hop=0, rock=60, step=1)
-        s.go(t + 1.62, 'leg', .45, dx=-1.0, dy=-8, hop=0, rock=60, step=1)
+        s.go(t + .72, 'leg', .9, dx=-2.0, dy=5.4, hop=0, rock=60, step=1)
+        s.go(t + 1.62, 'leg', .45, dx=-.8, dy=-9, hop=0, rock=60, step=1)
         for i in range(7):                                       # red paper, nothing worse
             q = s.prop(f'red{i}', joint(None, (x, y - 1.9, z + .4)), hide=1)
             sheet(q, box(-.05, -.18, .05, .18), 'd8302a')
             s.at(t + .72, f'red{i}', hide=0, rot=i * 50)
-            s.go(t + .72, f'red{i}', .5, dx=-1.6 + i * .5, dy=1.0 + .5 * (i % 3), hop=0, rock=25, step=1)
+            s.go(t + .72, f'red{i}', .5, dx=-1.6 + i * .5, dy=.2 + .3 * (i % 3), hop=0, rock=25, step=1)
             s.at(t + 1.3, f'red{i}', hide=1)
 
 
@@ -299,14 +299,14 @@ def s3():
     t0 = B('sunrise')
     X.playground(0)
     s.prop('pit', X.ballpit(-.6, -3.4, 4.6))
-    for n, x, y, z, k in (('PEPE', 0, 0, 1, .9), ('CHILL', -1.6, -4.25, 2, .9), ('POP', .5, -4.4, 2, .8), ('APU', 4.6, -2.0, 2, .72), ('BONK', -5.6, 2.6, 2, .7)):
+    for n, x, y, z, k in (('PEPE', 0, 0, 1, .9), ('CHILL', -2.1, -4.25, 2, .9), ('POP', 1.2, -3.75, 2, .5), ('APU', 4.6, -2.0, 2, .72), ('BONK', -5.6, 2.6, 2, .7)):
         s.add(n, x=x, y=y, z=z, scale=k, peg=1 if n == 'PEPE' else 0)
     s.at(-1, 'PEPE', x=7.0, y=-4.0, scale=.9, mood='up')
     s.cut(t0 - 1, 0, 0, 16)
     s.at(t0 + .35, 'BONK', arms=(150, 150), mood='up', mouth='ee')
     s.go(t0 + .5, 'BONK', .28, x=-4.4, y=.6, hop=0, rock=0)
     s.go(t0 + .78, 'BONK', .28, x=-2.4, y=-1.4, hop=0, rock=0)
-    s.go(t0 + 1.06, 'BONK', .4, x=-.9, y=-4.3, hop=.6, rock=20, step=1)
+    s.go(t0 + 1.06, 'BONK', .4, x=-.02, y=-4.3, hop=.6, rock=20, step=1)
     s.cut(t0 + 1.35, -.6, -2.2, 7.4)
     s.at(t0 + 1.35, 'CHILL', mood='flat')
     for i in range(9):
@@ -907,7 +907,10 @@ def s8():
     o = joint(j, (0, -1.7, 1))
     sheet(o, box(-3.4, 0, 3.4, 3.6), '3a2420')
     sheet(o, [(-3.4, 3.6), (-2.2, 4.4), (-1.0, 3.5), (.4, 4.2), (1.7, 3.4), (3.4, 4.0), (3.4, 3.0), (-3.4, 3.0)], '26181a')
-    word(o, 'MEME ROYALE', 0, 2.5, .62, 'f6cb45', sh=.02)
+    for x in (-1.5, 1.5):
+        sheet(o, box(x - .07, 3.0, x + .07, 4.4), '26181a')
+    sheet(o, box(-2.3, 4.25, 2.3, 5.25), '1c1c26')
+    word(o, 'MEME ROYALE', 0, 4.72, .72, 'f6cb45', sh=.02)
     for x in (-2.2, 0, 2.2):
         sheet(o, box(x - .6, .5, x + .6, 1.7), 'f07a22', sh=0)
     for x, w, q in ((-2.2, 1.0, 1), (0, 1.0, 2), (2.2, 1.0, 3)):
