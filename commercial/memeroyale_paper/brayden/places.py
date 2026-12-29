@@ -1036,7 +1036,7 @@ def mob(pose=0, front=0):
             h = pose == 2
             card_ = front and not h and (i * 2 + r) % 5 == (0 if r < 2 else 3)
             person(w, x, y + (.25 * ((i + pose) % 2) if up else 0), view='front' if front else 'back', k=k, z=(-2.5 if front else 4) + r * 2 + i * .1,
-                   arms=(152, 152) if h else (34, 34) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
+                   arms=(152, 152) if h else (8, 8) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
                    m='ee' if h else 'yell' if up else ('shut', 'talk', 'o')[(i + pose * 2 + r) % 3], tilt=((i * 5 + pose * 3) % 7 - 3) * (1.2 if not up else 2.6))
             if card_:
                 held(x, y + (.25 * ((i + pose) % 2) if up else 0) + 1.86 * k, k * .92, HELD[(i + r * 2) % len(HELD)], ('f4f0e0', 'c89a62', 'f0e06a', 'b98650')[(i + r) % 4], WHO[w]['skin'], -2.5 + r * 2 + i * .1 + .30, (-5, 4, -2)[(i + pose) % 3])
@@ -1111,9 +1111,12 @@ def mitts(who='PEPE'):
         coat, skin = U.COAT[who], U.SKIN[who]
     else:
         coat, skin = WHO[who].get('vest') or WHO[who]['top'], WHO[who]['skin']
-    for q in (-1, 1):
-        a, b, w = (q * .78, -.92), (q * .40, -.12), .15
-        P(j, poly((a[0] - q * w * 1.1, a[1]), (a[0] + q * w * 1.3, a[1] + .06), (b[0] + q * w * 1.1, b[1] + .04), (b[0] - q * w * .9, b[1] - .04)), coat, .014)
+    for q in (-1, 1):                                            # elbows out
+        a, m_, b, w = np.array((q * .74, -.98)), np.array((q * 1.16, -.62)), np.array((q * .46, -.10)), .16
+        for n, (c, d) in enumerate(((a, m_), (m_, b))):
+            t = (d - c) / np.hypot(*(d - c))
+            v = np.array((-t[1], t[0])) * w
+            P(j, smooth(c + v - t * .02, c - v - t * .02, d - v * (1.0 if n == 0 else 1.1) + t * (.06 if n == 0 else 0), d + v * (1.0 if n == 0 else 1.1) + t * (.06 if n == 0 else 0)), coat, .014)
         P(j, ell(q * .33, .10, .27, .31, -q * 14), dk(skin, .95), .016)
         for i in (-1, 0, 1):
             B(j, q * .33 + i * .11 - .008, .16, q * .33 + i * .11 + .008, .36, dk(skin, .72), 0)

@@ -8,6 +8,8 @@ import os
 import re
 import wave
 import numpy as np
+import limb
+from limb import bend, hand_for, stretch
 FPS = 24
 SC = int(os.environ.get('SC', 1))
 D_ = os.environ.get('BRAY', '/root/bray')
@@ -21,6 +23,22 @@ GROWN = {'NURSE', 'DAD', 'DUMMYDAD', 'MOM', 'GRANDMA', 'DOCTOR', 'COOK', 'TERNUS
 # where the pins are: hip, shoulder (front), shoulder (side), neck, middle of the head above it, sleeve
 PIN = {0: (.30, (.70, 1.06), (.20, 1.02), 1.18, .76, .50), 1: (1.30, (.60, 2.40), (.10, 2.36), 2.50, .76, 1.06)}
 ARMS = dict(D=(8, 8), R=(8, 66), L=(66, 8), S=(64, 64), U=(116, 116), W=(-30, -30), C=(8, -40), CL=(-40, 8), P=(8, 92), PL=(92, 8), RH=(8, 112), LH=(112, 8), O=(40, 40))
+# what a talking hand does (upper arm, forearm, wrist, shape): read off the keynote and the kitchen in the user's clips. ONE hand, BOTH hands, by mood
+ONE = dict(
+    calm=[(36, 92, 16, 'flat'), (26, 58, 22, 'flat'), (34, 134, -10, 'open'), (20, -80, 0, 'flat'), (30, 108, 24, 'mitt')],
+    mad=[(42, 98, 0, 'point'), (36, 140, 0, 'fist'), (30, 78, 0, 'flat'), (18, -92, 0, 'fist'), (46, 126, 0, 'point')],
+    sad=[(22, 44, 18, 'flat'), (20, -72, 0, 'mitt'), (28, 74, 24, 'flat')],
+    happy=[(40, 138, -8, 'open'), (36, 96, 18, 'flat'), (34, 118, 0, 'thumb'), (20, -78, 0, 'flat'), (46, 112, 12, 'open')],
+    sly=[(20, -80, 0, 'flat'), (36, 100, 22, 'flat'), (30, 124, 0, 'point'), (28, 66, 20, 'flat')])
+BOTH = dict(
+    calm=[(36, 92, 16, 'flat'), (18, -100, 0, 'mitt'), (42, 130, -8, 'open'), (26, 58, 20, 'flat')],
+    mad=[(42, 134, -6, 'open'), (36, 142, 0, 'fist'), (50, 98, 12, 'open'), (20, -96, 0, 'fist')],
+    sad=[(28, 66, 24, 'flat'), (18, -70, 0, 'mitt'), (34, 96, 26, 'flat')],
+    happy=[(50, 140, -10, 'open'), (40, 100, 16, 'open'), (18, -100, 0, 'mitt'), (58, 154, 0, 'fist')],
+    sly=[(38, 104, 24, 'flat'), (18, -84, 0, 'mitt'), (30, 74, 20, 'flat')])
+MOOD = dict(calm='calm', blank='calm', mad='mad', furious='mad', sad='sad', worried='sad', shock='mad', happy='happy', proud='happy', innocent='sly', smug='sly', sus='sly')
+SOFT = [(24, 54, 22, 'flat'), (20, -76, 0, 'flat'), (30, 88, 18, 'flat'), (28, 118, 6, 'mitt')]       # nothing written for the arms: one small hand per phrase
+REST = (8, 8)
 AMP = dict(furious=1.5, mad=1.25, shock=1.0, happy=1.25, proud=.9, worried=.85, sad=.7, blank=.22, sus=.6, smug=.8, innocent=.8, calm=.75)
 WALK = 2 * 4 / FPS                                                # two steps
 
@@ -51,13 +69,19 @@ SH = {i: shapes(i) for i in LN}
 class Puppet:
     def __init__(s, who, x, y, k=.9, name=None, **q):
         s.who, s.name, s.keys = who, name or who, {}
-        s.fx, s.walks, s.beats, s.blinks, s.lines, s.heads = [], [], [], [], [], []
+        s.free, s.how, s.fx, s.walks, s.beats, s.blinks, s.lines, s.heads = who not in ('COOK', 'TERNUS', 'BRAY'), [], [], [], [], [], [], []
         s.at(-9, x=x, y=y, k=k, view='front', face=1, emo='calm', look=None, arms=(8, 8), tilt=0, lean=0, hx=0, nod=0, on=1, mouth=None, cry=0, behind=0, hold=None, cover=0, out=None, beard=0, made=0, sit=0, rot=0)
         s.at(-9, **q)
 
     def at(s, t, **q):
+        if 'arms' in q:                                          # kept as (upper, fore, wrist) twice; the hands follow unless they are ordered
+            v = q['arms']
+            q.setdefault('hands', None)
+            s.how.append((t, v if isinstance(v, str) else 'D' if max(np.abs(v)) < 25 and len(v) == 2 else '#'))
+            v = ARMS[v] if isinstance(v, str) else v
+            q['arms'] = tuple(v) if len(v) == 6 else bend(v[0]) + bend(v[1])
         for c, v in q.items():
-            s.keys.setdefault(c, []).append((t, ARMS[v] if c == 'arms' and isinstance(v, str) else v))
+            s.keys.setdefault(c, []).append((t, v))
         return s
 
     def get(s, c, t):
@@ -163,9 +187,72 @@ def say(i, marked, who, lead=.09):
     p.heads.append((LN[i][0] + LN[i][1] + .02, 0, 0, 0))
 
 
+def gesture(p):
+    """Hands for a speaker: a new pose with every phrase, there in two drawings, held, dropped at the end. What a scene orders by hand is left alone."""
+    p.sort()
+    r = np.random.default_rng(sum(map(ord, p.name)) + SC)
+    how, new, last, side = sorted(p.how, key=lambda q: q[0]), [], None, int(r.random() < .5)
+    at_ = lambda c, t: next((v for a, v in reversed(p.keys_[c]) if a <= t + 1e-6), None)
+    for a, b, i in sorted(p.lines):
+        ws, cuts = WD[i], [0]
+        for n in range(1, len(ws)):                              # phrases: at the commas, or after five words
+            if ws[n - 1][0][-1] in ',.!?:' and ws[n][1] - ws[cuts[-1]][1] > .45 or n - cuts[-1] >= 5 and ws[n][1] - ws[cuts[-1]][1] > 1.0 and len(ws) - n > 1:
+                cuts.append(n)
+        soft = 0
+        for m, n in enumerate(cuts):
+            t = ws[n][1] - .09
+            e = ws[cuts[m + 1]][1] - .09 if m + 1 < len(cuts) else b
+            k = [h for q, h in how if q <= t + .03]
+            if not p.free or k[-1] == '#' or any(t + .03 < q < e - .15 for q, _ in how) or any(t < q[2] and e > q[1] for q in p.fx if q[0] == 'wig') or any(w[0] < e and w[1] > t for w in p.walks) or at_('view', t) == 'back' or at_('sit', t):
+                soft = 0
+                continue
+            h, hold, mood = k[-1], at_('hold', t), MOOD[at_('emo', t)]
+            if at_('emo', t) == 'blank' and h == 'D':            # deadpan: nothing moves but the mouth
+                continue
+            busy = -1 if not hold else int(hold[0] > 0)
+            now = [list(at_('arms', t)[:3]), list(at_('arms', t)[3:])]
+            hd = [None, None]
+            if h in ('S', 'U', 'O', 'W'):
+                L = [(18, -66, 0, 'mitt'), (16, -96, 0, 'mitt'), (26, 60, 24, 'flat')] if h == 'W' else [(54, 152, -6, 'open'), (62, 158, 0, 'open'), (48, 138, -8, 'fist' if mood in ('mad', 'happy') else 'open')] if h == 'U' else BOTH[mood]
+                who = [0, 1]
+            else:
+                L, who = ONE[mood], [0 if h in ('L', 'CL', 'PL', 'LH') else 1]
+                if h in ('P', 'PL'):
+                    L = [(42, 97, 0, 'point'), (50, 106, 4, 'point'), (38, 88, 10, 'flat')]
+                if h in ('RH', 'LH'):
+                    L = [(60, 158, 0, 'open'), (52, 142, -8, 'open'), (56, 150, 0, 'point')]
+                if h in ('C', 'CL'):
+                    L = [(20, -80, 0, 'flat'), (17, -98, 0, 'mitt'), (24, -70, 0, 'flat')]
+                if h == 'D':
+                    if e - t < .55 or soft and m % 3 == 2:       # down between two of them
+                        if soft:
+                            new.append((t, bend(8) * 2, (None, None)))
+                        soft = 0
+                        continue
+                    if not soft and r.random() < .5:
+                        side = 1 - side
+                    L, who, soft = SOFT if mood in ('calm', 'sad', 'sly') else ONE[mood], [side], 1
+            who = [w for w in who if w != busy]
+            if not who:
+                continue
+            c = [v for v in L if v != last] if m or h == 'D' else L[:2]
+            last = c[int(r.integers(len(c)))]
+            for w in who:
+                now[w], hd[w] = list(np.add(last[:3], (r.uniform(-3, 3), r.uniform(-5, 5), r.uniform(-4, 4)))), last[3]
+            if h == 'D' and busy < 0:
+                now[1 - side] = list(bend(8))
+            new.append((t + .001, tuple(now[0] + now[1]), tuple(hd)))
+        if soft and not any(b - .3 < q < b + .3 for q, _ in how):
+            new.append((b + .06, bend(8) * 2 if busy < 0 else tuple(x for w in (0, 1) for x in (at_('arms', b)[w * 3:w * 3 + 3] if w == busy else bend(8))), (None, None)))
+    for t, v, h in new:
+        p.keys['arms'].append((t, v))
+        p.keys['hands'].append((t, h))
+
+
 def finish():
     """Blinks nobody ordered; everything in order of time."""
     for p in CAST.values():
+        gesture(p)
         t = float(rng.uniform(.8, 3))
         while t < END:
             if not any(a <= t < b for a, b in QUIET) and not any(q[1] - .2 < t < q[2] + .1 for q in p.fx):
@@ -198,8 +285,8 @@ def aff(x=0, y=0, r=0, k=1):
     return np.array([[c, -s, x], [s, c, y], [0, 0, 1.0]])
 
 
-WING = dict(legs=(-1.35, -.2, 1.05, 1.65), body=(-.85, 1.1, .85, 2.95), arm=(-1.5, -1.5, 1.5, 1.5), head=(-1.25, -1.4, 1.25, 1.55), hat=(-1.25, -1.4, 1.25, 1.55))
-WIN = dict(legs=(-1.1, -.5, 1.1, .7), body=(-1.15, .05, 1.15, 1.60), arm=(-.95, -.95, .95, .95), head=(-1.62, -1.12, 1.62, 1.62), hat=(-1.62, -1.12, 1.62, 2.16))
+WING = dict(legs=(-1.35, -.2, 1.05, 1.65), body=(-.85, 1.1, .85, 2.95), head=(-1.25, -1.4, 1.25, 1.55), hat=(-1.25, -1.4, 1.25, 1.55))
+WIN = dict(legs=(-1.1, -.5, 1.1, .7), body=(-1.15, .05, 1.15, 1.60), head=(-1.62, -1.12, 1.62, 1.62), hat=(-1.62, -1.12, 1.62, 2.16))
 PPU = 400
 PARTS = {}
 
@@ -222,7 +309,7 @@ def pose(p, t, eye_on, place=None):
     """Everything about a puppet at t. Drawings change on twos; walks, hops and rocking run on ones."""
     d = np.floor(t * FPS / 2 + 1e-6) * 2 / FPS
     g = lambda c: p.get(c, d)
-    q = dict(p.pos(t), view=g('view'), face=g('face'), emo=g('emo'), rot=float(p.glide('rot', d)), lift=0, step=0, m='shut', blink=0, seed=0, hold=g('hold'), cover=g('cover'), out=g('out'), beard=g('beard'), made=g('made'), sit=g('sit'))
+    q = dict(p.pos(t), view=g('view'), face=g('face'), emo=g('emo'), rot=float(p.glide('rot', d)), lift=0, step=0, m='shut', blink=0, seed=0, hold=g('hold'), cover=g('cover'), out=g('out'), beard=g('beard'), made=g('made'), sit=g('sit'), hands=g('hands'))
     mine = (place or {}).get(p.name)
     if mine:
         q.update(mine)
@@ -251,8 +338,12 @@ def pose(p, t, eye_on, place=None):
         q['m'] = g('mouth')
     for b, stress in p.beats:                                     # hands: up just before the word, down on it
         if stress and -.18 <= d - b < .16:
-            v = 13 if d - b < -.02 else -9
-            arms += np.where(np.abs(arms) > 24, np.sign(arms) * v, 0)
+            v = 15 if d - b < -.02 else -11
+            for i in (0, 3):                                      # from the elbow; the hand follows late
+                if abs(arms[i + 1]) > 30:
+                    arms[i + 1] += np.sign(arms[i + 1]) * v
+                    arms[i] += .25 * v
+                    arms[i + 2] += -.8 * v
     for f, a, b, *v in p.fx:
         if a <= t < b:
             if f == 'hop':
@@ -261,7 +352,7 @@ def pose(p, t, eye_on, place=None):
             if f == 'wig':
                 i = int((t - a) * FPS / 2)
                 q['rot'] += v[0] * (1, -1)[i % 2]
-                arms += np.array([1, -1]) * v[1] * (1, -1)[i % 2]
+                arms += np.array([.5, 1.2, .5, -.5, -1.2, -.5]) * v[1] * (1, -1)[i % 2]
             if f == 'sob':
                 i = int((t - a) * FPS / 2)
                 q['x'] += v[0] * (1, -1)[i % 2]
@@ -273,11 +364,11 @@ def pose(p, t, eye_on, place=None):
             q['lift'] += bounce * abs(s)
             q['step'] = int(np.sign(s)) if abs(s) > .35 else 0
             if q['view'] == 'side' and q['hold']:
-                arms = np.array([62, 0])
+                arms = np.array([34, 88, 0, 0, 0, 0.])
             elif q['view'] == 'side':
-                arms = np.array([12 + 26 * s, 0])
+                arms = np.array([4 + 24 * s, 24 + 30 * s, 0, 0, 0, 0])
             else:
-                arms = np.array([10 + 10 * s, 10 - 10 * s])
+                arms = np.array([13 + 9 * s, 4 + 16 * s, 0, 13 - 9 * s, 4 - 16 * s, 0])
     q['blink'] = int(any(a <= t < a + n for a, n in p.blinks))
     lk = g('look')
     if lk is None:
@@ -323,16 +414,31 @@ def lay(who, q, base=None):
         o = o[::-1]                                             # legs towards us lie on top
     hold = q.get('hold')
     cover = q.get('cover') and v == 'front'
-    for s, a in () if cover else ((1, q['arms'][0]),) if v == 'side' else ((-1, q['arms'][0]), (1, q['arms'][1])):
-        a = float(np.clip(a, -45, 156))
-        r = int(round(a / 10.0) * 10)
-        x, y = (shs[0] * f, shs[1]) if v == 'side' else (sh[0] * s, sh[1])
-        A_ = U @ aff(x, y, (a - r) * s * f)
-        o.append((part('arm' + '-+'[s > 0], wn['arm'], who=who, view=v, face=f, ang=r, **X), wn['arm'], A_))
-        if hold and (hold[0] == s or v == 'side') and v != 'back':
-            H = U @ aff(x, y, a * s * f) @ aff(0, -ln - .02, 0 if hold[2] else -a * s * f)
-            w = PROP.get(hold[1], (-.8, -.8, .8, .95))
-            o.append((plate('prop', w, 300, alpha=1, what=hold[1]), w, H @ aff(0, 0, 0, (hold[3] if len(hold) > 3 else 1))))
+    aa = q['arms'] if len(q['arms']) == 6 else (*bend(q['arms'][0]), *bend(q['arms'][1]))
+    wl, (L1, L2), under = limb.WINS[g], limb.LEN[g], []
+    for s, arm in () if cover else ((1, aa[:3]),) if v == 'side' else ((-1, aa[:3]), (1, aa[3:])):
+        u, a, wr = (float(e) for e in arm)
+        if v == 'side' and a < 20:                              # seen from the side an elbow only bends forwards
+            u, a = u - 18, max(a + 14, u - 8)
+        u, a = float(np.clip(u, -40, 170)), float(np.clip(a, -140, 178))
+        if not g and v != 'side' and a > 105:                     # a raised hand stays clear of the big heads
+            u, a = u + min(16, (a - 105) * .6), a - min(10, (a - 105) * .35)
+        x, y, st = *((shs[0] * f, shs[1]) if v == 'side' else (sh[0] * s, sh[1])), stretch(u, a, g)
+        e_, held = s * f, hold and (hold[0] == s or v == 'side')
+        hd = (q.get('hands') or (None, None))[0 if v == 'side' else s > 0] or hand_for(a, held)
+        S_ = U @ aff(x, y, u * e_)
+        E_ = S_ @ aff(0, -L1 * st, (a - u) * e_)
+        H_ = E_ @ aff(0, -L2 * st, wr * e_)
+        out = under if v == 'back' and a < -20 else o            # hands in front of the belly, seen from behind
+        for seg, m, w_, st_ in (('u', S_, u, 30), ('h', H_, a + wr, 30), ('f', E_, a, 30)):
+            n = int(round(w_ * e_ / st_) * st_)
+            if seg == 'h' and held and v != 'back':              # the thing first, then the fist around it
+                w, up_ = PROP.get(hold[1], (-.8, -.8, .8, .95)), 0 if hold[2] else -(a + wr) * e_ - q['lean']
+                o.append((plate('prop', w, 300, alpha=1, what=hold[1]), w, H_ @ aff(0, -.15 * st, up_, hold[3] if len(hold) > 3 else 1)))
+            kw = dict(hand=hd, mir=int(a > 40)) if seg == 'h' else {}
+            out.append((part('arm', wl[seg], who=who, seg=seg, q=e_, ang=n, view=v, **kw, **X), wl[seg], m @ aff(0, 0, w_ * e_ - n - w_ * e_, st)))
+    if under:
+        o[1:1] = under
     w = wn['hat' if who == 'PEPE' else 'head']
     H = {} if v == 'back' else dict(m=q['m'], emo=q['emo'], look=q['look'], blink=q['blink'], cry=q['cry'], turn=q['turn'] if v == 'front' else 0, seed=q['seed'] if q['m'] != 'shut' else 0)
     if v == 'front':

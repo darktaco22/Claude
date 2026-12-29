@@ -5,6 +5,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look as K
 from look import LIT, B, P, dk, ell, joint, np, poly, rbox, smooth, tears, turn_
+from limb import limb, segment
 from puppets import EMO, eye, mouth, strip, stroke
 V = dict(hair='short', legs='2a2d38', shoe='222026')
 WHO = dict(
@@ -38,22 +39,6 @@ WHO.update(                                                     # no two heads i
     C15=dict(skin='8a5a3c', col='2a2020', hair='bald', top='3a3f4c', legs='2c303c', tie='c8a030', collar='f0ede2', beard=('2a2020', .7)), C16=dict(skin='f4d4bc', col='a87a4a', hair='part', top='d0a0b8', legs='4a5a6a', belt=1),
     C17=dict(skin='c89468', col='4a2c1c', hair='pony', top='4a78b0', legs='c0b090', stripes='e8e4d8', lash=1))
 CROWD = ['C1', 'C9', 'C2', 'C13', 'C11', 'C3', 'C10', 'C4', 'C14', 'C5', 'C17', 'C12', 'C6', 'C15', 'C7', 'WOMAN', 'C16', 'C8', 'MAN']
-
-
-def sleeve(b, q, x, y, a, coat, skin, cuff=None, thumb=1, ln=1.02, w=.36):
-    r = joint(b, (x * q, y, .002))
-    turn_(r, a * q)
-    if thumb:
-        P(r, ell(-q * w * .42, -ln + .02, w * .15, w * .30, -q * 24), skin)
-    P(r, ell(0, -ln - .06, w * .44, w * .52), skin)
-    P(r, smooth((-w * .46, 0), (0, w * .4), (w * .46, 0), (w * .50, -ln), (-w * .50, -ln)), coat)
-    if cuff:
-        P(r, poly((-w * .51, -ln + .02), (w * .51, -ln + .02), (w * .50, -ln - .06), (-w * .50, -ln - .06)), cuff, .008)
-    d = dk(coat, .50)
-    B(r, -w * .49, -ln + .055, w * .49, -ln + .068, d, 0)                                       # hem, elbow, fingers
-    stroke(r, (q * w * .46, -ln * .48), (q * w * .06, -ln * .52), .025, .018, d), stroke(r, (q * w * .44, -ln * .56), (q * w * .16, -ln * .58), .015, .015, d)
-    for i in (-1, 0, 1):
-        stroke(r, (i * w * .19, -ln - .25), (i * w * .16, -ln - .15), .006, .015, dk(skin, .50))
 
 
 def dress_person(j, r, W, view, top, legs, part):
@@ -293,12 +278,9 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             B(j, -.006, 1.28, .006, 1.7, dk(top, .7), 0)
     sl = W['vest'] if W.get('vest') else top
     for q in ((1,) if S else (-1, 1)):
-        if has('arm' + '-+'[q > 0]):
-            a = arms if isinstance(arms, (int, float)) else arms[0 if S else q > 0]
-            if S:
-                sleeve(j if not only else r, 1, 0 if only else .10, 0 if only else 2.36, a, dk(sl, .88), skin, thumb=0)
-            else:
-                sleeve(j if not only else r, q, 0 if only else .60, 0 if only else 2.40, a, sl, skin, thumb=view == 'front')
+        if not only:
+            a = arms if isinstance(arms, (int, float)) else arms[0 if S else q > 0] if len(arms) == 2 else arms[:3] if S or q < 0 else arms[3:]
+            limb(j, q, .10 if S else .60, 2.36 if S else 2.40, a, dk(sl, .88) if S else sl, skin, 1, back=view == 'back')
     if not has('head'):
         K.FLIP = 1
         return r
@@ -395,3 +377,9 @@ if __name__ == '__main__':
         person(w, -14.3 + i * 2.2, -6.1, k=.95, view='side', step=i % 2)
         person(w, 1.1 + i * 2.2, -6.1, k=.95, view='back')
     snap(sc, cam, sys.argv[-1] + '/people.png', 0, 1.0, 32)
+
+
+def piece(who, seg, q, ang, view='front', out=None, hand='mitt', mir=0):
+    W = WHO[who]
+    c = W.get('vest') or W['top']
+    segment(joint(None, (0, 0, 2)), seg, q, dk(c, .88) if view == 'side' else c, W['skin'], 1, a=ang * q, hand=hand, mir=mir, back=view == 'back')

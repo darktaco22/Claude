@@ -11,7 +11,7 @@ import rooms as X
 from look import N, bpy, joint_, setup
 D, LIST = sys.argv[sys.argv.index('--') + 1:][:2]
 i, n = map(int, os.environ.get('LISTPART', '0/1').split('/'))
-BIG = lambda p: p['kind'] not in ('legs', 'body', 'arm-', 'arm+', 'head', 'prop')
+BIG = lambda p: p['kind'] not in ('legs', 'body', 'arm', 'head', 'prop')
 todo = [p for p in sorted(json.load(open(LIST)), key=lambda p: (BIG(p), p['kind'], p['name']), reverse=True)[i::n] if not os.path.exists(f'{D}/{p["name"]}.png')]              # shares by place in the full list: the same after a restart
 print('PARTS todo', len(todo), flush=True)
 sc, cam = setup()
@@ -35,13 +35,14 @@ for p in todo:
     for c in list(bpy.data.curves):
         bpy.data.curves.remove(c)
     k, a = p['kind'], p['args']
-    if k in ('legs', 'body', 'arm-', 'arm+', 'head'):
+    if k == 'arm':
+        (E if a['who'] in E.WHO else U).piece(**a)
+    elif k in ('legs', 'body', 'head'):
         a = dict(a)
         if 'look' in a:
             a['look'] = tuple(a['look'])
-        g = a.pop('ang', 0)
         w = a.pop('who')
-        (E.person if w in E.WHO else U.puppet)(w, 0, 0, arms=(g, g), only=k, **a)
+        (E.person if w in E.WHO else U.puppet)(w, 0, 0, only=k, **a)
     elif k.startswith('diane'):
         h, _ = K.adult(joint_(None, (0, 0, 0)), 0, 0, 'eec4a0', 'e8c24a', 'c23a6a', style='long', collar='f6f4f0', arms=(14, 14), **a)
         if k == 'diane_head':

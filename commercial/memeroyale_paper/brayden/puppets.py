@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look as K
 from look import B, P, dk, ell, joint, np, poly, smooth, tears, turn_
+from limb import limb, segment
 
 # what a face does. lid: how far shut; mad: slant (+ angry, - worried); brow: (angle, height); pup: pupil size; big: eye size; shut: the mouth when it is closed
 EMO = dict(
@@ -96,24 +97,6 @@ def mouth(j, x, y, m, w, lip=None, side=0, seed=0):
     if m in ('yell', 'wide'):
         t = [p for p in ell(x, y - b * .74, w * a * .55, b * .5) if p[1] > y - b * .95]
         P(j, np.array(t), 'b4454f', 0)
-
-
-def arm(b, q, x, y, a, coat, skin, ln=.46, w=.34, thumb=1, cuff=None, ribs=0):
-    r = joint(b, (x * q, y, .002))
-    turn_(r, a * q)
-    if thumb:
-        P(r, ell(-q * w * .42, -ln + .02, w * .15, w * .30, -q * 24), skin)
-    P(r, ell(0, -ln - .06, w * .44, w * .52), skin)
-    P(r, smooth((-w * .46, 0), (0, w * .4), (w * .46, 0), (w * .50, -ln), (-w * .50, -ln)), coat)
-    if cuff:
-        B(r, -w * .53, -ln - .035, w * .53, -ln + .065, cuff, .010)
-    if ribs:
-        for i in range(5):
-            B(r, -w * .40 + i * w * .19, -ln - .03, -w * .385 + i * w * .19, -ln + .06, dk(cuff or coat, .66), 0)
-    for i in (-1, 0, 1):                                         # fingers
-        stroke(r, (i * w * .19, -ln - .245), (i * w * .16, -ln - .15), .006, .015, dk(skin, .50))
-    stroke(r, (q * w * .40, -.16), (q * w * .10, -.21), .02, .017, dk(coat, .50))
-    stroke(r, (q * w * .36, -.24), (q * w * .16, -.26), .01, .014, dk(coat, .50))
 
 
 def stroke(j, a, b, bow=.02, w=.016, c='2a2630'):
@@ -289,7 +272,7 @@ def hat(h, back=0):
 
 def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, sit=0, out=None, beard=0, made=0, only=None):
     """step: -1, 0, 1 = which shoe is forward. tilt, hx, nod: the head on the body. lean: the upper body on the legs. rot, lift: everything (rocking, hopping).
-    only: one loose part, laid with its own pin at 0, 0: legs, body (both pinned at the feet), arm- arm+ (shoulder), head (its middle)."""
+    only: one loose part, laid with its own pin at 0, 0: legs, body (both pinned at the feet), head (its middle). Arms: piece()."""
     if only:
         x = y = lift = rot = lean = hx = nod = tilt = 0
         k = 1
@@ -365,12 +348,12 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
                 P(j, smooth((-.10, .34), (.20, .36), (.46, .62), (.40, .98), (.10, 1.06), (-.06, .86), (.12, .78), (.18, .66), (.0, .58), (-.14, .50)), skin)
                 P(j, smooth((.02, .90), (.18, .96), (.30, .84), (.20, .78), (.10, .84)), 'fbe6c0', .010)
     cf, rb = ('dcd6c6', 0) if robe else CUFF[who]
+    aa = (arms[:3], arms[3:]) if len(aa) == 6 else aa
     for q in ((1,) if S else (-1, 1)):
-        if has('arm' + '-+'[q > 0]):
-            if S:
-                arm(j if not only else r, 1, 0 if only else .20, 0 if only else 1.02, aa[0], dk(coat, .86), skin, thumb=0, cuff=cf, ribs=rb)
-            else:
-                arm(j if not only else r, q, 0 if only else .70, 0 if only else 1.06, aa[q > 0], coat, skin, thumb=view == 'front', cuff=cf, ribs=rb)
+        if not only and S:
+            limb(j, 1, .20, 1.02, aa[0], dk(coat, .86), skin, 0, cuff=cf, ribs=rb)
+        elif not only:
+            limb(j, q, .70, 1.06, aa[q > 0], coat, skin, 0, cuff=cf, ribs=rb, back=view == 'back')
     # ------------------------------------------------ head
     if not has('head'):
         K.FLIP = 1
@@ -502,3 +485,11 @@ if __name__ == '__main__':                                       # model sheet
             puppet(w, 3.2 + n * 2.7, 5.2 - i * 3.9, emo=e, m=m, arms=((8, 70), (75, 75), (8, 8), (40, 40), (8, 48), (-20, -20))[n], tilt=(6, -7, 3, 0, -5, 4)[n], lean=(2, -3, 0, 0, 0, 2)[n], cry=1 if e == 'sad' else None)
     snap(sc, cam, f'{O}/sheet.png', 2.6, 1.0, 32)
     print('OK')
+
+
+def piece(who, seg, q, ang, view='front', out=None, hand='mitt', mir=0):
+    """One loose piece of an arm, its pin at 0, 0."""
+    robe, coat = out == 'robe', COAT[who]
+    c, r = ('dcd6c6', 0) if robe else CUFF[who]
+    coat = 'f3efe4' if robe else coat
+    segment(joint(None, (0, 0, 2)), seg, q, dk(coat, .86) if view == 'side' else coat, SKIN[who], 0, a=ang * q, hand=hand, mir=mir, back=view == 'back', cuff=c, ribs=r)
