@@ -339,6 +339,10 @@
 "fermi",
 0
 ],
+"FSLR": [
+"first solar",
+0
+],
 "FTNT": [
 "fortinet",
 0
@@ -397,7 +401,7 @@
 ],
 "GPRO": [
 "gopro",
-1798538681
+1798542380
 ],
 "GPUS": [
 "hyperscale data",
@@ -425,6 +429,10 @@
 ],
 "HSAI": [
 "hesai",
+0
+],
+"HTZ": [
+"hertz global",
 0
 ],
 "HUBG": [
@@ -621,6 +629,10 @@
 ],
 "NOW": [
 "servicenow",
+0
+],
+"NTSK": [
+"netskope",
 0
 ],
 "NUAI": [
@@ -835,12 +847,20 @@
 "at&t",
 0
 ],
+"TE": [
+"t1 energy",
+0
+],
 "TEM": [
 "tempus ai",
 0
 ],
 "TGT": [
 "target",
+0
+],
+"TLT": [
+"ishares 20+ year treasury bond etf",
 0
 ],
 "TMC": [
@@ -985,7 +1005,7 @@
 ],
 "XRX": [
 "xerox",
-1798538681
+1798542380
 ],
 "YOU": [
 "clear secure",

@@ -8093,3 +8093,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Size (total swing a year: middle year / average year / chance of hitting the stop): 20% +$135 / +$155 / 10%; 25% +$154 / +$187 / 24%; 31% (live) +$140 / +$220 / 44%; 45% +$29 / +$245 / 78%. More size than about 25% lifts only the average, not the typical year.
 - On the plan no size reaches $1 a day ($365 a year) in a typical year; the best is about $0.42. $1 a day needs the edge of the test years to hold (they gave +$1.42), or another independent source.
 - The paper account keeps its size: its results can be rescaled, and it started today. Size about 0.8 of today's is the one to use if the live edge turns out to be the planned one (review 02-26).
+
+## 12-29 after the 25% stop, and token unlocks 11:06 (11:06 written): pause of 90 days live; unlocks dropped
+- Own test (verify/stop5.py, stop5b.py), eight policies, five-part mix at live size, two years, 6,000 runs of 20-day blocks. Middle result with planned / half / no profits: never stop $1,434 / 1,129 / 888; stay out $1,167 / 1,014 / 933; half size at once $1,280 / 1,056 / 902; full size after 30 days $1,423 / 1,126 / 898; after 90 days $1,388 / 1,109 / 912; after 90 days with the second stop final $1,374 / 1,089 / 893.
+- The stop earns nothing by itself: it only helps when there is no edge. Chance to end under $600: never stop 2% / 7% / 18%, with the live rule 0% / 1% / 2%. That is why the second stop stays final.
+- Against it: the one real order of days (2020-07 to 2026-03, planned profits) gave $2,619 with the live rule against $3,216 for staying out. One path, two stops; noted for the review 02-26.
+- Token unlocks (queue 61): dropped before a test. The one complete schedule with history (DefiLlama) is sold through its paid API, and Google News headlines name only a handful of unlocks a month, too few and picked by size of the story.

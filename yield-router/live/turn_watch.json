@@ -1,128 +1,37 @@
 {
- "t": 1798538235,
+ "t": 1798542046,
  "market": {
-  "BTC": {
-   "px": 48685.0,
-   "prev": 48314.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.1458,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1559.4,
-   "prev": 1535.8,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 59.865,
-   "prev": 58.709,
-   "funding": 10.95,
-   "support": 52.214,
-   "vs_support": 0.1465,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28",
-  "mvrv": 0.987
+  "realized_date": "2026-12-28"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.987 (BTC $48,685 vs realized $49,330)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $59.87 vs support $52.21 (+14.6%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $48,685.00 vs support $42,489.00 (+14.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: Grayscale Bitcoin Mini Trust: Crypto Winter Is For Accumulating (Rating Upgrade)"
+  ],
   "Dip buying": [
-   "google news: Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes"
+   "google news: Grayscale Bitcoin Mini Trust: Crypto Winter Is For Accumulating (Rating Upgrade)"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
-   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
-   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
    "google news: Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000",
-   "google news: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows"
+   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
+   "google news: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798244047,
-   "mvrv": 1.006,
-   "btc": 49754.0,
-   "sol": 61.215,
-   "fund_btc": 3.81,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798244975,
-   "mvrv": 1.006,
-   "btc": 49763.0,
-   "sol": 61.158,
-   "fund_btc": 6.0,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798245918,
-   "mvrv": 1.009,
-   "btc": 49898.0,
-   "sol": 61.299,
-   "fund_btc": 7.33,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798246834,
-   "mvrv": 1.009,
-   "btc": 49877.0,
-   "sol": 61.188,
-   "fund_btc": 8.43,
-   "fund_sol": 10.78,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798247795,
    "mvrv": 1.009,
@@ -4790,6 +4699,68 @@
     "BTC under its realized price (MVRV < 1)"
    ],
    "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798539190,
+   "mvrv": 0.985,
+   "btc": 48606.8,
+   "sol": 59.745,
+   "fund_btc": 10.83,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798540157,
+   "mvrv": 0.984,
+   "btc": 48560.0,
+   "sol": 59.746,
+   "fund_btc": 9.62,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798541085,
+   "mvrv": 0.98,
+   "btc": 48342.0,
+   "sol": 59.5152,
+   "fund_btc": 9.94,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798542046,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 6
    }
