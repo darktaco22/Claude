@@ -11,7 +11,7 @@ a second value with the house cost of 0.095% on every $ traded: the edge lives o
 +2.15 at 5 bp, +0.87 at 9.5 bp; October to December +2.41, +1.47, +0.07; one hour late +2.14).
 Safety: no new pairs in a coin whose fee is no longer the cheap one; a stock split rescales the position; at twice the worst drop of the test
 (12% under the peak at 10% legs, 22% at 20%) a book closes everything and stops. Evidence: RESEARCH.md 12-28. Paper only."""
-import itertools, json, math, os, subprocess, time
+import itertools, json, math, os, subprocess, threading, time
 
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'chip_pairs.json')
 CHIPS, CLOUD = ('SKHX', 'SKHY', 'SMSN', 'MU', 'DRAM'), ('CRWV', 'NBIS', 'IREN')
@@ -117,8 +117,21 @@ def load():
     return json.load(open(F)) if os.path.exists(F) else {}
 
 
+_BG = {'thread': None, 'notes': []}
 def tick():
-    """Called often by the live trader; works once per full hour, for the books in STEP once per quarter hour. Returns event notes."""
+    """Called often by the live trader. The work runs in a background thread, one at a time (12-29: with the Asian names it held up the trader's stop checks); its notes come back at a later call."""
+    out, _BG['notes'] = _BG['notes'], []; t = time.time()
+    if (_BG['thread'] and _BG['thread'].is_alive()) or t - _BG.get('t', 0) < 10: return out
+    S = load()
+    if all((S.get(k) or {}).get('last_t') == int(t) // STEP.get(k, 3600) * STEP.get(k, 3600) for k in BOOKS): return out
+    def work():
+        try: _BG['notes'] = _BG['notes'] + step_all()
+        except Exception as e: _BG['notes'] = _BG['notes'] + [f'chip pairs error: {type(e).__name__}: {e}']
+    _BG['t'] = t; _BG['thread'] = threading.Thread(target=work, daemon=True); _BG['thread'].start(); return out
+
+
+def step_all():
+    """Works once per full hour, for the books in STEP once per quarter hour. Returns event notes."""
     S = load(); notes = []; M = None
     for step, listed in ((3600, False), (900, False), (3600, True)):      # listed books last and on their own: a late Asian candle never holds up the chip pairs
         now = int(time.time()) // step * step; K = [k for k in BOOKS if STEP.get(k, 3600) == step and (k in LIST) == listed and (S.get(k) or {}).get('last_t') != now]

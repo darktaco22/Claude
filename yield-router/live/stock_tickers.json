@@ -373,7 +373,7 @@
 ],
 "GPRO": [
 "gopro",
-1798506137
+1798506723
 ],
 "GPUS": [
 "hyperscale data",
@@ -489,6 +489,10 @@
 ],
 "LMT": [
 "lockheed martin",
+0
+],
+"LRCX": [
+"lam research",
 0
 ],
 "MA": [
@@ -673,6 +677,10 @@
 ],
 "QCOM": [
 "qualcomm incorporated",
+0
+],
+"QNT": [
+"quantinuum",
 0
 ],
 "QQQ": [
@@ -937,7 +945,7 @@
 ],
 "XRX": [
 "xerox",
-1798506137
+1798506723
 ],
 "YOU": [
 "clear secure",
