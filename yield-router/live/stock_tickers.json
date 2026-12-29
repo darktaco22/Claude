@@ -417,7 +417,7 @@
 ],
 "GPRO": [
 "gopro",
-1798553179
+1798553433
 ],
 "GPUS": [
 "hyperscale data",
@@ -723,6 +723,10 @@
 "the procter & gamble",
 0
 ],
+"PLBL": [
+"polibeli",
+0
+],
 "PLTR": [
 "palantir",
 0
@@ -805,6 +809,10 @@
 ],
 "SA": [
 "seabridge gold",
+0
+],
+"SAIL": [
+"sailpoint",
 0
 ],
 "SCHD": [
@@ -1035,9 +1043,13 @@
 "exxonmobil",
 0
 ],
+"XPEV": [
+"xpeng",
+0
+],
 "XRX": [
 "xerox",
-1798553179
+1798553433
 ],
 "YOU": [
 "clear secure",
