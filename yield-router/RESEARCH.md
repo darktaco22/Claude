@@ -8158,3 +8158,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - What did NOT repeat: the gap to quiet steps. Under 40 trades made +2.0% on the new days (-1.3% before), 40 to 80 -0.7% (+2.4% before). So 'busy steps pay' stands, 'quiet steps lose' does not.
 - All 40 days: +5.08% (t 8.2, 513 events), paying the offer +4.90% (t 7.2), last in line +4.82% (t 5.4), without the best three days +4.96%; won 96.1% at an average price of 92c; nearly all on the No side. By month always above zero (2.4 to 11.5%), December +3.05% and only +0.65% at the offer.
 - Since 2026-09: 13 days, 89 events, +5.49% (t 2.7). Too few to say the edge is still whole: 40 more days from 2026-09-01 on are being downloaded (verify/feedget2.py). Mark for keeping the $40: above +1.5% on those days.
+
+## 12-29 waiting bids on Kalshi, first half 16:04 (16:04 written; bot kmaker, interim): weather no pass yet
+- Fresh months 2026-02 to 12, tomorrow's weather, favourites 85-97c, one cent over the best bid, real one-minute quotes and trades: 824 events, +1.74% an event (t 1.92), last 60 days +0.83% (t 0.63), 11 of 11 months up, about $4.09 a day per $1,000, worst drop $252. Last in the queue: +2.25% (t 2.47). Pass mark (t above 3) missed: nothing goes live.
+- My earlier +3.40% (old tape to 2026-01-25) was too good for two reasons: it assumed first place in the queue, and it left out fills that happen when an offer comes down to our bid.
+- Open: a second weather sample and sport (1 day, 7 days), all declared before reading; downloads run until 19:00 UTC, each read once.
+
+## 12-29 live station readings against temperature prices 16:10 (16:10 written; bot wxlive): no
+- Prices know a station's report about 4 minutes before the public feed shows it: first trade at 2c or less 1.4 minutes (middle) after the report's own time, public feed 5.7 minutes. On the 14 dates with proven receipt times only $15 a date was still sold too cheap afterwards.
+- Frozen rules on 50 kept dates at 3 minutes of extra delay: sure side of impossible steps +2.24% a trade (t 2.3) but -$1.22 a day per $1,000; late-day side at least 95% sure +21.8% (t 1.4), +0.18% without its five best events. 12 variants. Nothing goes live.
+- Its next idea, tested by me on the first 40 random days (verify/feedlocal.py, split fixed before the look): fills of our waiting bids before local midnight of the event's day +2.03% (80+ trades: +5.37%, t 9.1), after it +1.20% (+2.98%, t 1.0); cities whose day has already begun at 12:00 UTC (Wellington) -1.68% (-1.09%), only 23 to 33 events. Same direction as the idea, too few for a rule; checked next on the 40 recent days.
