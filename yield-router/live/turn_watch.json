@@ -1,36 +1,36 @@
 {
- "t": 1798561924,
+ "t": 1798562906,
  "market": {
   "BTC": {
-   "px": 48062.0,
-   "prev": 48279.0,
+   "px": 48235.5,
+   "prev": 48401.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1312,
+   "vs_support": 0.1352,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1540.4,
-   "prev": 1534.1,
-   "funding": 8.53
+   "px": 1544.6,
+   "prev": 1540.0,
+   "funding": 9.51
   },
   "SOL": {
-   "px": 59.46,
-   "prev": 58.582,
-   "funding": 2.84,
+   "px": 59.715,
+   "prev": 58.731,
+   "funding": 3.57,
    "support": 52.214,
-   "vs_support": 0.1388,
+   "vs_support": 0.1437,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.974
+  "mvrv": 0.978
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.974 (BTC $48,062 vs realized $49,330)"
+   "MVRV 0.978 (BTC $48,236 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +2.8%/yr"
+   "SOL funding +3.6%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.46 vs support $52.21 (+13.9%)"
+   "SOL $59.72 vs support $52.21 (+14.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,062.00 vs support $42,489.00 (+13.1%)"
+   "BTC $48,235.50 vs support $42,489.00 (+13.5%)"
   ]
  },
  "news": {
@@ -66,28 +66,11 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
-   "google news: Move Long-Term Crypto Off the Exchange \u2013 but Test Your Recovery Phrase First",
-   "google news: Bitcoin realized cap falls 6.6% over a month despite 25% price rebound"
+   "google news: Move Long-Term Crypto Off the Exchange \u2013 but Test Your Recovery Phrase First"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798267809,
-   "mvrv": 0.99,
-   "btc": 48928.9,
-   "sol": 59.79,
-   "fund_btc": 5.03,
-   "fund_sol": -17.84,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798268760,
    "mvrv": 0.989,
@@ -4839,6 +4822,23 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798562906,
+   "mvrv": 0.978,
+   "btc": 48235.5,
+   "sol": 59.715,
+   "fund_btc": 10.95,
+   "fund_sol": 3.57,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 3
    }
   }
  ]
