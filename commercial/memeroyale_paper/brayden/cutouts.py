@@ -1,0 +1,66 @@
+"""blender ... -P cutouts.py -- LAYERDIR parts.json : draws every loose part and every room once, on nothing (transparent). PART=i/n, SPP."""
+import json
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import look as K
+import puppets as U
+import rooms as X
+from look import N, bpy, joint_, setup
+D, LIST = sys.argv[sys.argv.index('--') + 1:][:2]
+i, n = map(int, os.environ.get('PART', '0/1').split('/'))
+todo = sorted((p for p in json.load(open(LIST)) if not os.path.exists(f'{D}/{p["name"]}.png')), key=lambda p: p['kind'] in ('office', 'street', 'low', 'tvwall', 'newsback', 'newsdesk'), reverse=True)[i::n]
+print('PARTS todo', len(todo), flush=True)
+sc, cam = setup()
+r = sc.render
+sc.cycles.use_auto_tile = False                                 # no tile files on the small disk
+r.film_transparent, r.image_settings.color_mode = True, 'RGBA'
+
+
+def kin(o, h):
+    while o:
+        if o == h:
+            return True
+        o = o.parent
+    return False
+
+
+for p in todo:
+    N[0] = 0
+    for o in [o for o in bpy.data.objects if o.type != 'CAMERA']:
+        bpy.data.objects.remove(o)
+    for c in list(bpy.data.curves):
+        bpy.data.curves.remove(c)
+    k, a = p['kind'], p['args']
+    if k in ('legs', 'body', 'arm-', 'arm+', 'head'):
+        a = dict(a)
+        if 'look' in a:
+            a['look'] = tuple(a['look'])
+        g = a.pop('ang', 0)
+        U.puppet(a.pop('who'), 0, 0, arms=(g, g), only=k, **a)
+    elif k.startswith('diane'):
+        h, _ = K.adult(joint_(None, (0, 0, 0)), 0, 0, 'eec4a0', 'e8c24a', 'c23a6a', style='long', collar='f6f4f0', arms=(14, 14), **a)
+        if k == 'diane_head':
+            h.parent = None
+            h.location = (0, 0, 3)
+        for o in bpy.data.objects:
+            if o.type != 'CAMERA':
+                o.hide_render = kin(o, h) != (k == 'diane_head')
+    elif k in ('newsback', 'newsdesk'):
+        X.news()
+        bpy.context.view_layer.update()
+        for o in bpy.data.objects:
+            if o.type != 'CAMERA' and (o.matrix_world.translation.z > 3) != (k == 'newsdesk'):
+                o.hide_render = True
+    elif k == 'office':
+        X.office(a['count'], a['door'], 1 if a['tv'] else None)
+    else:
+        getattr(X, k)(**a)
+    x0, y0, x1, y1 = p['win']
+    w, h = x1 - x0, y1 - y0
+    r.resolution_x, r.resolution_y = round(w * p['ppu']), round(h * p['ppu'])
+    cam.location, cam.data.ortho_scale = ((x0 + x1) / 2, (y0 + y1) / 2, 60), max(w, h)
+    r.filepath = f'{D}/{p["name"]}.part.png'
+    bpy.ops.render.render(write_still=True)
+    os.replace(f'{D}/{p["name"]}.part.png', f'{D}/{p["name"]}.png')
+print('DONE part', i, flush=True)

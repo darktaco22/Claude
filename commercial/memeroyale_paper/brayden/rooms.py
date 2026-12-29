@@ -110,7 +110,7 @@ def office(count='3', door=0.0, tv=None):
         T(j, 'NEWS', -3.52, .03, .32, 'ffffff')
     for i in range(6 if tv is None else 0):
         B(j, -4.05, .32 - i * .10, -4.05 + (.6, .9, .4, .75, .5, .3)[i], .36 - i * .10, ('6ad08a', 'e0e0e0')[i % 2], 0)
-    screen(j, -.95, -.45, 1.35, .95, '24303a')                                                    # the real game runs here: comp.py lays the footage in
+    screen(j, -.95, -.45, 1.35, .95, '24303a')                                                    # the real game runs here: stage.py lays the footage in
     for x, c in ((-2.55, 'd8322c'), (-2.36, '3a78c8'), (-1.35, '4aa850')):                          # cans
         B(j, x, -.72, x + .15, -.42, c, .008, .03)
         P(j, ell(x + .075, -.42, .075, .02), 'd0d4d8', .004)
@@ -245,4 +245,74 @@ def phone():
     P(j, ell((x0 + x1) / 2, y0 - .16, .08, .08), '5a5e6a', .006)
     for y in (1.9, 1.5):
         B(j, x1 + .11, y, x1 + .17, y + .28, '3a3c48', .006)
+    return j
+
+
+SHELF = (-3.55, -.62, 3.55, 3.38)                                # the news on the wall set is laid in here
+
+
+def tvwall():
+    """What they all look at: the other wall of the office, with the big television. Seen from behind them."""
+    j = joint(None, (0, 0, -6))
+    W = '6f9a9c'
+    for i, (a, b) in enumerate(((-12, -5.2), (-5.4, -.6), (-.8, 4.9), (4.7, 12))):
+        P(j, poly((a, -8), (b, -8), (b + .04, 8), (a - .03, 8)), tone(W, (.90, .94, .91, .95)[i]), .020)
+    x0, y0, x1, y1 = SHELF
+    B(j, -7.6, .1, -4.6, 3.3, 'd8c8a0', .024)                     # a cork board of bad news
+    for a, b, w, h, c in ((-7.35, 2.1, .9, .95, 'f0ecdc'), (-6.2, 2.3, 1.2, .8, 'f6e27a'), (-7.2, .5, 1.1, 1.2, 'e8b0a8'), (-5.8, .45, .95, 1.4, 'f0ecdc')):
+        P(j, poly((a, b), (a + w, b + .05), (a + w - .03, b + h), (a - .04, b + h - .04)), c, .010)
+        for i in range(3):
+            B(j, a + .12, b + h - .28 - i * .17, a + w - .15 - .15 * (i % 2), b + h - .24 - i * .17, '8a8478', 0)
+        P(j, ell(a + w / 2, b + h - .06, .05, .05), 'c8302a', .008)
+    T(j, 'EVICTION', -6.65, 1.48, .22, 'c8302a')
+    P(j, poly((4.7, .4), (6.5, .3), (6.56, 3.0), (4.76, 3.1)), '6a3ab0', .022)
+    T(j, 'HANG IN', 5.62, 2.55, .40, 'f6cf3c')
+    T(j, 'THERE', 5.62, .80, .44, 'f6cf3c')
+    B(j, 4.98, 2.14, 6.25, 2.20, 'e8e2cc', .006)                  # somebody on a rope, only the hands left
+    for a in (5.45, 5.75):
+        P(j, ell(a, 2.12, .10, .13), '5fae3e', .008)
+    B(j, x0 - .30, y0 - .30, x1 + .30, y1 + .30, '24262e', .032, .14)
+    B(j, x0 - .06, y0 - .06, x1 + .06, y1 + .06, '0c0d12', .008)
+    P(j, ell(x1 + .12, y0 - .16, .06, .06), 'd8322c', 0)
+    B(j, -5.4, -1.42, 5.4, -1.10, '9a6a3a', .028)                 # the sideboard under it
+    B(j, -5.2, -4.2, 5.2, -1.42, '7a5230', .024)
+    for a in (-5.0, -1.6, 1.8):
+        B(j, a, -4.0, a + 3.1, -1.62, '86592f', .010)
+        P(j, ell(a + 1.55, -2.0, .10, .10), 'd8c070', .008)
+    for a, c in ((-4.8, 'd8322c'), (-4.5, '3a78c8'), (4.4, '4aa850')):
+        B(j, a, -1.10, a + .24, -.62, c, .010, .04)
+        P(j, ell(a + .12, -.62, .12, .035), 'd0d4d8', .004)
+    P(j, poly((-12, -4.2), (12, -4.2), (12, -8), (-12, -8)), 'a38f78', .020)
+    return j
+
+
+def low():
+    """The camera on the floor, looking up: ceiling, lamps running to a point, the door frame leaning in."""
+    j = joint(None, (0, 0, -6))
+    W, W2 = '6f9a9c', '58808a'
+    B(j, -12, -8, 12, 8, 'd3d6d0', 0)
+    vx, vy = .4, -2.6                                             # where everything runs to
+    ray = lambda x, y, u: (vx + (x - vx) * u, vy + (y - vy) * u)
+    for i, (a, b) in enumerate(((-15, -8.4), (-8.4, -2.6), (-2.6, 3.4), (3.4, 9.2), (9.2, 16))):  # ceiling panels
+        for q, (u, v) in enumerate(((.44, .60), (.60, .84), (.84, 1.3))):
+            P(j, poly(ray(a, 8.6, u), ray(b, 8.6, u), ray(b, 8.6, v), ray(a, 8.6, v)), tone('cfd2ca', (.94, 1.0)[(i + q) % 2]), .016)
+    for a, b in ((-5.9, -4.4), (5.2, 6.7)):
+        for u, v in ((.47, .58), (.64, .82), (.90, 1.2)):
+            P(j, poly(ray(a, 8.6, u), ray(b, 8.6, u), ray(b, 8.6, v), ray(a, 8.6, v)), 'fbfbee', .014)
+    P(j, poly((-7.2, 2.35), (8.1, 2.35), (7.1, -8), (-6.2, -8)), W, .026)
+    P(j, poly((-12, 6.6), (-7.2, 2.35), (-6.2, -8), (-12, -8)), W2, .026)
+    P(j, poly((12.6, 5.6), (8.1, 2.35), (7.1, -8), (12.6, -8)), W2, .026)
+    P(j, poly((3.35, 1.55), (6.75, 1.50), (6.2, -8), (3.1, -8)), '3c2a20', .024)                  # the door, open
+    P(j, poly((3.62, 1.30), (6.48, 1.26), (5.95, -8), (3.36, -8)), 'c9b27a', .008)
+    P(j, poly((3.95, 1.0), (6.15, .97), (5.7, -8), (3.7, -8)), 'b8a068', .006)
+    P(j, poly((6.48, 1.26), (8.7, 2.05), (8.0, -8), (5.95, -8)), '9a5f34', .026)
+    P(j, ell(8.1, -2.1, .13, .15), 'd8c070')
+    P(j, poly((-5.9, 1.9), (-3.5, 1.86), (-3.3, -1.8), (-5.55, -1.75)), '6a3ab0', .022)           # the poster
+    T(j, 'MEME', -4.62, 1.28, .62, 'f6cf3c')
+    T(j, 'ROYALE', -4.60, .68, .56, 'f6cf3c')
+    P(j, ell(-4.5, -.62, .60, .52), '5fae3e', .008)
+    for q in (-1, 1):
+        P(j, ell(-4.5 + q * .19, -.52, .19, .21), 'f4f4f0', .004)
+        P(j, ell(-4.5 + q * .12, -.52, .045, .05), '1c1a1f', 0)
+    P(j, ell(-4.5, -.88, .28, .06), 'c4614a', .004)
     return j

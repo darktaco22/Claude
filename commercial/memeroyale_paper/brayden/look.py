@@ -5,7 +5,7 @@ import os
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'rejected'))
 import cut
-from cut import N, bpy, ell, joint, link, mat, np, rbox, setup, snap, word as word_
+from cut import N, bpy, ell, joint as joint_, link, mat, np, rbox, setup, snap, word as word_
 G = .19
 
 
@@ -43,11 +43,24 @@ def snip(pts, tol=None):
 LIT = lambda h: ''.join(f'{int(v + (255 - v) * .42):02x}' for v in (int(h[i:i + 2], 16) for i in (0, 2, 4)))
 
 
+FLIP = 1                                                        # -1: everything inside a puppet is cut the other way round
+
+
+def joint(p, loc):
+    return joint_(p, (loc[0] * FLIP, *loc[1:]))
+
+
+def turn_(r, deg):
+    r.rotation_euler[2] = np.radians(deg) * FLIP
+
+
 def P(j, pts, h, e=.013, z=0):
     """One piece of construction paper: a tight shadow, the cut edge (lit from the top left), then the sheet. e=0: a scrap (pupil, mouth, line): paper too, but thin; only whole backgrounds lie flat."""
     N[0] += 1
     z += N[0] * 1e-4
     rings = pts if isinstance(pts, tuple) else (pts,)
+    if FLIP < 0:
+        rings = tuple(np.asarray(q, float) * (-1, 1) for q in rings)
     if e:
         rings = tuple(snip(q) for q in rings)
     size = float(np.ptp(np.asarray(rings[0], float), axis=0).max())
@@ -161,7 +174,7 @@ def limb(j, q, x, y, how, coat, skin, ln, w, prop=None):
     """An arm is a sleeve and a ball. how: down, up, out, front."""
     a = dict(down=8, out=78, up=128, front=-34, half=48)[how] if isinstance(how, str) else how
     r = joint(j, (x * q, y, .002 if how != 'up' else -.2))
-    r.rotation_euler[2] = np.radians(a) * q
+    turn_(r, a * q)
     if prop:
         prop(joint(r, (0, -ln - .03, 0)), a * q)
     P(r, ell(-q * w * .42, -ln + .02, w * .15, w * .30, -q * 24), skin)

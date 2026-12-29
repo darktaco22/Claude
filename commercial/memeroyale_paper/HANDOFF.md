@@ -34,12 +34,15 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
   has a tight shadow, a light cut edge and strong paper fibre; `T()` glues every letter on separately, a little crooked; `torn()` tears a sheet so the white core shows; tape on posters. Walls and floors in `rooms.py`
   are separate sheets and tiles. No black outlines, no printed-looking type, no flat digital shapes anywhere.
 - **The user (2026-12-29): "You can use real meme royale gameplay in it. So the game is realistic but everything else needs to be South Park styled."** Whenever the game is seen (monitor, phones, news, cold open) it is real
-  footage: `comp.py` lays it into paper screens (`rooms.MONITOR`, `rooms.PHONE`). Clips in `/root/bray/game`, cut from `output/meme-royale-seeker-blender.mp4` (wide, cinematic: 4.0-6.05 God Candle, 15.0-16.9 victory) and
+  footage: `stage.py` lays it into paper screens (`rooms.MONITOR`, `rooms.PHONE`). Clips in `/root/bray/game`, cut from `output/meme-royale-seeker-blender.mp4` (wide, cinematic: 4.0-6.05 God Candle, 15.0-16.9 victory) and
   `output/meme-royale-noob-vs-pro.mp4` / `meme-royale-tip2-splash.mp4` (phone layout with the real HUD, 2.4-8.6 and 12.7-19; the two captions are taken out with `delogo=x=420:y=90:w=250:h=130,delogo=x=670:y=510:w=310:h=120`).
 - Learned from three recordings the user sent: dialogue shots hold 7-19 s (fast cuts only in a montage), bodies almost still, a hand glides 3-4 frames and stays, mouths change every second frame, listeners only move their eyes,
   walking is a stiff rock. Each scene is ONE insane idea said with total seriousness that gets worse, in long natural runs of speech, not a string of one-liners.
-- Scene 1 as a moving, voiced test: `lines.py` (script and pauses) -> `say.py 0,1` (qtts venv) + `voice.py diane|score|plan|make` -> `mix.py` (clock `/root/bray/time.json` + `/root/bray/scene1.wav`)
-  -> `play.py -- LAYERDIR` (Blender; `PART=i/n`, `PYTHONHASHSEED=0`) -> `comp.py LAYERDIR OUT.mp4 WAV`. Rooms and every drawing of a character are rendered once as transparent layers and put together afterwards.
-  `play.py -- DIR "A('a05',.6);IN+.3"` + `comp.py DIR stills OUTDIR` for stills.
+- **Pipeline (since the acting pass, 2026-12-29):** `lines.py` (script, pauses, `GAP` = breaths inside a line) -> `say.py 0,1` (qtts venv) + `voice.py diane|score|plan|make` -> `words.py` (Whisper word times, only after
+  new voices) -> `clock.py` (`/root/bray/time.json`, `/root/bray/vo2`) -> `scene1.py` (who does what on which word, `SHOTS` = camera) -> `mix.py` -> `render.sh OUT.mp4` (`scene1.py`, `parts.sh`/`cutouts.py`, `stage.py`; parts in `/dev/shm/bp`).
+  Engine: `act.py` (tags, gestures, moods, walks, hops). Puppets: `puppets.py` (front/side/back, `EMO` moods; run it alone for a model sheet). Stills: `scene1.py DIR "A('a05',.6);IN+.3"`, `parts.sh DIR DIR/stillparts.json`, `stage.py DIR stills OUTDIR`.
 - Reusable from `rejected/`: voices (Toly 2, Sundar A), `radio.py`, `pick.py`.
 - **Scene 1 delivered 2026-12-29 (1:07, `/root/bray/scene1.mp4`), the user: "This is much more funny".** Scenes 2-9 of `SCRIPT.md` were then rewritten by the same rules (v2, sent to the user, waiting for the go). `brayden/render.sh OUT.mp4` does everything after `mix.py`.
+- **The user on Scene 1 (2026-12-29): "Just work on their animations"**: hands up and down as they talk, little jumps and wiggles when upset, comedic pauses, emotions, camera shots like the Amazon clip; "separate cut outs of a side
+  and back profile depending on the direction they are facing"; use the camera more. Done in the pipeline above. Next scenes use the same engine.
+- **The user (2026-12-29): Apple, Google and Solana sets must resemble the real headquarters.** Photos researched, features and links in `brayden/PLACES.md`.

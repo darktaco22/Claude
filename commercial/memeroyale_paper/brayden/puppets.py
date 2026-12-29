@@ -1,0 +1,288 @@
+"""The memes as sets of cut-outs, like the real thing: a front, a side and a back view each, separate brows, lids, mouths, sleeves, an upper body that leans on the legs and shoes that step.
+puppet(who, x, y, ...) draws one drawing. Side views face right; face=-1 cuts the whole puppet the other way round (the light stays where it is)."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import look as K
+from look import B, P, dk, ell, joint, np, poly, smooth, tears, turn_
+
+# what a face does. lid: how far shut; mad: slant (+ angry, - worried); brow: (angle, height); pup: pupil size; big: eye size; shut: the mouth when it is closed
+EMO = dict(
+    calm=dict(lid=0, mad=0, brow=(0, 0), pup=1, big=1, shut='shut'),
+    mad=dict(lid=.10, mad=.52, brow=(24, -.05), pup=.9, big=1, shut='frown'),
+    furious=dict(lid=.06, mad=.74, brow=(34, -.07), pup=.75, big=1.04, shut='snarl'),
+    worried=dict(lid=.08, mad=-.46, brow=(-24, .07), pup=1, big=1, shut='frown'),
+    sad=dict(lid=.20, mad=-.56, brow=(-28, .03), pup=1.05, big=1, shut='sad'),
+    shock=dict(lid=0, mad=0, brow=(-8, .17), pup=.62, big=1.10, shut='o'),
+    smug=dict(lid=.36, mad=.08, brow=(6, .02), pup=1, big=1, shut='smirk', one=.13),
+    sus=dict(lid=.44, mad=.16, brow=(14, -.04), pup=.9, big=1, shut='flat', one=.10),
+    blank=dict(lid=.34, mad=0, brow=(0, -.02), pup=.85, big=1, shut='flat'),
+    happy=dict(lid=0, mad=0, brow=(-6, .10), pup=1.1, big=1.03, shut='smile'),
+    proud=dict(lid=.18, mad=-.10, brow=(-10, .10), pup=1, big=1, shut='smile'),
+    innocent=dict(lid=0, mad=-.18, brow=(-20, .14), pup=1.1, big=1.03, shut='flat'))
+SKIN = dict(PEPE='5fae3e', APU='9ad84e', BONK='f59330', CHILL='c4843e')
+LIDS = dict(PEPE=.26, APU=0, BONK=.04, CHILL=.40)                 # everybody's own laziness
+BROW = dict(APU='4c7a26', BONK='8a4a14', CHILL='6a4018', PEPE='2f6a1e')
+COAT = dict(PEPE='6a45b8', APU='c2449c', BONK='34507e', CHILL='d4d0c4')
+PANTS = dict(PEPE='3a3f55', APU='3a3f55', BONK='283e62', CHILL='4a78b4')
+SHOE = dict(PEPE='222026', APU='222026', BONK='222026', CHILL='d13a2c')
+
+
+def strip(x, y, w, a, h, t=.052):
+    c, s = np.cos(np.radians(a)), np.sin(np.radians(a))
+    q = np.array([(-w, -t * .5), (0, t * .1), (w, -t * .5), (w, t * .5), (0, t * 1.1), (-w, t * .5)])
+    return np.array([(x + u * c - v * s, y + u * s + v * c) for u, v in q])
+
+
+def eye(j, c, y, k, q, look, lid, mad, skin, pup, shut, rx=.315, ry=.355, tilt=24):
+    """One eye; q: which side of the nose (-1, 1). The lid is a straight cut that slants towards the nose when angry."""
+    rx, ry = rx * k, ry * k
+    o = ell(c, y, rx, ry, q * tilt)
+    P(j, o, 'f6f5f0', .012)
+    P(j, ell(c - q * (.11 if mad < .3 else .035) * k + look[0], y - .01 + look[1], pup * k, pup * 1.08 * k), '1c1a1f', 0)
+    if shut:
+        P(j, o, skin, .012)
+        B(j, c - rx * .8, y - .06 * k, c + rx * .8, y - .035 * k, dk(skin), 0)
+    elif lid > .02 or abs(mad) > .02:
+        cut_ = lambda px: y + ry * (1 - 2 * (lid + mad * (.5 - q * (px - c) / (2 * rx)) - (.0 if mad >= 0 else mad)))
+        m = np.array([p for p in o if p[1] > cut_(p[0])])
+        if len(m) > 2:
+            i = int(np.argmax(np.abs(np.diff(np.r_[m, m[:1]], axis=0)).sum(1)))
+            P(j, np.roll(m, -i - 1, 0), skin, .012)
+
+
+def mouth(j, x, y, m, w, lip=None, side=0, seed=0):
+    """Small and a little crooked. side: in profile it sits against the edge of the face."""
+    d = .035 * (-1, 1)[seed % 2]                                 # one corner higher, never the same twice
+    if lip:
+        h = dict(talk=.17, yell=.30, oh=.20, ee=.17, snarl=.17, o=.17, small=.12, wide=.17).get(m, .088)
+        P(j, smooth((x - w, y - d), (x - w * .5, y + h * .9), (x + w * .5, y + h * .9), (x + w, y + d), (x + w * .5, y - h), (x - w * .5, y - h)), lip, .014)
+        w *= .80
+    ink = lambda pts, t=.030: P(j, np.array(pts + [(a, b - t) for a, b in pts[::-1]]), '33181a', 0)
+    U = np.linspace(-1, 1, 13)
+    if m in ('shut', 'flat', 'frown', 'sad', 'smile', 'smirk'):
+        c = dict(shut=0, flat=0, frown=-.055, sad=-.085, smile=.075, smirk=.02)[m] * (.6 if lip else 1)
+        s = dict(smirk=.055, shut=.012, flat=0).get(m, 0)
+        f = dict(flat=.62, frown=.72, shut=.8).get(m, .9)
+        ink([(x + u * w * f, y + c * (u * u) + s * u * abs(u)) for u in U])
+        return
+    if m in ('ee', 'snarl'):
+        a, b = w * (.86 if m == 'ee' else .80), .10
+        if m == 'ee':
+            o = ell(x, y, a, b)
+        else:                                                    # teeth in a frown
+            o = np.array([(x + u * a, y + .055 * (1 - u * u) + b * .75) for u in U] + [(x + u * a, y + .055 * (1 - u * u) - b * .75) for u in U[::-1]]) - (0, .03)
+        P(j, o, '33131a', .008)
+        ce = np.array([x, y + (.0 if m == 'ee' else .008)])
+        P(j, (o - ce) * (.92, .74) + ce, 'f4f2ea', 0)
+        for u in (-.5, -.17, .17, .5):
+            B(j, x + u * a - .005, y - b * .55, x + u * a + .005, y + b * .6, '4a3434', 0)
+        if m == 'ee':
+            B(j, x - a * .9, y - .006, x + a * .9, y + .006, '4a3434', 0)
+        return
+    a, b = dict(talk=(.60, .11), yell=(.78, .25), oh=(.34, .13), o=(.22, .075), small=(.40, .065), wide=(.85, .13))[m]
+    o = ell(x, y, w * a, b, d * 160 if m in ('talk', 'wide') else 0)
+    P(j, o, '33131a', .008)
+    if m in ('talk', 'yell', 'wide'):
+        P(j, np.array([p for p in o if p[1] > y + b * .38]), 'f4f2ea', 0)
+    if m in ('yell', 'wide'):
+        t = [p for p in ell(x, y - b * .74, w * a * .55, b * .5) if p[1] > y - b * .95]
+        P(j, np.array(t), 'b4454f', 0)
+
+
+def arm(b, q, x, y, a, coat, skin, ln=.46, w=.34, thumb=1):
+    r = joint(b, (x * q, y, .002))
+    turn_(r, a * q)
+    if thumb:
+        P(r, ell(-q * w * .42, -ln + .02, w * .15, w * .30, -q * 24), skin)
+    P(r, ell(0, -ln - .06, w * .44, w * .52), skin)
+    P(r, smooth((-w * .46, 0), (0, w * .4), (w * .46, 0), (w * .50, -ln), (-w * .50, -ln)), coat)
+
+
+def leaves(h, back=0, side=0):
+    for a in (40, 58, 76, 94, 112, 130, 146) if back else (52, 72, 92, 112, 132) if not side else (70, 88, 106, 124, 142, 158):
+        c, n = np.cos(np.radians(a)), np.sin(np.radians(a))
+        P(h, ell(c * 1.04, n * .90, .17, .075, a + (60 if a > 90 else 120)), 'cfa336', .012)
+    if back:
+        for i, x in enumerate((-.66, -.33, 0, .33, .66)):
+            P(h, ell(x, .50 - .10 * np.cos(x * 2) + .06 * (i % 2), .17, .075, (-24, 20)[i % 2]), 'cfa336', .012)
+
+
+def hat(h, back=0):
+    c = COAT['PEPE']
+    P(h, poly((-.74, .62), (.74, .62), (.24, 1.56), (.52, 1.60), (.06, 2.02), (-.26, 1.62)), c)
+    P(h, ell(0, .64, 1.20, .15), c)
+    if not back:
+        P(h, K.cut.star(-.04, 1.10, .20), 'd8b13e', .012)
+
+
+def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, only=None):
+    """step: -1, 0, 1 = which shoe is forward. tilt, hx, nod: the head on the body. lean: the upper body on the legs. rot, lift: everything (rocking, hopping).
+    only: one loose part, laid with its own pin at 0, 0: legs, body (both pinned at the feet), arm- arm+ (shoulder), head (its middle)."""
+    if only:
+        x = y = lift = rot = lean = hx = nod = tilt = 0
+        k = 1
+    has = lambda p: only in (None, p)
+    E, skin, coat, pants, shoe = EMO[emo], SKIN[who], COAT[who], PANTS[who], SHOE[who]
+    m = E['shut'] if m == 'shut' else m
+    lid = E['lid'] + LIDS[who] * dict(calm=1, blank=1, smug=.6, sus=.5, proud=.8, innocent=.5, mad=.35, happy=.3, worried=.35, sad=.15).get(emo, 0)
+    if E['mad'] > .3:                                            # the slanting lids must not hide the pupils
+        look = (look[0], look[1] - .085)
+    lid, mad = min(lid, .52), E['mad'] or (.22 if who == 'BONK' and emo == 'calm' else 0)
+    r = joint(None, (x, y + lift, z))
+    K.FLIP = face if view == 'side' else 1
+    r.scale = (k, k, 1)
+    turn_(r, rot)
+    S = view == 'side'
+    # ------------------------------------------------ shoes and trousers
+    if S and has('legs'):
+        for q, d in ((-1, step), (1, -step)):
+            P(r, ell(.10 + d * .20, .07 + (.07 if d * q < 0 else 0) * abs(step), .50, .12), shoe, 0)
+        P(r, smooth((-.42, .08), (-.46, .42), (.44, .42), (.44, .08), (0, .05)), pants)
+    elif has('legs'):
+        for q in (-1, 1):
+            P(r, ell(q * .40, .06 + (.075 if q == step else 0), .44, .13), shoe, 0)
+        P(r, smooth((-.60, .08), (-.66, .40), (.66, .40), (.60, .08), (0, .05)), pants)
+        B(r, -.008, .06, .008, .36, '24242c', 0)
+    # ------------------------------------------------ upper body
+    b = joint(r, (0, .30, .1))
+    turn_(b, lean)
+    j = joint(b, (0, -.30, 0))
+    aa = (arms, arms) if isinstance(arms, (int, float)) else arms
+    if has('body'):
+        if S:
+            if who == 'BONK':                                     # the tail
+                P(j, smooth((-.42, .52), (-.80, .62), (-.98, .95), (-.80, 1.22), (-.58, 1.08), (-.70, .92), (-.60, .80), (-.40, .78)), skin)
+            P(j, smooth((-.50, .30), (-.58, .70), (-.36, 1.30), (.36, 1.30), (.52, .72), (.48, .30), (0, .26)), coat)
+        else:
+            P(j, smooth((-.74, .30), (-.80, .70), (-.56, 1.30), (.56, 1.30), (.80, .70), (.74, .30), (0, .25)), coat)
+        X0 = .52 if S else .76
+        if who == 'PEPE':
+            B(j, -X0, .56, X0 - (.02 if S else 0), .72, 'e0b83c', .010)
+        if who == 'CHILL':
+            P(j, poly((-X0 + .12, .26), (X0 - .12, .26), (X0 - .12, .38), (-X0 + .12, .38)), dk(coat, .86), .012)
+        if who == 'APU' and not S and view == 'front':
+            P(j, poly((-.17, .27), (.17, .27), (.13, 1.28), (-.13, 1.28)), 'f7e8d8', .012)
+        if who == 'BONK' and view == 'front':
+            P(j, poly((-.22, 1.3), (.22, 1.3), (0, .55)), 'eceae4', .012)
+            P(j, poly((-.06, 1.28), (.06, 1.28), (.08, .68), (0, .55), (-.08, .68)), 'd8322c', .01)
+        if view == 'back':
+            if who in ('BONK', 'APU'):
+                B(j, -.007, .28, .007, .80 if who == 'BONK' else 1.28, dk(coat, .55), 0)
+            if who == 'BONK':
+                P(j, smooth((-.10, .34), (.20, .36), (.46, .62), (.40, .98), (.10, 1.06), (-.06, .86), (.12, .78), (.18, .66), (.0, .58), (-.14, .50)), skin)
+                P(j, smooth((.02, .90), (.18, .96), (.30, .84), (.20, .78), (.10, .84)), 'fbe6c0', .010)
+    for q in ((1,) if S else (-1, 1)):
+        if has('arm' + '-+'[q > 0]):
+            if S:
+                arm(j if not only else r, 1, 0 if only else .20, 0 if only else 1.02, aa[0], dk(coat, .86), skin, thumb=0)
+            else:
+                arm(j if not only else r, q, 0 if only else .70, 0 if only else 1.06, aa[q > 0], coat, skin, thumb=view == 'front')
+    # ------------------------------------------------ head
+    if not has('head'):
+        K.FLIP = 1
+        return r
+    h = joint(j, (hx, 1.94 + nod, .4) if not only else (0, .0, .4))
+    turn_(h, tilt)
+    br = lambda x_, y_, q, w=.20, kk=1: P(h, strip(x_, y_ + E['brow'][1] + (E.get('one', 0) if q > 0 else 0), w * kk, q * E['brow'][0], BROW[who]), BROW[who], 0)
+    pup = E['pup']
+    if view == 'back':
+        for s in (-1, 1):
+            if who == 'BONK':
+                P(h, poly((s * .30, .74), (s * .96, .30), (s * .94, 1.26)), skin)
+            if who == 'CHILL':
+                P(h, ell(s * .78, .74, .24, .30, -s * 20), skin)
+        P(h, ell(0, 0, 1.06, .92), skin)
+        if who == 'PEPE':
+            hat(h, 1)
+        if who == 'APU':
+            leaves(h, back=1)
+    elif S:
+        if who == 'BONK':
+            P(h, poly((.12, .78), (.62, .50), (.62, 1.22)), dk(skin, .88))
+        if who == 'CHILL':
+            P(h, ell(.20, .84, .20, .27, -8), dk(skin, .88))
+        P(h, ell(0, 0, .99, .92), skin)
+        if who == 'BONK':
+            P(h, poly((-.62, .60), (.02, .74), (-.36, 1.34)), skin)
+            P(h, poly((-.46, .72), (-.10, .80), (-.33, 1.12)), 'c99a80', .01)
+            P(h, smooth((.18, -.40), (.46, -.12), (.86, -.08), (1.24, -.22), (1.26, -.52), (.96, -.78), (.44, -.82)), 'fbe6c0', .012)
+        if who == 'CHILL':
+            P(h, ell(-.40, .78, .24, .30, 16), skin)
+            P(h, ell(-.40, .76, .12, .17, 16), dk(skin, .7), 0)
+        ex, ey, ek, w = dict(PEPE=(.56, .16, 1.12, .40), APU=(.54, .08, 1.14, .22), BONK=(.50, .22, 1.0, .24), CHILL=(.46, .26, .96, .30))[who]
+        eye(h, ex, ey, ek * E['big'], -1, (.10 + look[0], look[1]), lid, mad, skin, (.10 if who == 'APU' else .062) * pup, blink, rx=.27, ry=.37, tilt=6)
+        if who != 'PEPE':
+            br(ex, ey + .47 * ek, -1, .20)
+        if cry is not None:
+            for i in range(3):
+                v = (i * .33 + cry * .11) % 1
+                P(h, ell(ex - .02 - .06 * v, ey - .34 - .62 * v, .055, .085), '8fd0f0', .010)
+        if who == 'CHILL':
+            P(h, smooth((.02, -.12), (.46, .0), (1.10, -.04), (1.40, -.24), (1.32, -.58), (.70, -.70), (.10, -.60)), 'dca25a', .014)
+            P(h, ell(1.34, -.10, .18, .14), '2c2220', 0)
+            mouth(h, .84, -.42, m, w, seed=seed)
+        elif who == 'BONK':
+            P(h, ell(1.20, -.22, .12, .10), '2c2020', 0)
+            mouth(h, .86, -.52, m, w, seed=seed)
+        elif who == 'PEPE':
+            mouth(h, .68, -.48, m, w, 'c4614a', seed=seed)
+            hat(h, 1)
+        else:
+            mouth(h, .62, -.52, m, w, seed=seed)
+            leaves(h, side=1)
+    else:
+        t = turn * .14
+        ek, ey = dict(PEPE=(1.12, .16), APU=(1.14, .08), BONK=(1.0, .20), CHILL=(.92, .24))[who]
+        if who == 'BONK':
+            for s in (-1, 1):
+                P(h, poly((s * .30, .74), (s * .96, .30), (s * .94, 1.26)), skin)
+                P(h, poly((s * .52, .76), (s * .84, .52), (s * .83, 1.04)), 'c99a80', .01)
+        if who == 'CHILL':
+            t = .05
+            for s in (-1, 1):
+                P(h, ell(s * .78, .74, .24, .30, -s * 20), skin)
+                P(h, ell(s * .78, .72, .12, .17, -s * 20), dk(skin, .7), 0)
+        P(h, ell(0, 0, 1.06, .92), skin)
+        if who == 'BONK':
+            P(h, smooth((t - .70, -.42), (t - .36, -.16), (t, -.10), (t + .36, -.16), (t + .70, -.42), (t + .42, -.80), (t, -.88), (t - .42, -.80)), 'fbe6c0', .012)
+        K_ = ek * E['big']
+        for q in (-1, 1):
+            eye(h, t + q * .315 * K_ * .97, ey, K_, q, look, lid, mad, skin, (.10 if who == 'APU' else .062) * pup, blink)
+        if who != 'PEPE':
+            for q in (-1, 1):
+                br(t + q * .33 * ek, ey + .47 * ek, q)
+        if cry is not None:
+            tears(h, t, ey, cry)
+        if who == 'BONK':
+            P(h, ell(t * 1.3, -.22, .13, .085), '2c2020', 0)
+            mouth(h, t * 1.2, -.52, m, .30, seed=seed)
+        elif who == 'CHILL':
+            P(h, smooth((-.36, -.12), (.10, .0), (.80, -.02), (1.12, -.22), (1.02, -.58), (.3, -.70), (-.30, -.60)), 'dca25a', .014)
+            P(h, ell(1.02, -.10, .19, .14), '2c2220', 0)
+            mouth(h, .42, -.42, m, .32, seed=seed)
+        elif who == 'PEPE':
+            mouth(h, t * 1.2, -.50, m, .60, 'c4614a', seed=seed)
+            hat(h)
+        else:
+            mouth(h, t * 1.2, -.55, m, .28, seed=seed)
+            leaves(h)
+    K.FLIP = 1
+    return r
+
+
+if __name__ == '__main__':                                       # model sheet
+    from look import joint_, setup, snap
+    O = sys.argv[sys.argv.index('--') + 1]
+    sc, cam = setup()
+    j = joint_(None, (0, 0, -6))
+    B(j, -30, -30, 30, 30, '7f9fa2', 0)
+    W = ('CHILL', 'PEPE', 'APU', 'BONK')
+    for i, w in enumerate(W):
+        for n, a in enumerate((dict(view='front'), dict(view='side', arms=(8, 8)), dict(view='side', face=-1, step=1, rot=5, m='talk'), dict(view='back'), dict(view='back', arms=(8, 80), tilt=8, step=1))):
+            puppet(w, -11 + n * 2.7, 5.2 - i * 3.9, **a)
+        for n, (e, m) in enumerate((('mad', 'ee'), ('furious', 'yell'), ('worried', 'shut'), ('shock', 'shut'), ('smug', 'shut'), ('sad', 'talk'))):
+            puppet(w, 3.2 + n * 2.7, 5.2 - i * 3.9, emo=e, m=m, arms=((8, 70), (75, 75), (8, 8), (40, 40), (8, 48), (-20, -20))[n], tilt=(6, -7, 3, 0, -5, 4)[n], lean=(2, -3, 0, 0, 0, 2)[n], cry=1 if e == 'sad' else None)
+    snap(sc, cam, f'{O}/sheet.png', 2.6, 1.0, 32)
+    print('OK')
