@@ -55,7 +55,7 @@ Meme Royale anime test "Pepe vs Giga Chad" (28.5 s, cel-shaded, held drawings): 
 Meme Royale episode 1 "The Red Candle" (about 5 minute anime episode, third cut, 141 shots): how it works, render and re-render steps are in
 `commercial/memeroyale_ep1/HANDOFF.md`.
 
-Meme Royale cut-paper look (paper puppets on threes, short test first, then a funny story with the user): `commercial/memeroyale_paper/HANDOFF.md`.
+Meme Royale cut-paper comedy "REJECTED" (5:06, eight scenes, first version delivered; style rules in `rejected/STYLE.md`): `commercial/memeroyale_paper/HANDOFF.md`.
 
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 

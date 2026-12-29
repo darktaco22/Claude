@@ -25,3 +25,4 @@ Agreed with the user: Sundar has a clear Indian accent, played straight. The cal
 - `film.py -- <scene 1-8> OUT ["T('a01',.5);B('YANK')"]`: every shot; with times it makes stills. Everything hangs on `/root/rej/time.json`, written by `radio.py OUT.wav`: change a voice or a pause, run radio.py, then render again.
 - `render.sh`: all parts to `/root/rej/film/s<scene>_<part>.mkv`, about 2 s a drawing at 1080p; exit 3 = run again; delete a part to redo it. `join.sh` puts picture and sound together.
 - The show's 5 minutes minimum is the user's rule: 5:06 now. No characters, town, logo or voices of the other show; company names on handmade signs.
+- **First full version delivered 2026-12-29** (5:06, 1080p24, -14.2 LUFS). Waiting for the user's notes. To change a shot: edit `film.py`, look at stills, delete that part in `/root/rej/film`, `render.sh`, `join.sh`.
