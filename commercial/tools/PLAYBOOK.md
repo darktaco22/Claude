@@ -649,3 +649,7 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
 - Crowds: 19 different people (an odd count, so a step of 3 never repeats early), shoulder to shoulder, other hair on every head, signs on sticks behind, cardboard held at the chest in front. Nothing over a face.
 - Extras in a set plate stand still for the whole shot: draw them standing, not in mid-step.
 - 16 GB machine: Qwen TTS grows to 9 GB with batches of 8. Batches of 4 and `MALLOC_ARENA_MAX=2`, two single-thread Blenders beside it; more and the kernel kills one of them without a word.
+- **Vocal range (the user noticed every line sat at one level).** Two causes: a clone copies the energy of its reference, and a loudness normaliser per line irons the rest flat. Fix (`memeroyale_paper/brayden/mood.py`, `voice.py`): one reference per mood from VoiceDesign ("SCREAMING at the
+  top of his lungs, voice cracking"), clone with that recording's codes but the calm recording's speaker embedding, a dB value per line after the normaliser (-5 whisper to +8 scream). A clean model scream still sounds polite: add a 55-95 Hz flutter and hiss where it is loud, soft clipping,
+  +5 dB at 2.7 kHz, a short wall echo, and hold the last vowel with rubberband. Never spell a stretched word ("NOOOOT" is read "newt"); write NOT!! and stretch the sound. A scream needs a flat line and a silent stare in front of it.
+- Qwen TTS in bfloat16 on an AMX CPU: half the memory, same speed or better.

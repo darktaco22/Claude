@@ -54,3 +54,8 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
   `dress(globals())` at the end of `rooms.py` and `places.py` wraps the set functions, `f.bare` = without it), `puppets.dress_body/legs/head`, `people.dress_person`, nine more people for crowds. After any change: delete `/dev/shm/bp/*.png`.
 
 Arms (2026-12-29, user: "they have elbows and can move arms and hands better"): `limb.py` + `act.gesture()`. In a scene `arms=` takes a letter (R L S U W C P D O ...), an old pair of swings, or six numbers (upper, fore, wrist, left then right); `hands=('point', None)` orders shapes. Letters get varied phrase by phrase, numbers stay as written. After a change in `limb.py` delete the `arm` parts in `/dev/shm/bp`.
+
+Vocal range (2026-12-29, user: "Need more vocal range too. Like when he says 'no it's not'... he needs to scream it with anger"): `brayden/mood.py`. Every character got yelling, panicking, excited and quiet recordings of the same invented voice (`refs`), the best
+match is kept (`choose`), `say TAKES` records the 75 lines in `MOODS` as takes 5 and up (sound of the mood recording, identity of the calm one). `MOODS` = mood, dB against normal talk, push 0-1 (rasp, bite, walls). Calm lines are frozen in `picks.json`. `voice.py plan|make` does the rest;
+`act.py` reads the same table: from +5 dB the head and fists shake and the mouth stays huge, from -2 dB down the body goes small. Then `post.sh` and `render.sh`. Chill Guy, Cook, the nurse, Brayden and Sundar stay flat on purpose.
+Order on this machine: the voice model alone or beside at most two Blenders, in bfloat16 (float32 was killed for memory three times). `/root/bray/film` is a link to `/dev/shm/film`.

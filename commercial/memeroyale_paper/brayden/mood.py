@@ -66,7 +66,7 @@ if __name__ == '__main__':
     if sys.argv[1] == 'choose':
         import librosa
         from pick import feat, pitch
-        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.bfloat16)
 
         def emb(p):
             x, sr = librosa.load(p, sr=m.model.speaker_encoder_sample_rate)
@@ -97,7 +97,7 @@ if __name__ == '__main__':
         import voices
         CR = {**refs.REF, **voices.REF}
         BEST = json.load(open(R0 + 'range.json'))
-        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.bfloat16)
         ids = sys.argv[3].split(',') if len(sys.argv) > 3 else list(MOODS)
         P, T0 = {}, time.time()
 
