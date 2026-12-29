@@ -8044,3 +8044,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Own test (verify/mix4.py, mix4b.py), three parts (trend 1, pairs half, stock rule 1) plus the crowd rule with Hyperliquid's funding model, files one day late. $ a day per $1,000 / worst drop / return per risk. 2020-07 to 2026-03: three parts +1.05 / -42% / 1.22, plus crowd at half +1.32 / -36% / 1.43, at full +1.58 / -33% / 1.50. Links with the other parts under 0.1.
 - But the gain sits in 2020-23, the years the rule was found on. 2024 to 2026-03: +0.84 / -25% / 0.99 alone, +0.93 / -22% / 1.02 at half, +1.03 / -26% / 0.98 at full; the crowd rule itself earned +$0.19 a day (0.35) there and lost in early 2026. Chance of a 25% drop within a year 23% -> 29% (half) or 42% (full).
 - No fourth account now. The rule's own $1,000 book runs on; look again at its review on 01-28.
+
+## 12-29 slow trend on whole markets 07:05 (07:05 written): missed its mark by a hair, not live
+- Bot macro, 13 Hyperliquid markets (S&P 500, Nasdaq 100, Japan, Korea, gold, silver, platinum, copper, two oils, euro, yen, bonds), 3 bp plus measured funding, 20% swing. Return per risk 1991-2015 / 2015-11 to 2026-03: 12-month rule (picked beforehand) 0.64 / 0.29 with 0.30 needed; votes of 3, 6 and 12 months 0.61 / 0.50; just holding all 13 at equal risk 0.33 / 0.61. Worst drops 42 to 60%.
+- Own check with eight funds since 2017 (verify/macro_own.py): 0.50, 0.51, holding 0.46; without 2025 0.31, 0.42, 0.26. So the years after 2015 are positive, but one year carries much of it and holding did as well: no proof that following the trend is what pays.
+- In the mix of three parts (2020-26) half of it gives 1.22 -> 1.40 to 1.47, half of simply holding 1.59. Those were good years for shares and gold; at the return per risk of 1991-2015 holding would add about +$0.1 a day at half size. Not worth its 60% drop. Module kept in scratchpad/bots/macro/module.
+
+## 12-29 nights against days on volatile US stocks 07:05 (07:05 written): real before costs, nothing after
+- Own test (verify/night.py, night2.py), 60 volatile busy stocks, 15-minute bars 2015-11 to 2026-03, five rules fixed first. Before costs, bp a trade 2016-21 / 2022-26: long 15:45 to 9:45 +8.8 / +5.5; short by day +1.4 / +1.4; night winners at night +2.3 / +3.9; day winners by day -5.2 / -2.1; night winners long at night and short by day +5.5 / +6.5.
+- A round trip costs 6 bp (12 for the last one). After costs only the first is above zero to 2021 (+$0.19 a day per $1,000), -0.04 since. Five variants, none live.

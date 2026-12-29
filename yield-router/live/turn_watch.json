@@ -1,56 +1,15 @@
 {
- "t": 1798526091,
+ "t": 1798526998,
  "market": {
-  "BTC": {
-   "px": 49000.0,
-   "prev": 48403.0,
-   "funding": 10.95,
-   "support": 42489.0,
-   "vs_support": 0.1532,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1574.4,
-   "prev": 1555.1,
-   "funding": 10.95
-  },
-  "SOL": {
-   "px": 60.161,
-   "prev": 59.131,
-   "funding": 10.95,
-   "support": 52.214,
-   "vs_support": 0.1522,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28",
-  "mvrv": 0.993
+  "realized_date": "2026-12-28"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.993 (BTC $49,000 vs realized $49,330)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +10.9%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.9%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $60.16 vs support $52.21 (+15.2%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $49,000.00 vs support $42,489.00 (+15.3%)"
   ]
  },
  "news": {
@@ -60,28 +19,13 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
+   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
    "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
-   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone"
+   "google news: Bitcoin Futures Bets Surge But Weak Network Activity Raises Questions About The Recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798231748,
-   "mvrv": 0.999,
-   "btc": 49414.0,
-   "sol": 60.892,
-   "fund_btc": 8.84,
-   "fund_sol": -12.48,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Capitulation": 1
-   }
-  },
   {
    "t": 1798232752,
    "mvrv": 0.999,
@@ -4761,6 +4705,19 @@
    ],
    "news": {
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798526998,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 4
    }
   }
  ]
