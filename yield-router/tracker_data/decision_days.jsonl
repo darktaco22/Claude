@@ -288,4 +288,5 @@
 {"day": "2026-12-29", "book": "experiment unhedged_multi", "usd": -0.95}
 {"day": "2026-12-29", "book": "experiment unhedged_park", "usd": -2.36}
 {"day": "2026-12-29", "book": "operator (all)", "usd": 1.82}
-{"day": "2026-12-29", "book": "operator attention (5 min)", "usd": -16.32}
+{"day": "2026-12-29", "book": "operator attention (5 min)", "usd": -13.16}
+{"day": "2026-12-29", "book": "short-term (closed trades)", "usd": 3.84}
