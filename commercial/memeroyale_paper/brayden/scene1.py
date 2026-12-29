@@ -1,4 +1,4 @@
-"""Scene 1: who does what on which word, and what the camera does. python3 scene1.py LAYERDIR [t;t;t] -> parts.json + frames.json (or stills.json); cutouts.py draws the parts, stage.py lays them."""
+"""Scene 1: who does what on which word, and what the camera does. run.py 1 lays it out, cutouts.py draws the parts, stage.py lays them."""
 import json
 import os
 import sys
@@ -305,16 +305,3 @@ def noises():
             if f == 'hop' and v[0] > .1:
                 o.append((round(b, 3), 'land', p.pos(a)['x'], v[0]))
     return sorted(o)
-
-
-if __name__ == '__main__':
-    O = sys.argv[1]
-    os.makedirs(O, exist_ok=True)
-    ts = [float(eval(q)) for q in sys.argv[2].split(';')] if len(sys.argv) > 2 else [i / FPS for i in range(int(END * FPS))]
-    fr = [(t, *frame(t)) for t in ts]
-    json.dump(fr, open(f'{O}/{"stills" if len(sys.argv) > 2 else "frames"}.json', 'w'))
-    json.dump(list(PARTS.values()), open(f'{O}/{"stillparts" if len(sys.argv) > 2 else "parts"}.json', 'w'))
-    kinds = {}
-    for p in PARTS.values():
-        kinds[p['kind']] = kinds.get(p['kind'], 0) + 1
-    print(len(fr), 'frames', len(PARTS), 'parts', kinds)

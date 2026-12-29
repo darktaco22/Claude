@@ -1,0 +1,67 @@
+"""Scene 6, the kerb: Chill Guy has had the answer the whole time."""
+from show import *
+E = BZ['end']
+Y = -2.62
+B = CAST['BONK'] = Puppet('BONK', -4.0, Y, k=.95, sit=1, out='robe', emo='blank')
+U = CAST['APU'] = Puppet('APU', -1.75, Y, k=.95, sit=1, out='robe', emo='sad')
+P = CAST['PEPE'] = Puppet('PEPE', .65, Y - .02, k=.95, sit=1, out='robe', emo='sad')
+C = CAST['CHILL'] = Puppet('CHILL', 3.05, Y, k=.95, sit=1, out='robe', emo='blank')
+
+
+def curb(t, q, s):
+    return [flat('curb', (-8.4, -5.4, 8.4, 4.9))] + stack(q)
+
+
+SETS.update(curb=curb)
+for p in (B, U, P, C):
+    p.at(0, look=(0, -.03))
+P.at(.9, look=(0, -.07), nod=-.04).at(1.7, nod=0)
+U.at(.6, look=(.07, 0))
+C.at(0, look=(.02, .07))
+say('f01', "<look=(0,-.02) L>So Apple's got the *dad, <R>and Google's got the *money, <O>and it's *Thursday. <W emo=sad>And *that's it. <S look=(0,.06)>That's *every *phone there *is.", 'PEPE')
+P.at(Z('f01', .4), arms='D', look=(0, -.06), emo='sad', nod=-.05)
+B.at(W('f01', 3), look='PEPE').at(W('f01', 8), look=(0, -.07), emo='innocent')
+QUIET += [(Z('f01'), A('f03')), (Z('f04'), A('f05')), (Z('f06'), A('f07')), (Z('f07', .3), A('f08')), (Z('f08'), END)]
+C.blinks.append((A('f02', -.55), .25))
+say('f02', "Not *mine.", 'CHILL')
+P.at(Z('f02', .30), look='CHILL', nod=0).at(Z('f02', .65), emo='sus')
+P.blinks.append((Z('f02', .5), .14))
+U.at(Z('f02', .4), look='CHILL')
+B.at(Z('f02', .55), look='CHILL', emo='sus')
+say('f03', "What do you *mean, <R>not *yours?", 'PEPE')
+P.at(Z('f03', .3), arms='D')
+C.at(A('f04', -.35), arms=(62, 8), hold=(-1, 'seeker', 0, 1.15), look=(-.07, -.05))
+say('f04', "Mine's a *Seeker. <a=74,8 look=PEPE>It's *Solana. It's got its *own <a=56,8>*store.", 'CHILL')
+C.at(Z('f04', .3), arms=(58, 8), look=(-.05, -.05))
+P.at(W('f04', 2), emo='blank').at(Z('f04', .6), emo='shock')
+P.blinks.append((Z('f04', .35), .14))
+B.at(Z('f04', .3), emo='shock')
+U.at(Z('f04', .5), emo='shock')
+say('f05', "<S hop emo=mad>Since *when?!", 'PEPE')
+P.at(Z('f05', .3), arms='O')
+C.at(A('f06', -.4), look=(.03, .07))
+say('f06', "Since *before the <look=PEPE>*hospital.", 'CHILL')
+P.at(Z('f06', .15), emo='blank', arms='D').at(Z('f06', 1.15), emo='furious')
+P.blinks.append((Z('f06', .8), .22))
+P.wiggle(Z('f06', 1.2), A('f07'), 2, 4)
+say('f07', "<U hop emo=furious wig=.4>*Why *didn't <hop>*you <hop wig=.5>*say *anything?!", 'PEPE')
+P.at(Z('f07', .3), arms='S', emo='furious')
+C.blinks.append((Z('f07', .6), .25))
+say('f08', "You guys had, <a=66,30>like, a *whole *thing going.", 'CHILL')
+C.at(Z('f08', .4), arms=(58, 8), look=(-.05, -.05))
+P.at(Z('f08', .5), look=(0, 0), emo='blank', arms='D')
+P.blinks.append((Z('f08', .9), .2))
+finish()
+shot(0, 'curb', (0, (0, .1, 15.4)), (A('f01', 1.5), (-.4, -.8, 12.0)))
+shot(W('f01', 8, -.1), 'curb', (W('f01', 8), (.6, -1.15, 6.4)), (Z('f01', .3), (.65, -1.2, 5.2)))
+shot(Z('f01', .75), 'curb', (-.45, -.95, 12.0))
+shot(Z('f02', .25), 'curb', (.65, -1.15, 5.4))
+shot(A('f04', -.45), 'curb', (3.0, -1.1, 5.4))
+shot(Z('f04', .25), 'curb', (-1.7, -1.1, 8.6), hide=('CHILL',))
+shot(A('f05', -.12), 'curb', (.65, -1.15, 5.0), hide=('CHILL',))
+shot(A('f06', -.5), 'curb', (3.05, -1.05, 4.8))
+shot(Z('f06', .10), 'curb', (Z('f06', .10), (.65, -1.05, 5.6)), (A('f07', -.05), (.65, -1.0, 4.2)), hide=('CHILL',))
+shot(A('f07', -.05), 'curb', (A('f07', -.05), (.8, -.95, 7.2)), (A('f07', .12), (.65, -.95, 5.4)))
+shot(A('f08', -.75), 'curb', (1.85, -1.05, 7.4))
+shot(Z('f08', .45), 'curb', (Z('f08', .45), (0, -.6, 13.0)), (END, (0, -.2, 14.6)))
+SHAKE += [(A('f07', .05), .07), (W('f07', 2), .05), (A('f05'), .03)]

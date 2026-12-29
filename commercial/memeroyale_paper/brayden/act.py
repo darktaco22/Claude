@@ -4,16 +4,22 @@ on the stressed words, drops between phrases; the upper body leans on planted fe
 Lines carry their acting inside the text (scene1.py):  <R emo=mad>we had *three players   R L S U W C P D = arms, * = stressed word, other tags: emo= look= view= hop wig blink a=l,r"""
 import hashlib
 import json
+import os
 import re
 import wave
 import numpy as np
 FPS = 24
-J = json.load(open('/root/bray/time.json'))
+SC = int(os.environ.get('SC', 1))
+D_ = os.environ.get('BRAY', '/root/bray')
+J = json.load(open(f'{D_}/time{SC}.json'))
 LN, WD, BZ, END = J['lines'], J['words'], J['biz'], J['end']
 A = lambda i, d=0: LN[i][0] + d
 Z = lambda i, d=0: LN[i][0] + LN[i][1] + d
 W = lambda i, n, d=0: WD[i][n][1] + d
-rng = np.random.default_rng(12)
+rng = np.random.default_rng(11 + SC)
+GROWN = {'NURSE', 'DAD', 'DUMMYDAD', 'MOM', 'GRANDMA', 'DOCTOR', 'COOK', 'TERNUS', 'SUNDAR', 'TOLY', 'GUY', 'BRO', 'BRO2', 'BRO3', 'BRO4', 'MASSEUR', 'MAN', 'WOMAN', 'DIANE', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'}
+# where the pins are: hip, shoulder (front), shoulder (side), neck, middle of the head above it, sleeve
+PIN = {0: (.30, (.70, 1.06), (.20, 1.02), 1.18, .76, .50), 1: (1.30, (.60, 2.40), (.10, 2.36), 2.50, .76, 1.06)}
 ARMS = dict(D=(8, 8), R=(8, 66), L=(66, 8), S=(64, 64), U=(116, 116), W=(-30, -30), C=(8, -40), CL=(-40, 8), P=(8, 92), PL=(92, 8), RH=(8, 112), LH=(112, 8), O=(40, 40))
 AMP = dict(furious=1.5, mad=1.25, shock=1.0, happy=1.25, proud=.9, worried=.85, sad=.7, blank=.22, sus=.6, smug=.8, innocent=.8, calm=.75)
 WALK = 2 * 4 / FPS                                                # two steps
@@ -21,7 +27,7 @@ WALK = 2 * 4 / FPS                                                # two steps
 
 def shapes(i):
     """Mouths from the sound, 12 a second."""
-    w = wave.open(f'/root/bray/vo2/{i}.wav')
+    w = wave.open(f'{D_}/vo2/{i}.wav')
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
     sr, n = w.getframerate(), w.getframerate() // 12
     f = [x[a:a + n] for a in range(0, len(x), n)]
@@ -43,10 +49,10 @@ SH = {i: shapes(i) for i in LN}
 
 # ------------------------------------------------------------ what everybody does: keys on channels
 class Puppet:
-    def __init__(s, who, x, y, k=.9, **q):
-        s.who, s.keys = who, {}
+    def __init__(s, who, x, y, k=.9, name=None, **q):
+        s.who, s.name, s.keys = who, name or who, {}
         s.fx, s.walks, s.beats, s.blinks, s.lines, s.heads = [], [], [], [], [], []
-        s.at(-9, x=x, y=y, k=k, view='front', face=1, emo='calm', look=None, arms=(8, 8), tilt=0, lean=0, hx=0, nod=0, on=1, mouth=None, cry=0, behind=0)
+        s.at(-9, x=x, y=y, k=k, view='front', face=1, emo='calm', look=None, arms=(8, 8), tilt=0, lean=0, hx=0, nod=0, on=1, mouth=None, cry=0, behind=0, hold=None, cover=0, out=None, beard=0, made=0, sit=0, rot=0)
         s.at(-9, **q)
 
     def at(s, t, **q):
@@ -192,7 +198,8 @@ def aff(x=0, y=0, r=0, k=1):
     return np.array([[c, -s, x], [s, c, y], [0, 0, 1.0]])
 
 
-WIN = dict(legs=(-1.1, -.2, 1.1, .7), body=(-1.15, .05, 1.15, 1.60), arm=(-.95, -.95, .95, .95), head=(-1.62, -1.12, 1.62, 1.62), hat=(-1.62, -1.12, 1.62, 2.16))
+WING = dict(legs=(-1.35, -.2, 1.05, 1.65), body=(-.85, 1.1, .85, 2.95), arm=(-1.5, -1.5, 1.5, 1.5), head=(-1.25, -1.4, 1.25, 1.55), hat=(-1.25, -1.4, 1.25, 1.55))
+WIN = dict(legs=(-1.1, -.5, 1.1, .7), body=(-1.15, .05, 1.15, 1.60), arm=(-.95, -.95, .95, .95), head=(-1.62, -1.12, 1.62, 1.62), hat=(-1.62, -1.12, 1.62, 2.16))
 PPU = 400
 PARTS = {}
 
@@ -211,11 +218,14 @@ def plate(kind, win, ppu, alpha=0, **q):
     return n
 
 
-def pose(p, t, eye_on):
+def pose(p, t, eye_on, place=None):
     """Everything about a puppet at t. Drawings change on twos; walks, hops and rocking run on ones."""
     d = np.floor(t * FPS / 2 + 1e-6) * 2 / FPS
     g = lambda c: p.get(c, d)
-    q = dict(p.pos(t), view=g('view'), face=g('face'), emo=g('emo'), rot=0, lift=0, step=0, m='shut', blink=0, seed=0)
+    q = dict(p.pos(t), view=g('view'), face=g('face'), emo=g('emo'), rot=float(p.glide('rot', d)), lift=0, step=0, m='shut', blink=0, seed=0, hold=g('hold'), cover=g('cover'), out=g('out'), beard=g('beard'), made=g('made'), sit=g('sit'))
+    mine = (place or {}).get(p.name)
+    if mine:
+        q.update(mine)
     arms = np.array(p.glide('arms', d), float)
     tilt, lean, hx, nod = (float(p.glide(c, d)) for c in ('tilt', 'lean', 'hx', 'nod'))
     amp = AMP[q['emo']]
@@ -262,7 +272,9 @@ def pose(p, t, eye_on):
             q['rot'] += rock * np.sign(s) * abs(s) ** .6
             q['lift'] += bounce * abs(s)
             q['step'] = int(np.sign(s)) if abs(s) > .35 else 0
-            if q['view'] == 'side':
+            if q['view'] == 'side' and q['hold']:
+                arms = np.array([62, 0])
+            elif q['view'] == 'side':
                 arms = np.array([12 + 26 * s, 0])
             else:
                 arms = np.array([10 + 10 * s, 10 - 10 * s])
@@ -271,38 +283,68 @@ def pose(p, t, eye_on):
     if lk is None:
         lk = eye_on
     if isinstance(lk, str):
-        if lk == p.who or lk not in CAST or not CAST[lk].get('on', t):
+        if lk == p.name or lk not in CAST or not CAST[lk].get('on', t):
             lk = (0, 0)
         else:
-            c = CAST[lk].pos(t)['x'] - q['x']
-            lk = (.078 * np.sign(c), 0)
+            c = (place or {}).get(lk, {}).get('x', CAST[lk].pos(t)['x']) - q['x']
+            o_ = CAST[lk]
+            e = lambda n, r: r['y'] + (3.3 if n in GROWN else 1.95) * r['k']
+            v = e(o_.who, {**o_.pos(t), **(place or {}).get(lk, {})}) - e(p.who, q)            # up to the tall ones, down to the small ones
+            lk = (.078 * np.sign(c), .055 * np.sign(v) if abs(v) > .8 else 0)
     q['look'] = tuple(round(float(v), 3) for v in (lk or (0, 0)))
     q['turn'] = round(.55 * np.sign(q['look'][0]) * (abs(q['look'][0]) > .05), 2)
     if q['view'] == 'side':
         q['look'], q['turn'] = (0, q['look'][1]), 0
+    if p.who == 'COOK' and q['m'] in ('talk', 'wide', 'yell', 'oh', 'ee', 'o'):    # his lips barely move
+        q['m'] = 'small'
     q['cry'] = int(d * 8) % 9 if g('cry') else None
     q.update(arms=arms, tilt=tilt, lean=lean, hx=hx, nod=nod)
     return q
 
 
 def lay(who, q, base=None):
-    """The parts of one puppet, from the bottom up: (name, window, 2x3 matrix into the world)."""
+    """The parts of one puppet, from the bottom up: (name, window, 2x3 matrix into the world). q['hold'] = (side -1/1, prop, turn with the arm 0/1, size)."""
+    g = int(who in GROWN)
+    hip, sh, shs, neck, up, ln = PIN[g]
+    wn = WING if g else WIN
     v, f = q['view'], q['face'] if q['view'] == 'side' else 1
     M = aff(q['x'], q['y'] + q['lift'] * q['k'], q['rot'], q['k'])
     if base is not None:
         M = base @ M
-    U = M @ aff(0, .30, q['lean']) @ aff(0, -.30)
-    o = [(part('legs', WIN['legs'], who=who, view=v, face=f, step=q['step']), WIN['legs'], M),
-         (part('body', WIN['body'], who=who, view=v, face=f), WIN['body'], U)]
-    for s, a in ((1, q['arms'][0]),) if v == 'side' else ((-1, q['arms'][0]), (1, q['arms'][1])):
-        a = float(np.clip(a, -45, 124))
+    U = M @ aff(0, hip, q['lean']) @ aff(0, -hip)
+    X = {} if g or not q.get('out') else dict(out=q['out'])
+    sit = dict(sit=1) if q.get('sit') else {}
+    lx = X if not g else {}
+    o = [(part('legs', wn['legs'], who=who, view=v, face=f, step=q['step'], **sit, **lx), wn['legs'], M),
+         (part('body', wn['body'], who=who, view=v, face=f, **X), wn['body'], U)]
+    if q.get('nolegs'):
+        o = o[1:]
+    if sit and not g:
+        o = o[::-1]                                             # legs towards us lie on top
+    hold = q.get('hold')
+    cover = q.get('cover') and v == 'front'
+    for s, a in () if cover else ((1, q['arms'][0]),) if v == 'side' else ((-1, q['arms'][0]), (1, q['arms'][1])):
+        a = float(np.clip(a, -45, 156))
         r = int(round(a / 10.0) * 10)
-        x, y = (.20 * f, 1.02) if v == 'side' else (.70 * s, 1.06)
-        o.append((part('arm' + '-+'[s > 0], WIN['arm'], who=who, view=v, face=f, ang=r), WIN['arm'], U @ aff(x, y, (a - r) * s * f)))
-    w = WIN['hat' if who == 'PEPE' else 'head']
+        x, y = (shs[0] * f, shs[1]) if v == 'side' else (sh[0] * s, sh[1])
+        A_ = U @ aff(x, y, (a - r) * s * f)
+        o.append((part('arm' + '-+'[s > 0], wn['arm'], who=who, view=v, face=f, ang=r, **X), wn['arm'], A_))
+        if hold and (hold[0] == s or v == 'side') and v != 'back':
+            H = U @ aff(x, y, a * s * f) @ aff(0, -ln - .02, 0 if hold[2] else -a * s * f)
+            w = PROP.get(hold[1], (-.8, -.8, .8, .95))
+            o.append((plate('prop', w, 300, alpha=1, what=hold[1]), w, H @ aff(0, 0, 0, (hold[3] if len(hold) > 3 else 1))))
+    w = wn['hat' if who == 'PEPE' else 'head']
     H = {} if v == 'back' else dict(m=q['m'], emo=q['emo'], look=q['look'], blink=q['blink'], cry=q['cry'], turn=q['turn'] if v == 'front' else 0, seed=q['seed'] if q['m'] != 'shut' else 0)
-    o.append((part('head', w, who=who, view=v, face=f, **H), w, U @ aff(q['hx'], 1.18, q['tilt']) @ aff(0, .76 + q['nod'])))
+    if v == 'front':
+        H.update({c: 1 for c in ('beard', 'made') if q.get(c)})
+    o.append((part('head', w, who=who, view=v, face=f, **H), w, U @ aff(q['hx'], neck, q['tilt']) @ aff(0, up + q['nod'])))
+    if cover:                                                   # both hands flat on the eyes
+        w = (-1.5, -1.3, 1.5, .7)
+        o.append((plate('mitts', w, 300, alpha=1, who=who), w, U @ aff(q['hx'], neck, q['tilt']) @ aff(0, up + q['nod'])))
     return [('part', n, w_, [[round(float(e), 5) for e in r] for r in m[:2]]) for n, w_, m in o]
+
+
+PROP = {}
 
 
 def JS(i, t):

@@ -4,12 +4,14 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look as K
+import people as E
+import places as Z
 import puppets as U
 import rooms as X
 from look import N, bpy, joint_, setup
 D, LIST = sys.argv[sys.argv.index('--') + 1:][:2]
 i, n = map(int, os.environ.get('PART', '0/1').split('/'))
-todo = sorted((p for p in json.load(open(LIST)) if not os.path.exists(f'{D}/{p["name"]}.png')), key=lambda p: p['kind'] in ('office', 'street', 'low', 'tvwall', 'newsback', 'newsdesk'), reverse=True)[i::n]
+todo = sorted((p for p in json.load(open(LIST)) if not os.path.exists(f'{D}/{p["name"]}.png')), key=lambda p: (p['kind'] not in ('legs', 'body', 'arm-', 'arm+', 'head', 'prop'), p['kind'], p['name']), reverse=True)[i::n]
 print('PARTS todo', len(todo), flush=True)
 sc, cam = setup()
 r = sc.render
@@ -37,7 +39,8 @@ for p in todo:
         if 'look' in a:
             a['look'] = tuple(a['look'])
         g = a.pop('ang', 0)
-        U.puppet(a.pop('who'), 0, 0, arms=(g, g), only=k, **a)
+        w = a.pop('who')
+        (E.person if w in E.WHO else U.puppet)(w, 0, 0, arms=(g, g), only=k, **a)
     elif k.startswith('diane'):
         h, _ = K.adult(joint_(None, (0, 0, 0)), 0, 0, 'eec4a0', 'e8c24a', 'c23a6a', style='long', collar='f6f4f0', arms=(14, 14), **a)
         if k == 'diane_head':
@@ -55,7 +58,7 @@ for p in todo:
     elif k == 'office':
         X.office(a['count'], a['door'], 1 if a['tv'] else None)
     else:
-        getattr(X, k)(**a)
+        getattr(X if hasattr(X, k) and k not in Z.__dict__.get('__all__', ()) and getattr(X, k).__module__ == 'rooms' else Z, k)(**a)
     x0, y0, x1, y1 = p['win']
     w, h = x1 - x0, y1 - y0
     r.resolution_x, r.resolution_y = round(w * p['ppu']), round(h * p['ppu'])

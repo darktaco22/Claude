@@ -1,0 +1,107 @@
+"""/root/qtts/bin/python voices.py refs [WHO,..] : one invented voice for everybody new -> /root/rej/ref/<WHO>_<k>.wav (the memes, Cook, Ternus, Toly and the bro have theirs from rejected/refs.py).
+/root/qtts/bin/python voices.py say TAKES [ids] : every line of the episode in its character's own voice -> /root/bray/vq/<id>_<take>.wav (skips what exists). Exit 3 = out of time, run again.
+python3 voices.py sundar : Sundar, the voice the user picked (rejected/sundar.py).   python3 voices.py diane"""
+import os
+import sys
+import time
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [H, os.path.join(H, '..', 'rejected')]
+import soundfile as sf
+from lines import EVERY as L
+T = ' Ordinary untrained speaking voice, not a voice actor, not theatrical, not dramatic. Flat, dry, quick everyday American speech, like an improvised comedy podcast.'
+WHO = dict(
+    NURSE='Woman in her forties, hospital receptionist, tired, dry, professional, low pitched.' + T,
+    BRAYDEN='Little boy, eight years old, high clear child voice, cheerful, plain, matter of fact.',
+    DAD='Man in his forties, big suburban father, deep, loud, blunt, Midwestern.' + T,
+    MOM='Woman in her late thirties, suburban mother, sweet on the surface, nasal, Midwestern.' + T,
+    GRANDMA='Very old woman, eighty eight years old, thin, weak, creaky, slow voice, complaining quietly.',
+    DOCTOR='Man in his fifties, calm, reasonable, slightly annoyed physician, medium low voice.' + T,
+    MAN='Man in his thirties, over excited fan, high strung, emotional, about to cry.' + T,
+    WOMAN='Woman in her thirties shouting an excited question from a crowd, loud, nasal.' + T,
+    GUY='Twenty five year old office guy, loud, happy, a bit stupid.' + T)
+REF = dict(
+    NURSE="Okay, take a seat. No, the other seat. That one's wet. Somebody will call your name, or something close to your name, in about four hours.",
+    BRAYDEN="My favorite is the chocolate pudding. The vanilla one is okay, but it tastes like a candle. One time I ate four, and then I threw up on my cousin.",
+    DAD="I'm not mad. I'm just asking who parked a boat in my driveway. I don't own a boat. You think I'm gonna mow around it? Get it out of here.",
+    MOM="Honey, we talked about this. We don't lick the neighbor's car. I don't care what your brother said. Go inside and wash your tongue.",
+    GRANDMA="Nobody ever calls. I sit here all day by the window. I had a sandwich on Tuesday. It was dry. I told them it was dry.",
+    DOCTOR="So we looked at the pictures, and it's not great, but it's not terrible. I would stop eating the batteries. Otherwise, you're in pretty good shape.",
+    MAN="Oh my God, I waited nine days in the rain for this. I sold my car. I lost my job. It's so worth it. Look at it. It's beautiful.",
+    WOMAN="Excuse me! Hello! Over here! Does it come in white? My sister got the white one, and she won't shut up about it!",
+    GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
+AS = dict(BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE')
+K = dict(APU=1, BONK=1)                                          # which reference take won
+K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
+SKIP = ('SUNDAR', 'DIANE')
+if __name__ == '__main__':
+    os.makedirs('/root/bray/vq', exist_ok=True)
+    if sys.argv[1] in ('refs', 'say'):
+        import torch
+        from qwen_tts import Qwen3TTSModel
+        torch.set_num_threads(4)
+    if sys.argv[1] == 'refs':
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.float32)
+        ids = sys.argv[2].split(',') if len(sys.argv) > 2 else list(REF)
+        for k in range(int(os.environ.get('N', 2))):
+            for q in range(0, len(ids), 3):
+                b = [i for i in ids[q:q + 3] if not os.path.exists(f'/root/rej/ref/{i}_{k}.wav')]
+                if b:
+                    t = time.time()
+                    torch.manual_seed(140 + k * 7 + q)
+                    w, sr = m.generate_voice_design(text=[REF[i] for i in b], language=['English'] * len(b), instruct=[WHO[i] for i in b], max_new_tokens=190, do_sample=True, temperature=.8, top_p=1.0, repetition_penalty=1.05)
+                    for i, x in zip(b, w):
+                        sf.write(f'/root/rej/ref/{i}_{k}.wav', x, sr)
+                    print(k, b, [round(len(x) / sr, 1) for x in w], round(time.time() - t), 's', flush=True)
+    if sys.argv[1] == 'say':
+        import refs
+        R = {**refs.REF, **REF}
+        T0 = time.time()
+        ids = sys.argv[3].split(',') if len(sys.argv) > 3 else [i for i in L if L[i][0] not in SKIP and i[0] not in 'an']
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+        P = {}
+
+        def voice(w):
+            w = AS.get(w, w)
+            if w not in P:
+                P[w] = m.create_voice_clone_prompt(ref_audio=f'/root/rej/ref/{w}_{K.get(w, 0)}.wav', ref_text=R[w])[0]
+            return P[w]
+        for k in map(int, sys.argv[2].split(',')):
+            todo = sorted((i for i in ids if not os.path.exists(f'/root/bray/vq/{i}_{k}.wav')), key=lambda i: len(L[i][1]))
+            for q in range(0, len(todo), 8):
+                if time.time() - T0 > 6500:
+                    print('RELAUNCH')
+                    sys.exit(3)
+                b, t = todo[q:q + 8], time.time()
+                torch.manual_seed(900 + 13 * k + sum(map(ord, ''.join(b))))
+                w, sr = m.generate_voice_clone(text=[L[i][1] for i in b], language=['English'] * len(b), voice_clone_prompt=[voice(L[i][0]) for i in b], max_new_tokens=int(30 + 1.35 * max(len(L[i][1]) for i in b)),
+                                               do_sample=True, temperature=(.8, .95, 1.05)[k % 3], top_p=1.0, repetition_penalty=1.05)
+                for i, x in zip(b, w):
+                    sf.write(f'/root/bray/vq/{i}_{k}.wav', x, sr)
+                print(k, b, [round(len(x) / sr, 1) for x in w], round(time.time() - t), 's', round(time.time() - T0), 'total', flush=True)
+    if sys.argv[1] in ('sundar', 'diane'):
+        import re
+        import numpy as np
+        from kokoro_onnx import Kokoro
+        E = Kokoro('/root/zach_work/kokoro/kokoro-v1.0.onnx', '/root/zach_work/kokoro/voices-v1.0.bin')
+    if sys.argv[1] == 'diane':
+        for i in [i for i in L if L[i][0] == 'DIANE' and i != 'n02']:
+            for k, s in enumerate((1.0, 1.06)):
+                x, sr = E.create(L[i][1], voice='af_bella', speed=s, lang='en-us')
+                sf.write(f'/root/bray/vq/{i}_{k}.wav', x, sr)
+    if sys.argv[1] == 'sundar':
+        from kokoro_onnx.tokenizer import Tokenizer
+        from sundar import clean, indian
+        tk = Tokenizer()
+        for k, sp in ((0, .98), (1, 1.04)):
+            for i in [i for i in L if L[i][0] == 'SUNDAR']:
+                out = []
+                for q in re.split(r'(?<=[.?!]) ', L[i][1]):
+                    p = indian(tk.phonemize(q, 'en-us'))
+                    x, sr = E.create(p, voice='hm_omega', speed=sp, is_phonemes=True)
+                    on = np.where(np.abs(x) > .015 * np.abs(x).max())[0]
+                    x = np.array(x[max(0, on[0] - 240):on[-1] + 700], float)
+                    x[:120] *= np.linspace(0, 1, 120)
+                    x[-600:] *= np.linspace(1, 0, 600)
+                    out += [x, np.zeros(int(.22 * sr))]
+                sf.write(f'/root/bray/vq/{i}_{k}.wav', clean(np.concatenate(out[:-1]), sr), sr)
+                print(i, k, p if k == 0 else '')

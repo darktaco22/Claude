@@ -13,9 +13,10 @@ Image.MAX_IMAGE_PIXELS = None
 D, OUT, ARG = sys.argv[1:4]
 W, H = map(int, os.environ.get('RES', '1920x1080').split('x'))
 STILL = OUT == 'stills'
-F = json.load(open(f'{D}/{"stills" if STILL else "frames"}.json'))
-INFO = {p['name']: p for p in json.load(open(f'{D}/{"stillparts" if STILL else "parts"}.json'))}
-GAME, COLD = '/root/bray/game', ('o1.mov', 'o2.mov')
+SC = os.environ.get('SC', '1')
+F = json.load(open(f'{D}/{"stills" if STILL else "frames"}{SC}.json'))
+INFO = {p['name']: p for p in json.load(open(f'{D}/{"stillparts" if STILL else "parts"}{SC}.json'))}
+GAME, COLD = '/root/bray/game', ('o1.mov', 'o2.mov') if SC == '1' else ()
 v = np.arange(256) / 255
 TO = (np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4) * 65535 + .5).astype(np.uint16)
 u = np.arange(65536) / 65535
@@ -29,6 +30,7 @@ def pic(n):
     p = INFO[n]
     x0, y0, x1, y1 = p['win']
     a = np.asarray(Image.open(f'{D}/{n}.png'))
+    a = np.concatenate([a, np.full((*a.shape[:2], 1), 255, np.uint8)], 2) if a.shape[2] == 3 else a
     a = a[..., [2, 1, 0, 3]] if a.shape[2] == 4 else a[..., ::-1]
     h, w = a.shape[:2]
     sx, sy = w / (x1 - x0), h / (y1 - y0)
@@ -147,7 +149,7 @@ def frame(fr):
 
 if STILL:
     for fr in F:
-        cv2.imwrite(f'{ARG}/c_{fr[0]:07.3f}.png', frame(fr))
+        cv2.imwrite(f'{ARG}/s{SC}_{fr[0]:07.3f}.jpg', frame(fr))
     sys.exit()
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-i', ARG, '-map', '0:v', '-map', '1:a', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p',
                       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)

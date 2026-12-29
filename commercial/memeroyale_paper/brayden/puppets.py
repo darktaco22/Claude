@@ -21,12 +21,12 @@ EMO = dict(
     happy=dict(lid=0, mad=0, brow=(-6, .10), pup=1.1, big=1.03, shut='smile'),
     proud=dict(lid=.18, mad=-.10, brow=(-10, .10), pup=1, big=1, shut='smile'),
     innocent=dict(lid=0, mad=-.18, brow=(-20, .14), pup=1.1, big=1.03, shut='flat'))
-SKIN = dict(PEPE='5fae3e', APU='9ad84e', BONK='f59330', CHILL='c4843e')
-LIDS = dict(PEPE=.26, APU=0, BONK=.04, CHILL=.40)                 # everybody's own laziness
-BROW = dict(APU='4c7a26', BONK='8a4a14', CHILL='6a4018', PEPE='2f6a1e')
-COAT = dict(PEPE='6a45b8', APU='c2449c', BONK='34507e', CHILL='d4d0c4')
-PANTS = dict(PEPE='3a3f55', APU='3a3f55', BONK='283e62', CHILL='4a78b4')
-SHOE = dict(PEPE='222026', APU='222026', BONK='222026', CHILL='d13a2c')
+SKIN = dict(PEPE='5fae3e', APU='9ad84e', BONK='f59330', CHILL='c4843e', BRAY='e8c2a0')
+LIDS = dict(PEPE=.26, APU=0, BONK=.04, CHILL=.40, BRAY=0)                 # everybody's own laziness
+BROW = dict(APU='4c7a26', BONK='8a4a14', CHILL='6a4018', PEPE='2f6a1e', BRAY='5c3a20')
+COAT = dict(PEPE='6a45b8', APU='c2449c', BONK='34507e', CHILL='d4d0c4', BRAY='8ad0ea')
+PANTS = dict(PEPE='3a3f55', APU='3a3f55', BONK='283e62', CHILL='4a78b4', BRAY='8ad0ea')
+SHOE = dict(PEPE='222026', APU='222026', BONK='222026', CHILL='d13a2c', BRAY='e8c2a0')
 
 
 def strip(x, y, w, a, h, t=.052):
@@ -40,16 +40,23 @@ def eye(j, c, y, k, q, look, lid, mad, skin, pup, shut, rx=.315, ry=.355, tilt=2
     rx, ry = rx * k, ry * k
     o = ell(c, y, rx, ry, q * tilt)
     P(j, o, 'f6f5f0', .012)
-    P(j, ell(c - q * (.11 if mad < .3 else .035) * k + look[0], y - .01 + look[1], pup * k, pup * 1.08 * k), '1c1a1f', 0)
     if shut:
         P(j, o, skin, .012)
         B(j, c - rx * .8, y - .06 * k, c + rx * .8, y - .035 * k, dk(skin), 0)
-    elif lid > .02 or abs(mad) > .02:
-        cut_ = lambda px: y + ry * (1 - 2 * (lid + mad * (.5 - q * (px - c) / (2 * rx)) - (.0 if mad >= 0 else mad)))
+        return
+    cut_ = lambda px: y + ry * (1 - 2 * (lid + mad * (.5 - q * (px - c) / (2 * rx)) - (.0 if mad >= 0 else mad)))
+    lidded = lid > .02 or abs(mad) > .02
+    if lidded:
         m = np.array([p for p in o if p[1] > cut_(p[0])])
         if len(m) > 2:
             i = int(np.argmax(np.abs(np.diff(np.r_[m, m[:1]], axis=0)).sum(1)))
             P(j, np.roll(m, -i - 1, 0), skin, .012)
+    # the pupil lies on top and always clear of the lid (the user: "Pepe's little dotted eyes are not seen because of his eyelids")
+    px, py, r = c - q * (.11 if mad < .3 else .05) * k + look[0], y - .01 + look[1], pup * k
+    if lidded:
+        py = min([py] + [min(cut_(q_ - r), cut_(q_ + r)) - r * 1.25 for q_ in (px, c - q * (.11 if mad < .3 else .05) * k - look[0])])   # both eyes the same height
+    py = max(py, y - ry * .72)
+    P(j, ell(px, py, r, r * 1.08), '1c1a1f', 0)
 
 
 def mouth(j, x, y, m, w, lip=None, side=0, seed=0):
@@ -117,7 +124,7 @@ def hat(h, back=0):
         P(h, K.cut.star(-.04, 1.10, .20), 'd8b13e', .012)
 
 
-def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, only=None):
+def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, sit=0, out=None, beard=0, made=0, only=None):
     """step: -1, 0, 1 = which shoe is forward. tilt, hx, nod: the head on the body. lean: the upper body on the legs. rot, lift: everything (rocking, hopping).
     only: one loose part, laid with its own pin at 0, 0: legs, body (both pinned at the feet), arm- arm+ (shoulder), head (its middle)."""
     if only:
@@ -125,18 +132,24 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         k = 1
     has = lambda p: only in (None, p)
     E, skin, coat, pants, shoe = EMO[emo], SKIN[who], COAT[who], PANTS[who], SHOE[who]
+    robe = out == 'robe'
+    if robe:                                                     # Google gave everybody one
+        coat, pants, shoe = 'f3efe4', skin, 'f3efe4'
     m = E['shut'] if m == 'shut' else m
     lid = E['lid'] + LIDS[who] * dict(calm=1, blank=1, smug=.6, sus=.5, proud=.8, innocent=.5, mad=.35, happy=.3, worried=.35, sad=.15).get(emo, 0)
-    if E['mad'] > .3:                                            # the slanting lids must not hide the pupils
-        look = (look[0], look[1] - .085)
-    lid, mad = min(lid, .52), E['mad'] or (.22 if who == 'BONK' and emo == 'calm' else 0)
+    lid, mad = min(lid, .40), E['mad'] or (.22 if who == 'BONK' and emo == 'calm' else 0)
     r = joint(None, (x, y + lift, z))
     K.FLIP = face if view == 'side' else 1
     r.scale = (k, k, 1)
     turn_(r, rot)
     S = view == 'side'
     # ------------------------------------------------ shoes and trousers
-    if S and has('legs'):
+    if sit and has('legs'):                                      # on the kerb: the soles towards us
+        for q in (-1, 1):
+            P(r, smooth((q * .10, .40), (q * .62, .44), (q * .72, .10), (q * .52, -.12), (q * .16, -.08)), pants)
+            P(r, ell(q * .44, -.02, .27, .33, -q * 10), shoe)
+            P(r, ell(q * .44, .0, .19, .25, -q * 10), dk(shoe, 1.6) if shoe == '222026' else dk(shoe, .85), .006)
+    elif S and has('legs'):
         for q, d in ((-1, step), (1, -step)):
             P(r, ell(.10 + d * .20, .07 + (.07 if d * q < 0 else 0) * abs(step), .50, .12), shoe, 0)
         P(r, smooth((-.42, .08), (-.46, .42), (.44, .42), (.44, .08), (0, .05)), pants)
@@ -158,17 +171,28 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         else:
             P(j, smooth((-.74, .30), (-.80, .70), (-.56, 1.30), (.56, 1.30), (.80, .70), (.74, .30), (0, .25)), coat)
         X0 = .52 if S else .76
-        if who == 'PEPE':
+        if robe:
+            if view == 'front':
+                P(j, poly((-.26, 1.3), (.26, 1.3), (.03, .66), (-.03, .66)), skin, .010)
+                for q in (-1, 1):
+                    P(j, poly((q * .22, 1.32), (q * .42, 1.30), (q * .06, .56), (-q * .06, .60)), 'dcd6c6', .010)
+            B(j, -X0, .52, X0 - (.02 if S else 0), .66, 'cfc8b6', .010)
+            if view == 'front':
+                P(j, poly((-.02, .56), (.12, .56), (.20, .28), (.06, .26)), 'cfc8b6', .008)
+        if who == 'BRAY' and not S:
+            for a, b_ in ((-.5, .5), (-.2, .85), (.15, .55), (.5, .8), (.35, 1.1), (-.42, 1.1)):
+                P(j, ell(a, b_, .05, .05), '5d8ea0', 0)
+        if who == 'PEPE' and not robe:
             B(j, -X0, .56, X0 - (.02 if S else 0), .72, 'e0b83c', .010)
-        if who == 'CHILL':
+        if who == 'CHILL' and not robe:
             P(j, poly((-X0 + .12, .26), (X0 - .12, .26), (X0 - .12, .38), (-X0 + .12, .38)), dk(coat, .86), .012)
-        if who == 'APU' and not S and view == 'front':
+        if who == 'APU' and not S and view == 'front' and not robe:
             P(j, poly((-.17, .27), (.17, .27), (.13, 1.28), (-.13, 1.28)), 'f7e8d8', .012)
-        if who == 'BONK' and view == 'front':
+        if who == 'BONK' and view == 'front' and not robe:
             P(j, poly((-.22, 1.3), (.22, 1.3), (0, .55)), 'eceae4', .012)
             P(j, poly((-.06, 1.28), (.06, 1.28), (.08, .68), (0, .55), (-.08, .68)), 'd8322c', .01)
         if view == 'back':
-            if who in ('BONK', 'APU'):
+            if who in ('BONK', 'APU') and not robe:
                 B(j, -.007, .28, .007, .80 if who == 'BONK' else 1.28, dk(coat, .55), 0)
             if who == 'BONK':
                 P(j, smooth((-.10, .34), (.20, .36), (.46, .62), (.40, .98), (.10, 1.06), (-.06, .86), (.12, .78), (.18, .66), (.0, .58), (-.14, .50)), skin)
@@ -194,6 +218,8 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             if who == 'CHILL':
                 P(h, ell(s * .78, .74, .24, .30, -s * 20), skin)
         P(h, ell(0, 0, 1.06, .92), skin)
+        if who == 'BRAY':
+            P(h, smooth((-1.05, -.30), (-1.08, .4), (-.6, 1.0), (.1, 1.08), (.7, .92), (1.08, .4), (1.05, -.30), (.5, -.52), (-.5, -.50)), '7a4d28')
         if who == 'PEPE':
             hat(h, 1)
         if who == 'APU':
@@ -211,7 +237,7 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         if who == 'CHILL':
             P(h, ell(-.40, .78, .24, .30, 16), skin)
             P(h, ell(-.40, .76, .12, .17, 16), dk(skin, .7), 0)
-        ex, ey, ek, w = dict(PEPE=(.56, .16, 1.12, .40), APU=(.54, .08, 1.14, .22), BONK=(.50, .22, 1.0, .24), CHILL=(.46, .26, .96, .30))[who]
+        ex, ey, ek, w = dict(BRAY=(.52, .04, 1.10, .22), PEPE=(.56, .16, 1.12, .40), APU=(.54, .08, 1.14, .22), BONK=(.50, .22, 1.0, .24), CHILL=(.46, .26, .96, .30))[who]
         eye(h, ex, ey, ek * E['big'], -1, (.10 + look[0], look[1]), lid, mad, skin, (.10 if who == 'APU' else .062) * pup, blink, rx=.27, ry=.37, tilt=6)
         if who != 'PEPE':
             br(ex, ey + .47 * ek, -1, .20)
@@ -229,12 +255,15 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         elif who == 'PEPE':
             mouth(h, .68, -.48, m, w, 'c4614a', seed=seed)
             hat(h, 1)
+        elif who == 'BRAY':
+            mouth(h, .60, -.52, m, w, seed=seed)
+            P(h, smooth((.10, .30), (-.10, -.20), (-.70, -.36), (-1.02, .20), (-.70, .92), (0, 1.08), (.66, .86), (.90, .46), (.50, .52)), '7a4d28')
         else:
             mouth(h, .62, -.52, m, w, seed=seed)
             leaves(h, side=1)
     else:
         t = turn * .14
-        ek, ey = dict(PEPE=(1.12, .16), APU=(1.14, .08), BONK=(1.0, .20), CHILL=(.92, .24))[who]
+        ek, ey = dict(BRAY=(1.12, .02), PEPE=(1.12, .16), APU=(1.14, .08), BONK=(1.0, .20), CHILL=(.92, .24))[who]
         if who == 'BONK':
             for s in (-1, 1):
                 P(h, poly((s * .30, .74), (s * .96, .30), (s * .94, 1.26)), skin)
@@ -245,6 +274,15 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
                 P(h, ell(s * .78, .74, .24, .30, -s * 20), skin)
                 P(h, ell(s * .78, .72, .12, .17, -s * 20), dk(skin, .7), 0)
         P(h, ell(0, 0, 1.06, .92), skin)
+        if made:                                                 # Mom has been at it with the eye pencil
+            for q in (-1, 1):
+                P(h, ell(t + q * .36, ey - .06, .50, .52, q * 20), '5a4a62', .008)
+                P(h, ell(t + q * .60, -.42, .16, .12), 'b9a6b4', .004)
+        if beard:                                                # two weeks
+            c_ = dict(PEPE='3f6a2a', APU='6a7a34', BONK='a85a18', CHILL='6e4520', BRAY='7a4d28')[who]
+            a_ = np.radians(np.linspace(196, 344, 23))
+            low = [(1.07 * np.cos(a), .93 * np.sin(a) - (.16 if i % 2 else .02) - .10 * np.sin((i / 22) * np.pi)) for i, a in enumerate(a_)]
+            P(h, np.array(low + [(.80, -.18), (.52, -.30), (0, -.34), (-.52, -.30), (-.80, -.18)]), c_, .012)
         if who == 'BONK':
             P(h, smooth((t - .70, -.42), (t - .36, -.16), (t, -.10), (t + .36, -.16), (t + .70, -.42), (t + .42, -.80), (t, -.88), (t - .42, -.80)), 'fbe6c0', .012)
         K_ = ek * E['big']
@@ -265,6 +303,9 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         elif who == 'PEPE':
             mouth(h, t * 1.2, -.50, m, .60, 'c4614a', seed=seed)
             hat(h)
+        elif who == 'BRAY':
+            mouth(h, t * 1.2, -.55, m, .26, seed=seed)
+            P(h, smooth((-1.04, .16), (-1.02, .62), (-.52, 1.0), (.2, 1.06), (.8, .8), (1.08, .3), (1.02, .12), (.72, .56), (.3, .46), (-.1, .60), (-.6, .48)), '7a4d28')
         else:
             mouth(h, t * 1.2, -.55, m, .28, seed=seed)
             leaves(h)
