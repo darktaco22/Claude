@@ -4,6 +4,8 @@ Evidence (scratchpad/bots/stockmom, own code verify/mom12.py), 60 volatile busy 
 (bot) and 0.57 (own), +$0.33 to 0.37 a day per $1,000, worst drop 21-27%, 2023 lost, no link to the coin trend or the pairs. big calm S&P 500 stocks 0.0 in 2000-15, 0.2 since.
 Older years, file without most companies that went bust (verify/momwiki.py): 1996-2015 0.66 to 0.70, 2001-2015 0.36 to 0.46, worst drop 49% (2008-07 to 2009-09, made good in 2014). Plan with +$0.2 to 0.3 a day.
 stock_closes.json: split-adjusted closes to 2026-12-24 for the time before a stock's perp was listed; later days come from the perp's own candles.
+Brake (12-29, verify/brake_*.py): no shorts while the S&P 500 is under its level of two years ago, when beaten-down stocks bounce hardest. On 3 to 7% of days; 1995-2015 return per risk
+0.70 -> 0.81, worst drop 49% -> 36%; 2016-26 0.57 -> 0.60 to 0.68, 27% -> 25 to 26%. sp500_old.json: S&P 500 closes to 2026-03-31, later ones from its own market.
 SPCX is not in it: before June 2026 that ticker was another fund; it joins once its perp has a year of candles."""
 import json, math, os, statistics, time
 from labs import _trend as T
@@ -41,12 +43,19 @@ def answer(S, day):
     return w
 
 
-def weights(S, day):
+def below_two_years_ago(day, candles, old):
+    """True when yesterday's S&P 500 close is under the one two years earlier; no data: False, the account goes on as usual."""
+    s = {**{d: c[0] for d, c in candles.items()}, **old}; a, b = (next((s[u] for u in range(k, k - 8, -1) if u in s), None) for k in (day, day - 730))
+    return bool(a and b and a < b)
+
+
+def weights(S, day, brake=False):
     days = [u for u in range(day, day - 40, -1) if (u + 3) % 7 < 5][:RENEW]; W = {}
     A = [a for a in (answer(S, u) for u in days) if a]
     if len(A) < RENEW: return {}
     for a in A:
         for n, x in a.items(): W[n] = W.get(n, 0) + x / RENEW
+    if brake: W = {n: x for n, x in W.items() if x > 0}
     back = [u for u in range(day - 90, day + 1) if (u + 3) % 7 < 5]; p = []
     for x, y in zip(back, back[1:]):
         if sum(x in S[n] and y in S[n] for n in W) > 0.8 * len(W): p.append(sum(w * (S[n][y] / S[n][x] - 1) for n, w in W.items() if x in S[n] and y in S[n]))      # holidays: no closes, no day
@@ -57,7 +66,7 @@ def weights(S, day):
 
 def decide(B, M, now):
     F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stock_closes.json'))); num = [int(time.mktime(time.strptime(d + ' UTC', '%Y-%m-%d %Z')) - time.timezone) // 86400 for d in F.pop('days')]
-    names = [n for n in (*F, *LATER) if 'xyz:' + n in M]; need = min(400, max(40, now // 86400 - num[-1] + 10)); q = ['xyz:' + n for n in names]
+    names = [n for n in (*F, *LATER) if 'xyz:' + n in M]; need = min(800, max(40, now // 86400 - num[-1] + 10)); q = ['xyz:SP500'] + ['xyz:' + n for n in names]
     H, day = T.candles(q, days=need)
     if len(H) < len(q): time.sleep(20); H, day = T.candles(q, days=need)      # the feed answers 'too many calls' now and then; answered names are kept
     if len(H) < 0.8 * len(names): return None                  # the feed gave up half way: try again next hour
@@ -65,5 +74,9 @@ def decide(B, M, now):
     for n in names:
         c = H.get('xyz:' + n) or {}; v = [c[u][1] for u in range(day - 29, day + 1) if u in c]
         if v and sum(v) / len(v) >= MIN_VOL: S[n] = series({d: x for d, x in zip(num, F.get(n, [])) if x}, c)
-    w = weights(S, day)
+    try:
+        old = {int(time.mktime(time.strptime(d + ' UTC', '%Y-%m-%d %Z')) - time.timezone) // 86400: x for d, x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sp500_old.json'))).items()}
+        brake = below_two_years_ago(day, H.get('xyz:SP500') or {}, old)
+    except Exception: brake = False
+    w = weights(S, day, brake)
     return {'xyz:' + n: x for n, x in w.items()} if w else None

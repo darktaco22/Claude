@@ -7988,3 +7988,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Reviews due today: Cuba, fruit-fly, boycott and Bonkit groups kept, Genesis group dropped; $1,000 resize and credit cut closed.
 - Real accounts at midnight: long-term $985.06, short-term $945.56, test account $1,028.37 at the last mark.
 - Replay of 7 of the day's runners (01:31), $50 each: with the trend rule +$40.68 (5 bought, 4 won; NIFE and Max not linked in time), without it +$63.26 (7 bought, 6 won). These coins were picked because they ran, so this shows speed and linking, not profit: all logged signals together still average -8.6%. No change.
+
+## 12-29 crash brake for the stock momentum account 02:12 (02:12 written): one of two helps, live now
+- Two published brakes fixed beforehand, tested once on 1995-2015 (verify/brake_wiki.py), then on 2016-26 (brake_new2.py, brake_spy.py). Return per risk / $ a day per $1,000 / worst drop:
+  - as it is: 0.70 / +0.41 / -49%, then 0.57 / +0.33 / -27%.
+  - A, short side sized by its own recent swing: 0.82 / +0.47 / -39%, then 0.47 / +0.27 / -38%: worse on newer years, dropped.
+  - B, no shorts while the market is under its level of two years ago: 0.81 / +0.47 / -36%, then 0.68 / +0.40 / -25%. With the S&P 500 as the market 0.60 / +0.35 / -26%, with one year instead of two 0.65 / +0.38 / -27%: neighbours hold.
+  - For comparison: whole account off then 0.78 and 0.49; half the shorts always 0.74 and 0.42: no.
+- B acts on 7% of days before 2016 and 3 to 5% since (2002-03, 2008-09, early 2020, 2023), so it rests on four episodes. It is insurance, not extra income.
+- Trap found: verify/mom12.py run() includes leveraged and volatility funds unless ban=LEV is passed; with them the rule falls to 0.35. The first run of this test had them in and was repeated.
+- Options premium was already tested by the vaults bot (fails since 2025), not repeated. New bot 'stockmix': seven other published slow stock rules (low risk, lottery, 52-week high, same month, residual momentum, group reversal, volume) as a second and third leg beside momentum.
