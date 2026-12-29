@@ -627,6 +627,8 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
 - Layer order is body < arms < head. The user saw at once that arms lay over faces. Look at every pose for sheets over a face: own arms, a neighbour's prop, somebody running past.
 - Bake the paper grain into one image; noise nodes in every material made the render three times slower.
 - Give every sheet its own tiny z offset (coplanar sheets make black specks) and keep puppets close to the layer behind them, or the shadows float.
+- **Get script and three stills approved before animating a comedy.** Five minutes of "REJECTED" were rendered on an unapproved script and look, and both were turned down.
+- Cut-out TV look, second try (`memeroyale_paper/brayden/look.py`, after the user's own reference pictures): thin dark outline, no shadows, bright flat colours, one shared body and one shared pair of eyes for everybody. Ask for a reference picture first.
 - For the flat TV cut-out look use `memeroyale_paper/rejected/cut.py`, not a lamp and thick sheets: emission only, one hard shadow card a sheet, 6 samples, no denoiser: 2 s a drawing instead of 15.
 - Poses pop, nothing eases. Eyes look at whoever talks, the head turns first, a blink comes just before a line, a joke gets a dead still frame. Notes to give yourself: "too floaty", "too digital".
 - A z offset per sheet that grows with the sheet count (1e-4 x N) overtakes small hand-set offsets after a few thousand sheets: give props held in front of a puppet a full unit, and never scale a puppet's z.

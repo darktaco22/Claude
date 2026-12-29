@@ -26,3 +26,10 @@ Agreed with the user: Sundar has a clear Indian accent, played straight. The cal
 - `render.sh`: all parts to `/root/rej/film/s<scene>_<part>.mkv`, about 2 s a drawing at 1080p; exit 3 = run again; delete a part to redo it. `join.sh` puts picture and sound together.
 - The show's 5 minutes minimum is the user's rule: 5:06 now. No characters, town, logo or voices of the other show; company names on handmade signs.
 - **First full version delivered 2026-12-29** (5:06, 1080p24, -14.2 LUFS). Waiting for the user's notes. To change a shot: edit `film.py`, look at stills, delete that part in `/root/rej/film`, `render.sh`, `join.sh`.
+
+## REJECTED was turned down (2026-12-29): "didn't like the writing at all ... the style doesn't look anything like South Park"
+Do not build on `rejected/` story or look. New start in `brayden/`, **nothing gets animated before the user approves script and look**:
+- `brayden/SCRIPT.md`: new episode "SAVE BRAYDEN" (Bonk invents a dying kid; every scene is caused by the one before: therefore / but, never "and then").
+- `brayden/look.py`: new look after two pictures the user sent (bright flat colour, thin dark outline, no drop shadow, two white ovals that touch with dot pupils, egg-shaped adult heads with a line for a nose,
+  arms straight down with a thumb, black oval for shoes, characters small and in a row). Stills: `look.py -- OUTDIR office hospital apple cook google solana door`, SPP=16 for clean lines. Our own memes and people, none of theirs.
+- Reusable from `rejected/`: `stage.py` (timeline), voices (Toly 2, Sundar A), `radio.py`, `render.sh`, `join.sh`.
