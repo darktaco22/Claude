@@ -1,23 +1,62 @@
 {
- "t": 1798572336,
+ "t": 1798573275,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 47777.0,
+   "prev": 48532.0,
+   "funding": 10.95,
+   "support": 42489.0,
+   "vs_support": 0.1245,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1524.3,
+   "prev": 1547.3,
+   "funding": 1.8
+  },
+  "SOL": {
+   "px": 58.7392,
+   "prev": 59.136,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.125,
+   "next": 52.214
+  },
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28"
+  "realized_date": "2026-12-28",
+  "mvrv": 0.969
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.969 (BTC $47,777 vs realized $49,330)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $58.74 vs support $52.21 (+12.5%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $47,777.00 vs support $42,489.00 (+12.4%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Bitcoin Capitulation Paid Off After 6 Months, Not 3: VanEck"
-  ],
+  "Capitulation": [],
   "Dip buying": [
    "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
   ],
@@ -30,21 +69,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798278241,
-   "mvrv": 0.991,
-   "btc": 48981.0,
-   "sol": 59.937,
-   "fund_btc": 10.95,
-   "fund_sol": -0.55,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798279170,
    "mvrv": 0.987,
@@ -4802,6 +4826,22 @@
    "on": [],
    "news": {
     "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798573275,
+   "mvrv": 0.969,
+   "btc": 47777.0,
+   "sol": 58.7392,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 4
    }
