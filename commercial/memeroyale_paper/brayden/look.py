@@ -6,39 +6,99 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'rejected'))
 import cut
 from cut import N, bpy, ell, joint, link, mat, np, rbox, setup, snap, word as word_
-G = .035
+G = .19
 
 
 def dk(h, k=.42):
     return ''.join(f'{int(int(h[i:i + 2], 16) * k):02x}' for i in (0, 2, 4))
 
 
+EDGE = [.62, .60]                                                # width factor, how dark
+
+
+def snip(pts, tol=None):
+    """Cut by hand: a curve becomes short straight cuts, none of them exactly where it should be. The same shape is always cut the same way."""
+    p = np.asarray(pts, float)
+    a, b = p.min(0), p.max(0)
+    size = float(max(b - a))
+    if size < .10 or len(p) < 3:
+        return p
+    g = np.random.default_rng(int(abs(size * 977 + (b - a)[1] * 3391 + len(p) * 17)) % 99991)
+    if len(p) > 8:                                              # drop points the scissors would not bother with
+        tol = tol or min(.0065, .0055 * size)
+
+        def dp(a_, b_):                                         # Douglas-Peucker
+            if b_ - a_ < 2:
+                return []
+            c, v = p[a_], p[b_] - p[a_]
+            L_ = np.hypot(*v)
+            d = np.abs((p[a_ + 1:b_] - c) @ np.array([-v[1], v[0]])) / L_ if L_ > 1e-6 else np.hypot(*(p[a_ + 1:b_] - c).T)
+            m = int(np.argmax(d))
+            return dp(a_, a_ + 1 + m) + [a_ + 1 + m] + dp(a_ + 1 + m, b_) if d[m] > tol else []
+        h_ = len(p) // 2
+        p = p[[0] + dp(0, h_) + [h_] + dp(h_, len(p) - 1) + [len(p) - 1]]
+    return p + g.normal(size=p.shape) * min(.007, .005 * size)
+
+
+LIT = lambda h: ''.join(f'{int(v + (255 - v) * .42):02x}' for v in (int(h[i:i + 2], 16) for i in (0, 2, 4)))
+
+
 def P(j, pts, h, e=.013, z=0):
-    """One piece of card: flat colour, a thin dark edge (e: its width), no shadow."""
+    """One piece of construction paper: a tight shadow, the cut edge (lit from the top left), then the sheet. e=0: a scrap (pupil, mouth, line): paper too, but thin; only whole backgrounds lie flat."""
     N[0] += 1
     z += N[0] * 1e-4
-    for k in ((0, 1) if e else (1,)):
+    rings = pts if isinstance(pts, tuple) else (pts,)
+    if e:
+        rings = tuple(snip(q) for q in rings)
+    size = float(np.ptp(np.asarray(rings[0], float), axis=0).max())
+    s = min(1, .35 + size * .55) * min(2.2, max(.55, e / .013))                                # small pieces lie closer
+    lay = [('100c18', .20, .040 * s, -.052 * s, 0), ('100c18', .30, .018 * s, -.025 * s, 1e-5), (dk(h, .66), 1, .006 * s, -.009 * s, 2e-5), (LIT(h), 1, -.006 * s, .008 * s, 3e-5)] if e >= .0095 else [('100c18', .38, .016 * s, -.022 * s, 1e-5), (LIT(h), 1, -.004 * s, .005 * s, 3e-5)] if size < 9 else []
+    for c_, a, dx, dy, dz in lay + [(h, 1, 0, 0, 5e-5)]:
         c = bpy.data.curves.new('c', 'CURVE')
         c.dimensions, c.fill_mode = '2D', 'BOTH'
-        for ring in (pts if isinstance(pts, tuple) else (pts,)):
-            s = c.splines.new('POLY')
-            s.points.add(len(ring) - 1)
-            for q, (x, y) in zip(s.points, ring):
+        for ring in rings:
+            q_ = c.splines.new('POLY')
+            q_.points.add(len(ring) - 1)
+            for q, (x, y) in zip(q_.points, ring):
                 q.co = (x, y, 0, 1)
-            s.use_cyclic_u = True
-        if not k:                                               # the edge: the same outline as a thin line
-            c.dimensions = '3D'
-            c.fill_mode = 'FULL'
-            c.bevel_depth, c.bevel_resolution = e, 0
-        c.materials.append(mat(h if k else dk(h, .30), 1.0, G))
-        o = link(bpy.data.objects.new('c', c), j, (0, 0, z + (0 if k else 5e-5)))
-        if not k:
-            o.scale[2] = 1e-4
+            q_.use_cyclic_u = True
+        c.materials.append(mat(c_, a, G if a == 1 else 0))
+        link(bpy.data.objects.new('c', c), j, (dx, dy, z + dz))
     return j
 
 
 B = lambda j, x0, y0, x1, y1, h, e=.016, r=0: P(j, rbox(x0, y0, x1, y1, r) if r else np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], float), h, e)
-T = lambda j, s, x, y, size, h, **k: word_(j, s, x, y, size, h, sh=0, **k)
+ADV = __import__('json').load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'anton.json')))      # letter widths, measured in Blender
+
+
+def T(j, s, x, y, size, h, align='CENTER', **k):
+    """Lettering: every letter is cut out and glued on by hand, a little crooked."""
+    g = np.random.default_rng(sum(map(ord, s)) + len(s))
+    w = [ADV.get(c, .4) * size + size * .022 for c in s]
+    x -= sum(w) * dict(CENTER=.5, LEFT=0, RIGHT=1)[align]
+    d = min(1, .30 + size * .6)
+    for c, a in zip(s, w):
+        if c != ' ':
+            q = joint(j, (x + a / 2, y + float(g.normal()) * size * .020, 0))
+            q.rotation_euler[2] = float(g.normal()) * .038
+            for c_, al, dx, dy in (('100c18', .32, .026 * d, -.036 * d), ('100c18', .30, .011 * d, -.016 * d), (LIT(h), 1, -.006 * d, .008 * d)):
+                word_(q, c, dx, dy, size, c_, sh=0, a=al, **k)
+            word_(q, c, 0, 0, size, h, sh=0, **k)
+        x += a
+
+
+def torn(j, x0, x1, y, y0, h, amp=.05, seed=1):
+    """A sheet torn, not cut, along its top: the white core shows."""
+    g = np.random.default_rng(seed)
+    n = int((x1 - x0) / .11)
+    w = np.cumsum(g.normal(size=n)) * amp * .5
+    w = w - np.linspace(w[0], w[-1], n) + g.normal(size=n) * amp * .35
+    X_ = np.linspace(x0, x1, n)
+    up = np.stack([X_, y + w], 1)
+    core = up + np.stack([np.zeros(n), .035 + np.abs(g.normal(size=n)) * .035], 1)
+    for q, c, e in ((core, 'f1ece0', .026), (up, h, 0)):
+        P(j, np.r_[q, [(x1, y0), (x0, y0)]], c, e)
+
 poly = lambda *p: np.array(p, float)
 half = lambda x, y, rx, ry, a=0, b=180: ell(x, y, rx, ry, 0, a, b)
 
@@ -61,7 +121,7 @@ def eyes(j, x, y, k=1.0, look=(0, 0), lid=None, lidh=.0, mad=0, shut=None, pup=.
         c = x + q * rx * .97
         o = ell(c, y, rx, ry, q * 24)
         P(j, o, 'f6f5f0', .012)
-        P(j, ell(c - q * .11 * k + look[0], y - .01 + look[1], pup * k, pup * 1.08 * k), '0c0c0e', 0)
+        P(j, ell(c - q * .11 * k + look[0], y - .01 + look[1], pup * k, pup * 1.08 * k), '1c1a1f', 0)
         if shut:
             P(j, o, shut, .012)
             B(j, c - rx * .8, y - .06 * k, c + rx * .8, y - .035 * k, dk(shut), 0)
@@ -75,19 +135,24 @@ def eyes(j, x, y, k=1.0, look=(0, 0), lid=None, lidh=.0, mad=0, shut=None, pup=.
 
 def mouth(j, x, y, k='shut', w=.3, lip=None):
     if lip:                                                     # the frog's lips
-        h = dict(shut=.085, talk=.17, yell=.30, grin=.15, sad=.09)[k]
+        h = dict(shut=.085, talk=.17, yell=.30, grin=.15, sad=.09, oh=.19, ee=.16)[k]
         P(j, smooth((x - w, y), (x - w * .5, y + h * .9), (x + w * .5, y + h * .9), (x + w, y), (x + w * .5, y - h), (x - w * .5, y - h)), lip, .014)
         w *= .82
     if k in ('shut', 'sad'):
         c = .0 if k == 'shut' else -.07
         pts = [(x + u * w, y + c * (u * u)) for u in np.linspace(-1, 1, 13)]
-        P(j, np.array(pts + [(a, b - .028) for a, b in pts[::-1]]), '1a0c0c', 0)
+        P(j, np.array(pts + [(a, b - .028) for a, b in pts[::-1]]), '33181a', 0)
     else:
-        a, b = dict(talk=(.62, .11), yell=(.80, .25), grin=(1.0, .12))[k]
+        a, b = dict(talk=(.62, .11), yell=(.80, .25), grin=(1.0, .12), oh=(.36, .13), ee=(.86, .10))[k]
         o = ell(x, y, w * a, b)
-        P(j, o, '1a0708', .008)
-        t = np.array([p for p in o if p[1] > y + b * .35])
-        P(j, t, 'f4f2ea', 0)
+        P(j, o, '33131a', .008)
+        if k == 'ee':                                           # clenched teeth
+            P(j, ell(x, y, w * a * .92, b * .74), 'f4f2ea', 0)
+            B(j, x - w * a * .85, y - .007, x + w * a * .85, y + .007, '4a3434', 0)
+            for u in (-.45, -.15, .15, .45):
+                B(j, x + u * w - .005, y - b * .62, x + u * w + .005, y + b * .62, '4a3434', 0)
+        elif k != 'oh':
+            P(j, np.array([p for p in o if p[1] > y + b * .35]), 'f4f2ea', 0)
         if k == 'yell':
             P(j, np.array([p for p in ell(x, y - b * .72, w * .42, b * .5) if p[1] > y - b * .97]), 'b4454f', 0)
 
@@ -104,13 +169,14 @@ def limb(j, q, x, y, how, coat, skin, ln, w, prop=None):
     P(r, smooth((-w * .46, 0), (0, w * .4), (w * .46, 0), (w * .50, -ln), (-w * .50, -ln)), coat)
 
 
-def kid(j, x, y, coat, skin, shoes='17161a', arms=('down', 'down'), front=None, k=1.0, props=(None, None), z=2, seam=1):
+def kid(j, x, y, coat, skin, shoes='222026', arms=('down', 'down'), front=None, k=1.0, props=(None, None), z=2, seam=1, rot=0, nod=0, tilt=0, lift=0):
     """Everybody small has this body. Returns the head joint; the head is a ball 2.1 wide."""
-    r = joint(j, (x, y, z))
+    r = joint(j, (x, y + lift, z))
     r.scale = (k, k, 1)
+    r.rotation_euler[2] = np.radians(rot)
     P(r, ell(0, .06, .82, .13), shoes, 0)
     P(r, smooth((-.60, .06), (-.66, .40), (.66, .40), (.60, .06), (0, .03)), front or '3a3f55')
-    B(r, -.008, .05, .008, .36, '14141a', 0)
+    B(r, -.008, .05, .008, .36, '24242c', 0)
     for q in (-1, 1):
         if arms[q > 0] == 'up':
             limb(r, q, .66, 1.02, 'up', coat, skin, .62, .34, props[q > 0])
@@ -122,33 +188,45 @@ def kid(j, x, y, coat, skin, shoes='17161a', arms=('down', 'down'), front=None, 
     for q in (-1, 1):
         if arms[q > 0] != 'up':
             limb(r, q, .70, 1.06, arms[q > 0], coat, skin, .46, .34, props[q > 0])
-    return joint(r, (0, 1.94, .4)), r
+    h = joint(r, (0, 1.94 + nod, .4))
+    h.rotation_euler[2] = np.radians(tilt)
+    return h, r
+
+
+def tears(j, x, y, n):
+    """Two streams; n picks the drawing."""
+    for q in (-1, 1):
+        for i in range(3):
+            v = ((i * .33 + n * .11) % 1)
+            P(j, ell(x + q * (.34 + .10 * v), y - .30 - .62 * v, .055, .085), '8fd0f0', .010)
 
 
 BALL = lambda j, h, kx=1.0, ky=1.0: P(j, ell(0, 0, 1.06 * kx, .92 * ky), h)
 
 
 # ---------------------------------------------------------------- the memes
-def pepe(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, lidh=.30, mad=0, **q):
+def pepe(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, lidh=.30, mad=0, turn=0, blink=0, **q):
     g = '5fae3e'
     h, r = kid(j, x, y, '6a45b8', g, seam=0, arms=arms, k=k, **q)
     B(r, -.76, .56, .76, .72, 'e0b83c', .010)
     BALL(h, g)
-    eyes(h, 0, .16, 1.12, look, g, lidh, mad)
-    mouth(h, 0, -.50, m, .62, 'c4614a')
+    eyes(h, turn * .14, .16, 1.12, look, g, lidh, mad, shut=g if blink else None)
+    mouth(h, turn * .17, -.50, m, .62, 'c4614a')
     P(h, poly((-.74, .62), (.74, .62), (.24, 1.56), (.52, 1.60), (.06, 2.02), (-.26, 1.62)), '6a45b8')
     P(h, ell(0, .64, 1.20, .15), '6a45b8')
     P(h, cut.star(-.04, 1.10, .20), 'd8b13e', .012)
     return h
 
 
-def apu(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, **q):
+def apu(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, turn=0, blink=0, cry=None, **q):
     g = '9ad84e'
     h, r = kid(j, x, y, 'c2449c', g, seam=0, arms=arms, k=k, **q)
     P(r, poly((-.17, .27), (.17, .27), (.13, 1.28), (-.13, 1.28)), 'f7e8d8', .012)
     BALL(h, g)
-    eyes(h, 0, .08, 1.14, look, pup=.10)
-    mouth(h, 0, -.55, m, .30)
+    eyes(h, turn * .14, .08, 1.14, look, pup=.10, shut=g if blink else None)
+    if cry is not None:
+        tears(h, turn * .14, .08, cry)
+    mouth(h, turn * .17, -.55, m, .30)
     for s in (-1, 1):
         for a in (52, 72, 92, 112, 132):
             c, n = np.cos(np.radians(a)), np.sin(np.radians(a))
@@ -163,7 +241,7 @@ def bat(j, a):
     P(r, smooth((-.05, -.24), (.05, -.24), (.07, .4), (.13, 1.2), (0, 1.36), (-.13, 1.2), (-.07, .4)), 'b98d58')
 
 
-def bonk(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, mad=.30, lidh=.06, suit=None, tie=None, **q):
+def bonk(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, mad=.30, lidh=.06, suit=None, tie=None, turn=0, blink=0, cry=None, **q):
     o, c = 'f59330', 'fbe6c0'
     h, r = kid(j, x, y, suit or o, o, arms=arms, seam=0, k=k, front=suit and dk(suit, .8) or o, **q)
     if suit:
@@ -175,14 +253,17 @@ def bonk(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, mad=.30, 
         P(h, poly((s * .30, .74), (s * .96, .30), (s * .94, 1.26)), o)
         P(h, poly((s * .52, .76), (s * .84, .52), (s * .83, 1.04)), 'c99a80', .01)
     BALL(h, o)
-    P(h, smooth((-.70, -.42), (-.36, -.16), (0, -.10), (.36, -.16), (.70, -.42), (.42, -.80), (0, -.88), (-.42, -.80)), c, .012)
-    eyes(h, 0, .20, 1.0, look, o, lidh, mad)
-    P(h, ell(0, -.22, .13, .085), '1c1312', 0)
-    mouth(h, 0, -.52, m, .30)
+    f = joint(h, (turn * .14, 0, 0))
+    P(f, smooth((-.70, -.42), (-.36, -.16), (0, -.10), (.36, -.16), (.70, -.42), (.42, -.80), (0, -.88), (-.42, -.80)), c, .012)
+    eyes(f, 0, .20, 1.0, look, o, lidh, mad, shut=o if blink else None)
+    if cry is not None:
+        tears(f, 0, .20, cry)
+    P(f, ell(turn * .04, -.22, .13, .085), '2c2020', 0)
+    mouth(f, turn * .03, -.52, m, .30)
     return h
 
 
-def chill(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, lidh=.42, **q):
+def chill(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, lidh=.42, turn=0, blink=0, **q):
     b, g = 'c4843e', 'd4d0c4'
     h, r = kid(j, x, y, g, b, seam=0, shoes='d13a2c', arms=arms, k=k, front='4a78b4', **q)
     P(r, poly((-.60, .26), (.60, .26), (.62, .38), (-.62, .38)), dk(g, .86), .012)
@@ -190,19 +271,19 @@ def chill(j, x, y, m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, lidh=.42
         P(h, ell(s * .78, .74, .24, .30, -s * 20), b)
         P(h, ell(s * .78, .72, .12, .17, -s * 20), dk(b, .7), 0)
     BALL(h, b)
-    eyes(h, 0, .24, .92, look, b, lidh)
+    eyes(h, .05, .24, .92, look, b, lidh, shut=b if blink else None)
     P(h, smooth((-.36, -.12), (.10, .0), (.80, -.02), (1.12, -.22), (1.02, -.58), (.3, -.70), (-.30, -.60)), 'dca25a', .014)
-    P(h, ell(1.02, -.10, .19, .14), '1c1614', 0)
+    P(h, ell(1.02, -.10, .19, .14), '2c2220', 0)
     mouth(h, .42, -.42, m, .34)
     return h
 
 
 # ---------------------------------------------------------------- people
-def adult(j, x, y, skin, hair, top, legs='2a2d38', m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, style='short', tie=None, collar=None, glasses=None, beard=None, coat=None, lidh=0, mad=0, props=(None, None), z=2, cut_at=None, face=None, grey=None):
+def adult(j, x, y, skin, hair, top, legs='2a2d38', m='shut', look=(0, 0), arms=('down', 'down'), k=1.0, style='short', tie=None, collar=None, glasses=None, beard=None, coat=None, lidh=0, mad=0, props=(None, None), z=2, cut_at=None, face=None, grey=None, blink=0, nod=0, turn=0):
     r = joint(j, (x, y, z))
     r.scale = (k, k, 1)
     if not cut_at:
-        P(r, ell(0, .05, .80, .11), '0e0e12', 0)
+        P(r, ell(0, .05, .80, .11), '222026', 0)
         P(r, smooth((-.42, .04), (-.55, .30), (-.56, 1.50), (.56, 1.50), (.55, .30), (.42, .04), (0, .02)), legs)
         B(r, -.008, .04, .008, 1.3, dk(legs, .35), 0)
     for s in (-1, 1):
@@ -220,7 +301,7 @@ def adult(j, x, y, skin, hair, top, legs='2a2d38', m='shut', look=(0, 0), arms=(
     for s in (-1, 1):
         if arms[s > 0] != 'up':
             limb(r, s, .60, 2.40, arms[s > 0], top, skin, 1.02, .36, props[s > 0])
-    h = joint(r, (0, 3.26, .4))
+    h = joint(r, (0, 3.26 + nod, .4))
     if style == 'long':
         P(h, smooth((-.80, -.78), (-.98, .1), (-.74, .86), (0, 1.10), (.74, .86), (.98, .1), (.80, -.78), (0, -.60)), hair)
     for s in (-1, 1):
@@ -241,15 +322,15 @@ def adult(j, x, y, skin, hair, top, legs='2a2d38', m='shut', look=(0, 0), arms=(
             P(h, np.array(q_ + [(x_, y_ - .022) for x_, y_ in q_[::-1]]), dk(hair, .72), 0)
     if style == 'cap':
         P(h, smooth((-.86, .34), (-.78, .84), (0, 1.08), (.78, .84), (.86, .34), (0, .46)), hair)
-    eyes(h, 0, .10, .92, look, skin, lidh, mad, pup=.055)
+    eyes(h, turn * .1, .10, .92, look, skin, lidh, max(0, mad), pup=.055, shut=skin if blink else None)
     for s in (-1, 1):                                           # brows: two strokes
-        q_ = [(s * (.12 + .38 * u), .52 + .07 * np.sin(u * 2.4) + (.10 * (1 - u) if m == 'sad' else -.10 * (1 - u) if mad else 0)) for u in np.linspace(0, 1, 8)]
+        q_ = [(s * (.12 + .38 * u), .52 + .07 * np.sin(u * 2.4) + (.10 * (1 - u) if m == 'sad' or mad < 0 else -.10 * (1 - u) if mad else 0)) for u in np.linspace(0, 1, 8)]
         P(h, np.array(q_ + [(x_, y_ - .045) for x_, y_ in q_[::-1]]), dk(grey or hair, .75), 0)
     if glasses:
         for s in (-1, 1):
             P(h, (rbox(s * .31 - .32, -.26, s * .31 + .32, .45, .10), rbox(s * .31 - .28, -.22, s * .31 + .28, .41, .08)), glasses, 0)
     P(h, poly((.0, -.12), (.018, -.12), (-.02, -.32), (.10, -.35), (.11, -.30), (.128, -.30), (.115, -.375), (-.045, -.34)), dk(skin, .5), 0)
-    mouth(h, 0, -.56, m, .20)
+    mouth(h, turn * .12, -.56, m, .20)
     return h, r
 
 
@@ -278,7 +359,7 @@ def duo(j, x, y, mt='yell', mc='grin', k=1.0, stool=True, lt=(0, 0), lc=(-.10, -
     b = joint(r, (0, 0, 2))
     if stool:
         for q in (.95, .0):                                      # thighs and shins
-            P(b, ell(q - .55, .05, .34, .10), '0e0e12', 0)
+            P(b, ell(q - .55, .05, .34, .10), '222026', 0)
             P(b, smooth((q + .22, 1.36), (q - .52, 1.32), (q - .74, 1.02), (q - .76, .06), (q - .36, .06), (q - .34, .86), (q + .20, .92)), c)
     h, t = adult(r, -1.02, .55, 'eabf98', '7a624e', '2f6ec0', '2b2f3a', m=mt, look=lt, z=3, k=.74, arms=arms)
     for q in (-1, 1):                                            # a dummy's jaw
@@ -413,7 +494,7 @@ def f_google(o):
     P(q, smooth((-2.3, 1.02), (-1.75, .62), (-1.15, -.2), (-1.45, -.45), (-1.95, .3), (-2.5, .72)), '7a4a26')           # Apu was here
     P(q, smooth((.0, -1.52), (.7, -1.72), (1.4, -1.84), (1.2, -2.08), (.4, -2.02), (-.2, -1.76)), '7a4a26')
     f = joint(None, (0, 0, 0))
-    adult(f, 4.3, -3.2, 'c08a5c', '1e1a1c', '39465c', '2a2d3a', m='grin', look=(-.07, -.03), glasses='14141a', collar='f4f4f2', beard=('8a6a50', 1.0), arms=('half', 'down'), z=4)
+    adult(f, 4.3, -3.2, 'c08a5c', '1e1a1c', '39465c', '2a2d3a', m='grin', look=(-.07, -.03), glasses='24242c', collar='f4f4f2', beard=('8a6a50', 1.0), arms=('half', 'down'), z=4)
     B(f, 2.9, -1.75, 3.0, -1.7, 'ffffff', 0)
     d = joint(f, (3.12, -1.75, 6))
     B(d, -.55, -.35, .45, .45, 'e2bf72')

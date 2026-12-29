@@ -30,6 +30,12 @@ Agreed with the user: Sundar has a clear Indian accent, played straight. The cal
 ## REJECTED was turned down (2026-12-29): "didn't like the writing at all ... the style doesn't look anything like South Park"
 Do not build on `rejected/` story or look. New start in `brayden/`, **nothing gets animated before the user approves script and look**:
 - `brayden/SCRIPT.md`: new episode "SAVE BRAYDEN" (Bonk invents a dying kid; every scene is caused by the one before: therefore / but, never "and then").
-- `brayden/look.py`: new look after two pictures the user sent (bright flat colour, thin dark outline, no drop shadow, two white ovals that touch with dot pupils, egg-shaped adult heads with a line for a nose,
-  arms straight down with a thumb, black oval for shoes, characters small and in a row). Stills: `look.py -- OUTDIR office hospital apple cook google solana door`, SPP=16 for clean lines. Our own memes and people, none of theirs.
-- Reusable from `rejected/`: `stage.py` (timeline), voices (Toly 2, Sundar A), `radio.py`, `render.sh`, `join.sh`.
+- **The user on the look (2026-12-29): "Everything needs to look like it was cut out of construction paper", characters and settings.** `brayden/look.py` `P()`: every piece is snipped (short straight cuts, `snip`),
+  has a tight shadow, a light cut edge and strong paper fibre; `T()` glues every letter on separately, a little crooked; `torn()` tears a sheet so the white core shows; tape on posters. Walls and floors in `rooms.py`
+  are separate sheets and tiles. No black outlines, no printed-looking type, no flat digital shapes anywhere.
+- Learned from three recordings the user sent: dialogue shots hold 7-19 s (fast cuts only in a montage), bodies almost still, a hand glides 3-4 frames and stays, mouths change every second frame, listeners only move their eyes,
+  walking is a stiff rock. Each scene is ONE insane idea said with total seriousness that gets worse, in long natural runs of speech, not a string of one-liners.
+- Scene 1 as a moving, voiced test: `lines.py` (script and pauses) -> `say.py 0,1` (qtts venv) + `voice.py diane|score|plan|make` -> `mix.py` (clock `/root/bray/time.json` + `/root/bray/scene1.wav`)
+  -> `play.py -- LAYERDIR` (Blender; `PART=i/n`, `PYTHONHASHSEED=0`) -> `comp.py LAYERDIR OUT.mp4 WAV`. Rooms and every drawing of a character are rendered once as transparent layers and put together afterwards.
+  `play.py -- DIR "A('a05',.6);IN+.3"` + `comp.py DIR stills OUTDIR` for stills.
+- Reusable from `rejected/`: voices (Toly 2, Sundar A), `radio.py`, `pick.py`.
