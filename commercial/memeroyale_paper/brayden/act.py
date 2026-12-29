@@ -10,6 +10,8 @@ import wave
 import numpy as np
 import limb
 from limb import bend, hand_for, stretch
+from mood import MOODS
+LOUD = {i: m[1] for i, m in MOODS.items()}                          # how far a line is above or below normal talk, dB
 FPS = 24
 SC = int(os.environ.get('SC', 1))
 D_ = os.environ.get('BRAY', '/root/bray')
@@ -52,10 +54,10 @@ def shapes(i):
     e = np.array([np.sqrt((q * q).mean() + 1e-12) for q in f])
     zc = np.array([(np.diff(np.sign(q)) != 0).mean() for q in f])
     e /= np.percentile(e, 95)
-    o, last = [], ''
+    o, last, big = [], '', .55 if LOUD.get(i, 0) >= 5 else .92     # a scream is one big mouth
     for v, z in zip(e, zc):
-        m = 'shut' if v < .10 else 'small' if v < .24 else 'ee' if z > .13 else 'yell' if v > .92 else 'oh' if z < .032 else 'wide' if v > .66 else 'talk'
-        if m == last and m != 'shut':                           # never the same open mouth twice
+        m = 'shut' if v < .10 else 'small' if v < .24 else 'yell' if big < .9 and v > big else 'ee' if z > .13 else 'yell' if v > big else 'oh' if z < .032 else 'wide' if v > .66 else 'talk'
+        if m == last and m != 'shut' and not (big < .9 and m == 'yell'):                           # never the same open mouth twice
             m = dict(yell='wide', talk='oh', oh='talk', ee='talk', small='o', wide='talk')[m]
         o.append(m)
         last = m
@@ -185,6 +187,8 @@ def say(i, marked, who, lead=.09):
     assert n == len(ws), (i, n, len(ws))
     p.lines.append((LN[i][0], LN[i][0] + LN[i][1], i))
     p.heads.append((LN[i][0] + LN[i][1] + .02, 0, 0, 0))
+    if LOUD.get(i, 0) >= 5:                                       # screamed: head and fists shake as long as the breath lasts
+        p.fx.append(('roar', LN[i][0], LN[i][0] + LN[i][1] - .06, LOUD[i] / 7))
 
 
 def gesture(p):
@@ -255,7 +259,7 @@ def finish():
         gesture(p)
         t = float(rng.uniform(.8, 3))
         while t < END:
-            if not any(a <= t < b for a, b in QUIET) and not any(q[1] - .2 < t < q[2] + .1 for q in p.fx):
+            if not any(a <= t < b for a, b in QUIET) and not any(q[1] - .2 < t < q[2] + .1 for q in p.fx if q[0] != 'roar'):
                 p.blinks.append((t, .125))
             t += float(rng.uniform(2.2, 4.8))
         p.sort()
@@ -315,8 +319,8 @@ def pose(p, t, eye_on, place=None):
         q.update(mine)
     arms = np.array(p.glide('arms', d), float)
     tilt, lean, hx, nod = (float(p.glide(c, d)) for c in ('tilt', 'lean', 'hx', 'nod'))
-    amp = AMP[q['emo']]
     line = next((i for a, b, i in p.lines if a <= t < b), None)
+    amp = AMP[q['emo']] * (.55 if LOUD.get(line, 0) <= -2 else 1.15 if LOUD.get(line, 0) >= 4 else 1)
     h = [k for k in p.heads if k[0] <= d + 1e-6]
     if h:                                                         # one drawing on the way, then there
         b, a = h[-1], h[-2] if len(h) > 1 else (0, 0, 0, 0)
@@ -353,6 +357,11 @@ def pose(p, t, eye_on, place=None):
                 i = int((t - a) * FPS / 2)
                 q['rot'] += v[0] * (1, -1)[i % 2]
                 arms += np.array([.5, 1.2, .5, -.5, -1.2, -.5]) * v[1] * (1, -1)[i % 2]
+            if f == 'roar':
+                i = int((t - a) * FPS / 2)
+                tilt += v[0] * 2.4 * (1, -1)[i % 2]
+                nod += v[0] * .05
+                arms += np.array([0, 1, 0, 0, -1, 0]) * 5 * v[0] * (1, -1)[i % 2]
             if f == 'sob':
                 i = int((t - a) * FPS / 2)
                 q['x'] += v[0] * (1, -1)[i % 2]

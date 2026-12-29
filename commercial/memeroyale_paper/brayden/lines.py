@@ -32,8 +32,8 @@ SCENES[1] = [('*', 2.5, 'open'),
      ('a19', 'BONK', "I didn't make up shit! I said there's a kid named Brayden, and he's dying. There's like nine million Braydens, Pepe. You're telling me they're all fine?", .25),
      ('*', 2.6, 'stare'),
      ('a20', 'CHILL', "That's actually a good point.", 0),
-     ('a21', 'PEPE', "No, it's not!", .5),
-     ('*', 13.0, 'end')]
+     ('a21', 'PEPE', "No, it's not!", 1.25),
+     ('*', 14.1, 'end')]
 SCENES[2] = [
      ('*', 2.6, 'outside'),
      ('b01', 'BONK', "Hi, yeah, we're looking for a kid.", .35),

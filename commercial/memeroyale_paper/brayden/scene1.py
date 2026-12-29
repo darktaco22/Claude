@@ -116,10 +116,12 @@ U.blinks.append((S + .75, .15))
 C.at(A('a20', -.5), look=(.02, .06))
 C.blinks.append((A('a20', -.35), .2))
 say('a20', "<look=PEPE>That's *actually a <R>good <D>point.", 'CHILL')
-P.at(A('a20', .6), look='CHILL', emo='shock').at(A('a21', -.1), emo='furious')
+P.at(A('a20', .6), look='CHILL', emo='blank').at(A('a21', -.08), emo='furious')
 B.at(Z('a20', .1), arms='D', look='CHILL', emo='proud')
 say('a21', "<U hop wig=.5>*No, it's <hop>*not!", 'PEPE')
-P.at(Z('a21', .35), arms='O').at(Z('a21', .8), arms='D', emo='mad')
+P.at(Z('a21', .10), arms='O').at(Z('a21', .75), arms='D').at(Z('a21', 1.5), emo='mad').shudder(Z('a21', .15), Z('a21', 1.5), .016)       # out of breath, nobody says a word
+QUIET.append((A('a21'), Z('a21', 1.85)))
+C.blinks.append((Z('a21', .95), .2))
 
 # ------------------------------------------------------------ they go anyway
 def out(p, t, d, wait=.12, rock=6, bounce=.08, pace=1.0):
@@ -131,7 +133,7 @@ def out(p, t, d, wait=.12, rock=6, bounce=.08, pace=1.0):
     p.at(t + d + 1.25, on=0)
 
 
-e = Z('a21', .75)
+e = Z('a21', 1.85)
 B.at(e + .35, emo='happy', arms='PL', look='PEPE').at(e + .95, arms='D')
 out(B, e + 1.0, 1.0, rock=8, bounce=.12, pace=1.5)
 U.at(e + 1.1, look='BONK').hop(e + 1.45, 2, .22).at(e + 1.45, emo='happy')
@@ -178,10 +180,11 @@ SHOTS = [
     (W('a19', 21, -.10), 'office', [(W('a19', 21), (3.7, -1.62, 5.0)), (Z('a19'), (3.7, -1.60, 4.0))], ('APU',), None),
     (S, 'office', [(0, (0, -.15, 14.2))]),
     (A('a20', -.62), 'office', [(0, (-4.55, -1.70, 4.9))], ('PEPE',), None),
-    (A('a21', -.14), 'office', [(0, (-3.15, -1.40, 7.6))], ('APU',), None),
-    (Z('a21', .62), 'office', [(e + 5.6, (.35, -.10, 14.6)), (e + 9.2, (.35, -.25, 13.8))]),
+    (Z('a20', .38), 'office', [(A('a21', -.02), (-1.75, -1.40, 6.4)), (A('a21', .14), (-1.75, -1.50, 3.6)), (Z('a21', -.1), (-1.75, -1.48, 3.05))], ('APU', 'CHILL'), None),
+    (Z('a21', .10), 'office', [(0, (-3.15, -1.40, 7.6))], ('APU',), None),
+    (Z('a21', 1.72), 'office', [(e + 5.6, (.35, -.10, 14.6)), (e + 9.2, (.35, -.25, 13.8))]),
     (1e9, '', [])]
-SHAKE = [(IN, .13), (W('a08', 10), .05), (W('a08', 11), .06), (A('a18', .1), .05), (W('a19', 4), .05)]
+SHAKE = [(IN, .13), (W('a08', 10), .05), (W('a08', 11), .06), (A('a18', .1), .05), (W('a19', 4), .05), (A('a21', .12), .08), (A('a21', .45), .05), (W('a21', 1, .05), .07), (W('a21', 2, .05), .10), (W('a21', 2, .35), .05)]
 OFFICE = (-8.6, -5.4, 8.9, 5.0)
 
 
