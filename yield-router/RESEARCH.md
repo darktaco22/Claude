@@ -8106,3 +8106,6 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Lead: temperature steps at 85-97c one day before the end. Own check from the raw rows: +0.80% (t 3.2) at the first offer, +0.07% at the dearest fill of that hour, -0.31% at one cent more, -1.27% at two. Months since 2026-04: 8 of 9 up at the first offer, 6 of 9 at the dearest. Before 2026-02 nearly every month lost (few events). Kalshi -0.08% on 2,479 events.
 - Warning seen today: live offers stand 2.1 cents above the last trade on average, old fills only 0.4. In the old data the wide ones did not earn less (+1.28% at 2 to 3 cents), so this decides nothing yet.
 - Live as 'temperature markets' from 12:00 UTC today. The site sends pages over 50 events compressed only (406 gzip_required otherwise). Report: bots/predmkt/REPORT.md.
+
+## 12-29 coin trend book sized by how many coins agree 11:21 (11:21 written): no
+- Own test (verify/breadth.py), 4 variants fixed before the run, 2020-07 to 2024 / 2025-26, return per risk and $ a day per $1,000. As it is 0.97 +0.58 / 1.09 +0.59. Bigger when most coins point the same way 0.53 +0.34 / 1.02 +0.55; growing with agreement 0.74 / 1.14; only when 60% agree 0.39 / 0.85. The mirror (smaller when they agree) 1.24 +0.81 / 0.98 +0.63: better in the first part, worse in the check. No change.
