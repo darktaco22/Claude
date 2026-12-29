@@ -316,3 +316,7 @@ def low():
         P(j, ell(-4.5 + q * .12, -.52, .045, .05), '1c1a1f', 0)
     P(j, ell(-4.5, -.88, .28, .06), 'c4614a', .004)
     return j
+
+
+import clutter
+clutter.dress(globals())

@@ -1,4 +1,4 @@
-"""blender ... -P cutouts.py -- LAYERDIR parts.json : draws every loose part and every room once, on nothing (transparent). PART=i/n, SPP."""
+"""blender ... -P cutouts.py -- LAYERDIR parts.json : draws every loose part and every room once, on nothing (transparent). LISTPART=i/n, SPP."""
 import json
 import os
 import sys
@@ -10,8 +10,9 @@ import puppets as U
 import rooms as X
 from look import N, bpy, joint_, setup
 D, LIST = sys.argv[sys.argv.index('--') + 1:][:2]
-i, n = map(int, os.environ.get('PART', '0/1').split('/'))
-todo = sorted((p for p in json.load(open(LIST)) if not os.path.exists(f'{D}/{p["name"]}.png')), key=lambda p: (p['kind'] not in ('legs', 'body', 'arm-', 'arm+', 'head', 'prop'), p['kind'], p['name']), reverse=True)[i::n]
+i, n = map(int, os.environ.get('LISTPART', '0/1').split('/'))
+BIG = lambda p: p['kind'] not in ('legs', 'body', 'arm-', 'arm+', 'head', 'prop')
+todo = [p for p in sorted(json.load(open(LIST)), key=lambda p: (BIG(p), p['kind'], p['name']), reverse=True)[i::n] if not os.path.exists(f'{D}/{p["name"]}.png')]              # shares by place in the full list: the same after a restart
 print('PARTS todo', len(todo), flush=True)
 sc, cam = setup()
 r = sc.render

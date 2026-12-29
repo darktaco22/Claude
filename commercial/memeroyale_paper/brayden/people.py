@@ -4,8 +4,8 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import look as K
-from look import B, P, dk, ell, joint, np, poly, rbox, smooth, tears, turn_
-from puppets import EMO, eye, mouth, strip
+from look import LIT, B, P, dk, ell, joint, np, poly, rbox, smooth, tears, turn_
+from puppets import EMO, eye, mouth, strip, stroke
 V = dict(hair='short', legs='2a2d38', shoe='222026')
 WHO = dict(
     NURSE=dict(skin='c68f66', col='33241f', hair='bun', top='5fae a8'.replace(' ', ''), legs='5fae a8'.replace(' ', ''), vneck=1, badge=1, shoe='f0f0ee', lid=.22),
@@ -24,14 +24,20 @@ WHO = dict(
     BRO3=dict(skin='f2cdb0', col='c8502a', hair='flop', top='2f4a44', legs='8a8272', vest='d8e2f0', headset=1, beard=('b8482a', .8)),
     BRO4=dict(skin='a8744c', col='1f1a18', hair='short', top='474a66', legs='b8a47c', vest='e6e6ee', headset=1),
     MASSEUR=dict(skin='e8b48c', col='2c2320', hair='bun', top='e8e6de', legs='e8e6de', vneck=1),
-    MAN=dict(skin='eec4a4', col='4a3426', hair='short', top='7c8c5c', legs='3a4a66', glasses='33363e'),
+    MAN=dict(plaid='5c6c40', skin='eec4a4', col='4a3426', hair='short', top='7c8c5c', legs='3a4a66', glasses='33363e'),
     WOMAN=dict(skin='c08a62', col='1f1a1c', hair='long', top='c85a78', legs='3a3f55', lash=1),
-    C1=dict(skin='f0c8a8', col='c89a48', hair='bob', top='4f8fb0', legs='3a3f55', lash=1), C2=dict(skin='7a4e34', col='1c1817', hair='short', top='d8a83c', legs='3a3f55'),
+    C1=dict(stripes='e8e4d8', skin='f0c8a8', col='c89a48', hair='bob', top='4f8fb0', legs='3a3f55', lash=1), C2=dict(skin='7a4e34', col='1c1817', hair='short', top='d8a83c', legs='3a3f55'),
     C3=dict(skin='eebf98', col='6a4a34', hair='cap', cap='3a78c8', top='8a4a8a', legs='4a5a44'), C4=dict(skin='e6b48e', col='2a221e', hair='long', top='4aa080', legs='2f3038', lash=1),
-    C5=dict(skin='f2d0b6', col='b0aeb0', hair='bald', top='b8683c', legs='4a4a56', glasses='4a4a50'), C6=dict(skin='a06a44', col='241c19', hair='bun', top='e0dcd0', legs='5a4a6a', lash=1),
-    C7=dict(skin='eec4a0', col='8a3a22', hair='flop', top='3f4f7a', legs='3a3a42', beard=('8a3a22', 1.0)), C8=dict(skin='f0c8a6', col='3a3a40', hair='cap', cap='c8302a', top='6f8a4a', legs='3f5f8a'))
+    C5=dict(belt=1, plaid='8a4a28', skin='f2d0b6', col='b0aeb0', hair='bald', top='b8683c', legs='4a4a56', glasses='4a4a50'), C6=dict(stripes='b84a5a', skin='a06a44', col='241c19', hair='bun', top='e0dcd0', legs='5a4a6a', lash=1),
+    C7=dict(skin='eec4a0', col='8a3a22', hair='flop', top='3f4f7a', legs='3a3a42', beard=('8a3a22', 1.0)), C8=dict(belt=1, skin='f0c8a6', col='3a3a40', hair='cap', cap='c8302a', top='6f8a4a', legs='3f5f8a'))
 WHO['DIANE'] = dict(skin='eec4a0', col='e8c24a', hair='long', top='c23a6a', legs='3a3f55', collar='f6f4f0', lash=1)
-CROWD = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'MAN', 'WOMAN']
+WHO.update(                                                     # no two heads in a crowd are the same
+    C9=dict(skin='e8bc96', col='e8cc5a', hair='spiky', top='6a5aa8', legs='3a3f55', stripes='8a7ac8'), C10=dict(skin='6a4430', col='1b1718', hair='afro', top='d86a3a', legs='3a4a66', lash=1),
+    C11=dict(skin='f2ceb0', col='8a8c92', hair='fringe', top='8fb0d0', legs='4a4438', belt=1, tie='7a2a3a', collar='8fb0d0', tache=1), C12=dict(skin='dca878', col='20191a', hair='bowl', top='c8d0b0', legs='5a3a34', glasses='2a2c34'),
+    C13=dict(skin='f0c4a2', col='c8541e', hair='pigs', top='58a888', legs='6a4a7a', lash=1), C14=dict(skin='eac0a0', col='3a3a42', hair='beanie', cap='7a3a8a', top='b84a3a', legs='46505c', plaid='7a2a24', beard=('3a3436', 1.1)),
+    C15=dict(skin='8a5a3c', col='2a2020', hair='bald', top='3a3f4c', legs='2c303c', tie='c8a030', collar='f0ede2', beard=('2a2020', .7)), C16=dict(skin='f4d4bc', col='a87a4a', hair='part', top='d0a0b8', legs='4a5a6a', belt=1),
+    C17=dict(skin='c89468', col='4a2c1c', hair='pony', top='4a78b0', legs='c0b090', stripes='e8e4d8', lash=1))
+CROWD = ['C1', 'C9', 'C2', 'C13', 'C11', 'C3', 'C10', 'C4', 'C14', 'C5', 'C17', 'C12', 'C6', 'C15', 'C7', 'WOMAN', 'C16', 'C8', 'MAN']
 
 
 def sleeve(b, q, x, y, a, coat, skin, cuff=None, thumb=1, ln=1.02, w=.36):
@@ -43,10 +49,122 @@ def sleeve(b, q, x, y, a, coat, skin, cuff=None, thumb=1, ln=1.02, w=.36):
     P(r, smooth((-w * .46, 0), (0, w * .4), (w * .46, 0), (w * .50, -ln), (-w * .50, -ln)), coat)
     if cuff:
         P(r, poly((-w * .51, -ln + .02), (w * .51, -ln + .02), (w * .50, -ln - .06), (-w * .50, -ln - .06)), cuff, .008)
+    d = dk(coat, .50)
+    B(r, -w * .49, -ln + .055, w * .49, -ln + .068, d, 0)                                       # hem, elbow, fingers
+    stroke(r, (q * w * .46, -ln * .48), (q * w * .06, -ln * .52), .025, .018, d), stroke(r, (q * w * .44, -ln * .56), (q * w * .16, -ln * .58), .015, .015, d)
+    for i in (-1, 0, 1):
+        stroke(r, (i * w * .19, -ln - .25), (i * w * .16, -ln - .15), .006, .015, dk(skin, .50))
+
+
+def dress_person(j, r, W, view, top, legs, part):
+    """Seams, pockets, belts, buttons, creases."""
+    d, e, S = dk(top, .50), dk(legs, .48), view == 'side'
+    if part == 'body' and not S:
+        if W.get('stripes'):
+            for y in np.arange(1.44, 2.5, .22):
+                B(j, -.585, y, .585, y + .085, W['stripes'], .004)
+        if W.get('plaid'):
+            for y in np.arange(1.42, 2.6, .20):
+                B(j, -.58, y, .58, y + .035, W['plaid'], 0)
+            for x in np.arange(-.48, .5, .19):
+                B(j, x, 1.30, x + .03, 2.60, W['plaid'], 0)
+        if W.get('belt'):
+            B(j, -.585, 1.26, .585, 1.39, '3a2a22', .008)
+            B(j, -.09, 1.25, .09, 1.40, 'd8b850', .008), B(j, -.045, 1.285, .045, 1.365, '3a2a22', 0) if view == 'front' else None
+    if part == 'legs':
+        if S:
+            stroke(r, (.10, 1.36), (.12, .20), .02, .016, e), stroke(r, (.24, .82), (.02, .78), .02, .016, e)
+            return
+        for q in (-1, 1):
+            stroke(r, (q * .28, 1.10), (q * .27, .24), q * .015, .015, e), stroke(r, (q * .50, .84), (q * .32, .80), q * .02, .016, e), stroke(r, (q * .10, .74), (q * .24, .70), .01, .014, e)
+            B(r, min(q * .05, q * .47), .115, max(q * .05, q * .47), .130, e, 0)
+        return
+    if S:
+        stroke(j, (-.30, 2.10), (-.36, 1.66), -.03, .017, d), stroke(j, (.36, 1.62), (.20, 1.56), .02, .016, d)
+        B(j, -.42, 1.33, .40, 1.345, d, 0)
+        return
+    for q in (-1, 1):
+        stroke(j, (q * .44, 2.10), (q * .50, 1.74), q * .03, .018, d), stroke(j, (q * .56, 1.56), (q * .36, 1.48), q * .02, .016, d)
+    if not W.get('coat'):
+        B(j, -.575, 1.335, .575, 1.35, d, 0)
+    if view == 'back':
+        P(j, smooth((-.40, 2.62), (0, 2.52), (.40, 2.62), (.30, 2.72), (-.30, 2.72)), dk(top, .82), .008) if not W.get('hood') else None
+        return
+    if W.get('vest'):
+        v = W['vest']
+        for i in range(6):
+            P(j, ell(.035, 2.36 - i * .17, .016, .016), dk(v, .6), 0)
+        for q in (-1, 1):
+            P(j, poly((q * .02, 2.66), (q * .22, 2.74), (q * .17, 2.50)), dk(v, 1.08) if v < 'e' else v, .008)
+            stroke(j, (q * .24, 1.80), (q * .44, 1.60), 0, .020, d)
+            for y in (2.34, 2.02, 1.70):
+                stroke(j, (q * .16, y), (q * .54, y - .02), .02, .014, d)
+    elif W.get('coat'):
+        for q in (-1, 1):
+            B(j, min(q * .20, q * .46), 1.62, max(q * .20, q * .46), 1.655, dk(top, .72), 0), stroke(j, (q * .20, 1.64), (q * .22, 1.40), 0, .014, d), stroke(j, (q * .46, 1.64), (q * .45, 1.40), 0, .014, d)
+        for y in (1.74, 1.56, 1.38):
+            P(j, ell(.05, y, .024, .024), 'c8c6bc', .004)
+        B(j, -.44, 2.06, -.22, 2.08, dk(top, .72), 0), B(j, -.38, 2.05, -.35, 2.24, '2c4f86', .004), B(j, -.32, 2.05, -.29, 2.21, 'd0342c', .004)
+    elif W.get('hood'):
+        P(j, smooth((-.36, 1.70), (-.28, 1.86), (.28, 1.86), (.36, 1.70), (.38, 1.42), (-.38, 1.42)), dk(top, 1.0), .010), stroke(j, (-.30, 1.84), (-.37, 1.62), 0, .02, dk(top, .4)), stroke(j, (.30, 1.84), (.37, 1.62), 0, .02, dk(top, .4))
+        for q in (-1, 1):
+            B(j, q * .13 - .012, 2.14, q * .13 + .012, 2.46, 'e8e6de', .004)
+    elif W.get('vneck'):
+        for q in (-1, 1):
+            stroke(j, (q * .25, 2.68), (0, 2.30), 0, .026, d)
+            B(j, min(q * .18, q * .46), 1.72, max(q * .18, q * .46), 1.74, d, 0), B(j, q * .18 - .006, 1.44, q * .18 + .006, 1.73, d, 0), B(j, q * .46 - .006, 1.44, q * .46 + .006, 1.73, d, 0)
+    elif W.get('collar') and W.get('seam'):
+        for y in (1.72, 1.52):
+            P(j, ell(.05, y, .024, .024), 'e8dcc8', .004)
+        B(j, .22, 2.06, .44, 2.075, d, 0), B(j, .22, 1.86, .235, 2.07, d, 0), B(j, .425, 1.86, .44, 2.07, d, 0)
+        for y in (1.42, 1.62, 1.82, 2.02, 2.22):
+            for q in (-1, 1):
+                B(j, min(q * .06, q * .56), y, max(q * .06, q * .56), y + .02, dk(top, .78), 0)
+    elif W.get('collar'):
+        for y in (1.70, 1.54, 1.40):
+            P(j, ell(0, y, .022, .022), dk(top, .55) if top > '3' else '5a6078', .004)
+    else:
+        P(j, smooth((-.30, 2.68), (0, 2.52), (.30, 2.68), (.24, 2.74), (0, 2.60), (-.24, 2.74)), dk(top, .80), .008)
+        if W.get('jaw') and not W.get('turtle'):
+            stroke(j, (0, 2.52), (0, 2.20), 0, .02, d), P(j, ell(.03, 2.38, .018, .018), 'f0ece0', 0)
+            B(j, .22, 2.06, .42, 2.075, d, 0), B(j, .22, 1.88, .235, 2.07, d, 0), B(j, .405, 1.88, .42, 2.07, d, 0)
 
 
 def hair(h, S, view, face=1):
     c, s = S['col'], S['hair']
+    if s == 'afro':
+        P(h, smooth(*[(1.12 * np.cos(a) * (1 + .03 * (i % 2)), .42 + .86 * np.sin(a) * (1 + .03 * (i % 2))) for i, a in enumerate(np.radians(np.arange(-14, 195, 13)))], *([(-.80, .12), (-.60, .46), (0, .60), (.60, .46), (.80, .12)] if view != 'back' else [(-.9, -.5), (0, -.62), (.9, -.5)])), c)
+        for x, y in ((-.7, .8), (-.3, 1.05), (.1, .85), (.5, 1.0), (.8, .65), (-.05, 1.15)):
+            stroke(h, (x, y), (x + .10, y + .04), .04, .020, LIT(c))
+        return
+    if s == 'spiky' and view != 'back':
+        P(h, poly((-.88, .0), (-1.02, .30), (-.92, .42), (-1.04, .66), (-.80, .74), (-.80, 1.04), (-.50, .98), (-.36, 1.28), (-.10, 1.06), (.12, 1.34), (.32, 1.04), (.62, 1.22), (.68, .92), (.96, .94), (.88, .62), (1.04, .42), (.88, .0), (.74, .42), (.52, .36), (.40, .58), (.14, .40), (-.06, .62), (-.30, .42), (-.48, .60), (-.72, .38)), c)
+        for a, b in (((-.6, .62), (-.66, .90)), ((-.16, .66), (-.24, 1.02)), ((.22, .62), (.28, .98)), ((.6, .60), (.70, .84))):
+            stroke(h, a, b, .03, .020, dk(c, .55))
+        return
+    if s == 'fringe':
+        for q in (-1, 1):
+            P(h, smooth((q * .74, -.12), (q * .95, .0), (q * .95, .44), (q * .74, .66), (q * .68, .40)), c)
+            stroke(h, (q * .82, .50), (q * .88, .08), q * .02, .020, dk(c, .55))
+        for i, a in enumerate((-.42, -.22, 0, .22, .44)) if view != 'back' else ():
+            stroke(h, (-.62, .74 + .02 * i), (a * .6 + .30, .84 - .02 * i), .10, .030, dk(c, .8))
+        if view == 'back':
+            P(h, smooth((-.88, -.30), (-.90, .20), (0, .30), (.90, .20), (.88, -.30), (0, -.52)), c)
+        return
+    if s == 'pigs':
+        for q in (-1, 1):
+            P(h, smooth((q * .82, .30), (q * 1.30, .46), (q * 1.36, -.06), (q * 1.14, -.52), (q * 1.02, -.10)), c), P(h, ell(q * .92, .32, .09, .11), 'd0342c', .008)
+            stroke(h, (q * 1.06, .30), (q * 1.16, -.30), q * .05, .020, dk(c, .55))
+        s = 'neat'
+    if s == 'pony' and view != 'front':
+        P(h, smooth((-.70, .55), (-1.20, .50), (-1.30, -.20), (-1.12, -.70), (-1.0, -.10)) if view == 'side' else smooth((-.20, .6), (-.26, -.4), (0, -.95), (.26, -.4), (.20, .6)), c)
+    if s == 'beanie':
+        P(h, smooth((-.88, .36), (-.80, .92), (0, 1.22), (.80, .92), (.88, .36), (0, .50)) if view != 'back' else smooth((-.90, -.05), (-.90, .60), (-.5, 1.08), (0, 1.20), (.5, 1.08), (.90, .60), (.90, -.05)), S['cap'])
+        P(h, smooth((-.93, .28), (-.92, .52), (0, .68), (.92, .52), (.93, .28), (0, .44)), dk(S['cap'], .78))
+        for i in range(11):
+            stroke(h, (-.80 + i * .16, .36 + .10 * np.cos((i - 5) * .3)), (-.80 + i * .16, .54 + .10 * np.cos((i - 5) * .3)), 0, .018, dk(S['cap'], .5))
+        P(h, ell(0, 1.24, .15, .14), 'f0ead8', .012)
+        return
     if view == 'back':
         if s == 'bald':
             P(h, smooth((-.88, -.30), (-.90, .10), (-.62, .20), (0, .12), (.62, .20), (.90, .10), (.88, -.30), (0, -.52)), c)
@@ -80,10 +198,18 @@ def hair(h, S, view, face=1):
         P(h, smooth((-.90, .0), (-.92, .50), (-.58, .92), (0, 1.02), (.58, .92), (.92, .50), (.90, .0), (.74, .42), (.36, .62), (-.36, .62), (-.74, .42)), c)
     elif s == 'neat':
         P(h, smooth((-.88, -.02), (-.92, .44), (-.66, .86), (-.10, 1.02), (.50, .94), (.90, .52), (.88, -.02), (.78, .36), (.56, .60), (-.10, .66), (-.58, .54), (-.76, .34)), c)
+    elif s == 'bowl':
+        P(h, smooth((-.98, .02), (-1.02, .50), (-.62, 1.0), (0, 1.12), (.62, 1.0), (1.02, .50), (.98, .02), (.80, .06), (.74, .44), (0, .50), (-.74, .44), (-.80, .06)), c)
+    elif s == 'part':
+        P(h, smooth((-.92, -.10), (-1.0, .46), (-.72, .92), (-.36, 1.06), (.30, 1.08), (.86, .78), (1.02, .30), (.92, -.10), (.80, .20), (.52, .52), (-.05, .56), (-.44, .86), (-.60, .44), (-.80, .20)), c)
+        stroke(h, (-.42, .84), (-.34, 1.06), .02, .026, dk(c, .5))
     elif s == 'swoop':
         P(h, smooth((-.88, -.05), (-.98, .5), (-.70, 1.02), (.0, 1.28), (.72, 1.12), (1.02, .60), (.88, -.02), (.76, .40), (.30, .56), (-.36, .74), (-.70, .40)), c)
     else:
         P(h, smooth((-.90, -.02), (-.93, .46), (-.62, .88 + t), (-.05, 1.05 + t), (.55, .94 + t), (.92, .50), (.90, -.02), (.76, .34), (.46, .56), (-.30, .60), (-.70, .40)), c)
+    if s != 'curly':
+        for q in (-1, 1):
+            stroke(h, (q * .84, .52), (q * .87, .16), q * .03, .020, dk(c, .55)), stroke(h, (q * .76, .66), (q * .80, .40), q * .02, .016, dk(c, .55))
     for a in (-.45, -.15, .18, .5):
         q = [(a + .30 * u, .70 + (.22 + t) * np.sin(u * 2.6) - abs(a) * .14) for u in np.linspace(0, 1, 8)]
         P(h, np.array(q + [(x, y - .022) for x, y in q[::-1]]), dk(c, .74), 0)
@@ -123,6 +249,8 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
                 P(r, ell(q * .34, .05 + (.09 if q == step else 0), .38, .11), W['shoe'], 0)
             P(r, smooth((-.46, .04), (-.55, .30), (-.56, 1.50), (.56, 1.50), (.55, .30), (.46, .04), (0, .02)), legs)
             B(r, -.008, .04, .008, 1.3, dk(legs, .35), 0)
+    if has('legs') and not sit:
+        dress_person(r, r, W, view, top, legs, 'legs')
     b = joint(r, (0, 1.30, .1))
     turn_(b, lean)
     j = joint(b, (0, -1.30, 0))
@@ -160,6 +288,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             if W.get('badge'):
                 B(j, .16, 1.86, .42, 2.14, 'f4f2ea', .008)
                 B(j, .20, 2.0, .30, 2.10, 'c68f66', 0)
+        dress_person(j, r, W, view, top, legs, 'body')
         if view == 'back' and not W.get('hood'):
             B(j, -.006, 1.28, .006, 1.7, dk(top, .7), 0)
     sl = W['vest'] if W.get('vest') else top
@@ -192,6 +321,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
         P(h, strip(.44, .55 + E['brow'][1], .18, -E['brow'][0], W['col']), dk(W['col'], .8), 0)
         mouth(h, .50, -.54, m, .20, seed=seed)
         P(h, ell(-.12, -.04, .13, .20), dk(skin, .9))
+        stroke(h, (-.13, .07), (-.13, -.14), .04, .020, dk(skin, .5))
         c = W.get('cap', W['col'])
         if W['hair'] != 'bald':
             P(h, smooth((-.10, .20), (-.30, -.30), (-.80, -.36), (-.96, .30), (-.66, .92), (0, 1.10), (.58, .98), (.80, .58), (.40, .60), (.06, .52)), c)
@@ -209,6 +339,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             P(h, smooth((-.84, lo), (-1.02, .0), (-.80, .86), (0, 1.12), (.80, .86), (1.02, .0), (.84, lo), (0, lo + .24)), W['col'])
         for s in (-1, 1):
             P(h, ell(s * .84, -.02, .13, .20, s * -12), skin)
+            stroke(h, (s * .885, .08), (s * .90, -.12), s * .035, .020, dk(skin, .55))
         P(h, EGG, skin)
         if W.get('beard'):
             c, kk = W['beard']
@@ -233,6 +364,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             for s in (-1, 1):
                 P(h, (rbox(t + s * .31 - .32, -.26, t + s * .31 + .32, .45, .10), rbox(t + s * .31 - .28, -.22, t + s * .31 + .28, .41, .08)), W['glasses'], 0)
         P(h, poly((t, -.14), (t + .018, -.14), (t - .02, -.32), (t + .10, -.35), (t + .11, -.30), (t + .128, -.30), (t + .115, -.375), (t - .045, -.34)), dk(skin, .5), 0)
+        stroke(h, (t - .10, -.79), (t + .10, -.79), -.02, .015, dk(skin, .6)) if not W.get('beard') else None
         if W.get('tache'):
             P(h, smooth((t - .30, -.48), (t - .16, -.37), (t, -.40), (t + .16, -.37), (t + .30, -.48), (t, -.46)), W['col'], .008)
         mouth(h, t * 1.2, -.58, m, .24, seed=seed)

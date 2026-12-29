@@ -140,10 +140,15 @@ def draw(o, cam, items):
             o += (t - o) * m
 
 
+_y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
+LIGHT = (1.03 - .20 * np.clip(np.hypot((_x / W - .5) * 1.7, (_y / H - .46) * 1.45) - .25, 0, 1) ** 1.5)[..., None]         # the lamp over the table: the corners a little darker
+
+
 def frame(fr):
     t, cam, items = fr
     o = np.zeros((H, W, 3), np.float32)
     draw(o, cam, items)
+    o *= LIGHT
     return BACK[np.clip(o + .5, 0, 65535).astype(np.uint16)]
 
 

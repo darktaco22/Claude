@@ -154,20 +154,20 @@ def reception_f():
 def ward(later=0):
     """Room 204: the boy's bed left of the middle, Grandma's right, her machine beside it."""
     j = BASE()
-    sheets(j, 'c4cf9e', -1.0, 9, (-13, -4.2, .8, 5.6, 13))
-    B(j, -13, -.95, 13, .10, '9fb07c', .012)
-    B(j, -13, .10, 13, .22, 'eeeadb', .008)
+    sheets(j, '9caa90', -1.0, 9, (-13, -4.2, .8, 5.6, 13))
+    B(j, -13, -.95, 13, .10, '74866e', .012)
+    B(j, -13, .10, 13, .22, 'dcdccc', .008)
     P(j, poly((-13, 9), (-13, 3.65), (13, 3.65), (13, 9)), 'dfe2da', .024)
     for x in (-5, 0, 5):
         P(j, poly((x - 1.1, 4.4), (x + 1.1, 4.4), (x + .85, 3.95), (x - .85, 3.95)), 'fbfbee', .010)
-    grid(j, ROWS, 'b8b49c', chk=1.07)
+    grid(j, ROWS, '7f8aa6', chk=1.05)
     B(j, -4.6, .75, -1.9, 3.15, 'f0ecdc', .026)                    # window
     B(j, -4.44, .9, -2.06, 3.0, '8fd4ec', .006)
     cloud(j, -3.5, 2.3, .5)
     torn(j, -4.44, -2.06, 1.25, .9, '5fae48', .05, 3)
     B(j, -3.28, .9, -3.22, 3.0, 'f0ecdc', .006)
     for x0, x1 in ((-5.0, -4.3), (-2.2, -1.5)):                     # its curtains, with little bears
-        P(j, poly((x0, 3.3), (x1, 3.3), (x1 - .05, .55), (x0 + .04, .50)), 'e89a6a')
+        P(j, poly((x0, 3.3), (x1, 3.3), (x1 - .05, .55), (x0 + .04, .50)), 'c98a60')
         for a, b in ((.2, 2.7), (.45, 2.0), (.2, 1.3)):
             P(j, ell(x0 + a, b, .09, .08), 'a85f34', .006)
             for s in (-1, 1):
@@ -182,9 +182,9 @@ def ward(later=0):
         B(j, x, 1.0, x + 1.5, 1.34, 'eeeadb', .014)
         for i in range(3):
             P(j, ell(x + .28 + i * .46, 1.17, .09, .09), ('4a90c0', 'e0b83c', 'd0342c')[i], .006)
-    P(j, poly((3.62, 4.1), (5.05, 4.1), (4.9, -.55), (3.75, -.60)), '8ec4c0', .022)   # the curtain between the beds
+    P(j, poly((3.62, 4.1), (5.05, 4.1), (4.9, -.55), (3.75, -.60)), '2f6e54', .022)   # the curtain between the beds
     for i in range(5):
-        B(j, 3.80 + i * .26, -.45, 3.82 + i * .26, 4.0, '74aaa6', 0)
+        B(j, 3.80 + i * .25, -.45, 3.84 + i * .25, 4.0, '1f4c3a', 0)
     if later:
         B(j, 2.0, 2.2, 3.4, 3.2, 'f6e27a', .020)
         T(j, 'BALANCE DUE', 2.7, 2.93, .20, 'd0342c')
@@ -234,7 +234,8 @@ def ecg(n=0, flat=0, big=0):
 def bed_b(c='e8e4d8'):
     """Headboard and pillow, behind whoever lies there. The bed stands around 0, 0 = where the patient's puppet stands."""
     j = BASE(1)
-    B(j, -1.55, -.35, 1.55, 2.55, '9aa8b0', .028, .16)
+    B(j, -1.47, -.35, 1.70, 2.62, '77848e', .028, .16)
+    B(j, -1.55, -.35, 1.55, 2.55, '9aa8b0', .010, .16)
     B(j, -1.38, -.20, 1.38, 2.38, 'b8c4ca', .010, .12)
     P(j, smooth((-1.25, .75), (-1.30, 1.75), (-.9, 2.15), (.9, 2.15), (1.30, 1.75), (1.25, .75), (0, .55)), 'f6f4ec', .022)
     return j
@@ -276,11 +277,11 @@ def chair(apple=1):
 def ward_door():
     """The other side of the room: the door, where everybody comes in."""
     j = BASE()
-    sheets(j, 'c4cf9e', -1.0, 9, (-13, -6.0, -.8, 3.8, 13))
-    B(j, -13, -.95, 13, .10, '9fb07c', .012)
-    B(j, -13, .10, 13, .22, 'eeeadb', .008)
+    sheets(j, '9caa90', -1.0, 9, (-13, -6.0, -.8, 3.8, 13))
+    B(j, -13, -.95, 13, .10, '74866e', .012)
+    B(j, -13, .10, 13, .22, 'dcdccc', .008)
     P(j, poly((-13, 9), (-13, 3.65), (13, 3.65), (13, 9)), 'dfe2da', .024)
-    grid(j, ROWS, 'b8b49c', chk=1.07, seed=9)
+    grid(j, ROWS, '7f8aa6', chk=1.05, seed=9)
     B(j, 2.6, -.95, 5.4, 3.05, '8a9a9c', .026)
     B(j, 2.78, -.95, 5.22, 2.9, 'd9e0d6', .008)                   # corridor
     P(j, poly((2.78, -.95), (5.22, -.95), (4.6, -.25), (3.3, -.25)), 'a8a690', .006)
@@ -943,8 +944,8 @@ def corridor(door=0, party=0):
     grid(j, ROWS, 'b0b2ac', chk=1.06, seed=2)
     B(j, -1.35, -.95, 1.35, 3.1, '6a7c84', .028)
     if door:
-        B(j, -1.15, -.95, 1.15, 2.95, 'c4cf9e', .006)                     # Room 204 behind it
-        B(j, -1.15, -.95, 1.15, -.45, 'b8b49c', .006)
+        B(j, -1.15, -.95, 1.15, 2.95, '9caa90', .006)                     # Room 204 behind it
+        B(j, -1.15, -.95, 1.15, -.45, '7f8aa6', .006)
         P(j, poly((-1.15, -.95), (-1.15, 2.95), (-2.35, 3.35), (-2.35, -1.6)), 'b98a58', .026)
         P(j, ell(-2.18, .85, .07, .08), 'd8c070')
     else:
@@ -1004,21 +1005,41 @@ def placards(j, xs, y, k, pose, z):
             T(q, t, 0, (.22 - n * .44) * k if len(r) > 1 else 0, .36 * k, ('d0342c', '2a2a40')[n % 2])
 
 
+def held(x, y, k, s, c, skin, z, a=0):
+    """A piece of cardboard in front of the chest, both hands on it."""
+    q = joint(None, (x, y, z))
+    q.rotation_euler[2] = np.radians(a)
+    P(q, poly((-.74 * k, -.42 * k), (.70 * k, -.45 * k), (.76 * k, .40 * k), (-.70 * k, .43 * k)), c, .018)
+    r = s.split('|')
+    for n, t in enumerate(r):
+        T(q, t, 0, (.17 - n * .35) * k if len(r) > 1 else 0, min(.34, 1.9 / max(4, len(t)) * .62) * k, ('c8302a', '2a2a48')[(n + len(s)) % 2])
+    for h in (-1, 1):
+        P(q, ell(h * .74 * k, -.12 * k, .15 * k, .17 * k), skin, .012)
+        for i in range(3):
+            P(q, ell(h * (.60 + .0 * i) * k, (-.03 - i * .09) * k, .09 * k, .045 * k), skin, .006)
+
+
+HELD = ('WILL CRY|FOR LIKES', 'BRAYDEN|IS 9', 'DO NOT|PEEK', 'HE SEES|NO ONE', 'EYES ARE|WEAPONS', 'I LOOKED|SORRY', 'BOTH LIVES|MATTER')
+
+
 def mob(pose=0, front=0):
     """Two weeks later. front=0: their backs, between us and the door; front=1: their faces. pose 0/1: waiting, 2: eyes covered, 3/4: cheering."""
     j = BASE(4 if not front else -3)
     n = 0
     for r, (y, k) in enumerate(((-4.9, .92), (-6.2, 1.12)) if not front else ((-1.55, .66), (-2.7, .84), (-4.2, 1.05))):
-        xs = np.arange(-9.3 + (r % 2) * .95 * k, 9.6, 1.95 * k)
+        xs = np.arange(-9.3 + (r % 2) * .85 * k, 9.6, (1.95 if not front else 1.72) * k)
         if not front and r == 0:
             xs = [x for x in xs if abs(x) > 3.4]
         for i, x in enumerate(xs):
             w = CROWD[(i * 3 + r * 7 + 2) % len(CROWD)]
             up = pose >= 3
             h = pose == 2
+            card_ = front and not h and (i * 2 + r) % 5 == (0 if r < 2 else 3)
             person(w, x, y + (.25 * ((i + pose) % 2) if up else 0), view='front' if front else 'back', k=k, z=(-2.5 if front else 4) + r * 2 + i * .1,
-                   arms=(152, 152) if h else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
+                   arms=(152, 152) if h else (34, 34) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
                    m='ee' if h else 'yell' if up else ('shut', 'talk', 'o')[(i + pose * 2 + r) % 3], tilt=((i * 5 + pose * 3) % 7 - 3) * (1.2 if not up else 2.6))
+            if card_:
+                held(x, y + (.25 * ((i + pose) % 2) if up else 0) + 1.86 * k, k * .92, HELD[(i + r * 2) % len(HELD)], ('f4f0e0', 'c89a62', 'f0e06a', 'b98650')[(i + r) % 4], WHO[w]['skin'], -2.5 + r * 2 + i * .1 + .30, (-5, 4, -2)[(i + pose) % 3])
             n += 1
         if front and r == 2:                                       # signs stand behind everybody: nothing over a face
             placards(j, np.arange(-8.2, 9, 2.75), 3.05, 1.12, pose, -5.5)
@@ -1146,3 +1167,7 @@ def prop(what='phone'):
     if what == 'pencil':
         B(j, -.04, -.05, .04, .40, '3a3040', .008)
     return j
+
+
+import clutter
+clutter.dress(globals())
