@@ -2895,3 +2895,123 @@
 {"day": "2026-12-27", "topic": "reminder", "score": 0.0, "best_rank": null, "hours": 24, "sources": ["4chan /biz/", "gaming news"], "coins": [], "family": "other", "phase": "capitulation"}
 {"day": "2026-12-27", "topic": "sixm", "score": 0.0, "best_rank": null, "hours": 24, "sources": ["gaming news", "runner words"], "coins": [], "family": "other", "phase": "capitulation"}
 {"day": "2026-12-27", "topic": "doumbe", "score": 0.0, "best_rank": null, "hours": 24, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "trump", "score": 26.2, "best_rank": 1, "hours": 20, "sources": ["4chan /biz/", "google news", "google trends", "mastodon", "news", "polymarket", "telegram", "x trends"], "coins": ["Trumpler"], "family": "politics", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "nvidia", "score": 22.7, "best_rank": 1, "hours": 16, "sources": ["apewisdom", "google news", "hacker news", "yahoo trending"], "coins": [], "family": "AI / tech", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "iran", "score": 20.9, "best_rank": 1, "hours": 2, "sources": ["google news", "google trends", "news", "polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "anthropic", "score": 19.1, "best_rank": 1, "hours": 20, "sources": ["4chan /biz/", "google news", "hacker news", "news", "stocktwits", "telegram", "yahoo trending"], "coins": [], "family": "AI / tech", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "micron", "score": 17.8, "best_rank": 1, "hours": 20, "sources": ["apewisdom", "google news", "stocktwits", "telegram", "yahoo trending"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "zcash", "score": 0.0, "best_rank": 1, "hours": 20, "sources": ["coingecko", "coinmarketcap search", "news", "telegram"], "coins": ["ZEC"], "family": "crypto / finance", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "christmas", "score": 20.8, "best_rank": 2, "hours": 2, "sources": ["4chan /biz/", "gaming news", "google trends", "news", "spotify", "telegram"], "coins": [], "family": "calendar / holiday", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "coinbase", "score": 15.6, "best_rank": 2, "hours": 20, "sources": ["4chan /biz/", "news", "telegram"], "coins": [], "family": "crypto / finance", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "polymarket", "score": 16.1, "best_rank": 3, "hours": 18, "sources": ["google trends", "hacker news", "news", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "rubio", "score": 15.7, "best_rank": 3, "hours": 5, "sources": ["google news", "polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "chainlink", "score": 0.0, "best_rank": 3, "hours": 20, "sources": ["4chan /biz/", "coinmarketcap search", "stocktwits"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "merry", "score": 15.4, "best_rank": 4, "hours": 20, "sources": ["4chan /biz/", "news", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "havana", "score": 7.5, "best_rank": 4, "hours": 13, "sources": ["google news", "google trends", "mastodon", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "cowboys", "score": 0.0, "best_rank": 4, "hours": 10, "sources": ["google news", "google trends", "polymarket", "x trends"], "coins": [], "family": "sports", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "chiefs", "score": 0.0, "best_rank": 4, "hours": 7, "sources": ["google news", "google trends", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "kit harington", "score": 15.3, "best_rank": 5, "hours": 10, "sources": ["bluesky", "entertainment news", "google news", "google trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "spacex", "score": 14.6, "best_rank": 5, "hours": 16, "sources": ["apewisdom", "google news", "hacker news", "telegram"], "coins": [], "family": "Elon / Tesla / SpaceX", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "what", "score": 14.5, "best_rank": 6, "hours": 2, "sources": ["4chan /biz/", "gaming news", "google trends", "hacker news", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "merry christmas", "score": 14.4, "best_rank": 6, "hours": 20, "sources": ["4chan /biz/", "news", "telegram"], "coins": [], "family": "calendar / holiday", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "harry potter", "score": 14.4, "best_rank": 6, "hours": 19, "sources": ["bluesky", "entertainment news", "google news", "google trends", "wikipedia", "wikipedia spike", "youtube trending"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bitcoin", "score": 12.7, "best_rank": 6, "hours": 20, "sources": ["apewisdom", "coingecko", "telegram"], "coins": [], "family": "crypto / finance", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "donald trump", "score": 0.0, "best_rank": 6, "hours": 14, "sources": ["4chan /biz/", "entertainment news", "google news", "lemmy", "mastodon", "telegram", "x trends"], "coins": [], "family": "politics", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "jaguars", "score": 0.0, "best_rank": 6, "hours": 11, "sources": ["google news", "google trends", "mastodon", "polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "gta 6", "score": 14.6, "best_rank": 7, "hours": 20, "sources": ["entertainment news", "gaming news", "google news", "google trends", "youtube trending"], "coins": [], "family": "games / film / music", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "gopro", "score": 13.5, "best_rank": 7, "hours": 7, "sources": ["apewisdom", "stock jump", "yahoo trending"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "starknet", "score": 0.0, "best_rank": 7, "hours": 16, "sources": ["coingecko", "coinmarketcap search", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bittensor", "score": 13.9, "best_rank": 8, "hours": 17, "sources": ["coingecko", "stocktwits", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "avengers doomsday", "score": 13.4, "best_rank": 8, "hours": 20, "sources": ["bluesky", "entertainment news", "gaming news", "google news", "google trends"], "coins": [], "family": "games / film / music", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "hyperliquid", "score": 12.2, "best_rank": 8, "hours": 20, "sources": ["coingecko", "coinmarketcap search", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bangladesh", "score": 0.0, "best_rank": 8, "hours": 12, "sources": ["google news", "google trends", "polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "ondo", "score": 0.0, "best_rank": 8, "hours": 9, "sources": ["coingecko", "stocktwits", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "jets", "score": 0.0, "best_rank": 8, "hours": 4, "sources": ["google news", "mastodon", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "xerox", "score": 13.5, "best_rank": 9, "hours": 3, "sources": ["apewisdom", "stock jump", "yahoo trending"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "claude", "score": 12.9, "best_rank": 9, "hours": 12, "sources": ["4chan /biz/", "hacker news", "news"], "coins": [], "family": "AI / tech", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "elon musk", "score": 12.8, "best_rank": 10, "hours": 20, "sources": ["4chan /biz/", "google news", "google trends", "telegram"], "coins": [], "family": "Elon / Tesla / SpaceX", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "patriots", "score": 0.0, "best_rank": 10, "hours": 5, "sources": ["google news", "mastodon", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "venezuela", "score": 13.7, "best_rank": 11, "hours": 13, "sources": ["google news", "google trends", "telegram", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "sheikh hasina", "score": 12.7, "best_rank": 11, "hours": 11, "sources": ["google news", "google trends", "polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "imagine", "score": 0.0, "best_rank": 11, "hours": 20, "sources": ["4chan /biz/", "runner words", "telegram"], "coins": ["IMAGINE"], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "castro", "score": 11.2, "best_rank": 12, "hours": 10, "sources": ["4chan /biz/", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "binance", "score": 0.0, "best_rank": 12, "hours": 20, "sources": ["4chan /biz/", "telegram"], "coins": [], "family": "crypto / finance", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "cameroon", "score": 0.0, "best_rank": 12, "hours": 4, "sources": ["google news", "google trends", "mastodon"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "allar", "score": 0.0, "best_rank": 12, "hours": 2, "sources": ["google news", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "steelers", "score": 0.0, "best_rank": 13, "hours": 5, "sources": ["google news", "google trends", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tesla", "score": 15.2, "best_rank": 14, "hours": 5, "sources": ["apewisdom", "google news", "google trends", "stocktwits", "yahoo trending"], "coins": [], "family": "Elon / Tesla / SpaceX", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "claude desktop", "score": 11.0, "best_rank": 14, "hours": 9, "sources": ["hacker news", "news", "x trends"], "coins": [], "family": "AI / tech", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "usa rare earth", "score": 0.0, "best_rank": 14, "hours": 13, "sources": ["apewisdom", "stocktwits", "yahoo trending"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "sanders", "score": 0.0, "best_rank": 14, "hours": 4, "sources": ["google news", "google trends", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "dolphins", "score": 0.0, "best_rank": 14, "hours": 2, "sources": ["google news", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "jake", "score": 0.0, "best_rank": 14, "hours": 2, "sources": ["google trends", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "drones", "score": 11.5, "best_rank": 15, "hours": 9, "sources": ["google news", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bombs cuba", "score": 11.0, "best_rank": 15, "hours": 5, "sources": ["lemmy", "news"], "coins": ["CUBA"], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bing crosby", "score": 6.5, "best_rank": 15, "hours": 18, "sources": ["entertainment news", "google news", "spotify"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "emma watson", "score": 0.0, "best_rank": 15, "hours": 18, "sources": ["entertainment news", "google news", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "ps 5", "score": 0.0, "best_rank": 15, "hours": 12, "sources": ["gaming news", "google news", "google trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "sam altman", "score": 0.0, "best_rank": 15, "hours": 6, "sources": ["google news", "google trends", "mastodon", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "nasdaq", "score": 0.0, "best_rank": 15, "hours": 1, "sources": ["stocktwits", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "solana", "score": 0.0, "best_rank": 15, "hours": 1, "sources": ["coingecko", "stocktwits"], "coins": [], "family": "crypto / finance", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "estados unidos", "score": 10.2, "best_rank": 16, "hours": 13, "sources": ["google trends", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "arsenal", "score": 0.0, "best_rank": 16, "hours": 3, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "marco rubio", "score": 0.0, "best_rank": 16, "hours": 3, "sources": ["polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "marco", "score": 0.0, "best_rank": 16, "hours": 2, "sources": ["polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "eeuu", "score": 10.7, "best_rank": 17, "hours": 11, "sources": ["google trends", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "epstein", "score": 9.2, "best_rank": 17, "hours": 4, "sources": ["4chan /biz/", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "kyle", "score": 0.0, "best_rank": 17, "hours": 1, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "canel", "score": 14.7, "best_rank": 18, "hours": 10, "sources": ["polymarket", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "epstein files", "score": 0.0, "best_rank": 18, "hours": 7, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "lana", "score": 6.8, "best_rank": 19, "hours": 13, "sources": ["x trends"], "coins": ["SOLC"], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "communist", "score": 6.8, "best_rank": 19, "hours": 8, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "the united states", "score": 0.0, "best_rank": 19, "hours": 3, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "la habana", "score": 0.0, "best_rank": 20, "hours": 10, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "kuba", "score": 5.5, "best_rank": 22, "hours": 13, "sources": ["mastodon", "x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "santa", "score": 18.5, "best_rank": null, "hours": 1, "sources": [], "coins": [], "family": "calendar / holiday", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "aave", "score": 14.2, "best_rank": null, "hours": 4, "sources": ["coingecko", "news", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "musk", "score": 12.8, "best_rank": null, "hours": 14, "sources": ["4chan /biz/", "telegram"], "coins": [], "family": "Elon / Tesla / SpaceX", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "elon", "score": 12.8, "best_rank": null, "hours": 13, "sources": ["4chan /biz/", "telegram"], "coins": [], "family": "Elon / Tesla / SpaceX", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "critical metals", "score": 11.0, "best_rank": null, "hours": 1, "sources": [], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "cristiano ronaldo", "score": 9.2, "best_rank": null, "hours": 3, "sources": ["x trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "controversy requires", "score": 6.0, "best_rank": null, "hours": 6, "sources": [], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "rowling controversy", "score": 6.0, "best_rank": null, "hours": 6, "sources": [], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "steam", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/", "gaming news"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "callout rewards", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "reminder", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/", "gaming news"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "studio", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["gaming news", "google news", "runner words"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "project", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["gaming news", "runner words"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "newfag", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "venice", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "cardano", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["coingecko", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "xlayerofficial", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "boosted", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "boosted xlayerofficial", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "xlayerofficial callout", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "kucoin", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "uphold", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "newfag tutorial", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "kraken", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/", "google trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "robinhood", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/", "google trends"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "general previous", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bitrue", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "monero", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "gamer", "score": 0.0, "best_rank": null, "hours": 20, "sources": ["gaming news"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "dune", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["gaming news", "google news", "google trends", "wikipedia"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "wagie", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tock wagie", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tick tock", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tock", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tick", "score": 0.0, "best_rank": null, "hours": 19, "sources": ["4chan /biz/"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "tom lee", "score": 0.0, "best_rank": null, "hours": 18, "sources": ["4chan /biz/", "telegram"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "clint eastwood", "score": 0.0, "best_rank": null, "hours": 18, "sources": ["entertainment news", "google news", "google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "doja cat", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["entertainment news", "gaming news", "google news"], "coins": [], "family": "animals", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "werwulf", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["google news", "google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "mariah carey", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["entertainment news", "spotify", "wikipedia"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "robert eggers", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["entertainment news", "google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "lox pratt", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "irandu vaanam", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "bel powley", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "dominic mclaughlin", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "arabella stanton", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "elizabeth debicki", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["google trends", "wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}
+{"day": "2026-12-28", "topic": "paapa essiedu", "score": 0.0, "best_rank": null, "hours": 17, "sources": ["wikipedia", "wikipedia spike"], "coins": [], "family": "other", "phase": "capitulation"}

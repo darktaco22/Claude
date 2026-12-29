@@ -1,50 +1,50 @@
 {
- "t": 1798498740,
- "day": "2026-12-28",
+ "t": 1798573712,
+ "day": "2026-12-29",
  "watch": {
   "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": {
    "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
    "sym": "CARDS",
    "name": "Collector Crypt",
-   "age_d": 489,
-   "mcap": 129316935,
-   "holders": 63697,
+   "age_d": 490,
+   "mcap": 124985557,
+   "holders": 63667,
    "comebacks": 4,
    "survived": false,
    "steady": 1.0,
    "days": 364,
-   "from_high": -0.62,
+   "from_high": -0.63,
    "score": 7.0,
-   "vs_sol_90": 0.47,
-   "vs_sol_180": -0.15,
-   "vs_sol_life": 4.39,
+   "vs_sol_90": 0.35,
+   "vs_sol_180": -0.2,
+   "vs_sol_life": 4.93,
    "dd_vs_sol": 1.19,
    "holders_30d": null
   },
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
-   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
-   "sym": "USELESS",
-   "name": "USELESS COIN",
-   "age_d": 597,
-   "mcap": 108526031,
-   "holders": 73648,
-   "comebacks": 3,
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "sym": "RAY",
+   "name": "Raydium",
+   "age_d": 935,
+   "mcap": 338681250,
+   "holders": 266891,
+   "comebacks": 2,
    "survived": false,
-   "steady": 1.0,
-   "days": 242,
-   "from_high": -0.69,
-   "score": 7.0,
-   "vs_sol_90": -0.09,
-   "vs_sol_180": 0.78,
-   "vs_sol_life": 2.92,
-   "dd_vs_sol": 1.44,
+   "steady": 0.98,
+   "days": 243,
+   "from_high": -0.49,
+   "score": 6.967078189300412,
+   "vs_sol_90": 0.29,
+   "vs_sol_180": 1.48,
+   "vs_sol_life": 1.14,
+   "dd_vs_sol": 1.03,
    "holders_30d": null
   }
  },
- "checked": 2,
+ "checked": 5,
  "streak": {
-  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": 1,
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 1
+  "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": 2,
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 1
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -147,6 +147,10 @@
    [
     "2026-12-26",
     266885
+   ],
+   [
+    "2026-12-29",
+    266891
    ]
   ],
   "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": [
@@ -195,6 +199,10 @@
    [
     "2026-12-26",
     269020
+   ],
+   [
+    "2026-12-29",
+    268976
    ]
   ],
   "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv": [
@@ -271,6 +279,10 @@
    [
     "2026-12-28",
     63697
+   ],
+   [
+    "2026-12-29",
+    63667
    ]
   ],
   "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": [
@@ -403,6 +415,10 @@
    [
     "2026-12-25",
     22499
+   ],
+   [
+    "2026-12-29",
+    22592
    ]
   ],
   "KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP": [
@@ -431,6 +447,10 @@
    [
     "2026-12-26",
     192298
+   ],
+   [
+    "2026-12-29",
+    192172
    ]
   ],
   "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL": [
