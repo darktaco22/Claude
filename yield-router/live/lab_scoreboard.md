@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (12-28 23:22 UTC)
+# What $1,000 in each paper book is worth (12-29 00:05 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 

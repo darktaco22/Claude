@@ -7958,3 +7958,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Asia against Asia: -0.55 (July to September), +0.01 (October to December). Asia against close US names: +0.65, +2.20; better than random US partners, spreads twice as wide -0.15 / +0.72. No old data except TSM (+13 bp before costs, about zero after).
 - True cost a side: BTC 5.1 bp, MSTR 10.6, BMNR 13.8, KIOXIA 10.3, GIGADEV and HYUNDAI 7.9, TSM 3.6, SOFTBANK 34.
 - Live as its own paper account 'asia pairs'; not part of the all in one accounts.
+
+## 12-29 trend and pairs on the same days 2020-07 to 2026-03 00:05 (00:05 written, own test): half the pair money is right, $1 a day is not reached safely
+- Coin trend rule (20% swing, Binance) and 24 h pair rule (volatile US stocks, 5% legs, 2.5 bp a side), $ a day per $1,000 / worst drop / return per risk (scratchpad/verify/joint.py). Correlation 0.02.
+  trend alone +0.51 / -24% / 0.86; with half pairs +0.75 / -30% / 1.15; with full pairs +1.00 / -48% / 1.23; trend 1.5 and half pairs +1.01 / -39% / 1.08; trend 1.5 and full pairs +1.25 / -49% / 1.19.
+- Split: 2020-22 the pairs did most of it (trend 1, pairs 1: +1.84), 2023 to 2026 Q1 they added nothing (+0.35 against +0.38 for trend alone) and doubled the drop. At 3.5 bp a side pairs are worth about nothing in the mix.
+- Size by the last 60 days' risk (trend 20%, pairs 10% swing): +0.86 / -31% / 1.28 against +0.75 / -30% / 1.15 with fixed half pairs: too small a gain to change anything.
+- So: the careful all in one stays as it is; expect about +$0.75 a day from such a mix in ordinary years, not +1.1. More needs either 2026's pair strength to last (live record decides, 02-26) or drops of 40-50%.
+- Queue item 32 closed without a bot: the first trend bot had already tried 410 versions of the trend rule.
