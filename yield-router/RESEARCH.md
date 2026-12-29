@@ -8076,3 +8076,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Own test (verify/pairswitch.py), hot US names 2016 to 2026-03, 2.5 bp a side. The result of one month says nothing about the next: link -0.01 (luck gives up to 0.14), quarters -0.05.
 - $ a day per $1,000, 2016-21 / 2022-26: always on +0.42 / +0.06; only after 63 good days of its own +0.26 / +0.23; of random pairs +0.18 / +0.25; bigger when it swings more +0.45 to 0.51 / +0.07 to 0.18; smaller then +0.36 to 0.40 / -0.04 to +0.06. 17 lines looked at; what helps in one half hurts in the other. The pairs stay on.
 - Useful on the side: over those ten years the weekly pick made +$0.27 a day, random hot pairs -$0.23 (2022-26 -0.79). The random twin's lead on paper (two days) is luck.
+
+## 12-29 trend cycle 09:33 (09:38 written): coins with one ticker mixed up; New Year coins now linked
+- Since 12-28 21:33: 55 distinct missed runners (64 rows), none with a topic. No short-term trade closed, one position open. Themes with more than one coin: New Year 2027 (10M MCAP BEFORE 2027, 2027 will be our year +1,354%; since 12-25 also 2027 Portal, 2027 Bird, Never Stop Digging), Ye (2 coins, +3,123%), Justice for Suchir (2), Near is for everyone (3 copies), Blood Client. Only New Year has a date and real spread.
+- Cause: the topic 'new year' was there all along, but the model's answers come back per ticker. With several $2027 coins in one batch the last answer went to all of them. Fixed with numbered tickers, plus a note that a coin named after the coming year counts. Test: 8 of 8 runners in two draws (before 0, 0 and 7), Claude's 2027 coins stay with Claude.
+- A group rule for New Year (3 runners in 24 h) would not have been on in time: never more than two in a day before today.
+- False-link test 13 of 40, none newly wrong. The trader's exit rules stay: nothing in shadow.py segments is above zero.

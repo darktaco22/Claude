@@ -493,6 +493,15 @@ COINS:
 Reply with ONLY a JSON object mapping each ticker to {{"strength": 0-3, "why": "<under 15 words>"}}."""
 
 
+def _tickers(coins):
+    """{mint: ticker as the model sees it}. Cycle 12-29 09:33: the answers come back per ticker, so coins with one ticker in a batch ($2027 x4 before
+    New Year) all took the last one's answer; the second one is asked as TICKER#2."""
+    used, out = {}, {}
+    for c in coins:
+        u = c['sym'].lower(); used[u] = used.get(u, 0) + 1; out[c['mint']] = c['sym'] if used[u] == 1 else f"{c['sym']}#{used[u]}"
+    return out
+
+
 def narrative_strength(coins, topic):
     """coins: [dict(mint, sym, name)] on one topic. Returns {mint: (strength, why)}; cached 24h per mint+topic."""
     try: C = json.load(open(STRENGTH_CACHE))
@@ -506,14 +515,14 @@ def narrative_strength(coins, topic):
     if todo:
         try:
             os.makedirs(ROOM, exist_ok=True)
-            cl = '\n'.join(f"- ${c['sym']}: {c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])}" for c in todo[:12])
+            key = _tickers(todo[:12]); cl = '\n'.join(f"- ${key[c['mint']]}: {c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'])}" for c in todo[:12])
             r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
                                input=STRENGTH_PROMPT.format(topic=topic, coins=cl), capture_output=True, text=True, cwd=ROOM, timeout=180)
             txt = json.loads(r.stdout)['result']; ans = json.loads(txt[txt.index('{'):txt.rindex('}') + 1])
         except Exception:
             ans = {}
         for c in todo[:12]:
-            a = ans.get(c['sym']) or ans.get('$' + c['sym'])
+            a = ans.get(key[c['mint']]) or ans.get('$' + key[c['mint']])
             if isinstance(a, dict):
                 sv = max(0, min(3, int(a.get('strength') or 0)))
                 C[f"{c['mint']}:{topic}"] = dict(t=now, s=sv, why=(a.get('why') or '')[:100]); out[c['mint']] = (sv, C[f"{c['mint']}:{topic}"]['why'])
@@ -603,8 +612,9 @@ def crash_topics(topics, mkt=True):
 
 def calendar_topics(t=None):
     """Seasonal themes for this month and the next (coins launch ahead of the holiday)."""
-    m = time.gmtime(t or time.time()).tm_mon
-    return [dict(topic=x, sources=['calendar']) for x in dict.fromkeys(CALENDAR.get(m, []) + CALENDAR.get(m % 12 + 1, []))]
+    g = time.gmtime(t or time.time()); m = g.tm_mon; y = g.tm_year + (m > 1)
+    note = {'new year': f"New Year {y}; coins named after the year {y} itself count"}   # cycle 12-29 09:33
+    return [dict(topic=x, sources=['calendar'], **({'example': note[x][:80]} if x in note else {})) for x in dict.fromkeys(CALENDAR.get(m, []) + CALENDAR.get(m % 12 + 1, []))]
 
 
 YEAREND_CACHE = os.path.join(HERE, 'live', 'yearend_memes.json')
@@ -779,7 +789,8 @@ def link(coins, topics, min_conf=0.6, fresh=False, extra=()):
     for i in range(0, len(todo), 15):
         batch = todo[i:i + 15]
         for c in batch: c['_p'] = c.get('profile') or profile(c['mint'], c.get('name', ''), c['sym'], (c.get('twitter'), c.get('website')))
-        cl = '\n'.join(f"- ${c['sym']}: {c['_p']}" for c in batch)
+        key = _tickers(batch)
+        cl = '\n'.join(f"- ${key[c['mint']]}: {c['_p']}" for c in batch)
         try:
             r = subprocess.run(['claude', '-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--output-format', 'json'],
                                input=PROMPT.format(topics=tl, coins=cl), capture_output=True, text=True, cwd=ROOM, timeout=180)
@@ -787,7 +798,7 @@ def link(coins, topics, min_conf=0.6, fresh=False, extra=()):
         except Exception:
             continue
         for c in batch:
-            a = ans.get(c['sym']) or ans.get('$' + c['sym'])
+            a = ans.get(key[c['mint']]) or ans.get('$' + key[c['mint']])
             tp = answer_topic(a.get('topic'), names) if isinstance(a, dict) else None
             try: cf = float(a.get('confidence') or 0) if isinstance(a, dict) else 0.0
             except (TypeError, ValueError): cf = 0.0
