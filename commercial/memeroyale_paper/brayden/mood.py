@@ -29,7 +29,7 @@ WHO.update(GUY='Twenty five year old office guy, loud, happy, a bit stupid.', GR
 # Chill Guy, Cook, the nurse, Brayden, the doctor, Sundar stay flat, that is what the screaming plays against
 Y, N_, H_, Q_ = 'YELL', 'PANIC', 'HYPE', 'LOW'
 MOODS = dict(
-    a03=(H_, 1, .1), a06=(Q_, -4, 0), a08=(H_, 4, .5), a09=(Q_, -3, 0), n01=(Q_, -1, 0), n03=(N_, 3, .3), a11=(N_, 1, .2), a17=(Y, 4, .5), a18=(Y, 5, .7), a19=(Y, 3, .3), a21=(Y, 8, 1, "NOOOO! IT'S NOOOOT!!"),
+    a03=(H_, 1, .1), a06=(Q_, -4, 0), a08=(H_, 4, .5), a09=(Q_, -3, 0), n01=(Q_, -1, 0), n03=(N_, 3, .3), a11=(N_, 1, .2), a17=(Y, 4, .5), a18=(Y, 5, .7), a19=(Y, 3, .3), a21=(Y, 8, 1, ("NO, IT'S NOT!!!", "NOOO! IT'S NOT!!", "NO! IT'S NOT! IT'S NOT!!")),
     b09=(Q_, -2, 0), b14=(Q_, -4, 0), b17=(Y, 4, .5), b18=(N_, 2, .2), b19=(Y, 5, .7), b20=(Q_, -4, 0),
     c01=(H_, 3, .3), c05=(H_, 2, .1), c06=(Q_, -2, 0), c07=(H_, 4, .5), c08=(Y, 5, .6), c09=(H_, 4, .5), c10=(H_, 4, .4), c11=(H_, 2, .2), c12=(H_, 4, .4), c21=(Y, 3, .4), c22=(Y, 2, .2), c23=(Y, 6, .8), c27=(Y, 7, .9),
     d02=(Y, 5, .6), d04=(N_, 1, .1),
@@ -110,7 +110,7 @@ if __name__ == '__main__':
                 a.ref_spk_embedding = MIX * b.ref_spk_embedding + (1 - MIX) * a.ref_spk_embedding
                 P[q] = a
             return P[q]
-        said = lambda i: MOODS[i][3] if len(MOODS[i]) > 3 else L[i][1]
+        said = lambda i: L[i][1] if len(MOODS[i]) < 4 else MOODS[i][3] if isinstance(MOODS[i][3], str) else MOODS[i][3][k % len(MOODS[i][3])]
         for k in map(int, sys.argv[2].split(',')):
             todo = sorted((i for i in ids if not os.path.exists(f'/root/bray/vq/{i}_{k}.wav')), key=lambda i: len(said(i)))
             for q in range(0, len(todo), 3):

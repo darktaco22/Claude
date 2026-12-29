@@ -64,6 +64,9 @@ for a, kind, x, k in scene1.noises():
         put(fx, thud(.10, 135 if kind == 'step' else 95), a, .085 * k if kind == 'step' else min(.16, .5 * k), float(np.clip(x / 8, -.5, .5)))
         put(fx, sm(band(.045, 900, 5000), .002, .035), a, .020 * k if kind == 'step' else .035)
 put(fx, sm(band(.10, 700, 6000)), scene1.W('a18', 3), .05)       # the crash zoom
+put(fx, sm(band(.16, 600, 6500)), scene1.A('a21', -.04), .11), put(fx, thud(.28, 70), scene1.A('a21', .10), .22)       # ... and the big one: the room jumps
+for k in range(7):                                             # cups and pens on the desks rattle with it
+    put(fx, ring(.09, (2100 + 310 * (k % 3), 3300 + 170 * k), 34), scene1.A('a21', .16) + k * .085 + .02 * (k % 2), .018 * (1 - k * .09), (-.3, .25, .05)[k % 3])
 # the news
 z = BZ['back']
 put(fx, sm(band(.22, 700, 7000)), BZ['news'] - .02, .10), put(fx, sm(band(.16, 700, 7000)), z - .01, .10)

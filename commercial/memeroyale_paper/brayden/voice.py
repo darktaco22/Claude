@@ -1,9 +1,11 @@
 """voice.py diane|score|plan|make : the newsreader (Kokoro), then rejected/pick.py's scoring, choosing and treatment on these lines -> /root/bray/vo/<id>.wav"""
 import json
 import os
+import subprocess
 import sys
 import types
 import numpy as np
+import soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 import lines
@@ -24,7 +26,61 @@ sys.modules['script'] = m
 sys.path.insert(0, os.path.join(H, '..', 'rejected'))
 import pick
 PICKS = json.load(open(os.path.join(H, 'picks.json')))          # the calm lines, chosen once
-PICK = {}                                                       # overrules the choice
+PICK = dict(a21=13)                                             # overrules the choice
+HOLD = dict(a21=2.6)                                            # the last vowel is held this many times longer
+
+
+def held(x, sr, k):
+    """The last vowel stretched k times (rubberband), pitch untouched."""
+    e = np.sqrt(np.convolve(x ** 2, np.ones(sr // 50) / (sr // 50), 'same'))
+    on = np.where(e > .35 * e.max())[0]
+    b = on[-1]
+    a = b
+    while a > 0 and e[a] > .30 * e.max():
+        a -= 1
+    a, b = a + int(.22 * (b - a)), b - int(.22 * (b - a))
+    f = '/tmp/hold.wav'
+    m = 960
+    sf.write(f, x[a - m:b + m], sr, subtype='FLOAT')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-af', f'rubberband=tempo={1 / k}:formant=preserved:transients=smooth', '-ar', str(sr), '-c:a', 'pcm_f32le', '/tmp/held.wav'], check=True)
+    y, _ = sf.read('/tmp/held.wav')
+    y = y[int(m * k * .5):len(y) - int(m * k * .5)]
+    n, w = m // 2, np.linspace(0, 1, m // 2)
+    p, q = x[:a], x[b:]
+    y[:n] = y[:n] * w + 0
+    y[-n:] = y[-n:] * w[::-1]
+    out = np.zeros(len(p) + len(y) + len(q) - 2 * n)
+    out[:len(p)] = p * np.r_[np.ones(len(p) - n), w[::-1]]
+    out[len(p) - n:len(p) - n + len(y)] += y
+    out[-len(q):] += q * np.r_[w, np.ones(len(q) - n)]
+    print('held', round((b - a) / sr, 2), 's vowel, line', round(len(x) / sr, 2), '->', round(len(out) / sr, 2))
+    return out
+
+
+def rasp(x, sr, p):
+    """A throat that gives way: the folds beat unevenly (a rough 55-95 Hz flutter) and air hisses through, both only where the voice is loud."""
+    g = np.random.default_rng(7)
+    e = np.sqrt(np.convolve(x ** 2, np.ones(sr // 40) / (sr // 40), 'same'))
+    u = np.clip((e / np.percentile(e, 97) - .35) / .5, 0, 1)
+    j = np.interp(np.arange(len(x)), np.arange(0, len(x) + 400, 400), g.uniform(55, 95, len(x) // 400 + 2)[:len(np.arange(0, len(x) + 400, 400))])
+    am = 1 - .42 * p * u * (.5 + .5 * np.sin(2 * np.pi * np.cumsum(j) / sr))
+    n = g.normal(0, 1, len(x))
+    n = np.diff(n, prepend=0)
+    return x * am + .055 * p * u * e * n
+
+
+_load = pick.load
+
+
+def load(i, k):
+    x, sr = _load(i, k)
+    if sys.argv[1] == 'make' and i in MOODS:
+        x = held(x, sr, HOLD[i]) if i in HOLD else x
+        x = rasp(x, sr, MOODS[i][2]) if MOODS[i][2] >= .3 else x
+    return x, sr
+
+
+pick.load = load
 
 
 def moody():
@@ -35,7 +91,7 @@ def moody():
         base = S[f'{i}_{PICKS[i]}']['f0'] or 150
         if q:
             up = {k: 12 * np.log2((v['f0'] or base) / base) for k, v in q.items()}
-            out[i] = max(q, key=lambda k: 5 * min(q[k]['match'], .93) - .6 * max(0, q[k]['hole'] - .6) + (0 if m == 'LOW' else .06 * min(12, up[k]) + .04 * min(6, q[k]['move'])))
+            out[i] = max(q, key=lambda k: 5 * min(q[k]['match'], .93) - .6 * max(0, q[k]['hole'] - .6) + (-.05 * max(-8, up[k]) if m == 'LOW' else .06 * min(12, up[k]) + .04 * min(6, q[k]['move'])))
             if len(sys.argv) > 1 and sys.argv[1] == 'plan':
                 print('MOOD', i, L_[i][0], m, 'take', out[i], *(f"[{k}: {v['match']} {v['sec']}s {up[k]:+.0f}st mv{v['move']}]" for k, v in sorted(q.items())), '|', q[out[i]]['heard'])
     return out
