@@ -67,11 +67,11 @@ if __name__ == '__main__':
             return P[w]
         for k in map(int, sys.argv[2].split(',')):
             todo = sorted((i for i in ids if not os.path.exists(f'/root/bray/vq/{i}_{k}.wav')), key=lambda i: len(L[i][1]))
-            for q in range(0, len(todo), 8):
+            for q in range(0, len(todo), 4):
                 if time.time() - T0 > 6500:
                     print('RELAUNCH')
                     sys.exit(3)
-                b, t = todo[q:q + 8], time.time()
+                b, t = todo[q:q + 4], time.time()
                 torch.manual_seed(900 + 13 * k + sum(map(ord, ''.join(b))))
                 w, sr = m.generate_voice_clone(text=[L[i][1] for i in b], language=['English'] * len(b), voice_clone_prompt=[voice(L[i][0]) for i in b], max_new_tokens=int(30 + 1.35 * max(len(L[i][1]) for i in b)),
                                                do_sample=True, temperature=(.8, .95, 1.05)[k % 3], top_p=1.0, repetition_penalty=1.05)

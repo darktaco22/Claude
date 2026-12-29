@@ -50,3 +50,5 @@ Do not build on `rejected/` story or look. New start in `brayden/`, **nothing ge
   and back profile depending on the direction they are facing"; use the camera more. Done in the pipeline above. Next scenes use the same engine.
 - **The user (2026-12-29): Apple, Google and Solana sets must resemble the real headquarters.** Photos researched, features and links in `brayden/PLACES.md`.
 - **Scene 1 with the acting pass sent 2026-12-29** (1:34, `/root/bray/scene1_act.mp4`, new ending: they all walk out, Pepe last). Waiting for: is the acting right, and the go for scenes 2-9.
+- **The user (2026-12-29): "Needs a lot more details like South Park."** plus five hospital stills, a crowd still and a recording (a store car park). Done for all nine scenes: `brayden/clutter.py` (about 70 small props and `d_<set>()` = what stands in each set;
+  `dress(globals())` at the end of `rooms.py` and `places.py` wraps the set functions, `f.bare` = without it), `puppets.dress_body/legs/head`, `people.dress_person`, nine more people for crowds. After any change: delete `/dev/shm/bp/*.png`.

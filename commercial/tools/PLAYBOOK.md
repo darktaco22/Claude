@@ -642,3 +642,9 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
 - A z offset per sheet that grows with the sheet count (1e-4 x N) overtakes small hand-set offsets after a few thousand sheets: give props held in front of a puppet a full unit, and never scale a puppet's z.
 - Blender objects already have a `pose` attribute: test for your own class, not with hasattr.
 - Mouths driven by loudness alone stay open through a whole line. Close them a step on every dip and on a third equal drawing (`flap()`).
+- **"Needs a lot more details" (the user on a clean cut-out set) means this list,** read off the show's own frames: walls calm and muted, detail in the props. Indoors: sockets, switches, vents, sprinklers, exit sign, camera, clipboards, taped notes,
+  a cork board, full shelves, drawers with handles, cables, a bin and what missed it, cracks and stains. Outdoors: three depths (hedge or car in front, people and furniture, then trees, hills, birds, wires), somebody in the windows. On people: finger lines,
+  cuffs, seams, pockets, buttons, belt, hems, elbow creases, ears, single hairs; creases are dark strokes that thin out at both ends (`clutter.crease`). A patient gets a hose, a drip, creases in the pillow.
+- Crowds: 19 different people (an odd count, so a step of 3 never repeats early), shoulder to shoulder, other hair on every head, signs on sticks behind, cardboard held at the chest in front. Nothing over a face.
+- Extras in a set plate stand still for the whole shot: draw them standing, not in mid-step.
+- 16 GB machine: Qwen TTS grows to 9 GB with batches of 8. Batches of 4 and `MALLOC_ARENA_MAX=2`, two single-thread Blenders beside it; more and the kernel kills one of them without a word.
