@@ -1,7 +1,8 @@
 """12-29: strong against weak US stocks on Hyperliquid's cheap-fee 'xyz' market. Past 12 months without the last one: long the best fifth, short the worst
 fifth, equal risk, the average of the last 20 trading days' answers (1/20 moves a day), sized to a 20% yearly swing.
 Evidence (scratchpad/bots/stockmom, own code verify/mom12.py), 60 volatile busy stocks 2016-12 to 2026-03, delisted ones in, 3 bp a side and funding paid: return per risk 0.67
-(bot) and 0.57 (own), +$0.33 to 0.37 a day per $1,000, worst drop 21-27%, 2023 lost, no link to the coin trend or the pairs. NOT proven: big calm S&P 500 stocks 0.0 in 2000-15, 0.2 since.
+(bot) and 0.57 (own), +$0.33 to 0.37 a day per $1,000, worst drop 21-27%, 2023 lost, no link to the coin trend or the pairs. big calm S&P 500 stocks 0.0 in 2000-15, 0.2 since.
+Older years, file without most companies that went bust (verify/momwiki.py): 1996-2015 0.66 to 0.70, 2001-2015 0.36 to 0.46, worst drop 49% (2008-07 to 2009-09, made good in 2014). Plan with +$0.2 to 0.3 a day.
 stock_closes.json: split-adjusted closes to 2026-12-24 for the time before a stock's perp was listed; later days come from the perp's own candles.
 SPCX is not in it: before June 2026 that ticker was another fund; it joins once its perp has a year of candles."""
 import json, math, os, statistics, time

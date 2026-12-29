@@ -7974,3 +7974,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Added at equal risk to trend and pairs 2020 to 2026-03 the yearly $ per $ of worst drop rises from 0.49 to 0.80 (bot).
 - Bot's Hyperliquid 2026 figure (+$0.63 a day) is not usable: SPCX was a different fund under that ticker before June 2026, so its 12-month 'gain' was false. SPCX is left out of the live account until its perp has a year of prices.
 - First positions: long MRNA, MU, AMD, DELL, SNDK, MRVL, LITE; short HOOD, COIN, ORCL, USAR, IREN, MSTR, CRWV: in effect memory and AI hardware against crypto companies.
+
+## 12-29 stock momentum on years it had not seen 01:21 (01:21 written): positive, weaker, and one drop of 49%
+- Free price file (old Quandl WIKI, 3,199 stocks to 2018-03), frozen rule, 3 bp a side and funding, return per risk / $ a day per $1,000 / worst drop. Bot 1996-2015: 0.66 / +0.38 / -49%. Own code (scratchpad/verify/momwiki.py): 0.70 / +0.41 / -49%; 1995-2000 1.31, 2001-2015 0.46 / +0.26, 2006-2015 0.48 / +0.28, 2016 to 2018-03 -0.19.
+- The worst drop ran from 2008-07 to 2009-09 (losers bounce hardest after a crash) and was made good only in 2014. The size rule softens it from -32% to -28% over the worst three months, no more.
+- Weak point: no company that disappeared before 2014 is in the file (43% of the S&P 500 members of 1996, 84% of 2008). Over the same 15 months of 2016-18 this file gives -0.17 and our newer one +0.80 although they move together (0.92): a few names decide a year.
+- So it earns its place as a paper account, nothing more. For an all in one: a third of the trend book's risk at most.
