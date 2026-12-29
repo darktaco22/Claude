@@ -8177,3 +8177,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 busy temperature steps, all 40 recent days 16:49 (16:49 written): verdict stands
 - The nine missing days are in: 80+ trades -0.51% a trade (t -0.3, 274 events, mark +1.5%), last in line -2.25%. Removal was right.
 - Favourites without a filter, now 80 random days: patient +1.58% (t 3.7, 2,749 events), last in line +1.48% (t 3.0), paying the offer +1.62% (t 3.8), about $7 a day per $1,000 (error 2.1). 09-10 +2.3%, 11-12 -0.9% (t -1.0, 24 days, about -$3 a day). Bot wxwhen looks at every day since April next.
+
+## 12-29 waiting bids on Kalshi sport, one day ahead 17:07 (17:07 written; sample of bot kmaker, read once): no pass
+- Fresh months 2026-02 to 12, 182 days, 523 filled events, rule and mark written before: one cent over the best bid +1.98% an event (t 1.6, mark: t above 3), last 60 days +0.63% (t 0.3), 7 of 11 months up, about +$2.80 a day per $1,000 but a worst drop of $360. Joining the best bid (strict) +2.73% (t 2.1), last 60 days +2.04%, +$2.26 a day, worst drop $264. Paying the offer -0.28%.
+- My earlier +3.17% (t 5.1) on the old tape to 2026-01-25 shrank by a third and lost its certainty, as with weather. 45% of the fills came from offers that ran into our bid, which the old test did not count.
+- The three families side by side, waiting favourites at 85-97c one day ahead: Polymarket temperature +1.6% (t 3.7), Kalshi weather +1.7% (t 1.9), Kalshi sport +2.0% (t 1.6). All small and positive over the year, all weak in the last 60 days (-0.9%, +0.8%, +0.6%). Nothing goes live from Kalshi before the second weather sample is read (19:00 UTC).
