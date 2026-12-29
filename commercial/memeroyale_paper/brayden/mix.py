@@ -48,7 +48,7 @@ for q in (.35, .62, 1.55, 1.75):
     put(fx, sm(sweep(np.linspace(2600, 3400, int(.09 * SR)))), q, .012, .4)          # a bird
 put(fx, sm(band(END - 2.25, 90, 420) + .5 * np.sin(2 * np.pi * 120 * T(END - 2.25)), .05, .05), 2.25, .008)
 # the counter
-put(fx, np.concatenate([ring(.16, (880,), 6), ring(.5, (587,), 6)]), BZ['flip'] + .46, .16)
+put(fx, np.concatenate([ring(.16, (880,), 6), ring(.5, (587,), 6)]), BZ['flip'] + .85, .16)
 # the door
 d = BZ['door']
 put(fx, thud(.5, 62), d, .55, .5), put(fx, crash(.5)[:int(.4 * SR)] * np.linspace(1, 0, int(.4 * SR)), d, .14, .5)

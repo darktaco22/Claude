@@ -113,7 +113,7 @@ def walk(t):
 
 # ------------------------------------------------------------ the camera: from, set, x, y, w, end width
 EXT = BZ['open'] + J['ext']
-CUTS = [(0, 'street', 0, .35, 14.6), (EXT, 'office', 0, -.15, 14.0), (A('a05', -.12), 'office', -3.78, -1.5, 7.0), (Z('a07', .30), 'sign', -.1, 2.25, 4.4), (BZ['door'] - .12, 'office', .35, -.2, 14.2),
+CUTS = [(0, 'street', 0, .35, 14.6), (EXT, 'office', 0, -.15, 14.0), (A('a05', -.12), 'office', -3.78, -1.5, 7.0), (BZ['flip'] + .25, 'sign', -.1, 2.25, 4.4), (BZ['door'] - .12, 'office', .35, -.2, 14.2),
         (BZ['news'], 'news', 0, 0, 13.2), (BZ['back'], 'office', -.50, -1.35, 6.1), (A('a13', -.25), 'office', 1.35, -1.35, 9.3), (A('a19', J['turn19']), 'office', 4.2, -1.42, 4.95), (BZ['stare'], 'office', 0, -.15, 14.0), (99999, '', 0, 0, 0)]
 
 
@@ -162,7 +162,7 @@ def state(t):
             x, y, k_, r, h = walk(t)
             P['BONK'].update(x=round(x, 3), y=round(y, 3), k=round(k_, 3), rot=round(r, 1), lift=round(h, 3))
         P['door'] = float(t >= IN and t < BZ['news'])
-        P['count'] = '3' if t < BZ['flip'] + .5 else '2'
+        P['count'] = '3' if t < BZ['flip'] + .85 else '2'
         P['tv'] = t >= BZ['news']
         if c[1] == 'sign':
             for q in POS:
