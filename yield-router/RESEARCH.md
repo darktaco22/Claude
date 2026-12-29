@@ -8207,3 +8207,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Followers 60 seconds later: all eight rules between -1.1 and +0.1% in the design, -1.9 to +0.35% (t 0.6) in the kept months, worse after 5 and 30 minutes. The top 1% make +5.95% at their own price; one second later the next buyer pays 2.6c more and keeps +0.24%. Betting against the worst wallets loses too.
 - Nothing deployed. Skill is real, but it is speed or knowledge that the price takes in at once.
 - Next: the same question for Hyperliquid accounts that hold for days (bot hltraders, started now).
+
+## 12-29 trend run and machine change 21:35 (21:35 written): no change
+- The cloud machine was replaced at about 21:30. Kept: everything pushed by 21:04. The trader was restarted at 21:35 from its own backup (short-term state of 20:42, other accounts of 21:04); its steps between then and 21:35 are missing.
+- Lost with the old machine: the research workspace outside the repository (shared brief, question queue, backtest scripts and data, the false-link test setup) and the two running tests, Hyperliquid accounts (75) and regional price gaps (78), both without a result. Paths starting with scratchpad/ in this file point to files that no longer exist; the results written here stand.
+- Runners since 09:38: 58 distinct missed, 0 with a topic, no shared theme among the newest. Short-term trader: no trade closed in the backup since 09:33.
