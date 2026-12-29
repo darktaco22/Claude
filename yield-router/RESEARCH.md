@@ -8053,3 +8053,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 nights against days on volatile US stocks 07:05 (07:05 written): real before costs, nothing after
 - Own test (verify/night.py, night2.py), 60 volatile busy stocks, 15-minute bars 2015-11 to 2026-03, five rules fixed first. Before costs, bp a trade 2016-21 / 2022-26: long 15:45 to 9:45 +8.8 / +5.5; short by day +1.4 / +1.4; night winners at night +2.3 / +3.9; day winners by day -5.2 / -2.1; night winners long at night and short by day +5.5 / +6.5.
 - A round trip costs 6 bp (12 for the last one). After costs only the first is above zero to 2021 (+$0.19 a day per $1,000), -0.04 since. Five variants, none live.
+
+## 12-29 forced trading of leveraged funds 07:13 (07:13 written): no
+- Bot levflow, 15-minute bars 2015-11 to 2026-03 and Hyperliquid June to December, only days when the funds' forced flow was large against the underlying's last half hour. bp a trade after 3 bp a side, 2015-21 / 2022-26: follow from 15:30 to the close -0.5 / -5.9; snap back until 9:45 -6.8 / -10.1, until 18:00 -3.8 / -4.5, until 20:00 -3.3 / -9.9; as spreads -10 to -16; snap back on QQQ and SMH +3.1 / -1.2. No staircase with the size of the flow.
+- The flow of chip funds grew from 80% (2020) to 250-300% (2024-26) of SMH's normal last half hour, yet following SMH fell from +16.5 to -0.7 bp before costs: others trade ahead of it.
+
+## 12-29 money flowing into leveraged index funds 07:14 (07:14 written): worked to 2016, gone since
+- Own test (verify/psflow.py), ProShares' public daily fund sizes 2006-06 to 2026-12-28, betting against net new money of 5 and 20 days on Nasdaq 100, S&P 500, small caps and Dow, 3 bp. Return per risk 2007-16 / 2017-26, all four together: 5 days 0.12 / -0.18, 20 days 0.27 / 0.02; with the index's own move taken out 0.39 / -0.04 and 0.62 / -0.09. 16 lines looked at; none holds.

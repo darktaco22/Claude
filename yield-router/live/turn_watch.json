@@ -1,5 +1,5 @@
 {
- "t": 1798526998,
+ "t": 1798527936,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
@@ -16,33 +16,17 @@
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes"
+  ],
   "Short squeeze / relief": [
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
    "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
-   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
-   "google news: Bitcoin Futures Bets Surge But Weak Network Activity Raises Questions About The Recovery"
+   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798232752,
-   "mvrv": 0.999,
-   "btc": 49395.0,
-   "sol": 60.842,
-   "fund_btc": 10.95,
-   "fund_sol": -17.93,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798233666,
    "mvrv": 1.0,
@@ -4718,6 +4702,20 @@
    "on": [],
    "news": {
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798527936,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 3
    }
   }
  ]
