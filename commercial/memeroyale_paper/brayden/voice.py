@@ -83,6 +83,10 @@ def load(i, k):
 pick.load = load
 
 
+CALM = 1                                                        # script version 3: nobody is pushed; LEVEL = the few lines that are a little louder or softer, dB
+LEVEL = dict(k02=-1.5, k07=-1.5, k10=-1, k20=1, k24=2.5, k26=2.5, k29=1, k30=-1.5, k31=-2, k36=2, k39=-1)
+
+
 def moody():
     """The best mood take of every line in mood.MOODS: words right first, then the most of the mood."""
     S, out = json.load(open(pick.P)), {}
@@ -109,8 +113,8 @@ def last(i):
 
 L_ = lines.EVERY
 pick.PICK, pick.CUT = {**PICKS, **moody(), **PICK}, {}
-pick.LAST = {i: last(i) for i in MOODS}
-pick.FAST = dict(PEPE=1.10, CHILL=1.07, APU=1.10, BONK=1.10, BONKTV=1.10, BRAYDEN=1.05, NURSE=1.03, NURSETEL=1.03, DAD=1.03, MOM=1.04, MAN=1.05, WOMAN=1.05, GUY=1.05, BRO=1.05)
+pick.LAST = {i: f',volume={g}dB,alimiter=limit=.95:attack=1:release=60:level=0' for i, g in LEVEL.items()} if CALM else {i: last(i) for i in MOODS}
+pick.FAST = dict(PEPE=1.05, CHILL=1.04, APU=1.08, BONK=1.05, BONKTV=1.05, BRAYDEN=1.05, NURSE=1.03, NURSETEL=1.03, DAD=1.03, MOM=1.04, MAN=1.05, WOMAN=1.05, GUY=1.05, BRO=1.05)
 pick.FX['NURSETEL'] = 'highpass=f=420,lowpass=f=3300,equalizer=f=1500:t=q:w=1:g=4'
 pick.FXL = {}
 {'score': pick.score, 'plan': pick.choose, 'make': pick.make}[sys.argv[1]]()

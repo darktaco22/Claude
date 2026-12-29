@@ -43,28 +43,14 @@ def s2():
 
 
 def s3():
-    o, h, m, w = BZ['office'], BZ['the hand'], BZ['insane'], BZ['water']
-    street(0, BZ['stage'], .014)
-    cue('apple', 0, A_('c01', .15), 112, [(88, 84, pad(HAPPY, 60, 60)), (12, 90, lambda b, n: [(k * .5, .4, p + 12, 66) for k, p in enumerate((tri(HAPPY[(b // 4) % 4], 60) * 2)[b % 3:b % 3 + 2])]), (32, 92, bass(HAPPY, 36, 78)), (24, 80, comp(HAPPY, 1, 60, .2, 56, .5))], -28, .02, .5)
-    amb(crowd(o - BZ['stage'], .7), BZ['stage'], .020)
-    amb(sm(crowd(1.6, 2.2)), BZ['stage'] + .1, .07)
-    cue('magic', h - .02, h + 2.35, 100, [(98, 92, lambda b, n: [(0, 4, p, 84) for p in (72, 76, 79, 83)] if b == 0 else []), (46, 88, lambda b, n: [(k * .125, .5, 60 + (0, 4, 7, 11)[k % 4] + 12 * (k // 4), 72) for k in range(8)] if b == 0 else [])], -27, .01, .8)
-    gasp(h + .25, .13), amb(crowd(1.6, 1.2), h + .7, .05)
-    amb(sm(crowd(o - m, 1.8), .06, .01), m, .22), amb(sm(crowd(o - m, 2.6), .06, .01), m, .10, .3)
-    for q in np.sort(g.uniform(m, o - .05, 130)):                                                            # clapping
-        amb(band(.02, 900, 3800) * np.exp(-T(.02) * 180), q, float(g.uniform(.03, .09)), float(g.uniform(-.8, .8)))
-    room(o, END, .013)
-    vib = lambda p: (11, 92, lambda b, n: [(k * .5, 1.1, (tri(p[(b // 4) % len(p)], 60) + [72 + root(p[(b // 4) % len(p)])])[(b * 2 + k) % 4], 52) for k in range(2)])
-    cue('suite', o + .05, A_('c17', -.03), 88, [(89, 88, pad(HAPPY, 55, 56)), vib(HAPPY), (32, 84, bass(HAPPY, 36, 60))], -30, .05, .02)         # a calm lobby, whatever happens to Ternus; dead on "of the boy"
-    cue('haggle', Z_('c19', .15), A_('c27', -.03), 92, [pizz(WALTZ, 55, 54), low(WALTZ, 66), (71, 70, lambda b, n: [(0, .4, (69, 68, 69, 71)[b % 4], 46)])], -31, .05, .02)
-    amb(sm(band(.05, 2500, 9000), .001, .04), w + .12, .03)
-    n = 1.15                                                                                                # Ternus goes under
-    amb(sm((band(n, 260, 900) * .7 + .35 * sweep(210 + 40 * np.sin(2 * np.pi * 9 * T(n)))) * (.5 + .5 * np.sin(2 * np.pi * 21 * T(n) + 2 * np.sin(2 * np.pi * 3.1 * T(n)))), .06, .12), w + .50, .17)
-    for q in g.uniform(w + .5, w + 1.7, 26):
-        amb(sm(sweep(np.linspace(300, float(g.uniform(600, 1100)), int(.05 * SR))), .003, .03), q, .05)
-    amb(ring(.35, (1950, 3120), 18), w + 1.82, .05), amb(thud(.12, 180), w + 1.95, .10)
-    amb(thud(.10, 110), h + .05, .05)
-    tail(BZ['end'] + .1, (60, 64, 63, 55), 12)
+    """Script 3: a short sting over the building, then a quiet room and people talking. No music under jokes, no thuds for hands, nothing that says "laugh now"."""
+    o = BZ['office']
+    street(0, o, .014)
+    cue('apple', 0, o + .15, 112, [(88, 84, pad(HAPPY, 60, 60)), (12, 90, lambda b, n: [(k * .5, .4, p + 12, 66) for k, p in enumerate((tri(HAPPY[(b // 4) % 4], 60) * 2)[b % 3:b % 3 + 2])]), (32, 92, bass(HAPPY, 36, 78))], -27, .02, .5)
+    room(o - .05, END, .010)
+    for q in (A_('k02', -.25), A_('k32', -.2)):                    # the things in his box
+        amb(sm(band(.09, 900, 5200), .004, .06), q, .035, .35)
+    tail(BZ['end'] + .25, (60, 59, 58, 53), 24, -26)
 
 
 def s4():

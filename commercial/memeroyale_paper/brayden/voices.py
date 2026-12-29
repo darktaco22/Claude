@@ -18,7 +18,8 @@ WHO = dict(
     DOCTOR='Man in his fifties, calm, reasonable, slightly annoyed physician, medium low voice.' + T,
     MAN='Man in his thirties, over excited fan, high strung, emotional, about to cry.' + T,
     WOMAN='Woman in her thirties shouting an excited question from a crowd, loud, nasal.' + T,
-    GUY='Twenty five year old office guy, loud, happy, a bit stupid.' + T)
+    GUY='Twenty five year old office guy, loud, happy, a bit stupid.' + T,
+    JOHN='Man in his late forties, middle manager, friendly, eager to please, a little nervous, talks fast, light tenor voice, sounds like a dad trying to be cool at work on his first day as the boss.' + T)
 REF = dict(
     NURSE="Okay, take a seat. No, the other seat. That one's wet. Somebody will call your name, or something close to your name, in about four hours.",
     BRAYDEN="My favorite is the chocolate pudding. The vanilla one is okay, but it tastes like a candle. One time I ate four, and then I threw up on my cousin.",
@@ -29,7 +30,8 @@ REF = dict(
     MAN="Oh my God, I waited nine days in the rain for this. I sold my car. I lost my job. It's so worth it. Look at it. It's beautiful.",
     WOMAN="Excuse me! Hello! Over here! Does it come in white? My sister got the white one, and she won't shut up about it!",
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
-AS = dict(BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE')
+REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
+AS = dict(TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE')
 K = dict(APU=1, BONK=1)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')
@@ -40,7 +42,7 @@ if __name__ == '__main__':
         from qwen_tts import Qwen3TTSModel
         torch.set_num_threads(int(os.environ.get("THR", 2)))
     if sys.argv[1] == 'refs':
-        m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.float32)
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.bfloat16)
         ids = sys.argv[2].split(',') if len(sys.argv) > 2 else list(REF)
         for k in range(int(os.environ.get('N', 2))):
             for q in range(0, len(ids), 3):
@@ -56,8 +58,8 @@ if __name__ == '__main__':
         import refs
         R = {**refs.REF, **REF}
         T0 = time.time()
-        ids = sys.argv[3].split(',') if len(sys.argv) > 3 else [i for i in L if L[i][0] not in SKIP and i[0] not in 'an']
-        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.float32)
+        ids = sys.argv[3].split(',') if len(sys.argv) > 3 else [i for i in L if L[i][0] not in SKIP and i[0] == 'k']
+        m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.bfloat16)
         P = {}
 
         def voice(w):

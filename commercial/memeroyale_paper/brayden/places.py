@@ -482,6 +482,86 @@ def desk_f():
     return j
 
 
+def john_office():
+    """Apple, version 3: the new boss's office. Heads stand against a wall, not against the floor. Oak, stone and one long curved window, like the real building; the old boss still hangs over the desk."""
+    from clutter import (at as at_, bin_, books, cable, camera_, crack, frame, ln, mug, outlet, plant, shelf, sticky, switch, vent)
+    j = BASE()
+    sheets(j, 'a39c90', -2.6, 5.4, (-13, -7.6, -.9, 2.0, 13))
+    B(j, 1.75, -2.6, 13, 5.4, 'b98a58', .024)                                                          # oak behind the desk
+    for i, x in enumerate(np.arange(1.75, 13, .92)):
+        B(j, x, -2.6, x + .88, 5.4, tone('b98a58', (1, .95, 1.05, .97)[i % 4]), .010)
+    for x in (2.4, 4.4, 6.1, 8.3):
+        P(j, ell(x, -1.2 + (x % 1), .05, .13), '9a7044', 0)
+    # the window: the park and the ring of the building
+    B(j, -7.35, -.35, -1.85, 3.05, 'e9e6de', .030, .16)
+    B(j, -7.15, -.15, -2.05, 2.85, 'a9d6ea', .008, .10)
+    P(j, np.array([(-7.15 + i * .51, 1.02 + .55 * np.sin(np.pi * i / 10)) for i in range(11)] + [(-2.05, -.15), (-7.15, -.15)]), '8fae62', .010)
+    P(j, np.array([(-7.15 + i * .51, .92 + .30 * np.sin(np.pi * i / 10)) for i in range(11)] + [(-2.05 - i * .51, .48 + .30 * np.sin(np.pi * i / 10)) for i in range(11)]), 'eef2f2', .014)      # the ring
+    for i in range(12):
+        x = -6.95 + i * .43
+        B(j, x, .60 + .29 * np.sin(np.pi * (x + 7.15) / 5.1), x + .30, .84 + .29 * np.sin(np.pi * (x + 7.15) / 5.1), '7fa9ba', .004)
+    for i, x in enumerate((-6.75, -5.7, -4.5, -3.55, -2.5)):
+        tree(j, x, -.15, .62 + .1 * (i % 2), ('5f8a3c', '7ba04a', '4f7a38')[i % 3])
+    cloud(j, -5.6, 2.25, .42), cloud(j, -3.3, 2.0, .34)
+    for x in (-5.5, -3.75):
+        B(j, x - .05, -.2, x + .05, 2.9, 'e9e6de', .014)
+    B(j, -7.5, -.52, -1.7, -.30, 'f2efe8', .024)
+    # the door: his name on a sticky note over the other one
+    B(j, -1.05, -2.6, 1.35, 2.75, '6d6860', .026)
+    B(j, -.88, -2.6, 1.18, 2.60, 'd9d4c8', .020)
+    B(j, -.60, -.55, .90, 2.25, 'c6dde2', .012, .05)
+    T(j, 'TIM', .15, 1.42, .52, '3c4048'), T(j, 'CEO', .15, .02, .34, '3c4048')
+    q = joint(j, (.18, 1.36, .001))
+    q.rotation_euler[2] = np.radians(-6)
+    B(q, -.58, -.30, .58, .34, 'f6dc5a', .014), T(q, 'JOHN', 0, .0, .36, 'c8302a')
+    P(j, ell(.98, -.95, .11, .11), 'a8acb4', .012)
+    # him
+    B(j, 2.35, .65, 4.35, 3.55, '8a6420', .034), B(j, 2.47, .77, 4.23, 3.43, 'd8b048', .012), B(j, 2.62, .92, 4.08, 3.28, '40586e', .008)
+    person('COOK', 3.35, .96, k=.50, z=-5.2, emo='calm', arms=(8, 8), look=(.0, -.03))
+    B(j, 2.75, .42, 3.95, .66, 'd8b048', .012), T(j, 'FOREVER', 3.35, .465, .17, '5a3c10')
+    # ... and the new one
+    frame(j, 5.05, 1.35, .62, .72, 'boss', 'e8e4da', 5)
+    # everything he sold you twice
+    B(j, 5.75, -1.05, 8.35, 3.15, '8a6238', .030), B(j, 5.87, -.93, 8.23, 3.03, '4e3a26', .006)
+    for r in range(4):
+        y = -.93 + r * 1.0
+        if r:
+            B(j, 5.8, y - .09, 8.3, y, 'a87a48', .012)
+        for i in range(5):
+            h, x = (.72, .66, .58, .50)[r], 6.04 + i * .44
+            B(j, x, y, x + .32, y + h, ('2c2e36', 'd8d4ca', '4a6a92', 'c86a5a', '7a9a72')[(i + r) % 5], .010, .05), B(j, x + .04, y + .06, x + .28, y + h - .06, ('8ad8e8', 'b8e0c8', 'f0d088', 'e0b0c8')[(i * 3 + r) % 4], .003)
+    outlet(j, 1.95 + .45, -1.95, .8), outlet(j, -7.9, -1.9, .8), switch(j, 1.58, -.15), vent(j, -.0, 3.45, 1.3, .36, 'c0b8ab'), camera_(j, 1.6, 3.4, -1)
+    # the floor starts under everybody's chin
+    B(j, -13, -2.62, 13, -2.36, 'd9d4c8', .020)
+    P(j, poly((-13, -2.60), (13, -2.60), (14, -8), (-14, -8)), '8d8a86', .012)
+    for i, y in enumerate((-2.95, -3.45, -4.2, -5.2)):
+        B(j, -13, y - .012 - i * .004, 13, y, '7c7975', 0)
+    for i in range(-9, 10):
+        P(j, poly((i * 1.25 - .008, -2.60), (i * 1.25 + .008, -2.60), (i * 1.95 + .018, -8), (i * 1.95 - .018, -8)), '7c7975', 0)
+    P(j, ell(4.5, -3.72, 4.0, .92), '5f7482', .014), P(j, ell(4.5, -3.72, 3.7, .80), '6f8796', .006)                              # a rug
+    crack(j, -5.2, -3.9, .6, '7a7772', 3)
+    plant(j, -8.0, -3.0, 1.15, 'e6e2d8')
+    bin_(j, 1.75, -3.05, .7, 'd8d8d6')
+    return j
+
+
+def john_desk_f():
+    """His first desk. The name is a folded piece of paper."""
+    from clutter import ln, mug, papers
+    j = BASE(1)
+    B(j, 1.95, -3.95, 5.25, -2.45, '9a6c3e', .030)
+    for i in range(3):
+        B(j, 2.05 + i * 1.06, -3.85, 3.03 + i * 1.06, -2.60, 'a87848', .012)
+    B(j, 1.70, -2.50, 5.50, -2.22, 'c99a62', .030), B(j, 1.70, -2.50, 5.50, -2.44, '9a6c3e', 0)
+    P(j, poly((2.02, -2.24), (2.98, -2.24), (3.06, -1.55), (1.94, -1.55)), 'c4c8ce', .016)
+    sticker(j, 2.50, -1.92, .22, 'f6f6f4')
+    P(j, poly((3.35, -2.24), (4.55, -2.24), (4.45, -1.86), (3.45, -1.86)), 'f6f4ec', .014)
+    T(j, 'JOHN', 3.95, -2.17, .27, '2c4fa0')
+    mug(j, 4.95, -2.24, 'f4f0e6', .9)
+    sticker(j, 3.60, -3.22, .42, 'd9b484')
+    return j
+
+
 # ================================================================ 5: Google, Mountain View
 G4 = ('3a78d8', 'd8402f', 'e8b428', '3a9a52')
 
@@ -1174,6 +1254,16 @@ def prop(what='phone'):
         T(q, "DON'T", 0, .14, .20, 'c8302a')
         T(q, 'LOOK', 0, -.10, .20, 'c8302a')
         T(q, '$40', 0, -.42, .22, '2a2a40')
+    if what == 'box':                                            # what a retired man takes home
+        for a in (-26, 0, 24):
+            P(j, smooth((-.30, .45), (-.30 + a * .012 - .10, .95), (-.30 + a * .022, 1.42), (-.30 + a * .012 + .14, .95)), ('4a8a3c', '5a9c48', '3f7a34')[(a + 26) // 25], .012)
+        P(j, poly((-.55, .28), (-.05, .28), (-.10, .62), (-.50, .62)), 'f2efe8', .014)
+        q = joint(j, (.38, .52, 0))
+        q.rotation_euler[2] = np.radians(-9)
+        B(q, -.24, -.30, .24, .34, '2c2e36', .014), B(q, -.18, -.24, .18, .28, 'a9d6ea', .004), P(q, ell(0, -.02, .10, .12), 'f0ccb0', .004), P(q, ell(0, .08, .11, .06), 'd9d8d6', .004)
+        P(j, poly((-.80, -.52), (.80, -.52), (.86, .40), (-.86, .40)), 'c49a62', .024)
+        P(j, poly((-.86, .40), (.86, .40), (.84, .26), (-.84, .26)), 'd8b078', .008)
+        T(j, "TIM'S STUFF", 0, -.16, .25, '3a3028')
     if what == 'pencil':
         B(j, -.04, -.05, .04, .40, '3a3040', .008)
     return j

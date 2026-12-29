@@ -11,7 +11,8 @@ import numpy as np
 import limb
 from limb import bend, hand_for, stretch
 from mood import MOODS
-LOUD = {i: m[1] for i, m in MOODS.items()}                          # how far a line is above or below normal talk, dB
+STILL = 1                                                         # 1 = the way the clips really move: bodies stand, a phrase is ONE head position and at most one hand; 0 = the busy first version
+LOUD = {} if STILL else {i: m[1] for i, m in MOODS.items()}                          # how far a line is above or below normal talk, dB
 FPS = 24
 SC = int(os.environ.get('SC', 1))
 D_ = os.environ.get('BRAY', '/root/bray')
@@ -57,7 +58,7 @@ def shapes(i):
     o, last, big = [], '', .55 if LOUD.get(i, 0) >= 5 else .92     # a scream is one big mouth
     for v, z in zip(e, zc):
         m = 'shut' if v < .10 else 'small' if v < .24 else 'yell' if big < .9 and v > big else 'ee' if z > .13 else 'yell' if v > big else 'oh' if z < .032 else 'wide' if v > .66 else 'talk'
-        if m == last and m != 'shut' and not (big < .9 and m == 'yell'):                           # never the same open mouth twice
+        if m == last and m != 'shut' and not (big < .9 and m == 'yell') and (not STILL or len(o) > 1 and o[-2] == last):                           # never the same open mouth twice
             m = dict(yell='wide', talk='oh', oh='talk', ee='talk', small='o', wide='talk')[m]
         o.append(m)
         last = m
@@ -179,6 +180,9 @@ def say(i, marked, who, lead=.09):
         word = q.lstrip('*')
         assert re.sub(r'\W', '', word) == re.sub(r'\W', '', ws[n][0]), (i, word, ws[n][0])
         p.beats.append((t, q[0] == '*'))
+        if STILL and n and ws[n - 1][0][-1] not in ',.!?' and q[0] != '*':
+            n += 1
+            continue
         # the head: a side for the phrase, a jolt for the word
         p.heads.append((t - .04, side * rng.uniform(2.0, 5.5) + rng.uniform(-2.5, 2.5), side * -rng.uniform(.01, .07) + rng.uniform(-.03, .03), rng.uniform(-.035, .03) - .045 * (q[0] == '*')))
         if word[-1] in ',.!?':
@@ -186,7 +190,9 @@ def say(i, marked, who, lead=.09):
         n += 1
     assert n == len(ws), (i, n, len(ws))
     p.lines.append((LN[i][0], LN[i][0] + LN[i][1], i))
-    p.heads.append((LN[i][0] + LN[i][1] + .02, 0, 0, 0))
+    p.heads.append((LN[i][0] + LN[i][1] + (.35 if STILL else .02), 0, 0, 0))
+    if STILL and LN[i][1] > .5:                                   # "you blink before you speak" (Lucas Walker, animator there)
+        p.blinks.append((LN[i][0] - .19, .125))
     if LOUD.get(i, 0) >= 5:                                       # screamed: head and fists shake as long as the breath lasts
         p.fx.append(('roar', LN[i][0], LN[i][0] + LN[i][1] - .06, LOUD[i] / 7))
 
@@ -202,6 +208,12 @@ def gesture(p):
         for n in range(1, len(ws)):                              # phrases: at the commas, or after five words
             if ws[n - 1][0][-1] in ',.!?:' and ws[n][1] - ws[cuts[-1]][1] > .45 or n - cuts[-1] >= 5 and ws[n][1] - ws[cuts[-1]][1] > 1.0 and len(ws) - n > 1:
                 cuts.append(n)
+        if STILL:                                                # a new hand is an event: never sooner than 1.6 s after the last one
+            keep = [0]
+            for n in cuts[1:]:
+                if ws[n][1] - ws[keep[-1]][1] > 1.6 and b - ws[n][1] > .7:
+                    keep.append(n)
+            cuts = keep if b - a > 1.1 else []
         soft = 0
         for m, n in enumerate(cuts):
             t = ws[n][1] - .09
@@ -320,7 +332,7 @@ def pose(p, t, eye_on, place=None):
     arms = np.array(p.glide('arms', d), float)
     tilt, lean, hx, nod = (float(p.glide(c, d)) for c in ('tilt', 'lean', 'hx', 'nod'))
     line = next((i for a, b, i in p.lines if a <= t < b), None)
-    amp = AMP[q['emo']] * (.55 if LOUD.get(line, 0) <= -2 else 1.15 if LOUD.get(line, 0) >= 4 else 1)
+    amp = (.62 if STILL else 1) * AMP[q['emo']] * (.55 if LOUD.get(line, 0) <= -2 else 1.15 if LOUD.get(line, 0) >= 4 else 1)
     h = [k for k in p.heads if k[0] <= d + 1e-6]
     if h:                                                         # one drawing on the way, then there
         b, a = h[-1], h[-2] if len(h) > 1 else (0, 0, 0, 0)
@@ -329,7 +341,7 @@ def pose(p, t, eye_on, place=None):
         tilt += s * (a[1] + (b[1] - a[1]) * u)
         hx += s * (a[2] + (b[2] - a[2]) * u)
         nod += s * (a[3] + (b[3] - a[3]) * u)
-        lean += s * .34 * (a[1] + (b[1] - a[1]) * u)
+        lean += (0 if STILL else 1) * s * .34 * (a[1] + (b[1] - a[1]) * u)
     if line:
         n = SH[line]
         q['m'] = n[min(len(n) - 1, max(0, int((d - A(line)) * 12 + .5)))]
@@ -342,7 +354,7 @@ def pose(p, t, eye_on, place=None):
         q['m'] = g('mouth')
     for b, stress in p.beats:                                     # hands: up just before the word, down on it
         if stress and -.18 <= d - b < .16:
-            v = 15 if d - b < -.02 else -11
+            v = (15 if d - b < -.02 else -11) * (.8 if STILL else 1)
             for i in (0, 3):                                      # from the elbow; the hand follows late
                 if abs(arms[i + 1]) > 30:
                     arms[i + 1] += np.sign(arms[i + 1]) * v
@@ -479,7 +491,7 @@ def lay(who, q, base=None):
     return [('part', n, w_, [[round(float(e), 5) for e in r] for r in m[:2]]) for n, w_, m in o]
 
 
-PROP = {}
+PROP = dict(box=(-1.1, -.8, 1.1, 1.7))
 
 
 def JS(i, t):
