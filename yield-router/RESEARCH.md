@@ -8016,3 +8016,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Bot earnings, five rules frozen beforehand, real report dates 2003 to 2026 (20 of 20 known reports on the right day), 60 volatile names, 3 bp and funding. Return per risk 2005-2020 / 2021 to 2026-03 with dates one could have guessed:
   long the 5 days before -0.12 / 0.82; held through the report -0.04 / 0.31; both -0.10 / 0.91; drift for 10 days after -0.22 / -0.40; short the run-up -0.22 / -0.80.
 - The good newer figure of the first and third rule is not usable: 16 losing years before it, the 150 busiest names lose in both periods, t 1.6 to 2.0 among 44 runs. Before costs a report brings about 20 bp, five days cost 27.
+
+## 12-29 stablecoin supply as a guide for the coin trend book 04:04 (04:04 written): no
+- Own test (scratchpad/verify/stabletilt.py), supply known 2 days late, positions in its direction x1.5, against it x0.5, 6 variants. Return per risk 2020-22 / 2023-24 / 2025-26, worst drop 2025-26: as it is 1.16 / 0.77 / 1.09, -13%; supply up over 30 days 1.83 / 0.68 / 0.86, -29%; 60 and 90 days 0.3 in 2025-26; growth against its own half-year mean 0.0 / 0.7 to 0.8 / 0.3 to 0.6.
+- The whole gain comes from 2020-21, when supply rose almost every day and the tilt simply meant more longs in a bull market. No change to the trend book.
