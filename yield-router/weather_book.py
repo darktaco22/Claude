@@ -76,7 +76,7 @@ def enter(B, now):
     B['last_day'] = now // 86400; return f'[{NAME}] {len(ev)} events with an offer at 85-97c, {n} bought at the offer, ${tied:,.0f} tied up'
 
 
-def settle(B, now):
+def settle(B, now, log=None):
     ids = sorted({p['m'] for k in ('pos', 'all') for p in B[k]}); M = {}
     for i in range(0, len(ids), 50):
         q = '&'.join('id=' + x for x in ids[i:i + 50])
@@ -92,7 +92,7 @@ def settle(B, now):
             if m.get('closed') and x in (0.0, 0.5, 1.0):
                 g = p['sh'] * x - p['cost']; row = dict(p, book=k, won=x, r=round(g / p['cost'], 5), closed=now); row.pop('now')
                 if k == 'pos': B['real'] += g; B['trades'] += 1; done += 1
-                else: B['sum'].append([p['ev'], p['t'] // 86400, round(g / p['cost'], 5)]); open(LOG, 'a').write(json.dumps(row) + '\n')
+                else: B['sum'].append([p['ev'], p['t'] // 86400, round(g / p['cost'], 5), round(p['cost'], 2)]); open(log or LOG, 'a').write(json.dumps(row) + '\n')
             else: p['now'] = round(p['sh'] * x, 4); keep.append(p)
         B[k] = keep
     B['val'] = CAP + B['real'] + sum(p['now'] - p['cost'] for p in B['pos']); return done
@@ -121,10 +121,10 @@ def tick():
 
 
 def stat(rows):
-    """Mean per event in %, t with the days as clusters, events."""
+    """Mean per event in % (steps of one event weighted by the money in them), t with the days as clusters, events."""
     E = {}
-    for e, d, r in rows: E.setdefault((d, e), []).append(r)
-    X = {k: sum(v) / len(v) for k, v in E.items()}; n = len(X)
+    for e, d, r, c in rows: E.setdefault((d, e), []).append((r, c))
+    X = {k: sum(r * c for r, c in v) / sum(c for _, c in v) for k, v in E.items()}; n = len(X)
     if n < 2: return 0.0, 0.0, n
     m = sum(X.values()) / n; D = {}
     for (d, _), r in X.items(): D[d] = D.get(d, 0) + r - m

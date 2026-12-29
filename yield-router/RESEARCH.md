@@ -8109,3 +8109,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 
 ## 12-29 coin trend book sized by how many coins agree 11:21 (11:21 written): no
 - Own test (verify/breadth.py), 4 variants fixed before the run, 2020-07 to 2024 / 2025-26, return per risk and $ a day per $1,000. As it is 0.97 +0.58 / 1.09 +0.59. Bigger when most coins point the same way 0.53 +0.34 / 1.02 +0.55; growing with agreement 0.74 / 1.14; only when 60% agree 0.39 / 0.85. The mirror (smaller when they agree) 1.24 +0.81 / 0.98 +0.63: better in the first part, worse in the check. No change.
+
+## 12-29 temperature markets with a waiting bid; trend book after fast turns 12:07 (12:07 written): second paper account live; turns no
+- First live entry of 'temperature markets' at 12:00:13: 43 events with an offer at 85-97c, 25 bought, $500 tied. Live offers stand 2.0 cents over the last price in the middle (mean 2.45), old fills 0.4.
+- Waiting instead of paying (verify/wxmaker.py), one day before the end, No side: filled in 87% of the signals, paid 91.7 against 92.5 cents, +1.41% (t 5.6) against +0.74% (t 3.1); since 2026-04 +1.52% / +0.90%; last 60 days +1.36% (t 2.3) / +0.78% (t 1.4). One cent worse +0.36%. Six hours before the end +0.63% / -0.47%. Two moments and three price versions looked at.
+- Live as 'temperature markets, patient' (weather_patient.py). The public trade feed is version 2 now (data-api.polymarket.com/v2/trades, no key; version 1 answers 410).
+- Queue 66, own test (verify/turn.py): the coin trend book halved for a week after Bitcoin moved 12% in 3 days against it: 0.95 against 0.97 return per risk (2020-07 to 2024), 1.09 both in 2025-26 (no such week). The untouched book earned +$0.77 a day in exactly those weeks. Neighbours 9% and 15%, and going out completely, are worse too. No change.
