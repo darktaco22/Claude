@@ -8060,3 +8060,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 
 ## 12-29 money flowing into leveraged index funds 07:14 (07:14 written): worked to 2016, gone since
 - Own test (verify/psflow.py), ProShares' public daily fund sizes 2006-06 to 2026-12-28, betting against net new money of 5 and 20 days on Nasdaq 100, S&P 500, small caps and Dow, 3 bp. Return per risk 2007-16 / 2017-26, all four together: 5 days 0.12 / -0.18, 20 days 0.27 / 0.02; with the index's own move taken out 0.39 / -0.04 and 0.62 / -0.09. 16 lines looked at; none holds.
+
+## 12-29 five parts instead of three 08:05 (08:05 written): on paper as 'all in one, five parts'
+- Own test (verify/mix5.py), daily returns 2020-07 to 2026-03, every mix scaled to the swing of the three parts (31% a year). $ a day per $1,000 / worst drop / return per risk, all days and since 2024: three parts +1.05 / -42% / 1.22 and +0.84 / -25% / 0.99; plus half market trend +1.26 / -42% / 1.47 and +1.14 / -23% / 1.35; plus half crowd rule +1.23 / -34% / 1.43 and +0.87 / -20% / 1.02; plus both +1.42 / -35% / 1.65 and +1.15 / -22% / 1.38.
+- If every source earns only half of what those years show: +0.71 a day instead of +0.53; a losing year 25% of the time instead of 32%, a 25% drop within a year still 42% (44%).
+- The gain is spreading, not a better rule. Both extra sources failed their own test and were added after the years were seen; five mixes looked at. Slow market trend runs on its own $1,000 as well. Live check of its module: 13 positions, 2.7x, short euro, long dollar against yen, short bonds and gold.

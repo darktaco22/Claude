@@ -1,75 +1,77 @@
 {
- "t": 1798527936,
+ "t": 1798530735,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 48676.5,
+   "prev": 47982.0,
+   "funding": 10.95,
+   "support": 42489.0,
+   "vs_support": 0.1456,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1560.8,
+   "prev": 1530.2,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 59.821,
+   "prev": 58.457,
+   "funding": 5.75,
+   "support": 52.214,
+   "vs_support": 0.1457,
+   "next": 52.214
+  },
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28"
+  "realized_date": "2026-12-28",
+  "mvrv": 0.987
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.987 (BTC $48,676 vs realized $49,330)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +5.8%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $59.82 vs support $52.21 (+14.6%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $48,676.50 vs support $42,489.00 (+14.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [],
+  "Capitulation": [
+   "google news: Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck\u2019s Matthew Sigel"
+  ],
   "Dip buying": [
    "google news: Bitcoin Price Eyes $50,000 Breakout as $371 Million in ETF Inflows Revive Bullish Hopes"
   ],
   "Short squeeze / relief": [
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
    "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
-   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags"
+   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
+   "google news: Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000",
+   "google news: Bitcoin Futures Bets Surge But Weak Network Activity Raises Questions About The Recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798233666,
-   "mvrv": 1.0,
-   "btc": 49464.0,
-   "sol": 60.914,
-   "fund_btc": 10.95,
-   "fund_sol": -18.42,
-   "fng": 15,
-   "on": [
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798234656,
-   "mvrv": 1.007,
-   "btc": 49808.0,
-   "sol": 61.198,
-   "fund_btc": 10.95,
-   "fund_sol": -13.84,
-   "fng": 15,
-   "on": [
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798235577,
-   "mvrv": 1.006,
-   "btc": 49721.0,
-   "sol": 61.2325,
-   "fund_btc": 10.95,
-   "fund_sol": -5.0,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798236519,
    "mvrv": 1.014,
@@ -4716,6 +4718,53 @@
    "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798528839,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798529786,
+   "mvrv": 0.988,
+   "btc": 48758.0,
+   "sol": 59.951,
+   "fund_btc": 10.95,
+   "fund_sol": 6.28,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798530735,
+   "mvrv": 0.987,
+   "btc": 48676.5,
+   "sol": 59.821,
+   "fund_btc": 10.95,
+   "fund_sol": 5.75,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]

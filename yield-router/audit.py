@@ -321,6 +321,8 @@ def long_term():
         if os.path.exists(p_): PB['all in one, careful'] = json.load(open(p_))
         p_ = os.path.join(HERE, 'live', 'combo_three.json')
         if os.path.exists(p_): PB['all in one, three parts'] = json.load(open(p_))
+        p_ = os.path.join(HERE, 'live', 'combo_five.json')
+        if os.path.exists(p_): PB['all in one, five parts'] = json.load(open(p_))
         for k, B in PB.items():
             if NOW - (B.get('last_t') or 0) > 2.5 * 3600: flag('MED', k, f"last hourly step {(NOW - (B.get('last_t') or 0)) / 3600:.1f}h ago")
             if B.get('stopped'): flag('MED', k, 'stopped at its loss limit')

@@ -5,13 +5,19 @@ About 3.3x the money in positions at the average, long and short nearly equal. T
 'all in one, careful' (12-28 evening): the same with half the pair money. On US stocks 2016 to 2026 the pair rule earned only a quarter of what 2026 shows (scratchpad
 bots/oldpairs and verify/oldcheck.py). At that level the bold account makes +$1.7 a day with a 38% chance of a 25% drop within a year, the careful one +$1.1 with 4%.
 'all in one, three parts' (12-29): the careful one plus the 'strong against weak stocks' account at full size, the first source that moves with neither (links -0.01 and -0.03).
-Same days 2020-07 to 2026-03 (scratchpad/verify/joint3.py), $ a day per $1,000 / worst drop: without it +0.75 / -30%, with it +1.05 / -42%; 2023-26 +0.36 / -30% against +0.75 / -26%."""
+Same days 2020-07 to 2026-03 (scratchpad/verify/joint3.py), $ a day per $1,000 / worst drop: without it +0.75 / -30%, with it +1.05 / -42%; 2023-26 +0.36 / -30% against +0.75 / -26%.
+'all in one, five parts' (12-29 morning): the three parts plus half of 'slow trend, whole markets' and half of 'against the crowd', everything x 0.86 so that the risk stays the same. Both extra
+sources missed the bar on their own; links with the others 0.0 to 0.24. Same days and same risk (scratchpad/verify/mix5.py): +1.42 / -35% against +1.05 / -42%, since 2024 +1.15 / -22% against +0.84 / -25%.
+The mix was put together after seeing those years, so the live account has to prove it."""
 import json, os, subprocess, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(HERE, 'live', 'combo.json')
 W = {'trend book': 1.0, 'chip pairs': 1.0, 'cloud pairs': 0.5, 'auto pairs': 0.7}; CAP, KILL = 1000.0, 0.25
 BOOKS = {'all in one': (F, W), 'all in one, careful': (os.path.join(HERE, 'live', 'combo_careful.json'), {'trend book': 1.0, 'chip pairs': 0.5, 'cloud pairs': 0.25, 'auto pairs': 0.35}),
-         'all in one, three parts': (os.path.join(HERE, 'live', 'combo_three.json'), {'trend book': 1.0, 'chip pairs': 0.5, 'cloud pairs': 0.25, 'auto pairs': 0.35, 'strong against weak stocks': 1.0})}
+         'all in one, three parts': (os.path.join(HERE, 'live', 'combo_three.json'), {'trend book': 1.0, 'chip pairs': 0.5, 'cloud pairs': 0.25, 'auto pairs': 0.35, 'strong against weak stocks': 1.0}),
+         'all in one, five parts': (os.path.join(HERE, 'live', 'combo_five.json'), {'trend book': 0.86, 'chip pairs': 0.43, 'cloud pairs': 0.215, 'auto pairs': 0.3, 'strong against weak stocks': 0.86,
+                                                                                    'slow trend, whole markets': 0.43, 'against the crowd': 0.43})}
+LABS = ('strong against weak stocks', 'slow trend, whole markets', 'against the crowd')
 
 
 def load(name='all in one'): p = BOOKS[name][0]; return json.load(open(p)) if os.path.exists(p) else {}
@@ -27,8 +33,9 @@ def values():
     except Exception: st = j('tracker_data/state.json')
     t = (st.get('trend_book') or {}).get('val')              # a value that comes late is counted when it comes
     if t: V['trend book'] = t
-    m = ((st.get('labs') or {}).get('strong against weak stocks') or {}).get('val')
-    if m: V['strong against weak stocks'] = m
+    for k in LABS:
+        m = ((st.get('labs') or {}).get(k) or {}).get('val')
+        if m: V[k] = m
     return V
 
 
