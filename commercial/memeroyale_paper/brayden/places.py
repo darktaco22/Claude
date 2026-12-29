@@ -1039,7 +1039,7 @@ def mob(pose=0, front=0):
                    arms=None if h else (8, 8) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
                    m='ee' if h else 'yell' if up else ('shut', 'talk', 'o')[(i + pose * 2 + r) % 3], tilt=((i * 5 + pose * 3) % 7 - 3) * (1.2 if not up else 2.6))
             if h:                                                # hands on the eyes, everybody
-                e = joint(None, (x, y + 3.26 * k, -2.5 + r * 2 + i * .1 + .06))
+                e = joint(None, (x, y + 3.26 * k, -2.5 + r * 2 + i * .1 + .53))
                 e.scale = (k * .94, k, 1)
                 eyes_shut(e, w)
             if card_:
