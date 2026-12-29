@@ -8011,3 +8011,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   Trend 1 + momentum 1 without pairs: +0.81 / -33% / 0.99; +0.76 / 0.97. All three at full: +1.29 / -52% / 1.32.
 - Links with trend -0.01, with pairs -0.03; by month -0.12 and -0.20. The chance that half momentum really raises the return per risk is 79%, not more: six years are short.
 - Every mix over $1 a day fell more than 25% at some point, so the 25% stop would have closed it once in these years. Full momentum size taken on purpose (owner: calculated risk); the careful version runs beside it.
+
+## 12-29 stocks around their quarterly reports 03:14 (03:14 written): no edge, nothing deployed
+- Bot earnings, five rules frozen beforehand, real report dates 2003 to 2026 (20 of 20 known reports on the right day), 60 volatile names, 3 bp and funding. Return per risk 2005-2020 / 2021 to 2026-03 with dates one could have guessed:
+  long the 5 days before -0.12 / 0.82; held through the report -0.04 / 0.31; both -0.10 / 0.91; drift for 10 days after -0.22 / -0.40; short the run-up -0.22 / -0.80.
+- The good newer figure of the first and third rule is not usable: 16 losing years before it, the 150 busiest names lose in both periods, t 1.6 to 2.0 among 44 runs. Before costs a report brings about 20 bp, five days cost 27.
