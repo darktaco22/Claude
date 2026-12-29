@@ -1,36 +1,36 @@
 {
- "t": 1798570505,
+ "t": 1798571413,
  "market": {
   "BTC": {
-   "px": 47932.0,
-   "prev": 48448.0,
+   "px": 47905.0,
+   "prev": 48465.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1281,
+   "vs_support": 0.1275,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1532.9,
-   "prev": 1540.9,
-   "funding": 2.44
+   "px": 1531.0,
+   "prev": 1541.1,
+   "funding": 2.84
   },
   "SOL": {
-   "px": 59.124,
-   "prev": 59.0,
+   "px": 59.058,
+   "prev": 59.014,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1323,
+   "vs_support": 0.1311,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.972
+  "mvrv": 0.971
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.972 (BTC $47,932 vs realized $49,330)"
+   "MVRV 0.971 (BTC $47,905 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,24 +46,21 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.12 vs support $52.21 (+13.2%)"
+   "SOL $59.06 vs support $52.21 (+13.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,932.00 vs support $42,489.00 (+12.8%)"
+   "BTC $47,905.00 vs support $42,489.00 (+12.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: Grayscale Bitcoin Mini Trust: Crypto Winter Is For Accumulating (Rating Upgrade)",
-   "google news: Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck\u2019s Matthew Sigel",
-   "google news: Bitcoin Capitulation Paid Off After 6 Months, Not 3: VanEck"
+   "google news: Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck\u2019s Matthew Sigel"
   ],
   "Dip buying": [
-   "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return",
-   "google news: Grayscale Bitcoin Mini Trust: Crypto Winter Is For Accumulating (Rating Upgrade)"
+   "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
@@ -74,21 +71,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798276393,
-   "mvrv": 0.994,
-   "btc": 49168.0,
-   "sol": 60.089,
-   "fund_btc": 10.95,
-   "fund_sol": -0.16,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798277310,
    "mvrv": 0.993,
@@ -4845,6 +4827,23 @@
    "news": {
     "Capitulation": 3,
     "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798571413,
+   "mvrv": 0.971,
+   "btc": 47905.0,
+   "sol": 59.058,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
     "Short squeeze / relief": 4
    }
   }

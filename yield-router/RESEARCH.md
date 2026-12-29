@@ -8201,3 +8201,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Sport 7 days (320 days, all of it): +0.75% (t 0.3, 202 events), last 60 days -5.3%, $0.04 a day. Sport 1 day: +1.98% (t 1.6), see above.
 - Why old numbers were better: first place in the queue still shows +2.05% (t 4.6), but bids that never got filled would have won 97.5% (+3.1%), filled ones less: whoever waits gets the worse half. Paying the offer +0.02%.
 - Six variants. Nothing deployed. kalshi_patient.py stays in the bot's folder.
+
+## 12-29 following skilled wallets on Polymarket 19:13 (19:13 written; bot wallets): they are skilled, nobody can follow
+- Every trade on Polymarket since 2025-01 (without the 5- and 15-minute crypto series), market list checked against the exchange's own for three days (none missing). Wallets ranked at the start of each month by a shrunken record of resolved markets only: next month's profit per dollar of the top 1% as takers +2.65% (t 5.5) in 2026-05 to 08 and +2.40% (t 4.2) in 09 to 12; top 5% +1.4 / +0.7%; bottom 20% -3.0 / -3.8%.
+- Followers 60 seconds later: all eight rules between -1.1 and +0.1% in the design, -1.9 to +0.35% (t 0.6) in the kept months, worse after 5 and 30 minutes. The top 1% make +5.95% at their own price; one second later the next buyer pays 2.6c more and keeps +0.24%. Betting against the worst wallets loses too.
+- Nothing deployed. Skill is real, but it is speed or knowledge that the price takes in at once.
+- Next: the same question for Hyperliquid accounts that hold for days (bot hltraders, started now).
