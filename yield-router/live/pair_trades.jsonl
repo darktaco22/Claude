@@ -29,3 +29,9 @@
 {"book": "auto pairs, random twin", "pair": "AMD/MRVL", "side": -1, "opened": 1798555500, "hours": 3.75, "bp": 56.1}
 {"book": "asia pairs", "pair": "CXMT/SNDK", "side": 1, "opened": 1798509600, "hours": 20.0, "bp": 124.6}
 {"book": "asia pairs", "pair": "TSM/AVGO", "side": 1, "opened": 1798556400, "hours": 7.0, "bp": 45.9}
+{"book": "auto pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798561800, "hours": 6.0, "bp": 67.9}
+{"book": "auto pairs, no loners", "pair": "SKHY/DRAM", "side": 1, "opened": 1798561800, "hours": 6.0, "bp": 67.9}
+{"book": "auto pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798561800, "hours": 6.0, "bp": 67.9}
+{"book": "chip pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}
+{"book": "chip pairs, double size", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}
+{"book": "chip pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}

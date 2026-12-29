@@ -1,19 +1,19 @@
 {
- "t": 1798582125,
+ "t": 1798584894,
  "market": {
   "BTC": {
-   "px": 48101.0,
-   "prev": 48672.0,
+   "px": 48097.0,
+   "prev": 48691.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1538.69,
-   "prev": 1558.8,
-   "funding": 10.95
+   "px": 1535.8,
+   "prev": 1559.2,
+   "funding": 8.54
   },
   "SOL": {
-   "px": 59.333,
-   "prev": 59.313,
+   "px": 59.329,
+   "prev": 59.552,
    "funding": 10.95,
    "support": 52.214,
    "vs_support": 0.1363,
@@ -27,7 +27,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.975 (BTC $48,101 vs realized $49,330)"
+   "MVRV 0.975 (BTC $48,097 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -56,6 +56,7 @@
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "google news: Crypto Outlook 2027: Bitcoin poised for recovery, tokenized gold gains traction, but security trumps speculation",
    "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery",
    "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
    "google news: Bitcoin could reclaim 200-week SMA in 2027 as K33 predicts recovery",
@@ -66,52 +67,6 @@
   ]
  },
  "history": [
-  {
-   "t": 1798286792,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798287707,
-   "mvrv": 0.996,
-   "btc": 49223.0,
-   "sol": 59.925,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798288646,
-   "mvrv": 0.995,
-   "btc": 49208.0,
-   "sol": 59.916,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798289641,
    "mvrv": 0.996,
@@ -4848,6 +4803,57 @@
    "news": {
     "Dip buying": 2,
     "Short squeeze / relief": 5,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798583081,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 5,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798583992,
+   "mvrv": 0.974,
+   "btc": 48042.0,
+   "sol": 59.304,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 6,
+    "Bottom talk": 1
+   }
+  },
+  {
+   "t": 1798584894,
+   "mvrv": 0.975,
+   "btc": 48097.0,
+   "sol": 59.329,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 2,
+    "Short squeeze / relief": 6,
     "Bottom talk": 1
    }
   }

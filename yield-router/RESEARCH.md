@@ -8218,3 +8218,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Return per risk in the design: base 0.60; options cheap against the real swing 0.50 / 0.60; low level 0.65 / 0.48; falling over 7 days 0.44 / 0.58 (bigger / smaller when true). Best gain 0.04, the mark was 0.15.
 - Picked one (bigger when options are cheaper than their yearly median) on the kept days: 1.53 against 1.36, worst drop -15% against -13%, 14 of 24 months better. Gain too small in the design: not used.
 - The base numbers flatter the book (coins of today, no funding); only the difference counts here.
+
+## 12-29 the dollar's direction as a signal for Bitcoin and the Nasdaq 23:04 (23:04 written; question 81, by me): no
+- FRED daily closes; long when the euro stands above its level of 21, 63 or 126 trading days ago, short when below; one full day of waiting, 0.095% on what is traded, 20% yearly swing, at most 1.5x; six variants, plan written first; kept days 2021-01 to 2026-12.
+- Bitcoin (design 2015 to 2020: 0.21 / 0.73 / 0.27 return per risk): 63 days picked, kept days 0.37, worst drop -47%, +$0.24 a day per $1,000. Its own trend rule made 1.74 in the design; link with it -0.04.
+- Nasdaq (design 2000 to 2020: -0.07 / -0.08 / 0.32, mark 0.4 missed): 126 days, kept days 0.70, worst drop -38%, +$0.41 a day, link with its own trend 0.30.
+- Marks were design above 0.4, kept days above 0.7, link under 0.3: neither market passes. Nothing deployed.
