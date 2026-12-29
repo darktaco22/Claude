@@ -8039,3 +8039,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 
 ## 12-29 each stock's own slow trend 06:05 (06:05 written): weaker than the ranking, no change
 - Own test (verify/ts/ts.py, corrected engine, all funds left out), votes of 3, 6 and 12 months on the 60 volatile busy names. Return per risk 1996-2015 / 2017 to 2026-03: ranking rule (live) 0.70 / 0.56; own trend, long or short 0.48 / 0.12; own trend, half long half short 0.61 / 0.42. Links with the ranking 0.6 to 0.8: the same bet, done worse.
+
+## 12-29 'against the crowd' as a fourth part of the all in one 06:11 (06:11 written): not yet
+- Own test (verify/mix4.py, mix4b.py), three parts (trend 1, pairs half, stock rule 1) plus the crowd rule with Hyperliquid's funding model, files one day late. $ a day per $1,000 / worst drop / return per risk. 2020-07 to 2026-03: three parts +1.05 / -42% / 1.22, plus crowd at half +1.32 / -36% / 1.43, at full +1.58 / -33% / 1.50. Links with the other parts under 0.1.
+- But the gain sits in 2020-23, the years the rule was found on. 2024 to 2026-03: +0.84 / -25% / 0.99 alone, +0.93 / -22% / 1.02 at half, +1.03 / -26% / 0.98 at full; the crowd rule itself earned +$0.19 a day (0.35) there and lost in early 2026. Chance of a 25% drop within a year 23% -> 29% (half) or 42% (full).
+- No fourth account now. The rule's own $1,000 book runs on; look again at its review on 01-28.
