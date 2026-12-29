@@ -8028,3 +8028,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-29 audit 04:49
 - audit.py: 0 high, 1 medium (unhedged_park switches cost more than they earned; review 12-30). No error in the last 300 events; 8 of 8 tracker runs fine. No 'stops waited' warning since the pair step went into the background at 01:07.
 - Fixed from the code review of the last 24 h: late candles were fetched again in every loop (now once a minute); at 04:37 stock splits in the lab accounts. No money was lost by either.
+
+## 12-29 sizing the all in one 05:04 (05:04 written): fixed sizes stay
+- Own test (verify/mixsize.py) on trend 1 + pairs half + stock rule 1, 2020-07 to 2026-03, compared at the same yearly swing (31%). $ a day per $1,000 / worst drop / return per risk: fixed +1.05 / -42% / 1.22; sized by its own last 60 days +1.05 / -40% / 1.22 (30 days 1.15, 120 days 1.20); each part by its own swing +1.06 / -42% / 1.23; half size after a 15% loss until half of it is made good +0.98 / -39% / 1.14, and 0.54 instead of 0.90 in 2023-26.
+- Cutting size after losses costs the recovery; the parts already size themselves. The way to a smaller drop is another independent source, not a sizing rule.
