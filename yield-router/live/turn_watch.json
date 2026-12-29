@@ -1,36 +1,36 @@
 {
- "t": 1798556215,
+ "t": 1798558139,
  "market": {
   "BTC": {
-   "px": 48396.0,
-   "prev": 48521.0,
+   "px": 48055.0,
+   "prev": 48816.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.139,
+   "vs_support": 0.131,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1552.2,
-   "prev": 1539.2,
+   "px": 1540.17,
+   "prev": 1546.5,
    "funding": 10.95
   },
   "SOL": {
-   "px": 59.798,
-   "prev": 58.977,
-   "funding": 10.95,
+   "px": 59.215,
+   "prev": 59.209,
+   "funding": 5.81,
    "support": 52.214,
-   "vs_support": 0.1452,
+   "vs_support": 0.1341,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.981
+  "mvrv": 0.974
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.981 (BTC $48,396 vs realized $49,330)"
+   "MVRV 0.974 (BTC $48,055 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +5.8%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,17 +46,15 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.80 vs support $52.21 (+14.5%)"
+   "SOL $59.22 vs support $52.21 (+13.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,396.00 vs support $42,489.00 (+13.9%)"
+   "BTC $48,055.00 vs support $42,489.00 (+13.1%)"
   ]
  },
  "news": {
-  "Fed pivot": [
-   "google news: Bitcoin Can Be 'Off to the Races' in 2027 Without Fed Rate Cuts, Analyst Says"
-  ],
+  "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
    "google news: Grayscale Bitcoin Mini Trust: Crypto Winter Is For Accumulating (Rating Upgrade)"
@@ -67,46 +65,13 @@
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-   "google news: Bitcoin realized cap falls 6.6% over a month despite 25% price rebound",
-   "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows"
+   "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
+   "google news: Move Long-Term Crypto Off the Exchange \u2013 but Test Your Recovery Phrase First",
+   "google news: Bitcoin realized cap falls 6.6% over a month despite 25% price rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798262015,
-   "mvrv": 0.99,
-   "btc": 48942.0,
-   "sol": 59.7107,
-   "fund_btc": 5.32,
-   "fund_sol": -23.4,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798263023,
-   "mvrv": 0.99,
-   "btc": 48963.0,
-   "sol": 59.818,
-   "fund_btc": 3.09,
-   "fund_sol": -23.11,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798263981,
    "mvrv": 0.991,
@@ -4842,6 +4807,40 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798557209,
+   "mvrv": 0.977,
+   "btc": 48199.0,
+   "sol": 59.528,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798558139,
+   "mvrv": 0.974,
+   "btc": 48055.0,
+   "sol": 59.215,
+   "fund_btc": 10.95,
+   "fund_sol": 5.81,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]

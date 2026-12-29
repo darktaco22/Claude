@@ -8152,3 +8152,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Same 29 days (verify/feedsize.py), at most $500 tied up, real sizes. From 80 trades: $20 an event +12.1 a day (worst day -9), $40 +17.5 (-25), $60 +20.3 (-45), $100 +22.4 (-82); $40 with a quarter of each sale +15.4, one cent dearer +13.6. From 40 trades $20 +15.4 (-29), 40 to 80 only +7.5, under 40 -1.5. Taken: 80 trades, $40.
 - On steps like these paying the offer did as well as waiting (+4.97% against +5.01%), so the bids' place in the queue matters little there. That is what makes this version sturdier than 'patient' and 'all prices'.
 - Why it may still fail: 29 days, favourites lose together on odd weather days, only about 5 to 12 such events a day, and the number of busy steps is falling (2026-09 to 12: 64 events on about a third of the days).
+
+## 12-29 busy temperature steps, the 11 days kept back 15:31 (15:31 written): passed; recent months still thin
+- Frozen rule (80 trades or more before 12:00, one tick over the best bid, real sizes): +5.33% a trade (t 4.6, 147 events), last in line +5.71% (t 4.2), one cent dearer +3.49%; $40 an event about +16 a day per $1,000 (error 5.5), worst day -29. Pass mark (+1.5%, last in line above zero) met.
+- What did NOT repeat: the gap to quiet steps. Under 40 trades made +2.0% on the new days (-1.3% before), 40 to 80 -0.7% (+2.4% before). So 'busy steps pay' stands, 'quiet steps lose' does not.
+- All 40 days: +5.08% (t 8.2, 513 events), paying the offer +4.90% (t 7.2), last in line +4.82% (t 5.4), without the best three days +4.96%; won 96.1% at an average price of 92c; nearly all on the No side. By month always above zero (2.4 to 11.5%), December +3.05% and only +0.65% at the offer.
+- Since 2026-09: 13 days, 89 events, +5.49% (t 2.7). Too few to say the edge is still whole: 40 more days from 2026-09-01 on are being downloaded (verify/feedget2.py). Mark for keeping the $40: above +1.5% on those days.
