@@ -98,7 +98,7 @@ SCENES[3] = [
      ('c21', 'PEPE', "Bonk!", .15),
      ('c22', 'BONK', "I'm just asking which thirty! If it's legs, he's in bed anyway!", .15),
      ('c23', 'PEPE', "Nobody is taking any of the kid!", .25),
-     ('c24', 'COOK', "I understand. It's a family. We can bill the family. How many are there?", .9),
+     ('c24', 'COOK', "I understand. It's a family. We can invoice the family. How many are there?", .9),
      ('c25', 'BONK', "Three.", .5),
      ('c26', 'COOK', "Then we'd just take one.", .7),
      ('c27', 'PEPE', "One's thirty-three percent!", .8),
