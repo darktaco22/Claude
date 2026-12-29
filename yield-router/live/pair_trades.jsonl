@@ -24,3 +24,4 @@
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": -1, "opened": 1798555500, "hours": 0.5, "bp": 188.9}
 {"book": "auto pairs, random twin", "pair": "SP500/KORU", "side": 1, "opened": 1798510500, "hours": 13.25, "bp": 122.6}
 {"book": "auto pairs, random twin", "pair": "SMSN/NBIS", "side": 1, "opened": 1798555500, "hours": 1.0, "bp": 142.6}
+{"book": "auto pairs, random twin", "pair": "DRAM/CRCL", "side": 1, "opened": 1798556400, "hours": 1.5, "bp": 137.1}
