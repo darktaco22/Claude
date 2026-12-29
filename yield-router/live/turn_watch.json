@@ -1,58 +1,71 @@
 {
- "t": 1798580158,
+ "t": 1798582125,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 48101.0,
+   "prev": 48672.0,
+   "funding": 10.95
+  },
+  "ETH": {
+   "px": 1538.69,
+   "prev": 1558.8,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 59.333,
+   "prev": 59.313,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1363,
+   "next": 52.214
+  },
   "fng": 12,
   "realized": 49330,
-  "realized_date": "2026-12-28"
+  "realized_date": "2026-12-28",
+  "mvrv": 0.975
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.975 (BTC $48,101 vs realized $49,330)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $59.33 vs support $52.21 (+13.6%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [],
-  "Dip buying": [],
-  "Short squeeze / relief": [
-   "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows"
+  "Dip buying": [
+   "google news: Where to Buy Bitcoin \u2013 Pick an Exchange or ETF, and Skip Bitcoin ATMs",
+   "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
   ],
-  "Bottom talk": []
+  "Short squeeze / relief": [
+   "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery",
+   "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
+   "google news: Bitcoin could reclaim 200-week SMA in 2027 as K33 predicts recovery",
+   "google news: Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows"
+  ],
+  "Bottom talk": [
+   "google news: FT Vest Bitcoin Strategy Floor15 - October Getting Very Oversold"
+  ]
  },
  "history": [
-  {
-   "t": 1798284926,
-   "mvrv": 0.996,
-   "btc": 49230.0,
-   "sol": 59.926,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 2
-   }
-  },
-  {
-   "t": 1798285832,
-   "mvrv": 0.996,
-   "btc": 49263.8,
-   "sol": 59.9907,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1
-   }
-  },
   {
    "t": 1798286792,
    "mvrv": null,
@@ -4802,6 +4815,40 @@
    "on": [],
    "news": {
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798581160,
+   "mvrv": 0.974,
+   "btc": 48045.0,
+   "sol": 59.209,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798582125,
+   "mvrv": 0.975,
+   "btc": 48101.0,
+   "sol": 59.333,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Dip buying": 2,
+    "Short squeeze / relief": 5,
+    "Bottom talk": 1
    }
   }
  ]
