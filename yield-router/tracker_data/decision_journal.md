@@ -1,4 +1,4 @@
-# Decision journal (updated 12-29 16:58 UTC)
+# Decision journal (updated 12-29 17:15 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -7,12 +7,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | Book | $ today |
 |---|---|
 | experiment trend_lp | +4.13 |
-| operator (all) | +1.27 |
+| operator (all) | +1.48 |
+| experiment fast_switch | +0.10 |
 | carry book | +0.09 |
-| experiment fast_switch | +0.09 |
 | experiment spread3 | +0.09 |
-| operator attention (5 min) | -0.92 |
-| experiment unhedged_multi | -0.99 |
+| experiment unhedged_multi | -0.98 |
+| operator attention (5 min) | -1.45 |
 | experiment unhedged | -1.57 |
 | experiment unhedged_park | -2.38 |
 
@@ -29,22 +29,22 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +17.41  operator trades: zone short SOL
-- -0.67  operator attention (5 min): SOL-HYPE for 8.8h, fees so far +0.39
+- +17.61  operator trades: zone short SOL
+- -1.20  operator attention (5 min): SOL-HYPE for 9.1h, fees so far +0.40
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 22 | +191.33 | +8.70 | 15/22 | -22.69 |
+| experiment unhedged_multi | 22 | +191.34 | +8.70 | 15/22 | -22.69 |
 | experiment unhedged | 28 | +214.60 | +7.66 | 16/28 | -53.91 |
 | experiment trend_lp | 28 | +184.93 | +6.60 | 17/28 | -36.37 |
-| experiment fast_switch | 28 | +121.22 | +4.33 | 19/28 | -12.92 |
+| experiment fast_switch | 28 | +121.23 | +4.33 | 19/28 | -12.92 |
 | carry book | 28 | +80.11 | +2.86 | 20/28 | -11.16 |
 | experiment spread3 | 28 | +56.86 | +2.03 | 22/28 | -7.89 |
 | experiment unhedged_park | 28 | -15.95 | -0.57 | 12/28 | -49.29 |
-| operator (all) | 28 | -83.50 | -2.98 | 15/28 | -39.27 |
-| operator attention (5 min) | 26 | -106.82 | -4.11 | 12/26 | -45.03 |
+| operator (all) | 28 | -83.29 | -2.97 | 15/28 | -39.27 |
+| operator attention (5 min) | 26 | -107.35 | -4.13 | 12/26 | -45.03 |
 | fast farm (5 min) | 25 | -195.46 | -7.82 | 8/25 | -72.90 |
 | short-term (closed trades) | 22 | -241.86 | -10.99 | 10/22 | -136.29 |
 
@@ -155,7 +155,7 @@ Return by time held: 2-8h 131x avg -0.24%, <2h 77x avg -0.29%, >8h 212x avg +0.6
 | Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
 |---|---|---|---|---|---|---|---|
 | NIO (SOL falling) | 33 | 58% | +71.82 | learning | 5 | +22.4% | 100% |
-| AI / tech | 48 | 42% | +45.60 | learning | 476 | -6.2% | 37% |
+| AI / tech | 48 | 42% | +45.60 | learning | 477 | -6.2% | 37% |
 | games / film / music | 3 | 67% | +1.85 | learning | 33 | -11.5% | 24% |
 | animals | 1 | 0% | -2.67 | learning | 5 | +8.3% | 60% |
 | no topic | 9 | 33% | -25.50 | avoid | 537 | -4.8% | 34% |
