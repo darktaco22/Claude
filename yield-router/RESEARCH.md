@@ -7987,3 +7987,4 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Runner book: news coins off (45 buys, -$164; all 18 stops filled past the limit).
 - Reviews due today: Cuba, fruit-fly, boycott and Bonkit groups kept, Genesis group dropped; $1,000 resize and credit cut closed.
 - Real accounts at midnight: long-term $985.06, short-term $945.56, test account $1,028.37 at the last mark.
+- Replay of 7 of the day's runners (01:31), $50 each: with the trend rule +$40.68 (5 bought, 4 won; NIFE and Max not linked in time), without it +$63.26 (7 bought, 6 won). These coins were picked because they ran, so this shows speed and linking, not profit: all logged signals together still average -8.6%. No change.
