@@ -1,25 +1,25 @@
 {
- "t": 1798542998,
+ "t": 1798545834,
  "market": {
   "BTC": {
-   "px": 48236.0,
-   "prev": 48335.0,
-   "funding": 1.63,
+   "px": 48227.0,
+   "prev": 48128.0,
+   "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1353,
+   "vs_support": 0.135,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1546.4,
-   "prev": 1538.5,
-   "funding": 5.82
+   "px": 1547.0,
+   "prev": 1528.0,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 59.4,
-   "prev": 58.809,
-   "funding": 6.17,
+   "px": 59.435,
+   "prev": 58.511,
+   "funding": 8.45,
    "support": 52.214,
-   "vs_support": 0.1376,
+   "vs_support": 0.1383,
    "next": 52.214
   },
   "fng": 12,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.978 (BTC $48,236 vs realized $49,330)"
+   "MVRV 0.978 (BTC $48,227 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +1.6%/yr"
+   "BTC funding +10.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.2%/yr"
+   "SOL funding +8.4%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.40 vs support $52.21 (+13.8%)"
+   "SOL $59.44 vs support $52.21 (+13.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,236.00 vs support $42,489.00 (+13.5%)"
+   "BTC $48,227.00 vs support $42,489.00 (+13.5%)"
   ]
  },
  "news": {
@@ -67,52 +67,11 @@
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: Why is Bitcoin price recovering today after falling below $48K?",
    "google news: Bitcoin rebounds above $49,000 after selloff but struggles to hold $50,000",
-   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone",
-   "google news: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-   "google news: Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags"
+   "google news: Bitcoin ETFs draw $449.3m in three days as Fidelity recovers $10b milestone"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798248698,
-   "mvrv": 1.012,
-   "btc": 50018.0,
-   "sol": 61.509,
-   "fund_btc": 3.46,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798249642,
-   "mvrv": 1.011,
-   "btc": 49996.0,
-   "sol": 61.461,
-   "fund_btc": 2.32,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798250620,
-   "mvrv": 1.011,
-   "btc": 49982.0,
-   "sol": 61.307,
-   "fund_btc": -2.58,
-   "fund_sol": 10.95,
-   "fng": 15,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798251572,
    "mvrv": 1.011,
@@ -4809,6 +4768,57 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798543900,
+   "mvrv": 0.979,
+   "btc": 48309.0,
+   "sol": 59.472,
+   "fund_btc": 4.2,
+   "fund_sol": 6.87,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798544860,
+   "mvrv": 0.981,
+   "btc": 48384.0,
+   "sol": 59.666,
+   "fund_btc": 7.87,
+   "fund_sol": 6.56,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798545834,
+   "mvrv": 0.978,
+   "btc": 48227.0,
+   "sol": 59.435,
+   "fund_btc": 10.95,
+   "fund_sol": 8.45,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
