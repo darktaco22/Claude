@@ -55,6 +55,11 @@ def fill(asks, usd, rate):
     return n, cost, gross / n if n else 0.0
 
 
+def room(B, now):
+    """(money in markets still running, free cash). 12-29: yesterday's markets end at 12:00 too but pay out hours later; counted as tied up they would have blocked every second day."""
+    return sum(p['cost'] for p in B['pos'] if p['end'] > now), CAP + B['real'] - sum(p['cost'] for p in B['pos'])
+
+
 def enter(B, now):
     end = now // 86400 * 86400 + 86400 + 43200; O = offers(end); bk = {}
     for i in range(0, len(O), 80):
@@ -63,15 +68,15 @@ def enter(B, now):
     for o in O:
         a = bk.get(o[6]) or []
         if a and LO - 1e-9 <= a[0][0] <= HI + 1e-9: S.setdefault(o[0], []).append((o, a))
-    ev = sorted(S); random.Random(now // 86400).shuffle(ev); tied = sum(p['cost'] for p in B['pos']); n = 0
+    ev = sorted(S); random.Random(now // 86400).shuffle(ev); tied, free = room(B, now); n = 0
     for e in ev:
         for book, usd in (('all', 20.0), ('pos', STAKE * B['val'])):
-            if book == 'pos' and tied + usd > TIED * B['val']: continue
+            if book == 'pos' and (tied + usd > TIED * B['val'] or usd > free): continue
             for o, a in S[e]:
                 sh, cost, avg = fill(a, usd / len(S[e]), o[7])
                 if cost < 1: continue
                 B[book].append(dict(ev=e, m=o[2], q=o[3], side=o[4], last=o[5], offer=a[0][0], paid=round(avg, 4), gap=o[8], sh=round(sh, 4), cost=round(cost, 4), t=now, end=end, now=round(cost, 4)))
-                if book == 'pos': tied += cost
+                if book == 'pos': tied += cost; free -= cost
             n += book == 'pos'
     B['last_day'] = now // 86400; return f'[{NAME}] {len(ev)} events with an offer at 85-97c, {n} bought at the offer, ${tied:,.0f} tied up'
 

@@ -265,7 +265,7 @@
 ],
 "CRML": [
 "critical metals",
-1798483090
+1798556806
 ],
 "CRWD": [
 "crowdstrike",
@@ -373,7 +373,7 @@
 ],
 "GEMI": [
 "gemini space station",
-0
+1798557104
 ],
 "GEV": [
 "ge vernova",
@@ -417,7 +417,7 @@
 ],
 "GPRO": [
 "gopro",
-1798553433
+1798554491
 ],
 "GPUS": [
 "hyperscale data",
@@ -807,6 +807,10 @@
 "rtx",
 0
 ],
+"S": [
+"sentinelone",
+0
+],
 "SA": [
 "seabridge gold",
 0
@@ -1049,7 +1053,7 @@
 ],
 "XRX": [
 "xerox",
-1798553433
+1798554491
 ],
 "YOU": [
 "clear secure",

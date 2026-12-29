@@ -10,3 +10,6 @@
 {"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": -1, "opened": 1798503300, "hours": 12.25, "bp": 163.0}
 {"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798499700, "hours": 14.5, "bp": 65.5}
 {"book": "asia pairs", "pair": "GIGADEV/MU", "side": 1, "opened": 1798531200, "hours": 6.0, "bp": 212.6}
+{"book": "auto pairs, random twin", "pair": "SKHX/CRCL", "side": -1, "opened": 1798499700, "hours": 15.5, "bp": 51.6}
+{"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": -1, "opened": 1798506000, "hours": 14.0, "bp": 64.7}
+{"book": "auto pairs, random twin", "pair": "TSM/ORCL", "side": 1, "opened": 1798554600, "hours": 0.5, "bp": 83.8}

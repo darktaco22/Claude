@@ -95,9 +95,9 @@ def short_term():
             ex_ = str(x.get('example') or '')
             if ex_.isascii() or ex_ == TL4_.fold(ex_): continue
             fw_ = set(re.findall(r'[a-z0-9]+', TL4_.fold(ex_).lower()))
-            # 12-24 06:35: only a word that really ends or starts at an accented letter ('polymarket', not in a text naming 'Doumbé', is no cut)
+            # 12-29: the topic is folded too ('raúl castro' whole is no cut). 12-24 06:35: only a word that really ends or starts at an accented letter ('polymarket', not in a text naming 'Doumbé', is no cut)
             if any(w not in fw_ and re.search(rf'[^\W\d_a-z]{w}|{w}[^\W\d_a-z]', ex_.lower())
-                   for w in re.findall(r'[a-z0-9]+', str(x.get('topic') or '').lower())): cut_.append(x.get('topic'))
+                   for w in re.findall(r'[a-z0-9]+', TL4_.fold(str(x.get('topic') or '')).lower())): cut_.append(x.get('topic'))
         if cut_: flag('MED', 'short', f"topics cut at an accented letter (stems match the wrong coins): {', '.join(map(str, cut_[:5]))}")
     except Exception: pass
     if str(S.get('market') or '').startswith('market check failed') and NOW - S.get('last_scan', 0) < 3600:
@@ -329,6 +329,8 @@ def long_term():
         if os.path.exists(p_): PB['temperature markets, patient'] = json.load(open(p_))
         p_ = os.path.join(HERE, 'live', 'weather_all.json')
         if os.path.exists(p_): PB['temperature markets, all prices'] = json.load(open(p_))
+        p_ = os.path.join(HERE, 'live', 'weather_busy.json')
+        if os.path.exists(p_): PB['temperature markets, busy'] = json.load(open(p_))
         for k, B in PB.items():
             if NOW - (B.get('last_t') or 0) > 2.5 * 3600: flag('MED', k, f"last hourly step {(NOW - (B.get('last_t') or 0)) / 3600:.1f}h ago")
             if B.get('stopped'): flag('MED', k, 'stopped at its loss limit')

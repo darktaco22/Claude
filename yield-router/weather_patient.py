@@ -6,10 +6,13 @@ joins the best bid and counts only trades below its price. Found after a look at
 
 'temperature markets, all prices' (12-29): the same waiting bid on ANY step and side at 5 to 95c, as long as the bid stays 2c under the corrected price 1/(1+exp(-(0.068+1.097*logit(last)))), fitted on
 events before 2026-08 (own check verify/wxcal2.py after a lead of bots/wxcast). After 2026-08, 5,975 events: +4.37% a trade (t 3.5), last 60 days +6.26% (t 3.8), one cent worse +1.57% / +1.34%; without the
-correction +0.19%. $5 a step, up to 4 random steps an event. When the first seller comes while the best bid stands over the limit, the step is dropped, as in the test. Same judgement."""
+correction +0.19%. $5 a step, up to 4 random steps an event. When the first seller comes while the best bid stands over the limit, the step is dropped, as in the test. Same judgement.
+
+'temperature markets, busy' (12-29): the patient rule only on steps with at least 80 trades before 12:00 UTC, $40 an event. Complete trades with sizes on days drawn at random since 2026-04 (verify/feedtest.py,
+feedsize.py; first 29 days): +5.0% a trade (t 6.9), one cent dearer +3.9%, last in line +4.5%; 40 to 80 trades +2.4%, under 40 -1.3%. Trades are counted in the same public feed as in the test."""
 import json, math, os, random, threading, time
 import weather_book as W
-BOOKS = {'temperature markets, patient': 'weather_patient', 'temperature markets, all prices': 'weather_all'}; FIRST, SECOND = BOOKS
+BOOKS = {'temperature markets, patient': 'weather_patient', 'temperature markets, all prices': 'weather_all', 'temperature markets, busy': 'weather_busy'}; FIRST, SECOND, THIRD = BOOKS; BUSY, USD = 80, {FIRST: 20.0, THIRD: 40.0}
 D = 'https://data-api.polymarket.com/v2/trades'; LOW, HOURS, POLL = 0.80, 12, 300; A, S_, EDGE, STEP = 0.068, 1.097, 0.02, 5.0; _T = {k: dict(th=None, notes=[], tried=0) for k in BOOKS}
 
 
@@ -44,15 +47,26 @@ def signals(end, name, seed):
                 for i, q in enumerate((float(last), 1 - float(last))):
                     if W.LO - 1e-9 <= q <= W.HI + 1e-9: out.setdefault(e['id'], []).append(dict(ev=e['id'], m=m['id'], c=m['conditionId'], q=m['question'], side=('Yes', 'No')[i], tok=tok[i], oth=tok[1 - i], last=round(q, 4)))
         if len(E) < 100: break
+    if name == THIRD: return busy(out)
     return out if name == FIRST else {e: random.Random(f'{seed}{e}').sample(v, min(4, len(v))) for e, v in out.items()}
 
 
+def busy(S):
+    """Only steps with at least BUSY trades so far. Counts come 20 steps a call; where the newest 500 trades do not settle it, the undecided ones are asked again in smaller groups."""
+    n, Q = {}, sorted({b['c'] for v in S.values() for b in v}); Q = [Q[i:i + 20] for i in range(0, len(Q), 20)]
+    while Q:
+        g = Q.pop(); r = W.get(f"{D}?condition={','.join(g)}&limit=500"); d = r.get('data') or []; k = {c: sum(x['condition_id'] == c for x in d) for c in g}
+        full = not (r.get('pagination') or {}).get('next_cursor') or len(d) < 500; n.update({c: v for c, v in k.items() if full or v >= BUSY or len(g) == 1}); g = [c for c in g if c not in n]
+        if g: h = max(1, len(g) // 3); Q += [g[i:i + h] for i in range(0, len(g), h)]
+    return {e: k for e, v in S.items() if (k := [dict(b, n=n[b['c']]) for b in v if n[b['c']] >= BUSY])}
+
+
 def enter(name, B, now):
-    """Bids for every signal at $20 an event ('all'); the account takes events in random order while the bids and open positions stay under half of it."""
-    end = now // 86400 * 86400 + 86400 + 43200; S = signals(end, name, now // 86400); ev = sorted(S); random.Random(now // 86400).shuffle(ev); tied = sum(p['cost'] for p in B['pos']); k = W.STAKE * B['val']; n = 0
+    """Bids for every signal at $20 ($40 in 'busy') an event ('all'); the account takes events in random order while the bids and open positions stay under half of it."""
+    end = now // 86400 * 86400 + 86400 + 43200; S = signals(end, name, now // 86400); ev = sorted(S); random.Random(now // 86400).shuffle(ev); tied, free = W.room(B, now); k = USD.get(name, 20.0) / W.CAP * B['val']; n = 0
     for e in ev:
-        acct = tied + k <= W.TIED * B['val']; tied += k * acct; n += acct
-        for b in S[e]: u = 20.0 / len(S[e]) if name == FIRST else STEP; B['bids'].append(dict(b, usd=u, left=u, acct=acct, px=None, join=False, t=now, end=end))
+        acct = tied + k <= W.TIED * B['val'] and k <= free; tied += k * acct; free -= k * acct; n += acct
+        for b in S[e]: u = USD[name] / len(S[e]) if name in USD else STEP; B['bids'].append(dict(b, usd=u, left=u, acct=acct, px=None, join=False, t=now, end=end))
     B['last_day'] = now // 86400; return f"[{name}] bids for {len(ev)} events ({n} in the account), {len(B['bids'])} steps"
 
 
@@ -135,4 +149,4 @@ def lines(name=FIRST):
     if not B: return ['Not started yet.']
     m, t, n = W.stat(B['sum']); d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
     return [f"**${B['val']:,.2f}** from $1,000 ({B['val'] - W.CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}), {len(B['bids'])} bids standing. "
-            f"All signals: {n} events settled, {m:+.2f}% a trade, t {t:.1f}. " + ('Same steps as above, bought with a waiting bid instead of the offer.' if name == FIRST else 'Any step and side at 5 to 95c, bid at least 2c under the corrected last price.')]
+            f"All signals: {n} events settled, {m:+.2f}% a trade, t {t:.1f}. " + ('Same steps as above, bought with a waiting bid instead of the offer.' if name == FIRST else f'Like patient, but only steps with {BUSY} trades or more before 12:00 UTC, $40 an event.' if name == THIRD else 'Any step and side at 5 to 95c, bid at least 2c under the corrected last price.')]
