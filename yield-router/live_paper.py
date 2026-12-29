@@ -1009,16 +1009,7 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # the NAME / symbol only (the part before the first ';' of the profile), not site text ('a classic arcade game'); Ethereum Classic out.
                 'Classic relaunch wave': (re.compile(r'^[^;]*(?<!ethereum )\bclassic\b', re.I),
                  "Old coin names relaunched as '<name> Classic' after Solana Classic ran (Pepe Classic, dogwifhat classic, Pump Classic, Bitcoin Classic)"),
-                # cycle 12-23 09:33: Solana Genesis (solanagenesis.io: 'explore Solana token ecosystems and simulate community launches', by
-                # @noahbrenowitz, an NVIDIA research scientist, 'seeing what emerged around Solana Classic') grew its own coins: SOLG 'Solana
-                # Genesis' +302% (02:04), Genesis Dog +186% (03:08), Genesis Cat +209% (04:10, 10.6k-view launch post), all three missed. In 3,756
-                # missed runners since 12-02 these are the only names with 'genesis'; bare 'genesis' counts on the NAME only (before the first ';'),
-                # not site text ('genesis block').
-                # review 12-26 01:29: + launchpads that copy Solana's own start ('500M at genesis', 'launch your coin like Solana was launched'):
-                # SOLG +234% (18:19) and Genesis +574% (21:49), both missed. Of 941 profiles only these two match the new words.
-                'Solana Genesis wave': (re.compile(r'solana[\s-]*genesis|solanagenesis|@noahbrenowitz\b|^[^;]*\bgenesis\b|\b\d+m\s+at\s+genesis\b|'
-                                                   r'\blaunch(?:es|ed)?\s+(?:(?:your|a)\s+coin\s+)?(?:like|the\s+way)\s+(?:how\s+)?(?:og\s+)?sol(?:ana)?\b', re.I),
-                 'Coins of Solana Genesis, the token-ecosystem launchpad that grew out of Solana Classic (SOLG, Genesis Dog, Genesis Cat)'),
+                # 'Solana Genesis wave' (12-23) dropped at the 12-29 review: no member linked and none ran since 12-26 00:37.
                 # cycle 12-24 21:33: 'make a game with AI, launch its coin': streamers such as xQc make Roblox games with Claude (launch posts of
                 # xQc and vibe). Imagine Game Studio +289% to $806k, Playmint +18,904% to $790k, Loadout ('The Launchpad for Games') +453% to $5.3M,
                 # OOPS +4,681%, Afterparty +112%, Arcadia (built on Imagine) +642%, all missed. Of 1,007 cached profiles 11 match, all members;

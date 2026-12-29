@@ -101,7 +101,7 @@
   "min_attention": 2,
   "feed_every_days": 7,
   "min_hot": 4,
-  "narrative_slots": 5,
+  "narrative_slots": 0,
   "narrative_usd": 50,
   "narrative_stop": -0.25,
   "narrative_max_hours": 24,
@@ -117,7 +117,8 @@
   },
   "_narrative_rules": "Per-segment exit rules for the narrative sleeve, set only by evidence: 'python3 shadow.py segments' marks a rule QUALIFIES when a segment (market-cap tier or news strength) has >= 20 finished shadow signals and the rule beats the live rule in both halves. Keys: 'cap:micro (<$100k)', 'cap:small ($100k-1M)', 'cap:mid ($1-10M)', 'cap:large (>$10M)', 'news:revival (no news)', 'news:viral X post', 'news:news (score < 14)', 'news:strong news (score >= 14)'. Values: shadow.VARIANTS names. Empty = live rule everywhere.",
   "feed": false,
-  "_feed": "owner 12-22: the runner book no longer feeds its banked profit into the long-term books (keeps them at $1,000); its profit stays banked in the runner book."
+  "_feed": "owner 12-22: the runner book no longer feeds its banked profit into the long-term books (keeps them at $1,000); its profit stays banked in the runner book.",
+  "_narrative_off": "12-29 review: no more news-coin buys in the hourly runner book. 45 buys since 11-30, -$164, every one of 18 stops filled below its -25% (up to -97%) because it looks once an hour. The live trader follows the same coins with 30 s stops. Its hot-market part (organic flow) stays."
  },
  "_community": "Strong-community coins (owner: they lead in bull runs): accumulated like SOL. Support levels arm the buy, attention returning fires it (traction_gate); the reserve also buys in thirds as reversal stages fire. narrative_screen.py adds a coin that passes the screen 3 days running (max 5 community books).",
  "_coins_removed_12_01": {

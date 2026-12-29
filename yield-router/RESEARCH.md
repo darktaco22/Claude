@@ -7980,3 +7980,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The worst drop ran from 2008-07 to 2009-09 (losers bounce hardest after a crash) and was made good only in 2014. The size rule softens it from -32% to -28% over the worst three months, no more.
 - Weak point: no company that disappeared before 2014 is in the file (43% of the S&P 500 members of 1996, 84% of 2008). Over the same 15 months of 2016-18 this file gives -0.17 and our newer one +0.80 although they move together (0.92): a few names decide a year.
 - So it earns its place as a paper account, nothing more. For an all in one: a third of the trend book's risk at most.
+
+## 12-29 daily review 01:29 (01:29 written)
+- What worked: see live/what_worked.md. 22 of 22 tracker runs since 01:00 on 12-28 succeeded; no error line in the trader's output.
+- Trend finder: 108 runners missed on 12-28, 32 more since 21:34; no shared theme among the 32 (YE, SUCHIR, GOAT and NIFE each twice). False-link test on 40 traded coins: 14 linked, 1 wrong (BOT, the RoboStrategy stock token, to 'saylor'); harmless, stock tokens are never bought (STOCK_WORDS).
+- Runner book: news coins off (45 buys, -$164; all 18 stops filled past the limit).
+- Reviews due today: Cuba, fruit-fly, boycott and Bonkit groups kept, Genesis group dropped; $1,000 resize and credit cut closed.
+- Real accounts at midnight: long-term $985.06, short-term $945.56, test account $1,028.37 at the last mark.

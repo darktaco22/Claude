@@ -316,3 +316,12 @@ consistently bring in money." A decision kind earns more money only after severa
 - Books: trend_lp +$7.23, runner book +$6.87, unhedged_multi +$3.05, operator +$2.52, multi farm 5m +$2.29, bad-news shorts +$2.14, short-term +$2.04 (NIO, open at midnight), unhedged +$1.32, trend book +$1.14, hedged books +$0.12 each (lending); down: coin books -$5.97, SOL allocator -$2.54, unhedged_park -$1.07.
 - Consistency, 26 days: spread3 20/26 up, carry book 18/26, fast_switch 17/26, unhedged_multi 14/20, unhedged / trend_lp 16/26; losing: operator 14/26, unhedged_park 12/26, short-term 9/21, fast farm 8/24. Days before 12-23 15:00 are overstated.
 - Lesson: the day profit lock closed the farms' pools before 14:00 with small gains kept, but only after the open ZEC pools had lost 4 to 8 times their fees. Size matters for NIO: the same trade made +1.2% at $47 and -1.8% at $517. No kind gets more money.
+
+
+## 2026-12-28 (daily review 12-29, written 01:29)
+- Best closed: short-term NIO +$6.29 (6.5h, sold when SOL was back at its 4h high) and NIO +$0.56 (12h); the test account's same NIO trade +$9.85. Open: operator's SOL short +$17, unhedged_multi's PUMP pool +$6 and ZEC pool +$3.
+- Worst closed: cbBTC-SOL pool in three farms: unhedged -$20.18, trend_lp -$19.60, unhedged_park -$16.15 (17h, fees $2.40, $2.33, $1.92). Runner book: 486 -$15.41, Hedwig -$15.29, SOLC -$14.25, IMAGINE -$13.32.
+- Books: attention LP ZEC +$13.45, multi farm 5m +$8.56, unhedged_multi +$6.59, trend book +$6.38, long-term coin books +$4.85, short-term +$3.16, SOL allocator +$2.39, bad-news shorts +$0.81; down: runner book -$67.15, attention LP ANT -$11.84, unhedged -$9.75, trend_lp -$9.47, unhedged_park -$7.80, operator -$1.10.
+- Lab books by midnight, most of them on their first or second day: random pairs +$27, trend double size +$29, cloud pairs +$11, against the crowd +$8, all in one +$5; auto pairs -$5, funding income -$4, JLP hedged -$3.
+- Consistency through 12-28: spread3 21/27 up, carry book 19/27, fast_switch 18/27, unhedged_multi 15/21, unhedged / trend_lp 16/27; losing: operator 14/27, unhedged_park 12/27, short-term 10/22. Days before 12-23 15:00 are overstated.
+- Lesson: a pool of two big coins (cbBTC-SOL) lost 8 times its fees when both fell 2%; spreading over several pools (multi farm, unhedged_multi) was up on the same day. Books that look once an hour cannot hold a small-coin stop: the runner book's news coins are off.

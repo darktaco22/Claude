@@ -1,5 +1,5 @@
 {
- "updated": 1798421086,
+ "updated": 1798507482,
  "buckets": {
   "spike|story": {
    "n": 43,
@@ -29,30 +29,30 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 64,
-   "avg": 0.0016,
+   "n": 66,
+   "avg": 0.0014,
    "won": 0.5,
    "pools": 14,
-   "days": 22,
-   "usd": 72.88,
+   "days": 23,
+   "usd": 68.28,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 49,
-   "avg": -0.0012,
-   "won": 0.33,
+   "n": 52,
+   "avg": -0.0021,
+   "won": 0.31,
    "pools": 14,
-   "days": 17,
-   "usd": -104.47,
+   "days": 18,
+   "usd": -160.4,
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 61,
-   "avg": 0.0011,
+   "n": 62,
+   "avg": 0.001,
    "won": 0.39,
    "pools": 18,
-   "days": 21,
-   "usd": 122.48,
+   "days": 22,
+   "usd": 118.95,
    "verdict": "learning"
   }
  },
@@ -83,8 +83,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 40,
-    "avg": -0.0066
+    "n": 41,
+    "avg": -0.0067
    },
    "LP + SOL short": {
     "n": 1,
@@ -95,8 +95,8 @@
   },
   "MU": {
    "LP (unhedged)": {
-    "n": 13,
-    "avg": -0.0098
+    "n": 14,
+    "avg": -0.0088
    },
    "ready": false,
    "best": null
@@ -123,12 +123,24 @@
   },
   "HYPE": {
    "LP (unhedged)": {
-    "n": 19,
-    "avg": 0.0004
+    "n": 20,
+    "avg": 0.0001
    },
    "LP + SOL short": {
     "n": 1,
     "avg": -0.0056
+   },
+   "ready": false,
+   "best": null
+  },
+  "cbBTC": {
+   "LP (unhedged)": {
+    "n": 9,
+    "avg": -0.0038
+   },
+   "LP + SOL short": {
+    "n": 2,
+    "avg": 0.0015
    },
    "ready": false,
    "best": null
@@ -161,18 +173,6 @@
    "LP (unhedged)": {
     "n": 12,
     "avg": 0.0031
-   },
-   "ready": false,
-   "best": null
-  },
-  "cbBTC": {
-   "LP (unhedged)": {
-    "n": 6,
-    "avg": 0.0025
-   },
-   "LP + SOL short": {
-    "n": 2,
-    "avg": 0.0015
    },
    "ready": false,
    "best": null
@@ -212,17 +212,17 @@
  },
  "holds": {
   "<2h": {
-   "n": 76,
-   "avg": -0.0028
+   "n": 77,
+   "avg": -0.0029
   },
   "2-8h": {
-   "n": 130,
+   "n": 131,
    "avg": -0.0024
   },
   ">8h": {
-   "n": 200,
-   "avg": 0.0066
+   "n": 204,
+   "avg": 0.0062
   }
  },
- "decisions": 406
+ "decisions": 412
 }
