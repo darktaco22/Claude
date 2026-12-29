@@ -8099,3 +8099,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The stop earns nothing by itself: it only helps when there is no edge. Chance to end under $600: never stop 2% / 7% / 18%, with the live rule 0% / 1% / 2%. That is why the second stop stays final.
 - Against it: the one real order of days (2020-07 to 2026-03, planned profits) gave $2,619 with the live rule against $3,216 for staying out. One path, two stops; noted for the review 02-26.
 - Token unlocks (queue 61): dropped before a test. The one complete schedule with history (DefiLlama) is sold through its paid API, and Google News headlines name only a handful of unlocks a month, too few and picked by size of the story.
+
+## 12-29 prediction markets (bot predmkt, queue 58) 11:19 (11:19 written): no; one lead goes to a paper account
+- Four frozen rules on Polymarket and Kalshi with real fees and bought at the offer; 28 variants. Newer period (from 2025-07), % a trade: favourites 85-97c -0.99 (Kalshi) / +0.14 (Polymarket); No on long shots -0.43 / +0.51; coin ladders against a fair value -42.5 / +8.7 (t 0.7, worst drop 50%). None passed on the older data either. Last prices do lean 0.5 to 2.5 cents, but the offer and the fee take it.
+- The same question on both sites: 78 games in 7 live rounds, none under $1. On old tapes 3.4% of the hours, about $0.13 a find.
+- Lead: temperature steps at 85-97c one day before the end. Own check from the raw rows: +0.80% (t 3.2) at the first offer, +0.07% at the dearest fill of that hour, -0.31% at one cent more, -1.27% at two. Months since 2026-04: 8 of 9 up at the first offer, 6 of 9 at the dearest. Before 2026-02 nearly every month lost (few events). Kalshi -0.08% on 2,479 events.
+- Warning seen today: live offers stand 2.1 cents above the last trade on average, old fills only 0.4. In the old data the wide ones did not earn less (+1.28% at 2 to 3 cents), so this decides nothing yet.
+- Live as 'temperature markets' from 12:00 UTC today. The site sends pages over 50 events compressed only (406 gzip_required otherwise). Report: bots/predmkt/REPORT.md.
