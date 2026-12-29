@@ -992,13 +992,13 @@ def corridor(door=0, party=0):
     return j
 
 
-def placards(j, xs, y, k, pose, z):
+def placards(j, xs, y, k, pose, z, stick=2.2):
     W = ("DON'T LOOK|AT BRAYDEN", 'EYES OFF|OUR BOY', 'HE IS BOTH', 'HONK IF|YOU CAN SEE', 'LOOKING|IS MURDER', 'BLINK FOR|BRAYDEN', "I CAN'T SEE|THIS SIGN", 'FREE|BRAYDEN')
     for i, x in enumerate(xs):
         s = W[(i * 3 + 1 + int(abs(y) * 3)) % len(W)]
         q = joint(None, (x, y + .16 * ((i + pose) % 2), z + i * .01))
         q.rotation_euler[2] = np.radians(((i * 5) % 7 - 3) * 2.2 * (1 if pose % 2 else -1))
-        B(q, -.05 * k, -2.2 * k, .05 * k, 0, 'b08a5a', .012)
+        B(q, -.05 * k, -stick * k, .05 * k, 0, 'b08a5a', .012)
         B(q, -1.0 * k, -.55 * k, 1.0 * k, .55 * k, ('f6f2e2', 'f6e27a', 'f0b0a8', 'b8dcea')[i % 4], .018)
         r = s.split('|')
         for n, t in enumerate(r):
@@ -1036,15 +1036,19 @@ def mob(pose=0, front=0):
             h = pose == 2
             card_ = front and not h and (i * 2 + r) % 5 == (0 if r < 2 else 3)
             person(w, x, y + (.25 * ((i + pose) % 2) if up else 0), view='front' if front else 'back', k=k, z=(-2.5 if front else 4) + r * 2 + i * .1,
-                   arms=(152, 152) if h else (8, 8) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
+                   arms=None if h else (8, 8) if card_ else ((150, 118), (118, 150))[(i + pose) % 2] if up else ((10, 10), (10, 100), (100, 10))[(i + r) % 3], blink=int(h), emo='worried' if h else 'happy' if up else ('worried', 'calm', 'sad')[(i + r) % 3],
                    m='ee' if h else 'yell' if up else ('shut', 'talk', 'o')[(i + pose * 2 + r) % 3], tilt=((i * 5 + pose * 3) % 7 - 3) * (1.2 if not up else 2.6))
+            if h:                                                # hands on the eyes, everybody
+                e = joint(None, (x, y + 3.26 * k, -2.5 + r * 2 + i * .1 + .06))
+                e.scale = (k * .94, k, 1)
+                eyes_shut(e, w)
             if card_:
                 held(x, y + (.25 * ((i + pose) % 2) if up else 0) + 1.86 * k, k * .92, HELD[(i + r * 2) % len(HELD)], ('f4f0e0', 'c89a62', 'f0e06a', 'b98650')[(i + r) % 4], WHO[w]['skin'], -2.5 + r * 2 + i * .1 + .30, (-5, 4, -2)[(i + pose) % 3])
             n += 1
         if front and r == 2:                                       # signs stand behind everybody: nothing over a face
             placards(j, np.arange(-8.2, 9, 2.75), 3.05, 1.12, pose, -5.5)
         if not front and r == 0:
-            placards(j, [-7.6, -5.0, 5.2, 7.8], y + 5.0 * k, k * 1.0, pose, 3.2)
+            placards(j, [-5.25, -1.3, 3.05], 2.45, .80, pose, 3.2, 5.2)      # high up, the sticks in the gaps between the faces
     return j
 
 
@@ -1104,7 +1108,10 @@ def hall_rev(name='EXIT'):
 # ================================================================ things to hold (0, 0 = the hand)
 def mitts(who='PEPE'):
     """Two arms up, two hands flat on the eyes. 0, 0 = the middle of the head."""
-    j = BASE(1)
+    return eyes_shut(BASE(1), who)
+
+
+def eyes_shut(j, who):
     small = who not in WHO
     if small:
         import puppets as U

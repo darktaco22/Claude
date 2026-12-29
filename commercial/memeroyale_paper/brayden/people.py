@@ -278,7 +278,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             B(j, -.006, 1.28, .006, 1.7, dk(top, .7), 0)
     sl = W['vest'] if W.get('vest') else top
     for q in ((1,) if S else (-1, 1)):
-        if not only:
+        if not only and arms is not None:
             a = arms if isinstance(arms, (int, float)) else arms[0 if S else q > 0] if len(arms) == 2 else arms[:3] if S or q < 0 else arms[3:]
             limb(j, q, .10 if S else .60, 2.36 if S else 2.40, a, dk(sl, .88) if S else sl, skin, 1, back=view == 'back')
     if not has('head'):

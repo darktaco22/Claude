@@ -42,7 +42,7 @@ def hall(t, q, s):
         o += lay('BRAY', k)
     o += stack(q)
     if s.get('backs'):
-        o += [at('mob', (-9.2, -6.2, 9.2, 1.4), 0, 0, ppu=230, pose=3 + twos(t) if t >= PT else twos(t, 2, 2))]
+        o += [at('mob', (-9.2, -6.2, 9.2, 3.5), 0, 0, ppu=230, pose=3 + twos(t) if t >= PT else twos(t, 2, 2))]
     if dn:
         o += lay('DIANE', dn)
     return o + (flakes(t, PT) if t >= PT else [])
@@ -210,8 +210,8 @@ shot(TH + .10, 'hall', (TH + .10, (4.35, .1, 4.8)), (CARD, (4.35, .15, 4.0)), on
 shot(CARD, 'card', (CARD, (0, 0, 14.2)), (CR, (0, 0, 13.0)))
 shot(CR, 'hall', (CR, (0, -.6, 16.6)), (CR + 1.7, (0, -.5, 15.2)), backs=1, only=all_)
 shot(CR + 1.75, 'hall', (3.9, -1.15, 5.8), only=('PEPE', 'BONK'))
-shot(A('h05', -.35), 'hall', (.2, -.6, 7.4), only=('DIANE', 'APU', 'PEPE', 'CHILL', 'BONK'))
-shot(W('h05', 5, -.05), 'hall', (.2, -.2, 4.9), only=('DIANE', 'APU', 'PEPE'))
+shot(A('h05', -.35), 'hall', (.35, -.75, 7.8), only=('DIANE', 'APU', 'PEPE', 'CHILL', 'BONK'), place=dict(DIANE=dict(x=-.05), PEPE=dict(x=2.35), BONK=dict(x=4.5)))
+shot(W('h05', 5, -.05), 'hall', (.05, -.85, 5.2), only=('DIANE', 'APU', 'PEPE'), place=dict(DIANE=dict(x=-.05), PEPE=dict(x=2.45)))
 shot(A('h06', -.55), 'hall', (-2.45, -1.1, 5.0), only=four)
 shot(OP, 'hall', (OP, (0, -.1, 8.4)), (OP + 1.6, (0, -.3, 6.6)), only=('BRAYDEN', 'APU', 'PEPE'))
 shot(OP + 1.40, 'crowd', (0, -.3, 14.6), only=())
