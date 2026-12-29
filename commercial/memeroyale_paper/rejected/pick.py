@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from script import EXTRA, L, LINES
 D, V = os.environ.get('VQ', '/root/rej/vq3'), os.environ.get('VO', '/root/rej/vo3')
 P = D + '/score.json'
-PICK = dict(x03=1)
+PICK = dict(d21=0, d08=0, x03=1, a04=1, b16=1, q01=2, q03=1, q12=2, q19=2, e02=1)
 FAST = {w: 1.09 for w in ('PEPE', 'CHILL', 'APU', 'BONK', 'DOG', 'KYLE', 'BRO', 'TESTER')}   # a little fast and high, like tape: the memes. The CEOs stay as the user picked them
 CUT = dict(x03=1.7, x11=2.9)                                   # seconds kept, faded
 NUM = {'a.m.': 'am', '3:14': 'three fourteen', '3:15': 'three fifteen', '3:16': 'three sixteen', '$500': 'five hundred dollars', '30%': 'thirty percent', '400': 'four hundred', '9': 'nine', '12': 'twelve', '14': 'fourteen', '15': 'fifteen', '11': 'eleven', '$11': 'eleven dollars', '3': 'three', '4': 'four', '5': 'five', '1': 'one', '0': 'zero', '0.': 'zero', 'dapp': 'dap', 'dap': 'dap', 'okay': 'ok'}
@@ -63,8 +63,9 @@ def feat(x, sr):
 def score():
     from faster_whisper import WhisperModel
     S = json.load(open(P)) if os.path.exists(P) else {}
-    m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=4)
-    for p in sorted(glob.glob(D + '/*_[0-9]*.wav')):
+    m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('THR', 4)))
+    a, n = map(int, os.environ.get('PART', '0/1').split('/'))
+    for p in sorted(glob.glob(D + '/*_[0-9]*.wav'))[a::n]:
         k = os.path.basename(p)[:-4]
         i = k.rsplit('_', 1)[0]
         if k in S or i not in L:
@@ -80,6 +81,9 @@ def score():
             c = 0 if on else c + 1
             hole = max(hole, c)
         S[k] = dict(match=round(SequenceMatcher(None, words(L[i][1]), words(h)).ratio(), 2), heard=h, sec=round(len(x) / sr, 2), f0=f0, move=sp, hole=round(hole * 480 / sr, 2), rate=round(len(L[i][1]) / (len(x) / sr), 1))
+        json.dump(S[k], open(f'{P}.{k}', 'w'))
+    for q in glob.glob(P + '.*'):                              # parts working side by side: each take leaves its own note
+        S[q[len(P) + 1:]] = json.load(open(q))
     json.dump(S, open(P, 'w'), indent=0)
 
 
@@ -123,7 +127,7 @@ def make():
         q = f'{V}/{i}.raw.wav'
         sf.write(q, x / (np.abs(x).max() + 1e-9) * .8, sr)
         af = FXL.get(i, FX.get(L[i][0], PLAIN))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f'asetrate={int(sr * FAST.get(L[i][0], 1))},aresample=48000,{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{V}/{i}.wav'], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', (f'asetrate={int(sr * .88)},atempo={1 / .88:.4f},' if i == 'q05' else '') + f'asetrate={int(sr * FAST.get(L[i][0], 1))},aresample=48000,{af},acompressor=threshold=-20dB:ratio=3:attack=5:release=90,loudnorm=I=-18:TP=-2:LRA=7', '-ar', '48000', '-ac', '1', f'{V}/{i}.wav'], check=True)
         os.remove(q)
         env[i] = round(sf.info(f'{V}/{i}.wav').duration, 3)
     json.dump(env, open(V + '/len.json', 'w'))

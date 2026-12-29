@@ -28,7 +28,7 @@ def indian(p):
     p = p.replace('jʊɹ', 'jɔː').replace('ɪɹ', 'ɪə').replace('ɛɹ', 'eː').replace('ɹ', '')
     for x, y in MAP:
         p = p.replace(x, y)
-    return p
+    return p.replace('kæn fɾ', 'kˈæn fɾ')                        # otherwise: "confrogs"
 
 
 def clean(x, sr):
@@ -48,8 +48,8 @@ if __name__ == '__main__':
         for k, sp in ((0, .98), (1, 1.04)):
             for i in sys.argv[2].split(','):
                 out = []                                       # sentence by sentence, with real pauses between them
-                for q in re.split(r'(?<=[.?!]) ', L[i][1].replace('a.m.', 'A M.')):
-                    x, sr = K.create(indian(tk.phonemize(q, 'en-us')).replace('kɾˈɪ', 'kʰɾˈɪ'), voice='hm_omega', speed=sp, is_phonemes=True)
+                for q in ([L[i][1]] if i in ('d02', 'd12', 'd17') else re.split(r'(?<=[.?!]) ', L[i][1].replace('a.m.', 'A M.'))):   # those three sounded better in one breath
+                    x, sr = K.create(indian(tk.phonemize(q, 'en-us')), voice='hm_omega', speed=sp * {'d08': .95, 'd21': .87}.get(i, 1), is_phonemes=True)
                     on = np.where(np.abs(x) > .015 * np.abs(x).max())[0]
                     x = np.array(x[max(0, on[0] - 240):on[-1] + 700], float)
                     x[:120] *= np.linspace(0, 1, 120)

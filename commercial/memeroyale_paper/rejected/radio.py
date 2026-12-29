@@ -27,7 +27,7 @@ for x in S:
         BIZ.append((round(t, 3), x[1], x[2]))
         t += x[1]
     else:
-        t += x[4]
+        t += x[4] + (.14 if x[4] > .12 else 0)                 # air: these people think slowly
         AT[x[0]] = round(t, 3)
         t += LEN[x[0]]
 END = t + .6
@@ -282,7 +282,7 @@ put(fx, buzz(), u + .85, .24)
 put(fx, buzz(.6), u + 1.15 + .22, .24)
 put(fx, rain(A['5'][1] - A['5'][0]), A['5'][0], .20)
 put(fx, sweep(420 * np.exp(-T(1.1) * .5)) * np.sin(np.pi * T(1.1) / 1.1), biz('everyone slowly'), .045)
-for k in range(12):
+for k in range(19):
     put(fx, thud(.12, 120) + .6 * band(.12, 700, 4000) * np.exp(-T(.12) * 30), run + .1 + .26 * k, .20, .5 * (-1) ** k)
 u = biz('inside their heads')
 put(fx, sm(np.sin(2 * np.pi * np.cumsum(740 + 90 * np.sin(2 * np.pi * 5 * T(.55)))/ SR), .1, .1), u, .05, -.4)
