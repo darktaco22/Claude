@@ -28,7 +28,7 @@ WHO.update(GUY='Twenty five year old office guy, loud, happy, a bit stupid.', GR
 # line: (mood recording, dB against normal talk, how hard the treatment pushes it 0-1, what the voice model is told to read if it isn't the plain line). Whoever isn't here talks as before:
 # Chill Guy, Cook, the nurse, Brayden, the doctor, Sundar stay flat, that is what the screaming plays against
 Y, N_, H_, Q_ = 'YELL', 'PANIC', 'HYPE', 'LOW'
-MOODS = dict(w29=(Y, 6, .6),
+MOODS = dict(w29=(Y, 6, .6, ("NOBODY CUT ANYTHING OFF!!!", "Nobody cut anything OFF!!!", "NOBODY! CUT! ANYTHING OFF!!")),
     a03=(H_, 1, .1), a06=(Q_, -4, 0), a08=(H_, 4, .5), a09=(Q_, -3, 0), n01=(Q_, -1, 0), n03=(N_, 3, .3), a11=(N_, 1, .2), a17=(Y, 4, .5), a18=(Y, 5, .7), a19=(Y, 3, .3), a21=(Y, 8, 1, ("NO, IT'S NOT!!!", "NOOO! IT'S NOT!!", "NO! IT'S NOT! IT'S NOT!!")),
     b09=(Q_, -2, 0), b14=(Q_, -4, 0), b17=(Y, 4, .5), b18=(N_, 2, .2), b19=(Y, 5, .7), b20=(Q_, -4, 0),
     c01=(H_, 3, .3), c05=(H_, 2, .1), c06=(Q_, -2, 0), c07=(H_, 4, .5), c08=(Y, 5, .6), c09=(H_, 4, .5), c10=(H_, 4, .4), c11=(H_, 2, .2), c12=(H_, 4, .4), c21=(Y, 3, .4), c22=(Y, 2, .2), c23=(Y, 6, .8), c27=(Y, 7, .9),
@@ -49,7 +49,7 @@ if __name__ == '__main__':
     import soundfile as sf
     import torch
     from qwen_tts import Qwen3TTSModel
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("THR", 4)))
     if sys.argv[1] == 'refs':
         m = Qwen3TTSModel.from_pretrained('/root/qtts/vd', device_map='cpu', dtype=torch.bfloat16)
         ids = sys.argv[3].split(',') if len(sys.argv) > 3 else WANT + WANT2

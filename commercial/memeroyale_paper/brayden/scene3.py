@@ -40,7 +40,7 @@ TEXT, DOWN = (34, -104, 0, 34, -112, 0), (0, -.075)
 K.at(SET, view='side', face=1, look=None).at(SET + .30, hold=None, lean=20, arms=(60, 40, 0, 60, 40, 0)).at(SET + .75, lean=0, arms=(8, 8)).at(SET + 1.15, view='front', hold=(1, 'phone', 0, 1.0), arms=TEXT, look=DOWN)
 say('k02', "<look=PEPE>Pretend I'm not here.", 'COOK')
 D1, D2, D3 = BZ['ding'] + .15, BZ['ding2'] + .10, BZ['ding3'] + .15
-D4, D5 = W('k29', 17, -.62), Z('k24', .12)                         # in the middle of John's big speech; and a till, right after "four trillion"
+D4, D5 = W('k29', 14, -.62), Z('k24', .12)                         # in the middle of John's big speech; and a till, right after "four trillion"
 DINGS = [(D1, 'ding'), (D2, 'ding'), (D2 + .55, 'ding'), (D4, 'ding'), (D5, 'till'), (D3, 'ding'), (E + .75, 'ding')]
 TYPES = [(D1 + .45, A('k40', 1.35)), (D2 + .95, A('k41', .75)), (Z('k42', .05), Z('k42', .75)), (A('k03', 1.1), A('k03', 2.6)), (Z('k18', .2), Z('k18', 1.2)), (A('k21', .8), A('k21', 2.6)), (A('k28', -.75), A('k28', .3)),
          (A('k29', .9), D4 - .1), (D4 + .35, W('k29', 24)), (Z('k32', .1), D3 - .25), (D3 + .35, A('k43', -.25)), (A('k34', .2), A('k34', 1.6)), (A('k35', .2), A('k35', 1.9))]
@@ -58,7 +58,7 @@ say('k42', "Silent's nine *ninety-nine a month, John.", 'COOK')
 T.at(Z('k42', .25), view='front', look=(0, .06), emo='sad').at(A('k03', -.2), look='BONK', emo='innocent')
 T.blinks.append((Z('k42', .45), .18))
 P.at(Z('k42', .15), look='BONK', emo='sus').at(A('k03', .4), look=None, emo='worried')
-say('k03', "Okay. <emo=calm look=TERNUS>So he's twenty-<R>*seven, and his last wish is our game on his phone by Friday.", 'BONK')
+say('k03', "Okay. <emo=calm look=TERNUS>So he's <R>*twenty-seven, and his last wish is our game on his phone by Friday.", 'BONK')
 B.at(Z('k03', .2), arms='D')
 T.at(W('k03', 3, .15), emo='sad')
 C.at(A('k03'), look=None), U.at(A('k03', .3), look=None)
