@@ -55,7 +55,7 @@ Meme Royale anime test "Pepe vs Giga Chad" (28.5 s, cel-shaded, held drawings): 
 Meme Royale episode 1 "The Red Candle" (about 5 minute anime episode, third cut, 141 shots): how it works, render and re-render steps are in
 `commercial/memeroyale_ep1/HANDOFF.md`.
 
-Meme Royale cut-paper comedy "SAVE BRAYDEN": the 10:55 episode was turned down (sound, animation, not funny); script version 4; the new Apple scene was approved 2026-12-30 ("That's good"), scenes 1, 2, 4-9 are being redone the same way (the older "REJECTED" is dead too): `commercial/memeroyale_paper/HANDOFF.md`.
+Meme Royale cut-paper comedy "SAVE BRAYDEN": second full episode (11:40, script version 4, all scenes in the approved Apple style) sent 2026-12-30, waiting for the user's notes; the first one (10:55) and the older "REJECTED" are dead: `commercial/memeroyale_paper/HANDOFF.md`.
 
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 
