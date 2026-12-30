@@ -8313,3 +8313,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Runners since 09:34: 41 distinct missed (57 rows), 0 with a topic. No trades, no open positions.
 - Three possible themes against the runner history since 12-02 (group rule: 3 different coins in 24 h): made-up news networks (TNN, AITN, PNN on one day; 1 runner in four weeks would have come while the rule was on), 'million in N hours' (0), market makers (1). Too few; news networks go on the watch list.
 - No code changed. Short-term account $950.40.
+
+## 12-30 check 22:05 (22:05 written; question 93, by me): where did the long-term account's loss since the 12-23 reset come from?
+- Method: the state file of every tracker commit (about 150 hours) split hour by hour into coin prices (net coins held x price change), cash, and the rest.
+- 12-23 00:00 to 12-28 02:00 (cash in the unhedged farm): $1,000.00 -> $974.40. Coin prices +$2.32, cash in the farm -$20.14, the rest -$7.78.
+- Since 12-28 02:00 (cash 1.5x trend book + 25% lending): $974.40 -> $974.29 at 21:00. Flat. The trend book itself -0.51%. The untouched control 'unhedged' made +1.3% in the same hours, about $9 on this cash: so far the switch is behind, after 2.8 days. Seven-year test stands against 2.8 days; review stays 01-04.
+- The rest: the $1 fee per margin transfer in the hedged parts. ZEC paid it 3 times in 8 days for a short of only $18 (its price rose 24%), SOL once, PUMP 4 times before its hedge was closed on 12-28. ZEC and SOL hedges are protected by the owner's rule (OWNER_FIXED), so nothing changed.
+- Cash part checked against the trend book: it follows one run later (link 0.81 at one hour, about 0 at others), as designed; a skipped run's return is added at the next one. No bug.

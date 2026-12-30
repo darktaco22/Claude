@@ -1,30 +1,15 @@
 {
- "t": 1798656190.951314,
+ "t": 1798667522.7099388,
  "events": [
   {
-   "topic": "Epstein Zorro Ranch report",
-   "event": "New Mexico releases final Epstein Zorro Ranch report",
-   "date": "2026-12-30"
-  },
-  {
    "topic": "New Year's Rockin' Eve",
-   "event": "New Year's Rockin' Eve 2027 broadcast with record 55 performances",
+   "event": "New Year's Rockin' Eve 2027 broadcast with 55 performances",
    "date": "2026-12-31"
   },
   {
-   "topic": "Rain Myanmar concert",
-   "event": "Myanmar New Year's Eve concert faces calls to cancel",
+   "topic": "LiveOne investor livestream",
+   "event": "LiveOne livestream from LCD Soundsystem Aspen event",
    "date": "2026-12-31"
-  },
-  {
-   "topic": "LiveOne LCD Soundsystem livestream",
-   "event": "LiveOne investor livestream from LCD Soundsystem Aspen event",
-   "date": "2026-12-31"
-  },
-  {
-   "topic": "CFTC stock perpetuals appeal",
-   "event": "CFTC faces Jan. 5 deadline after perpetuals court halt",
-   "date": "2027-01-05"
   }
  ]
 }
