@@ -121,3 +121,8 @@
 {"book": "asia pairs", "pair": "TSM/AVGO", "side": -1, "opened": 1798606800, "hours": 11.0, "bp": 56.2}
 {"book": "asia pairs", "pair": "TSM/ASML", "side": -1, "opened": 1798603200, "hours": 12.0, "bp": 45.8}
 {"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798642800, "hours": 1.75, "bp": 117.8}
+{"book": "asia pairs", "pair": "SMSN/SNDK", "side": 1, "opened": 1798610400, "hours": 12.0, "bp": 64.4}
+{"book": "asia pairs", "pair": "GIGADEV/SNDK", "side": 1, "opened": 1798596000, "hours": 16.0, "bp": -102.8}
+{"book": "auto pairs", "pair": "META/INTC", "side": 1, "opened": 1798607700, "hours": 12.75, "bp": 7.3}
+{"book": "auto pairs, random twin", "pair": "EWY/AMD", "side": 1, "opened": 1798641000, "hours": 3.5, "bp": 61.9}
+{"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": 1, "opened": 1798607700, "hours": 12.75, "bp": 7.3}
