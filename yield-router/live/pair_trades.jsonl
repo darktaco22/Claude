@@ -61,3 +61,6 @@
 {"book": "auto pairs, calm bigger", "pair": "SP500/CRCL", "side": -1, "opened": 1798560000, "hours": 13.25, "bp": 18.7}
 {"book": "auto pairs, calm bigger", "pair": "INTC/CRCL", "side": -1, "opened": 1798560900, "hours": 13.0, "bp": 43.1}
 {"book": "auto pairs, random twin", "pair": "CRCL/AMD", "side": 1, "opened": 1798560000, "hours": 14.25, "bp": 28.1}
+{"book": "auto pairs", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
+{"book": "auto pairs, no loners", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
