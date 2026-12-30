@@ -67,3 +67,5 @@
 {"book": "chip pairs", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
 {"book": "chip pairs, double size", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
 {"book": "chip pairs, calm bigger", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
+{"book": "auto pairs, random twin", "pair": "MSFT/ORCL", "side": -1, "opened": 1798560900, "hours": 17.0, "bp": 6.6}
+{"book": "auto pairs, random twin", "pair": "KORU/SPCX", "side": 1, "opened": 1798564500, "hours": 16.0, "bp": 249.1}

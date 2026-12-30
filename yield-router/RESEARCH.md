@@ -8258,3 +8258,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The live feed of new pump.fun coins (pump_stream) has been dead since the machine change of 12-29 21:35: the package websocket-client is missing, the thread ended with an error and audit.py said 'no issues'. New check in audit.py (MED) when the feed has had no message since the trader started; tested on four copies of the state (fine, short drop, dead, old state): only 'dead' is flagged.
 - Cost: no launch watch and no list of freshly graduated coins for about 7 hours; the other sources ran. Dollar effect unknown.
 - Code of the last 24 h read (temperature accounts, all in one pause, slow market trend, paid to hold, ticker numbering, late-candle wait): no bug found. Last 300 events: no errors.
+
+## 12-30 trend run 09:33 (09:34 written): no change
+- Runners since 12-29 21:35: 54 distinct missed (68 rows), 0 with a topic in the list.
+- Dittmann fund (Elon Musk replying to @AdrianDittmann) WAS linked, from 00:54: at 01:12 to 02:37 liquidity was $3,362 to $4,563, under the $5,000 safety limit; it then ran (+1,173% in 6 h at 04:07). At 05:00 the rule 'lessons say trend watch buys lose' kept us out at a $60,910 market cap; at 09:26 it was $26,135. Safety limit stays.
+- Proton (the Pope's horse): linked to a Vatican post that is 441 days old, so not news. Right by the rules.
+- Two possible groups against 4 weeks of runners (3,065 coins): 'live until / live stream' 4 coins, 2 came while a group rule (3 in 24 h) would have been on, all within 12 hours and the first burst of its kind; 'pope animals' 4 coins, 0 while on. The list holds only coins that ran, so it can't show the losers. No group added; both on the watch list.
+- Practice results by segment: the live entry rules still qualify in all four size classes. Slightly better variants (mid: trail 10%, -0.0 to -0.3%; small: 10% pullback, +0.5% against -0.3%) are within the noise: kept.
+- Trades closed since: TripleT +$3.84, PINO -$0.98.
