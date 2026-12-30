@@ -35,7 +35,7 @@ REF = dict(
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
 REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
 AS = dict(TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
-K = dict(APU=1, BONK=1)                                          # which reference take won
+K = dict(APU=1, BONK=1, BRAYMAN=1, TURTLE=2)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')
 if __name__ == '__main__':
