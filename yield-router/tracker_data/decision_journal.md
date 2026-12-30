@@ -1,4 +1,4 @@
-# Decision journal (updated 12-30 16:50 UTC)
+# Decision journal (updated 12-30 17:58 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,14 +6,14 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator attention (5 min) | +18.72 |
-| experiment unhedged_multi | +14.59 |
+| operator attention (5 min) | +17.26 |
+| experiment unhedged_multi | +14.60 |
 | experiment unhedged | +11.55 |
 | experiment trend_lp | +3.83 |
+| operator (all) | +1.33 |
+| experiment fast_switch | +0.09 |
 | carry book | +0.08 |
-| experiment fast_switch | +0.08 |
 | experiment spread3 | +0.08 |
-| operator (all) | -0.69 |
 | experiment unhedged_park | -12.66 |
 
 ## Today's closed decisions, best first
@@ -34,22 +34,22 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +17.47  operator trades: zone short SOL
-- +0.21  operator attention (5 min): cbBTC-USDC for 4.7h, fees so far +0.08
+- +19.49  operator trades: zone short SOL
+- -1.25  operator attention (5 min): cbBTC-USDC for 5.8h, fees so far +0.10
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 23 | +205.96 | +8.95 | 16/23 | -22.69 |
+| experiment unhedged_multi | 23 | +205.97 | +8.96 | 16/23 | -22.69 |
 | experiment unhedged | 29 | +226.19 | +7.80 | 17/29 | -53.91 |
 | experiment trend_lp | 29 | +188.80 | +6.51 | 18/29 | -36.37 |
-| experiment fast_switch | 29 | +121.34 | +4.18 | 20/29 | -12.92 |
+| experiment fast_switch | 29 | +121.35 | +4.18 | 20/29 | -12.92 |
 | carry book | 29 | +80.22 | +2.77 | 21/29 | -11.16 |
 | experiment spread3 | 29 | +56.97 | +1.96 | 23/29 | -7.89 |
 | experiment unhedged_park | 29 | -28.58 | -0.99 | 12/29 | -49.29 |
-| operator (all) | 29 | -83.42 | -2.88 | 15/29 | -39.27 |
-| operator attention (5 min) | 27 | -102.76 | -3.81 | 13/27 | -45.03 |
+| operator (all) | 29 | -81.40 | -2.81 | 16/29 | -39.27 |
+| operator attention (5 min) | 27 | -104.22 | -3.86 | 13/27 | -45.03 |
 | fast farm (5 min) | 25 | -195.46 | -7.82 | 8/25 | -72.90 |
 | short-term (closed trades) | 23 | -239.00 | -10.39 | 11/23 | -136.29 |
 
@@ -167,7 +167,7 @@ Return by time held: 2-8h 138x avg -0.22%, <2h 77x avg -0.29%, >8h 218x avg +0.6
 | viral X post | 13 | 38% | -31.26 | learning | 1391 | -9.4% | 33% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 115 | -10.3% | 30% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 118 | -9.2% | 31% |
-| other | 47 | 38% | -90.53 | learning | 685 | -7.5% | 33% |
+| other | 47 | 38% | -90.53 | learning | 687 | -7.6% | 32% |
 | crypto / finance | 14 | 21% | -98.44 | learning | 194 | -3.3% | 35% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
