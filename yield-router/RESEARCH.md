@@ -8292,3 +8292,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-30 do weekend moves come back on Monday? 14:03 (14:03 written; question 89, by me): no
 - Plan written first; bet against the weekend's move. Bitcoin and Ether, Coinbase 2021-2023 (137 weekends): held one day -32 bp before costs (t -0.7), three days -27 bp (t -0.5). Eleven whole-market perps on Hyperliquid, first 18 weekends since June, Sunday 22:00 to Monday 15:00: +2 bp before costs (t 0.1), -4 bp after.
 - Failed in the design years, so the kept part (2024-26, last 11 weekends) was not read. Following the move is no better proven (t under 1). Closed.
+
+## 12-30 does the live trend book do what its rule says? 15:05 (15:05 written; question 90, by me): yes
+- Reason: trend is the biggest loser in three of the four all-in-one accounts. Rule recomputed from Hyperliquid daily candles (weights from closes up to the day before, 0.095% a trade, no funding) against the book's own hourly log.
+- 12-24 to 12-29, live / rule: -1.17 / -1.00, -0.30 / -0.33, +0.20 / +0.19, +0.01 / +0.30, +0.76 / +0.66, -0.06 / -0.10%. Sum -0.56% / -0.28%. The gap sits almost all on 12-24 (first day) and 12-27; the 7-day averaging only started on 12-28. Since then 0.1 points or less a day.
+- Positions now against the rule: all 14 coins on the right side, the largest difference 0.8% of the account (UNI, waiting for the $10 minimum order).
+- The same rule made about +7 to +8% in the last 95 days, at a 21% yearly swing. A week like this one or worse came in a third to a half of all weeks. No bug, no change.
