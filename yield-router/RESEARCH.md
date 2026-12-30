@@ -8243,3 +8243,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Practice buys since 12-27: 283, average -9.9%, 96 up; with a topic 138, -4.4%, 52 up. Passing every check is not an edge by itself.
 - Reviews due today: see CHANGELOG. SatRush group out. The temperature accounts' money fix is checked after 12:00 UTC.
 - Audit: no issues. Known gap: no live feed of new pump.fun coins since the machine change (package websocket-client missing).
+
+## 12-30 ranking the 24 coins by their recent character 02:04 (02:04 written; question 84, by me): no, as in the wider test before
+- Market neutral, weekly, long the best quarter against the worst: biggest one-day jump, swing, lean (skewness), volume against usual, distance to the 90-day high; both signs, plan written first; 0.095% on what is traded, funding left out. Hyperliquid daily closes, design 2023-11 to 2024-12, kept days 2025-01 to 2026-12.
+- Design, return per risk with the better sign: jump 0.74 (buy the coins without a jump), volume 0.51, distance -0.01, swing -0.09, lean -0.16. Picked the jump: kept days -0.31, worst drop -33%, 9 of 24 months up, link with the trend book -0.07.
+- The list of no-edge ideas from the wider coin test already named most of these: a repeat with the same answer. Coin character ideas are closed.

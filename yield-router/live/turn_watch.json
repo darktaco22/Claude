@@ -1,33 +1,33 @@
 {
- "t": 1798593405,
+ "t": 1798596217,
  "market": {
   "BTC": {
-   "px": 48050.0,
-   "prev": 49116.0,
+   "px": 48160.0,
+   "prev": 48960.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1536.46,
-   "prev": 1578.4,
-   "funding": 6.99
+   "px": 1539.3,
+   "prev": 1572.1,
+   "funding": 1.15
   },
   "SOL": {
-   "px": 59.362,
-   "prev": 59.98,
+   "px": 59.378,
+   "prev": 59.917,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1369,
+   "vs_support": 0.1372,
    "next": 52.214
   },
   "fng": 10,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.974
+  "mvrv": 0.976
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.974 (BTC $48,050 vs realized $49,330)"
+   "MVRV 0.976 (BTC $48,160 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.36 vs support $52.21 (+13.7%)"
+   "SOL $59.38 vs support $52.21 (+13.7%)"
   ]
  },
  "news": {
@@ -51,8 +51,7 @@
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [
-   "google news: Where to Buy Bitcoin \u2013 Pick an Exchange or ETF, and Skip Bitcoin ATMs",
-   "google news: Glassnode: Bitcoin Tests $51K Ceiling as ETF Inflows Return"
+   "google news: Where to Buy Bitcoin \u2013 Pick an Exchange or ETF, and Skip Bitcoin ATMs"
   ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
@@ -64,51 +63,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798298284,
-   "mvrv": 0.998,
-   "btc": 49334.0,
-   "sol": 60.15,
-   "fund_btc": 10.95,
-   "fund_sol": 8.79,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798299258,
-   "mvrv": 0.999,
-   "btc": 49407.0,
-   "sol": 60.106,
-   "fund_btc": 10.95,
-   "fund_sol": 10.68,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798300224,
-   "mvrv": 0.998,
-   "btc": 49336.3,
-   "sol": 60.025,
-   "fund_btc": 10.95,
-   "fund_sol": 7.6,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1798301205,
    "mvrv": 0.999,
@@ -4869,6 +4823,57 @@
    ],
    "news": {
     "Dip buying": 2,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798594318,
+   "mvrv": 0.977,
+   "btc": 48188.0,
+   "sol": 59.595,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798595274,
+   "mvrv": 0.976,
+   "btc": 48165.0,
+   "sol": 59.4859,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798596217,
+   "mvrv": 0.976,
+   "btc": 48160.0,
+   "sol": 59.378,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
     "Short squeeze / relief": 5
    }
   }
