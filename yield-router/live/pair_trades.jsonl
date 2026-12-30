@@ -120,3 +120,4 @@
 {"book": "auto pairs, random twin", "pair": "SKHY/SNXX", "side": 1, "opened": 1798572600, "hours": 20.0, "bp": 14.9}
 {"book": "asia pairs", "pair": "TSM/AVGO", "side": -1, "opened": 1798606800, "hours": 11.0, "bp": 56.2}
 {"book": "asia pairs", "pair": "TSM/ASML", "side": -1, "opened": 1798603200, "hours": 12.0, "bp": 45.8}
+{"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798642800, "hours": 1.75, "bp": 117.8}

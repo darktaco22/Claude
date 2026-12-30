@@ -139,6 +139,10 @@
 "broadcom",
 0
 ],
+"AVPT": [
+"avepoint",
+0
+],
 "AVXL": [
 "anavex life sciences",
 0
@@ -267,6 +271,10 @@
 "constellation energy",
 0
 ],
+"CGC": [
+"canopy growth",
+0
+],
 "CIBR": [
 "first trust exchange-traded fund iii",
 0
@@ -347,6 +355,10 @@
 "dave",
 0
 ],
+"DDOG": [
+"datadog",
+0
+],
 "DELL": [
 "dell",
 0
@@ -409,6 +421,10 @@
 ],
 "FSLR": [
 "first solar",
+0
+],
+"FSLY": [
+"fastly",
 0
 ],
 "FTNT": [
@@ -549,7 +565,7 @@
 ],
 "JLHL": [
 "julong",
-1798646754
+1798650045
 ],
 "JNJ": [
 "johnson & johnson",
