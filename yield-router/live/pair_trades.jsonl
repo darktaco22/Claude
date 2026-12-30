@@ -69,3 +69,9 @@
 {"book": "chip pairs, calm bigger", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
 {"book": "auto pairs, random twin", "pair": "MSFT/ORCL", "side": -1, "opened": 1798560900, "hours": 17.0, "bp": 6.6}
 {"book": "auto pairs, random twin", "pair": "KORU/SPCX", "side": 1, "opened": 1798564500, "hours": 16.0, "bp": 249.1}
+{"book": "chip pairs", "pair": "SKHX/SMSN", "side": 1, "opened": 1798520400, "hours": 30.0, "bp": -40.0}
+{"book": "chip pairs, double size", "pair": "SKHX/SMSN", "side": 1, "opened": 1798520400, "hours": 30.0, "bp": -40.0}
+{"book": "chip pairs, calm bigger", "pair": "SKHX/SMSN", "side": 1, "opened": 1798520400, "hours": 30.0, "bp": -40.0}
+{"book": "auto pairs", "pair": "CRCL/PLTR", "side": 1, "opened": 1798554600, "hours": 20.5, "bp": -155.8}
+{"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": 1, "opened": 1798558200, "hours": 19.5, "bp": 43.3}
+{"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": 1, "opened": 1798554600, "hours": 20.5, "bp": -155.8}

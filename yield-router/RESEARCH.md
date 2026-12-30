@@ -8272,3 +8272,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 1990-2012 (4 variants, 276 months, after costs): 5 days sign +0.10% (t 0.4), 5 days z +0.13% (t 1.1), 3 days sign -0.25%, 3 days z +0.01%. Picked: 5 days, z.
 - Kept months 2013-01 to 2026-11, read once: +0.198% a trade, t 1.67 (167 trades, 49% won), return per risk 0.45; one day later +0.154%, t 1.42; 2013-19 +0.21%, 2020-26 +0.19%. Always long stocks / short bonds on the same days +0.04%.
 - The mark was t above 2: not met. Also small: 12 trades a year at +0.2% are about $0.07 a day per $1,000 at 1x. Not used, no variants tried afterwards.
+
+## 12-30 selling Bitcoin and Ether options, hedged daily 11:04 (11:04 written; question 86, by me): no
+- New source, not tested before. Every day 1/30 of the size as a 30-day straddle at the bid, half BTC, half ETH, delta set to zero at each day's close. Deribit's volatility index (DVOL, daily closes since 2021-03) and Coinbase closes. Sale price = DVOL minus 4.1 (BTC) / 4.9 (ETH) points, the gap to the real 30-day bid on the public book at 11:04 today; option fees 0.03% a leg, hedge 0.05%. Plan written first, three variants.
+- Design 2021-04 to 2023-12, return per risk: always 1.28, only when DVOL is above the last 30 days' real swing 0.92, only when DVOL is above its own yearly median 2.34 (picked).
+- Kept days 2024-01 to 2026-12-29, read once: 0.33, at a 20% yearly swing about $0.18 a day per $1,000, worst drop -21%, worst single day -18.4%. With 2 points less premium -0.06. The mark was 1.0: failed, closed. The premium paid to sellers has shrunk since 2023.
+- Model prices, not real option prices: the same gap to DVOL on every day flatters the panic days. The smallest BTC contract there (0.1 BTC, about $4,900) is too big for a $1,000 account anyway.
