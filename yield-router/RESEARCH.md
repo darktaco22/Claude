@@ -8266,3 +8266,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Two possible groups against 4 weeks of runners (3,065 coins): 'live until / live stream' 4 coins, 2 came while a group rule (3 in 24 h) would have been on, all within 12 hours and the first burst of its kind; 'pope animals' 4 coins, 0 while on. The list holds only coins that ran, so it can't show the losers. No group added; both on the watch list.
 - Practice results by segment: the live entry rules still qualify in all four size classes. Slightly better variants (mid: trail 10%, -0.3% against -0.8%; small: 10% pullback, +0.5% against -0.3%) are within the noise: kept.
 - Trades closed since: TripleT +$3.84, PINO -$0.98.
+
+## 12-30 month-end rebalancing, stocks against bonds 10:04 (10:04 written; question 85, by me): near miss, not used
+- Idea (known from papers on 60/40 funds): the side that won the month is sold in its last days. FRED daily closes, Nasdaq-100 against a 10-year bond built from DGS10 (y/252 - 8 x dy). Plan written first: 5 or 3 trading days before the month's end, short the winner / long the loser with equal money until the last close; size by sign or by z of the gap (36 months, cut at 2); 0.12% cost a trade at full size.
+- Design 1990-2012 (4 variants, 276 months, after costs): 5 days sign +0.10% (t 0.4), 5 days z +0.13% (t 1.1), 3 days sign -0.25%, 3 days z +0.01%. Picked: 5 days, z.
+- Kept months 2013-01 to 2026-11, read once: +0.198% a trade, t 1.67 (167 trades, 49% won), return per risk 0.45; one day later +0.154%, t 1.42; 2013-19 +0.21%, 2020-26 +0.19%. Always long stocks / short bonds on the same days +0.04%.
+- The mark was t above 2: not met. Also small: 12 trades a year at +0.2% are about $0.07 a day per $1,000 at 1x. Not used, no variants tried afterwards.
