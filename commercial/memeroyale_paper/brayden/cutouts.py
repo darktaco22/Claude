@@ -14,6 +14,7 @@ i, n = map(int, os.environ.get('LISTPART', '0/1').split('/'))
 BIG = lambda p: p['kind'] not in ('legs', 'body', 'arm', 'head', 'prop')
 todo = [p for p in sorted(json.load(open(LIST)), key=lambda p: (BIG(p), p['kind'], p['name']), reverse=True)[i::n] if not os.path.exists(f'{D}/{p["name"]}.png')]              # shares by place in the full list: the same after a restart
 print('PARTS todo', len(todo), flush=True)
+LOW = float(os.environ.get('LOW', 1))                            # LOW=.25: a quick look at the staging
 sc, cam = setup()
 r = sc.render
 sc.cycles.use_auto_tile = False                                 # no tile files on the small disk
@@ -65,7 +66,7 @@ for p in todo:
         getattr(X if hasattr(X, k) and k not in Z.__dict__.get('__all__', ()) and getattr(X, k).__module__ == 'rooms' else Z, k)(**a)
     x0, y0, x1, y1 = p['win']
     w, h = x1 - x0, y1 - y0
-    r.resolution_x, r.resolution_y = round(w * p['ppu']), round(h * p['ppu'])
+    r.resolution_x, r.resolution_y = round(w * p['ppu'] * LOW), round(h * p['ppu'] * LOW)
     cam.location, cam.data.ortho_scale = ((x0 + x1) / 2, (y0 + y1) / 2, 60), max(w, h)
     r.filepath = f'{D}/{p["name"]}.part.png'
     bpy.ops.render.render(write_still=True)

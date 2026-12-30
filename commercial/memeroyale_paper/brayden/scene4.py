@@ -3,7 +3,7 @@ from show import *
 from ward import BX, GX, UP, DOWN, patient, room
 E = BZ['end']
 Y = -1.75
-C = CAST['CHILL'] = Puppet('CHILL', -7.4, Y, k=.78, emo='blank')
+C = CAST['CHILL'] = Puppet('CHILL', -7.25, Y, k=.78, emo='blank')
 U = CAST['APU'] = Puppet('APU', -5.95, Y - .05, k=.78, emo='sad')
 B = CAST['BONK'] = Puppet('BONK', -4.5, Y, k=.78, emo='calm')
 P = CAST['PEPE'] = Puppet('PEPE', -3.05, Y - .05, k=.78, emo='worried')
@@ -79,7 +79,7 @@ K.at(PULL, look='GRANDMA')
 finish()
 M4, FAM = (-5.25, -.35, 8.6), (1.35, -.10, 8.4)
 shot(0, 'ward', (-1.5, .55, 11.0), only=('DAD', 'BRAYDEN', 'PEPE', 'TURTLE', 'T2'))
-shot(A('t03', -.12), 'ward', (0, .75, 15.6))
+shot(A('t03', -.12), 'ward', (-.25, .80, 16.2))
 shot(A('t04', -.12), 'ward', (-3.75, -.42, 5.4), only=ME)
 shot(A('t06', -.40), 'ward', M4, only=ME)
 shot(A('t09', -.12), 'ward', FAM, only=FA)
