@@ -3,7 +3,7 @@ from show import *
 from ward import BX, GX, UP, DOWN, patient, room
 E = BZ['end']
 Y = -1.75
-C = CAST['CHILL'] = Puppet('CHILL', -7.25, Y, k=.78, emo='blank')
+C = CAST['CHILL'] = Puppet('CHILL', -7.4, Y, k=.78, emo='blank')
 U = CAST['APU'] = Puppet('APU', -5.95, Y - .05, k=.78, emo='sad')
 B = CAST['BONK'] = Puppet('BONK', -4.5, Y, k=.78, emo='calm')
 P = CAST['PEPE'] = Puppet('PEPE', -3.05, Y - .05, k=.78, emo='worried')
@@ -34,6 +34,7 @@ for p in (K, D):
 for p in (C, U, B, P):
     p.at(0, look=(.05, .06))
 M.at(0, look=(-.08, .03))
+C.at(0, sit=('plastic', '6f8aa0'))
 K.at(A('t01', -.15), look='PEPE')
 say('t01', "They took my *car.", 'BRAYDEN')
 D.at(Z('t01', .05), emo='sad', look=(-.08, .03))
@@ -48,7 +49,7 @@ say('t05', "Thank you for your submission. *Rejected. Reason, *frog.", 'BONK')
 P.at(W('t05', 5, .2), emo='shock').at(Z('t05', .05), emo='blank', look=(0, 0))
 P.blinks.append((Z('t05', .35), .15))
 U.at(Z('t05', .1), emo='sus', look=(0, 0))
-QUIET += [(Z('t05'), A('t06')), (Z('t12'), A('t13')), (Z('t13'), END)]
+QUIET += [(Z('t05'), A('t06')), (Z('t12'), A('t13')), (Z('t13'), A('t14')), (Z('t14'), END)]
 say('t06', "<look=BONK>Which *one of us?", 'APU')
 B.at(A('t07', -.1), look='APU')
 say('t07', "It just says *frog.", 'BONK')
@@ -76,6 +77,8 @@ T1.at(Z('t13', .1), mouth='smile')
 G.at(PULL + .5, look=(.07, .05), emo='sus').at(PULL + 1.3, look=(0, 0), emo='worried')
 T1.at(PULL + .35, look=(.06, -.04)).at(PULL + .8, on=1)
 K.at(PULL, look='GRANDMA')
+say('t14', "<emo=worried look=(0,.05)>*Oh. <emo=sad look=(0,0)>Oh, *dear.", 'GRANDMA')
+G.at(Z('t14', .15), look=(.0, .06)).blinks.append((Z('t14', .5), .35))
 finish()
 M4, FAM = (-5.25, -.35, 8.6), (1.35, -.10, 8.4)
 shot(0, 'ward', (-1.5, .55, 11.0), only=('DAD', 'BRAYDEN', 'PEPE', 'TURTLE', 'T2'))

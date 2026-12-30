@@ -8,7 +8,7 @@ U = CAST['APU'] = Puppet('APU', -1.35, Y, k=.78, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', .55, Y - .05, k=.78, emo='calm')
 K = CAST['BRAYDEN'] = Puppet('BRAYHOME', 0, -2.45, k=.86, name='BRAYDEN', on=0, emo='happy', arms=(8, 8, 0, 34, 138, 0), hold=(1, 'phone', 0, 1.0))
 T = CAST['COOK'] = Puppet('COOK', 2.62, .02, k=.78, on=0, emo='calm', hold=(1, 'box', 0, .85), arms=(8, 8, 0, 26, -64, 0))
-T.zy = -1.0                                                        # on the boxes nobody bought, behind everybody
+T.zy = -1.0                                                        # on his own ladder, behind everybody
 SX, SY = -.1, 2.40
 OUT = UN + 1.75                                                    # the digit comes off
 COUNT = ((0, '3'), (FL + .55, '4'), (CL + .55, '9'), (CL + 1.65, '400'), (CL + 2.95, '41,000'))
@@ -30,7 +30,7 @@ def office(t, q, s):
     d = q.pop('COOK', None)
     o = [flat('office', (-8.6, -5.4, 8.9, 5.0), 300, count='3', door=0, tv=0), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS) + 240)]
     n = number(t)
-    return o + n[:1] + (lay('COOK', d) if d else []) + n[1:] + stack(q)
+    return o + n[:1] + ([at('ladder', (-1.05, -1.85, 1.05, 1.15), 2.62, .03)] if t >= TI - .05 else []) + (lay('COOK', d) if d else []) + n[1:] + stack(q)
 
 
 def home(t, q, s):
@@ -45,6 +45,7 @@ def end(t, q, s):
 SETS.update(office=office, home=home, end=end)
 UPL = (.03, .085)
 P.at(0, look=(0, 0))
+C.at(0, sit=('office', '2f333c'))
 for p in (U, B, C):
     p.at(0, look='PEPE')
 say('y01', "Alright. <R>So we lost the *money, and a *car, and a *grandma. <S emo=proud>But when we started, we had *three players. <R emo=happy>And *today,", 'PEPE')
@@ -74,7 +75,7 @@ T.at(UN + .10, look=(-.07, -.02), arms=(42, 100, 0, 26, -64, 0))
 for i in range(5):                                                # four screws and a tug
     T.at(UN + .45 + i * .24, arms=(42, 100 + (8 if i % 2 else 0), 0, 26, -64, 0))
 T.at(OUT, arms=(30, 60, 0, 26, -64, 0)).at(OUT + .55, arms=(8, 8, 0, 26, -64, 0), look=(0, 0), mouth='smirk')
-T.at(OUT + 1.35, mouth=None, y=-1.35, k=.80).walk(OUT + 1.35, OUT + 2.85, 9.6, -1.35, .80, face=1, rock=3, bounce=.03, stop=None, pace=1.1)
+T.at(OUT + 1.35, mouth=None, y=-1.62, k=.80, x=3.3).walk(OUT + 1.35, OUT + 2.85, 9.6, -1.62, .80, face=1, rock=3, bounce=.03, stop=None, pace=1.1)
 P.at(OUT + .2, emo='shock').at(OUT + 1.5, look=(.08, .03), emo='blank').at(OUT + 2.4, look=(0, 0))
 for p in (U, B, C):
     p.at(OUT + 1.5, look=(.08, .03))

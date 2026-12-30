@@ -3,8 +3,10 @@ import json
 import os
 import sys
 import act
+from show import seats
 from act import A, BZ, CAST, END, FPS, JS, LN, PARTS, Puppet, QUIET, W, Z, aff, finish, last_speaker, lay, np, plate, pose, say, speaker
 Y = -3.35
+CHAIR = ('office', '2f333c')                                     # Chill's, all day long; it stays where it is when he goes
 C = CAST['CHILL'] = Puppet('CHILL', -4.6, Y + .05, emo='blank')
 P = CAST['PEPE'] = Puppet('PEPE', -2.8, Y)
 U = CAST['APU'] = Puppet('APU', .75, Y - .05, emo='happy')
@@ -16,7 +18,7 @@ F, IN, S, E = BZ['flip'], BZ['door'], BZ['stare'], BZ['end']
 P.at(0, view='side', face=1)
 P.walk(A('a01', -.55), W('a01', 5, .35), -1.75, Y, .9)
 say('a01', "Alright, so, it's been a year, <look=(0,0) R>and I just *wanna go <RH look=(.03,.075)>over the *numbers real <D look=(0,0)>quick.", 'PEPE')
-C.at(0, look=(.02, -.06))                                         # does not even look up
+C.at(0, sit=(*CHAIR, None), look=(.02, -.06))                                         # does not even look up
 C.at(A('a05', -.9), look='PEPE')
 U.at(0, look='PEPE').hop(.0, 0)
 say('a02', "When we <R>started, we had *three <D>players. <L>And today, <S emo=proud blink=.25>we have *three *players.", 'PEPE')
@@ -52,7 +54,8 @@ C.at(IN + .35, look='BONK')
 B.at(IN, on=1, arms='U')
 B.at(W('a08', 4, -.05), behind=0)
 say('a08', "You <hop>*guys! You *guys! I fixed it! <U emo=happy>We're gonna be <hop>*so *fucking *rich!", 'BONK')
-B.walk(W('a08', 4, -.05), W('a08', 7, -.10), 3.7, -3.2, .9, face=-1, rock=8, bounce=.12, pace=1.5)
+B.walk(W('a08', 4, -.05), W('a08', 5, .05), 4.75, -3.1, .80, face=-1, rock=8, bounce=.12, stop=None, pace=1.5)
+B.walk(W('a08', 5, .05), W('a08', 7, -.10), 3.7, -3.2, .9, face=-1, rock=8, bounce=.12, pace=1.5)
 B.at(Z('a08', .15), arms='S').at(Z('a08', .6), emo='proud', arms='D')
 P.at(A('a09', -.55), look='BONK', emo='blank')
 P.blinks.append((A('a09', -.42), .34))                            # the long tired one
@@ -126,7 +129,9 @@ C.blinks.append((Z('a21', .95), .2))
 # ------------------------------------------------------------ they go anyway
 def out(p, t, d, wait=.12, rock=6, bounce=.08, pace=1.0):
     """To the door in profile, through it seen from behind, and off behind the wall."""
-    p.walk(t, t + d, 5.62, -1.02, .60, face=1, rock=rock, bounce=bounce, stop=None, pace=pace)
+    a, u = p.pos(t), t + d * .72                                   # round the boxes, then to the door
+    p.walk(t, u, 4.75, max(a['y'], -3.25), .86, face=1, rock=rock, bounce=bounce, stop=None, pace=pace)
+    p.walk(u, t + d, 5.62, -1.02, .60, face=1, rock=rock, bounce=bounce, stop=None, pace=pace)
     p.at(t + d, behind=1)
     p.walk(t + d + .02, t + d + .62, 5.60, -.62, .50, view='back', rock=rock * .7, bounce=bounce, stop=None, pace=pace)
     p.walk(t + d + .62, t + d + 1.25, 7.3, -.62, .50, face=1, rock=rock, bounce=bounce, stop=None, pace=pace)
@@ -140,6 +145,7 @@ U.at(e + 1.1, look='BONK').hop(e + 1.45, 2, .22).at(e + 1.45, emo='happy')
 out(U, e + 2.05, 1.45, rock=7, bounce=.24, pace=1.4)
 C.at(e + 2.7, look=(.08, 0)).at(e + 3.35, arms='S', look='PEPE').at(e + 3.85, arms='D')
 C.blinks.append((e + 3.1, .2))
+C.at(e + 3.95, sit=0).hop(e + 3.95, 1, .06)
 out(C, e + 4.1, 2.5, rock=3.5, bounce=.03, pace=.75)
 P.at(e + .4, look='BONK').at(e + 1.25, look=(.08, .01)).at(e + 3.35, look='CHILL').at(e + 4.6, look=(0, 0)).at(e + 5.2, look=(.08, 0), emo='blank')
 P.at(e + 7.55, look=(0, 0)).at(e + 8.45, emo='sad', nod=-.06, lean=-1.5)
@@ -251,6 +257,7 @@ def lower(t):
 
 
 def frame(t):
+    act.SEEN = {}
     n = max(i for i, s in enumerate(SHOTS) if s[0] <= t + 1e-6)
     s = SHOTS[n]
     cam = camera(t, s[2])
@@ -278,7 +285,7 @@ def frame(t):
     if s[1] == 'tvwall':
         o = [('plate', plate('tvwall', (-7.6, -5.4, 7.6, 4.2), 270)), ('tv', [-3.55, -.62, 3.55, 3.38], [0, 0, 13.4], news(t) + [lower(t)])]
         for i, (c, x) in enumerate(dict(CHILL=-4.5, PEPE=-1.65, APU=1.15, BONK=3.95).items()):
-            q[c].update(x=x + (q[c]['x'] - CAST[c].pos(t)['x']) * 1.4, y=-5.75 - .1 * (i % 2), k=1.36)
+            q[c].update(sit=0, x=x + (q[c]['x'] - CAST[c].pos(t)['x']) * 1.4, y=-5.75 - .1 * (i % 2), k=1.36)
             o += lay(c, q[c])
         return cam, o
     door = t >= IN
@@ -287,8 +294,12 @@ def frame(t):
     cam = nearer(cam)
     for c in q:
         q[c].update(y=RY(q[c]['y']), k=RK(q[c]['k']))
+    act.SEEN = {c: dict(p) for c, p in q.items() if c not in hide and c != front and not CAST[c].get('behind', t)}
     order = sorted([c for c in q if c not in hide and c != front], key=lambda c: -q[c]['y'])
     back = [c for c in order if CAST[c].get('behind', t)]
+    if 'CHILL' not in hide:
+        o += seats(dict(CHILL=dict(x=-4.6, y=RY(Y + .05), k=RK(.9), sit=CHAIR)))[0][1]
+    seats(q)
     if back:
         o.append(('inside', [[5.0, -1.35], [6.2, -1.35], [6.2, 2.6], [5.0, 2.6]], [i for c in back for i in lay(c, q[c])]))
     for c in order:

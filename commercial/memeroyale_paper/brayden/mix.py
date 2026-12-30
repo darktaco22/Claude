@@ -11,6 +11,7 @@ import soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, H)
 SC = os.environ['SC'] = sys.argv[1]
+os.makedirs('/dev/shm/cues', exist_ok=True)
 os.makedirs(os.environ.get('BRAY', '/root/bray') + '/film', exist_ok=True)
 from lines import L, S
 B0 = os.environ.get('BRAY', '/root/bray')
@@ -27,7 +28,7 @@ fx, mus, voc = (np.zeros((N, 2)) for _ in range(3))
 exec(R[R.index('def put('):R.index('def scissors')])
 exec(R[R.index('def scissors'):R.index('def rain')])
 exec(R[R.index('def crowd'):R.index('# ------------------------------------------------------------ score')])
-exec(R[R.index('N0 = dict'):R.index('def comp(')].replace('/root/rej/cue_', f'/root/bray/cue{SC}_'))
+exec(R[R.index('N0 = dict'):R.index('def comp(')].replace('/root/rej/cue_', f'/dev/shm/cues/{SC}_'))
 import math
 exec(R[R.index('def comp('):R.index('sc = list(SC.items())')])
 pans = dict(PEPE=-.10, CHILL=-.22, APU=.05, BONK=.18) if SC == '1' else dict(PEPE=-.05, CHILL=-.18, APU=-.10, BONK=.12, DAD=-.08, MOM=.10, GRANDMA=.16, SUNDAR=.14, TOLY=.10, DOCTOR=.12, COOK=.08, TERNUS=.02)
@@ -45,6 +46,7 @@ def save():
 
 if SC != '1':
     exec(open(os.path.join(H, 'score.py')).read())
+    exec(open(os.path.join(H, 'beds.py')).read())
     save()
     sys.exit()
 # room, street
@@ -76,9 +78,9 @@ put(fx, sm(band(.25, 500, 5000)), scene1.W('n01', 16, -.15), .12), put(fx, thud(
 # the cold open: the real game's own sound, cut off dead by the street
 c = []
 for f in ('o1.mov', 'o2.mov'):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/root/bray/game/{f}', '-af', 'lowpass=f=5500,lowpass=f=6500', '-ar', '48000', '/root/bray/o.wav'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'/root/bray/game/{f}', '-af', 'lowpass=f=5500,lowpass=f=6500', '-ar', '48000', '/dev/shm/o.wav'], check=True)
     n = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=nb_frames', '-of', 'csv=p=0', f'/root/bray/game/{f}'], capture_output=True, text=True).stdout.strip(', \n')) * SR // 24
-    x, _ = sf.read('/root/bray/o.wav')
+    x, _ = sf.read('/dev/shm/o.wav')
     x = np.pad(x, ((0, max(0, n - len(x))), (0, 0)))[:n]
     k = np.linspace(0, 1, 240)[:, None]
     x[:240] *= k
@@ -88,4 +90,6 @@ c = np.concatenate(c)
 c *= db(-14.5) / np.sqrt((c ** 2).mean())
 sf.write('/root/bray/film/cold.wav', np.tanh(c / .8) * .8, SR, subtype='FLOAT')
 print('cold open', round(len(c) / SR, 2), 's')
+import importlib
+exec(open(os.path.join(H, 'beds.py')).read())
 save()

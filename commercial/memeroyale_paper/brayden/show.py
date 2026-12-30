@@ -45,6 +45,7 @@ def frame(t):
             q[c] = pose(p, t, talk if talk != c else other(t, c), place)
     whole(q, cam, t)
     act.elbowroom(q, {c: CAST[c].who for c in q})
+    act.SEEN = {c: dict(p) for c, p in q.items() if c != s['front']}
     o = SETS[s['room']](t, q, s)
     x0, y0, x1, y1 = PARTS[o[0][1]]['win']                       # never past the edge of the set
     w = min(cam[2], x1 - x0 - .04, (y1 - y0 - .04) * 16 / 9)
@@ -77,9 +78,30 @@ def at(kind, win, x, y, k=1.0, r=0, ppu=300, base=None, **q):
 
 def stack(q, things=(), base=None):
     """Puppets and things in order: whatever stands lower stands in front. things: (y, [layers])."""
-    o = [(CAST[c].zy if getattr(CAST[c], 'zy', None) is not None and p['view'] != 'back' else p['y'], n, lay(CAST[c].who, p, base)) for n, (c, p) in enumerate(q.items())]
+    things = [*things, *seats(q)]
+    o = [(p['zy'] if 'zy' in p else CAST[c].zy if getattr(CAST[c], 'zy', None) is not None and p['view'] != 'back' else p['y'], n, lay(CAST[c].who, p, base)) for n, (c, p) in enumerate(q.items())]
     o += [(y, 50 + n, i) for n, (y, i) in enumerate(things)]
     return [i for _, _, l in sorted(o, key=lambda v: (-v[0], v[1])) for i in l]
+
+
+SEAT = .56                                                       # a seat's floor is this far under the soles of whoever sits (times k)
+SWIN = (-1.35, -.75, 1.35, 1.75)
+
+
+def seats(q):
+    """sit = ('office', colour[, wide]) in a pose: the seat stands on the floor where the feet were, the person is lifted onto it. -> things for stack()"""
+    o = []
+    for c, p in q.items():
+        s = p.get('sit')
+        if not isinstance(s, (tuple, list)):
+            continue
+        k, y = p['k'], p['y']
+        p['y'] = y + SEAT * k
+        w = s[2] if len(s) > 2 else 0
+        if w is not None:                                        # None: the second one on somebody else's bench
+            o.append((y + .004, [at('seat', (SWIN[0], SWIN[1], SWIN[2] + w, SWIN[3]), p['x'], p['y'], k, what=s[0], c=s[1], **(dict(wide=w) if w else {}))]))
+        p['zy'] = y
+    return o
 
 
 def twos(t, n=2, f=6):

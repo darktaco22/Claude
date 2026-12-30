@@ -17,6 +17,8 @@ WHO = dict(
     DAD='Man in his forties, big suburban father, deep, loud, blunt, Midwestern.' + T,
     MOM='Woman in her late thirties, suburban mother, sweet on the surface, nasal, Midwestern.' + T,
     GRANDMA='Very old woman, eighty eight years old, thin, weak, creaky, slow voice, complaining quietly.',
+    GRANNY='Extremely old woman, ninety four years old, frail and sick in bed. Her voice shakes and trembles, thin, hoarse, raspy, breathy, cracking, toothless, very slow, short of breath, a long tired sigh between words. A real old great-grandmother recorded in a nursing home.',
+    NANA='Ninety year old grandmother, low, gravelly, croaky, wavering old voice, worn out by age, slow, weak, sweet, out of breath, trembling with every word.',
     DOCTOR='Man in his fifties, calm, reasonable, slightly annoyed physician, medium low voice.' + T,
     MAN='Man in his thirties, over excited fan, high strung, emotional, about to cry.' + T,
     WOMAN='Woman in her thirties shouting an excited question from a crowd, loud, nasal.' + T,
@@ -29,12 +31,15 @@ REF = dict(
     DAD="I'm not mad. I'm just asking who parked a boat in my driveway. I don't own a boat. You think I'm gonna mow around it? Get it out of here.",
     MOM="Honey, we talked about this. We don't lick the neighbor's car. I don't care what your brother said. Go inside and wash your tongue.",
     GRANDMA="Nobody ever calls. I sit here all day by the window. I had a sandwich on Tuesday. It was dry. I told them it was dry.",
+    GRANNY="Oh, dear. Is that you, honey? I can't see so good anymore. My hip, it hurts. When I was a girl, we had a horse. He was a good horse.",
+    NANA="Oh, dear. Is that you, honey? I can't see so good anymore. My hip, it hurts. When I was a girl, we had a horse. He was a good horse.",
     DOCTOR="So we looked at the pictures, and it's not great, but it's not terrible. I would stop eating the batteries. Otherwise, you're in pretty good shape.",
     MAN="Oh my God, I waited nine days in the rain for this. I sold my car. I lost my job. It's so worth it. Look at it. It's beautiful.",
     WOMAN="Excuse me! Hello! Over here! Does it come in white? My sister got the white one, and she won't shut up about it!",
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
 REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
-AS = dict(TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
+REF['ELDER'] = REF['GRANNY']                                   # GRANNY_0 made older by old.py: python3 old.py ref/GRANNY_0.wav ref/ELDER_0.wav 1.2
+AS = dict(GRANDMA='ELDER', TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
 K = dict(APU=1, BONK=1, BRAYMAN=1, TURTLE=2)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')

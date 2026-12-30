@@ -43,8 +43,6 @@ def s3():
     street(0, o, .014)
     cue('apple', 0, o + .15, 112, [(88, 84, pad(HAPPY, 60, 60)), (12, 90, lambda b, n: [(k * .5, .4, p + 12, 66) for k, p in enumerate((tri(HAPPY[(b // 4) % 4], 60) * 2)[b % 3:b % 3 + 2])]), (32, 92, bass(HAPPY, 36, 78))], -27, .02, .5)
     room(o - .05, END, .010)
-    for q in (A_('k02', -.25), A_('k32', -.2)):                    # the things in his box
-        amb(sm(band(.09, 900, 5200), .004, .06), q, .035, .35)
     tail(BZ['end'] + .25, (60, 59, 58, 53), 24, -26)
 
 
@@ -116,7 +114,7 @@ def s7():
         amb(buzz(.17), ph + .15 + q - .1, .06 if q < .6 else .04)
     for k in range(2):                                            # the marker
         for q in np.arange(0, .9, .13):
-            amb(sm(band(.10, 2200, 6500), .02, .03), (X.KEY - .8, X.CAT - .9)[k] + q, .012, .3)
+            amb(sm(band(.10, 2200, 6500), .02, .03), (X.KEY - .8, X.TREE - .9)[k] + q, .012, .3)
     n = r - d - 1.0                                               # he understands it wrong
     amb(sm((np.sin(2 * np.pi * 55 * T(n)) + .5 * np.sin(2 * np.pi * 58.3 * T(n))) * np.linspace(.05, 1, len(T(n))), .3, .02), d + .85, .07)
     amb(sm(np.tile(thud(.12, 120)[:int(.12 * SR)], 8), .01, .3), r + .05, .05, -.4)
@@ -124,23 +122,21 @@ def s7():
 
 
 def s8():
-    c, k, o, h, b, gr, p, q0 = (BZ[q] for q in ('card', 'crowd', 'opens', 'hidden', 'beep', 'grandma', 'party', 'cook'))
-    room(0, c, .010), room(k, END, .010)
-    amb(ding(), c + .05, .10), swish(c, .08)
-    amb(crowd(o - k + .4, .9), k, .030)
+    o, ga, b, p, k = (BZ[q] for q in ('opens', 'gasp', 'beep', 'party', 'cook'))
+    room(0, END, .010)
     n = .9                                                                                                 # the door
     amb(sm(np.sign(np.sin(2 * np.pi * np.cumsum(70 + 90 * T(n) + 25 * np.sin(2 * np.pi * 5 * T(n))) / SR)) * .25 * band(n, 300, 2500), .1, .1), o + .05, .22), amb(thud(.3, 90), o + .45, .10)
-    gasp(o + .75, .10)
-    amb(crowd(.9, 1.8), A_('x13', -.03), .09)
-    z = p - .02
-    amb(sm(np.sin(2 * np.pi * 1046 * T(z - b - .1)), .01, .02) * np.interp(T(z - b - .1), (0, 2.6, 3.2, 99), (1, 1, .35, .35)), b + .1, .036, .15)          # one long note
-    amb(sm(crowd(q0 - p, 2.0), .02, .05), p, .12)
+    gasp(Z_('x07', .15), .07), gasp(ga + .05, .13)
+    z, st = p - .02, X.STOP
+    amb(sm(np.sin(2 * np.pi * 1046 * T(z - b - .1)), .01, .02) * np.interp(T(z - b - .1), (0, 2.6, 3.4, 99), (1, 1, .30, .22)), b + .1, .036, .15)          # one long note
+    amb(sm(crowd(st - p, 2.0), .02, .04), p, .12)
     for q in (0, .12):
         amb(band(.05, 300, 7000) * np.exp(-T(.05) * 90), p + q, .16)
     f = ('Bb', 'Eb', 'Bb', 'F')
-    cue('party', p, q0, 138, [(61, 98, lambda b, n: [(0, .3, q_, 92) for q_ in tri(f[(b // 4) % 4], 58)] + [(.5, .3, q_ + 0, 78) for q_ in tri(f[(b // 4) % 4], 58)]), low(f, 90)], -24, .01, .05)
-    amb(scratch(), q0 - .02, .12)
-    amb(sm(band(.09, 900, 5200), .004, .06), q0 + .35, .035, 0)
+    cue('party', p, st, 138, [(61, 98, lambda b, n: [(0, .3, q_, 92) for q_ in tri(f[(b // 4) % 4], 58)] + [(.5, .3, q_ + 0, 78) for q_ in tri(f[(b // 4) % 4], 58)]), low(f, 90)], -24, .01, .05)
+    amb(scratch(), st - .02, .12)
+    amb(sm(sweep(np.interp(T(.9), (0, .15, .9), (320, 300, 170))) * .30 + .3 * band(.9, 200, 900), .02, .3), Z_('x19', .30), .055, -.5)                    # somebody's party horn gives up
+    amb(sm(band(.09, 900, 5200), .004, .06), k + 1.3, .035, 0)
     tail(BZ['end'] + .15, (58, 57, 56, 51), 24, -27)
 
 

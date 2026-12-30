@@ -123,11 +123,6 @@ def reception():
     for a in (-3.8, -2.96):
         B(j, a, -.95, a + .76, 2.22, 'c8b48a', .010)
         B(j, a + .20, .7, a + .56, 1.8, '8fc4d6', .006)
-    for i, x in enumerate((-6.9, -5.7)):                           # seats, and one that is wet
-        P(j, poly((x - .5, -1.75), (x + .5, -1.75), (x + .45, -.75), (x - .45, -.75)), ('c87a3a', 'c87a3a')[i])
-        P(j, poly((x - .6, -2.05), (x + .6, -2.05), (x + .5, -1.7), (x - .5, -1.7)), 'a85f28')
-        for s in (-1, 1):
-            B(j, x + s * .46 - .04, -2.6, x + s * .46 + .04, -2.05, '6a6e74')
     P(j, poly((6.3, -2.6), (7.2, -2.6), (7.1, -1.85), (6.4, -1.85)), 'b0623c')
     for a in range(-60, 61, 24):
         P(j, smooth((6.75, -1.85), (6.75 + a * .008 - .1, -1.1), (6.75 + a * .016, -.45 - abs(a) * .006), (6.75 + a * .010 + .1, -1.2)), ('4a8a3c', '5a9a48')[a % 48 == 0], .012)
@@ -707,12 +702,12 @@ def slide_f():
     q = np.array(SLIDE)
     P(j, smooth(*[(x + .05, y + .16) for x, y in q], *[(x + .02, y - .42) for x, y in q[::-1]]), 'd8402f', .028)
     B(j, 6.75, -1.6, 6.95, 1.75, 'a8a294')
-    P(j, ell(2.5, -1.62, 2.35, .62), '2f62b8', .026)
+    P(j, ell(2.5, -1.0, 2.35, .30), '2f62b8', .026)
     g = np.random.default_rng(3)
     for i in range(120):
         a, r = g.uniform(0, 2 * np.pi), g.uniform(0, 1) ** .5
-        P(j, ell(2.5 + 2.1 * r * np.cos(a), -1.45 + .44 * r * np.sin(a), .15, .15), G4[i % 4], .008)
-    P(j, smooth(*[(2.5 + 2.38 * np.cos(t), -1.62 + .62 * np.sin(t)) for t in np.linspace(np.pi, 2 * np.pi, 9)], *[(2.5 + 2.32 * np.cos(t), -2.02 + .62 * np.sin(t)) for t in np.linspace(2 * np.pi, np.pi, 9)]), '3a78d8', .024)
+        P(j, ell(2.5 + 2.1 * r * np.cos(a), -.90 + .20 * r * np.sin(a), .15, .15), G4[i % 4], .008)
+    P(j, smooth(*[(2.5 + 2.38 * np.cos(t), -1.0 + .30 * np.sin(t)) for t in np.linspace(np.pi, 2 * np.pi, 9)], *[(2.5 + 2.32 * np.cos(t), -1.34 + .30 * np.sin(t)) for t in np.linspace(2 * np.pi, np.pi, 9)]), '3a78d8', .024)
     return j
 
 
@@ -889,7 +884,7 @@ BOARD = (2.9, -.35, 6.9, 2.75)
 
 
 def solana(board=0):
-    """Their floor in New York: Midtown behind the windows, lines of light, the purple to green glass, a whiteboard. board: 0 empty, 1 the key, 2 the cat in the box."""
+    """Their floor in New York: Midtown behind the windows, lines of light, the purple to green glass, a whiteboard. board: 0 empty, 1 the key, 2 the tree, 3 everything."""
     j = BASE()
     B(j, -13, -9, 13, 9, '2a2c34', 0)
     P(j, poly((-7.5, 3.75), (7.5, 3.75), (11, 9), (-11, 9)), 'e4e2dc', .020)
@@ -926,15 +921,11 @@ def solana(board=0):
             B(j, x + .10, .56 - i * .12, x + .10 + (.5, .9, .35, .7, .6)[i], .60 - i * .12, ('b48af4', '5ce0b0', 'e0e0e0')[i % 3], 0)
     q = [(-.2 + u * 1.5, -.42 - .5 * np.sin(u * 3.1)) for u in np.linspace(0, 1, 12)]
     P(j, np.array(q + [(x, y - .035) for x, y in q[::-1]]), '1c1e26', .004)
-    P(j, smooth((.15, -1.9), (.10, -.75), (.95, -.75), (.90, -1.9)), '7a4ab8', .020)            # chair: purple mesh, red seat
-    P(j, poly((-.05, -2.05), (1.1, -2.05), (1.0, -1.75), (.05, -1.75)), 'd8402f')
-    B(j, .48, -2.7, .58, -2.05, '5a5e66')
-    P(j, poly((.05, -2.78), (1.0, -2.78), (.53, -2.55)), '5a5e66')
     x0, y0, x1, y1 = BOARD
     B(j, x0 - .12, y0 - .12, x1 + .12, y1 + .12, '9aa0a8', .030, .05)
     B(j, x0, y0, x1, y1, 'fbfaf4', .008)
     for x in (x0 + .3, x1 - .4):
-        P(j, poly((x, y0 - .1), (x + .1, y0 - .1), (x + (.35 if x > 5 else -.15), -2.3), (x + (.25 if x > 5 else -.25), -2.3)), '7c8288')
+        P(j, poly((x, y0 - .1), (x + .1, y0 - .1), (x + (.22 if x > 5 else -.05), -1.52), (x + (.12 if x > 5 else -.15), -1.52)), '7c8288')
     drawing(j, (x0 + x1) / 2, (y0 + y1) / 2, 1.0, board)
     B(j, 7.35, 2.2, 8.35, 2.75, 'f4f0ea', .016)
     T(j, 'EXIT', 7.85, 2.47, .42, 'd8302a')
@@ -949,7 +940,7 @@ def line(j, pts, c='2c4fa0', w=.045):
 
 
 def drawing(j, x, y, k, n):
-    """What Toly has drawn. 1: a key and a padlock. 2: the cat, the box. 3: how Pepe sees it."""
+    """What Toly has drawn. 1: a key and a padlock. 2: the tree of hashes, the curve crossed out, the proof. 3: and the choice."""
     L = lambda pts, c='2c4fa0', w=.045: line(j, [(x + a * k, y + b * k) for a, b in pts], c, w * k)
     C = lambda a, b, r, c='2c4fa0', w=.045, sx=1: L([(a + r * sx * np.cos(t), b + r * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 21)], c, w)
     if n == 1:
@@ -959,38 +950,36 @@ def drawing(j, x, y, k, n):
         L([(1.1, .4), (1.1, .7), (1.5, .7), (1.5, .4)], '8a3ab0')
         T(j, 'ps in qs', x - .2 * k, y - .75 * k, .34 * k, 'd8302a')
         T(j, '2^256', x - 1.0 * k, y + 1.05 * k, .34 * k, '2c4fa0')
-    if n >= 2:
-        o = 'd8302a' if n == 3 else '2c4fa0'
-        L([(-.95, .45), (-.95, -1.15), (.95, -1.15), (.95, .45)], o, .06), L([(-.95, .45), (.95, .45)], o, .06)
-        L([(-.95, .45), (-1.35, .95)], o, .06), L([(.95, .45), (1.35, .95)], o, .06)
-        if n == 2:
-            C(0, -.32, .42)
-            L([(-.36, -.10), (-.34, .28), (-.10, .08)]), L([(.36, -.10), (.34, .28), (.10, .08)])
-            for s in (-1, 1):
-                L([(s * .24, -.24), (s * .10, -.36)]), L([(s * .24, -.36), (s * .10, -.24)])
-                L([(s * .12, -.44), (s * .62, -.38)], w=.02), L([(s * .12, -.48), (s * .62, -.54)], w=.02)
-            L([(-.10, -.52), (0, -.58), (.10, -.52)])
-            T(j, 'ALIVE + DEAD', x, y + 1.18 * k, .34 * k, 'd8302a')
-            T(j, "DON'T LOOK", x, y - .98 * k, .22 * k, '2c4fa0')
-        else:
-            T(j, 'BRAYDEN', x, y + 1.18 * k, .42 * k, 'd8302a')
+    if n >= 2:                                                     # what the game's wallet would need
+        N = [(0, 1.02), (-.62, .58), (.62, .58), (-.95, .10), (-.32, .10), (.32, .10), (.95, .10)]
+        for i in range(1, 7):
+            L([N[i], N[(i - 1) // 2]], w=.03)
+        for i, (a, b) in enumerate(N):
+            P(j, ell(x + a * k, y + b * k, .13 * k, .13 * k), ('8a3ab0', '2c4fa0', '2c4fa0')[min(i, 2)] if i < 3 else '3a9a52', 0), P(j, ell(x + a * k, y + b * k, .085 * k, .085 * k), 'fbfaf4', 0)
+        T(j, 'MERKLE', x - 1.12 * k, y + 1.0 * k, .24 * k, '2c4fa0')
+        T(j, 'H(H(H(k)))', x + 1.08 * k, y + 1.02 * k, .20 * k, 'd8302a')
+        q = np.linspace(-1, 1, 21)                                  # an elliptic curve, crossed out
+        L([(-1.05 + .34 * u * u, -.52 + .34 * u + .10 * u ** 3) for u in q], '2c4fa0', .03), L([(-1.40, -.90), (-.62, -.14)], 'd8302a', .05), L([(-1.40, -.14), (-.62, -.90)], 'd8302a', .05)
+        T(j, 'zk', x + .02 * k, y - .52 * k, .52 * k, '8a3ab0')
+        C(0, -.44, .40, '8a3ab0', .03, 1.05)
+        if n >= 3:
+            for a in range(5):                                      # lattice, or hash
+                for b in range(4):
+                    P(j, ell(x + (.62 + a * .20 + b * .05) * k, y - (.20 + b * .20) * k, .030 * k, .030 * k), '3a9a52', 0)
+            L([(.66, -.80), (1.36, -.22)], 'd8302a', .03)
+            T(j, 'LATTICE?', x + 1.05 * k, y - 1.06 * k, .22 * k, '3a9a52')
+            T(j, 'HASH?', x - 1.0 * k, y - 1.10 * k, .24 * k, 'd8302a'), T(j, '8 KB', x + .02 * k, y - 1.10 * k, .22 * k, '2c4fa0')
     return j
 
 
 def board(n=2):
-    """Only the whiteboard, close. n=3: the boy sits in the box now."""
+    """Only the whiteboard, close."""
     j = BASE()
     B(j, -13, -9, 13, 9, 'fbfaf4', 0)
     B(j, -13, -9, 13, -3.75, '9aa0a8', .030)
     for i, c in enumerate(('2c4fa0', 'd8302a', '3a9a52')):
         B(j, -2.6 + i * 1.2, -3.72, -1.7 + i * 1.2, -3.5, c, .012, .05)
-    drawing(j, 0, .1, 2.3, n)
-    if n == 3:
-        person('BRAYDEN', 0, -3.55, k=.92, z=2, emo='calm', look=(0, 0), arms=(8, 8))
-        q = joint(None, (0, 0, 6))
-        line(q, [(-2.18, -.85), (2.18, -.85)], 'd8302a', .13)
-        P(q, poly((-2.12, -3.72), (2.12, -3.72), (2.12, -.9), (-2.12, -.9)), 'fbfaf4', .010), line(q, [(-2.2, -2.55), (2.2, -2.55)], 'd8302a', .13)
-        T(q, '?', 0, -1.72, 1.1, 'd8302a')
+    drawing(j, 0, .35, 2.5, n)
     return j
 
 
@@ -1034,8 +1023,8 @@ def corridor(door=0, party=0):
         B(j, -1.15, -.95, 1.15, 2.95, 'b98a58', .012)
         B(j, -.55, 1.15, .55, 2.45, 'f6f4ec' if party else '9fd0de', .010)
         if party:
-            T(j, 'NO', 0, 2.05, .50, 'd0342c')
-            T(j, 'LOOKING', 0, 1.55, .34, 'd0342c')
+            T(j, 'RIP', 0, 1.98, .56, 'd0342c')
+            T(j, '(SOON)', 0, 1.50, .28, 'd0342c')
         P(j, ell(.92, .75, .08, .08), 'd8c070')
     B(j, 1.6, 1.7, 2.45, 2.35, 'f6f4ec', .016)
     T(j, '204', 2.02, 2.02, .42, '2c6a8a')
@@ -1044,21 +1033,22 @@ def corridor(door=0, party=0):
     T(j, 'WHENEVER YOU PAY', -4.8, 1.98, .28, 'd0342c')
     for i in range(3):
         B(j, -5.6, 1.62 - i * .20, -4.1 - .3 * (i % 2), 1.66 - i * .20, '8a8a8a', 0)
-    B(j, 4.6, .3, 6.2, 2.9, '3a7a9a', .026)                                 # a machine that sells hope
+    B(j, 4.6, -1.25, 6.2, 2.9, '3a7a9a', .026), B(j, 4.75, -1.10, 6.05, .15, '2f6684', .010)
+    T(j, 'HOPE', 5.4, -.62, .42, 'f6e27a')                                 # a machine that sells hope
     B(j, 4.75, 1.0, 5.75, 2.75, '1f3440', .008)
     for r in range(4):
         for i in range(3):
             B(j, 4.83 + i * .30, 1.12 + r * .40, 5.05 + i * .30, 1.38 + r * .40, ('d8402f', 'e8b428', '4aa850', 'c85a98')[(i + r) % 4], .006)
     T(j, '$14', 5.98, 2.2, .24, 'f6f4ec')
     if party:
-        for x, y, a, s, c, w in ((-7.4, 1.9, 4, "DON'T LOOK", 'f6e27a', 1.7), (3.55, 2.95, -5, 'DAY 14', 'f0b0a8', 1.3), (7.3, 1.6, -6, 'EYES SHUT', 'b8e0c0', 1.6), (-2.9, 2.6, 7, 'PRAY OR PAY', 'f0ecdc', 1.5)):
+        for x, y, a, s, c, w in ((-7.4, 1.9, 4, "GOODBYE BRAYDEN", 'f6e27a', 2.1), (3.55, 2.95, -5, 'FRIDAY', 'f0b0a8', 1.3), (7.3, 1.6, -6, 'ONE LAST GAME', 'b8e0c0', 1.9), (-2.9, 2.6, 7, 'PRAY OR PAY', 'f0ecdc', 1.5)):
             q = joint(j, (x, y, .2))
             q.rotation_euler[2] = np.radians(a)
             B(q, -w / 2, -.32, w / 2, .32, c, .016)
             T(q, s, 0, 0, .34, '3a3040')
         for i in range(16):                                                 # candles, flowers, bears
             x = -7.4 + i * .52 + (5.4 if i > 7 else 0)
-            y = -1.35 - .22 * (i % 3)
+            y = -1.22 - .12 * (i % 3)
             if i % 3 == 0:
                 B(j, x, y, x + .13, y + .34, 'f4f0e0', .008)
                 P(j, ell(x + .065, y + .43, .05, .09), 'f0a030', .006)
@@ -1075,7 +1065,7 @@ def corridor(door=0, party=0):
 
 
 def placards(j, xs, y, k, pose, z, stick=2.2):
-    W = ("DON'T LOOK|AT BRAYDEN", 'EYES OFF|OUR GUY', 'HE IS BOTH', 'HONK IF|YOU CAN SEE', 'LOOKING|IS MURDER', 'BLINK FOR|BRAYDEN', "I CAN'T SEE|THIS SIGN", 'FREE|BRAYDEN')
+    W = ('DIE HAPPY|BRAYDEN', 'I SENT|$40', 'RIP|(SOON)', 'HONK IF|YOU CARED', 'ANY MINUTE|NOW', 'ONE LAST|GAME', 'BRAYDEN|IS 27', 'HE HAD|A CIVIC')
     for i, x in enumerate(xs):
         s = W[(i * 3 + 1 + int(abs(y) * 3)) % len(W)]
         q = joint(None, (x, y + .16 * ((i + pose) % 2), z + i * .01))
@@ -1101,11 +1091,11 @@ def held(x, y, k, s, c, skin, z, a=0):
             P(q, ell(h * (.60 + .0 * i) * k, (-.03 - i * .09) * k, .09 * k, .045 * k), skin, .006)
 
 
-HELD = ('WILL CRY|FOR LIKES', 'BRAYDEN|IS 27', 'DO NOT|PEEK', 'HE SEES|NO ONE', 'EYES ARE|WEAPONS', 'I LOOKED|SORRY', 'BOTH LIVES|MATTER')
+HELD = ('WILL CRY|FOR LIKES', 'BRAYDEN|IS 27', 'ANY DAY|NOW', 'HERE FOR|CLOSURE', 'GO TO|THE LIGHT', 'WE LOVE U|BRANDON', 'HE HAS|A DOG')
 
 
 def mob(pose=0, front=0):
-    """Two weeks later. front=0: their backs, between us and the door; front=1: their faces. pose 0/1: waiting, 2: eyes covered, 3/4: cheering."""
+    """Everybody who sent money. front=0: their backs, between us and the door; front=1: their faces. pose 0/1: waiting, 2: eyes covered, 3/4: cheering."""
     j = BASE(4 if not front else -3)
     n = 0
     for r, (y, k) in enumerate(((-4.9, .92), (-6.2, 1.12)) if not front else ((-1.55, .66), (-2.7, .84), (-4.2, 1.05))):
@@ -1114,6 +1104,7 @@ def mob(pose=0, front=0):
             xs = [x for x in xs if abs(x) > 3.4]
         for i, x in enumerate(xs):
             w = CROWD[(i * 3 + r * 7 + 2) % len(CROWD)]
+            w = dict(WOMAN='C3', MAN='C5').get(w, w)                 # those two speak, right in front (scene 8)
             up = pose >= 3
             h = pose == 2
             card_ = front and not h and (i * 2 + r) % 5 == (0 if r < 2 else 3)
@@ -1393,3 +1384,54 @@ def prop(what='phone'):
 
 import clutter
 clutter.dress(globals())
+
+
+# ================================================================ something to sit on. 0, 0 = where a sitting meme's origin goes; the floor is .56 below (SEAT in show.py)
+def seat(what='office', c='2f333c', wide=0):
+    """Drawn behind whoever sits: back, cushion, legs. wide: a bench for two (the second place at +wide)."""
+    j = BASE(1)
+    f = -.56
+    if what == 'office':                                         # tape on the back, wheels
+        P(j, smooth((-.72, .15), (-.86, 1.10), (-.62, 1.62), (.62, 1.62), (.86, 1.10), (.72, .15)), c, .026)
+        P(j, smooth((-.58, .35), (-.68, 1.08), (-.50, 1.46), (.50, 1.46), (.68, 1.08), (.58, .35)), tone(c, 1.25), .008)
+        P(j, poly((.42, 1.02), (.80, 1.16), (.78, 1.30), (.40, 1.16)), 'b4b8bc', .006)
+        for s in (-1, 1):
+            B(j, s * .84 - .07, .10, s * .84 + .07, .52, '5a5e66', .008), B(j, s * .84 - .13, .50, s * .84 + .13, .60, c, .014, .04)
+        B(j, -.07, f + .12, .07, -.05, '6a6e74', .006)
+        for a in (-.62, -.24, .24, .62):
+            P(j, poly((-.05, f + .20), (.05, f + .20), (a + .05, f + .08), (a - .05, f + .08)), '5a5e66', .005), P(j, ell(a, f + .05, .07, .07), '22242a', .005)
+        P(j, smooth((-.86, -.12), (-.90, .10), (-.78, .24), (.78, .24), (.90, .10), (.86, -.12)), c, .024)
+    if what == 'plastic':                                        # waiting rooms everywhere
+        for s in (-1, 1):
+            B(j, s * .56 - .04, f, s * .56 + .04, .05, '6a6e74', .008)
+        P(j, smooth((-.66, .20), (-.78, 1.0), (-.60, 1.42), (.60, 1.42), (.78, 1.0), (.66, .20)), c, .026)
+        P(j, smooth((-.30, 1.02), (-.30, 1.16), (.30, 1.16), (.30, 1.02)), dk(c, .6), .004)
+        P(j, smooth((-.80, -.10), (-.80, .16), (-.68, .26), (.68, .26), (.80, .16), (.80, -.10)), dk(c, .85), .022)
+    if what == 'sofa':                                           # Apple: one long grey thing without a single button
+        w = wide + .95
+        for x in (-.75, wide + .75):
+            B(j, x - .05, f, x + .05, -.1, 'b98a58', .008)
+        B(j, -.95, .05, w, 1.25, c, .030, .16), B(j, -.95, -.26, w, .24, tone(c, 1.10), .026, .10)
+        B(j, wide / 2 - .010, -.22, wide / 2 + .010, 1.18, dk(c, .8), 0)
+        for x in (-1.10, w - .10):
+            B(j, x, -.30, x + .25, .66, tone(c, .95), .024, .08)
+    if what == 'bag':
+        P(j, smooth((-1.05, f), (-1.12, .20), (-.80, 1.05), (0, 1.32), (.80, 1.05), (1.12, .20), (1.05, f)), c, .030)
+        for a in (-.55, .55):
+            P(j, smooth((a, 1.08), (a * 1.35, .5), (a * 1.45, -.2), (a * 1.38, .5)), dk(c, .75), 0)
+    return j
+
+
+def ladder():
+    """Tim brought it. 0, 0 = the step he stands on; the floor is 1.72 below."""
+    j = BASE(1)
+    for s in (-1, 1):
+        P(j, poly((s * .50, .95), (s * .60, .95), (s * .92, -1.72), (s * .80, -1.72)), 'd8a83c', .014)
+    for i in range(5):
+        y = -1.42 + i * .355
+        w = .50 + (.95 - y) * .118
+        B(j, -w, y - .05, w, y + .05, 'c89430', .014)
+    B(j, -.60, .92, .60, 1.04, 'd8402f', .014)
+    B(j, -.52, -.05, .52, .06, 'e8c050', .014)
+    return j
+

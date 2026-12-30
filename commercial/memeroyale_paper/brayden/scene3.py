@@ -2,7 +2,7 @@
 from show import *
 OFF, E = BZ['office'], BZ['end']
 Y = -3.35
-C = CAST['CHILL'] = Puppet('CHILL', -7.0, Y, k=.78, emo='blank')
+C = CAST['CHILL'] = Puppet('CHILL', -7.0, Y - .02, k=.78, emo='blank')
 U = CAST['APU'] = Puppet('APU', -5.55, Y - .05, k=.78, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', -4.1, Y, k=.78, emo='calm')
 P = CAST['PEPE'] = Puppet('PEPE', -2.6, Y - .05, k=.78, emo='worried')
@@ -17,7 +17,11 @@ def out(t, q, s):
 
 def office(t, q, s):
     f = q.pop(s['front'], None) if s['front'] else None
-    return [flat('john_office', (-8.9, -5.2, 8.9, 4.9))] + stack(q, [(-3.1, [at('john_desk_f', (1.5, -4.2, 5.8, -1.3), 0, 0)])]) + (lay(CAST[s['front']].who, f) if f else [])
+    b = []
+    if t >= SET + .30:                                            # the box on its way to the floor, and there it stays
+        u = min(1, np.floor((t - SET - .30) * 12) / 4)
+        b = [(-3.18, [at('prop', (-1.1, -.8, 1.1, 1.7), 7.55 + .48 * u, -2.05 - .92 * u * u, .76, what='box')])]
+    return [flat('john_office', (-8.9, -5.2, 8.9, 4.9))] + stack(q, b + [(-3.1, [at('john_desk_f', (1.5, -4.2, 5.8, -1.3), 0, 0)])]) + (lay(CAST[s['front']].who, f) if f else [])
 
 
 SETS.update(out=out, office=office)
@@ -25,15 +29,39 @@ ME = ('CHILL', 'APU', 'BONK', 'PEPE')
 for p in (C, U, B, P):
     p.at(0, look='TERNUS')
 K.at(0, look='TERNUS')
+C.at(0, sit=('sofa', '8f959c', 1.86)), U.at(0, sit=('sofa', '8f959c', None))
 say('k01', "<R>*Hey, guys, come on in. I'm John, I'm the <L>new CEO. <RH look=COOK>That's *Tim, he's retired, he's just getting his plant.", 'TERNUS')
 T.at(Z('k01', .2), arms='D', look=None)
 P.at(W('k01', 12), look='COOK')
 B.at(W('k01', 13), look='COOK')
+# he puts his box down and gets his phone out: from here on he is texting, and it can be heard (score.py: DINGS, TYPES)
+SET = W('k01', 16)
+TEXT, DOWN = (34, -104, 0, 34, -112, 0), (0, -.075)
+K.at(SET, view='side', face=1, look=None).at(SET + .30, hold=None, lean=20, arms=(60, 40, 0, 60, 40, 0)).at(SET + .75, lean=0, arms=(8, 8)).at(SET + 1.15, view='front', hold=(1, 'phone', 0, 1.0), arms=TEXT, look=DOWN)
 say('k02', "<look=PEPE>Pretend I'm not here.", 'COOK')
-P.at(A('k03', .4), look=None)
-say('k03', "Okay, so we got this <R>*dying guy, he's twenty-seven, and his last wish is our game on his phone by Friday.", 'BONK')
+D1, D2, D3 = BZ['ding'] + .15, BZ['ding2'] + .10, BZ['ding3'] + .15
+D4, D5 = W('k29', 17, -.62), Z('k24', .12)                         # in the middle of John's big speech; and a till, right after "four trillion"
+DINGS = [(D1, 'ding'), (D2, 'ding'), (D2 + .55, 'ding'), (D4, 'ding'), (D5, 'till'), (D3, 'ding'), (E + .75, 'ding')]
+TYPES = [(D1 + .45, A('k40', 1.35)), (D2 + .95, A('k41', .75)), (Z('k42', .05), Z('k42', .75)), (A('k03', 1.1), A('k03', 2.6)), (Z('k18', .2), Z('k18', 1.2)), (A('k21', .8), A('k21', 2.6)), (A('k28', -.75), A('k28', .3)),
+         (A('k29', .9), D4 - .1), (D4 + .35, W('k29', 24)), (Z('k32', .1), D3 - .25), (D3 + .35, A('k43', -.25)), (A('k34', .2), A('k34', 1.6)), (A('k35', .2), A('k35', 1.9))]
+K.at(D1, look=DOWN)
+for p, d in ((P, .30), (B, .40), (U, .35), (C, .7)):               # everybody hears it
+    p.at(D1 + d, look='COOK')
+T.at(D1 + .35, look='COOK', emo='innocent').at(A('k40', .1), look='BONK')
+say('k40', "Okay, so we got this <R>*dying guy, and", 'BONK')
+B.at(A('k40', -.1), look=None).at(Z('k40', .1), arms='D').at(D2 + .15, look='COOK', emo='sus')
+P.at(A('k40', .2), look=None).at(D2 + .20, look='COOK')
+U.at(A('k40', .2), look='BONK').at(D2 + .7, look='COOK')
+T.at(W('k40', 5, .15), emo='sad').at(D2 + .75, look='COOK', emo='worried')
+say('k41', "<view=side+>*Tim, can you put that on *silent?", 'TERNUS')
+say('k42', "Silent's nine *ninety-nine a month, John.", 'COOK')
+T.at(Z('k42', .25), view='front', look=(0, .06), emo='sad').at(A('k03', -.2), look='BONK', emo='innocent')
+T.blinks.append((Z('k42', .45), .18))
+P.at(Z('k42', .15), look='BONK', emo='sus').at(A('k03', .4), look=None, emo='worried')
+say('k03', "Okay. <emo=calm look=TERNUS>So he's twenty-<R>*seven, and his last wish is our game on his phone by Friday.", 'BONK')
 B.at(Z('k03', .2), arms='D')
-T.at(W('k03', 5, .15), emo='sad')
+T.at(W('k03', 3, .15), emo='sad')
+C.at(A('k03'), look=None), U.at(A('k03', .3), look=None)
 say('k04', "<S>Oh my God. *What kind of phone?", 'TERNUS')
 T.at(Z('k04', .15), arms='D')
 say('k05', "I don't know, like a <R>twelve?", 'BONK')
@@ -103,6 +131,9 @@ T.at(W('k32', 9), emo='calm').at(Z('k32', .1), look=(0, .06)).at(Z('k32', .35), 
 say('k33', "Yeah. <S emo=happy>Yeah, we're gonna need the *whole thing.", 'TERNUS')
 T.at(Z('k33', .3), arms='D')
 P.at(Z('k33', .05), emo='blank')
+T.at(D3 + .3, look='COOK', emo='sus')
+say('k43', "It's already on the *truck.", 'COOK')
+T.at(Z('k43', .15), emo='innocent', look='PEPE'), P.at(D3 + .25, look='COOK').at(Z('k43', .1), emo='shock').at(A('k34', -.1), look='TERNUS')
 say('k34', "<emo=mad>Oh my *God. <S>Fine. Is the game *up?", 'PEPE')
 P.at(Z('k34', .2), arms='D')
 say('k35', "It's in <R>*review. It takes about six weeks.", 'TERNUS')
@@ -116,14 +147,25 @@ say('k39', "Is he an *organ donor?", 'COOK')
 P.at(Z('k39'), emo='blank', look=(0, 0))
 B.at(Z('k39', .25), look='PEPE', emo='happy')
 B.at(Z('k39', .55), look='PEPE', emo='innocent')
-QUIET += [(Z('k39'), END), (Z('k22', .1), A('k23'))]
+for i in ('k02', 'k07', 'k10', 'k14', 'k16', 'k18', 'k22', 'k25', 'k27', 'k30', 'k32', 'k37', 'k39'):       # he looks up to talk, then back down
+    K.at(A(i, -.12), look=None).at(Z(i, .22), look=DOWN)
+for i in ('k42', 'k43', 'k30'):                                   # ... or not even that
+    K.at(A(i, -.12), look=DOWN)
+for a, z in TYPES:                                                # two thumbs
+    for n, t in enumerate(np.arange(a, z, 1 / 6)):
+        K.at(float(t), arms=(34 + 3 * (n % 2), -104 + 7 * (n % 2), 0, 37 - 3 * (n % 2), -105 - 7 * (n % 2), 0))
+    K.at(float(z), arms=TEXT)
+QUIET += [(BZ['ding'], A('k40')), (BZ['ding2'], A('k41')), (Z('k42'), A('k03')), (BZ['ding3'], A('k43')), (Z('k39'), END), (Z('k22', .1), A('k23'))]
 finish()
 
 M4, JT, PB = (-4.8, -1.95, 8.6), (5.15, -1.35, 7.8), (-3.4, -2.05, 5.8)
 shot(0, 'out', (0, -.1, 14.2))
 shot(OFF, 'office', (-.1, -.75, 15.6))
 shot(W('k01', 10, -.1), 'office', JT, only=('TERNUS', 'COOK'))
-shot(A('k03', -.2), 'office', M4, only=ME)
+shot(A('k40', -.35), 'office', M4, only=ME)
+shot(D2 + .35, 'office', (6.75, -1.45, 5.0), only=('TERNUS', 'COOK'))
+shot(A('k41', -.25), 'office', JT, only=('TERNUS', 'COOK'))
+shot(A('k03', -.30), 'office', M4, only=ME)
 shot(A('k04', -.15), 'office', (4.3, -1.35, 8.6), only=('TERNUS', 'COOK'), front='BONK', fx=1.15)
 shot(A('k08', -.62), 'office', PB, only=ME)
 shot(A('k09', -.05), 'office', JT, only=('TERNUS', 'COOK'))
@@ -139,7 +181,8 @@ shot(A('k26', -.12), 'office', (-.1, -.75, 15.6))
 shot(A('k28', -.40), 'office', (-6.1, -2.05, 5.2), only=ME)
 shot(A('k29', -.10), 'office', (3.0, -1.05, 6.6), only=('TERNUS', 'COOK'))
 shot(Z('k29', .30), 'office', JT, only=('TERNUS', 'COOK'))
-shot(A('k34', -.12), 'office', PB, only=ME)
+shot(D3 + .10, 'office', (6.68, -1.50, 4.4), only=('TERNUS', 'COOK'))
+shot(A('k34', -.35), 'office', PB, only=ME)
 shot(A('k35', -.10), 'office', (4.3, -1.35, 8.6), only=('TERNUS', 'COOK'), front='PEPE', fx=1.15)
 shot(A('k38', -.18), 'office', PB, only=ME)
 shot(A('k39', -.30), 'office', (6.68, -1.50, 4.4), only=('TERNUS', 'COOK'))

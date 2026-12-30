@@ -3,7 +3,7 @@ from show import *
 from ward import BX, GX, UP, DOWN, patient, room
 WARD, TH, E = BZ['ward'], BZ['think'], BZ['end']
 Y = -1.75
-C = CAST['CHILL'] = Puppet('CHILL', -5.9, Y, k=.78, emo='blank')
+C = CAST['CHILL'] = Puppet('CHILL', -5.95, Y, k=.78, emo='blank')
 U = CAST['APU'] = Puppet('APU', -4.4, Y - .05, k=.78, emo='happy')
 P = CAST['PEPE'] = Puppet('PEPE', -2.9, Y, k=.78, emo='worried')
 B = CAST['BONK'] = Puppet('BONK', -1.35, Y - .05, k=.78, emo='happy')
@@ -23,7 +23,7 @@ def out(t, q, s):
 def desk(t, q, s):
     f = q.pop(s['front'], None) if s['front'] else None
     b = {c: q.pop(c) for c in ('NURSE',) if c in q}
-    return [flat('reception', (-8.4, -4.9, 8.4, 4.9))] + stack(b) + [at('reception_f', (.4, -4.6, 7.4, -.5), -.2, 1.75)] + stack(q) + (lay(CAST[s['front']].who, f) if f else [])
+    return [flat('reception', (-8.4, -4.9, 8.4, 4.9))] + [i for _, l in seats(dict(E=dict(x=-7.35, y=Y, k=.78, sit=('plastic', 'c87a3a')))) for i in l] + stack(b) + [at('reception_f', (.4, -4.6, 7.4, -.5), -.2, 1.75)] + stack(q) + (lay(CAST[s['front']].who, f) if f else [])
 
 
 def ward(t, q, s):
@@ -36,6 +36,7 @@ SETS.update(out=out, desk=desk, ward=ward)
 for p in (C, U, P, B):
     p.at(0, look='NURSE')
 N.at(0, look=(-.02, -.07))
+C.at(0, sit=('plastic', 'c87a3a'))
 N.at(A('s01', .35), look='BONK')
 say('s01', "Hi, yeah, we're looking for a <R>*guy.", 'BONK')
 B.at(Z('s01', .2), arms='D')
@@ -60,7 +61,7 @@ B.at(Z('s09', .3), arms='D')
 w = WARD - .005
 for p, x in ((C, -7.4), (U, -5.95), (B, -4.5), (P, -3.05)):
     p.at(w, x=x, y=Y - .05 * (p in (U, P)), arms='D', look='BRAYDEN')
-C.at(w, emo='blank'), U.at(w, emo='happy'), B.at(w, emo='happy'), P.at(w, emo='worried')
+C.at(w, emo='blank', sit=('plastic', '6f8aa0')), U.at(w, emo='happy'), B.at(w, emo='happy'), P.at(w, emo='worried')
 for p in (K, D, M, G):
     p.at(w, on=1)
 N.at(w, on=0)
@@ -83,7 +84,7 @@ M.at(Z('s15', .1), emo='happy')
 B.at(Z('s15', .15), emo='blank', look=(0, -.06))
 QUIET += [(Z('s15'), A('s17')), (Z('s21'), A('s22')), (Z('s23'), A('s24')), (TH - .1, A('s26')), (Z('s33'), A('s34'))]
 say('s16', "*Shit.", 'BONK')
-say('s17', "I'm *dying.", 'GRANDMA')
+say('s17', "Excuse me, *dear. <emo=sad>I'm *dying.", 'GRANDMA')
 say('s18', "<look=GRANDMA emo=innocent>That's *great, ma'am. <look=BRAYDEN R>Do you have, like, a *limp?", 'BONK')
 B.at(Z('s18', .3), arms='D')
 G.at(W('s18', 3), look=(0, .06), emo='blank')
@@ -131,7 +132,7 @@ D.at(Z('s32', .1), emo='sad')
 say('s33', "Oh my *God. <S>He can't even *cough.", 'DAD')
 D.at(Z('s33', .3), arms='D', look='MOM')
 M.at(Z('s33', .1), emo='sad')
-say('s34', "I really *am dying.", 'GRANDMA')
+say('s34', "I really *am dying, you know.", 'GRANDMA')
 M.at(A('s35', -.12), look='GRANDMA', emo='calm')
 say('s35', "Not *now, Mom, he's *working.", 'MOM')
 B.at(TH, emo='happy')

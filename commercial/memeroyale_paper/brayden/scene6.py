@@ -1,7 +1,7 @@
 """Scene 6, the kerb: Chill Guy has had the answer the whole time. Nobody shouts; that is the joke."""
 from show import *
 E = BZ['end']
-Y = -2.62
+Y = -2.84                                                          # on the edge of the kerb, shoes on the road
 B = CAST['BONK'] = Puppet('BONK', -4.0, Y, k=.95, sit=1, out='robe', emo='blank')
 U = CAST['APU'] = Puppet('APU', -1.75, Y, k=.95, sit=1, out='robe', emo='sad')
 P = CAST['PEPE'] = Puppet('PEPE', .65, Y - .02, k=.95, sit=1, out='robe', emo='sad')

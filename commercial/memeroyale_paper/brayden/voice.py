@@ -26,7 +26,7 @@ sys.modules['script'] = m
 sys.path.insert(0, os.path.join(H, '..', 'rejected'))
 import pick
 PICKS = json.load(open(os.path.join(H, 'picks.json')))          # the calm lines, chosen once
-PICK = dict(a21=13, w29=7, x13=6, x13b=6, x13c=5, x13d=0, x13e=6)      # the three loud moments of the episode; nobody else screams, Mom least of all
+PICK = dict(a21=13)                                              # the loud moment of the episode (w29, the other one, is chosen in picks.json); nobody else screams, Mom least of all
 HOLD = dict(a21=2.6)                                            # the last vowel is held this many times longer
 
 
@@ -74,6 +74,9 @@ _load = pick.load
 
 def load(i, k):
     x, sr = _load(i, k)
+    if sys.argv[1] == 'make' and lines.EVERY[i][0] == 'GRANDMA':      # eighty-eight, and it can be heard
+        import old
+        x = old.age(x, sr, float(os.environ.get('OLD', .9)))
     if sys.argv[1] == 'make' and i in PUSH:
         x = held(x, sr, HOLD[i]) if i in HOLD else x
         x = rasp(x, sr, PUSH[i])
@@ -85,7 +88,7 @@ pick.load = load
 
 CALM = 1                                                        # script version 3: nobody is pushed; LEVEL = the few lines that are a little louder or softer, dB
 LEVEL = dict(k02=-1.5, k07=-1.5, k10=-1, k20=1, k24=2.5, k26=2.5, k29=1, k30=-1.5, k31=-2, k36=2, k39=-1,
-             a03=1.5, a05=-1, a08=2, a17=1, a18=1.5, a21=5, w29=4, x13=3, x13b=3, x13c=2, x13d=1, x13e=2, x21=2, x21b=2, x21c=2, x21d=1, x21e=1, y02=1.5, y05=-1.5, y06=-1, x22=-1)
+             a03=1.5, a05=-1, a08=2, a17=1, a18=1.5, a21=5, w29=4, x02=3, x08=-1, x11=1.5, x17=0, x19=-1, w18=-1, w19=-1, x21=2, x21b=2, x21c=2, x21d=1, x21e=1, y02=1.5, y05=-1.5, y06=-1, x22=-1)
 PUSH = dict(a21=.45, w29=.30)                                   # a throat that gives way, only there
 
 
