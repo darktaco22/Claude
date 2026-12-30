@@ -72,7 +72,7 @@ def says(p):
     """What the lips do for one sound: [(from, to, drawing, how much it matters)], parts of its length. A long vowel that ends somewhere else gets both."""
     c, v = p[0], p.replace('\u02d0', '').replace('\u0279', '')
     if p in ('m', 'b', 'p', 'm\u0329') or c in 'mbp':
-        return [(0, 1, 'shut', 9)]
+        return [(0, 1, 'flat', 9)]          # pressed lips; 'shut' is the face at rest (a smile, a frown)
     if c in 'fv':
         return [(0, 1, 'fv', 6)]
     if v in ('a\u026a', 'a\u028a', 'o\u028a', 'e\u026a', '\u0254\u026a'):
@@ -114,9 +114,9 @@ def lips(i):
         for u, v, m, g in Q:
             h = min(b, v) - max(a, u)
             if h > .004:
-                f[m] = f.get(m, 0) + min(h, .05 if m == 'shut' else 1) * g
+                f[m] = f.get(m, 0) + min(h, .05 if m == 'flat' else 1) * g
         m = max(f, key=f.get) if f else 'shut'
-        if r < .055 and m not in ('shut', 'fv'):
+        if r < .055 and m not in ('shut', 'fv', 'flat'):
             m = 'shut'
         if m == 'wide':
             m = 'yell' if r > .97 else 'wide' if r > .42 else 'talk'
@@ -124,6 +124,9 @@ def lips(i):
             m = 'small'
         o.append(m)
     o[-1] = 'shut'
+    for k in range(n - 2, 0, -1):                                 # lips that close and stay closed are at rest
+        if o[k] == 'flat' and o[k + 1] == 'shut' and o[k - 1] in ('shut', 'flat'):
+            o[k] = 'shut'
     return o
 
 
@@ -415,7 +418,7 @@ def pose(p, t, eye_on, place=None):
     elif g('mouth'):
         q['m'] = g('mouth')
     for b, stress in p.beats:                                     # hands: up just before the word, down on it
-        if stress and -.18 <= d - b < .16:
+        if stress and -.18 <= d - b < .16 and not g('hold'):       # whoever carries something carries it still
             v = (15 if d - b < -.02 else -11) * (.8 if STILL else 1)
             for i in (0, 3):                                      # from the elbow; the hand follows late
                 if abs(arms[i + 1]) > 30:

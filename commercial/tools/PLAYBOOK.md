@@ -662,3 +662,4 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **Pace**: 160-175 words a minute with real beats (0.9-1.3 s) only where a face reacts. 110-130 drags, 200 swallows the jokes.
 - Whole people in front of a wall, not heads on a floor; hold the shot over several lines.
 - Send one finished scene for approval before building nine.
+- **Mouths come from the sounds, not the loudness** (`memeroyale_paper/brayden/lips.py`): espeak phonemes + wav2vec2 forced alignment (22 s for a 100 s scene), one mouth drawing every 2 frames, a frame early. M B P press, F V bite, O W round, EE teeth. Check with a strip: every drawing of a line with its sound written above it. Never freeze a talker's mouth as a gag: it reads as a bug.
