@@ -654,3 +654,11 @@ more effects, no "heroes in a circle" shot (it reads as a superhero film), eyes 
   +5 dB at 2.7 kHz, a short wall echo, and hold the last vowel with rubberband. Never spell a stretched word ("NOOOOT" is read "newt"); write NOT!! and stretch the sound. A scream needs a flat line and a silent stare in front of it.
 - Qwen TTS in bfloat16 on an AMX CPU: half the memory, same speed or better.
 - Someone on the other end of a phone call shares the scene's cast list, so a wide shot of the room shows them standing in it. Give every shot without `only=` a `hide=` for people who are elsewhere, and look at the wides that come after a call (nurse in the Solana office, found on the contact sheet of the finished scene).
+
+## Cut-paper comedy: talk, stand still, let the room show (Save Brayden, 2026-12-29)
+The user turned down a full episode for sound and animation. What measuring against real clips of the genre taught (numbers in `memeroyale_paper/HANDOFF.md`):
+- **More movement is not more life.** Aim for a picture that is completely still in 50-60 % of the frames; a phrase gets one head position and at most one hand. Listeners do not move.
+- **Screams are rationed**: count them for the whole episode before recording. Pick takes at the speaker's own pitch; a line four semitones up sounds like shouting even when it is quiet.
+- **Pace**: 160-175 words a minute with real beats (0.9-1.3 s) only where a face reacts. 110-130 drags, 200 swallows the jokes.
+- Whole people in front of a wall, not heads on a floor; hold the shot over several lines.
+- Send one finished scene for approval before building nine.
