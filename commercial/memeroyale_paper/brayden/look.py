@@ -147,8 +147,9 @@ def eyes(j, x, y, k=1.0, look=(0, 0), lid=None, lidh=.0, mad=0, shut=None, pup=.
 
 
 def mouth(j, x, y, k='shut', w=.3, lip=None):
+    k = dict(flat='shut', smile='grin', wide='yell', o='oh', snarl='ee').get(k, k)     # the newer shapes of puppets.py
     if lip:                                                     # the frog's lips
-        h = dict(shut=.085, talk=.17, yell=.30, grin=.15, sad=.09, oh=.19, ee=.16)[k]
+        h = dict(shut=.085, talk=.17, yell=.30, grin=.15, sad=.09, oh=.19, ee=.16, small=.14, fv=.13)[k]
         P(j, smooth((x - w, y), (x - w * .5, y + h * .9), (x + w * .5, y + h * .9), (x + w, y), (x + w * .5, y - h), (x - w * .5, y - h)), lip, .014)
         w *= .82
     if k in ('shut', 'sad'):
@@ -156,7 +157,7 @@ def mouth(j, x, y, k='shut', w=.3, lip=None):
         pts = [(x + u * w, y + c * (u * u)) for u in np.linspace(-1, 1, 13)]
         P(j, np.array(pts + [(a, b - .028) for a, b in pts[::-1]]), '33181a', 0)
     else:
-        a, b = dict(talk=(.62, .11), yell=(.80, .25), grin=(1.0, .12), oh=(.36, .13), ee=(.86, .10))[k]
+        a, b = dict(talk=(.62, .11), yell=(.80, .25), grin=(1.0, .12), oh=(.36, .13), ee=(.86, .10), small=(.46, .08), fv=(.52, .065))[k]
         o = ell(x, y, w * a, b)
         P(j, o, '33131a', .008)
         if k == 'ee':                                           # clenched teeth
