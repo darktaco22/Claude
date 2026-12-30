@@ -89,6 +89,10 @@ def mouth(j, x, y, m, w, lip=None, side=0, seed=0):
         if m == 'ee':
             B(j, x - a * .9, y - .006, x + a * .9, y + .006, '4a3434', 0)
         return
+    if m == 'fv':                                                # teeth on the lower lip
+        P(j, ell(x, y, w * .52, .062), '33131a', .008)
+        B(j, x - w * .38, y - .030, x + w * .38, y + .034, 'f4f2ea', 0)
+        return
     a, b = dict(talk=(.60, .11), yell=(.78, .25), oh=(.34, .13), o=(.22, .075), small=(.40, .065), wide=(.85, .13))[m]
     o = ell(x, y, w * a, b, d * 160 if m in ('talk', 'wide') else 0)
     P(j, o, '33131a', .008)

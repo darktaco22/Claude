@@ -65,7 +65,69 @@ def shapes(i):
     return o
 
 
-SH = {i: shapes(i) for i in LN}
+LIPS = json.load(open(f'{D_}/lips.json')) if os.path.exists(f'{D_}/lips.json') else {}
+
+
+def says(p):
+    """What the lips do for one sound: [(from, to, drawing, how much it matters)], parts of its length. A long vowel that ends somewhere else gets both."""
+    c, v = p[0], p.replace('\u02d0', '').replace('\u0279', '')
+    if p in ('m', 'b', 'p', 'm\u0329') or c in 'mbp':
+        return [(0, 1, 'shut', 9)]
+    if c in 'fv':
+        return [(0, 1, 'fv', 6)]
+    if v in ('a\u026a', 'a\u028a', 'o\u028a', 'e\u026a', '\u0254\u026a'):
+        return {'a\u026a': [(0, .6, 'wide', 3), (.6, 1, 'ee', 1.5)], 'a\u028a': [(0, .55, 'wide', 3), (.55, 1, 'o', 3)], 'o\u028a': [(0, .5, 'oh', 3), (.5, 1, 'o', 3)], 'e\u026a': [(0, .5, 'talk', 2.5), (.5, 1, 'ee', 2.5)], '\u0254\u026a': [(0, .6, 'oh', 3), (.6, 1, 'ee', 2)]}[v]
+    if c in 'w\u028au':
+        return [(0, 1, 'o', 4)]
+    if c in '\u0254o':
+        return [(0, 1, 'oh', 3)]
+    if c in '\u0251\u00e6a':
+        return [(0, 1, 'wide', 3)]
+    if c == 'i' or v == 'i':
+        return [(0, 1, 'ee', 2.5)]
+    if c in '\u025b\u028c\u025ce':
+        return [(0, 1, 'talk', 2.5)]
+    if c == '\u026a':
+        return [(0, 1, 'talk', 1.6)]
+    if c in '\u0259\u0250\u025a\u1d7b':
+        return [(0, 1, 'small', 1.5)]
+    if c in '\u0283\u0292\u0279\u027e' or p in ('t\u0283', 'd\u0292'):
+        return [(0, 1, 'o', 1.4 if c != '\u027e' else .5)]
+    if c in 'sz':
+        return [(0, 1, 'ee', 1.3)]
+    return [(0, 1, 'small', .8)]                                  # t d n l k g h th: the tongue works, the lips do not
+
+
+def lips(i):
+    """One drawing every 2 frames, the one that matters most while it is up; it leads the sound by a frame (an early mouth looks right, a late one never)."""
+    w = wave.open(f'{D_}/vo2/{i}.wav')
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
+    sr = w.getframerate()
+    n = int(np.ceil(len(x) / sr * 12)) + 1
+    rms = lambda a, b: np.sqrt((x[max(0, int(a * sr)):max(1, int(b * sr))] ** 2).mean() + 1e-12) if b > 0 and a * sr < len(x) else 0
+    top = np.percentile([rms(k / 24, (k + 1) / 24) for k in range(int(len(x) / sr * 24))], 95)
+    Q = [(a + (b - a) * u, a + (b - a) * v, m, g) for p, a, b in LIPS[i] for u, v, m, g in says(p)]
+    o = []
+    for k in range(n):
+        a, b = (k - .5) / 12 + .035, (k + .5) / 12 + .035
+        r, f = rms(a, b) / top, {}
+        for u, v, m, g in Q:
+            h = min(b, v) - max(a, u)
+            if h > .004:
+                f[m] = f.get(m, 0) + min(h, .05 if m == 'shut' else 1) * g
+        m = max(f, key=f.get) if f else 'shut'
+        if r < .055 and m not in ('shut', 'fv'):
+            m = 'shut'
+        if m == 'wide':
+            m = 'yell' if r > .97 else 'wide' if r > .42 else 'talk'
+        elif m == 'talk' and r < .28:
+            m = 'small'
+        o.append(m)
+    o[-1] = 'shut'
+    return o
+
+
+SH = {i: lips(i) if i in LIPS else shapes(i) for i in LN}
 
 
 # ------------------------------------------------------------ what everybody does: keys on channels
@@ -407,8 +469,8 @@ def pose(p, t, eye_on, place=None):
     q['turn'] = round(.55 * np.sign(q['look'][0]) * (abs(q['look'][0]) > .05), 2)
     if q['view'] == 'side':
         q['look'], q['turn'] = (0, q['look'][1]), 0
-    if p.who == 'COOK' and q['m'] in ('talk', 'wide', 'yell', 'oh', 'ee', 'o'):    # his lips barely move
-        q['m'] = 'small'
+    if p.who == 'COOK' and q['m'] == 'yell':                      # he never raises his voice; every other mouth is his too
+        q['m'] = 'wide'
     q['cry'] = int(d * 8) % 9 if g('cry') else None
     q.update(arms=arms, tilt=tilt, lean=lean, hx=hx, nod=nod)
     return q
