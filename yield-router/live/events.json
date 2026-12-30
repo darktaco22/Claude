@@ -1,10 +1,40 @@
 {
- "t": 1798633343.5921776,
+ "t": 1798644724.512056,
  "events": [
   {
-   "topic": "Lincoln Memorial promenade",
-   "event": "Administration presents Lincoln Memorial promenade plan for review",
+   "topic": "College Football Playoff",
+   "event": "Miami vs. Utah CFP quarterfinal kicks off",
+   "date": "2026-12-30"
+  },
+  {
+   "topic": "College Football Playoff",
+   "event": "Remaining three CFP quarterfinals played Friday",
+   "date": "2027-01-01"
+  },
+  {
+   "topic": "Trump projects vote",
+   "event": "Planning commission considers Trump golf course project",
    "date": "2026-12-31"
+  },
+  {
+   "topic": "LCD Soundsystem livestream",
+   "event": "LiveOne livestream from LCD Soundsystem Aspen event",
+   "date": "2026-12-31"
+  },
+  {
+   "topic": "IonQ S&P MidCap 400",
+   "event": "IonQ joins S&P MidCap 400, index buying begins",
+   "date": "2027-01-04"
+  },
+  {
+   "topic": "CFTC perpetuals deadline",
+   "event": "CFTC faces deadline on stock perpetuals case",
+   "date": "2027-01-05"
+  },
+  {
+   "topic": "Anthropic lockup expiration",
+   "event": "Anthropic stock lockup period expires",
+   "date": "2027-01-05"
   }
  ]
 }

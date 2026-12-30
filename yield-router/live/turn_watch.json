@@ -1,33 +1,33 @@
 {
- "t": 1798642523,
+ "t": 1798646327,
  "market": {
   "BTC": {
-   "px": 49111.0,
-   "prev": 48365.0,
+   "px": 48898.0,
+   "prev": 48268.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1587.9,
-   "prev": 1550.5,
+   "px": 1577.4,
+   "prev": 1544.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.559,
-   "prev": 59.756,
+   "px": 59.955,
+   "prev": 59.588,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1598,
+   "vs_support": 0.1483,
    "next": 52.214
   },
   "fng": 10,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.996
+  "mvrv": 0.991
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.996 (BTC $49,111 vs realized $49,330)"
+   "MVRV 0.991 (BTC $48,898 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.56 vs support $52.21 (+16.0%)"
+   "SOL $59.95 vs support $52.21 (+14.8%)"
   ]
  },
  "news": {
@@ -51,86 +51,10 @@
   "Inflation cooling": [],
   "Capitulation": [],
   "Dip buying": [],
-  "Short squeeze / relief": [
-   "google news: Bitcoin Price Prediction: Top Catalysts That Could Spark a Crypto Rebound in 2027",
-   "google news: Can Bitcoin, Ethereum, and Ripple sustain their relief rebound?"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798347810,
-   "mvrv": 0.996,
-   "btc": 49220.1,
-   "sol": 59.928,
-   "fund_btc": -6.33,
-   "fund_sol": 7.08,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "BTC funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798348779,
-   "mvrv": 0.994,
-   "btc": 49170.0,
-   "sol": 59.833,
-   "fund_btc": 2.91,
-   "fund_sol": 3.01,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798349715,
-   "mvrv": 0.996,
-   "btc": 49221.0,
-   "sol": 59.925,
-   "fund_btc": 6.03,
-   "fund_sol": 2.3,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798350678,
-   "mvrv": 0.996,
-   "btc": 49248.0,
-   "sol": 59.962,
-   "fund_btc": 7.7,
-   "fund_sol": 1.94,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1798351648,
    "mvrv": 0.996,
@@ -4800,6 +4724,68 @@
    "news": {
     "Short squeeze / relief": 2
    }
+  },
+  {
+   "t": 1798643456,
+   "mvrv": 0.996,
+   "btc": 49149.0,
+   "sol": 60.506,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798644429,
+   "mvrv": 0.993,
+   "btc": 48980.0,
+   "sol": 60.241,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798645416,
+   "mvrv": 0.988,
+   "btc": 48744.0,
+   "sol": 59.816,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798646327,
+   "mvrv": 0.991,
+   "btc": 48898.0,
+   "sol": 59.955,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
   }
  ]
 }

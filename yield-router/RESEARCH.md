@@ -8298,3 +8298,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 12-24 to 12-29, live / rule: -1.17 / -1.00, -0.30 / -0.33, +0.20 / +0.19, +0.01 / +0.30, +0.76 / +0.66, -0.06 / -0.10%. Sum -0.56% / -0.28%. The gap sits almost all on 12-24 (first day) and 12-27; the 7-day averaging only started on 12-28. Since then 0.1 points or less a day.
 - Positions now against the rule: all 14 coins on the right side, the largest difference 0.8% of the account (UNI, waiting for the $10 minimum order).
 - The same rule made about +7 to +8% in the last 95 days, at a 21% yearly swing. A week like this one or worse came in a third to a half of all weeks. No bug, no change.
+
+## 12-30 do the chip pairs and the temperature payouts work as planned? 16:04 (16:04 written; question 91, by me): yes
+- Chip pairs (12-28 04:00 to 12-30 16:00), replayed with the live code on closed hourly candles: rule $999.60 before funding, live $996.10 before funding and $994.64 with it (funding -$1.46). The gap of $3.4 arose in the first six hours (usage-limit standstill, hour 09:00 missing, four short pairs skipped); since 12-28 10:00 rule -$2.6 and live -$2.8 before funding. The four open pairs are the same, opened at the same hours.
+- So the pairs lose because the rule itself lost a little in these 2.5 days, not because of an error. The plan was about +$2.4 a day; 2.5 days say nothing about that yet.
+- Temperature markets, 'all prices': 13 settled steps compared with Polymarket's own result, 0 wrong. On all signals: $57.90 staked, +$11.59.
