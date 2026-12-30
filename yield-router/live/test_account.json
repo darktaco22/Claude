@@ -1,21 +1,8 @@
 {
 "t0": 1797254438.9938788,
 "capital": 1000.0,
-"cash": 819.7834570000002,
-"positions": {
-"6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": {
-"sym": "PINO",
-"setup": "fast",
-"t": 1798584796.027081,
-"usd": 235.92,
-"usd0": 235.92,
-"units": 161439.216601,
-"entry": 0.001461354960505542,
-"realized": -0.05,
-"mark": 230.6587510604652,
-"px": 0.0014287653019931493
-}
-},
+"cash": 1049.3082570000001,
+"positions": {},
 "trades": [
 {
 "mint": "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump",
@@ -184,6 +171,18 @@
 "reason": "time limit 24h",
 "hours": 24.0,
 "px_in": 0.002282539892512181
+},
+{
+"mint": "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump",
+"sym": "PINO",
+"setup": "fast",
+"t_in": 1798584796.027081,
+"t_out": 1798588397.2852721,
+"usd0": 235.92,
+"pnl": -6.45,
+"reason": "flat after 1h (-2%, best +2%)",
+"hours": 1.0,
+"px_in": 0.001461354960505542
 }
 ],
 "events": [
@@ -220,7 +219,8 @@
 "12-28 13:39 test account sold all NIO (SOL back at its 4h high ($59.26)): $163.75 back, P&L $+9.90; value $1,035.53",
 "12-28 22:00 test account bought TripleT $259 (25% of $1,036) at 0.00228254, impact 1.52% - fast",
 "12-29 22:00 test account sold all TripleT (time limit 24h): $279.15 back, P&L $+20.27; value $1,055.75",
-"12-29 22:53 test account bought PINO $236 (22% of $1,056) at 0.00146135, impact 2.08% - fast"
+"12-29 22:53 test account bought PINO $236 (22% of $1,056) at 0.00146135, impact 2.08% - fast",
+"12-29 23:53 test account sold all PINO (flat after 1h (-2%, best +2%)): $229.52 back, P&L $-6.40; value $1,049.31"
 ],
 "setups": {
 "fast": {

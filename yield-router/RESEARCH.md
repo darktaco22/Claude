@@ -8224,3 +8224,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Bitcoin (design 2015 to 2020: 0.21 / 0.73 / 0.27 return per risk): 63 days picked, kept days 0.37, worst drop -47%, +$0.24 a day per $1,000. Its own trend rule made 1.74 in the design; link with it -0.04.
 - Nasdaq (design 2000 to 2020: -0.07 / -0.08 / 0.32, mark 0.4 missed): 126 days, kept days 0.70, worst drop -38%, +$0.41 a day, link with its own trend 0.30.
 - Marks were design above 0.4, kept days above 0.7, link under 0.3: neither market passes. Nothing deployed.
+
+## 12-30 interest rates as a switch for holding the Nasdaq or Bitcoin 00:04 (00:04 written; question 82, by me): no
+- FRED daily closes; signals: 10-year US rate (DGS10) and the extra yield of weaker companies (BAA10Y), below or above their level of 21, 63 or 126 trading days ago; market held or nothing; one full day of waiting, 0.095% on what is traded, 20% yearly swing, at most 1.5x. 12 variants with both signs each, plan written first.
+- Nasdaq (design 1987 to 2015): no variant beats plain holding (0.70 return per risk); best 0.67 (rate below its level of 63 days ago). Kept days 2016-01 to 2026-12: 0.57 against 0.83 for holding, $0.22 a day per $1,000.
+- Bitcoin (design 2015 to 2020): extra yield below its level of 21 days ago 1.99 against 1.75 for holding. Kept days 2021-01 to 2026-12: 0.22 against 0.22, worst drop -47% against -61%, $0.10 a day.
+- Mark (0.15 above holding in both periods) missed by both. Nothing deployed.

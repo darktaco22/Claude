@@ -35,3 +35,6 @@
 {"book": "chip pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}
 {"book": "chip pairs, double size", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}
 {"book": "chip pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798574400, "hours": 3.0, "bp": 75.2}
+{"book": "auto pairs", "pair": "SKHY/NBIS", "side": 1, "opened": 1798555500, "hours": 8.75, "bp": 167.9}
+{"book": "auto pairs, no loners", "pair": "SKHY/NBIS", "side": 1, "opened": 1798555500, "hours": 8.75, "bp": 167.9}
+{"book": "auto pairs, calm bigger", "pair": "SKHY/NBIS", "side": 1, "opened": 1798555500, "hours": 8.75, "bp": 167.9}
