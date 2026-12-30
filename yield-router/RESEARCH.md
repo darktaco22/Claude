@@ -8230,3 +8230,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Nasdaq (design 1987 to 2015): no variant beats plain holding (0.70 return per risk); best 0.67 (rate below its level of 63 days ago). Kept days 2016-01 to 2026-12: 0.57 against 0.83 for holding, $0.22 a day per $1,000.
 - Bitcoin (design 2015 to 2020): extra yield below its level of 21 days ago 1.99 against 1.75 for holding. Kept days 2021-01 to 2026-12: 0.22 against 0.22, worst drop -47% against -61%, $0.10 a day.
 - Mark (0.15 above holding in both periods) missed by both. Nothing deployed.
+
+## 12-30 do crypto stocks trail Bitcoin by hours 01:05 (01:05 written; question 83, by me): real before costs, nothing after
+- COIN, MSTR, CRCL and HOOD on Hyperliquid, hourly candles 2026-06-05 to 12-30. When a stock lagged Bitcoin's move of 1, 4 or 12 hours by more than 2 usual deviations: stock in the direction of the gap, Bitcoin against it, entered one hour later, held 4 or 12 hours. Six variants, plan written first, funding left out.
+- Design to 09-30: +7 to +17 bp a trade before costs, -16 to -27 bp after (20 bp for the stock and 10 bp x beta for Bitcoin, both ways). No variant above zero, so nothing was picked.
+- For information, the least bad by t (4 hours back, 12 held) on 10-01 to 12-30: +17.9 bp after costs (t 0.8, 165 trades), all four stocks up, all of it in US hours (+27.9), with the US market closed -33.2 (27 trades). Far from proof.
+- Worth another look only with waiting orders (lower cost) or after several more months.
