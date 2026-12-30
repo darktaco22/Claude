@@ -8278,3 +8278,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 2021-04 to 2023-12, return per risk: always 1.28, only when DVOL is above the last 30 days' real swing 0.92, only when DVOL is above its own yearly median 2.34 (picked).
 - Kept days 2024-01 to 2026-12-29, read once: 0.33, at a 20% yearly swing about $0.18 a day per $1,000, worst drop -21%, worst single day -18.4%. With 2 points less premium -0.06. The mark was 1.0: failed, closed. The premium paid to sellers has shrunk since 2023.
 - Model prices, not real option prices: the same gap to DVOL on every day flatters the panic days. The smallest BTC contract there (0.1 BTC, about $4,900) is too big for a $1,000 account anyway.
+
+## 12-30 more interest on idle dollars 12:04 (12:04 written; question 87, by me): no, plain Solana lending is already the best
+- yields.llama.fi, one-sided stablecoin pools above $20M with a year of history on cheap chains (12 pools), plan written first. Each month into the pool with the best last 30 days (0.1% a move), into the best three, or into the largest; compared with USDC on Jupiter Lend.
+- 2026-02 to 2026-12, the months for which all four exist: best pool 4.27% a year, best three 4.13%, largest 4.35%, Solana lending 4.51%. The mark was 2 points above lending: failed. (Months before 2026-02 have no lending history and were left out of the comparison.)
+- Solana pools paying 6.5 to 8.3% now (Kamino: commodity, real-world assets) are 75 days old and lend to companies; no history to judge the risk. Not used. Even 4 points more would be about $0.11 a day per $1,000.

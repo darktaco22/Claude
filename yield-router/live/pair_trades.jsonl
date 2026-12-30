@@ -75,3 +75,4 @@
 {"book": "auto pairs", "pair": "CRCL/PLTR", "side": 1, "opened": 1798554600, "hours": 20.5, "bp": -155.8}
 {"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": 1, "opened": 1798558200, "hours": 19.5, "bp": 43.3}
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": 1, "opened": 1798554600, "hours": 20.5, "bp": -155.8}
+{"book": "auto pairs, random twin", "pair": "SPCX/ORCL", "side": -1, "opened": 1798558200, "hours": 20.5, "bp": 62.6}
