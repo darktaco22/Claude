@@ -175,7 +175,7 @@ shot(DR - .02, 'office', (-2.9, -.38, 5.2), only=TWO)
 shot(DR + .85, 'close', (DR + .85, (0, .1, 8.6)), (DR + 1.7, (0, .1, 7.8)), n=2, only=())
 shot(DR + 1.75, 'close', (0, .1, 7.8), n=3, only=())
 shot(DR + 2.65, 'office', (-2.4, -.35, 4.4), only=('PEPE',))
-shot(A('w29', -.02), 'office', (-2.9, -.32, 5.4), only=TWO)
+shot(A('w29', -.02), 'office', (-2.4, -.12, 3.3), only=('PEPE',))
 shot(RUN + .02, 'office', WI)
 shot(A('w30', -.10), 'office', (1.75, .05, 5.6), only=('TOLY',))
 SHAKE += [(A('w29', .1), .06)]

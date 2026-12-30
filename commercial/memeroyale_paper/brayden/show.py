@@ -52,7 +52,7 @@ def frame(t):
     return [round(float(np.clip(cam[0], x0 + w / 2 + .02, x1 - w / 2 - .02)), 4), round(float(np.clip(cam[1], y0 + h + .02, y1 - h - .02)), 4), round(w, 4)], o
 
 
-def whole(q, cam, t, talk=None, least=.62):
+def whole(q, cam, t, least=.74):
     """Close shots: nobody is cut in half by the edge. Whoever shows less than `least` of the head, does not speak and does not walk, waits outside."""
     if cam[2] > 10:
         return

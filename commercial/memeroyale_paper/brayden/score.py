@@ -107,7 +107,7 @@ def s7():
     room(i, END, .010)
     syn = ('Fm', 'Db', 'Ab', 'Eb')
     cue('sol', 0, i + .15, 118, [(81, 70, lambda b, n: [(k * .25, .2, (tri(syn[(b // 4) % 4], 60) + [72 + root(syn[(b // 4) % 4])])[(b * 4 + k) % 4], 60) for k in range(4)]), (38, 96, bass(syn, 36, 82, (0, 1, 2, 3)))], -28, .01, .3)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '.2', '-t', '1.7', '-i', '/root/bray/game/o1.mov', '-ar', '48000', '/dev/shm/game.wav'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '0.2', '-t', '1.7', '-i', '/root/bray/game/o1.mov', '-ar', '48000', '/dev/shm/game.wav'], check=True)
     x = sf.read('/dev/shm/game.wav')[0]
     x = x.mean(1) if x.ndim > 1 else x
     x = x / np.abs(x).max()
