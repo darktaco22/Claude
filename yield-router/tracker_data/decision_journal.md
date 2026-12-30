@@ -1,4 +1,4 @@
-# Decision journal (updated 12-30 19:10 UTC)
+# Decision journal (updated 12-30 19:30 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -35,7 +35,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +20.05  operator trades: zone short SOL
-- -2.42  operator attention (5 min): cbBTC-USDC for 7.0h, fees so far +0.12
+- -2.42  operator attention (5 min): cbBTC-USDC for 7.4h, fees so far +0.12
 
 ## Consistency by book (all days so far)
 
