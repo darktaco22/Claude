@@ -76,7 +76,7 @@ def load(i, k):
     x, sr = _load(i, k)
     if sys.argv[1] == 'make' and lines.EVERY[i][0] == 'GRANDMA':      # eighty-eight, and it can be heard
         import old
-        x = old.age(x, sr, float(os.environ.get('OLD', .9)))
+        x = old.age(x, sr, float(os.environ.get('OLD', 1.15)))
     if sys.argv[1] == 'make' and i in PUSH:
         x = held(x, sr, HOLD[i]) if i in HOLD else x
         x = rasp(x, sr, PUSH[i])

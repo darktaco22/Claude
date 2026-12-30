@@ -20,6 +20,8 @@ WHO = dict(
     GRANNY='Extremely old woman, ninety four years old, frail and sick in bed. Her voice shakes and trembles, thin, hoarse, raspy, breathy, cracking, toothless, very slow, short of breath, a long tired sigh between words. A real old great-grandmother recorded in a nursing home.',
     NANA='Ninety year old grandmother, low, gravelly, croaky, wavering old voice, worn out by age, slow, weak, sweet, out of breath, trembling with every word.',
     DOCTOR='Man in his fifties, calm, reasonable, slightly annoyed physician, medium low voice.' + T,
+    LADY='Woman in her late thirties, calm, slightly annoyed, dry, medium low voice, like someone who has been waiting in line for an hour.' + T,
+    GUEST='Man in his forties, calm, disappointed, slightly annoyed, medium low voice, like someone returning a toaster.' + T,
     MAN='Man in his thirties, over excited fan, high strung, emotional, about to cry.' + T,
     WOMAN='Woman in her thirties shouting an excited question from a crowd, loud, nasal.' + T,
     GUY='Twenty five year old office guy, loud, happy, a bit stupid.' + T,
@@ -34,12 +36,14 @@ REF = dict(
     GRANNY="Oh, dear. Is that you, honey? I can't see so good anymore. My hip, it hurts. When I was a girl, we had a horse. He was a good horse.",
     NANA="Oh, dear. Is that you, honey? I can't see so good anymore. My hip, it hurts. When I was a girl, we had a horse. He was a good horse.",
     DOCTOR="So we looked at the pictures, and it's not great, but it's not terrible. I would stop eating the batteries. Otherwise, you're in pretty good shape.",
+    LADY="Yeah, hi. So I've been standing here since about nine, and nobody has told us anything. I took the day off for this. I paid for parking.",
+    GUEST="Yeah, so I bought this last week, and it doesn't do anything. I have the receipt. I drove forty minutes to get here, so, you know.",
     MAN="Oh my God, I waited nine days in the rain for this. I sold my car. I lost my job. It's so worth it. Look at it. It's beautiful.",
     WOMAN="Excuse me! Hello! Over here! Does it come in white? My sister got the white one, and she won't shut up about it!",
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
 REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
 REF['ELDER'] = REF['GRANNY']                                   # GRANNY_0 made older by old.py: python3 old.py ref/GRANNY_0.wav ref/ELDER_0.wav 1.2
-AS = dict(GRANDMA='ELDER', TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
+AS = dict(WOMAN='LADY', MAN='GUEST', GRANDMA='ELDER', TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
 K = dict(APU=1, BONK=1, BRAYMAN=1, TURTLE=2)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')

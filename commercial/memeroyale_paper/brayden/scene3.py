@@ -36,8 +36,8 @@ P.at(W('k01', 12), look='COOK')
 B.at(W('k01', 13), look='COOK')
 # he puts his box down and gets his phone out: from here on he is texting, and it can be heard (score.py: DINGS, TYPES)
 SET = W('k01', 16)
-TEXT, DOWN = (34, -104, 0, 34, -112, 0), (0, -.075)
-K.at(SET, view='side', face=1, look=None).at(SET + .30, hold=None, lean=20, arms=(60, 40, 0, 60, 40, 0)).at(SET + .75, lean=0, arms=(8, 8)).at(SET + 1.15, view='front', hold=(1, 'phone', 0, 1.0), arms=TEXT, look=DOWN)
+TEXT, DOWN = (24, -66, 0, 24, -66, 0), (0, -.075)
+K.at(SET, view='side', face=1, look=None).at(SET + .30, hold=None, lean=20, arms=(60, 40, 0, 60, 40, 0)).at(SET + .75, lean=0, arms=(8, 8)).at(SET + 1.15, view='front', hold=(1, 'texting', 0, 1.0), arms=TEXT, look=DOWN)
 say('k02', "<look=PEPE>Pretend I'm not here.", 'COOK')
 D1, D2, D3 = BZ['ding'] + .15, BZ['ding2'] + .10, BZ['ding3'] + .15
 D4, D5 = W('k29', 14, -.62), Z('k24', .12)                         # in the middle of John's big speech; and a till, right after "four trillion"
@@ -153,7 +153,7 @@ for i in ('k42', 'k43', 'k30'):                                   # ... or not e
     K.at(A(i, -.12), look=DOWN)
 for a, z in TYPES:                                                # two thumbs
     for n, t in enumerate(np.arange(a, z, 1 / 6)):
-        K.at(float(t), arms=(34 + 3 * (n % 2), -104 + 7 * (n % 2), 0, 37 - 3 * (n % 2), -105 - 7 * (n % 2), 0))
+        K.at(float(t), arms=(24 + 2 * (n % 2), -66 - 6 * (n % 2), 0, 24, -66, 0))
     K.at(float(z), arms=TEXT)
 QUIET += [(BZ['ding'], A('k40')), (BZ['ding2'], A('k41')), (Z('k42'), A('k03')), (BZ['ding3'], A('k43')), (Z('k39'), END), (Z('k22', .1), A('k23'))]
 finish()

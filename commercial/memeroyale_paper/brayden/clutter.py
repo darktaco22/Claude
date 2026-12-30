@@ -1377,7 +1377,8 @@ def d_solana(j, board=0):
     for x, y, c in ((3.1, 2.6, 'd8402f'), (6.7, 2.6, 'e8b428')):
         P(j, ell(x, y, .06, .06), c, .006)
     sheet(j, 6.50, 2.28, .5, .5, 'f6e27a', 4, 'DO NOT ERASE', lines=2, pin=0)
-    stain(j, 3.5, .15, .45, 'f0f0ec', 3), stain(j, 6.2, 1.2, .5, 'f0f0ec', 6)
+    if not board:
+        stain(j, 3.5, .15, .45, 'f0f0ec', 3), stain(j, 6.2, 1.2, .5, 'f0f0ec', 6)
     # corners: plant, bikes, boxes of merch, beanbag, a robot vacuum
     plant(j, 8.15, -1.55, 1.05, '3a3f4a'), boxes(j, -8.2, -1.55, .95, 4, 5, 'HOODIES'), bin_(j, 2.75, -1.5, .7, '4a505c')
     P(j, ell(5.6, -2.75, .34, .11), '2a2c34', .012), P(j, ell(5.6, -2.71, .10, .035), '35d0a0', 0)
