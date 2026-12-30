@@ -8248,3 +8248,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Market neutral, weekly, long the best quarter against the worst: biggest one-day jump, swing, lean (skewness), volume against usual, distance to the 90-day high; both signs, plan written first; 0.095% on what is traded, funding left out. Hyperliquid daily closes, design 2023-11 to 2024-12, kept days 2025-01 to 2026-12.
 - Design, return per risk with the better sign: jump 0.74 (buy the coins without a jump), volume 0.51, distance -0.01, swing -0.09, lean -0.16. Picked the jump: kept days -0.31, worst drop -33%, 9 of 24 months up, link with the trend book -0.07.
 - The list of no-edge ideas from the wider coin test already named most of these: a repeat with the same answer. Coin character ideas are closed.
+
+## 12-30 live pair trades with the open ones counted 03:04 (03:04 written, own check): too early to say
+- live/pair_trades.jsonl (since 12-29 about 07:30) shows only finished pairs, and a pair finishes early only when it came back: auto pairs 6 of 6 up (+132 bp on average), random twin 15 of 15 (+126 bp), asia pairs 6 of 6 (+157 bp). Losers stay open for up to 72 h, so this list alone flatters the rule.
+- With the open pairs that have stored prices (11 of 17 and 20 of 21), before costs: auto pairs +30 bp a trade (17 trades, t 0.9), random twin +35 bp (35 trades, t 1.7). Six auto pairs opened on 12-28 have no stored start price here and are left out (four of them short IREN or CRWV).
+- Values 03:00: auto pairs $996.24, random twin $1,036.49, asia pairs $999.09, chip pairs $995.35. The picked pairs do not beat the random ones so far; the review on 02-26 decides.
