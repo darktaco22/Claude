@@ -24,7 +24,7 @@ BACK = np.round(255 * np.where(u <= .0031308, u * 12.92, 1.055 * np.maximum(u, 1
 cv2.setNumThreads(1)
 
 
-@lru_cache(300)
+@lru_cache(int(os.environ.get('CACHE', 170)))     # pictures kept in memory: 300 of them took 8 GB and got scene 5 killed
 def pic(n):
     """[(premultiplied linear 16 bit BGRA or BGR, pixels per unit x, y, left, top)] full size, half, quarter ... ; empty borders cut off."""
     p = INFO[n]
