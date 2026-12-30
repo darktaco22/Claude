@@ -146,14 +146,14 @@ G.at(BP - .1, on=1, look=(0, .05), emo='calm', mouth='smile', tilt=-7)
 G.blinks.append((BP - .1, 60))
 for p, i in ((P, 'x21'), (B, 'x21b'), (U, 'x21c'), (M, 'x21d'), (D, 'x21e')):
     say(i, "<S emo=happy>Oh, *thank *God!", p.name)
-    p.at(PT, arms=(130, 130), emo='happy', mouth='yell').hop(PT + .05 * len(i), 6, .24, .32)
-F.at(PT, arms=(130, 130), emo='happy', mouth='yell').hop(PT + .1, 6, .22, .33)
+    p.at(PT, arms=(75, 168, 0, 75, 168, 0), emo='happy', mouth='yell').hop(PT + .05 * len(i), 6, .24, .32)
+F.at(PT, arms=(75, 168, 0, 75, 168, 0), emo='happy', mouth='yell').hop(PT + .1, 6, .22, .33)
 C.at(PT + .2, emo='blank', look=(0, 0))
 K.at(PT, look=(.05, .04), emo='blank').at(PT + 1.2, look=(-.05, .04), emo='mad')
 STOP = A('x19', -.05)
 say('x19', "<look=(0,0) emo=sad>She *told you guys. *Twice.", 'BRAYDEN')
 for n, p in enumerate((P, B, U, M, D, F)):                       # arms still in the air, then not
-    p.at(STOP, mouth=None, emo='shock', look='BRAYDEN').at(W('x19', 2, .1) + .08 * n, arms=(60, 60)).at(W('x19', 4) + .10 * n, arms='D', emo='sad').at(Z('x19', .25) + .09 * n, look=(0, -.07))
+    p.at(STOP, mouth=None, emo='shock', look='BRAYDEN').at(W('x19', 2, .1) + .08 * n, arms=(40, 95, 0, 40, 95, 0)).at(W('x19', 4) + .10 * n, arms='D', emo='sad').at(Z('x19', .25) + .09 * n, look=(0, -.07))
 C.at(Z('x19', .5), look=(0, -.07))
 K.at(Z('x19', .5), look=(0, -.05))
 # somebody has come about the estate
