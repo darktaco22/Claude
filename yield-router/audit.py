@@ -24,6 +24,9 @@ def short_term():
     S = load('live/live_paper.json')
     if not S: return
     if S['working'] < -0.01: flag('HIGH', 'short', f"negative working cash ${S['working']:.2f}")
+    ps = S.get('pump_stream') or {}                      # audit 12-30: after a machine change the package websocket-client was missing, the feed died without a word for 7 h
+    if ps.get('t') and NOW - ps['t'] < 3600 and not ps.get('connected') and not ps.get('msgs'):
+        flag('MED', 'short', 'live feed of new pump.fun coins is down: no message since the trader started (package websocket-client installed?)')
     buys = [(t.get('mint'), t.get('sym'), t.get('t_in', 0)) for t in S.get('trades', [])] + [(m, p.get('sym'), p.get('t', 0)) for m, p in S['positions'].items()]
     for m, sym, tin in buys:                             # audit 12-09 12:15: the fast / low-cap path skipped the owner's re-buy rule (SLOPCORE 11:10 -> 12:14)
         if tin < 1796818500 or NOW - tin > 86400: continue

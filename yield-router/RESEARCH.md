@@ -8253,3 +8253,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - live/pair_trades.jsonl (since 12-29 about 07:30) shows only finished pairs, and a pair finishes early only when it came back: auto pairs 6 of 6 up (+132 bp on average), random twin 15 of 15 (+126 bp), asia pairs 6 of 6 (+157 bp). Losers stay open for up to 72 h, so this list alone flatters the rule.
 - With the open pairs that have stored prices (11 of 17 and 20 of 21), before costs: auto pairs +30 bp a trade (17 trades, t 0.9), random twin +35 bp (35 trades, t 1.7). Six auto pairs opened on 12-28 have no stored start price here and are left out (four of them short IREN or CRWV).
 - Values 03:00: auto pairs $996.24, random twin $1,036.49, asia pairs $999.09, chip pairs $995.35. The picked pairs do not beat the random ones so far; the review on 02-26 decides.
+
+## 12-30 audit 04:48 (04:49 written): one silent failure, no money error
+- The live feed of new pump.fun coins (pump_stream) has been dead since the machine change of 12-29 21:35: the package websocket-client is missing, the thread ended with an error and audit.py said 'no issues'. New check in audit.py (MED) when the feed has had no message since the trader started; tested on four copies of the state (fine, short drop, dead, old state): only 'dead' is flagged.
+- Cost: no launch watch and no list of freshly graduated coins for about 7 hours; the other sources ran. Dollar effect unknown.
+- Code of the last 24 h read (temperature accounts, all in one pause, slow market trend, paid to hold, ticker numbering, late-candle wait): no bug found. Last 300 events: no errors.
