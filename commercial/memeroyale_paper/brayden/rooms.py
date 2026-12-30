@@ -155,7 +155,7 @@ def news():
     return j
 
 
-def lower(money, head="DYING BOY'S LAST WISH", sub='TO PLAY "MEME ROYALE" ON HIS PHONE BY FRIDAY'):
+def lower(money, head="DYING MAN'S LAST WISH", sub='TO PLAY "MEME ROYALE" ON HIS PHONE BY FRIDAY'):
     q = joint(None, (0, 0, 12))
     B(q, -6.6, -3.35, 6.6, -2.55, 'c8241e', .030)
     B(q, -6.6, -2.55, -4.5, -2.2, 'f2c230', .026)

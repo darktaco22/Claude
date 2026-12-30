@@ -22,7 +22,7 @@ A = lambda i, d=0: LN[i][0] + d
 Z = lambda i, d=0: LN[i][0] + LN[i][1] + d
 W = lambda i, n, d=0: WD[i][n][1] + d
 rng = np.random.default_rng(11 + SC)
-GROWN = {'NURSE', 'DAD', 'DUMMYDAD', 'MOM', 'GRANDMA', 'DOCTOR', 'COOK', 'TERNUS', 'SUNDAR', 'TOLY', 'GUY', 'BRO', 'BRO2', 'BRO3', 'BRO4', 'MASSEUR', 'MAN', 'WOMAN', 'DIANE', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'}
+GROWN = {'BRAYDEN', 'BRAYWARD', 'BRAYHOME', 'TURTLE', 'TURTLE2', 'NURSE', 'DAD', 'DUMMYDAD', 'MOM', 'GRANDMA', 'DOCTOR', 'COOK', 'TERNUS', 'SUNDAR', 'TOLY', 'GUY', 'BRO', 'BRO2', 'BRO3', 'BRO4', 'MASSEUR', 'MAN', 'WOMAN', 'DIANE', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'}
 # where the pins are: hip, shoulder (front), shoulder (side), neck, middle of the head above it, sleeve
 PIN = {0: (.30, (.70, 1.06), (.20, 1.02), 1.18, .76, .50), 1: (1.30, (.60, 2.40), (.10, 2.36), 2.50, .76, 1.06)}
 ARMS = dict(D=(8, 8), R=(8, 66), L=(66, 8), S=(64, 64), U=(116, 116), W=(-30, -30), C=(8, -40), CL=(-40, 8), P=(8, 92), PL=(92, 8), RH=(8, 112), LH=(112, 8), O=(40, 40))

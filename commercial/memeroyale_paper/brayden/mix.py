@@ -63,7 +63,6 @@ for a, kind, x, k in scene1.noises():
     if a < END - .3:
         put(fx, thud(.10, 135 if kind == 'step' else 95), a, .085 * k if kind == 'step' else min(.16, .5 * k), float(np.clip(x / 8, -.5, .5)))
         put(fx, sm(band(.045, 900, 5000), .002, .035), a, .020 * k if kind == 'step' else .035)
-put(fx, sm(band(.10, 700, 6000)), scene1.W('a18', 3), .05)       # the crash zoom
 put(fx, sm(band(.16, 600, 6500)), scene1.A('a21', -.04), .11), put(fx, thud(.28, 70), scene1.A('a21', .10), .22)       # ... and the big one: the room jumps
 for k in range(7):                                             # cups and pens on the desks rattle with it
     put(fx, ring(.09, (2100 + 310 * (k % 3), 3300 + 170 * k), 34), scene1.A('a21', .16) + k * .085 + .02 * (k % 2), .018 * (1 - k * .09), (-.3, .25, .05)[k % 3])
@@ -73,7 +72,7 @@ put(fx, sm(band(.22, 700, 7000)), BZ['news'] - .02, .10), put(fx, sm(band(.16, 7
 P5 = ('G', 'C', 'G', 'D')
 cue('open', 0, 3.3, 104, [(24, 96, comp(P5, 1, 55, .5, 66)), (24, 80, lambda b, n: [(.5, .3, p, 48) for p in tri(P5[(b // 4) % 4], 55)]), (32, 100, bass(P5, 36, 80)), (105, 84, lambda b, n: [(0, .45, (67, 71, 74, 71, 72, 76, 79, 76)[b % 8] + 12, 76), (.5, .45, (69, 74, 71, 67, 74, 72, 76, 72)[b % 8] + 12, 62)])], -27, .02, .9)
 cue('news', BZ['news'], z + .25, 132, [(61, 90, lambda b, n: [(0, .5, p, 92) for p in (60, 67, 72)] if b in (0, 1) else [(0, 2, p, 88) for p in (63, 70, 75)] if b == 2 else []), (48, 92, pad(('Cm', 'Ab', 'Cm', 'G'), 55, 60)), (0, 76, lambda b, n: [(0, 1, tri(('Cm', 'Ab', 'Cm', 'G')[(b // 4) % 4], 72)[b % 3], 58)]), (42, 84, lambda b, n: [(0, 4, (67, 68, 67, 71)[(b // 4) % 4], 66)] if b % 4 == 0 else [])], -29, .02, .25)
-put(fx, sm(band(.25, 500, 5000)), scene1.W('n01', 17, -.15), .12), put(fx, thud(.2, 120), scene1.W('n01', 17, .07), .16)          # the phone drops in
+put(fx, sm(band(.25, 500, 5000)), scene1.W('n01', 16, -.15), .12), put(fx, thud(.2, 120), scene1.W('n01', 16, .07), .16)          # the phone drops in
 # the cold open: the real game's own sound, cut off dead by the street
 c = []
 for f in ('o1.mov', 'o2.mov'):

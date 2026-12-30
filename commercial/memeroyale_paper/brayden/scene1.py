@@ -36,7 +36,7 @@ P.blinks += [(Z('a05', .72), .13), (Z('a05', 1.02), .13)]
 QUIET += [(Z('a04', .1), A('a05')), (Z('a05'), A('a06'))]
 say('a06', "You <R>*quit?", 'PEPE')
 P.at(Z('a06', .5), arms='D')
-say('a07', "Yeah. <R>It's not *very <D>good.", 'CHILL')
+say('a07', "Yeah. <look=(0,-.05)>I couldn't get it on my *phone.", 'CHILL')
 C.at(Z('a07', .1), look=(0, 0))
 P.at(Z('a07', .45), look=(0, 0), emo='blank').at(F + 1.15, look=(.03, .085), emo='worried')
 U.at(F + 1.0, look=(-.03, .085))
@@ -51,7 +51,7 @@ U.at(IN + .02, emo='shock', look=None).at(IN + 1.3, emo='happy')
 C.at(IN + .35, look='BONK')
 B.at(IN, on=1, arms='U')
 B.at(W('a08', 4, -.05), behind=0)
-say('a08', "You <hop>*guys! You <hop>*guys! I fixed it! <U emo=happy>We're *gonna be <hop wig=.35>*so <hop wig=.5>*fucking <hop wig=.7>*rich!", 'BONK')
+say('a08', "You <hop>*guys! You *guys! I fixed it! <U emo=happy>We're gonna be <hop>*so *fucking *rich!", 'BONK')
 B.walk(W('a08', 4, -.05), W('a08', 7, -.10), 3.7, -3.2, .9, face=-1, rock=8, bounce=.12, pace=1.5)
 B.at(Z('a08', .15), arms='S').at(Z('a08', .6), emo='proud', arms='O')
 P.at(A('a09', -.55), look='BONK', emo='blank')
@@ -64,10 +64,10 @@ B.at(Z('a10', .05), emo='smug')
 
 # ------------------------------------------------------------ Channel 6
 TV.at(BZ['news'], on=1)
-say('n01', "His name is *Brayden. <W>He's only *eight. <D look=(-.08,0)>And all he wants, <a=8,-42 look=(0,0)>before he *dies, is to play <look=(-.06,.05)>Meme Royale, on his *phone, <W look=(0,0)>by *Friday.", 'TV')
+say('n01', "His name is *Brayden. <W>He's twenty-*seven. <D look=(-.08,0)>And all he wants, <a=8,-42 look=(0,0)>before he *dies, is to play <look=(-.06,.05)>Meme Royale, on his *phone, <W look=(0,0)>by *Friday.", 'TV')
 TV.at(Z('n01', .2), look=(-.08, .02), arms='D')
 TV.shudder(Z('n01', .1), A('n03', -.1), .018)
-say('n03', "He's <wig=.5>*so *small, <look=(0,0)>Diane!", 'TV')
+say('n03', "He just got a *dog, <look=(0,0)>Diane!", 'TV')
 TV.shudder(Z('n03'), BZ['stare'], .02)
 b0 = BZ['back']
 P.at(A('n03', -.6), view='back', emo='blank').at(b0 + .42, view='front', look='BONK')
@@ -76,7 +76,7 @@ B.at(A('n03', -.6), view='back', arms='D').at(A('a12', -.3), view='side', face=-
 B.at(A('n03', .25), tilt=-6).at(A('n03', .9), tilt=5).at(b0 + .2, tilt=0)          # nods along with himself
 U.at(A('n03', -.6), view='back').at(b0 + .35, view='front', emo='sad', cry=1, look=(0, 0), arms='W')
 U.shudder(b0 + .35, A('a13', -1.0), .03)
-say('a11', "He's <wig=.5>*so *small!", 'APU')
+say('a11', "He just got a <wig=.4>*dog!", 'APU')
 U.at(Z('a11', .1), mouth='sad', look='PEPE')
 P.at(Z('a11', .15), look='APU', emo='worried').at(A('a12', -.25), emo='mad')
 say('a12', "<look=BONK blink=.25>*Jesus, Bonk. <R emo=sus>Who's *Brayden?", 'PEPE')
@@ -98,13 +98,13 @@ P.blinks.append((Z('a15', .50), .15))
 say('a16', "<R>Get one *what?", 'PEPE')
 P.at(Z('a16', .4), arms='D')
 U.at(A('a15'), emo='happy', look='BONK')
-say('a17', "<emo=mad S hop>A *Brayden! <emo=furious wig=.4>*Jesus *Christ, <P hop>*keep <hop>*up!", 'BONK')
+say('a17', "<emo=mad S>A *Brayden! *Jesus Christ, <P>keep *up!", 'BONK')
 B.at(Z('a17', .25), arms='D', emo='mad')
-P.at(Z('a17', .05), emo='blank', look='BONK').at(A('a18', -.45), emo='shock').at(A('a18', -.08), emo='furious')
+P.at(Z('a17', .05), emo='blank', look='BONK').at(A('a18', -.45), emo='shock').at(A('a18', -.08), emo='mad')
 P.blinks.append((A('a18', -.85), .15))
-say('a18', "<S>You *made *up <hop wig=.55>a *dying <hop>*kid?!", 'PEPE')
+say('a18', "<S>You *made up a *dying guy?", 'PEPE')
 P.at(Z('a18', .25), arms='O', emo='mad')
-say('a19', "<U hop emo=furious>I *didn't <wig=.4>make *up <hop>*shit! <emo=mad R>I said there's a kid <RH>named *Brayden, <L>and he's *dying. <S look=(0,.06) emo=mad>There's like *nine *million <P look=PEPE>*Braydens, Pepe. <a=40,40 emo=sus>You're *telling *me they're <S emo=smug>*all *fine?", 'BONK')
+say('a19', "<R emo=mad>I didn't make up *shit! <L>I said there's a guy named *Brayden, and he's *dying. <S look=(0,.06)>There's like nine *million <P look=PEPE>*Braydens, Pepe. <a=40,40 emo=sus>You're telling me they're <S emo=smug>*all fine?", 'BONK')
 P.at(W('a19', 5), arms='D', emo='mad').at(W('a19', 15), emo='sus').at(W('a19', 23), emo='blank')
 U.at(W('a19', 4), emo='shock').at(W('a19', 13), emo='worried').at(W('a19', 19), emo='innocent')
 B.at(S + .02, arms='S', emo='smug', look='PEPE')
@@ -153,9 +153,9 @@ OFF = (0, -.15)
 OX = dict(BONK=dict(x=1.95, y=-5.45, k=1.62, view='back'), PEPE=dict(x=.15, y=-5.35, k=1.62, view='back'))      # over whose shoulder
 # (from, set, [(time, (x, y, width))...], who is hidden, who stands with the back to us in front)
 SHOTS = [
-    (0, 'street', [(0, (0, .35, 14.6)), (2.6, (0, .15, 13.4))]),
-    (A('a01', -.55), 'office', [(A('a01', -.55), (0, -.15, 14.2)), (Z('a01', .4), (-.6, -.55, 12.4))]),
-    (A('a02', -.16), 'office', [(A('a02'), (-1.6, -1.52, 6.7)), (Z('a02', .4), (-1.62, -1.50, 6.0))], ('CHILL', 'APU'), None),
+    (0, 'street', [(0, (0, .25, 14.0))]),
+    (A('a01', -.55), 'office', [(0, (0, -.15, 14.2))]),
+    (A('a02', -.16), 'office', [(0, (-1.6, -1.50, 6.3))], ('CHILL', 'APU'), None),
     (A('a03', -.48), 'office', [(0, (.75, -1.72, 5.6))], ('PEPE',), None),
     (A('a04', -.25), 'office', [(0, (-.5, -1.45, 7.4))], ('CHILL',), None),
     (A('a05', -.85), 'office', [(0, (-4.55, -1.72, 5.4))], ('PEPE',), None),
@@ -163,28 +163,28 @@ SHOTS = [
     (F + .85, 'sign', [(0, (-.1, 2.25, 4.6))]),
     (F + 2.25, 'office', [(0, (.3, -.10, 14.4))]),
     (W('a08', 7, -.16), 'low', [(W('a08', 7, -.16), (.2, -.2, 15.4)), (Z('a08', .3), (.2, .25, 13.0))]),
-    (A('a09', -.62), 'office', [(A('a09', -.62), (-.75, -1.42, 7.5)), (Z('a09'), (-.80, -1.42, 7.2))], ('CHILL', 'APU'), 'BONK'),
+    (A('a09', -.62), 'office', [(0, (-.78, -1.42, 7.3))], ('CHILL', 'APU'), 'BONK'),
     (A('a10', -.38), 'office', [(0, (3.75, -1.70, 5.5))], ('APU',), None),
-    (BZ['news'], 'news', [(BZ['news'], (0, 0, 13.4)), (Z('n01', .3), (0, -.05, 12.2))]),
+    (BZ['news'], 'news', [(0, (0, -.03, 12.8))]),
     (Z('n01', .30), 'news', [(0, (-2.75, .05, 7.0))]),
-    (A('n03', -.30), 'tvwall', [(A('n03', -.30), (0, -.30, 13.4)), (A('a11'), (0, -.42, 12.6))]),
+    (A('n03', -.30), 'tvwall', [(0, (0, -.36, 13.0))]),
     (A('a11', -.02), 'tvwall', [(0, (1.15, -2.95, 7.0))]),
     (A('a12', -.62), 'office', [(0, (-.55, -1.42, 7.4))], ('CHILL', 'BONK'), None),
-    (Z('a12', .28), 'office', [(Z('a12', .28), (3.7, -1.62, 5.6)), (Z('a13', .3), (3.7, -1.58, 4.9))], ('APU',), None),
+    (Z('a12', .28), 'office', [(0, (3.7, -1.60, 5.3))], ('APU',), None),
     (A('a14', -.18), 'office', [(0, (-1.72, -1.42, 6.2))], ('APU', 'CHILL'), None),
     (A('a15', -.30), 'office', [(0, (1.05, -1.25, 9.6))], ('CHILL',), None),
     (A('a17', -.10), 'office', [(0, (2.55, -1.42, 7.4))], ('APU', 'CHILL'), 'PEPE'),
-    (Z('a17', .32), 'office', [(A('a18', -.10), (-1.75, -1.35, 6.6)), (A('a18', .12), (-1.75, -1.52, 3.9)), (Z('a18', .2), (-1.75, -1.52, 3.7))], ('APU', 'CHILL'), None),
+    (Z('a17', .32), 'office', [(0, (-1.75, -1.42, 5.2))], ('APU', 'CHILL'), None),
     (A('a19', -.12), 'office', [(0, (3.7, -1.62, 5.8))], ('APU',), None),
-    (W('a19', 15, -.12), 'office', [(W('a19', 15), (2.45, -1.42, 7.6)), (W('a19', 21), (2.60, -1.42, 7.2))], ('APU', 'CHILL'), 'PEPE'),
-    (W('a19', 21, -.10), 'office', [(W('a19', 21), (3.7, -1.62, 5.0)), (Z('a19'), (3.7, -1.60, 4.0))], ('APU',), None),
+    (W('a19', 15, -.12), 'office', [(0, (2.52, -1.42, 7.4))], ('APU', 'CHILL'), 'PEPE'),
+    (W('a19', 21, -.10), 'office', [(0, (3.7, -1.61, 4.6))], ('APU',), None),
     (S, 'office', [(0, (0, -.15, 14.2))]),
     (A('a20', -.62), 'office', [(0, (-4.55, -1.70, 4.9))], ('PEPE',), None),
     (Z('a20', .38), 'office', [(A('a21', -.02), (-1.75, -1.40, 6.4)), (A('a21', .14), (-1.75, -1.50, 3.6)), (Z('a21', -.1), (-1.75, -1.48, 3.05))], ('APU', 'CHILL'), None),
     (Z('a21', .10), 'office', [(0, (-3.15, -1.40, 7.6))], ('APU',), None),
-    (Z('a21', 1.72), 'office', [(e + 5.6, (.35, -.10, 14.6)), (e + 9.2, (.35, -.25, 13.8))]),
+    (Z('a21', 1.72), 'office', [(0, (.35, -.15, 14.2))]),
     (1e9, '', [])]
-SHAKE = [(IN, .13), (W('a08', 10), .05), (W('a08', 11), .06), (A('a18', .1), .05), (W('a19', 4), .05), (A('a21', .12), .08), (A('a21', .45), .05), (W('a21', 1, .05), .07), (W('a21', 2, .05), .10), (W('a21', 2, .35), .05)]
+SHAKE = [(IN, .13), (W('a08', 10), .05), (W('a08', 11), .06), (A('a21', .12), .08), (A('a21', .45), .05), (W('a21', 1, .05), .07), (W('a21', 2, .05), .10), (W('a21', 2, .35), .05)]
 OFFICE = (-8.6, -5.4, 8.9, 5.0)
 
 
@@ -220,11 +220,11 @@ def news(t):
     w1, w2 = (-1.35, -1.3, 1.35, 1.35), (-1.35, .9, 1.35, 3.0)
     M = aff(-2.8, -3.75, 0, 1.12)
     o += [('part', act.part('diane_body', w2), w2, M[:2].tolist()),
-          ('part', act.part('diane_head', w1, m=m, look=look, blink=int(bl), mad=-.45 if t > W('n01', 14) else -.1), w1, (M @ aff(0, 2.6, tl) @ aff(0, .66 + no))[:2].tolist())]
+          ('part', act.part('diane_head', w1, m=m, look=look, blink=int(bl), mad=-.45 if t > W('n01', 13) else -.1), w1, (M @ aff(0, 2.6, tl) @ aff(0, .66 + no))[:2].tolist())]
     if q is not None:
         q['x'] = float(q['x'])
         o += lay('BONK', q)
-    f = t - W('n01', 17, -.15)
+    f = t - W('n01', 16, -.15)
     if 0 <= f:
         up = 4.6 * (1 - min(1, f / .25)) ** 2
         if t > Z('n01', .15):

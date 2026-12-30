@@ -1,53 +1,94 @@
-"""Scene 9, home: three players again, for as long as it takes to say so."""
+"""Scene 9, home: it works. Somebody takes thirty percent of it."""
 from show import *
-FL, BK = BZ['flip'], BZ['black']
+FL, CL, TI, UN, BK = (BZ[k] for k in ('flip', 'climb', 'tim', 'unscrew', 'black'))
 Y = -3.35
 C = CAST['CHILL'] = Puppet('CHILL', -4.6, Y + .05, emo='blank')
 P = CAST['PEPE'] = Puppet('PEPE', -2.5, Y, emo='calm')
-U = CAST['APU'] = Puppet('APU', .55, Y - .05, emo='happy')
-B = CAST['BONK'] = Puppet('BONK', 5.1, Y - .05, emo='happy', arms='O')
-K = CAST['BRAYDEN'] = Puppet('BRAY', 2.75, Y - .55, k=.88, sit=1, emo='blank', arms=(40, 58), hold=(-1, 'seeker', 0, 1.0), look=(-.05, -.07))
+U = CAST['APU'] = Puppet('APU', -.3, Y - .05, emo='happy')
+B = CAST['BONK'] = Puppet('BONK', 1.9, Y, emo='calm')
+K = CAST['BRAYDEN'] = Puppet('BRAYHOME', 0, -2.45, k=.86, name='BRAYDEN', on=0, emo='happy', arms=(8, 8, 0, 34, 138, 0), hold=(1, 'phone', 0, 1.0))
+T = CAST['COOK'] = Puppet('COOK', 2.62, .02, k=.78, on=0, emo='calm', hold=(1, 'box', 0, .85), arms=(8, 8, 0, 26, -64, 0))
+T.zy = -.9                                                        # on the boxes nobody bought, behind everybody
+SX, SY = -.1, 2.40
+OUT = UN + 1.75                                                    # the digit comes off
+COUNT = ((0, '3'), (FL + .55, '4'), (CL + .55, '9'), (CL + 1.65, '400'), (CL + 2.95, '41,000'))
+four = ('CHILL', 'PEPE', 'APU', 'BONK')
+
+
+def number(t):
+    n = [v for a, v in COUNT if a <= t][-1]
+    if n == '3':
+        return []
+    o = [at('counter', (-2.4, -1.0, 2.4, 1.0), SX, SY, s=n, **(dict(gone=1) if t >= OUT else {}))]
+    if OUT <= t < OUT + 1.0:                                       # into the box
+        u = min(1, (t - OUT) / .75)
+        o.append(at('digit', (-.4, -.55, .4, .55), 1.26 + 1.45 * u, SY - .20 - .75 * u * u, 1, -14 * u))
+    return o
 
 
 def office(t, q, s):
-    n = '3' if t < FL + 1.45 else '2'
-    return [flat('office', (-8.6, -5.4, 8.9, 5.0), 300, count=n, door=0, tv=0), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS) + 240)] + stack(q)
+    d = q.pop('COOK', None)
+    o = [flat('office', (-8.6, -5.4, 8.9, 5.0), 300, count='3', door=0, tv=0), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS) + 240)]
+    n = number(t)
+    return o + n[:1] + (lay('COOK', d) if d else []) + n[1:] + stack(q)
 
 
-def sign(t, q, s):
-    return [flat('office', (-2.6, .8, 2.4, 3.7), 420, count='3' if t < FL + 1.45 else '2', door=0, tv=0)]
+def home(t, q, s):
+    h = [flat('home', (-7.6, -4.5, 7.6, 4.3))] + stack(q) + [at('sofa_f', (-2.9, -2.9, 2.9, -.5), 0, 0)]
+    return h + [at('dog', (-1.2, -.6, 1.2, 1.5), -.15, -1.28, 1.0, n=int(t > A('y04', .55)))]
 
 
 def end(t, q, s):
     return [flat('endcard', (-8.4, -4.9, 8.4, 4.9))]
 
 
-SETS.update(office=office, sign=sign, end=end)
+SETS.update(office=office, home=home, end=end)
+UPL = (.03, .085)
 P.at(0, look=(0, 0))
-U.at(0, look=(.06, -.05))
-say('i01', "Alright. <R>So we *lost the *money, <L>and a guy's *dad, <D>and a *grandma. <blink=.2 S emo=proud>But when we *started, we had *three <D>players. <R emo=happy>And *today, <S hop>we have *three *players.", 'PEPE')
-P.at(Z('i01', .4), arms='D', mouth='smile').at(A('i03', .2), mouth=None)
-B.at(W('i01', 5), look='PEPE', emo='innocent')
-U.at(W('i01', 14), look='PEPE')
-say('i02', "<U hop>*Yay!", 'APU')
-U.hop(A('i02', .25), 2, .32, .27).at(Z('i02', .1), mouth='smile').at(A('i03', .2), mouth=None, arms='D')
-QUIET.append((Z('i02', .4), END))
-K.blinks.append((A('i03', -.5), .2))
-say('i03', "I *quit.", 'BRAYDEN')
-P.at(Z('i03', .2), look='BRAYDEN', emo='blank').at(FL + .75, look=(.03, .085))
-U.at(Z('i03', .2), look='BRAYDEN', emo='shock').at(FL + .8, look=(-.03, .085))
-B.at(Z('i03', .25), look='BRAYDEN', emo='sus').at(FL + .85, look=(-.07, .07))
-C.at(Z('i03', .35), look=(.08, -.02), arms=(8, 66)).at(FL + 2.0, arms='D')
-P.at(FL + 2.0, look=(0, 0), emo='sad')
-P.blinks.append((FL + 2.35, .25))
+for p in (U, B, C):
+    p.at(0, look='PEPE')
+say('y01', "Alright. <R>So we lost the *money, and a *car, and a *grandma. <S emo=proud>But when we started, we had *three players. <R emo=happy>And *today,", 'PEPE')
+QUIET += [(FL, A('y02')), (CL, END)]
+for p, d in ((P, .75), (U, .85), (B, .90), (C, 1.0)):
+    p.at(FL + d, look=UPL if p in (P, C) else (-.03, .085) if p is U else (-.07, .07))
+P.at(FL + .8, arms='D', emo='shock')
+U.at(A('y02', -.1), arms='U').hop(A('y02'), 2, .30, .27)
+say('y02', "*Yay!", 'APU')
+U.at(Z('y02', .5), arms='D', mouth='smile').at(CL + .5, mouth=None)
+P.at(A('y03', -.3), look=(0, 0), emo='calm')
+say('y03', "That's *Brayden.", 'PEPE')
+K.at(Z('y03'), on=1, look=(-.03, -.05)).at(Z('y04', .6), on=0)
+say('y04', "<look=(0,0)>Yeah, I told some *people.", 'BRAYDEN')
+for p in (P, U, B, C):
+    p.at(CL, look=UPL if p in (P, C) else (-.03, .085) if p is U else (-.07, .07), emo='blank' if p is C else 'worried')
+    p.at(CL + 1.75, emo='shock' if p is not C else 'calm')
+P.at(CL + 4.2, look=(0, 0), emo='sad', cry=1)
+say('y05', "We *did it.", 'PEPE')
+P.at(TI + .1, cry=0, emo='happy')
+U.at(CL + 4.3, emo='happy', look='PEPE'), B.at(CL + 4.4, emo='happy', look='PEPE')
+T.at(TI - .05, on=1, look=(0, 0))
+for p, d in ((B, .55), (P, .75), (U, .85), (C, 1.0)):
+    p.at(TI + d, look=(.05, .08), emo='sus' if p is not C else 'blank')
+say('y06', "Pretend I'm not *here.", 'COOK')
+T.at(UN + .10, look=(-.07, -.02), arms=(42, 100, 0, 26, -64, 0))
+for i in range(5):                                                # four screws and a tug
+    T.at(UN + .45 + i * .24, arms=(42, 100 + (8 if i % 2 else 0), 0, 26, -64, 0))
+T.at(OUT, arms=(30, 60, 0, 26, -64, 0)).at(OUT + .55, arms=(8, 8, 0, 26, -64, 0), look=(0, 0), mouth='smirk')
+T.at(OUT + 1.35, mouth=None, y=-1.35, k=.80).walk(OUT + 1.35, OUT + 2.85, 9.6, -1.35, .80, face=1, rock=3, bounce=.03, stop=None, pace=1.1)
+P.at(OUT + .2, emo='shock').at(OUT + 1.5, look=(.08, .03), emo='blank').at(OUT + 2.4, look=(0, 0))
+for p in (U, B, C):
+    p.at(OUT + 1.5, look=(.08, .03))
+P.blinks.append((OUT + 2.55, .2))
 finish()
-shot(0, 'office', (0, (0, -.15, 14.4)), (2.2, (0, -.35, 13.4)))
-shot(A('i01', -.12), 'office', (-2.5, -1.6, 6.4), hide=('CHILL', 'APU'))
-shot(W('i01', 13, -.12), 'office', (W('i01', 13), (-1.0, -1.2, 9.4)), (Z('i01'), (-1.0, -1.35, 8.2)), hide=('BRAYDEN', 'BONK'))
-shot(A('i02', -.15), 'office', (.55, -1.7, 5.4), only=('APU',))
-shot(Z('i02', .25), 'office', (2.4, -1.75, 6.4), only=('BRAYDEN', 'APU', 'BONK'))
-shot(A('i03', -.65), 'office', (2.75, -2.2, 4.4), only=('BRAYDEN',))
-shot(Z('i03', .15), 'office', (.2, -.6, 13.6))
-shot(FL + .95, 'sign', (-.1, 2.35, 3.6))
-shot(FL + 2.05, 'office', (FL + 2.05, (-2.5, -1.65, 5.6)), (BK, (-2.5, -1.65, 4.8)), only=('PEPE',))
+shot(0, 'office', (0, -.10, 14.2))
+shot(A('y01', .55), 'office', (-2.5, -1.45, 6.6), only=four)
+shot(W('y01', 13, -.1), 'office', (-1.0, -1.35, 9.4), only=four)
+shot(FL + .25, 'office', (-.1, 2.30, 5.0), only=())
+shot(A('y02', -.12), 'office', (-1.3, -1.40, 7.6), only=four)
+shot(A('y04', -.25), 'home', (0, -.05, 7.6))
+shot(CL + .05, 'office', (-.1, 2.20, 6.0), only=())
+shot(CL + 3.85, 'office', (-1.3, -1.35, 8.8), only=four)
+shot(TI, 'office', (.6, .05, 13.0))
+shot(A('y06', -.12), 'office', (1.4, 1.75, 6.6), only=('COOK',))
+shot(OUT + 1.25, 'office', (.6, .05, 13.0))
 shot(BK, 'end', (0, 0, 13.6))

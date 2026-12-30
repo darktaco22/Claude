@@ -27,19 +27,14 @@ def machine(a, z, v=.028):
 
 def s2():
     w = BZ['ward']
-    street(0, 2.45), room(2.45, w)
-    amb(sm(sweep(620 + 260 * np.sin(2 * np.pi * .75 * T(2.4))) * .5, .5, 1.2), 0, .016, -.4)                 # an ambulance, somewhere
-    cue('hosp', 0, A_('b01', .1), 96, [pizz(WALTZ), low(WALTZ), (71, 84, tune([(0, .9, 69), (1, .45, 72), (1.5, .45, 71), (2, 1.8, 69), (4, .9, 65), (5, .9, 69), (6, 1.8, 64)], 70))], -28, .02, .5)
-    for q in np.cumsum(g.uniform(.09, .22, 40)) + 2.6:                                                       # she types
-        if q < A_('b02', -.3) or Z_('b02', .3) < q < Z_('b03'):
-            amb(sm(band(.02, 1800, 6000), .001, .015), q, .022, .2)
-    swish(w, .05), room(w, END, .012), machine(w, END)
-    c = BZ['cough'] + .25
-    for q, v in ((0, .30), (.42, .38)):                                                                     # one very healthy cough
-        n = band(.24, 420, 2600) * np.exp(-T(.24) * 17) + .5 * sweep(330 - 420 * T(.24)) * np.exp(-T(.24) * 20)
-        amb(sm(n, .004, .05), c + q, v, 0)
-    cue('deal', X.TH + 1.2, A_('b21', .2), 84, [(45, 100, lambda b, n: [(0, .3, (45, 48, 47, 44)[b % 4], 74)]), (70, 70, lambda b, n: [(.5, .3, (57, 60, 59, 56)[b % 4], 56)])], -33, .05, .3)
-    tail(BZ['end'] + .05, (57, 60, 59, 52))
+    street(0, 2.2), room(2.15, w)
+    amb(sm(sweep(620 + 260 * np.sin(2 * np.pi * .75 * T(2.0))) * .5, .5, 1.0), 0, .014, -.4)                 # an ambulance, somewhere
+    cue('hosp', 0, 2.35, 96, [pizz(WALTZ), low(WALTZ), (71, 84, tune([(0, .9, 69), (1, .45, 72), (1.5, .45, 71), (2, 1.8, 69)], 70))], -28, .02, .35)
+    for q in np.cumsum(g.uniform(.09, .22, 40)) + 2.3:                                                       # she types
+        if q < A_('s02', -.2) or Z_('s02', .3) < q < Z_('s03'):
+            amb(sm(band(.02, 1800, 6000), .001, .015), q, .018, .2)
+    room(w, END, .010), machine(w, END, .014)
+    tail(BZ['end'] + .15, (57, 60, 59, 52), 24, -27)
 
 
 def s3():
@@ -54,109 +49,120 @@ def s3():
 
 
 def s4():
-    room(0, END, .012), machine(0, END)
-    cue('dad', 0, A_('d01', .2), 80, [(71, 90, tune([(0, 1.4, 64), (1.5, .45, 65), (2, 1.8, 60)], 74)), (48, 70, pad(('Am',), 57, 46))], -31, .02, .5)
-    amb(buzz(.16), A_('d05', -.35), .05), amb(buzz(.16), A_('d05', -.12), .05)
+    X_ = X.PULL
+    room(0, END, .010), machine(0, X_, .014)
+    q, k = X_ + .4, 0                                             # it runs down
+    while q < END - .1:
+        amb(beep(), q, .016, .3)
+        q, k = q + 1.0 + .35 * k, k + 1
+    for a, z in (X.CIV, X.TRU):                                   # they drive away
+        n = z - a
+        amb(sm(band(n, 70, 330 if a < 2 else 220), .5, .6), a, .030 if a < 2 else .045, -.3)
+    for q in np.arange(.2, 4.2, .9):
+        amb(thud(.12, 95), q, .05, -.3)
+    amb(buzz(.14), A_('t05', -.45), .035)
+    amb(sm(band(.05, 1200, 7000), .001, .04), X_ - .02, .14, .3), amb(thud(.06, 240), X_ - .02, .10, .3)       # out of the wall
 
 
 def s5():
-    i, c, r, s, l, p, w = (BZ[q] for q in ('inside', 'card', 'robes', 'sundar', 'slide', 'pages', 'wall'))
+    i, c, r, s, l, w, wd, bk = (BZ[q] for q in ('inside', 'card', 'robes', 'sundar', 'slide', 'wall', 'ward', 'back'))
     street(0, i, .012)
     uke = ('F', 'C', 'G', 'C')
-    cue('bikes', 0, A_('e01', .2), 126, [(24, 98, lambda b, n: [(0, .3, q_, 68) for q_ in tri(uke[(b // 4) % 4], 60)] + [(.5, .2, q_, 54) for q_ in tri(uke[(b // 4) % 4], 60)]), low(uke), (78, 78, tune([(0, .45, 72), (.5, .45, 76), (1, .9, 79), (2, .45, 77), (2.5, .45, 76), (3, .9, 72), (4, .9, 74), (5, .45, 76), (5.5, .45, 74), (6, 1.8, 72)], 72))], -27, .02, .7)
-    for q in (.7, .95, 2.0):
-        amb(ring(.3, (2350, 3520), 11), q, .05, .3)                                                          # bicycle bells
-    amb(crowd(c - i, .9), i, .020)
-    for q in np.arange(i + .4, c, .62):                                                                      # somebody plays the wall: the real game's glass
-        amb(ring(.12, (float(g.choice([523, 659, 784, 988])),), 16), q, .010, -.3)
-    put(fx, ding(), c + .05, .10), swish(c, .10)
-    cue('spa', r, s + .9, 60, [(89, 86, pad(('F', 'C'), 60, 54)), (11, 84, lambda b, n: [(.0, 1.2, (77, 72, 79, 74, 81, 76)[b % 6], 58), (.5, 1, (84, 81, 86, 79)[b % 4], 42)])], -31, .2, .5)
-    for q in np.arange(r, s + .2, 2 / 12):
-        amb(thud(.05, 210), q + .02, .035)
-    amb(crowd(w - r, .7), r, .016), room(i, END, .011)
-    cue('muzak', s + .9, A_('e09', -.03), 104, [(24, 92, lambda b, n: [(k * .5, .4, tri(uke[(b // 4) % 4], 60)[(b + k) % 3], 50) for k in range(2)]), low(uke, 58), (73, 66, tune([(0, .9, 72), (1, .9, 76), (2, 1.8, 74)], 46))], -31, .4, .02)      # until he opens the file
-    cue('files', Z_('e09', .25), A_('e15', -.03), 84, [pizz(WALTZ, 52, 54), low(WALTZ, 66), (68, 72, lambda b, n: [(0, .3, (57, 60, 59, 56)[b % 4], 48)])], -31, .1, .02)
-    cue('mob', A_('e23'), A_('e24', -.03), 72, [(44, 88, pad(('Am', 'Dm'), 48, 54)), low(('Am', 'Dm'), 70), (105, 60, lambda b, n: [(0, .8, (69, 72, 71, 68)[b % 4], 44)])], -30, .2, .02)
-    a = A_('e18', -.25)
-    amb(sm(sweep(np.linspace(1500, 420, SR)) * .5, .02, .06), a, .07, .3), amb(sm(band(1.0, 600, 3000), .1, .1), a, .03, .3), amb(thud(.4, 75), a + 1.0, .28, .3)
-    for q in range(6):
-        amb(sm(band(.18, 1500, 8000) * np.linspace(.3, 1, int(.18 * SR)), .02, .04), p + .13 + q * .5, .085, .3)
-    amb(sm(band(1.75, 50, 260) + .3 * np.sin(2 * np.pi * 63 * T(1.75)), .1, .1), w + .30, .16), amb(thud(.4, 58), w + 1.95, .35)
-    amb(crowd(A_('e27', -.7) - w - .5, 1.4), w + .5, .055)
-    for k, q in enumerate(np.arange(w + .8, A_('e27', -.8), .9)):
-        amb(sum(sm(np.sin(2 * np.pi * f * T(.32)) * (np.sin(2 * np.pi * 20 * T(.32)) > 0), .01, .02) for f in (1050, 1320)), q, .012, (-.6, .5, .1)[k % 3])
-    amb(crowd(END - A_('e27', -.7), 1.0), A_('e27', -.7), .016)
-    cue('love', A_('e27', -.65), Z_('e27', .7), 76, [(48, 90, pad(('F', 'C'), 60, 58)), (46, 92, arp(('F', 'C'), 60, 58, .5))], -31, .05, .6)
-    tail(BZ['end'] - .1, (62, 61, 60, 53))
+    cue('bikes', 0, i + .2, 126, [(24, 98, lambda b, n: [(0, .3, q_, 68) for q_ in tri(uke[(b // 4) % 4], 60)] + [(.5, .2, q_, 54) for q_ in tri(uke[(b // 4) % 4], 60)]), low(uke), (78, 78, tune([(0, .45, 72), (.5, .45, 76), (1, .9, 79), (2, .9, 77), (3, .9, 76)], 70))], -28, .02, .3)
+    for q in (.7, .95):
+        amb(ring(.3, (2350, 3520), 11), q, .04, .3)                                                          # bicycle bells
+    amb(crowd(c - i, .8), i, .012), room(i, c, .009)
+    put(fx, ding(), c + .05, .10), swish(c, .08)
+    cue('spa', r, s + .3, 60, [(89, 86, pad(('F', 'C'), 60, 54)), (11, 84, lambda b, n: [(.0, 1.2, (77, 72, 79, 74, 81, 76)[b % 6], 58)])], -32, .2, .8)
+    amb(crowd(w - r, .6), r, .010), room(r, w, .009)
+    a = A_('u13', -.25)
+    amb(sm(sweep(np.linspace(1500, 420, SR)) * .5, .02, .06), a, .05, .3), amb(sm(band(1.0, 600, 3000), .1, .1), a, .025, .3), amb(thud(.3, 80), a + 1.0, .20, .3)
+    amb(sm(band(1.4, 50, 260) + .3 * np.sin(2 * np.pi * 63 * T(1.4)), .1, .1), w + .30, .15), amb(thud(.4, 58), w + 1.65, .28)
+    amb(crowd(wd - w - .5, 1.3), w + .5, .034)
+    for k, q in enumerate(np.arange(w + .9, wd - .3, 1.7)):
+        amb(sum(sm(np.sin(2 * np.pi * f * T(.32)) * (np.sin(2 * np.pi * 20 * T(.32)) > 0), .01, .02) for f in (1050, 1320)), q, .007, (-.6, .5, .1)[k % 3])
+    room(wd, bk, .010)
+    for q in (.55, 2.1, 3.6):                                     # her machine runs on what is left
+        if wd + q < bk - .1:
+            amb(beep(), wd + q, .012, .3)
+    amb(crowd(END - bk, .9), bk, .010), room(bk, END, .009)
+    tail(BZ['end'] + .15, (62, 61, 60, 53), 24, -27)
 
 
 def s6():
-    street(0, END, .016)
+    street(0, END, .014)
     for q in np.arange(.2, END, .62):                                                                        # crickets
         for k in range(3):
-            amb(sm(np.sin(2 * np.pi * 4300 * T(.035)), .005, .02), q + k * .06, .0065, .5 if int(q / .62) % 2 else -.4)
+            amb(sm(np.sin(2 * np.pi * 4300 * T(.035)), .005, .02), q + k * .06, .0055, .5 if int(q / .62) % 2 else -.4)
     blue = ('Am', 'F', 'C', 'G')
-    cue('kerb', 0, A_('f02', -.7), 72, [(24, 92, lambda b, n: [(k * .5, .9, (tri(blue[(b // 4) % 4], 52) + [tri(blue[(b // 4) % 4], 52)[1]])[(b * 2 + k) % 4], 58) for k in (0, 1)]), (22, 78, tune([(0, 1.9, 76), (2, .9, 74), (3, .9, 72), (4, 2.8, 69), (8, 1.4, 67), (9.5, .4, 69), (10, 1.8, 72), (12, 3, 71)], 66))], -31, .05, 1.0)
-    tail(END - 1.75, (57, 55, 53, 52), 22, -31)
+    cue('kerb', 0, A_('v01', .5), 72, [(24, 92, lambda b, n: [(k * .5, .9, (tri(blue[(b // 4) % 4], 52) + [tri(blue[(b // 4) % 4], 52)[1]])[(b * 2 + k) % 4], 58) for k in (0, 1)]), (22, 78, tune([(0, 1.9, 76), (2, .9, 74)], 54))], -31, .1, .7)
+    tail(END - 1.8, (57, 55, 53, 52), 24, -29)
 
 
 def s7():
-    i, gm, ph, d, r = (BZ[q] for q in ('office', 'game', 'phone', 'the drawing', 'run'))
-    street(0, i, .026)
+    i, gm, ph, d, r = (BZ[q] for q in ('office', 'game', 'phone', 'drawing', 'run'))
+    street(0, i, .022)
     for q, f in ((.5, 392), (1.5, 466)):
-        amb(sm(np.sign(np.sin(2 * np.pi * f * T(.3))) * .3 + np.sin(2 * np.pi * f * 1.25 * T(.3)) * .3, .02, .05), q, .014, .4)
-    room(i, END, .013)
+        amb(sm(np.sign(np.sin(2 * np.pi * f * T(.3))) * .3 + np.sin(2 * np.pi * f * 1.25 * T(.3)) * .3, .02, .05), q, .012, .4)
+    room(i, END, .010)
     syn = ('Fm', 'Db', 'Ab', 'Eb')
-    cue('sol', 0, A_('g01', .1), 118, [(81, 70, lambda b, n: [(k * .25, .2, (tri(syn[(b // 4) % 4], 60) + [72 + root(syn[(b // 4) % 4])])[(b * 4 + k) % 4], 60) for k in range(4)]), (38, 96, bass(syn, 36, 82, (0, 1, 2, 3))), (89, 74, pad(syn, 60, 50))], -28, .02, .5)
-    cue('desk', gm + 1.4, A_('g10', -.03), 104, [(89, 84, pad(syn, 55, 52)), (81, 60, lambda b, n: [(k * .5, .3, (tri(syn[(b // 4) % 4], 60) + [72 + root(syn[(b // 4) % 4])])[(b * 2 + k) % 4], 44) for k in range(2)]), (38, 78, bass(syn, 36, 60))], -31, .2, .02)
-    x, sr_ = sf.read('/root/bray/film/game.wav')
-    amb(sm(x.mean(1)[:int(1.5 * SR)], .02, .3), gm + .05, .45)                                                       # the game itself
-    cue('q1', W_('g11', 22), Z_('g12', .05), 118, [(89, 90, pad(syn, 48, 58)), (81, 74, lambda b, n: [(k * .25, .2, (tri(syn[(b // 4) % 4], 60) + [72 + root(syn[(b // 4) % 4])])[(b * 4 + k) % 4], 40 + int(34 * b / n)) for k in range(4)]), (38, 84, bass(syn, 36, 70))], -32, 2.5, .03)
-    cue('q2', W_('g17', 8), Z_('g17', .1), 90, [(92, 90, pad(('Fm',), 60, 60)), (11, 80, lambda b, n: [(0, 1, (77, 80, 84, 79)[b % 4], 50)])], -33, .5, .05)
+    cue('sol', 0, i + .15, 118, [(81, 70, lambda b, n: [(k * .25, .2, (tri(syn[(b // 4) % 4], 60) + [72 + root(syn[(b // 4) % 4])])[(b * 4 + k) % 4], 60) for k in range(4)]), (38, 96, bass(syn, 36, 82, (0, 1, 2, 3)))], -28, .01, .3)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '.2', '-t', '1.7', '-i', '/root/bray/game/o1.mov', '-ar', '48000', '/dev/shm/game.wav'], check=True)
+    x = sf.read('/dev/shm/game.wav')[0]
+    x = x.mean(1) if x.ndim > 1 else x
+    x = x / np.abs(x).max()
+    amb(sm(x, .02, .12), gm + .05, .40)                                                                      # the game itself
     for q in (0, .22, .95, 1.17):
-        amb(buzz(.17), ph + .15 + q, .07 if q < .6 else .05)
-    n = 3.3                                                                                                 # he understands it wrong
-    amb(sm((np.sin(2 * np.pi * 55 * T(n)) + .5 * np.sin(2 * np.pi * 58.3 * T(n))) * np.linspace(.1, 1, int(n * SR)), .3, .02), d + .55, .11)
-    for q in (.9, 1.75, 2.5, 3.1, 3.5):
-        amb(thud(.3, 52), d + q, .22), amb(thud(.25, 46), d + q + .17, .15)
-    amb(ring(1.2, (1318, 1397), 3), d + 2.55, .06)
-    cue('run', r - .05, A_('g23', .1), 176, [(61, 88, lambda b, n: [(0, .2, q_, 86) for q_ in tri(('Am', 'E')[(b // 4) % 2], 57)]), (32, 104, lambda b, n: [(0, .4, (45, 52)[b % 2], 92)])], -27, .01, .15)
-    tail(END - 1.3, (72, 71, 70, 65), 11)
+        amb(buzz(.17), ph + .15 + q - .1, .06 if q < .6 else .04)
+    for k in range(2):                                            # the marker
+        for q in np.arange(0, .9, .13):
+            amb(sm(band(.10, 2200, 6500), .02, .03), (X.KEY - .8, X.CAT - .9)[k] + q, .012, .3)
+    n = r - d - 1.0                                               # he understands it wrong
+    amb(sm((np.sin(2 * np.pi * 55 * T(n)) + .5 * np.sin(2 * np.pi * 58.3 * T(n))) * np.linspace(.05, 1, len(T(n))), .3, .02), d + .85, .07)
+    amb(sm(np.tile(thud(.12, 120)[:int(.12 * SR)], 8), .01, .3), r + .05, .05, -.4)
+    tail(END - 1.25, (72, 71, 70, 65), 24, -28)
 
 
 def s8():
-    c, k, o, h, e, b, gr, p, q0 = (BZ[q] for q in ('card', 'crowd', 'it opens', 'hidden', 'eyes', 'beep', 'grandma', 'party', 'cook'))
-    room(0, END, .012)
-    amb(thud(.3, 80), .1, .14)
-    amb(ding(), c + .05, .10), swish(c, .10)
-    amb(crowd(o - k + .5, 1.0), k, .050)
-    cue('tent', k, A_('h05', .1), 100, [pizz(WALTZ), low(WALTZ)], -31, .05, .3)
-    n = 1.0                                                                                                 # the door
-    amb(sm(np.sign(np.sin(2 * np.pi * np.cumsum(70 + 90 * T(n) + 25 * np.sin(2 * np.pi * 5 * T(n))) / SR)) * .25 * band(n, 300, 2500), .1, .1), o + .15, .30), amb(thud(.3, 90), o + .55, .14)
-    gasp(o + .8, .16)
-    amb(crowd(1.0, 2.0), A_('h08', -.05), .14), amb(sm(crowd(1.2, .5), .1, .5), h - .1, .03)
+    c, k, o, h, b, gr, p, q0 = (BZ[q] for q in ('card', 'crowd', 'opens', 'hidden', 'beep', 'grandma', 'party', 'cook'))
+    room(0, c, .010), room(k, END, .010)
+    amb(ding(), c + .05, .10), swish(c, .08)
+    amb(crowd(o - k + .4, .9), k, .030)
+    n = .9                                                                                                 # the door
+    amb(sm(np.sign(np.sin(2 * np.pi * np.cumsum(70 + 90 * T(n) + 25 * np.sin(2 * np.pi * 5 * T(n))) / SR)) * .25 * band(n, 300, 2500), .1, .1), o + .05, .22), amb(thud(.3, 90), o + .45, .10)
+    gasp(o + .75, .10)
+    amb(crowd(.9, 1.8), A_('x13', -.03), .09)
     z = p - .02
-    amb(sm(np.sin(2 * np.pi * 1046 * T(z - b - .1)), .01, .02) * np.interp(T(z - b - .1), (0, 3.4, 4.2, 99), (1, 1, .45, .45)), b + .1, .050, .15)          # one long note
-    amb(sm(crowd(p - gr - .02, 2.0) * np.linspace(.2, 1, int((p - gr - .02) * SR)), .2, .01), gr, .06)
-    amb(sm(crowd(q0 - p, 2.0), .02, .02), p, .20), amb(sm(crowd(q0 - p, 2.8), .02, .02), p, .10, .4)
-    for q in (0, .12, .5):
-        amb(band(.05, 300, 7000) * np.exp(-T(.05) * 90), p + q, .22)
+    amb(sm(np.sin(2 * np.pi * 1046 * T(z - b - .1)), .01, .02) * np.interp(T(z - b - .1), (0, 2.6, 3.2, 99), (1, 1, .35, .35)), b + .1, .036, .15)          # one long note
+    amb(sm(crowd(q0 - p, 2.0), .02, .05), p, .12)
+    for q in (0, .12):
+        amb(band(.05, 300, 7000) * np.exp(-T(.05) * 90), p + q, .16)
     f = ('Bb', 'Eb', 'Bb', 'F')
-    cue('party', p, q0, 138, [(61, 98, lambda b, n: [(0, .3, q_, 92) for q_ in tri(f[(b // 4) % 4], 58)] + [(.5, .3, q_ + 0, 78) for q_ in tri(f[(b // 4) % 4], 58)]), (56, 98, tune([(0, .45, 70), (.5, .45, 74), (1, .9, 77), (2, .45, 82), (2.5, .45, 81), (3, .9, 77), (4, .9, 75), (5, .9, 79), (6, 1.8, 77)], 94)), (58, 98, bass(f, 34, 92)), (-1, 96, lambda b, n: [(0, .2, 36 if b % 2 == 0 else 38, 96)])], -23, .01, .01)
-    amb(scratch(), q0 - .02, .16)
-    tail(BZ['end'] + .1, (58, 57, 56, 51))
+    cue('party', p, q0, 138, [(61, 98, lambda b, n: [(0, .3, q_, 92) for q_ in tri(f[(b // 4) % 4], 58)] + [(.5, .3, q_ + 0, 78) for q_ in tri(f[(b // 4) % 4], 58)]), low(f, 90)], -24, .01, .05)
+    amb(scratch(), q0 - .02, .12)
+    amb(sm(band(.09, 900, 5200), .004, .06), q0 + .35, .035, 0)
+    tail(BZ['end'] + .15, (58, 57, 56, 51), 24, -27)
 
 
 def s9():
     P5 = ('G', 'C', 'G', 'D')
-    fl, bk = BZ['flip'], BZ['black']
-    room(0, bk, .012)
+    fl, cl, bk = BZ['flip'], BZ['climb'], BZ['black']
+    room(0, bk, .010)
     mel = (67, 71, 74, 71, 72, 76, 79, 76)
     guitar = [(24, 96, comp(P5, 1, 55, .5, 66)), (32, 100, bass(P5, 36, 80)), (105, 84, lambda b, n: [(0, .45, mel[b % 8] + 12, 76), (.5, .45, (69, 74, 71, 67, 74, 72, 76, 72)[b % 8] + 12, 62)])]
-    cue('home', 0, A_('i01', .5), 104, guitar, -27, .02, .9)
-    amb(np.concatenate([ring(.16, (880,), 6), ring(.5, (587,), 6)]), fl + 1.45, .16)
-    amb(thud(.5, 60), bk, .20)
-    cue('end', bk + .25, END, 104, guitar, -20, .01, .9)
+    cue('home', 0, A_('y01', .4), 104, guitar, -28, .02, .7)
+    flip = lambda t, u=1.0: amb(np.concatenate([ring(.16, (880 * u,), 6), ring(.5, (1174 * u,), 6)]), t, .12)
+    flip(fl + .55)
+    for k, u in ((1, 1.0), (2, 1.122), (3, 1.335)):
+        flip(X.COUNT[k + 1][0], u)
+    for q in np.arange(X.COUNT[3][0], X.COUNT[4][0] + .5, .07):
+        amb(sm(band(.02, 1800, 6000), .001, .015), q, .035)
+    for q in range(5):                                            # four screws and a tug
+        amb(sm(band(.12, 1500, 5200) * (np.sin(2 * np.pi * 38 * T(.12)) > 0), .005, .02), X.UN + .45 + q * .24, .06, .25)
+    amb(thud(.1, 190), X.OUT, .16, .25), amb(sm(band(.09, 900, 5200), .004, .06), X.OUT + .72, .06, .3), amb(thud(.14, 110), X.OUT + .74, .10, .3)
+    amb(thud(.25, 80), X.OUT + 1.38, .14, .3)
+    amb(thud(.5, 60), bk, .16)
+    cue('end', bk + .15, END, 104, guitar, -20, .01, .9)
 
 
 globals()['s' + SC]()

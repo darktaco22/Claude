@@ -70,7 +70,7 @@ def hospital_out():
     P(j, poly((-.18, 2.1), (.18, 2.1), (.18, 2.44), (.52, 2.44), (.52, 2.78), (.18, 2.78), (.18, 3.1), (-.18, 3.1), (-.18, 2.78), (-.52, 2.78), (-.52, 2.44), (-.18, 2.44)), 'd0342c')
     B(j, -5.2, 2.55, -2.2, 3.05, 'd0342c') if 0 else None
     B(j, -4.6, .92 + .9, 4.6, 1.98 - .9, '2c6a8a', .028)
-    T(j, "ST. INVOICE CHILDREN'S HOSPITAL", 0, 1.45, .56, 'f6f2dc')
+    T(j, "ST. INVOICE HOSPITAL", 0, 1.45, .56, 'f6f2dc')
     B(j, -1.2, -2.0, 1.2, .55, '4a5a64')
     for a in (-1.1, .04):
         B(j, a, -1.95, a + 1.06, .42, '9fd0de', .008)
@@ -151,8 +151,8 @@ def reception_f():
     return j
 
 
-def ward(later=0):
-    """Room 204: the boy's bed left of the middle, Grandma's right, her machine beside it."""
+def ward(later=0, bare=0):
+    """Room 204: Brayden's bed left of the middle, Grandma's right, her machine beside it."""
     j = BASE()
     sheets(j, '9caa90', -1.0, 9, (-13, -4.2, .8, 5.6, 13))
     B(j, -13, -.95, 13, .10, '74866e', .012)
@@ -166,18 +166,17 @@ def ward(later=0):
     cloud(j, -3.5, 2.3, .5)
     torn(j, -4.44, -2.06, 1.25, .9, '5fae48', .05, 3)
     B(j, -3.28, .9, -3.22, 3.0, 'f0ecdc', .006)
-    for x0, x1 in ((-5.0, -4.3), (-2.2, -1.5)):                     # its curtains, with little bears
-        P(j, poly((x0, 3.3), (x1, 3.3), (x1 - .05, .55), (x0 + .04, .50)), 'c98a60')
-        for a, b in ((.2, 2.7), (.45, 2.0), (.2, 1.3)):
-            P(j, ell(x0 + a, b, .09, .08), 'a85f34', .006)
-            for s in (-1, 1):
-                P(j, ell(x0 + a + s * .07, b + .07, .035, .035), 'a85f34', 0)
-    B(j, -5.2, 3.24, -1.3, 3.36, '8a6a44')
-    B(j, -.9, 1.9, 1.0, 3.1, 'fbf7e6', .020)                       # a drawing the boy made
-    P(j, ell(-.35, 2.45, .20, .20), 'f0a030', .006)
-    B(j, .15, 2.1, .6, 2.6, '4aa0d8', .006)
-    P(j, poly((.05, 2.6), (.38, 2.95), (.70, 2.6)), 'd0342c', .006)
-    T(j, 'MY TONSILS', .05, 2.02, .16, '3a3f55')
+    if not bare:
+        for x0, x1 in ((-5.0, -4.3), (-2.2, -1.5)):                 # its curtains
+            P(j, poly((x0, 3.3), (x1, 3.3), (x1 - .05, .55), (x0 + .04, .50)), 'c98a60')
+        B(j, -5.2, 3.24, -1.3, 3.36, '8a6a44')
+        B(j, -.95, 1.75, 1.0, 3.1, 'fbf7e6', .020)                  # what hangs over everybody
+        T(j, 'ASK ABOUT OUR', .03, 2.72, .24, '2c6a8a'), T(j, 'PAYMENT PLAN', .03, 2.40, .30, 'd0342c'), T(j, '(IT IS ALL OF IT)', .03, 2.02, .16, '3a3f55')
+    else:                                                          # what hung here left a lighter patch and two nails
+        for x0, y0, x1, y1 in ((-.95, 1.75, 1.0, 3.1), (-7.95, -.9, -5.65, 2.75), (-4.95, -.9, -1.2, -.05)):
+            B(j, x0, y0, x1, y1, 'aab8a0', 0)
+        for x in (-.7, .75, -5.1, -1.4):
+            P(j, ell(x, 3.2 if x in (-5.1, -1.4) else 2.98, .035, .035), '4a5048', .004)
     for x in (1.35, 5.75):                                         # sockets, gas and other things that cost money
         B(j, x, 1.0, x + 1.5, 1.34, 'eeeadb', .014)
         for i in range(3):
@@ -202,7 +201,7 @@ def ward(later=0):
 ECG = (7.27, .52, 8.83, 1.62)
 
 
-def ecg(n=0, flat=0, big=0):
+def ecg(n=0, flat=0, big=0, batt=0):
     """What is on the machine; n = how far the dot has got (0-7)."""
     j = BASE(3)
     x0, y0, x1, y1 = ECG
@@ -228,6 +227,9 @@ def ecg(n=0, flat=0, big=0):
         t = t / (np.hypot(*t) + 1e-9) * .014
         P(j, np.array([(a + t[0], b + t[1]), (c_ + t[0], d + t[1]), (c_ - t[0], d - t[1]), (a - t[0], b - t[1])]), c, 0)
     T(j, '0' if flat else '41', x1 - .20, y1 - .20, .26, 'ff5a4a' if flat else c)
+    if batt:                                                       # somebody needed the charger
+        B(j, x0 + .08, y1 - .30, x0 + .50, y1 - .10, 'ff5a4a', 0), B(j, x0 + .10, y1 - .28, x0 + .48, y1 - .12, '14251e', 0), B(j, x0 + .50, y1 - .24, x0 + .54, y1 - .16, 'ff5a4a', 0), B(j, x0 + .12, y1 - .26, x0 + .17, y1 - .14, 'ff5a4a', 0)
+        T(j, f'{batt}%', x0 + .76, y1 - .20, .22, 'ff5a4a')
     return j
 
 
@@ -984,10 +986,10 @@ def board(n=2):
         B(j, -2.6 + i * 1.2, -3.72, -1.7 + i * 1.2, -3.5, c, .012, .05)
     drawing(j, 0, .1, 2.3, n)
     if n == 3:
-        puppet('BRAY', 0, -2.65, k=1.05, z=2, emo='innocent', look=(0, 0))
+        person('BRAYDEN', 0, -3.55, k=.92, z=2, emo='calm', look=(0, 0), arms=(8, 8))
         q = joint(None, (0, 0, 6))
         line(q, [(-2.18, -.85), (2.18, -.85)], 'd8302a', .13)
-        P(q, poly((-2.12, -2.6), (2.12, -2.6), (2.12, -.9), (-2.12, -.9)), 'fbfaf4', .010)
+        P(q, poly((-2.12, -3.72), (2.12, -3.72), (2.12, -.9), (-2.12, -.9)), 'fbfaf4', .010), line(q, [(-2.2, -2.55), (2.2, -2.55)], 'd8302a', .13)
         T(q, '?', 0, -1.72, 1.1, 'd8302a')
     return j
 
@@ -1073,7 +1075,7 @@ def corridor(door=0, party=0):
 
 
 def placards(j, xs, y, k, pose, z, stick=2.2):
-    W = ("DON'T LOOK|AT BRAYDEN", 'EYES OFF|OUR BOY', 'HE IS BOTH', 'HONK IF|YOU CAN SEE', 'LOOKING|IS MURDER', 'BLINK FOR|BRAYDEN', "I CAN'T SEE|THIS SIGN", 'FREE|BRAYDEN')
+    W = ("DON'T LOOK|AT BRAYDEN", 'EYES OFF|OUR GUY', 'HE IS BOTH', 'HONK IF|YOU CAN SEE', 'LOOKING|IS MURDER', 'BLINK FOR|BRAYDEN', "I CAN'T SEE|THIS SIGN", 'FREE|BRAYDEN')
     for i, x in enumerate(xs):
         s = W[(i * 3 + 1 + int(abs(y) * 3)) % len(W)]
         q = joint(None, (x, y + .16 * ((i + pose) % 2), z + i * .01))
@@ -1099,7 +1101,7 @@ def held(x, y, k, s, c, skin, z, a=0):
             P(q, ell(h * (.60 + .0 * i) * k, (-.03 - i * .09) * k, .09 * k, .045 * k), skin, .006)
 
 
-HELD = ('WILL CRY|FOR LIKES', 'BRAYDEN|IS 9', 'DO NOT|PEEK', 'HE SEES|NO ONE', 'EYES ARE|WEAPONS', 'I LOOKED|SORRY', 'BOTH LIVES|MATTER')
+HELD = ('WILL CRY|FOR LIKES', 'BRAYDEN|IS 27', 'DO NOT|PEEK', 'HE SEES|NO ONE', 'EYES ARE|WEAPONS', 'I LOOKED|SORRY', 'BOTH LIVES|MATTER')
 
 
 def mob(pose=0, front=0):
@@ -1185,6 +1187,111 @@ def hall_rev(name='EXIT'):
     return j
 
 
+def civic():
+    """Brayden's car, sold."""
+    from clutter import car
+    car(BASE(1), 0, 0, 1.0, '8fa4b4', 1, 0)
+
+
+def truck():
+    """Dad's."""
+    q = BASE(1)
+    P(q, smooth((-2.05, .30), (-2.05, 1.02), (-.42, 1.02), (-.30, 1.72), (.72, 1.74), (1.10, 1.08), (1.98, .96), (2.05, .30), (0, .24)), 'b03a2c', .024)
+    B(q, -1.98, .98, -.42, 1.10, '8a2a20', .008)
+    P(q, poly((-.18, 1.14), (-.12, 1.60), (.62, 1.60), (.88, 1.14)), 'b0d8e2', .008)
+    P(q, ell(.30, 1.32, .15, .17), 'e6bc98', .006), B(q, .14, 1.10, .48, 1.20, '1d1e24', .004), P(q, smooth((.14, 1.38), (.16, 1.52), (.30, 1.54), (.46, 1.48), (.44, 1.38)), '2c2622', .004)
+    B(q, 1.84, .66, 2.05, .84, 'fbeeb0', .006), B(q, -2.06, .66, -1.92, .84, 'd0342c', .006), B(q, -.42, .36, -.40, 1.0, '7a241a', 0)
+    T(q, 'DAD', -1.25, .66, .30, 'f4e4c8')
+    for a in (-1.25, 1.25):
+        P(q, ell(a, .30, .42, .42), '1c1c20', .012), P(q, ell(a, .30, .20, .20), 'b8bcc0', .006)
+
+
+def counter(s='4', gone=0):
+    """PLAYERS ONLINE, made longer and longer. 0, 0 = the middle of the sign. gone=1: the last digit has left."""
+    j = BASE(1)
+    n = [c for c in s]
+    w = [.24 if c == ',' else .62 for c in n]
+    h = max(1.45, sum(w) / 2 + .42)
+    B(j, -h, -.85, h, .85, '23272e', .030, .08)
+    T(j, 'PLAYERS ONLINE', 0, .52, .27, 'f0e8d0')
+    B(j, -h + .30, -.70, h - .30, .30, '1a1c22', .006)
+    x = -sum(w) / 2
+    for i, (c, d) in enumerate(zip(n, w)):
+        if c != ',':
+            B(j, x + .02, -.64, x + d - .02, .24, '0c0d11' if gone and i == len(n) - 1 else '26282f', .008)
+        if gone and i == len(n) - 1:
+            for a, b in ((.08, .16), (d - .08, .16), (.08, -.56), (d - .08, -.56)):
+                P(j, ell(x + a, b, .025, .025), '6a6e78', 0)
+        else:
+            T(j, c, x + d / 2, -.20 if c != ',' else -.44, .92, 'ff4a34')
+        x += d
+    if h > 1.5:                                                    # it was not built for this
+        for s_ in (-1, 1):
+            P(j, poly((s_ * 1.30, .90), (s_ * 1.62, .86), (s_ * 1.60, .70), (s_ * 1.28, .74)), 'ece2b4', .010), P(j, poly((s_ * 1.30, -.74), (s_ * 1.62, -.70), (s_ * 1.60, -.88), (s_ * 1.28, -.90)), 'ece2b4', .010)
+    return j
+
+
+def digit():
+    """What he takes with him."""
+    j = BASE(3)
+    B(j, -.29, -.44, .29, .44, '26282f', .016), T(j, '0', 0, 0, .92, 'ff4a34')
+
+
+def home():
+    """Brayden's living room. One adult lives here, and a dog."""
+    from clutter import at as at_, crack, frame, ln, mug, outlet, plant, shelf, switch
+    j = BASE()
+    sheets(j, 'c8a878', -1.4, 9, (-13, -4.0, 1.4, 13))
+    B(j, -13, -1.4, 13, -1.12, 'ece4d0', .012)
+    P(j, poly((-13, -1.4), (13, -1.4), (13, -9), (-13, -9)), '8a6040', .010)
+    for i, y in enumerate((-1.9, -2.6, -3.5, -4.6)):
+        B(j, -13, y - .012, 13, y, '74502f', 0)
+    B(j, -5.6, .55, -2.9, 3.1, 'f0ecdc', .026), B(j, -5.44, .70, -3.06, 2.95, '2c3a62', .006), B(j, -4.28, .70, -4.22, 2.95, 'f0ecdc', .006)
+    P(j, ell(-3.6, 2.45, .20, .20), 'f2ecc4', .004)
+    for x, h in ((-5.4, 1.5), (-5.0, 1.9), (-4.6, 1.35), (-4.1, 1.7), (-3.6, 1.4)):
+        B(j, x, .70, x + .36, h, '1c2846', .004)
+        for a in range(2):
+            B(j, x + .06 + a * .15, h - .30, x + .13 + a * .15, h - .20, 'f0d88a', 0)
+    frame(j, 2.1, 1.35, 1.2, .95, 'hill'), shelf(j, 4.0, -.2, 1.9, 2.9, 3, '7a5230', 4), outlet(j, -2.2, -.75, .8), switch(j, 3.55, .6)
+    B(j, .3, 1.55, 1.35, 2.45, 'f4f0e2', .016), T(j, 'WORLD\'S', .82, 2.14, .20, '3a3f55'), T(j, 'OKAYEST', .82, 1.90, .22, 'd0342c'), T(j, 'EMPLOYEE', .82, 1.66, .20, '3a3f55')
+    B(j, -3.0, -2.35, -2.90, 1.35, '5a5e66', .010), P(j, poly((-3.45, 1.25), (-2.45, 1.25), (-2.68, 2.0), (-3.22, 2.0)), 'f6e2a0', .018)
+    P(j, ell(0, -3.15, 4.4, .72), '9a4a3a', .012), P(j, ell(0, -3.15, 4.0, .60), 'b05a46', .006)
+    P(j, smooth((-2.5, -2.4), (-2.6, -.2), (-2.2, .35), (2.2, .35), (2.6, -.2), (2.5, -2.4)), '4a6a86', .030)
+    for x in (-1.6, 0, 1.6):
+        B(j, x - .008, -1.4, x + .008, .28, '38546c', 0)
+    return j
+
+
+def sofa_f():
+    """The seat, his knees under a blanket, the arms."""
+    j = BASE(1)
+    B(j, -2.3, -2.5, 2.3, -1.25, '4a6a86', .026, .12), B(j, -2.2, -1.62, 2.2, -1.10, '57799a', .020, .12)
+    P(j, smooth((-1.05, -.95), (-1.35, -1.5), (-1.25, -2.35), (1.25, -2.35), (1.35, -1.5), (1.05, -.95), (0, -.82)), 'c8a04a', .024)
+    for i, y in enumerate((-1.35, -1.75, -2.15)):
+        B(j, -1.24, y, 1.24, y + .09, 'e8d49a', 0)
+    for s in (-1, 1):
+        P(j, smooth((s * 2.05, -2.55), (s * 2.02, -.95), (s * 2.35, -.70), (s * 2.70, -.95), (s * 2.68, -2.55)), '54759a', .026)
+        B(j, min(s * 2.15, s * 2.4), -2.72, max(s * 2.15, s * 2.4), -2.52, '3a2a20', .006)
+    return j
+
+
+def dog(n=0):
+    """The dog. n=1: ears up. 0, 0 = where it lies."""
+    j = BASE(2)
+    P(j, smooth((-.62, 0), (-.70, .42), (-.30, .66), (.40, .62), (.78, .34), (.72, 0)), 'c88a4a', .020)
+    P(j, smooth((.66, .30), (1.02, .62), (1.06, .82), (.88, .70), (.60, .46)), 'c88a4a', .012)
+    for x in (-.52, -.18, .42):
+        P(j, ell(x, .02, .20, .09), 'e8c08a', .010)
+    q = joint(j, (-.50, .82, .05))
+    P(q, ell(0, 0, .46, .42), 'd49a58', .020)
+    P(q, ell(-.04, -.14, .27, .20), 'f0d8b0', .008), P(q, ell(-.04, -.05, .085, .06), '2a2220', .004), B(q, -.045, -.24, -.035, -.10, '2a2220', 0)
+    for s in (-1, 1):
+        P(q, ell(s * .19 - .02, .12, .12, .13), 'f6f4ee', .006), P(q, ell(s * .17 - .03, .11, .035, .04), '1c1a1f', 0)
+        P(q, smooth((s * .30, .30), (s * .52, .44 if n else .20), (s * .62, .62 if n else -.18), (s * .42, .34 if n else -.12), (s * .36, .14)), '9a6230', .012)
+    B(q, -.24, -.42, .22, -.33, 'd0342c', .006), P(q, ell(0, -.45, .06, .06), 'e8c03a', .004)
+    return j
+
+
 # ================================================================ things to hold (0, 0 = the hand)
 def mitts(who='PEPE'):
     """Two arms up, two hands flat on the eyes. 0, 0 = the middle of the head."""
@@ -1264,6 +1371,21 @@ def prop(what='phone'):
         P(j, poly((-.80, -.52), (.80, -.52), (.86, .40), (-.86, .40)), 'c49a62', .024)
         P(j, poly((-.86, .40), (.86, .40), (.84, .26), (-.84, .26)), 'd8b078', .008)
         T(j, "TIM'S STUFF", 0, -.44, .24, '3a3028')
+    if what == 'plug':                                           # not a charger
+        P(j, smooth((-.10, -.10), (-.55, -.45), (-.40, -1.0), (-.95, -1.35), (-.90, -1.43), (-.30, -1.06), (-.45, -.50), (-.04, -.18)), '2a2c34', .006)
+        B(j, -.17, -.12, .17, .26, 'f0ede2', .014, .05)
+        for a in (-.10, .05):
+            B(j, a, .26, a + .05, .48, 'b8bcc0', .004)
+    if what == 'tvset':
+        B(j, -.95, -.45, .95, .72, '22242c', .024, .05), B(j, -.84, -.34, .84, .62, '3a4a5a', .004), B(j, -.95, .40, -.55, .60, 'f6e27a', .008), T(j, 'SOLD', -.75, .455, .13, 'c8302a')
+    if what == 'drawer':
+        B(j, -.80, -.60, .80, .70, '9a9ca8', .024)
+        for i in range(3):
+            B(j, -.70, -.52 + i * .40, .70, -.18 + i * .40, 'dcdcd8', .010), B(j, -.16, -.38 + i * .40, .16, -.32 + i * .40, '7a7e88', .004)
+    if what == 'posy':
+        P(j, poly((-.20, -.25), (.20, -.25), (.26, .25), (-.26, .25)), 'c87a94', .014)
+        for i, (a, b) in enumerate(((-.28, .55), (0, .72), (.28, .55), (-.14, .42), (.16, .44))):
+            P(j, ell(a, b, .15, .15), ('d8402f', 'f0c838', 'f4f0e2')[i % 3], .010), P(j, ell(a, b, .05, .05), 'e8a030', 0)
     if what == 'pencil':
         B(j, -.04, -.05, .04, .40, '3a3040', .008)
     return j

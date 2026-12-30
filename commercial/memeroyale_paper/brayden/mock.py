@@ -9,7 +9,7 @@ D = sys.argv[1]
 os.makedirs(D + '/vo', exist_ok=True)
 R, W = json.load(open('/root/bray/words.json')), {}
 for i, (who, text) in EVERY.items():
-    if i in R and os.path.exists(f'/root/bray/vo/{i}.wav'):
+    if i in R and [q[0] for q in R[i]] == text.split() and os.path.exists(f'/root/bray/vo/{i}.wav'):
         W[i] = R[i]
         x, sr = sf.read(f'/root/bray/vo/{i}.wav')
     else:

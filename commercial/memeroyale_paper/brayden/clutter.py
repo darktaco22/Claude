@@ -956,7 +956,7 @@ def d_reception(j):
     floor(j, 'cfcab4', 3, 11), balls(j, -7.4, -3.4, 3, .6)
     for i in range(6):                                                                                 # which way to the money
         P(j, poly((-7.6 + i * 1.5, -4.62), (-7.0 + i * 1.5, -4.62), (-6.85 + i * 1.5, -4.54), (-7.0 + i * 1.5, -4.46), (-7.6 + i * 1.5, -4.46)), 'd8847a', 0)
-    teddy(j, -5.75, -1.68, .8), sheet(j, -6.9, -1.35, .62, .30, 'f6e27a', 4, 'WET', lines=0)
+    sheet(j, -6.9, -1.35, .62, .30, 'f6e27a', 4, 'WET', lines=0)
 
 
 def d_reception_f(j):
@@ -976,34 +976,31 @@ def d_reception_f(j):
     ln(j, [(2.2, -4.0), (2.45, -3.7), (2.35, -3.45)], 'a87c48', .02), ln(j, [(5.4, -3.9), (5.7, -3.7)], 'a87c48', .02)
 
 
-def d_ward(j, later=0):
+def d_ward(j, later=0, bare=0):
     vent(j, 2.7, 3.42, .9, .26), sprinkler(j, -.6, 3.65), sprinkler(j, 6.6, 3.65), camera_(j, 9.0, 3.4, -1)
     outlet(j, -.55, -.45), outlet(j, 7.0, -.4), switch(j, -5.45, .3)
     clipboard(j, 3.22, 2.05, .82, 2), clipboard(j, 5.42, 1.85, .82, -3)                                   # what it has cost so far
     sheet(j, 7.65, 2.75, .8, .7, 'f4f0e2', 3, 'NO', lines=4, pin=2)
-    # under the window: the grey drawers, flowers and balloons on them, a mug, a box of gloves
-    drawers(j, -4.95, -1.40, 3.75, 1.35)
-    posy(j, -1.62, -.05, .92, 'c87a94', ((-.42, 1.85, 'b02a6a', None), (.06, 2.25, 'd88ac8', None), (.42, 1.75, 'b02a6a', None)) if not later else ((-.55, .95, 'b02a6a', None),))
-    mug(j, -4.55, -.05, 'e8e4d8'), papers(j, -4.2, -.05, 5, .5, 3), B(j, -3.3, -.05, -2.75, .22, '6aa0c0', .010), P(j, ell(-3.02, .22, .17, .05), 'e8f0f4', .003), teddy(j, -2.45, -.06, .72)
-    if not later:
-        blocks(j, -5.0, -2.35, .9), P(j, smooth((-3.6, -2.15), (-3.5, -1.87), (-2.9, -1.87), (-2.8, -2.15)), 'd8402f', .012)
-        for x in (-3.4, -3.0):
-            P(j, ell(x, -2.17, .09, .09), '1c1c20', .006), P(j, ell(x, -2.17, .04, .04), 'b8bcc0', 0)
-        B(j, -3.35, -1.89, -3.05, -1.73, 'a8d4de', .006)
-    drip(j, 2.98, -2.15, 1.0, '6cc4c8', (-1.0, 1.5), '$900')
-    tanks(j, 4.72, -1.95, .95)
+    if not bare:                                                   # under the window: the grey drawers, flowers and balloons on them, a mug, a box of gloves
+        drawers(j, -4.95, -1.40, 3.75, 1.35)
+        posy(j, -1.62, -.05, .92, 'c87a94', ((-.42, 1.85, 'b02a6a', None), (.06, 2.25, 'd88ac8', None), (.42, 1.75, 'b02a6a', None)))
+        mug(j, -4.55, -.05, 'e8e4d8'), papers(j, -4.2, -.05, 5, .5, 3), B(j, -3.3, -.05, -2.75, .22, '6aa0c0', .010), P(j, ell(-3.02, .22, .17, .05), 'e8f0f4', .003), magazines(j, -2.45, -.06, 2)
+    if not bare:
+        drip(j, 2.98, -2.15, 1.0, '6cc4c8', (-1.0, 1.5), '$900')
+        tanks(j, 4.72, -1.95, .95)
     ln(j, [(8.05, .15), (7.55, -.35), (7.25, -.95), (6.95, -1.15)], 'd8d4c8', .035, .004), ln(j, [(8.25, .15), (8.55, -.9), (8.35, -2.2)], '3a3e46', .035, .004)
-    B(j, 8.75, -1.0, 9.65, -.85, 'c8cad0', .014), drawers(j, 8.8, -2.55, .8, 1.55, 1, 3), vase(j, 9.2, -.86, .8, '9a8ab0')
-    B(j, -7.95, -.95, -5.65, 2.75, '77808c', .022), B(j, -7.80, -.95, -6.85, 2.60, 'a4acb6', .010), B(j, -6.75, -.95, -5.80, 2.60, 'a4acb6', .010)       # lockers
-    for x in (-7.32, -6.27):
-        for i in range(4):
-            B(j, x - .28, 2.36 - i * .07, x + .28, 2.38 - i * .07, '5a626e', 0)
-    for x in (-6.98, -6.66):
-        B(j, x, .65, x + .06, 1.0, '4a525e', .006)
-    sheet(j, -7.32, 1.65, .55, .62, 'b8dcea', -4, pic='sun', pin=2), sheet(j, -6.25, 1.5, .6, .75, 'f4f0e2', 3, 'VALUABLES', lines=4, pin=2)
-    B(j, -7.7, 2.75, -7.1, 3.15, 'b98650', .012), B(j, -6.9, 2.75, -6.1, 3.0, '5a6a8a', .012)
-    for s in (-1, 1):                                                                                  # folds in his curtains
-        crease(j, (-3.25 + s * 1.55, 3.1), (-3.25 + s * 1.50, .7), .03, .018, '7a4a30')
+    if not bare:
+        B(j, 8.75, -1.0, 9.65, -.85, 'c8cad0', .014), drawers(j, 8.8, -2.55, .8, 1.55, 1, 3), vase(j, 9.2, -.86, .8, '9a8ab0')
+        B(j, -7.95, -.95, -5.65, 2.75, '77808c', .022), B(j, -7.80, -.95, -6.85, 2.60, 'a4acb6', .010), B(j, -6.75, -.95, -5.80, 2.60, 'a4acb6', .010)       # lockers
+        for x in (-7.32, -6.27):
+            for i in range(4):
+                B(j, x - .28, 2.36 - i * .07, x + .28, 2.38 - i * .07, '5a626e', 0)
+        for x in (-6.98, -6.66):
+            B(j, x, .65, x + .06, 1.0, '4a525e', .006)
+        sheet(j, -7.32, 1.65, .55, .62, 'b8dcea', -4, pic='sun', pin=2), sheet(j, -6.25, 1.5, .6, .75, 'f4f0e2', 3, 'VALUABLES', lines=4, pin=2)
+        B(j, -7.7, 2.75, -7.1, 3.15, 'b98650', .012), B(j, -6.9, 2.75, -6.1, 3.0, '5a6a8a', .012)
+        for s in (-1, 1):                                                                                  # folds in his curtains
+            crease(j, (-3.25 + s * 1.55, 3.1), (-3.25 + s * 1.50, .7), .03, .018, '7a4a30')
     floor(j, '7f8aa6', 6, 8)
     for x in (-5.0, 0, 5.0):                                                                          # lamps have tubes
         for d in (-.4, .4):

@@ -20,10 +20,10 @@ WHO = dict(
     SUNDAR=dict(skin='b77f56', col='2a2624', hair='neat', top='2c3a5c', legs='3a3d46', glasses='23242a', beard=('6f6a68', 1.0), collar='c9d6e4'),
     TOLY=dict(skin='e6b590', col='4e3626', hair='flop', top='23212c', legs='3a4a66', beard=('5a3e2b', 1.35), hood=1, stripe=1),
     GUY=dict(skin='eec09a', col='d8a848', hair='flop', top='46505c', legs='b8a47c', vest='c9d8ea'),
-    BRO=dict(skin='f0c6a2', col='9a6a34', hair='swoop', top='3d4650', legs='b8a47c', vest='bcd0ea', headset=1),
-    BRO2=dict(skin='e2b088', col='3a2a20', hair='short', top='5a6470', legs='b8a47c', vest='f0e4e4', headset=1),
-    BRO3=dict(skin='f2cdb0', col='c8502a', hair='flop', top='2f4a44', legs='8a8272', vest='d8e2f0', headset=1, beard=('b8482a', .8)),
-    BRO4=dict(skin='a8744c', col='1f1a18', hair='short', top='474a66', legs='b8a47c', vest='e6e6ee', headset=1),
+    BRO=dict(skin='f0c6a2', col='ecd06a', hair='swoop', top='3d4650', legs='b8a47c', vest='bcd0ea', headset=1),
+    BRO2=dict(skin='f0c09a', col='e0bc50', hair='part', top='5a6470', legs='b8a47c', vest='f0e4e4', headset=1),
+    BRO3=dict(skin='f2cdb0', col='f0dc8c', hair='flop', top='2f4a44', legs='8a8272', vest='d8e2f0', headset=1, beard=('d8b85c', .8)),
+    BRO4=dict(skin='eab890', col='d8ac40', hair='swoop', top='474a66', legs='b8a47c', vest='e6e6ee', headset=1),
     MASSEUR=dict(skin='e8b48c', col='2c2320', hair='bun', top='e8e6de', legs='e8e6de', vneck=1),
     MAN=dict(plaid='5c6c40', skin='eec4a4', col='4a3426', hair='short', top='7c8c5c', legs='3a4a66', glasses='33363e'),
     WOMAN=dict(skin='c08a62', col='1f1a1c', hair='long', top='c85a78', legs='3a3f55', lash=1),
@@ -31,6 +31,11 @@ WHO = dict(
     C3=dict(skin='eebf98', col='6a4a34', hair='cap', cap='3a78c8', top='8a4a8a', legs='4a5a44'), C4=dict(skin='e6b48e', col='2a221e', hair='long', top='4aa080', legs='2f3038', lash=1),
     C5=dict(belt=1, plaid='8a4a28', skin='f2d0b6', col='b0aeb0', hair='bald', top='b8683c', legs='4a4a56', glasses='4a4a50'), C6=dict(stripes='b84a5a', skin='a06a44', col='241c19', hair='bun', top='e0dcd0', legs='5a4a6a', lash=1),
     C7=dict(skin='eec4a0', col='8a3a22', hair='flop', top='3f4f7a', legs='3a3a42', beard=('8a3a22', 1.0)), C8=dict(belt=1, skin='f0c8a6', col='3a3a40', hair='cap', cap='c8302a', top='6f8a4a', legs='3f5f8a'))
+WHO['BRAYDEN'] = dict(skin='ecc09c', col='6a4228', hair='flop', top='8fc4dc', legs='8fc4dc', vneck=1, beard=('6a4228', .95), shoe='ecc09c', lid=.10)      # 27, has a job; the hospital's shirt
+WHO['BRAYHOME'] = dict(skin='ecc09c', col='6a4228', hair='flop', top='5a7a5c', legs='3a4a66', beard=('6a4228', .95), hood=1, lid=.10)                       # at home, in his own clothes
+WHO['TURTLE'] = dict(skin='e6bc98', col='2c2622', hair='part', top='1d1e24', legs='3f4e68', turtle=1, glasses='c8ccd0', shoe='e8e8e6')
+WHO['TURTLE2'] = dict(skin='8a5a3c', col='1c1817', hair='short', top='1d1e24', legs='3f4e68', turtle=1, shoe='e8e8e6')
+WHO['BRAYWARD'] = dict(WHO['BRAYDEN'], wrap=1)                                          # wisdom teeth: a cloth round the jaw, ice on both sides
 WHO['DIANE'] = dict(skin='eec4a0', col='e8c24a', hair='long', top='c23a6a', legs='3a3f55', collar='f6f4f0', lash=1)
 WHO.update(                                                     # no two heads in a crowd are the same
     C9=dict(skin='e8bc96', col='e8cc5a', hair='spiky', top='6a5aa8', legs='3a3f55', stripes='8a7ac8'), C10=dict(skin='6a4430', col='1b1718', hair='afro', top='d86a3a', legs='3a4a66', lash=1),
@@ -347,6 +352,14 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
                 P(h, (rbox(t + s * .31 - .32, -.26, t + s * .31 + .32, .45, .10), rbox(t + s * .31 - .28, -.22, t + s * .31 + .28, .41, .08)), W['glasses'], 0)
         P(h, poly((t, -.14), (t + .018, -.14), (t - .02, -.32), (t + .10, -.35), (t + .11, -.30), (t + .128, -.30), (t + .115, -.375), (t - .045, -.34)), dk(skin, .5), 0)
         stroke(h, (t - .10, -.79), (t + .10, -.79), -.02, .015, dk(skin, .6)) if not W.get('beard') else None
+        if W.get('wrap'):
+            for s in (-1, 1):
+                P(h, smooth((s * .70, -.56), (s * .93, -.20), (s * .90, .40), (s * .56, .98), (s * .40, 1.00), (s * .74, .40), (s * .76, -.16), (s * .56, -.52)), 'f4f2ea', .010)
+                P(h, rbox(min(s * .60, s * 1.08), -.62, max(s * .60, s * 1.08), -.10, .14), '9ad0e8', .016), P(h, ell(s * .78, -.28, .09, .06), 'e4f4fa', 0), P(h, ell(s * .92, -.46, .07, .05), 'e4f4fa', 0)
+            P(h, smooth((-.60, -.66), (-.30, -.88), (.30, -.88), (.60, -.66), (.34, -1.02), (-.34, -1.02)), 'f4f2ea', .010)
+            for s in (-1, 1):
+                P(h, smooth((0, 1.10), (s * .22, 1.40), (s * .42, 1.30), (s * .34, 1.10)), 'f4f2ea', .012)
+            P(h, ell(0, 1.12, .11, .09), 'e4e2d8', .010)
         if W.get('tache'):
             P(h, smooth((t - .30, -.48), (t - .16, -.37), (t, -.40), (t + .16, -.37), (t + .30, -.48), (t, -.46)), W['col'], .008)
         mouth(h, t * 1.2, -.58, m, .24, seed=seed)

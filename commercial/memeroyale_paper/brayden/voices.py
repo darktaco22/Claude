@@ -1,6 +1,7 @@
 """/root/qtts/bin/python voices.py refs [WHO,..] : one invented voice for everybody new -> /root/rej/ref/<WHO>_<k>.wav (the memes, Cook, Ternus, Toly and the bro have theirs from rejected/refs.py).
 /root/qtts/bin/python voices.py say TAKES [ids] : every line of the episode in its character's own voice -> /root/bray/vq/<id>_<take>.wav (skips what exists). Exit 3 = out of time, run again.
 python3 voices.py sundar : Sundar, the voice the user picked (rejected/sundar.py).   python3 voices.py diane"""
+import json
 import os
 import sys
 import time
@@ -11,7 +12,8 @@ from lines import EVERY as L
 T = ' Ordinary untrained speaking voice, not a voice actor, not theatrical, not dramatic. Flat, dry, quick everyday American speech, like an improvised comedy podcast.'
 WHO = dict(
     NURSE='Woman in her forties, hospital receptionist, tired, dry, professional, low pitched.' + T,
-    BRAYDEN='Little boy, eight years old, high clear child voice, cheerful, plain, matter of fact.',
+    BRAYMAN='Man, twenty seven years old, relaxed, friendly, dry, normal guy with an office job, medium pitched voice, a little tired, the only sane person in the room.' + T,
+    TURTLE='Man in his thirties, soft spoken, polite, gentle store employee, calm, almost whispering, very sincere.' + T,
     DAD='Man in his forties, big suburban father, deep, loud, blunt, Midwestern.' + T,
     MOM='Woman in her late thirties, suburban mother, sweet on the surface, nasal, Midwestern.' + T,
     GRANDMA='Very old woman, eighty eight years old, thin, weak, creaky, slow voice, complaining quietly.',
@@ -22,7 +24,8 @@ WHO = dict(
     JOHN='Man in his late forties, middle manager, friendly, eager to please, a little nervous, talks fast, light tenor voice, sounds like a dad trying to be cool at work on his first day as the boss.' + T)
 REF = dict(
     NURSE="Okay, take a seat. No, the other seat. That one's wet. Somebody will call your name, or something close to your name, in about four hours.",
-    BRAYDEN="My favorite is the chocolate pudding. The vanilla one is okay, but it tastes like a candle. One time I ate four, and then I threw up on my cousin.",
+    BRAYMAN="Yeah, no, I got off work at like six, and then I just sat in the car for a while. It was nice, actually. Nobody talked to me. I had a burrito.",
+    TURTLE="Hi there, welcome in. I'm just gonna slide past you real quick. You're fine, you're totally fine. Is this your chair? Okay. I'm gonna go ahead and take that.",
     DAD="I'm not mad. I'm just asking who parked a boat in my driveway. I don't own a boat. You think I'm gonna mow around it? Get it out of here.",
     MOM="Honey, we talked about this. We don't lick the neighbor's car. I don't care what your brother said. Go inside and wash your tongue.",
     GRANDMA="Nobody ever calls. I sit here all day by the window. I had a sandwich on Tuesday. It was dry. I told them it was dry.",
@@ -31,7 +34,7 @@ REF = dict(
     WOMAN="Excuse me! Hello! Over here! Does it come in white? My sister got the white one, and she won't shut up about it!",
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
 REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
-AS = dict(TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE')
+AS = dict(TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
 K = dict(APU=1, BONK=1)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')
@@ -58,7 +61,7 @@ if __name__ == '__main__':
         import refs
         R = {**refs.REF, **REF}
         T0 = time.time()
-        ids = sys.argv[3].split(',') if len(sys.argv) > 3 else [i for i in L if L[i][0] not in SKIP and i[0] == 'k']
+        ids = sys.argv[3].split(',') if len(sys.argv) > 3 else [i for i in L if L[i][0] not in SKIP and i not in json.load(open(os.path.join(H, 'picks.json')))]
         m = Qwen3TTSModel.from_pretrained('/root/qtts/base', device_map='cpu', dtype=torch.bfloat16)
         P = {}
 
@@ -94,7 +97,7 @@ if __name__ == '__main__':
         from kokoro_onnx.tokenizer import Tokenizer
         from sundar import clean, indian
         tk = Tokenizer()
-        for k, sp in ((0, .98), (1, 1.04)):
+        for k, sp in ((0, 1.04), (1, 1.10)):
             for i in [i for i in L if L[i][0] == 'SUNDAR']:
                 out = []
                 for q in re.split(r'(?<=[.?!]) ', L[i][1]):
@@ -104,6 +107,6 @@ if __name__ == '__main__':
                     x = np.array(x[max(0, on[0] - 240):on[-1] + 700], float)
                     x[:120] *= np.linspace(0, 1, 120)
                     x[-600:] *= np.linspace(1, 0, 600)
-                    out += [x, np.zeros(int(.22 * sr))]
+                    out += [x, np.zeros(int(.09 * sr))]
                 sf.write(f'/root/bray/vq/{i}_{k}.wav', clean(np.concatenate(out[:-1]), sr), sr)
                 print(i, k, p if k == 0 else '')
