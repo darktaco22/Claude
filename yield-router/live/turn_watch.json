@@ -1,15 +1,49 @@
 {
- "t": 1798613119,
+ "t": 1798614117,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 48567.7,
+   "prev": 48925.0,
+   "funding": 10.95
+  },
+  "ETH": {
+   "px": 1567.3,
+   "prev": 1571.4,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 59.917,
+   "prev": 60.074,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1475,
+   "next": 52.214
+  },
   "fng": 10,
   "realized": 49330,
-  "realized_date": "2026-12-28"
+  "realized_date": "2026-12-28",
+  "mvrv": 0.985
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.985 (BTC $48,568 vs realized $49,330)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 10"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $59.92 vs support $52.21 (+14.8%)"
   ]
  },
  "news": {
@@ -20,30 +54,12 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: Crypto Outlook 2027: Bitcoin poised for recovery, tokenized gold gains traction, but security trumps speculation",
-   "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
    "google news: Bitcoin Price Prediction: Top Catalysts That Could Spark a Crypto Rebound in 2027",
    "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798318248,
-   "mvrv": 0.999,
-   "btc": 49415.0,
-   "sol": 60.2571,
-   "fund_btc": 10.95,
-   "fund_sol": 5.74,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1798319188,
    "mvrv": 0.999,
@@ -4848,6 +4864,22 @@
    ],
    "news": {
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798614117,
+   "mvrv": 0.985,
+   "btc": 48567.7,
+   "sol": 59.917,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 4
    }
   }
  ]
