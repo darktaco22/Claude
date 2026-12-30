@@ -325,3 +325,12 @@ consistently bring in money." A decision kind earns more money only after severa
 - Lab books by midnight, most of them on their first or second day: random pairs +$27, trend double size +$29, cloud pairs +$11, against the crowd +$8, all in one +$5; auto pairs -$5, funding income -$4, JLP hedged -$3.
 - Consistency through 12-28: spread3 21/27 up, carry book 19/27, fast_switch 18/27, unhedged_multi 15/21, unhedged / trend_lp 16/27; losing: operator 14/27, unhedged_park 12/27, short-term 10/22. Days before 12-23 15:00 are overstated.
 - Lesson: a pool of two big coins (cbBTC-SOL) lost 8 times its fees when both fell 2%; spreading over several pools (multi farm, unhedged_multi) was up on the same day. Books that look once an hour cannot hold a small-coin stop: the runner book's news coins are off.
+
+
+## 2026-12-29 (daily review 12-30, written 01:26)
+- Best closed: ANT-SOL pool in three farms: trend_lp +$14.19 (13h, fees $1.62), unhedged +$8.80 (14h, fees $1.76), unhedged_park +$5.96 (22h, fees $3.25). Mostly price gain, not fees. Next: PUMP-SOL in unhedged_multi +$4.86 (30h), short-term TripleT +$3.84 (24h limit).
+- Worst closed: cbBTC-SOL in unhedged_multi -$1.67 (30h), short-term PINO -$0.98 (flat after 1h), ANT-SOL in unhedged_multi -$0.56. After midnight: the 5-minute farm's hedged SOL-HYPE pool -$15.09 (16.4h, fees $1.32), nearly all of it built up on 12-29.
+- Books, midnight to 23:00: attention LP ZEC +$33.59, short-term +$5.45, trend_lp +$4.17, bad-news shorts +$3.61; down: attention LP HYPE -$36.33, attention LP MU -$23.64, operator 5-min farm -$16.41, attention LP ANT -$15.76, multi farm 5m -$13.98, long-term coin books -$3.34, trend book -$0.52.
+- Lab books, same hours: random pairs +$12.90, slow trend whole markets +$16.50 (first day), funding income +$9.56, paid to hold +$8.38 (first day); down: all in one -$16.76, chip pairs double size -$21.43, trend double size -$15.06, against the crowd -$10.43.
+- Consistency through 12-29: spread3 23/29 up, carry book 21/29, fast_switch 20/29, unhedged_multi 15/23, trend_lp 17/29, unhedged 16/29; losing: operator 16/29, unhedged_park 12/29, short-term 11/23. Days before 12-23 15:00 are overstated.
+- Lesson: one coin's pool (ANT) paid because ANT rose, and the HYPE pools lost far more than their fees when HYPE fell. The books that are up most often earn cents a day. No kind gets more money.

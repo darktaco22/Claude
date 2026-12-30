@@ -8236,3 +8236,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design to 09-30: +7 to +17 bp a trade before costs, -16 to -27 bp after (20 bp for the stock and 10 bp x beta for Bitcoin, both ways). No variant above zero, so nothing was picked.
 - For information, the least bad by t (4 hours back, 12 held) on 10-01 to 12-30: +17.9 bp after costs (t 0.8, 165 trades), all four stocks up, all of it in US hours (+27.9), with the US market closed -33.2 (27 trades). Far from proof.
 - Worth another look only with waiting orders (lower cost) or after several more months.
+
+## 12-30 daily review of 12-29 01:26 (01:26 written)
+- Real accounts at 23:00: long-term coin books $981.72 (-$3.34 on the day), short-term $951.01 (+$5.45, two trades closed: TripleT +$3.84, PINO -$0.98).
+- Trend finder: 143 coins ran, 52 linked to a topic (Spoderman Fidel +3,836%, Dittmann fund +3,333%, Pontifex Maximus +2,333%, Mollop +2,061%); 107 distinct coins logged as missed without a topic (Live Until 2028 +16,012%, LWT +14,817%, oracle +7,750%). No theme shared by three of them: no new group.
+- Practice buys since 12-27: 283, average -9.9%, 96 up; with a topic 138, -4.4%, 52 up. Passing every check is not an edge by itself.
+- Reviews due today: see CHANGELOG. SatRush group out. The temperature accounts' money fix is checked after 12:00 UTC.
+- Audit: no issues. Known gap: no live feed of new pump.fun coins since the machine change (package websocket-client missing).

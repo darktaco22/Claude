@@ -1074,12 +1074,7 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                     r"\bcreator[\s-]+fees?\b(?!\s*(?:(?:&|and)\s+activity|records))[^|;]{0,80}\b(?:buy|bought|burn|pay|split|holders?|stakers?|liquidity|spent))", re.I),
                  "Coins that are themselves a new tool to launch Solana coins, or a machine that turns creator fees into buybacks, burns or payouts to holders "
                  '(Dough, Ladder, Plug, Whale, Pair, Early)'),
-                # cycle 12-27 21:33: SatRush (a Solana game that mines Bitcoin, coin RUSH) asked for 'something new and unique paired to' RUSH, and coins
-                # paired with it ran within 5 hours: minecat +6,566% (16:15, the biggest miss of the day), SATOSHIBA, The Rush Whale +552%, a second
-                # minecat +1,168%, Catoshi Rush, Rushpad. Of 670 profiles only these 6 match and all 6 ran. 'Rush' alone never counts (gold rush).
-                # review 12-28 01:24: a third minecat (+1,081%, 23:03) had no site or post, so the name counts too.
-                'SatRush mining wave': (re.compile(r'\bsat[\s_]?rush|\brush[\s-]+paired\b|\bpaired\s+with\s+\$?rush\b|\bminecat\b', re.I),
-                 "Coins paired with RUSH or built around SatRush, the Solana game that mines Bitcoin (minecat, Satoshiba, The Rush Whale, Catoshi Rush, Rushpad)"),
+                # review 12-30: the 'SatRush mining wave' group of 12-27 is out again: all three shadow buys it gave lost 37 to 40%.
                 # review 12-28 01:24: coins on the streamer Clavicular and looksmaxing come back in bursts, each time missed: 12-06 (The Market Mover,
                 # Quanticular, Testicular), 12-09 (six coins), 12-19 (Clavicular Coin x4, to +2,478%), and 12-28 from 00:25: LOOKSMAX $616k, Involuntary
                 # Celibate, Quanticular x2 (+1,339%), Looksmaxing King $458k, minutes after a post of the streamer with 745,000 views. 16 of 2,890 missed
