@@ -76,3 +76,7 @@
 {"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": 1, "opened": 1798558200, "hours": 19.5, "bp": 43.3}
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": 1, "opened": 1798554600, "hours": 20.5, "bp": -155.8}
 {"book": "auto pairs, random twin", "pair": "SPCX/ORCL", "side": -1, "opened": 1798558200, "hours": 20.5, "bp": 62.6}
+{"book": "auto pairs, random twin", "pair": "SOXL/SNDK", "side": 1, "opened": 1798569000, "hours": 18.0, "bp": 3.7}
+{"book": "auto pairs", "pair": "INTC/PLTR", "side": 1, "opened": 1798559100, "hours": 21.0, "bp": 47.8}
+{"book": "auto pairs, random twin", "pair": "NVDA/CBRS", "side": -1, "opened": 1798560900, "hours": 20.5, "bp": -56.6}
+{"book": "auto pairs, calm bigger", "pair": "INTC/PLTR", "side": 1, "opened": 1798559100, "hours": 21.0, "bp": 47.8}
