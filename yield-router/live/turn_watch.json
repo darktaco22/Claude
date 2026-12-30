@@ -1,22 +1,22 @@
 {
- "t": 1798619839,
+ "t": 1798620809,
  "market": {
   "BTC": {
-   "px": 48718.0,
-   "prev": 48814.0,
+   "px": 48762.0,
+   "prev": 48675.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1577.0,
-   "prev": 1565.1,
-   "funding": 10.49
+   "px": 1576.9,
+   "prev": 1560.0,
+   "funding": 10.95
   },
   "SOL": {
-   "px": 60.499,
-   "prev": 60.006,
+   "px": 60.638,
+   "prev": 59.874,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1587,
+   "vs_support": 0.1613,
    "next": 52.214
   },
   "fng": 10,
@@ -27,7 +27,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.988 (BTC $48,718 vs realized $49,330)"
+   "MVRV 0.988 (BTC $48,762 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.50 vs support $52.21 (+15.9%)"
+   "SOL $60.64 vs support $52.21 (+16.1%)"
   ]
  },
  "news": {
@@ -53,31 +53,11 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: Bitcoin Price Prediction: Top Catalysts That Could Spark a Crypto Rebound in 2027",
-   "google news: Crypto Outlook 2027: Bitcoin poised for recovery, tokenized gold gains traction, but security trumps speculation",
-   "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery"
+   "google news: Crypto Outlook 2027: Bitcoin poised for recovery, tokenized gold gains traction, but security trumps speculation"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798324944,
-   "mvrv": 0.994,
-   "btc": 49143.0,
-   "sol": 59.815,
-   "fund_btc": 10.95,
-   "fund_sol": -19.77,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1798325916,
    "mvrv": null,
@@ -4864,6 +4844,22 @@
    ],
    "news": {
     "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798620809,
+   "mvrv": 0.988,
+   "btc": 48762.0,
+   "sol": 60.638,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Short squeeze / relief": 2
    }
   }
  ]

@@ -64,3 +64,6 @@
 {"book": "auto pairs", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
 {"book": "auto pairs, no loners", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
 {"book": "auto pairs, calm bigger", "pair": "SMSN/SKHY", "side": -1, "opened": 1798499700, "hours": 33.0, "bp": -150.6}
+{"book": "chip pairs", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
+{"book": "chip pairs, double size", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
+{"book": "chip pairs, calm bigger", "pair": "SKHY/SMSN", "side": 1, "opened": 1798502400, "hours": 33.0, "bp": -150.8}
