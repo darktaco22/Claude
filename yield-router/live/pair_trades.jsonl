@@ -126,3 +126,5 @@
 {"book": "auto pairs", "pair": "META/INTC", "side": 1, "opened": 1798607700, "hours": 12.75, "bp": 7.3}
 {"book": "auto pairs, random twin", "pair": "EWY/AMD", "side": 1, "opened": 1798641000, "hours": 3.5, "bp": 61.9}
 {"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": 1, "opened": 1798607700, "hours": 12.75, "bp": 7.3}
+{"book": "auto pairs, random twin", "pair": "AMD/MRVL", "side": -1, "opened": 1798641000, "hours": 3.75, "bp": 62.5}
+{"book": "auto pairs, random twin", "pair": "SP500/AMZN", "side": 1, "opened": 1798644600, "hours": 2.75, "bp": 52.6}

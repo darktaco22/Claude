@@ -1,39 +1,29 @@
 {
- "t": 1798644724.512056,
+ "t": 1798656190.951314,
  "events": [
   {
-   "topic": "College Football Playoff",
-   "event": "Miami vs. Utah CFP quarterfinal kicks off",
+   "topic": "Epstein Zorro Ranch report",
+   "event": "New Mexico releases final Epstein Zorro Ranch report",
    "date": "2026-12-30"
   },
   {
-   "topic": "College Football Playoff",
-   "event": "Remaining three CFP quarterfinals played Friday",
-   "date": "2027-01-01"
-  },
-  {
-   "topic": "Trump projects vote",
-   "event": "Planning commission considers Trump golf course project",
+   "topic": "New Year's Rockin' Eve",
+   "event": "New Year's Rockin' Eve 2027 broadcast with record 55 performances",
    "date": "2026-12-31"
   },
   {
-   "topic": "LCD Soundsystem livestream",
-   "event": "LiveOne livestream from LCD Soundsystem Aspen event",
+   "topic": "Rain Myanmar concert",
+   "event": "Myanmar New Year's Eve concert faces calls to cancel",
    "date": "2026-12-31"
   },
   {
-   "topic": "IonQ S&P MidCap 400",
-   "event": "IonQ joins S&P MidCap 400, index buying begins",
-   "date": "2027-01-04"
+   "topic": "LiveOne LCD Soundsystem livestream",
+   "event": "LiveOne investor livestream from LCD Soundsystem Aspen event",
+   "date": "2026-12-31"
   },
   {
-   "topic": "CFTC perpetuals deadline",
-   "event": "CFTC faces deadline on stock perpetuals case",
-   "date": "2027-01-05"
-  },
-  {
-   "topic": "Anthropic lockup expiration",
-   "event": "Anthropic stock lockup period expires",
+   "topic": "CFTC stock perpetuals appeal",
+   "event": "CFTC faces Jan. 5 deadline after perpetuals court halt",
    "date": "2027-01-05"
   }
  ]

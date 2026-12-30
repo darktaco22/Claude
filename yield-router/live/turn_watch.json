@@ -1,90 +1,67 @@
 {
- "t": 1798652967,
+ "t": 1798656721,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 48379.0,
+   "prev": 47954.0,
+   "funding": 10.95,
+   "support": 42489.0,
+   "vs_support": 0.1386,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1560.4,
+   "prev": 1532.9,
+   "funding": 10.95
+  },
+  "SOL": {
+   "px": 58.805,
+   "prev": 59.18,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1262,
+   "next": 52.214
+  },
   "fng": 10,
   "realized": 49330,
-  "realized_date": "2026-12-28"
+  "realized_date": "2026-12-28",
+  "mvrv": 0.981
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.981 (BTC $48,379 vs realized $49,330)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +10.9%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    true,
    "Fear & Greed 10"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $58.80 vs support $52.21 (+12.6%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $48,379.00 vs support $42,489.00 (+13.9%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
-  "Capitulation": [
-   "google news: Bitcoin\u2019s 55-day capitulation shows first cracks as short-term holder stress eases"
-  ],
+  "Capitulation": [],
   "Dip buying": [],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798358310,
-   "mvrv": 1.003,
-   "btc": 49579.0,
-   "sol": 60.2302,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798359287,
-   "mvrv": 1.004,
-   "btc": 49630.0,
-   "sol": 60.265,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798360205,
-   "mvrv": 1.007,
-   "btc": 49761.9,
-   "sol": 60.526,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798361169,
-   "mvrv": 1.007,
-   "btc": 49774.0,
-   "sol": 60.483,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 1,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1798362077,
    "mvrv": 1.006,
@@ -4735,6 +4712,61 @@
    "news": {
     "Capitulation": 1
    }
+  },
+  {
+   "t": 1798653926,
+   "mvrv": 0.98,
+   "btc": 48355.0,
+   "sol": 58.757,
+   "fund_btc": 9.75,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
+  },
+  {
+   "t": 1798654886,
+   "mvrv": 0.981,
+   "btc": 48400.0,
+   "sol": 58.774,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
+  },
+  {
+   "t": 1798655805,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 10,
+   "on": [
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
+  },
+  {
+   "t": 1798656721,
+   "mvrv": 0.981,
+   "btc": 48379.0,
+   "sol": 58.805,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {}
   }
  ]
 }
