@@ -47,3 +47,6 @@
 {"book": "chip pairs, calm bigger", "pair": "SKHY/MU", "side": -1, "opened": 1798585200, "hours": 3.0, "bp": 112.0}
 {"book": "chip pairs, calm bigger", "pair": "MU/DRAM", "side": 1, "opened": 1798502400, "hours": 26.0, "bp": 42.3}
 {"book": "asia pairs", "pair": "GIGADEV/MU", "side": -1, "opened": 1798570800, "hours": 8.0, "bp": 347.3}
+{"book": "auto pairs", "pair": "SPCX/AVGO", "side": -1, "opened": 1798558200, "hours": 13.5, "bp": 29.5}
+{"book": "auto pairs, random twin", "pair": "SPCX/AVGO", "side": -1, "opened": 1798558200, "hours": 13.5, "bp": 29.5}
+{"book": "auto pairs, calm bigger", "pair": "SPCX/AVGO", "side": -1, "opened": 1798558200, "hours": 13.5, "bp": 29.5}
