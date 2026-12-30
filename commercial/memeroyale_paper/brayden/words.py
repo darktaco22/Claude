@@ -1,14 +1,14 @@
 """When every word of every line starts and ends -> /root/bray/words.json ({id: [[word, start, end, loudness 0-1], ...]}), aligned to the script; words Whisper missed are spread between their neighbours."""
 import difflib
+import os
 import json
 import re
 import soundfile as sf
 import numpy as np
 from faster_whisper import WhisperModel
-import os
 from lines import EVERY as L
 V = '/root/bray/vo'
-M = WhisperModel('small.en', device='cpu', compute_type='int8')
+M = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('THR', 4)))
 norm = lambda w: re.sub(r"[^a-z']", '', w.lower())
 OLD = json.load(open('/root/bray/words.json')) if os.path.exists('/root/bray/words.json') else {}
 LEN = json.load(open(V + '/len.json'))

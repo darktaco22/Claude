@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(H, '..', 'rejected'))
 import pick
 PICKS = json.load(open(os.path.join(H, 'picks.json')))          # the calm lines, chosen once
 PICK = dict(a21=13)                                              # the loud moment of the episode (w29, the other one, is chosen in picks.json); nobody else screams, Mom least of all
-HOLD = dict(a21=2.6)                                            # the last vowel is held this many times longer
+HOLD = dict(a21=1.6)                                            # the last vowel is held this many times longer
 
 
 def held(x, sr, k):
@@ -89,7 +89,7 @@ pick.load = load
 CALM = 1                                                        # script version 3: nobody is pushed; LEVEL = the few lines that are a little louder or softer, dB
 LEVEL = dict(k02=-1.5, k07=-1.5, k10=-1, k20=1, k24=2.5, k26=2.5, k29=1, k30=-1.5, k31=-2, k36=2, k39=-1,
              a03=1.5, a05=-1, a08=2, a17=1, a18=1.5, a21=5, w29=4, x02=3, x08=-1, x11=1.5, x17=0, x19=-1, w18=-1, w19=-1, x21=2, x21b=2, x21c=2, x21d=1, x21e=1, y02=1.5, y05=-1.5, y06=-1, x22=-1)
-PUSH = dict(a21=.45, w29=.30)                                   # a throat that gives way, only there
+PUSH = dict(a21=.25, w29=.15)                                   # a throat that gives way, only there
 
 
 def moody():
@@ -121,7 +121,37 @@ def last(i):
 L_ = lines.EVERY
 pick.PICK, pick.CUT = {**{i: k for i, k in PICKS.items() if i in lines.EVERY}, **({} if CALM else moody()), **PICK}, {}
 pick.LAST = {i: f',volume={g}dB,alimiter=limit=.95:attack=1:release=60:level=0' for i, g in LEVEL.items()} if CALM else {i: last(i) for i in MOODS}
-pick.FAST = dict(PEPE=1.05, CHILL=1.04, APU=1.08, BONK=1.05, BONKTV=1.05, BRAYDEN=1.05, NURSE=1.03, NURSETEL=1.03, DAD=1.03, MOM=1.04, MAN=1.05, WOMAN=1.05, GUY=1.05, BRO=1.05, TURTLE=1.04)
+pick.FAST = {w: 1.02 for w in ('PEPE', 'CHILL', 'APU', 'BONK', 'BONKTV')}      # faster tape makes people sound like machines: hardly any
 pick.FX['NURSETEL'] = 'highpass=f=420,lowpass=f=3300,equalizer=f=1500:t=q:w=1:g=4'
 pick.FXL = {}
-{'score': pick.score, 'plan': pick.choose, 'make': pick.make}[sys.argv[1]]()
+pick.FX['SUNDAR'] = 'highpass=f=70'                              # no echo: 11 and 23 ms copies of a voice are what a robot sounds like
+pick.FX['APU'] = 'highpass=f=130,equalizer=f=3500:t=q:w=1:g=1'
+PLAIN = 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=1'
+
+
+def make():
+    """A line as a person would leave the microphone: soft ends, a slow 2:1 squeeze, ONE gain for the whole line. (pick.make levels with loudnorm, which rides the gain up and down inside a line by 10 dB: it was heard as "AI".)"""
+    env, only = {}, os.environ.get('ONLY', '').split(',')
+    if only != ['']:
+        env = json.load(open(pick.V + '/len.json'))
+    for i, k in pick.choose(False).items():
+        if only != [''] and i not in only:
+            continue
+        x, sr = pick.load(i, k)
+        n, m = int(.006 * sr), int(.035 * sr)
+        x = x / (np.sqrt((x[np.abs(x) > .05 * np.abs(x).max()] ** 2).mean()) + 1e-9) * .1
+        x[:n] *= np.linspace(0, 1, n)
+        x[-m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2
+        who, q, o = L_[i][0], f'{pick.V}/{i}.raw.wav', f'{pick.V}/{i}.wav'
+        sf.write(q, x, sr, subtype='FLOAT')
+        f = f"asetrate={int(sr * pick.FAST.get(who, 1))},aresample=48000:resampler=soxr,{pick.FX.get(who, PLAIN)},acompressor=threshold=-17dB:ratio=2:attack=15:release=220:knee=6"
+        t = subprocess.run(['ffmpeg', '-hide_banner', '-stream_loop', str(int(2 * sr / len(x))), '-i', q, '-af', f + ',loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        g = -18 - float(json.loads(t[t.rindex('{'):])['input_i'])
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f + f",volume={g:.2f}dB{pick.LAST.get(i, '')},alimiter=limit=.9:attack=4:release=80:level=0", '-ar', '48000', '-ac', '1', o], check=True)
+        os.remove(q)
+        env[i] = round(sf.info(o).duration, 3)
+    json.dump(env, open(pick.V + '/len.json', 'w'))
+    print(len(env), 'lines', round(sum(env.values()), 1), 's of speech')
+
+
+{'score': pick.score, 'plan': pick.choose, 'make': make}[sys.argv[1]]()

@@ -37,6 +37,14 @@ for i, a in AT.items():
     if re.search('[a-z]$', i):                                     # the chorus behind a line they all shout
         x = x * .6
     put(voc, x, a, 1.0, pans.get(L[i][0], 0))
+# everybody is in the same room: a short, dense, dull tail (no single echoes, those sound hollow) far below the voice
+from scipy.signal import butter, fftconvolve, sosfilt
+RT, WET = {'1': (.28, -21), '2': (.34, -20), '4': (.34, -20), '5': (.42, -20), '6': (.12, -30), '7': (.36, -20), '8': (.45, -19)}.get(str(SC), (.28, -21))
+gr = np.random.default_rng(3)
+for c in (0, 1):
+    ir = gr.normal(0, 1, int(1.6 * RT * SR)) * 10 ** (-3 * np.arange(int(1.6 * RT * SR)) / SR / RT)
+    ir = sosfilt(butter(2, (220, 4200), 'bandpass', fs=SR, output='sos'), np.r_[np.zeros(int(.006 * SR)), ir * np.minimum(1, np.arange(len(ir)) / (.004 * SR))])
+    voc[:, c] += db(WET) * fftconvolve(voc[:, c], ir / np.sqrt((ir ** 2).sum()))[:N]
 
 
 def save():
