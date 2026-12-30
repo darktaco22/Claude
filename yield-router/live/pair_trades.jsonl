@@ -85,3 +85,5 @@
 {"book": "auto pairs, random twin", "pair": "XYZ100/DRAM", "side": -1, "opened": 1798557300, "hours": 22.75, "bp": -143.4}
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": 34.4}
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": -36.6}
+{"book": "auto pairs, random twin", "pair": "XYZ100/MU", "side": -1, "opened": 1798555500, "hours": 23.5, "bp": -241.9}
+{"book": "auto pairs, random twin", "pair": "SKHX/MRVL", "side": 1, "opened": 1798566300, "hours": 20.5, "bp": -27.2}
