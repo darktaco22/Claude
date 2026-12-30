@@ -43,12 +43,24 @@ def frame(t):
     for c, p in CAST.items():
         if p.get('on', t) and c not in s['hide'] and (s['only'] is None or c in s['only'] or c == s['front']):
             q[c] = pose(p, t, talk if talk != c else other(t, c), place)
+    whole(q, cam, t)
     act.elbowroom(q, {c: CAST[c].who for c in q})
     o = SETS[s['room']](t, q, s)
     x0, y0, x1, y1 = PARTS[o[0][1]]['win']                       # never past the edge of the set
     w = min(cam[2], x1 - x0 - .04, (y1 - y0 - .04) * 16 / 9)
     h = w * 9 / 32
     return [round(float(np.clip(cam[0], x0 + w / 2 + .02, x1 - w / 2 - .02)), 4), round(float(np.clip(cam[1], y0 + h + .02, y1 - h - .02)), 4), round(w, 4)], o
+
+
+def whole(q, cam, t, talk=None, least=.62):
+    """Close shots: nobody is cut in half by the edge. Whoever shows less than `least` of the head, does not speak and does not walk, waits outside."""
+    if cam[2] > 10:
+        return
+    for c in list(q):
+        p, w = q[c], 1.30 * q[c]['k']
+        seen = (min(cam[0] + cam[2] / 2, p['x'] + w) - max(cam[0] - cam[2] / 2, p['x'] - w)) / (2 * w)
+        if seen < least and p['view'] == 'front' and not any(a <= t <= b for a, b, *_ in CAST[c].walks) and speaker(t)[0] != c:
+            del q[c]
 
 
 def flat(kind, win, ppu=270, **q):

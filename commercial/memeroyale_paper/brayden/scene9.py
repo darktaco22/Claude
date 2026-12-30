@@ -1,14 +1,14 @@
 """Scene 9, home: it works. Somebody takes thirty percent of it."""
 from show import *
 FL, CL, TI, UN, BK = (BZ[k] for k in ('flip', 'climb', 'tim', 'unscrew', 'black'))
-Y = -3.35
-C = CAST['CHILL'] = Puppet('CHILL', -4.6, Y + .05, emo='blank')
-P = CAST['PEPE'] = Puppet('PEPE', -2.5, Y, emo='calm')
-U = CAST['APU'] = Puppet('APU', -.3, Y - .05, emo='happy')
-B = CAST['BONK'] = Puppet('BONK', 1.9, Y, emo='calm')
+Y = -1.75
+C = CAST['CHILL'] = Puppet('CHILL', -5.0, Y, k=.78, emo='blank')
+P = CAST['PEPE'] = Puppet('PEPE', -3.2, Y - .05, k=.78, emo='calm')
+U = CAST['APU'] = Puppet('APU', -1.35, Y, k=.78, emo='happy')
+B = CAST['BONK'] = Puppet('BONK', .55, Y - .05, k=.78, emo='calm')
 K = CAST['BRAYDEN'] = Puppet('BRAYHOME', 0, -2.45, k=.86, name='BRAYDEN', on=0, emo='happy', arms=(8, 8, 0, 34, 138, 0), hold=(1, 'phone', 0, 1.0))
 T = CAST['COOK'] = Puppet('COOK', 2.62, .02, k=.78, on=0, emo='calm', hold=(1, 'box', 0, .85), arms=(8, 8, 0, 26, -64, 0))
-T.zy = -.9                                                        # on the boxes nobody bought, behind everybody
+T.zy = -1.0                                                        # on the boxes nobody bought, behind everybody
 SX, SY = -.1, 2.40
 OUT = UN + 1.75                                                    # the digit comes off
 COUNT = ((0, '3'), (FL + .55, '4'), (CL + .55, '9'), (CL + 1.65, '400'), (CL + 2.95, '41,000'))
@@ -81,13 +81,13 @@ for p in (U, B, C):
 P.blinks.append((OUT + 2.55, .2))
 finish()
 shot(0, 'office', (0, -.10, 14.2))
-shot(A('y01', .55), 'office', (-2.5, -1.45, 6.6), only=four)
-shot(W('y01', 13, -.1), 'office', (-1.0, -1.35, 9.4), only=four)
+shot(A('y01', .55), 'office', (-3.2, -.38, 6.4), only=four)
+shot(W('y01', 13, -.1), 'office', (-2.2, -.25, 9.0), only=four)
 shot(FL + .25, 'office', (-.1, 2.30, 5.0), only=())
-shot(A('y02', -.12), 'office', (-1.3, -1.40, 7.6), only=four)
-shot(A('y04', -.25), 'home', (0, -.05, 7.6))
+shot(A('y02', -.12), 'office', (-2.2, -.25, 8.6), only=four)
+shot(A('y04', -.25), 'home', (0, -.05, 7.6), only=('BRAYDEN',))
 shot(CL + .05, 'office', (-.1, 2.20, 6.0), only=())
-shot(CL + 3.85, 'office', (-1.3, -1.35, 8.8), only=four)
+shot(CL + 3.85, 'office', (-2.2, -.25, 8.6), only=four)
 shot(TI, 'office', (.6, .05, 13.0))
 shot(A('y06', -.12), 'office', (1.4, 1.75, 6.6), only=('COOK',))
 shot(OUT + 1.25, 'office', (.6, .05, 13.0))

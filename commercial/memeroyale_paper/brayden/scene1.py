@@ -53,7 +53,7 @@ B.at(IN, on=1, arms='U')
 B.at(W('a08', 4, -.05), behind=0)
 say('a08', "You <hop>*guys! You *guys! I fixed it! <U emo=happy>We're gonna be <hop>*so *fucking *rich!", 'BONK')
 B.walk(W('a08', 4, -.05), W('a08', 7, -.10), 3.7, -3.2, .9, face=-1, rock=8, bounce=.12, pace=1.5)
-B.at(Z('a08', .15), arms='S').at(Z('a08', .6), emo='proud', arms='O')
+B.at(Z('a08', .15), arms='S').at(Z('a08', .6), emo='proud', arms='D')
 P.at(A('a09', -.55), look='BONK', emo='blank')
 P.blinks.append((A('a09', -.42), .34))                            # the long tired one
 say('a09', "<emo=worried>Oh God. <R emo=sus>What did *you <O>do?", 'PEPE')
@@ -103,7 +103,7 @@ B.at(Z('a17', .25), arms='D', emo='mad')
 P.at(Z('a17', .05), emo='blank', look='BONK').at(A('a18', -.45), emo='shock').at(A('a18', -.08), emo='mad')
 P.blinks.append((A('a18', -.85), .15))
 say('a18', "<S>You *made up a *dying guy?", 'PEPE')
-P.at(Z('a18', .25), arms='O', emo='mad')
+P.at(Z('a18', .25), arms='D', emo='mad')
 say('a19', "<R emo=mad>I didn't make up *shit! <L>I said there's a guy named *Brayden, and he's *dying. <S look=(0,.06)>There's like nine *million <P look=PEPE>*Braydens, Pepe. <a=40,40 emo=sus>You're telling me they're <S emo=smug>*all fine?", 'BONK')
 P.at(W('a19', 5), arms='D', emo='mad').at(W('a19', 15), emo='sus').at(W('a19', 23), emo='blank')
 U.at(W('a19', 4), emo='shock').at(W('a19', 13), emo='worried').at(W('a19', 19), emo='innocent')
@@ -186,6 +186,15 @@ SHOTS = [
     (1e9, '', [])]
 SHAKE = [(IN, .13), (W('a08', 10), .05), (W('a08', 11), .06), (A('a21', .12), .08), (A('a21', .45), .05), (W('a21', 1, .05), .07), (W('a21', 2, .05), .10), (W('a21', 2, .35), .05)]
 OFFICE = (-8.6, -5.4, 8.9, 5.0)
+
+
+RY = lambda y: -1.75 + (y + 3.35) * (.867 if y < -3.36 else .313)       # everybody stands at the desk, heads in front of the wall (a head on floor tiles looks like a toy)
+RK = lambda k: .60 + (k - .60) * .60 if k > .60 else k
+
+
+def nearer(cam):
+    """The same frame around people who stand further back."""
+    return cam if cam[2] > 12 else [cam[0], round(-1.75 + (cam[1] + 3.35) * .867, 4), round(cam[2] * .867, 4)]
 
 
 def camera(t, keys):
@@ -275,6 +284,9 @@ def frame(t):
     door = t >= IN
     key = dict(count='3' if t < F + 1.45 else '2', door=1 if door else 0, tv=int(t >= BZ['news']))
     o = [('plate', plate('office', OFFICE, 300, **key)), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS))]
+    cam = nearer(cam)
+    for c in q:
+        q[c].update(y=RY(q[c]['y']), k=RK(q[c]['k']))
     order = sorted([c for c in q if c not in hide and c != front], key=lambda c: -q[c]['y'])
     back = [c for c in order if CAST[c].get('behind', t)]
     if back:
@@ -285,6 +297,7 @@ def frame(t):
     if front:
         p = q[front]
         p.update(OX[front])
+        p.update(x=cam[0] + (p['x'] - s[2][0][1][0]) * .867, y=RY(p['y']), k=p['k'] * .867)
         p['y'] += p['lift'] * .4
         o += lay(front, p)
     return cam, o

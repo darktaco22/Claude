@@ -1003,13 +1003,13 @@ def seeker():
     for i, (x, y, r, c) in enumerate(((-4.4, 1.9, 1.2, '6a4ab8'), (4.6, 2.6, 1.5, '3a7ac8'), (4.0, -1.8, 1.0, '38b49a'), (-4.9, -2.0, 1.5, '4a4a9a'))):
         P(j, ell(x, y, r, r), c, .012)
     q = joint(j, (0, 0, 1))
-    P(q, smooth((x0 - .9, -5), (x0 - .75, -.9), (x0 - .30, .6), (x0 + .1, .5), (x1 - .1, .3), (x1 + .5, -.8), (x1 + .8, -5)), 'c4843e', .030)
+    P(q, smooth((x0 - .9, -5), (x0 - .75, -.9), (x0 - .30, .6), (x0 + .1, .5), (x1 - .1, .3), (x1 + .5, -.8), (x1 + .8, -5)), 'e6b590', .030)
     B(q, x0 - .16, y0 - .30, x1 + .16, y1 + .26, '2c5a5a', .032, .20)
     B(q, x0 - .10, y0 - .24, x1 + .10, y1 + .20, '1a2024', .010, .16)
     T(q, 'SEEKER', (x0 + x1) / 2, y0 - .13, .15, '8ae0c8')
     for i in range(4):
-        P(q, smooth((x1 + .02, .15 + i * .42), (x1 + .34, .10 + i * .42), (x1 + .36, .42 + i * .42), (x1 + .02, .46 + i * .42)), 'c4843e', .016)
-    P(q, smooth((x0 - .42, .2), (x0 - .36, 1.5), (x0 - .08, 1.7), (x0 + .02, 1.4), (x0 - .06, .3)), 'c4843e', .016)
+        P(q, smooth((x1 + .02, .15 + i * .42), (x1 + .34, .10 + i * .42), (x1 + .36, .42 + i * .42), (x1 + .02, .46 + i * .42)), 'e6b590', .016)
+    P(q, smooth((x0 - .42, .2), (x0 - .36, 1.5), (x0 - .08, 1.7), (x0 + .02, 1.4), (x0 - .06, .3)), 'e6b590', .016)
     return j
 
 
@@ -1130,7 +1130,7 @@ def mob(pose=0, front=0):
         if front and r == 2:                                       # signs stand behind everybody: nothing over a face
             placards(j, np.arange(-8.2, 9, 2.75), 3.05, 1.12, pose, -5.5)
         if not front and r == 0:
-            placards(j, [-5.25, -1.3, 3.05], 2.45, .80, pose, 3.2, 5.2)      # high up, the sticks in the gaps between the faces
+            placards(j, [-7.15, -4.25, 4.52, 7.3], 2.55, .72, pose, 3.2, 5.2)      # high up, the sticks in the gaps between the faces
     return j
 
 
@@ -1223,7 +1223,7 @@ def counter(s='4', gone=0):
             for a, b in ((.08, .16), (d - .08, .16), (.08, -.56), (d - .08, -.56)):
                 P(j, ell(x + a, b, .025, .025), '6a6e78', 0)
         else:
-            T(j, c, x + d / 2, -.20 if c != ',' else -.44, .92, 'ff4a34')
+            T(j, c, x + d / 2, -.20 if c != ',' else -.34, .92 if c != ',' else 1.1, 'ff4a34')
         x += d
     if h > 1.5:                                                    # it was not built for this
         for s_ in (-1, 1):
