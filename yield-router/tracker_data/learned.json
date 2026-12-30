@@ -1,35 +1,79 @@
 {
  "source_weights": {
-  "bluesky": 1.705,
+  "bluesky": 1.955,
   "entertainment news": 0.5,
-  "google news": 1.658,
+  "google news": 1.611,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.938,
-  "apewisdom": 1.482,
-  "coingecko": 1.612,
+  "x trends": 0.909,
+  "apewisdom": 1.513,
+  "coingecko": 1.582,
   "hacker news": 2.0,
-  "telegram": 1.32,
-  "google trends": 1.123,
-  "polymarket": 0.741,
-  "4chan /biz/": 1.054,
+  "telegram": 1.421,
+  "google trends": 1.081,
+  "polymarket": 0.74,
+  "4chan /biz/": 1.083,
   "news": 2.0,
   "gaming news": 0.5,
-  "mastodon": 1.162,
+  "mastodon": 1.2,
   "coinmarketcap search": 2.0,
-  "stocktwits": 1.955,
+  "stocktwits": 1.808,
   "lemmy": 2.0,
-  "youtube trending": 0.5,
+  "youtube trending": 0.519,
   "scheduled event": 2.0,
   "tiktok": 1.798,
-  "spotify": 1.421,
-  "yahoo trending": 1.993,
+  "spotify": 1.388,
+  "yahoo trending": 1.82,
   "know your meme": 2.0,
-  "runner words": 0.754,
+  "runner words": 0.734,
   "urban dictionary": 2.0,
   "stock jump": 2.0
  },
  "runner_words": {
+  "gpro": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "greatest": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "goat": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "tapp": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "inferon": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "infr": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "project": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "client": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "pct": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "chim": {
+   "n": 2,
+   "added": 1798672218
+  },
+  "chiune": {
+   "n": 2,
+   "added": 1798672218
+  },
   "load": {
    "n": 2,
    "added": 1798597351
@@ -74,46 +118,6 @@
    "n": 2,
    "added": 1798597351
   },
-  "gpro": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "goat": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "greatest": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "tapp": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "infr": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "inferon": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "project": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "pct": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "chim": {
-   "n": 2,
-   "added": 1798597351
-  },
-  "chiune": {
-   "n": 2,
-   "added": 1798597351
-  },
   "bcat": {
    "n": 2,
    "added": 1798524518
@@ -153,17 +157,9 @@
   "sakura": {
    "n": 2,
    "added": 1798075521
-  },
-  "noah": {
-   "n": 2,
-   "added": 1798057339
-  },
-  "trynoah": {
-   "n": 2,
-   "added": 1798057339
   }
  },
- "updated": 1798597351,
- "matched_30d": 53,
- "runners_30d": 209
+ "updated": 1798672218,
+ "matched_30d": 54,
+ "runners_30d": 214
 }
