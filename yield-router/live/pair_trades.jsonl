@@ -135,3 +135,6 @@
 {"book": "auto pairs, random twin", "pair": "SKHY/CXMT", "side": -1, "opened": 1798642800, "hours": 4.75, "bp": 169.3}
 {"book": "auto pairs, calm bigger", "pair": "SKHY/CXMT", "side": -1, "opened": 1798642800, "hours": 4.75, "bp": 169.3}
 {"book": "asia pairs", "pair": "CXMT/SNDK", "side": 1, "opened": 1798599600, "hours": 17.0, "bp": 24.6}
+{"book": "auto pairs", "pair": "SMSN/INTC", "side": -1, "opened": 1798654500, "hours": 2.25, "bp": 76.4}
+{"book": "auto pairs, no loners", "pair": "SMSN/INTC", "side": -1, "opened": 1798654500, "hours": 2.25, "bp": 76.4}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/INTC", "side": -1, "opened": 1798654500, "hours": 2.25, "bp": 76.4}
