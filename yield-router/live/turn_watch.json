@@ -1,33 +1,33 @@
 {
- "t": 1798600025,
+ "t": 1798602843,
  "market": {
   "BTC": {
-   "px": 48202.0,
-   "prev": 48906.0,
+   "px": 47923.0,
+   "prev": 49135.0,
    "funding": 10.95
   },
   "ETH": {
-   "px": 1544.9,
-   "prev": 1577.2,
-   "funding": -1.2
+   "px": 1538.6,
+   "prev": 1582.6,
+   "funding": 4.13
   },
   "SOL": {
-   "px": 59.458,
-   "prev": 60.07,
+   "px": 59.083,
+   "prev": 60.256,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1387,
+   "vs_support": 0.1316,
    "next": 52.214
   },
   "fng": 10,
   "realized": 49330,
   "realized_date": "2026-12-28",
-  "mvrv": 0.977
+  "mvrv": 0.971
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.977 (BTC $48,202 vs realized $49,330)"
+   "MVRV 0.971 (BTC $47,923 vs realized $49,330)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -43,7 +43,7 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.46 vs support $52.21 (+13.9%)"
+   "SOL $59.08 vs support $52.21 (+13.2%)"
   ]
  },
  "news": {
@@ -57,63 +57,11 @@
    "Cointelegraph: Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
    "google news: Crypto Outlook 2027: Bitcoin poised for recovery, tokenized gold gains traction, but security trumps speculation",
    "google news: Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
-   "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery",
-   "google news: Bitcoin could reclaim 200-week SMA in 2027 as K33 predicts recovery"
+   "google news: CT revokes Bitcoin Depot license; scam victims face uncertain recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798304964,
-   "mvrv": 0.999,
-   "btc": 49382.0,
-   "sol": 60.096,
-   "fund_btc": 6.21,
-   "fund_sol": 5.09,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 4,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798305967,
-   "mvrv": 0.999,
-   "btc": 49402.0,
-   "sol": 60.176,
-   "fund_btc": 6.63,
-   "fund_sol": 3.58,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
-  {
-   "t": 1798306898,
-   "mvrv": 0.998,
-   "btc": 49365.0,
-   "sol": 60.0,
-   "fund_btc": 5.86,
-   "fund_sol": 3.07,
-   "fng": 15,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 3,
-    "Bottom talk": 1
-   }
-  },
   {
    "t": 1798307857,
    "mvrv": 0.998,
@@ -4874,6 +4822,57 @@
    "news": {
     "Dip buying": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798600962,
+   "mvrv": 0.979,
+   "btc": 48281.0,
+   "sol": 59.459,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798601892,
+   "mvrv": 0.975,
+   "btc": 48110.0,
+   "sol": 59.285,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798602843,
+   "mvrv": 0.971,
+   "btc": 47923.0,
+   "sol": 59.083,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 10,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "Extreme fear (F&G <= 10)"
+   ],
+   "news": {
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
