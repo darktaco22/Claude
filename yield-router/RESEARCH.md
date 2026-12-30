@@ -8288,3 +8288,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The live chip-pair rule unchanged (24 h z above 2, close when z changes sign or after 72 h) on 8 pairs fixed beforehand: two oils, gold/silver, gold/platinum, silver/platinum, S&P 500/Nasdaq, two Korea funds, Japan/Korea, copper/silver. Hyperliquid hourly candles 2026-06-05 to 12-30, trade one hour after the signal, today's real fee and spread of each market. Plan written first, one rule, no variants.
 - After costs: first 60% -3.5 bp a trade (826 trades, t -0.8), last 40% -15.2 bp (538 trades, t -2.5). Before costs +13.2 bp (t 3.1), then +1.4 bp (t 0.2). No single pair is clearly positive in both parts; silver/platinum is the best with +9.7 / +3.9 bp (t 1.4 / 0.4).
 - Cost per $ traded now: 1.5 to 3.6 bp in most markets, but 9.6 bp in gold (full fee) and in KR200 (wide spread). Closed; the pair books stay with chips and AI-cloud stocks.
+
+## 12-30 do weekend moves come back on Monday? 14:03 (14:03 written; question 89, by me): no
+- Plan written first; bet against the weekend's move. Bitcoin and Ether, Coinbase 2021-2023 (137 weekends): held one day -32 bp before costs (t -0.7), three days -27 bp (t -0.5). Eleven whole-market perps on Hyperliquid, first 18 weekends since June, Sunday 22:00 to Monday 15:00: +2 bp before costs (t 0.1), -4 bp after.
+- Failed in the design years, so the kept part (2024-26, last 11 weekends) was not read. Following the move is no better proven (t under 1). Closed.

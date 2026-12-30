@@ -80,3 +80,8 @@
 {"book": "auto pairs", "pair": "INTC/PLTR", "side": 1, "opened": 1798559100, "hours": 21.0, "bp": 47.8}
 {"book": "auto pairs, random twin", "pair": "NVDA/CBRS", "side": -1, "opened": 1798560900, "hours": 20.5, "bp": -56.6}
 {"book": "auto pairs, calm bigger", "pair": "INTC/PLTR", "side": 1, "opened": 1798559100, "hours": 21.0, "bp": 47.8}
+{"book": "auto pairs", "pair": "NBIS/AVGO", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": 34.4}
+{"book": "auto pairs", "pair": "NBIS/AMD", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": -36.6}
+{"book": "auto pairs, random twin", "pair": "XYZ100/DRAM", "side": -1, "opened": 1798557300, "hours": 22.75, "bp": -143.4}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": 34.4}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": 1, "opened": 1798559100, "hours": 22.25, "bp": -36.6}
