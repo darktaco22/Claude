@@ -8308,3 +8308,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Positions of all seven sub-books times their weights, netted per market: total size 3.4x the account. Coins net -0.15x, crypto and AI-cloud stocks net -0.10x, whole markets net -0.47x (almost all euro -0.36 against yen +0.35, long bonds -0.12), other stocks net +0.17x. Largest single market: euro 0.36x, yen 0.35x; largest stock DRAM 0.14x.
 - Links of 2-hour changes since 12-28/29 (13 to 29 points only): strong against weak stocks with slow market trend +0.68, with cloud pairs +0.62, with coin trend +0.46. The test over the years gave 0.0 to 0.24. Today's rise of the account comes from these parts gaining together on a falling day, so they can lose together too.
 - Too few points for a change. Look again at the review of 02-26; if the links are still above 0.4 then, the sizes of 'five parts' come down (risk was set for links near 0.1).
+
+## 12-30 trend run 21:33 (21:33 written): no change
+- Runners since 09:34: 41 distinct missed (57 rows), 0 with a topic. No trades, no open positions.
+- Three possible themes against the runner history since 12-02 (group rule: 3 different coins in 24 h): made-up news networks (TNN, AITN, PNN on one day; 1 runner in four weeks would have come while the rule was on), 'million in N hours' (0), market makers (1). Too few; news networks go on the watch list.
+- No code changed. Short-term account $950.40.
