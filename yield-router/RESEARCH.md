@@ -8326,3 +8326,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 42 second runs in December. Since the 12-23 reset: SOL +$0.85, ZEC +$0.39, PUMP +$0.30, JUP +$0.24 = $1.77 missing (luck decides the sign: 12-01 to 12-22 the bigger old account missed about +$2.67).
 - Same pattern in allocator_book.py and playbook_book.py (whole price move of the book lost): fixed too. carry_book, carry_variants, trend_book, carry2_book, longterm_operator, pump_short, news_short read: fine.
 - Correction to the 22:05 entry: part of 'the rest' (-$7.78) was this bug, not only the $1 fees.
+
+## 12-31 daily review 01:24 (01:28 written)
+- Trend finder, 12-30: 79 distinct missed runners (120 rows), 0 with a topic at the time. Replay of the six best of the last day: with the topic rule +$20.01, without +$38.96 on $50 each. AINN (AI News Network, +$11.38): linked, blocked by the owner's 6h story rule (58 h old). MM: linked to 'new year' only later. CHIM (+$28.45) and BLOOD (+$19.13): no topic. RAT (rat-sdk, Anthropic's Rattle language, +2,279% in 6 h): linked 21:21, liquidity under 10% of its value, not bought; the replay loses $10 on it.
+- Links: 45 newest read by hand, 2 doubtful at confidence 0.6 (Market Maker -> new year; Anon -> github), the other 43 fit. 'Starship' coins came as a group at 00:36 (flight announced for the next day), linked to spacex.
+- Short-term: no trade on 12-30, $949.98. Test account $1,049.31, no open position. Segment rules unchanged.
+- Long-term $980.69 (01:00). Operator's SOL short still open (+$10). SOL allocator +$7.71 on the day.
+- Seven reviews due today written in CHANGELOG.md: five bug fixes / groups kept, chip and cloud pairs too short to judge (next look 01-11).
+- Tracker: last 40 runs all successful. Audit: only the missing coin feed.
