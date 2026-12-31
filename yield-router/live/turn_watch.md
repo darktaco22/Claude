@@ -1,15 +1,10 @@
-# Turnaround watch (updated 2026-12-31 12:18 UTC)
+# Turnaround watch (updated 2026-12-31 12:49 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- not yet: BTC under its realized price (MVRV < 1): MVRV 1.033 (BTC $50,948 vs realized $49,303)
-- not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 19
-- not yet: SOL at or under its near support: SOL $61.29 vs support $52.21 (+17.4%)
-- not yet: BTC at or under its near support: BTC $50,948.00 vs support $42,489.00 (+19.9%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
