@@ -1,25 +1,25 @@
 {
- "t": 1798709041,
+ "t": 1798709951,
  "market": {
   "BTC": {
-   "px": 50852.0,
-   "prev": 48730.0,
+   "px": 50848.0,
+   "prev": 48681.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1968,
+   "vs_support": 0.1967,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1632.8,
-   "prev": 1574.7,
+   "px": 1632.4,
+   "prev": 1575.1,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.57,
-   "prev": 60.571,
-   "funding": 10.95,
+   "px": 60.455,
+   "prev": 60.412,
+   "funding": 6.19,
    "support": 52.214,
-   "vs_support": 0.16,
+   "vs_support": 0.1578,
    "next": 52.214
   },
   "fng": 19,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.031 (BTC $50,852 vs realized $49,303)"
+   "MVRV 1.031 (BTC $50,848 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +6.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.57 vs support $52.21 (+16.0%)"
+   "SOL $60.45 vs support $52.21 (+15.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,852.00 vs support $42,489.00 (+19.7%)"
+   "BTC $50,848.00 vs support $42,489.00 (+19.7%)"
   ]
  },
  "news": {
@@ -64,28 +64,14 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-   "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market"
+   "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
+   "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
+   "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market",
+   "google news: Bitcoin reclaims $51,000 as cryptocurrency market stages year-end rebound"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798414021,
-   "mvrv": 0.995,
-   "btc": 49178.0,
-   "sol": 59.541,
-   "fund_btc": 10.95,
-   "fund_sol": -11.29,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798414963,
    "mvrv": null,
@@ -4825,6 +4811,21 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798709951,
+   "mvrv": 1.031,
+   "btc": 50848.0,
+   "sol": 60.455,
+   "fund_btc": 10.95,
+   "fund_sol": 6.19,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
