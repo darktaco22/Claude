@@ -11,8 +11,10 @@ P = CAST['PEPE'] = Puppet('PEPE', -2.3, Y, k=.80, emo='sus')
 U = CAST['APU'] = Puppet('APU', -.2, Y, k=.80, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', 1.9, Y, k=.80, emo='calm')
 S = CAST['SUNDAR'] = Puppet('SUNDAR', 9.6, Y, k=.80, on=0, emo='happy')
-MA = CAST['MASSEUR'] = Puppet('MASSEUR', -2.65, -1.10, k=.86, on=0, emo='calm')
-MA.zy = -1.2                                                       # right behind his chair, hands on his shoulders
+deep = lambda y: .80 * (2.05 - y) / 3.85                           # how big someone is whose feet are at y: one horizon for the whole room, feet higher up = farther = smaller
+MB, MC = (-2.65, -1.40, 1.23 * deep(-1.40)), (-.75, -1.16, 1.11 * deep(-1.16))   # the masseur's two places on the floor: behind Pepe's chair, at the counter. A tall man (his arms must clear his chin), the depth a little stronger than life
+MA = CAST['MASSEUR'] = Puppet('MASSEUR', *MB[:2], k=MB[2], on=0, emo='calm')
+MA.zy = MB[1]
 G = CAST['GUY'] = Puppet('GUY', 6.9, 2.0, k=.60, on=0, emo='happy')
 R = CAST['BRO'] = Puppet('BRO', -1.46, -5.42, k=1.20, on=0, emo='calm')
 V1 = CAST['V1'] = Puppet('BRO2', -7.6, -1.70, k=.70, name='V1')
@@ -51,22 +53,19 @@ def reach(q, x, y, s_, out=1):
 
 
 def hat_on(t, q, th):
-    """Behind the chair again, the hat in both hands: down on Pepe's head, one pat."""
+    """Behind the chair again, the hat in both hands: down on Pepe's head, one tug on the brim."""
     p = np.floor((t - HAT) * 12 + 1e-6) / 12
     e = lambda a, b: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (p - a) / (b - a))))
     m = q['MASSEUR']
     M = next(np.array(n[3], float) for n in stack(q, th) if tuple(n[2]) == HW)   # where his head is: the hat belongs at the same pin
     x, hy = M[0, 2], M[1, 2]
+    tug = .07 * (1 if ON + .34 <= p < ON + .50 else 0)              # sits: one short tug on the brim, then the hands let go
     y = hy + .22 * (1 - e(ON - .12, ON))
-    side = lambda g: (x + .84 * g, y + .51)
-    mix = lambda a, z, u: tuple(np.array(a) + (np.array(z) - np.array(a)) * u)
-    rest, o = (12.0, -10.0, 0.0), ON + .15
-    L, R, hands = reach(m, *side(-1), -1), reach(m, *side(1), 1), ('fist', 'fist')
-    if p >= o:                                                    # one pat, and that is the end of the treatment
-        top = lambda h: reach(m, x + .34, hy + h, 1)
-        R = mix(R, top(1.30), e(o, o + .15)) if p < o + .15 else top(1.30 - .42 * e(o + .17, o + .25) + .30 * e(o + .33, o + .5)) if p < o + .5 else mix(top(1.18), rest, e(o + .5, o + .7))
-        L, hands = mix(L, rest, e(o, o + .3)), ('mitt', 'flat')
-    m.update(arms=(*L, *R), hands=hands)
+    side = lambda g: (x + .84 * g, y + .51 - tug)
+    if p >= ON + .58:                                             # lets go: the arms are down behind the chair, never in front of Pepe's eyes
+        m.update(arms=(8, 8), hands=('mitt', 'mitt'))
+        return stack(q, th)
+    m.update(arms=(*reach(m, *side(-1), -1), *reach(m, *side(1), 1)), hands=('fist', 'fist'))
     b = stack(q, th) + ([at('prop', HB, float(x), float(y), .80, what='hat')] if p < ON else [])
     return b + lay('MASSEUR', m)[2:-1]
 
@@ -92,7 +91,12 @@ def play(t, q, s):
         o += [at('prop', HB, *HC, HK, 3, what='hat')]              # it waits on the smoothie counter
     if 'MASSEUR' in q:
         if t < WK:                                                 # a head massage: he stands behind the chair, whole arms (shoulder, elbow, wrist on their pins) reach over its back onto the scalp
-            h = lay('MASSEUR', q['MASSEUR'])[2:]
+            m = q['MASSEUR']
+            M = next(np.array(n[3], float) for n in stack({'PEPE': dict(q['PEPE'], bare=0)}, []) if tuple(n[2]) == HW) if 'PEPE' in q else None
+            if M is not None:
+                w = .07 * (1 if int((t - ROBE) * 6 + 1e-6) % 2 else -1)    # kneading: one hand in, one hand out
+                m.update(arms=(*reach(m, M[0, 2] - .46 + w, M[1, 2] + .50, -1), *reach(m, M[0, 2] + .46 + w, M[1, 2] + .50, 1)))
+            h = lay('MASSEUR', m)[2:]
         elif t < HAT + BY or t >= SUN - 1e-6:                                      # on the way he belongs where his feet are
             q['MASSEUR']['zy'] = q['MASSEUR']['y']
         else:
@@ -146,13 +150,14 @@ P.blinks.append((ROBE + .2, 1.1))
 P.at(ROBE, mouth='smile').at(A('u04', -.1), mouth=None)
 t = ROBE
 while t < WK - .1:                                                 # kneading: one hand in, one hand out, and the head goes with it
-    MA.at(t, arms=(40, -44, 0, 36, -28, 0)).at(t + 1 / 6, arms=(36, -28, 0, 40, -44, 0))
     P.at(t, tilt=-2).at(t + 1 / 6, tilt=2)
     t += 1 / 3
-MA.walk(WK, HAT + .50, HC[0] - 1.52, -1.16, .67, face=1, stop='side', pace=1.3)                        # to the counter: farther away is smaller
-MA.at(HAT + .54, arms=(60, 95, 0, 0, 0, 0)).at(HAT + GRAB, hold=(1, 'hatR', 0, .84), arms=(62, 104, 0, 0, 0, 0))
-MA.at(HAT + .92, face=-1, hold=(1, 'hatL', 0, .88)).walk(HAT + 1.0, HAT + BY, -2.65, -.94, .86, face=-1, pace=1.3)          # and back to us with it
-MA.at(HAT + BY, hold=None).walk(SUN, SUN + 1.25, HC[0] - 1.52, -1.16, .67, face=1, stop='back', pace=1.3).at(SUN + 1.4, on=0)                  # the boss comes, he goes back to his counter
+MA.walk(WK, HAT + .50, *MC, face=1, stop='side', pace=1.3)          # to the counter: farther away is smaller
+MA.at(HAT + .54, arms=(60, 95, 0, 0, 0, 0)).at(HAT + GRAB, hold=(1, 'hatR', 0, HK / MC[2]), arms=(62, 104, 0, 0, 0, 0))
+MA.at(HAT + .92, face=-1, hold=(1, 'hatL', 0, HK / MC[2])).walk(HAT + 1.0, HAT + BY, *MB, face=-1, pace=1.3)          # and back to us with it
+for u in np.arange(1, 7) / 6:                                      # the hat grows with the way too: from the counter's size to the size on his head
+    MA.at(HAT + 1.0 + (BY - 1.0) * (u - .01), hold=(1, 'hatL', 0, float((HK + (.80 - HK) * u) / (MC[2] + (MB[2] - MC[2]) * u))))
+MA.at(HAT + BY, hold=None).walk(SUN, SUN + 1.25, *MC, face=1, stop='back', pace=1.3).at(A('u06', -.05), on=0)   # the boss comes, he goes back to his counter and stays there
 P.at(WK, tilt=0, look=(0, 0)).at(HAT + .35, look=(.09, .03)).at(HAT + 1.6, look=(0, .08)).at(HAT + ON, nod=-.09, emo='worried').at(HAT + ON + 1 / 6, nod=0)
 P.at(HAT + ON + .40, nod=-.05).at(HAT + ON + .52, nod=0, emo='calm').at(HAT + ON + .8, look=None)
 P.blinks.append((HAT + ON, .12))
