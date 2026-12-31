@@ -5,7 +5,7 @@
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).
 - 114 Both main accounts lean on the trend rule: is the brake (25% and 30% under the high, then lending) worth having on 2018 to 2026, or does it sell the low?
-- 115 Trend rule and 'strong against weak stocks' together as the vehicle for idle cash: more per risk than the trend rule alone over the years both have?
+- 115 dropped: trend rule plus stock rule is what the all in one accounts already run live; their 01-11 review decides whether the short-term account's idle cash follows one of them instead of the trend rule alone.
 - Refit of the 'all prices' correction on complete data. A look at the Ken French library for a second stock rule that is independent of momentum.
 
 ## Closed since 12-29 (see RESEARCH.md)
