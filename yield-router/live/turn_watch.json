@@ -1,36 +1,36 @@
 {
- "t": 1798691947,
+ "t": 1798692927,
  "market": {
   "BTC": {
-   "px": 51165.0,
-   "prev": 47937.0,
+   "px": 51383.0,
+   "prev": 47920.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.2042,
+   "vs_support": 0.2093,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1644.1,
-   "prev": 1542.6,
+   "px": 1649.2,
+   "prev": 1543.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 61.158,
-   "prev": 59.072,
+   "px": 61.454,
+   "prev": 59.095,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1713,
+   "vs_support": 0.177,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.038
+  "mvrv": 1.042
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.038 (BTC $51,165 vs realized $49,303)"
+   "MVRV 1.042 (BTC $51,383 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.16 vs support $52.21 (+17.1%)"
+   "SOL $61.45 vs support $52.21 (+17.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,165.00 vs support $42,489.00 (+20.4%)"
+   "BTC $51,383.00 vs support $42,489.00 (+20.9%)"
   ]
  },
  "news": {
@@ -60,31 +60,18 @@
   ],
   "Capitulation": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-   "google news: \ud83e\udd5b Every crypto winter, compared \ud83e\udd76",
-   "google news: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated"
+   "google news: \ud83e\udd5b Every crypto winter, compared \ud83e\udd76"
   ],
   "Dip buying": [],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
    "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
-   "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market",
-   "google news: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated"
+   "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798396980,
-   "mvrv": 1.014,
-   "btc": 50140.0,
-   "sol": 60.9874,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {}
-  },
   {
    "t": 1798397890,
    "mvrv": 1.015,
@@ -4808,6 +4795,21 @@
     "Inflation cooling": 1,
     "Capitulation": 3,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798692927,
+   "mvrv": 1.042,
+   "btc": 51383.0,
+   "sol": 61.454,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
