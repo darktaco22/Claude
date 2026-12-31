@@ -233,7 +233,7 @@ def person(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             for q, d in ((-1, step), (1, -step)):
                 P(r, ell(.10 + d * .24, .06 + (.07 if d * q < 0 else 0) * abs(step), .42, .11), W['shoe'], 0)
             for d in ((step, -step) if step else (0,)):
-                P(r, smooth((-.30, 1.50), (.30, 1.50), (.28 + d * .24, .06), (-.24 + d * .24, .06)), legs)
+                P(r, smooth((-.30, 1.50), (.30, 1.50), (.29 + d * .20, .34), (.27 + d * .24, .07), (.02 + d * .24, .05), (-.23 + d * .24, .07), (-.25 + d * .20, .34)), legs)      # a hem, not a sagging curve: it hid the shoes
         else:
             for q in (-1, 1):
                 P(r, ell(q * .34, .05 + (.09 if q == step else 0), .38, .11), W['shoe'], 0)

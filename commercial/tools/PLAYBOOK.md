@@ -677,3 +677,4 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **Keep an accent, lose the machine.** Let the cloning model hear the accented reading of the SAME line as its reference, then say it again (`respeak.py`); a general reference loses the accent on long lines. `accent.py` (how far Whisper's language
   guess leans to Indian languages) ranks takes; American lines read 0.00.
 - **Memory:** crowd plates need 3.4 GB per Blender. Never beside a voice model; at most two of them at a time.
+- **Soft outlines overshoot.** `smooth()` through only four corners bulges past them: side-view trousers hung below the floor and hid the shoes. Put two extra points near each corner of a hem, and zoom into the feet of every side and back view, not only the faces.
