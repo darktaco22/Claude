@@ -108,7 +108,7 @@ if __name__ == '__main__':
         from sundar import clean, indian
         tk = Tokenizer()
         for k, sp in ((0, 1.04), (1, 1.10)):
-            for i in [i for i in L if L[i][0] == 'SUNDAR']:
+            for i in (sys.argv[2].split(',') if len(sys.argv) > 2 else [i for i in L if L[i][0] == 'SUNDAR']):
                 out = []
                 for q in re.split(r'(?<=[.?!]) ', L[i][1]):
                     p = indian(tk.phonemize(q, 'en-us'))

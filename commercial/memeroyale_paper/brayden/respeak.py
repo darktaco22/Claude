@@ -7,7 +7,7 @@ from scipy.signal import filtfilt,iirnotch
 torch.set_num_threads(4)
 from qwen_tts import Qwen3TTSModel
 import json
-PK=json.load(open(H+'/brayden/picks.json')); REFS=['u33','u35','u09']; xs=[]
+PK=dict(json.load(open(H+'/brayden/picks.json')),u33=1,u35=1,u09=0); REFS=['u33','u35','u09']; xs=[]                # those three takes are the first, accented recordings: never learn from a copy
 for i in REFS:
     x,sr=sf.read(f'/root/bray/vq/{i}_{PK[i]}.wav'); xs+=[x/np.sqrt((x**2).mean())*.07,np.zeros(int(.3*sr))]
 sf.write('/dev/shm/sun/ref.wav',np.concatenate(xs[:-1]),sr); TXT=' '.join(L[i][1] for i in REFS)
