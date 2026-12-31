@@ -8385,3 +8385,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept listings 2025-01 to 2026-11, read once: 88 trades, +1.9% on average, middle +6.8%, 69% won, t 0.8 (needed 1.5). By half year +4.0, -5.2, +4.9, +7.7%. One coin (HYPER) cost 136% of the stake; funding ate 4.9% a trade because everybody shorts at that moment.
 - The same frozen rule on coins that got a Binance spot market later: 29 trades, +1.0%, t 0.2. All 145 together: +2.9%, t 1.8, but that includes the listings that chose the rule.
 - Mark missed, nothing deployed. Useful to know: the typical coin loses about 6 to 8% against Bitcoin in the three days after an Upbit listing, so a listing is a moment to sell, not to buy.
+
+## 12-31 how much of the short-term losses is trading cost? 08:04 (08:04 written; question 102, by me): most of it outside NIO, but skipping costly coins would not have helped
+- 142 of the 186 closed trades joined with their buying cost (from the hourly backups since 12-03). NIO: 31 trades, 0.40% to buy, +4.0% a trade, +$65. All others: 111 trades, 1.35% to buy, -3.1% a trade, -$186; buying cost them $72 and selling about the same again, so roughly $140 of the $186.
+- The cost is almost all the pool's own fee, not our size: 'three' today cost 1.44% for $47 and 1.66% for $260. Smaller orders would save nothing.
+- Results by buying cost: under 0.3% -1.3% a trade (27), 0.3 to 0.8% +3.8 (12), 0.8 to 1.5% -8.5 (29), 1.5 to 3% -4.3 (34), over 3% +4.1 (9). No order in it, so no cost rule. What helps is fewer trades with bigger expected moves, which the entry bar (GATE) does since mid December. No change.
