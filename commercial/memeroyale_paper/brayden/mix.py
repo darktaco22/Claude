@@ -32,9 +32,11 @@ exec(R[R.index('N0 = dict'):R.index('def comp(')].replace('/root/rej/cue_', f'/d
 import math
 exec(R[R.index('def comp('):R.index('sc = list(SC.items())')])
 pans = dict(PEPE=-.10, CHILL=-.22, APU=.05, BONK=.18) if SC == '1' else dict(PEPE=-.05, CHILL=-.18, APU=-.10, BONK=.12, DAD=-.08, MOM=.10, GRANDMA=.16, SUNDAR=.14, TOLY=.10, DOCTOR=.12, COOK=.08, TERNUS=.02)
+from lines import SCENES
+CHORUS = {q[0] for z in SCENES.values() for q in z if q[0] != '*' and str(q[3]).startswith('@') and re.search('[a-z]$', q[0])}
 for i, a in AT.items():
     x, _ = sf.read(f'{V}/{i}.wav')
-    if re.search('[a-z]$', i):                                     # the chorus behind a line they all shout
+    if i in CHORUS:                                     # the chorus behind a line they all shout
         x = x * .6
     put(voc, x, a, 1.0, pans.get(L[i][0], 0))
 # everybody is in the same room: a short, dense, dull tail (no single echoes, those sound hollow) far below the voice
