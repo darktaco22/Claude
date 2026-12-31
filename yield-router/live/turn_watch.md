@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2026-12-31 18:50 UTC)
+# Turnaround watch (updated 2026-12-31 19:53 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.996 (BTC $49,102 vs realized $49,295)
+- not yet: BTC under its realized price (MVRV < 1): MVRV 1.000 (BTC $49,315 vs realized $49,295)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding +0.0%/yr
+- not yet: SOL funding capitulation (< -5%/yr): SOL funding +0.3%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 19
-- not yet: SOL at or under its near support: SOL $59.12 vs support $52.21 (+13.2%)
-- not yet: BTC at or under its near support: BTC $49,102.00 vs support $42,489.00 (+15.6%)
+- not yet: SOL at or under its near support: SOL $59.42 vs support $52.21 (+13.8%)
+- not yet: BTC at or under its near support: BTC $49,315.20 vs support $42,489.00 (+16.1%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -19,9 +19,8 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Capitulation**: 1
   - Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
 - **Dip buying**: 0
-- **Short squeeze / relief**: 4
+- **Short squeeze / relief**: 3
   - Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
   - The Block: Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market
   - google news: Bitcoin Just Recovered Above $50,000. Here’s Why
-  - google news: Michael Saylor's Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds
 - **Bottom talk**: 0
