@@ -1,5 +1,5 @@
 {
- "updated": 1798679120,
+ "updated": 1798683514,
  "buckets": {
   "spike|story": {
    "n": 44,
@@ -20,12 +20,12 @@
    "verdict": "learning"
   },
   "fading|story": {
-   "n": 88,
-   "avg": 0.0073,
-   "won": 0.39,
+   "n": 93,
+   "avg": 0.0067,
+   "won": 0.37,
    "pools": 11,
-   "days": 23,
-   "usd": 420.34,
+   "days": 24,
+   "usd": 412.26,
    "verdict": "learning"
   },
   "steady|story": {
@@ -212,8 +212,8 @@
  },
  "holds": {
   "<2h": {
-   "n": 77,
-   "avg": -0.0029
+   "n": 82,
+   "avg": -0.003
   },
   "2-8h": {
    "n": 138,
@@ -224,5 +224,5 @@
    "avg": 0.0062
   }
  },
- "decisions": 433
+ "decisions": 438
 }
