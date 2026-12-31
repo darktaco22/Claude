@@ -8378,3 +8378,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The live rule, unchanged, on Binance perps 2021-01 to 2026-11 with real funding and costs, 19 of the 24 coins (SKY, AERO, GMX, MET, RUNE not in this data). Plan and code: research/trendcost.
 - Fees and slippage cost only about $0.05 a day per $1,000. Live setting (trades under $10 wait): +$0.30 a day 2021-24, +$0.81 in 2025-26 (1.54 per risk, worst drop 8.9%).
 - Waiting for bigger trades: under $20 to $80 earns -0.02 to +0.05 in the design and -0.08 to -0.43 since 2025: slower following costs more than it saves. Only trading to the edge of the band: worse still. Eight ways tried, mark missed, no change.
+
+## 12-31 do coins fall back after a new Korean or American market? 07:14 (07:14 written; questions 100 and 101, by me): usually yes, but not dependable enough to trade
+- Coins that already trade as a perp ($5M a day or more) and then get their first market on Upbit or Coinbase, 2021-02 to 2026-11. Short the coin, long BTC, real funding and costs. Plan and code: research/listings.
+- Design to 2024, eight ways (16 with both signs). Best: short one hour after the Upbit listing, hold 3 days: 34 listings, +5.4% a trade, 74% won, t 2.04. Coinbase: nothing (t -0.8 to 1.3).
+- Kept listings 2025-01 to 2026-11, read once: 88 trades, +1.9% on average, middle +6.8%, 69% won, t 0.8 (needed 1.5). By half year +4.0, -5.2, +4.9, +7.7%. One coin (HYPER) cost 136% of the stake; funding ate 4.9% a trade because everybody shorts at that moment.
+- The same frozen rule on coins that got a Binance spot market later: 29 trades, +1.0%, t 0.2. All 145 together: +2.9%, t 1.8, but that includes the listings that chose the rule.
+- Mark missed, nothing deployed. Useful to know: the typical coin loses about 6 to 8% against Bitcoin in the three days after an Upbit listing, so a listing is a moment to sell, not to buy.

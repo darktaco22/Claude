@@ -6,3 +6,5 @@ TRADE     short the perp, long the same dollars of the BTC perp, entry 1 or 24 h
 VARIANTS  2 exchanges x 2 entries x 2 holding times = 8, each also read the other way round (long): 16 tries.
 DESIGN    listings to 2024-12: needs 25 events or more, average profit above 1.5% a trade after costs, t above 2 with listings of the same week as one. Best one only. KEPT: listings 2025-01 to 2026-11, once; pass: same sign, above 1% a trade, t above 1.5, median above zero, not carried by three coins.
 USE       if it passes: a lab book, at most 10% of the money per listing.
+RESULT    Upbit, short after 1 hour for 3 days: design +5.42% a trade, t 2.04 (34); kept +1.94%, t 0.78 (88), middle +6.8%, 69% won, one trade -136%. Mark (t above 1.5) missed.
+QUESTION 101 (written 2026-12-31 07:14 UTC before looking): the SAME frozen rule on other events: first Binance SPOT market of a coin whose perp has traded 7 days or more ($5M a day). One rule, no variants. It counts as support only with an average above 1% a trade and t above 2 over all years together.
