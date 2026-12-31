@@ -1,36 +1,36 @@
 {
- "t": 1798694749,
+ "t": 1798695671,
  "market": {
   "BTC": {
-   "px": 51205.0,
-   "prev": 48699.0,
+   "px": 51264.0,
+   "prev": 48673.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.2051,
+   "vs_support": 0.2065,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1644.1,
-   "prev": 1575.5,
+   "px": 1649.5,
+   "prev": 1573.4,
    "funding": 10.95
   },
   "SOL": {
-   "px": 61.155,
-   "prev": 60.222,
+   "px": 61.208,
+   "prev": 60.277,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1712,
+   "vs_support": 0.1723,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.039
+  "mvrv": 1.04
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.039 (BTC $51,205 vs realized $49,303)"
+   "MVRV 1.040 (BTC $51,264 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $61.16 vs support $52.21 (+17.1%)"
+   "SOL $61.21 vs support $52.21 (+17.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,205.00 vs support $42,489.00 (+20.5%)"
+   "BTC $51,264.00 vs support $42,489.00 (+20.6%)"
   ]
  },
  "news": {
@@ -72,20 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798399818,
-   "mvrv": 1.016,
-   "btc": 50212.0,
-   "sol": 61.2347,
-   "fund_btc": 10.95,
-   "fund_sol": 6.86,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 2,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798400728,
    "mvrv": 1.015,
@@ -4805,6 +4791,21 @@
    "mvrv": 1.039,
    "btc": 51205.0,
    "sol": 61.155,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798695671,
+   "mvrv": 1.04,
+   "btc": 51264.0,
+   "sol": 61.208,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 19,

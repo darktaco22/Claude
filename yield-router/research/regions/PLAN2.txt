@@ -1,0 +1,10 @@
+QUESTION 98, PLAN (written 2026-12-31 05:44 UTC, after the design years of question 78 were read, before any of the variants below was computed; the years since 2025 are still unread)
+Question 78 found nothing that passes. Best: betting against a jump in Korea's share of a coin's volume, 5 days: 0.88 a year per risk after costs, t 1.7 (needed: above 0.8 AND t above 2).
+Before costs the one-day version made 2.15 (t about 4 on 3.7 years), so the pattern looks real and the trading eats it. Can fewer trades keep it?
+Same data, coins, times, costs, size rule and design years (to 2024-12). Always AGAINST the jump: short where Korea's share jumped, long where it fell. Three variants, no more:
+ A  Keep until it is over: a coin comes in when it is in the top (bottom) fifth, and leaves when it crosses the middle of the list; both sides equal, inverse swing.
+ B  The average of the last 10 daily answers instead of 5.
+ C  As A, with the share averaged over the last 5 days instead of 1 before it is compared with its own 30 days.
+Pick: highest return per risk after costs, only if above 0.8 with t above 2. Else STOP and close, years since 2025 unread. That makes 23 tries in all.
+Then the kept years 2025-01 to 2026-11 once, with the pass marks of PLAN.txt (above 1.0 per risk, over half of the months up, above 0.7 with one more hour of delay, not carried by three coins or two months, link with the trend rule under 0.3, at least +$0.35 a day).
+Check beside it in the design: is it only 'what jumped yesterday falls back'? Same rule with the coin's own 1-day and 5-day return as the signal, and the daily link between the two.

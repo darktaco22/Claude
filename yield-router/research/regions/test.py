@@ -52,7 +52,7 @@ def signals():
             dv = lambda x: np.concatenate([np.full((n, 1), np.nan), np.nansum(x.reshape(n, ND, 24), 2)[:, :-1]], 1); a, b = dv(upv), dv(spv); s = np.log(np.where((a > 0) & (b > 0), a / b, np.nan)); out[5] = np.where(ok, s - roll(s, 30, nm, 20), np.nan)
         print(side, 'coins usable per day, by year:', {y: int(np.mean([np.isfinite(out[v + 1][:, d]).sum() for d in range(ND) if DAY[d].year == y])) for y in range(2021, 2025)}, 'left out as another coin', int((wrong & M).any(1).sum()), flush=True)
     f = W + 'krw.csv'
-    if not os.path.exists(f): subprocess.run(['curl', '-s', '--http1.1', '-m', '50', '-A', 'research-client/1.0', '-o', f, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS'], check=True)
+    if not os.path.exists(f): subprocess.run(['curl', '-s', '--http1.1', '-m', '50', '-o', f, 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS'], check=True)
     K = {l.split(',')[0]: float(l.split(',')[1]) for l in open(f).read().split('\n')[1:] if ',' in l and l.split(',')[1][:1].isdigit()}; k = np.full(ND, np.nan); last = np.nan
     for d in range(ND):
         last = K.get((DAY[d] - D.timedelta(days=2)).strftime('%Y-%m-%d'), last); k[d] = last
@@ -88,7 +88,26 @@ if MODE == 'selfcheck':                                                         
     px0 = ffill(perp); cl[:, 1:] = px0[:, np.arange(1, ND) * 24 - 1]; dr[:, 1:] = cl[:, 1:] / cl[:, :-1] - 1; sd30 = roll(np.concatenate([dr[:, 1:], np.full((n, 1), np.nan)], 1), 30, ns, 20)
     B = {v: weights(x, v) for v, x in signals().items()}; print('largest change up to day c', {v: float(np.abs(A[v][:, :c + 1] - B[v][:, :c + 1]).max()) for v in A}, 'after it', {v: round(float(np.abs(A[v][:, c + 1:] - B[v][:, c + 1:]).max()), 2) for v in A}); sys.exit()
 X = signals()
-if MODE == 'design':
+def keep(sig):                                                                               # question 98: in at the outer fifth, out when it crosses the middle
+    w = np.zeros((n, ND)); st = np.zeros(n)
+    for d in range(ND):
+        x = sig[:, d]; i = np.where(np.isfinite(x))[0]; st[~np.isfinite(x)] = 0
+        if len(i) < 15: st[:] = 0; continue
+        i = i[np.argsort(x[i], kind='stable')]; k = len(i) // 5; rk = np.empty(len(i)); rk[:] = np.arange(len(i)) / (len(i) - 1); s0 = st[i]; s0[(s0 > 0) & (rk < .5)] = 0; s0[(s0 < 0) & (rk > .5)] = 0; s0[-k:] = 1; s0[:k] = -1; st[i] = s0
+        for sg in (1, -1): j = i[s0 == sg]; q = 1 / sd30[j, d]; w[j, d] = sg * .5 * q / q.sum()
+    return w
+def rush():
+    dv = lambda x: np.concatenate([np.full((n, 1), np.nan), np.nansum(x.reshape(n, ND, 24), 2)[:, :-1]], 1); a, b = dv(upv), dv(spv); s5 = lambda x: np.array([np.convolve(np.nan_to_num(y), np.ones(5))[:ND] for y in x]); q = np.log(np.where((a > 0) & (b > 0), s5(a) / s5(b), np.nan))
+    ten = weights(X[5], 5); ten = np.array([np.convolve(y, np.ones(10) / 10)[:ND] for y in ten]); return {'A': -keep(X[5]), 'B': -ten, 'C': -keep(np.where(np.isfinite(X[5]), q - roll(q, 30, nm, 20), np.nan))}
+if MODE == 'rush':
+    Q = rush(); o = {}
+    for k, w in Q.items(): o[k], W1, t = run(w, R0, F0); print(k, show(o[k], 0, CUT), ' before costs', show(run(w, R0, F0 * 0, 0)[0], 0, CUT)[:15], f' traded a day {t[:CUT][t[:CUT] > 0].mean():.2f}')
+    for k, m in (('1-day', 1), ('5-day', 5)):
+        g = np.full((n, ND), np.nan); g[:, m:] = cl[:, m:] / cl[:, :-m] - 1; g = np.where(np.isfinite(X[5]), g, np.nan); w = -keep(g); y, W1, t = run(w, R0, F0); print(f'against the {k} move ', show(y, 0, CUT), 'daily link with A, B, C', [round(float(np.corrcoef(y[100:CUT], o[z][100:CUT])[0, 1]), 2) for z in 'ABC'])
+elif MODE == 'rushfinal':
+    w = rush()[sys.argv[3]]
+    for dl in (0, 1, 4): r, f = book(dl); x, W1, t = run(w, r, f); print('delay +%d h' % dl, 'design', show(x, 0, CUT), '| kept years', show(x, CUT, ND)); (dl == 0) and np.savez(W + 'result.npz', x=x, W=W1, r=r, f=f)
+elif MODE == 'design':
     for v in range(1, 11):
         w = weights(X[v if v in X else v - 1], v)
         for sg in (1, -1): x, W1, t = run(sg * w, R0, F0); print(f'{v:2d} {NAMES[v]:34s} {"follow" if sg > 0 else "fade  "}', show(x, 0, CUT), ' before costs', show(run(sg * w, R0, F0 * 0, 0)[0], 0, CUT)[:15], f' traded a day {t[:CUT][t[:CUT] > 0].mean():.2f}')

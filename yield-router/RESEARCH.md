@@ -8364,3 +8364,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 12-31 audit 04:48 (04:48 written): clean
 - audit.py: no issues; no errors in the last 300 events; tracker runs every 75 minutes, all successful; coin feed alive (394 new coins and 15 graduations in 30 minutes).
 - Reviewed the four code changes of the last 24 h (hedge results in second runs, allocator, playbook, New Year pause, feed check): no fault found. Nothing changed.
+
+## 12-31 price gaps between America, Korea and the rest 05:45 (05:45 written; questions 78 and 98, by me): no, and a good lesson
+- Data: hourly prices of 304 coins (Binance spot and perp with funding, delisted ones in; Coinbase; Upbit), 2021-01 to 2026-11, the 50 most traded coins of the month before; 28 to 45 usable a day. Plans written before any result (research/regions/PLAN.txt, PLAN2.txt).
+- Question 78, ten ideas both ways, design to 2024: none above 0.8 a year per risk with t above 2. Coin gaps to Coinbase or Upbit: -0.4 to -3.8 after costs. BTC and ETH following the American premium for 5 days: 0.80, t 1.5. Kept years not read.
+- Best lead: coins Koreans suddenly rush into (their share of the volume jumps) fall back: 2.15 before costs, 0.88 after. Question 98, the same with fewer trades, three versions: best 1.46 a year per risk, t 2.8, +$0.78 a day, 73% of months up; not the same as a price reversal (link 0.11 to 0.16);
+  a second, separate program gave the same numbers; no look-ahead (scrambled future test).
+- Kept years 2025-01 to 2026-11, read once: -2.08 a year per risk, -$1.13 a day per $1,000, worst drop 57%, 30% of months up, the same with 1 and 4 hours more delay. By year: 0.82, 2.28, 2.75, -0.02, -2.63, -1.48. The pattern stopped in 2024 and then turned round.
+  Turning the sign now would be choosing after seeing: about +$0.55 a day after costs, t about 1.4, no clean years left. Not used.
+- Limits: coins that Upbit has since delisted are missing; coins without a Binance spot market too. 23 tries in all. Nothing deployed.
