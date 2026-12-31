@@ -8464,3 +8464,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Short side +$0.60, long side +$0.16: in the falling market of 2018 the money came from shorts, as intended.
 - Consequence as fixed: rule confirmed, size stays at 1.5x. Limit: few of these coins could really be shorted in 2018-19, and what shorts would have paid is unknown; it proves the pattern, not the exact dollars.
 - All evidence together, $ a day per $1,000 at 1x: 2018 to mid 2020 +0.76; 2021-24 +0.45 (30 coins, dead ones in); 2025-26 +0.44 to +0.65.
+
+## 12-31 the short-term account's idle cash 16:16 (16:16 written): from the hedged vault to the trend rule
+- Vault since 12-10: gain $9.85, moves $13.36, so $3.50 lost on about $500 in three weeks; lending would have paid under $1. The vault's own book: +$13 per $1,000 in 18 days, -$0.92 a day since its price losses are counted right (12-24).
+- Now 1x the trend book (long-term account: 1.5x on its reserve). Tested on a copy: the switch books only the old exit cost ($2.11) and the new entry ($0.53), gains and losses follow the trend book, a buy pulls the money at once, 25% under the peak sends it to lending for 90 days, banked profit is untouched.
+- Known weakness: both real accounts now lean on the same rule. The trend book itself stands at $981 after eight days.

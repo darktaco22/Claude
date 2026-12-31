@@ -2541,15 +2541,19 @@ def write_log(S):
 # Owner 12-14 ("make it profitable each day"): float 40% -> 15% (low 25% -> 8%). With real buys only on proven setups (GATE) the
 # trader needs little ready cash (NIO 5%); the hedged vault was green 3 of 4 days (+$20.9 per $1,000) and its two chosen books
 # (ZEC / ANT LP + hedge) 12 of 12 and 13 of 13 days. A buy that needs more still pulls vault money at once (0.4% exit).
-VAULT = dict(on=True, float_frac=0.15, low_frac=0.08, min_move=50.0, cost=0.004, every=3600, max_step=0.03, day_red=-0.003, peak_dd=0.01, pause_h=24,
+# 12-31 16:20: the idle cash follows the coin trend rule (tracker's trend_book, 1x) instead of the hedged vault. Since 12-10 the vault earned this account $9.85 and
+# cost it $13.36 in moves (0.4% each way). The trend rule: +$0.45 to +$0.76 a day per $1,000 in 2018-20 (years it had never seen), 2021-24 and 2025-26, after costs;
+# it swings more (drops of 16 to 25%), about half of this account rides on it. Moves cost 0.1% (perps, about 0.5x to 1x gross). Brake: 25% under its peak -> lending for
+# 90 days. Banked profit stays in lending. RESEARCH.md 12-31, question 111; CHANGELOG 12-31.
+VAULT = dict(on=True, book='trend_book', float_frac=0.15, low_frac=0.08, min_move=50.0, cost=0.001, every=3600, max_step=0.08, day_red=-1.0, peak_dd=0.25, pause_h=24 * 90,
              url='https://raw.githubusercontent.com/darktaco22/Claude/claude/exciting-ramanujan-n6kenn/yield-router/tracker_data/state.json')
 
 
 def _vault_read():
-    """(time, value) of the tracker's vault book, or None."""
+    """(time, value) of the tracker's book the idle cash follows (VAULT['book']), or None."""
     try:
         st = json.loads(subprocess.run(['curl', '-s', '-m', '20', VAULT['url']], capture_output=True, text=True, timeout=25).stdout)
-        W = st.get('vault') or {}
+        W = st.get(VAULT['book']) or {}
         return (float(W.get('last_t') or st.get('last_t') or 0), float(W['val'])) if W.get('val') else None
     except Exception: return None
 
@@ -2557,6 +2561,11 @@ def _vault_read():
 def vault_step(S, fetch=True):
     V = S.setdefault('vault', dict(usd=0.0, last_val=None, last_t=0, gain=0.0, cost=0.0, paused_until=0, peak=0.0, checked=0,
                                    day=None, day_val0=None))
+    if V.get('book', 'vault') != VAULT['book']:         # 12-31: another book from now on: out of the old one at its own cost, the new value starts its own count
+        old = V.get('book', 'vault'); c = V['usd'] * (0.004 if old == 'vault' else VAULT['cost']); S['working'] -= c; V['cost'] += c
+        V.setdefault('before', []).append(dict(book=old, until=now(), gain=round(V['gain'], 2), cost=round(V['cost'], 2)))
+        event(S, f"vault: out ${V['usd']:,.0f} (fees ${c:.2f}); {old} earned ${V['gain']:+.2f} and cost ${V['cost']:.2f} in all; idle cash follows {VAULT['book']} from now on")
+        V.update(book=VAULT['book'], usd=0.0, last_val=None, last_t=0, gain=0.0, cost=0.0, paused_until=0, peak=0.0, checked=0, day=None, day_val0=None, was_paused=False)
     if V['usd'] > S['working'] + 1e-6:                 # a buy used vault money: it came out of the pool (exit cost)
         out = V['usd'] - max(0.0, S['working']); c = out * VAULT['cost']; S['working'] -= c; V['cost'] += c
         V['usd'] = max(0.0, S['working'])
@@ -2593,8 +2602,8 @@ def vault_step(S, fetch=True):
     diff = tgt - V['usd']
     if abs(diff) >= VAULT['min_move'] or (diff < 0 and (tgt == 0 or free < VAULT['low_frac'] * v)):
         c = abs(diff) * VAULT['cost']; S['working'] -= c; V['cost'] += c; V['usd'] = max(0.0, tgt - (c if diff > 0 else 0.0))
-        event(S, f"vault: {'in' if diff > 0 else 'out'} ${abs(diff):,.0f} (fees ${c:.2f}); ${V['usd']:,.0f} of idle cash earns the hedged vault, "
-                 f"${S['working'] - V['usd']:,.0f} stays ready for buys ({VAULT['float_frac']:.0%} float); vault gain so far ${V['gain']:+.2f}")
+        event(S, f"vault: {'in' if diff > 0 else 'out'} ${abs(diff):,.0f} (fees ${c:.2f}); ${V['usd']:,.0f} of idle cash follows {VAULT['book']}, "
+                 f"${S['working'] - V['usd']:,.0f} stays ready for buys ({VAULT['float_frac']:.0%} float); gain so far ${V['gain']:+.2f}, fees ${V['cost']:.2f}")
 
 
 def accrue_interest(S, last):
