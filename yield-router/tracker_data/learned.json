@@ -1,76 +1,80 @@
 {
  "source_weights": {
-  "bluesky": 1.955,
+  "bluesky": 2.0,
   "entertainment news": 0.5,
-  "google news": 1.611,
+  "google news": 1.59,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.909,
-  "apewisdom": 1.513,
-  "coingecko": 1.582,
+  "x trends": 0.82,
+  "apewisdom": 1.467,
+  "coingecko": 1.47,
   "hacker news": 2.0,
-  "telegram": 1.421,
-  "google trends": 1.081,
-  "polymarket": 0.74,
-  "4chan /biz/": 1.083,
+  "telegram": 1.511,
+  "google trends": 0.996,
+  "polymarket": 0.775,
+  "4chan /biz/": 1.16,
   "news": 2.0,
   "gaming news": 0.5,
-  "mastodon": 1.2,
-  "coinmarketcap search": 2.0,
-  "stocktwits": 1.808,
+  "mastodon": 1.121,
+  "coinmarketcap search": 1.895,
+  "stocktwits": 2.0,
   "lemmy": 2.0,
-  "youtube trending": 0.519,
+  "youtube trending": 0.54,
   "scheduled event": 2.0,
   "tiktok": 1.798,
-  "spotify": 1.388,
-  "yahoo trending": 1.82,
+  "spotify": 1.29,
+  "yahoo trending": 1.989,
   "know your meme": 2.0,
-  "runner words": 0.734,
+  "runner words": 0.685,
   "urban dictionary": 2.0,
   "stock jump": 2.0
  },
  "runner_words": {
-  "gpro": {
-   "n": 2,
-   "added": 1798672218
-  },
   "greatest": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "goat": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "tapp": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "inferon": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "infr": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "project": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "client": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
   "pct": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
+  },
+  "chiune": {
+   "n": 2,
+   "added": 1798747552
   },
   "chim": {
    "n": 2,
-   "added": 1798672218
+   "added": 1798747552
   },
-  "chiune": {
+  "self": {
+   "n": 2,
+   "added": 1798747552
+  },
+  "gpro": {
    "n": 2,
    "added": 1798672218
   },
@@ -153,13 +157,9 @@
   "pixel": {
    "n": 2,
    "added": 1798149745
-  },
-  "sakura": {
-   "n": 2,
-   "added": 1798075521
   }
  },
- "updated": 1798672218,
- "matched_30d": 54,
- "runners_30d": 214
+ "updated": 1798747552,
+ "matched_30d": 58,
+ "runners_30d": 220
 }
