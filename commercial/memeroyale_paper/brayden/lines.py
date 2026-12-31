@@ -130,10 +130,10 @@ SCENES[4] = [
      ('t02', 'DAD', "They took my truck.", 0.55),
      ('t03', 'MOM', "I thought you guys were getting him a game.", 0.5),
      ('t04', 'PEPE', "We are. Bonk, is it up?", 0.45),
-     ('t05', 'BONK', "Thank you for your submission. Rejected. Reason, frog.", 0.7),
-     ('t06', 'APU', "Which one of us?", 0.8),
-     ('t07', 'BONK', "It just says frog.", 0.45),
-     ('t08', 'PEPE', "That's discrimination.", 0.5),
+     ('t05', 'BONK', "Thank you for your submission. Rejected. Reason, your phone is too old.", 0.7),
+     ('t06', 'APU', "But it's brand new.", 0.75),
+     ('t07', 'BONK', "Not anymore.", 1.35),
+     ('t08', 'PEPE', "They already took his car!", 0.55),
      ('t09', 'BRAYDEN', "Can I just, like, download it? I'm an adult. I have a credit card.", 0.5),
      ('t10', 'BONK', "Lie down, buddy.", 0.4),
      ('t11', 'TURTLE', "Is anybody using this charger?", 0.9),
@@ -160,13 +160,15 @@ SCENES[5] = [
      ('u08c', 'SUNDAR', "Your search history! I read it every night. It is better than Netflix.", 0.3),
      ('u09', 'SUNDAR', "Mister Bonk! Monday, nine fourteen, dying guy near me. Nine fifteen, dying guy near me, open now. Nine sixteen, dying guy, cheap.", 0.4),
      ('u10', 'BONK', "I was comparing!", 0.4),
-     ('u11', 'SUNDAR', "Mister Apu! Is it okay to poop on a slide.", 0.3),
-     ('u12', 'APU', "You never answered.", 0.5),
+     ('u11', 'SUNDAR', "Mister Apu! How to delete search history.", 0.3),
+     ('u12', 'APU', "Did it work?", 0.35),
+     ('u12b', 'SUNDAR', "No.", 0.45),
      ('*', 0.5, 'slide'),
      ('u13', 'GUY', "Wheeee!", 0.0),
+     ('u13b', 'SUNDAR', "Mister Kevin! How to quit Google, without Google finding out.", 0.55),
      ('u14', 'GUY', "Oh, no. Oh, God, no!", 0.7),
      ('u15', 'PEPE', "You know what? Read mine. I've got nothing to hide.", 0.8),
-     ('u16', 'SUNDAR', "Mister Pepe! Two in the morning, how to tell if your friends like you. Two oh four, how to make them.", 0.35),
+     ('u16', 'SUNDAR', "Mister Pepe! Two in the morning, busty petite frogs. Two oh four, meaner frogs. Two twenty, how to make friends.", 0.35),
      ('u17', 'PEPE', "That was for work.", 1.1),
      ('u18', 'APU', "I like you, Pepe!", 0.5),
      ('u19', 'SUNDAR', "Mister Apu! Do I have to like Pepe.", 0.25),
@@ -309,7 +311,7 @@ SCENES[9] = [
 GAP = dict(a02=[(7, .25), (9, .55)], a04=[(4, .40)], a07=[(1, .45)], a08=[(7, .15)], a10=[(1, .35)], a13=[(1, .55)], a19=[(15, .15), (21, .30)])
 # the same, by word: (the first word written like this, seconds)
 GAPW = dict(k01=[("I'm", .18), ("That's", .35)], k06=[('Tim,', .30)], k21=[('Tim,', .30)], k29=[("I'm", .20), ('It', .15), ('And', .85)], k33=[('Yeah,', .30)], k34=[('Is', .40)], k35=[('It', .25)],
-            k03=[('So', .25)], s17=[("I'm", .30)], t14=[('Oh,', .35)], s05=[("He's", .30)], s09=[('Which', .25)], s13=[('And', .25)], t04=[('Bonk,', .3)], t05=[('Rejected.', .4), ('Reason,', .3), ('frog.', .35)], u15=[('Read', .2)], u30=[('No,', .3), ('Four,', .45)], u31=[("It's", .2)], u32=[("He's", .25)],
+            k03=[('So', .25)], s17=[("I'm", .30)], t14=[('Oh,', .35)], s05=[("He's", .30)], s09=[('Which', .25)], s13=[('And', .25)], t04=[('Bonk,', .3)], t05=[('Rejected.', .4), ('Reason,', .3)], u15=[('Read', .2)], u30=[('No,', .3), ('Four,', .45)], u31=[("It's", .2)], u32=[("He's", .25)],
             u41=[('Is', .4)], v01=[("That's", .3)], w05=[("It's", .0)], w16=[('Yeah,', .4)], w28=[('Well,', .5)], x02=[("He's", .1)], x04=[('We', .35)], x12=[('I', .45)], x20=[("That's", .5)], x19=[('Twice.', .55)], x14=[('Buddy?', .6), ('Did', .6)], x22=[("What'd", .6)], y01=[('So', .3), ('But', .4), ('And', .3)])
 EVERY = {x[0]: (x[1], x[2]) for q in SCENES.values() for x in q if x[0] != '*'}
 SC = int(os.environ.get('SC', 1))

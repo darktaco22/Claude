@@ -556,7 +556,7 @@ def lay(who, q, base=None):
     return [('part', n, w_, [[round(float(e), 5) for e in r] for r in m[:2]]) for n, w_, m in o]
 
 
-PROP = dict(box=(-1.1, -.8, 1.1, 1.7))
+PROP = dict(folder=(-.60, -.15, 1.20, 1.45), box=(-1.1, -.8, 1.1, 1.7))
 
 
 def JS(i, t):

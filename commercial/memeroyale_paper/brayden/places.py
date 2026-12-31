@@ -1322,7 +1322,8 @@ def prop(what='phone'):
     if what == 'seeker':
         B(j, -.19, -.10, .19, .58, '2c5a5a', .016, .06)
         B(j, -.14, -.04, .14, .52, '6ae0b0', .006)
-    if what == 'folder':
+    if what == 'folder':                                         # held by its lower edge: the arm must not cross the words
+        j = joint(j, (.34, .60, 0))
         P(j, poly((-.75, -.35), (.62, -.45), (.72, .62), (-.66, .70)), 'd8b468', .020)
         for i in range(6):
             P(j, poly((-.70 + i * .012, -.28 + i * .02), (.62 + i * .014, -.38 + i * .02), (.70 + i * .014, .64 + i * .02), (-.62 + i * .012, .72 + i * .02)), ('f6f4ec', 'e4e0d2')[i % 2], .010)
