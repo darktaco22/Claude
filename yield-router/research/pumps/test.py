@@ -58,7 +58,7 @@ def account(T, a, z, size=.1, slots=10):
 if __name__ == '__main__':
     HF, YF, MODE = sys.argv[1].rstrip('/') + '/', sys.argv[2].rstrip('/') + '/', sys.argv[3]; files = sorted(glob.glob(HF + '*USDT.npz')); cutoff = hh(2026, 5)
     for X in (.5, 1.):
-        T = run(files, YF, X); U = [t for t in T if t[0] < cutoff]; K = [t for t in T if t[0] >= cutoff]
+        T = run(files, YF, X); U = [t for t in T if hh(2021, 1) <= t[0] < cutoff]; K = [t for t in T if t[0] >= cutoff]
         if MODE == 'check': print('X', X, 'coins', len(files), 'trades', len(T), 'unseen', len(U), 'by year', {y: sum(hh(y, 1) <= t[0] < hh(y + 1, 1) for t in T) for y in range(2021, 2027)}); continue
         stats(U, f'spike over {X:.0%}, unseen 2021-01 to 2026-04'); print('   by year', {y: (len(q), f'{np.mean(q):+.1%}') for y in range(2021, 2027) if (q := [t[2] for t in U if hh(y, 1) <= t[0] < hh(y + 1, 1)])}); account(U, hh(2021, 1), cutoff)
-        if MODE == 'all': stats(K, f'spike over {X:.0%}, known part 2026-05 to 11'); account(K, cutoff, NH); s = sorted(U, key=lambda t: t[2]); print('   worst', [(t[4], str(D.date(2020, 9, 1) + D.timedelta(t[0] // 24)), f'{t[2]:+.0%}') for t in s[:6]])
+        if MODE == 'all': stats(K, f'spike over {X:.0%}, known part 2026-05 to 11'); account(K, cutoff, NH); s = sorted(U, key=lambda t: t[2]); print('   worst', [(t[4], str(D.date(2020, 9, 1) + D.timedelta(int(t[0] // 24))), f'{t[2]:+.0%}') for t in s[:6]])

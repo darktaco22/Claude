@@ -5,6 +5,9 @@ worst trade): a coin closes >= +50% above its 72h low, its biggest run in 14 day
 below the highest high since that signal (the top looks in), then short at 1x. Stop-loss 25% above entry (squeezes),
 take profit 50% below entry, 7 days max. Backtest: 99 trades, 68% won, +5.3% per trade, worst -29%.
 
+CLOSED FOR NEW SHORTS 12-31 (NEW = False): tested on every Binance perp since 2021, dead coins included, years the rule was not chosen on: -5.5% a trade at +100% (963 trades; what the
+code really used, short_pumps.PUMP) and -4.5% at +50% (3,142 trades, down in every year). Open shorts run to their normal exit. RESEARCH.md 12-31, question 108.
+
 Paper only: $500, 5 shorts of $100, no leverage (a 1x short is liquidated only at +100%, far past the stop).
 Funding is applied every hour from the live Hyperliquid rate (shorts earn it when positive).
 """
@@ -12,6 +15,7 @@ import json, os, time
 import short_pumps as SP
 
 CAPITAL, SLOTS, SIZE, STOP, TARGET, MAX_H, DROP = 500.0, 5, 100.0, 0.25, 0.50, 168, 0.15
+NEW = False   # 12-31: no new shorts, the rule loses on unseen years
 
 
 def candles(coin, hours=24 * 23):   # 14 days of history before a pump + 7 days to wait for the fade + slack
@@ -45,7 +49,7 @@ def run(state, hl):
             B['trades'].append(dict(coin=c, t_in=p['t'], t_out=now, entry=p['entry'], exit=exitp, pnl=round(pnl, 2), why=why))
             del B['positions'][c]; notes.append(f"[pump short] closed {c} ({why}): ${pnl:+.2f}")
     # new shorts: scan every non-major perp for a faded pump that triggers at the latest closed hour
-    if len(B['positions']) < SLOTS:
+    if NEW and len(B['positions']) < SLOTS:
         for name, m in sorted(byname.items(), key=lambda kv: -kv[1].get('vol24', 0)):
             if len(B['positions']) >= SLOTS or B['cash'] < SIZE: break
             if name in SP.MAJORS or name in B['positions'] or m.get('vol24', 0) < 2e5: continue
@@ -76,7 +80,7 @@ def lines(state):
     if not B: return ['Not started yet.']
     tr = B['trades']; won = [t for t in tr if t['pnl'] > 0]
     L = [f"**${value(B):,.2f}** from ${CAPITAL:,.0f} (paper). Rule: after a +50% pump in 72h, short at 1x once it closes 15% below its top; "
-         f"stop +25%, target -50%, 7 days max (short_pumps.py: 99 trades, 68% won, +5.3%/trade, worst -29%).",
+         f"stop +25%, target -50%, 7 days max. No new shorts since 12-31: on 2021 to 2026-04 the rule lost 4.5 to 5.5% a trade.",
          f"Closed {len(tr)}" + (f", won {len(won)}, P&L ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + f"; banked ${B['banked']:,.2f}.", '']
     if B['positions']:
         L += ['| Short | Since | Entry | Now | P&L | Funding |', '|---|---|---|---|---|---|']

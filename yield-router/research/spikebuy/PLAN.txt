@@ -1,0 +1,11 @@
+QUESTION 109 (written 2026-12-31 14:17 UTC): does BUYING the first 15% dip after a +50% spike pay?
+Where it comes from: question 108. The short of exactly this moment lost 4.5% a trade on 3,142 trades of 2021 to 2026-04, in every year. So those years are SEEN and prove nothing for the buy.
+The rule is the mirror of the old one, nothing is tuned: hourly close at least 50% above the 72-hour low, biggest run in 14 days; buy at the next hour's open once an hourly close is 15% under the highest high since; sell at +25% (limit), at -50% (stop, or the hour's open if lower, less 0.5%), after 7 days otherwise. 0.145% a side.
+Step 1, perps, seen years (a filter, not a proof): the buy with real funding, and the same less an equal amount of Bitcoin sold over the same hours. Bitcoin-hedged result under +1.0% a trade or t (by week) under 2: STOP.
+Step 2, fresh sample, read once: every Binance USDT SPOT coin that never had a perp (dead ones included; no stablecoins, currencies, leveraged tokens, wrapped coins), 2020-09 to 2026-11, at least $0.5M traded in the 24 hours before.
+  Pass: over +1.0% a trade after costs with t above 2, also above zero with the Bitcoin hedge, at least 5 of 6 calendar years with 20 or more trades up, still above zero without the best 1% of the trades.
+Step 3 only if passed: live as a $1,000 paper book on Hyperliquid perps, small equal bets. Memes stay out (owner's rule: meme buys only with a trend link).
+STEP 1 READ (2026-12-31 14:17 UTC): perps, seen years: +3.62% a trade, t 2.8; less Bitcoin +2.94%, t 1.9. The mark was t 2, so by the plan above this is a STOP.
+DEPARTURE FROM THE PLAN, written before a single result of the fresh sample was seen: step 2 is read all the same. Reason: step 1 was a filter on seen years, not the proof; the fresh coins are untouched and judge the idea on their own. In return their mark goes up:
+  t above 2.5 (not 2) on the plain result AND t above 1.5 less Bitcoin; everything else as written. If it fails, the idea is closed for good, with no second version. The missed filter is reported together with the result.
+Volume floor on spot $0.5M as planned; the result at 0.5% cost a side is shown too (thin coins right after a 15% fall), it must stay above zero.

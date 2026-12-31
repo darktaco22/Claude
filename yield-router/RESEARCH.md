@@ -8428,3 +8428,15 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 2021-24, return per risk / $ a day per $1,000 / worst drop: 30 coins 0.77 / +0.45 / 19%; 60 coins 0.64 / +0.38 / 23%; 100 coins 0.78 / +0.45 / 24%; with 3% at most per coin 0.64 and 0.79.
 - Mark was 0.15 per risk better than 30 coins; the best was 0.02 better: stop, 2025-26 not read. Coins trend together, so more of them are not more independent bets.
 - Side result: a fourth separate calculation, on newly loaded data, puts the trend rule at +$0.45 a day per $1,000 for 2021-24 (by year +1.31, +0.29, +0.34, -0.15). Three quarters of the money came in 2021.
+
+## 12-31 does the live 'pump shorts' rule hold on years and coins it was not chosen on? 14:20 (14:20 written; question 108, by me): no, switched off
+- 682 Binance perps, dead ones included, hourly candles, real funding, 0.145% a side; code compared with the live functions first (12 of 12 series identical). Rule: short when a coin that spiked closes 15% under its top, stop +25%, target -50%, 7 days.
+- Unseen 2021-01 to 2026-04: spike over 50%: 3,142 trades, -4.48% each, t -3.4, won 43%, down in every year (-2.8 to -6.4%). Spike over 100% (what ran live): 963 trades, -5.46%, t -1.9, half stopped out. In the months it was picked on: -1.7% and -2.3% on all coins, so the +5.3% of the first test came from the coins and days it looked at.
+- Why: in the week after, such a coin rises 3% on average (typical coin -2%) and its middle high is +21%, so the 25% stop is hit in 42 to 51% of the trades; funding takes another 0.4 to 0.8%.
+- Applied: no new shorts (CHANGELOG 14:20). Live so far: 4 closed, 1 won, -$66; one open in profit.
+- Lesson: a rule found on one year of today's listed coins needs the full list before it gets a book. Hourly candles of all perps are now loadable in ten minutes (research/pumps/get.py).
+
+## 12-31 and buying those spikes instead? 14:20 (14:20 written; question 109, by me): no, closed for good
+- The exact mirror (buy the first 15% dip after a +50% spike, +25% / -50% / 7 days). Perps, years already seen: +3.62% a trade (t 2.8), less Bitcoin +2.94% (t 1.9; my filter asked for 2, so the plan said stop).
+- I departed from the plan openly and read the fresh sample all the same, with a higher mark written down first (t 2.5): 237 spot coins that never had a perp, 956 trades: -0.94% each (t -0.8), less Bitcoin -2.10% (t -1.9), up only in 2021; -1.65% at 0.5% cost a side. Fails on every count.
+- Lesson: the filter was right. The gain on perps is that of coins good enough to get a perp (and of 2021 and 2025); the same moment in weaker coins loses. No second version.
