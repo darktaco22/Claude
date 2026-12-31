@@ -162,3 +162,7 @@
 {"book": "auto pairs, random twin", "pair": "SPCX/AVGO", "side": 1, "opened": 1798645500, "hours": 9.5, "bp": 199.6}
 {"book": "auto pairs, no loners", "pair": "SPCX/AVGO", "side": 1, "opened": 1798645500, "hours": 9.5, "bp": 199.6}
 {"book": "auto pairs, calm bigger", "pair": "SPCX/AVGO", "side": 1, "opened": 1798645500, "hours": 9.5, "bp": 199.6}
+{"book": "auto pairs, random twin", "pair": "SPCX/ORCL", "side": 1, "opened": 1798641900, "hours": 10.75, "bp": 61.0}
+{"book": "auto pairs, random twin", "pair": "SKHX/MRVL", "side": 1, "opened": 1798650900, "hours": 8.25, "bp": 67.6}
+{"book": "asia pairs", "pair": "KIOXIA/SNDK", "side": -1, "opened": 1798603200, "hours": 22.0, "bp": -135.5}
+{"book": "asia pairs", "pair": "UNITREE/TSLA", "side": 1, "opened": 1798509600, "hours": 48.0, "bp": -237.4}

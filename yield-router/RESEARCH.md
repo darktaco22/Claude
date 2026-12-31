@@ -8334,3 +8334,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Long-term $980.69 (01:00). Operator's SOL short still open (+$10). SOL allocator +$7.71 on the day.
 - Seven reviews due today written in CHANGELOG.md: five bug fixes / groups kept, chip and cloud pairs too short to judge (next look 01-11).
 - Tracker: last 40 runs all successful. Audit: only the missing coin feed.
+
+## 12-31 check 02:03 (02:03 written; question 95, by me): is the profit of 'temperature markets, all prices' skill or luck so far?
+- All 48 settled steps of the first day (every signal, 31 events): 22 won, 20.5 expected at the prices paid. So the bets won about as often as their price says.
+- Cost $213.23, back $360.58 = +69%, t 1.3 over events. By price paid: 5-20c 4 of 10 won (1.0 expected), +409%; 20-50c 3 of 18, -36%; 50-80c 10 of 14, +9%; 80-95c 5 of 6, -4%.
+- Without the ten cheap steps: 38 steps, -15%. The whole profit is four long shots of one day. 12-31's 62 open steps stand 9% under their cost now.
+- Fills read again: a bid counts only when another trader really sells at our price or lower, up to that size, one tick over the best bid; joined bids only on a lower price. Fair.
+- Conclusion: no money moves toward this book. Judgement as planned on 02-27 (60 days, at least +1.0% a trade, t above 3).
