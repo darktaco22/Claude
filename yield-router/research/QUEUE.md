@@ -1,4 +1,4 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 107. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 108. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 75 (research/traders): step 1 done 10:07 on 12-31 (gate passed, kept months weak); step 2, copying the slow good accounts an hour later: fills of 292 accounts loading (fills.py, exit 3 = run again; about 8 h in all from 10:07), then copy.py check, design, final.
@@ -10,4 +10,4 @@
 - Refit of the 'all prices' correction on complete data. A look at the Ken French library for a second stock rule that is independent of momentum.
 
 ## Closed since 12-29 (see RESEARCH.md)
-56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread), 106 (young against old coins: -0.30 on kept years): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.
+56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread), 106 (young against old coins: -0.30 on kept years), 107 (trend rule on 60 or 100 coins: same as 30): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.

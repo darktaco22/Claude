@@ -1,0 +1,8 @@
+QUESTION 107 (written 2026-12-31 13:04 UTC, before any result): does the trend rule earn more when it follows more coins?
+Known before (12-28, 12-29): the live rule on the 30 most traded coins of each moment, dead coins in: +$0.72 a day in 2020-24, +$0.44 in 2025-26. Wider lists were not reported. Reason to expect a gain: more independent bets at the same risk. Reason against: small coins cost more, move together, and get squeezed.
+Data: research/young (702 Binance perps with dead ones, daily, real funding), same cleaning. Rule exactly as trend_book.decide (votes of 21/28/35/42 days, 1 / swing, 20% yearly swing, at most 1.5x, average of the last 7 answers).
+Lists: each day the N coins with the largest volume of the 30 days before it, at least 60 days of prices. N = 30 (as now), 60, 100. Also 60 and 100 with at most 3% of the book per coin. 5 variants.
+Costs per dollar traded: 0.095% for the 30 largest, 0.145% for places 31 to 100. Decided on the close of day d, held from the close of day d+1 on. Orders under $10 are not modelled (they matter more with 100 coins: say so).
+Design 2021-01 to 2024-12: a wider list is picked only if its return per risk is at least 0.15 above N = 30. Else STOP.
+Kept 2025-01 to 2026-11, read once for the picked one and for N = 30: must beat it in return per risk and in $ a day, worst drop not over 1.2 times as deep, and the daily difference must have t above 1.
+Before live: only coins the owner allows (no memes in the long-term book), so the list must be redone with those left out.

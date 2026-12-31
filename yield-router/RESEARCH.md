@@ -8422,3 +8422,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept 2025-01 to 2026-11, read once: -0.30 per risk, -$0.18 a day, worst drop 48%. A day later the same. The short in MYX alone cost $222 of the $1,000, M $102, POWER $62, H $57; the best coin brought $39.
 - Not deployed. Lesson: young coins do sink, but a few are squeezed up several hundred percent within days, and at 10% of a side one of them eats a year. The other five variants were not read on the kept years.
 - Data lessons for the Binance archive: ended markets go on for months with frozen prices (volume 0); 26-28 February 2022 is missing for many coins; LIT, ANT, NU and MDT were given to another coin or stock later; about 170 stock, metal and index markets since 2025-11 sit among the coins (quiet weekends give them away). Loader and rules in research/young.
+
+## 12-31 does the coin trend rule earn more with more coins? 13:04 (13:04 written; question 107, by me): no, 30 are enough
+- Live rule unchanged, on the N most traded Binance perps of each moment, dead coins in (702 coins, own loader), costs 0.095% for the 30 largest and 0.145% for the rest, real funding. Plan first, 5 variants.
+- Design 2021-24, return per risk / $ a day per $1,000 / worst drop: 30 coins 0.77 / +0.45 / 19%; 60 coins 0.64 / +0.38 / 23%; 100 coins 0.78 / +0.45 / 24%; with 3% at most per coin 0.64 and 0.79.
+- Mark was 0.15 per risk better than 30 coins; the best was 0.02 better: stop, 2025-26 not read. Coins trend together, so more of them are not more independent bets.
+- Side result: a fourth separate calculation, on newly loaded data, puts the trend rule at +$0.45 a day per $1,000 for 2021-24 (by year +1.31, +0.29, +0.34, -0.15). Three quarters of the money came in 2021.
