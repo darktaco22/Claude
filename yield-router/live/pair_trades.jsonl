@@ -201,3 +201,38 @@
 {"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798696800, "hours": 7.25, "bp": 89.7}
 {"book": "auto pairs, random twin", "pair": "SP500/AMZN", "side": -1, "opened": 1798705800, "hours": 4.75, "bp": 26.1}
 {"book": "cloud pairs", "pair": "CRWV/IREN", "side": -1, "opened": 1798642800, "hours": 23.0, "bp": -64.0}
+{"book": "auto pairs", "pair": "SKHY/NBIS", "side": -1, "opened": 1798641000, "hours": 24.0, "bp": -99.1}
+{"book": "auto pairs", "pair": "IREN/TSM", "side": 1, "opened": 1798641900, "hours": 23.75, "bp": -354.7}
+{"book": "auto pairs", "pair": "SP500/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 12.7}
+{"book": "auto pairs", "pair": "XYZ100/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 5.5}
+{"book": "auto pairs", "pair": "IREN/CBRS", "side": 1, "opened": 1798650900, "hours": 21.25, "bp": 154.6}
+{"book": "auto pairs", "pair": "GOOGL/INTC", "side": -1, "opened": 1798653600, "hours": 20.5, "bp": 6.8}
+{"book": "auto pairs", "pair": "INTC/TSM", "side": 1, "opened": 1798679700, "hours": 13.25, "bp": 33.9}
+{"book": "auto pairs", "pair": "TSM/MRVL", "side": -1, "opened": 1798687800, "hours": 11.0, "bp": 78.2}
+{"book": "auto pairs", "pair": "META/INTC", "side": -1, "opened": 1798722000, "hours": 1.5, "bp": 81.3}
+{"book": "auto pairs, random twin", "pair": "IREN/TSM", "side": 1, "opened": 1798641900, "hours": 23.75, "bp": -354.7}
+{"book": "auto pairs, random twin", "pair": "SMSN/IREN", "side": -1, "opened": 1798643700, "hours": 23.25, "bp": -248.5}
+{"book": "auto pairs, random twin", "pair": "SMSN/NBIS", "side": -1, "opened": 1798644600, "hours": 23.0, "bp": -94.2}
+{"book": "auto pairs, random twin", "pair": "TSM/ORCL", "side": -1, "opened": 1798680600, "hours": 13.0, "bp": 34.3}
+{"book": "auto pairs, random twin", "pair": "SNXX/CBRS", "side": 1, "opened": 1798723800, "hours": 1.0, "bp": 345.9}
+{"book": "auto pairs, no loners", "pair": "SP500/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 12.7}
+{"book": "auto pairs, no loners", "pair": "XYZ100/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 5.5}
+{"book": "auto pairs, no loners", "pair": "GOOGL/INTC", "side": -1, "opened": 1798653600, "hours": 20.5, "bp": 6.8}
+{"book": "auto pairs, no loners", "pair": "INTC/TSM", "side": 1, "opened": 1798679700, "hours": 13.25, "bp": 33.9}
+{"book": "auto pairs, no loners", "pair": "TSM/MRVL", "side": -1, "opened": 1798687800, "hours": 11.0, "bp": 78.2}
+{"book": "auto pairs, no loners", "pair": "META/INTC", "side": -1, "opened": 1798722000, "hours": 1.5, "bp": 81.3}
+{"book": "auto pairs, calm bigger", "pair": "SKHY/NBIS", "side": -1, "opened": 1798641000, "hours": 24.0, "bp": -99.1}
+{"book": "auto pairs, calm bigger", "pair": "IREN/TSM", "side": 1, "opened": 1798641900, "hours": 23.75, "bp": -354.7}
+{"book": "auto pairs, calm bigger", "pair": "SP500/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 12.7}
+{"book": "auto pairs, calm bigger", "pair": "XYZ100/INTC", "side": -1, "opened": 1798645500, "hours": 22.75, "bp": 5.5}
+{"book": "auto pairs, calm bigger", "pair": "IREN/CBRS", "side": 1, "opened": 1798650900, "hours": 21.25, "bp": 154.6}
+{"book": "auto pairs, calm bigger", "pair": "GOOGL/INTC", "side": -1, "opened": 1798653600, "hours": 20.5, "bp": 6.8}
+{"book": "auto pairs, calm bigger", "pair": "INTC/TSM", "side": 1, "opened": 1798679700, "hours": 13.25, "bp": 33.9}
+{"book": "auto pairs, calm bigger", "pair": "TSM/MRVL", "side": -1, "opened": 1798687800, "hours": 11.0, "bp": 78.2}
+{"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": -1, "opened": 1798722000, "hours": 1.5, "bp": 81.3}
+{"book": "auto pairs", "pair": "NBIS/AVGO", "side": -1, "opened": 1798727400, "hours": 0.25, "bp": 183.7}
+{"book": "auto pairs", "pair": "MU/NBIS", "side": 1, "opened": 1798727400, "hours": 0.25, "bp": 143.5}
+{"book": "auto pairs", "pair": "NBIS/AMD", "side": -1, "opened": 1798727400, "hours": 0.25, "bp": 131.1}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": -1, "opened": 1798727400, "hours": 0.25, "bp": 183.7}
+{"book": "auto pairs, calm bigger", "pair": "MU/NBIS", "side": 1, "opened": 1798727400, "hours": 0.25, "bp": 143.5}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": -1, "opened": 1798727400, "hours": 0.25, "bp": 131.1}
