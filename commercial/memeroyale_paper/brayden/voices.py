@@ -1,6 +1,7 @@
 """/root/qtts/bin/python voices.py refs [WHO,..] : one invented voice for everybody new -> /root/rej/ref/<WHO>_<k>.wav (the memes, Cook, Ternus, Toly and the bro have theirs from rejected/refs.py).
 /root/qtts/bin/python voices.py say TAKES [ids] : every line of the episode in its character's own voice -> /root/bray/vq/<id>_<take>.wav (skips what exists). Exit 3 = out of time, run again.
-python3 voices.py sundar : Sundar, the voice the user picked (rejected/sundar.py).   python3 voices.py diane"""
+python3 voices.py sundar : Sundar, the voice the user picked (rejected/sundar.py). Since 2026-12-31 that is only the pronunciation guide: /root/qtts/bin/python respeak.py 5,6,7 lets the cloning
+model say every line again after hearing it (natural melody, same accent), sundar_pick.py takes the best -> <id>_2.wav.   python3 voices.py diane"""
 import json
 import os
 import sys

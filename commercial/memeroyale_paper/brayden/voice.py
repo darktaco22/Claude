@@ -124,7 +124,7 @@ pick.LAST = {i: f',volume={g}dB,alimiter=limit=.95:attack=1:release=60:level=0' 
 pick.FAST = {w: 1.02 for w in ('PEPE', 'CHILL', 'APU', 'BONK', 'BONKTV')}      # faster tape makes people sound like machines: hardly any
 pick.FX['NURSETEL'] = 'highpass=f=420,lowpass=f=3300,equalizer=f=1500:t=q:w=1:g=4'
 pick.FXL = {}
-pick.FX['SUNDAR'] = 'highpass=f=70'                              # no echo: 11 and 23 ms copies of a voice are what a robot sounds like
+pick.FX['SUNDAR'] = 'highpass=f=70,equalizer=f=3200:t=q:w=1:g=2,treble=g=7:f=5200:w=.7'       # no echo: 11 and 23 ms copies of a voice are what a robot sounds like. The treble gives back what his old recordings had lost (he was 10 dB duller than the rest)
 pick.FX['APU'] = 'highpass=f=130,equalizer=f=3500:t=q:w=1:g=1'
 PLAIN = 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=1'
 
