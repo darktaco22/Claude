@@ -2,6 +2,7 @@
 from show import *
 from ward import GX, BX, UP, DOWN, patient, room
 IN, CARD, ROBE, SUN, SLI, LOOK, WALL, WARD, BACK, E = (BZ[k] for k in ('inside', 'card', 'robes', 'sundar', 'slide', 'look', 'wall', 'ward', 'back', 'end'))
+SLI += .55                                                        # let the "No." sit
 Y = -1.80
 C = CAST['CHILL'] = Puppet('CHILL', -4.4, Y, k=.80, emo='blank')
 P = CAST['PEPE'] = Puppet('PEPE', -2.3, Y, k=.80, emo='sus')

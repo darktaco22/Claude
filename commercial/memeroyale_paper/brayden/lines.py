@@ -163,7 +163,7 @@ SCENES[5] = [
      ('u11', 'SUNDAR', "Mister Apu! How to delete search history.", 0.3),
      ('u12', 'APU', "Did it work?", 0.35),
      ('u12b', 'SUNDAR', "No.", 0.45),
-     ('*', 0.5, 'slide'),
+     ('*', 1.05, 'slide'),
      ('u13', 'GUY', "Wheeee!", 0.0),
      ('u13b', 'SUNDAR', "Mister Kevin! How to quit Google, without Google finding out.", 0.55),
      ('u14', 'GUY', "Oh, no. Oh, God, no!", 0.7),
