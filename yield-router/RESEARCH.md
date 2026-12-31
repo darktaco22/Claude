@@ -8360,3 +8360,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - websocket-client is back (requirements.txt): the live coin feed was down since the machine change on 12-29 21:34, so for about 31 hours the trader saw new coins only through its other sources. First minutes: 154 new coins, 1 graduation.
 - Brief, queue, plans and scripts now live in the repo (research/), downloads stay in the scratchpad.
 - Question 75 (Hyperliquid accounts) and 78 (price gaps between regions) started from zero; plans written before any result was seen.
+
+## 12-31 audit 04:48 (04:48 written): clean
+- audit.py: no issues; no errors in the last 300 events; tracker runs every 75 minutes, all successful; coin feed alive (394 new coins and 15 graduations in 30 minutes).
+- Reviewed the four code changes of the last 24 h (hedge results in second runs, allocator, playbook, New Year pause, feed check): no fault found. Nothing changed.
