@@ -1,12 +1,13 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 104. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 105. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
-- 75 (research/traders): do Hyperliquid accounts with a good record keep earning, and can slow ones be copied an hour later? Restarted 04:29 on 12-31, download of 3,300 accounts, about 10 hours.
+- 75 (research/traders): step 1 done 10:07 on 12-31 (gate passed, kept months weak); step 2, copying the slow good accounts an hour later: fills of 292 accounts loading (fills.py, exit 3 = run again), then write copy.py by PLAN.txt.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).
 - 76 Only if 75 finds skill: is it more than the trend rule, and does the good accounts' agreement help as a size switch?
 - 79 Flows into the US spot BTC / ETH funds (known the evening before) as a signal; needs a free, allowed source with publication dates.
+- 104 The worst fifth of accounts loses about 11% a month in every period: is anything left after their fees and leverage if one takes the other side of their positions an hour later? Same data and code as 75, after it.
 - Refit of the 'all prices' correction on complete data. A look at the Ken French library for a second stock rule that is independent of momentum.
 
 ## Closed since 12-29 (see RESEARCH.md)

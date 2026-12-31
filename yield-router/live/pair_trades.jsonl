@@ -186,3 +186,4 @@
 {"book": "auto pairs", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
 {"book": "auto pairs, no loners", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
+{"book": "auto pairs, random twin", "pair": "MRVL/ORCL", "side": 1, "opened": 1798702200, "hours": 2.5, "bp": 82.5}

@@ -8403,3 +8403,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Checked the cluster of this morning: Justice for Zolo +4,548%, Zolo The Cat +1,673%, Justice For Candy +398%, about 20 copies in an hour, no news story found. 'Justice for ...' coins ran 37 times since 12-02 (18 coins, all missed), but under the group rule (3 runners in 24 h) 0 of the 37 would have had the topic in time. No group.
 - Entry rules by coin size: all four applied rules still qualify. For mid and small coins another rule is now ahead by 0.4 and 0.9 points a signal (240 and 866 signals), too little to switch.
 - No code changed.
+
+## 12-31 do good Hyperliquid accounts keep earning? 10:07 (10:07 written; question 75, step 1, by me): a little in 2025, hardly since June 2026; bad ones reliably keep losing
+- 1,993 accounts drawn at random by volume only (the plan said 2,000; the download reached its time limit seven short), ranked at each month start by their record before it; vaults left out. The evaluation was first run on made-up accounts (no skill: t 0.2; planted skill: found).
+- Next month's result on the account value, 2025-01 to 2026-05 / 2026-06 to 12 (read once): best 1% +22.5 / +5.7%, best 5% +7.0 / +0.9%, middle -3.4 / -1.3%, worst 20% -11.9 / -10.6%.
+  Best 5% against the middle: +10.4% (t 2.5, gate passed) / +2.2% (t 1.0). Four of the 17 design months (+22 to +37%) make the result; most middle accounts hardly trade.
+- By the plan the copy test may run: rule fixed before any trade was seen (research/traders/PLAN.txt), fills of 292 candidate accounts loading now, about 3 hours. Expectation is low.
+- Limit: the ranking list is of today, so accounts that never traded enough to be on it are missing.

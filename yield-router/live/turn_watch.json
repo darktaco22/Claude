@@ -1,36 +1,36 @@
 {
- "t": 1798709951,
+ "t": 1798710885,
  "market": {
   "BTC": {
-   "px": 50848.0,
-   "prev": 48681.0,
+   "px": 50935.0,
+   "prev": 48653.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1967,
+   "vs_support": 0.1988,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1632.4,
-   "prev": 1575.1,
+   "px": 1636.38,
+   "prev": 1573.0,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.455,
-   "prev": 60.412,
-   "funding": 6.19,
+   "px": 60.617,
+   "prev": 60.22,
+   "funding": 5.28,
    "support": 52.214,
-   "vs_support": 0.1578,
+   "vs_support": 0.1609,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.031
+  "mvrv": 1.033
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.031 (BTC $50,848 vs realized $49,303)"
+   "MVRV 1.033 (BTC $50,935 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +6.2%/yr"
+   "SOL funding +5.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.45 vs support $52.21 (+15.8%)"
+   "SOL $60.62 vs support $52.21 (+16.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,848.00 vs support $42,489.00 (+19.7%)"
+   "BTC $50,935.00 vs support $42,489.00 (+19.9%)"
   ]
  },
  "news": {
@@ -72,20 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798414963,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798415901,
    "mvrv": 0.996,
@@ -4820,6 +4806,21 @@
    "sol": 60.455,
    "fund_btc": 10.95,
    "fund_sol": 6.19,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798710885,
+   "mvrv": 1.033,
+   "btc": 50935.0,
+   "sol": 60.617,
+   "fund_btc": 10.95,
+   "fund_sol": 5.28,
    "fng": 19,
    "on": [],
    "news": {
