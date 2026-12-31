@@ -8355,3 +8355,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Same data as question 96. Four windows with marks written before: pause at t < -3, or 1.5x size where better than other days with t > 3, in 1964-2004; kept years only if passed.
 - Best minus worst tenth a day (other days +0.08%): first 3 days of April, July and October +0.25% (t 4.5, so no reason to pause), first 3 days of other months +0.06%, last 3 days of a quarter +0.12% (difference t 0.6), December +0.14% (difference t 1.8, mark 3).
 - Nothing passes; kept years not read. No change.
+
+## 12-31 workspace rebuilt, both lost tests restarted 04:29 (04:29 written; owner said yes at about 04:16)
+- websocket-client is back (requirements.txt): the live coin feed was down since the machine change on 12-29 21:34, so for about 31 hours the trader saw new coins only through its other sources. First minutes: 154 new coins, 1 graduation.
+- Brief, queue, plans and scripts now live in the repo (research/), downloads stay in the scratchpad.
+- Question 75 (Hyperliquid accounts) and 78 (price gaps between regions) started from zero; plans written before any result was seen.

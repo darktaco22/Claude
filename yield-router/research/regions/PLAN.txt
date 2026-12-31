@@ -1,0 +1,14 @@
+QUESTION 78, PLAN (written 2026-12-31 04:19 UTC, before any return after a signal was computed; second start, the first run was lost on 12-29 before anything was read)
+Do price gaps and volume shares between regions (Americans on Coinbase, Koreans on Upbit) say where a coin goes next?
+DATA      Binance spot and perp hourly candles + funding (public archive, delisted coins included), Coinbase USD and Upbit KRW hourly candles, Coinbase USDT-USD, KRW per dollar from FRED (value of two days before).
+COINS     Binance USDT perps whose coin has a Coinbase USD or Upbit KRW market. At each month start the 50 with the largest perp volume of the 30 days BEFORE it, listed on that regional exchange for 30 days or more.
+          Same ticker, different coin: left out when the usual gap is over 10%. Upbit no longer serves delisted markets: count how many of the coins are missing.
+SIGNALS   at 00:00 UTC from the 24 hours before; traded at the 01:00 price (one hour later); gaps cut at their own 99th percentile known so far.
+          Gap = log(regional price / Binance spot price), average of 24 hourly closes, minus the median gap of all coins that day; z against its own 30 days before.
+          1-2 American gap z, held 1 / 5 days.   3-4 Korean gap z, held 1 / 5 days.   5-6 Korean volume share, log against its own 30-day mean, held 1 / 5 days.
+          These six across coins: best fifth against worst fifth, sized by inverse 30-day swing, both sides equal.
+          7-8 BTC and ETH: American premium (corrected with USDT-USD) z, position = z cut at -1 and 1, held 1 / 5 days.   9-10 the same with the Korean premium (won rate from FRED).
+SIZE      20% yearly swing from the last 60 days, at most 1.5x in total; 0.045% fee + 0.05% slippage on every dollar traded; real funding.
+DESIGN    first usable date (about 2021-06) to 2024-12. The sign of each variant is fixed there, so 20 tries in fact. One variant is picked: highest return per risk after costs, only if above 0.8 with t above 2. If none: STOP, the hold-out stays unread.
+HOLD-OUT  2025-01 to 2026-11, read once for that one variant. Pass: return per risk above 1.0, more than half of the months up, above 0.7 with one more hour of delay, not carried by three coins or two months,
+          link with the trend rule and the five-part mix under 0.3, at least +$0.35 a day per $1,000.

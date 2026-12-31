@@ -1,22 +1,22 @@
 {
- "t": 1798690106,
+ "t": 1798691026,
  "market": {
   "BTC": {
-   "px": 51265.0,
-   "prev": 47876.0,
+   "px": 51281.0,
+   "prev": 47995.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.2065,
+   "vs_support": 0.2069,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1646.9,
-   "prev": 1538.9,
+   "px": 1647.28,
+   "prev": 1541.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 61.297,
-   "prev": 59.037,
+   "px": 61.301,
+   "prev": 59.101,
    "funding": 10.95,
    "support": 52.214,
    "vs_support": 0.174,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.040 (BTC $51,265 vs realized $49,303)"
+   "MVRV 1.040 (BTC $51,281 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -50,7 +50,7 @@
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,265.00 vs support $42,489.00 (+20.6%)"
+   "BTC $51,281.00 vs support $42,489.00 (+20.7%)"
   ]
  },
  "news": {
@@ -66,26 +66,13 @@
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
-   "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
    "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market",
+   "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
    "google news: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798395091,
-   "mvrv": 1.015,
-   "btc": 50181.0,
-   "sol": 61.105,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 16,
-   "on": [],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798396061,
    "mvrv": 1.015,
@@ -4795,6 +4782,21 @@
    "mvrv": 1.04,
    "btc": 51265.0,
    "sol": 61.297,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 2,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798691026,
+   "mvrv": 1.04,
+   "btc": 51281.0,
+   "sol": 61.301,
    "fund_btc": 10.95,
    "fund_sol": 10.95,
    "fng": 19,

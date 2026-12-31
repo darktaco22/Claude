@@ -1,0 +1,15 @@
+QUESTION 75, PLAN (written 2026-12-31 04:19 UTC, before any account's profit was computed; second start, the first run was lost on 12-29 before anything was read)
+Do Hyperliquid accounts with a good record keep earning, and can the slow ones (holding a day or more) be copied one hour later after fees, slippage and funding?
+SAMPLE    3,300 of the 49,136 accounts on the public ranking, drawn at random inside six classes of all-time volume (seed fixed 12-29), never by profit. Vaults and their child accounts left out.
+          The list itself is of today. It keeps accounts that lost everything, but who is on it depends on volume up to today: say so in the result.
+HISTORY   'perpAllTime' profit history of each account. Value at a month start = the last point AT OR BEFORE it; a month counts only if that point is at most 16 days old. Ranking and result meet at the same point.
+RETURN    profit in the period / largest account value seen so far (records), profit / account value at the start (results), both cut at -100% and +100%.
+ELIGIBLE  at least 6 monthly returns and $10,000 at the month start.
+SCORE     mean monthly return / shrunken spread x n/(n+6); spread^2 = (n s^2 + 6 m^2)/(n+6), m = median spread of all eligible accounts at that date.
+GATE      next month's return, equal weight, top 5% against the middle fifth (40-60%), months 2025-01 to 2026-05 (design): t over months above 2, else STOP and write it up. Shown beside it: top 1%, top 20%, bottom 20%.
+          2026-06 to 2026-12 is read once, only if the gate is passed.
+SIDE LOOKS (count as variants, never replace the gate): score on the last 3 months only; score without accounts whose volume is over 20 x account value a day (uses today's volume, so only a robustness look).
+COPY TEST (only after the gate): slow accounts of the top group (median holding a day or more), every hour the average net position of the 20 to 50 chosen, traded one hour later at the candle price, 0.045% fee + 0.05% slippage a side, real funding,
+          20% yearly swing, at most 1.5x. Pass: hold-out return per risk above 1.0, most months up, above 0.7 at 4 hours delay, link with the trend rule under 0.5, at least +$0.50 a day per $1,000, not carried by three accounts.
+PRIVACY   Public addresses only: nobody is looked up, no names used, no address goes into the repo.
+READING   (added 2026-12-31 04:29 UTC, before any profit was computed) The draw is in random order, so any first part of it is itself a random sample. The gate is read ONCE, when at least 2,000 accounts are loaded.
