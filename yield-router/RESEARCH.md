@@ -8373,3 +8373,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept years 2025-01 to 2026-11, read once: -2.08 a year per risk, -$1.13 a day per $1,000, worst drop 57%, 30% of months up, the same with 1 and 4 hours more delay. By year: 0.82, 2.28, 2.75, -0.02, -2.63, -1.48. The pattern stopped in 2024 and then turned round.
   Turning the sign now would be choosing after seeing: about +$0.55 a day after costs, t about 1.4, no clean years left. Not used.
 - Limits: coins that Upbit has since delisted are missing; coins without a Binance spot market too. 23 tries in all. Nothing deployed.
+
+## 12-31 would the coin trend rule earn more with fewer small trades? 06:04 (06:04 written; question 99, by me): no, the live setting stays
+- The live rule, unchanged, on Binance perps 2021-01 to 2026-11 with real funding and costs, 19 of the 24 coins (SKY, AERO, GMX, MET, RUNE not in this data). Plan and code: research/trendcost.
+- Fees and slippage cost only about $0.05 a day per $1,000. Live setting (trades under $10 wait): +$0.30 a day 2021-24, +$0.81 in 2025-26 (1.54 per risk, worst drop 8.9%).
+- Waiting for bigger trades: under $20 to $80 earns -0.02 to +0.05 in the design and -0.08 to -0.43 since 2025: slower following costs more than it saves. Only trading to the edge of the band: worse still. Eight ways tried, mark missed, no change.

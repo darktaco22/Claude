@@ -1,0 +1,4 @@
+QUESTION 99, PLAN (written 2026-12-31 06:04 UTC before any number was computed): would the coin trend rule earn more if it skipped more of its small daily trades?
+Live rule: trend_book.decide / target, unchanged; daily step at 01:00 UTC; trades under $10 wait (book of $1,000). Data: Binance perp hourly prices and funding 2021-01 to 2026-11 (data of question 78), the coins of today's list that are in it.
+Costs 0.045% + 0.05% a side, real funding. Eight ways: wait below $0, $10 (live), $20, $30, $50, $80; and $30 / $50 with trading only to the edge of the band.
+Design 2021 to 2024, check 2025-01 to 2026-11. Changed only if the best way of the design beats the live one by $0.03 a day per $1,000 or more in BOTH periods with a worst drop no more than 2 points deeper. No new edge is claimed: this is only about costs.
