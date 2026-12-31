@@ -671,3 +671,9 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **Torch beside Blender: leave Blender's core free.** 4 threads on 4 cores with one Blender running took 180 s for four lines, 3 threads 25 s (every thread waits for the slowest one).
 - **Count the drawn parts before putting a long render together** and draw the longest scene first: one part with an error silently stopped 276 others, and it only showed an hour later. Put scenes together one at a time (each keeps gigabytes of pictures in memory).
 - **A cloned voice can start its line with the end of its reference sentence** (Grandma's takes all began with "It was a good horse."). Always compare what a speech recogniser hears with the script before using a take, and trim at the word times.
+- **Why generated voices sounded "AI" to the user, and the cure (Save Brayden, 2026-12-31).** (1) Pauses made by inserting zeros: dead air in mid-line is heard as a glitch. Make a hole longer or shorter only at a comma or full stop,
+  in its own quiet middle, with its own noise, at most 0.5 s (`clock.py flow`, checked by `pauses.py`). (2) ffmpeg `loudnorm` in one pass rides the gain by up to 10 dB inside a short line: measure, then apply ONE gain. (3) An `aecho` with
+  11-23 ms copies is a comb filter: hollow, robotic; put everybody in one faint diffuse room instead (`mix.py`). (4) A low-pass against engine hiss made one voice 10 dB duller than the others. (5) Sentence-by-sentence synthesis glued together.
+- **Keep an accent, lose the machine.** Let the cloning model hear the accented reading of the SAME line as its reference, then say it again (`respeak.py`); a general reference loses the accent on long lines. `accent.py` (how far Whisper's language
+  guess leans to Indian languages) ranks takes; American lines read 0.00.
+- **Memory:** crowd plates need 3.4 GB per Blender. Never beside a voice model; at most two of them at a time.
