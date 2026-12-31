@@ -11,6 +11,16 @@ def post(q):
             else: time.sleep(20)
         except Exception: time.sleep(20)
     return None
+def hold(x):
+    "median hours of the closed positions, and how many"
+    op, D = {}, []
+    for y in sorted(x, key=lambda y: (y['time'], y['tid'])):
+        a = float(y['startPosition']); b = a + (1 if y['side'] == 'B' else -1) * float(y['sz']); c = y['coin']
+        if abs(b) < 1e-9 * max(1, abs(a)) or a * b < 0:
+            if c in op: D.append((y['time'] - op.pop(c)) / 36e5)
+            if a * b < 0: op[c] = y['time']
+        elif abs(a) < 1e-12: op[c] = y['time']
+    D.sort(); return (D[len(D) // 2] if D else 1e9), len(D)
 keep = ('coin', 'px', 'sz', 'side', 'time', 'startPosition'); fast = 0
 for i, a in enumerate(U):
     f = W + 'f/' + str(i) + '.json'
@@ -21,6 +31,8 @@ for i, a in enumerate(U):
     span = (max(y['time'] for y in x) - min(y['time'] for y in x)) / 864e5 if x else 0; R = {}
     if len(x) >= 2000 and span < 20: json.dump({'a': a, 'fast': span, 'x': []}, open(f, 'w')); continue               # 100 fills a day or more: not a slow account
     for y in x: R[(y['tid'], y['time'])] = y
+    h, k = hold(x)
+    if len(x) >= 2000 and k >= 20 and h < 6: json.dump({'a': a, 'fast': span, 'x': []}, open(f, 'w')); continue               # 12-31 11:05: clearly fast, the rest of its history is not needed (of the first 32 accounts none of these was slow over its whole history)
     if len(x) >= 2000:
         s = F0; end = min(y['time'] for y in x)
         for _ in range(6):

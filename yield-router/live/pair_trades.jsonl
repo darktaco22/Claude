@@ -187,3 +187,12 @@
 {"book": "auto pairs, no loners", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
 {"book": "auto pairs, random twin", "pair": "MRVL/ORCL", "side": 1, "opened": 1798702200, "hours": 2.5, "bp": 82.5}
+{"book": "auto pairs", "pair": "NBIS/AMD", "side": 1, "opened": 1798641900, "hours": 19.5, "bp": 46.9}
+{"book": "auto pairs, no loners", "pair": "NBIS/AMD", "side": 1, "opened": 1798641900, "hours": 19.5, "bp": 46.9}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": 1, "opened": 1798641900, "hours": 19.5, "bp": 46.9}
+{"book": "chip pairs", "pair": "SKHY/DRAM", "side": -1, "opened": 1798642800, "hours": 20.0, "bp": -1.5}
+{"book": "chip pairs, double size", "pair": "SKHY/DRAM", "side": -1, "opened": 1798642800, "hours": 20.0, "bp": -1.5}
+{"book": "chip pairs, calm bigger", "pair": "SKHY/DRAM", "side": -1, "opened": 1798642800, "hours": 20.0, "bp": -1.5}
+{"book": "auto pairs", "pair": "SKHY/DRAM", "side": -1, "opened": 1798618500, "hours": 26.75, "bp": -42.1}
+{"book": "auto pairs, no loners", "pair": "SKHY/DRAM", "side": -1, "opened": 1798618500, "hours": 26.75, "bp": -42.1}
+{"book": "auto pairs, calm bigger", "pair": "SKHY/DRAM", "side": -1, "opened": 1798618500, "hours": 26.75, "bp": -42.1}

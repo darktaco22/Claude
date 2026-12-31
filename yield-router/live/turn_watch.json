@@ -1,36 +1,36 @@
 {
- "t": 1798710885,
+ "t": 1798714718,
  "market": {
   "BTC": {
-   "px": 50935.0,
-   "prev": 48653.0,
+   "px": 50904.0,
+   "prev": 48824.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1988,
+   "vs_support": 0.1981,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1636.38,
-   "prev": 1573.0,
+   "px": 1633.3,
+   "prev": 1579.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 60.617,
-   "prev": 60.22,
-   "funding": 5.28,
+   "px": 60.744,
+   "prev": 60.457,
+   "funding": -2.29,
    "support": 52.214,
-   "vs_support": 0.1609,
+   "vs_support": 0.1634,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.033
+  "mvrv": 1.032
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.033 (BTC $50,935 vs realized $49,303)"
+   "MVRV 1.032 (BTC $50,904 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +5.3%/yr"
+   "SOL funding -2.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.62 vs support $52.21 (+16.1%)"
+   "SOL $60.74 vs support $52.21 (+16.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,935.00 vs support $42,489.00 (+19.9%)"
+   "BTC $50,904.00 vs support $42,489.00 (+19.8%)"
   ]
  },
  "news": {
@@ -72,74 +72,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798415901,
-   "mvrv": 0.996,
-   "btc": 49240.0,
-   "sol": 59.72,
-   "fund_btc": 10.37,
-   "fund_sol": -16.11,
-   "fng": 16,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798416988,
-   "mvrv": 0.994,
-   "btc": 49146.0,
-   "sol": 59.613,
-   "fund_btc": 10.68,
-   "fund_sol": -19.42,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798417952,
-   "mvrv": 0.993,
-   "btc": 49098.0,
-   "sol": 59.586,
-   "fund_btc": 10.95,
-   "fund_sol": -15.48,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798418878,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 13,
-   "on": [],
-   "news": {
-    "Fed pivot": 1,
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798419804,
    "mvrv": 0.996,
@@ -4821,6 +4753,66 @@
    "sol": 60.617,
    "fund_btc": 10.95,
    "fund_sol": 5.28,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798711839,
+   "mvrv": 1.033,
+   "btc": 50931.0,
+   "sol": 60.72,
+   "fund_btc": 10.95,
+   "fund_sol": -0.85,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798712835,
+   "mvrv": 1.03,
+   "btc": 50796.0,
+   "sol": 60.612,
+   "fund_btc": 10.95,
+   "fund_sol": -2.66,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798713760,
+   "mvrv": 1.034,
+   "btc": 50991.0,
+   "sol": 60.86,
+   "fund_btc": 10.95,
+   "fund_sol": -2.55,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798714718,
+   "mvrv": 1.032,
+   "btc": 50904.0,
+   "sol": 60.744,
+   "fund_btc": 10.95,
+   "fund_sol": -2.29,
    "fng": 19,
    "on": [],
    "news": {

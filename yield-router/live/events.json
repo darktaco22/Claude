@@ -1,14 +1,14 @@
 {
- "t": 1798701525.6729226,
+ "t": 1798712786.8351033,
  "events": [
   {
-   "topic": "New Year's Rockin' Eve",
-   "event": "New Year's Rockin' Eve 2027 with record 55 performances",
-   "date": "2026-12-31"
+   "topic": "Rose Bowl Game",
+   "event": "2027 Rose Bowl Game played as scheduled on New Year's Day",
+   "date": "2027-01-01"
   },
   {
    "topic": "LiveOne investor livestream",
-   "event": "LiveOne livestream from LCD Soundsystem Aspen event",
+   "event": "LCD Soundsystem event livestream from Belly Up Aspen",
    "date": "2026-12-31"
   }
  ]
