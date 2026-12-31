@@ -1,0 +1,6 @@
+QUESTION 111 (written 2026-12-31 16:14 UTC, before any result): does the live coin trend rule hold on 2018 to mid 2020, years nobody looked at?
+All earlier tests began in 2020. The rule was chosen on 2020 to 2024. This is the main bet of the long-term account (1.5x the trend book on its reserve).
+Data: Binance spot, hourly turned into daily closes at 00:00 UTC, 2017-08 to 2020-08, 144 coins with dead ones (research/crash/get.py). Spot prices stand in for perps; funding of those years is unknown: shown without it, and with longs paying 10% a year on their size.
+Rule exactly as trend_book.decide (21/28/35/42 days, 1 / swing, 20% yearly swing, at most 1.5x, average of the last 7 answers), on the 30 most traded coins of the 30 days before (fewer exist until late 2018), at least 60 days old. 0.145% a side. Decided on the close of day d, held from the close of day d+1.
+Read once: 2018-01 to 2020-06 as a whole, by half year, long and short side apart. Bitcoin held for the same time beside it, at the same 20% swing.
+Consequence fixed now: above 0.5 per risk after costs: rule confirmed, nothing changes. Between 0 and 0.5: stays, and the 1.5x size goes back to 1.0x at its review on 01-04 unless the live result speaks for it. Below 0: the 1.5x size goes back to 1.0x today.

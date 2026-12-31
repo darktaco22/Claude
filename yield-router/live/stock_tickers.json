@@ -275,6 +275,10 @@
 "caterpillar",
 0
 ],
+"CAVA": [
+"cava",
+0
+],
 "CBRL": [
 "cracker barrel old country store",
 0
@@ -322,6 +326,10 @@
 "COKE": [
 "coca-cola consolidated",
 0
+],
+"COPR": [
+"idaho copper",
+1798733461
 ],
 "COST": [
 "costco wholesale",
@@ -605,6 +613,10 @@
 ],
 "ISRG": [
 "intuitive surgical",
+0
+],
+"JBLU": [
+"jetblue airways",
 0
 ],
 "JEPQ": [
@@ -1241,7 +1253,7 @@
 ],
 "WNW": [
 "meiwu technology company limited",
-1798149175
+1798733461
 ],
 "WRBY": [
 "warby parker",

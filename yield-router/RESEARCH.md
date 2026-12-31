@@ -8451,3 +8451,16 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Worst fifth, next month, 2025-01 to 2026-05 / 2026-06 to 12: result -12.0 / -10.8%, their fees about -11.6 / -10.7%, so before fees -0.4 / -0.1%. They turn their account over 10 times a day on average (typical account 3 times). Slow ones (under 3 times a day): -0.4 / -2.5% before fees.
 - The other side would have to pay our own costs on the same turnover: -28 / -26% a month, slow ones -3.1 / -0.8%. The mark was +3% a month left over: closed, their trades are not loaded.
 - What it says about us: steady losers do not pick worse, they trade more. For comparison the best fifth: +5.5 / +3.5% a month before fees, +1.2 / -0.2% after.
+
+## 12-31 does copying slow, good Hyperliquid accounts an hour later pay? 16:14 (16:14 written; question 75, step 2, by me): no, closed
+- Trades of the 292 candidates loaded; each month the slow ones (positions held a day or more) among the best 20% by their record before it, without those too long to load: 3 to 13 accounts a month in the design, up to 28 later. One rule, fixed before any trade was seen, first tried on made-up accounts.
+- Design 2025-01 to 2026-05: -0.56 per risk, -$0.41 a day per $1,000, worst drop 36%; before costs still -$0.14; four hours later -$0.28. So the months 2026-06 to 11 were not read, and question 76 (their agreement as a size switch) falls away.
+- Checked that it is no error: the rebuilt positions explain the accounts' own reported profits (link 0.98 for accounts whose trades are nearly all testable, 0.91 for all).
+- Why: from April 2025 to January 2026 they were 40 to 70% net long. Their good record was a rising market; when it ended, so did they. Not tested: their trades on stock markets (about 30% of the fills).
+
+## 12-31 does the coin trend rule hold on 2018 to mid 2020, years nobody had looked at? 16:15 (16:15 written; question 111, by me): yes, clearly
+- Live rule unchanged on the 30 most traded Binance spot coins of each moment (11 on average in 2018, 27 in 2019), dead ones in, 0.145% a side. Every earlier test began in 2020; plan and consequences written first, read once, no variants.
+- 2018-01 to 2020-06: 1.26 per risk (t 2.0), +$0.76 a day per $1,000, worst drop 16%, 63% of the months up, all five half years up (+0.27, +1.50, +0.32, +0.34, +1.36). With longs paying 10% a year the same. Bitcoin held at the same swing: 0.21, +$0.15, drop 38%.
+- Short side +$0.60, long side +$0.16: in the falling market of 2018 the money came from shorts, as intended.
+- Consequence as fixed: rule confirmed, size stays at 1.5x. Limit: few of these coins could really be shorted in 2018-19, and what shorts would have paid is unknown; it proves the pattern, not the exact dollars.
+- All evidence together, $ a day per $1,000 at 1x: 2018 to mid 2020 +0.76; 2021-24 +0.45 (30 coins, dead ones in); 2025-26 +0.44 to +0.65.
