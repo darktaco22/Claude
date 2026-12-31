@@ -55,7 +55,7 @@ Meme Royale anime test "Pepe vs Giga Chad" (28.5 s, cel-shaded, held drawings): 
 Meme Royale episode 1 "The Red Candle" (about 5 minute anime episode, third cut, 141 shots): how it works, render and re-render steps are in
 `commercial/memeroyale_ep1/HANDOFF.md`.
 
-Meme Royale cut-paper comedy "SAVE BRAYDEN": third version in the making since 2026-12-30 (real seats and paths, music everywhere, older Grandma, Tim texting, Solana without the cat in the box; notes at the end of the handoff); the first one (10:55) and the older "REJECTED" are dead: `commercial/memeroyale_paper/HANDOFF.md`.
+Meme Royale cut-paper comedy "SAVE BRAYDEN": third version finished 2026-12-31, 12:19, waiting for the user (real seats and paths, music everywhere, older Grandma, Tim texting, Solana without the cat in the box; notes at the end of the handoff); the first one (10:55) and the older "REJECTED" are dead: `commercial/memeroyale_paper/HANDOFF.md`.
 
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 
