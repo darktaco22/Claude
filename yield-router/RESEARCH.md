@@ -8482,3 +8482,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design: Bitcoin long from 19:00 and short from 1:00 UTC +$2.38 a day per $1,000 before costs (t 4.8), but -$1.42 after; every variant loses after costs. Not tested further.
 - The pattern itself did not last: the 24 hourly averages of the two periods have a link of 0.05 (Bitcoin) and -0.21 (ten coins). Only 21:00 to 23:00 is still up (Bitcoin about +0.06% a day against 0.19% costs).
 - Free use, one rule: the trend book's buys at 5:00 instead of 1:00 UTC: -$0.02 to -$0.003 a day on kept years. No change.
+
+## 12-31 the brakes on the trend rule, and what it really earned by year 19:05 (19:05 written; question 114, by me): brakes stay; my expectation of this afternoon was too high
+- Trend rule on the 30 most traded coins, 2018 to 2026-11, after costs: +$0.57 a day per $1,000, 0.99 per risk, worst drop 19%. So the brakes at 25% and 30% never acted in nine years: they cost nothing and stay as a safety net.
+- Earlier brakes sell the low: at 10% the profit falls from +0.57 to +0.34 and the worst drop grows to 29%, at 15% to +0.47 and 28%. After falls of 10% or more the next 90 days were better than after highs, in both halves (2018-22: +1.04 against +0.70; 2023-26: +0.59 against -0.25).
+- Bigger after a fall (1.5x while 10% under the high): 0.10 per risk better in 2018-22, the mark was 0.15; 0.17 better in 2023-26. Missed: not used.
+- By year, $ a day per $1,000: 2018 +0.89, 2019 +0.33, 2020 +1.35, 2021 +1.31, 2022 +0.29, 2023 +0.34, 2024 -0.15, 2025 +0.48, 2026 +0.29. Since 2022 only +0.25 (t 1.0). The live book's own 24 coins: +0.42 in 2023-26, flattered because the list was made in 2026.
+- CORRECTION to 16:16: '+$0.45 to +$0.76 a day' leaned on 2018-21. For today plan with +$0.25 to +$0.42 per $1,000, so +$0.13 to +$0.22 a day on the $525 of idle cash (lending pays $0.04), and +$0.4 to +$0.6 per $1,000 of reserve at 1.5x before the lent part. For the 1.5x review on 01-04.

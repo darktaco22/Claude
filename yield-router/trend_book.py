@@ -9,7 +9,7 @@ No memes (owner's long-term rule); no SOL or ZEC (the owner's own books hold tho
 Timing (trend bot 12-28): the book holds the average of the last 7 days' answers, so about 1/7 moves every day instead of everything
 on one weekday. Same return, worst drop -22% instead of -30% (2020-24) and -14% instead of -19% (2025-26), and no weekday luck.
 Honest expectation after funding and costs: about +15 to +22% a year ($0.45-0.60 a day per $1,000), drops of 20-30%, two flat
-years in seven. 20% is the most swing that kept every tested drop under 30%.
+years in seven (12-31, by year since 2018: +$0.86 a day per $1,000 to 2020, +1.31 in 2021, only +0.25 since 2022). 20% is the most swing that kept every tested drop under 30%.
 Trades under $10 wait (Hyperliquid's minimum order); a coin whose candles or price are missing keeps its position.
 Costs: 0.045% taker + 0.05% slippage per $ traded (0.15% under $5M a day); real hourly funding. Evidence: RESEARCH.md 12-23, 12-28. Paper only.
 """

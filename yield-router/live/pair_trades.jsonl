@@ -272,3 +272,5 @@
 {"book": "chip pairs", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}
 {"book": "chip pairs, double size", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}
 {"book": "chip pairs, calm bigger", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}
+{"book": "auto pairs", "pair": "CRCL/PLTR", "side": -1, "opened": 1798727400, "hours": 3.75, "bp": 225.6}
+{"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": -1, "opened": 1798727400, "hours": 3.75, "bp": 225.6}

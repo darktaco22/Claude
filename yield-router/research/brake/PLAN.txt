@@ -1,0 +1,8 @@
+QUESTION 114 (written 2026-12-31 19:04 UTC, before the numbers below were seen): what does the trend rule do after it has fallen, and are the brakes of the two main accounts in the right place?
+Live now: short-term account's idle cash, 1x: out for 90 days once the trend book is 25% under its high. Long-term account, 1.5x: down to 0.5x once it is 30% under.
+Series: trend rule after costs, 30 most traded coins, 2018-01 to 2020-08 spot (question 111), 2020-09 to 2026-11 perps with funding (question 107). Known: drops of 16% (2018-20) and 20 to 25% (2020-26), so the brakes hardly ever acted.
+Asked:
+  a) average return over the next 30 and 90 days when the rule stands 0-5%, 5-10%, 10-15%, 15% or more under its high; 2018-22 and 2023-26 apart; errors from blocks of 90 days.
+  b) brakes at 10, 15, 20 and 25% (out for 90 days, then a new high is counted) against none: $ a day, worst drop, per risk.
+  c) the opposite, one rule: 1.5x while 10% or more under the high, 1x otherwise, against a steady size with the same average.
+Consequences: the brakes are never loosened (safety stays). An earlier brake goes live only if it cuts the worst drop by a quarter or more in both periods and costs under a fifth of the profit. Rule c goes live only if it beats the steady size by 0.15 per risk in 2018-22 AND by 0.1 in 2023-26.
