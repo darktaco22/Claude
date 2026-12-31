@@ -1,0 +1,3 @@
+QUESTION 116 (written 2026-12-31 20:04 UTC, before the split was seen): the trend rule earned +$0.86 to +$1.31 a day per $1,000 until 2021 and +$0.25 since. Where did it go?
+Same rule and coins as question 107 (30 most traded perps of each moment, dead ones in, funding and costs). Split of the same daily result, no new variant: long / short side; the 10 biggest, the next 10, the last 10 by volume; price, funding, costs; how strongly the coins trended (average size of the 21 to 42 day move against what a random walk of the same swing gives); how alike they moved.
+Use: only to know what to expect. A rule change may follow only as its own question with its own plan, if one part lost in 2020-09 to 2021, 2022-24 AND 2025-26 (all three).

@@ -8489,3 +8489,13 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Bigger after a fall (1.5x while 10% under the high): 0.10 per risk better in 2018-22, the mark was 0.15; 0.17 better in 2023-26. Missed: not used.
 - By year, $ a day per $1,000: 2018 +0.89, 2019 +0.33, 2020 +1.35, 2021 +1.31, 2022 +0.29, 2023 +0.34, 2024 -0.15, 2025 +0.48, 2026 +0.29. Since 2022 only +0.25 (t 1.0). The live book's own 24 coins: +0.42 in 2023-26, flattered because the list was made in 2026.
 - CORRECTION to 16:16: '+$0.45 to +$0.76 a day' leaned on 2018-21. For today plan with +$0.25 to +$0.42 per $1,000, so +$0.13 to +$0.22 a day on the $525 of idle cash (lending pays $0.04), and +$0.4 to +$0.6 per $1,000 of reserve at 1.5x before the lent part. For the 1.5x review on 01-04.
+
+## 12-31 why has the trend rule earned so much less since 2022? 20:09 (20:09 written; question 116, by me): coins stopped trending upwards; no part to throw out
+- 30 most traded perps, $ a day per $1,000 after funding and costs, 2020-09 to 2021 / 2022-24 / 2025-26: all +1.19 / +0.16 / +0.40; long side +1.81 / -0.10 / -0.04; short side -0.62 / +0.26 / +0.44. For five years only the shorts earned.
+- Moves of 21 to 42 days, measured against each coin's own swing: 0.99 / 0.83 / 0.85, where pure chance gives 0.80. Nearly the whole profit is one thing: following a market that goes one way for months. Funding -0.14 / -0.02 / +0.12, costs -0.04 / -0.07 / -0.07: not the reason. Big and small coins alike.
+- No part lost in all three periods, so by the plan nothing changes: without longs the rule would have missed 2021, the best year.
+- Question 117 (three trends of equal risk) dropped: the slow trend on whole markets runs as its own book and in 'five parts' already (0.50 per risk since 2015, link under 0.1 with coins). Half of each for the short-term account's idle cash is on the table at the 01-11 review.
+
+## 12-31 are Polymarket's rewards for waiting orders worth it? 20:09 (20:09 written; question 118, step 0, by me): on paper far too good, recording started
+- 7,860 markets pay $89,633 a day in all for orders that wait near the price. From one snapshot of all books at 20:06: an order on both sides 1 cent from the middle would collect $4.85 a day per $1,000 in the middle one of 6,093 usable markets, over $200 in the 50 best. The mark was $3 for the ten best together.
+- Numbers like that mean the waiting itself costs a lot: news runs over the orders. Only real books and trades can tell. 80 markets frozen before any result (40 best, 40 calm ones drawn by seed), books once a minute, all trades, five days; rules for fills are in research/rewards/PLAN.txt. First look after three days, 01-03 about 20:30.
