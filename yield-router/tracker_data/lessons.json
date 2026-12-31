@@ -1,13 +1,13 @@
 {
- "updated": 1798726038,
+ "updated": 1798730407,
  "buckets": {
   "spike|story": {
-   "n": 47,
-   "avg": -0.0027,
-   "won": 0.28,
+   "n": 49,
+   "avg": -0.0034,
+   "won": 0.29,
    "pools": 12,
    "days": 18,
-   "usd": -150.81,
+   "usd": -167.66,
    "verdict": "avoid"
   },
   "fading|no story": {
@@ -29,30 +29,30 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 79,
-   "avg": 0.002,
-   "won": 0.53,
+   "n": 82,
+   "avg": 0.0019,
+   "won": 0.52,
    "pools": 14,
    "days": 26,
-   "usd": 124.72,
+   "usd": 116.18,
    "verdict": "learning"
   },
   "steady|no story": {
-   "n": 56,
-   "avg": -0.0017,
-   "won": 0.32,
+   "n": 57,
+   "avg": -0.0015,
+   "won": 0.33,
    "pools": 15,
    "days": 21,
-   "usd": -152.45,
+   "usd": -145.63,
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 65,
-   "avg": 0.001,
-   "won": 0.38,
+   "n": 67,
+   "avg": 0.0008,
+   "won": 0.39,
    "pools": 18,
    "days": 25,
-   "usd": 110.28,
+   "usd": 107.16,
    "verdict": "learning"
   }
  },
@@ -63,16 +63,16 @@
     "avg": -0.0052
    },
    "LP (unhedged)": {
-    "n": 30,
-    "avg": 0.0005
+    "n": 31,
+    "avg": 0.0009
    },
    "ready": true,
    "best": "LP (unhedged)"
   },
   "ANT": {
    "LP (unhedged)": {
-    "n": 107,
-    "avg": 0.0084
+    "n": 108,
+    "avg": 0.0079
    },
    "LP + SOL short": {
     "n": 3,
@@ -83,8 +83,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 46,
-    "avg": -0.0042
+    "n": 49,
+    "avg": -0.004
    },
    "LP + SOL short": {
     "n": 1,
@@ -123,8 +123,8 @@
   },
   "HYPE": {
    "LP (unhedged)": {
-    "n": 21,
-    "avg": 0.0001
+    "n": 22,
+    "avg": 0.0007
    },
    "LP + SOL short": {
     "n": 1,
@@ -135,8 +135,8 @@
   },
   "cbBTC": {
    "LP (unhedged)": {
-    "n": 11,
-    "avg": -0.0016
+    "n": 12,
+    "avg": -0.0039
    },
    "LP + SOL short": {
     "n": 2,
@@ -147,8 +147,8 @@
   },
   "MET": {
    "LP (unhedged)": {
-    "n": 7,
-    "avg": 0.0001
+    "n": 8,
+    "avg": 0.0009
    },
    "LP + SOL short": {
     "n": 5,
@@ -216,13 +216,13 @@
    "avg": -0.003
   },
   "2-8h": {
-   "n": 143,
-   "avg": -0.0025
+   "n": 145,
+   "avg": -0.0023
   },
   ">8h": {
-   "n": 219,
-   "avg": 0.0063
+   "n": 225,
+   "avg": 0.0058
   }
  },
- "decisions": 444
+ "decisions": 452
 }
