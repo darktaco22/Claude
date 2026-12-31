@@ -151,3 +151,10 @@
 {"book": "asia pairs", "pair": "SKHX/SNDK", "side": 1, "opened": 1798574400, "hours": 27.0, "bp": -104.7}
 {"book": "auto pairs, random twin", "pair": "SKHX/CRCL", "side": -1, "opened": 1798643700, "hours": 8.0, "bp": 123.8}
 {"book": "auto pairs, random twin", "pair": "CRCL/AMD", "side": 1, "opened": 1798641900, "hours": 9.0, "bp": 75.7}
+{"book": "auto pairs", "pair": "SPCX/INTC", "side": 1, "opened": 1798645500, "hours": 8.5, "bp": 146.3}
+{"book": "auto pairs, random twin", "pair": "MRVL/ORCL", "side": -1, "opened": 1798649100, "hours": 7.5, "bp": 49.3}
+{"book": "auto pairs, no loners", "pair": "SPCX/INTC", "side": 1, "opened": 1798645500, "hours": 8.5, "bp": 146.3}
+{"book": "auto pairs, calm bigger", "pair": "SPCX/INTC", "side": 1, "opened": 1798645500, "hours": 8.5, "bp": 146.3}
+{"book": "auto pairs", "pair": "SP500/CRCL", "side": -1, "opened": 1798643700, "hours": 9.25, "bp": 141.2}
+{"book": "auto pairs, no loners", "pair": "SP500/CRCL", "side": -1, "opened": 1798643700, "hours": 9.25, "bp": 141.2}
+{"book": "auto pairs, calm bigger", "pair": "SP500/CRCL", "side": -1, "opened": 1798643700, "hours": 9.25, "bp": 141.2}
