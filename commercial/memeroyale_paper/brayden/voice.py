@@ -76,7 +76,7 @@ def load(i, k):
     x, sr = _load(i, k)
     if sys.argv[1] == 'make' and lines.EVERY[i][0] == 'GRANDMA':      # eighty-eight, and it can be heard
         import old
-        x = old.age(x, sr, float(os.environ.get('OLD', .8)), pitch=1.0, formant=1.0, dull=0, air=.10)          # shaky and slow, but no duller: words live at 1-4 kHz (she had 12-17 dB less there than Pepe and could not be heard)
+        x = old.quaver(x, sr, float(os.environ.get('OLD', 1.3)))          # the voice itself is old and bright (OLDA); old.age made her deep and dull, 1-4 kHz was gone and nobody understood her
     if sys.argv[1] == 'make' and i in PUSH:
         x = held(x, sr, HOLD[i]) if i in HOLD else x
         x = rasp(x, sr, PUSH[i])

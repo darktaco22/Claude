@@ -14,12 +14,26 @@ def smooth(n, sr, hz, g):
     return x / (np.abs(x).max() + 1e-9)
 
 
+def quaver(x, sr, a=1.0, seed=3, rate=5.3, cents=55, slow=1.0):
+    """An old voice's shake on the untouched recording: the time axis wobbles (pitch +-cents, uneven) and the loudness with it. No vocoder, so nothing gets deeper or duller."""
+    g = np.random.default_rng(seed)
+    x = np.asarray(x, float)
+    n = len(x)
+    hz = rate + .7 * smooth(n, sr, .8, g)
+    ph = 2 * np.pi * np.cumsum(hz) / sr
+    d = a * (.65 + .35 * smooth(n, sr, .9, g))
+    at = np.cumsum((2 ** (cents * d * np.sin(ph) / 1200)) / slow)
+    y = np.interp(at[at < n - 1], np.arange(n), x)
+    m = len(y)
+    return y * (1 + .16 * d[:m] * np.sin(ph[:m] - .7))
+
+
 def age(x, sr, a=1.0, seed=3, slow=1.12, pitch=.93, formant=.955, dull=3.5, air=.34):
     import pyworld as pw
     g = np.random.default_rng(seed)
     x = np.asarray(x, float)
     P = 5.0
-    f0, t = pw.harvest(x, sr, f0_floor=70, f0_ceil=480, frame_period=P)
+    f0, t = pw.harvest(x, sr, f0_floor=70, f0_ceil=700, frame_period=P)
     sp, ap = pw.cheaptrick(x, f0, t, sr), pw.d4c(x, f0, t, sr)
     fps = 1000 / P
     m = int(len(f0) * (1 + (slow - 1) * a))                         # slower

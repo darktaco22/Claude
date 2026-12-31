@@ -1,6 +1,8 @@
 """Scene 5, Google: everything is free. The four are more scared of looking racist than of being robbed."""
 from show import *
 from ward import GX, BX, UP, DOWN, patient, room
+import limb
+from act import WIN, aff, part
 IN, CARD, ROBE, SUN, SLI, LOOK, WALL, WARD, BACK, E = (BZ[k] for k in ('inside', 'card', 'robes', 'sundar', 'slide', 'look', 'wall', 'ward', 'back', 'end'))
 SLI += .55                                                        # let the "No." sit
 Y = -1.80
@@ -45,8 +47,18 @@ def play(t, q, s):
             if p.name in q:
                 x, y = q[p.name]['x'], q[p.name]['y']
                 th += [(y + .02, [at('lounger', LOU, x, y - .05, .84, c=k)]), (y - .02, [at('lounger_f', LOU, x, y - .05, .84, c=k)])]
-    h = lay('MASSEUR', q['MASSEUR'])[2:-1] if 'MASSEUR' in q else []          # the hands come over the back of the chair, in front of him
-    return o + stack(q, th) + h + (lay(CAST[s['front']].who, f) if f else [])
+    b = stack(q, th)
+    if 'MASSEUR' in q:                                              # he stands behind the chair; his arms go down behind Pepe's head and the hands come out on both shoulders (between Pepe's robe and his head)
+        n = next(i for i, e in enumerate(b) if tuple(e[2]) == tuple(WIN['hat']))
+        k, hs = int((t - ROBE) * 6) % 2, []
+        for s_ in (-1, 1):
+            up = k if s_ > 0 else 1 - k
+            H_ = aff(-2.65 + s_ * .66, -.92 + .07 * up, s_ * (-16 + 14 * up), .92)
+            for seg, hd in (('f', {}), ('h', dict(hand='mitt', mir=0))):
+                M_ = H_ @ aff(0, 0 if seg == 'h' else limb.LEN[1][1] * .97, 0)
+                hs.append(('part', part('arm', limb.WINS[1][seg], who='MASSEUR', seg=seg, q=s_, ang=0, view='front', **hd), limb.WINS[1][seg], [[round(float(e), 5) for e in r] for r in M_[:2]]))
+        b[n:n] = [hs[1], hs[0], hs[3], hs[2]]
+    return o + b + (lay(CAST[s['front']].who, f) if f else [])
 
 
 def card(t, q, s):
@@ -93,8 +105,8 @@ P.at(ROBE, hold=(1, 'smoothie', 0, .9), arms=(14, 50), look=(0, 0))
 P.blinks.append((ROBE + .2, 1.1))
 P.at(ROBE, mouth='smile').at(A('u04', -.1), mouth=None)
 t = ROBE
-while t < SUN + .4:                                                 # knocked soft
-    MA.at(t, arms=(26, -64, 0, 14, -40, 0)).at(t + 1 / 6, arms=(14, -40, 0, 26, -64, 0))
+MA.at(ROBE - .01, arms=(5, -4, 0, 5, -4, 0))
+while t < SUN + .4:                                                 # kneading
     P.at(t, nod=-.03).at(t + 1 / 6, nod=0)
     t += 1 / 3
 say('u04', "What'd we come here for, *again?", 'PEPE')
