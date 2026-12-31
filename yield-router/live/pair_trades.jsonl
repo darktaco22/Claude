@@ -168,3 +168,8 @@
 {"book": "asia pairs", "pair": "UNITREE/TSLA", "side": 1, "opened": 1798509600, "hours": 48.0, "bp": -237.4}
 {"book": "auto pairs, random twin", "pair": "DRAM/AMD", "side": 1, "opened": 1798556400, "hours": 35.25, "bp": -234.0}
 {"book": "auto pairs, random twin", "pair": "XYZ100/DRAM", "side": -1, "opened": 1798644600, "hours": 11.5, "bp": 21.7}
+{"book": "auto pairs", "pair": "SKHX/SKHY", "side": 1, "opened": 1798642800, "hours": 12.5, "bp": 9.3}
+{"book": "auto pairs, calm bigger", "pair": "SKHX/SKHY", "side": 1, "opened": 1798642800, "hours": 12.5, "bp": 9.3}
+{"book": "auto pairs", "pair": "CRWV/CBRS", "side": 1, "opened": 1798654500, "hours": 9.75, "bp": 60.0}
+{"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798654500, "hours": 9.75, "bp": 60.0}
+{"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798654500, "hours": 9.75, "bp": 60.0}

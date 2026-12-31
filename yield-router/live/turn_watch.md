@@ -1,26 +1,28 @@
-# Turnaround watch (updated 2026-12-31 03:04 UTC)
+# Turnaround watch (updated 2026-12-31 03:52 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- not yet: BTC under its realized price (MVRV < 1): MVRV 1.031 (BTC $50,821 vs realized $49,303)
+- not yet: BTC under its realized price (MVRV < 1): MVRV 1.037 (BTC $51,126 vs realized $49,303)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
 - not yet: SOL funding capitulation (< -5%/yr): SOL funding +10.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 19
-- not yet: SOL at or under its near support: SOL $61.27 vs support $52.21 (+17.3%)
-- not yet: BTC at or under its near support: BTC $50,821.00 vs support $42,489.00 (+19.6%)
+- not yet: SOL at or under its near support: SOL $61.28 vs support $52.21 (+17.4%)
+- not yet: BTC at or under its near support: BTC $51,126.00 vs support $42,489.00 (+20.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
 - **Fed pivot**: 0
 - **Inflation cooling**: 1
   - google news: Oil Prices Fall as U.S. Inventory Build Outweighs Risks in the Middle East
-- **Capitulation**: 1
+- **Capitulation**: 2
   - Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
+  - google news: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
 - **Dip buying**: 0
-- **Short squeeze / relief**: 3
+- **Short squeeze / relief**: 5
   - Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
   - The Block: Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market
   - google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market
+  - google news: Bitcoin Just Recovered Above $50,000. Here’s Why
 - **Bottom talk**: 0

@@ -8350,3 +8350,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept: 3 days -1.87% (t -1.57, 6 of 21), 5 days -1.58%, 10 days -0.48%. Losers +2.3%, winners +0.4%. Median -1.1%. Without 2008-09 (-20.8%, the brake had the shorts off then) -0.93%, t -1.22: weaker than the headline. All other days: winners ahead +0.02% a day.
 - Pause passes; the reversed trade (buy losers, short winners) does not (t about 1.3 after costs).
 - Calendar tested on 63 years of trading days: 62 right, 2007 one day early (exchange closed on 2 January for a funeral).
+
+## 12-31 other calendar days for 'strong against weak stocks' 04:04 (04:04 written; question 97, by me): no, January is the only one
+- Same data as question 96. Four windows with marks written before: pause at t < -3, or 1.5x size where better than other days with t > 3, in 1964-2004; kept years only if passed.
+- Best minus worst tenth a day (other days +0.08%): first 3 days of April, July and October +0.25% (t 4.5, so no reason to pause), first 3 days of other months +0.06%, last 3 days of a quarter +0.12% (difference t 0.6), December +0.14% (difference t 1.8, mark 3).
+- Nothing passes; kept years not read. No change.
