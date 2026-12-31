@@ -1,0 +1,12 @@
+QUESTION 113 (written 2026-12-31 18:03 UTC, before any return by hour was seen): do Bitcoin and the big coins earn their gains in fixed hours of the day?
+Known from memory of published work: Bitcoin did best around 21:00 to 23:00 UTC in 2015-2021.
+Data: hourly prices already here. Spot 2017-08 to 2020-08 (144 coins), perps 2020-09 to 2026-11 (dead ones in). Bitcoin alone, and a basket of the 10 most traded coins of the 30 days before (without dollar coins), equal parts, chosen anew each day.
+Design 2017-08 to 2022-12, kept 2023-01 to 2026-11, read once.
+Variants (6): long 21:00 to 23:00 UTC; long in the best 4 hours in a row of the design; long in the best and short in the worst 4 hours of the design. Each for Bitcoin and for the basket.
+Costs: 0.095% a side, so 0.19% for one round trip a day, 0.38% for long and short. Funding ignored (in favour of the rule).
+Because the best of 24 windows is picked, the design needs t 3.0 above the average hour before costs AND a profit after costs; then the kept years: above 1.0 per risk after costs, more than half of the months up.
+Also shown, for the record: the average return of each hour in both periods and how alike the two patterns are (link of the 24 numbers). If alike (above 0.5) but smaller than costs: noted as the best hour to do trades that are due anyway.
+
+DESIGN READ (2026-12-31 18:04 UTC): pattern real before costs (Bitcoin long 19:00, short 1:00: t 4.8; ten coins t 4.3), no variant pays its costs: daily trading closed, kept years not used for it.
+STEP 2, written before the kept years' hours are seen: free use. The trend book's due trades happen shortly after 0:00 UTC. New: trades that lower the holding (sales, new shorts) stay at 0:00 to 1:00, trades that raise it (buys, shorts closed) wait until 5:00, after the weak hours 1:00 to 5:00.
+  Measured on perps, ten and thirty most traded coins, trend rule as in question 107: difference of the two books in $ a day per $1,000, 2020-11 to 2022 (design) and 2023-01 to 2026-11 (kept). One variant. Used if the kept difference is above +$0.03 a day with t 1.5 or more AND the 24-hour patterns of the two periods are alike (link above 0.5).

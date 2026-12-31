@@ -1,36 +1,36 @@
 {
- "t": 1798736349,
+ "t": 1798740136,
  "market": {
   "BTC": {
-   "px": 49124.0,
-   "prev": 48672.0,
+   "px": 49158.4,
+   "prev": 48396.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1562,
+   "vs_support": 0.157,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1586.1,
-   "prev": 1570.2,
-   "funding": 1.21
+   "px": 1582.2,
+   "prev": 1557.8,
+   "funding": -2.78
   },
   "SOL": {
-   "px": 59.31,
-   "prev": 59.507,
-   "funding": 9.26,
+   "px": 59.401,
+   "prev": 58.881,
+   "funding": 2.26,
    "support": 52.214,
-   "vs_support": 0.1359,
+   "vs_support": 0.1376,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 0.996
+  "mvrv": 0.997
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.996 (BTC $49,124 vs realized $49,303)"
+   "MVRV 0.997 (BTC $49,158 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +9.3%/yr"
+   "SOL funding +2.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.31 vs support $52.21 (+13.6%)"
+   "SOL $59.40 vs support $52.21 (+13.8%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,124.00 vs support $42,489.00 (+15.6%)"
+   "BTC $49,158.40 vs support $42,489.00 (+15.7%)"
   ]
  },
  "news": {
@@ -66,75 +66,11 @@
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
    "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
-   "google news: Michael Saylor's Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds",
-   "google news: Michael Saylor\u2019s Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds"
+   "google news: Michael Saylor's Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798444494,
-   "mvrv": 0.968,
-   "btc": 47861.0,
-   "sol": 58.3,
-   "fund_btc": 7.87,
-   "fund_sol": -11.14,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798452228,
-   "mvrv": 0.977,
-   "btc": 48285.0,
-   "sol": 58.692,
-   "fund_btc": 2.52,
-   "fund_sol": -4.66,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 2,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798453212,
-   "mvrv": 0.977,
-   "btc": 48298.0,
-   "sol": 58.723,
-   "fund_btc": 6.11,
-   "fund_sol": -0.52,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 2,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798454134,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 13,
-   "on": [],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798455105,
    "mvrv": 0.974,
@@ -4797,6 +4733,75 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798737292,
+   "mvrv": 0.996,
+   "btc": 49121.0,
+   "sol": 59.193,
+   "fund_btc": 10.95,
+   "fund_sol": 3.41,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798738282,
+   "mvrv": 0.998,
+   "btc": 49203.0,
+   "sol": 59.434,
+   "fund_btc": 10.95,
+   "fund_sol": 3.08,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798739213,
+   "mvrv": 0.998,
+   "btc": 49215.0,
+   "sol": 59.389,
+   "fund_btc": 10.95,
+   "fund_sol": 3.23,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798740136,
+   "mvrv": 0.997,
+   "btc": 49158.4,
+   "sol": 59.401,
+   "fund_btc": 10.95,
+   "fund_sol": 2.26,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]

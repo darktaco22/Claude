@@ -267,3 +267,8 @@
 {"book": "auto pairs, no loners", "pair": "INTC/CRCL", "side": 1, "opened": 1798678800, "hours": 15.5, "bp": 132.4}
 {"book": "auto pairs, calm bigger", "pair": "NVDA/CRCL", "side": 1, "opened": 1798677000, "hours": 16.0, "bp": 116.9}
 {"book": "auto pairs, calm bigger", "pair": "INTC/CRCL", "side": 1, "opened": 1798678800, "hours": 15.5, "bp": 132.4}
+{"book": "auto pairs, random twin", "pair": "SNXX/CBRS", "side": -1, "opened": 1798728300, "hours": 2.5, "bp": 374.5}
+{"book": "auto pairs, random twin", "pair": "XYZ100/DRAM", "side": 1, "opened": 1798729200, "hours": 2.5, "bp": 74.1}
+{"book": "chip pairs", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}
+{"book": "chip pairs, double size", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}
+{"book": "chip pairs, calm bigger", "pair": "SKHX/DRAM", "side": -1, "opened": 1798689600, "hours": 14.0, "bp": 16.3}

@@ -8476,3 +8476,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Checked against market-wide prices (coins.llama.fi, hourly, research/depeg/market.py): three dips never happened outside Binance (USDT 04-2019 and 05-2022, TUSD 06-2025), two could not be checked. Since 2021 only USDC, USDP, TUSD twice and FDUSD are left: about +$30 in six years, $5 a year. One of them (TUSD 01-2024) lost.
 - The mark was $10 a year: not live. The same rule with coins that are not bank-backed lost $375 in one trade (UST, 05-2022).
 - Worth keeping: all bank-backed coins came back to about a dollar, USDC from 0.88 in three days. Selling our cash in such a panic would have been the mistake.
+
+## 12-31 do Bitcoin and the big coins earn their gains in fixed hours? 18:04 (18:04 written; question 113, by me): once, hardly now, and never enough to pay for trading
+- Hourly prices 2017-09 to 2022 (design) and 2023 to 2026-11 (kept); Bitcoin and the ten most traded coins; six variants, 0.19% for a round trip.
+- Design: Bitcoin long from 19:00 and short from 1:00 UTC +$2.38 a day per $1,000 before costs (t 4.8), but -$1.42 after; every variant loses after costs. Not tested further.
+- The pattern itself did not last: the 24 hourly averages of the two periods have a link of 0.05 (Bitcoin) and -0.21 (ten coins). Only 21:00 to 23:00 is still up (Bitcoin about +0.06% a day against 0.19% costs).
+- Free use, one rule: the trend book's buys at 5:00 instead of 1:00 UTC: -$0.02 to -$0.003 a day on kept years. No change.
