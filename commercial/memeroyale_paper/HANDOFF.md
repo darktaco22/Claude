@@ -97,3 +97,11 @@ Measured against the clips the user sent: their picture is completely still in 4
 **Third full episode "SAVE BRAYDEN" finished 2026-12-31 (12:19, 1080p24, 17741 frames).** -14.8 LUFS, peak -1.1 dB, no silence of 0.8 s, no black, nothing frozen for 4.5 s; nobody stands on furniture (`ground.py`; the man in the ball pit is meant). All its files live in `/dev/shm/film` and are lost with the VM; `SAVE_BRAYDEN_1080p.mp4` and `SAVE_BRAYDEN_phone.mp4` (720p, 65 MB) went to the user.
 - Look at what a joke hangs on: Bonk's phone was hidden behind Pepe's sleeve in the shot where Apple rejects the phone. Props between people who stand shoulder to shoulder go in front of the owner's own chest (`hold=(1, 'silver', ...)` with the texting arms).
 
+
+**Fourth version (started 2026-12-31 04:00 UTC, the VM had restarted and everything in `/dev/shm` was gone, so all nine scenes are drawn again).** The user's notes and what was done:
+- "Grandma's voice is not audible ... something made it very deep": `old.py age` had been used twice (reference and finished line). It lowered the throat and removed 1-4 kHz (-20 dB of her power, Pepe has -6). Now: a new designed voice (`OLDA` in `voices.py`, reference `/root/rej/ref/OLDA_0.wav`), high, nasal, sing-song, checked against the qualities of the user's clip (median 227 Hz, 1-4 kHz at -3 dB, not a copy of its actor), and only `old.quaver` on top (a shake without a vocoder). `voice.py tone` gives dull voices some clear band back.
+- Pepe's line on the kerb (v01) is one new take without holes; gaps in scene 6 shortened.
+- The masseur stands behind the chair, his hands are on Pepe's shoulders (`scene5.py play`: arms go between robe and head).
+- Sundar in the call centre is k 1.55 at y -6.45 (the painted front row is k 1.12).
+- Hospital: "Did she have an Apple Watch?" Ending: "Can you guys afford an upgrade now?" / "This one's brand new." / ding / "Not anymore." / "God damn it." as one held shot. The digit from the counter is not taken any more.
+- John Ternus had the wooden puppet's jaw lines from the old script (`jaw=1` in `people.py`); now `polo=1` (collar and pocket only).
