@@ -1,0 +1,6 @@
+QUESTION 103, PLAN (written 2026-12-31 09:03 UTC before any number was computed): does the coin trend rule earn from picking coins or from the whole market's direction, and is it better with the market hedged out?
+Live rule unchanged (trend_book.decide / target, 1.5x cap, 20% yearly swing), Binance perps 2021-01 to 2026-11, 19 of the 24 coins, costs and funding as in question 99, no $10 wait (it hides small hedges).
+ A  as it is.   B  the same positions plus a BTC perp that cancels their market lean (each coin's 60-day beta to BTC, known the day before), then scaled to 20% swing again (at most 1.5x in the coins).
+ C  the rule run on each coin's price measured in Bitcoin (long the coin, short BTC and the other way round), same scaling.
+Design 2021 to 2024, check 2025-01 to 2026-11 (years already used for A by earlier tests, not for B and C).
+Change only if B or C beats A in return per risk by 0.3 or more in BOTH periods with no deeper worst drop. As an extra part only if above 0.8 in both periods and link with A under 0.3.

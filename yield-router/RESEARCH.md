@@ -8378,6 +8378,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The live rule, unchanged, on Binance perps 2021-01 to 2026-11 with real funding and costs, 19 of the 24 coins (SKY, AERO, GMX, MET, RUNE not in this data). Plan and code: research/trendcost.
 - Fees and slippage cost only about $0.05 a day per $1,000. Live setting (trades under $10 wait): +$0.30 a day 2021-24, +$0.81 in 2025-26 (1.54 per risk, worst drop 8.9%).
 - Waiting for bigger trades: under $20 to $80 earns -0.02 to +0.05 in the design and -0.08 to -0.43 since 2025: slower following costs more than it saves. Only trading to the edge of the band: worse still. Eight ways tried, mark missed, no change.
+- CORRECTION 12-31 09:04: three coins (SKY, AERO, MET) were missing in that run. With 22 of 24 coins the live setting made +$0.65 a day in 2025-26 (1.23 per risk, drop 11.7%), not +$0.81; waiting for $20 to $80 +$0.28 to +$0.49. Same conclusion.
 
 ## 12-31 do coins fall back after a new Korean or American market? 07:14 (07:14 written; questions 100 and 101, by me): usually yes, but not dependable enough to trade
 - Coins that already trade as a perp ($5M a day or more) and then get their first market on Upbit or Coinbase, 2021-02 to 2026-11. Short the coin, long BTC, real funding and costs. Plan and code: research/listings.
@@ -8390,3 +8391,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 142 of the 186 closed trades joined with their buying cost (from the hourly backups since 12-03). NIO: 31 trades, 0.40% to buy, +4.0% a trade, +$65. All others: 111 trades, 1.35% to buy, -3.1% a trade, -$186; buying cost them $72 and selling about the same again, so roughly $140 of the $186.
 - The cost is almost all the pool's own fee, not our size: 'three' today cost 1.44% for $47 and 1.66% for $260. Smaller orders would save nothing.
 - Results by buying cost: under 0.3% -1.3% a trade (27), 0.3 to 0.8% +3.8 (12), 0.8 to 1.5% -8.5 (29), 1.5 to 3% -4.3 (34), over 3% +4.1 (9). No order in it, so no cost rule. What helps is fewer trades with bigger expected moves, which the entry bar (GATE) does since mid December. No change.
+
+## 12-31 the coin trend rule with the market hedged out 09:04 (09:04 written; question 103, by me): no change
+- Live rule on 22 of the 24 coins, 2021 to 2024 / 2025-01 to 2026-11, $ a day per $1,000 (per risk; worst drop): as it is +0.28 (0.48; 26%) / +0.66 (1.23; 12%); with BTC against its market lean +0.45 (0.69; 29%) / +0.54 (0.95; 23%);
+  run on prices measured in Bitcoin -0.03 / -0.10. Mark (0.3 better in both periods, no deeper drop) missed. Three ways, plan and code in research/trendneutral.
+- The rule earns from both: picking coins and the direction of the market. Net short days paid nothing in 2021-24 (-$0.01 a day) and +$0.84 in 2025-26; net long days +$0.62 and +$0.44. So today's short lean is no fault, and hedging it away would have cost money since 2025.

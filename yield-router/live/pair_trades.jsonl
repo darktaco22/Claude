@@ -183,3 +183,6 @@
 {"book": "auto pairs", "pair": "MU/NBIS", "side": -1, "opened": 1798644600, "hours": 16.5, "bp": 42.4}
 {"book": "auto pairs, no loners", "pair": "MU/NBIS", "side": -1, "opened": 1798644600, "hours": 16.5, "bp": 42.4}
 {"book": "auto pairs, calm bigger", "pair": "MU/NBIS", "side": -1, "opened": 1798644600, "hours": 16.5, "bp": 42.4}
+{"book": "auto pairs", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
+{"book": "auto pairs, no loners", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
+{"book": "auto pairs, calm bigger", "pair": "NBIS/AVGO", "side": 1, "opened": 1798643700, "hours": 17.75, "bp": -31.5}
