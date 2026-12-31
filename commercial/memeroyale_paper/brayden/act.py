@@ -548,7 +548,7 @@ def lay(who, q, base=None):
     w = wn['hat' if who == 'PEPE' else 'head']
     H = {} if v == 'back' else dict(m=q['m'], emo=q['emo'], look=q['look'], blink=q['blink'], cry=q['cry'], turn=q['turn'] if v == 'front' else 0, seed=q['seed'] if q['m'] != 'shut' else 0)
     if v == 'front':
-        H.update({c: 1 for c in ('beard', 'made') if q.get(c)})
+        H.update({c: 1 for c in ('beard', 'made', 'bare') if q.get(c)})
     o.append((part('head', w, who=who, view=v, face=f, **H), w, U @ aff(q['hx'], neck, q['tilt']) @ aff(0, up + q['nod'])))
     if cover:                                                   # both hands flat on the eyes
         w = (-1.5, -1.3, 1.5, .7)
@@ -556,7 +556,7 @@ def lay(who, q, base=None):
     return [('part', n, w_, [[round(float(e), 5) for e in r] for r in m[:2]]) for n, w_, m in o]
 
 
-PROP = dict(folder=(-.60, -.15, 1.20, 1.45), box=(-1.1, -.8, 1.1, 1.7))
+PROP = dict(hatL=(-2.3, -.3, .3, 1.5), hatR=(-.3, -.3, 2.3, 1.5), folder=(-.60, -.15, 1.20, 1.45), box=(-1.1, -.8, 1.1, 1.7))
 
 
 def JS(i, t):

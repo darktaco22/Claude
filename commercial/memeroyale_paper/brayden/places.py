@@ -1310,6 +1310,9 @@ def eyes_shut(j, who):
 
 def prop(what='phone'):
     j = BASE(1)
+    if what in ('hat', 'hatL', 'hatR'):                          # Pepe's, when it is not on Pepe; L, R: carried by the edge of its brim, on that side of the hand
+        from puppets import hat
+        hat(j if what == "hat" else joint(j, (.98 if what == 'hatR' else -.98, -.64, 0)))
     if what == 'phone':
         B(j, -.17, -.10, .17, .52, '24262e', .016, .05)
         B(j, -.13, -.04, .13, .46, '8ad8e8', .006)

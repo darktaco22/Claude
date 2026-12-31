@@ -73,6 +73,7 @@ def s5():
     put(fx, ding(), c + .05, .10), swish(c, .08)
     cue('spa', r, s + .3, 60, [(89, 86, pad(('F', 'C'), 60, 54)), (11, 84, lambda b, n: [(.0, 1.2, (77, 72, 79, 74, 81, 76)[b % 6], 58)])], -32, .2, .8)
     amb(crowd(w - r, .6), r, .010), room(r, w, .009)
+    amb(sm(band(.12, 700, 5000), .01, .05), X.HAT + X.GRAB, .03, .2), amb(thud(.16, 120), X.HAT + X.ON, .16, -.1), amb(sm(band(.06, 500, 4000), .002, .04), X.HAT + X.ON, .06, -.1), amb(thud(.08, 210), X.HAT + X.ON + .42, .09, 0)      # the hat: off the counter, on; a pat
     a = A_('u13', -.25)
     amb(sm(sweep(np.linspace(1500, 420, SR)) * .5, .02, .06), a, .05, .3), amb(sm(band(1.0, 600, 3000), .1, .1), a, .025, .3), amb(thud(.3, 80), a + 1.0, .20, .3)
     amb(sm(band(1.4, 50, 260) + .3 * np.sin(2 * np.pi * 63 * T(1.4)), .1, .1), w + .30, .15), amb(thud(.4, 58), w + 1.65, .28)

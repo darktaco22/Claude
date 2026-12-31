@@ -274,7 +274,7 @@ def hat(h, back=0):
         P(h, K.cut.star(-.04, 1.10, .20), 'd8b13e', .012)
 
 
-def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, sit=0, out=None, beard=0, made=0, only=None):
+def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', look=(0, 0), blink=0, arms=(8, 8), tilt=0, hx=0, nod=0, lean=0, rot=0, lift=0, step=0, cry=None, turn=0, seed=0, sit=0, out=None, beard=0, made=0, bare=0, only=None):
     """step: -1, 0, 1 = which shoe is forward. tilt, hx, nod: the head on the body. lean: the upper body on the legs. rot, lift: everything (rocking, hopping).
     only: one loose part, laid with its own pin at 0, 0: legs, body (both pinned at the feet), head (its middle). Arms: piece()."""
     if only:
@@ -461,7 +461,8 @@ def puppet(who, x, y, view='front', face=1, k=1.0, z=2, m='shut', emo='calm', lo
             mouth(h, .42, -.42, m, .32, seed=seed)
         elif who == 'PEPE':
             mouth(h, t * 1.2, -.50, m, .60, 'c4614a', seed=seed)
-            hat(h)
+            if not bare:                                             # hat off (the massage)
+                hat(h)
         elif who == 'BRAY':
             tube(h, t)
             mouth(h, t * 1.2, -.55, m, .26, seed=seed)

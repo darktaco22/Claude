@@ -1,9 +1,9 @@
 """Scene 5, Google: everything is free. The four are more scared of looking racist than of being robbed."""
 from show import *
 from ward import GX, BX, UP, DOWN, patient, room
-import limb
-from act import WIN, aff, part
-IN, CARD, ROBE, SUN, SLI, LOOK, WALL, WARD, BACK, E = (BZ[k] for k in ('inside', 'card', 'robes', 'sundar', 'slide', 'look', 'wall', 'ward', 'back', 'end'))
+from act import WIN
+HW = tuple(WIN['hat'])
+IN, CARD, ROBE, HAT, SUN, SLI, LOOK, WALL, WARD, BACK, E = (BZ[k] for k in ('inside', 'card', 'robes', 'hat', 'sundar', 'slide', 'look', 'wall', 'ward', 'back', 'end'))
 SLI += .55                                                        # let the "No." sit
 Y = -1.80
 C = CAST['CHILL'] = Puppet('CHILL', -4.4, Y, k=.80, emo='blank')
@@ -11,7 +11,7 @@ P = CAST['PEPE'] = Puppet('PEPE', -2.3, Y, k=.80, emo='sus')
 U = CAST['APU'] = Puppet('APU', -.2, Y, k=.80, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', 1.9, Y, k=.80, emo='calm')
 S = CAST['SUNDAR'] = Puppet('SUNDAR', 9.6, Y, k=.80, on=0, emo='happy')
-MA = CAST['MASSEUR'] = Puppet('MASSEUR', -2.65, -.95, k=.86, on=0, emo='calm')
+MA = CAST['MASSEUR'] = Puppet('MASSEUR', -2.65, -1.10, k=.86, on=0, emo='calm')
 MA.zy = -1.2                                                       # right behind his chair, hands on his shoulders
 G = CAST['GUY'] = Puppet('GUY', 6.9, 2.0, k=.60, on=0, emo='happy')
 R = CAST['BRO'] = Puppet('BRO', -1.46, -5.42, k=1.20, on=0, emo='calm')
@@ -19,6 +19,7 @@ V1 = CAST['V1'] = Puppet('BRO2', -7.6, -1.70, k=.70, name='V1')
 K = CAST['BRAYDEN'] = patient(Puppet('BRAYWARD', BX, UP, k=.78, name='BRAYDEN', on=0, emo='blank', arms=(14, 14)))
 GM = CAST['GRANDMA'] = patient(Puppet('GRANDMA', GX, UP - .1, k=.78, on=0, emo='worried'))
 FULL = (-8.6, -5.4, 8.9, 5.0)
+WK = HAT - .55                                                   # he leaves the chair while we look at Chill Guy
 LOU = (-1.7, -.6, 1.7, 2.9)
 SLIDE = np.array([(6.9, 2.75), (6.2, 1.55), (5.1, .55), (3.9, -.35), (2.9, -.95)])
 four = ('CHILL', 'PEPE', 'APU', 'BONK')
@@ -31,6 +32,43 @@ def bikes(t, q, s):
             o += lay(CAST[c].who, dict(p, y=p['y'] + .62, arms=(64, 0)))
             o += [at('bike1', (-1.3, -.2, 1.3, 1.6), p['x'], p['y'] + p['lift'], .92, p['rot'] * .3)]
     return o
+
+
+HB, HC, HK = (-1.3, .3, 1.3, 2.16), (.95, .085), .56               # the loose hat: its window, where it waits, its size THERE: the counter is far back, so everything on it is small
+GRAB, BY, ON = .70, 2.05, 2.37                                                        # s after HAT: it is on his head
+
+
+def reach(q, x, y, s_, out=1):
+    """Angles for one grown-up arm so that the middle of the hand lands on x, y (two links on their pins, the elbow outwards). s_: which side."""
+    k = q['k']
+    dx, dy = (x - q['x']) * s_ - .60 * k, y - (q['y'] + 2.40 * k)
+    a, b = .54 * k, .70 * k                                        # upper arm; forearm and half a hand
+    d = min(max(np.hypot(dx, dy), .35 * k), (a + b) * .995)
+    th = np.arctan2(dx, -dy)
+    u = th + out * np.arccos(np.clip((a * a + d * d - b * b) / (2 * a * d), -1, 1))
+    f = th - out * np.arccos(np.clip((b * b + d * d - a * a) / (2 * b * d), -1, 1))
+    return float(np.degrees(u)), float(np.degrees(f)), 0.0
+
+
+def hat_on(t, q, th):
+    """Behind the chair again, the hat in both hands: down on Pepe's head, one pat."""
+    p = np.floor((t - HAT) * 12 + 1e-6) / 12
+    e = lambda a, b: (lambda u: u * u * (3 - 2 * u))(min(1, max(0, (p - a) / (b - a))))
+    m = q['MASSEUR']
+    M = next(np.array(n[3], float) for n in stack(q, th) if tuple(n[2]) == HW)   # where his head is: the hat belongs at the same pin
+    x, hy = M[0, 2], M[1, 2]
+    y = hy + .22 * (1 - e(ON - .12, ON))
+    side = lambda g: (x + .84 * g, y + .51)
+    mix = lambda a, z, u: tuple(np.array(a) + (np.array(z) - np.array(a)) * u)
+    rest, o = (12.0, -10.0, 0.0), ON + .15
+    L, R, hands = reach(m, *side(-1), -1), reach(m, *side(1), 1), ('fist', 'fist')
+    if p >= o:                                                    # one pat, and that is the end of the treatment
+        top = lambda h: reach(m, x + .34, hy + h, 1)
+        R = mix(R, top(1.30), e(o, o + .15)) if p < o + .15 else top(1.30 - .42 * e(o + .17, o + .25) + .30 * e(o + .33, o + .5)) if p < o + .5 else mix(top(1.18), rest, e(o + .5, o + .7))
+        L, hands = mix(L, rest, e(o, o + .3)), ('mitt', 'flat')
+    m.update(arms=(*L, *R), hands=hands)
+    b = stack(q, th) + ([at('prop', HB, float(x), float(y), .80, what='hat')] if p < ON else [])
+    return b + lay('MASSEUR', m)[2:-1]
 
 
 def play(t, q, s):
@@ -47,17 +85,19 @@ def play(t, q, s):
             if p.name in q:
                 x, y = q[p.name]['x'], q[p.name]['y']
                 th += [(y + .02, [at('lounger', LOU, x, y - .05, .84, c=k)]), (y - .02, [at('lounger_f', LOU, x, y - .05, .84, c=k)])]
-    b = stack(q, th)
-    if 'MASSEUR' in q:                                              # he stands behind the chair; his arms go down behind Pepe's head and the hands come out on both shoulders (between Pepe's robe and his head)
-        n = next(i for i, e in enumerate(b) if tuple(e[2]) == tuple(WIN['hat']))
-        k, hs = int((t - ROBE) * 6) % 2, []
-        for s_ in (-1, 1):
-            up = k if s_ > 0 else 1 - k
-            H_ = aff(-2.65 + s_ * .66, -.92 + .07 * up, s_ * (-16 + 14 * up), .92)
-            for seg, hd in (('f', {}), ('h', dict(hand='mitt', mir=0))):
-                M_ = H_ @ aff(0, 0 if seg == 'h' else limb.LEN[1][1] * .97, 0)
-                hs.append(('part', part('arm', limb.WINS[1][seg], who='MASSEUR', seg=seg, q=s_, ang=0, view='front', **hd), limb.WINS[1][seg], [[round(float(e), 5) for e in r] for r in M_[:2]]))
-        b[n:n] = [hs[1], hs[0], hs[3], hs[2]]
+    h = []
+    if ROBE <= t < HAT + ON and 'PEPE' in q:
+        q['PEPE']['bare'] = 1                                      # the hat is off for the massage
+    if ROBE <= t < HAT + GRAB:
+        o += [at('prop', HB, *HC, HK, 3, what='hat')]              # it waits on the smoothie counter
+    if 'MASSEUR' in q:
+        if t < WK:                                                 # a head massage: he stands behind the chair, whole arms (shoulder, elbow, wrist on their pins) reach over its back onto the scalp
+            h = lay('MASSEUR', q['MASSEUR'])[2:]
+        elif t < HAT + BY or t >= SUN - 1e-6:                                      # on the way he belongs where his feet are
+            q['MASSEUR']['zy'] = q['MASSEUR']['y']
+        else:
+            return o + hat_on(t, q, th)
+    b = stack(q, th) + h
     return o + b + (lay(CAST[s['front']].who, f) if f else [])
 
 
@@ -92,33 +132,41 @@ say('u01', "<look=(0,0) S>Nobody touch *anything. <R>We go in, we ask, we *leave
 P.at(Z('u01', .2), arms='D')
 C.at(A('u01'), look='PEPE'), B.at(A('u01', .4), look='PEPE'), U.at(A('u01', .3), look='PEPE').at(W('u01', 5), look=(.08, .07))
 say('u02', "They have a *slide.", 'APU')
-QUIET += [(Z('u02'), A('u03')), (Z('u04'), SUN), (Z('u12b'), SLI), (Z('u16'), A('u17')), (LOOK, A('u21')), (Z('u29'), A('u30')), (Z('u43'), END)]
+QUIET += [(Z('u02'), A('u03')), (Z('u04'), HAT), (Z('u12b'), SLI), (Z('u16'), A('u17')), (LOOK, A('u21')), (Z('u29'), A('u30')), (Z('u43'), END)]
 P.at(Z('u02', .12), look='APU', emo='blank').at(Z('u02', .55), look=(.07, .075)).at(Z('u02', 1.05), look=(0, 0), emo='calm')
 P.blinks.append((Z('u02', .98), .16))
 say('u03', "*Five minutes.", 'PEPE')
 # ------------------------------------------------------------ three days later
-for p, x, y in ((C, -5.4, -1.95), (P, -2.65, -1.95), (U, -.35, Y), (B, 1.15, Y - .05)):
+for p, x, y in ((C, -5.4, -1.95), (P, -2.65, -1.95), (U, 3.9, Y), (B, 5.4, Y - .05)):                # Apu and Bonk are at the socks: they come back when the boss does
     p.at(ROBE - .01, x=x, y=y, out='robe', sit=int(p in (C, P)), view='front', arms='D', mouth=None, look=None, emo=dict(CHILL='blank', PEPE='calm', APU='happy', BONK='happy')[p.who])
-MA.at(ROBE - .01, on=1, look=(0, -.07)).at(SUN + .5, on=0)
+MA.at(ROBE - .01, on=1, look=(0, -.07))
 C.at(ROBE, hold=(-1, 'pudding', 0, .9), arms=(46, 14))
 P.at(ROBE, hold=(1, 'smoothie', 0, .9), arms=(14, 50), look=(0, 0))
 P.blinks.append((ROBE + .2, 1.1))
 P.at(ROBE, mouth='smile').at(A('u04', -.1), mouth=None)
 t = ROBE
-MA.at(ROBE - .01, arms=(5, -4, 0, 5, -4, 0))
-while t < SUN + .4:                                                 # kneading
-    P.at(t, nod=-.03).at(t + 1 / 6, nod=0)
+while t < WK - .1:                                                 # kneading: one hand in, one hand out, and the head goes with it
+    MA.at(t, arms=(40, -44, 0, 36, -28, 0)).at(t + 1 / 6, arms=(36, -28, 0, 40, -44, 0))
+    P.at(t, tilt=-2).at(t + 1 / 6, tilt=2)
     t += 1 / 3
+MA.walk(WK, HAT + .50, HC[0] - 1.25, -.66, .62, face=1, stop='side', pace=1.3)                        # to the counter: farther away is smaller
+MA.at(HAT + .54, arms=(35, 70, 0, 0, 0, 0)).at(HAT + GRAB, hold=(1, 'hatR', 0, .90), arms=(38, 84, 0, 0, 0, 0))
+MA.at(HAT + .92, face=-1, hold=(1, 'hatL', 0, .92)).walk(HAT + 1.0, HAT + BY, -2.65, -.94, .86, face=-1, pace=1.3)          # and back to us with it
+MA.at(HAT + BY, hold=None).walk(SUN, SUN + 1.2, -8.9, -.94, .86, face=-1, pace=1.4).at(SUN + 1.2, on=0)                  # the boss comes, he goes
+P.at(WK, tilt=0, look=(0, 0)).at(HAT + .35, look=(.09, .03)).at(HAT + 1.6, look=(0, .08)).at(HAT + ON, nod=-.09, emo='worried').at(HAT + ON + 1 / 6, nod=0)
+P.at(HAT + ON + .40, nod=-.05).at(HAT + ON + .52, nod=0, emo='calm').at(HAT + ON + .8, look=None)
+P.blinks.append((HAT + ON, .12))
 say('u04', "What'd we come here for, *again?", 'PEPE')
 C.at(A('u05', -.45), look=(0, .06))
 say('u05', "I think somebody was *sick.", 'CHILL')
-P.at(Z('u05', .1), look=(0, .06)).at(Z('u05', .6), look=None)
+P.at(Z('u05', .1), look=(0, .06))
 S.at(SUN - .01, on=1, hold=(1, 'folder', 0, .95), arms=(8, 58)).walk(SUN, SUN + 1.05, 4.0, Y, .80, face=-1, rock=4, bounce=.05, pace=1.2)
 S.at(SUN + 1.05, arms=(8, 58))
 for p in (C, P, U, B):
     p.at(SUN + .5, look='SUNDAR')
 SD = lambda t: S.at(t, arms=(8, 58))
 READ = (.06, -.07)
+U.walk(SUN, SUN + .95, -.35, Y, .80, face=-1, pace=1.4), B.walk(SUN, SUN + .95, 1.15, Y - .05, .80, face=-1, pace=1.4)
 say('u06', "My *friends! You are having a <a=58,58>*good time, yes?", 'SUNDAR')
 SD(Z('u06', .2))
 P.at(A('u07', -.1), emo='happy')
@@ -268,9 +316,10 @@ shot(A('u01', -.10), 'play', (-2.35, -.42, 8.0), **mem)
 shot(Z('u02', .55), 'play', (4.6, 1.75, 9.6), only=())
 shot(A('u03', -.25), 'play', (-2.35, -.42, 7.0), **mem)
 shot(CARD, 'card', (0, 0, 13.4))
-shot(ROBE, 'play', (-2.65, .25, 6.8), only=('PEPE', 'MASSEUR'))
+shot(ROBE, 'play', (-1.25, .50, 7.8), only=('PEPE', 'MASSEUR', 'CHILL'))
 shot(A('u05', -.50), 'play', (-4.55, -.20, 5.2), only=('CHILL',))
-shot(SUN, 'play', (0, .35, 15.6), hide=('MASSEUR',))
+shot(HAT, 'play', (-1.25, .50, 7.8), only=('PEPE', 'MASSEUR', 'CHILL'))
+shot(SUN, 'play', (0, .35, 15.6))
 shot(A('u06', -.05), 'play', SG, only=('SUNDAR',))
 shot(A('u07', -.12), 'play', PP, only=('PEPE',))
 shot(A('u08', -.12), 'play', SG, only=('SUNDAR',))

@@ -152,6 +152,7 @@ SCENES[5] = [
      ('*', 1.5, 'robes'),
      ('u04', 'PEPE', "What'd we come here for, again?", 0.0),
      ('u05', 'CHILL', "I think somebody was sick.", 0.9),
+     ('*', 3.4, 'hat'),
      ('*', 1.2, 'sundar'),
      ('u06', 'SUNDAR', "My friends! You are having a good time, yes?", 0.0),
      ('u07', 'PEPE', "Dude, this is incredible. How is this all free?", 0.3),
