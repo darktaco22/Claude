@@ -12,3 +12,4 @@ SIZE      20% yearly swing from the last 60 days, at most 1.5x in total; 0.045% 
 DESIGN    first usable date (about 2021-06) to 2024-12. The sign of each variant is fixed there, so 20 tries in fact. One variant is picked: highest return per risk after costs, only if above 0.8 with t above 2. If none: STOP, the hold-out stays unread.
 HOLD-OUT  2025-01 to 2026-11, read once for that one variant. Pass: return per risk above 1.0, more than half of the months up, above 0.7 with one more hour of delay, not carried by three coins or two months,
           link with the trend rule and the five-part mix under 0.3, at least +$0.35 a day per $1,000.
+NOTE      (added 2026-12-31 05:27 UTC, data only, no return seen) The 50 a month are picked among coins that EVER had the regional market; those not listed there yet fall out by the 30-day rule, so fewer than 50 are usable. Coins without a Binance spot market (39 of 304) fall out too.
