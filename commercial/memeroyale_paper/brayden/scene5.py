@@ -155,10 +155,10 @@ say('u15', "You know what? Read *mine. <a=50,50 emo=proud>I've got *nothing to h
 P.at(Z('u15', .2), arms=(14, 40))
 for p in (U, B, C):
     p.at(Z('u15'), look='SUNDAR')
-say('u16', "<look=PEPE>Mister *Pepe! <look=(.06,-.07)>Two in the morning, busty petite *frogs. Two oh four, *meaner frogs. <look=PEPE>Two twenty, how to make *friends.", 'SUNDAR')
+say('u16', "<look=PEPE>Mister *Pepe! <look=(.06,-.07)>Two in the morning, busty petite *frogs. Two oh four, frogs with *no clothes on. <look=PEPE>Two twenty, how to make *friends.", 'SUNDAR')
 S.at(Z('u16', .2), look='PEPE')
-P.at(W('u16', 6), emo='shock').at(W('u16', 16), emo='worried').at(Z('u16', -.1), emo='blank', look=(0, 0))
-B.at(W('u16', 8), look='PEPE', emo='smug'), C.at(W('u16', 12), look='PEPE'), U.at(W('u16', 16), look='PEPE', emo='sad')
+P.at(W('u16', 6), emo='shock').at(W('u16', 19), emo='worried').at(Z('u16', -.1), emo='blank', look=(0, 0))
+B.at(W('u16', 8), look='PEPE', emo='smug'), C.at(W('u16', 12), look='PEPE'), U.at(W('u16', 19), look='PEPE', emo='sad')
 P.blinks.append((Z('u16', .45), .18))
 say('u17', "That was for *work.", 'PEPE')
 say('u18', "<look=PEPE emo=happy S>I *like you, Pepe!", 'APU')

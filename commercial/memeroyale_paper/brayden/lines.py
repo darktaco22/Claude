@@ -168,7 +168,7 @@ SCENES[5] = [
      ('u13b', 'SUNDAR', "Mister Kevin! How to quit Google, without Google finding out.", 0.55),
      ('u14', 'GUY', "Oh, no. Oh, God, no!", 0.7),
      ('u15', 'PEPE', "You know what? Read mine. I've got nothing to hide.", 0.8),
-     ('u16', 'SUNDAR', "Mister Pepe! Two in the morning, busty petite frogs. Two oh four, meaner frogs. Two twenty, how to make friends.", 0.35),
+     ('u16', 'SUNDAR', "Mister Pepe! Two in the morning, busty petite frogs. Two oh four, frogs with no clothes on. Two twenty, how to make friends.", 0.35),
      ('u17', 'PEPE', "That was for work.", 1.1),
      ('u18', 'APU', "I like you, Pepe!", 0.5),
      ('u19', 'SUNDAR', "Mister Apu! Do I have to like Pepe.", 0.25),
