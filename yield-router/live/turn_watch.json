@@ -1,36 +1,36 @@
 {
- "t": 1798728018,
+ "t": 1798729028,
  "market": {
   "BTC": {
-   "px": 51122.0,
-   "prev": 48902.0,
+   "px": 50574.0,
+   "prev": 49105.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.2032,
+   "vs_support": 0.1903,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1647.8,
-   "prev": 1583.9,
+   "px": 1629.1,
+   "prev": 1585.6,
    "funding": 10.95
   },
   "SOL": {
-   "px": 62.521,
-   "prev": 60.504,
+   "px": 61.4725,
+   "prev": 60.508,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1974,
+   "vs_support": 0.1773,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.037
+  "mvrv": 1.026
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.037 (BTC $51,122 vs realized $49,303)"
+   "MVRV 1.026 (BTC $50,574 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,16 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.52 vs support $52.21 (+19.7%)"
+   "SOL $61.47 vs support $52.21 (+17.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $51,122.00 vs support $42,489.00 (+20.3%)"
+   "BTC $50,574.00 vs support $42,489.00 (+19.0%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [],
+  "Inflation cooling": [
+   "google news: Oil Prices Fall as U.S. Inventory Build Outweighs Risks in the Middle East"
+  ],
   "Capitulation": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated"
   ],
@@ -71,23 +73,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798435874,
-   "mvrv": 0.978,
-   "btc": 48317.0,
-   "sol": 59.131,
-   "fund_btc": 10.95,
-   "fund_sol": -12.96,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798436821,
    "mvrv": 0.979,
@@ -4797,6 +4782,22 @@
    "fng": 19,
    "on": [],
    "news": {
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798729028,
+   "mvrv": 1.026,
+   "btc": 50574.0,
+   "sol": 61.4725,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
     "Capitulation": 1,
     "Dip buying": 1,
     "Short squeeze / relief": 4

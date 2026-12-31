@@ -1,0 +1,7 @@
+QUESTION 110 (written 2026-12-31 15:04 UTC, before any result): does the live test 'buy after a Bitcoin crash hour' hold in years nobody looked at?
+The rule (labs/crash_buy.py, picked on 2020 to 2026): Bitcoin falls 3% or more within one closed hour; one hour later buy the solid coins, equal amounts, with half the account; hold 72 hours; a new crash while holding (or within its waiting hour) starts the 72 hours again.
+Unseen data: Binance spot, hourly, 2017-08 to 2020-06. (The first test began in 2020; January to June 2020 may have been part of it, so it is also shown without 2020.)
+Coins: 'solid' as of today is hindsight, so at each crash the 20 coins with the largest dollar volume of the 30 days before it, listed 30 days or more, dead ones included, no stablecoins or leveraged tokens. Also Bitcoin and Ether alone, half each. Nothing else is tried.
+Costs 0.145% a side for the 20, 0.095% for the two. No funding (spot).
+One episode = one stretch of holding; each is one observation. Compared with the average of all other 72-hour stretches of the same coins and years.
+Verdict on 2017-08 to 2019-12, the 20 coins: average over +1.0% an episode after costs with t above 1.5 AND above the average stretch: rule confirmed, the book stays and may grow. Zero or less, or not above the average stretch: the book is closed. Otherwise it stays as it is.

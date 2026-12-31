@@ -8440,3 +8440,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The exact mirror (buy the first 15% dip after a +50% spike, +25% / -50% / 7 days). Perps, years already seen: +3.62% a trade (t 2.8), less Bitcoin +2.94% (t 1.9; my filter asked for 2, so the plan said stop).
 - I departed from the plan openly and read the fresh sample all the same, with a higher mark written down first (t 2.5): 237 spot coins that never had a perp, 956 trades: -0.94% each (t -0.8), less Bitcoin -2.10% (t -1.9), up only in 2021; -1.65% at 0.5% cost a side. Fails on every count.
 - Lesson: the filter was right. The gain on perps is that of coins good enough to get a perp (and of 2021 and 2025); the same moment in weaker coins loses. No second version.
+
+## 12-31 does 'buy after a Bitcoin crash hour' hold in 2017 to 2019? 15:06 (15:06 written; question 110, by me): not proven, not refuted; stays small
+- The live rule (Bitcoin -3% in an hour, one hour later buy, hold 72 hours, a new crash starts the time again) on Binance spot, hourly, 144 coins with dead ones, the 20 most traded of each moment, 0.145% a side. These years were never looked at before.
+- 2017-08 to 2019-12: 50 episodes, +1.48% each (average stretch +0.02%), but t 0.7, won 54%, worst -30%, and without the best three -1.37%. By year +15.4% (8 episodes of the 2017 boom), -3.0% (2018, 23), +1.1% (2019, 19). Bitcoin and Ether alone +0.20%. January to June 2020: -0.9% (12 episodes, March 2020 in it).
+- Verdict by the plan: over +1.0% but far from certain, so the book neither grows nor closes. It pays in a rising market and loses in a falling one like 2018. Look again on 01-20 as planned; without a trade by then it can go.
