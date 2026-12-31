@@ -16,7 +16,7 @@ WHO = dict(
     GRANDMA=dict(skin='ecd2bc', col='e4e2e6', hair='curly', top='a9c8da', legs='a9c8da', glasses='8a7a9a', wrinkle=1, lid=.26),
     DOCTOR=dict(skin='94623f', col='221d1b', hair='short', top='f1f0ea', legs='4a5260', collar='9fc4de', tie='2c4f86', coat=1, steth=1),
     COOK=dict(skin='f0ccb0', col='d9d8d6', hair='neat', top='1f222c', legs='262b38', glasses='4c545e', collar='1f222c', wrinkle=1, lid=.18),
-    TERNUS=dict(skin='eabf98', col='7a624e', hair='neat', top='2f6ec0', legs='2b2f3a', jaw=1),
+    TERNUS=dict(skin='eabf98', col='7a624e', hair='neat', top='2f6ec0', legs='2b2f3a'),
     SUNDAR=dict(skin='b77f56', col='2a2624', hair='neat', top='2c3a5c', legs='3a3d46', glasses='23242a', beard=('6f6a68', 1.0), collar='c9d6e4'),
     TOLY=dict(skin='e6b590', col='4e3626', hair='flop', top='23212c', legs='3a4a66', beard=('5a3e2b', 1.35), hood=1, stripe=1),
     GUY=dict(skin='eec09a', col='d8a848', hair='flop', top='46505c', legs='b8a47c', vest='c9d8ea'),
