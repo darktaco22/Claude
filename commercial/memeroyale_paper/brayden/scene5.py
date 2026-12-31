@@ -34,7 +34,7 @@ def bikes(t, q, s):
     return o
 
 
-HB, HC, HK = (-1.3, .3, 1.3, 2.16), (.95, .085), .56               # the loose hat: its window, where it waits, its size THERE: the counter is far back, so everything on it is small
+HB, HC, HK = (-1.3, .3, 1.3, 2.16), (.95, -.095), .56               # the loose hat: its window, where it waits, its size THERE: the counter is far back, so everything on it is small
 GRAB, BY, ON = .70, 2.05, 2.37                                                        # s after HAT: it is on his head
 
 
@@ -149,10 +149,10 @@ while t < WK - .1:                                                 # kneading: o
     MA.at(t, arms=(40, -44, 0, 36, -28, 0)).at(t + 1 / 6, arms=(36, -28, 0, 40, -44, 0))
     P.at(t, tilt=-2).at(t + 1 / 6, tilt=2)
     t += 1 / 3
-MA.walk(WK, HAT + .50, HC[0] - 1.25, -.66, .62, face=1, stop='side', pace=1.3)                        # to the counter: farther away is smaller
-MA.at(HAT + .54, arms=(35, 70, 0, 0, 0, 0)).at(HAT + GRAB, hold=(1, 'hatR', 0, .90), arms=(38, 84, 0, 0, 0, 0))
-MA.at(HAT + .92, face=-1, hold=(1, 'hatL', 0, .92)).walk(HAT + 1.0, HAT + BY, -2.65, -.94, .86, face=-1, pace=1.3)          # and back to us with it
-MA.at(HAT + BY, hold=None).walk(SUN, SUN + 1.2, -8.9, -.94, .86, face=-1, pace=1.4).at(SUN + 1.2, on=0)                  # the boss comes, he goes
+MA.walk(WK, HAT + .50, HC[0] - 1.52, -1.16, .67, face=1, stop='side', pace=1.3)                        # to the counter: farther away is smaller
+MA.at(HAT + .54, arms=(60, 95, 0, 0, 0, 0)).at(HAT + GRAB, hold=(1, 'hatR', 0, .84), arms=(62, 104, 0, 0, 0, 0))
+MA.at(HAT + .92, face=-1, hold=(1, 'hatL', 0, .88)).walk(HAT + 1.0, HAT + BY, -2.65, -.94, .86, face=-1, pace=1.3)          # and back to us with it
+MA.at(HAT + BY, hold=None).walk(SUN, SUN + 1.25, HC[0] - 1.52, -1.16, .67, face=1, stop='back', pace=1.3).at(SUN + 1.4, on=0)                  # the boss comes, he goes back to his counter
 P.at(WK, tilt=0, look=(0, 0)).at(HAT + .35, look=(.09, .03)).at(HAT + 1.6, look=(0, .08)).at(HAT + ON, nod=-.09, emo='worried').at(HAT + ON + 1 / 6, nod=0)
 P.at(HAT + ON + .40, nod=-.05).at(HAT + ON + .52, nod=0, emo='calm').at(HAT + ON + .8, look=None)
 P.blinks.append((HAT + ON, .12))

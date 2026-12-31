@@ -668,7 +668,9 @@ def playground():
     x0, y0, x1, y1 = SCREEN5
     B(j, x0 - .16, y0 - .16, x1 + .16, y1 + .16, '24262e', .032, .10)
     B(j, x0 - .02, y0 - .02, x1 + .02, y1 + .02, '0c0d12', .006)
-    B(j, -2.6, -.55, 2.0, .16, 'f4f2ea', .020)                        # counter: everything is free
+    B(j, -2.5, -1.10, 1.9, -.50, 'a89f90', .012)                      # the counter stands on the floor: a dark foot, a shadow line
+    B(j, -2.6, -.96, 2.0, .16, 'f4f2ea', .020)                        # counter: everything is free
+    B(j, -2.68, .10, 2.08, .19, 'dcd8cc', .012)
     T(j, 'FREE SMOOTHIES', -1.35, -.19, .30, 'd8402f')
     T(j, 'FREE SOCKS', .75, -.19, .30, '3a78d8')
     for i in range(7):
