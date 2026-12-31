@@ -198,3 +198,5 @@
 {"book": "auto pairs, calm bigger", "pair": "SKHY/DRAM", "side": -1, "opened": 1798618500, "hours": 26.75, "bp": -42.1}
 {"book": "auto pairs, random twin", "pair": "KORU/SPCX", "side": 1, "opened": 1798664400, "hours": 15.75, "bp": 65.0}
 {"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": 1, "opened": 1798664400, "hours": 16.0, "bp": 63.5}
+{"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798696800, "hours": 7.25, "bp": 89.7}
+{"book": "auto pairs, random twin", "pair": "SP500/AMZN", "side": -1, "opened": 1798705800, "hours": 4.75, "bp": 26.1}
