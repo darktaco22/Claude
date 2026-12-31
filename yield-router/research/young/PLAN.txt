@@ -1,0 +1,11 @@
+QUESTION 106 (written 2026-12-31 12:04 UTC, before any return was looked at): do young coins lose against old ones?
+Reason to expect it: a new coin starts with few coins in circulation and a high price; insiders' and investors' coins unlock during the first one to two years and are sold.
+Data: every Binance USDT perp in the public archive, delisted ones included, daily candles and real funding, 2021-01 to 2026-11. Left out: stock, metal and index markets, stablecoins. Age = days since the first daily candle of the perp.
+Coins: each Monday the 100 with the largest volume of the 30 days before it, at least 45 days old. Decided on Sunday's close, traded at Monday's close (a full day later), held one week.
+Six variants, sign fixed here (short the young): young = 45-180 / 45-365 / 180-540 days old; the other side = old coins (over 1,095 days), or half Bitcoin half Ether.
+  Weights by inverse swing of the 30 days before, at most 10% of a side per coin, at least 8 coins a side (old side) and 8 young ones, else no position. The long side is sized so that the 60-day market link (beta to Bitcoin) of both sides is equal.
+  Whole book 20% yearly swing by its own last 60 days, at most 1.5x in total. 0.095% on every dollar traded, real funding. A coin whose market ends is closed at its last price.
+Design 2021-07 to 2024-12: pick the variant with the best return per risk after costs, only if above 0.8 with t above 1.5. Else STOP, kept years unread.
+Kept 2025-01 to 2026-11, read once. Pass: above 1.0 per risk, more than half of the months up, above 0.7 with one more day of delay, not carried by three coins or two months, link under 0.3 with the trend rule.
+Then before going live: how many of the young coins trade on Hyperliquid, and their funding there. Long side only coins the owner allows (large, legitimate); shorts are free to choose.
+CHANGE (2026-12-31 12:05 UTC, no real return seen, only made-up coins): age counts from the coin's first month on Binance, spot or perp, whichever came first (perps exist only since 2019, so nothing would have been 'old' before 2023; and an old coin with a new perp is not young). The 45 days still count from the perp's own first candle.

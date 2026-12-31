@@ -1,7 +1,8 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 106. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 107. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 75 (research/traders): step 1 done 10:07 on 12-31 (gate passed, kept months weak); step 2, copying the slow good accounts an hour later: fills of 292 accounts loading (fills.py, exit 3 = run again; about 8 h in all from 10:07), then copy.py check, design, final.
+- 106 (research/young): do young coins lose against old ones? Every Binance perp loading since 12:04 on 12-31 (get.py about 20 min, first.py for the listing month), then test.py check, design, final by PLAN.txt.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).
