@@ -1,36 +1,36 @@
 {
- "t": 1798733628,
+ "t": 1798736349,
  "market": {
   "BTC": {
-   "px": 49503.0,
-   "prev": 48733.0,
+   "px": 49124.0,
+   "prev": 48672.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1651,
+   "vs_support": 0.1562,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1600.4,
-   "prev": 1570.9,
-   "funding": 1.98
+   "px": 1586.1,
+   "prev": 1570.2,
+   "funding": 1.21
   },
   "SOL": {
-   "px": 59.651,
-   "prev": 59.59,
-   "funding": 10.95,
+   "px": 59.31,
+   "prev": 59.507,
+   "funding": 9.26,
    "support": 52.214,
-   "vs_support": 0.1424,
+   "vs_support": 0.1359,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49303,
   "realized_date": "2026-12-29",
-  "mvrv": 1.004
+  "mvrv": 0.996
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
-   false,
-   "MVRV 1.004 (BTC $49,503 vs realized $49,303)"
+   true,
+   "MVRV 0.996 (BTC $49,124 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -38,7 +38,7 @@
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.9%/yr"
+   "SOL funding +9.3%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $59.65 vs support $52.21 (+14.2%)"
+   "SOL $59.31 vs support $52.21 (+13.6%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,503.00 vs support $42,489.00 (+16.5%)"
+   "BTC $49,124.00 vs support $42,489.00 (+15.6%)"
   ]
  },
  "news": {
@@ -66,58 +66,12 @@
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
    "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
-   "google news: Michael Saylor's Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds"
+   "google news: Michael Saylor's Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds",
+   "google news: Michael Saylor\u2019s Strategy Paused Its Bitcoin Buying to Repurchase Preferred Stock. Today MSTR Is Climbing 6% as Bitcoin Rebounds"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798441653,
-   "mvrv": 0.979,
-   "btc": 48369.0,
-   "sol": 58.886,
-   "fund_btc": 10.95,
-   "fund_sol": 2.05,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798442583,
-   "mvrv": 0.969,
-   "btc": 47908.0,
-   "sol": 58.3578,
-   "fund_btc": 10.95,
-   "fund_sol": -7.41,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
-  {
-   "t": 1798443567,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 13,
-   "on": [],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798444494,
    "mvrv": 0.968,
@@ -4794,6 +4748,55 @@
     "Inflation cooling": 1,
     "Capitulation": 1,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798734533,
+   "mvrv": 1.0,
+   "btc": 49295.0,
+   "sol": 59.2593,
+   "fund_btc": 10.95,
+   "fund_sol": 6.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798735445,
+   "mvrv": 0.998,
+   "btc": 49209.0,
+   "sol": 59.237,
+   "fund_btc": 10.95,
+   "fund_sol": 8.57,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798736349,
+   "mvrv": 0.996,
+   "btc": 49124.0,
+   "sol": 59.31,
+   "fund_btc": 10.95,
+   "fund_sol": 9.26,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]

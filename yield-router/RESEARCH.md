@@ -8469,3 +8469,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Vault since 12-10: gain $9.85, moves $13.36, so $3.50 lost on about $500 in three weeks; lending would have paid under $1. The vault's own book: +$13 per $1,000 in 18 days, -$0.92 a day since its price losses are counted right (12-24).
 - Now 1x the trend book (long-term account: 1.5x on its reserve). Tested on a copy: the switch books only the old exit cost ($2.11) and the new entry ($0.53), gains and losses follow the trend book, a buy pulls the money at once, 25% under the peak sends it to lending for 90 days, banked profit is untouched.
 - Known weakness: both real accounts now lean on the same rule. The trend book itself stands at $981 after eight days.
+
+## 12-31 buying dollar coins that trade under a dollar 17:07 (17:07 written; question 112, by me): it wins, but far too rarely
+- One rule fixed first: bank-backed dollar coins and USDT, bought under 0.985 (5-minute bars, 5 minutes later), sold at 0.997 or after 30 days, 0.1% a side, at most half of the account in one coin. 15 coins from the Binance archive since 2018, dead ones in.
+- On Binance prices: 32 trades in 22 events, none lost, +$30 a year per $1,000. But 23 of the 32 were in 2018 to 2020, and USDC's +$47 (03-2023) starts at the first price after a gap in the file.
+- Checked against market-wide prices (coins.llama.fi, hourly, research/depeg/market.py): three dips never happened outside Binance (USDT 04-2019 and 05-2022, TUSD 06-2025), two could not be checked. Since 2021 only USDC, USDP, TUSD twice and FDUSD are left: about +$30 in six years, $5 a year. One of them (TUSD 01-2024) lost.
+- The mark was $10 a year: not live. The same rule with coins that are not bank-backed lost $375 in one trade (UST, 05-2022).
+- Worth keeping: all bank-backed coins came back to about a dollar, USDC from 0.88 in three days. Selling our cash in such a panic would have been the mistake.
