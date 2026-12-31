@@ -1,5 +1,5 @@
 {
- "updated": 1798696717,
+ "updated": 1798701154,
  "buckets": {
   "spike|story": {
    "n": 47,
@@ -47,12 +47,12 @@
    "verdict": "avoid"
   },
   "spike|no story": {
-   "n": 64,
-   "avg": 0.0007,
+   "n": 65,
+   "avg": 0.001,
    "won": 0.38,
    "pools": 18,
-   "days": 24,
-   "usd": 99.31,
+   "days": 25,
+   "usd": 110.28,
    "verdict": "learning"
   }
  },
@@ -135,8 +135,8 @@
   },
   "cbBTC": {
    "LP (unhedged)": {
-    "n": 10,
-    "avg": -0.004
+    "n": 11,
+    "avg": -0.0016
    },
    "LP + SOL short": {
     "n": 2,
@@ -220,9 +220,9 @@
    "avg": -0.0024
   },
   ">8h": {
-   "n": 218,
-   "avg": 0.0062
+   "n": 219,
+   "avg": 0.0063
   }
  },
- "decisions": 441
+ "decisions": 442
 }
