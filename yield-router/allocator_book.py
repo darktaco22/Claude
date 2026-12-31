@@ -71,7 +71,7 @@ def run(state, hl, lend_apy, stages):
     now = int(time.time()) // 3600 * 3600
     B = state.setdefault('allocator', dict(started=now, val=CAPITAL, mix=None, last_t=now, last_px=px, day=None, log=[]))
     hours = max(0, min(6, (now - B['last_t']) // 3600)); notes = []
-    if B['mix'] and hours:
+    if B['mix']:                                      # check 12-31: also in a second run of the same hour, else that price move is lost
         r = px / B['last_px']
         g = dict(spot=r * (1 + STAKE / 8760) ** hours, hedge=1 + 2 / 3 * (STAKE / 8760 * hours + fh * hours),
                  lend=(1 + lend_apy / 8760) ** hours)

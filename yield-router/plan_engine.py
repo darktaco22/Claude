@@ -280,9 +280,10 @@ def update_book(plan, P, sym, cfg, B, hl, spot, rate, hours, new_stages, notes):
     # hedged stack
     if st and perp in hl:
         p, f = hl[perp]['px'], hl[perp]['funding_h']
-        if hours:
-            st['coin'] *= (1 + cfg.get('staking_apy', 0) / (24 * 365)) ** hours
-            st['margin'] += -st['short'] * (p - st['last_px']) + st['short'] * p * f * hours
+        # check 12-31: a second run in the same hour (hours 0) moved last_px but not the margin, so the short's result on that move was lost
+        # ($1.77 since 12-23, 42 such runs in December). The price move always counts; staking and funding count per hour.
+        st['coin'] *= (1 + cfg.get('staking_apy', 0) / (24 * 365)) ** hours
+        st['margin'] += -st['short'] * (p - st['last_px']) + st['short'] * p * f * hours
         st['last_px'] = p
         want = round(1 - len(P['fired']) / 3, 6)
         if want < st['hedge'] - 1e-6: st['hedge'] = want if want > 1e-3 else 0.0
@@ -410,6 +411,12 @@ def run(state, snap, gap_equity):
         for s_, e in {'SOL': 1.1342, 'NEET': 0.6344, 'ZEC': 0.4727, 'USELESS': 0.4482, 'PUMP': 0.3403, 'JUP': 0.3403, 'STONK': 0.2507}.items():
             if s_ in P['books']: B = P['books'][s_]; B['reserve'] -= e; B['interest'] -= e; B['day_gain'] = (B.get('day_gain') or 0) - e
         P['fix_1228x'] = True; notes.append('[plan] corrected: $3.62 of trend gains from before the reserves were in the trend book taken out')
+    if not P.get('fix_1231') and str(P.get('resize_tag')).startswith('2026-12-22'):    # check 12-31: the shorts' results lost in second runs of an hour since the 12-23 reset
+        for s_, e in {'SOL': 0.8478, 'ZEC': 0.3852, 'PUMP': 0.2985, 'JUP': 0.2377}.items():
+            B = P['books'].get(s_)
+            if B and B.get('stack') and B['stack'].get('short'): B['stack']['margin'] += e
+            elif B: B['reserve'] += e
+        P['fix_1231'] = True; notes.append('[plan] corrected: $1.77 of hedge results lost in second runs of an hour put back')
     new = stage_update(plan, P, notes)
     for sym, B in P['books'].items():
         cfg = plan['coins'].get(sym)

@@ -8320,3 +8320,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Since 12-28 02:00 (cash 1.5x trend book + 25% lending): $974.40 -> $974.29 at 21:00. Flat. The trend book itself -0.51%. The untouched control 'unhedged' made +1.3% in the same hours, about $9 on this cash: so far the switch is behind, after 2.8 days. Seven-year test stands against 2.8 days; review stays 01-04.
 - The rest: the $1 fee per margin transfer in the hedged parts. ZEC paid it 3 times in 8 days for a short of only $18 (its price rose 24%), SOL once, PUMP 4 times before its hedge was closed on 12-28. ZEC and SOL hedges are protected by the owner's rule (OWNER_FIXED), so nothing changed.
 - Cash part checked against the trend book: it follows one run later (link 0.81 at one hour, about 0 at others), as designed; a skipped run's return is added at the next one. No bug.
+
+## 12-31 check 00:05 (00:05 written; question 94, by me): why did all hedges lose about 1.5% at once on 12-26?
+- Not the market: a bug. The tracker ran twice for the hour 02:00. The second run moved the stored price (last_px) but skipped the margin, because the margin was only booked 'if hours', and hours is 0 in a second run. The short's gain on a 1.1% fall was never booked.
+- 42 second runs in December. Since the 12-23 reset: SOL +$0.85, ZEC +$0.39, PUMP +$0.30, JUP +$0.24 = $1.77 missing (luck decides the sign: 12-01 to 12-22 the bigger old account missed about +$2.67).
+- Same pattern in allocator_book.py and playbook_book.py (whole price move of the book lost): fixed too. carry_book, carry_variants, trend_book, carry2_book, longterm_operator, pump_short, news_short read: fine.
+- Correction to the 22:05 entry: part of 'the rest' (-$7.78) was this bug, not only the $1 fees.

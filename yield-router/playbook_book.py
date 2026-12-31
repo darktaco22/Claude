@@ -95,7 +95,7 @@ def run(state, lend_apy, stages):
     px = {c: M.get(c) for c in ('BTC', 'SOL')}
     if not all(px.values()): return notes
     hours = max(0, min(6, (now - P['last_t']) // 3600)) if P['last_t'] else 0
-    if hours:
+    if P['last_t']:                                   # check 12-31: also in a second run of the same hour, else that price move is lost
         for name, B in P['books'].items():
             c = B['coin']; r = px[c] / P['last_px'][c]; s = STAKE[c]; fh = FH.get(c, 0.0)
             g = dict(spot=r * (1 + s / 8760) ** hours, hedge=1 + 2 / 3 * (s / 8760 * hours + fh * hours),
