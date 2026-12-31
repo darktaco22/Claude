@@ -16,7 +16,7 @@ WHO = dict(
     GRANDMA=dict(skin='ecd2bc', col='e4e2e6', hair='curly', top='a9c8da', legs='a9c8da', glasses='8a7a9a', wrinkle=1, lid=.26),
     DOCTOR=dict(skin='94623f', col='221d1b', hair='short', top='f1f0ea', legs='4a5260', collar='9fc4de', tie='2c4f86', coat=1, steth=1),
     COOK=dict(skin='f0ccb0', col='d9d8d6', hair='neat', top='1f222c', legs='262b38', glasses='4c545e', collar='1f222c', wrinkle=1, lid=.18),
-    TERNUS=dict(skin='eabf98', col='7a624e', hair='neat', top='2f6ec0', legs='2b2f3a'),
+    TERNUS=dict(skin='eabf98', col='7a624e', hair='neat', top='2f6ec0', legs='2b2f3a', polo=1),
     SUNDAR=dict(skin='b77f56', col='2a2624', hair='neat', top='2c3a5c', legs='3a3d46', glasses='23242a', beard=('6f6a68', 1.0), collar='c9d6e4'),
     TOLY=dict(skin='e6b590', col='4e3626', hair='flop', top='23212c', legs='3a4a66', beard=('5a3e2b', 1.35), hood=1, stripe=1),
     GUY=dict(skin='eec09a', col='d8a848', hair='flop', top='46505c', legs='b8a47c', vest='c9d8ea'),
@@ -115,7 +115,7 @@ def dress_person(j, r, W, view, top, legs, part):
             P(j, ell(0, y, .022, .022), dk(top, .55) if top > '3' else '5a6078', .004)
     else:
         P(j, smooth((-.30, 2.68), (0, 2.52), (.30, 2.68), (.24, 2.74), (0, 2.60), (-.24, 2.74)), dk(top, .80), .008)
-        if W.get('jaw') and not W.get('turtle'):
+        if (W.get('jaw') or W.get('polo')) and not W.get('turtle'):
             stroke(j, (0, 2.52), (0, 2.20), 0, .02, d), P(j, ell(.03, 2.38, .018, .018), 'f0ece0', 0)
             B(j, .22, 2.06, .42, 2.075, d, 0), B(j, .22, 1.88, .235, 2.07, d, 0), B(j, .405, 1.88, .42, 2.07, d, 0)
 
