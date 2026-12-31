@@ -179,3 +179,4 @@
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": 1, "opened": 1798641900, "hours": 15.25, "bp": 105.3}
 {"book": "auto pairs, random twin", "pair": "NVDA/MRVL", "side": 1, "opened": 1798641900, "hours": 16.0, "bp": 91.1}
 {"book": "cloud pairs", "pair": "CRWV/NBIS", "side": 1, "opened": 1798643700, "hours": 15.75, "bp": -9.9}
+{"book": "auto pairs, random twin", "pair": "SNXX/CBRS", "side": -1, "opened": 1798572600, "hours": 36.25, "bp": -225.5}
