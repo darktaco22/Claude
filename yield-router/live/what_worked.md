@@ -337,7 +337,7 @@ consistently bring in money." A decision kind earns more money only after severa
 
 
 ## 2026-12-30 (daily review 12-31, written 01:28)
-- Best closed: ZEC-USDC pool in the operator's 5-minute farm +$18.26 (10.9h, fees $0.63), WBTC-SOL in trend_lp +$17.44 (2h, fees $0.20), ZEC-USDC in unhedged_multi +$12.71 (15h, fees $0.77). Nearly all price gain: ZEC rose from about $850 to over $950.
+- Best closed: ZEC-USDC pool in the operator's 5-minute farm +$18.26 (10.9h, fees $0.63), WBTC-SOL in trend_lp +$17.44 (2h, fees $0.20), ZEC-USDC in unhedged_multi +$12.71 (15h, fees $0.77). Nearly all price gain: ZEC rose from about $865 to about $965 on the day.
 - Worst closed: MET-SOL in trend_lp -$19.08 (2h, fees $0.34), the hedged SOL-HYPE pool of the 5-minute farm -$15.09 (16.4h, fees $1.32, mostly built up on 12-29), ANT-SOL in unhedged_park -$14.04 (2h, fees $1.01).
 - Books, 12-29 23:00 to 12-31 00:00: attention LP ZEC +$68.16, temperature all prices +$43.15 (much of it on open bets), operator 5-min farm +$23.01, pump shorts +$18.93, unhedged_multi +$14.64, five parts +$12.22, unhedged +$11.59, strong against weak stocks +$11.02, slow trend whole markets +$6.41, long-term coin books -$3.54, short-term -$0.59; down: trend double size -$40.52, temperature markets (stopped) -$25.12, patient (stopped) -$15.56, unhedged_park -$14.57, trend book -$14.28, funding income -$9.59, cloud pairs -$6.03.
 - Consistency through 12-30: spread3 23/30 up, carry book 21/30, fast_switch 20/30, trend_lp 18/30, unhedged 17/30, unhedged_multi 16/24; losing: operator 15/30, unhedged_park 12/30, short-term 11/23. Days before 12-23 15:00 are overstated.
