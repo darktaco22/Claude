@@ -1,7 +1,8 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 108. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 109. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 75 (research/traders): step 1 done 10:07 on 12-31 (gate passed, kept months weak); step 2, copying the slow good accounts an hour later: fills of 292 accounts loading (fills.py, exit 3 = run again; about 8 h in all from 10:07), then copy.py check, design, final.
+- 108 (research/pumps): does the live 'pump shorts' rule hold on 2021 to 2026-04, dead coins in? Hourly candles of 682 coins loading since 14:05 on 12-31 (get.py, exit 3 = run again), then test.py check, unseen, all.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).

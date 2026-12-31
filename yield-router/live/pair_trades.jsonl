@@ -200,3 +200,4 @@
 {"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": 1, "opened": 1798664400, "hours": 16.0, "bp": 63.5}
 {"book": "auto pairs, random twin", "pair": "SKHX/META", "side": -1, "opened": 1798696800, "hours": 7.25, "bp": 89.7}
 {"book": "auto pairs, random twin", "pair": "SP500/AMZN", "side": -1, "opened": 1798705800, "hours": 4.75, "bp": 26.1}
+{"book": "cloud pairs", "pair": "CRWV/IREN", "side": -1, "opened": 1798642800, "hours": 23.0, "bp": -64.0}

@@ -1,0 +1,9 @@
+QUESTION 108 (written 2026-12-31 14:04 UTC, before any result): does the live 'pump shorts' rule hold on years and coins it was not chosen on?
+The rule (pump_short.py, chosen on about 208 days of the coins listed on Hyperliquid in December 2026): hourly close at least X above the low of the last 72 hours, biggest run in 14 days, no second signal within 7 days; short when an hourly close is 15% under the highest high since;
+  stop 25% above entry, target 50% below, 7 days at most. The text says X = 50%, the running code has X = 100%: both are tested, nothing else. No other variant.
+Data: hourly candles of every Binance USDT perp (dead ones too), cleaned as in research/young, real daily funding spread over the hours. Majors left out as in the live rule. Dollar volume of the 24 hours before the entry at least $5M (Binance trades about 20 times what Hyperliquid does; live minimum there $0.2M).
+Fills: entry at the next hour's open. Stop at 25% or at the hour's open if that is higher, plus 0.5%; stop before target inside one hour. 0.145% a side. A market that ends closes the trade at its last price.
+Unseen part: 2021-01 to 2026-04. Known part: 2026-05 to 2026-11 (the rule was picked there), shown apart.
+Judged on the unseen part, errors by week (all trades of one week are one observation):
+  over +1.0% a trade with t above 2 and at least 4 of 6 calendar years up: keep, and look at a bigger size.   Zero or less: the paper book opens no new shorts.   In between: stays as it is.
+Also shown: $1,000 with 10 places of $100, $ a day and worst drop; the worst single trade; result without the best five and the worst five trades.

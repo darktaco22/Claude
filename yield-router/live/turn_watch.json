@@ -1,25 +1,25 @@
 {
- "t": 1798723246,
+ "t": 1798725203,
  "market": {
   "BTC": {
-   "px": 50941.7,
-   "prev": 48574.0,
+   "px": 50910.8,
+   "prev": 48796.0,
    "funding": 10.95,
    "support": 42489.0,
-   "vs_support": 0.1989,
+   "vs_support": 0.1982,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1635.6,
-   "prev": 1573.6,
+   "px": 1638.4,
+   "prev": 1579.9,
    "funding": 10.95
   },
   "SOL": {
-   "px": 62.4,
-   "prev": 60.214,
+   "px": 62.585,
+   "prev": 60.418,
    "funding": 10.95,
    "support": 52.214,
-   "vs_support": 0.1951,
+   "vs_support": 0.1986,
    "next": 52.214
   },
   "fng": 19,
@@ -30,7 +30,7 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.033 (BTC $50,942 vs realized $49,303)"
+   "MVRV 1.033 (BTC $50,911 vs realized $49,303)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
@@ -46,64 +46,32 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $62.40 vs support $52.21 (+19.5%)"
+   "SOL $62.59 vs support $52.21 (+19.9%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $50,941.70 vs support $42,489.00 (+19.9%)"
+   "BTC $50,910.80 vs support $42,489.00 (+19.8%)"
   ]
  },
  "news": {
   "Fed pivot": [],
-  "Inflation cooling": [
-   "google news: Oil Prices Fall as U.S. Inventory Build Outweighs Risks in the Middle East"
-  ],
+  "Inflation cooling": [],
   "Capitulation": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "google news: CoinAnk Logs $643M in Crypto Short Liquidations in 24 Hours"
   ],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: Take an Exam to Buy Bitcoin: Russian Banks Officially Enter the Crypto Market"
+  ],
   "Short squeeze / relief": [
    "Cointelegraph: Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
    "The Block: Crypto\u2019s 2027 outlook: Bitcoin\u2019s recovery, quantum security and a $600 billion stablecoin market",
    "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
-   "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market",
-   "google news: Bitcoin reclaims $51,000 as cryptocurrency market stages year-end rebound"
+   "google news: Crypto's 2027 outlook: Bitcoin's recovery, quantum security and a $600 billion stablecoin market"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798428341,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 13,
-   "on": [],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
-  {
-   "t": 1798429262,
-   "mvrv": 0.981,
-   "btc": 48513.0,
-   "sol": 59.234,
-   "fund_btc": 10.95,
-   "fund_sol": -8.08,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)",
-    "SOL funding capitulation (< -5%/yr)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798433020,
    "mvrv": 0.978,
@@ -4806,6 +4774,37 @@
     "Inflation cooling": 1,
     "Capitulation": 2,
     "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798724202,
+   "mvrv": 1.033,
+   "btc": 50911.0,
+   "sol": 62.636,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Inflation cooling": 1,
+    "Capitulation": 1,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798725203,
+   "mvrv": 1.033,
+   "btc": 50910.8,
+   "sol": 62.585,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 4
    }
   }
  ]
