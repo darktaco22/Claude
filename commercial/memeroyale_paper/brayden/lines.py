@@ -204,14 +204,14 @@ SCENES[5] = [
      ('*', 1.6, 'end')]
 SCENES[6] = [
      ('*', 2.2, 'curb'),
-     ('v01', 'PEPE', "So Apple's got the car, and Google's got the money, and it's Thursday. That's it. That's every phone there is.", 0.0),
-     ('v02', 'CHILL', "Not mine.", 1.1),
-     ('v03', 'PEPE', "What do you mean, not yours?", 0.7),
+     ('v01', 'PEPE', "So Apple's got the car, Google's got the money, and it's Thursday. That's every phone there is.", 0.0),
+     ('v02', 'CHILL', "Not mine.", 0.7),
+     ('v03', 'PEPE', "What do you mean, not yours?", 0.5),
      ('v04', 'CHILL', "Mine's a Seeker. It's got its own store. The Solana one.", 0.45),
-     ('v05', 'PEPE', "How long have you had that?", 1.0),
+     ('v05', 'PEPE', "How long have you had that?", 0.7),
      ('v06', 'CHILL', "Like a year.", 0.5),
-     ('v07', 'PEPE', "And you didn't want to say anything.", 1.5),
-     ('v08', 'CHILL', "You guys had, like, a whole thing going.", 0.8),
+     ('v07', 'PEPE', "And you didn't want to say anything.", 0.95),
+     ('v08', 'CHILL', "You guys had, like, a whole thing going.", 0.5),
      ('*', 2.0, 'end')]
 SCENES[7] = [
      ('*', 2.4, 'outside'),
@@ -291,9 +291,9 @@ SCENES[8] = [
      ('*', 2.8, 'party'),
      ('x19', 'BRAYDEN', "She told you guys. Twice.", 0.3),
      ('*', 2.6, 'cook'),
-     ('x22', 'COOK', "Pretend I'm not here. What'd she have?", 0.0),
-     ('x23', 'DOCTOR', "It was her heart.", 0.7),
-     ('x24', 'COOK', "No, I mean, like, jewelry.", 0.5),
+     ('x22', 'COOK', "Pretend I'm not here. Did she have an Apple Watch?", 0.0),
+     ('x23', 'DOCTOR', "No. Would that have saved her?", 0.6),
+     ('x24', 'COOK', "No. But she'd still be paying for it.", 0.7),
      ('*', 1.8, 'end')]
 SCENES[9] = [
      ('*', 1.6, 'open'),
@@ -306,13 +306,18 @@ SCENES[9] = [
      ('y05', 'PEPE', "We did it.", 0.0),
      ('*', 1.4, 'tim'),
      ('y06', 'COOK', "Pretend I'm not here.", 0.0),
-     ('*', 4.6, 'unscrew'),
+     ('y07', 'COOK', "So. Can you guys afford an upgrade now?", 0.9),
+     ('y08', 'BONK', "This one's brand new.", 0.6),
+     ('*', 1.7, 'ding'),
+     ('y09', 'COOK', "Not anymore.", 0.0),
+     ('y10', 'PEPE', "God damn it.", 0.9),
+     ('*', 0.7, 'hold'),
      ('*', 3.4, 'black')]
 GAP = dict(a02=[(7, .25), (9, .55)], a04=[(4, .40)], a07=[(1, .45)], a08=[(7, .15)], a10=[(1, .35)], a13=[(1, .55)], a19=[(15, .15), (21, .30)])
 # the same, by word: (the first word written like this, seconds)
 GAPW = dict(k01=[("I'm", .18), ("That's", .35)], k06=[('Tim,', .30)], k21=[('Tim,', .30)], k29=[("I'm", .20), ('It', .15), ('And', .85)], k33=[('Yeah,', .30)], k34=[('Is', .40)], k35=[('It', .25)],
             k03=[('So', .25)], s17=[("I'm", .30)], t14=[('Oh,', .35)], s05=[("He's", .30)], s09=[('Which', .25)], s13=[('And', .25)], t04=[('Bonk,', .3)], t05=[('Rejected.', .4), ('Reason,', .3)], u15=[('Read', .2)], u30=[('No,', .3), ('Four,', .45)], u31=[("It's", .2)], u32=[("He's", .25)],
-            u41=[('Is', .4)], v01=[("That's", .3)], w05=[("It's", .0)], w16=[('Yeah,', .4)], w28=[('Well,', .5)], x02=[("He's", .1)], x04=[('We', .35)], x12=[('I', .45)], x20=[("That's", .5)], x19=[('Twice.', .55)], x14=[('Buddy?', .6), ('Did', .6)], x22=[("What'd", .6)], y01=[('So', .3), ('But', .4), ('And', .3)])
+            u41=[('Is', .4)], w05=[("It's", .0)], w16=[('Yeah,', .4)], w28=[('Well,', .5)], x02=[("He's", .1)], x04=[('We', .35)], x12=[('I', .45)], x20=[("That's", .5)], x19=[('Twice.', .55)], x14=[('Buddy?', .6), ('Did', .6)], x22=[("Did", .6)], x24=[('But', .3)], y07=[('Can', .3)], y01=[('So', .3), ('But', .4), ('And', .3)])
 EVERY = {x[0]: (x[1], x[2]) for q in SCENES.values() for x in q if x[0] != '*'}
 SC = int(os.environ.get('SC', 1))
 S = SCENES[SC]

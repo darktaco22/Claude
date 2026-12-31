@@ -153,10 +153,10 @@ def s9():
         flip(X.COUNT[k + 1][0], u)
     for q in np.arange(X.COUNT[3][0], X.COUNT[4][0] + .5, .07):
         amb(sm(band(.02, 1800, 6000), .001, .015), q, .035)
-    for q in range(5):                                            # four screws and a tug
-        amb(sm(band(.12, 1500, 5200) * (np.sin(2 * np.pi * 38 * T(.12)) > 0), .005, .02), X.UN + .45 + q * .24, .06, .25)
-    amb(thud(.1, 190), X.OUT, .16, .25), amb(sm(band(.09, 900, 5200), .004, .06), X.OUT + .72, .06, .3), amb(thud(.14, 110), X.OUT + .74, .10, .3)
-    amb(thud(.25, 80), X.OUT + 1.38, .14, .3)
+    amb(thud(.03, 900), X.TAP, .05, .25)                           # one thumb
+    for d, f, v in ((0, (1568, 3136), .55), (.11, (2093, 4186), .8)):                # and the newer one is out
+        amb(ring(v, f, 9), X.DING + d, .12, .05)
+    amb(sm(buzz(.16), .01, .03), X.DING, .03, .05)
     amb(thud(.5, 60), bk, .16)
     cue('end', bk + .15, END, 104, guitar, -20, .01, .9)
 

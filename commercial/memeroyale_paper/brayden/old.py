@@ -14,7 +14,7 @@ def smooth(n, sr, hz, g):
     return x / (np.abs(x).max() + 1e-9)
 
 
-def age(x, sr, a=1.0, seed=3, slow=1.12, pitch=.93, formant=.955):
+def age(x, sr, a=1.0, seed=3, slow=1.12, pitch=.93, formant=.955, dull=3.5, air=.34):
     import pyworld as pw
     g = np.random.default_rng(seed)
     x = np.asarray(x, float)
@@ -49,9 +49,9 @@ def age(x, sr, a=1.0, seed=3, slow=1.12, pitch=.93, formant=.955):
     fr = np.linspace(0, sr / 2, nf)
     src = np.clip(fr / (1 + (formant - 1) * a), 0, sr / 2)           # a longer, slacker throat
     sp = np.stack([np.interp(src, fr, r) for r in sp])
-    tilt = 10 ** (-(a * 3.5 * np.clip(np.log2(np.maximum(fr, 1) / 900), 0, 3.2)) / 10)
+    tilt = 10 ** (-(a * dull * np.clip(np.log2(np.maximum(fr, 1) / 900), 0, 3.2)) / 10)
     sp = sp * tilt * (1 + depth[:, None] * .26 * np.sin(ph - .6)[:, None]) ** 2
-    lift = a * (np.clip((fr - 1200) / 4200, 0, 1) * .34 + .05)
+    lift = a * (np.clip((fr - 1200) / 4200, 0, 1) * air + .05)
     ap = np.clip(ap + (1 - ap) * (lift * (1 + .5 * smooth(n, fps, 3, g))[:, None] + .30 * a * b[:, None] * np.clip(fr / 2500, .1, 1)), 0, 1)
     y = pw.synthesize(np.ascontiguousarray(F), np.ascontiguousarray(sp), np.ascontiguousarray(ap), sr, P)
     # roughness: every second beat of the folds is weaker, only now and then

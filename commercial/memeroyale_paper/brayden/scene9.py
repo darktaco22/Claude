@@ -1,16 +1,17 @@
-"""Scene 9, home: it works. Somebody takes thirty percent of it."""
+"""Scene 9, home: it works. Somebody asks whether they can afford an upgrade now."""
 from show import *
-FL, CL, TI, UN, BK = (BZ[k] for k in ('flip', 'climb', 'tim', 'unscrew', 'black'))
+FL, CL, TI, DG, BK = (BZ[k] for k in ('flip', 'climb', 'tim', 'ding', 'black'))
 Y = -1.75
 C = CAST['CHILL'] = Puppet('CHILL', -5.0, Y, k=.78, emo='blank')
 P = CAST['PEPE'] = Puppet('PEPE', -3.2, Y - .05, k=.78, emo='calm')
 U = CAST['APU'] = Puppet('APU', -1.35, Y, k=.78, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', .55, Y - .05, k=.78, emo='calm')
 K = CAST['BRAYDEN'] = Puppet('BRAYHOME', 0, -2.45, k=.86, name='BRAYDEN', on=0, emo='happy', arms=(8, 8, 0, 34, 138, 0), hold=(1, 'phone', 0, 1.0))
-T = CAST['COOK'] = Puppet('COOK', 2.62, .02, k=.78, on=0, emo='calm', hold=(1, 'box', 0, .85), arms=(8, 8, 0, 26, -64, 0))
-T.zy = -1.0                                                        # on his own ladder, behind everybody
+TEXT, DOWN = (24, -66, 0, 24, -66, 0), (0, -.075)
+T = CAST['COOK'] = Puppet('COOK', 2.75, Y - .10, k=.80, on=0, emo='calm', hold=(1, 'texting', 0, 1.0), arms=TEXT)
 SX, SY = -.1, 2.40
-OUT = UN + 1.75                                                    # the digit comes off
+TAP = DG + .55                                                     # one tap, and the newer one is out
+DING = TAP + .35
 COUNT = ((0, '3'), (FL + .55, '4'), (CL + .55, '9'), (CL + 1.65, '400'), (CL + 2.95, '41,000'))
 four = ('CHILL', 'PEPE', 'APU', 'BONK')
 
@@ -19,18 +20,13 @@ def number(t):
     n = [v for a, v in COUNT if a <= t][-1]
     if n == '3':
         return []
-    o = [at('counter', (-2.4, -1.0, 2.4, 1.0), SX, SY, s=n, **(dict(gone=1) if t >= OUT else {}))]
-    if OUT <= t < OUT + 1.0:                                       # into the box
-        u = min(1, (t - OUT) / .75)
-        o.append(at('digit', (-.4, -.55, .4, .55), 1.26 + 1.45 * u, SY - .20 - .75 * u * u, 1, -14 * u))
-    return o
+    return [at('counter', (-2.4, -1.0, 2.4, 1.0), SX, SY, s=n)]
 
 
 def office(t, q, s):
-    d = q.pop('COOK', None)
     o = [flat('office', (-8.6, -5.4, 8.9, 5.0), 300, count='3', door=0, tv=0), ('film', 'monitor.mp4', [-.89, -.39, .34, .44], int(t * FPS) + 240)]
-    n = number(t)
-    return o + n[:1] + ([at('ladder', (-1.05, -1.85, 1.05, 1.15), 2.62, .03)] if t >= TI - .05 else []) + (lay('COOK', d) if d else []) + n[1:] + stack(q)
+    box = [(Y - .06, [at('prop', (-1.1, -.8, 1.1, 1.7), 4.25, Y - .02, .76, what='box')])] if t >= TI - .05 else []
+    return o + number(t) + stack(q, box)
 
 
 def home(t, q, s):
@@ -71,15 +67,26 @@ T.at(TI - .05, on=1, look=(0, 0))
 for p, d in ((B, .55), (P, .75), (U, .85), (C, 1.0)):
     p.at(TI + d, look=(.05, .08), emo='sus' if p is not C else 'blank')
 say('y06', "Pretend I'm not *here.", 'COOK')
-T.at(UN + .10, look=(-.07, -.02), arms=(42, 100, 0, 26, -64, 0))
-for i in range(5):                                                # four screws and a tug
-    T.at(UN + .45 + i * .24, arms=(42, 100 + (8 if i % 2 else 0), 0, 26, -64, 0))
-T.at(OUT, arms=(30, 60, 0, 26, -64, 0)).at(OUT + .55, arms=(8, 8, 0, 26, -64, 0), look=(0, 0), mouth='smirk')
-T.at(OUT + 1.35, mouth=None, y=-1.62, k=.80, x=3.3).walk(OUT + 1.35, OUT + 2.85, 9.6, -1.62, .80, face=1, rock=3, bounce=.03, stop=None, pace=1.1)
-P.at(OUT + .2, emo='shock').at(OUT + 1.5, look=(.08, .03), emo='blank').at(OUT + 2.4, look=(0, 0))
-for p in (U, B, C):
-    p.at(OUT + 1.5, look=(.08, .03))
-P.blinks.append((OUT + 2.55, .2))
+T.at(A('y06', -.12), look=(0, 0)).at(Z('y06', .20), look=DOWN)
+T.at(A('y07', -.15), look='BONK', emo='happy')
+say('y07', "*So. Can you guys afford an *upgrade now?", 'COOK')
+for p in (B, P, U, C):
+    p.at(Z('y06', .25), look='COOK', emo='sus' if p is not C else 'blank')
+B.at(Z('y07', .15), arms=TEXT, hold=(1, 'silver', 0, 1.1), emo='proud')
+say('y08', "<look=COOK>This one's brand *new.", 'BONK')
+QUIET += [(Z('y08'), A('y09')), (Z('y09'), A('y10')), (Z('y10'), BK)]
+T.at(Z('y08', .30), look=DOWN, emo='calm')
+T.at(TAP, arms=(24, -66, 0, 28, -74, 0)).at(TAP + 1 / 12, arms=TEXT)       # his thumb
+T.at(DING + .45, look='BONK')
+B.at(DING + .15, look=DOWN, emo='shock')
+for p in (P, U, C):
+    p.at(DING + .30, look='BONK')
+say('y09', "Not any*more.", 'COOK')
+T.at(Z('y09', .1), mouth='smirk')
+B.at(Z('y09', .2), emo='blank')
+P.at(Z('y09', .25), look=(0, 0), emo='blank')
+P.blinks.append((Z('y09', .55), .2))
+say('y10', "*God damn it.", 'PEPE')
 finish()
 shot(0, 'office', (0, -.10, 14.2))
 shot(A('y01', .55), 'office', (-3.2, -.38, 6.4), only=four)
@@ -89,7 +96,9 @@ shot(A('y02', -.12), 'office', (-2.2, -.25, 8.6), only=four)
 shot(A('y04', -.25), 'home', (0, -.05, 7.6), only=('BRAYDEN',))
 shot(CL + .05, 'office', (-.1, 2.20, 6.0), only=())
 shot(CL + 3.85, 'office', (-2.2, -.25, 8.6), only=four)
-shot(TI, 'office', (.6, .05, 13.0))
-shot(A('y06', -.12), 'office', (1.4, 1.75, 6.6), only=('COOK',))
-shot(OUT + 1.25, 'office', (.6, .05, 13.0))
+shot(TI, 'office', (-.2, -.10, 13.0))
+shot(A('y06', -.12), 'office', (2.95, .05, 7.0), only=('COOK',))
+shot(A('y08', -.18), 'office', (-.45, -.30, 7.6), only=four)
+shot(Z('y08', .22), 'office', (1.75, -.05, 8.4), only=('BONK', 'COOK'))
+shot(A('y10', -.45), 'office', (-3.2, -.38, 5.6), only=four)
 shot(BK, 'end', (0, 0, 13.6))

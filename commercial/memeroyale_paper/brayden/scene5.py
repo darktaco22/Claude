@@ -9,8 +9,8 @@ P = CAST['PEPE'] = Puppet('PEPE', -2.3, Y, k=.80, emo='sus')
 U = CAST['APU'] = Puppet('APU', -.2, Y, k=.80, emo='happy')
 B = CAST['BONK'] = Puppet('BONK', 1.9, Y, k=.80, emo='calm')
 S = CAST['SUNDAR'] = Puppet('SUNDAR', 9.6, Y, k=.80, on=0, emo='happy')
-MA = CAST['MASSEUR'] = Puppet('MASSEUR', -1.25, -1.05, k=.80, on=0, emo='calm')
-MA.zy = -1.2
+MA = CAST['MASSEUR'] = Puppet('MASSEUR', -2.65, -.95, k=.86, on=0, emo='calm')
+MA.zy = -1.2                                                       # right behind his chair, hands on his shoulders
 G = CAST['GUY'] = Puppet('GUY', 6.9, 2.0, k=.60, on=0, emo='happy')
 R = CAST['BRO'] = Puppet('BRO', -1.46, -5.42, k=1.20, on=0, emo='calm')
 V1 = CAST['V1'] = Puppet('BRO2', -7.6, -1.70, k=.70, name='V1')
@@ -45,7 +45,8 @@ def play(t, q, s):
             if p.name in q:
                 x, y = q[p.name]['x'], q[p.name]['y']
                 th += [(y + .02, [at('lounger', LOU, x, y - .05, .84, c=k)]), (y - .02, [at('lounger_f', LOU, x, y - .05, .84, c=k)])]
-    return o + stack(q, th) + (lay(CAST[s['front']].who, f) if f else [])
+    h = lay('MASSEUR', q['MASSEUR'])[2:-1] if 'MASSEUR' in q else []          # the hands come over the back of the chair, in front of him
+    return o + stack(q, th) + h + (lay(CAST[s['front']].who, f) if f else [])
 
 
 def card(t, q, s):
@@ -210,7 +211,7 @@ P.at(W('u33', 6), emo='sus').at(Z('u33', .1), emo='happy')
 say('u34', "<S>Oh, thank *God.", 'PEPE')
 P.at(Z('u34', .3), arms=(14, 40))
 # ------------------------------------------------------------ the wall opens
-S.at(WALL - .01, x=4.4, y=-4.35, k=1.0, emo='proud', look=(-.06, .05), arms='D')
+S.at(WALL - .01, x=3.9, y=-6.45, k=1.55, emo='proud', look=(-.06, .05), arms='D')
 say('u35', "When Grandma hears *my voice, she hangs *up. <look=(0,0) R>When she hears *Tanner, she reads him the <emo=happy>*whole card.", 'SUNDAR')
 S.at(Z('u35', .3), arms='D')
 R.at(WALL, on=1, look=(-.04, -.04))
@@ -255,7 +256,7 @@ shot(A('u01', -.10), 'play', (-2.35, -.42, 8.0), **mem)
 shot(Z('u02', .55), 'play', (4.6, 1.75, 9.6), only=())
 shot(A('u03', -.25), 'play', (-2.35, -.42, 7.0), **mem)
 shot(CARD, 'card', (0, 0, 13.4))
-shot(ROBE, 'play', (-2.1, .10, 6.8), only=('PEPE', 'MASSEUR'))
+shot(ROBE, 'play', (-2.65, .25, 6.8), only=('PEPE', 'MASSEUR'))
 shot(A('u05', -.50), 'play', (-4.55, -.20, 5.2), only=('CHILL',))
 shot(SUN, 'play', (0, .35, 15.6), hide=('MASSEUR',))
 shot(A('u06', -.05), 'play', SG, only=('SUNDAR',))

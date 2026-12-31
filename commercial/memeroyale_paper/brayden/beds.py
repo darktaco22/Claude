@@ -278,7 +278,7 @@ def b9():
     bed('home', A_('y01', .5), fl + .5, 92, soft, -30.5, .4, .1), bed('home2', A_('y03', -.2), cl + .3, 92, soft, -30, .3, .2)
     G_ = ('G', 'D', 'Em', 'C')
     bed('climb', cl + .5, BZ['tim'] - .02, 108, [(48, 100, pad(G_, 59, 70)), (24, 92, comp(G_, 1, 55, .5, 60)), (32, 98, bass(G_, 36, 78)), (60, 86, phrase([(0, 1.9, 67), (2, .9, 71), (3, .9, 74), (4, 2.9, 78), (7, .9, 76), (8, 1.9, 74), (10, .9, 71), (11, .9, 74), (12, 3.8, 79)], 70, 0, 4)), (47, 84, lambda b, n: [(0, .5, 43, 62)] if b % 4 == 0 else [])], -26, 1.6, .05)
-    bed('tim', A_('y06', -.3), S_.OUT, 84, [(45, 92, pick(('Am', 'Dm', 'E', 'Am'), 50, 58)), (32, 94, walk(('Am', 'Dm', 'E', 'Am'), 36, 70)), (70, 74, phrase([(0, .4, 57), (.5, .4, 60), (1, .9, 64), (2, .4, 62), (2.5, .4, 60), (3, .9, 59)], 60, 0, 1))], -29, .1, .02)
+    bed('tim', A_('y06', -.3), S_.DING - .05, 84, [(45, 92, pick(('Am', 'Dm', 'E', 'Am'), 50, 58)), (32, 94, walk(('Am', 'Dm', 'E', 'Am'), 36, 70)), (70, 74, phrase([(0, .4, 57), (.5, .4, 60), (1, .9, 64), (2, .4, 62), (2.5, .4, 60), (3, .9, 59)], 60, 0, 1))], -29, .1, .02)
     typing(2.0, A_('y01', 6), .010, -.4, 5), car(A_('y01', 3), 3.4, .020), chirp(A_('y04', -.2), .010), chirp(A_('y04', 1.2), .008)
     for q in range(5):                                            # the dog's collar
         sfx(ring(.12, (3100, 4700), 30), A_('y04', .5) + q * .11, .016, -.1)
@@ -289,3 +289,11 @@ k_ = np.ones(N)
 for a, z, fi in HUSH:                                              # gone at once, back slowly
     k_ = np.minimum(k_, np.interp(np.arange(N) / SR, (a - .03, a, z, z + fi), (1, 0, 0, 1)))
 mus *= k_[:, None]
+G_ON = [i for i in AT if L[i][0] == 'GRANDMA']                     # her voice is thin: her own tune steps back 8 dB while she talks (the user could not hear her, 2026-12-31)
+if G_ON:
+    e = np.zeros(N)
+    for i in G_ON:
+        e[max(0, int((AT[i] - .10) * SR)):int((Z_(i) + .10) * SR)] = 1
+    n = int(.22 * SR)
+    e = np.convolve(np.pad(e, (n, n)), np.hanning(n) / np.hanning(n).sum(), 'same')[n:-n][:N]
+    mus *= 10 ** (-8 * e[:, None] / 20)

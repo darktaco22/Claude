@@ -161,9 +161,9 @@ T.at(CK - .05, on=1, look=(0, 0))
 T.blinks.append((A('x22', -.35), .15))
 for p in all_:
     CAST[p].at(A('x22', .3), look=(0, 0) if p != 'DOCTOR' else (-.03, 0))
-say('x22', "Pretend I'm not *here. <blink=.2>What'd she *have?", 'COOK')
-say('x23', "<emo=sad>It was her *heart.", 'DOCTOR')
-say('x24', "No, I mean, like, *jewelry.", 'COOK')
+say('x22', "Pretend I'm not *here. <blink=.2>Did she have an *Apple Watch?", 'COOK')
+say('x23', "<emo=sus>*No. <emo=worried>Would that have *saved her?", 'DOCTOR')
+say('x24', "No. But she'd still be *paying for it.", 'COOK')
 finish()
 
 DM, MEM = (3.0, .0, 7.4), (-3.3, -.30, 7.6)
