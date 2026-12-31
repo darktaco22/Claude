@@ -678,3 +678,6 @@ The user turned down a full episode for sound and animation. What measuring agai
   guess leans to Indian languages) ranks takes; American lines read 0.00.
 - **Memory:** crowd plates need 3.4 GB per Blender. Never beside a voice model; at most two of them at a time.
 - **Soft outlines overshoot.** `smooth()` through only four corners bulges past them: side-view trousers hung below the floor and hid the shoes. Put two extra points near each corner of a hem, and zoom into the feet of every side and back view, not only the faces.
+- **A phrase said twice must be two performances.** A speech engine says "You guys! You guys!" or "three players ... three players" the same way both times, and viewers call it AI slop at once. Do not hope for a lucky take:
+  give the second one other words around it (a build-up: "I am proud to say, we have... three players!"), or record the two halves as separate clips with different punctuation ("Hey! Guys?" / "You guys! I fixed it!") and join them with a real pause.
+  `memeroyale_paper/brayden/twins.py` finds repeats in all lines and says how alike they sound (1 = copy; keep below about .3).
