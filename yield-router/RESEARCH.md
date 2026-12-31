@@ -8341,3 +8341,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Without the ten cheap steps: 38 steps, -15%. The whole profit is four long shots of one day. 12-31's 62 open steps stand 9% under their cost now.
 - Fills read again: a bid counts only when another trader really sells at our price or lower, up to that size, one tick over the best bid; joined bids only on a lower price. Fair.
 - Conclusion: no money moves toward this book. Judgement as planned on 02-27 (60 days, at least +1.0% a trade, t above 3).
+
+## 12-31 do last year's losing stocks jump in early January? 03:05 (03:05 written; question 96, by me): yes, pause live
+- Why now: 'strong against weak stocks' is short exactly those stocks (COIN, HOOD, MSTR, ORCL, IREN, USAR, CRWV).
+- Data: Ken French library, ten portfolios by the return of the past 12 months without the last one, daily, value weighted, 1926 to 2026-10. Same rule as the account's.
+- Plan before any return: 4 windows, design 1963-64 to 2004-05, kept 2005-06 to 2025-26 read once; pause if t < -2 in design and < -1.5 in the kept years; reverse only if the kept years pay after costs with t > 2.
+- Design, best minus worst tenth: first 3 January days -3.22% (t -5.97, best ahead in 5 of 42 years), 5 days -3.36%, 10 days -2.89%, five days before to five after -3.89% (t -5.83). Picked: 3 days.
+- Kept: 3 days -1.87% (t -1.57, 6 of 21), 5 days -1.58%, 10 days -0.48%. Losers +2.3%, winners +0.4%. Median -1.1%. Without 2008-09 (-20.8%, the brake had the shorts off then) -0.93%, t -1.22: weaker than the headline. All other days: winners ahead +0.02% a day.
+- Pause passes; the reversed trade (buy losers, short winners) does not (t about 1.3 after costs).
+- Calendar tested on 63 years of trading days: 62 right, 2007 one day early (exchange closed on 2 January for a funeral).

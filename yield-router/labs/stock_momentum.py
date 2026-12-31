@@ -6,6 +6,8 @@ Older years, file without most companies that went bust (verify/momwiki.py): 199
 stock_closes.json: split-adjusted closes to 2026-12-24 for the time before a stock's perp was listed; later days come from the perp's own candles.
 Brake (12-29, verify/brake_*.py): no shorts while the S&P 500 is under its level of two years ago, when beaten-down stocks bounce hardest. On 3 to 7% of days; 1995-2015 return per risk
 0.70 -> 0.81, worst drop 49% -> 36%; 2016-26 0.57 -> 0.60 to 0.68, 27% -> 25 to 26%. sp500_old.json: S&P 500 closes to 2026-03-31, later ones from its own market.
+New Year pause (12-31, RESEARCH question 96): no positions from the last close of December until three January trading days are over. The past year's losers jump then: best minus
+worst tenth -3.2% in those 3 days 1964-2005 (t -6.0, best ahead in 5 of 42 years), -1.9% 2006-26 (t -1.6, 6 of 21 years; without 2009, where the brake was on, -0.9%, t -1.2).
 SPCX is not in it: before June 2026 that ticker was another fund; it joins once its perp has a year of candles."""
 import json, math, os, statistics, time
 from labs import _trend as T
@@ -66,7 +68,15 @@ def weights(S, day, brake=False):
     return {n: x * k for n, x in W.items()}
 
 
+def new_year(now):
+    """True from the last US stock close of December (21:00 UTC) until the third trading day of January has closed."""
+    c = time.gmtime(now - 21 * 3600); wd = lambda y, m, d: (int(time.mktime((y, m, d, 12, 0, 0, 0, 0, 0)) - time.timezone) // 86400 + 3) % 7      # last day whose close is behind us; Monday = 0
+    if c.tm_mon == 12: return not any(wd(c.tm_year, 12, d) < 5 for d in range(c.tm_mday + 1, 32))
+    return c.tm_mon == 1 and sum(wd(c.tm_year, 1, d) < 5 and not (d == 2 and wd(c.tm_year, 1, 1) == 6) for d in range(2, c.tm_mday + 1)) < 3      # 1 January on a Sunday: closed on Monday
+
+
 def decide(B, M, now):
+    if new_year(now): return {}
     F = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stock_closes.json'))); num = [int(time.mktime(time.strptime(d + ' UTC', '%Y-%m-%d %Z')) - time.timezone) // 86400 for d in F.pop('days')]
     names = [n for n in (*F, *LATER) if 'xyz:' + n in M]; need = min(800, max(40, now // 86400 - num[-1] + 10)); q = ['xyz:SP500'] + ['xyz:' + n for n in names]
     H, day = T.candles(q, days=need)
