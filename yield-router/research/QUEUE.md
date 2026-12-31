@@ -6,8 +6,7 @@
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).
 - 76 Only if 75 finds skill: is it more than the trend rule, and does the good accounts' agreement help as a size switch?
-- 104 The worst fifth of accounts loses about 11% a month in every period: is anything left after their fees and leverage if one takes the other side of their positions an hour later? Same data and code as 75, after it.
 - Refit of the 'all prices' correction on complete data. A look at the Ken French library for a second stock rule that is independent of momentum.
 
 ## Closed since 12-29 (see RESEARCH.md)
-56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread), 106 (young against old coins: -0.30 on kept years), 107 (trend rule on 60 or 100 coins: same as 30), 108 (pump shorts: lose on unseen years, off), 109 (buying the spikes instead: no), 110 (crash-hour buying in 2017-19: +1.5% an episode, t 0.7, unproven): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.
+56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread), 106 (young against old coins: -0.30 on kept years), 107 (trend rule on 60 or 100 coins: same as 30), 108 (pump shorts: lose on unseen years, off), 109 (buying the spikes instead: no), 104 (against the worst accounts: they lose to fees), 110 (crash-hour buying in 2017-19: +1.5% an episode, t 0.7, unproven): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.

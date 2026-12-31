@@ -8445,3 +8445,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The live rule (Bitcoin -3% in an hour, one hour later buy, hold 72 hours, a new crash starts the time again) on Binance spot, hourly, 144 coins with dead ones, the 20 most traded of each moment, 0.145% a side. These years were never looked at before.
 - 2017-08 to 2019-12: 50 episodes, +1.48% each (average stretch +0.02%), but t 0.7, won 54%, worst -30%, and without the best three -1.37%. By year +15.4% (8 episodes of the 2017 boom), -3.0% (2018, 23), +1.1% (2019, 19). Bitcoin and Ether alone +0.20%. January to June 2020: -0.9% (12 episodes, March 2020 in it).
 - Verdict by the plan: over +1.0% but far from certain, so the book neither grows nor closes. It pays in a rising market and loses in a falling one like 2018. Look again on 01-20 as planned; without a trade by then it can go.
+
+## 12-31 can one earn by betting against the worst accounts? 16:04 (16:04 written; question 104, step 0, by me): no, they lose to fees
+- Same 1,993 Hyperliquid accounts, months and ranking as question 75. Fees estimated from each account's lifetime volume per day at 0.04% (rough: not the volume of the month itself).
+- Worst fifth, next month, 2025-01 to 2026-05 / 2026-06 to 12: result -12.0 / -10.8%, their fees about -11.6 / -10.7%, so before fees -0.4 / -0.1%. They turn their account over 10 times a day on average (typical account 3 times). Slow ones (under 3 times a day): -0.4 / -2.5% before fees.
+- The other side would have to pay our own costs on the same turnover: -28 / -26% a month, slow ones -3.1 / -0.8%. The mark was +3% a month left over: closed, their trades are not loaded.
+- What it says about us: steady losers do not pick worse, they trade more. For comparison the best fifth: +5.5 / +3.5% a month before fees, +1.2 / -0.2% after.

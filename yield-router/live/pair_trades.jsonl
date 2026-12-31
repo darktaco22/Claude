@@ -253,3 +253,9 @@
 {"book": "auto pairs, calm bigger", "pair": "INTC/PLTR", "side": 1, "opened": 1798641900, "hours": 24.5, "bp": -124.8}
 {"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": -1, "opened": 1798727400, "hours": 0.75, "bp": 184.5}
 {"book": "auto pairs, calm bigger", "pair": "NBIS/AMD", "side": 1, "opened": 1798729200, "hours": 0.25, "bp": 35.5}
+{"book": "auto pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798729200, "hours": 0.75, "bp": 41.4}
+{"book": "auto pairs", "pair": "SKHX/SKHY", "side": -1, "opened": 1798730100, "hours": 0.5, "bp": 37.5}
+{"book": "auto pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798729200, "hours": 0.75, "bp": 41.4}
+{"book": "auto pairs, calm bigger", "pair": "SKHX/SKHY", "side": -1, "opened": 1798730100, "hours": 0.5, "bp": 37.5}
+{"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": -1, "opened": 1798641900, "hours": 25.25, "bp": 86.7}
+{"book": "auto pairs, random twin", "pair": "SP500/KORU", "side": 1, "opened": 1798729200, "hours": 1.0, "bp": 247.5}
