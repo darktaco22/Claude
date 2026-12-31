@@ -8401,4 +8401,5 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Runners since 12-30 21:33: 58 distinct missed (70 rows), 0 with a topic. One trade closed: three -$1.61 (flat after 2 h; test account -$9.72). NIO still open.
 - New Year coins now link: of all missed coins with 2027 in the name only '1 Million mcap before 2027' (12-29 17:30) came after the fix of 12-29 09:38. 34 such coins launched in the last 6 h; 'newyear' is a topic for 48 h. Bought only through the entry bar, as always (the Christmas coins lost $55 in 4 trades).
 - Checked the cluster of this morning: Justice for Zolo +4,548%, Zolo The Cat +1,673%, Justice For Candy +398%, about 20 copies in an hour, no news story found. 'Justice for ...' coins ran 37 times since 12-02 (18 coins, all missed), but under the group rule (3 runners in 24 h) 0 of the 37 would have had the topic in time. No group.
+- Entry rules by coin size: all four applied rules still qualify. For mid and small coins another rule is now ahead by 0.4 and 0.9 points a signal (240 and 866 signals), too little to switch.
 - No code changed.
