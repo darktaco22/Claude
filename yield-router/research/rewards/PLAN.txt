@@ -5,3 +5,9 @@ Step 0 (one snapshot): all reward markets, full order books. Our order: min_size
   Go on only if the ten best together would pay at least $3 a day per $1,000 in rewards. Otherwise closed.
 Step 1: books of the chosen markets once a minute and all trades, at least 3 days, the choice frozen at the start. Our orders move with the middle once a minute. A fill counts when a trade goes THROUGH our price, or at our price after everything that stood there before us was traded. Value of what we hold at the middle one hour and one day later. Rewards by our share of each minute's scores.
   Pass: rewards plus trading result above +$1 a day per $1,000 over all days, no single market or day carrying it, still positive with half the rewards. Then a paper book, live.
+
+EVALUATION FIXED 2026-12-31 20:10 UTC, before any recorded data was looked at (sim.py):
+  80 markets frozen in chosen.json (40 'best' by the snapshot, at most 2 per story; 40 'calm' drawn with seed 118). 200 shares a side (or min_size if larger), about $200 a market. Two variants: 1 cent from the middle, and half of max_spread. Four readings in all, nothing else is chosen.
+  Main figure: average of ALL 40 'best' markets per $1,000, 1 cent. At most 200 shares held either way; at the limit only the side that reduces is quoted.
+  Everything shown in the book at our price stands before us; the place in the queue is kept only while our price stays. A trade through our price fills us up to its size. Others' reward scores = the larger side of the book (more than they can really score together).
+  Left-over shares are valued at the middle, at the end minus half the gap. Days counted from 20:15 UTC to 20:15 UTC.
