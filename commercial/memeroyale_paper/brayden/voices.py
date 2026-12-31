@@ -17,8 +17,8 @@ WHO = dict(
     TURTLE='Man in his thirties, soft spoken, polite, gentle store employee, calm, almost whispering, very sincere.' + T,
     DAD='Man in his forties, big suburban father, deep, loud, blunt, Midwestern.' + T,
     MOM='Woman in her late thirties, suburban mother, sweet on the surface, nasal, Midwestern.' + T,
-    OLDA='Very old lady, ninety years old, high, thin, bright, shaky, crackling voice. She is a little deaf, so she talks loudly and very clearly, slowly, sweet and cheerful.',
-    OLDB='A sweet ninety year old grandmother with a high, reedy, trembling voice, speaking up over a noisy room, crisp consonants, close to the microphone, slow.',
+    OLDA='Ninety year old great-grandmother in an animated comedy: high, nasal, croaky, crackling voice that wobbles strongly on every long vowel, sing-song melody swooping up and down, proper and a little offended, loud and very clear, bright, no bass.',
+    OLDB='Ancient little old lady, comedy character voice: thin, reedy, high-pitched and shaky, with a strong quaver, exaggerated sing-song intonation, crisp old-fashioned diction, speaking up loudly because she is hard of hearing, bright nasal tone.',
     GRANDMA='Very old woman, eighty eight years old, thin, weak, creaky, slow voice, complaining quietly.',
     GRANNY='Extremely old woman, ninety four years old, frail and sick in bed. Her voice shakes and trembles, thin, hoarse, raspy, breathy, cracking, toothless, very slow, short of breath, a long tired sigh between words. A real old great-grandmother recorded in a nursing home.',
     NANA='Ninety year old grandmother, low, gravelly, croaky, wavering old voice, worn out by age, slow, weak, sweet, out of breath, trembling with every word.',
@@ -48,7 +48,7 @@ REF = dict(
     GUY="Dude, I love this place. There's free cereal. There's a guy who just does pancakes. I haven't been home since March. This is awesome!")
 REF['JOHN'] = "Okay, so, hi, sorry, I'm still kind of finding where everything is. I had the badge upside down all morning, and nobody told me. But no, it's great. I got a parking spot. It's got my name on it and everything."
 REF['ELDER'] = REF['GRANNY']                                   # GRANNY_0 made older by old.py: python3 old.py ref/GRANNY_0.wav ref/ELDER_0.wav 1.2
-AS = dict(WOMAN='LADY', MAN='GUEST', GRANDMA='ELDER', TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
+AS = dict(WOMAN='LADY', MAN='GUEST', GRANDMA='OLDA', TERNUS='JOHN', BONKTV='BONK', NURSETEL='NURSE', BRO='KYLE', BRAYDEN='BRAYMAN')
 K = dict(APU=1, BONK=1, BRAYMAN=1, TURTLE=2)                                          # which reference take won
 K.update({a: int(b) for a, b in (q.split('=') for q in os.environ.get('CASTX', '').split(',') if q)})
 SKIP = ('SUNDAR', 'DIANE')

@@ -289,11 +289,3 @@ k_ = np.ones(N)
 for a, z, fi in HUSH:                                              # gone at once, back slowly
     k_ = np.minimum(k_, np.interp(np.arange(N) / SR, (a - .03, a, z, z + fi), (1, 0, 0, 1)))
 mus *= k_[:, None]
-G_ON = [i for i in AT if L[i][0] == 'GRANDMA']                     # her voice is thin: her own tune steps back 8 dB while she talks (the user could not hear her, 2026-12-31)
-if G_ON:
-    e = np.zeros(N)
-    for i in G_ON:
-        e[max(0, int((AT[i] - .10) * SR)):int((Z_(i) + .10) * SR)] = 1
-    n = int(.22 * SR)
-    e = np.convolve(np.pad(e, (n, n)), np.hanning(n) / np.hanning(n).sum(), 'same')[n:-n][:N]
-    mus *= 10 ** (-8 * e[:, None] / 20)

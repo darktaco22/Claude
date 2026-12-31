@@ -129,6 +129,15 @@ pick.FX['APU'] = 'highpass=f=130,equalizer=f=3500:t=q:w=1:g=1'
 PLAIN = 'highpass=f=80,equalizer=f=3200:t=q:w=1:g=1'
 
 
+def tone(x, sr, who):
+    """Words live at 1-4 kHz. A voice with little there (measured: Grandma -20 dB of its power, Sundar -14, Pepe -6) gets some of it back and gives up some rumble; bright voices are left alone."""
+    F, fr = np.abs(np.fft.rfft(x)) ** 2, np.fft.rfftfreq(len(x), 1 / sr)
+    lo, hi = (10 * np.log10(F[(fr >= a) & (fr < b)].sum() / F.sum() + 1e-9) for a, b in ((60, 300), (1000, 4000)))
+    m = 9 if who == 'GRANDMA' else 4
+    up, dn = np.clip(.6 * (-7.5 - hi), 0, m), np.clip(.8 * (lo + 6), 0, m)
+    return f',lowshelf=f=260:g=-{dn:.1f},equalizer=f=2300:t=o:w=1.6:g={up:.1f}' if up > .5 or dn > .5 else ''
+
+
 def make():
     """A line as a person would leave the microphone: soft ends, a slow 2:1 squeeze, ONE gain for the whole line. (pick.make levels with loudnorm, which rides the gain up and down inside a line by 10 dB: it was heard as "AI".)"""
     env, only = {}, os.environ.get('ONLY', '').split(',')
@@ -144,7 +153,7 @@ def make():
         x[-m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2
         who, q, o = L_[i][0], f'{pick.V}/{i}.raw.wav', f'{pick.V}/{i}.wav'
         sf.write(q, x, sr, subtype='FLOAT')
-        f = f"asetrate={int(sr * pick.FAST.get(who, 1))},aresample=48000:resampler=soxr,{pick.FX.get(who, PLAIN)},acompressor=threshold=-17dB:ratio=2:attack=15:release=220:knee=6"
+        f = f"asetrate={int(sr * pick.FAST.get(who, 1))},aresample=48000:resampler=soxr,{pick.FX.get(who, PLAIN)}{tone(x, sr, who)},acompressor=threshold=-17dB:ratio=2:attack=15:release=220:knee=6"
         t = subprocess.run(['ffmpeg', '-hide_banner', '-stream_loop', str(int(2 * sr / len(x))), '-i', q, '-af', f + ',loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
         g = -18 - float(json.loads(t[t.rindex('{'):])['input_i'])
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f + f",volume={g:.2f}dB{pick.LAST.get(i, '')},alimiter=limit=.9:attack=4:release=80:level=0", '-ar', '48000', '-ac', '1', o], check=True)
