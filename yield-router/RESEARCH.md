@@ -8410,3 +8410,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
   Best 5% against the middle: +10.4% (t 2.5, gate passed) / +2.2% (t 1.0). Four of the 17 design months (+22 to +37%) make the result; most middle accounts hardly trade.
 - By the plan the copy test may run: rule fixed before any trade was seen (research/traders/PLAN.txt), fills of 292 candidate accounts loading now, about 3 hours. Expectation is low.
 - Limit: the ranking list is of today, so accounts that never traded enough to be on it are missing.
+
+## 12-31 do money flows into the US Bitcoin funds say where Bitcoin goes next? 11:07 (11:07 written; question 105, by me): too weak, stopped before the kept months
+- Queue idea 79. Open daily record of tftc.io (739 sessions since 2024-01; figures of SoSoValue / Farside, used for the test only, not stored here). Traded at 04:00 UTC the day after, 20% swing, costs and funding in. Plan first; evaluation tried on made-up flows (random: nothing; planted: found).
+- Design 2024-04 to 2025-06: flows follow the price (link with the five days before +0.52), with the next session only +0.07, as in the published study. Six variants (two turned out to be the same, so five): all positive with the flow, best 'flow beyond what the last five days explain, held one session' 1.21 per risk, +$0.33 a day, t 1.4. Mark was t 1.5: stop.
+- Kept months 2025-07 to 2026-11 were NOT read. They may be read once if an independent reason comes up (for example 100 or more new sessions). One coin, about $0.30 a day at best: no loss to leave it.

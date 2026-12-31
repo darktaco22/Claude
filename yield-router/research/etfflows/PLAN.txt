@@ -1,0 +1,10 @@
+QUESTION 105 (written 2026-12-31 11:06 UTC, before any return was looked at): do daily net flows of the US spot Bitcoin funds say where Bitcoin goes next?
+Known before: a market maker's study of 694 days (DWF Labs, press reports): link with the past five days 0.54, with the next day 0.09, with the next five 0.03.
+Data: open daily record of tftc.io (figures from SoSoValue and Farside; used for this test only, NOT stored in this repo). Bitcoin perp, hourly, Binance archive, real funding, to 2026-11.
+When known: the figure of session d is published by 02:00 UTC on d+1. Traded at 04:00 UTC on d+1. Weekends: the Friday figure is held until Monday's is known.
+Signals, all from sessions up to d only: F = flow / mean absolute flow of the 20 sessions before, capped at -2 and 2.
+  A  F of one session   B  mean F of five sessions   C  F less what the last five days' Bitcoin return explains (straight line fitted on the 120 sessions before)
+Each held 1 session or 5 sessions (average of the last five signals) = 6 variants. Position = signal / 2 x (20% / yearly swing of the last 30 days), at most 1.5x. 0.095% a side.
+Design: 2024-04 to 2025-06 fixes the sign and picks one variant; it must reach t 1.5 there, else STOP and the kept part stays unread. Kept: 2025-07 to 2026-11, read once.
+Pass: above 1.0 per risk after costs, more than half of the months up, above 0.7 when traded at 12:00 UTC instead, link under 0.3 with the trend rule.
+Weak points known beforehand: revised figures (up to 30 days later) stand in the record, not the first print; one coin only.
