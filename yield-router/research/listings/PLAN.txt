@@ -1,0 +1,8 @@
+QUESTION 100, PLAN (written 2026-12-31 07:04 UTC before any listing date or price around one was looked at)
+A coin that already trades as a perp gets its first won market on Upbit (Korea) or its first dollar market on Coinbase. Buyers rush in. Does it fall back afterwards, so that a short pays?
+(The events test of 12-28 looked at NEW perps on Binance, not at old coins arriving on a second exchange.)
+EVENTS    first candle of the market since 2021-02; the Binance perp has traded 7 days or more before it with $5M a day or more on average. Coins without a perp then: left out. Markets Upbit has closed since are missing (counted as a limit).
+TRADE     short the perp, long the same dollars of the BTC perp, entry 1 or 24 hours after the first candle's hour, closed after 3 or 14 days. 0.095% a side on both legs, real funding on both. A short leg that doubles is closed at the next hour's price.
+VARIANTS  2 exchanges x 2 entries x 2 holding times = 8, each also read the other way round (long): 16 tries.
+DESIGN    listings to 2024-12: needs 25 events or more, average profit above 1.5% a trade after costs, t above 2 with listings of the same week as one. Best one only. KEPT: listings 2025-01 to 2026-11, once; pass: same sign, above 1% a trade, t above 1.5, median above zero, not carried by three coins.
+USE       if it passes: a lab book, at most 10% of the money per listing.

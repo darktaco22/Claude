@@ -1,7 +1,8 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 100. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 101. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 75 (research/traders): do Hyperliquid accounts with a good record keep earning, and can slow ones be copied an hour later? Restarted 04:29 on 12-31, download of 3,300 accounts, about 10 hours.
+- 100 (research/listings): do coins fall back after a new Upbit or Coinbase market opens? Started 07:04 on 12-31, about 15 minutes of downloads.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).

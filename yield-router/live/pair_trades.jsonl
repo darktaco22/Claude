@@ -177,3 +177,5 @@
 {"book": "auto pairs", "pair": "CRCL/PLTR", "side": 1, "opened": 1798641900, "hours": 15.25, "bp": 105.3}
 {"book": "auto pairs, random twin", "pair": "SP500/KORU", "side": -1, "opened": 1798645500, "hours": 14.25, "bp": 96.8}
 {"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": 1, "opened": 1798641900, "hours": 15.25, "bp": 105.3}
+{"book": "auto pairs, random twin", "pair": "NVDA/MRVL", "side": 1, "opened": 1798641900, "hours": 16.0, "bp": 91.1}
+{"book": "cloud pairs", "pair": "CRWV/NBIS", "side": 1, "opened": 1798643700, "hours": 15.75, "bp": -9.9}
