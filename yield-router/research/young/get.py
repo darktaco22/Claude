@@ -1,9 +1,10 @@
 """Question 106: daily candles and funding of every Binance USDT perp, delisted ones included (public archive). Resumable, exit 3 = run it again. python3 -I get.py <data folder>"""
-import csv, datetime as D, io, json, os, re, sys, time, urllib.error, urllib.request, zipfile
+import csv, datetime as D, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 W = sys.argv[1].rstrip('/') + '/'; T0 = time.time(); UA = {'User-Agent': 'research-client/1.0'}; os.makedirs(W + 'c', exist_ok=True)
 V = 'https://data.binance.vision/'; S3 = 'https://s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix='
 def get(u, tries=6):
+    u = urllib.parse.quote(u, safe=':/?&=%')                                                 # some coins have Chinese names
     for k in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
         except urllib.error.HTTPError as e:

@@ -11,6 +11,8 @@ def one(c):
             k = re.findall(r'-1d-(\d{4}-\d\d)\.zip', (get(S3 + f'data/spot/monthly/klines/{c}{q}/1d/&max-keys=4') or b'').decode())
             if k: m.append(min(k))
     return c, min(m) if m else None
-with ThreadPoolExecutor(6) as ex:
-    for c, m in ex.map(one, C): R[c] = m
+with ThreadPoolExecutor(10) as ex:
+    for i, (c, m) in enumerate(ex.map(one, C)):
+        R[c] = m
+        if i % 50 == 49: json.dump(R, open(f, 'w'))
 json.dump(R, open(f, 'w')); print(len(R), 'coins,', sum(v is not None for v in R.values()), 'with a spot market; before 2021:', sum(v is not None and v < '2021' for v in R.values()))
