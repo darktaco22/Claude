@@ -2,7 +2,6 @@
 
 ## Running
 - 75 (research/traders): step 1 done 10:07 on 12-31 (gate passed, kept months weak); step 2, copying the slow good accounts an hour later: fills of 292 accounts loading (fills.py, exit 3 = run again; about 8 h in all from 10:07), then copy.py check, design, final.
-- 106 (research/young): do young coins lose against old ones? Every Binance perp loading since 12:04 on 12-31 (get.py about 20 min, first.py for the listing month), then test.py check, design, final by PLAN.txt.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).
@@ -11,4 +10,4 @@
 - Refit of the 'all prices' correction on complete data. A look at the Ken French library for a second stock rule that is independent of momentum.
 
 ## Closed since 12-29 (see RESEARCH.md)
-56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.
+56-73 (12-29), 77, 78, 80-103, 79 = 105 (fund flows, t 1.4 against 1.5, kept months unread), 106 (young against old coins: -0.30 on kept years): nothing new passed except the New Year pause (96). 61 dropped: no free unlock data.
