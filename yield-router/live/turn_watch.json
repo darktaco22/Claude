@@ -1,5 +1,5 @@
 {
- "t": 1798841124,
+ "t": 1798842053,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 19,
@@ -20,28 +20,13 @@
    "google news: Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027."
   ],
   "Dip buying": [
-   "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR"
+   "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR",
+   "google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR"
   ],
   "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798509144,
-   "mvrv": 0.992,
-   "btc": 49054.0,
-   "sol": 60.005,
-   "fund_btc": 10.95,
-   "fund_sol": 4.96,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798510105,
    "mvrv": 0.987,
@@ -4738,6 +4723,20 @@
    "news": {
     "Capitulation": 2,
     "Dip buying": 1
+   }
+  },
+  {
+   "t": 1798842053,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2
    }
   }
  ]

@@ -1,4 +1,4 @@
-# Turnaround watch (updated 2027-01-01 22:05 UTC)
+# Turnaround watch (updated 2027-01-01 22:20 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
@@ -13,7 +13,8 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Capitulation**: 2
   - google news: The Casualties of 2026’s Crypto Winter as Hundreds of Projects Go Dark
   - google news: Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027.
-- **Dip buying**: 1
+- **Dip buying**: 2
   - google news: ‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR
+  - google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR
 - **Short squeeze / relief**: 0
 - **Bottom talk**: 0
