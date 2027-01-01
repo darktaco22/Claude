@@ -8526,3 +8526,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Gaps are small: usual size 0.2 to 0.3% (HOOD 1.0%, a thin pool). Under -1%: 34 times in 99 days, 26 of them HOOD; under -2.5%: never.
 - Design: 1.0% 26 trades, 27% won, -$0.20 a day per $1,000 (before costs +$0.09); 1.5% 9 trades, -$0.09; 2.5% no trade. They do close, in about 4 hours on average, but for less than the two sides cost.
 - All variants lose, so nothing was picked; the kept half was not read. Closed, no lab book. Short histories for AAPL, AMD, COIN, GOOGL and PLTR (56 to 113 days, little trading) do not change the picture.
+
+## 01-01 the same stock on two Hyperliquid markets 15:37 (15:37 written; question 122, by me): no, the funding gap does not pay the trading
+- Why: the new market 'io' lists stocks that 'xyz' has too, both with the 0.009% fee; today SOXL paid holders 62% a year on one and cost 1% on the other. Plan, loader and test written before the data was read (research/twinmarkets). Eight stocks and PAXG against gold, $300 a side, at most 4 at once.
+- Design 08-19 to 10-26: funding gap over 30% a year 16 trades, -$0.03 a day per $1,000 (funding +$3.79, costs -$5.76); over 60% 4 trades, -$0.01; price gap over 0.3% 5 trades, none won, -$0.04.
+- All three lose, so nothing was picked and the kept half was not read. Closed. Even without costs the funding would have been $0.06 a day, a fifth of the mark. Such gaps last hours: a day of SOXL at -81% stood between +13% and -49%.
+- Weak spot: only three of the nine twins (SNDK, NBIS, DRAM) existed on both markets in the design half; the others are 11 to 66 days old, gold never met a mark.
