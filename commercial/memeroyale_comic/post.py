@@ -7,7 +7,7 @@ from ink import hexc
 
 def look(x):
     k = x.get('lookx', {})
-    o = {q: v for q, v in k.items() if q in ('haze', 'hazes', 'sky', 'key', 'rim', 'fill', 'amb', 'near', 'glow', 'edge', 'ca')}
+    o = {q: v for q, v in k.items() if q in ('haze', 'hazes', 'sky', 'key', 'rim', 'fill', 'amb', 'near', 'glow', 'edge', 'ca', 'emhaze')}
     if x['look'] == 'net':                                         # the pipe changes colour as he falls through the net
         u = k['u']
         K = [(0, '0a0a3c', '2a6cff', '49e6ff'), (.3, '1c0838', 'c23ae0', 'ff6ac0'), (.55, '04222c', '12c8a0', '8affc0'), (.8, '300a24', 'ff5a5a', 'ffc24a'), (1, '5a2a50', 'ffb08a', 'ffffff')]
@@ -22,12 +22,11 @@ def zoomblur(im, k, c=(.5, .5), n=10, keep=.16):
         return im
     H, W = im.shape[:2]
     a = im.astype(np.float32)
-    o = a.copy()
-    for i in range(1, n):
-        s = 1 + k * i / n
+    o = a
+    for j in range(1, 7):                                          # six doublings = 64 steps: no ghost edges
+        s = 1 + k / 2 ** j
         M = np.float32([[s, 0, (1 - s) * c[0] * W], [0, s, (1 - s) * c[1] * H]])
-        o += cv2.warpAffine(a, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-    o /= n
+        o = (o + cv2.warpAffine(o, M, (W, H), borderMode=cv2.BORDER_REFLECT)) / 2
     Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
     r = np.hypot((X / W - c[0]) * W / H, Y / H - c[1])
     m = np.clip((r - keep) / .45, 0, 1)[..., None]
@@ -65,6 +64,42 @@ def rays(im, f, amt, c=(.5, .5), col='ffffff', ink='0d0828', n=170, inner=.34):
     return im * (1 - a) + buf[..., :3].astype(np.float32) / 255
 
 
+def strike(im, x, y, s, age, col, seed, ink='1c1040'):
+    """A blow lands: an inked star that bursts open and thins out, splinters, a ring of print dots. x, y 0..1, s = size against the picture's height."""
+    import skia
+    H, W = im.shape[:2]
+    g = np.random.default_rng(seed)
+    buf = np.zeros((H, W, 4), np.uint8)
+    sf = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), buf)
+    cv, c = sf.getCanvas(), np.array((x * W, y * H))
+    R = s * H * (.55, .95, 1.1, 1.2, 1.28)[min(4, age)]
+    hole = (0, .12, .52, .74, .88)[min(4, age)]
+    P = lambda q: skia.Point(float(q[0]), float(q[1]))
+    C = lambda h, a=1: skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*map(float, hexc(h)), a))
+    n, ph = 13, g.uniform(0, 6)
+    an = [ph + 2 * np.pi * i / (2 * n) + g.uniform(-.07, .07) for i in range(2 * n)]
+    rr = [R * (g.uniform(.8, 1.25) if i % 2 else g.uniform(.38, .5)) for i in range(2 * n)]
+    for k, h in ((1.13, ink), (1.0, col), (.74, 'ffffff')):
+        p = skia.Path()
+        p.addPoly([P(c + np.array((np.cos(a), np.sin(a))) * r * k) for a, r in zip(an, rr)], True)
+        if hole:
+            p.addCircle(*map(float, c), float(R * hole * .62 * k))
+            p.setFillType(skia.PathFillType.kEvenOdd)
+        cv.drawPath(p, C(h))
+    for i in range(16):
+        a, r0, l, w = g.uniform(0, 6.28), R * g.uniform(1.0, 1.35) * (1 + .12 * age), R * g.uniform(.25, .9), R * g.uniform(.02, .055)
+        d = np.array((np.cos(a), np.sin(a)))
+        m = np.array((-d[1], d[0]))
+        cv.drawPath(skia.Path().addPoly([P(c + d * r0 + m * w), P(c + d * (r0 + l)), P(c + d * r0 - m * w)], True), C(ink if i % 3 == 0 else col))
+    del cv, sf
+    a = buf[..., 3:].astype(np.float32) / 255
+    im = im * (1 - a) + buf[..., :3].astype(np.float32) / 255
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.hypot(X - c[0], Y - c[1]) / (R * 2.1)
+    dt = I.dots(np.clip(.75 * (1 - d) * (d > .55), 0, 1), 9 * H / 1006, 30)
+    return 1 - (1 - im) * (1 - hexc(col) * (dt * .55)[..., None])
+
+
 def run(r, x, f):
     im, k = r['rgb'], x.get('lookx', {})
     if x['look'] == 'net':
@@ -78,6 +113,8 @@ def run(r, x, f):
         im = chroma(im, .003 + .014 * u, at)
         im = rays(im, f, .10 + .55 * u, at, col='ffffff', n=150, inner=.42)
         im = im * (1 - np.clip((u - .93) / .07, 0, 1)) + np.clip((u - .93) / .07, 0, 1)
+    for i, m in enumerate(k.get('marks', [])):
+        im = strike(im, m['x'], m['y'], m['s'] * m['r'], m['age'], m['col'], f - m['age'] + i * 31)
     if k.get('zoom'):
         im = zoomblur(im, k['zoom'], k.get('at', (.5, .5)))
     if k.get('chroma'):

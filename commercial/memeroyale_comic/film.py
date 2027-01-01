@@ -203,7 +203,7 @@ AR = 'o/villager_'
 STREET = [dict(uid='baton', h=1.55, clip='ualWalk_Loop', at=(2.7, -38, 0), to=180, go=1), dict(uid=AR + 'redhood', h=1.25, clip='walk', at=(-2.7, -55.5, 0), to=5, go=1), dict(uid=AR + 'bunny', h=1.35, clip='wave', at=(-3.2, -50, 0), to=160),
           dict(uid=AR + 'fox', h=1.2, clip='laugh', at=(-2.4, -49.2, 0), to=230), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(1.6, -52, 0), to=0, go=1), dict(uid='soldier', h=1.85, clip='ualJog_Fwd_Loop', at=(.15, -24, 0), to=180, go=1),
           dict(uid='soldier', h=1.85, clip='ualJog_Fwd_Loop', at=(.15, -22.1, 0), to=180, go=1, t0=.3), dict(uid='cowboy', h=1.5, clip='preset:biped:idle', at=(3.4, -46.5, 0), to=250, yaw=-90), dict(uid=AR + 'scarecrow', h=1.3, clip='walk', at=(-1.6, -41, 0), to=182, go=1),
-          dict(uid='o/chicken', h=.75, at=(2.9, -47.8, 0), to=120), dict(uid='o/chicken', h=.65, at=(2.75, -48.6, 0), to=40), dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(1.4, -33, 0), to=178, go=1)]
+          dict(uid='o/chicken', h=.75, at=(2.9, -47.8, 0), to=120), dict(uid='o/chicken', h=.65, at=(2.75, -48.75, 0), to=40), dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(1.4, -33, 0), to=178, go=1)]
 
 
 @shot(44, 'mall')
@@ -287,8 +287,8 @@ def walk():
     P = Pepe('happy')
     S = [dict(uid='baton', h=1.55, clip='ualWalk_Loop', at=(2.35, -56.8, 0), to=180, go=1), dict(uid=AR + 'redhood', h=1.25, clip='walk', at=(-2.3, -56.2, 0), to=2, go=1), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(-1.45, -62.0, 0), to=0, go=1),
          dict(uid=AR + 'bunny', h=1.35, clip='wave', at=(3.3, -55.6, 0), to=330), dict(uid=AR + 'fox', h=1.2, clip='laugh', at=(2.5, -54.5, 0), to=100), dict(uid='soldier', h=1.85, clip='ualJog_Fwd_Loop', at=(1.2, -76, 0), to=0, go=1),
-         dict(uid='soldier', h=1.85, clip='ualJog_Fwd_Loop', at=(1.2, -78, 0), to=0, go=1, t0=.3), dict(uid='cowboy', h=1.5, clip='preset:biped:idle', at=(-3.4, -57.6, 0), to=60, yaw=-90), dict(uid='o/chicken', h=.75, at=(-2.9, -58.4, 0), to=200), dict(uid='o/chicken', h=.6, at=(-2.55, -59.1, 0), to=100),
-         dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(.45, -60.5, 0), to=181, go=1)]
+         dict(uid='soldier', h=1.85, clip='ualJog_Fwd_Loop', at=(1.2, -78, 0), to=0, go=1, t0=.3), dict(uid='cowboy', h=1.5, clip='preset:biped:idle', at=(-3.4, -57.6, 0), to=60, yaw=-90), dict(uid='o/chicken', h=.75, at=(-2.9, -58.4, 0), to=200), dict(uid='o/chicken', h=.6, at=(-2.65, -59.3, 0), to=100),
+         dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(.25, -60.5, 0), to=181, go=1)]
     L = crowd(S)
     G.lights((318, 24), (160, 26), (80, 5))
     V = 1.15
@@ -422,6 +422,9 @@ def store():
     return draw, [o for o in O + H if not o.name.startswith(('mall_code', 'mall_w', 'mall_s', 'mall_sky', 'mall_fl', 'mall_grass'))]
 
 
+exec(compile(open(HERE + '/battle.py').read(), HERE + '/battle.py', 'exec'))                 # war1-4, fall
+
+
 def main():
     av = sys.argv[sys.argv.index('--') + 1:]
     name, out, i, n = av[0], av[1], int(av[2]), int(av[3])
@@ -435,6 +438,8 @@ def main():
     t0 = time.time()
     draw, sets = fn()
     print('BUILD', round(time.time() - t0, 1), flush=True)
+    import faulthandler
+    faulthandler.enable()
     gp = G.pencil(crease=110, sets=sets)
     for f in (only or list(range(0, N, step)))[i::n]:
         p = f'{out}/{f:04d}'
@@ -451,6 +456,15 @@ def main():
             bpy.context.view_layer.update()
             q = wv(bpy.context.scene, bpy.context.scene.camera, Vector(k.pop('aim')))
             k['at'] = (min(1.2, max(-.2, q.x)), min(1.2, max(-.2, 1 - q.y)))
+        if k.get('marks'):                                          # world points that get an effect painted on them: (x, y, pixels a metre / height)
+            from bpy_extras.object_utils import world_to_camera_view as wv
+            bpy.context.view_layer.update()
+            c, o = bpy.context.scene.camera, []
+            for w, m in k['marks']:
+                q = wv(bpy.context.scene, c, Vector(w))
+                if q.z > .2:
+                    o.append(dict(m, x=q.x, y=1 - q.y, s=c.data.lens / 36 * res[0] / q.z / res[1]))
+            k['marks'] = o
         G.shoot(p, gp, res, dict(look=look, lookx=d.get('look', {}), focus=d.get('focus', 0), f=f))
         open(p + '.done', 'w').close()
         print('FRAME', f, 'pose', round(t1 - t0, 1), 'shoot', round(time.time() - t1, 1), flush=True)

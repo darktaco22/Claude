@@ -7,7 +7,7 @@ for i in $(seq 0 $((N-1))); do
 done
 for i in $(seq 0 $((N-1))); do
   $BL -t 2 -b --factory-startup --python-use-system-env -P film.py -- $1 $2 $i $N ${4:-1} ${5:-1006} $6 2>&1 | grep --line-buffered -E "Error|line |NO CLIP" &
-  P="$P $!"
+  PIDS="$PIDS $!"
 done
-wait $P; for i in $(seq 0 $((N-1))); do touch $2/stop_$i; done; wait
+wait $PIDS; for i in $(seq 0 $((N-1))); do touch $2/stop_$i; done; wait
 ls $2/*.jpg | wc -l

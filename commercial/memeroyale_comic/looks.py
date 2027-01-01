@@ -9,3 +9,6 @@ L['ledge'] = dict(L['leap'], haze=('e58a9c', 210, .93), near=12)
 L['net'] = dict(amb='2c2270', key='8fe0ff', rim='ff3f9a', fill='8a3cff', kf=.6, ink='0d0828', haze=('49e6ff', 62, .97), sky=('49e6ff', '2a50e0', '49e6ff'), win=1.0, near=4, emhaze=.72, setlines=.8, linefar=40, ca=2, crisp=.95, glow=1.25)
 # looking into a game: the same paint and ink, daylight inside the hole, the mall's violet round it
 L['arcadia'] = dict(L['mall'], amb='5a4a9a', key='fff0c8', rim='ff8a5a', fill='5fb0ff', kf=.55, hazes=((-60, '2a3fae'), (-5, '9a78c8'), (6, 'f0c8a0'), (30, 'ffd9a0')), haze=('f0c8a0', 130, .8), near=12, ink='1c1040', emhaze=.25, glow=1.05)
+# the battlefield inside the game: bright noon, violet shade; 'storm' is the same place with the net open above it
+L['war'] = dict(amb='4a3a9a', key='fff2c8', rim='ff9a4a', fill='5fb4ff', kf=.55, ink='1c1040', haze=('b9c8ff', 190, .8), sky=('1f5fe0', '5fb0ff', 'dff2ff'), win=.0, edge='ff8a4a', near=14, emhaze=.1, setlines=.9, linefar=60, ca=2.4, crisp=.9, glow=1.0)
+L['storm'] = dict(L['war'], amb='33277e', key='8fe0ff', rim='ff3f9a', fill='8a3cff', haze=('7a4ad0', 120, .85), edge='6a5cff', emhaze=.55)

@@ -140,7 +140,7 @@ def rich(t, k=.5):
     nt = t.o.data.materials[0].node_tree
     f = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and '_flat' in n.image.name)
     o = nt.nodes.new('ShaderNodeTexImage')
-    o.image = A.image(f'{A.W}/tex/{t.uid}_0.png')
+    o.image = A.image(f'{A.W}/tex/{t.uid}_{getattr(t, "main", 0)}.png')
     m = nt.nodes.new('ShaderNodeMix')
     m.data_type, m.inputs[0].default_value = 'RGBA', k
     to = [l.to_socket for l in f.outputs['Color'].links]

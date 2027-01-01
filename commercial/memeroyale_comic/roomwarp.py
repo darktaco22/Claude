@@ -23,12 +23,18 @@ def cam(f):
     return np.array(j['m']), j['lens'] / 36 * W, j['focus']
 
 
+def blind(z, f):
+    """The slits of the blind count as blind: what shines through them rides along with the slats instead of being thrown out as 'far behind'."""
+    o = cv2.morphologyEx(z, cv2.MORPH_OPEN, np.ones((7 + 2 * int(5 * f / 217), 1)))
+    return np.where(z - o > 3, o, z)
+
+
 def depth(f, pretend=False):
     p = f'{deep}/{f:04d}.exr'
     if not pretend and os.path.exists(p):
         F = OpenEXR.File(p, separate_channels=True)
         C = {n: c.pixels for q in F.parts for n, c in q.channels.items()}
-        return np.minimum(next(v for k, v in C.items() if k.endswith('Depth.Z')).astype(np.float32), 60)
+        return blind(np.minimum(next(v for k, v in C.items() if k.endswith('Depth.Z')).astype(np.float32), 60), f)
     return between(f)
 
 
@@ -144,8 +150,9 @@ def frame(f):
 PIC = cv2.imread(SCREEN, cv2.IMREAD_COLOR).astype(np.float32) / 255
 if __name__ == '__main__':
     os.makedirs(out, exist_ok=True)
-    for f in list(range(0, 217, step))[part::parts]:
+    FR = [int(q) for q in os.environ['FR'].split(',')] if os.environ.get('FR') else list(range(0, 217, step))
+    for f in FR[part::parts]:
         p = f'{out}/{f:04d}.jpg'
-        if os.path.exists(p) or not os.path.exists(f'{deep}/{f:04d}.exr'):
+        if os.path.exists(p):
             continue
         cv2.imwrite(p, (frame(f)[:, :, ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96])

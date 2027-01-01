@@ -5,6 +5,22 @@ import os
 import sys
 
 import cv2
+_gauss = cv2.GaussianBlur
+
+
+def _quick(im, k, sigmaX=0, sigmaY=0, **kw):
+    """Wide blurs are worked out on a smaller picture: nobody can tell, and half of the painter's time is gone."""
+    sx, sy = sigmaX, sigmaY or sigmaX
+    qx, qy = max(1, min(8, int(sx / 2.5))), max(1, min(8, int(sy / 2.5)))
+    if tuple(k) != (0, 0) or qx * qy < 3 or im.dtype.name != 'float32' or kw:
+        return _gauss(im, k, sigmaX=sigmaX, sigmaY=sigmaY, **kw)
+    h, w = im.shape[:2]
+    t = cv2.resize(im, (-(-w // qx), -(-h // qy)), interpolation=cv2.INTER_AREA)
+    f = lambda s, q: max(.3, (s * s - q * q / 6) ** .5 / q)                          # the two resizings blur a little themselves
+    return cv2.resize(_gauss(t, (0, 0), sigmaX=f(sx, qx), sigmaY=f(sy, qy)), (w, h), interpolation=cv2.INTER_LINEAR)
+
+
+cv2.GaussianBlur = _quick
 import math
 
 import numpy as np

@@ -129,6 +129,41 @@ def main():
             for j in range(7):
                 k.drawCircle(x + (j - 3) * w * .2, y + d - w * .10 * (3 - abs(j - 3)) * (1 if j % 2 else .7), w * (.10 + .05 * (3 - abs(j - 3))), skia.Paint(AntiAlias=True, Color4f=col(c)))
     save(s, 'ml_arcsky')
+    s, k = surf(2048, 640)                                                  # the battlefield's sky: deep blue, big white heaps
+    k.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 640)], [col(c).toColor() for c in ('1f5fe0', '3f92f5', '8fd0ff', 'dff2ff')], [0, .4, .8, 1])))
+    for _ in range(20):
+        x, y, w = rng.uniform(0, 2048), rng.uniform(190, 560), rng.uniform(110, 300)
+        for d, c in ((14, 'a9b8f0'), (5, 'd8e2ff'), (0, 'ffffff')):
+            for j in range(9):
+                k.drawCircle(x + (j - 4) * w * .17, y + d - w * .08 * (4 - abs(j - 4)) * (1 if j % 2 else .75), w * (.07 + .04 * (4 - abs(j - 4))), skia.Paint(AntiAlias=True, Color4f=col(c)))
+    save(s, 'ml_warsky')
+    s, k = surf(2048, 640)                                                  # the same sky when the net opens: bruised violet, clouds lit from the hole
+    k.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, 640)], [col(c).toColor() for c in ('0d0a3a', '2c1a80', '7a2fb8', 'e0609c')], [0, .4, .8, 1])))
+    for _ in range(34):
+        x, y, w = rng.uniform(0, 2048), rng.uniform(60, 560), rng.uniform(160, 420)
+        for d, c in ((12, '140c44'), (4, '3a2590'), (-4, '5a3ac0')):
+            for j in range(9):
+                k.drawOval(skia.Rect.MakeXYWH(x + (j - 4) * w * .17 - w * .1, y + d - w * .05 * (4 - abs(j - 4)), w * .24, w * (.06 + .02 * (4 - abs(j - 4)))), skia.Paint(AntiAlias=True, Color4f=col(c)))
+    save(s, 'ml_storm')
+    s, k = surf(400, 720)                                                   # purple banner with the gold crown
+    p = skia.Path(); p.addPoly([skia.Point(*q) for q in ((20, 10), (380, 10), (380, 560), (200, 700), (20, 560))], True)
+    k.clear(skia.Color4f(0, 0, 0, 0)); k.drawPath(p, skia.Paint(AntiAlias=True, Color4f=col('f2b632')))
+    p = skia.Path(); p.addPoly([skia.Point(*q) for q in ((44, 34), (356, 34), (356, 546), (200, 668), (44, 546))], True)
+    k.drawPath(p, skia.Paint(AntiAlias=True, Color4f=col('7a2fd0')))
+    p = skia.Path(); p.addPoly([skia.Point(*q) for q in ((100, 380), (84, 220), (150, 290), (200, 180), (250, 290), (316, 220), (300, 380))], True)
+    k.drawPath(p, skia.Paint(AntiAlias=True, Color4f=col('ffd24a')))
+    k.drawRect(skia.Rect.MakeXYWH(100, 396, 200, 30), skia.Paint(AntiAlias=True, Color4f=col('ffd24a')))
+    save(s, 'ml_banner')
+    for nm, (c0, lo, hi, gap, cw, ch) in dict(ml_wallstone=('6f6a92', -14, 14, '4b4570', 128, 64), ml_road=('c9a98c', -16, 16, '8a6a5c', 146, 86)).items():     # courses of stone
+        s, k = surf(1024, 512)
+        k.clear(col(gap))
+        b = [int(c0[i:i + 2], 16) for i in (0, 2, 4)]
+        for r in range(-(-512 // ch)):
+            for c in range(-1, 1024 // cw + 1):
+                d = rng.uniform(lo, hi)
+                v = [max(0, min(255, q + d)) / 255 for q in b]
+                k.drawRoundRect(skia.Rect.MakeXYWH(c * cw + (r % 2) * cw / 2 + 3, r * ch + 3, cw - 6, ch - 6), 9, 9, skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*v, 1)))
+        save(s, nm)
 
 
 main()

@@ -145,14 +145,22 @@ f = np.arange(len(sp)) / SR * FPS
 near = np.interp(f, [0, 60, 150, 216, 262, cut.DROP], [.14, .17, .27, .46, .62, .2])
 w = np.interp(f, [0, 150, 216, 268], [0, .05, .25, .9])[:, None]       # the nearer, the fuller
 lay((room * (1 - w) + (.35 * room + .9 * filt(small, None, 9000, 1)) * w) * near[:, None], 0, 1.0)
-lay(bars(ALL, 76, 4, .0, .03), D, .92)
 H_ = cut.HIT / FPS
 awe = bars(('other', 'vocals', 'bass'), 88, 3.0, .05, .5)
-lay(verb(awe, 3.0, .55)[:len(awe) + SR], H_ - .05 + .0, 1.05)
+if cut.BATTLE:                                                   # twelve bars of the song as it is, from the drop to his landing
+    x = bars(ALL, 76, 12, .0, .03)
+    f = D * FPS + np.arange(len(x)) / SR * FPS
+    w2, go = S['war2'], S['war4'] + 35
+    u = np.interp(f, [w2 + 2, w2 + 16, S['war3'], go - 6, go], [0, 1, .8, .25, 0])[:, None]      # the hum of the net swallows the music, he goes up, it is back
+    lay(x * (1 - u) + filt(x, None, 420, 2) * u * 1.25, D, .92)
+else:
+    lay(bars(ALL, 76, 4, .0, .03), D, .92)
+lay(verb(awe, 3.0, .55)[:len(awe) + SR], H_ - .05, 1.05)
 L = (cut.TOTAL - S['walk']) / FPS / BAR
-x = bars(('drums', 'bass', 'other'), 80, L, .0, .03)
+B0 = 60 if cut.BATTLE else 80
+x = bars(('drums', 'bass', 'other'), B0, L, .0, .03)
 lay(x, S['walk'] / FPS, .74)
-lay(bars(('vocals',), 80, L, .0, .03), S['walk'] / FPS, .30)
+lay(bars(('vocals',), B0, L, .0, .03), S['walk'] / FPS, .30)
 end = bars(ALL, 88, .9, .0, 1.2)
 lay(verb(end, 2.5, .4)[:int(TAIL * SR)], cut.TOTAL / FPS, .8)
 
@@ -185,7 +193,7 @@ for i in range(46):                                               # single lamps
 put(verb(boom(2.6, 41, 1.3), 1.6, .25), cut.DROP, .74)
 put(verb(filt(noise(1.2), 1500, 9000) * shape(1.2, .002, .16), 1.5, .5), cut.DROP, .22)
 # --------------------------------------------------------------------------------------------- the ride
-r0, r1 = cut.DROP, S['land']
+r0, r1 = cut.DROP, S['ride'] + 144
 d = (r1 - r0) / FPS + .3
 wind = moving(noise(d), lambda u: 500 + 900 * u + 260 * np.sin(u * 19), 0, .9) * np.minimum(1, tt(d) / .3)
 put(wind * (.5 + .5 * (tt(d) / d)), r0, .17)
@@ -194,9 +202,54 @@ for i, a in enumerate(np.arange(r0 + 8, r1 - 10, 7.4)):              # ribs of t
 for i in range(60):
     put(ping(520 * 2 ** (rng.choice([0, 2, 5, 7, 9, 12, 14]) / 12), .16, 3.5, 2), r0 + rng.uniform(4, r1 - r0), .030, rng.uniform(-1, 1))
 put(whoosh(1.5, 300, 7000, .94, .8), r1 - 1.5 * FPS + 1, .36)
+if cut.BATTLE:
+    def clash(f0, g, pan, heavy):
+        x = boom(.5, 74 if heavy else 92, 1.4) * .8 + .0
+        y = filt(noise(.22), 500, 5200) * shape(.22, .001, .03)
+        x[:len(y)] += y * 1.1
+        m = ping(rng.choice([740, 880, 988]), .5, 1.47, 2.2)
+        x[:len(m)] += .22 * m[:len(x)]
+        put(verb(x, .7, .18), f0, g, pan)
+    o = S['war1']
+    put(whoosh(2.0, 2400, 240, .55, .7), o, .38, (-.4, .5))               # out of the sky
+    put(verb(boom(1.8, 46, 1.1), 1.4, .3), o, .5)
+    d = (S['war2'] - o) / FPS + .8
+    roar = np.stack([moving(noise(d), lambda u: 620 + 260 * np.sin(5 * u), 0, .55) + .5 * moving(noise(d), 1500, 1700, .4) for _ in (0, 1)], 1)     # thousands on the stands
+    roar *= np.interp(np.arange(len(roar)) / SR * FPS, [0, 14, 60, 88, 100], [0, .5, 1, 1, 0])[:, None]
+    put(roar, o, .15)
+    for i in range(60):                                          # twelve pairs of feet on grass and stone
+        a = rng.uniform(16, 74)
+        put(filt(noise(.10), 60, 700) * shape(.10, .002, .02), o + a, .04 + .07 * a / 74, rng.uniform(-.9, .9))
+    for h, heavy in ((4, 0), (7, 1), (11, 1), (17, 0), (20, 1), (23, 0), (27, 1)):           # c5b: the frames of its blows
+        clash(o + 50 + h, .50 if heavy else .42, .25 if heavy else -.25, heavy)
+        put(whoosh(.20, 700, 2600, .8, .5), o + 50 + h - 4.2, .16, -.2)
+    o = S['war2']
+    d = (S['fall'] - o) / FPS
+    t = tt(d)
+    k = t / d
+    hum = sum(a * np.sin(2 * np.pi * np.cumsum(h * 49 * (1 + .9 * k ** 2)) / SR + 2.2 * np.sin(2 * np.pi * (.7 + 3 * k) * t)) for h, a in ((1, 1), (2.01, .6), (3.02, .35), (5.03, .16)))
+    put(filt(np.tanh(1.4 * hum), 40, 1800) * (.25 + .75 * k) * np.minimum(1, t / .5), o + 6, .24)
+    put(whoosh(d, 160, 3800, .9, .8), o + 10, .34, (-.3, .3))
+    for i in range(70):                                          # cubes click loose and go
+        a = (rng.random() ** .7) * d * FPS
+        put(ping(rng.choice([784, 1046, 1318, 1568, 2093]) * (1 + .3 * a / d / FPS), .16, 2.76, 1.2), o + 8 + a, .035, rng.uniform(-.9, .9))
+    put(verb(boom(2.2, 38, 1.4), 1.8, .4), S['war3'] - 2, .6)
+    for i in range(3):
+        put(verb(filt(noise(.9), 300, 3000) * shape(.9, .004, .18), 2.0, .8), S['war3'] + 9 + 17 * i, .11, (-.7, .6, .1)[i])
+    g = S['war4'] + 35
+    put(sweep(.22, 300, 900) * np.hanning(int(.22 * SR)), g - 4, .10)
+    put(verb(sweep(1.15, 260, 2600, .7) * np.linspace(1, .2, int(1.15 * SR)) ** 1.4, 1.0, .4), g, .15, (-.3, .2))
+    put(whoosh(1.3, 400, 6500, .5, .7), g - 3, .44)
+    put(verb(boom(1.6, 52, 1.2), 1.2, .3), g, .60)
+    o = S['fall']
+    d = 78 / FPS
+    put(moving(noise(d), lambda u: 600 + 1100 * u + 300 * np.sin(u * 23), 0, .9) * (.6 + .4 * np.sin(2 * np.pi * 2.3 * tt(d))), o, .20)
+    for i, a in enumerate(np.arange(4, 74, 7.4)):
+        put(whoosh(.32, 1000, 280, .45, .5), o + a, .13, ((-.9, .9), (.9, -.9))[i % 2])
+    put(whoosh(1.3, 300, 7000, .94, .8), S['land'] - 1.3 * FPS + 1, .36)
 # --------------------------------------------------------------------------------------------- landing
 t = tt(1.6)
-put(filt(np.sin(2 * np.pi * 98 * t + 2.5 * np.sin(2 * np.pi * 49.4 * t)) * np.hanning(len(t)) ** .6, None, 2200), r1, .15)
+put(filt(np.sin(2 * np.pi * 98 * t + 2.5 * np.sin(2 * np.pi * 49.4 * t)) * np.hanning(len(t)) ** .6, None, 2200), S['land'], .15)
 put(whoosh(.42, 2600, 500, .8, .5), cut.HIT - 9, .25)
 put(sweep(.38, 980, 330) * np.hanning(int(.38 * SR)), cut.HIT - 9, .05)
 put(boom(.9, 58, 1.2), cut.HIT, .62)
