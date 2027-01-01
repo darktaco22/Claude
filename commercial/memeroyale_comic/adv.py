@@ -127,6 +127,7 @@ class Door:
 
 def was(kind, f, hold=5, out=10, at=(.5, .5), **kw):
     """A world is entered in its own hand: drawn in `kind` first, then the torn edge runs back and our painting is there."""
+    return None                                                      # off since 2027-01-01 (the user): a whole picture that switches style reads as a filter, not as a story
     k = 1.0 if f < hold else 1 - smooth((f - hold) / out)
     return dict(kind=kind, k=k, at=at, lights=kw.pop('lights', False), kw=kw) if k > 0 else None
 

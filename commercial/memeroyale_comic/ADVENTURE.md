@@ -23,7 +23,7 @@ Sound: the user's song until he lands in Imagine; from there an original orchest
 | The dark room | | he is back in his game, chick on the hat; title |
 
 ## Styles that change for a moment (the user: "like into the spiderverse did it"; technique only, nobody's designs)
-Every game is entered in its own hand for about 15 frames, then the torn edge runs back and the painting is there (`styles.py`, `adv.was()`):
+**OFF since 2027-01-01 (the user: the switch back "is really obvious and looks bad", "made it look ai generated"). Only small bursts that come out of an action stay.** Before: Every game was entered in its own hand for about 15 frames, then the torn edge runs back and the painting is there (`styles.py`, `adv.was()`):
 Arcadia watercolour, Baton Factory blueprint, desert woodcut, race 8-bit, War City newsprint, Skyhop crayon on pink paper, Blades brush ink, Temple sepia
 journal, Embers chalk. Big moments flash into pop art for four drawings (`adv.flash()`). Three short runs across the hall (dash1-3) tie the games together
 and show his lights growing in number. Comic captions name each game and three panels slap down as a page turn between worlds (`edit.py`).

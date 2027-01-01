@@ -83,9 +83,8 @@ for i in range(40):
 tread = lambda s, F, g=.13, pan=0.0: [put(thud(.16, 88 + 9 * (i % 2), .5, 1.0), A_(s, f), g * (.9 + .2 * rng.random()), pan) for i, f in enumerate(F)]      # a sound for every step the motion layer reports, not a loop
 put(whoosh(.7, 300, 1500, .6, .6), A_('leap', 4), .24)
 put(thud(.6, 62, 1.1, 1.0), A_('leap', 19), .40)
-style(A_('leap', 19), .13)                                          # the paint runs out from his feet
-tread('leap', (36, 40, 44, 60, 63, 66, 69), .12)
-tread('arc1', (0, 7, 13, 20, 25, 45, 51, 58, 64), .17), tread('arc1', (3, 9, 16, 22, 29, 35, 42, 48, 55, 61), .09, .4)
+tread('leap', (36, 40, 44, 63), .12), tread('leap', (62,), .08, .4)
+tread('arc1', (1, 8, 15, 22, 43, 50, 57, 64), .17), tread('arc1', (3, 10, 19, 25, 34, 41, 49, 56, 65), .09, .4)
 put(whoosh(.5, 400, 1500, .5, .6), A_('arc1', 27), .18), put(thud(.5, 70, 1, .9), A_('arc1', 40), .30)
 tread('arc2', (3, 8), .18)
 put(whoosh(.5, 300, 1700, .7, .6), A_('arc2', 8), .26)
@@ -96,7 +95,7 @@ tread('arc3', (2, 9, 16), .07, .3), tread('arc3', (31, 41, 50), .07, .25)
 gift('arc3', 40, 54)
 # ---------------------------------------------------------------- Baton Factory
 amb('bat1', 168, lambda d: np.tanh(2 * np.sin(2 * np.pi * 55 * tt(d)) + np.sin(2 * np.pi * 110.5 * tt(d))) * .5 + filt(noise(d), 80, 900, 1) * .6, .16)
-portal(A_('bat1', 2)), style(A_('bat1', 14))
+portal(A_('bat1', 2))
 for i in range(13):
     f = A_('bat1', 3 + 9.3 * i)
     if f < A_('bat3', 20):
@@ -125,7 +124,6 @@ def motor(d, f0, f1, k=1.0):
     return filt(np.tanh(2.4 * (np.sin(p) + .6 * np.sin(2 * p + .4) + .4 * np.sin(.5 * p) + .25 * noise(d)[:len(p)] * (np.sin(p) > 0)) * k), 50, 1700)
 
 
-style(A_('race1', 9))
 put(motor(.85, 95, 150), A_('race1', -2), .26), put(motor(1.5, 170, 120), A_('race1', 18), .15)
 put(filt(noise(1.1), 200, 2600) * shape(1.1, .01, .25), A_('race1', 13), .30), put(whoosh(1.5, 1200, 300, .4, .7), A_('race1', 18), .28, (-.3, .5))
 for i in range(44):
@@ -142,7 +140,6 @@ chirp(A_('chick2', 10), .09, -.3), put(whoosh(.5, 500, 1700, .5, .5), A_('chick2
 gift('chick2', 58, 82)
 # ---------------------------------------------------------------- Meme Race
 amb('race2', 84, wind_(500, 1100), .14)
-style(A_('race2', 13))
 put(motor(1.3, 150, 190), A_('race2', -3), .24), put(motor(2.4, 210, 330), A_('race2', 26), .24)
 for i, (f, p) in enumerate(((6, .7), (40, .7), (55, .8))):
     put(motor(.9, 260, 190) * np.hanning(int(.9 * SR)), A_('race2', f), .10, (p, -p))
@@ -163,7 +160,6 @@ for i in range(18):
     put(filt(noise(.05), 900, 5000) * shape(.05, .002, .012), A_('race2', 68) + rng.uniform(0, 16), .06, rng.uniform(-.9, .9))
 # ---------------------------------------------------------------- War City
 amb('army1', 160, fire_, .17)
-style(A_('army1', 12))
 for f, p in ((8, -.6), (20, .6), (33, -.5), (44, .1)):
     put(verb(boom(1.7, 42, 1.6), 1.6, .3), A_('army1', f), .56, p), put(crackle(1.0, 200, 2600, 90), A_('army1', f + 3), .15, p), put(filt(noise(.5), 300, 5000) * shape(.5, .002, .08), A_('army1', f), .30, p)
 for i in range(30):
@@ -180,7 +176,6 @@ put(verb(boom(2.4, 36, 1.7), 2.6, .6), A_('army2', 58), .56), put(crackle(1.8, 9
 crowdroar(2.0, .13, A_('army2', 62)), gift('army2', 78, 97)
 # ---------------------------------------------------------------- Skyhop
 amb('hop', 169, wind_(420, 900), .12)
-style(A_('hop', 14))
 for i in range(12):
     a = A_('hop', 7.4 * i + 1.4)
     put(sweep(.20, 260 * 2 ** (i / 12), 620 * 2 ** (i / 12)) * np.hanning(int(.20 * SR)), a, .11), put(thud(.14, 180, .8, .6), a + 5.6, .12)
@@ -192,7 +187,7 @@ for i in range(4):
 put(verb(sweep(.5, 210, 290) * np.hanning(int(.5 * SR)), .8, .3), A_('hop2', 32), .10, .4), gift('hop2', 44, 66)
 # ---------------------------------------------------------------- A Hundred Blades
 amb('sam1', 215, wind_(300, 700), .15)
-style(A_('sam1', 26), .08), feet('sam1', 0, 30, 5.8, .10)
+feet('sam1', 0, 30, 5.8, .10)
 for i in range(22):
     step((A_('sam1', 4 + 2.9 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7)), True)
 put(verb(filt(noise(1.0), 3200, 11000) * np.linspace(0, 1, int(1.0 * SR)) ** 1.5 * np.minimum(1, np.linspace(30, 0, int(1.0 * SR))), 1.2, .4), A_('sam2', 8), .13)
@@ -205,7 +200,6 @@ for i in range(26):                                                # petals
 put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 67), .05, .3), put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 71), .05, -.3), gift('sam3', 84, 104)
 # ---------------------------------------------------------------- Temple Rush
 amb('temple1', 181, lambda d: filt(noise(d), 2200, 5200, 1) * (.6 + .4 * np.sin(2 * np.pi * 5.1 * tt(d))) * .4 + filt(noise(d), 200, 700, 1), .11)
-style(A_('temple1', 16))
 t = tt(109 / FPS)
 k = t / t[-1]
 put(filt(noise(109 / FPS), None, 190) * (.35 + .65 * k) * (.7 + .3 * np.sin(2 * np.pi * 1.22 * t)), A_('temple1'), .44), put(crackle(109 / FPS, 90, 900, 50) * (.4 + .6 * k), A_('temple1'), .16)
@@ -221,7 +215,6 @@ for i in range(14):
 gift('temple2', 66, 86)
 # ---------------------------------------------------------------- Arena of Embers
 amb('ember1', 201, fire_, .18)
-style(A_('ember1', 18))
 for f in (14, 36, 58, 78):
     put(verb(boom(1.7, 33, 1.7), 1.7, .4), A_('ember1', f), .66), put(crackle(.7, 100, 1500, 90), A_('ember1', f + 1), .16)
 

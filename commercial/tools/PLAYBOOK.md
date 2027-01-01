@@ -735,3 +735,5 @@ The user rejected a whole finished film for its animation. Every still had been 
 - A sky made of flat cards shows its edges as soon as a camera turns: use one closed ring.
 - A burst that belongs to a hand follows the hand for its whole life; fixed in the air it is left behind after three frames.
 - The camera follows a smoothed track of the hero (Gaussian over about 9 frames), never his raw hips: following them raw snaps the horizon at every take-off and hides the swing.
+- Never wipe a whole picture from one style to another, and never put a smear or wash on one shot and not on its neighbour: the user saw both at once ("really obvious", "made it look ai generated"). Measure sharpness and saturation across every cut inside one place; they must match.
+- When somebody starts to run, do not cut: run the landing and the chase as one take and let the camera be pulled along (soft maximum of "stands" and "follows"). Two halves of one take can still be rendered separately from the same builder with a frame offset.

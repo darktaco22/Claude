@@ -52,131 +52,113 @@ def sway(Bl, p, f, k=1.0, extra=(0, 0), to=250, bunny=True):
         ones(Bl.b, f)
 
 
-@shot(70, 'arc2')
-def leap():
-    """He jumps through the wall. On the other side Arcadia is only a sketch - until his feet touch it: from there the paint runs out over the whole world."""
+def take(off):
+    """The landing and the chase are ONE take (137 frames, two halves of the cut): he jumps in, sees the balloon go, and the camera runs off with him.
+    Nothing may change between the halves: same people, same light, same finish (the user, 2027-01-01: the style must not switch when he starts running)."""
     H, props, hgt, gx, y0 = meadow()
     gr = lambda x, y: hgt(x, y) if x > gx else 0.0
     P, Bl = Pepe('shock', grip=True), Balloon()
     G.lights((215, 42), (70, 30), (160, 15))
-    OFF, ON = 4, 19
-    bp = lambda f: Vector((gx + 7.6 + .035 * f, y0 + 1.5 + .012 * f, 1.4 + .045 * f))
-    a = Mo.Act(Mo.Rig(P), 70, ground=gr)
-    X = Mo.onward((-14, -2.2), (OFF, 2.4), (ON, gx + 1.15), (ON + 3, gx + 1.24), (ON + 14, gx + 1.3), (ON + 27, gx + 1.68), (56, gx + 1.72), (62, gx + 2.05), (70, gx + 3.3))
-    a.path, a.to = (lambda f: (X(f), y0 - .1)), Mo.keys((0, 90), (30, 90), (46, 82), (60, 84))
-    a.air = Mo.arc(OFF, ON, .75)
-    a.feet = lambda f: 0.0 if OFF < f < ON - 1 else 1.0
-    a.play(-14, a.gait('Sprint_Loop'))
+    N, T, V, E = 137, 70, .175, Mo.ease
+    OFF, ON, J0, J1 = 4, 19, T + 27, T + 40
+    X = Mo.onward((-14, -2.2), (OFF, 2.4), (ON, gx + 1.15), (ON + 3, gx + 1.24), (ON + 14, gx + 1.3), (ON + 27, gx + 1.68), (56, gx + 1.72), (62, gx + 2.05), (70, gx + 3.25), (80, gx + 3.25 + 10 * V), (150, gx + 3.25 + 80 * V))
+    Y = Mo.keys((0, y0 - .1), (60, y0 - .1), (92, y0 + .25))
+    bx = Mo.onward((0, gx + 7.6), (60, gx + 9.7), (70, gx + 10.3), (136, gx + 19.0), (150, gx + 21.3))
+    by = Mo.keys((0, y0 + 1.5), (66, y0 + 2.25), (136, y0 + .6))
+    bz = lambda f: (1 - smooth((f - 60) / 44)) * (1.4 + .045 * f) + smooth((f - 60) / 44) * (2.5 + .3 * math.sin(f * .07) + hgt(bx(f), y0))
+    bp = lambda f: Vector((bx(f), by(f), bz(f)))
+    lx, YL = X((J0 + J1) / 2), y0 + .25
+    log = Wd.put('log', Wd.boxes('log', [('a', (0, 0, 0), (.30, 1.9, .30), None), ('a', (0, 0, 0), (.30, 1.9, .30), Wd.ry(.785)), ('b', (0, -.96, 0), (.24, .04, .24), None), ('b', (0, .96, 0), (.24, .04, .24), None), ('c', (0, .3, .17), (.22, .5, .08), None)],
+                                         dict(a=Wd.m('lg_a', '8a5a3a', 22, grain=True), b=Wd.m('lg_b', 'e8c08a', 22), c=Wd.m('lg_c', '7cc24a', 22))))
+    log.matrix_world = Matrix.Translation((lx, YL + .2, hgt(lx, YL) + .14)) @ Matrix.Rotation(.12, 4, 'Z')
+
+    a = Mo.Act(Mo.Rig(P), N, ground=gr)
+    a.path, a.to = (lambda f: (X(f), Y(f))), Mo.keys((0, 90), (30, 90), (46, 82), (60, 84), (80, 90))
+    A1, A2 = Mo.arc(OFF, ON, .75), Mo.arc(J0, J1, .62)
+    a.air = lambda f: A1(f) + A2(f)
+    a.feet = lambda f: 0.0 if OFF < f < ON - 1 or J0 < f < J1 - 1 else 1.0
+    run_ = a.gait('Sprint_Loop')
+    a.play(-14, run_)
     a.play(OFF - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 16, True), 4)
     a.play(ON - 3, Mo.clip('NinjaJump_Land', 1.0), 3)
     a.play(ON + 12, a.gait('Walk_Loop'), 6)
     a.play(ON + 23, Mo.clip('Idle_Loop', 1, loop=True), 6)
-    a.play(58, a.gait('Sprint_Loop'), 6)
+    a.play(58, run_, 6)
+    a.play(J0 - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 13, True), 3)
+    a.play(J1 - 1, run_, 4)
     a.force = [(ON, ON + 12)]
-    a.mods.append(('Spine', lambda f: (14 * Mo.ease((f - 2) / 6) * (1 - Mo.ease((f - ON + 4) / 8)) + 14 * Mo.ease((f - 53) / 6), 0, 0)))
-    fl = lambda f: Mo.ease((f - OFF + 1) / 5) * (1 - Mo.ease((f - ON + 5) / 5))
+    a.mods.append(('Spine', lambda f: (14 * E((f - 2) / 6) * (1 - E((f - ON + 4) / 8)) + 14 * E((f - 53) / 6) - 6 * E((f - 66) / 14), 0, 0)))
+    fl = lambda f: E((f - OFF + 1) / 5) * (1 - E((f - ON + 5) / 5)) + E((f - J0 + 1) / 5) * (1 - E((f - J1 + 5) / 5))
     a.mods += [('RightUpLeg', lambda f: (-34 * fl(f), 0, 0)), ('LeftUpLeg', lambda f: (20 * fl(f), 0, 0))]
-    a.dip = lambda f: .16 * max(0, 1 - abs(f - OFF + 2) / 3) + .22 * Mo.ease((f - 52) / 5) * (1 - Mo.ease((f - 58) / 5))
-    a.sq = Mo.keys((0, 1), (OFF - 2, .95), (OFF + 3, 1.07), (ON - 5, 1.0), (ON + 1, 1.02), (ON + 3, .88), (ON + 7, 1.03), (ON + 11, 1))
-    up = lambda s: (lambda f: a.world(f) @ Vector(((.62 if s == 'Left' else -.55), -.35, 1.18)))
-    w = lambda f: Mo.ease((f - OFF + 1) / 6) * (1 - Mo.ease((f - ON + 4) / 6))
-    a.reach += [dict(side='Left', at=up('Left'), w=w), dict(side='Right', at=up('Right'), w=w)]
-    a.look = dict(at=lambda f: bp(f) + Vector((0, 0, 1.0)), w=lambda f: Mo.ease((f - ON - 9) / 10))
+    a.dip = lambda f: (.16 * max(0, 1 - abs(f - OFF + 2) / 3) + .22 * E((f - 52) / 5) * (1 - E((f - 58) / 5))
+                       + .14 * max(0, 1 - abs(f - J0 + 2) / 3) + .20 * max(0, 1 - abs(f - J1 - 2) / 4))
+    a.sq = Mo.keys((0, 1), (OFF - 2, .95), (OFF + 3, 1.07), (ON - 5, 1.0), (ON + 1, 1.02), (ON + 3, .88), (ON + 7, 1.03), (ON + 11, 1),
+                   (J0 - 7, 1), (J0 - 3, .95), (J0 + 2, 1.06), (J1 - 3, 1.0), (J1 + 2, .93), (J1 + 6, 1.02), (J1 + 9, 1))
+    at_ = lambda x, y, z: (lambda f: a.world(f) @ Vector((x, y, z)))
+    w1 = lambda f: E((f - OFF + 1) / 6) * (1 - E((f - ON + 4) / 6))
+    w2 = lambda f: E((f - J0 + 1) / 5) * (1 - E((f - J1 + 2) / 6))
+    a.reach += [dict(side='Left', at=at_(.62, -.35, 1.18), w=w1), dict(side='Right', at=at_(-.55, -.35, 1.18), w=w1),
+                dict(side='Left', at=at_(.72, -.25, 1.05), w=w2), dict(side='Right', at=at_(-.72, -.25, 1.05), w=w2),
+                dict(side='Left', at=at_(.28, -.58, 1.20), w=lambda f: E((f - T - 47) / 9))]
+    a.look = dict(at=lambda f: bp(f) + Vector((0, 0, .9)), w=lambda f: E((f - ON - 9) / 10) * .9)
     a.bake()
-    print(a.report('leap pepe'), flush=True)
-    Pf = Puffs(a, big=(ON,))
-    hit = next((c for f, k, c in a.steps if f >= ON - 3), Vector((X(ON), y0, 0)))
+    print(a.report('take pepe'), flush=True)
+
     rh, fx = folk('redhood', 1.3, 5), folk('fox', 1.2, 6)
     at, af = (gx + 3.9, y0 - 1.75), (gx + 5.4, y0 + 2.0)
-    b = Mo.Act(Mo.Rig(rh), 70, ground=hgt)
-    b.path, b.to = (lambda f: at), Mo.keys((0, 285), (31, 285), (47, 422))
+    gq = Mo.onward((0, 0), (59, 0), (64, .25), (70, 1.0), (136, 10.5), (150, 12.5))
+    gy = Mo.keys((0, at[1]), (62, at[1]), (100, y0 - 1.35))
+    b = Mo.Act(Mo.Rig(rh), N, ground=hgt)
+    b.path, b.to = (lambda f: (at[0] + (gq(f) if f > 59 else 0), gy(f))), Mo.keys((0, 285), (31, 285), (47, 422), (56, 424), (64, 450))
     b.play(-14, Mo.clip('Idle_Loop', 1.2, loop=True))
+    b.play(59, b.gait('Sprint_Loop'), 6)
     b.air = lambda f: .10 * abs(math.sin(f * .30)) ** 1.2 if f < 31.4 else 0.0
     b.feet = lambda f: 1.0 if f > 31 else 0.0
-    b.dip = lambda f: .10 * (1 - abs(math.sin(f * .30))) if f < 32 else 0.0
-    b.reach = [dict(side='Right', at=lambda f: b.world(f) @ Vector((-.30 + .16 * math.sin(f * .62), -.12, 1.22)), w=lambda f: 1 - Mo.ease((f - 27) / 12)),
-               dict(side='Right', at=lambda f: b.world(f) @ Vector((-.10, -.52, .92 + .02 * math.sin(f * .5))), w=lambda f: Mo.ease((f - 36) / 12))]
-    b.look = dict(at=lambda f: Vector((X(f), y0, 1.0)).lerp(bp(f) + Vector((0, 0, 1.3)), Mo.ease((f - 32) / 9)))
+    b.dip = lambda f: .10 * (1 - abs(math.sin(f * .30))) if f < 32 else .12 * E((f - 54) / 4) * (1 - E((f - 59) / 5))
+    b.mods.append(('Spine', lambda f: (8 * E((f - 56) / 6), 0, 0)))
+    b.reach = [dict(side='Right', at=lambda f: b.world(f) @ Vector((-.30 + .16 * math.sin(f * .62), -.12, 1.22)), w=lambda f: 1 - E((f - 27) / 12)),
+               dict(side='Right', at=lambda f: b.world(f) @ Vector((-.10, -.52, .92 + .02 * math.sin(f * .5))), w=lambda f: E((f - 36) / 12) * (1 - E((f - 55) / 8)))]
+    b.look = dict(at=lambda f: Vector((X(f), y0, 1.0)).lerp(bp(f) + Vector((0, 0, 1.3)), E((f - 32) / 9)), w=lambda f: 1 - .2 * E((f - 58) / 8))
     b.bake()
-    print(b.report('leap girl'), flush=True)
-    c = Mo.Act(Mo.Rig(fx), 70, ground=hgt)
+    print(b.report('take girl'), flush=True)
+    c = Mo.Act(Mo.Rig(fx), N, ground=hgt)
     c.path, c.to = (lambda f: af), lambda f: 70
     c.play(-14, Mo.clip('Idle_Loop', 1.4, t0=.7, loop=True))
     c.reach = [dict(side=k, at=lambda f, x=x: c.world(f) @ Vector((x, -.24, .78 + .012 * math.sin(f * .7)))) for k, x in (('Left', .30), ('Right', -.30))]
     c.look = dict(at=lambda f: bp(f) + Vector((0, 0, 1.3)))
     c.bake()
+    Pf, Pg = Puffs(a, big=(ON, J1)), Puffs(b, name='pg', n=6, t0=59)
+    top = lambda p, q: .5 * (p + q + math.sqrt((p - q) ** 2 + .25))
+    roll = Mo.keys((0, 5), (74, -4), (136, 3))
 
     def draw(f):
-        a.show(f, 'grit' if f < OFF + 2 else 'shout' if f < ON else 'grit' if f < ON + 7 else 'shock')
+        f = f + off
+        a.show(f, 'grit' if f < OFF + 2 else 'shout' if f < ON else 'grit' if f < ON + 7 else 'shock' if f < 57 else 'grit' if f < J0 else 'shout' if f < J1 + 2 else 'grit' if f < T + 47 else 'shout')
         b.show(f)
         c.show(f)
         Pf.go(f)
-        sway(Bl, bp(f), f)
-        e = smooth(f / 69)
-        k = smooth((f - ON) / 16)
-        r = smooth((f - ON - 4) / 40)
-        sh = .05 * math.exp(-max(0, f - ON) / 3.5) if f >= ON else 0
-        return dict(cam=(Vector((gx - 1.4 + 1.9 * r, y0 - 2.5 - 1.1 * r, .85 - .10 * r)) + Vector((0, 0, sh * math.cos((f - ON) * 2.1))), (gx + 5.2 - .3 * r, y0 + .6 - .5 * r, 1.5 + .22 * r), 20, 5 - 8 * e),
-                    look=dict(style=dict(kind='water', clear=k, only=1, figure=True, aim=tuple(hit)) if k < 1 else None), focus=5)
-    return draw, keep(H)
+        Pg.go(f)
+        sway(Bl, bp(f), f, to=250 + 20 * smooth((f - 60) / 30))
+        r, q, e = smooth((f - ON - 4) / 40), smooth((f - 56) / 30), max(0, f - T) / 66
+        xf = X(f)
+        sh = (.05 * math.exp(-(f - ON) / 3.5) * math.cos((f - ON) * 2.1) if f >= ON else 0) + (.035 * math.exp(-(f - J1) / 3) * math.cos((f - J1) * 2.2) if f >= J1 else 0)
+        cx = top(gx - 1.4 + 1.9 * r, xf - 2.9 + .5 * e)                                 # it stands until he runs, then he pulls it along
+        L = Vector((cx, y0 - 2.5 - 1.1 * r, .85 - .10 * r)).lerp(Vector((cx, y0 - 2.9 + .9 * e, .60 + hgt(cx + .4, y0 - 2))), q)
+        A = Vector((top(gx + 5.2 - .3 * r, xf + 3.2), y0 + .6 - .5 * r, 1.5 + .22 * r)).lerp(Vector((top(gx + 5.2 - .3 * r, xf + 3.2), y0 + .6, 2.2)), q)
+        return dict(cam=(L + Vector((0, 0, sh)), A, 20 - 2 * q, roll(f)), look={}, focus=5)
+    return draw, keep(H) + [log]
+
+
+@shot(70, 'arc2')
+def leap():
+    """He jumps through the wall into Arcadia, lands, sees the balloon drift off and starts after it."""
+    return take(0)
 
 
 @shot(67, 'arc2')
 def arc1():
-    """After it, flat out over the meadow, the girl beside him, over a fallen log."""
-    H, props, hgt, gx, y0 = meadow()
-    P, Bl = Pepe('grit', grip=True), Balloon()
-    G.lights((215, 42), (70, 30), (160, 15))
-    V, J0, J1 = .19, 27, 40
-    X = lambda f: gx + 2.0 + V * f
-    Y = y0 + .25
-    bp = lambda f: Vector((X(f) + 5.4 - 1.2 * f / 66, y0 + 1.5 - .9 * f / 66, 2.5 + .3 * math.sin(f * .07) + hgt(X(f) + 5, y0)))
-    lx = X((J0 + J1) / 2)
-    log = Wd.put('log', Wd.boxes('log', [('a', (0, 0, 0), (.30, 1.9, .30), None), ('a', (0, 0, 0), (.30, 1.9, .30), Wd.ry(.785)), ('b', (0, -.96, 0), (.24, .04, .24), None), ('b', (0, .96, 0), (.24, .04, .24), None), ('c', (0, .3, .17), (.22, .5, .08), None)],
-                                         dict(a=Wd.m('lg_a', '8a5a3a', 22, grain=True), b=Wd.m('lg_b', 'e8c08a', 22), c=Wd.m('lg_c', '7cc24a', 22))))
-    log.matrix_world = Matrix.Translation((lx, Y + .2, hgt(lx, Y) + .14)) @ Matrix.Rotation(.12, 4, 'Z')
-    a = Mo.Act(Mo.Rig(P), 67, ground=hgt)
-    a.path, a.to = (lambda f: (X(f), Y)), lambda f: 90
-    a.air = Mo.arc(J0, J1, .62)
-    a.feet = lambda f: 0.0 if J0 < f < J1 - 1 else 1.0
-    run_ = a.gait('Sprint_Loop')
-    a.play(-14, run_)
-    a.play(J0 - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 13, True), 3)
-    a.play(J1 - 1, run_, 4)
-    fl = lambda f: Mo.ease((f - J0 + 1) / 5) * (1 - Mo.ease((f - J1 + 5) / 5))
-    a.mods += [('RightUpLeg', lambda f: (-34 * fl(f), 0, 0)), ('LeftUpLeg', lambda f: (20 * fl(f), 0, 0))]
-    a.dip = lambda f: .14 * max(0, 1 - abs(f - J0 + 2) / 3) + .20 * max(0, 1 - abs(f - J1 - 2) / 4)
-    a.sq = Mo.keys((0, 1), (J0 - 3, .95), (J0 + 2, 1.06), (J1 - 3, 1.0), (J1 + 2, .93), (J1 + 6, 1.02), (J1 + 9, 1))
-    a.mods.append(('Spine', lambda f: (8, 0, 0)))
-    w = lambda f: Mo.ease((f - J0 + 1) / 5) * (1 - Mo.ease((f - J1 + 2) / 6))
-    a.reach += [dict(side=k, at=lambda f, x=x: a.world(f) @ Vector((x, -.25, 1.05)), w=w) for k, x in (('Left', .72), ('Right', -.72))]
-    a.reach.append(dict(side='Left', at=lambda f: a.world(f) @ Vector((.28, -.58, 1.20)), w=lambda f: Mo.ease((f - 47) / 9)))
-    a.look = dict(at=lambda f: bp(f) + Vector((0, 0, .6)), w=lambda f: .85)
-    a.bake()
-    print(a.report('arc1 pepe'), flush=True)
-    rh = folk('redhood', 1.35, 5)
-    b = Mo.Act(Mo.Rig(rh), 67, ground=hgt)
-    Xg = lambda f: X(f) + .45 - .012 * f
-    b.path, b.to = (lambda f: (Xg(f), y0 - 1.35)), lambda f: 90
-    b.play(-14, b.gait('Sprint_Loop', mirror=.3))
-    b.look = dict(at=lambda f: bp(f) + Vector((0, 0, .8)), w=lambda f: .8)
-    b.mods.append(('Spine', lambda f: (6, 0, 0)))
-    b.bake()
-    print(b.report('arc1 girl'), flush=True)
-    Pf, Pg = Puffs(a, big=(J1,)), Puffs(b, name='pg', n=6)
-
-    def draw(f):
-        a.show(f, 'grit' if f < J0 else 'shout' if f < J1 + 2 else 'grit' if f < 47 else 'shout')
-        b.show(f)
-        Pf.go(f)
-        Pg.go(f)
-        sway(Bl, bp(f), f, to=270)
-        e = f / 66
-        xf = X(f)
-        sh = .035 * math.exp(-(f - J1) / 3) * math.cos((f - J1) * 2.2) if f >= J1 else 0
-        cam = Vector((xf - 2.9 + .5 * e, y0 - 2.9 + .9 * e, .60 + hgt(xf - 2.5, y0 - 2) + sh))
-        return dict(cam=(cam, (xf + 3.2, y0 + .6, 2.2), 18, -6 + 9 * e), look=dict(zoom=.018, held=1, aim=(xf + 60, Y, 2.5)), focus=4)
-    return draw, keep(H) + [log]
+    """The same take runs on: flat out over the meadow, the girl beside him, over a fallen log."""
+    return take(70)
 
 
 @shot(67, 'arc2')

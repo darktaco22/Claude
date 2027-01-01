@@ -486,6 +486,9 @@ def main():
                 o_ = h_[1] + r_ * .02
             return
         k = d.setdefault('look', {})
+        if look != 'net' and name != 'fall':                         # ONE finish for the whole painted world (the user, 2027-01-01): no smear, wash or flip on one shot and not on the next
+            for q_ in ('zoom', 'held', 'chroma', 'duo', 'invert', 'rays'):
+                k.pop(q_, None)
         if 'aim' in k:                                             # where a world point lands in the picture (0..1)
             from bpy_extras.object_utils import world_to_camera_view as wv
             bpy.context.view_layer.update()
