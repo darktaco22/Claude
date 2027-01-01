@@ -102,7 +102,7 @@ def army2():
 
 # ================================================================================================ Skyhop
 def cub(name='cub', s=.55, idm=14):
-    M = dict(bear=Q.mat(f'sb_bear{idm}', 'fff0e2', idm, grain=False), bearside=Q.mat(f'sb_side{idm}', 'c8a8f0', idm, grain=False), face=Q.mat(f'sb_face{idm}', idm=idm, tex='ml_face'))
+    M = dict(bear=Q.mat(f'sb_bear{idm}', 'ffb4cc' if idm == 14 else 'ead6e2', idm, grain=False), bearside=Q.mat(f'sb_side{idm}', 'e07aa8' if idm == 14 else 'b090dc', idm, grain=False), face=Q.mat(f'sb_face{idm}', idm=idm, tex='ml_face'))
     L = mall.bear(name, (0, 0, 0), s, 0, M)
     base = [o.matrix_world.copy() for o in L]
 
@@ -181,12 +181,12 @@ def hop2():
     def draw(f):
         q = f // 2 * 2
         u = min(1, max(0, (q - 8) / 14))
-        s0, s1 = X + Vector((.55, -.35, .26)), T + Vector((1.15, -.45, .26))
+        s0, s1 = X + Vector((.55, -.35, .26)), T + Vector((.95, -.55, .26))
         if q < 24:
-            cb(s0.lerp(s1, u) + Vector((0, 0, .9 * math.sin(math.pi * u))), 90 if u < 1 else 90, 20 * math.cos(math.pi * u) * (0 < u < 1), 0)
+            cb(s0.lerp(s1, u) + Vector((0, 0, .9 * math.sin(math.pi * u))), 128, 20 * math.cos(math.pi * u) * (0 < u < 1), 0)
         else:
             h_ = abs(math.sin((q - 24) * .33))
-            cb(s1 + Vector((0, 0, .22 * h_)), 90 + 70 * smooth((q - 46) / 8), 0, 6 * math.sin(q * .3), 1 + .12 * (h_ - .5))
+            cb(s1 + Vector((0, 0, .22 * h_)), 128 + 40 * smooth((q - 46) / 8), 0, 6 * math.sin(q * .3), 1 + .12 * (h_ - .5))
         hug = smooth((q - 20) / 8)
         ma(ME + Vector((-.10 * hug, 0, .03 * math.sin(q * .25))), 238, 8 * hug, 4 * math.sin(q * .3))
         P.act(STAND(q, (6, 0, -4)), tuple(X), 82, face='smile' if q < 50 else 'blink' if q in (50, 51) else 'happy')
@@ -397,7 +397,7 @@ def temple2():
     bo = boulder()
     G.lights((215, 46), (25, 34), (110, 15))
     HIT = 20
-    Sp = Wd.Burst(120, [('3dff7a', 1), ('ffe27a', 1), ('ffffff', 1), ('a8a07a', 0)], seed=4, size=(.03, .2), floor=0, up=1)
+    Sp = Wd.Burst(120, [('3dff7a', 1), ('ffe27a', 1), ('ffffff', 1), ('a8a07a', 0)], seed=4, size=(.03, .12), floor=0, up=1)
     Du = Wd.Burst(90, [('d8c89a', 0), ('a8a07a', 0)], seed=8, size=(.1, .5), floor=0, up=.6, name='du')
     w = give((-1.5, Y - 1.9, 1.15), lambda f: Li.spot(7, 8, (0, Y, 0), f), 66, 86, .1)
     Tr = Trail('b8ff6a')
@@ -686,3 +686,51 @@ def home2():
         e = smooth(f / 111)
         return dict(cam=((.55 - .5 * e, X.y - 4.6 + 1.3 * e, 1.15 + .2 * e), (0, YD, 1.95 - .05 * e), 21, 4 - 5 * e), look=dict(rays=.10, raycol='f0e0ff', aim=(0, YD, 2.3), white=smooth((f - 98) / 12)), focus=4)
     return draw, O
+
+
+# ================================================================================================ between the doors: he runs across the hall
+def dash(name, n, kind, nl, cols, chick_, baton_):
+    def build():
+        O = hall()
+        P, Li = Pepe('grit'), Lights(nl)
+        Ba = Baton() if baton_ else None
+        C = Chick(.30) if chick_ else None
+        Y0 = 6.0 if kind != 'over' else 2.0
+        V = .17
+        D0, D1 = Wd.Portal(R=1.7, col=cols[0], seed=3), Wd.Portal(R=2.0, col=cols[1], seed=5)
+        L = crowd([dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(-3.0, Y0 + 9, 0), to=180, go=1), dict(uid=AR + 'bunny', h=1.2, clip='idle', at=(3.2, Y0 + 5.5, 0), to=200), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(3.1, Y0 + 13, 0), to=180, go=1)])
+        G.lights((215, 42) if kind != 'front' else (150, 42), (20, 30), (110, 8))
+        J = n - 12
+
+        def draw(f):
+            q = f // 2 * 2
+            y = Y0 + V * 1.25 * q
+            hop_ = max(0, min(1, (q - J) / 12))
+            z = 1.1 * math.sin(math.pi * min(1, max(0, (6 - q) / 12 + .0))) * (q < 6) + .9 * math.sin(math.pi * .5 * hop_)
+            run(P, q, (0, y, z), 0, face='shout' if (f // 20) % 2 else 'grit', lean=(18, 0, 0), head=(-12, 0, 26 * math.sin(q * .11) * (kind != 'front')), v=1.55)
+            if Ba:
+                sling(Ba, P)
+            if C:
+                C.ride(P, f, 0, .05 * abs(math.sin(f * .6)))
+            Li.go((0, y, z), f, nl)
+            D0.go((0, Y0 - .9, 1.5), 0, 1 - smooth((f - 8) / 10), f)
+            D1.go((0, Y0 + V * 1.25 * n + .7, 1.75), 180, smooth((f - 10) / 12), f)
+            step_crowd(L, f)
+            e = f / (n - 1)
+            yf = Y0 + V * 1.25 * f
+            if kind == 'side':                                     # beside him, the shops streak past
+                cam = (Vector((-3.6 + .5 * e, yf + .4 - 1.4 * e, 1.0 + .15 * e)) + shake(f, .012), (.2, yf + .7, 1.3), 23, 7 - 11 * e)
+            elif kind == 'over':                                   # from above, turning
+                cam = (Vector((1.2 - 2.0 * e, yf - 2.2 + .5 * e, 5.6 - 2.2 * e)) + shake(f, .012), (0, yf + 1.3, .9), 21, -16 + 30 * e)
+            else:                                                  # low in front of him
+                cam = (Vector((.9 - 1.6 * e, yf + 3.5 - .4 * e, .5)) + shake(f, .014), (0, yf, 1.45), 20, 8 - 14 * e)
+            w = .05 if kind != 'front' else .0
+            return dict(cam=cam, look=dict(held=1, zoom=.012, echo=dict(v=(-.055, .012) if kind == 'side' else (0, .05), k=.85), chroma=.002, white=.8 * smooth((f - n + 5) / 4)), focus=4)
+        return draw, O
+    build.__name__ = name
+    shot(n, 'mall')(build)
+
+
+dash('dash1', 44, 'side', 2, ('3dffa0', 'ffc83a'), False, True)
+dash('dash2', 44, 'front', 4, ('37e0ff', 'ff8a3a'), True, True)
+dash('dash3', 44, 'over', 6, ('ff6ac0', 'ff3a24'), True, True)

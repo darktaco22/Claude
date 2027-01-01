@@ -458,6 +458,21 @@ def main():
         d = draw(f)
         t1 = time.time()
         G.look(*d['cam'])
+        if os.environ.get('PROBE'):                                 # PROBE=x,y (0..1 from the top left): what is at that place in the picture
+            bpy.context.view_layer.update()
+            c, (u, v) = bpy.context.scene.camera, map(float, os.environ['PROBE'].split(','))
+            tr = c.data.view_frame(scene=bpy.context.scene)
+            a_, b_ = min(q.x for q in tr), max(q.x for q in tr)
+            e_, g_ = min(q.y for q in tr), max(q.y for q in tr)
+            r_ = (c.matrix_world.to_3x3() @ Vector((a_ + (b_ - a_) * u, g_ + (e_ - g_) * v, tr[0].z))).normalized()
+            o_ = c.matrix_world.translation.copy()
+            for _ in range(5):
+                h_ = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), o_, r_)
+                if not h_[0]:
+                    break
+                print('PROBE', h_[4].name, 'hidden' if h_[4].hide_render else '', tuple(round(x, 2) for x in h_[1]), [m.name for m in h_[4].data.materials][:3], flush=True)
+                o_ = h_[1] + r_ * .02
+            return
         k = d.setdefault('look', {})
         if 'aim' in k:                                             # where a world point lands in the picture (0..1)
             from bpy_extras.object_utils import world_to_camera_view as wv

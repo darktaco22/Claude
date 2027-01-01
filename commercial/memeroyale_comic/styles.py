@@ -163,7 +163,9 @@ def pop(im, a, r, f, S, k, cols=('ffe14a', 'ff2f6e', '120a30')):
     w = np.clip(cv2.GaussianBlur(cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(9 * S) + 1,) * 2)), (0, 0), 1.0 * S), 0, 1)[..., None]
     sh = np.roll(w, (int(12 * S), int(14 * S)), (0, 1))
     o = o * (1 - sh) + hexc(cols[2]) * sh
-    return o * (1 - w) + w
+    o = o * (1 - w) + w
+    m = cv2.GaussianBlur(m, (0, 0), .9 * S)[..., None]
+    return o * (1 - m) + im * m
 
 
 def wood(im, a, r, f, S, k, cols=('1a0a1e', 'c2401e', 'ffc24a', 'fff0c0')):
@@ -185,7 +187,7 @@ def wood(im, a, r, f, S, k, cols=('1a0a1e', 'c2401e', 'ffc24a', 'fff0c0')):
 
 
 KIND = dict(water=water, sketch=sketch, blueprint=blueprint, news=news, sumi=sumi, pixel=pixel, pop=pop, wood=wood)
-WHOLE = ('pixel', 'water', 'sumi', 'news', 'wood')                   # the figure is drawn in the same hand; in the others it keeps its own colours
+WHOLE = ('pop', 'pixel', 'water', 'sumi', 'news', 'wood')                   # the figure is drawn in the same hand; in the others it keeps its own colours
 
 
 def torn(H, W, at, k, f):

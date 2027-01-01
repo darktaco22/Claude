@@ -114,6 +114,8 @@ class Door:
 
     def go(s, f, on=(), top=0.0, open_=0.0):
         """on: {lamp: brightness 0..1}."""
+        if isinstance(on, list):
+            on = dict(enumerate(on))
         for i, o in enumerate(s.lamp):
             k = (on.get(i, 0) if isinstance(on, dict) else 1.0 * (i in on))
             o.hide_render = k <= .03
@@ -185,11 +187,11 @@ def door2():
         tap = .10 * max(0, math.sin((q - 24) * .8)) if 24 < q < 44 else 0
         sad = smooth((q - 50) / 10) * (1 - smooth((q - 80) / 8))
         tr = smooth((q - 80) / 8)
-        P.act(B.pz('idle', 10 + q * .4, B.arm(B.RA, (-.30 * u - .2, -.80 * u, -.95 + 1.1 * u), (-.05, -.95 * u - .1 - tap, .25 * u - .9 * (1 - u))) + B.arm(B.LA, (.22, .05, -.98), (.10, -.25, -.95)), (20 * sad - 6 * (1 - sad), 0, -38 * tr), (8 * sad, 0, -10 * tr), (0, 0, -.03 * sad)), (0, Y, 0), 0 + 10 * tr, face='happy' if q < 30 else 'blink' if q in (30, 31, 72, 73) else 'calm' if q < 50 else 'side' if q < 74 else 'smile_o')
+        P.act(B.pz('idle', 10 + q * .4, B.arm(B.RA, (-.30 * u - .2, -.80 * u, -.95 + 1.1 * u), (-.05, -.95 * u - .1 - tap, .25 * u - .9 * (1 - u))) + B.arm(B.LA, (.22, .05, -.98), (.10, -.25, -.95)), (7 * sad - 8 * (1 - sad), 0, -38 * tr), (8 * sad, 0, -10 * tr), (0, 0, -.03 * sad)), (0, Y, 0), 0 + 10 * tr, face='happy' if q < 30 else 'blink' if q in (30, 31, 72, 73) else 'calm' if q < 50 else 'side' if q < 74 else 'smile_o')
         w = smooth((f - 76) / 16)
         G.lights((330 - 236 * w, 26 + 4 * w), (140, 30), (250, 10))
         e = smooth(f / 111)
-        return dict(cam=((-.9 + .55 * e, Y + 3.1 - .5 * e, 1.35 + .05 * e), (.05, Y, 1.42), 30 + 3 * e, 3 - 3 * e), look=dict(key=MIXC('ffd9a0', 'fff0c0', w), rays=.10 * w, raycol='fff0b0', at=(.05, .35)), focus=3)
+        return dict(cam=((-.9 + .55 * e, Y + 3.3 - .5 * e, 1.02 + .08 * e), (.05, Y, 1.40), 29 + 3 * e, 3 - 3 * e), look=dict(key=MIXC('ffd9a0', 'fff0c0', w), rays=.10 * w, raycol='fff0b0', at=(.05, .35)), focus=3)
     return draw, O
 
 

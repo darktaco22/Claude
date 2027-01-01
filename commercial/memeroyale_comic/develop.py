@@ -266,6 +266,13 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
     J = json.load(open(path + '.json'))
     W, H = J['res']
     J['strokes'] = I.inframe(J['strokes'], W, H)
+    zx = cv2.dilate(np.clip(d['z'], 0, 1e4).astype(np.float32), np.ones((int(9 * W / 2400) | 1,) * 2))      # a line that lies wholly behind what the picture shows is not drawn
+
+    def seen(s):
+        q = np.array(s['p'], np.float32)
+        q = q[(q[:, 0] >= 0) & (q[:, 0] < W) & (q[:, 1] >= 0) & (q[:, 1] < H)].astype(int)
+        return not len(q) or bool((zx[q[:, 1], q[:, 0]] > .985 * s['z'] - .05).any())
+    J['strokes'] = [s for s in J['strokes'] if seen(s)]
     S = H / 1006
     rng = np.random.default_rng(seed)
     ch = (d['id'] > 0) & (d['id'] < 20)

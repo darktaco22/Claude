@@ -174,7 +174,7 @@ near = np.interp(f, [0, 60, 150, 216, 262, cut.DROP], [.14, .17, .27, .46, .62, 
 w = np.interp(f, [0, 150, 216, 268], [0, .05, .25, .9])[:, None]       # the nearer, the fuller
 lay((room * (1 - w) + (.35 * room + .9 * filt(small, None, 9000, 1)) * w) * near[:, None], 0, 1.0)
 H_ = cut.HIT / FPS
-awe = bars(('other', 'vocals', 'bass'), 88, 3.0, .05, .5)
+awe = bars(('other', 'vocals', 'bass'), 88, 1.6 if cut.ADV else 3.0, .05, 1.4 if cut.ADV else .5)
 if cut.BATTLE:                                                   # twelve bars of the song as it is, from the drop to his landing
     x = bars(ALL, 76, 12, .0, .03)
     f = D * FPS + np.arange(len(x)) / SR * FPS
@@ -187,14 +187,15 @@ if cut.BATTLE:                                                   # twelve bars o
 else:
     lay(bars(ALL, 76, 4, .0, .03), D, .92)
 lay(verb(awe, 3.0, .55)[:len(awe) + SR], H_ - .05, 1.05)
-L = (cut.TOTAL - S['walk']) / FPS / BAR
-B0 = 60 if cut.BATTLE else 80
-x = bars(('drums', 'bass', 'other'), B0, L, .0, .03)
-lay(x, S['walk'] / FPS, .74)
-lay(walkon(B0, L), S['walk'] / FPS, .60)
-lay(bars(('vocals',), B0, L, .0, .03), S['walk'] / FPS, .30)
-end = bars(ALL, 88, .9, .0, 1.2)
-lay(verb(end, 2.5, .4)[:int(TAIL * SR)], cut.TOTAL / FPS, .8)
+if not cut.ADV:
+    L = (cut.TOTAL - S['walk']) / FPS / BAR
+    B0 = 60 if cut.BATTLE else 80
+    x = bars(('drums', 'bass', 'other'), B0, L, .0, .03)
+    lay(x, S['walk'] / FPS, .74)
+    lay(walkon(B0, L), S['walk'] / FPS, .60)
+    lay(bars(('vocals',), B0, L, .0, .03), S['walk'] / FPS, .30)
+    end = bars(ALL, 88, .9, .0, 1.2)
+    lay(verb(end, 2.5, .4)[:int(TAIL * SR)], cut.TOTAL / FPS, .8)
 
 # --------------------------------------------------------------------------------------------- the room
 d = S['dive'] / FPS + 1.6
@@ -298,8 +299,8 @@ for i in range(44):                                               # cubes of lig
     put(ping(rng.choice([1046, 1318, 1568, 2093, 2637, 3136]), .22, 2.76, 1.2), a, .06 * np.exp(-(a - cut.HIT) / 22) + .012, rng.uniform(-.9, .9))
 put(verb(sweep(.5, 1800, 120) * np.linspace(1, 0, int(.5 * SR)), 1.0, .5), cut.HIT + 7, .10)
 # --------------------------------------------------------------------------------------------- the hall: air, far voices of machines, games calling
-a, b = S['land'], cut.TOTAL
-d = (b - a) / FPS + TAIL
+a, b = S['land'], (S['leap'] if cut.ADV else cut.TOTAL)
+d = (b - a) / FPS + (.4 if cut.ADV else TAIL)
 air = np.stack([moving(noise(d), lambda u: 420, 0, 1.1), moving(noise(d), lambda u: 470, 0, 1.1)], 1)
 k = int(a / FPS * SR)
 n = min(len(air), N - k)
@@ -354,7 +355,7 @@ for i in range(11):
     put(verb(cluck(rng.uniform(560, 900)), .8, .3), a, .06 + .06 * np.exp(-((a - o - 68) / 9) ** 2), np.clip(-.5 + .1 * i, -1, 1))
 # the hole in the wall: daylight comes out of it
 o = S['store']
-g = np.interp(np.arange(int((132 / FPS + TAIL) * SR)) / SR * FPS, [0, 14, 60, 132, 160], [0, .4, .75, 1, .2])
+g = np.interp(np.arange(int((132 / FPS + TAIL) * SR)) / SR * FPS, [0, 14, 60, 132, 160], [0, .4, .75, 1, .2 if not cut.ADV else .8])
 me = filt(noise(len(g) / SR), 300, 2600, 1)[:len(g)] * (.6 + .4 * np.sin(np.arange(len(g)) / SR * 1.7)) * g
 me = np.stack([me, np.roll(me, 900)], 1)
 k = int(o / FPS * SR)
@@ -369,7 +370,10 @@ for i, s in enumerate((0, 4, 7, 11, 14, 19)):                           # and a 
     put(verb(ping(523.25 * 2 ** (s / 12), 1.6, 2.0, .6), 2.2, .5), o + 10 + 2.4 * i, .07, -.5 + .2 * i)
 for k in range(5):
     step((o + 64 + 10.5 * k, .08, .1))
-put(verb(boom(2.4, 44, 1.1), 1.8, .3), cut.TOTAL, .5)
+if cut.ADV:
+    exec(compile(open(os.path.dirname(os.path.abspath(__file__)) + '/sfx2.py').read(), 'sfx2.py', 'exec'))
+else:
+    put(verb(boom(2.4, 44, 1.1), 1.8, .3), cut.TOTAL, .5)
 
 
 def main(dst):

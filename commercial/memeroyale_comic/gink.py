@@ -87,7 +87,7 @@ def pencil(crease=100, sets=()):
 
 def strokes(g, res):
     sc, cam = bpy.context.scene, bpy.context.scene.camera
-    for o in PEN.objects:                                          # what is hidden from the picture leaves no line either
+    for o in bpy.data.objects:                                     # what is hidden from the picture leaves no line either
         if o.type == 'MESH':
             if o.hide_render and o.lineart.usage != 'EXCLUDE':
                 o['inkx'], o.lineart.usage = 1, 'EXCLUDE'
