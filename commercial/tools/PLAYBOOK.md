@@ -737,3 +737,13 @@ The user rejected a whole finished film for its animation. Every still had been 
 - The camera follows a smoothed track of the hero (Gaussian over about 9 frames), never his raw hips: following them raw snaps the horizon at every take-off and hides the swing.
 - Never wipe a whole picture from one style to another, and never put a smear or wash on one shot and not on its neighbour: the user saw both at once ("really obvious", "made it look ai generated"). Measure sharpness and saturation across every cut inside one place; they must match.
 - When somebody starts to run, do not cut: run the landing and the chase as one take and let the camera be pulled along (soft maximum of "stands" and "follows"). Two halves of one take can still be rendered separately from the same builder with a frame offset.
+
+
+## Living-comic film, second animation pass (2027-01-01)
+- Camera beside the action, not behind it: throwing, pulling and planting only read in profile or from the front quarter. Every shot that started "from behind his hat" had to be re-shot from the side.
+- Keep the strip between lens and actor empty by rule (grass, cubes, guests): a prop that is harmless from one camera covers a face from the next.
+- A light that "goes to a lamp" must be checked in the picture: world position = object origin + local position. Ours flew twelve metres past the lamp for a whole version and nobody noticed on stills.
+- Extreme head tilts under a brimmed hat read as a hood. Cap the look-up weight at about .5 and let the eyes and the spine do the rest.
+- Sounds come from contacts: print every planted foot (`steps.sh`), never loop footsteps.
+- One preview at a time beside a render. Two previews killed it.
+- Never `cat >` a script name without looking whether the file exists: a working queue script was overwritten (recovered from git).

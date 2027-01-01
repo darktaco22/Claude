@@ -1,5 +1,6 @@
 """soundtrack.py OUT.wav : the user's song (stems from demucs) fitted to the cut, plus synthesised effects. No samples.
 The song plays small out of the monitor on his desk, grows with the camera and opens up when we are through the glass."""
+import math
 import os
 import sys
 
@@ -329,14 +330,7 @@ def step(g, heavy=False):
     put(verb(x, .7, .22), g[0], g[1], g[2])
 
 
-for k in range(9):                                                 # he walks: one step every 29 / 1.25 / 2 frames
-    step((S['walk'] + 5 + 11.6 * k, .11, .05))
-for k in range(18):                                                 # the two troopers jog through
-    u = k / 18
-    step((S['walk'] + 46 + 3.5 * k, .05 + .16 * np.exp(-((u - .75) / .25) ** 2), .5 - .9 * u), True)
-    put(filt(noise(.05), 2000, 6500) * shape(.05, .002, .012), S['walk'] + 47 + 3.5 * k, .035, .4 - .9 * u)
-
-
+# the steps of the hall are in sfx2.py now, one for every foot the motion layer plants
 def cluck(f0=620):
     x = np.concatenate([sweep(.05, f0, f0 * 1.5) * np.hanning(int(.05 * SR)), np.zeros(int(.03 * SR)), sweep(.11, f0 * 1.25, f0 * .85) * np.hanning(int(.11 * SR))])
     return filt(np.tanh(3 * x), 400, 4200)
@@ -368,8 +362,6 @@ for i in range(26):                                                # birds of Ar
     put(verb(z, 1.2, .4), o + a, .022 + .035 * a / 132, rng.uniform(-.2, .9))
 for i, s in enumerate((0, 4, 7, 11, 14, 19)):                           # and a chime as he sees it
     put(verb(ping(523.25 * 2 ** (s / 12), 1.6, 2.0, .6), 2.2, .5), o + 10 + 2.4 * i, .07, -.5 + .2 * i)
-for k in range(5):
-    step((o + 64 + 10.5 * k, .08, .1))
 if cut.ADV:
     exec(compile(open(os.path.dirname(os.path.abspath(__file__)) + '/sfx2.py').read(), 'sfx2.py', 'exec'))
 else:

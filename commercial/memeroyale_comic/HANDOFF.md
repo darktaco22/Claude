@@ -11,7 +11,14 @@ Why it was weak: Pepe was ONE held pose slid along by formulas, drawings changed
 - `arcadia.py` = the first game on it (leap, arc1, arc2, arc3, same lengths as before, so the cut and the music stay). It is the PROOF (`bash proof.sh OUT.mp4 leap arc1 arc2 arc3`, 12.5 s), SENT 2027-01-01, waiting for the user's verdict before the other shots are redone. Everything on ones.
 - Style changes: only with a cause, opening at the cause. leap: Arcadia is a sketch until his feet touch it, the paint runs out of his footprint (`style=dict(kind='water', clear=0..1, only=1, aim=point)`). arc2: one burst, out of his fist, when it closes on the rope.
 - `bash prev.sh "shot from to step"`: a strip of consecutive small frames in about 35 s (/dev/shm/gp/m_SHOT.jpg). Look at the strip and the ACT lines before any full render.
-- Still on the old poses, to be redone the same way after approval: land reveal walk flyby store door1 door2 bat1-3 dash1-3 race1-2 chick chick2 army1-2 hop hop2 sam1-3 temple1-2 ember1-2 door3 alone lineup relay home2 (war1-4 and fall: fights, they also need memetrix3/review.py).
+- **Everything else is on it too since 2027-01-01 evening**: `factory.py` (bat1-3), `desert.py` (race1, chick, chick2), `ending.py` (alone, lineup, relay, home2 and the helpers `walkto`, `Own`, `perch`, `actor`, `cheer`, `apart`),
+  `games2.py` (race2, dash1-3, army1-2), `games3.py` (hop, hop2, sam1-3), `games4.py` (temple1-2, ember1-2, `melt`, `halves`), `games5.py` (land, reveal, walk, flyby, store, door1-3, `people`), `games6.py` (war2-4). film.py reads them in this order; the last definition of a shot wins.
+  war1 keeps Episode 1's reviewed duel (armies now move on every frame); ride, fall, room, dive, home are as in the adventure version.
+- User's notes of that evening (word for word in BRIEF.md): no style switch anywhere, smoother, nobody floats, nobody drops through a floor, upbeat and cooler music, "lots we can fix and add into it to make it much more entertaining".
+- Full size: `bash rq.sh LISTFILE` (a name a line, may grow while it runs; each shot from a frozen copy of the code; a killed process is started again; finished shots become clips, `/dev/shm/tmp/qdone_SHOT` marks them; exit 3 = same line again). Run it in the background and keep ONE preview beside it at most: two previews + render = the kernel kills the render.
+- Cut a finished stretch with sound: `bash film_part.sh OUT.mp4 FROM TO`.
+- Music: `python3 score3.py /dev/shm/score.wav` (electronic, 11 s; each game its own lead sound, drops on the story's beats). `score2.py` (orchestral) is out.
+- Sounds: `bash steps.sh SHOT...` prints every planted foot, `python3 contacts.py` -> `contacts.json`, `soles(shot)` in sfx2.py puts a step on each. After changing a shot's motion run both again.
 
 ## The adventure version as sent (4016 frames, 167.3 s), newer than everything further down
 **Finished 2027-01-01** and sent: 2:49, 1920 x 804, -10.4 LUFS. Waiting for the user's notes. Clips of every shot: /root/gp/clips (some are links into /dev/shm/clips: gone after a restart). To change one shot: delete its clip, step 2 for that shot, step 4.

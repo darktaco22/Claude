@@ -465,6 +465,8 @@ def main():
     t0 = time.time()
     draw, sets = fn()
     print('BUILD', round(time.time() - t0, 1), flush=True)
+    if os.environ.get('STEPS'):                                      # only the footfalls were wanted
+        return
     import faulthandler
     faulthandler.enable()
     gp = G.pencil(crease=110, sets=sets)

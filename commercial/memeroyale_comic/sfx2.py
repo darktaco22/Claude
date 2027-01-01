@@ -65,13 +65,48 @@ def style(f, g=.10):
 
 wind_ = lambda lo, hi: (lambda d: moving(noise(d), lambda u: lo + (hi - lo) * (.5 + .5 * np.sin(u * d * 1.3)), 0, .8))
 fire_ = lambda d: filt(noise(d), 60, 320, 1) + .9 * crackle(d, 500, 4200, 40)
+import json
+CONTACT = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/contacts.json'))
+
+
+def soles(s, g=.13, others=.06, near=None, kind='stone'):
+    """A sound for every foot the motion layer plants in shot s: Pepe's at g, everybody else quieter with distance from him and heavier with long legs. Never a loop."""
+    P = [a for a in CONTACT.get(s, []) if a[0] == 'pepe']
+    me = lambda f: min((q for q in (P[0][2] if P else [[0, *(near or (0, 0))]])), key=lambda q: abs(q[0] - f))
+    for w, leg, L in CONTACT.get(s, []):
+        last = -9
+        for i, (f, x, y) in enumerate(L):
+            if f - last < 2 and w != 'pepe':                            # both feet at once: one sound
+                continue
+            last = f
+            if w == 'pepe':
+                k, pan = g * rng.uniform(.88, 1.1), 0.0
+            else:
+                q = near or me(f)[1:]
+                d = math.hypot(x - q[0], y - q[1])
+                k, pan = others * rng.uniform(.8, 1.1) * min(1.3, 2.2 / max(1.2, d)), float(np.clip((x - q[0]) / 4, -.8, .8))
+                if k < .008:
+                    continue
+            if kind == 'stone':
+                step((A_(s, f), k, pan), w != 'pepe' and leg > .6)
+            else:                                                       # grass, sand, earth: softer, no click
+                put(thud(.16, 88 + 9 * (i % 2), .5, .9) + 0, A_(s, f), k, pan)
+# ---------------------------------------------------------------- landing to the hole in the wall
+for s_ in ('reveal', 'walk', 'flyby', 'store'):
+    soles(s_, .11, .07)
+put(thud(.14, 180, .8, .6), A_('walk', 68), .13), put(whoosh(.3, 500, 1500, .5, .5), A_('walk', 55), .08)          # he hops over the hen
+for i in range(3):
+    put(verb(cluck(rng.uniform(640, 820)), .6, .25), A_('walk', 52 + 6 * i), .08, .5 - .45 * i)
+put(filt(noise(.35), 500, 2600) * np.hanning(int(.35 * SR)), A_('flyby', 54), .08)                                   # the hat
+put(whoosh(.5, 400, 2400, .7, .6), A_('store', 114), .18)
 # ---------------------------------------------------------------- the gate
-feet('door1', 3, 62, 11.6 * .8, .12)
-put(verb(thud(.6, 50, .8, .2), 1.5, .4), A_('door1', 30), .10)
-feet('door2', 60, 62, 9, .05)
-for f in (26, 34, 42):
+soles('door1', .13, .05), soles('door2', .07)
+put(filt(noise(.3), 700, 3200) * np.hanning(int(.3 * SR)), A_('door1', 48), .07)           # he skids
+for f in (28.0, 35.8, 43.0):
     put(verb(thud(.3, 120, .8, .9), 1.2, .5), A_('door2', f), .20)          # he knocks
-put(verb(sweep(.5, 180, 90) * np.linspace(1, 0, int(.5 * SR)) ** 2, 1.2, .5), A_('door2', 52), .07)
+put(verb(sweep(.5, 180, 90) * np.linspace(1, 0, int(.5 * SR)) ** 2, 1.2, .5), A_('door2', 58), .07)
+put(verb(filt(np.sign(sweep(.4, 70, 95)) * np.hanning(int(.4 * SR)), 120, 900), .9, .3), A_('door2', 47), .08)      # his whole weight on it: it creaks
+put(thud(.18, 150, .8, .4), A_('door2', 67), .10)
 for i in range(6):
     f0 = rng.uniform(2600, 3800)
     put(verb(np.concatenate([sweep(.06, f0, f0 * 1.3) * np.hanning(int(.06 * SR)), np.zeros(1500), sweep(.06, f0 * 1.1, f0 * 1.4) * np.hanning(int(.06 * SR))]), 1.4, .6), A_('door2', 78 + 5 * i), .03 + .004 * i, .6)
@@ -117,7 +152,7 @@ put(thud(.35, 80, 1, .8), A_('bat2', 32), .20), gift('bat2', 28, 42)
 # ---------------------------------------------------------------- across the hall
 for k, (d_, j) in enumerate((('dash1', 32), ('dash2', 32), ('dash3', 32))):
     amb(d_, 44, lambda d: filt(noise(d), 200, 900, 1), .07)
-    portal(A_(d_, 2), .20, True), feet(d_, 4, j + 2, 5.5, .15), portal(A_(d_, 22), .18), put(whoosh(.8, 400, 5200, .9, .7), A_(d_, 26), .34)
+    portal(A_(d_, 2), .20, True), soles(d_, .15, .05), put(thud(.25, 85, 1, .8), A_(d_, 7), .20), portal(A_(d_, 22), .18), put(whoosh(.8, 400, 5200, .9, .7), A_(d_, 26), .34)
 # ---------------------------------------------------------------- the desert
 amb('race1', 213, wind_(260, 800), .13)
 
@@ -129,18 +164,18 @@ def motor(d, f0, f1, k=1.0):
 
 
 put(motor(.85, 95, 150), A_('race1', -2), .26), put(motor(1.5, 170, 120), A_('race1', 18), .15)
-put(filt(noise(1.1), 200, 2600) * shape(1.1, .01, .25), A_('race1', 13), .30), put(whoosh(1.5, 1200, 300, .4, .7), A_('race1', 18), .28, (-.3, .5))
+put(filt(noise(1.1), 200, 2600) * shape(1.1, .01, .25), A_('race1', 11), .30), put(whoosh(1.5, 1200, 300, .4, .7), A_('race1', 18), .28, (-.3, .5))
 for i in range(44):
     a = rng.uniform(0, 117)
     put(verb(cluck(rng.uniform(520, 880)), .6, .25), A_('race1') + a, .05 + .04 * rng.random(), rng.uniform(-.9, .9))
-for i in range(13):                                                # the big one's feet
-    put(thud(.3, 74, 1.1, .7), A_('chick', 2.5 + 5.7 * i), .22)
+for i in range(6):                                                 # the big one comes down: on the frames of her bound
+    put(thud(.4, 66, 1.2, .8), A_('chick', 2.5 + 11.4 * i), .30), put(whoosh(.28, 300, 900, .5, .6), A_('chick', 7 + 11.4 * i), .10), put(filt(noise(.3), 400, 2600) * shape(.3, .004, .06), A_('chick', 2.5 + 11.4 * i), .08)
 for f in (4, 40):
     put(verb(cluck(260), .9, .4), A_('chick', f), .17)
 put(motor(2.8, 70, 84), A_('chick'), .07, .5)
 for i in range(9):
     put(verb(cluck(rng.uniform(560, 800)), .6, .25), A_('chick2') + rng.uniform(0, 90), .04, rng.uniform(-.9, .9))
-chirp(A_('chick2', 10), .09, -.3), put(whoosh(.5, 500, 1700, .5, .5), A_('chick2', 25), .10), put(thud(.15, 240, .6, .5), A_('chick2', 38), .10), chirp(A_('chick2', 41), .11, 0, 1150), style(A_('chick2', 38), .07)
+chirp(A_('chick2', 10), .09, -.3), put(whoosh(.5, 500, 1700, .5, .5), A_('chick2', 24), .10), put(thud(.15, 240, .6, .5), A_('chick2', 37), .10), chirp(A_('chick2', 41), .11, 0, 1150)
 gift('chick2', 58, 82)
 # ---------------------------------------------------------------- Meme Race
 amb('race2', 84, wind_(500, 1100), .14)
@@ -171,48 +206,58 @@ for i in range(30):
     put(filt(noise(.07), 900, 5200) * shape(.07, .001, .012), A_('army1') + a, .10 * rng.uniform(.5, 1), rng.uniform(-.9, .9))
     if i % 3 == 0:
         put(sweep(.25, 3200, 900) * np.hanning(int(.25 * SR)), A_('army1') + a, .035, ((-.9, .9), (.9, -.9))[i % 2])
-feet('army1', 0, 56, 5.9, .13), feet('army1', 2, 56, 4.4, .09, (.5, -.5), True)
+soles('army1', .14, .10), soles('army2', .10, .07)
 put(sweep(38 / FPS, 1900, 620, 1.0) * np.linspace(.2, 1, int(38 / FPS * SR)) ** 1.5, A_('army2'), .13, (.6, 0))             # it whistles down
 put(whoosh(.35, 300, 2200, .9, .5), A_('army2', 30), .32)
-put(verb(thud(.7, 88, 1.6, 1.6), 1.1, .25), A_('army2', 38), .78), put(verb(metal(620, 1.6), 1.8, .5), A_('army2', 38), .28), style(A_('army2', 38), .12)
+put(verb(thud(.7, 88, 1.6, 1.6), 1.1, .25), A_('army2', 38), .78), put(verb(metal(620, 1.6), 1.8, .5), A_('army2', 38), .28), put(filt(noise(.4), 300, 1800) * np.hanning(int(.4 * SR)), A_('army2', 39), .10)
 put(sweep(.9, 700, 2600) * np.linspace(1, .1, int(.9 * SR)), A_('army2', 39), .10, (0, -.6)), put(whoosh(.9, 2400, 500, .2, .6), A_('army2', 39), .24, (0, -.7))
 put(verb(boom(2.4, 36, 1.7), 2.6, .6), A_('army2', 58), .56), put(crackle(1.8, 900, 7000, 90), A_('army2', 62), .12)
 crowdroar(2.0, .13, A_('army2', 62)), gift('army2', 78, 97)
 # ---------------------------------------------------------------- Skyhop
 amb('hop', 169, wind_(420, 900), .12)
-for i in range(12):
-    a = A_('hop', 7.4 * i + 1.4)
-    put(sweep(.20, 260 * 2 ** (i / 12), 620 * 2 ** (i / 12)) * np.hanning(int(.20 * SR)), a, .11), put(thud(.14, 180, .8, .6), a + 5.6, .12)
+for i in range(13):                                                # he lands at .0 of every bounce, the block throws him at .2
+    a = A_('hop', 7.4 * i)
+    put(thud(.14, 180, .8, .6), a, .14)
+    if i < 12:
+        put(sweep(.20, 260 * 2 ** (i / 12), 620 * 2 ** (i / 12)) * np.hanning(int(.20 * SR)), a + 1.4, .11)
 for f in (20, 50, 74):
     put(verb(sweep(.16, 900, 1300) * np.hanning(int(.16 * SR)), .6, .3), A_('hop', f), .07)
-put(sweep(.25, 320, 760) * np.hanning(int(.25 * SR)), A_('hop2', 8), .12), put(thud(.2, 160, .8, .5), A_('hop2', 22), .18)
+put(sweep(.25, 320, 760) * np.hanning(int(.25 * SR)), A_('hop2', 7), .12), put(thud(.2, 160, .8, .5), A_('hop2', 21), .18)
+for f in (25, 34, 43):                                             # the mother bounces and the whole block rings
+    put(verb(thud(.5, 64, 1.1, .5), .9, .3), A_('hop2', f), .26), put(sweep(.16, 300, 520) * np.hanning(int(.16 * SR)), A_('hop2', f - 9), .06)
 for i in range(4):
-    put(verb(sweep(.14, 950, 1450) * np.hanning(int(.14 * SR)), .6, .3), A_('hop2', 27 + 9.5 * i), .06, .2)
+    put(verb(sweep(.14, 950, 1450) * np.hanning(int(.14 * SR)), .6, .3), A_('hop2', 23 + 9 * i), .06, .2)
 put(verb(sweep(.5, 210, 290) * np.hanning(int(.5 * SR)), .8, .3), A_('hop2', 32), .10, .4), gift('hop2', 44, 66)
 # ---------------------------------------------------------------- A Hundred Blades
 amb('sam1', 215, wind_(300, 700), .15)
-feet('sam1', 0, 30, 5.8, .10)
+soles('sam1', .12, .05, kind='earth'), soles('sam3', .07, .08, kind='earth')
 for i in range(22):
     step((A_('sam1', 4 + 2.9 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7)), True)
 put(verb(filt(noise(1.0), 3200, 11000) * np.linspace(0, 1, int(1.0 * SR)) ** 1.5 * np.minimum(1, np.linspace(30, 0, int(1.0 * SR))), 1.2, .4), A_('sam2', 8), .13)
 put(verb(ping(2637, 1.6, 1.41, .5), 2.0, .6), A_('sam2', 31), .14)
 put(whoosh(.5, 400, 3800, .85, .5), A_('sam3', 13), .36, (-.7, .5))
-put(verb(filt(noise(.5), 2600, 12000) * shape(.5, .002, .07), 2.2, .6), A_('sam3', 23), .30), put(verb(metal(1240, 1.6), 2.4, .7), A_('sam3', 24), .10), put(verb(boom(2.6, 34, 1.3), 2.2, .5), A_('sam3', 24), .50), style(A_('sam3', 26), .08)
+put(verb(filt(noise(.5), 2600, 12000) * shape(.5, .002, .07), 2.2, .6), A_('sam3', 23), .30), put(verb(metal(1240, 1.6), 2.4, .7), A_('sam3', 24), .10), put(verb(boom(2.6, 34, 1.3), 2.2, .5), A_('sam3', 24), .50), put(filt(noise(.25), 800, 4000) * np.hanning(int(.25 * SR)), A_('sam3', 26), .05)
 put(whoosh(1.4, 300, 1500, .35, .8), A_('sam3', 27), .30, (-.8, .9))
 for i in range(26):                                                # petals
     put(filt(noise(.12), 2500, 8000) * np.hanning(int(.12 * SR)), A_('sam3', 30) + rng.uniform(0, 40), .030, rng.uniform(-.9, .9))
-put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 67), .05, .3), put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 71), .05, -.3), gift('sam3', 84, 104)
+put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 69), .05, .3), put(filt(noise(.3), 500, 2500) * np.hanning(int(.3 * SR)), A_('sam3', 75), .05, -.3), chirp(A_('sam3', 80), .06, -.2, 1100), gift('sam3', 84, 104)
 # ---------------------------------------------------------------- Temple Rush
 amb('temple1', 181, lambda d: filt(noise(d), 2200, 5200, 1) * (.6 + .4 * np.sin(2 * np.pi * 5.1 * tt(d))) * .4 + filt(noise(d), 200, 700, 1), .11)
 t = tt(109 / FPS)
 k = t / t[-1]
 put(filt(noise(109 / FPS), None, 190) * (.35 + .65 * k) * (.7 + .3 * np.sin(2 * np.pi * 1.22 * t)), A_('temple1'), .44), put(crackle(109 / FPS, 90, 900, 50) * (.4 + .6 * k), A_('temple1'), .16)
-for i in range(5):
-    put(verb(thud(1.0, 40, 1.5, .8), 1.3, .3), A_('temple1', 2 + 19.6 * i), .34 + .05 * i)
-feet('temple1', 0, 89, 5.5, .14), feet('temple1', 2, 89, 6.0, .08, (-.5, -.5))
+for i in range(6):
+    put(verb(thud(1.0, 40, 1.5, .8), 1.3, .3), A_('temple1', 3 + 15 * i), .30 + .04 * i)
+soles('temple1', .14, .10)
+put(whoosh(.35, 400, 1700, .5, .5), A_('temple1', 44), .14), put(thud(.25, 90, 1, .9), A_('temple1', 57), .22)          # over the column
+put(verb(thud(.8, 60, 1.6, 1.6), 1.2, .3), A_('temple1', 67), .55), put(crackle(.9, 150, 3000, 120), A_('temple1', 67), .22)      # and the stone through it
 t = tt(.9)
 put(verb(filt(np.tanh(4 * np.sin(2 * np.pi * np.cumsum(95 + 40 * np.sin(6 * t)) / SR)) * (.6 + .4 * np.sin(2 * np.pi * 31 * t)), 120, 1500) * np.hanning(len(t)) ** .7, 1.2, .3), A_('temple1', 44), .22, .5)     # the jaguar
-put(verb(thud(1.2, 36, 1.9, 1.6), 1.8, .4), A_('temple2', 20), .82), put(verb(metal(240, 1.8), 1.8, .5), A_('temple2', 20), .22), style(A_('temple2', 20), .10)
+put(verb(thud(1.2, 36, 1.9, 1.6), 1.8, .4), A_('temple2', 20), .82), put(verb(metal(240, 1.8), 1.8, .5), A_('temple2', 20), .22), put(filt(noise(.5), 500, 3000) * np.hanning(int(.5 * SR)), A_('temple2', 3), .12)      # he skids round
+chirp(A_('temple2', 47), .09, 0, 1050), put(verb(ping(1800, .3, 2.7, 1.0), .8, .4), A_('temple2', 52), .16)            # peck
+put(crackle(.8, 200, 3600, 130), A_('temple2', 53), .20), put(verb(thud(1.0, 48, 1.5, 1.2), 1.5, .4), A_('temple2', 68), .45)      # it breaks in two and falls apart
+for i in range(16):
+    put(verb(ping(rng.choice([1568, 1976, 2349, 2637, 3136]), .5, 2.3, .8), 1.4, .5), A_('temple2', 56 + 1.4 * i), .035, rng.uniform(-.8, .8))
 put(filt(noise(1.3), 70, 900) * np.exp(-tt(1.3) / .38) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 17 * tt(1.3)))), A_('temple2', 21), .30)
 for i in range(14):
     put(filt(noise(.06), 300, 2400) * shape(.06, .001, .015), A_('temple2', 26) + rng.gamma(2, 7), .07, rng.uniform(-.7, .7))
@@ -230,15 +275,20 @@ def growl(d, f0, f1, g, f, p=0):
 
 
 growl(1.3, 74, 52, .34, A_('ember1', 20)), growl(1.1, 82, 60, .30, A_('ember1', 62))
-for i in range(15):
-    f = A_('ember1', 3 + 5.2 * i)
-    put(filt(noise(.06), 1400, 6000) * shape(.06, .001, .014), f, .07, .5)
-for f in (3, 12, 20, 29):
+soles('ember1', .12, .12)
+for w_, l_, L_ in CONTACT.get('ember1', []):                       # the knight's plates
+    if w_ != 'pepe':
+        for f, x, y in L_:
+            put(verb(metal(900 + 9 * f, .14), .4, .2), A_('ember1', f), .03, .5)
+put(thud(.4, 74, 1.1, .9), A_('ember1', 5), .30)
+for f in (4, 13, 22, 30):
     put(verb(metal(520 + 6 * f, .5), .9, .3), A_('ember2', f), .10), put(filt(np.sign(sweep(.2, 110, 150)) * np.hanning(int(.2 * SR)), 250, 1500), A_('ember2', f), .10)
-put(verb(sweep(.14, 300, 1300) * np.linspace(1, .2, int(.14 * SR)), .8, .3), A_('ember2', 34), .34), put(verb(metal(1180, 1.7), 1.8, .5), A_('ember2', 34), .18), style(A_('ember2', 34), .10)
+put(verb(sweep(.14, 300, 1300) * np.linspace(1, .2, int(.14 * SR)), .8, .3), A_('ember2', 34), .34), put(verb(metal(1180, 1.7), 1.8, .5), A_('ember2', 34), .18), put(filt(noise(.2), 900, 4000) * shape(.2, .002, .05), A_('ember2', 34), .08)
+for f in (38, 45, 51):                                             # the sword carries him round
+    put(whoosh(.34, 380, 1300, .5, .6), A_('ember2', f - 4), .22, (-.7, .7))
 for i in range(6):
-    put(whoosh(.14, 900, 2200, .5, .5), A_('ember2', 36 + 2.9 * i), .09, -.1 * i)
-put(verb(metal(700, .9), 1.2, .4), A_('ember2', 54), .16, -.6), growl(1.5, 92, 120, .16, A_('ember2', 64)), put(verb(boom(1.0, 42, 1.0), 1.2, .3), A_('ember2', 48), .26)
+    put(whoosh(.14, 900, 2200, .5, .5), A_('ember2', 50 + 2.6 * i), .09, -.1 * i)
+put(verb(metal(700, .9), 1.2, .4), A_('ember2', 66), .22, -.6), put(thud(.3, 120, 1, 1), A_('ember2', 66), .16, -.6), growl(1.5, 92, 120, .16, A_('ember2', 64)), put(verb(boom(1.0, 42, 1.0), 1.2, .3), A_('ember2', 48), .26)
 gift('ember2', 78, 104)
 # ---------------------------------------------------------------- home
 amb('door3', 544, lambda d: filt(noise(d), 180, 800, 1), .055)

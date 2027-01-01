@@ -10,6 +10,7 @@ hands solved onto what they hold, and head and chest dragging behind. A whole sh
 """
 import bpy
 import math
+import os
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 import guests as Gu
@@ -307,6 +308,8 @@ class Act:
             L, h, M = S[f]
             D, P = R_.fk(L, h)
             s.J[f] = (D, P, M)
+        if os.environ.get('STEPS'):                                  # steps.sh: every footfall, for the sounds (frame, metres across, metres along, leg length)
+            print('STEPS', 'pepe' if s.R.pepe else getattr(s.R.who, 'uid', '?'), round(s.R.leg, 2), ' '.join(f'{f}:{c.x:.1f}:{c.y:.1f}' for f, k, c in s.steps if 0 <= f <= s.n), flush=True)
         return s
 
     def _arm(s, L, h, M, k, at, w, dir_=None, soft=False):
