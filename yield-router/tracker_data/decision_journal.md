@@ -1,4 +1,4 @@
-# Decision journal (updated 01-01 20:11 UTC)
+# Decision journal (updated 01-01 20:54 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -14,7 +14,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment fast_switch | +0.10 |
 | experiment spread3 | +0.10 |
 | operator (all) | -1.62 |
-| operator attention (5 min) | -2.74 |
+| operator attention (5 min) | -5.08 |
 | experiment trend_lp | -13.62 |
 
 ## Today's closed decisions, best first
@@ -25,12 +25,12 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +14.09  operator trades: zone short SOL
-- +6.09  experiment unhedged_multi: ZEC-USDC for 17.2h, fees so far +0.70
-- +0.68  experiment unhedged_multi: PUMP-SOL for 2.2h, fees so far +0.04
-- -0.07  experiment unhedged_multi: ANT-SOL for 2.2h, fees so far +0.02
-- -2.77  operator attention (5 min): JUP-SOL for 8.8h, fees so far +0.22
-- -10.16  experiment unhedged_park: ANT-SOL for 29.2h, fees so far +2.75
-- -13.13  experiment unhedged: ANT-SOL for 29.2h, fees so far +3.55
+- +6.09  experiment unhedged_multi: ZEC-USDC for 17.9h, fees so far +0.70
+- +0.68  experiment unhedged_multi: PUMP-SOL for 2.9h, fees so far +0.04
+- -0.07  experiment unhedged_multi: ANT-SOL for 2.9h, fees so far +0.02
+- -5.11  operator attention (5 min): JUP-SOL for 9.5h, fees so far +0.23
+- -10.16  experiment unhedged_park: ANT-SOL for 29.9h, fees so far +2.75
+- -13.13  experiment unhedged: ANT-SOL for 29.9h, fees so far +3.55
 
 ## Consistency by book (all days so far)
 
@@ -44,7 +44,7 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 | experiment spread3 | 31 | +54.28 | +1.75 | 24/31 | -7.89 |
 | experiment unhedged_park | 31 | -61.31 | -1.98 | 13/31 | -49.29 |
 | operator (all) | 31 | -87.10 | -2.81 | 16/31 | -39.27 |
-| operator attention (5 min) | 29 | -90.59 | -3.12 | 14/29 | -45.03 |
+| operator attention (5 min) | 29 | -92.93 | -3.20 | 14/29 | -45.03 |
 | fast farm (5 min) | 25 | -195.46 | -7.82 | 8/25 | -72.90 |
 | short-term (closed trades) | 25 | -234.97 | -9.40 | 13/25 | -136.29 |
 
@@ -156,11 +156,11 @@ Return by time held: 2-8h 146x avg -0.24%, <2h 82x avg -0.30%, >8h 225x avg +0.5
 | Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
 |---|---|---|---|---|---|---|---|
 | NIO (SOL falling) | 36 | 58% | +77.46 | learning | 5 | +22.4% | 100% |
-| AI / tech | 49 | 41% | +44.62 | learning | 561 | -5.6% | 37% |
+| AI / tech | 49 | 41% | +44.62 | learning | 562 | -5.6% | 37% |
 | games / film / music | 3 | 67% | +1.85 | learning | 37 | -10.8% | 24% |
 | animals | 1 | 0% | -2.67 | learning | 6 | +2.5% | 50% |
 | no topic | 9 | 33% | -25.50 | avoid | 602 | -4.4% | 35% |
-| viral X post | 13 | 38% | -31.26 | learning | 1490 | -9.2% | 33% |
+| viral X post | 13 | 38% | -31.26 | learning | 1491 | -9.2% | 33% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 127 | -10.8% | 31% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 131 | -10.3% | 31% |
 | other | 48 | 38% | -92.14 | learning | 759 | -7.5% | 33% |
