@@ -343,3 +343,9 @@ consistently bring in money." A decision kind earns more money only after severa
 - Consistency through 12-30: spread3 23/30 up, carry book 21/30, fast_switch 20/30, trend_lp 18/30, unhedged 17/30, unhedged_multi 16/24; losing: operator 15/30, unhedged_park 12/30, short-term 11/23. Days before 12-23 15:00 are overstated.
 - Lesson: a pair book that wins 30 of 33 closed trades can still be flat: winners close within hours, the losers stay open. Judge pair books by their value, never by closed trades. And the pool gains of the day were ZEC's price, not fees. No kind gets more money.
 
+## 2026-12-31 (daily review 01-01, written 11:10, ten hours late: usage limit)
+- Best closed: NIO +$5.31 in the short-term account and +$8.28 in the test account (bought 14:48 when SOL fell, sold 21:00 when SOL was back at its 4h high), MET-SOL pool in trend_lp +$6.82 (6h), ZEC-USDC in unhedged_multi +$3.41.
+- Worst closed: ANT pools: -$20.26 in unhedged_multi (14h), -$14.59 in unhedged and -$14.14 in trend_lp (4h each), -$11.29 in unhedged_park. ANT fell, fees were $0.36 to $1.21.
+- Books, 12-31 00:00 to 24:00: attention LP HYPE +$32.37, attention LP ZEC +$32.07, trend double size +$26.53, temperature all prices +$19.84, with the impatient buyers +$13.68, operator +$10.53, trend book +$8.90, bad-news shorts +$6.91, long-term coin books +$4.29; down: unhedged -$36.28, unhedged_park -$33.99, attention LP ANT -$29.42, trend_lp -$19.95, unhedged_multi -$19.92, pump shorts -$15.29 (only BANANA left).
+- Consistency through 12-31: spread3 24/31 up, carry book 22/31, fast_switch 21/31, trend_lp 19/31, unhedged 17/31, unhedged_multi 16/25; losing: operator 17/31, unhedged_park 12/31, short-term 11/24. Days before 12-23 15:00 are overstated.
+- Lesson: NIO bought on a SOL dip and sold at the SOL high won again, in both accounts. The unhedged pools again lived and died with one coin's price (ANT). No kind gets more money.

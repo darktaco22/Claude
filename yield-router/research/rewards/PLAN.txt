@@ -11,3 +11,4 @@ EVALUATION FIXED 2026-12-31 20:10 UTC, before any recorded data was looked at (s
   Main figure: average of ALL 40 'best' markets per $1,000, 1 cent. At most 200 shares held either way; at the limit only the side that reduces is quoted.
   Everything shown in the book at our price stands before us; the place in the queue is kept only while our price stays. A trade through our price fills us up to its size. Others' reward scores = the larger side of the book (more than they can really score together).
   Left-over shares are valued at the middle, at the end minus half the gap. Days counted from 20:15 UTC to 20:15 UTC.
+Note 01-01 11:10 UTC (no result seen): nothing was recorded from 12-31 21:58 to 01-01 11:04 (usage limit). Orders count as taken out for that time; shares held then stay held. Days of 24 recorded hours: read on 01-04 at about 11:15.

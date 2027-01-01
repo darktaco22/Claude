@@ -13,7 +13,7 @@ Every hour it scores every candidate and holds the best one (or USDC lending):
                    - hedge costs (daily resize).
   switch      only if the best candidate beats the current holding by 30+ points of APR (moving costs ~0.3%).
   safety      a vehicle that has lost more than 0.5% of the book since entry is left for lending and skipped for 24h;
-              if nothing repays its own way in and out within 2 days (entry_bar), the book lends.
+              if nothing repays its own way in and out within a day (entry_bar), the book lends.
 Paper value per hour: LP x sqrt(change of token price x change of quote price) + real pool fees x our share; shorts
 pay/earn the real price move and hourly funding; perp fees 0.045% per trade, pool entry/exit 0.15%.
 """
@@ -73,10 +73,10 @@ def daily_vol(name, quote_perp=None):
     return vol
 
 
-PAY_DAYS = 2
+PAY_DAYS = 1          # 01-01 review: 2 -> 1. Since 12-25 the three entries (ANT at 85 to 128% a year) all lost, $7.73; the step fixed then for that case
 def entry_bar(lend_apy):
-    """Net APR a hedged pool must show before a book goes in from lending: its lead over lending repays the way in and out within 2 days, as
-    every switch already must. 12-25: books went in at 3x lending (15%, about 11 days to repay 0.4%) and out on the first hour under the
+    """Net APR a hedged pool must show before a book goes in from lending: its lead over lending repays the way in and out within PAY_DAYS
+    (a switch: 2 days). 12-25: books went in at 3x lending (15%, about 11 days to repay 0.4%) and out on the first hour under the
     same line; replay on 42 pools x 29 days: spread3 -$4.51 a day per $1,000 that way, +$0.25 with this bar and the 24h exit (24h net < lending)."""
     return lend_apy + (2 * POOL_COST + 3 * TAKER) * 365 / PAY_DAYS
 

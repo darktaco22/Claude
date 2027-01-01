@@ -1,81 +1,81 @@
-# What $1,000 in each paper book is worth (12-31 17:07 UTC)
+# What $1,000 in each paper book is worth (01-01 11:10 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
 | Book | Since 12-24 | $ a day | Up days | Worst drop | Since its start | Days |
 |---|---|---|---|---|---|---|
-| attention LP ZEC | $1,202 | +25.28 | 6/8 | -0.8% | $1,261 (overstated) | 30 |
-| playbook BTC hold | $1,091 | +11.42 | 5/8 | -2.4% | $1,064 | 22 |
-| lab temperature markets, all prices | $1,064 | +21.30 | 3/3 | 0.0% | $1,064 | 3 |
-| playbook SOL hold | $1,045 | +5.58 | 4/8 | -1.7% | $1,019 | 22 |
-| lab auto pairs, random twin | $1,043 | +10.79 | 4/4 | 0.0% | $1,043 | 4 |
-| pump shorts | $1,037 | +4.56 | 1/8 | -0.8% | $899 | 31 |
-| exp unhedged_multi | $1,036 | +4.48 | 6/8 | -1.7% | $1,188 (overstated) | 24 |
-| bad-news shorts | $1,034 | +4.23 | 7/8 | -0.2% | $1,004 | 31 |
-| playbook BTC trend 1.5x | $1,031 | +3.84 | 5/8 | -0.8% | $1,023 | 22 |
-| playbook BTC cycle + trend | $1,031 | +3.84 | 5/8 | -0.8% | $1,023 | 22 |
-| attention LP BTC | $1,021 | +2.65 | 4/8 | -2.3% | $1,018 (overstated) | 22 |
-| attention LP HYPE | $1,019 | +2.33 | 4/8 | -4.1% | $1,083 (overstated) | 22 |
-| lab strong against weak stocks | $1,018 | +6.10 | 3/3 | 0.0% | $1,018 | 3 |
-| multi farm 5m | $1,018 | +2.20 | 5/8 | -1.7% | $1,006 (overstated) | 9 |
-| SOL allocator | $1,017 | +2.18 | 5/8 | -0.6% | $1,027 | 31 |
-| short-term trader (real) | $1,017 | +2.09 | 5/8 | -0.8% | $746 | 31 |
-| playbook SOL trend 1.5x | $1,016 | +2.02 | 4/8 | -0.5% | $1,011 | 22 |
-| playbook SOL cycle + trend | $1,016 | +2.02 | 4/8 | -0.5% | $1,011 | 22 |
-| operator 5-min farm | $1,014 | +1.74 | 4/8 | -5.1% | $867 (overstated) | 30 |
-| attention LP SOL | $1,009 | +1.07 | 5/8 | -1.6% | $1,009 (overstated) | 22 |
-| lab against the crowd | $1,007 | +1.87 | 3/4 | -1.2% | $1,007 | 4 |
-| lab JLP pool, hedged | $1,005 | +1.15 | 2/4 | -0.4% | $1,005 | 4 |
-| lab slow trend, whole markets | $1,005 | +1.50 | 2/3 | -1.7% | $1,005 | 3 |
-| lab with the impatient buyers | $1,004 | +0.98 | 2/4 | -1.2% | $1,004 | 4 |
-| lab auto pairs, no loners | $1,004 | +0.92 | 2/4 | -0.3% | $1,004 | 4 |
-| operator (all) | $1,004 | +0.45 | 3/8 | -3.1% | $820 (overstated) | 30 |
-| attention LP+hedge ANT2 | $1,003 | +0.40 | 8/8 | 0.0% | $1,024 (overstated) | 22 |
-| attention LP SKHY | $1,001 | +0.12 | 8/8 | 0.0% | $925 (overstated) | 22 |
-| attention LP+hedge SKHY | $1,001 | +0.12 | 8/8 | 0.0% | $1,015 (overstated) | 22 |
-| attention LP BRK.Bx | $1,001 | +0.12 | 8/8 | 0.0% | $1,031 (overstated) | 30 |
-| attention LP+hedge ANT | $1,001 | +0.11 | 6/8 | -0.1% | $1,086 (overstated) | 31 |
-| lab auto pairs | $1,001 | +0.22 | 3/4 | -0.6% | $1,001 | 4 |
-| attention LP+hedge SOL | $1,001 | +0.08 | 6/8 | -0.1% | $1,017 (overstated) | 22 |
-| attention LP+hedge BTC | $1,001 | +0.07 | 7/8 | -0.1% | $1,017 (overstated) | 22 |
-| attention LP+hedge HYPE | $1,001 | +0.06 | 6/8 | -0.3% | $1,027 (overstated) | 22 |
-| lab HLP vault | $1,000 | +0.12 | 4/4 | 0.0% | $1,000 | 4 |
+| attention LP ZEC | $1,189 | +21.00 | 6/9 | -0.9% | $1,247 (overstated) | 31 |
+| playbook BTC hold | $1,066 | +7.38 | 4/9 | -2.4% | $1,040 | 23 |
+| lab temperature markets, all prices | $1,066 | +16.56 | 3/4 | 0.0% | $1,066 | 4 |
+| lab auto pairs, random twin | $1,046 | +9.26 | 4/5 | 0.0% | $1,046 | 5 |
+| bad-news shorts | $1,038 | +4.24 | 8/9 | -0.2% | $1,009 | 32 |
+| playbook SOL hold | $1,035 | +3.90 | 4/9 | -1.7% | $1,010 | 23 |
+| exp unhedged_multi | $1,035 | +3.90 | 6/9 | -1.7% | $1,187 (overstated) | 25 |
+| short-term trader (real) | $1,026 | +2.85 | 6/9 | -0.8% | $753 | 32 |
+| playbook BTC trend 1.5x | $1,023 | +2.52 | 4/9 | -0.8% | $1,015 | 23 |
+| playbook BTC cycle + trend | $1,023 | +2.52 | 4/9 | -0.8% | $1,015 | 23 |
+| lab strong against weak stocks | $1,019 | +4.84 | 3/4 | -0.0% | $1,019 | 4 |
+| lab slow trend, whole markets | $1,018 | +4.45 | 3/4 | -0.7% | $1,018 | 4 |
+| multi farm 5m | $1,018 | +1.96 | 5/9 | -1.7% | $1,006 (overstated) | 10 |
+| attention LP HYPE | $1,016 | +1.77 | 4/9 | -4.1% | $1,080 (overstated) | 23 |
+| operator 5-min farm | $1,014 | +1.55 | 4/9 | -5.1% | $867 (overstated) | 31 |
+| playbook SOL trend 1.5x | $1,013 | +1.46 | 4/9 | -0.5% | $1,008 | 23 |
+| playbook SOL cycle + trend | $1,013 | +1.46 | 4/9 | -0.5% | $1,008 | 23 |
+| SOL allocator | $1,013 | +1.42 | 5/9 | -0.6% | $1,023 | 32 |
+| attention LP BTC | $1,010 | +1.11 | 4/9 | -2.3% | $1,007 (overstated) | 23 |
+| lab against the crowd | $1,009 | +1.76 | 4/5 | -1.2% | $1,009 | 5 |
+| lab all in one, five parts | $1,008 | +2.05 | 2/4 | -0.4% | $1,008 | 4 |
+| lab paid to hold, whole markets | $1,006 | +1.62 | 2/4 | -0.7% | $1,006 | 4 |
+| operator (all) | $1,006 | +0.62 | 4/9 | -3.1% | $821 (overstated) | 31 |
+| lab all in one, three parts | $1,005 | +1.16 | 2/4 | -0.8% | $1,005 | 4 |
+| lab trend, double size | $1,005 | +0.92 | 3/5 | -5.7% | $1,005 | 5 |
+| attention LP SOL | $1,004 | +0.46 | 5/9 | -1.6% | $1,005 (overstated) | 23 |
+| attention LP+hedge ANT2 | $1,004 | +0.44 | 9/9 | 0.0% | $1,025 (overstated) | 23 |
+| lab with the impatient buyers | $1,004 | +0.75 | 2/5 | -1.2% | $1,004 | 5 |
+| lab auto pairs, no loners | $1,002 | +0.31 | 2/5 | -0.3% | $1,002 | 5 |
+| attention LP SKHY | $1,001 | +0.12 | 9/9 | 0.0% | $925 (overstated) | 23 |
+| attention LP+hedge SKHY | $1,001 | +0.12 | 9/9 | 0.0% | $1,015 (overstated) | 23 |
+| attention LP BRK.Bx | $1,001 | +0.12 | 9/9 | 0.0% | $1,031 (overstated) | 31 |
+| attention LP+hedge HYPE | $1,001 | +0.12 | 7/9 | -0.3% | $1,028 (overstated) | 23 |
+| attention LP+hedge SOL | $1,001 | +0.09 | 7/9 | -0.1% | $1,017 (overstated) | 23 |
+| attention LP+hedge ANT | $1,001 | +0.06 | 6/9 | -0.1% | $1,085 (overstated) | 32 |
+| lab HLP vault | $1,001 | +0.11 | 5/5 | 0.0% | $1,001 | 5 |
+| attention LP+hedge BTC | $1,000 | +0.05 | 7/9 | -0.1% | $1,017 (overstated) | 23 |
+| lab auto pairs | $1,000 | +0.01 | 3/5 | -0.6% | $1,000 | 5 |
 | lab temperature markets, busy | $1,000 | +0.00 | 0/1 | 0.0% | $1,000 | 1 |
-| lab buy after a Bitcoin crash hour | $1,000 | +0.00 | 0/4 | 0.0% | $1,000 | 4 |
-| attention LP+hedge MU | $1,000 | -0.03 | 5/8 | -0.1% | $1,035 (overstated) | 22 |
-| lab trend, coins + stocks + commodities (stopped 12-28) | $998 | -0.43 | 0/4 | -0.2% | $998 | 4 |
-| coin books (real) | $998 | -0.26 | 3/8 | -1.8% | $1,090 | 31 |
-| lab asia pairs | $998 | -0.80 | 1/3 | -0.4% | $998 | 3 |
-| lab paid to hold, whole markets | $997 | -0.99 | 1/3 | -1.1% | $997 | 3 |
-| attention LP+hedge ZEC | $996 | -0.44 | 4/8 | -0.6% | $1,102 (overstated) | 30 |
-| lab auto pairs, calm bigger | $996 | -0.98 | 2/4 | -0.9% | $996 | 4 |
-| lab cloud pairs | $995 | -1.31 | 1/4 | -1.6% | $995 | 4 |
-| lab chip pairs, calm bigger | $994 | -1.46 | 2/4 | -1.1% | $994 | 4 |
-| vault | $993 | -0.92 | 4/8 | -0.9% | $1,014 (overstated) | 22 |
-| lab chip pairs | $992 | -1.93 | 1/4 | -1.1% | $992 | 4 |
-| wallet | $991 | -1.06 | 3/8 | -1.5% | $1,076 (overstated) | 24 |
-| carry book | $991 | -1.06 | 5/8 | -0.9% | $1,078 (overstated) | 30 |
-| lab all in one, five parts | $991 | -2.85 | 1/3 | -1.5% | $991 | 3 |
-| wallet_signals | $991 | -1.10 | 2/8 | -1.7% | $1,056 (overstated) | 24 |
-| attention LP ANT2 | $989 | -1.42 | 5/8 | -1.6% | $1,191 (overstated) | 22 |
-| exp fast_switch | $987 | -1.66 | 5/8 | -1.3% | $1,119 (overstated) | 30 |
-| lab temperature markets, patient (stopped 12-29) | $987 | -4.42 | 2/3 | -1.6% | $987 | 3 |
-| lab all in one, three parts | $986 | -4.50 | 1/3 | -1.5% | $986 | 3 |
-| exp spread3 | $986 | -1.71 | 5/8 | -1.4% | $1,056 (overstated) | 30 |
-| trend book | $985 | -1.84 | 4/8 | -1.8% | $981 | 9 |
-| lab trend, double size | $985 | -3.76 | 2/4 | -5.7% | $985 | 4 |
-| lab chip pairs, double size | $984 | -4.01 | 1/4 | -2.3% | $984 | 4 |
-| lab funding income | $983 | -4.24 | 1/4 | -2.2% | $983 | 4 |
-| lab all in one, careful | $976 | -5.98 | 1/4 | -2.4% | $976 | 4 |
-| exp trend_lp | $976 | -3.03 | 4/8 | -4.3% | $1,171 (overstated) | 30 |
-| lab all in one | $974 | -6.46 | 1/4 | -3.2% | $974 | 4 |
-| exp unhedged | $974 | -3.30 | 4/8 | -3.6% | $1,203 (overstated) | 30 |
-| lab temperature markets (stopped 12-29) | $969 | -10.47 | 1/3 | -3.3% | $969 | 3 |
-| attention LP ANT | $967 | -4.15 | 5/8 | -3.8% | $1,277 (overstated) | 31 |
-| fast farm (research) (closed 12-28) | $965 | -4.39 | 1/8 | -5.6% | $806 (overstated) | 30 |
-| attention LP MU | $943 | -7.17 | 4/8 | -5.8% | $1,007 (overstated) | 22 |
-| runner book | $931 | -8.64 | 3/8 | -7.4% | $836 | 32 |
-| exp unhedged_park | $920 | -9.98 | 1/8 | -8.0% | $852 (overstated) | 27 |
+| lab buy after a Bitcoin crash hour | $1,000 | +0.00 | 0/5 | 0.0% | $1,000 | 5 |
+| attention LP+hedge MU | $1,000 | -0.01 | 6/9 | -0.1% | $1,035 (overstated) | 23 |
+| attention LP+hedge ZEC | $999 | -0.16 | 6/9 | -0.4% | $1,104 (overstated) | 31 |
+| lab trend, coins + stocks + commodities (stopped 12-28) | $998 | -0.34 | 0/5 | -0.2% | $998 | 5 |
+| coin books (real) | $998 | -0.27 | 3/9 | -1.8% | $1,090 | 32 |
+| lab JLP pool, hedged | $996 | -0.75 | 2/5 | -0.4% | $996 | 5 |
+| lab asia pairs | $995 | -1.14 | 1/4 | -0.6% | $995 | 4 |
+| lab auto pairs, calm bigger | $994 | -1.15 | 1/5 | -0.9% | $994 | 5 |
+| lab chip pairs, calm bigger | $994 | -1.20 | 2/5 | -1.1% | $994 | 5 |
+| lab cloud pairs | $993 | -1.47 | 1/5 | -1.8% | $993 | 5 |
+| lab chip pairs | $992 | -1.65 | 1/5 | -1.1% | $992 | 5 |
+| carry book | $992 | -0.94 | 6/9 | -0.8% | $1,078 (overstated) | 31 |
+| lab funding income | $991 | -1.79 | 2/5 | -1.5% | $991 | 5 |
+| trend book | $991 | -1.04 | 5/9 | -1.8% | $986 | 10 |
+| vault | $990 | -1.15 | 4/9 | -1.0% | $1,011 (overstated) | 23 |
+| lab all in one | $987 | -2.53 | 2/5 | -2.3% | $987 | 5 |
+| lab all in one, careful | $987 | -2.57 | 2/5 | -1.8% | $987 | 5 |
+| exp fast_switch | $987 | -1.47 | 6/9 | -1.3% | $1,119 (overstated) | 31 |
+| lab temperature markets, patient (stopped 12-29) | $987 | -3.32 | 2/4 | -1.6% | $987 | 4 |
+| exp spread3 | $986 | -1.51 | 6/9 | -1.4% | $1,056 (overstated) | 31 |
+| wallet_signals | $986 | -1.61 | 2/9 | -2.2% | $1,050 (overstated) | 25 |
+| wallet | $985 | -1.70 | 3/9 | -2.1% | $1,069 (overstated) | 25 |
+| lab chip pairs, double size | $983 | -3.47 | 1/5 | -2.3% | $983 | 5 |
+| attention LP ANT2 | $979 | -2.29 | 6/9 | -2.1% | $1,180 (overstated) | 23 |
+| exp trend_lp | $976 | -2.69 | 5/9 | -4.3% | $1,171 (overstated) | 31 |
+| pump shorts | $975 | -2.83 | 1/9 | -6.7% | $845 | 32 |
+| lab temperature markets (stopped 12-29) | $969 | -7.85 | 1/4 | -3.3% | $969 | 4 |
+| fast farm (research) (closed 12-28) | $965 | -3.90 | 1/9 | -5.6% | $806 (overstated) | 31 |
+| exp unhedged | $964 | -4.01 | 4/9 | -4.6% | $1,191 (overstated) | 31 |
+| attention LP ANT | $957 | -4.75 | 5/9 | -4.7% | $1,265 (overstated) | 32 |
+| attention LP MU | $933 | -7.40 | 4/9 | -6.7% | $997 (overstated) | 23 |
+| runner book | $931 | -7.68 | 4/9 | -7.4% | $836 | 33 |
+| exp unhedged_park | $911 | -9.90 | 1/9 | -8.9% | $843 (overstated) | 28 |
 
 ## Running tests
 
