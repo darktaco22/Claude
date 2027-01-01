@@ -1,0 +1,7 @@
+QUESTION 121 (written 2027-01-01 14:04 UTC, before any price was loaded): can whole sets be bought under their sure payout on Polymarket? (events in which exactly one of several answers wins)
+A. Buy No on every answer: pays at least n-1 dollars whatever happens, and can be turned into cash at once. Worth it when the best Yes bids add up to more than 1 plus fees.
+B. Buy Yes on every answer: pays 1 dollar if the list is complete. Worth it when the best Yes offers add up to less than 1 less fees. Counted only where the list is complete by construction (temperature steps, number ranges, an 'Other' answer).
+Step 0: one look at all open events of this kind (gamma list, 2.5 s apart), then the real order books (clob) of every event that looks worth it, so that old list prices don't fool us. Real taker fees of each market.
+Count: events with a gain after fees of at least 0.5% and at least $20 of size at those prices in the real books; dollars earned in all.
+Going on (a recorder, one look every 10 minutes for 2 days) only if step 0 finds at least 3 such events or at least $2 in all. Otherwise closed: others are faster.
+Honest limit: paper can't show whether all legs would fill; a set with one leg missing is a bet.

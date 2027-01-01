@@ -1,56 +1,15 @@
 {
- "t": 1798808231,
+ "t": 1798812028,
  "market": {
-  "BTC": {
-   "px": 49343.0,
-   "prev": 50999.0,
-   "funding": 6.41,
-   "support": 42489.0,
-   "vs_support": 0.1613,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1614.5,
-   "prev": 1638.9,
-   "funding": 6.54
-  },
-  "SOL": {
-   "px": 60.665,
-   "prev": 62.498,
-   "funding": 10.15,
-   "support": 52.214,
-   "vs_support": 0.1619,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 19,
   "realized": 49295,
-  "realized_date": "2026-12-30",
-  "mvrv": 1.001
+  "realized_date": "2026-12-30"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   false,
-   "MVRV 1.001 (BTC $49,343 vs realized $49,295)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding +6.4%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   false,
-   "SOL funding +10.2%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 19"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $60.66 vs support $52.21 (+16.2%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $49,343.00 vs support $42,489.00 (+16.1%)"
   ]
  },
  "news": {
@@ -58,8 +17,7 @@
   "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027.",
-   "google news: Bitcoin short liquidations hit $20b in 2026 despite 67.6% drawdown",
-   "google news: Bitcoin short liquidations reached $20.01 billion in 2026 despite a 67.6% drawdown"
+   "google news: Bitcoin short liquidations hit $20b in 2026 despite 67.6% drawdown"
   ],
   "Dip buying": [
    "google news: 'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold\u2014Betting on a 2027 Bullion Comeback?"
@@ -71,72 +29,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798476171,
-   "mvrv": 0.979,
-   "btc": 48401.0,
-   "sol": 58.718,
-   "fund_btc": 7.2,
-   "fund_sol": 8.55,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798477160,
-   "mvrv": 0.983,
-   "btc": 48598.0,
-   "sol": 59.051,
-   "fund_btc": 10.59,
-   "fund_sol": 9.79,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798478145,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 13,
-   "on": [],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798479074,
-   "mvrv": 0.984,
-   "btc": 48626.0,
-   "sol": 59.134,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798480017,
    "mvrv": 0.983,
@@ -4775,6 +4667,66 @@
    "on": [],
    "news": {
     "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798809173,
+   "mvrv": 1.004,
+   "btc": 49492.0,
+   "sol": 60.909,
+   "fund_btc": 10.95,
+   "fund_sol": 8.68,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798810154,
+   "mvrv": 1.004,
+   "btc": 49500.0,
+   "sol": 61.018,
+   "fund_btc": 10.95,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798811124,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798812028,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
     "Dip buying": 1,
     "Short squeeze / relief": 2
    }

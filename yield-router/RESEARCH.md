@@ -8514,3 +8514,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept: 0.31 (t 1.4), +$0.10 a day per $1,000, worst drop 34%; 2005-15 0.57, 2016-26 0.07. Mark was 0.6. Closed, no lab book.
 - By the way: the library's momentum factor (the idea behind 'strong against weak stocks') gave 0.81 per risk in 1964-84, 0.64 in 1985-2004, 0.14 in 2005-15, -0.12 in 2016-20, 0.18 in 2021-26. Our test on 60 volatile, busy stocks showed 0.57 to 0.67 in 2016-26, so the book's edge rests on that choice of stocks, not on momentum in general. Plan with 0.3 per risk (about +$0.15 a day at its 20% swing) instead of 0.5. The factor covers small stocks too and holds no brake, so it is no direct test of our list.
 - No size changed: the book is paper, $1,000 of its own, judged on 03-29; its part in the three- and five-part accounts is judged on 02-26.
+
+## 01-01 whole sets under their payout on Polymarket 14:08 (14:08 written; question 121, by me): no, not one
+- Idea: in a question where exactly one of several answers wins, buying No on all of them (or Yes on all of them, if the list is complete) has a sure payout. Plan before any price (research/sets); mark: 3 events with 0.5% after fees and $20 of size, or $2 in all.
+- One look at 14:07, the 2,100 busiest events, 949 with one winner and at least three open answers: best No set -0.01% (Yes bids add up to just under $1), best Yes set -0.7%. In the real order books of the 26 closest: none pays, $0.00 in all. 56 No sets lie within a cent: others keep them exactly at the line.
+- Closed after one look, no recorder. Gaps that last seconds would need a faster machine than ours and all legs filled at once.
+- Loader note: the events list is now only sent compressed (curl --compressed) above 50 events a page.
