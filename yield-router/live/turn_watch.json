@@ -1,44 +1,44 @@
 {
- "t": 1798801477,
+ "t": 1798804384,
  "market": {
   "BTC": {
-   "px": 49614.4,
-   "prev": 50891.0,
-   "funding": 7.09,
+   "px": 49480.1,
+   "prev": 51061.0,
+   "funding": 5.13,
    "support": 42489.0,
-   "vs_support": 0.1677,
+   "vs_support": 0.1645,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1618.4,
-   "prev": 1632.6,
-   "funding": 2.43
+   "px": 1614.03,
+   "prev": 1641.6,
+   "funding": 3.9
   },
   "SOL": {
-   "px": 60.939,
-   "prev": 60.743,
-   "funding": 7.34,
+   "px": 60.703,
+   "prev": 61.386,
+   "funding": 5.9,
    "support": 52.214,
-   "vs_support": 0.1671,
+   "vs_support": 0.1626,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49295,
   "realized_date": "2026-12-30",
-  "mvrv": 1.006
+  "mvrv": 1.004
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.006 (BTC $49,614 vs realized $49,295)"
+   "MVRV 1.004 (BTC $49,480 vs realized $49,295)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.1%/yr"
+   "BTC funding +5.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +7.3%/yr"
+   "SOL funding +5.9%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.94 vs support $52.21 (+16.7%)"
+   "SOL $60.70 vs support $52.21 (+16.3%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,614.40 vs support $42,489.00 (+16.8%)"
+   "BTC $49,480.10 vs support $42,489.00 (+16.4%)"
   ]
  },
  "news": {
@@ -58,67 +58,18 @@
   "Inflation cooling": [],
   "Capitulation": [
    "google news: Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027.",
-   "google news: Bitcoin short liquidations hit $20b in 2026 despite 67.6% drawdown"
+   "google news: Bitcoin short liquidations hit $20b in 2026 despite 67.6% drawdown",
+   "google news: Bitcoin short liquidations reached $20.01 billion in 2026 despite a 67.6% drawdown"
   ],
-  "Dip buying": [],
+  "Dip buying": [
+   "google news: 'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold\u2014Betting on a 2027 Bullion Comeback?"
+  ],
   "Short squeeze / relief": [
-   "google news: Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
    "google news: Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798469347,
-   "mvrv": 0.98,
-   "btc": 48431.0,
-   "sol": 58.975,
-   "fund_btc": 10.95,
-   "fund_sol": 4.18,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798470355,
-   "mvrv": 0.982,
-   "btc": 48533.0,
-   "sol": 58.9855,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798471342,
-   "mvrv": 0.983,
-   "btc": 48595.0,
-   "sol": 58.982,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798472363,
    "mvrv": 0.986,
@@ -4790,6 +4741,49 @@
    "news": {
     "Capitulation": 2,
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798802437,
+   "mvrv": 1.006,
+   "btc": 49588.5,
+   "sol": 60.918,
+   "fund_btc": 7.63,
+   "fund_sol": 7.19,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798803416,
+   "mvrv": 1.004,
+   "btc": 49515.0,
+   "sol": 60.7845,
+   "fund_btc": 6.07,
+   "fund_sol": 5.19,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 3,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798804384,
+   "mvrv": 1.004,
+   "btc": 49480.1,
+   "sol": 60.703,
+   "fund_btc": 5.13,
+   "fund_sol": 5.9,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
    }
   }
  ]

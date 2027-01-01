@@ -1,0 +1,7 @@
+QUESTION 119 (written 2027-01-01 12:04 UTC, before any price was loaded): does a stock token on Solana fall behind the same stock's perp on Hyperliquid far enough, and come back, to pay for buying it and shorting the perp?
+Data: hourly candles of the largest Solana pool against USDC of each token (GeckoTerminal, 25 s apart), hourly candles of the xyz perp, as far back as both go. Tokens fixed here: TSLAx NVDAx SPYx QQQx MSTRx CRCLx HOODx GOOGLx AAPLx COINx AMZNx METAx PLTRx AMDx.
+Gap = token / perp less its own median of the 14 days before (tokens carry dividends and a small lasting offset). Only hours in which the pool traded at least $2,000. Buying at the close of the hour AFTER the signal.
+Rule: gap under -x: buy the token, short the perp, equal dollars. Out at the close of the hour after the gap is back above -x/4, or after 5 days. x = 1.0%, 1.5% or 2.5% (three variants, no others). At most 4 pairs at once, a quarter of the account each (half token, half perp margin: $125 of token per $250).
+Costs: token 0.25% pool fee + 0.10% slippage a side, perp 0.045% + 0.05% a side, real funding if at hand, else none. Together 0.89% a round trip.
+Design: first half of the common days picks x. Kept: second half, read once. Pass: kept half above +$0.30 a day per $1,000, at least 15 trades on 10 different days, 60% won, not carried by one token, still positive with two hours of delay.
+Looked at first, because it can end the question: how often the gap is under -1% in the design half. Fewer than 15 separate times: closed.
