@@ -1,7 +1,8 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 122. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 123. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 118 (research/rewards): Polymarket rewards for waiting orders. Recorder rec.py until 01-05 20:15 (exit 3 after 110 minutes: run again); hole 12-31 21:58 to 01-01 11:04 (usage limit). sim.py is written and fixed; read once on 01-04 at about 11:15, after three recorded days.
+- 122 (research/twinmarkets): the same stock on two Hyperliquid markets (xyz and the new io): long the side that is paid funding, short the other. Loading since 01-01 15:10.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).

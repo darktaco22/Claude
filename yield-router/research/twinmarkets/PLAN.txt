@@ -1,0 +1,9 @@
+QUESTION 122 (written 2027-01-01 15:05 UTC; seen before: today's list of markets, and the daily funding of SOXL for 20 days, nothing else): the same stock trades on two Hyperliquid markets (xyz and the new io, both with the small 0.009% fee). Does holding one side long and the other short pay?
+Twins: NVDA SNDK SOXL NBIS DRAM TSLA MSFT SKHX (xyz and io) and PAXG against xyz:GOLD: all names whose smaller market trades over $0.3 million a day. (The 12-28 tests of funding twins and near-identical pairs did not have io.)
+Data: hourly candles and hourly funding of both sides since the younger one opened.
+F (funding): the funding of the last 24 hours, one side less the other, over 30% (F30) or 60% (F60) a year: long the side that pays less or is paid, short the other; out when that gap is under 10%.
+P (price): price gap between the two against its own mean of the last 24 hours over 0.3%: buy the cheap one, short the dear one; out when the gap is back at its mean or after 48 h.
+Trades at the close of the hour AFTER the signal. Three variants, no others. At most 4 twins at once, $300 a side per $1,000.
+Costs per dollar traded: xyz 2.5 bp, io 3.5 bp, PAXG 9.5 bp (fee, half the spread, 0.5 bp). Real funding of both sides.
+Design: first half of the days picks the variant with the most dollars, if any is above zero. Kept: second half, read once.
+Pass: kept half at least +$0.30 a day per $1,000, 15 trades, still above +$0.15 with twice the costs, not carried by one twin or two days. If it passes: a lab book, $1,000 on paper.
