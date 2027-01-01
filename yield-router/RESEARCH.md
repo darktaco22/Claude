@@ -8532,3 +8532,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 08-19 to 10-26: funding gap over 30% a year 16 trades, -$0.03 a day per $1,000 (funding +$3.79, costs -$5.76); over 60% 4 trades, -$0.01; price gap over 0.3% 5 trades, none won, -$0.04.
 - All three lose, so nothing was picked and the kept half was not read. Closed. Even without costs the funding would have been $0.06 a day, a fifth of the mark. Such gaps last hours: a day of SOXL at -81% stood between +13% and -49%.
 - Weak spot: only three of the nine twins (SNDK, NBIS, DRAM) existed on both markets in the design half; the others are 11 to 66 days old, gold never met a mark.
+
+## 01-01 can a learned mix of price and volume trends rank coins? 16:05 (16:05 written; question 123, by me): no, it loses before the kept years
+- Source: 'A Trend Factor for the Cross-Section of Cryptocurrency Returns' (JFQA 2024, spot coins). Single signals had failed here before, the mix was new. Plan and test written first (research/learned), checked on made-up prices: a planted pattern is found at once, without one it loses its costs.
+- The 60 busiest Binance perps of each day, dead ones in; 19 signals (price and volume against their averages of 3 to 200 days, RSI, range, MACD, CCI, band), weights learned only from weeks already over; best fifth against worst fifth, real funding, costs in.
+- Design 2022-24: weighted by past success -$0.30 a day per $1,000 (-0.60 per risk, worst drop 40%), ridge regression -$0.22 (-0.44, 36%). Before costs -$0.09 and $0.00: the mix knows nothing, costs are not the cause. Mark was 0.7.
+- Kept years not read. Closed: ranking coins against each other is done, whether by one signal or many.

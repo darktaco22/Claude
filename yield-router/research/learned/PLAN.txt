@@ -1,0 +1,10 @@
+QUESTION 123 (written 2027-01-01 16:04 UTC, before any result): can a learned mix of price and volume trends rank coins against each other?
+Source: 'A Trend Factor for the Cross-Section of Cryptocurrency Returns' (JFQA 2024), spot coins, said to survive costs. Single signals failed here (questions 84, 106 and the growth bot); the mix was never tried.
+Data: research/young (702 Binance perps, dead ones in, daily, real funding), same cleaning. Each day the 60 coins with the most volume of the 30 days before, at least 60 days old.
+Signals, known at the close of day d, each turned into the coin's place among the 60 (-0.5 to 0.5; missing = 0): price against its average of 3, 5, 10, 20, 50, 100, 200 days; volume against its average of the same seven; RSI 14; place in the 14-day range; MACD (12, 26, 9) over price; CCI 20; place in the 20-day Bollinger band. 19 signals.
+Learning: only from weeks that were over on the day of the answer, growing window, first answer after 52 weeks. Aim: the coin's place by its return from the close of d+1 to d+8.
+  A: each signal weighted by the t value of its past weekly link with the aim, those under 1 left out.
+  B: ridge regression on all 19 (penalty = number of rows / 10), refitted every 28 days.
+Book: long the best fifth, short the worst fifth, the same dollars on both sides, 1 / swing inside a side, average of the last 7 answers, 20% yearly swing, at most 1.5x. Held from the close of d+1. Costs 0.095% for the 30 busiest, 0.145% for the rest; real funding.
+Design 2022-01 to 2024-12 picks A or B (return per risk after costs; under 0.7: stop). Kept 2025-01 to 2026-11 read once.
+Pass: kept at least 1.0 per risk, more than half the months up, link with the trend rule under 0.3, still over 0.7 with one more day of delay, not carried by three coins.
