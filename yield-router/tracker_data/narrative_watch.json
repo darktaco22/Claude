@@ -1,23 +1,23 @@
 {
- "t": 1798721864,
- "day": "2026-12-31",
+ "t": 1798801842,
+ "day": "2027-01-01",
  "watch": {
   "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": {
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
    "sym": "USELESS",
    "name": "USELESS COIN",
-   "age_d": 600,
-   "mcap": 117575023,
-   "holders": 73572,
+   "age_d": 601,
+   "mcap": 98514350,
+   "holders": 73763,
    "comebacks": 3,
    "survived": false,
    "steady": 1.0,
-   "days": 246,
-   "from_high": -0.66,
+   "days": 247,
+   "from_high": -0.72,
    "score": 7.0,
-   "vs_sol_90": 0.0,
-   "vs_sol_180": 0.8,
-   "vs_sol_life": 3.15,
+   "vs_sol_90": -0.19,
+   "vs_sol_180": 0.44,
+   "vs_sol_life": 2.56,
    "dd_vs_sol": 1.44,
    "holders_30d": null
   },
@@ -25,26 +25,26 @@
    "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
    "sym": "RAY",
    "name": "Raydium",
-   "age_d": 937,
-   "mcap": 358989822,
-   "holders": 266829,
+   "age_d": 938,
+   "mcap": 340474539,
+   "holders": 267004,
    "comebacks": 2,
    "survived": false,
    "steady": 1.0,
-   "days": 246,
-   "from_high": -0.46,
+   "days": 247,
+   "from_high": -0.49,
    "score": 7.0,
-   "vs_sol_90": 0.31,
-   "vs_sol_180": 1.43,
-   "vs_sol_life": 1.2,
+   "vs_sol_90": 0.18,
+   "vs_sol_180": 1.33,
+   "vs_sol_life": 1.13,
    "dd_vs_sol": 1.03,
    "holders_30d": null
   }
  },
- "checked": 7,
+ "checked": 3,
  "streak": {
-  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 1,
-  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 1
+  "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": 2,
+  "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": 2
  },
  "holders": {
   "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": [
@@ -159,6 +159,10 @@
    [
     "2026-12-31",
     266829
+   ],
+   [
+    "2027-01-01",
+    267004
    ]
   ],
   "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82": [
@@ -245,6 +249,10 @@
    [
     "2026-12-31",
     559859
+   ],
+   [
+    "2027-01-01",
+    559895
    ]
   ],
   "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": [
@@ -395,6 +403,10 @@
    [
     "2026-12-31",
     73572
+   ],
+   [
+    "2027-01-01",
+    73763
    ]
   ],
   "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": [
