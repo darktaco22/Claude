@@ -104,6 +104,14 @@ def pen(strokes, ids, sun2, res, S=1.0, base=4.2, seed=0, boil=.8, want=('sil', 
             if n < (16 if l == 'sil' else 26) * S:
                 continue
             p = smooth(p, 3)
+            v = np.diff(p, axis=0)                                # a stroke that doubles back on itself is a comb of ticks: cut those points
+            v /= np.hypot(v[:, 0], v[:, 1])[:, None] + 1e-6
+            ok = np.r_[True, True, (v[1:] * v[:-1]).sum(1) > .2]
+            if not ok.all():
+                p = p[ok]
+                if len(p) < 6:
+                    continue
+                p = smooth(resample(p, 3 * S)[0], 5)
             d = np.gradient(p, axis=0)
             d /= np.hypot(d[:, 0], d[:, 1])[:, None] + 1e-6
             nr = np.c_[-d[:, 1], d[:, 0]]
@@ -149,8 +157,13 @@ def colour(d, look, sun2, S, seed):
     f, h = feather(u, look.get('per', 11) * S, seed % 3)
     tb, am = look.get('black', (-.42, .40))
     blk = nn < tb + am * (1 - f) ** 1.5 * (.35 + .65 * h)
+    st = ~ch & (d['id'] > 0)
+    sat = al.max(-1) - al.min(-1)
+    lum = al.mean(-1)
+    lit = st & (lum > .42) & (sat > .25)                          # lamps and windows burn through the black
     tone = np.clip((look.get('term', .22) - nn) / .55, 0, 1) * .8
     tone = np.where(cast, np.maximum(tone, .62), tone)
+    blk &= ~lit
     return al, tone.astype(np.float32), (blk & (d['id'] > 0)).astype(np.float32), ch
 
 

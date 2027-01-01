@@ -106,6 +106,43 @@ def strokes(g, res):
     return out
 
 
+def vec(az, el):
+    a, e = np.radians(az), np.radians(el)
+    return (float(np.sin(a) * np.cos(e)), float(np.cos(a) * np.cos(e)), float(np.sin(e)))
+
+
+def lights(key, rim, fill):
+    """Three hard suns in one clean picture: red = key, green = rim, blue = fill. Each is (compass, elevation). develop.py colours them later."""
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT']:
+        bpy.data.objects.remove(o)
+    L = []
+    for q, c in ((key, (1, 0, 0)), (rim, (0, 1, 0)), (fill, (0, 0, 1))):
+        d = vec(*q)
+        l = bpy.data.lights.new('sun', 'SUN')
+        l.energy, l.angle, l.color = np.pi, 0.0, c
+        o = K.link(bpy.data.objects.new('sun', l))
+        o.rotation_euler = (-Vector(d)).to_track_quat('-Z', 'Y').to_euler()
+        L.append(d)
+    sc = bpy.context.scene
+    sc['sun'], sc['lights'] = L[0], [v for d in L for v in d]
+    return L
+
+
+def rich(t, k=.5):
+    """Bring some of the model's own painted cloth and skin detail back into the flat paint."""
+    nt = t.o.data.materials[0].node_tree
+    f = next(n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and '_flat' in n.image.name)
+    o = nt.nodes.new('ShaderNodeTexImage')
+    o.image = A.image(f'{A.W}/tex/{t.uid}_0.png')
+    m = nt.nodes.new('ShaderNodeMix')
+    m.data_type, m.inputs[0].default_value = 'RGBA', k
+    to = [l.to_socket for l in f.outputs['Color'].links]
+    nt.links.new(f.outputs['Color'], m.inputs[6])
+    nt.links.new(o.outputs['Color'], m.inputs[7])
+    for s in to:
+        nt.links.new(m.outputs[2], s)
+
+
 def look(loc, at, lens=50, roll=0.0):
     return A.camera(loc, at, lens, roll)
 
@@ -116,7 +153,7 @@ def shoot(path, g, res, extra=None):
     A.shade_all()
     bpy.context.view_layer.update()
     S = strokes(g, res)
-    json.dump(dict(res=res, strokes=S, sun=list(sc['sun']), view=[list(r) for r in sc.camera.matrix_world.to_3x3().inverted()], **(extra or {})), open(path + '.json', 'w'))
+    json.dump(dict(mm=sc.camera.data.lens, res=res, strokes=S, sun=list(sc['sun']), lights=np.reshape(list(sc.get('lights', [])), (-1, 3)).tolist(), cam=list(sc.camera.matrix_world.translation), view=[list(r) for r in sc.camera.matrix_world.to_3x3().inverted()], **(extra or {})), open(path + '.json', 'w'))
     sc.render.filepath = path + '.exr'
     bpy.ops.render.render(write_still=True)
     return len(S)
