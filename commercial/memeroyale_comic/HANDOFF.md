@@ -1,10 +1,12 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
 
-## STATE 2027-01-02 (newest)
+## STATE 2027-01-01, late (newest)
 - Fight review of the longer sam5: 0 issues, 3 passes. All game clips viewed at larger size.
 - Found and fixed at full size: soldiers now hold, aim, carry and raise their rifles (`games2.Gun`), muzzle fire at the muzzle (`Flash`); race cars, drivers and the truck drawn crisp like characters (ids 12-15); the truck overtakes BETWEEN the cars and the lens goes up to Pepe; loose pieces never on a face or filling the lens (`film.tidy`).
 - `patch.py SHOT a-b,c-d` redoes single pictures of a finished shot through the queue. Redone in full: army1, army2, army3, race0, race2. Patched: bat1, bat3, sam5, hop.
+- The knight model carries every weapon at once: `guests.DROP` keeps one sword and one shield (all knight scenes).
+- race0's pass-by sounds moved to the new overtake (62/64): run score3/sfx2/soundtrack again before the next film part is put together.
 - Then: games part to the user first (leap..ember2), then the ending, then the whole film.
 
 ## STATE 2027-01-01 night: third pass, longer cut (4637 frames, about 3:13)
