@@ -42,3 +42,6 @@ The kernel kills the biggest process, usually the long render and not the draft 
 ## Battlefield (`battle.py`, between ride and land; PROOF=1 leaves it out of the cut)
 war1 falls out of the sky into two charging armies, Pepe and the Troll trade the reviewed blows of Episode 1's c5b; war2 close, storm, he looks up;
 war3 the hole in the sky; war4 he is pulled up, the Troll waves; fall: he tumbles through the net. Before it is shown: `review.py` on c5b (`DUELS=c5b`), drafts of every shot.
+
+State 2027-01-01 05:30: opening (19 s) and part 1 without the battlefield (40 s) were sent to the user. Fight of war1 passed `memetrix3/fights/imagine_war.py` (39 frames, 3 passes, 0 issues; `duelmap.py` holds two clean drawings).
+Full size into /dev/shm/full: land, reveal, walk, flyby done; war4 war3 war2 fall rendering; then war1 (draft first), store again (camera tilts up to show the ARCADIA sign). Then `bash assemble.sh` without PROOF.

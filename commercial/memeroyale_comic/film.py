@@ -418,7 +418,7 @@ def store():
         P.act(pose, (x, y0 - .9, 0), 20 + 70 * smooth((q - 34) / 20), face='shock' if q > 12 else 'calm')
         step_crowd(L, f)
         e = smooth(f / 131)
-        return dict(cam=((-4.2 + 2.9 * e, y0 - 3.9 + 2.3 * e, 1.25 + .4 * e), (6.5, y0 + .5 - .2 * e, 3.75 - 1.1 * e), 17 + 4 * e, -4 * (1 - e)), focus=5)
+        return dict(cam=((-4.2 + 2.9 * e, y0 - 3.9 + 2.3 * e, 1.25 + .4 * e), (6.5, y0 + .5 - .2 * e, 5.3 - 2.65 * e), 17 + 4 * e, -4 * (1 - e)), focus=5)
     return draw, [o for o in O + H if not o.name.startswith(('mall_code', 'mall_w', 'mall_s', 'mall_sky', 'mall_fl', 'mall_grass'))]
 
 
