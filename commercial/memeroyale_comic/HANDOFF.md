@@ -45,3 +45,6 @@ war3 the hole in the sky; war4 he is pulled up, the Troll waves; fall: he tumble
 
 State 2027-01-01 05:30: opening (19 s) and part 1 without the battlefield (40 s) were sent to the user. Fight of war1 passed `memetrix3/fights/imagine_war.py` (39 frames, 3 passes, 0 issues; `duelmap.py` holds two clean drawings).
 Full size into /dev/shm/full: land, reveal, walk, flyby done; war4 war3 war2 fall rendering; then war1 (draft first), store again (camera tilts up to show the ARCADIA sign). Then `bash assemble.sh` without PROOF.
+
+State 2027-01-01 06:20: FULL FILM FINISHED and sent (54.8 s, 1282 frames + tail, -12.0 LUFS, peak -0.8 dB, no missing or odd frames, no black or silent gaps): `CRF=23 bash assemble.sh /dev/shm/IntoImagine.mp4`. Waiting for the user's notes.
+Frames live only in /dev/shm (room, dive, ride, full/*), which a VM restart empties; everything re-renders with `queue.sh`.

@@ -57,7 +57,7 @@ Meme Royale episode 1 "The Red Candle" (about 5 minute anime episode, third cut,
 
 Meme Royale cut-paper comedy "SAVE BRAYDEN": fourth version finished 2026-12-31 (12:24; new Grandma voice, Apple Watch and upgrade jokes, call centre, head massage with the hat fetched back). Every version before it, and the older "REJECTED", is dead. State, notes and how to redraw a scene: `commercial/memeroyale_paper/HANDOFF.md`.
 
-Meme Royale x Imagine film "Into Imagine" (photoreal room, through the pixels, internet ride, Imagine mall; painted living-comic look): state, pipeline and
+Meme Royale x Imagine film "Into Imagine" (photoreal room, through the pixels, internet ride, Imagine mall; painted living-comic look): first full cut (55 s) sent 2027-01-01. State, pipeline and
 next steps are in `commercial/memeroyale_comic/HANDOFF.md`, the user's script in `BRIEF.md` beside it.
 
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
