@@ -26,6 +26,9 @@ for _a, _b in (('L_', 'Left'), ('R_', 'Right')):
 KAY = dict(Hips='hips', Spine='spine', Spine2='chest', Head='head')                # the Embers knight
 for _a, _b in (('l', 'Left'), ('r', 'Right')):
     KAY.update({_b + 'Arm': 'upperarm.' + _a, _b + 'ForeArm': 'lowerarm.' + _a, _b + 'Hand': 'hand.' + _a, _b + 'UpLeg': 'upperleg.' + _a, _b + 'Leg': 'lowerleg.' + _a, _b + 'Foot': 'foot.' + _a, _b + 'ToeBase': 'toes.' + _a})
+FV = dict(Hips='hips', Spine='spine', Spine2='chest', Neck='neck', Head='head')    # the hooded ninjas (v_spearman)
+for _a, _b in (('L_', 'Left'), ('R_', 'Right')):
+    FV.update({_b + 'Shoulder': _a + 'shoulder', _b + 'Arm': _a + 'arm', _b + 'ForeArm': _a + 'elbow', _b + 'Hand': _a + 'wrist', _b + 'UpLeg': _a + 'leg', _b + 'Leg': _a + 'knee', _b + 'Foot': _a + 'anke', _b + 'ToeBase': _a + 'toes'})
 ORDER = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head'] + [a + b for a in ('Left', 'Right') for b in ('Shoulder', 'Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot', 'ToeBase')]
 UP = {'Hips': None, 'Spine': 'Hips', 'Spine1': 'Spine', 'Spine2': 'Spine1', 'Neck': 'Spine2', 'Head': 'Neck'}
 for _b in ('Left', 'Right'):
@@ -84,7 +87,7 @@ class Rig:
         s.X, s.Xq, s.Xs = X, X.to_quaternion(), X.to_scale().x
         B = s.arm.data.bones
         mx = PRE + 'Hips' in B
-        have = {b: (PRE + b if mx else BIPED[b] if 'Waist' in B else KAY.get(b, '-') if 'upperarm.l' in B else BACK[b]) for b in ORDER}      # mixamo names, the biped's (cowboy), or the mannequin's own (baton, samurai, kagehira)
+        have = {b: (PRE + b if mx else BIPED[b] if 'Waist' in B else KAY.get(b, '-') if 'upperarm.l' in B else FV.get(b, '-') if 'L_anke' in B else BACK[b]) for b in ORDER}      # mixamo names, the biped's (cowboy), or the mannequin's own (baton, samurai, kagehira)
         s.nm = {b: n for b, n in have.items() if n in B}
         s.rest = {b: X @ B[s.nm[b]].head_local for b in ORDER if b in s.nm}
         for b in ORDER:                                              # a joint this rig does not have sits on its parent (toes: a little ahead of the foot)
@@ -106,6 +109,8 @@ class Rig:
         s.ball = {k: s.rest[k + 'ToeBase'] - s.rest[k + 'Foot'] for k in SIDES}
         # a hand's grip: where the palm is, seen from the wrist
         s.palm = {k: (s.end[k + 'Hand'] - s.rest[k + 'Hand']).normalized() * (.10 if s.pepe else .07 * s.leg / .3) for k in SIDES}
+        if 'L_anke' in B:
+            s.palm = {k: v * .55 for k, v in s.palm.items()}
         s.stride = {}
         s.root.matrix_world = keep
 
@@ -192,6 +197,7 @@ class Act:
         s.lock = lambda f: 1.0                                       # 0: feet still stay above the floor but are not held (turning on the spot)
         s.home = False
         s.solid = False
+        s.curl = None                                                # {'Right': degrees a finger joint}
         s.carry = None                                               # lambda f: Matrix of what he stands on (a truck, a hen): path, looks and reaches are then told in ITS space
         s.force = []                                                 # [(from, to)]: both feet stand here whatever the clip says (landings)
 
@@ -443,6 +449,14 @@ class Act:
             r = R_.r[pb.name]
             pb.rotation_mode = 'QUATERNION'
             d = D.get(pb.name)
+            if d is None and s.curl and pb.name[:-1].endswith(('_01_', '_02_', '_03_')) and not pb.name.startswith('thumb'):      # mannequin fingers: closed round a hilt
+                q_ = s.curl.get('Left' if pb.name.endswith('l') else 'Right', 0)
+                d = D[pb.name] = dp @ Quaternion((0, 1, 0), rad(q_ if pb.name.endswith('l') else -q_))
+            if d is None and s.curl and 'L_anke' in A_.pose.bones and pb.name[:1] in 'LR' and pb.name[2:-1] in ('point', 'middle', 'ring', 'pink', 'thumb'):      # the hooded ones' fingers
+                k_ = 'Left' if pb.name[0] == 'L' else 'Right'
+                u_ = (R_.rest[k_ + 'Hand'] - R_.rest[k_ + 'ForeArm']).normalized()
+                ax_ = u_.cross(Vector((-1 if k_ == 'Left' else 1, 0, 0))).normalized()
+                d = D[pb.name] = dp @ Quaternion(ax_, rad(s.curl.get(k_, 0) * (.35 if 'thumb' in pb.name else .9)))
             if d is None:
                 d = D[pb.name] = dp
             pb.rotation_quaternion = (dp @ r).inverted() @ (d @ r)

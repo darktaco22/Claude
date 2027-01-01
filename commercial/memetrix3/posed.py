@@ -19,6 +19,14 @@ from mathutils.bvhtree import BVHTree
 LEVEL = {1: dict(depth=.055, gap=.040, floor=.040, face=75), 2: dict(depth=.040, gap=.025, floor=.030, face=65), 3: dict(depth=.030, gap=.015, floor=.020, face=60)}
 
 
+UE = dict(LeftArm='upperarm_l', RightArm='upperarm_r', Hips='pelvis', Spine1='spine_02')
+
+
+def joint(arm, bn):
+    b = arm.pose.bones
+    return arm.matrix_world @ (b.get('mixamorig:' + bn) or b.get(UE[bn]) or b[dict(LeftArm='L_arm', RightArm='R_arm', Hips='hips', Spine1='chest')[bn]]).head
+
+
 def skin(mesh):
     dg = bpy.context.evaluated_depsgraph_get()
     ev = mesh.evaluated_get(dg)
@@ -109,7 +117,7 @@ def measure(spec, d):
         r['floor'][k] = float(lo[k][2])
     for k in d.get('face', ()):
         o = b if k == a else a
-        P = lambda q, bn: B[q][0].matrix_world @ B[q][0].pose.bones['mixamorig:' + bn].head
+        P = lambda q, bn: joint(B[q][0], bn)
         ac = P(k, 'LeftArm') - P(k, 'RightArm')
         f = Vector((ac.y, -ac.x, 0))
         to = P(o, 'Hips') - P(k, 'Hips')
@@ -133,6 +141,9 @@ def run(spec, out, passes, stage, render_sheet, tune=None):
                 for k, z in r['floor'].items():
                     if abs(z) > L['floor']:
                         bad.append(('floor-' + k, round(z, 3)))
+                for n, v, lim in (d['extra']() if d.get('extra') else ()):        # a fight's own checks (steel against steel)
+                    if v > lim * (1.6, 1.25, 1.0)[min(3, p) - 1]:
+                        bad.append((n, round(v, 3)))
                 if r['depth'] > L['depth']:
                     bad.append(('overlap', round(r['depth'], 3)))
                 for k, a in r['face'].items():
@@ -168,7 +179,7 @@ def run(spec, out, passes, stage, render_sheet, tune=None):
         cnt = {}
         for i in issues:
             cnt[i[1].split('-')[0]] = cnt.get(i[1].split('-')[0], 0) + 1
-        worst = list(dict.fromkeys(i[0] for i in issues))[:5] or [d['id'] for d in spec['drawings'] if d.get('contact')][:5]
+        worst = list(dict.fromkeys(i[0] for i in issues))[:5] or [d['id'] for d in spec['drawings'] if d.get('contact')][:5] or [d['id'] for d in spec['drawings'][::max(1, len(spec['drawings']) // 5)]][:5]
         sheet = sheet_of(spec, worst, os.path.join(out, 'pass%d_worst.jpg' % p), stage() if p == 1 else bpy.context.scene.camera)
         log.append(dict(pass_=p, issues=issues, counts=cnt, fixes=sorted(set(fixes)), sheet=sheet, drawings=len(spec['drawings'])))
         print('REVIEW posed pass %d: %d drawings, %d issues %s' % (p, len(spec['drawings']), len(issues), issues[:14]), flush=True)
@@ -193,7 +204,7 @@ def sheet_of(spec, ids, path, cam):
     for c, i in enumerate(ids):
         D[i]['apply']()
         bpy.context.view_layer.update()
-        m = sum((b[0].matrix_world @ b[0].pose.bones['mixamorig:Spine1'].head for b in spec['bodies'].values()), Vector()) / 2
+        m = sum((joint(b[0], 'Spine1') for b in spec['bodies'].values()), Vector()) / 2
         for r, off in enumerate(((0, -.3, 4.2), (0, -4.0, .1), (-3.4, -1.6, .4))):
             cam.location = m + Vector(off)
             cam.rotation_euler = (m - cam.location).to_track_quat('-Z', 'Y').to_euler()
