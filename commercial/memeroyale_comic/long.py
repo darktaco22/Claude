@@ -161,7 +161,7 @@ def flee():
 
 # ================================================================================================ Arcadia
 def meadow(storm=0.0):
-    H, props, hgt, gx, y0 = hole()
+    H, props, hgt, gx, y0 = hole(ring=not storm)
     for g in props:
         for o in g.meshes:
             G.proxy(o, 0, 0)

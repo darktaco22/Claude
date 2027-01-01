@@ -210,11 +210,11 @@ def apply(im, a, r, q, f):
         return im
     o = KIND[q['kind']](im.astype(np.float32), a, r, f, S, k, **q.get('kw', {}))
     if q.get('figure', q['kind'] not in WHOLE) and a.any():
-        m = a | (r['d']['id'] == 27) if q.get('lights') else a
+        m = np.abs(r['d']['id'] - q['only'] - .15) < .3 if q.get('only') else a | (r['d']['id'] == 27) if q.get('lights') else a
         m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .9 * S)[..., None]
         o = o * (1 - m) + im * m
-    t = torn(H, W, q.get('at', (.5, .5)), k, f)
-    rim = np.clip(cv2.dilate(t[..., 0], np.ones((int(9 * S) | 1,) * 2)) - t[..., 0], 0, 1)[..., None] if k < 1 else 0
+    t = torn(H, W, q.get('at', (.5, .5)), k, f) if 'clear' not in q else 1 - torn(H, W, q.get('at', (.5, .5)), q['clear'], f) * (q['clear'] > 0)       # clear: our paint runs OUT of the point
+    rim = np.clip(cv2.dilate(t[..., 0], np.ones((int(9 * S) | 1,) * 2)) - t[..., 0], 0, 1)[..., None] if k < 1 or 0 < q.get('clear', 0) < 1 else 0
     o = im * (1 - t) + o * t
     return np.clip(o * (1 - rim) + rim * hexc(q.get('rim', 'ffffff')), 0, 1)
 

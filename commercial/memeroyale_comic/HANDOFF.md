@@ -1,6 +1,16 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
-## NOW: the adventure version (4016 frames, 167.3 s), newer than everything further down
+## NEWEST (2027-01-01): the animation is being redone, game by game
+The user on the adventure version: "Lots of glitches the animations need to be much better for everything ... The effects are kinda mis placed too" and "The glitches where the style changes with special effects needs to make sense and happen when it makes sense." (BRIEF.md, end).
+Why it was weak: Pepe was ONE held pose slid along by formulas, drawings changed every second frame under a camera that moved every frame, effects sat at hand-typed coordinates, and it was judged from single stills.
+- `motion.py` is the new way to move anybody (Pepe and every guest with mixamo bone names; clips from ual1/ual2): `Rig`, `Act` (path, air, play(clip) with blends, gait() driven by the ground covered, tilt, look, reach, hang, force, sq), one `bake()` per shot, `show(f)`, `report()`.
+  `act.steps`, `act.hand()`, `act.joint()` give the real contacts: effects, sounds and style changes are fired from THOSE, never from typed numbers.
+- `arcadia.py` = the first game on it (leap, arc1, arc2, arc3, same lengths as before, so the cut and the music stay). It is the PROOF: sent to the user for approval before the other shots are redone. Everything on ones.
+- Style changes: only with a cause, opening at the cause. leap: Arcadia is a sketch until his feet touch it, the paint runs out of his footprint (`style=dict(kind='water', clear=0..1, only=1, aim=point)`). arc2: one burst, out of his fist, when it closes on the rope.
+- `bash prev.sh "shot from to step"`: a strip of consecutive small frames in about 35 s (/dev/shm/gp/m_SHOT.jpg). Look at the strip and the ACT lines before any full render.
+- Still on the old poses, to be redone the same way after approval: land reveal walk flyby store door1 door2 bat1-3 dash1-3 race1-2 chick chick2 army1-2 hop hop2 sam1-3 temple1-2 ember1-2 door3 alone lineup relay home2 (war1-4 and fall: fights, they also need memetrix3/review.py).
+
+## The adventure version as sent (4016 frames, 167.3 s), newer than everything further down
 **Finished 2027-01-01** and sent: 2:49, 1920 x 804, -10.4 LUFS. Waiting for the user's notes. Clips of every shot: /root/gp/clips (some are links into /dev/shm/clips: gone after a restart). To change one shot: delete its clip, step 2 for that shot, step 4.
 Treatment `ADVENTURE.md`, notes `BRIEF.md`. The 55 s film is the "teaser" (TEASER=1). No Glitch, no duel: he helps people in nine games.
 1. Shots: `adv.py`, `adv2.py`, `long4.homepic` in `film.py`; order in `cut.py`. Look change: figures crisper (`clear` in develop.py), `styles.py`.

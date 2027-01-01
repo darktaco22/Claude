@@ -80,15 +80,20 @@ amb('leap', 300, wind_(300, 620), .10)
 for i in range(40):
     f0 = rng.uniform(2400, 4200)
     put(verb(np.concatenate([np.concatenate([sweep(.06, f0 * rng.uniform(.9, 1.1), f0 * rng.uniform(1.1, 1.5)) * np.hanning(int(.06 * SR)), np.zeros(1700)]) for _ in range(rng.integers(2, 5))]), 1.1, .4), A_('leap') + rng.uniform(0, 295), .024, rng.uniform(-.9, .9))
-style(A_('leap', 18))
-put(thud(.5, 70, 1, .9), A_('leap', 24), .34)
-feet('arc1', 0, 67, 6.0, .16), feet('arc1', 3, 67, 6.6, .09, (.4, .4))
-put(whoosh(1.0, 300, 1600, .7, .6), A_('arc2', -6), .26)
-put(thud(.4, 80, 1, .9), A_('arc2', 0), .22)
-put(whoosh(1.7, 900, 320, .3, .6), A_('arc2', 8), .16, (-.4, .4))
-put(verb(filt(np.sign(sweep(.35, 90, 160)) * np.hanning(int(.35 * SR)), 200, 1800), .5, .3), A_('arc2', 43), .20)          # the rope takes his weight
-put(thud(.4, 90, 1, .5), A_('arc2', 43), .24)
-gift('arc3', 30, 58)
+tread = lambda s, F, g=.13, pan=0.0: [put(thud(.16, 88 + 9 * (i % 2), .5, 1.0), A_(s, f), g * (.9 + .2 * rng.random()), pan) for i, f in enumerate(F)]      # a sound for every step the motion layer reports, not a loop
+put(whoosh(.7, 300, 1500, .6, .6), A_('leap', 4), .24)
+put(thud(.6, 62, 1.1, 1.0), A_('leap', 19), .40)
+style(A_('leap', 19), .13)                                          # the paint runs out from his feet
+tread('leap', (36, 40, 44, 60, 63, 66, 69), .12)
+tread('arc1', (0, 7, 13, 20, 25, 45, 51, 58, 64), .17), tread('arc1', (3, 9, 16, 22, 29, 35, 42, 48, 55, 61), .09, .4)
+put(whoosh(.5, 400, 1500, .5, .6), A_('arc1', 27), .18), put(thud(.5, 70, 1, .9), A_('arc1', 40), .30)
+tread('arc2', (3, 8), .18)
+put(whoosh(.5, 300, 1700, .7, .6), A_('arc2', 8), .26)
+put(whoosh(1.4, 900, 320, .3, .6), A_('arc2', 12), .16, (-.4, .4))
+put(verb(filt(np.sign(sweep(.35, 90, 160)) * np.hanning(int(.35 * SR)), 200, 1800), .5, .3), A_('arc2', 42), .22)          # the rope takes his weight
+put(thud(.4, 90, 1, .5), A_('arc2', 42), .26), style(A_('arc2', 42), .10)
+tread('arc3', (2, 9, 16), .07, .3), tread('arc3', (31, 41, 50), .07, .25)
+gift('arc3', 40, 54)
 # ---------------------------------------------------------------- Baton Factory
 amb('bat1', 168, lambda d: np.tanh(2 * np.sin(2 * np.pi * 55 * tt(d)) + np.sin(2 * np.pi * 110.5 * tt(d))) * .5 + filt(noise(d), 80, 900, 1) * .6, .16)
 portal(A_('bat1', 2)), style(A_('bat1', 14))

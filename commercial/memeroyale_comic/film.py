@@ -51,8 +51,11 @@ def path(keys, f):
 
 
 class Pepe:
-    def __init__(s, face='calm'):
+    def __init__(s, face='calm', grip=False):
         s.t = E.Toon('pepe', (0, 0, 0), 180, 1, face=face, idm=1)
+        if grip:                                                   # hands that can close: motion.grip(P, side, 0..1)
+            import motion
+            motion.fistkey(s)
         G.rich(s.t, .55)
         for o in s.t.meshes:
             G.proxy(o)
@@ -335,7 +338,7 @@ def flyby():
     return draw, [o for o in O if not o.name.startswith(('mall_code', 'mall_w', 'mall_s'))]
 
 
-def hole(y0=-20.0, x0=4.6):
+def hole(y0=-20.0, x0=4.6, ring=False):
     """The wall beside the promenade with a ragged hole in it, and behind it all of Arcadia: meadow, village, great tree, sky."""
     rng = random.Random(6)
     MT = dict(lit=Q.mat('h_lit', '8a7cf0', 22), pink=Q.mat('h_pink', 'ff4fb4', 27), wall=Q.mat('h_wall', '5344b4', 22), wd=Q.mat('h_wd', '3a2c86', 22), edge=Q.mat('h_edge', '59ffd0', 27), sign=Q.mat('h_sign', idm=27, tex='ml_s0'), grass=Q.mat('h_grass', '7cc24a', 20), path=Q.mat('h_path', 'e0c68a', 20), stone=Q.mat('h_st', '9a94b8', 22), fl=Q.mat('h_fl', 'ffe07a', 27), fl2=Q.mat('h_fl2', 'ff8ab0', 27),
@@ -386,9 +389,17 @@ def hole(y0=-20.0, x0=4.6):
         v = [(G_ + cx + math.cos(a) * r, y0 + cy + math.sin(a) * r, 0) for a in np.linspace(0, 6.283, 24, endpoint=False)] + [(G_ + cx + math.cos(a) * r * .55, y0 + cy + math.sin(a) * r * .55, h * .8) for a in np.linspace(0, 6.283, 24, endpoint=False)] + [(G_ + cx, y0 + cy, h)]
         f = [(i, (i + 1) % 24, 24 + (i + 1) % 24, 24 + i) for i in range(24)] + [(24 + i, 24 + (i + 1) % 24, 48) for i in range(24)]
         Q.mesh('mall_hill', v, f, [(0, 0)] * (4 * 24 + 3 * 24), MT[m], False)
-    q.quad('sky', (G_ + 95, y0, 26), X.cross(Z), Z, 230, 70)
-    for k in (-1, 1):                                              # the same sky, mirrored, round both corners
-        q.quad('sky', (G_ + 95 - 57.5, y0 + k * 115, 26), X, Z, 115, 70, (.5, 0, 0 if k > 0 else 1, 1))
+    if ring:                                                       # inside Arcadia: one sky all the way round and high up, no edges anywhere
+        n, r, lo, hi = 48, 112.0, -9.0, 104.0
+        at = lambda i: (G_ + r * math.cos(2 * math.pi * i / n), y0 + r * math.sin(2 * math.pi * i / n))
+        v = [(*at(i), z) for i in range(n) for z in (lo, hi)]
+        f = [(2 * ((i + 1) % n), 2 * i, 2 * i + 1, 2 * ((i + 1) % n) + 1) for i in range(n)]
+        u = [c for i in range(n) for c in (((i + 1) * 2 / n, 0), (i * 2 / n, 0), (i * 2 / n, .995), ((i + 1) * 2 / n, .995))]
+        Q.mesh('mall_sky_ring', v, f, u, MT['sky'], False)
+    else:
+        q.quad('sky', (G_ + 95, y0, 26), X.cross(Z), Z, 230, 70)
+        for k in (-1, 1):                                          # the same sky, mirrored, round both corners
+            q.quad('sky', (G_ + 95 - 57.5, y0 + k * 115, 26), X, Z, 115, 70, (.5, 0, 0 if k > 0 else 1, 1))
     O = q.done(MT)
     P = []
     for uid, h, x, y, to, clip in (('house_tavern', 6.4, 10, 6.6, 120, 0), ('house_alchemist', 5.4, 13, -6.4, 60, 0), ('house_home_a', 4.2, 19, 8.4, 110, 0), ('prop_gate_arch', 8.4, 25, -.6, 90, 0), ('prop_great_tree', 17, 34, 11, 90, 0), ('prop_tower', 11, 31, -11, 90, 0), ('prop_board', 2.3, 3.6, 3.1, 120, 0), ('prop_guardian', 3.2, 6.5, -4.2, 80, 0)):
@@ -431,6 +442,7 @@ exec(compile(open(HERE + '/long3.py').read(), HERE + '/long3.py', 'exec'))      
 exec(compile(open(HERE + '/long4.py').read(), HERE + '/long4.py', 'exec'))                     # the long version
 exec(compile(open(HERE + '/adv.py').read(), HERE + '/adv.py', 'exec'))                       # the adventure
 exec(compile(open(HERE + '/adv2.py').read(), HERE + '/adv2.py', 'exec'))                     # its second half
+exec(compile(open(HERE + '/arcadia.py').read(), HERE + '/arcadia.py', 'exec'))               # Arcadia again, on the motion layer (motion.py)
 
 
 def main():
@@ -479,6 +491,17 @@ def main():
             bpy.context.view_layer.update()
             q = wv(bpy.context.scene, bpy.context.scene.camera, Vector(k.pop('aim')))
             k['at'] = (min(1.2, max(-.2, q.x)), min(1.2, max(-.2, 1 - q.y)))
+        if k.get('echo') and 'way' in k['echo']:                     # (where he is, where he was): the ghosts lie on the path he really took across the picture
+            from bpy_extras.object_utils import world_to_camera_view as wv
+            bpy.context.view_layer.update()
+            a_, b_ = (wv(bpy.context.scene, bpy.context.scene.camera, Vector(q)) for q in k['echo'].pop('way'))
+            k['echo']['v'] = ((b_.x - a_.x) * res[0] / res[1], a_.y - b_.y)
+        for q_ in ([k['style']] if isinstance(k.get('style'), dict) else k.get('style') or []):
+            if 'aim' in q_:                                          # a style opens where its cause is: a point of the world
+                from bpy_extras.object_utils import world_to_camera_view as wv
+                bpy.context.view_layer.update()
+                a_ = wv(bpy.context.scene, bpy.context.scene.camera, Vector(q_.pop('aim')))
+                q_['at'] = (min(1.2, max(-.2, a_.x)), min(1.2, max(-.2, 1 - a_.y)))
         if k.get('marks'):                                          # world points that get an effect painted on them: (x, y, pixels a metre / height)
             from bpy_extras.object_utils import world_to_camera_view as wv
             bpy.context.view_layer.update()

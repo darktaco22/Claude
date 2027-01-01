@@ -720,3 +720,17 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **A low pose is measured onto the floor, not guessed** (Into Imagine, `adv.grounded`): dropping the hips by hand sank Pepe to the belt. Pose once, take the lowest vertex of the evaluated meshes, lift by the difference. Slides read best on two feet; a run frame used as a slide looks like hopping on one leg.
 - **Walk the camera's own lane.** In a travelling side shot the lens runs 40+ frames down a lane; any walker placed there goes through it near the end. Check the LAST ten frames of every travelling shot, not only the middle (also for set pieces between lens and subject: a press head cut a man's head off for ten frames).
 - **Light follows the camera side**: one key for three camera angles left the face black in the side view. Key compass per angle.
+
+### More from Into Imagine: move them, don't slide them (2027-01-01)
+The user rejected a whole finished film for its animation. Every still had been checked; nobody had looked at motion.
+- **Judge motion from strips of consecutive frames** (`memeroyale_comic/prev.sh`, every 3rd frame, small, no ink, 35 s a shot) plus numbers, never from single stills.
+- **Never animate by sliding one held pose.** Use real clips (UAL1/UAL2 move any mixamo-named rig), blend them over 4-7 frames, drive the gait by the ground covered, lock the standing foot with leg IK (`motion.py`).
+- **Arms hang as the clip says, not as the rig's T-pose says**: correct by bone direction, and keep the upper arm off a round belly.
+- **IK that starts at a small weight must be solved fully and then mixed in**; solving "a little" makes the elbow jump. Anything switched by a threshold (shoulder goes along) must fade in. After moving the shoulder, recompute ALL joints below it.
+- **Something that hangs goes where its grip is**: pose the arm first, then move the whole body so the hand is on the rope.
+- **Pop test**: third difference of each limb against the hips. Against the world every landing looks like a fault.
+- **Effects are fired by contacts**: dust from the reported steps, a burst from the fist on the frame it closes, a light pinned over the palm, ghosts along the path really taken across the picture.
+- **A style change needs a visible cause and opens at it.** Paint running out of a footprint reads at once; a full-screen flip reads as a glitch.
+- Smooth on ones when the camera moves on ones: characters on twos under a gliding camera judder.
+- A sky made of flat cards shows its edges as soon as a camera turns: use one closed ring.
+

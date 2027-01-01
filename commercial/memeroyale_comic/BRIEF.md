@@ -27,3 +27,8 @@ Look: living, breathing comic book with Grease Pencil; "more of an animation sty
 "Yeah I like that more, he helps them across imagine games. Also can we make the characters just a small bit more clear like in the spider verse video I showed you for an example. I love the style of the environment and I don't think we should change that at all unless some visual glitches are found but I think if the characters were a bit more crisp then it will make everything kind of pop a bit more." (same day)
 
 "Wow it looks incredible. Some special effects can kinda change styles every now and then like into the spiderverse did it. Use that as reference for a lot of the special effects and camera work too." (same day; technique only, no owned characters or designs)
+
+## Notes on the finished adventure version (2027-01-01), word for word
+- "Lots of glitches the animations need to be much better for everything. Needs lots more work. The effects are kinda mis placed too. I didn't really like it that much honestly."
+- "The glitches where the style changes with special effects needs to make sense and happen when it makes sense."
+What that means here: a style change needs a cause in the story and starts AT that cause (a door between worlds, a really big hit at its point of contact, something powering up). No other flips. Effects are fired by the action (contact point, real speed), never by hand-typed coordinates. Characters move with real clips, blended, feet locked, on ones. Judge motion from consecutive frames, never from single stills.

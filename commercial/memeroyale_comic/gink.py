@@ -173,7 +173,7 @@ def shoot(path, g, res, extra=None):
     if 'guests' in sys.modules:
         sys.modules['guests'].shade_all()
     bpy.context.view_layer.update()
-    S = strokes(g, res)
+    S = [] if os.environ.get('PREV') else strokes(g, res)           # PREV=1: motion previews without the pen
     json.dump(dict(mm=sc.camera.data.lens, res=res, strokes=S, sun=list(sc['sun']), lights=np.reshape(list(sc.get('lights', [])), (-1, 3)).tolist(), cam=list(sc.camera.matrix_world.translation), view=[list(r) for r in sc.camera.matrix_world.to_3x3().inverted()], **(extra or {})), open(path + '.json', 'w'))
     sc.render.filepath = path + '.exr'
     bpy.ops.render.render(write_still=True)

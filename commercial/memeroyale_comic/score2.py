@@ -215,7 +215,7 @@ s.pad(strL, 0, p, 49, 72), s.pad(chor, 0, p, 61, 66), s.bass(cb, 0, p, 29, 80, p
 s.mel(strH, 0, 'Ab5:4 Db6:4 C6:3 Ab5:1 Eb6:4 F6:4 Db6:4', 78), s.mel(tin, 0, '-:4 Ab5:1 Bb5:1 Db6:2 Eb6:3 F6:1 C6:4', 70)
 riser(at('leap') - 1.3, at('leap'), 'Db4', 10), strL.ramp(at('leap'), at('leap') + .1, 110, 110), chor.ramp(at('leap'), at('leap') + .1, 110, 110)
 # ================================================================================================ Arcadia: D major, fiddle and whistle, at a gallop
-hit(at('leap', 2), 'D')
+hit(at('leap', 19), 'D')
 s = Sec(at('leap'), at('arc2'), 4)
 p = ['D', 'G', 'D', 'A']
 GAL = (0, None, 2, 3, None, 2, 3, None, 2, 4, 3, 2)
@@ -225,7 +225,7 @@ s.mel(vio, 2, TH[0] + ' E5:3 Gb5:1 G5:2 A5:2', 88), s.mel(horn, 2, TH[0] + ' E5:
 for b in range(4):
     s.hits(tom, b, 'X..x..x.X..x..x.', 45, 82), s.hits(dr, b, '....x.......x...', TB, 56), s.hits(taiko, b, 'X.......x.......', 41, 82)
 # he jumps, and time stretches
-a, z = at('arc2'), at('arc2', 43)
+a, z = at('arc2'), at('arc2', 42)
 for q in ('D3', 'A3', 'D4', 'E4'):
     strL.n(a, z - a + .1, q, 58)
 for q in ('A4', 'B4', 'E5'):
@@ -237,7 +237,7 @@ s = Sec(z, at('arc3', 96), 4)
 p = ['D', 'G', 'D', 'A']
 s.pad(strL, 0, p, 50, 62), s.bass(cb, 0, p, 28, 72, pat=((0, 1, 0),)), s.ost(harp, 1, p[1:], 57, 56, (0, 1, 2, 3, 4, 3, 2, 1))
 s.mel(horn, 0, 'A4:2 D5:2 Gb5:4', 92, -12), s.mel(flt, 1, 'G5:3 Gb5:1 E5:2 D5:2 Gb5:4 A5:4 G5:2 Gb5:2 E5:4', 76), s.mel(obo, 2, 'D5:4 D5:4 B4:4 Db5:4', 62)
-light(at('arc3', 58), 0)
+light(at('arc3', 54), 0)
 # ================================================================================================ Baton Factory: E minor, everything is a machine
 s = Sec(at('bat1'), at('bat3', 31), 3)
 p = ['Em', 'C', 'B7']
