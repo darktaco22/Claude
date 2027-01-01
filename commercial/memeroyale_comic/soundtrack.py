@@ -127,6 +127,34 @@ def bars(names, sb, n, pre=.0, post=.0):
     return x
 
 
+def walkon(sb, n):
+    """The bass line of the bar before, for the beats where the song's bass rests: nothing falls into a hole under the pictures."""
+    q = BAR / 4
+    b = ST['bass']
+    lv = lambda k: np.sqrt((b[int((T0 + k * q) * SR):int((T0 + (k + 1) * q) * SR)] ** 2).mean() + 1e-12)
+    y = np.zeros((int(n * BAR * SR) + 1, 2))
+    i = 0
+    while i < int(n * 4):
+        k = int(sb * 4) + i
+        if lv(k) < .012 and lv(k - 4) > .08:
+            j = 1
+            while i + j < int(n * 4) and lv(k + j) < .012 and lv(k + j - 4) > .08:
+                j += 1
+            a = int((T0 + (k - 4) * q) * SR)
+            x = b[a:a + int(j * q * SR)].copy()
+            e = int(.012 * SR)
+            x[:e] *= np.linspace(0, 1, e)[:, None]
+            x[-e:] *= np.linspace(1, 0, e)[:, None]
+            o = int(i * q * SR)
+            m = min(len(x), len(y) - o)
+            y[o:o + m] += x[:m]
+            i += j
+        else:
+            i += 1
+    print('bass walks on', sb, 'for', round(float((np.abs(y).max(1) > .01).mean() * n * 4), 1), 'beats')
+    return y
+
+
 def lay(x, sec, g=1.0, bus='song'):
     k = int(sec * SR)
     if k < 0:
@@ -152,6 +180,9 @@ if cut.BATTLE:                                                   # twelve bars o
     f = D * FPS + np.arange(len(x)) / SR * FPS
     w2, go = S['war2'], S['war4'] + 35
     u = np.interp(f, [w2 + 2, w2 + 16, S['war3'], go - 6, go], [0, 1, .8, .25, 0])[:, None]      # the hum of the net swallows the music, he goes up, it is back
+    w_ = walkon(76, 12) * .7
+    w_[:int(5.9 * BAR * SR)] = 0                                 # before the storm the climbs do it
+    x[:len(w_)] += w_[:len(x)]
     lay(x * (1 - u) + filt(x, None, 420, 2) * u * 1.25, D, .92)
 else:
     lay(bars(ALL, 76, 4, .0, .03), D, .92)
@@ -160,6 +191,7 @@ L = (cut.TOTAL - S['walk']) / FPS / BAR
 B0 = 60 if cut.BATTLE else 80
 x = bars(('drums', 'bass', 'other'), B0, L, .0, .03)
 lay(x, S['walk'] / FPS, .74)
+lay(walkon(B0, L), S['walk'] / FPS, .60)
 lay(bars(('vocals',), B0, L, .0, .03), S['walk'] / FPS, .30)
 end = bars(ALL, 88, .9, .0, 1.2)
 lay(verb(end, 2.5, .4)[:int(TAIL * SR)], cut.TOTAL / FPS, .8)
@@ -202,7 +234,7 @@ for i, a in enumerate(np.arange(r0 + 8, r1 - 10, 7.4)):              # ribs of t
 for i in range(60):
     put(ping(520 * 2 ** (rng.choice([0, 2, 5, 7, 9, 12, 14]) / 12), .16, 3.5, 2), r0 + rng.uniform(4, r1 - r0), .030, rng.uniform(-1, 1))
 put(whoosh(1.5, 300, 7000, .94, .8), r1 - 1.5 * FPS + 1, .36)
-for b in (2, 4) if cut.BATTLE else (2,):                       # the song's bass rests for three beats in every second bar: a climb fills the hole and lands on the next bar
+for b in (2, 4, 6) if cut.BATTLE else (2,):                       # the song's bass rests for three beats in every second bar: a climb fills the hole and lands on the next bar
     e = cut.DROP + b * BAR * FPS
     d = .92 * BAR
     t = tt(d) / d

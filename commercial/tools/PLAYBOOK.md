@@ -703,3 +703,11 @@ The user turned down a full episode for sound and animation. What measuring agai
 - Web games pack models with meshopt and KTX2: `memeroyale_comic/web/unpack.mjs` opens them.
 - Memory, not CPU, kills parallel Blenders here (`dmesg | grep -i killed`): add up their peaks before starting one more. Cap scanned textures (`texture_limit_render`).
 - Persistent data on for a camera-only move, off when a long run keeps growing.
+
+### More from Into Imagine (battlefield)
+- **One sample, several suns:** Cycles follows only one light per sample, so three coloured suns arrive as a red/green/blue dither. Blur the raw light a little and divide by the cosine (`develop.sunlit`): clean light and shadow for free.
+- **Lines that pass the lens** end millions of pixels away: cut them (`ink.inframe`), or the pen draws black bars over faces and eats 4 GB.
+- **Speed shots:** smear the world without the figure, put the figure back sharp (`post.run`, `held`). Spin a falling figure round the hips, not the feet.
+- **Impact bursts:** one frame in front at the knuckles, then they open behind the fighters. Never over a face.
+- **Extras stay extras between cuts:** if an army is behind him in one shot, it is there in the next, or we see it leave.
+- **Memory:** all commands share 14 GB and `/dev/shm` counts. `free` does not show it.
