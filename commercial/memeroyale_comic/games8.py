@@ -67,13 +67,13 @@ class Swish:
         s.o.data.update()
 
 
-def ninja(i, path, to, n, strokes, gait=None, dip=.14, stop=None, look=None, ph=None, idm=None):
+def ninja(i, path, to, n, strokes, gait=None, dip=.14, stop=None, look=None, ph=None, idm=None, again=None):
     """One of the hundred: hooded, a katana in both hands, never still."""
     g = actor('v_spearman', 1.9, idm or 8 + i % 4)
     x, y = path(n)
     ph = .37 * i if ph is None else ph
     idle = Mo.clip('Sword_Idle', 1.0 + .07 * (i % 4), t0=ph, loop=True)
-    plays = (lambda a: [(-14, idle, 6)]) if not gait else (lambda a: [(-14, a.gait(gait, ph), 6)] + ([(stop, idle, 6)] if stop else []))
+    plays = (lambda a: [(-14, idle, 6)]) if not gait else (lambda a: [(-14, a.gait(gait, ph), 6)] + ([(stop, idle, 6)] if stop else []) + ([(again, a.gait(gait, ph), 5)] if again else []))
     sway = lambda f: 4 * math.sin(f * .16 + i * 1.9)
     D = dict(path=path, to=to, strokes=strokes, meet={}, reach=.96, floor=hz(x, y) - .036, dip=lambda f: dip + .05 * math.sin(f * .21 + i), plays=plays, mods=[('Spine', lambda f: (8, 0, sway(f)))])
     if look:
@@ -163,7 +163,7 @@ def sam4():
     return draw, O
 
 
-@shot(89, 'ink')
+@shot(111, 'ink')
 def sam5():
     """Two go for Pepe. He holds the first sword off, ducks under the next cut, hops and bonks him; the second comes from behind: a backflip right over him, bonk. Then his back meets somebody's back. The old
     man. They are not enemies. They are all round."""
@@ -174,31 +174,31 @@ def sam5():
     a = S.a
     G.lights((215, 30), (345, 30), (120, 14))
     tm = holds({10: 1, 27: 2, 56: 2})
-    BX_ = Mo.keys((-20, -7.0), (54, -6.4), (70, -2.35), (72, -2.24), (84, -2.24))      # back to back
-    old = Bl.Sword(actor('samurai', 1.95, 5), kat('s'), dict(path=lambda f: (BX_(f), .02), to=lambda f: 270 + 14 * math.sin(max(0, f - 74) * .25) * (f > 74), strokes=[(-20, 'lowR'), (60, 'lowR'), (70, 'right'), (76, 'guard'), (84, 'guard')], meet={},
-                       dip=lambda f: .26, plays=lambda q: [(-14, q.gait('Jog_Fwd_Loop', 0, -1), 6), (70, Mo.clip('Sword_Idle', 1, loop=True), 5)], spine=[(-20, 6, 0, 0), (66, 6, 0, 0), (72, -4, 0, 0), (84, 8, 0, 0)]), Bl.N2, 4).bake()
+    BX_ = Mo.keys((-20, -7.0), (54, -6.4), (70, -2.35), (72, -2.24), (97, -2.24), (106, -2.75))      # back to back; and then they go
+    old = Bl.Sword(actor('samurai', 1.95, 5), kat('s'), dict(path=lambda f: (BX_(f), .02), to=lambda f: 270 + 14 * math.sin(max(0, f - 74) * .25) * (f > 74), strokes=[(-20, 'lowR'), (60, 'lowR'), (70, 'right'), (76, 'guard'), (88, 'guard'), (96, 'right'), (100, 'right'), (106, 'flatL')], meet={},
+                       dip=lambda f: .26, plays=lambda q: [(-14, q.gait('Jog_Fwd_Loop', 0, -1), 6), (70, Mo.clip('Sword_Idle', 1, loop=True), 5)], spine=[(-20, 6, 0, 0), (66, 6, 0, 0), (72, -4, 0, 0), (84, 8, 0, 0), (97, 12, 0, 24), (106, 16, 0, -10)]), Bl.N2, 4).bake()
     print(old.a.report('sam5 samurai'), flush=True)
     Sa = saya(old.a)
     ring = ((3.0, 2.6), (1.0, 4.4), (-1.9, 4.9), (-4.9, 4.0), (-6.1, 1.6), (4.6, .6))
     R_ = []
     for i, (x, y) in enumerate(ring):
         d = Vector((x + 1.8, y, 0)).normalized()
-        w = Mo.keys((-20, 5.2), (38 + 2 * i, 4.6), (74 + i, 0), (100, 0))
-        R_.append(ninja(i, (lambda f, x=x, y=y, d=d, w=w: (x + d.x * w(f), y + d.y * w(f))), (lambda f, d=d: math.degrees(math.atan2(-d.x, -d.y))), Bl.N2, [(-20, 'high'), (62 + i, 'high'), (74 + i, 'guard'), (100, 'guard')], gait='Jog_Fwd_Loop', stop=70 + i, look=lambda f: Vector((-1.8, 0, 1.3))))
+        w = Mo.keys((-20, 5.2), (38 + 2 * i, 4.6), (74 + i, 0), (90 + i, 0), (106, -1.1))
+        R_.append(ninja(i, (lambda f, x=x, y=y, d=d, w=w: (x + d.x * w(f), y + d.y * w(f))), (lambda f, d=d: math.degrees(math.atan2(-d.x, -d.y))), Bl.N2, [(-20, 'high'), (62 + i, 'high'), (74 + i, 'guard'), (88 + i, 'guard'), (97 + i % 4, 'high'), (110, 'high')], gait='Jog_Fwd_Loop', stop=70 + i, again=90 + i, look=lambda f: Vector((-1.8, 0, 1.3))))
     Sw = [Swish(S, '8affb0', fast=.24), Swish(U, 'ff8a6a'), Swish(V, 'ff8a6a')]
     Sp = Wd.Burst(26, SPARK, seed=3, size=(.02, .07), floor=0, up=.9, grav=7, name='sk')
     Bo = [Wd.Burst(40, [('3dff7a', 1), ('ffffff', 1), ('ffe27a', 1)], seed=5 + i, size=(.03, .12), floor=0, up=.9, grav=5, name=f'bo{i}') for i in (0, 1)]
     P1, P2 = petals(130, 5, PET), petals(130, 9, PET)
     hp = [S.sword(t)[0] + S.sword(t)[1] * .62 for t in (Bl.BLOCK, Bl.BONK, Bl.WHACK)]
     g_ = lambda s, t: s.a.joint('Hips', t)
-    cam = [(0, (.3, -4.3, .95)), (12, (.5, -3.7, 1.15)), (26, (1.0, -3.5, .95)), (36, (-.2, -4.3, .55)), (46, (-1.2, -4.8, .55)), (58, (-1.3, -4.0, .95)), (72, (-1.8, -4.1, 1.05)), (84, (-1.75, -3.6, 1.25))]
+    cam = [(0, (.3, -4.3, .95)), (12, (.5, -3.7, 1.15)), (26, (1.0, -3.5, .95)), (36, (-.2, -4.3, .55)), (46, (-1.2, -4.8, .55)), (58, (-1.3, -4.0, .95)), (72, (-1.8, -4.1, 1.05)), (84, (-1.75, -3.6, 1.25)), (96, (-1.75, -3.45, 1.05)), (106, (-1.8, -4.3, .75))]
     at = [(0, (.6, 0, 1.10)), (12, (.5, 0, 1.15)), (26, (.5, 0, 1.15)), (36, (-.3, 0, 1.35)), (43, (-.8, 0, 1.85)), (50, (-1.1, 0, 1.25)), (60, (-1.1, 0, 1.15)), (72, (-1.75, 0, 1.15)), (84, (-1.8, 0, 1.12))]
 
     def draw(f):
         n = tm(f)
         go(f)
         Mo.grip(P, 'Right', 1.0), Mo.grip(P, 'Left', .4)
-        S.show(n, 'grit' if n < 22 else 'shout' if n < 31 else 'shock' if n < 38 else 'shout' if n < 60 else 'side' if n < 77 else 'grit')
+        S.show(n, 'grit' if n < 22 else 'shout' if n < 31 else 'shock' if n < 38 else 'shout' if n < 60 else 'side' if n < 77 else 'grit' if n < 82 else 'side' if n < 91 else 'grit' if n < 98 else 'shout')
         for s, t, g, k_ in ((U, Bl.BONK + 7, g1, P1), (V, Bl.WHACK + 11, g2, P2)):
             s.show(n)
             for o in g.meshes + [s.k]:
@@ -219,7 +219,7 @@ def sam5():
         perch(C, a, n, 0, .10 * (21 < n < 29) + .05 * abs(math.sin(f * .5)))
         kick = sum(math.exp(-(n - c) / 2.5) for c in (Bl.BLOCK, Bl.BONK, Bl.WHACK) if n >= c)
         m = [(p, dict(age=n - c, col='ffe2b0' if c == Bl.BLOCK else '8cff8a', r=.36)) for p, c in zip(hp, (Bl.BLOCK, Bl.BONK, Bl.WHACK)) if 0 <= n - c < 5]
-        return dict(cam=(path(cam, n) + shake(f, .006 + .045 * kick), path(at, n), 23 + 2 * smooth((n - 66) / 14), 4 - 8 * smooth(n / 40) + 7 * smooth((n - 52) / 30)), look=dict(marks=m), focus=4)
+        return dict(cam=(path(cam, n) + shake(f, .006 + .045 * kick), path(at, n), 23 + 2 * smooth((n - 66) / 14), 4 - 8 * smooth(n / 40) + 7 * smooth((n - 52) / 30) - 6 * smooth((n - 94) / 12)), look=dict(marks=m), focus=4)
     return draw, O
 
 

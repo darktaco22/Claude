@@ -8,8 +8,8 @@ ADV = not os.environ.get('TEASER') and not os.environ.get('PROOF')       # the l
 if ADV:
     CUT += [('door1', 0, 78), ('door2', 0, 112)]
     CUT = [c for c in CUT if c[0] != 'store'] + [('store', 0, 132)]
-    CUT += [(s, 0, n) for s, n in (('leap', 70), ('arc1', 67), ('arc2', 67), ('arc3', 96), ('bat1', 56), ('bat3', 67), ('bat2', 45), ('dash1', 44), ('race1', 50), ('chick', 67), ('chick2', 96), ('race2', 84), ('dash2', 44), ('army1', 56), ('army2', 104),
-                                   ('hop', 89), ('hop2', 80), ('dash3', 44), ('sam1', 67), ('sam2', 38), ('sam3', 110), ('temple1', 89), ('temple2', 92), ('ember1', 89), ('ember2', 112), ('door3', 104), ('alone', 112), ('lineup', 112), ('relay', 104), ('home2', 112), ('home', 177))]
+    CUT += [(s, 0, n) for s, n in (('leap', 70), ('arc1', 67), ('arc2', 67), ('arc3', 96), ('bat1', 56), ('bat3', 67), ('bat2', 45), ('dash1', 44), ('race1', 50), ('chick', 67), ('chick2', 96), ('race0', 89), ('race2', 84), ('dash2', 44), ('army1', 56), ('army3', 89), ('army2', 104),
+                                   ('hop', 133), ('hop2', 80), ('dash3', 44), ('sam1', 67), ('sam2', 38), ('sam4', 111), ('sam5', 111), ('sam3', 110), ('temple1', 89), ('temple2', 92), ('ember1', 89), ('ember2', 112), ('door3', 104), ('alone', 112), ('lineup', 156), ('relay', 104), ('thanks', 133), ('home2', 112), ('home', 177))]
 START, _t = {}, 0
 for _s, _a, _n in CUT:
     START[_s] = _t

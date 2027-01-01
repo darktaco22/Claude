@@ -89,7 +89,6 @@ def take(off):
     a.force = [(ON, ON + 12)]
     a.mods.append(('Spine', lambda f: (14 * E((f - 2) / 6) * (1 - E((f - ON + 4) / 8)) + 14 * E((f - 53) / 6) - 6 * E((f - 66) / 14), 0, 0)))
     fl = lambda f: E((f - OFF + 1) / 5) * (1 - E((f - ON + 5) / 5)) + E((f - J0 + 1) / 5) * (1 - E((f - J1 + 5) / 5))
-    a.mods += [('RightUpLeg', lambda f: (-34 * fl(f), 0, 0)), ('LeftUpLeg', lambda f: (20 * fl(f), 0, 0))]
     a.dip = lambda f: (.16 * max(0, 1 - abs(f - OFF + 2) / 3) + .22 * E((f - 52) / 5) * (1 - E((f - 58) / 5))
                        + .14 * max(0, 1 - abs(f - J0 + 2) / 3) + .20 * max(0, 1 - abs(f - J1 - 2) / 4))
     a.sq = Mo.keys((0, 1), (OFF - 2, .95), (OFF + 3, 1.07), (ON - 5, 1.0), (ON + 1, 1.02), (ON + 3, .88), (ON + 7, 1.03), (ON + 11, 1),
@@ -97,9 +96,9 @@ def take(off):
     at_ = lambda x, y, z: (lambda f: a.world(f) @ Vector((x, y, z)))
     w1 = lambda f: E((f - OFF + 1) / 6) * (1 - E((f - ON + 4) / 6))
     w2 = lambda f: E((f - J0 + 1) / 5) * (1 - E((f - J1 + 2) / 6))
-    a.reach += [dict(side='Left', at=at_(.62, -.35, 1.18), w=w1), dict(side='Right', at=at_(-.55, -.35, 1.18), w=w1),
-                dict(side='Left', at=at_(.72, -.25, 1.05), w=w2), dict(side='Right', at=at_(-.72, -.25, 1.05), w=w2),
-                dict(side='Left', at=at_(.28, -.58, 1.20), w=lambda f: E((f - T - 47) / 9))]
+    Tk = Tricks(a, [(OFF, ON, 'front'), (J0, J1, 'wheel')])             # he comes in head over heels, and the log is a cartwheel in the air
+    a.air = lambda f: A1(f) + A2(f) + Tk.up(f)
+    a.reach += [dict(side='Left', at=at_(.28, -.58, 1.20), w=lambda f: E((f - T - 47) / 9))]
     a.look = dict(at=lambda f: bp(f) + Vector((0, 0, .9)), w=lambda f: E((f - ON - 9) / 10) * .9)
     a.bake()
     print(a.report('take pepe'), flush=True)

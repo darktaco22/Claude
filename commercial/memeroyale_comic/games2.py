@@ -137,6 +137,9 @@ def sprint(name, n, kind, nl, cols, chick_, baton_, play):
         a.sq = Mo.keys((0, 1.03), (ON, 1.0), (ON + 2, .91), (ON + 6, 1.02), (J0 - 3, .95), (J0 + 3, 1.07), (n, 1.03))
         a.mods += [('Spine', lambda f: (15, 0, 0)), ('Head', lambda f: (-8, 0, 0)), ('RightUpLeg', lambda f: (-34 * min(1, fly(f)), 0, 0)), ('LeftUpLeg', lambda f: (20 * min(1, fly(f)), 0, 0))]
         a.reach += [dict(side='Left', at=local(a, .66, -.34, 1.16), w=lambda f: .9 * min(1, fly(f))), dict(side='Right', at=local(a, -.60, -.34, 1.16), w=lambda f: .9 * min(1, fly(f)))]
+        Tk = Tricks(a, [(0 if False else J0 + 1, J0 + 21, play.get('last', 'leap'))] + ([(HOP - 6, HOP + 6, play.get('trick', 'front'))] if HOP else []), arms=False)
+        air0 = a.air
+        a.air = lambda f: air0(f) + Tk.up(f)
         a.bake()
         print(a.report(name + ' pepe'), flush=True)
         W = []                                                       # people of the hall: they walk, they turn to look
@@ -169,7 +172,7 @@ def sprint(name, n, kind, nl, cols, chick_, baton_, play):
             if Ba:
                 sling(Ba, P)
             if C:
-                perch(C, a, f, 0, .04 * abs(math.sin(f * .6)))
+                birdie(C, a, Tk, f, .04 * abs(math.sin(f * .6)))
             hp = a.joint('Hips', f)
             Li.go(hp - Vector((0, 0, .62)), f, nl)
             St.go(f)
@@ -192,9 +195,9 @@ def sprint(name, n, kind, nl, cols, chick_, baton_, play):
     shot(n, 'mall')(build)
 
 
-sprint('dash1', 44, 'side', 2, ('3dffa0', 'ffc83a'), False, True, dict(folk=[(AR + 'merchant', 1.6, 3.3, 7.0, 180, .028), (AR + 'fox', 1.2, 2.5, 4.2, 250, 0), ('soldier', 1.85, 3.4, 10.5, 180, .034)], hop=22))
-sprint('dash2', 44, 'front', 4, ('37e0ff', 'ff8a3a'), True, True, dict(folk=[('samurai', 1.95, -2.9, 2.2, 0, .034), (AR + 'bunny', 1.2, 2.3, 1.0, 300, 0), ('baton', 1.55, 3.2, -1.5, 0, .034), (AR + 'merchant', 1.6, -3.3, -2.5, 20, 0)], dodge=.25))
-sprint('dash3', 44, 'over', 6, ('ff6ac0', 'ff3a24'), True, True, dict(folk=[(AR + 'redhood', 1.3, -2.4, 3.5, 90, 0), ('cowboy', 1.6, 2.9, 7.5, 180, .022), (AR + 'bunny', 1.2, -2.6, 8.2, 120, 0)], hop=20, dodge=0))
+sprint('dash1', 44, 'side', 2, ('3dffa0', 'ffc83a'), False, True, dict(folk=[(AR + 'merchant', 1.6, 3.3, 7.0, 180, .028), (AR + 'fox', 1.2, 2.5, 4.2, 250, 0), ('soldier', 1.85, 3.4, 10.5, 180, .034)], hop=22, trick='front'))
+sprint('dash2', 44, 'front', 4, ('37e0ff', 'ff8a3a'), True, True, dict(folk=[('samurai', 1.95, -2.9, 2.2, 0, .034), (AR + 'bunny', 1.2, 2.3, 1.0, 300, 0), ('baton', 1.55, 3.2, -1.5, 0, .034), (AR + 'merchant', 1.6, -3.3, -2.5, 20, 0)], dodge=.25, last='twist'))
+sprint('dash3', 44, 'over', 6, ('ff6ac0', 'ff3a24'), True, True, dict(folk=[(AR + 'redhood', 1.3, -2.4, 3.5, 90, 0), ('cowboy', 1.6, 2.9, 7.5, 180, .022), (AR + 'bunny', 1.2, -2.6, 8.2, 120, 0)], hop=20, dodge=0, trick='wheel', last='spin'))
 
 
 # ================================================================================================ War City
@@ -203,9 +206,29 @@ def squad(n, sp, clip_, V, h=1.85):
     for i, (x, y, ph) in enumerate(sp):
         c = Mo.Act(Mo.Rig(actor('soldier', h, 6 + i)), n, seed=i)
         L.append(c)
-        c.path, c.to = (lambda f, x=x, y=y: (x, y - V * f)), lambda f: 180
+        c.path, c.to = (lambda f, x=x, y=y, i=i: (x + .16 * math.sin(f * .11 + 2 * i), y - V * f - .25 * math.sin(f * .06 + i))), lambda f, i=i: 180 + 9 * math.sin(f * .11 + 2 * i + 1.5)
         c.play(-14, c.gait(clip_, ph))
     return L
+
+
+class Flash:
+    """Fire at the muzzles: a short star and a tracer, each rifle in its own beat."""
+
+    def __init__(s, n):
+        M = dict(a=Wd.m('mz_a', 'fff0b0', 27), b=Wd.m('mz_b', 'ff9a2e', 27))
+        me = serpent.boxes('muzzle', [('b', (0, .12, 0), (.30, .34, .05), serpent.ry(a), .15) for a in (0, 1.05, 2.1)] + [('a', (0, .10, 0), (.15, .44, .15), None, .1)], M)
+        ms = serpent.boxes('tracr', [('a', (0, 0, 0), (.025, 1.3, .025), None)], M)
+        s.L = [(serpent.put(f'mz{i}', me, False), serpent.put(f'tr{i}', ms, False)) for i in range(n)]
+
+    def go(s, L, f, on):
+        for i, (c, (o, t)) in enumerate(zip(L, s.L)):
+            k = (f + 3 * i) % (5 + i % 2)
+            go = on(i)
+            d = c.world(f).to_3x3() @ Vector((0, -1, .03))
+            p = c.hand('Right', f) + d * .78 + Vector((0, 0, .06))
+            o.hide_render, t.hide_render = not (go and k < 2), not (go and k < 4)
+            o.matrix_world = Matrix.Translation(p) @ d.to_track_quat('Y', 'Z').to_matrix().to_4x4() @ Matrix.Rotation(f * 1.7, 4, 'Y') @ Matrix.Scale(1 - .3 * k, 4)
+            t.matrix_world = Matrix.Translation(p + d * (1.5 + 4.5 * k)) @ d.to_track_quat('Y', 'Z').to_matrix().to_4x4()
 
 
 @shot(56, 'front')
@@ -220,6 +243,7 @@ def army1():
         c.mods.append(('Spine', lambda f, i=i: (12 + 10 * max(pulse(f - 1 - i, t, 14) * E_((f - 1 - i - t) / 3) for t in BANG), 0, 0)))
         c.bake()
         print(c.report(f'army1 soldier {i}'), flush=True)
+    Fl = Flash(4)
     a = Mo.Act(Mo.Rig(P), N)
     a.path, a.to = (lambda f: (.1 + .12 * math.sin(f / 9), 2.6 - V * f)), lambda f: 180
     a.play(-14, a.gait('Sprint_Loop'))
@@ -241,6 +265,7 @@ def army1():
         a.show(f, 'shock' if 20 <= f < 42 else 'grit')
         for c in L:
             c.show(f)
+        Fl.go(L, f, lambda i: (f + 11 * i) % 30 < 17)
         d = (a.world(f).to_3x3() @ Vector((-.25, -.55 + .15 * math.sin(f * .55), .75))).normalized()
         Ba.at(a.hand('Right', f) + d * .18, d)
         Li.go(a.joint('Hips', f) - Vector((0, 0, .62)), f, 4)
@@ -299,15 +324,22 @@ def army2():
     a.reach.append(dict(side='Right', at=local(a, -.42, -.36, 1.18), w=wn))
     a.bake()
     print(a.report('army2 pepe'), flush=True)
-    L = []
-    for i, (x, y, h, c_) in enumerate(sp):
+    L, Fl = [], Flash(4)
+    for i, (x, y, h, c_) in enumerate([(-1.75, 1.5, 168, 0), (1.75, 1.7, 195, 1), (-3.0, 3.0, 175, 2), (3.0, 3.3, 190, 3)]):
         c = Mo.Act(Mo.Rig(actor('soldier', 1.85, 6 + i)), N, seed=i)
-        c.path, c.to = (lambda f, x=x, y=y: (x, y)), (lambda f, h=h: h)
-        c.play(-14, Mo.clip(c_, 1, t0=.6 * i, loop=True))
-        c.play(HIT + 8 + 2 * i, Mo.clip('Idle_Loop', 1, t0=.4 * i, loop=True), 9)
-        c.mods.append(('Spine', lambda f, i=i: (12 * E_((f - 22 - i) / 8) * (1 - E_((f - HIT - 1 - i) / 5)), 0, 0)))      # heads down when it is nearly there
-        c.reach += cheer(c, i, 60)
-        c.look = dict(at=lambda f: shell(f) if f < 60 else Vector((0, 0, 1.1)), w=lambda f: .85)
+        IN = 15 + 2 * (i % 3)                                        # they come running and firing, throw themselves down, and are up again before it has gone off
+        yy = Mo.onward((-14, y + 5.6), (0, y + 2.7 + .2 * i), (IN, y), (104, y))
+        xx = Mo.keys((0, x * 1.25), (IN, x), (HIT + 12, x), (HIT + 34, x * .80), (104, x * .80))
+        c.path, c.to = (lambda f, xx=xx, yy=yy, IN=IN, y=y: (xx(f), yy(f) if f < IN else y)), (lambda f, h=h: h)
+        c.play(-14, c.gait('Jog_Fwd_Loop', .3 * i)), c.play(IN - 2, Mo.clip('Crouch_Idle_Loop', 1.6, t0=.6 * i, loop=True), 4)
+        c.play(HIT + 5 + 2 * i, Mo.clip('Idle_Loop', 1.3, t0=.4 * i, loop=True), 6)
+        dn = lambda f, i=i, IN=IN: E_((f - IN) / 5) * (1 - E_((f - HIT - 2 - 2 * i) / 5))
+        c.mods.append(('Spine', lambda f, i=i, dn=dn: (10 + 24 * dn(f) + (3 * math.sin(f * 2.1 + i)) * dn(f) - 10 * E_((f - HIT - 4) / 6), 0, 5 * math.sin(f * .5 + i) * dn(f))))      # they shake
+        c.dip = lambda f, dn=dn, i=i: .16 * dn(f) + .05 * (1 - dn(f)) * abs(math.sin(f * .33 + i))
+        c.reach.append(dict(side='Left', at=(lambda c: (lambda f: c.joint_('Head', f) if False else c.world(f) @ Vector((.10, -.26, 1.30))))(c), w=lambda f, dn=dn: .9 * dn(f)))      # an arm over the helmet
+        c.reach += cheer(c, i, HIT + 12)
+        c.look = dict(at=lambda f, x=x: Vector((x * 2, -14, 2.0)) if f < 12 else shell(f) if f < 54 else Vector((0, 0, 1.1)), w=lambda f, dn=dn: .85 * (1 - .6 * dn(f)))
+        c.solid = True
         c.bake()
         print(c.report(f'army2 soldier {i}'), flush=True)
         L.append(c)
@@ -326,6 +358,7 @@ def army2():
         perch(C, a, f, 0, .22 * pulse(f, HIT, 9) + .07 * abs(math.sin(f * .5)) * (f > 62))
         for c in L:
             c.show(f)
+        Fl.go(L, f, lambda i: f < 15 + 2 * (i % 3))
         p = shell(f)
         v = (shell(f + .5) - shell(f - .5)) if b != 0 else Z_ - H_
         sh.hide_render = b > 20

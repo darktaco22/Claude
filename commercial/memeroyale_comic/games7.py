@@ -152,13 +152,13 @@ def race0():
     return draw, O
 
 
-@shot(89, 'coast')
+@shot(84, 'coast')
 def race2():
     """Last on the coast road, the gate in sight. He points the baton out behind: it goes off like a rocket, the nose comes up, and the truck flies past all three. The wash of it spins the bear round like a
     top; the log hangs on to its wheel. Through the gate, first."""
     O, g = Wd.coast()
     ex = coastset()
-    GY, ON, N = 88, 26, 89
+    GY, ON, N = 88, 26, 84
     gt = Gu.Guest('o/mr_turbo-race-gantry', h=8.6, idm=22, smooth=2)
     gt.place((0, GY, 0), 0)
     T = Truck()
@@ -222,5 +222,5 @@ def race2():
         e = f / 88
         bo = E_(b / 8) * (1 - .6 * E_((b - 20) / 20))
         cm = Vector((p.x + Mo_race[0](f), p.y + Mo_race[1](f), Mo_race[2](f)))
-        return dict(cam=(cm + shake(f, .010 + .05 * pulse(f, ON, 9)), (p.x * .55, p.y + Mo_race[3](f), 1.95 + .9 * smooth((f - 48) / 30)), 21 - 5 * bo, 7 - 13 * e), look=dict(white=.9 * smooth((f - 83) / 5)), focus=5)
+        return dict(cam=(cm + shake(f, .010 + .05 * pulse(f, ON, 9)), (p.x * .55, p.y + Mo_race[3](f), 1.95 + .9 * smooth((f - 48) / 30)), 21 - 5 * bo, 7 - 13 * e), look=dict(white=.9 * smooth((f - 78) / 5)), focus=5)
     return draw, O

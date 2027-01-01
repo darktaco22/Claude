@@ -2,24 +2,24 @@
 JUMP = lambda ph: (lambda f, s: Mo.sample('Sprint_Loop', (.21 + ph + .05 * (f - s) / 8) % .6667, True))
 
 
-@shot(89, 'hop')
+@shot(133, 'hop')
 def hop():
     """A cub has fallen off the tower in the sky. Up they go, block after block, the little one on his back; every block gives under his feet and throws him on."""
     O, g = Wd.skyhop()
     P, Li, C = Pepe('grit', grip=True), Lights(5), Chick(.30)
     cb, ma = cub('cub', .50), cub('ma', 1.5, 15)
     G.lights((205, 46), (30, 24), (110, -10))
-    H_, ST, N = Wd.HOPS, 7.4, 89
+    H_, ST, N = Wd.HOPS[4:], 16.6, 133                             # eight jumps, a beat and a half each: time enough to see every trick
     tp = serpent.boxes('top', [('c', (.9, -3.0, 20.79), (5.2, 3.2, .4), None), ('t', (.9, -3.0, 20.4), (4.4, 2.6, .4), None), ('p', (.9, -3.0, 20.05), (2.2, 1.4, .3), None)], dict(c=Wd.m('tp_c', 'ffd24a'), t=Wd.m('tp_t', 'fff2e0'), p=Wd.m('tp_p', 'ff7ab0', 27)))
     serpent.put('top', tp)                                           # the same last block as in the next shot, and she waits at the same place
-    Pf = [Wd.Burst(14, [('ffffff', 0), ('ffe27a', 1)], seed=i, size=(.05, .16), name=f'pf{i}', floor=None, grav=3) for i in range(13)]
+    Pf = [Wd.Burst(14, [('ffffff', 0), ('ffe27a', 1)], seed=i, size=(.05, .16), name=f'pf{i}', floor=None, grav=3) for i in range(9)]
 
     def where(f):
         k = min(len(H_) - 1.001, max(0, f / ST))
         i = int(k)
         u = k - i
         a_, b = Vector(H_[i]), Vector(H_[i + 1])
-        w = min(1, max(0, (u - .20) / .80))
+        w = min(1, max(0, (u - .18) / .82))
         p = a_.lerp(b, w)
         p.z += 1.15 * 4 * w * (1 - w)
         return p, w, i, u
@@ -29,19 +29,27 @@ def hop():
             HD[i] -= 360
         while HD[i] - HD[i - 1] < -180:
             HD[i] += 360
+    An = []
+    for h_ in H_:                                                   # where each block lies round the tower
+        q_ = math.degrees(math.atan2(h_[1] - 1.2, h_[0]))
+        while An and q_ < An[-1] - 180:
+            q_ += 360
+        An.append(q_)
+    AN = Mo.keys(*[(k, q_) for k, q_ in enumerate(An)])
     hd = Mo.keys(*[((i + .55) * ST, h_) for i, h_ in enumerate(HD)])
     a = Mo.Act(Mo.Rig(P), N)
-    a.path, a.to, a.air = (lambda f: tuple(where(f)[0][:2])), hd, lambda f: where(f)[0].z
+    a.path, a.to, a.air = (lambda f: tuple(where(f)[0][:2])), hd, lambda f: where(f)[0].z + Tk.up(f)
     a.feet = lambda f: 0.0
-    for i in range(-2, 13):
-        a.play(i * ST + 1.0, JUMP(0 if i % 2 else .3333), 3)
+    a.play(-14, Mo.clip('NinjaJump_Idle_Loop', 1, loop=True))
+    SHOW = ['front', 'splits', 'wheel', 'spin', 'back', 'sit', 'cork', 'layout', 'star']
+    Tk = Tricks(a, [((i + .18) * ST, (i + 1) * ST, k) for i, k in enumerate(SHOW)])
     con = lambda f: max(0, 1 - abs(((f / ST + .5) % 1) - .5 - .10) * ST / 2.0)      # how deep he sits in the landing
     air_ = lambda f: where(f)[1] * (1 - where(f)[1]) * 4
     a.dip = lambda f: .34 * con(f)
     a.sq = lambda f: 1 - .09 * con(f) + .06 * max(0, 1 - abs(where(f)[1] - .25) * 5)
-    a.mods += [('Spine', lambda f: (12 - 10 * air_(f), 0, 0)), ('Head', lambda f: (-10, 0, 0))]
-    a.reach += [dict(side='Left', at=local(a, .62, -.30, lambda f: .98 + .34 * air_(f)), w=lambda f: .9), dict(side='Right', at=local(a, -.62, -.30, lambda f: .98 + .34 * air_(f)), w=lambda f: .9)]
-    a.look = dict(at=lambda f: Vector(H_[min(12, where(f)[2] + 2)]) + Vector((0, 0, .8)), w=lambda f: .7)
+    a.mods += [('Spine', lambda f: (12 - 10 * air_(f) - 6 * Tk.env(f)[1], 0, 0)), ('Head', lambda f: (-10, 0, 0))]
+    a.reach[:0] = [dict(side='Left', at=local(a, .50, -.34, .92), w=lambda f: .9 * (1 - Tk.env(f)[1])), dict(side='Right', at=local(a, -.50, -.34, .92), w=lambda f: .9 * (1 - Tk.env(f)[1]))]
+    a.look = dict(at=lambda f: Vector(H_[min(len(H_) - 1, where(f)[2] + 2)]) + Vector((0, 0, .8)), w=lambda f: .7 * (1 - Tk.env(f)[1]))
     a.bake()
     print(a.report('hop pepe'), flush=True)
     back = []                                                        # the cub hangs on behind: it comes after every jump, a little late
@@ -49,29 +57,37 @@ def hop():
     c0 = None
     for f in range(-14, N + 1):
         D, P_, M = a.J[f]
-        t = M @ (P_['Spine2'] + D['Spine2'] @ Vector((0, .40, .12)))
+        t = M @ (P_['Spine2'] + D['Spine2'] @ Vector((0, .40, -.10)))
         c0 = t.copy() if c0 is None else c0
         v = (v + (t - c0) * .42) * .62
         c0 = c0 + v
         c0 = t + (c0 - t) * min(1, .22 / max(.01, (c0 - t).length))
         back.append(c0.copy())
 
+    Cl = [Wd.Burst(10, [(c, 1)], seed=60 + i, size=(.04, .11), floor=None, name=f'cl{i}', up=.8, grav=5) for i, c in enumerate(('ff5a8a', 'ffd24a', '4ac8ff', '7ae05a'))]
+
     def draw(f):
         Mo.grip(P, 'Left', .1), Mo.grip(P, 'Right', .1)
         p, w, i, u = where(f)
-        a.show(f, 'shout' if .2 < w < .8 and i % 2 else 'grit')
-        cb(back[f + 14], hd(f), -10 - 14 * (w - .5), 5 * math.sin(f * .8))
+        a.show(f, 'shout' if .2 < w < .8 and i % 3 != 1 else 'happy' if i in (3, 5) else 'grit')
+        r = a.tilt(f)
+        cb(back[f + 14], hd(f) - r[2], r[0] - 10 - 14 * (w - .5), r[1] + 5 * math.sin(f * .8))      # he hangs on through all of it
         ma(Vector((2.25, -2.65, 21.76)) + Vector((0, 0, .10 * abs(math.sin(f * .28)))), 238, 0, 4 * math.sin(f * .28))
         Li.go(a.joint('Hips', f) - Vector((0, 0, .62)), f, 5)
-        perch(C, a, f, 0, .06 * air_(f))
+        birdie(C, a, Tk, f, .06 * air_(f))
         for j, b in enumerate(Pf):
-            b.go(Vector(H_[j]) + Vector((0, 0, .05)), f - (j * ST + .8), v=3.5, drag=3, life=16)
-        e = f / 88
-        zc = sum(where(min(95, max(0, f + k)))[0].z for k in range(-5, 6)) / 11
-        xy = sum((where(min(95, max(0, f + k)))[0] for k in range(-5, 6)), Vector()) / 11
-        an = math.radians(28 + 55 * (f / ST - 1) + 16 - 30 * e)
-        r_ = 9.0 - 2.4 * math.sin(math.pi * e)
-        return dict(cam=(Vector((math.cos(an) * r_, 1.2 + math.sin(an) * r_, zc + 2.6 - 2.3 * e)), (xy.x * .82, 1.2 + (xy.y - 1.2) * .82, zc + .55), 21, -16 + 28 * e), look={}, focus=8)
+            b.go(Vector(H_[j]) + Vector((0, 0, .05)), f - (j * ST + .4), v=3.5, drag=3, life=16)
+        for j, b in enumerate(Cl):                                   # a puff of colour at the top of a trick
+            n_ = [k for k in range(8) if k % 4 == j and (k + .6) * ST <= f]
+            t_ = (n_[-1] + .6) * ST if n_ else 999
+            b.go(where(t_)[0] + Vector((0, 0, 1.0 + Tk.up(t_))) if n_ else (0, 0, -50), f - t_, v=5, drag=2.5, life=16)
+        e = f / 132
+        W_ = [where(min(140, max(0, f + k)))[0] for k in range(-6, 7)]
+        m_ = sum(W_, Vector()) / 13
+        c_ = m_.lerp(where(f)[0] + Vector((0, 0, Tk.up(f))), .45)    # half with him, half calm
+        an = math.radians(AN(f / ST) + 34 - 26 * e)                    # ahead of him on his way round: we see his face
+        r_ = 7.6 - 1.3 * math.sin(math.pi * e)
+        return dict(cam=((math.cos(an) * r_, 1.2 + math.sin(an) * r_, m_.z + 1.5 - .9 * math.sin(f / 21) - .8 * e), (c_.x * .92, 1.2 + (c_.y - 1.2) * .92, c_.z + .75), 24, -12 + 22 * e), look={}, focus=6)
     return draw, O
 
 
@@ -101,7 +117,15 @@ def hop2():
     a.tilt = lambda f: (-9 * math.sin((f - 24) * .42) * wob(f), 0, 0)
     a.dip = lambda f: .12 * wob(f)
     a.reach += [dict(side=s, at=local(a, x, lambda f, x=x: -.12 + .34 * math.cos((f - 24) * .62 + (x > 0) * 3.1), lambda f, x=x: 1.16 + .26 * math.sin((f - 24) * .62 + (x > 0) * 3.1)), w=wob) for s, x in (('Left', .58), ('Right', -.58))]
-    a.reach.append(dict(side='Right', at=local(a, lambda f: -.50 - .13 * math.sin(f * .62), -.16, 1.30), w=lambda f: E_((f - 54) / 9)))
+    UP = [(t + .5, t + 8, .20 + .05 * i) for i, t in enumerate(BO)] + [(53, 60, .16), (66, 77, .62)]      # every time she lands he is thrown up too; the light comes, and he jumps for joy
+    Tk = Tricks(a, [(66, 77, 'star')])
+    a.air = lambda f: sum(Mo.arc(*q)(f) for q in UP)
+    a.feet = lambda f: 0.0 if any(q[0] < f < q[1] for q in UP) else 1.0
+    d0 = a.dip
+    a.dip = lambda f: d0(f) + sum(.16 * max(0, 1 - abs(f - q[0] + 1.5) / 3) + .18 * max(0, 1 - abs(f - q[1] - 1.5) / 3) for q in UP)
+    gone = lambda f: E_((f - 3) / 5) * (1 - E_((f - 19) / 5))           # both arms go up with the cub: jump!
+    a.reach += [dict(side=s, at=local(a, x, -.40, lambda f: .95 + .75 * E_((f - 6) / 6)), w=gone) for s, x in (('Left', .26), ('Right', -.26))]
+    a.reach.append(dict(side='Right', at=local(a, lambda f: -.50 - .13 * math.sin(f * .62), -.16, 1.30), w=lambda f: E_((f - 54) / 6) * (1 - E_((f - 63) / 3)) + E_((f - 76) / 4)))
     a.look = dict(at=lambda f: cubpos(f) + Vector((0, 0, .3)), w=lambda f: .9)
     s0, s1 = X + Vector((.62, -.25, .26)), ME + Vector((-.05, -.05, 1.03))      # onto her head, between the ears
 
