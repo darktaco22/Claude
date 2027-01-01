@@ -8520,3 +8520,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - One look at 14:07, the 2,100 busiest events, 949 with one winner and at least three open answers: best No set -0.01% (Yes bids add up to just under $1), best Yes set -0.7%. In the real order books of the 26 closest: none pays, $0.00 in all. 56 No sets lie within a cent: others keep them exactly at the line.
 - Closed after one look, no recorder. Gaps that last seconds would need a faster machine than ours and all legs filled at once.
 - Loader note: the events list is now only sent compressed (curl --compressed) above 50 events a page.
+
+## 01-01 stock tokens on Solana against their perps 14:33 (14:33 written; question 119, by me): no, the gaps are smaller than the costs
+- Plan before any price (research/stocktokens): buy the token when it falls 1, 1.5 or 2.5% behind the Hyperliquid perp (against its usual distance of the last 14 days), short the perp, out when the gap is closed; 0.89% of costs a round trip. 14 tokens, hourly, up to 221 days; design half 99 days, kept half only if a variant pays.
+- Gaps are small: usual size 0.2 to 0.3% (HOOD 1.0%, a thin pool). Under -1%: 34 times in 99 days, 26 of them HOOD; under -2.5%: never.
+- Design: 1.0% 26 trades, 27% won, -$0.20 a day per $1,000 (before costs +$0.09); 1.5% 9 trades, -$0.09; 2.5% no trade. They do close, in about 4 hours on average, but for less than the two sides cost.
+- All variants lose, so nothing was picked; the kept half was not read. Closed, no lab book. Short histories for AAPL, AMD, COIN, GOOGL and PLTR (56 to 113 days, little trading) do not change the picture.

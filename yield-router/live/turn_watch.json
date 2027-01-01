@@ -1,15 +1,56 @@
 {
- "t": 1798812028,
+ "t": 1798813976,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
+  "BTC": {
+   "px": 49090.3,
+   "prev": 50770.0,
+   "funding": 6.43,
+   "support": 42489.0,
+   "vs_support": 0.1554,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1612.5,
+   "prev": 1641.5,
+   "funding": 10.39
+  },
+  "SOL": {
+   "px": 60.593,
+   "prev": 62.477,
+   "funding": 10.95,
+   "support": 52.214,
+   "vs_support": 0.1605,
+   "next": 52.214
+  },
   "fng": 19,
-  "realized": 49295,
-  "realized_date": "2026-12-30"
+  "realized": 49264,
+  "realized_date": "2026-12-31",
+  "mvrv": 0.996
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.996 (BTC $49,090 vs realized $49,264)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding +6.4%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   false,
+   "SOL funding +10.9%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 19"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $60.59 vs support $52.21 (+16.1%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $49,090.30 vs support $42,489.00 (+15.5%)"
   ]
  },
  "news": {
@@ -23,46 +64,12 @@
    "google news: 'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold\u2014Betting on a 2027 Bullion Comeback?"
   ],
   "Short squeeze / relief": [
-   "google news: Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?",
-   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month"
+   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
+   "google news: Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798480017,
-   "mvrv": 0.983,
-   "btc": 48610.0,
-   "sol": 59.084,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798480957,
-   "mvrv": 0.983,
-   "btc": 48591.0,
-   "sol": 59.166,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798481860,
    "mvrv": 0.982,
@@ -4725,6 +4732,38 @@
    "fund_sol": null,
    "fng": 19,
    "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798812969,
+   "mvrv": 1.003,
+   "btc": 49397.0,
+   "sol": 60.997,
+   "fund_btc": 6.41,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798813976,
+   "mvrv": 0.996,
+   "btc": 49090.3,
+   "sol": 60.593,
+   "fund_btc": 6.43,
+   "fund_sol": 10.95,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
    "news": {
     "Capitulation": 2,
     "Dip buying": 1,
