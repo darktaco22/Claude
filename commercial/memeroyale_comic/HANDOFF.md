@@ -1,6 +1,7 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
 ## NOW: the adventure version (4016 frames, 167.3 s), newer than everything further down
+**Finished 2027-01-01** and sent: 2:49, 1920 x 804, -10.4 LUFS. Waiting for the user's notes. Clips of every shot: /root/gp/clips (some are links into /dev/shm/clips: gone after a restart). To change one shot: delete its clip, step 2 for that shot, step 4.
 Treatment `ADVENTURE.md`, notes `BRIEF.md`. The 55 s film is the "teaser" (TEASER=1). No Glitch, no duel: he helps people in nine games.
 1. Shots: `adv.py`, `adv2.py`, `long4.homepic` in `film.py`; order in `cut.py`. Look change: figures crisper (`clear` in develop.py), `styles.py`.
 2. Render, in the background, same line again on exit 3 (finished clips in /root/gp/clips are skipped):
@@ -8,7 +9,7 @@ Treatment `ADVENTURE.md`, notes `BRIEF.md`. The 55 s film is the "teaser" (TEASE
    To redo one shot delete its clip first. Then homepic with its pictures kept: `bash shot.sh homepic /dev/shm/full/homepic 2 1 1006`, then `python3 home.py /dev/shm/homef i n`,
    room `python3 roomwarp.py /dev/shm/room /dev/shm/roomd /dev/shm/roomf i n`, dive `python3 dive.py /dev/shm/dive /dev/shm/ride i/n` (needs the ride as pictures).
 3. Sound: `python3 score2.py /dev/shm/score.wav` (original orchestral score, film time), then `python3 soundtrack.py /dev/shm/mix.wav` (song until he lands, `sfx2.py` for the rest).
-4. Film: `python3 edit.py picture.mp4` (captions, page turns; lists what is missing), then put mix.wav under it.
+4. Film: `bash final.sh OUT.mp4` (edit.py: captions, page turns, lists what is missing; adds mix.wav; checks black, frozen, loudness, quiet holes). The dive needs the first 30 ride pictures: `ffmpeg -i ride.mp4 -frames:v 30 -start_number 0 -q:v 1 /dev/shm/ride/%04d.jpg`.
 Drafts: `bash dr.sh "shot f,f"`. It refuses with "no room" when memory is short; until 2027-01-01 it hid that and showed the OLD picture. What is at a place in a picture: `PROBE=x,y`.
 
 ---------------------------------------------------------------- older: the teaser
