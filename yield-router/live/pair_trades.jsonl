@@ -374,3 +374,6 @@
 {"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": 1, "opened": 1798841700, "hours": 0.75, "bp": 13.8}
 {"book": "cloud pairs", "pair": "CRWV/NBIS", "side": 1, "opened": 1798727400, "hours": 32.5, "bp": -91.6}
 {"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": 1, "opened": 1798743600, "hours": 28.0, "bp": -128.0}
+{"book": "auto pairs", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}
+{"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}
+{"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}

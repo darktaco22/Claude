@@ -8567,3 +8567,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Plan first (research/deadline): 1,500 random closed Polymarket questions with a deadline in the text, open 20 days or more, no filter on volume; No bought 30, 14 or 7 days before the deadline at the daily price plus a cent and the fee, held to the end. Six cells, mark t 2.5 on deadlines to 2026-04-30 (541 questions, 484 with prices).
 - Yes at 5 to 20 cents: 30 days +5.3% a trade (t 1.7, 61 events; cost 10.5%, came 4.7%), 14 days +4.5% (t 1.4, 69), 7 days +3.5% (t 0.9, 51). Yes at 20 to 50 cents: +7.6% (t 0.6, 35), -4.9%, -10.1%. No cell passes; the newer period was not read.
 - All three long-shot cells point the same way, with far too few events. So question 128: only '30 days, 5 to 20 cents', on 1,543 other events of the same years, own marks (research/deadline/PLAN2.txt).
+
+## 01-01 No 30 days before a deadline, fresh sample 23:56 (23:56 written; question 128, by me): no, closed for good
+- Plan before loading (research/deadline/PLAN2.txt): only the best cell of question 127 (Yes at 5 to 20 cents, 30 days before the deadline in the question), on 1,883 other questions from 1,543 other events, deadlines 2025-01 to 2026-04.
+- 494 trades in 462 events: Yes cost 10.6% and came 7.7%; No earned +2.0% a trade at one cent over the price (t 1.4; grouped by month 2.1, 11 of 16 months up), +0.9% at two cents (t 0.6), -0.2% at three. Marks were +2.5%, t 2.5. The +5.3% of the first 61 events was mostly luck.
+- Long shots are a little too dear 30 days out (about 3 points), but the offer takes it, as 7 days and 1 day before the end (12-29). The newer period stays unread. Only waiting bids could earn it: that is what question 118 measures.
