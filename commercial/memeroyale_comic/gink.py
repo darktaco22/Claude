@@ -1,0 +1,122 @@
+"""Blender side of the living comic: real Grease Pencil strokes (Line Art modifier) of the posed 3D scene, plus flat data layers for the paint.
+rig() -> ink() -> shoot(path): path.exr (colour, normals, ids, depth, sun) and path.json (strokes in picture pixels: layer, points, depth, which character)."""
+import json
+import os
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+for p in (HERE, HERE + '/../memeroyale_ep1', HERE + '/../memeroyale_anime'):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import ekit as E  # noqa: E402
+import poses  # noqa: E402
+A, K = E.A, E.K
+LAYERS = dict(sil=dict(use_contour=True), crease=dict(use_crease=True, use_intersection=True, use_material=False))
+
+
+def proxy(o, sub=1, smooth=4):
+    """What the pen looks at: the same posed skin, seams welded, a little smoother, so that contours run as one long stroke."""
+    import bmesh
+    me = o.data.copy()
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.0006)
+    bm.to_mesh(me)
+    bm.free()
+    for f in me.polygons:
+        f.use_smooth = True
+    q = o.copy()
+    q.data = me
+    q.name = 'ink_' + o.name
+    PEN.objects.link(q)
+    if smooth:
+        m = q.modifiers.new('sm', 'SMOOTH')
+        m.factor, m.iterations = .5, smooth
+    if sub:
+        m = q.modifiers.new('sub', 'SUBSURF')
+        m.levels = m.render_levels = sub
+    for a in ('camera', 'diffuse', 'glossy', 'transmission', 'shadow', 'volume_scatter'):
+        setattr(q, 'visible_' + a, False)
+    o.lineart.usage = 'EXCLUDE'
+    return q
+
+
+def scene(res):
+    global PEN
+    K.ACTORS.clear()
+    sc = A.scene(res)
+    PEN = bpy.data.collections.new('pen')
+    sc.collection.children.link(PEN)
+    cam = K.link(bpy.data.objects.new('cam', bpy.data.cameras.new('cam')))
+    cam.data.clip_start, cam.data.clip_end = .05, 6000
+    sc.camera = cam
+    return sc
+
+
+def pencil(crease=100, sets=()):
+    """The Grease Pencil object: a layer and a Line Art modifier for every kind of line."""
+    for o in sets:
+        PEN.objects.link(o)
+    gp = bpy.data.grease_pencils.new('gp')
+    g = K.link(bpy.data.objects.new('gp', gp))
+    mt = bpy.data.materials.new('pen')
+    bpy.data.materials.create_gpencil_data(mt)
+    gp.materials.append(mt)
+    for n, k in LAYERS.items():
+        gp.layers.new(n).frames.new(0)
+        m = g.grease_pencil_modifiers.new(n, 'GP_LINEART')
+        m.source_type, m.source_collection, m.target_layer, m.target_material = 'COLLECTION', PEN, n, mt
+        m.use_contour = m.use_crease = m.use_intersection = m.use_material = m.use_edge_mark = m.use_loose = False
+        m.use_cache = False
+        for a, b in k.items():
+            setattr(m, a, b)
+        m.crease_threshold = np.radians(crease)
+        m.use_fuzzy_all = False
+        m.chaining_image_threshold = .004
+        m.use_overlap_edge_type_support = True
+        m.thickness = 1
+    g.hide_render = True
+    return g
+
+
+def strokes(g, res):
+    sc, cam = bpy.context.scene, bpy.context.scene.camera
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = g.evaluated_get(dg)
+    V = np.array(cam.matrix_world.inverted())
+    P = np.array(cam.calc_matrix_camera(dg, x=res[0], y=res[1]))
+    M = np.array(ev.matrix_world)
+    out = []
+    for l in ev.data.layers:
+        for f in l.frames:
+            for s in f.strokes:
+                n = len(s.points)
+                if n < 2:
+                    continue
+                c = np.empty(n * 3, np.float32)
+                s.points.foreach_get('co', c)
+                w = np.c_[c.reshape(-1, 3), np.ones(n)] @ M.T @ V.T
+                p = w @ P.T
+                xy = (p[:, :2] / p[:, 3:] * (.5, -.5) + .5) * res
+                out.append(dict(l=l.info, p=np.round(xy, 2).tolist(), z=round(float(-w[:, 2].mean()), 3)))
+    return out
+
+
+def look(loc, at, lens=50, roll=0.0):
+    return A.camera(loc, at, lens, roll)
+
+
+def shoot(path, g, res, extra=None):
+    sc = bpy.context.scene
+    bpy.context.view_layer.update()
+    A.shade_all()
+    bpy.context.view_layer.update()
+    S = strokes(g, res)
+    json.dump(dict(res=res, strokes=S, sun=list(sc['sun']), view=[list(r) for r in sc.camera.matrix_world.to_3x3().inverted()], **(extra or {})), open(path + '.json', 'w'))
+    sc.render.filepath = path + '.exr'
+    bpy.ops.render.render(write_still=True)
+    return len(S)
