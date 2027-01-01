@@ -370,3 +370,4 @@
 {"book": "auto pairs, no loners", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
 {"book": "auto pairs, calm bigger", "pair": "EWY/INTC", "side": -1, "opened": 1798647300, "hours": 53.75, "bp": -224.4}
 {"book": "auto pairs, calm bigger", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
+{"book": "auto pairs, random twin", "pair": "SPCX/ORCL", "side": -1, "opened": 1798729200, "hours": 31.25, "bp": -205.7}
