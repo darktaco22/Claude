@@ -12,3 +12,17 @@ L['arcadia'] = dict(L['mall'], amb='5a4a9a', key='fff0c8', rim='ff8a5a', fill='5
 # the battlefield inside the game: bright noon, violet shade; 'storm' is the same place with the net open above it
 L['war'] = dict(amb='4a3a9a', key='fff2c8', rim='ff9a4a', fill='5fb4ff', kf=.55, ink='1c1040', haze=('b9c8ff', 190, .8), sky=('1f5fe0', '5fb0ff', 'dff2ff'), win=.0, edge='ff8a4a', near=14, emhaze=.1, setlines=.9, linefar=60, ca=2.4, crisp=.9, glow=1.0)
 L['storm'] = dict(L['war'], kf=.75, glow=1.2, sky=('0a0630', '1e1268', '4a24a8'), amb='3d308e', key='8fe0ff', rim='ff3f9a', fill='8a3cff', haze=('7a4ad0', 120, .85), edge='6a5cff', emhaze=.55)
+# ---- the long version
+L['glitch'] = dict(L['mall'], amb='241a66', key='6ab0ff', rim='ff2f6e', fill='6a2cff', haze=('7a2a9a', 95, .93), hazes=((-60, '070b30'), (-15, '151a6a'), (12, '4a2492'), (38, 'b0387a'), (75, 'ff7a6a')), sky=('ff7a6a', 'c8407a', '5a2a9a'), glow=1.0)
+L['dead'] = dict(L['glitch'], amb='1a1450', key='5a78ff', rim='ff2f6e', fill='3a2cc0', kf=.45, haze=('1c1656', 70, .95), hazes=((-60, '03040f'), (-15, '0a0b30'), (12, '1a1450'), (38, '3a1a5a'), (75, '7a2a5a')), sky=('7a2a5a', '3a1a5a', '12103a'), glow=.9)
+L['hope'] = dict(L['mall'], amb='2a2a7e', key='b8ffb0', rim='ffb04a', fill='3aff9a', kf=.5, haze=('3a7ac0', 105, .9), hazes=((-60, '0a3f4c'), (-15, '1a8a7e'), (12, '4a78c8'), (38, 'ffb07a'), (75, 'ffe08a')), edge='4aff9a')
+L['arc2'] = dict(L['war'], amb='4a4a9a', key='fff0c8', rim='ff8a5a', haze=('c8dcff', 150, .8), sky=('3a90e8', '8ad0ff', 'ffe9b8'))
+L['bat'] = dict(L['war'], amb='2a5c80', key='ffe8b0', rim='3dffa0', fill='ff7a3a', kf=.5, ink='0a1a28', haze=('5ad0a8', 75, .88), sky=('0a2a3a', '1a5a5a', '5ad0a8'), near=10, emhaze=.3, edge='ff8a3a', win=.0)
+L['dune'] = dict(L['war'], amb='7a3a7a', key='ffe6b0', rim='ff5a7a', fill='6a9aff', kf=.45, ink='3a1230', haze=('ffb07a', 150, .9), sky=('4a4ab0', 'ff7a8a', 'ffd07a'), edge='ff5a3c')
+L['coast'] = dict(L['war'], amb='3a4aa8', key='fff4d0', rim='ff8a5a', fill='5fd4ff', kf=.55, haze=('bfe6ff', 260, .85), sky=('1f6fe0', '6ac0ff', 'fff0d0'))
+L['front'] = dict(L['war'], amb='3a2a5c', key='ffb070', rim='ff5a3a', fill='5a6ad8', kf=.45, ink='1a0c20', haze=('d8785a', 70, .93), sky=('3a2a6a', 'c8506a', 'ffae5a'), near=6, emhaze=.3, edge='ff4a2a')
+L['hop'] = dict(L['war'], amb='5a5ac0', key='fffbe8', rim='ff8ac0', fill='6ad8ff', kf=.6, ink='2a1a5c', haze=('bfe0ff', 90, .88), sky=('2a78f0', '78c8ff', 'e8f8ff'), near=8, emhaze=.2)
+L['ink'] = dict(L['war'], amb='3a0f1e', key='ffd8b0', rim='ff3a24', fill='7a2030', kf=.35, ink='0c0408', haze=('e8503a', 75, .92), sky=('b81e1a', 'e84a2a', 'ffb06a'), near=7, emhaze=.06, edge='ff3a24', glow=1.0)
+L['moon'] = dict(L['war'], amb='2a2468', key='ffd0a0', rim='ff8a3a', fill='5a5aff', kf=.55, ink='0d0828', haze=('6a4ac0', 110, .9), sky=('0d0b3a', '3a2490', 'b04a9a'), near=12, emhaze=.05, edge='ff6a3a', glow=1.05)
+L['jungle'] = dict(L['war'], amb='1f4a4a', key='ffeeb0', rim='ffb04a', fill='4affb0', kf=.4, ink='0c2018', haze=('a8d88a', 60, .9), sky=('2a8a7a', '8ad89a', 'fff0b0'), near=6, emhaze=.2, edge='ffb04a')
+L['ember'] = dict(L['war'], amb='34205e', key='ffc080', rim='ff5a1e', fill='a04aff', kf=.5, ink='140824', haze=('c8502a', 80, .9), sky=('1a0f3a', '6a2a5a', 'ff7a3a'), near=8, emhaze=.15, edge='ff6a1e', glow=1.1)

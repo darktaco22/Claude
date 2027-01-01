@@ -207,10 +207,18 @@ def setpaint(d, J, look, S, seed, mask):
     im = im * (1 - k[..., None]) + al * key * k[..., None] * 1.05
     im = screen(im, al * rim * r[..., None] * .55)
     im = im * (1 - lit[..., None]) + d['al'] * lit[..., None]
-    em = (d['id'] == 27)[..., None]
-    im = np.where(em, np.clip(d['al'] * look.get('glow', 1.15), 0, 1), im)
+    gl = d['id'] == 23                                              # the Glitch: near black, its edges burn, the air hides it less
+    im = np.where(gl[..., None], screen(np.clip(im * .62, 0, 1), rim * (r ** .8 * .62)[..., None] + fil * (f * .20)[..., None]), im)
+    em = ((d['id'] == 27) | (d['id'] == 28))[..., None]
+    lamp = np.clip(d['al'] * look.get('glow', 1.15), 0, 1)
+    if look.get('blackout'):                                        # the lamps are out from (near) to (far) metres on: [from, to, what is left]
+        b0, b1, lf = look['blackout']
+        k0 = (ss(b0, b0 * 1.12 + 2, d['z']) * (1 - ss(b1, b1 * 1.1 + 2, d['z'])) * (d['id'] == 27))[..., None] * (1 - lf)
+        lamp = lamp * (1 - k0) + amb * .10 * k0
+    im = np.where(em, lamp, im)
     hz, dist, mx = look['haze']
     a = mx * (1 - np.exp(-np.maximum(d['z'] - look.get('near', 6), 0) / dist))
+    a = np.where(gl | (d['id'] == 28), a * look.get('glhaze', .5), a)
     a = np.where(em[..., 0], a * look.get('emhaze', .45), a)
     hc = hexc(hz)
     if look.get('hazes'):                                           # air that changes colour with height: [(metres, colour), ...]

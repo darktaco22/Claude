@@ -423,6 +423,7 @@ def store():
 
 
 exec(compile(open(HERE + '/battle.py').read(), HERE + '/battle.py', 'exec'))                 # war1-4, fall
+exec(compile(open(HERE + '/long.py').read(), HERE + '/long.py', 'exec'))                     # the long version
 
 
 def main():

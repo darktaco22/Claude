@@ -33,12 +33,12 @@ class Meme:
         A.place(s.t, pos, h, pitch, roll)
 
 
-def duel(name='c5b'):
+def duel(name='c5b', **kw):
     from duelmap import drawing
     os.environ.setdefault('ACTS', 'act_c,act_x,act_v3')
     import core
     S = core.make(name)
-    R = {w: E.Rig(S.fighter(w, id=i + 1), i) for i, w in enumerate(('pepe', 'troll'))}
+    R = {w: E.Rig(S.fighter(w, id=i + 1, **(kw if w == 'troll' else {})), i) for i, w in enumerate(('pepe', 'troll'))}
     for r in R.values():
         G.rich(r.t, .55)
         for o in r.t.meshes:
@@ -47,7 +47,7 @@ def duel(name='c5b'):
     def show(n):
         for p in (S.fighter(w) for w in S.SHEET):
             R[p['uid']].p = p
-            R[p['uid']].pose(drawing(n))
+            R[p['uid']].pose(drawing(n, name))
         bpy.context.view_layer.update()
 
     def hits(n, keep=5):

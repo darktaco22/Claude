@@ -7,7 +7,7 @@ from ink import hexc
 
 def look(x):
     k = x.get('lookx', {})
-    o = {q: v for q, v in k.items() if q in ('haze', 'hazes', 'sky', 'key', 'rim', 'fill', 'amb', 'near', 'glow', 'edge', 'ca', 'emhaze')}
+    o = {q: v for q, v in k.items() if q in ('haze', 'hazes', 'sky', 'key', 'rim', 'fill', 'amb', 'near', 'glow', 'edge', 'ca', 'emhaze', 'blackout', 'glhaze', 'win', 'kf')}
     if x['look'] == 'net':                                         # the pipe changes colour as he falls through the net
         u = k['u']
         K = [(0, '0a0a3c', '2a6cff', '49e6ff'), (.3, '1c0838', 'c23ae0', 'ff6ac0'), (.55, '04222c', '12c8a0', '8affc0'), (.8, '300a24', 'ff5a5a', 'ffc24a'), (1, '5a2a50', 'ffb08a', 'ffffff')]
@@ -108,6 +108,9 @@ def run(r, x, f):
             q = cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.2 * im.shape[0] / 1006)[..., None]
             hit = hit * (1 - q) + im * q
         im = hit
+    if k.get('vs'):
+        import hud
+        im = hud.split(im, r['a'], k['vs'], f)
     held = bool(k.get('held')) and r['a'].any()                    # speed tears at the world, not at the one we follow: he is cut out, the rest is smeared without him, he goes back on top
     if held:
         fig, fa = im.copy(), cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.4 * im.shape[0] / 1006)[..., None]
@@ -132,6 +135,20 @@ def run(r, x, f):
     if held:
         fa = fa * k['held']
         im = im * (1 - fa) + (1 - (1 - fig) * (1 - .22 * im)) * fa         # a little of the light behind shines over him
+    if k.get('duo'):                                                # three inks only: the frames right after a cut
+        a, b, c = (hexc(q) for q in k['duo'])
+        g = im.mean(-1)
+        t = np.clip((g - .30) * 7, 0, 1)[..., None]
+        red = np.clip((im[..., 0] - np.maximum(im[..., 1], im[..., 2]) - .22) * 7, 0, 1)[..., None]
+        im = (a * (1 - t) + b * t) * (1 - red) + c * red
+    if k.get('invert'):
+        g = im.mean(-1, keepdims=True)
+        im = np.clip((.62 - g) * 4 + .5, 0, 1) * np.array((1, .97, .94))
+    if k.get('fade'):
+        im = im * (1 - k['fade'])
+    if k.get('hud'):
+        import hud
+        im = hud.draw(im, k['hud'], f)
     if k.get('white'):
         im = im * (1 - k['white']) + k['white']
     return np.clip(im, 0, 1)

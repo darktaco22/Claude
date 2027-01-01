@@ -51,6 +51,7 @@ def scene(res):
     sc = A.scene(res)
     PEN = bpy.data.collections.new('pen')
     sc.collection.children.link(PEN)
+    PEN.hide_render = True                                         # the pen's copies never reach Cycles: a third less time a frame
     cam = K.link(bpy.data.objects.new('cam', bpy.data.cameras.new('cam')))
     cam.data.clip_start, cam.data.clip_end = .05, 6000
     sc.camera = cam
