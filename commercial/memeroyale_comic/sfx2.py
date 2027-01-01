@@ -259,6 +259,13 @@ for i in range(60):
 put(verb(boom(2.6, 42, 1.4), 2.2, .4), A_('relay', 66), .62), put(verb(ping(1046, 2.0, 2.0, .8), 2.4, .7), A_('relay', 66), .16)
 portal(A_('home2', 8), .26), crowdroar(3.6, .09, A_('home2', 14)), chirp(A_('home2', 30), .08, .1, 1150), feet('home2', 66, 96, 11, .10)
 put(whoosh(1.5, 300, 6500, .85, .8), A_('home2', 76), .40)
+# ---------------------------------------------------------------- the page turns of edit.py: three panels slap down
+import edit
+for s in edit.WIPE:
+    for i, p in enumerate((-.6, 0, .6)):
+        put(whoosh(.16, 500, 2600, .7, .5), A_(s, .6 + .9 * i), .08, p), put(thud(.16, 170, .9, 1.1), A_(s, 3.4 + .9 * i), .10, p)
+for s in edit.NAMES:
+    put(whoosh(.2, 900, 3000, .6, .5), A_(s, 9), .05, -.5), put(thud(.12, 260, .6, .9), A_(s, 13), .05, -.5)
 # ---------------------------------------------------------------- the dark room
 d = 177 / FPS + TAIL
 e = np.interp(tt(d) * FPS, [0, 24, 177, 177 + TAIL * FPS], [0, 1, 1, .4])
@@ -278,6 +285,10 @@ sc = sc + .12 * filt(sc, 2500, None, 1)
 m = min(len(sc), N)
 fxe = np.abs(out['fx'][:m]).max(1)
 from scipy.ndimage import uniform_filter1d
+lv = 20 * np.log10(np.sqrt(uniform_filter1d((sc ** 2).mean(1), int(2.4 * SR)) + 1e-12) + 1e-9)          # a slow hand on the fader: quiet places come up, so the music never seems to leave
+lift = uniform_filter1d(np.clip(.55 * (-18 - lv), -2, 9) * (lv > -60), int(1.2 * SR))
+e_ = np.interp(np.arange(len(lift)) / SR * FPS, [0, S['alone'] - 10, S['alone'] + 10, S['lineup'] - 20, S['lineup'] + 10, S['home'], S['home'] + 40], [1, 1, .6, .6, 1, 1, .7])      # he sits alone, and the dark room: these stay small
+sc = sc * (10 ** (lift * e_ / 20))[:, None]
 fxe = uniform_filter1d(fxe, int(.12 * SR))
 duck = 1 / (1 + 1.1 * fxe)
 out['song'][:m] += sc[:m] * 1.55 * duck[:m, None]

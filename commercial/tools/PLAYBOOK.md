@@ -711,3 +711,9 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **Impact bursts:** one frame in front at the knuckles, then they open behind the fighters. Never over a face.
 - **Extras stay extras between cuts:** if an army is behind him in one shot, it is there in the next, or we see it leave.
 - **Memory:** all commands share 14 GB and `/dev/shm` counts. `free` does not show it.
+- Figures pop from a painted world when only they stay sharp: less brush on ids < 20, clean ink, eye whites never in shadow. Leave the world as it is.
+- A change of drawing style reads best as 4 frames (a blow) or about 15 (entering a place), never a whole shot, and the figures keep their colours through it.
+- Line Art draws objects that are `hide_render` too, in every collection. Set `lineart.usage = 'EXCLUDE'` while they are hidden, or stray outlines hang in the air.
+- Put nobody of the crowd between the lens and the hero: keep a free lane in the middle for shots over shoulders.
+- A camera that runs ahead of a hero into a portal must stop before it. He then leaps over the lens, which is the better picture anyway.
+- A draft helper must delete the old picture before it starts and print refusals. Otherwise a failed draft looks like a fix that did nothing.

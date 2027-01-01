@@ -1,5 +1,18 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
+## NOW: the adventure version (4016 frames, 167.3 s), newer than everything further down
+Treatment `ADVENTURE.md`, notes `BRIEF.md`. The 55 s film is the "teaser" (TEASER=1). No Glitch, no duel: he helps people in nine games.
+1. Shots: `adv.py`, `adv2.py`, `long4.homepic` in `film.py`; order in `cut.py`. Look change: figures crisper (`clear` in develop.py), `styles.py`.
+2. Render, in the background, same line again on exit 3 (finished clips in /root/gp/clips are skipped):
+   `LIST="land reveal walk flyby store war1 war2 war3 war4 fall ride door1 door2 leap arc1 arc2 arc3 bat1 bat3 bat2 dash1 race1 chick chick2 race2 dash2 army1 army2 hop hop2 dash3 sam1 sam2 sam3 temple1 temple2 ember1 ember2 door3 alone lineup relay home2" CRF=15 bash queue2.sh`
+   To redo one shot delete its clip first. Then homepic with its pictures kept: `bash shot.sh homepic /dev/shm/full/homepic 2 1 1006`, then `python3 home.py /dev/shm/homef i n`,
+   room `python3 roomwarp.py /dev/shm/room /dev/shm/roomd /dev/shm/roomf i n`, dive `python3 dive.py /dev/shm/dive /dev/shm/ride i/n` (needs the ride as pictures).
+3. Sound: `python3 score2.py /dev/shm/score.wav` (original orchestral score, film time), then `python3 soundtrack.py /dev/shm/mix.wav` (song until he lands, `sfx2.py` for the rest).
+4. Film: `python3 edit.py picture.mp4` (captions, page turns; lists what is missing), then put mix.wav under it.
+Drafts: `bash dr.sh "shot f,f"`. It refuses with "no room" when memory is short; until 2027-01-01 it hid that and showed the OLD picture. What is at a place in a picture: `PROBE=x,y`.
+
+---------------------------------------------------------------- older: the teaser
+
 Read `BRIEF.md` first: the user's script word for word, their notes and what is locked (photoreal room; painted ink-and-dots look for
 everything inside the computer; every game goes through the same pipeline so all look like "one code", the Imagine universe).
 Characters are memes, never "cartoons". The user writes the flash warning.
