@@ -56,7 +56,8 @@ def duel(name='c5b'):
         for h, q in S.HITS.items():
             if 0 <= n - h < keep and q[1]:
                 show(h)
-                o.append((list(R[q[0]].joints()[q[1]][1 if 'Hand' in q[1] else 0]), n - h, q[0]))
+                j = [Vector(v) for v in R[q[0]].joints()[q[1]]]
+                o.append((list(j[0].lerp(j[1], .25) if 'Hand' in q[1] else j[0]), n - h, q[0]))         # at the knuckles: the bone's tip lies behind the other's head
         show(n)
         return o
     return S, R, show, hits
@@ -136,14 +137,22 @@ def skyhole(c=HOLE, R=10.5):
 SKYHAZE = dict(emhaze=.12)
 
 
+def army():
+    """The memes of both sides, in lanes between the fire bowls (y 4 and 15): [(meme, side, lane, start x, i)]."""
+    L = [('swordcat', -1, 6.1, 9.5, 1.0), ('bonk', -1, 9.6, 11.5, 1.0), ('pudgy', -1, 7.9, 12.2, .9), ('popcat', -1, 13.3, 9.0, 1.0), ('chillguy', -1, 11.5, 14.5, 1.0),
+         ('floki', 1, 5.7, 10.0, 1.05), ('wojak', 1, 8.9, 11.0, 1.0), ('goat', 1, 12.6, 10.0, 1.1), ('ket', 1, 7.3, 13.5, .9), ('giga', 1, 10.7, 14.0, 1.15)]      # lanes between the fire bowls (y 4 and 15)
+    return [(Meme(u, 3 + i, k, far=True), d, y, x, i) for i, (u, d, y, x, k) in enumerate(L)]
+
+
+LINE = lambda i: 1.5 + .25 * (i % 3)                               # where each of them stops, facing the other side
+
+
 @shot(89, 'war')
 def war1():
     """Out of the net, down through the noon sky, into the middle of it: two armies run at each other, Pepe and the Troll are already trading blows."""
     O, M = arena.build()
     S, R, show, hits = duel()
-    L = [('swordcat', -1, 6.1, 9.5, 1.0), ('bonk', -1, 9.6, 11.5, 1.0), ('pudgy', -1, 7.9, 12.2, .9), ('popcat', -1, 13.3, 9.0, 1.0), ('chillguy', -1, 11.5, 14.5, 1.0),
-         ('floki', 1, 5.7, 10.0, 1.05), ('wojak', 1, 8.9, 11.0, 1.0), ('goat', 1, 12.6, 10.0, 1.1), ('ket', 1, 7.3, 13.5, .9), ('giga', 1, 10.7, 14.0, 1.15)]      # lanes between the fire bowls (y 4 and 15)
-    C = [(Meme(u, 3 + i, k, far=True), d, y, x, i) for i, (u, d, y, x, k) in enumerate(L)]
+    C = army()
     G.lights((205, 48), (35, 26), (120, 20))
     T0 = 50
     cam = [(0, (-16, -58, 74)), (16, (-9, -40, 40)), (34, (.6, -17, 8.5)), (48, (3.6, -5.6, 1.15)), (89, (-3.4, -5.0, .8))]
@@ -153,8 +162,8 @@ def war1():
         n = f - T0
         for t, d, y, x, i in C:
             q = f // 2 * 2
-            X = max(1.5 + .25 * (i % 3), x + 2.6 - .17 * q)
-            go = X > 1.5 + .25 * (i % 3)
+            X = max(LINE(i), x + 2.6 - .17 * q)
+            go = X > LINE(i)
             t.act('run' if go else 'ready', q * 1.15 + i * 7, (d * X, y, 0), 90 if d < 0 else 270)
         x0 = [S.fighter(w)['pos'](0)[0] if callable(S.fighter(w)['pos']) else 0 for w in ('pepe', 'troll')]
         m = []
@@ -178,7 +187,7 @@ def war1():
 def war2():
     """Close: something hums. The light turns, cubes lift off the grass round him, he looks up."""
     O, M = arena.build()
-    P = Pepe('grit')
+    P, C_ = Pepe('grit'), army()
     C, go = rising(90, 3, .04, .16, 3.2, center=(0, 0), lens=(.4, -2.4, .9))
     G.lights((205, 48), (35, 26), (120, 20))
 
@@ -186,6 +195,9 @@ def war2():
         q = f // 2 * 2
         u, w = smooth((q - 12) / 14), smooth((f - 8) / 34)
         P.act(B.pz('ready', 6 + q * .4, (), (-34 * u, 0, 10 * math.sin(q / 9) * (1 - u)), (-8 * u, 0, 0)), (0, 0, 0), 196 - 8 * u, face='grit' if q < 12 else 'side' if q < 18 else 'shock')
+        for t, d, y, x, i in C_:                                     # behind him the war stops: one after another they look up too
+            v = smooth((q - 16 - 2.2 * i) / 12)
+            t.act('ready', 88 + q * (1 - .8 * v) + i * 7, (d * LINE(i), y, 0), 90 if d < 0 else 270, turn={'Head': (-30 * v, 0, 0), 'Spine': (-7 * v, 0, 0)})
         go(max(0, f - 8) / 24, 1)
         arena.weather(w)
         G.lights((205, 48 + 30 * w), (35, 26), (120, 20))
@@ -198,7 +210,7 @@ def war3():
     """From the grass behind them: the sky has a hole, and behind it is the net."""
     O, M = arena.build(storm=True)
     P, T = Pepe('shock'), Meme('troll', 2)
-    hole = skyhole()
+    hole, C_ = skyhole(), army()
     C, go = rising(170, 5, .12, .75, 17, lens=(.15, -7.0, .5))
     G.lights((180, 78), (20, 30), (120, 20))
 
@@ -206,6 +218,12 @@ def war3():
         q = f // 2 * 2
         P.act(B.pz('idle', 10 + q * .5, B.IDLE, (-34, 0, 5 * math.sin(q / 8)), (-10, 0, 0)), (-.95, -3.6, 0), 8)
         T.act('idle', 8 + q * .5, (1.25, -2.9, 0), 350, turn={'Head': (-22, 0, 0), 'Spine': (-6, 0, 0)})
+        for t, d, y, x, i in C_:                                     # the armies run for it
+            g = max(0, q - 8 - 2 * (i * 7 % 10))
+            if g <= 0:
+                t.act('ready', 100 + q * .2 + i * 7, (d * LINE(i), y, 0), 90 if d < 0 else 270, turn={'Head': (-30, 0, 0), 'Spine': (-7, 0, 0)})
+            else:
+                t.act('run', g * 1.25 + i * 7, (d * (LINE(i) + .20 * g), y, 0), 270 if d < 0 else 90)
         hole(smooth((f + 4) / 26) * (1 + .03 * math.sin(f * .6)), f)
         go(f / 24 + .9, .25 + .75 * smooth(f / 40))
         e = f / 66

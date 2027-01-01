@@ -103,7 +103,11 @@ def strike(im, x, y, s, age, col, seed, ink='1c1040'):
 def run(r, x, f):
     im, k = r['rgb'], x.get('lookx', {})
     for i, m in enumerate(k.get('marks', [])):
-        im = strike(im, m['x'], m['y'], m['s'] * m['r'], m['age'], m['col'], f - m['age'] + i * 31)
+        hit = strike(im, m['x'], m['y'], m['s'] * m['r'], m['age'], m['col'], f - m['age'] + i * 31)
+        if m['age'] > 0:                                           # one frame in front, then it opens behind them: never over a face
+            q = cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.2 * im.shape[0] / 1006)[..., None]
+            hit = hit * (1 - q) + im * q
+        im = hit
     held = bool(k.get('held')) and r['a'].any()                    # speed tears at the world, not at the one we follow: he is cut out, the rest is smeared without him, he goes back on top
     if held:
         fig, fa = im.copy(), cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.4 * im.shape[0] / 1006)[..., None]
