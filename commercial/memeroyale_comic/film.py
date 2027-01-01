@@ -445,6 +445,11 @@ exec(compile(open(HERE + '/adv2.py').read(), HERE + '/adv2.py', 'exec'))        
 exec(compile(open(HERE + '/arcadia.py').read(), HERE + '/arcadia.py', 'exec'))               # Arcadia again, on the motion layer (motion.py)
 exec(compile(open(HERE + '/factory.py').read(), HERE + '/factory.py', 'exec'))               # Baton Factory, the same way
 exec(compile(open(HERE + '/desert.py').read(), HERE + '/desert.py', 'exec'))               # the desert
+exec(compile(open(HERE + '/ending.py').read(), HERE + '/ending.py', 'exec'))               # the gate at the end: he sits down, they all come
+exec(compile(open(HERE + '/games2.py').read(), HERE + '/games2.py', 'exec'))               # race, dashes, War City
+for _n in ('games3', 'games4', 'games5'):                       # tower and blades, temple and arena, the hall
+    if os.path.exists(f'{HERE}/{_n}.py'):
+        exec(compile(open(f'{HERE}/{_n}.py').read(), f'{HERE}/{_n}.py', 'exec'))
 
 
 def main():

@@ -450,6 +450,7 @@ dr(15, 19.5, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x')
 bassline(15, 19.5, BOUNCE, g=.44), chords(15, 19.5, STAB, g=.085, ln=2)
 hook(15, 17, chop, .20, verb=.25, echo=.3), hook(17, 19, chop, .22, verb=.25, echo=.3), hook(17, 19, pluck, .13, 12, echo=.2)
 add('fx', at('flyby', 44), growl(30, 1.1), .30)
+bassline(12.25, 15, 'X.......X...X...', sub, .40), dr(12.25, 14, rim='x.....x...x.....')
 # the dark gate: everything goes small and low
 pads(19.5, 23.8, .10, ['Bbm', 'Gb'], 900), bassline(20, 23.8, 'X.....X.....X...', sub, .40, ['Bbm', 'Gb'])
 dr(20, 23.8, snap='....X.......X..x', rim='X..x..x....x..x.'), arp(20, 23.8, lambda m: epiano(m, .25), .13, (0, None, 2, None, 3, None, 1, None), 16, ['Bbm', 'Gb'], 0)
@@ -608,6 +609,7 @@ def main(out):
         w = np.convolve(w, np.ones(480) / 480, 'same')[:, None]
         x = x * (1 - w) + y * w
     x = hp(x, 28)
+    x = x + .55 * lp(x, 75, 1) - .30 * bp(x, 450, 2200, 1)            # the weight of the user's song: more floor, less middle
     x = np.tanh(x * 1.15) / 1.0
     x *= .89 / np.abs(x).max()
     sf.write(out, x.astype(np.float32), SR, subtype='FLOAT')

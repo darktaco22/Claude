@@ -22,6 +22,9 @@ BACK = {v: k for k, v in MAP.items()}
 BIPED = dict(Hips='Hip', Spine='Waist', Spine1='Spine01', Spine2='Spine02', Neck='NeckTwist01', Head='Head')
 for _a, _b in (('L_', 'Left'), ('R_', 'Right')):
     BIPED.update({_b + 'Shoulder': _a + 'Clavicle', _b + 'Arm': _a + 'Upperarm', _b + 'ForeArm': _a + 'Forearm', _b + 'Hand': _a + 'Hand', _b + 'UpLeg': _a + 'Thigh', _b + 'Leg': _a + 'Calf', _b + 'Foot': _a + 'Foot', _b + 'ToeBase': _a + 'ToeBase'})
+KAY = dict(Hips='hips', Spine='spine', Spine2='chest', Head='head')                # the Embers knight
+for _a, _b in (('l', 'Left'), ('r', 'Right')):
+    KAY.update({_b + 'Arm': 'upperarm.' + _a, _b + 'ForeArm': 'lowerarm.' + _a, _b + 'Hand': 'hand.' + _a, _b + 'UpLeg': 'upperleg.' + _a, _b + 'Leg': 'lowerleg.' + _a, _b + 'Foot': 'foot.' + _a, _b + 'ToeBase': 'toes.' + _a})
 ORDER = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head'] + [a + b for a in ('Left', 'Right') for b in ('Shoulder', 'Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot', 'ToeBase')]
 UP = {'Hips': None, 'Spine': 'Hips', 'Spine1': 'Spine', 'Spine2': 'Spine1', 'Neck': 'Spine2', 'Head': 'Neck'}
 for _b in ('Left', 'Right'):
@@ -80,7 +83,7 @@ class Rig:
         s.X, s.Xq, s.Xs = X, X.to_quaternion(), X.to_scale().x
         B = s.arm.data.bones
         mx = PRE + 'Hips' in B
-        have = {b: (PRE + b if mx else BIPED[b] if 'Waist' in B else BACK[b]) for b in ORDER}      # mixamo names, the biped's (cowboy), or the mannequin's own (baton, samurai, kagehira)
+        have = {b: (PRE + b if mx else BIPED[b] if 'Waist' in B else KAY.get(b, '-') if 'upperarm.l' in B else BACK[b]) for b in ORDER}      # mixamo names, the biped's (cowboy), or the mannequin's own (baton, samurai, kagehira)
         s.nm = {b: n for b, n in have.items() if n in B}
         s.rest = {b: X @ B[s.nm[b]].head_local for b in ORDER if b in s.nm}
         for b in ORDER:                                              # a joint this rig does not have sits on its parent (toes: a little ahead of the foot)
@@ -185,6 +188,7 @@ class Act:
         s.sq = lambda f: 1.0                                        # squash < 1 < stretch
         s.seq, s.mods, s.reach, s.hang, s.look = [], [], [], None, None
         s.drag, s.feet, s.thr = .5, (lambda f: 1.0), .05
+        s.lock = lambda f: 1.0                                       # 0: feet still stay above the floor but are not held (turning on the spot)
         s.home = False
         s.carry = None                                               # lambda f: Matrix of what he stands on (a truck, a hen): path, looks and reaches are then told in ITS space
         s.force = []                                                 # [(from, to)]: both feet stand here whatever the clip says (landings)
@@ -357,7 +361,7 @@ class Act:
         goal = {k: {} for k in SIDES}
         thr = s.thr * R_.leg / .33
         for k in SIDES:
-            on = [f for f in F if s.feet(f) > .5 and W[k][f].z - G_[k][f] < thr and (f + 1 not in W[k] or (W[k][f + 1] - W[k][f]).to_2d().length < .34 * max(.12, abs(s.run.get(f + 1, s.run[f]) - s.run[f]) + .03)) ]
+            on = [f for f in F if s.feet(f) * s.lock(f) > .5 and W[k][f].z - G_[k][f] < thr and (f + 1 not in W[k] or (W[k][f + 1] - W[k][f]).to_2d().length < .34 * max(.12, abs(s.run.get(f + 1, s.run[f]) - s.run[f]) + .03)) ]
             ff = {f for a_, b_ in s.force for f in range(a_, b_ + 1)}
             on = sorted(set(on) | ff)
             runs, r = [], []

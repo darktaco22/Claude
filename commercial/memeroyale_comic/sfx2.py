@@ -245,22 +245,41 @@ amb('door3', 544, lambda d: filt(noise(d), 180, 800, 1), .055)
 for i in range(9):
     a = A_('door3', 8 + 6.5 * i)
     put(whoosh(.55, 900, 3600, .8, .5), a, .09, (-.5, .5)[i % 2]), put(verb(thud(.3, 150, .8, .6), 1.1, .3), a + 13, .15, (-.4, .4)[i % 2])
-put(filt(noise(.5), 200, 1200) * np.hanning(int(.5 * SR)) ** 2, A_('alone', 7), .07), put(thud(.25, 90, .8, .5), A_('alone', 17), .10)
-chirp(A_('alone', 46), .05, .15, 860), chirp(A_('alone', 78), .09, .15, 1150)
-put(verb(whoosh(1.4, 300, 2400, .8, .8), 1.4, .4), A_('alone', 72), .20)
-for i, (f, p) in enumerate(((0, -.3), (5, .3), (10, -.9), (15, .9), (22, -.6), (28, .6), (33, 0))):
-    portal(A_('lineup', f + 4), .17), put(verb(boom(1.1, 50 + 4 * i, 1.0), 1.4, .4), A_('lineup', f + 4), .24, p)
-for i in range(30):
-    step((A_('lineup', 8 + 2.1 * i), .05 + .04 * rng.random(), rng.uniform(-.8, .8)), i % 3 == 0)
-growl(1.0, 100, 135, .13, A_('lineup', 84))
+# ending.py: every sound sits on a contact the motion layer printed
+for f in (3, 10, 17, 24, 29, 34, 39, 46):
+    step((A_('alone', f), .10 if f < 24 else .06, 0))
+put(filt(noise(.5), 200, 1200) * np.hanning(int(.5 * SR)) ** 2, A_('alone', 52), .09), put(thud(.25, 90, .8, .5), A_('alone', 62), .14)      # cloth, and he sits
+chirp(A_('alone', 62), .05, .15, 860), put(thud(.08, 320, .5, .8), A_('alone', 74), .05), chirp(A_('alone', 79), .05, .15, 900), chirp(A_('alone', 92), .10, .15, 1150)
+put(verb(whoosh(1.4, 300, 2400, .8, .8), 1.4, .4), A_('alone', 78), .20)
+for i, (f, p) in enumerate(((2, .3), (0, -.5), (-5, -.2), (16, 0), (10, -.9), (20, .9), (28, .6))):
+    portal(A_('lineup', f + 4), .15), put(verb(boom(1.1, 50 + 4 * i, 1.0), 1.4, .4), A_('lineup', f + 4), .20, p)
+for f in (1, 4, 7, 10, 13, 16, 18, 21, 24, 27, 30, 33, 37, 44):
+    step((A_('lineup', f), .05 + .0016 * f, -.2))                     # she runs up
+for f in (4, 13, 25, 34, 46, 57, 61):
+    step((A_('lineup', f), .05, .1))
+for f in (13, 26, 39, 52, 65, 78):
+    step((A_('lineup', f), .08, .3), True)
+for f in (20, 35, 50, 65, 80, 92):
+    step((A_('lineup', f), .07, .4)), put(verb(metal(900 + 7 * f, .16), .4, .2), A_('lineup', f), .025, .4)
+for f in (47, 55, 64, 72, 80, 89, 99):
+    step((A_('lineup', f), .06, -.5))
+for f in (46, 64, 82, 99):
+    put(verb(boom(.8, 44, 1.2), 1.2, .3), A_('lineup', f), .20, -.1)   # the giant
+put(filt(noise(.09), 500, 2600) * shape(.09, .002, .02), A_('lineup', 59), .20), put(whoosh(.5, 400, 2400, .7, .5), A_('lineup', 64), .10), chirp(A_('lineup', 72), .07, .2, 1100)
+growl(1.0, 100, 135, .12, A_('lineup', 100)), crowdroar(1.6, .06, A_('lineup', 84))
 t = tt(66 / FPS)
 k = t / t[-1]
 put(np.stack([moving(noise(66 / FPS), 500, 5200, .5), moving(noise(66 / FPS), 540, 5600, .5)], 1) * (k ** 1.6)[:, None], A_('relay'), .26)
 for i in range(60):
     put(ping(523 * 2 ** (rng.choice([0, 2, 4, 7, 9, 12, 14, 16]) / 12), .25, 2.0, .8), A_('relay') + 62 * rng.random() ** .7, .035, rng.uniform(-.9, .9))
 put(verb(boom(2.6, 42, 1.4), 2.2, .4), A_('relay', 66), .62), put(verb(ping(1046, 2.0, 2.0, .8), 2.4, .7), A_('relay', 66), .16)
-portal(A_('home2', 8), .26), crowdroar(3.6, .09, A_('home2', 14)), chirp(A_('home2', 30), .08, .1, 1150), feet('home2', 66, 96, 11, .10)
-put(whoosh(1.5, 300, 6500, .85, .8), A_('home2', 76), .40)
+crowdroar(2.0, .13, A_('relay', 70))
+for i in range(14):
+    put(thud(.16, 120, .8, .8), A_('relay', 76 + 2.0 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7))
+portal(A_('home2', 8), .26), crowdroar(3.4, .08, A_('home2', 10)), chirp(A_('home2', 30), .08, .1, 1150)
+for f in (46, 50, 56, 60, 63, 67, 71, 75, 80, 83):
+    step((A_('home2', f), .12 if f > 58 else .07, 0))
+put(whoosh(.5, 400, 3200, .5, .6), A_('home2', 84), .22), portal(A_('home2', 99), .24, True), put(whoosh(1.0, 300, 6500, .85, .8), A_('home2', 92), .34)
 # ---------------------------------------------------------------- the page turns of edit.py: three panels slap down
 import edit
 for s in edit.WIPE:
@@ -293,4 +312,4 @@ e_ = np.interp(np.arange(len(lift)) / SR * FPS, [0, S['alone'] - 10, S['alone'] 
 sc = sc * (10 ** (lift * e_ / 20))[:, None]
 fxe = uniform_filter1d(fxe, int(.12 * SR))
 duck = 1 / (1 + 1.1 * fxe)
-out['song'][:m] += sc[:m] * 1.55 * duck[:m, None]
+out["song"][:m] += sc[:m] * 1.06 * duck[:m, None]
