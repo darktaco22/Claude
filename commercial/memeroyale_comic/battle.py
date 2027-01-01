@@ -140,8 +140,8 @@ def war1():
     """Out of the net, down through the noon sky, into the middle of it: two armies run at each other, Pepe and the Troll are already trading blows."""
     O, M = arena.build()
     S, R, show, hits = duel()
-    L = [('swordcat', -1, 6.0, 9.5, 1.0), ('bonk', -1, 9.5, 11.5, 1.0), ('pudgy', -1, 4.2, 12.2, .9), ('popcat', -1, 13.5, 9.0, 1.0), ('chillguy', -1, 11.5, 14.5, 1.0),
-         ('floki', 1, 5.4, 10.0, 1.05), ('wojak', 1, 8.6, 11.0, 1.0), ('goat', 1, 12.5, 10.0, 1.1), ('ket', 1, 4.0, 13.5, .9), ('giga', 1, 10.6, 14.0, 1.15)]
+    L = [('swordcat', -1, 6.1, 9.5, 1.0), ('bonk', -1, 9.6, 11.5, 1.0), ('pudgy', -1, 7.9, 12.2, .9), ('popcat', -1, 13.3, 9.0, 1.0), ('chillguy', -1, 11.5, 14.5, 1.0),
+         ('floki', 1, 5.7, 10.0, 1.05), ('wojak', 1, 8.9, 11.0, 1.0), ('goat', 1, 12.6, 10.0, 1.1), ('ket', 1, 7.3, 13.5, .9), ('giga', 1, 10.7, 14.0, 1.15)]      # lanes between the fire bowls (y 4 and 15)
     C = [(Meme(u, 3 + i, k, far=True), d, y, x, i) for i, (u, d, y, x, k) in enumerate(L)]
     G.lights((205, 48), (35, 26), (120, 20))
     T0 = 50
@@ -166,7 +166,7 @@ def war1():
                 A.put(t, A.key(t, 'run', a0 + (q * 1.2) % (a1 - a0), (), (0, 0, 0), None))
                 A.place(t, (x + s * .17 * (T0 - 3 - q), 0, 0), h)
         else:
-            m = [(p, dict(age=a, col='8cff8a' if w == 'pepe' else 'ff5a8a', r=.55)) for p, a, w in hits(max(0, n))] if n >= 0 else (show(0), [])[1]
+            m = [(p, dict(age=a, col='8cff8a' if w == 'pepe' else 'ff5a8a', r=.34)) for p, a, w in hits(max(0, n))] if n >= 0 else (show(0), [])[1]
         kick = sum(math.exp(-k['age'] / 1.5) for p, k in m)
         e = smooth((f - 10) / 36)
         return dict(cam=(path(cam, f) + Vector((.05 * kick, 0, .03 * kick)), path(at, f), 17 + 6 * e, 16 * (1 - smooth(f / 44)) - 5 * smooth((f - 60) / 29) + 1.5 * kick), look=dict(SKYHAZE, marks=m, rays=.55 * (1 - smooth(f / 30)), zoom=.16 * (1 - smooth((f - 20) / 20)) + .03 * kick, white=max(0, 1 - f / 6)), focus=4 if f > 40 else 0)
@@ -208,7 +208,7 @@ def war3():
         hole(smooth((f + 4) / 26) * (1 + .03 * math.sin(f * .6)), f)
         go(f / 24 + .9, .25 + .75 * smooth(f / 40))
         e = f / 66
-        return dict(cam=((.25 - .2 * e, -7.4 + .7 * e, .42), (.0, 2.0, 5.3 + .5 * smooth(f / 50)), 15.5, 5 - 8 * e), look=dict(aim=tuple(HOLE), zoom=.006 + .022 * e, emhaze=.22, rays=.06 + .14 * e), focus=5)
+        return dict(cam=((.25 - .2 * e, -7.4 + .7 * e, .42), (.0, 2.0, 5.3 + .5 * smooth(f / 50)), 15.5, 5 - 8 * e), look=dict(held=1, aim=tuple(HOLE), zoom=.006 + .022 * e, emhaze=.22, rays=.06 + .14 * e), focus=5)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
 
 
@@ -260,7 +260,7 @@ def war4():
         ax = Vector((0, math.cos(math.radians(38)), math.sin(math.radians(38))))      # the axis of the pipe
         c1 = HOLE + ax * 8
         cm = c0.lerp(c1, v)
-        return dict(cam=(cm, cm + (a0 - c0).normalized().lerp(ax, smooth(v * 1.6)) * 10, 21 - 5 * e - 2 * v, -4 + 10 * smooth(f / 60) + 30 * v), look=dict(aim=tuple(HOLE + ax * 50), zoom=.006 + .05 * e + .08 * v, emhaze=.22, rays=.08 + .34 * e, white=.9 * max(0, v - .55) / .45, chroma=.002 + .006 * e), focus=5)
+        return dict(cam=(cm, cm + (a0 - c0).normalized().lerp(ax, smooth(v * 1.6)) * 10, 21 - 5 * e - 2 * v, -4 + 10 * smooth(f / 60) + 30 * v), look=dict(held=.9, aim=tuple(HOLE + ax * 50), zoom=.006 + .05 * e + .08 * v, emhaze=.22, rays=.08 + .34 * e, white=.9 * max(0, v - .55) / .45, chroma=.002 + .006 * e), focus=5)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
 
 
@@ -280,13 +280,16 @@ def fall():
         q = f
         k = smooth(f / 20)
         s = math.sin(q * .55)
-        dist = 1.7 + 2.4 * k + 5 * smooth((f - 60) / 18)
-        p = loc + t * dist + r * (.75 * math.sin(f / 9.5)) + u * (.30 * math.cos(f / 7.3) - .75)
+        dist = 2.75 + .7 * k + 5 * smooth((f - 60) / 18)
+        p = loc + t * dist + r * (.15 * dist * math.sin(f / 9.5)) + u * (.07 * dist * math.cos(f / 7.3) - .04 * dist)       # where his belly should be
         AM = [('LeftArm', (.8, -.2, .5 + .3 * s)), ('RightArm', (-.8, -.2, .2 - .3 * s)), ('LeftUpLeg', (.35, -.5 - .2 * s, -.7)), ('RightUpLeg', (-.35, .2 + .2 * s, -.8)), ('LeftLeg', (.1, .5, -.8)), ('RightLeg', (-.1, .6, -.6))]
         h = math.degrees(math.atan2(-t.x, -t.y))
         P.act(B.pz('idle', 10, AM, (-10 + 8 * s, 0, 14 * math.sin(f / 5)), (0, 0, 0)), tuple(p), h + 26 * math.sin(f / 8), face='shock' if f % 22 > 3 else 'hurt', pitch=18 * math.sin(f / 10), roll=f * 5.5 - 40)
+        bpy.context.view_layer.update()
+        P.t.root.location += p - (P.t.arm.matrix_world @ P.t.arm.pose.bones[next(q.name for q in P.t.arm.pose.bones if q.name.endswith('Hips'))].head)
+        bpy.context.view_layer.update()
         lk = dict(d.get('look', {}))
-        lk['white'] = smooth((f - 68) / 9)
+        lk['white'], lk['held'] = smooth((f - 68) / 9), 1
         d['look'], d['focus'] = lk, 4
         return d
     return draw, sets

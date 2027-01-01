@@ -103,6 +103,8 @@ def build(seed=5, storm=False):
             continue
         s = rng.uniform(.4, 1.7)
         b = rng.uniform(0, 3)
+        if 4.5 < y < 14.8 and abs(x) < 18:                         # the armies run here
+            continue
         q.box('rock', (x, y, -.1), (math.cos(b), math.sin(b), 0), s, s * .8, s * rng.uniform(.5, .95))
     for _ in range(360):
         a, r = rng.uniform(0, 6.28), rng.uniform(3, R0 - 1)

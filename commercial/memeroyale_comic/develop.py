@@ -180,13 +180,21 @@ def character(d, J, look, S, seed, mask):
     return im, dict(k=k, r=r, dl=dl)
 
 
+def sunlit(v, dl):
+    """Which of the three suns reach a surface, 0..1. One sample a pixel follows only ONE of the suns, so the raw picture is a dither of red, green and blue;
+    its local mean is the true light (cosine x visible), and divided by the cosine it is the visibility."""
+    s = max(1.9, 2.4 * v.shape[0] / 1006)
+    m = cv2.GaussianBlur(np.minimum(v, 8).astype(np.float32), (0, 0), s)
+    return ss(.28, .66, m / np.maximum(cv2.GaussianBlur(np.clip(dl, 0, 1).astype(np.float32), (0, 0), s), .04)) * (dl > 0)
+
+
 def setpaint(d, J, look, S, seed, mask):
     """Sets: lit flat planes, air between them, then brush dabs."""
     al = d['al'].copy()
     L = np.array(J['lights'], np.float32)
     dl = np.einsum('hwk,lk->hwl', d['n'], L)
-    vis = (d['vis'] > .02).astype(np.float32)
-    k = np.clip(dl[..., 0], 0, 1) ** .6 * cv2.medianBlur(vis[..., 0], 5)
+    vis = sunlit(d['vis'], dl)
+    k = np.clip(dl[..., 0], 0, 1) ** .6 * vis[..., 0]
     r = np.clip(dl[..., 1], 0, 1) * vis[..., 1]
     f = np.clip(dl[..., 2], 0, 1) * vis[..., 2]
     amb, key, fil, rim = (hexc(look[q]) for q in ('amb', 'key', 'fill', 'rim'))

@@ -102,6 +102,12 @@ def strike(im, x, y, s, age, col, seed, ink='1c1040'):
 
 def run(r, x, f):
     im, k = r['rgb'], x.get('lookx', {})
+    for i, m in enumerate(k.get('marks', [])):
+        im = strike(im, m['x'], m['y'], m['s'] * m['r'], m['age'], m['col'], f - m['age'] + i * 31)
+    held = bool(k.get('held')) and r['a'].any()                    # speed tears at the world, not at the one we follow: he is cut out, the rest is smeared without him, he goes back on top
+    if held:
+        fig, fa = im.copy(), cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.4 * im.shape[0] / 1006)[..., None]
+        im = im * (1 - fa) + (r['bg'] * .7 + im * .3) * fa
     if x['look'] == 'net':
         u = k['u']
         at, H, W = k.get('at', (.5, .5)), *im.shape[:2]
@@ -113,14 +119,15 @@ def run(r, x, f):
         im = chroma(im, .003 + .014 * u, at)
         im = rays(im, f, .10 + .55 * u, at, col='ffffff', n=150, inner=.42)
         im = im * (1 - np.clip((u - .93) / .07, 0, 1)) + np.clip((u - .93) / .07, 0, 1)
-    for i, m in enumerate(k.get('marks', [])):
-        im = strike(im, m['x'], m['y'], m['s'] * m['r'], m['age'], m['col'], f - m['age'] + i * 31)
     if k.get('zoom'):
         im = zoomblur(im, k['zoom'], k.get('at', (.5, .5)))
     if k.get('chroma'):
         im = chroma(im, k['chroma'], k.get('at', (.5, .5)))
     if k.get('rays'):
         im = rays(im, f, k['rays'], k.get('at', (.5, .5)), k.get('raycol', 'ffffff'))
+    if held:
+        fa = fa * k['held']
+        im = im * (1 - fa) + (1 - (1 - fig) * (1 - .22 * im)) * fa         # a little of the light behind shines over him
     if k.get('white'):
         im = im * (1 - k['white']) + k['white']
     return np.clip(im, 0, 1)
