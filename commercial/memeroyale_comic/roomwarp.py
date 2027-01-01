@@ -1,0 +1,125 @@
+"""Film frames of the room: key pictures (every 12th frame, clean and sharp) carried to every frame by true depth, then lens blur, the real screen picture, and the film finish.
+roomwarp.py KEYS DEPTH OUT i n [step]"""
+import glob
+import json
+import math
+import os
+import sys
+
+import cv2
+import numpy as np
+import OpenEXR
+import roomfx
+W, H = 1920, 804
+SCREEN = os.environ.get('SCREEN', '/dev/shm/img/mr0.png')
+keys, deep, out, part, parts = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])
+step = int(sys.argv[6]) if len(sys.argv) > 6 else 1
+S = .62
+Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+
+
+def cam(f):
+    j = json.load(open(f'{deep}/{f:04d}.json'))
+    return np.array(j['m']), j['lens'] / 36 * W, j['focus']
+
+
+def depth(f):
+    F = OpenEXR.File(f'{deep}/{f:04d}.exr', separate_channels=True)
+    C = {n: c.pixels for p in F.parts for n, c in p.channels.items()}
+    return np.minimum(next(v for k, v in C.items() if k.endswith('Depth.Z')).astype(np.float32), 60)
+
+
+def project(M, k, P):
+    q = (P - M[:3, 3]) @ M[:3, :3]
+    z = -q[..., 2]
+    return q[..., 0] / z * k + W / 2 - .5, -q[..., 1] / z * k + H / 2 - .5, z
+
+
+def quad():
+    a = math.radians(-4)
+    u, c, h = np.array((math.cos(a), math.sin(a), 0)), np.array((.10, 1.33, .745 + .345)), S * 9 / 16
+    return [c + u * x * S / 2 + np.array((0, 0, z * h / 2)) for x, z in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+
+
+KEYS = sorted(int(os.path.basename(p)[:4]) for p in glob.glob(keys + '/????.png'))
+_k = {}
+
+
+def key(f):
+    if f not in _k:
+        im = cv2.resize(cv2.imread(f'{keys}/{f:04d}.png', cv2.IMREAD_COLOR), (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255
+        _k[f] = (im ** 2.2, depth(f), cam(f))
+    return _k[f]
+
+
+def lens(im, z, focus, k):
+    """Gathered lens blur from depth: near and far fall off, the screen stays sharp."""
+    coc = np.clip(np.abs(1 / z - 1 / focus) * k, 0, 15)
+    o, L = im.copy(), [(0, im)]
+    for r in (2, 4, 7, 11, 15):
+        n = np.zeros((2 * r + 1, 2 * r + 1), np.float32)
+        cv2.circle(n, (r, r), r, 1, -1)
+        n /= n.sum()
+        w = (coc > r * .35).astype(np.float32) + 1e-3                         # sharp things do not bleed into the blur
+        L.append((r, cv2.filter2D(im * w[..., None], -1, n) / cv2.filter2D(w, -1, n)[..., None]))
+    c = cv2.GaussianBlur(cv2.dilate(coc, np.ones((3, 3))), (0, 0), 1.5)
+    for (a, p), (b, q) in zip(L, L[1:]):
+        t = np.clip((c - a) / (b - a), 0, 1)[..., None]
+        o = np.where((c >= a)[..., None], p * (1 - t) + q * t, o)
+    return o
+
+
+def frame(f):
+    M, k, foc = cam(f)
+    z = depth(f)
+    ray = np.stack([(X + .5 - W / 2) / k, -(Y + .5 - H / 2) / k, -np.ones_like(X)], -1)
+    P = (ray * z[..., None]) @ M[:3, :3].T + M[:3, 3]
+    a = max([q for q in KEYS if q <= f] or KEYS[:1])
+    b = min([q for q in KEYS if q >= f] or KEYS[-1:])
+    num, den = 0, 0
+    far = 0
+    for q, w in ((a, 1 - (f - a) / max(1, b - a)), (b, (f - a) / max(1, b - a)))[:1 if a == b else 2]:
+        im, zk, (Mk, kk, _) = key(q)
+        x, y, zz = project(Mk, kk, P)
+        x, y = x.astype(np.float32), y.astype(np.float32)
+        s = cv2.remap(im, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        d = cv2.remap(cv2.erode(zk, np.ones((3, 3))), x, y, cv2.INTER_LINEAR, borderValue=0)
+        ins = (x > 0) & (x < W - 1) & (y > 0) & (y < H - 1)
+        see = np.clip(1 - (zz - d * 1.0 - .03 * zz) / (.03 * zz), 0, 1) * ins
+        v = (w + 1e-3) * (see + 1e-4)
+        num, den = num + s * v[..., None], den + v
+        far = far + see
+    im = np.clip(num / den[..., None], 0, None)
+    hole = (far < .2).astype(np.uint8)
+    if hole.any():
+        g = cv2.inpaint((np.clip(im, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), cv2.dilate(hole, np.ones((3, 3))), 4, cv2.INPAINT_TELEA).astype(np.float32) / 255
+        im = np.where(cv2.dilate(hole, np.ones((3, 3)))[..., None] > 0, g ** 2.2, im)
+    # the true picture on his monitor, sharp at any distance, where nothing stands in front
+    Q = np.array(quad())
+    qx, qy, qz = project(M, k, Q)
+    pic = PIC
+    hh, ww = pic.shape[:2]
+    lv = max(1, ww / max(8, math.hypot(qx[1] - qx[0], qy[1] - qy[0])))
+    if lv > 1.3:
+        pic = cv2.resize(pic, (int(ww / lv), int(hh / lv)), interpolation=cv2.INTER_AREA)
+    hh, ww = pic.shape[:2]
+    T = cv2.getPerspectiveTransform(np.float32([[0, 0], [ww, 0], [ww, hh], [0, hh]]), np.float32(np.stack([qx, qy], 1)))
+    s = cv2.warpPerspective(pic, T, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.warpPerspective(np.ones((hh, ww), np.float32), T, (W, H), flags=cv2.INTER_LINEAR)
+    n = np.cross(Q[1] - Q[0], Q[3] - Q[0])
+    n /= np.linalg.norm(n)
+    m = m * (np.abs((P - Q[0]) @ n) < .004 + .002 * z)
+    m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .6)[..., None]
+    im = im * (1 - m) + np.clip(s, 0, 1) ** 2.2 * .92 * m
+    im = lens(im, z, foc, 11 * k / 1400)
+    return roomfx.finish((np.clip(im, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), f)
+
+
+PIC = cv2.imread(SCREEN, cv2.IMREAD_COLOR).astype(np.float32) / 255
+if __name__ == '__main__':
+    os.makedirs(out, exist_ok=True)
+    for f in list(range(0, 217, step))[part::parts]:
+        p = f'{out}/{f:04d}.jpg'
+        if os.path.exists(p) or not os.path.exists(f'{deep}/{f:04d}.exr'):
+            continue
+        cv2.imwrite(p, (frame(f)[:, :, ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96])

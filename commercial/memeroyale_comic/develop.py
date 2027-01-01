@@ -204,7 +204,12 @@ def setpaint(d, J, look, S, seed, mask):
     hz, dist, mx = look['haze']
     a = mx * (1 - np.exp(-np.maximum(d['z'] - look.get('near', 6), 0) / dist))
     a = np.where(em[..., 0], a * look.get('emhaze', .45), a)
-    im = im * (1 - a[..., None]) + hexc(hz) * a[..., None]
+    hc = hexc(hz)
+    if look.get('hazes'):                                           # air that changes colour with height: [(metres, colour), ...]
+        h = J['cam'][2] - rays(J, d['z'].shape[1], d['z'].shape[0])[..., 2] * np.minimum(d['z'], 400)
+        zs, cs = zip(*look['hazes'])
+        hc = np.stack([np.interp(h, zs, [hexc(c)[i] for c in cs]) for i in range(3)], -1).astype(np.float32)
+    im = im * (1 - a[..., None]) + hc * a[..., None]
     return im
 
 
@@ -256,8 +261,7 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
         L = [s for s in J['strokes'] if s['z'] > 0 and len(s['p']) > 1 and st[min(H - 1, max(0, int(s['p'][len(s['p']) // 2][1]))), min(W - 1, max(0, int(s['p'][len(s['p']) // 2][0])))]] if st.any() else []
         if L:
             L = [s for s in L if rng.random() < look.get('setlines', .5)]
-            fa = np.array([np.exp(-s['z'] / look.get('linefar', 60)) for s in L])
-            lay = I.pen([s for s, q in zip(L, fa) if q > .1], d['id'], np.array([.7, .7]), (W, H), S * .9, 2.0, seed)
+            lay = I.lines([(s['p'], float(np.exp(-s['z'] / look.get('linefar', 60)))) for s in L if s['z'] < look.get('linefar', 60) * 2.3], (W, H), S, seed)
             bg = bg * (1 - lay[..., None] * .6) + hexc(look['ink']) * lay[..., None] * .6
         z = np.where(st, d['z'], 1e4)
         if focus:
@@ -272,7 +276,9 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
         s = V @ np.array(J['lights'][0])
         s2 = np.array([s[0], -s[1]])
         s2 /= np.hypot(*s2) + 1e-6
-        cs = [q for q in J['strokes'] if q['l'] == 'sil' or rng.random() < keep_ink]
+        nb = cv2.dilate(ch.astype(np.uint8), np.ones((15, 15)))
+        on = lambda q: any(nb[min(H - 1, max(0, int(y))), min(W - 1, max(0, int(x)))] for x, y in (q['p'][0], q['p'][len(q['p']) // 2], q['p'][-1]))
+        cs = [q for q in J['strokes'] if on(q) and (q['l'] == 'sil' or rng.random() < keep_ink)]          # only what touches a figure gets the slow brush
         idc = np.where(ch, d['id'], 0)
         pen = I.pen(cs, idc, s2, (W, H), S * 1.0, look.get('pen', 3.6), seed)
         a = cv2.GaussianBlur(ch.astype(np.float32), (0, 0), .8 * S)[..., None]

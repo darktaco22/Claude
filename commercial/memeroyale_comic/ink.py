@@ -5,6 +5,8 @@ import os
 import sys
 
 import cv2
+import math
+
 import numpy as np
 import skia
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,13 +31,19 @@ def smooth(p, k):
 
 
 def join(L, gap=7, ang=.55):
-    """Ends that meet and go the same way become one stroke: a hand does not lift the brush every centimetre."""
-    L = [np.asarray(p, float) for p in L]
+    """Ends that meet and go the same way become one stroke: a hand does not lift the brush every centimetre. (Ends are found through a grid of cells.)"""
+    L = sorted((np.asarray(p, float) for p in L), key=len, reverse=True)
+    G, free = {}, [True] * len(L)
+    cell = lambda q: (int(q[0] // gap), int(q[1] // gap))
+    for i, p in enumerate(L):
+        G.setdefault(cell(p[0]), []).append((i, 0))
+        G.setdefault(cell(p[-1]), []).append((i, 1))
     done = []
-    L.sort(key=len, reverse=True)
-    while L:
-        a = L.pop(0)
-        go = True
+    for i0 in range(len(L)):
+        if not free[i0]:
+            continue
+        free[i0] = False
+        a, go = L[i0], True
         while go:
             go = False
             for flip in (0, 1):
@@ -43,24 +51,45 @@ def join(L, gap=7, ang=.55):
                     a = a[::-1]
                 e = a[-1]
                 d = e - a[max(-4, -len(a))]
-                d /= np.hypot(*d) + 1e-6
-                best = None
-                for i, b in enumerate(L):
-                    for r in (0, 1):
-                        c = b[::-1] if r else b
-                        g = np.hypot(*(c[0] - e))
-                        if g < gap:
-                            f = c[min(3, len(c) - 1)] - c[0]
-                            f /= np.hypot(*f) + 1e-6
-                            k = f @ d
-                            if k > ang and (best is None or k - g * .05 > best[0]):
-                                best = (k - g * .05, i, r)
+                d = d / (np.hypot(*d) + 1e-6)
+                best, (cx, cy) = None, cell(e)
+                for ix in (cx - 1, cx, cx + 1):
+                    for iy in (cy - 1, cy, cy + 1):
+                        for i, r in G.get((ix, iy), ()):
+                            if not free[i]:
+                                continue
+                            c = L[i][::-1] if r else L[i]
+                            g = math.hypot(c[0][0] - e[0], c[0][1] - e[1])
+                            if g < gap:
+                                f = c[min(3, len(c) - 1)] - c[0]
+                                k = float(f @ d) / (math.hypot(*f) + 1e-6)
+                                if k > ang and (best is None or k - g * .05 > best[0]):
+                                    best = (k - g * .05, i, r)
                 if best:
-                    b = L.pop(best[1])
+                    b = L[best[1]]
+                    free[best[1]] = False
                     a = np.r_[a, b[::-1] if best[2] else b]
                     go = True
         done.append(a)
     return done
+
+
+def lines(strokes, res, S=1.0, seed=0, w=(.7, 2.6), wob=.5):
+    """Quick pen for sets with thousands of edges: every stroke [(points, weight 0..1)] is one tapered flick, no joining."""
+    W, H = res
+    rng = np.random.default_rng(seed)
+    sf = skia.Surface(W, H)
+    cv = sf.getCanvas()
+    for p, k in strokes:
+        p = np.asarray(p, float)
+        q = p + rng.normal(size=p.shape) * wob * S
+        pt = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join, StrokeWidth=float((w[0] + (w[1] - w[0]) * k) * S), Color4f=skia.Color4f(1, 1, 1, float(min(1, .25 + k))))
+        path = skia.Path()
+        path.moveTo(*map(float, q[0]))
+        for x, y in q[1:]:
+            path.lineTo(float(x), float(y))
+        cv.drawPath(path, pt)
+    return sf.makeImageSnapshot().toarray()[:, :, 3].astype(np.float32) / 255
 
 
 def noise(n, step, rng):

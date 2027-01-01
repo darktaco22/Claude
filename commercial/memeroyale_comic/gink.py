@@ -79,12 +79,17 @@ def pencil(crease=100, sets=()):
         m.chaining_image_threshold = .004
         m.use_overlap_edge_type_support = True
         m.thickness = 1
+        m.show_viewport = m.show_render = False                   # the pen only looks when strokes() asks: posing stays fast
     g.hide_render = True
     return g
 
 
 def strokes(g, res):
     sc, cam = bpy.context.scene, bpy.context.scene.camera
+    PEN.hide_viewport = False
+    for m in g.grease_pencil_modifiers:
+        m.show_viewport = True
+    bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     ev = g.evaluated_get(dg)
     V = np.array(cam.matrix_world.inverted())
@@ -103,6 +108,8 @@ def strokes(g, res):
                 p = w @ P.T
                 xy = (p[:, :2] / p[:, 3:] * (.5, -.5) + .5) * res
                 out.append(dict(l=l.info, p=np.round(xy, 2).tolist(), z=round(float(-w[:, 2].mean()), 3)))
+    for m in g.grease_pencil_modifiers:
+        m.show_viewport = False
     return out
 
 
@@ -149,8 +156,11 @@ def look(loc, at, lens=50, roll=0.0):
 
 def shoot(path, g, res, extra=None):
     sc = bpy.context.scene
+    PEN.hide_viewport = True
     bpy.context.view_layer.update()
     A.shade_all()
+    if 'guests' in sys.modules:
+        sys.modules['guests'].shade_all()
     bpy.context.view_layer.update()
     S = strokes(g, res)
     json.dump(dict(mm=sc.camera.data.lens, res=res, strokes=S, sun=list(sc['sun']), lights=np.reshape(list(sc.get('lights', [])), (-1, 3)).tolist(), cam=list(sc.camera.matrix_world.translation), view=[list(r) for r in sc.camera.matrix_world.to_3x3().inverted()], **(extra or {})), open(path + '.json', 'w'))
