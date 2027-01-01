@@ -502,75 +502,95 @@ hit(at('race1', 18), 'Bbm', .7), chords(39, 41, STAB, g=.09, prog=DX, ln=2)
 dr(41, 43, snap='....X.......X...', rim='x..x..x.x..x..xx'), bassline(41, 43, 'X.....o.X.....o.', sub, .36, DX)
 arp(41, 43, guitar, .20, (0, None, 2, None, 1, None, 3, None), 16, DX, 0), line('-:2 F6:1 F6:1 -:2 Ab6:1 -:3 F6:1 Db6:1 -:4', 41, lambda m, d: pluck(m, .2), .15, echo=.3)
 hit(at('chick2', 37), 'Gb', .35), light(at('chick2', 82)), dr(42.5, 43, tom='........X.X.XxXX'), riser(bar(42.5), at('race2'), .15)
-# ================================================================================================ MEME RACE: double time
-dr(43.15, 46, kick='X.....X...X.....', snare='....X.......X...', rim='xxxxxxxxxxxxxxxx'), dr(44, 46, snare='.......x.x......')
-bassline(43.15, 46, 'X.X.X.X.X.X.o.5.', g=.52, bright=1.5), arp(43.15, 46, lambda m: chip(m, .07), .12, (0, 1, 2, 3, 4, 3, 2, 1), 16, P, 12)
-hook(43.15 // 1 + 1, 46, saws, .15, 0, verb=.2, echo=.2), hook(44, 46, saws, .10, 12, verb=.2), chords(43.15, 46, STAB, g=.10, ln=2)
-hit(at('race2', 26), 'Ab', .9), hit(at('race2', 78), 'Db', .8), light(at('race2', 80))
+# ================================================================================================ MEME RACE: double time; the truck comes up through the field, then the rocket
+dr(43.15, 48, kick='X.....X...X.....', snare='....X.......X...', rim='xxxxxxxxxxxxxxxx'), dr(44, 48, snare='.......x.x......')
+bassline(43.15, 48, 'X.X.X.X.X.X.o.5.', g=.52, bright=1.5), arp(43.15, 48, lambda m: chip(m, .07), .12, (0, 1, 2, 3, 4, 3, 2, 1), 16, P, 12)
+hook(44, 48, saws, .15, 0, verb=.2, echo=.2), hook(46, 48, saws, .10, 12, verb=.2), chords(43.15, 48, STAB, g=.10, ln=2)
+hit(at('race0', 30), 'Bbm', .7), riser(at('race0', 40), at('race2', 26), .16)
+hit(at('race2', 26), 'Ab', 1.0), hit(at('race2', 74), 'Db', .8), light(at('race2', 76))
 # ================================================================================================ WAR CITY: the heavy bass, half time
 WX = ['Bbm', 'Gb']
-dr(46, 47.75, kick='X.....X...X.....', snare='........X.......', tom='............x.xx', rim='x.xxx.xxx.xxx.xx')
-bassline(46, 47.75, 'X.....X...X.....', growl, .40, WX, 0), chords(46, 47.75, 'X.......x...x...', g=.12, prog=WX, ln=3), line('Bb4:3 Db5:3 F5:2 Ab5:4 F5:4', 46, chop, .22, verb=.3, echo=.2), line('Bb4:3 Db5:3 Gb5:2 F5:4 Db5:4', 47, chop, .22, b1=47.75, verb=.3)
-under(at('army2', 20), at('army2', 38), 300), pads(47.75, bars('army2', 38), .17, WX), riser(at('army2', 20), at('army2', 38), .24)
+dr(48, 51.75, kick='X.....X...X.....', snare='........X.......', tom='............x.xx', rim='x.xxx.xxx.xxx.xx')
+bassline(48, 51.75, 'X.....X...X.....', growl, .40, WX, 0), chords(48, 51.75, 'X.......x...x...', g=.12, prog=WX, ln=3), line('Bb4:3 Db5:3 F5:2 Ab5:4 F5:4', 48, chop, .22, verb=.3, echo=.2), line('Bb4:3 Db5:3 Gb5:2 F5:4 Db5:4', 49, chop, .22, verb=.3)
+# he plays ball with them: every hit a stab, one step up each time
+dr(49.4, 51.3, kick='....X.......X...', tom='x..x..x...x..x..', g=.8), arp(49.35, 51.3, lambda m: pluck(m, .15), .12, (0, None, 2, 0, None, 3, None, 1), 16, WX, 12)
+for i, (f, c) in enumerate(((20, 'Bbm'), (42, 'Db'), (66, 'Gb'))):
+    hit(at('army3', f), c, .55 + .15 * i), add('lead', at('army3', f), bell(mid(('Bb5', 'Db6', 'F6')[i])), .24, (-.3, .3, 0)[i], .4, .4)
+    riser(at('army3', f - 12), at('army3', f), .09, False)
+under(at('army2', 20), at('army2', 38), 300), pads(51.75, bars('army2', 38), .17, WX), riser(at('army2', 20), at('army2', 38), .24)
 hit(at('army2', 38), 'Bbm', 1.2), riser(at('army2', 40), at('army2', 58), .14), hit(at('army2', 58), 'Gb', 1.0)
-dr(48.25, 49.65, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x'), bassline(48.25, 49.65, BOUNCE, g=.48), chords(48.25, 49.65, STAB, g=.12, ln=2.2), hook(49, 49.65, chop, .2), light(at('army2', 97))
+dr(52.25, 53.65, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x'), bassline(52.25, 53.65, BOUNCE, g=.48), chords(52.25, 53.65, STAB, g=.12, ln=2.2), hook(53, 53.65, chop, .2), light(at('army2', 97))
 # ================================================================================================ SKYHOP: the little computer
 SX = ['Db', 'Ab', 'Gb', 'Ab']
-dr(49.65, 54.4, kick='X...X...X...X.x.', clap=HOUSE, rim='..x...x...x...x.')
-bassline(49.65, 54.4, 'X.o.X.o.X.o.X.5.', lambda m, d: chip(m, d, .5), .34, SX, 12), bassline(49.65, 54.4, 'X...X...X...X...', sub, .28, SX)
-hook(50, 54, chip, .15, 12, echo=.25, verb=.12), arp(50, 54.4, lambda m: chip(m, .06, .125), .075, (0, 1, 2, 3), 32, SX, 24), chords(50, 54.4, '..X...X...X...X.', g=.10, prog=SX, ln=1.5)
-for i in range(12):                                                 # every jump one step up
-    q = [0, 2, 4, 5, 7, 9, 12, 14, 16, 17, 19, 21][i]
-    add('lead', at('hop', 7.4 * i + 1.4), pluck(73 + q, .25), .20, .3 * (-1) ** i, .3, .2)
-light(at('hop2', 66)), dr(54, 54.4, tom='X.X.XXX.........')
+dr(53.65, 59.4, kick='X...X...X...X.x.', clap=HOUSE, rim='..x...x...x...x.')
+bassline(53.65, 59.4, 'X.o.X.o.X.o.X.5.', lambda m, d: chip(m, d, .5), .34, SX, 12), bassline(53.65, 59.4, 'X...X...X...X...', sub, .28, SX)
+hook(54, 58, chip, .15, 12, echo=.25, verb=.12), hook(56, 59, pluck, .14, 12, echo=.2), arp(54, 59.4, lambda m: chip(m, .06, .125), .075, (0, 1, 2, 3), 32, SX, 24), chords(54, 59.4, '..X...X...X...X.', g=.10, prog=SX, ln=1.5)
+for i in range(8):                                                  # every jump a run up the scale, one step higher, with the trick
+    for j, z in enumerate((0, 4, 7)):
+        add('lead', at('hop', 16.6 * i + 3) + j * BAR / 16, pluck(68 + [0, 2, 4, 5, 7, 9, 12, 14][i] + z, .25), .17, .3 * (-1) ** i, .3, .25)
+light(at('hop2', 66)), dr(58.5, 59.4, tom='X.X.XXX.........')
 # ================================================================================================ A HUNDRED BLADES: koto and 808
 KX = ['Bbm', 'Bbm', 'Gb', 'F']
 koto = lambda m, d=.9: string(m, 1.0, .9965)
 hit(at('sam1', 2), 'Bbm', .8)
-dr(55, 56.75, kick='X.........X..X..', snap='........X.......', rim='..x..x....x..x.x'), bassline(55, 56.75, 'X.........X..X..', sub, .58, KX)
-line('Bb4:2 Db5:1 Eb5:1 F5:4 Ab5:2 F5:2 Eb5:2 Db5:2', 55, koto, .34, verb=.4, echo=.2), line('Bb4:2 Db5:1 Eb5:1 Gb5:3 F5:1 Eb5:2 Db5:2 Bb4:4', 56, koto, .34, verb=.4, echo=.2), pads(54.5, 57.37, .09, KX, 800)
-riser(at('sam3'), at('sam3', 24), .2), under(at('sam3', 2), at('sam3', 24), 500)
+dr(60, 61, kick='X.........X..X..', snap='........X.......', rim='..x..x....x..x.x'), bassline(60, 61, 'X.........X..X..', sub, .58, KX)
+line('Bb4:2 Db5:1 Eb5:1 F5:4 Ab5:2 F5:2 Eb5:2 Db5:2', 60, koto, .34, verb=.4, echo=.2), pads(59.5, 61.85, .09, KX, 800), bassline(61, 61.8, 'X.......X.......', sub, .5, KX), riser(at('sam2', 8), at('sam4', 11), .2)
+# the duel: drums of skin, steel on the beat
+dr(62, 64.35, kick='X..X..X...X..X..', tom='x.xxX.xxx.xxX.xX', snare='........X.......', rim='x..x..x..x..x.x.'), bassline(62, 64.35, 'X..X..X...X..X..', sub, .56, KX)
+arp(62, 64.35, koto, .22, (0, 2, 3, 2, 1, 2, 3, 2), 16, KX, 12), chords(63, 64.35, 'X.......x...x...', g=.10, prog=KX, ln=3)
+for i, f in enumerate((11, 23, 30, 40)):
+    add('lead', at('sam4', f), koto(mid(('Bb5', 'Db6', 'F6', 'Ab6')[i])), .30, (-.4, .4)[i % 2], .5, .3)
+hit(at('sam4', 40), 'Gb', .7), riser(at('sam4', 42), at('sam4', 77), .18), hit(at('sam4', 82), 'Bbm', 1.0)
+# Pepe's turn: the whole band with the koto on top
+dr(64.35, 66.35, kick=FOUR, clap=HOUSE, tom='x..x..x...x..x..', rim='..x..x.x..x..x.x'), bassline(64.35, 66.35, BOUNCE, g=.50, prog=KX), chords(64.35, 66.35, STAB, g=.12, prog=KX, ln=2.2), hook(65, 66.35, koto, .30, 0, verb=.3, echo=.2), hook(65, 66.35, chop, .15, 0, verb=.2)
+hit(at('sam5', 28), 'Bbm', .6), hit(at('sam5', 59), 'Gb', .7), dr(66.35, 66.86, tom='........x.x.XxXX'), pads(66.35, 66.9, .12, KX)
+# the blade
+riser(at('sam3'), at('sam3', 24), .2), under(at('sam3', 2), at('sam3', 24), 500), pads(66.86, 67.4, .12, KX, 900), bassline(66.86, 67.35, 'X.........X..X..', sub, .5, KX)
 hit(at('sam3', 24), 'Bbm', 1.3)
-dr(57.75, 59.4, kick='X.........X..X..', snare='........X.......', rim='..x..x.x..x..x.x', tom='.............xxx'), bassline(57.75, 59.4, 'X.........X..X..', sub, .58, KX), line('F5:3 Ab5:3 Bb5:2 Ab5:4 F5:4', 58, koto, .34, verb=.4, echo=.2), hook(58, 59.4, chop, .13, verb=.4, echo=.3), chords(58, 59.4, 'X.......x.......', g=.10, prog=KX, ln=4)
+dr(67.75, 69.4, kick='X.........X..X..', snare='........X.......', rim='..x..x.x..x..x.x', tom='.............xxx'), bassline(67.75, 69.4, 'X.........X..X..', sub, .58, KX), line('F5:3 Ab5:3 Bb5:2 Ab5:4 F5:4', 68, koto, .34, verb=.4, echo=.2), hook(68, 69.4, chop, .13, verb=.4, echo=.3), chords(68, 69.4, 'X.......x.......', g=.10, prog=KX, ln=4)
 light(at('sam3', 104))
 # ================================================================================================ TEMPLE RUSH: skins, and it does not stop
 TX = ['Bbm', 'Bbm', 'Gb', 'Ab']
-dr(59.4, 61.72, kick='X...X...X...X...', tom='x.xX..xXx.xX.xXx', clap=HOUSE, rim='x..x..x.x..x..x.')
-bassline(59.4, 61.72, 'X.XXX.XXX.XXX.5o', g=.52, prog=TX), arp(59.4, 61.72, lambda m: pluck(m, .2), .16, (0, 2, 1, 2, 3, 2, 1, 2), 16, TX, 12), line('F5:3 Ab5:3 Bb5:2 Db6:4 Bb5:4', 60, whistle, .20, verb=.3, echo=.2), line('Db6:3 Bb5:3 Ab5:2 F5:4 Ab5:4', 61, whistle, .20, b1=61.72, verb=.3, echo=.2)
+dr(69.4, 71.72, kick='X...X...X...X...', tom='x.xX..xXx.xX.xXx', clap=HOUSE, rim='x..x..x.x..x..x.')
+bassline(69.4, 71.72, 'X.XXX.XXX.XXX.5o', g=.52, prog=TX), arp(69.4, 71.72, lambda m: pluck(m, .2), .16, (0, 2, 1, 2, 3, 2, 1, 2), 16, TX, 12), line('F5:3 Ab5:3 Bb5:2 Db6:4 Bb5:4', 70, whistle, .20, verb=.3, echo=.2), line('Db6:3 Bb5:3 Ab5:2 F5:4 Ab5:4', 71, whistle, .20, b1=71.72, verb=.3, echo=.2)
 riser(at('temple2', 0), at('temple2', 20), .2), hit(at('temple2', 20), 'Gb', 1.2)
-dr(62, 63.4, snap='....X.......X...', kick='X.........X.....', g=.9), pads(61.8, 63.4, .11, TX), arp(62, 63.4, g=.13, prog=TX), bassline(62, 63.4, BOUNCE, sub, .40, TX), light(at('temple2', 86))
+dr(72, 73.4, snap='....X.......X...', kick='X.........X.....', g=.9), pads(71.8, 73.4, .11, TX), arp(72, 73.4, g=.13, prog=TX), bassline(72, 73.4, BOUNCE, sub, .40, TX), light(at('temple2', 86))
 # ================================================================================================ ARENA OF EMBERS: the biggest bass of them all
 EX = ['Bbm', 'Gb']
 for f in (14, 36, 58, 78):
     add('kick', at('ember1', f), tom(70), .9, verb=.3)
-hit(at('ember1', 3), 'Bbm', .9), dr(63.5, 65.4, kick='X.....X...X.....', snare='........X.......')
-bassline(63.5, 65.4, 'X.....X...X.....', growl, .44, EX, 0, rate=2.0), chords(63.5, 65.4, 'X.....x.x...x...', g=.13, prog=EX, ln=2.5), line('Bb4:6 Ab4:2 Bb4:4 Db5:4', 64, saws, .17, verb=.4)
-dr(65.5, 66.15, snap='X.....X.....X...', rim='..x..x..x..x..x.'), arp(65.5, 66.15, lambda m: pluck(m, .15, .5), .15, (0, None, 2, None), 16, EX, 0), hit(at('ember2', 34), 'Gb', .9)
-dr(66.5, 67.9, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x'), bassline(66.5, 67.9, BOUNCE, g=.46), chords(66.5, 67.9, STAB, g=.12, ln=2.2), hook(67, 67.9, chop, .2), light(at('ember2', 104))
+hit(at('ember1', 3), 'Bbm', .9), dr(73.5, 75.4, kick='X.....X...X.....', snare='........X.......')
+bassline(73.5, 75.4, 'X.....X...X.....', growl, .44, EX, 0, rate=2.0), chords(73.5, 75.4, 'X.....x.x...x...', g=.13, prog=EX, ln=2.5), line('Bb4:6 Ab4:2 Bb4:4 Db5:4', 74, saws, .17, verb=.4)
+dr(75.5, 76.15, snap='X.....X.....X...', rim='..x..x..x..x..x.'), arp(75.5, 76.15, lambda m: pluck(m, .15, .5), .15, (0, None, 2, None), 16, EX, 0), hit(at('ember2', 34), 'Gb', .9)
+dr(76.5, 77.9, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x'), bassline(76.5, 77.9, BOUNCE, g=.46), chords(76.5, 77.9, STAB, g=.12, ln=2.2), hook(77, 77.9, chop, .2), light(at('ember2', 104))
 # ================================================================================================ HOME: nine lamps, one note each
-pads(67.9, 70.3, .12), bassline(68, 70.25, 'X.......X.......', sub, .40), dr(68, 70, kick=FOUR, g=.7), dr(69, 70, clap=HOUSE, g=.8)
+pads(77.9, 80.3, .12), bassline(78, 80.25, 'X.......X.......', sub, .40), dr(78, 80, kick=FOUR, g=.7), dr(79, 80, clap=HOUSE, g=.8)
 for i, q in enumerate(('Db5', 'F5', 'Ab5', 'Bb5', 'Db6', 'Eb6', 'F6', 'Ab6', 'Bb6')):
     t = at('door3', 8 + 6.5 * i + 13)
     add('lead', t, bell(mid(q)), .26, .5 * np.sin(i * 2), .5, .3), add('lead', t, pluck(mid(q)), .16, -.3 * np.sin(i), .3, .2)
 # he sits down: the hook, slow, on an electric piano
-for b, c, q in ((70.35, 'Bbm', 'F4:3 Ab4:3 Bb4:2 Ab4:4 F4:4'), (71.35, 'Gb', 'F4:3 Ab4:3 Db5:2 C5:4 Ab4:4')):
+for b, c, q in ((80.35, 'Bbm', 'F4:3 Ab4:3 Bb4:2 Ab4:4 F4:4'), (81.35, 'Gb', 'F4:3 Ab4:3 Db5:2 C5:4 Ab4:4')):
     line(q, b, epiano, .30, 0, verb=.4, echo=.2)
     for m in [CH[c][0]] + CH[c][1]:
         add('chord', bar(b), epiano(mid(m), BAR * .95), .12, verb=.4)
-pads(72, 72.95, .13, ['Ab']), roll(72.25, 72.95, .36), riser(at('alone', 72), bar(73), .24)
+pads(82, 82.95, .13, ['Ab']), roll(82.25, 82.95, .36), riser(at('alone', 72), bar(83), .24)
 # they all come: everything they ever played, together
-hit(bar(73), 'Gb', 1.1), drop(73, 75.35, g=.27), hook(73, 75.35, saws, .10, 0), hook(73, 75.35, pluck, .15, 12), hook(73, 75.35, koto, .12)
+hit(bar(83), 'Gb', 1.1), drop(83, 86.37, g=.27), hook(83, 86.37, saws, .10, 0), hook(83, 86.37, pluck, .15, 12), hook(83, 86.37, koto, .12)
+hit(at('lineup', 110), 'Bbm', .9)                                    # the fork goes into the floor
 # the lamp: it winds up once more
-chords(75.35, 76.84, 'X.X.X.X.X.X.X.X.', g=.11, ln=1.3), arp(75.35, 76.84, g=.17), bassline(75.35, 76.8, 'X.X.X.X.X.X.X.X.', g=.36), roll(75.75, 76.84, .55), riser(at('relay', 20), at('relay', 66), .32), dr(75.35, 76.35, kick=FOUR, g=.8)
+chords(86.37, 87.86, 'X.X.X.X.X.X.X.X.', g=.11, ln=1.3), arp(86.37, 87.86, g=.17), bassline(86.37, 87.82, 'X.X.X.X.X.X.X.X.', g=.36), roll(86.77, 87.86, .55), riser(at('relay', 20), at('relay', 66), .32), dr(86.37, 87.37, kick=FOUR, g=.8)
 hit(at('relay', 66), 'Db', 1.3), light(at('relay', 69), .34)
-drop(77, 80.2, g=.28, kick_='X...X...X...X.x.'), hook(77, 80.2, saws, .12, 0), hook(77, 80.2, pluck, .15, 12), hook(77, 80.2, chip, .06, 12)
+# thank you, everybody: a dance; a breath before the way home; and once more with all of them
+drop(88, 91.5, g=.26, kick_='X...X...X...X.x.'), hook(88, 91.5, whistle, .13, 12), hook(90, 91.5, saws, .10, 0), arp(88, 91.5, guitar, .13, (0, None, 2, 1, None, 2, 3, None), 16, P, 12)
+dr(88, 91.5, snap='....X.......X.X.', g=.7), roll(91.5, 92, .5), riser(bar(91), bar(92), .22), pads(91.5, 92, .12)
+hit(bar(92), 'Gb', 1.1), drop(92, 94.2, g=.28, kick_='X...X...X...X.x.'), hook(92, 94.2, saws, .12, 0), hook(92, 94.2, pluck, .15, 12), hook(92, 94.2, chip, .06, 12)
 # the dark room again: very small
-hit(bar(80.23), 'Db', .5)
+hit(bar(94.25), 'Db', .5)
 for i, q in enumerate(HOOK):
-    line(q, 80.6 + i * .95, lambda m, d: bell(m, 1.6), .15, 0, verb=.5, echo=.3)
+    line(q, 94.6 + i * .95, lambda m, d: bell(m, 1.6), .15, 0, verb=.5, echo=.3)
 for i, c in enumerate(P[:3]):
     for m in [CH[c][0]] + CH[c][1]:
-        add('chord', bar(80.6 + i * .95), epiano(mid(m), BAR * .9), .10, verb=.4)
+        add('chord', bar(94.6 + i * .95), epiano(mid(m), BAR * .9), .10, verb=.4)
 
 
 # ------------------------------------------------------------------------------------------------ the desk
@@ -614,8 +634,8 @@ def main(out):
     x *= .89 / np.abs(x).max()
     sf.write(out, x.astype(np.float32), SR, subtype='FLOAT')
     n = int(BAR * SR)
-    q = [20 * np.log10(np.sqrt((x[int(bar(b) * SR):int(bar(b) * SR) + n] ** 2).mean()) + 1e-9) for b in range(12, 84)]
-    print('bars 12-83:', ' '.join(f'{v:.0f}' for v in q), '; kicks', len(KICKS), '; notes cached', len(C_), flush=True)
+    q = [20 * np.log10(np.sqrt((x[int(bar(b) * SR):int(bar(b) * SR) + n] ** 2).mean()) + 1e-9) for b in range(12, int(bars('home', 100)))]
+    print('bars from 12:', ' '.join(f'{v:.0f}' for v in q), '; kicks', len(KICKS), '; notes cached', len(C_), flush=True)
     print({k: round(float(20 * np.log10(np.sqrt((v[int(bar(27) * SR):int(bar(30) * SR)] ** 2).mean()) + 1e-9)), 1) for k, v in B.items()})
 
 

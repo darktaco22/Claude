@@ -1,5 +1,12 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
+## STATE 2027-01-01 night: third pass, longer cut (4637 frames, about 3:13)
+The user's two newest lists (ending; games) are word for word at the end of `BRIEF.md`. Every named point is built: tackle on the boss's line, models face forward (`guests.YAW`), cars that drive, soldiers that fight, tricks on every tower jump, a real ninja fight, fork in the floor and a nod, handshakes and peace signs.
+- New files, read by film.py in this order: `tricks.py` (Tricks: front spin wheel splits back sit cork layout star twist), `games7.py` (race0, race2), `games8.py` (sam1-5; choreography `blades.py`, reviewed with `../memetrix3/fights/imagine_blades.py`), `games9.py` (army3: three grenades batted away). `party.py`: peace signs, giant, nod. `thanks` is in ending.py.
+- Cut: race0, army3, sam4, sam5, thanks are new; hop 133, lineup 156. `score3.py` and `sfx2.py` follow it; after another change of cut.py move their bar numbers too (temple, ember and home are typed in bars).
+- Renders: `bash rq.sh /dev/shm/tmp/queue.txt` (exit 3 = again). A clip in /root/gp/clips older than 21:19 UTC of 2027-01-01 is the OLD animation, except bat1, arc2, arc3, ride, fall, door2.
+- Then: `bash steps.sh SHOT...`, `python3 contacts.py`, `python3 score3.py /dev/shm/score.wav`, `python3 soundtrack.py /dev/shm/mix.wav`, `bash film_part.sh OUT FROM TO` for pieces, pictures of room/dive/home (below), `bash final.sh`.
+
 **User's verdict on the Arcadia proof (2027-01-01): movement YES, style switches NO.** One look per place from first to last picture: `film.py` drops zoom/held/chroma/duo/invert/rays from every painted shot, `adv.was()` is off.
 `arcadia.take(off)`: leap and arc1 are one 137-frame take rendered in two halves (compare pictures 69 and 0 after any change). `factory.py` (read last, like arcadia.py): bat1, bat3, bat2 rebuilt the same way (slide under the press, bobsled with the boss, baton caught in the air). `motion.Rig` now also drives the mannequin skeletons (baton, samurai, kagehira). Next: every other shot on `motion.py`, one game at a time; still whole-picture `adv.flash('pop')` calls: judge each, keep only what comes out of a hand or a hit.
 

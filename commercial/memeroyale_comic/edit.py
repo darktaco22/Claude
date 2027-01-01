@@ -11,9 +11,9 @@ import cut
 import hud
 W, H, NW = 1920, 804, 8
 DIRS = dict(room='/dev/shm/roomf', dive='/dev/shm/dive', ride='/dev/shm/ride', home='/dev/shm/homef')
-NAMES = dict(leap=('ARCADIA', 'ffd24a'), bat1=('BATON FACTORY', '3dffa0'), race1=('CHICKEN SHOOTER', 'ff9a3a'), race2=('MEME RACE', '37e0ff'), army1=('WAR CITY', 'ff6a4a'), hop=('SKYHOP TOWER', 'ffa8dc'),
+NAMES = dict(leap=('ARCADIA', 'ffd24a'), bat1=('BATON FACTORY', '3dffa0'), race1=('CHICKEN SHOOTER', 'ff9a3a'), race0=('MEME RACE', '37e0ff'), army1=('WAR CITY', 'ff6a4a'), hop=('SKYHOP TOWER', 'ffa8dc'),
              sam1=('A HUNDRED BLADES', 'ff4a3a'), temple1=('TEMPLE RUSH', 'b8e04a'), ember1=('ARENA OF EMBERS', 'ffae3a'))
-WIPE = ('bat1', 'dash1', 'race2', 'dash2', 'hop', 'dash3', 'temple1', 'ember1', 'door3')
+WIPE = ('bat1', 'dash1', 'race0', 'dash2', 'hop', 'dash3', 'temple1', 'ember1', 'door3')
 
 
 def ss(x):

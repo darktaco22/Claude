@@ -747,3 +747,12 @@ The user rejected a whole finished film for its animation. Every still had been 
 - Sounds come from contacts: print every planted foot (`steps.sh`), never loop footsteps.
 - One preview at a time beside a render. Two previews killed it.
 - Never `cat >` a script name without looking whether the file exists: a working queue script was overwritten (recovered from git).
+
+### Third pass: games people can read (2027-01-01, after the user's list of errors)
+- **Measure which way every downloaded model really faces** before its first use (render it from above with an arrow along its heading) and keep the answer in ONE table (`guests.YAW`). Guessing per shot gave a hen and cars that travelled sideways.
+- A vehicle drives when four things happen together: wheels are cut loose and turn with the ground covered, the front pair steers, the body leans out of the bend, and the tail slides with smoke. Parent every wheel to the same root as the body.
+- Contact (a tackle, a push, a handshake) must lie on one line between the two bodies: put them chest to back first, then choose the camera. A camera along that line hides a miss AND a hit: stand to the side.
+- Nobody waits in a pose. Every extra gets three beats per shot (arrive, react, answer) in its own phase; idle clips only as the layer under them.
+- Sword work: write strokes as hand place + blade direction, make both blades meet at one point on one frame, and hold that frame one or two pictures. It goes through `memetrix3/review.py` like every fight (`fights/imagine_blades.py`).
+- Acrobatics need at least a beat and a half per jump and a camera close and AHEAD of the jumper. A rider on his back hides his face in every jump seen from behind: choose the trick that turns him round there.
+- Check six big stills before queueing (`H=640 prev.sh`): a strip of tiny pictures does not show that something covers a face.

@@ -178,7 +178,14 @@ for i in range(9):
 chirp(A_('chick2', 10), .09, -.3), put(whoosh(.5, 500, 1700, .5, .5), A_('chick2', 24), .10), put(thud(.15, 240, .6, .5), A_('chick2', 37), .10), chirp(A_('chick2', 41), .11, 0, 1150)
 gift('chick2', 58, 82)
 # ---------------------------------------------------------------- Meme Race
-amb('race2', 84, wind_(500, 1100), .14)
+amb('race0', 173, wind_(500, 1100), .14)
+skid = lambda d, f0=900: filt(np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f0 + 120 * np.sin(2 * np.pi * 7 * tt(d)) + 60 * noise(d)) / SR)) + .5 * noise(d), 600, 4200) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1)) ** .5
+put(motor(3.8, 120, 175), A_('race0', -2), .22), put(motor(2.6, 210, 300), A_('race0'), .13, (.5, -.8)), put(motor(2.8, 190, 270), A_('race0', 4), .11, (-.5, .8))
+for f, p in ((11, -.3), (26, .4), (46, .6)):
+    put(skid(.45, 820 + 9 * f), A_('race0', f), .06, p)
+put(verb(thud(.5, 90, 1.4, 1.4), .8, .25), A_('race0', 30), .50), put(verb(metal(520, .8), 1.0, .35), A_('race0', 30), .16), put(crackle(.5, 1200, 7000, 90), A_('race0', 30), .10)
+put(skid(1.15, 980), A_('race0', 32), .12, (-.1, -.7)), put(filt(noise(1.1), 250, 2200) * np.hanning(int(1.1 * SR)), A_('race0', 32), .12, (-.1, -.7))
+put(whoosh(.6, 400, 1500, .6, .6), A_('race0', 56), .20, (.4, -.3)), put(motor(.9, 320, 210) * np.hanning(int(.9 * SR)), A_('race0', 60), .14, (-.6, .9))
 put(motor(1.3, 150, 190), A_('race2', -3), .24), put(motor(2.4, 210, 330), A_('race2', 26), .24)
 for i, (f, p) in enumerate(((6, .7), (40, .7), (55, .8))):
     put(motor(.9, 260, 190) * np.hanning(int(.9 * SR)), A_('race2', f), .10, (p, -p))
@@ -194,11 +201,11 @@ def crowdroar(d, g, f):
     put(r, f, g)
 
 
-crowdroar(1.9, .17, A_('race2', 60)), put(whoosh(.8, 500, 5000, .7, .6), A_('race2', 66), .30)
+crowdroar(1.6, .17, A_('race2', 58)), put(whoosh(.8, 500, 5000, .7, .6), A_('race2', 64), .30)
 for i in range(18):
     put(filt(noise(.05), 900, 5000) * shape(.05, .002, .012), A_('race2', 68) + rng.uniform(0, 16), .06, rng.uniform(-.9, .9))
 # ---------------------------------------------------------------- War City
-amb('army1', 160, fire_, .17)
+amb('army1', 249, fire_, .17)
 for f, p in ((8, -.6), (20, .6), (33, -.5), (44, .1)):
     put(verb(boom(1.7, 42, 1.6), 1.6, .3), A_('army1', f), .56, p), put(crackle(1.0, 200, 2600, 90), A_('army1', f + 3), .15, p), put(filt(noise(.5), 300, 5000) * shape(.5, .002, .08), A_('army1', f), .30, p)
 for i in range(30):
@@ -206,7 +213,20 @@ for i in range(30):
     put(filt(noise(.07), 900, 5200) * shape(.07, .001, .012), A_('army1') + a, .10 * rng.uniform(.5, 1), rng.uniform(-.9, .9))
     if i % 3 == 0:
         put(sweep(.25, 3200, 900) * np.hanning(int(.25 * SR)), A_('army1') + a, .035, ((-.9, .9), (.9, -.9))[i % 2])
-soles('army1', .14, .10), soles('army2', .10, .07)
+soles('army1', .14, .10), soles('army2', .10, .07), soles('army3', .10, .05)
+for i in range(44):                                                # the squad fires: short bursts from four places
+    a, p = 89 * rng.random(), (-.75, .7, -.95, .95)[i % 4]
+    for j in range(3):
+        put(filt(noise(.06), 700, 5200) * shape(.06, .001, .010), A_('army3') + a + 1.6 * j, .055 * rng.uniform(.6, 1), p)
+for k_, (t_, p) in enumerate(((20, -.35), (42, .4), (66, 0))):     # three grenades: a whistle, the bat, far away a boom
+    put(sweep(.95, 1500, 700) * np.linspace(.1, 1, int(.95 * SR)) ** 2, A_('army3', t_ - 23), .07, (p * 2, p))
+    put(whoosh(.30, 400, 2600, .85, .5), A_('army3', t_ - 6), .30, (-p, p))
+    put(verb(thud(.45, 120, 1.4, 1.4), .8, .25), A_('army3', t_), .62, p), put(verb(metal(700 + 90 * k_, 1.2), 1.4, .45), A_('army3', t_), .20, p)
+    put(sweep(.7, 800, 2400) * np.linspace(1, .05, int(.7 * SR)), A_('army3', t_ + 1), .07, (p, p * 2))
+    put(verb(boom(2.0, 40, 1.6), 2.2, .5), A_('army3', t_ + 17), .42, p * 1.8), put(crackle(1.2, 500, 5000, 80), A_('army3', t_ + 18), .09, p * 1.8)
+crowdroar(1.2, .10, A_('army3', 72))
+for i in range(4):
+    put(verb(thud(.3, 95, 1, 1.1), .5, .2), A_('army2', 15 + 2 * (i % 3)), .14, (-.6, .6, -.9, .9)[i])      # they throw themselves down
 put(sweep(38 / FPS, 1900, 620, 1.0) * np.linspace(.2, 1, int(38 / FPS * SR)) ** 1.5, A_('army2'), .13, (.6, 0))             # it whistles down
 put(whoosh(.35, 300, 2200, .9, .5), A_('army2', 30), .32)
 put(verb(thud(.7, 88, 1.6, 1.6), 1.1, .25), A_('army2', 38), .78), put(verb(metal(620, 1.6), 1.8, .5), A_('army2', 38), .28), put(filt(noise(.4), 300, 1800) * np.hanning(int(.4 * SR)), A_('army2', 39), .10)
@@ -214,13 +234,16 @@ put(sweep(.9, 700, 2600) * np.linspace(1, .1, int(.9 * SR)), A_('army2', 39), .1
 put(verb(boom(2.4, 36, 1.7), 2.6, .6), A_('army2', 58), .56), put(crackle(1.8, 900, 7000, 90), A_('army2', 62), .12)
 crowdroar(2.0, .13, A_('army2', 62)), gift('army2', 78, 97)
 # ---------------------------------------------------------------- Skyhop
-amb('hop', 169, wind_(420, 900), .12)
-for i in range(13):                                                # he lands at .0 of every bounce, the block throws him at .2
-    a = A_('hop', 7.4 * i)
-    put(thud(.14, 180, .8, .6), a, .14)
-    if i < 12:
-        put(sweep(.20, 260 * 2 ** (i / 12), 620 * 2 ** (i / 12)) * np.hanning(int(.20 * SR)), a + 1.4, .11)
-for f in (20, 50, 74):
+amb('hop', 213, wind_(420, 900), .12)
+for i in range(9):                                                 # he lands at .0 of every jump, the block throws him at .18
+    a = A_('hop', 16.6 * i)
+    put(thud(.18, 150, .9, .8), a, .20), put(verb(sweep(.14, 420, 300) * np.hanning(int(.14 * SR)), .5, .25), a, .06)
+    if i < 8:
+        put(sweep(.24, 260 * 2 ** (i / 8), 680 * 2 ** (i / 8)) * np.hanning(int(.24 * SR)), a + 3.0, .13)
+        for j in range(1 + (i % 3 == 0)):                             # the turn itself: cloth through the air
+            put(whoosh(.36, 420, 1900, .55, .5), a + 6 + 4.5 * j, .17, ((-.5, .5), (.5, -.5))[(i + j) % 2])
+        put(verb(ping(1568 * 2 ** (i / 12), .3, 2.0, .8), 1.0, .5), a + 10, .05)
+for f in (24, 57, 90, 122):
     put(verb(sweep(.16, 900, 1300) * np.hanning(int(.16 * SR)), .6, .3), A_('hop', f), .07)
 put(sweep(.25, 320, 760) * np.hanning(int(.25 * SR)), A_('hop2', 7), .12), put(thud(.2, 160, .8, .5), A_('hop2', 21), .18)
 for f in (25, 34, 43):                                             # the mother bounces and the whole block rings
@@ -228,13 +251,41 @@ for f in (25, 34, 43):                                             # the mother 
 for i in range(4):
     put(verb(sweep(.14, 950, 1450) * np.hanning(int(.14 * SR)), .6, .3), A_('hop2', 23 + 9 * i), .06, .2)
 put(verb(sweep(.5, 210, 290) * np.hanning(int(.5 * SR)), .8, .3), A_('hop2', 32), .10, .4), gift('hop2', 44, 66)
+for f in (33, 42, 51, 60, 77):
+    put(thud(.16, 150, .8, .7), A_('hop2', f), .12, -.2)
+put(sweep(.25, 380, 900) * np.hanning(int(.25 * SR)), A_('hop2', 65), .13, -.2)
 # ---------------------------------------------------------------- A Hundred Blades
-amb('sam1', 215, wind_(300, 700), .15)
+amb('sam1', 437, wind_(300, 700), .15)
 soles('sam1', .12, .05, kind='earth'), soles('sam3', .07, .08, kind='earth')
 for i in range(22):
     step((A_('sam1', 4 + 2.9 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7)), True)
 put(verb(filt(noise(1.0), 3200, 11000) * np.linspace(0, 1, int(1.0 * SR)) ** 1.5 * np.minimum(1, np.linspace(30, 0, int(1.0 * SR))), 1.2, .4), A_('sam2', 8), .13)
 put(verb(ping(2637, 1.6, 1.41, .5), 2.0, .6), A_('sam2', 31), .14)
+soles('sam4', .07, .11, kind='earth'), soles('sam5', .12, .07, kind='earth')
+
+
+def steel(f, g=.3, p=0, f0=1240, long=1.3):
+    """Two blades meet: a crack, a ring, a spray."""
+    put(verb(filt(noise(.14), 2400, 12000) * shape(.14, .0005, .02), .8, .35), f, g, p)
+    put(verb(metal(f0, long) + .6 * metal(f0 * 1.53, long * .7), 1.6, .45), f, g * .42, p), put(thud(.2, 130, 1, 1), f, g * .6, p)
+
+
+cut_ = lambda f, g=.2, p=(-.5, .5): put(whoosh(.24, 700, 4200, .8, .45), f - 4, g, p)
+for i, f in enumerate((11, 23, 30, 40)):
+    cut_(A_('sam4', f), .22, ((-.6, .2), (.6, -.2))[i % 2]), steel(A_('sam4', f), .34, (-.15, .15)[i % 2], (1180, 1320, 1240, 980)[i])
+put(verb(filt(noise(.55), 2600, 9000) * (.5 + .5 * np.sin(2 * np.pi * 38 * tt(.55))) * np.hanning(int(.55 * SR)), .8, .3), A_('sam4', 41), .12)      # blade grinds on blade
+cut_(A_('sam4', 58), .24), put(whoosh(.5, 300, 1500, .6, .6), A_('sam4', 62), .22), put(thud(.45, 74, 1.2, 1.1), A_('sam4', 77), .38)
+cut_(A_('sam4', 82), .36), put(verb(filt(noise(.5), 2600, 12000) * shape(.5, .002, .07), 2.0, .6), A_('sam4', 82), .24), put(verb(boom(1.8, 40, 1.2), 1.6, .4), A_('sam4', 82), .36)
+for i in range(18):
+    put(ping(rng.choice([1046, 1318, 1568, 2093]), .2, 2.76, 1.1), A_('sam4', 84) + rng.gamma(2, 5), .035, rng.uniform(-.7, .7))
+cut_(A_('sam5', 10), .22), steel(A_('sam5', 10), .28, .2, 1100), cut_(A_('sam5', 18), .26, (.5, -.5))
+for f, p in ((28, .35), (59, -.35)):                                 # bonk
+    put(whoosh(.24, 500, 2200, .85, .5), A_('sam5', f - 5), .28), put(verb(thud(.4, 125, 1.5, 1.2), .7, .25), A_('sam5', f), .60, p), put(verb(ping(392, .7, 2.0, 1.2), 1.0, .4), A_('sam5', f), .16, p)
+put(whoosh(.55, 350, 1900, .5, .6), A_('sam5', 41), .28, (-.4, .5)), put(thud(.3, 84, 1, .9), A_('sam5', 53), .26), put(thud(.5, 66, 1.2, 1.1), A_('sam5', 43), .22, .5)
+put(thud(.2, 110, .7, .9), A_('sam5', 77), .12)                      # back to back
+for i in range(7):
+    put(verb(metal(900 + 70 * i, .3), .7, .4), A_('sam5', 93 + 1.3 * i), .035, -.9 + .3 * i)
+cut_(A_('sam5', 104), .24)
 put(whoosh(.5, 400, 3800, .85, .5), A_('sam3', 13), .36, (-.7, .5))
 put(verb(filt(noise(.5), 2600, 12000) * shape(.5, .002, .07), 2.2, .6), A_('sam3', 23), .30), put(verb(metal(1240, 1.6), 2.4, .7), A_('sam3', 24), .10), put(verb(boom(2.6, 34, 1.3), 2.2, .5), A_('sam3', 24), .50), put(filt(noise(.25), 800, 4000) * np.hanning(int(.25 * SR)), A_('sam3', 26), .05)
 put(whoosh(1.4, 300, 1500, .35, .8), A_('sam3', 27), .30, (-.8, .9))
@@ -316,7 +367,8 @@ for f in (47, 55, 64, 72, 80, 89, 99):
 for f in (46, 64, 82, 99):
     put(verb(boom(.8, 44, 1.2), 1.2, .3), A_('lineup', f), .20, -.1)   # the giant
 put(filt(noise(.09), 500, 2600) * shape(.09, .002, .02), A_('lineup', 59), .20), put(whoosh(.5, 400, 2400, .7, .5), A_('lineup', 64), .10), chirp(A_('lineup', 72), .07, .2, 1100)
-growl(1.0, 100, 135, .12, A_('lineup', 100)), crowdroar(1.6, .06, A_('lineup', 84))
+growl(1.0, 100, 135, .14, A_('lineup', 98)), crowdroar(1.6, .06, A_('lineup', 84)), crowdroar(1.9, .09, A_('lineup', 114))
+put(whoosh(.35, 300, 1500, .9, .5), A_('lineup', 104), .26), put(verb(boom(1.6, 40, 1.5), 1.5, .35), A_('lineup', 110), .55), put(verb(metal(300, 1.5), 1.6, .5), A_('lineup', 110), .20), put(crackle(.6, 200, 3000, 100), A_('lineup', 111), .12)      # he plants the fork
 t = tt(66 / FPS)
 k = t / t[-1]
 put(np.stack([moving(noise(66 / FPS), 500, 5200, .5), moving(noise(66 / FPS), 540, 5600, .5)], 1) * (k ** 1.6)[:, None], A_('relay'), .26)
@@ -326,6 +378,14 @@ put(verb(boom(2.6, 42, 1.4), 2.2, .4), A_('relay', 66), .62), put(verb(ping(1046
 crowdroar(2.0, .13, A_('relay', 70))
 for i in range(14):
     put(thud(.16, 120, .8, .8), A_('relay', 76 + 2.0 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7))
+soles('thanks', .09, .09)
+for i in range(5):                                                 # the handshake: he leaves the floor with every shake
+    f = A_('thanks', 32 + 8.6 * i)
+    put(thud(.16, 140, .9, .9), f + 5, .15), put(filt(noise(.2), 400, 2000) * np.hanning(int(.2 * SR)), f, .10), put(sweep(.14, 300, 460) * np.hanning(int(.14 * SR)), f, .05)
+put(filt(noise(.09), 500, 2600) * shape(.09, .002, .02), A_('thanks', 29), .20)
+for f in (16, 52, 76, 90):                                         # the peace signs
+    put(verb(ping(1568, .3, 2.0, .7), 1.0, .4), A_('thanks', f + 6), .05, rng.uniform(-.5, .5))
+crowdroar(5.0, .07, A_('thanks', 4)), crowdroar(2.0, .09, A_('thanks', 90)), chirp(A_('thanks', 112), .08, .1, 1150)
 portal(A_('home2', 8), .26), crowdroar(3.4, .08, A_('home2', 10)), chirp(A_('home2', 30), .08, .1, 1150)
 for f in (46, 50, 56, 63, 72, 80, 84):
     step((A_('home2', f), .14 if f > 58 else .07, 0))
