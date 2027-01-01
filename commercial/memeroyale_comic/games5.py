@@ -382,7 +382,7 @@ def store():
         Du.go(f)
         e = smooth(f / 131)
         r = smooth((f - R0) / 30)
-        return dict(cam=((-4.2 + 2.9 * e + 1.1 * r, y0 - 3.9 + 2.3 * e, 1.25 + .4 * e), (6.5, y0 + .3 - .2 * e, 3.3 - 1.0 * e), 17 + 4 * e, -4 * (1 - e)), look={}, focus=5)
+        return dict(cam=((-4.2 + 1.5 * e + 1.3 * r, y0 - 3.9 + 1.9 * e, 1.25 + .2 * e), (6.5, y0 + .3 - .2 * e, 3.3 - 1.75 * e), 17 + 4 * e, -4 * (1 - e)), look={}, focus=5)
     return draw, [o for o in O + H if not o.name.startswith(('mall_code', 'mall_w', 'mall_s', 'mall_sky', 'mall_fl', 'mall_grass'))]
 
 

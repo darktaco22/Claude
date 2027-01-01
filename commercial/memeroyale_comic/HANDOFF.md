@@ -16,6 +16,8 @@ Why it was weak: Pepe was ONE held pose slid along by formulas, drawings changed
   war1 keeps Episode 1's reviewed duel (armies now move on every frame); ride, fall, room, dive, home are as in the adventure version.
 - User's notes of that evening (word for word in BRIEF.md): no style switch anywhere, smoother, nobody floats, nobody drops through a floor, upbeat and cooler music, "lots we can fix and add into it to make it much more entertaining".
 - Full size: `bash rq.sh LISTFILE` (a name a line, may grow while it runs; each shot from a frozen copy of the code; a killed process is started again; finished shots become clips, `/dev/shm/tmp/qdone_SHOT` marks them; exit 3 = same line again). Run it in the background and keep ONE preview beside it at most: two previews + render = the kernel kills the render.
+- State 2027-01-01 19:00: queue running (`/dev/shm/tmp/queue.txt`, lineup first). New clips done: alone relay home2 bat1-3 leap arc1-3 (ride and fall unchanged). Old rejected clips are in /root/gp/clips_old, never cut them in. Next: send the ending (`film_part.sh ... alone home2`), then finished games, then room/dive/home pictures, `final.sh`.
+- rq.sh's frozen copy must keep the tree (code imports `../memeroyale_*`); after starting a queue check within two minutes that the picture count grows.
 - Cut a finished stretch with sound: `bash film_part.sh OUT.mp4 FROM TO`.
 - Music: `python3 score3.py /dev/shm/score.wav` (electronic, 11 s; each game its own lead sound, drops on the story's beats). `score2.py` (orchestral) is out.
 - Sounds: `bash steps.sh SHOT...` prints every planted foot, `python3 contacts.py` -> `contacts.json`, `soles(shot)` in sfx2.py puts a step on each. After changing a shot's motion run both again.
