@@ -351,3 +351,7 @@
 {"book": "auto pairs, random twin", "pair": "SMSN/NBIS", "side": -1, "opened": 1798728300, "hours": 29.75, "bp": -105.8}
 {"book": "auto pairs, no loners", "pair": "SKHY/NBIS", "side": -1, "opened": 1798728300, "hours": 29.75, "bp": -109.2}
 {"book": "auto pairs, calm bigger", "pair": "SKHY/NBIS", "side": -1, "opened": 1798728300, "hours": 29.75, "bp": -109.2}
+{"book": "auto pairs", "pair": "CRWV/CBRS", "side": 1, "opened": 1798750800, "hours": 23.75, "bp": -99.9}
+{"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798750800, "hours": 23.75, "bp": -99.9}
+{"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798750800, "hours": 23.75, "bp": -99.9}
+{"book": "auto pairs, random twin", "pair": "MSFT/ORCL", "side": 1, "opened": 1798820100, "hours": 4.75, "bp": 15.2}

@@ -1,25 +1,15 @@
 {
- "t": 1798825166.9483907,
+ "t": 1798837151.869732,
  "events": [
   {
-   "topic": "Notre Dame vs Iowa",
-   "event": "CFP quarterfinal, Cotton Bowl in Arlington",
-   "date": "2027-01-01"
+   "topic": "Rose Bowl",
+   "event": "Texas vs. Wake Forest CFP quarterfinal, rescheduled after flooding",
+   "date": "2027-01-02"
   },
   {
-   "topic": "Georgia vs BYU",
-   "event": "College Football Playoff quarterfinal game",
-   "date": "2027-01-01"
-  },
-  {
-   "topic": "Texas vs Wake Forest",
-   "event": "College Football Playoff quarterfinal game",
-   "date": "2027-01-01"
-  },
-  {
-   "topic": "Tesla deliveries",
-   "event": "Tesla deliveries report could set new high",
-   "date": "2027-01-04"
+   "topic": "Sugar Bowl CFP semifinal",
+   "event": "Utah vs. Notre Dame, first College Football Playoff semifinal",
+   "date": "2027-01-15"
   }
  ]
 }
