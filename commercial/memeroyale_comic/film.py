@@ -443,6 +443,7 @@ exec(compile(open(HERE + '/long4.py').read(), HERE + '/long4.py', 'exec'))      
 exec(compile(open(HERE + '/adv.py').read(), HERE + '/adv.py', 'exec'))                       # the adventure
 exec(compile(open(HERE + '/adv2.py').read(), HERE + '/adv2.py', 'exec'))                     # its second half
 exec(compile(open(HERE + '/arcadia.py').read(), HERE + '/arcadia.py', 'exec'))               # Arcadia again, on the motion layer (motion.py)
+exec(compile(open(HERE + '/factory.py').read(), HERE + '/factory.py', 'exec'))               # Baton Factory, the same way
 
 
 def main():

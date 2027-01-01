@@ -76,8 +76,14 @@ class Rig:
         X = s.arm.matrix_world.copy()
         s.X, s.Xq, s.Xs = X, X.to_quaternion(), X.to_scale().x
         B = s.arm.data.bones
-        s.rest = {b: X @ B[PRE + b].head_local for b in ORDER}
-        s.end = {b: X @ B[PRE + b].tail_local for b in ORDER}
+        mx = PRE + 'Hips' in B
+        have = {b: (PRE + b if mx else BACK[b]) for b in ORDER}            # mixamo names, or the mannequin's own (baton, samurai, kagehira)
+        s.nm = {b: n for b, n in have.items() if n in B}
+        s.rest = {b: X @ B[s.nm[b]].head_local for b in ORDER if b in s.nm}
+        for b in ORDER:                                              # a joint this rig does not have sits on its parent (toes: a little ahead of the foot)
+            if b not in s.rest:
+                s.rest[b] = s.rest[UP[b]] + (Vector((0, -.10, -.04)) if b.endswith('ToeBase') else Vector())
+        s.end = {b: (X @ B[s.nm[b]].tail_local if mx else s.rest[b] + (s.rest[b] - s.rest[UP[b]] if UP[b] else Vector((0, 0, .1)))) for b in ORDER}
         s.r = {b.name: b.matrix_local.to_quaternion() for b in B}
         s.par = {b.name: b.parent.name if b.parent else None for b in B}
         s.leg = s.rest['Hips'].z - min(s.rest['LeftFoot'].z, s.rest['RightFoot'].z)
@@ -416,7 +422,7 @@ class Act:
         f = min(max(int(round(f)), s.F[0]), s.F[-1])
         L, h, M = s.S[f]
         R_, A_ = s.R, s.R.arm
-        D = {PRE + b: R_.Xq.inverted() @ q @ R_.Xq for b, q in s.J[f][0].items()}
+        D = {R_.nm[b]: R_.Xq.inverted() @ q @ R_.Xq for b, q in s.J[f][0].items() if b in R_.nm}
         for pb in A_.pose.bones:
             u = R_.par[pb.name]
             dp = D.get(u, I_) if u else I_
@@ -427,7 +433,7 @@ class Act:
                 d = D[pb.name] = dp
             pb.rotation_quaternion = (dp @ r).inverted() @ (d @ r)
             pb.location, pb.scale = (0, 0, 0), (1, 1, 1)
-            if pb.name == PRE + 'Hips':
+            if pb.name == R_.nm['Hips']:
                 pb.location = (dp @ r).inverted() @ (R_.Xq.inverted() @ h / R_.Xs)
         g = s.sq(f)
         Z = Matrix.Diagonal((1 / math.sqrt(g), 1 / math.sqrt(g), g, 1))

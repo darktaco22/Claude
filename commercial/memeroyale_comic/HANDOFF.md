@@ -1,7 +1,7 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
 **User's verdict on the Arcadia proof (2027-01-01): movement YES, style switches NO.** One look per place from first to last picture: `film.py` drops zoom/held/chroma/duo/invert/rays from every painted shot, `adv.was()` is off.
-`arcadia.take(off)`: leap and arc1 are one 137-frame take rendered in two halves (compare pictures 69 and 0 after any change). Next: every other shot on `motion.py`, one game at a time; still whole-picture `adv.flash('pop')` calls: judge each, keep only what comes out of a hand or a hit.
+`arcadia.take(off)`: leap and arc1 are one 137-frame take rendered in two halves (compare pictures 69 and 0 after any change). `factory.py` (read last, like arcadia.py): bat1, bat3, bat2 rebuilt the same way (slide under the press, bobsled with the boss, baton caught in the air). `motion.Rig` now also drives the mannequin skeletons (baton, samurai, kagehira). Next: every other shot on `motion.py`, one game at a time; still whole-picture `adv.flash('pop')` calls: judge each, keep only what comes out of a hand or a hit.
 
 ## NEWEST (2027-01-01): the animation is being redone, game by game
 The user on the adventure version: "Lots of glitches the animations need to be much better for everything ... The effects are kinda mis placed too" and "The glitches where the style changes with special effects needs to make sense and happen when it makes sense." (BRIEF.md, end).

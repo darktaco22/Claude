@@ -100,16 +100,20 @@ for i in range(13):
     f = A_('bat1', 3 + 9.3 * i)
     if f < A_('bat3', 20):
         put(verb(thud(.45, 48, 1.3, .5), 1.2, .35), f, .26, (-.5, .5, 0)[i % 3]), put(verb(metal(rng.choice([310, 365, 410]), .5), 1.3, .5), f + .5, .06, (-.5, .5, 0)[i % 3])
-feet('bat1', 0, 56, 5.6, .13), feet('bat3', 0, 22, 5.2, .15)
-for f in (3, 15, 34):
+tread('bat1', (3, 8, 13, 18, 23, 49, 54), .13), tread('bat3', (0, 5, 9, 13, 16), .15)
+slide_ = lambda d: filt(noise(d), 700, 4200) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1)) ** .6
+put(slide_(.95), A_('bat1', 27), .15), put(whoosh(.6, 400, 1600, .6, .6), A_('bat1', 30), .18)             # on his back under the press
+put(verb(boom(1.3, 46, 1.6), 1.5, .3), A_('bat1', 44), .42), put(verb(metal(240, 1.3), 1.6, .5), A_('bat1', 44), .17), put(crackle(.7, 1300, 8000, 130), A_('bat1', 44), .14)
+for f in (3, 30):
     put(crackle(.5, 1500, 7000, 120), A_('bat1', f), .12, rng.uniform(-.6, .6))
-put(whoosh(.7, 700, 2400, .5, .6), A_('bat3', 20), .30), put(filt(noise(.7), 500, 3200) * np.exp(-tt(.7) / .22), A_('bat3', 22), .16)
+put(whoosh(.7, 700, 2400, .5, .6), A_('bat3', 15), .24), put(thud(.35, 95, 1.2, .9), A_('bat3', 20), .34), put(slide_(1.35), A_('bat3', 22), .17)
 put(verb(boom(1.9, 38, 1.7), 1.9, .35), A_('bat3', 31), .80), put(verb(metal(190, 1.9), 2.2, .6), A_('bat3', 31), .30), put(crackle(1.0, 1200, 8000, 160), A_('bat3', 31), .20)
 put(verb(filt(noise(1.1), 1800, 6500) * np.exp(-tt(1.1) / .4), 1.2, .4), A_('bat3', 44), .07)             # steam
 style(A_('bat2', 25))
 for i in range(5):
-    put(whoosh(.16, 700, 1700, .5, .5), A_('bat2', 6 + 3.9 * i), .09 + .02 * i, .5 - .2 * i)
+    put(whoosh(.16, 700, 1700, .5, .5), A_('bat2', 9 + 3.3 * i), .09 + .02 * i, .5 - .2 * i)
 put(thud(.3, 130, 1, 1.0), A_('bat2', 25), .36), put(verb(ping(523, 1.6, 2.0, 1.4) + .6 * np.pad(ping(784, 1.5, 2.0, 1.2), (0, int(1.6 * SR) - int(1.5 * SR))), 1.6, .5), A_('bat2', 25), .22)
+put(thud(.35, 80, 1, .8), A_('bat2', 32), .20), gift('bat2', 28, 42)
 # ---------------------------------------------------------------- across the hall
 for k, (d_, j) in enumerate((('dash1', 32), ('dash2', 32), ('dash3', 32))):
     amb(d_, 44, lambda d: filt(noise(d), 200, 900, 1), .07)
