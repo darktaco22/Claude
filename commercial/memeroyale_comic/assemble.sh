@@ -21,6 +21,6 @@ sys.exit(bool(miss) and not os.environ.get('HOLES'))
 P
 python3 soundtrack.py /dev/shm/mix.wav
 N=$(python3 -c "import cut,os; l=os.environ.get('LAST'); print(cut.START[l]+[c[2] for c in cut.CUT if c[0]==l][0] if l else cut.TOTAL)"); E=$(python3 -c "print($N/24)")
-if [ -n "$LAST" ]; then TAIL=.35; AF="afade=t=out:st=$(python3 -c "print($N/24-.1)"):d=.9"; else TAIL=1.45; AF=anull; fi
-ffmpeg -hide_banner -loglevel error -y -framerate 24 -i $T/%05d.jpg -i /dev/shm/mix.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop=38,fade=t=out:st=$(python3 -c "print($E+.0 if '$LAST' else $E+.35)"):d=$([ -n "$LAST" ] && echo .7 || echo 1.1),format=yuv420p[v];[1:a]$AF[a]" -map "[v]" -map "[a]" -t $(python3 -c "print($E+($TAIL if not '$LAST' else .9))") -c:v libx264 -preset medium -crf ${CRF:-17} -tune animation -c:a aac -b:a 256k -movflags +faststart -shortest "$1"
+if [ -n "$LAST" ]; then TAIL=0.35; AF="afade=t=out:st=$(python3 -c "print($N/24-.1)"):d=0.9"; else TAIL=1.45; AF=anull; fi
+ffmpeg -hide_banner -loglevel error -y -framerate 24 -i $T/%05d.jpg -i /dev/shm/mix.wav -filter_complex "[0:v]tpad=stop_mode=clone:stop=38,fade=t=out:st=$(python3 -c "print($E+.0 if '$LAST' else $E+.35)"):d=$([ -n "$LAST" ] && echo 0.7 || echo 1.1),format=yuv420p[v];[1:a]$AF[a]" -map "[v]" -map "[a]" -t $(python3 -c "print($E+($TAIL if not '$LAST' else 0.9))") -c:v libx264 -preset medium -crf ${CRF:-17} -tune animation -c:a aac -b:a 256k -movflags +faststart -shortest "$1"
 ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$1"

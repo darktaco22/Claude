@@ -202,6 +202,13 @@ for i, a in enumerate(np.arange(r0 + 8, r1 - 10, 7.4)):              # ribs of t
 for i in range(60):
     put(ping(520 * 2 ** (rng.choice([0, 2, 5, 7, 9, 12, 14]) / 12), .16, 3.5, 2), r0 + rng.uniform(4, r1 - r0), .030, rng.uniform(-1, 1))
 put(whoosh(1.5, 300, 7000, .94, .8), r1 - 1.5 * FPS + 1, .36)
+for b in (2, 4) if cut.BATTLE else (2,):                       # the song's bass rests for three beats in every second bar: a climb fills the hole and lands on the next bar
+    e = cut.DROP + b * BAR * FPS
+    d = .92 * BAR
+    t = tt(d) / d
+    put(filt(np.tanh(1.5 * sweep(d, 49, 98, 1.6)), None, 700) * (.55 + .45 * t) * np.minimum(1, t / .06) * np.minimum(1, (1 - t) / .03), e - d * FPS, .34)
+    put(whoosh(d, 260, 6200, .95, .7), e - d * FPS, .85, (-.35, .35))
+    put(verb(boom(1.5, 49, 1.2), 1.1, .25), e, .42)
 if cut.BATTLE:
     def clash(f0, g, pan, heavy):
         x = boom(.5, 74 if heavy else 92, 1.4) * .8 + .0
