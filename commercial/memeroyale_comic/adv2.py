@@ -698,8 +698,8 @@ def dash(name, n, kind, nl, cols, chick_, baton_):
         Y0 = 6.0 if kind != 'over' else 2.0
         V = .17
         D0, D1 = Wd.Portal(R=1.7, col=cols[0], seed=3), Wd.Portal(R=2.0, col=cols[1], seed=5)
-        L = crowd([dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(-3.0, Y0 + 9, 0), to=180, go=1), dict(uid=AR + 'bunny', h=1.2, clip='idle', at=(3.2, Y0 + 5.5, 0), to=200), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(3.1, Y0 + 13, 0), to=180, go=1)])
-        G.lights((215, 42) if kind != 'front' else (24, 14), (20, 30), (110, 8))
+        L = crowd([dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(3.5 if kind == 'side' else -3.0, Y0 + 9, 0), to=180, go=1), dict(uid=AR + 'bunny', h=1.2, clip='idle', at=(3.2, Y0 + 5.5, 0), to=200), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(3.1, Y0 + 13, 0), to=180, go=1)])
+        G.lights({'front': (24, 14), 'side': (325, 24)}.get(kind, (215, 42)), (20, 30), (110, 8))
         J = n - 12
 
         def draw(f):

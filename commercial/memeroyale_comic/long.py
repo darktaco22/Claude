@@ -302,7 +302,7 @@ def bat2():
     """The boss himself on the gangway: he throws, the baton turns over and over, Pepe has it - and it lights up."""
     O, go = Wd.factory(press=12.5)
     P = Pepe('grit')
-    L = crowd([dict(uid='baton', h=1.55, clip='ualIdle_Loop', at=(1.55, 8.2, 1.3), to=200)])
+    L = crowd([dict(uid='baton', h=1.55, clip='ualIdle_Loop', at=(2.0, 8.2, 1.3), to=200)])
     bt, bs = L[0]
     Ba = Baton()
     G.lights((208, 50), (30, 32), (100, 10))
@@ -315,16 +315,16 @@ def bat2():
         for g, s in L:
             g.sleep(True)
         bt.pose('ualOverhandThrow', .05 + max(0, q - 1) / 24, loop=False)
-        bt.place((1.55, 8.2, 1.3), 205)
+        bt.place((2.0, 8.2, 1.3), 205)
         bt.sleep(False)
         k = smooth((f - CATCH + 7) / 7)
         up = smooth((f - CATCH - 2) / 8)
-        A_ = B.arm(B.RA, (-.35 - .1 * up, -.55 * (1 - up) - .05, .15 + .75 * k + .4 * up), (-.10, -.55 * (1 - up), .40 + .6 * k + .3 * up)) + B.arm(B.LA, (.55, -.20, -.60), (.15, -.65, .30))
+        A_ = B.arm(B.RA, (-.80, -.10, .05 + .60 * k), (-.45 + .1 * k, -.10, .45 + .6 * k)) + B.arm(B.LA, (.45, -.15, -.85), (.20, -.55, -.35))
         P.act(dict(clip=('ready', 6), aims=A_ + poses.WIDE, hips=(0, 0, -.06), turn={'Spine': (4, 0, -12), 'Head': (-16 * k, 0, -18 * (1 - up))}), (-.75, 5.0, 1.3), 178 - 14 * (1 - up), face='shock' if f < CATCH else 'grit' if f < CATCH + 8 else 'smirk' if 0 else 'smile')
         hd = bone(P, 'RightHand')[0]
         if f < CATCH:
             u = max(0, (f - 9) / (CATCH - 9))
-            a = Vector((1.15, 7.7, 2.7))
+            a = Vector((1.6, 7.7, 2.7))
             p = a.lerp(hd, u) + Vector((-.3 * math.sin(math.pi * u), 0, 1.1 * math.sin(math.pi * u)))
             Ba.at(p, (.5, math.cos(f * .7), math.sin(f * .7)), 1 if f >= 9 else 0)
         else:

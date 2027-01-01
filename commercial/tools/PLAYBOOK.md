@@ -717,3 +717,6 @@ The user turned down a full episode for sound and animation. What measuring agai
 - Put nobody of the crowd between the lens and the hero: keep a free lane in the middle for shots over shoulders.
 - A camera that runs ahead of a hero into a portal must stop before it. He then leaps over the lens, which is the better picture anyway.
 - A draft helper must delete the old picture before it starts and print refusals. Otherwise a failed draft looks like a fix that did nothing.
+- **A low pose is measured onto the floor, not guessed** (Into Imagine, `adv.grounded`): dropping the hips by hand sank Pepe to the belt. Pose once, take the lowest vertex of the evaluated meshes, lift by the difference. Slides read best on two feet; a run frame used as a slide looks like hopping on one leg.
+- **Walk the camera's own lane.** In a travelling side shot the lens runs 40+ frames down a lane; any walker placed there goes through it near the end. Check the LAST ten frames of every travelling shot, not only the middle (also for set pieces between lens and subject: a press head cut a man's head off for ten frames).
+- **Light follows the camera side**: one key for three camera angles left the face black in the side view. Key compass per angle.

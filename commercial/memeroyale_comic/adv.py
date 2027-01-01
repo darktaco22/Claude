@@ -357,6 +357,25 @@ def bat1():
     return draw, O
 
 
+def grounded(P, pose, pos, h):
+    """A low pose put ON the floor: posed once, its lowest point measured, lifted (or let down) to the floor's height."""
+    P.act(pose[0], pos, h, face=pose[1])
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    lo = 1e9
+    for o in P.t.meshes:
+        if o.hide_render:
+            continue
+        e = o.evaluated_get(dg)
+        M, me = e.matrix_world, e.to_mesh()
+        v = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get('co', v)
+        if len(v):
+            lo = min(lo, float((v.reshape(-1, 3) @ np.array(M)[2, :3] + M[2][3]).min()))
+        e.to_mesh_clear()
+    P.act(pose[0], (pos[0], pos[1], pos[2] + pos[2] - lo), h, face=pose[1])
+
+
 @shot(67, 'bat')
 def bat3():
     """The boss himself, his foot caught in the belt, and the press coming down. A shoulder, a slide, sparks: nobody under it."""
@@ -366,6 +385,9 @@ def bat3():
     bt = L[0][0]
     go(0)
     hd = next(o for o in bpy.data.objects if o.name.startswith('phead') and abs(o.location.y - 11) < .6)
+    for o in bpy.data.objects:                                     # the press between the lens and them would cut his head off
+        if o.name.startswith(('phead', 'pframe')) and o.location.y < 3:
+            o.hide_render = o.hide_viewport = True
     G.lights((208, 46), (30, 32), (100, 10))
     Sp = Wd.Burst(130, [('ffd76a', 1), ('ff8a2e', 1), ('ffffff', 1)], seed=4, size=(.03, .11), floor=1.3, up=.8)
     HIT, SLAM = 22, 31
@@ -382,17 +404,22 @@ def bat3():
             bt.pose('ualFixing_Kneeling', q / 24 * 1.8)
         elif q < 44:
             bt.pose('ualFixing_Kneeling', q / 24 * 1.8)
+        elif q < 48:
+            bt.pose('ualCrouch_Idle_Loop', q / 24)
         else:
             bt.pose('ualIdle_Loop', q / 24)
-        bt.place((-.45, by - .35, 1.3), 180 if q < HIT else 180 - 24 * smooth((q - 44) / 6))
+        bt.place((-.45 - .35 * smooth((q - 40) / 8), by - .35, 1.3), 180 if q < HIT else 180 - 24 * smooth((q - 44) / 6))
         bt.sleep(False)
         if q < HIT:
             py = 18.5 - (18.5 - 11.9) * (q / HIT)
             run(P, q, (.45, py, 1.3), 180, face='shout', lean=(20, 0, 0), head=(-14, 0, 0), v=1.7)
         else:
             u = smooth((q - 40) / 10)
-            A_ = B.arm(B.RA, (-.20, -.95, .10), (-.05, -.99, .15)) + B.arm(B.LA, (.20, -.95, .10), (.05, -.99, .15)) + [('LeftUpLeg', (.2, -.9, -.3)), ('LeftLeg', (.05, -.5, -.85)), ('RightUpLeg', (-.2, .1, -.95)), ('RightLeg', (-.05, .9, -.35))]
-            P.act(dict(clip=('run', 8), aims=A_, turn={'Spine': (16, 0, 0), 'Head': (-20, 0, 0)}, hips=(0, 0, -.42)), (.45, by + .75, 1.3), 180, face='grit') if q < 46 else P.act('crouch', (.45, by + .75, 1.3), 180 - 30 * u, face='shock')
+            push = B.arm(B.RA, (-.20, -.95, .10), (-.05, -.99, .15)) + B.arm(B.LA, (.20, -.95, .10), (.05, -.99, .15))
+            x = .45 + .35 * u
+            sl = dict(clip=('ready', 6), aims=push + poses.WIDE, turn={'Spine': (-12, 0, 0), 'Head': (6, 0, 0)}, hips=(0, 0, -.16))      # he skids on both feet, pushing
+            up = dict(clip=('ready', 6), aims=B.arm(B.RA, (-.50, -.35, -.65), (-.15, -.75, .25)) + B.arm(B.LA, (.60, -.30, -.50), (.35, -.55, .55)) + poses.WIDE, turn={'Spine': (4, 0, 0), 'Head': (-8, 0, 16)}, hips=(0, 0, -.08))
+            grounded(P, (sl, 'grit') if q < 46 else (up, 'shock'), (x, by + .75, 1.3), 180 - (14 * u if q >= 46 else 0))
         Li.go((.45, by + .75, 1.3), f, 1, gone=() if f > 46 else (0,))
         Sp.go((0, 10.2, 2.0), f - SLAM, v=11, bias=(0, -7, 1), drag=1.6)
         e = f / 66
