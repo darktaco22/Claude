@@ -1,44 +1,44 @@
 {
- "t": 1798837422,
+ "t": 1798839273,
  "market": {
   "BTC": {
-   "px": 48796.0,
-   "prev": 49285.0,
-   "funding": -3.99,
+   "px": 47966.3,
+   "prev": 49452.0,
+   "funding": 0.46,
    "support": 42489.0,
-   "vs_support": 0.1484,
+   "vs_support": 0.1289,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1602.7,
-   "prev": 1587.0,
-   "funding": -14.53
+   "px": 1571.0,
+   "prev": 1596.2,
+   "funding": -11.85
   },
   "SOL": {
-   "px": 60.409,
-   "prev": 59.509,
-   "funding": -5.91,
+   "px": 59.357,
+   "prev": 60.061,
+   "funding": -19.01,
    "support": 52.214,
-   "vs_support": 0.157,
+   "vs_support": 0.1368,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49264,
   "realized_date": "2026-12-31",
-  "mvrv": 0.991
+  "mvrv": 0.974
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.991 (BTC $48,796 vs realized $49,264)"
+   "MVRV 0.974 (BTC $47,966 vs realized $49,264)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding -4.0%/yr"
+   "BTC funding +0.5%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -5.9%/yr"
+   "SOL funding -19.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,61 +46,27 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.41 vs support $52.21 (+15.7%)"
+   "SOL $59.36 vs support $52.21 (+13.7%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $48,796.00 vs support $42,489.00 (+14.8%)"
+   "BTC $47,966.30 vs support $42,489.00 (+12.9%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
+   "google news: The Casualties of 2026\u2019s Crypto Winter as Hundreds of Projects Go Dark",
    "google news: Bitcoin Fell 44% in 2026. Here's What a Crypto Winter Means for Coinbase in 2027."
   ],
   "Dip buying": [
-   "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR",
-   "google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR"
+   "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR"
   ],
-  "Short squeeze / relief": [
-   "google news: Strategy pays $243 million to make waiting for Bitcoin\u2019s recovery cheaper"
-  ],
+  "Short squeeze / relief": [],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798505387,
-   "mvrv": 0.992,
-   "btc": 49030.0,
-   "sol": 59.882,
-   "fund_btc": 10.95,
-   "fund_sol": 8.61,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798506376,
-   "mvrv": 0.989,
-   "btc": 48895.0,
-   "sol": 59.741,
-   "fund_btc": 10.95,
-   "fund_sol": 8.35,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798507282,
    "mvrv": 0.992,
@@ -4782,6 +4748,38 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798838327,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798839273,
+   "mvrv": 0.974,
+   "btc": 47966.3,
+   "sol": 59.357,
+   "fund_btc": 0.46,
+   "fund_sol": -19.01,
+   "fng": 19,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 1
    }
   }
  ]

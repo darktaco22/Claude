@@ -8,3 +8,4 @@ Design: scheduled end to 2026-04-30 picks the best cell with t of at least 2.5; 
 Pass: kept at least +3% a trade with t 2, above zero at 2 cents worse, at least 80 events, not carried by one subject. Then a $1,000 paper account with real offers.
 Known weakness: a daily price is the last trade or the middle, not an offer; the cent is a guess.
 Note 20:04 UTC (one page of the list seen, no prices): the site's end date can lie weeks after the date in the question. The deadline used is the date written in the question when it has a day or a month end, if it lies within 45 days of the site's date; otherwise the site's date. A question that closed before the trading day is not traded.
+Note 21:34 UTC (no results seen): the clob price address was retired today; prices come from data-api v2, daily. Its last row is the settlement and is left out. 39 empty answers of the old address were thrown away.

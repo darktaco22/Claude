@@ -355,3 +355,8 @@
 {"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798750800, "hours": 23.75, "bp": -99.9}
 {"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798750800, "hours": 23.75, "bp": -99.9}
 {"book": "auto pairs, random twin", "pair": "MSFT/ORCL", "side": 1, "opened": 1798820100, "hours": 4.75, "bp": 15.2}
+{"book": "auto pairs", "pair": "CRCL/PLTR", "side": -1, "opened": 1798811100, "hours": 7.5, "bp": 146.4}
+{"book": "auto pairs, calm bigger", "pair": "CRCL/PLTR", "side": -1, "opened": 1798811100, "hours": 7.5, "bp": 146.4}
+{"book": "auto pairs", "pair": "IREN/CRCL", "side": 1, "opened": 1798643700, "hours": 54.25, "bp": -656.8}
+{"book": "auto pairs, random twin", "pair": "EWY/AMD", "side": -1, "opened": 1798699500, "hours": 38.75, "bp": -45.2}
+{"book": "auto pairs, calm bigger", "pair": "IREN/CRCL", "side": 1, "opened": 1798643700, "hours": 54.25, "bp": -656.8}

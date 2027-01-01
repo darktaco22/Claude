@@ -8556,3 +8556,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design, return per risk: base 0.77 (+$0.45 a day per $1,000), over 20% out 0.74, over 40% out 0.87 (+$0.49), tilt 0.85 (+$0.49). Only the 40% rule reached the mark of 0.10, by 0.002.
 - Kept years, read once: base 0.74 (+$0.40), 40% rule 0.71 (+$0.38), difference -$0.02 a day, t -0.5; one day later -$0.03. Closed, trend book unchanged.
 - On the side: funding now pays the rule (+$0.12 a day in 2025-26, -$0.06 in 2021-24), because it is often short coins whose longs pay. That is a third of its profit since 2025.
+
+## 01-01 trend run 21:35 (21:35 written, by me): no change; Polymarket retired its old price address
+- Since 11:04: 78 distinct runners missed (88 rows), none with a topic. Best: Dex The Monkey +5,136%, Cinderwake +3,049%, Official Decu Coin +2,628%, buttcoin +2,100%; most at $20,000 to $100,000 market cap.
+- '... | Official Team' (Fomofamily, TikTok US, Mr Beast, Meta): 37 runs of 36 coins since early December. The group rule (3 runners in 24 h) would have been on for 6. Not added: they pose as real brands, no story behind them. DECU and eCash2: no news of today found in a web search.
+- Trades: NIO bought 14:34, sold 17:12 (+$2.16; test account +$3.15); bought again 21:10 ($95; test account $157), open.
+- clob.polymarket.com/prices-history answers 410 since today (replacement: data-api v2/prices-history with token_id and bucketSeconds; its last row, 0 seconds, is the settlement). No live code used it; order books and trades still come. The loader of question 127 had lost 90 minutes to it and now uses the new address.

@@ -35,8 +35,10 @@ if not os.path.exists(W + 'list.json'):
     for m in M:
         if n.get(m['ev'], 0) < 4: n[m['ev']] = n.get(m['ev'], 0) + 1; out.append(m)
     print('fitting', len(M), 'after at most 4 per event', len(out)); json.dump(out[:1500], open(W + 'list.json', 'w'))
-L = json.load(open(W + 'list.json')); f = open(W + 'hist.jsonl', 'a'); have = {json.loads(l)['id'] for l in open(W + 'hist.jsonl')}
+L = json.load(open(W + 'list.json')); f = open(W + 'hist.jsonl', 'a'); have = {json.loads(l)['id'] for l in open(W + 'hist.jsonl')}; bad = 0
 for m in L:
     if m['id'] in have: continue
-    stop(); h = get(f"https://clob.polymarket.com/prices-history?market={m['tok']}&interval=max&fidelity=1440"); f.write(json.dumps(dict(id=m['id'], h=[(x['t'], x['p']) for x in (h or {}).get('history', [])])) + '\n'); f.flush()
+    stop(); h = get(f"https://data-api.polymarket.com/v2/prices-history?token_id={m['tok']}&interval=max&bucketSeconds=86400")        # the clob address was retired on 2027-01-01
+    if h is None: bad += 1; print('no answer', m['id'], flush=True); assert bad < 5, 'five failed requests: look at the address'; continue
+    f.write(json.dumps(dict(id=m['id'], h=[(x['timestamp'], x['price']) for x in h['data'] if x['resolution_seconds']])) + '\n'); f.flush()     # the last row (0 seconds) is the settlement, not a price
 print('DONE', len(L))

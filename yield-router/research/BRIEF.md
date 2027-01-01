@@ -10,7 +10,7 @@ The most profit from one $1,000 paper account: no deposits, no more, no less. At
 - Never detach a process. Long jobs: run_in_background, timeout 7200000; on exit 3 run the same command again. At most 1-2 cores and 3 GB of disk per question. Never touch live_paper.py, tracker.py or a process you did not start. Bots make no git writes.
 - A site that refuses, limits or asks for contact details: wait or stop using it, never work around it.
 - Sources that work: data.binance.vision (list: s3-ap-northeast-1.amazonaws.com/data.binance.vision?delimiter=/&prefix=..), Coinbase Exchange candles (3 calls a second), Upbit candles (5 a second), OKX, Deribit, Lighter, Hyperliquid info
-  (1,200 weight a minute SHARED with the live trader: stay under 300, wait 65 s after a 429), Polymarket gamma / clob / data-api v2 (2.5 s apart), Kalshi public, Hugging Face public sets, yields / coins / stablecoins.llama.fi, Cboe futures files, FRED csv (HTTP/1.1),
+  (1,200 weight a minute SHARED with the live trader: stay under 300, wait 65 s after a 429), Polymarket gamma / clob / data-api v2 (2.5 s apart; past prices only from data-api v2/prices-history?token_id=..&interval=max&bucketSeconds=86400, drop rows with resolution_seconds 0: that is the settlement), Kalshi public, Hugging Face public sets, yields / coins / stablecoins.llama.fi, Cboe futures files, FRED csv (HTTP/1.1),
   ProShares' public NAV file, Ken French's data library, Iowa State METAR, aviationweather.gov, hn.algolia, YouTube oEmbed, Google News RSS.
 - Not used: DexScreener, Reddit, 9GAG, GMGN, Twitch, Kick, TikTok, Instagram, pump.fun's site, fapi.binance.com, Bybit, Yahoo, sec.gov, NOAA MADIS, DefiLlama token unlocks (paid).
 
