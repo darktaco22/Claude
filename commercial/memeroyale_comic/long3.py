@@ -201,8 +201,8 @@ def save():
     return draw, O
 
 
-POPS = [('baton', 1.55, 'ualIdle_FoldArms_Loop', .25, 'BATON FACTORY', ('0c5a4a', '3dffa0', 'ffe27a'), 0), ('soldier', 1.85, 'ualPistol_Aim_Neutral', .2, 'WAR CITY', ('6a2a1e', 'ff8a3a', 'ffe27a'), 0), ('samurai', 1.95, 'ualSword_Regular_A', .15, 'BLADES', ('4a0810', 'ff3a24', 'ffe8d0'), 0), (AR + 'redhood', 1.3, 'wave', .3, 'ARCADIA', ('1a6a5a', '8adf6a', 'fff0b0'), 0),
-        ('explorer_run', 1.75, None, .2, 'TEMPLE RUN' if 0 else 'TEMPLE', ('1f5a3a', 'ffc83a', 'b8ffb0'), -90), ('ae_Knight', 1.7, '1H_Melee_Attack_Chop', .2, 'EMBER KEEP', ('3a1a5a', 'ff7a1e', 'ffd04a'), 0), ('o/mr_imagine', 1.5, None, 0, 'MEME RACE', ('1a4aa8', '5fd4ff', 'ffffff'), 0), ('memes', 1, 'win', .5, 'MEME ROYALE', ('3a1a8a', 'ff4fb4', '4aff6a'), 0)]
+POPS = [('baton', 1.55, 'ualIdle_FoldArms_Loop', .25, 'BATON FACTORY', ('0c5a4a', '3dffa0', 'ffe27a'), 0), ('soldier', 1.85, 'ualPistol_Aim_Neutral', .2, 'WAR CITY', ('6a2a1e', 'ff8a3a', 'ffe27a'), 0), ('samurai', 1.95, 'ualSword_Regular_A', .15, 'A HUNDRED BLADES', ('4a0810', 'ff3a24', 'ffe8d0'), 0), (AR + 'redhood', 1.3, 'wave', .3, 'ARCADIA', ('1a6a5a', '8adf6a', 'fff0b0'), 0),
+        ('explorer_run', 1.75, None, .2, 'TEMPLE RUSH', ('1f5a3a', 'ffc83a', 'b8ffb0'), -90), ('ae_Knight', 1.7, '1H_Melee_Attack_Chop', .2, 'ARENA OF EMBERS', ('3a1a5a', 'ff7a1e', 'ffd04a'), 0), ('o/mr_imagine', 1.5, None, 0, 'MEME RACE', ('1a4aa8', '5fd4ff', 'ffffff'), 0), ('memes', 1, 'win', .5, 'MEME ROYALE', ('3a1a8a', 'ff4fb4', '4aff6a'), 0)]
 
 
 def pop(i):

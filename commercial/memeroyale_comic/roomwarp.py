@@ -19,6 +19,12 @@ Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
 
 
 def cam(f):
+    if f != int(f):                                                            # between two frames (home.py runs the move backwards at its own speed)
+        a, b, u = cam(int(f)), cam(int(f) + 1), f - int(f)
+        m = a[0] * (1 - u) + b[0] * u
+        m[:3, :3] = np.linalg.qr(m[:3, :3])[0] * np.sign(np.diag(np.linalg.qr(m[:3, :3])[1]))
+        return m, a[1] * (1 - u) + b[1] * u, a[2] * (1 - u) + b[2] * u
+    f = int(f)
     j = json.load(open(f'{deep}/{f:04d}.json'))
     return np.array(j['m']), j['lens'] / 36 * W, j['focus']
 
@@ -30,6 +36,9 @@ def blind(z, f):
 
 
 def depth(f, pretend=False):
+    if f != int(f):
+        return between(f)
+    f = int(f)
     p = f'{deep}/{f:04d}.exr'
     if not pretend and os.path.exists(p):
         F = OpenEXR.File(p, separate_channels=True)
@@ -101,7 +110,7 @@ def lens(im, z, focus, k):
     return o
 
 
-def frame(f):
+def frame(f, seed=None):
     M, k, foc = cam(f)
     z = depth(f)
     ray = np.stack([(X + .5 - W / 2) / k, -(Y + .5 - H / 2) / k, -np.ones_like(X)], -1)
@@ -144,7 +153,7 @@ def frame(f):
     m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .6)[..., None]
     im = im * (1 - m) + np.clip(s, 0, 1) ** 2.2 * .92 * m
     im = lens(im, z, foc, 11 * k / 1400)
-    return roomfx.finish((np.clip(im, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), f)
+    return roomfx.finish((np.clip(im, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8), f if seed is None else seed)
 
 
 PIC = cv2.imread(SCREEN, cv2.IMREAD_COLOR).astype(np.float32) / 255

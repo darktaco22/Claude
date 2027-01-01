@@ -87,6 +87,12 @@ def pencil(crease=100, sets=()):
 
 def strokes(g, res):
     sc, cam = bpy.context.scene, bpy.context.scene.camera
+    for o in PEN.objects:                                          # what is hidden from the picture leaves no line either
+        if o.type == 'MESH':
+            if o.hide_render and o.lineart.usage != 'EXCLUDE':
+                o['inkx'], o.lineart.usage = 1, 'EXCLUDE'
+            elif not o.hide_render and o.get('inkx'):
+                o['inkx'], o.lineart.usage = 0, 'INHERIT'
     PEN.hide_viewport = False
     for m in g.grease_pencil_modifiers:
         m.show_viewport = True

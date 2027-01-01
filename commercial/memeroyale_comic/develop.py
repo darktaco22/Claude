@@ -135,8 +135,14 @@ def sky(W, H, look, seed, hz=.72, ang=-.28):
 
 def character(d, J, look, S, seed, mask):
     H, W = d['z'].shape
+    C_ = look.get('clear', 1.0)                                      # 0: the soft first version, 1: clean drawn figures (user, 2027-01-01)
+    mixc = lambda a, b: a + (b - a) * C_
     L = np.array(J['lights'], np.float32)
     N, al = d['sn'], d['al'].copy()
+    if C_:                                                         # the drawing inside the figure: folds, seams, eyes a little firmer
+        m_ = mask.astype(np.float32)
+        b = cv2.GaussianBlur(al * m_[..., None], (0, 0), 2.2 * S) / np.maximum(cv2.GaussianBlur(m_, (0, 0), 2.2 * S), .05)[..., None]
+        al = np.clip(al + (al - b) * .75 * C_, 0, 1)
     N = N / (np.linalg.norm(N, axis=-1, keepdims=True) + 1e-6)
     V = rays(J, W, H)
     tl = np.einsum('hwk,lk->hwl', d['n'], L)
@@ -144,19 +150,25 @@ def character(d, J, look, S, seed, mask):
     r = max(3, int(13 * S)) | 1
     vis = np.stack([cv2.GaussianBlur(cv2.medianBlur(vis[..., i], r).astype(np.float32), (0, 0), 1.2 * S) for i in range(3)], -1)
     dl = np.einsum('hwk,lk->hwl', N, L)
-    k = ss(-.08, .34, dl[..., 0]) * vis[..., 0]
+    k = ss(mixc(-.08, .06), mixc(.34, .20), dl[..., 0]) * vis[..., 0]
+    if C_:                                                         # no blots of shadow on the white of an eye
+        ey = d['face'] & (d['al'].min(-1) > .72)
+        k = np.where(ey, np.maximum(k, .86), k)
     k2 = ss(.45, .95, dl[..., 0]) * vis[..., 0]
     f = ss(-.1, .9, dl[..., 2]) * vis[..., 2]
     nv = np.clip((N * V).sum(-1), 0, 1)
-    r = ss(.05, .30, dl[..., 1]) * ss(.78, .42, nv) * vis[..., 1]
+    r = ss(mixc(.05, .12), mixc(.30, .24), dl[..., 1]) * ss(.78, .42, nv) * vis[..., 1]
     hv = V + L[0]
     hv /= np.linalg.norm(hv, axis=-1, keepdims=True)
     sp = np.clip((N * hv).sum(-1), 0, 1) ** 38 * vis[..., 0]
     cav = cavity(np.where(mask, d['z'], 30), d['id'], S)
     amb, key, fil, rim = (hexc(look[q]) for q in ('amb', 'key', 'fill', 'rim'))
+    if C_:                                                         # dark cloth and iron keep their drawing: the lowest tones are lifted
+        lu = al.max(-1, keepdims=True)
+        al = np.where(d['face'][..., None], al, al * (1 + C_ * .55 * np.clip(1 - lu / .55, 0, 1)) + C_ * .05 * np.clip(1 - lu / .4, 0, 1))
     g = al.mean(-1, keepdims=True)
-    al = np.clip(g + (al - g) * 1.12, 0, 1)
-    sh = al * amb * 1.55 + amb * .10                                # shadow: the paint swims in the ambient colour
+    al = np.clip(g + (al - g) * mixc(1.12, 1.24), 0, 1)
+    sh = al * amb * mixc(1.55, 1.75) + amb * .10                                # shadow: the paint swims in the ambient colour
     li = al * key * (1.0 + .16 * k2[..., None])
     im = sh * (1 - .45 * cav[..., None])
     im = screen(im, al * fil * (f * look['kf'])[..., None] * 1.3 + fil * (f * look['kf'] * .10)[..., None])
@@ -170,13 +182,13 @@ def character(d, J, look, S, seed, mask):
     per = look.get('per', 9) * S
     fm = np.where(face, .45, 1.0)
     dt = I.dots(np.clip(.62 * ss(.02, .45, dl[..., 0]) * ss(.95, .35, dl[..., 0]), 0, 1) * vis[..., 0], per, 30)
-    im = np.clip(im + (key - .25) * (dt * .15 * fm)[..., None], 0, 1)
+    im = np.clip(im + (key - .25) * (dt * mixc(.15, .08) * fm)[..., None], 0, 1)
     dk = I.dots(ss(.15, -.6, dl[..., 0]) * .55 * (1 - f * .6), per, 75)
-    im = im * (1 - (dk * .30 * fm)[..., None])
+    im = im * (1 - (dk * mixc(.30, .14) * fm)[..., None])
     hu, _ = hatch(W, H, 10 * S, 52, seed)
     ht = np.clip((.16 + .5 * ss(.25, .9, cav) * 1 + .22 * ss(-.2, -.9, dl[..., 0]) - hu) * 4, 0, 1) * (1 - k) * (1 - r)
     ht *= np.clip(ss(.30, .8, cav) + ss(-.35, -.8, dl[..., 0]) * .8, 0, 1)
-    im = im * (1 - (ht * .55 * fm)[..., None]) + hexc(look['ink']) * (ht * .55 * fm)[..., None]
+    im = im * (1 - (ht * mixc(.55, .30) * fm)[..., None]) + hexc(look['ink']) * (ht * mixc(.55, .30) * fm)[..., None]
     return im, dict(k=k, r=r, dl=dl)
 
 
@@ -287,8 +299,14 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
         bg = back
     out = bg
     if ch.any():
+        cl = look.get('clear', 1.0)
+        mb = .45 - .33 * cl                                         # how much of the figure is brushed over
         im, info = character(d, J, look, S, seed, ch)
-        im = dabs(im, 2600, 26 * S, seed // 2 + 7, jit=.014, mask=(ch & ~cv2.dilate(d['face'].astype(np.uint8), np.ones((3, 3))).astype(bool)), long=3.6) * .45 + im * .55
+        im = dabs(im, 2600, 26 * S, seed // 2 + 7, jit=.014, mask=(ch & ~cv2.dilate(d['face'].astype(np.uint8), np.ones((3, 3))).astype(bool)), long=3.6) * mb + im * (1 - mb)
+        if cl:                                                      # the last touch of the pencil sharpener, inside the figure only
+            m_ = ch.astype(np.float32)
+            b = cv2.GaussianBlur(im.astype(np.float32) * m_[..., None], (0, 0), 1.6 * S) / np.maximum(cv2.GaussianBlur(m_, (0, 0), 1.6 * S), .05)[..., None]
+            im = np.clip(im + (im - b) * .55 * cl, 0, 1)
         V = np.array(J['view'])
         s = V @ np.array(J['lights'][0])
         s2 = np.array([s[0], -s[1]])
@@ -297,20 +315,33 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
         on = lambda q: any(nb[min(H - 1, max(0, int(y))), min(W - 1, max(0, int(x)))] for x, y in (q['p'][0], q['p'][len(q['p']) // 2], q['p'][-1]))
         cs = [q for q in J['strokes'] if on(q) and (q['l'] == 'sil' or rng.random() < keep_ink)]          # only what touches a figure gets the slow brush
         idc = np.where(ch, d['id'], 0)
-        pen = I.pen(cs, idc, s2, (W, H), S * 1.0, look.get('pen', 3.6), seed)
-        a = cv2.GaussianBlur(ch.astype(np.float32), (0, 0), .8 * S)[..., None]
+        if cl:                                                      # a figure far away is drawn with a finer pen, or it drowns in its own ink
+            px = lambda q: J['mm'] / 36 * W / max(q['z'], .3) / S        # pixels a metre
+            pen = np.zeros((H, W), np.float32)
+            for lo, hi, w_ in ((380, 1e9, 1.22), (190, 380, .85), (0, 190, .52)):
+                g_ = [q for q in cs if lo <= px(q) < hi and (w_ > 1 or q['l'] == 'sil' or rng.random() < (.55 if w_ > .6 else .25))]
+                if g_:
+                    pen = np.maximum(pen, I.pen(g_, idc, s2, (W, H), S, look.get('pen', 3.6) * w_, seed))
+        else:
+            pen = I.pen(cs, idc, s2, (W, H), S * 1.0, look.get('pen', 3.6), seed)
+        a = cv2.GaussianBlur(ch.astype(np.float32), (0, 0), (.8 - .3 * cl) * S)[..., None]
         near = cv2.dilate(ch.astype(np.uint8), np.ones((9, 9)))
         pen = pen * near * (1 - .85 * ss(.3, .9, cv2.dilate(info['r'], np.ones((7, 7)))))           # no ink where the rim light burns
-        pen = pen[..., None] * .92
+        pen = pen[..., None] * (.92 + .06 * cl)
         off = np.float32([[1, 0, 2.2 * S], [0, 1, 1.0 * S]])                                         # a colour plate that missed
         gh = cv2.warpAffine(ch.astype(np.float32), off, (W, H)) * (1 - ch)
-        out = out * (1 - gh[..., None] * .55) + hexc(look['rim']) * gh[..., None] * .55
+        out = out * (1 - gh[..., None] * (.55 - .2 * cl)) + hexc(look['rim']) * gh[..., None] * (.55 - .2 * cl)
+        if cl:                                                      # a hair of light round the figure, outside the ink: it stands off the painting
+            m_ = ch.astype(np.uint8)
+            w_ = np.clip(cv2.GaussianBlur(cv2.dilate(m_, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * round(3.4 * S) + 1,) * 2)).astype(np.float32), (0, 0), .9 * S), 0, 1) * (1 - m_)
+            w_ = w_ * np.clip(1.3 - d['z'].clip(0, 400) * 0 - cv2.GaussianBlur(np.where(ch, d['z'], 0).astype(np.float32), (0, 0), 6 * S) / np.maximum(cv2.GaussianBlur(m_.astype(np.float32), (0, 0), 6 * S), .05) / 22, 0, 1)
+            out = screen(out, (w_ * .34 * cl)[..., None] * (hexc(look['key']) * .6 + .4))
         out = out * (1 - a) + im * a
         out = out * (1 - pen) + hexc(look['ink']) * pen
     return dict(rgb=np.clip(out, 0, 1), a=ch, bg=bg, d=d, J=J)
 
 
-def finish(im, look=None, seed=0, grain=.018):
+def finish(im, look=None, seed=0, grain=.018, fig=None):
     """The whole picture once more: light blooms, a breath of paper, deep corners."""
     H, W = im.shape[:2]
     im = im.astype(np.float32)
@@ -321,4 +352,5 @@ def finish(im, look=None, seed=0, grain=.018):
     im = im * v[..., None]
     im = np.clip(im * 1.04 - .012, 0, 1)
     n = np.random.default_rng(seed).normal(size=(H // 2, W // 2)).astype(np.float32)
-    return np.clip(im + cv2.resize(n, (W, H))[..., None] * grain, 0, 1)
+    g = grain if fig is None else (grain * (1 - .6 * cv2.GaussianBlur(fig.astype(np.float32), (0, 0), 2)))[..., None]
+    return np.clip(im + cv2.resize(n, (W, H))[..., None] * g, 0, 1)

@@ -387,6 +387,8 @@ def hole(y0=-20.0, x0=4.6):
         f = [(i, (i + 1) % 24, 24 + (i + 1) % 24, 24 + i) for i in range(24)] + [(24 + i, 24 + (i + 1) % 24, 48) for i in range(24)]
         Q.mesh('mall_hill', v, f, [(0, 0)] * (4 * 24 + 3 * 24), MT[m], False)
     q.quad('sky', (G_ + 95, y0, 26), X.cross(Z), Z, 230, 70)
+    for k in (-1, 1):                                              # the same sky, mirrored, round both corners
+        q.quad('sky', (G_ + 95 - 57.5, y0 + k * 115, 26), X, Z, 115, 70, (.5, 0, 0 if k > 0 else 1, 1))
     O = q.done(MT)
     P = []
     for uid, h, x, y, to, clip in (('house_tavern', 6.4, 10, 6.6, 120, 0), ('house_alchemist', 5.4, 13, -6.4, 60, 0), ('house_home_a', 4.2, 19, 8.4, 110, 0), ('prop_gate_arch', 8.4, 25, -.6, 90, 0), ('prop_great_tree', 17, 34, 11, 90, 0), ('prop_tower', 11, 31, -11, 90, 0), ('prop_board', 2.3, 3.6, 3.1, 120, 0), ('prop_guardian', 3.2, 6.5, -4.2, 80, 0)):
@@ -427,6 +429,8 @@ exec(compile(open(HERE + '/long.py').read(), HERE + '/long.py', 'exec'))        
 exec(compile(open(HERE + '/long2.py').read(), HERE + '/long2.py', 'exec'))                     # the long version
 exec(compile(open(HERE + '/long3.py').read(), HERE + '/long3.py', 'exec'))                     # the long version
 exec(compile(open(HERE + '/long4.py').read(), HERE + '/long4.py', 'exec'))                     # the long version
+exec(compile(open(HERE + '/adv.py').read(), HERE + '/adv.py', 'exec'))                       # the adventure
+exec(compile(open(HERE + '/adv2.py').read(), HERE + '/adv2.py', 'exec'))                     # its second half
 
 
 def main():
@@ -469,7 +473,7 @@ def main():
                 if q.z > .2:
                     o.append(dict(m, x=q.x, y=1 - q.y, s=c.data.lens / 36 * res[0] / q.z / res[1]))
             k['marks'] = o
-        G.shoot(p, gp, res, dict(look=look, lookx=d.get('look', {}), focus=d.get('focus', 0), f=f))
+        G.shoot(p, gp, res, dict(look=look, lookx=d.get('look', {}), focus=d.get('focus', 0), matte=d.get('matte'), f=f))
         open(p + '.done', 'w').close()
         print('FRAME', f, 'pose', round(t1 - t0, 1), 'shoot', round(time.time() - t1, 1), flush=True)
 

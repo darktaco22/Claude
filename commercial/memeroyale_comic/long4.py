@@ -429,7 +429,7 @@ def refill():
     return draw, O
 
 
-@shot(67, 'mall')
+@shot(100, 'mall')
 def party():
     """Everybody dances."""
     O = hall()
@@ -460,7 +460,7 @@ def party():
         Ba.hold(P, (-.3 * b, 0, 1))
         for i, c in enumerate(Cu):
             c.go((-3 + 6 * i, YP - 2, 5.5), f + 8 - 20 * i, v=7, drag=1.2)
-        e = f / 66
+        e = f / 99
         a = math.radians(24 - 44 * e)
         return dict(cam=((math.sin(a) * 5.2, YP + math.cos(a) * 4.6, .7 + .5 * e), (-.1, YP - 1.9, 1.85), 20, -5 + 8 * e), look=dict(rays=.05), focus=4)
     return draw, O
@@ -498,3 +498,21 @@ def bye():
         e = f / 77
         return dict(cam=((1.0 - .8 * e, YP - 4.6 - .6 * e, .75), (0, YP + 1, 1.5 + .62 * z), 22 - 3 * e, 4 - 5 * e), look=dict(rays=.10 + .2 * smooth((f - 30) / 20), raycol='bff4ff', aim=(0, YP, 9), white=smooth((f - 68) / 9)), focus=4)
     return draw, O
+
+
+@shot(160, 'mall')
+def homepic():
+    """Him alone, for the monitor at the end: back in his own game, the baton on his shoulder. He looks round, sees us, salutes. Only his cut-out is used (home.py)."""
+    P, Ba = Pepe('smile'), Baton()
+    G.lights((205, 40), (30, 34), (110, 12))
+
+    def draw(f):
+        q = f // 2 * 2
+        b = math.sin(2 * math.pi * f / 44.29)
+        w = smooth((q - 34) / 8) * (1 - smooth((q - 66) / 8))                          # the baton goes up once
+        u = smooth((q - 92) / 6) * (1 - smooth((q - 128) / 8))                         # and a hand to the hat
+        side = smooth((q - 4) / 6) - 2 * smooth((q - 16) / 6) + smooth((q - 28) / 6)
+        P.act(dict(clip=('ready', 6), aims=B.arm(B.RA, (-.50, -.25, -.55 + 1.25 * w), (-.10 - .1 * w, -.55 * (1 - w), .72 + .2 * w)) + B.arm(B.LA, (.55, -.20 - .2 * u, -.70 + .85 * u), (.18 - .75 * u, -.45, -.45 + 1.0 * u)) + poses.WIDE, hips=(.03 * b, 0, -.02 - .02 * abs(b)), turn={'Spine': (0, 3 * b, 0), 'Head': (-4, 4 * b, 26 * side)}), (0, 0, 0), 180, face='smile' if q < 34 or q > 72 else 'shout')
+        Ba.hold(P, (-.35 * (1 - w) - .1, .45 * (1 - w), .8))
+        return dict(cam=((0, -6.2, 1.15), (0, 0, .98), 50, 0), matte=True, look=dict(), focus=0)
+    return draw, []

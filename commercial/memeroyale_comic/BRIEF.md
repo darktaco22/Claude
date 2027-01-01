@@ -17,3 +17,13 @@ Look: living, breathing comic book with Grease Pencil; "more of an animation sty
 - Room reference: a Blender-made, very cluttered desk room (blinds, leather chair, lamp, two monitors, mugs, papers, figures, haze). We use its **night** mood. Hand-held feel, slow push to the screen.
 - Games: https://imaginestudio.fun/play (323 games; list in `/api/play/games` of the backend). Flagships: Arcadia (hooded red wanderer, `arcadia.imaginestudio.fun`), Baton Factory (shiba CEO, `baton.`), Meme Royale, Neetopia (`neetopia.`).
 - "All the other games need to be made in the same style so it looks like they all kind of share the same 'code' ... they all come from the same place. Imagine games universe." => every game model (Arcadia, Baton Factory, samurai, knights, cowboy ...) goes through `gink.py` + `develop.py` with the same ink, dots and lights. No game keeps its own render look.
+
+## 2027-01-01, newest (replaces the Glitch story of the long version)
+
+"We don't have to use the music. I kinda liked it in the teaser but maybe after he lands in the imagine universe we can transition to different cinematic music. Also let's make the music video about him running around and helping in different games, not a fight scene with "glitch" I think that would show more of an adventure."
+
+"Not a music video sorry" (same day: it is an adventure FILM, not a music video).
+
+"Yeah I like that more, he helps them across imagine games. Also can we make the characters just a small bit more clear like in the spider verse video I showed you for an example. I love the style of the environment and I don't think we should change that at all unless some visual glitches are found but I think if the characters were a bit more crisp then it will make everything kind of pop a bit more." (same day)
+
+"Wow it looks incredible. Some special effects can kinda change styles every now and then like into the spiderverse did it. Use that as reference for a lot of the special effects and camera work too." (same day; technique only, no owned characters or designs)

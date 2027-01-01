@@ -22,7 +22,9 @@ def one(p, keep):
     look.update(post.look(x))
     r = D.develop(p, look, seed=f // 2 * 2 + 3, focus=x.get('focus') or None)          # the brush moves on twos
     im = post.run(r, x, f)
-    im = D.finish(im, seed=f)
+    im = D.finish(im, seed=f, fig=None if x.get('lookx', {}).get('zoom', 0) > .03 else r['a'])
+    if x.get('matte'):
+        cv2.imwrite(p + '.m.png', (cv2.resize((r['d']['z'] < 60).astype(np.float32), (1920, 804), interpolation=cv2.INTER_AREA).clip(0, 1) * 255).astype(np.uint8))
     cv2.imwrite(p + '.tmp.jpg', (cv2.resize(im, (1920, 804), interpolation=cv2.INTER_AREA)[:, :, ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 95])
     os.replace(p + '.tmp.jpg', p + '.jpg')
     if not keep:

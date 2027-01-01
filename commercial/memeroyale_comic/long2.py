@@ -255,6 +255,43 @@ def temple1():
     return draw, O
 
 
+# ================================================================================================ Chicken Shooter
+@shot(33, 'dune')
+def chick():
+    """Nobody planned this: Pepe on a giant chicken, a hundred more on both sides, the cowboy holding his hat."""
+    O, h = Wd.dunes()
+    P, Ba = Pepe('shout'), Baton()
+    g = random.Random(3)
+    SP = [(0, 0, 2.3)] + [(s * (1.5 + 1.25 * (i // 2)) + g.uniform(-.3, .3), g.uniform(-.6, 4.5) + .5 * (i // 2), g.uniform(.7, 1.15)) for i in range(11) for s in ((-1, 1)[i % 2],)]
+    C = [Gu.Guest('o/chicken', h=k, idm=3 + i % 9, smooth=3) for i, (x, y, k) in enumerate(SP)]
+    L = crowd([dict(uid='cowboy', h=1.7, yaw=-90, clip='preset:biped:idle', at=(-3.1, -38, 0), to=150)])
+    S = Serpent(R=2.6, n=40, seed=3)
+    G.lights((215, 30), (20, 22), (110, 10))
+    Fe = Wd.Burst(70, [('ffffff', 0), ('fff2e0', 0), ('ffd76a', 1)], seed=7, size=(.05, .18), floor=None, up=1.4, grav=1.5)
+    V = .30
+    Y0 = -24
+
+    def draw(f):
+        q = f // 2 * 2
+        y = Y0 - V * f
+        for i, (x, dy, k) in enumerate(SP):
+            w = (q * .55 + i * 1.7)
+            z = h(x, y + dy) + .22 * k * abs(math.sin(w))
+            C[i].place((x + .1 * math.sin(w), y + dy, z), 180, 9 * math.sin(w * 2), 9 * math.cos(w))
+        w = q * .55
+        seat = Vector((0, y + .25, h(0, y) + .22 * 2.3 * abs(math.sin(w)) + 1.62))
+        A_ = B.arm(B.RA, (-.50, -.10, .75), (-.25, -.2, .95)) + B.arm(B.LA, (.35, -.75, -.45), (.05, -.9, -.35)) + [('LeftUpLeg', (.80, -.45, -.35)), ('LeftLeg', (.15, -.1, -.98)), ('RightUpLeg', (-.80, -.45, -.35)), ('RightLeg', (-.15, -.1, -.98))]
+        P.act(dict(clip=('ready', 6), aims=A_, turn={'Spine': (10 + 6 * math.sin(w * 2), 0, 0), 'Head': (-12, 0, 0)}), tuple(seat - Vector((0, 0, .62))), 180, face='shout')
+        Ba.hold(P, (-.3, .1, 1))
+        L[0][1]['at'] = (-3.1, y - 1.2, h(-3.1, y - 1.2))
+        step_crowd(L, f)
+        S.go(lambda s: Vector((3.5 * math.sin(s / 11), 60 - s, 5 + 2.0 * math.sin(s / 9))), 60 - (y + 17 - 4 * f / 32), f, jaw=.5 + .4 * math.sin(f * .4))
+        Fe.go((0, y + 1.5, 2), f % 16, v=6, drag=1.5)
+        e = f / 32
+        return dict(cam=(Vector((3.9 - 1.5 * e, y - 5.2 + .4 * e, h(0, y - 6) + 1.45)) + shake(f, .03), (0, y + 2, h(0, y) + 1.75), 21, 8 - 14 * e), look=dict(enter(f, 33, a=4, b=4), held=1, zoom=.02, aim=(0, y + 10, 3)), focus=5)
+    return draw, O
+
+
 # ================================================================================================ Ember Keep
 @shot(89, 'ember')
 def ember1():

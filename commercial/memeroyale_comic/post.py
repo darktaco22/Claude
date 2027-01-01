@@ -114,6 +114,14 @@ def run(r, x, f):
     if k.get('vs'):
         import hud
         im = hud.split(im, r['a'], k['vs'], f)
+    if k.get('echo') or k.get('style') or k.get('energy'):
+        import styles
+        if k.get('echo'):
+            im = styles.echo(im, r['a'], r['bg'], k['echo'], f)
+        for q in ([k['style']] if isinstance(k.get('style'), dict) else k.get('style') or []):
+            im = styles.apply(im, r['a'], r, q, f)
+        if k.get('energy'):
+            im = styles.energy(im, k['energy'], f, im.shape[0] / 1006)
     held = bool(k.get('held')) and r['a'].any()                    # speed tears at the world, not at the one we follow: he is cut out, the rest is smeared without him, he goes back on top
     if held:
         fig, fa = im.copy(), cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.4 * im.shape[0] / 1006)[..., None]
@@ -153,6 +161,9 @@ def run(r, x, f):
         Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
         d = np.hypot((X / W - x) * W / H, Y / H - y)
         im = im * (1 - k['pool'] * np.clip((d - .28) / .75, 0, 1) ** .8)[..., None]
+    if k.get('panels'):
+        import styles
+        im = styles.panels(im, r['a'], k['panels'], f)
     if k.get('fade'):
         im = im * (1 - k['fade'])
     if k.get('hud'):
