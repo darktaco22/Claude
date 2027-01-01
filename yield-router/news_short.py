@@ -12,6 +12,7 @@ hourly funding (shorts earn positive funding); 0.045% per side. One short per as
 import json, os, time, subprocess, re
 
 SIZE, SLOTS, TARGET, MAX_H, TAKER = 100.0, 5, 0.10, 72, 0.00045
+NEW = False      # 01-01 (RESEARCH question 124): no new shorts. 28 trades made -$0.40; random hours in the same names do as well 32% of the time; hedged with the market -$0.81 a trade
 STOP = {'stock': 0.08, 'crypto': 0.12}
 # names in the news -> Hyperliquid perp
 CRYPTO = {'bitcoin': 'BTC', 'btc': 'BTC', 'ethereum': 'ETH', 'ether': 'ETH', 'solana': 'SOL', 'hyperliquid': 'HYPE', 'binance': 'BNB',
@@ -67,7 +68,7 @@ def run(state, topics):
             B['cash'] += p['usd'] + pnl
             B['trades'].append(dict(asset=k, topic=p['topic'], t_in=p['t'], t_out=now, move=round(up, 4), pnl=round(pnl, 2), why=why))
             del B['positions'][k]; notes.append(f"[news short] closed {k} ({why}): ${pnl:+.2f}")
-    for t in topics:
+    for t in topics if NEW else []:
         if not t.get('negative') or (t.get('score') or 0) < 10: continue
         k, kind = target(t['topic'])
         if not k or k not in M or k in B['positions'] or now - B['seen'].get(k, 0) < MAX_H * 3600: continue
@@ -84,7 +85,7 @@ def lines(state):
     tr = B['trades']; won = [t for t in tr if t['pnl'] > 0]
     val = B['cash'] + sum(p['usd'] * (1 - (p['last'] / p['entry'] - 1)) + p['funding'] for p in B['positions'].values())
     L = [f"**${val:,.2f}** from ${SIZE * SLOTS:,.0f} (paper, measuring). Rule: short $100 at 1x when a corroborated trend-finder topic turns "
-         f"negative and names an asset with a perp (crypto or tokenized stock); stop +8% stocks / +12% crypto, target -10%, 72h.",
+         f"negative and names an asset with a perp (crypto or tokenized stock); stop +8% stocks / +12% crypto, target -10%, 72h." + ("" if NEW else " **No new shorts since 01-01: the news added nothing.**"),
          f"Closed {len(tr)}" + (f", won {len(won)}, P&L ${sum(t['pnl'] for t in tr):+,.2f}" if tr else '') + '.', '']
     for k, p in B['positions'].items():
         L.append(f"- open: {k} short since {time.strftime('%m-%d %H:00', time.gmtime(p['t']))} on '{p['topic']}': {(1 - p['last'] / p['entry']) * 100:+.1f}%")

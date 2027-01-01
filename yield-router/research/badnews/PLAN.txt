@@ -1,0 +1,5 @@
+QUESTION 124 (written 2027-01-01 17:04 UTC; seen before: the 28 closed trades with their results, no market prices): do the 'bad-news shorts' earn by the news, or only because markets fell?
+The book's own rule says: judge after about 20 signals. There are 28 (since 12-01), $100 each, +$23.7 in the ledger.
+Test 1: every trade against the same rule (stop 8 / 12%, target 10%, 72 h, same costs, no funding) started at a random hour in the SAME asset between 12-01 and 12-29. 20,000 draws of 28. Chance = share of draws that earn at least as much as the real entries (also replayed on the same candles).
+Test 2: each trade's result with the market hedged: move less 1x the move of its market over the same hours (XYZ100 for stocks, BTC for coins; BTC itself against nothing is left out); mean and t, one observation per asset and start day.
+Pass: chance under 5% in test 1 and t over 2 in test 2. Then the book gets its own $1,000 with $250 a trade. If chance is over 30%: close the book to new trades. In between: runs on as it is to 60 trades.

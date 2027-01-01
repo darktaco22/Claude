@@ -8538,3 +8538,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The 60 busiest Binance perps of each day, dead ones in; 19 signals (price and volume against their averages of 3 to 200 days, RSI, range, MACD, CCI, band), weights learned only from weeks already over; best fifth against worst fifth, real funding, costs in.
 - Design 2022-24: weighted by past success -$0.30 a day per $1,000 (-0.60 per risk, worst drop 40%), ridge regression -$0.22 (-0.44, 36%). Before costs -$0.09 and $0.00: the mix knows nothing, costs are not the cause. Mark was 0.7.
 - Kept years not read. Closed: ranking coins against each other is done, whether by one signal or many.
+
+## 01-01 do the bad-news shorts earn by the news or by the falling market? 17:10 (17:10 written; question 124, by me): by the market, no new trades
+- Looked at because it was the steadiest small book since 12-24 (8 of 9 days up). In dollars that was $485 to $505 on $500. Plan with marks before any market price (research/badnews).
+- 28 closed trades since 12-01: -$0.40 booked, +$14.49 replayed on hourly closes without funding. The same rule started at random hours in the same names: +$1.05 on average, middle half -$19 to +$21; chance to do as well as the news 32%.
+- Hedged with the Nasdaq (coins with Bitcoin) over the same hours: -$0.81 a trade, t -0.9, 44% won; with the S&P 500 -$1.05. Bad headlines mostly come after the fall.
+- Mark was 30%: book closed to new trades, open shorts run out.
