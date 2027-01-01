@@ -1,6 +1,6 @@
 # The battlefield, read by film.py into its own names. Blows come from Episode 1's reviewed duel c5b (see ../memetrix3/fights/ep1_troll.py), moved here as they are.
 import arena  # noqa: E402
-HOLE = Vector((0, 21, 27))                                          # where the net opens: over the north wall
+HOLE = Vector((0, 21, 25))                                          # where the net opens: over the north wall
 LIGHT = [o for o in ('mall_wall', 'mall_cap', 'mall_dark', 'mall_ban', 'mall_gold', 'mall_purple', 'mall_rock', 'mall_road', 'mall_hole', 'mall_fire', 'mall_fire2')]
 HX = lambda h: [int(h[i:i + 2], 16) for i in (0, 2, 4)]
 MIXC = lambda a, b, u: '%02x%02x%02x' % tuple(int(p + (q - p) * u) for p, q in zip(HX(a), HX(b)))
@@ -61,7 +61,7 @@ def duel(name='c5b'):
     return S, R, show, hits
 
 
-def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21)):
+def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21), lens=None):
     """Cubes the net pulls out of the world: they start on the grass and wind up into the hole."""
     g = np.random.default_rng(seed)
     cols = ('c', 'p', 'w', 'y', 'g', 'v')
@@ -75,16 +75,20 @@ def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21)):
         o.name = 'cube_%d' % i
         L.append((o, g.uniform(0, 6.28), spread * math.sqrt(g.uniform(.02, 1)), g.uniform(0, 1), g.uniform(-9, 9), g.uniform(.7, 1.4)))
 
+    def way(a, r, z, s):
+        w = min(1, z / top)
+        rr, an = r * (1 - w) ** .8 + .4, a + 2.6 * w + .25 * s
+        return Vector((center[0] * w + math.cos(an) * rr, center[1] * w + math.sin(an) * rr, .15 + z))
+
+    near = [bool(lens) and min((way(a, r, 1.1 * s * s + .5 * s, s) - Vector(lens)).length for s in np.linspace(0, 2.4, 40)) < 1.5 + .0 for o, a, r, t0, sp, v in L]      # never through the lens
+
     def go(t, k):
         """t seconds of pull, k 0..1 how many of them have let go."""
         for i, (o, a, r, t0, sp, v) in enumerate(L):
             s = max(0, t - t0 * 1.6) * v
             z = 1.1 * s * s + .5 * s
-            w = min(1, z / top)
-            rr = r * (1 - w) ** .8 + .4
-            an = a + 2.6 * w + .25 * s
-            o.hide_render = i / n > k or z > top or s <= 0
-            o.matrix_world = Matrix.Translation((center[0] * w + math.cos(an) * rr, center[1] * w + math.sin(an) * rr, .15 + z)) @ Matrix.Rotation(sp * s * .35, 4, 'XYZ'[i % 3])
+            o.hide_render = i / n > k or z > top or s <= 0 or near[i]
+            o.matrix_world = Matrix.Translation(way(a, r, z, s)) @ Matrix.Rotation(sp * s * .35, 4, 'XYZ'[i % 3])
     return L, go
 
 
@@ -169,7 +173,7 @@ def war2():
     """Close: something hums. The light turns, cubes lift off the grass round him, he looks up."""
     O, M = arena.build()
     P = Pepe('grit')
-    C, go = rising(70, 3, .04, .16, 3.2, center=(0, 0))
+    C, go = rising(90, 3, .04, .16, 3.2, center=(0, 0), lens=(.4, -2.4, .9))
     G.lights((205, 48), (35, 26), (120, 20))
 
     def draw(f):
@@ -177,6 +181,7 @@ def war2():
         u, w = smooth((q - 12) / 14), smooth((f - 8) / 34)
         P.act(B.pz('ready', 6 + q * .4, (), (-34 * u, 0, 10 * math.sin(q / 9) * (1 - u)), (-8 * u, 0, 0)), (0, 0, 0), 196 - 8 * u, face='grit' if q < 12 else 'side' if q < 18 else 'shock')
         go(max(0, f - 8) / 24, 1)
+        arena.weather(w)
         G.lights((205, 48 + 30 * w), (35, 26), (120, 20))
         return dict(cam=((.55 - .25 * w, -2.55 + .35 * w, .95 - .1 * w), (-.05, 0, 1.28 + .12 * w), 27, 3 + 6 * w), look=dict(weather(w), chroma=.004 * w), focus=2.4)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
@@ -188,7 +193,7 @@ def war3():
     O, M = arena.build(storm=True)
     P, T = Pepe('shock'), Meme('troll', 2)
     hole = skyhole()
-    C, go = rising(150, 5, .12, .75, 17)
+    C, go = rising(170, 5, .12, .75, 17, lens=(.15, -7.0, .5))
     G.lights((180, 78), (20, 30), (120, 20))
 
     def draw(f):
@@ -198,7 +203,7 @@ def war3():
         hole(smooth((f + 4) / 26) * (1 + .03 * math.sin(f * .6)), f)
         go(f / 24 + .9, .25 + .75 * smooth(f / 40))
         e = f / 66
-        return dict(cam=((.25 - .2 * e, -7.4 + .7 * e, .42), (.0, 2.0, 4.35 + .25 * smooth(f / 50)), 15.5, 5 - 8 * e), look=dict(aim=tuple(HOLE), zoom=.05 + .10 * e, emhaze=.22, rays=.10 + .25 * e), focus=5)
+        return dict(cam=((.25 - .2 * e, -7.4 + .7 * e, .42), (.0, 2.0, 5.3 + .5 * smooth(f / 50)), 15.5, 5 - 8 * e), look=dict(aim=tuple(HOLE), zoom=.006 + .022 * e, emhaze=.22, rays=.06 + .14 * e), focus=5)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
 
 
@@ -208,7 +213,7 @@ def war4():
     O, M = arena.build(storm=True)
     P, T = Pepe('shock'), Meme('troll', 2)
     hole = skyhole()
-    C, go = rising(120, 9, .08, .5, 9)
+    C, go = rising(140, 9, .08, .5, 9, lens=(0, -4.5, .7))
     tr, _ = rising(60, 21, .06, .24, 1)
     G.lights((200, 74), (20, 30), (120, 20))
     GO = 35
@@ -244,7 +249,7 @@ def war4():
             c = where(b) + Vector((math.cos(a), math.sin(a), 0)) * (.25 + .05 * (f - b)) * r + Vector((0, 0, .05 * (f - b) ** 1.5))
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(sp * (f - b) * .03, 4, 'XYZ'[i % 3])
         e = smooth((f - GO + 2) / 13)
-        return dict(cam=((.15 - .3 * smooth(f / 40), -4.7 + .5 * smooth(f / 40), .62), (.05 * (1 - e), .3 + 3.2 * e, 1.35 + .25 * smooth(f / 30) + e * 3.7), 21 - 5 * e, -4 + 10 * smooth(f / 60)), look=dict(aim=tuple(HOLE), zoom=.02 + .16 * e, emhaze=.22, rays=.12 + .6 * e, chroma=.002 + .006 * e), focus=5)
+        return dict(cam=((.15 - .3 * smooth(f / 40), -4.7 + .5 * smooth(f / 40), .62), (.05 * (1 - e), .3 + 3.2 * e, 1.35 + .25 * smooth(f / 30) + e * 3.7), 21 - 5 * e, -4 + 10 * smooth(f / 60)), look=dict(aim=tuple(HOLE), zoom=.006 + .05 * e, emhaze=.22, rays=.08 + .34 * e, chroma=.002 + .006 * e), focus=5)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
 
 

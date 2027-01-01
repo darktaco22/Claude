@@ -33,3 +33,12 @@ Poly Haven props (CC0) in /dev/shm/ph, game covers and models from imaginestudio
 - `film.clear()` prints `CROWD Error` when two people come closer than their widths at any time of the shot. Keep it silent.
 - `Guest.gait()` measures how fast a clip walks, so feet do not slide.
 - Meshes are hidden while bones are set and the pen (Line Art) only runs inside `strokes()`: posing with it on crashes Blender.
+
+## Memory (why renders died, 2027-01-01)
+All commands together may use 14.0 GB (`/process_api/.../claude-code-bash`), and everything in `/dev/shm` counts. `free` looks 2 GB better than it is.
+Mall or arena Blender 3.3-4.1 GB, room Blender 3.4, painter up to .9. So: two Blenders at most, never a draft beside the room and the mall together.
+The kernel kills the biggest process, usually the long render and not the draft that caused it. After such a kill run the same `queue.sh` line again: it fills the gaps.
+
+## Battlefield (`battle.py`, between ride and land; PROOF=1 leaves it out of the cut)
+war1 falls out of the sky into two charging armies, Pepe and the Troll trade the reviewed blows of Episode 1's c5b; war2 close, storm, he looks up;
+war3 the hole in the sky; war4 he is pulled up, the Troll waves; fall: he tumbles through the net. Before it is shown: `review.py` on c5b (`DUELS=c5b`), drafts of every shot.

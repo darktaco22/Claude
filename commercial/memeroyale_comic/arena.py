@@ -1,17 +1,42 @@
 """Meme Royale's battlefield, after the loading screen: a round castle full of people, purple banners, a stone road to the throne steps, rocks and fires. Road along y, throne in the north."""
 import math
+import os
 import random
 
 from mathutils import Vector
+import bpy
 import mall
 Q = mall.Q
 R0, NS = 30.0, 28                                                   # radius of the wall, sides of the ring
 
 
+def turning(m, tex, u=0.0):
+    """Give a painted material a second picture; weather(u) fades between them."""
+    nt = m.node_tree
+    a = next(n for n in nt.nodes if n.type == 'TEX_IMAGE')
+    b = nt.nodes.new('ShaderNodeTexImage')
+    b.image = Q.A.image(Q.T(tex))
+    b.image.colorspace_settings.name, b.interpolation, b.extension = a.image.colorspace_settings.name, a.interpolation, a.extension
+    for l in a.inputs['Vector'].links:
+        nt.links.new(l.from_socket, b.inputs['Vector'])
+    x = nt.nodes.new('ShaderNodeMix')
+    x.name, x.data_type, x.inputs[0].default_value = 'turn', 'RGBA', u
+    to = [l.to_socket for l in a.outputs['Color'].links]
+    nt.links.new(a.outputs['Color'], x.inputs[6])
+    nt.links.new(b.outputs['Color'], x.inputs[7])
+    for s in to:
+        nt.links.new(x.outputs[2], s)
+    return m
+
+
+def weather(u):
+    bpy.data.materials['ar_sky'].node_tree.nodes['turn'].inputs[0].default_value = float(u)
+
+
 def build(seed=5, storm=False):
     rng = random.Random(seed)
     M = dict(wall=Q.mat('ar_wall', idm=22, tex='ml_wallstone'), cap=Q.mat('ar_cap', '8b86b4', 22), dark=Q.mat('ar_dark', '3f3866', 22), grass=Q.mat('ar_grass', '86b94a', 20), tuft=Q.mat('ar_tuft', 'a7d65a', 22, grain=False), road=Q.mat('ar_road', idm=20, tex='ml_road'), ban=Q.mat('ar_ban', idm=22, tex='ml_banner', alpha=True),
-             gold=Q.mat('ar_gold', 'f2b632', 22, grain=False), purple=Q.mat('ar_purple', '7a2fd0', 22, grain=False), rock=Q.mat('ar_rock', '7d7a9a', 22), fire=Q.mat('ar_fire', 'ff9a2e', 27), fire2=Q.mat('ar_fire2', 'ffe27a', 27), sky=Q.mat('ar_storm' if storm else 'ar_sky', idm=27, tex='ml_storm' if storm else 'ml_warsky'), hole=Q.mat('ar_hole', '1a1236', 22, grain=False))
+             gold=Q.mat('ar_gold', 'f2b632', 22, grain=False), purple=Q.mat('ar_purple', '7a2fd0', 22, grain=False), rock=Q.mat('ar_rock', '7d7a9a', 22), fire=Q.mat('ar_fire', 'ff9a2e', 27), fire2=Q.mat('ar_fire2', 'ffe27a', 27), sky=turning(Q.mat('ar_sky', idm=27, tex='ml_warsky'), 'ml_storm', float(storm)), hole=Q.mat('ar_hole', '1a1236', 22, grain=False))
     for i, c in enumerate(('ff5a8a', 'ffd24a', '4ac8ff', '7ae05a', 'ff8a3c', 'b06aff', 'f2f2ff', '2f6ae0')):
         M[f'c{i}'] = Q.mat(f'ar_c{i}', c, 24, grain=False)
     M['skin'] = Q.mat('ar_skin', 'ffc9a0', 24, grain=False)
