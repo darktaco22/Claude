@@ -1,7 +1,8 @@
-# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 127. Results are in RESEARCH.md; one line per change of state here.
+# Research queue (rebuilt 2026-12-31 04:29 UTC). Next free number: 128. Results are in RESEARCH.md; one line per change of state here.
 
 ## Running
 - 118 (research/rewards): Polymarket rewards for waiting orders. Recorder rec.py until 01-05 20:15 (exit 3 after 110 minutes: run again); hole 12-31 21:58 to 01-01 11:04 (usage limit). sim.py is written and fixed; read once on 01-04 at about 11:15, after three recorded days.
+- 127 (research/deadline): is No too cheap in Polymarket questions 'will it happen by a date', 30, 14 and 7 days before the end? Loading since 01-01 20:06 (get.py, exit 3: run again), then test.py design.
 
 ## Open
 - 74 Place in the queue: record how many shares stand ahead of our bid on the temperature markets (first +1.2% on 268 days, last +0.1%).

@@ -1,0 +1,10 @@
+QUESTION 127 (written 2027-01-01 20:04 UTC, before any price was loaded): is No too cheap in Polymarket questions of the kind 'will it happen BY a date?'
+Reason: people like to bet that something happens; time works against them. Earlier tests took all questions of a category 7 days, 1 day and 6 hours before the end; never this kind, never earlier than 7 days.
+Questions: closed Yes/No markets of politics, geopolitics, world, tech, business, crypto, culture, whose text says 'by <date>', 'before <date>' or 'in <month or year>', open for at least 20 days, scheduled end 2025-01-01 to 2026-12-31. No filter by final volume (known only later: that mistake cost us an account on 12-29). A random sample of 1,500, at most 4 per event.
+Price: daily price of Yes (clob prices-history) at the scheduled end minus 30, 14 or 7 days; only if the market was still open and its price had moved at least once in the 7 days before.
+Trade: buy No at 1 - Yes price + 1 cent + the market's fee, hold to the end. Result by the real outcome.
+Cells: 30 / 14 / 7 days times Yes at 5 to 20 cents / 20 to 50 cents = 6 tries. Return on the money put in, one observation per event.
+Design: scheduled end to 2026-04-30 picks the best cell with t of at least 2.5; none: closed. Kept: ends from 2026-05-01, read once.
+Pass: kept at least +3% a trade with t 2, above zero at 2 cents worse, at least 80 events, not carried by one subject. Then a $1,000 paper account with real offers.
+Known weakness: a daily price is the last trade or the middle, not an offer; the cent is a guess.
+Note 20:04 UTC (one page of the list seen, no prices): the site's end date can lie weeks after the date in the question. The deadline used is the date written in the question when it has a day or a month end, if it lies within 45 days of the site's date; otherwise the site's date. A question that closed before the trading day is not traded.
