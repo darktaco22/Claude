@@ -360,3 +360,13 @@
 {"book": "auto pairs", "pair": "IREN/CRCL", "side": 1, "opened": 1798643700, "hours": 54.25, "bp": -656.8}
 {"book": "auto pairs, random twin", "pair": "EWY/AMD", "side": -1, "opened": 1798699500, "hours": 38.75, "bp": -45.2}
 {"book": "auto pairs, calm bigger", "pair": "IREN/CRCL", "side": 1, "opened": 1798643700, "hours": 54.25, "bp": -656.8}
+{"book": "auto pairs", "pair": "SMSN/INTC", "side": -1, "opened": 1798683300, "hours": 43.5, "bp": -162.7}
+{"book": "auto pairs, no loners", "pair": "SMSN/INTC", "side": -1, "opened": 1798683300, "hours": 43.5, "bp": -162.7}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/INTC", "side": -1, "opened": 1798683300, "hours": 43.5, "bp": -162.7}
+{"book": "auto pairs", "pair": "EWY/INTC", "side": -1, "opened": 1798647300, "hours": 53.75, "bp": -224.4}
+{"book": "auto pairs", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
+{"book": "auto pairs, random twin", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
+{"book": "auto pairs, no loners", "pair": "EWY/INTC", "side": -1, "opened": 1798647300, "hours": 53.75, "bp": -224.4}
+{"book": "auto pairs, no loners", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
+{"book": "auto pairs, calm bigger", "pair": "EWY/INTC", "side": -1, "opened": 1798647300, "hours": 53.75, "bp": -224.4}
+{"book": "auto pairs, calm bigger", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
