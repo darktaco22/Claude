@@ -169,7 +169,7 @@ def walk():
     print(a.report('walk pepe'), flush=True)
     S = [dict(uid='soldier', h=1.85, x=1.25, y=-61.4, to=0, v=.135, gait='Jog_Fwd_Loop'), dict(uid='soldier', h=1.85, x=1.35, y=-63.6, to=0, v=.135, gait='Jog_Fwd_Loop'), dict(uid=AR + 'fox', h=1.2, x=FX.x, y=FX.y, to=215, do='wave', from_=70),
          dict(uid=AR + 'bunny', h=1.3, x=3.0, y=-56.6, to=300, do='talk', look=False), dict(uid=AR + 'merchant', h=1.5, x=2.3, y=-56.0, to=130, do='talk', look=False), dict(uid='samurai', h=1.95, x=-1.75, y=-58.0, to=0, v=.040),
-         dict(uid='cowboy', h=1.5, x=-3.3, y=-54.8, to=60, do='dance', look=False), dict(uid='baton', h=1.55, x=-2.4, y=-50.5, to=180, v=.045), dict(uid=AR + 'redhood', h=1.25, x=2.6, y=-52.2, to=180, v=.040)]
+         dict(uid='cowboy', h=1.5, x=-3.3, y=-54.8, to=60, do='dance', look=False), dict(uid='baton', h=1.55, x=-2.4, y=-50.5, to=180, v=.045), dict(uid=AR + 'redhood', h=1.25, x=2.6, y=-50.3, to=180, v=.038)]
     L = people(N, S, lambda f: Vector((X, Y(f), 1.1)), 'walk')
     hn = Hen(.55, 24)
     hy = Y(HOP)

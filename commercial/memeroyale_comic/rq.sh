@@ -13,13 +13,17 @@ while :; do
   done < "$L"
   [ -z "$W" ] && { echo QUEUE EMPTY; exit 0; }
   N=$(cd "$H" && python3 -c "import cut; print(next(a + n for s, a, n in cut.CUT if s == '$W'))" 2>/dev/null || echo 0)
-  SN=/dev/shm/snap_q$$; mkdir -p $SN; cp "$H"/*.py "$H"/*.sh $SN/
+  R=/dev/shm/snap_q$$; SN=$R/commercial/memeroyale_comic; mkdir -p $SN                                 # the copy sits in the same tree: the code reads its neighbours (../memeroyale_anime ...)
+  for x in "$H"/../*; do x=$(realpath "$x"); [ "$x" = "$H" ] || ln -sfn "$x" $R/commercial/$(basename "$x"); done
+  for x in "$H"/*; do case $x in *.py|*.sh) cp "$x" $SN/;; *) ln -sfn "$x" $SN/$(basename "$x");; esac; done
+  t1=$SECONDS
   for try in 1 2 3; do
     (cd $SN && bash shot.sh $W /dev/shm/full/$W 2 1 1006 2>&1 | tail -1)
     K=$(n $W); echo "$W $K of $N ($((SECONDS - T0)) s)"
     [ "$K" -ge "$N" ] && break
+    [ $((SECONDS - t1)) -lt 25 ] && { echo "$W dies at once: broken code, stopped"; exit 1; }
     [ $((SECONDS - T0)) -gt $B ] && { echo RELAUNCH; exit 3; }
   done
-  [ "$K" -ge "$N" ] && (cd "$H" && bash clip.sh /dev/shm/full/$W $W) && touch /dev/shm/tmp/qdone_$W || { echo "$W FAILED"; touch /dev/shm/tmp/qdone_$W; }
+  [ "$K" -ge "$N" ] && (cd "$H" && bash clip.sh /dev/shm/full/$W $W) && touch /dev/shm/tmp/qdone_$W || { echo "$W FAILED, stopped: look at it"; exit 1; }      # never marked as done, never skipped quietly
   [ $((SECONDS - T0)) -gt $B ] && { echo RELAUNCH; exit 3; }
 done
