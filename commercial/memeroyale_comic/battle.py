@@ -34,6 +34,7 @@ class Meme:
 
 
 def duel(name='c5b'):
+    from duelmap import drawing
     os.environ.setdefault('ACTS', 'act_c,act_x,act_v3')
     import core
     S = core.make(name)
@@ -46,7 +47,7 @@ def duel(name='c5b'):
     def show(n):
         for p in (S.fighter(w) for w in S.SHEET):
             R[p['uid']].p = p
-            R[p['uid']].pose(n)
+            R[p['uid']].pose(drawing(n))
         bpy.context.view_layer.update()
 
     def hits(n, keep=5):
