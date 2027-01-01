@@ -210,7 +210,7 @@ def sam2():
         b.show(f)
         e = smooth(f / 37)
         Sp.go(b.hand('Right', 24) + Vector((0, -.1, .05)), f - 24, v=2.2, drag=3, life=12)
-        return dict(cam=(Vector((-.95 + .45 * e, -.55 + .35 * e, 1.25 + .2 * e)), (.10, 1.7, 1.50), 30 + 2 * e, -5 + 4 * e), look={}, focus=2.3)
+        return dict(cam=(Vector((-.95 + .45 * e, -.55 + .35 * e, 1.25 + .2 * e)), (.10, 1.7, 1.42 - .17 * e), 30 - 2 * e, -5 + 4 * e), look={}, focus=2.3)
     return draw, O
 
 
@@ -273,5 +273,5 @@ def sam3():
         e = f / 109
         x = -1.6 + 2.0 * smooth((f - 12) / 13) - .9 * smooth((f - 46) / 22)
         out = smooth((f - 48) / 22)
-        return dict(cam=(Vector((x + .3 * e, -5.0 + .5 * e + 1.1 * out, .62 + .55 * out)) + shake(f, .05 * math.exp(-max(0, q) / 4) if q >= 0 else 0), (x * .6 + .05 * out, 7, 2.5 - 1.1 * out), 21 + 3 * out, -5 + 9 * e), look=dict(white=.55 * pulse(f, CUT_, 5)), focus=5)
+        return dict(cam=(Vector((x + .3 * e, -4.5 + .5 * e + .7 * out, .62 + .55 * out)) + shake(f, .05 * math.exp(-max(0, q) / 4) if q >= 0 else 0), (x * .6 + .05 * out, 7, 2.5 - 1.1 * out), 21 + 3 * out, -5 + 9 * e), look=dict(white=.22 * pulse(f, CUT_, 5)), focus=5)
     return draw, O

@@ -161,7 +161,7 @@ def war1():
     def draw(f):
         n = f - T0
         for t, d, y, x, i in C:
-            q = f // 2 * 2
+            q = f
             X = max(LINE(i), x + 2.6 - .17 * q)
             go = X > LINE(i)
             t.act('run' if go else 'ready', q * 1.15 + i * 7, (d * X, y, 0), 90 if d < 0 else 270)
@@ -169,7 +169,7 @@ def war1():
         m = []
         if n < -3:                                                  # they come running too
             show(0)
-            q = f // 2 * 2
+            q = f
             for w, x, s, h in (('pepe', x0[0], -1, 90), ('troll', x0[1], 1, 270)):
                 t = R[w].t
                 a0, a1 = t.clips['run'].frame_range

@@ -245,7 +245,7 @@ def chick2():
         q = c0 + Vector((.3 * u, 0, .2 + 1.5 * u))
         top = Vector((X, Y - .8, Z_ + 2.3))
         return q.lerp(top, smooth((f - 30) / 7)).lerp(Vector((W[0], W[1], Z_ + 1.25)), smooth((f - 48) / 9))
-    a.look = dict(at=eye, w=lambda f: .95)
+    a.look = dict(at=eye, w=lambda f: .95 - .45 * wu(f))
     a.dip = lambda f: .10 * wc(f) + .07 * math.exp(-max(0, f - U1) / 4) * math.cos(max(0, f - U1) * .9) * (f >= U1)
     a.mods += [('Spine', lambda f: (11 * wc(f) - 6 * wu(f) + 7 * Mo.ease((f - 74) / 7) * (1 - Mo.ease((f - 90) / 8)), -6 * wc(f), 0))]
     a.sq = Mo.keys((0, 1), (U1 - 1, 1), (U1 + 2, .93), (U1 + 6, 1.03), (U1 + 10, 1))
@@ -268,7 +268,7 @@ def chick2():
             b_ = bound(f, t_, q, .10) if (q % 3) < 1 else (0, 0, 1, 0, 0)
             cc.flap(.7 * b_[3])
             cc.put((x, Y + dy, h(x, Y + dy) + b_[0]), 180 + 38 * math.sin(q * 2.1) + 5 * math.sin(f * .09 + q), 26 * pk + b_[1], 3 * math.sin(f * .2 + q), b_[2])
-        C.ride(P, f, 14 * math.sin(f * .1) * smooth((f - U1 - 4) / 8), .05 * abs(math.sin((f - U1) * .55)) * math.exp(-(f - U1) / 7) if f >= U1 else 0)
+        perch(C, a, f, 14 * math.sin(f * .1) * smooth((f - U1 - 4) / 8), .05 * abs(math.sin((f - U1) * .55)) * math.exp(-(f - U1) / 7) if f >= U1 else 0)
         if f < U1:
             to, R_ = C.g.root.matrix_world.translation.copy(), C.g.root.matrix_world.to_quaternion()
             u = max(0, (f - U0) / (U1 - U0))

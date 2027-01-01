@@ -88,8 +88,8 @@ class Rig:
         s.rest = {b: X @ B[s.nm[b]].head_local for b in ORDER if b in s.nm}
         for b in ORDER:                                              # a joint this rig does not have sits on its parent (toes: a little ahead of the foot)
             if b not in s.rest:
-                s.rest[b] = s.rest[UP[b]] + (Vector((0, -.10, -.04)) if b.endswith('ToeBase') else Vector())
-        s.end = {b: (X @ B[s.nm[b]].tail_local if mx else s.rest[b] + (s.rest[b] - s.rest[UP[b]] if UP[b] else Vector((0, 0, .1)))) for b in ORDER}
+                s.rest[b] = s.rest[UP[b]] + (Vector((0, -.10, -.04)) if b.endswith('ToeBase') else (X @ B[s.nm[UP[b]]].tail_local - s.rest[UP[b]]) if mx and b.endswith(('Hand', 'Foot')) and UP[b] in s.nm else Vector())
+        s.end = {b: (X @ B[s.nm[b]].tail_local if mx and b in s.nm else s.rest[b] + (s.rest[b] - s.rest[UP[b]] if UP[b] else Vector((0, 0, .1)))) for b in ORDER}
         s.r = {b.name: b.matrix_local.to_quaternion() for b in B}
         s.par = {b.name: b.parent.name if b.parent else None for b in B}
         s.leg = s.rest['Hips'].z - min(s.rest['LeftFoot'].z, s.rest['RightFoot'].z)

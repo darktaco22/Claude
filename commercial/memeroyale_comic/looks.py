@@ -25,6 +25,6 @@ L['hop'] = dict(L['war'], amb='5a5ac0', key='fffbe8', rim='ff8ac0', fill='6ad8ff
 L['ink'] = dict(L['war'], amb='5a2636', key='ffe0bc', rim='ff3a24', fill='e07a70', kf=.60, ink='0c0408', haze=('e8503a', 75, .92), sky=('b81e1a', 'e84a2a', 'ffb06a'), near=7, emhaze=.06, edge='ff3a24', glow=1.0)
 L['moon'] = dict(L['war'], amb='2a2468', key='ffd0a0', rim='ff8a3a', fill='5a5aff', kf=.55, ink='0d0828', haze=('6a4ac0', 110, .9), sky=('0d0b3a', '3a2490', 'b04a9a'), near=12, emhaze=.05, edge='ff6a3a', glow=1.05)
 L['jungle'] = dict(L['war'], amb='3a5a7a', key='fff0b0', rim='ffb04a', fill='5affc0', kf=.6, ink='0c2018', haze=('ffe09a', 62, .92), sky=('2a9aa0', 'a8e0a0', 'fff0b0'), near=6, emhaze=.2, edge='ffb04a')
-L['ember'] = dict(L['war'], amb='34205e', key='ffc080', rim='ff5a1e', fill='a04aff', kf=.5, ink='140824', haze=('c8502a', 80, .9), sky=('1a0f3a', '6a2a5a', 'ff7a3a'), near=8, emhaze=.15, edge='ff6a1e', glow=1.1)
+L['ember'] = dict(L['war'], amb='4a3478', key='ffd09a', rim='ff5a1e', fill='b070ff', kf=.68, ink='140824', haze=('c8502a', 80, .9), sky=('1a0f3a', '6a2a5a', 'ff7a3a'), near=8, emhaze=.15, edge='ff6a1e', glow=1.1)
 
 L['maw'] = dict(L['net'], amb='3a0f3a', key='ff8ac0', rim='3dff7a', fill='ff2f6e', haze=('ff2f6e', 58, .97), sky=('ff2f6e', '7a0f4a', 'ff2f6e'))

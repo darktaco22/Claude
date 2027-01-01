@@ -201,7 +201,7 @@ def ember1():
     dm = actor('ae_Big_Demon', 8.5, 15)
     G.lights((205, 30), (20, 20), (120, 5))
     ST_ = (-8, 14, 36, 58, 78, 100)
-    Bu = [Wd.Burst(70, FIRE[:3] + [('6a4a8a', 0)], seed=12 + i, size=(.08, .5), up=1, name=f'st{i}') for i in range(4)]
+    Bu = [Wd.Burst(34, FIRE[:3] + [('6a4a8a', 0)], seed=12 + i, size=(.05, .24), up=.8, name=f'st{i}') for i in range(4)]
     CL = [(-8, 'Jump', 1.0, False), (14, 'HitReact', .8, False), (36, 'Jump', 1.0, False), (58, 'Punch', .8, False), (78, 'HitReact', .8, False)]
 
     def hopz(f):
@@ -212,7 +212,7 @@ def ember1():
         return 0, 0
     a = Mo.Act(Mo.Rig(P), N)
     Yp = Mo.keys((0, -1.1), (6, -.25), (12, 0), (89, 0))
-    a.path, a.to = (lambda f: (-.7, Yp(f))), lambda f: 14
+    a.path, a.to = (lambda f: (-.7, Yp(f))), Mo.keys((0, 14), (52, 14), (64, 48), (89, 48))
     a.air = Mo.arc(-9, 5, 1.0)
     a.feet = lambda f: 0.0 if f < 4 else 1.0
     a.play(-14, JUMP(0)), a.play(3, Mo.clip('NinjaJump_Land', 1.1), 3), a.play(16, Mo.clip('Idle_Loop', 1, loop=True), 10)
@@ -244,7 +244,7 @@ def ember1():
         sw(foot(f) + Vector((-.25, -.1, .05)), Vector((-.28, -.60, .74)))
         kn.show(f)
         for b, s in zip(Bu, ST_[1:]):
-            b.go((1.6, 7.0, .2), f - s, v=11, bias=(0, -4, 3))
+            b.go((1.6, 7.0, .2), f - s, v=8, bias=(0, -1, 2), drag=1.6, life=18)
         Mo.grip(P, 'Right', 1.0), Mo.grip(P, 'Left', .6)
         a.show(f, 'shout' if f < 5 else 'shock' if f < 60 else 'side')
         d = (a.world(f).to_3x3() @ Vector((-.35, -.25, .9))).normalized()
@@ -254,7 +254,7 @@ def ember1():
         e = f / 88
         k = sum(.11 * math.exp(-(f - s) / 5) for s in ST_[1:] if f >= s) + .003
         dn = smooth((f - 50) / 14)
-        return dict(cam=(Vector((-2.3 + 1.6 * e, -4.9 + .9 * e, .5 + .25 * dn)) + shake(f, k), (.25 + .3 * dn, 4, 3.5 - 1.5 * dn), 16.5 + 3 * dn, -7 + 12 * e), look={}, focus=5)
+        return dict(cam=(Vector((-2.3 + 1.0 * e + 2.3 * dn, -4.9 + .9 * e, .5 + .35 * dn)) + shake(f, k), (.25 + .25 * dn, 4, 3.5 - 1.9 * dn), 16.5 + 7 * dn, -7 + 10 * e), look={}, focus=5)
     return draw, O
 
 
@@ -280,8 +280,9 @@ def ember2():
     a = Mo.Act(Mo.Rig(P), N)
     px = lambda f: PX + Vector((-.25, -.35, 0)) * E_((f - OUT) / 9)
     a.path = lambda f: tuple(px(f)[:2])
-    a.to = lambda f: 6 - spin(f) - 0 * f
-    a.lock = lambda f: 1.0 if f < OUT or f > REL + 12 else 0.0
+    turn_ = Mo.keys((0, 6), (80, 6), (93, 160), (112, 160))
+    a.to = lambda f: turn_(f) - spin(f)
+    a.lock = lambda f: 1.0 if f < OUT or REL + 12 < f < 79 or f > 94 else 0.0
     a.play(-14, Mo.clip('Push_Loop', 1, still=True)), a.play(OUT, Mo.clip('Sword_Idle', 1, loop=True), 4), a.play(REL + 4, Mo.clip('Idle_Loop', 1, loop=True), 12)
     sg = lambda f: E_((f - OUT) / 3) * (1 - E_((f - REL) / 4))
     a.tilt = lambda f: (-13 * pull(f) * (f < OUT) - 13 * (1 - E_((f - OUT) / 4)) * (f >= OUT) - 14 * sg(f) + 7 * math.sin((f - REL) * .33) * E_((f - REL) / 5) * (1 - E_((f - REL - 16) / 12)), 7 * math.sin((f - REL) * .33 + 1.5) * E_((f - REL) / 5) * (1 - E_((f - REL - 16) / 12)), 0)
@@ -290,7 +291,7 @@ def ember2():
     a.reach += [dict(side='Right', at=lambda f: hilt(f) - D0 * .07 if f < OUT else hilt(OUT).lerp(swing_(f), E_((f - OUT + 1) / 3)) + Vector((0, 0, -.02)), w=lambda f: 1 - E_((f - REL + 1) / 5)),
                 dict(side='Left', at=lambda f: hilt(f) + D0 * .10 if f < OUT else hilt(OUT).lerp(swing_(f), E_((f - OUT + 1) / 3)) + Vector((0, 0, .06)), w=lambda f: 1 - E_((f - REL + 1) / 5)),
                 dict(side='Right', at=local(a, lambda f: -.50 - .13 * math.sin(f * .62), -.16, 1.32), w=lambda f: E_((f - 86) / 9))]
-    a.look = dict(at=lambda f: Vector((1.3, 3.6, 6.6)), w=lambda f: .95 * E_((f - REL - 12) / 9))
+    a.look = dict(at=lambda f: Vector((1.3, 3.6, 6.6)), w=lambda f: .95 * E_((f - REL - 12) / 9) * (1 - E_((f - 78) / 6)))
     a.bake()
     print(a.report('ember2 pepe'), flush=True)
     kn = Mo.Act(Mo.Rig(actor('ae_Knight', 1.7, 9)), N, seed=4)
@@ -344,7 +345,7 @@ def ember2():
         Tr.go(lambda t: w(t) if t < 108 else None, f)
         out = smooth((f - 40) / 24)
         e = f / 111
-        cm = Vector((-3.3 + .4 * e, -2.0, .85)).lerp(Vector((-1.9, -5.4, .7)), out)
+        cm = Vector((-3.7 + .5 * e, .9, .90)).lerp(Vector((-1.7, -5.9, .85)), out)
         k = .07 * math.exp(-max(0, b) / 4) if b >= 0 else .003
-        return dict(cam=(cm + shake(f, k + .04 * pulse(f, REL + DL, 6)), Vector((.0, 1.0, 1.15)).lerp(Vector((.40, 3, 3.4)), out), 21 - 4 * out, -7 + 9 * e), look={}, focus=4)
+        return dict(cam=(cm + shake(f, k + .04 * pulse(f, REL + DL, 6)), Vector((.3, 1.55, 1.10)).lerp(Vector((.40, 3, 3.0)), out), 21 - 3.5 * out, -7 + 9 * e), look={}, focus=4)
     return draw, O

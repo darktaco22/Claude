@@ -214,7 +214,7 @@ def army1():
     O, g = Wd.ruins()
     P, Ba, Li, C = Pepe('grit', grip=True), Baton(), Lights(4), Chick(.30)
     N, V = 56, .150
-    L = squad(N, [(-2.1, 1.2, 0), (2.0, 2.3, .4), (-3.0, 4.6, .8), (2.9, 5.6, .2)], 'Jog_Fwd_Loop', V)
+    L = squad(N, [(-2.7, 2.1, 0), (2.0, 2.3, .4), (-3.0, 4.6, .8), (2.9, 5.6, .2)], 'Jog_Fwd_Loop', V)
     BANG = (8, 20, 33, 44)
     for i, c in enumerate(L):
         c.mods.append(('Spine', lambda f, i=i: (12 + 10 * max(pulse(f - 1 - i, t, 14) * E_((f - 1 - i - t) / 3) for t in BANG), 0, 0)))
@@ -226,13 +226,13 @@ def army1():
     duck = lambda f: E_((f - 33) / 5) * (1 - E_((f - 47) / 8))
     a.dip = lambda f: .22 * duck(f)
     a.mods += [('Spine', lambda f: (16 + 12 * duck(f), 0, 0)), ('Head', lambda f: (-10 + 8 * duck(f), 0, 0))]
-    a.reach += [dict(side='Left', at=lambda f: a.world(f) @ Vector((.34, -.16, 1.52 - .10 * duck(f))), w=duck), dict(side='Right', at=local(a, -.44, lambda f: -.12 + .10 * math.sin(f * .55), lambda f: .86 + .04 * math.sin(f * 1.1)), w=lambda f: .85)]
+    a.reach += [dict(side='Left', at=lambda f: a.world(f) @ Vector((.30, -.40, 1.26 - .12 * duck(f))), w=duck), dict(side='Right', at=local(a, -.44, lambda f: -.12 + .10 * math.sin(f * .55), lambda f: .86 + .04 * math.sin(f * 1.1)), w=lambda f: .85)]
     a.look = dict(at=lambda f: Vector((1.5, 2.6 - V * f - 3, 2.5)) if f > 26 else Vector((-3.5, 2.6 - V * f - 4, 2.2)), w=lambda f: .45 * E_((f - 20) / 5) * (1 - duck(f)))
     a.bake()
     print(a.report('army1 pepe'), flush=True)
     G.lights((222, 24), (25, 30), (110, 14))
     T = Wd.Tracers(30)
-    E1 = [Wd.Burst(90, FIRE, seed=i, size=(.1, .7), name=f'ex{i}', up=1) for i in range(4)]
+    E1 = [Wd.Burst(80, FIRE, seed=i, size=(.08, .40), name=f'ex{i}', up=1) for i in range(4)]
     EX = [((-5.5, 9, .5), BANG[0]), ((5.6, 5.5, .5), BANG[1]), ((-4.6, 1.5, .5), BANG[2]), ((1.5, 12, .5), BANG[3])]
     Du = Puffs(a, cols=[('8a7a70', 0), ('ffb04a', 1)], n=7, size=(.03, .08), name='du')
 
