@@ -371,3 +371,6 @@
 {"book": "auto pairs, calm bigger", "pair": "EWY/INTC", "side": -1, "opened": 1798647300, "hours": 53.75, "bp": -224.4}
 {"book": "auto pairs, calm bigger", "pair": "SPCX/AVGO", "side": -1, "opened": 1798744500, "hours": 26.75, "bp": -124.6}
 {"book": "auto pairs, random twin", "pair": "SPCX/ORCL", "side": -1, "opened": 1798729200, "hours": 31.25, "bp": -205.7}
+{"book": "auto pairs, random twin", "pair": "SKHX/NVDA", "side": 1, "opened": 1798841700, "hours": 0.75, "bp": 13.8}
+{"book": "cloud pairs", "pair": "CRWV/NBIS", "side": 1, "opened": 1798727400, "hours": 32.5, "bp": -91.6}
+{"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": 1, "opened": 1798743600, "hours": 28.0, "bp": -128.0}
