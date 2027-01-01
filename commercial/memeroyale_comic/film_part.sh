@@ -1,7 +1,7 @@
 #!/bin/bash
 # film_part.sh OUT.mp4 FROM TO: a stretch of the film from clips and folders (edit.py) with its piece of /dev/shm/mix.wav, then the checks. For showing finished games
 set -e; cd "$(dirname "$0")"; export TMPDIR=/dev/shm/tmp PYTHONDONTWRITEBYTECODE=1; P=/dev/shm/part_$$.mp4
-CRF=12 PRESET=fast python3 edit.py $P $2 $3
+CRF=12 PRESET=veryfast python3 edit.py $P $2 $3
 eval $(python3 -c "
 import cut; n={s:k for s,a,k in cut.CUT}; a=cut.START['$2']; b=cut.START['$3']+n['$3']
 print(f'A={a/24}; D={(b-a)/24}')")
