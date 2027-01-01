@@ -36,6 +36,7 @@ class Lights:
             M = dict(a=Wd.m('lt_' + c, c, 27), w=Wd.m('bn_w2', 'ffffff', 27))
             s.L.append(serpent.put(f'light{i}', serpent.boxes('light', [('a', (0, 0, 0), (1, 1, 1), None), ('a', (0, 0, 0), (1, 1, 1), serpent.ry(.785)), ('w', (0, 0, 0), (.62, 1.04, .62), None)], M), False))
         s.k = k
+        Wd.LOOSE.extend(s.L)
 
     def spot(s, i, n, c, f, r=.86):
         a = 2 * math.pi * i / max(n, 3) + f * .085

@@ -211,24 +211,80 @@ def squad(n, sp, clip_, V, h=1.85):
     return L
 
 
+class Gun:
+    """A soldier's rifle, really in his hands: at the shoulder (aim), across the chest at the run (carry), or pumped over his head (joy). Make it before c.bake()."""
+    AIM, CARRY = ((.02, -1, -.02), (0, 0, 1)), ((.60, -.26, .70), (-.70, -.25, .55))
+
+    def __init__(s, c, aim, joy=lambda f: 0.0, kick=lambda f: 0.0):
+        s.c, s.P = c, {}
+        g = c.R.who
+        o = next(o for o in g.meshes if 'rifle' in o.name)
+        bpy.context.view_layer.update()
+        s.k = o.matrix_world.to_scale().x
+        s.L = [o] + [q for q in bpy.data.objects if q.name.startswith('ink_' + o.name)]
+        for q in s.L:
+            q.parent = None
+        c.curl = dict(Right=52, Left=46)
+
+        def pose(f, J):
+            if f in s.P:
+                return
+            W = c.world(f).to_3x3()
+            j, a = joy(f), aim(f) * (1 - joy(f))
+            d = (Vector(s.CARRY[0]).lerp(Vector(s.AIM[0]), a).lerp(Vector((-.16, -.10, 1)), j)).normalized()
+            u = Vector(s.CARRY[1]).lerp(Vector(s.AIM[1]), a)
+            d, u = (W @ d).normalized(), W @ u
+            u = (u - d * u.dot(d)).normalized()
+            sh, ch = J('RightArm'), (J('LeftArm') + J('RightArm')) / 2
+            A_ = sh + W @ Vector((.05, -.10, .03)) * s.k + d * (.40 - .05 * kick(f)) * s.k
+            C_ = ch + W @ Vector((0, -.33, -.20 + .02 * math.sin(f * .6))) * s.k
+            T_ = sh + W @ Vector((-.16, -.14, .56 + .09 * math.sin(f * .55))) * s.k + d * .05 * s.k + u * .10 * s.k
+            s.P[f] = (C_.lerp(A_, a).lerp(T_, j), d, u)
+        s.pose = pose
+        grip = lambda f: s.P[f][0] - s.P[f][1] * .05 * s.k - s.P[f][2] * .09 * s.k
+        guard = lambda f: s.P[f][0] + s.P[f][1] * .16 * s.k - s.P[f][2] * .05 * s.k
+        c.reach += [dict(side='Right', at=grip, body=pose, w=lambda f: 1.0), dict(side='Left', at=guard, body=pose, w=lambda f: 1 - joy(f))]
+        c.mods.append(('Spine1', lambda f: (0, 0, -20 * aim(f) * (1 - joy(f)))))     # left shoulder ahead, or that hand does not get to the fore-end
+
+    def muzzle(s, f):
+        o, d, u = s.P[f]
+        return o + d * .67 * s.k + u * .04 * s.k, d
+
+    def show(s, f):
+        o, d, u = s.P[f]
+        y = -d
+        M = Matrix((y.cross(u), y, u)).transposed().to_4x4()
+        for q in s.L:
+            q.matrix_world = Matrix.Translation(o) @ M @ Matrix.Scale(s.k, 4)
+
+
 class Flash:
     """Fire at the muzzles: a short star and a tracer, each rifle in its own beat."""
 
     def __init__(s, n):
         M = dict(a=Wd.m('mz_a', 'fff0b0', 27), b=Wd.m('mz_b', 'ff9a2e', 27))
-        me = serpent.boxes('muzzle', [('b', (0, .12, 0), (.30, .34, .05), serpent.ry(a), .15) for a in (0, 1.05, 2.1)] + [('a', (0, .10, 0), (.15, .44, .15), None, .1)], M)
+        B = [('a', (0, .17, 0), (.09, .36, .09), None, .1)]
+        for i in range(6):                                           # six short tongues round one long one
+            R = serpent.ry(i * math.pi / 3) @ Matrix.Rotation(math.radians(58 if i % 2 else 48), 3, 'X')
+            B.append(('b', tuple(R @ Vector((0, .11, 0))), (.07, .22 if i % 2 else .17, .07), R, .1))
+        me = serpent.boxes('muzzle', B, M)
         ms = serpent.boxes('tracr', [('a', (0, 0, 0), (.025, 1.3, .025), None)], M)
         s.L = [(serpent.put(f'mz{i}', me, False), serpent.put(f'tr{i}', ms, False)) for i in range(n)]
+        Wd.FIRE_ += [(o, .34) for o, t in s.L]
 
     def go(s, L, f, on):
         for i, (c, (o, t)) in enumerate(zip(L, s.L)):
             k = (f + 3 * i) % (5 + i % 2)
             go = on(i)
-            d = c.world(f).to_3x3() @ Vector((0, -1, .03))
-            p = c.hand('Right', f) + d * .78 + Vector((0, 0, .06))
+            p, d = c.gun.muzzle(f)
             o.hide_render, t.hide_render = not (go and k < 2), not (go and k < 4)
             o.matrix_world = Matrix.Translation(p) @ d.to_track_quat('Y', 'Z').to_matrix().to_4x4() @ Matrix.Rotation(f * 1.7, 4, 'Y') @ Matrix.Scale(1 - .3 * k, 4)
             t.matrix_world = Matrix.Translation(p + d * (1.5 + 4.5 * k)) @ d.to_track_quat('Y', 'Z').to_matrix().to_4x4()
+
+
+def kickback(i):
+    """The jolt of each shot, in step with Flash."""
+    return lambda f: max(0, 1 - ((f + 3 * i) % (5 + i % 2)) / 2.5)
 
 
 @shot(56, 'front')
@@ -241,6 +297,8 @@ def army1():
     BANG = (8, 20, 33, 44)
     for i, c in enumerate(L):
         c.mods.append(('Spine', lambda f, i=i: (12 + 10 * max(pulse(f - 1 - i, t, 14) * E_((f - 1 - i - t) / 3) for t in BANG), 0, 0)))
+        c.fire = lambda f, i=i: (f + 11 * i) % 30 < 17
+        c.gun = Gun(c, aim=lambda f, i=i: E_(((f + 11 * i) % 30 + 3) / 5) * (1 - E_(((f + 11 * i) % 30 - 16) / 5)) + E_(((f + 11 * i) % 30 - 25) / 7), kick=lambda f, c=c, i=i: kickback(i)(f) * c.fire(f))
         c.bake()
         print(c.report(f'army1 soldier {i}'), flush=True)
     Fl = Flash(4)
@@ -264,8 +322,8 @@ def army1():
         Mo.grip(P, 'Right', 1.0), Mo.grip(P, 'Left', .4)
         a.show(f, 'shock' if 20 <= f < 42 else 'grit')
         for c in L:
-            c.show(f)
-        Fl.go(L, f, lambda i: (f + 11 * i) % 30 < 17)
+            c.show(f), c.gun.show(f)
+        Fl.go(L, f, lambda i: L[i].fire(f))
         d = (a.world(f).to_3x3() @ Vector((-.25, -.55 + .15 * math.sin(f * .55), .75))).normalized()
         Ba.at(a.hand('Right', f) + d * .18, d)
         Li.go(a.joint('Hips', f) - Vector((0, 0, .62)), f, 4)
@@ -336,8 +394,11 @@ def army2():
         dn = lambda f, i=i, IN=IN: E_((f - IN) / 5) * (1 - E_((f - HIT - 2 - 2 * i) / 5))
         c.mods.append(('Spine', lambda f, i=i, dn=dn: (10 + 24 * dn(f) + (3 * math.sin(f * 2.1 + i)) * dn(f) - 10 * E_((f - HIT - 4) / 6), 0, 5 * math.sin(f * .5 + i) * dn(f))))      # they shake
         c.dip = lambda f, dn=dn, i=i: .16 * dn(f) + .05 * (1 - dn(f)) * abs(math.sin(f * .33 + i))
-        c.reach.append(dict(side='Left', at=(lambda c: (lambda f: c.joint_('Head', f) if False else c.world(f) @ Vector((.10, -.26, 1.30))))(c), w=lambda f, dn=dn: .9 * dn(f)))      # an arm over the helmet
-        c.reach += cheer(c, i, HIT + 12)
+        JOY = HIT + 12 + (i * 5) % 9
+        fist = cheer(c, i, HIT + 12)[0]
+        c.gun = Gun(c, aim=lambda f, IN=IN: 1 - E_((f - IN + 4) / 6), joy=lambda f, J=JOY: E_((f - J + 5) / 11), kick=lambda f, i=i, IN=IN: kickback(i)(f) * (f < IN - 2))
+        c.reach.append(fist)
+        c.reach.append(dict(side='Left', at=(lambda c: (lambda f: c.world(f) @ Vector((.10, -.26, 1.30))))(c), w=lambda f, dn=dn: .9 * dn(f)))      # an arm over the helmet
         c.look = dict(at=lambda f, x=x: Vector((x * 2, -14, 2.0)) if f < 12 else shell(f) if f < 54 else Vector((0, 0, 1.1)), w=lambda f, dn=dn: .85 * (1 - .6 * dn(f)))
         c.solid = True
         c.bake()
@@ -357,8 +418,8 @@ def army2():
             sling(Ba, P)
         perch(C, a, f, 0, .22 * pulse(f, HIT, 9) + .07 * abs(math.sin(f * .5)) * (f > 62))
         for c in L:
-            c.show(f)
-        Fl.go(L, f, lambda i: f < 15 + 2 * (i % 3))
+            c.show(f), c.gun.show(f)
+        Fl.go(L, f, lambda i: f < 13 + 2 * (i % 3))
         p = shell(f)
         v = (shell(f + .5) - shell(f - .5)) if b != 0 else Z_ - H_
         sh.hide_render = b > 20

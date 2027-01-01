@@ -185,7 +185,10 @@ def bend(H, K, A, T, a, b, pole):
 
 
 class Act:
+    ALL = []
+
     def __init__(s, rig, n, ground=None, pre=14, seed=0):
+        Act.ALL.append(s)
         s.R, s.n, s.pre = rig, n, pre
         s.ground = ground or (lambda x, y: 0.0)
         s.path, s.to, s.air = (lambda f: (0, 0)), (lambda f: 180.0), (lambda f: 0.0)
@@ -308,6 +311,9 @@ class Act:
                 w = g['w'](f) if 'w' in g else 1
                 if w > 0:
                     L, h, M = S[f]
+                    if g.get('body'):                                # at(f, J): the place hangs on his own joints as they are in this pose (a rifle at the shoulder)
+                        D, P = R_.fk(L, h)
+                        g['body'](f, lambda b: M @ P[b])
                     s._arm(L, h, M, g['side'], (M @ Vector(g['at'](f))) if g.get('local') else Vector(g['at'](f)), ease(w), g.get('dir'))
         s.S = S
         s.J = {}

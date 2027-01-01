@@ -52,6 +52,10 @@ def cloud(g, c, w, mat):
     return L
 
 
+LOOSE = []                                                          # every small loose piece there is (bursts, his lights): film.tidy keeps them off the faces and off the lens
+FIRE_ = []                                                          # muzzle fire: (object, half its size); only kept off the faces
+
+
 class Burst:
     """Cubes thrown out of one point: explosions, broken walls, splashes. fire(i, point, frame, speed)."""
 
@@ -65,6 +69,7 @@ class Burst:
             d = Vector((math.cos(a) * spread, math.sin(a) * spread, e * 1.6)) * g.uniform(.25, 1)
             c = cols[g.randrange(len(cols))][0]
             s.L.append((put(f'{name}{i}', me[c], False), d, g.uniform(*size), g.uniform(-14, 14)))
+        LOOSE.extend(l[0] for l in s.L)
 
     def go(s, p, age, v=12.0, drag=1.2, bias=(0, 0, 0), life=1e9):
         """age in frames since it went off; v metres a second."""

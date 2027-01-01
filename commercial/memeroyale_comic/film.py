@@ -453,6 +453,37 @@ for _n in ('tricks', 'games3', 'games4', 'games5', 'games6', 'games7', 'games8',
         exec(compile(open(f'{HERE}/{_n}.py').read(), f'{HERE}/{_n}.py', 'exec'))
 
 
+def tidy(f):
+    """After the camera is set: a loose piece (burst, light) never fills the lens and never sits on a face. Returns how much it had to do."""
+    cam, did = bpy.context.scene.camera, 0.0
+    bpy.context.view_layer.update()
+    C, w = cam.matrix_world.translation.copy(), 36 / cam.data.lens
+    F = []
+    for a in Mo.Act.ALL:
+        if f in getattr(a, 'J', {}):
+            h, n = a.joint('Head', f), a.joint('Neck', f)
+            u = (h - n).normalized()
+            r = .30 if a.R.pepe else .16
+            F.append((h + u * r * .6, r))
+    for o, big in [(o, None) for o in Wd.LOOSE] + Wd.FIRE_:
+        if o.hide_render:
+            continue
+        M = o.matrix_world
+        p, z = M.translation.copy(), big or M.col[0].xyz.length
+        v = p - C
+        d = v.length
+        k = 1 if big else min(1, .05 * w * d / max(z, 1e-6))
+        for q, r in F:
+            e = q - C
+            if d < e.length and v.dot(e) > 0:
+                lat = (v * (e.length / d) - e).length - z * .5 * e.length / d
+                k = min(k, max(.001, smooth((lat - r * .55) / (r * .6))))
+        if k < 1:
+            o.matrix_world = M @ Matrix.Scale(k, 4)
+            did = max(did, (1 - k) * z / (w * d))
+    return did
+
+
 def main():
     av = sys.argv[sys.argv.index('--') + 1:]
     name, out, i, n = av[0], av[1], int(av[2]), int(av[3])
@@ -480,6 +511,11 @@ def main():
         d = draw(f)
         t1 = time.time()
         G.look(*d['cam'])
+        t_ = tidy(f)
+        if os.environ.get('TIDY'):                                  # only which pictures had something in the way, and how big it was (share of the picture's width)
+            if t_ > .004:
+                print('TIDY', name, f, round(t_, 3), flush=True)
+            continue
         if os.environ.get('PROBE'):                                 # PROBE=x,y (0..1 from the top left): what is at that place in the picture
             bpy.context.view_layer.update()
             c, (u, v) = bpy.context.scene.camera, map(float, os.environ['PROBE'].split(','))

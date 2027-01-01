@@ -756,3 +756,8 @@ The user rejected a whole finished film for its animation. Every still had been 
 - Sword work: write strokes as hand place + blade direction, make both blades meet at one point on one frame, and hold that frame one or two pictures. It goes through `memetrix3/review.py` like every fight (`fights/imagine_blades.py`).
 - Acrobatics need at least a beat and a half per jump and a camera close and AHEAD of the jumper. A rider on his back hides his face in every jump seen from behind: choose the trick that turns him round there.
 - Check six big stills before queueing (`H=640 prev.sh`): a strip of tiny pictures does not show that something covers a face.
+
+### Loose pieces and props in hands (Into Imagine, 2027-01-01)
+- Burst pieces that fly at the lens grow into blank plates, and orbiting lights cross faces. `film.tidy(f)` runs after every camera is set: no piece wider than 5% of the picture, none in front of a head. `TIDY=1 film.py -- SHOT ...` lists the affected pictures without rendering; `patch.py SHOT a-b` redoes only those.
+- A prop that is glued to the chest reads as "not held" the moment hands move. Detach it, compute its pose from the character's own joints (`reach` entry with `body=`), and let BOTH hands reach for it (`games2.Gun`: aim, carry, joy). Fire comes out of the muzzle, never out of a hand.
+- Check finished clips at full size at least once per scene: thumbnails hid both faults.

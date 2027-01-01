@@ -49,7 +49,7 @@ def army3():
     Hb = {t: Wd.Burst(44, [('3dff7a', 1), ('ffffff', 1), ('ffe27a', 1)], seed=t + 1, size=(.03, .12), floor=0, up=.9, grav=5, name=f'hh{t}') for t in HIT}
     Ex = {t: Wd.Burst(90, FIRE, seed=t + 2, size=(.5, 2.0), floor=None, name=f'xx{t}', up=1.1, grav=2) for t in HIT}
     L, Fl = [], Flash(4)
-    for i, (x, y, h) in enumerate([(-1.9, -.15, 176), (1.85, -.10, 186), (-3.15, .1, 172), (3.1, .15, 190)]):
+    for i, (x, y, h) in enumerate([(-1.9, -.15, 168), (1.85, -.10, 192), (-3.15, .1, 174), (3.1, .15, 186)]):
         c = Mo.Act(Mo.Rig(actor('soldier', 1.85, 6 + i)), N, seed=i)
         c.path, c.to = (lambda f, x=x, y=y, i=i: (x + .05 * math.sin(f * .13 + 2 * i), y)), (lambda f, h=h, i=i: h + 10 * math.sin(f * .07 + 1.7 * i))
         c.play(-14, Mo.clip('Pistol_Idle_Loop', 1.2, t0=.6 * i, loop=True))
@@ -58,7 +58,9 @@ def army3():
         c.dip = lambda f, dk=dk, i=i: .10 + .62 * dk(f) + .03 * math.sin(f * .4 + i)
         c.mods += [('Spine', lambda f, dk=dk, rc=rc: (6 + 20 * dk(f) - 4 * rc(f) * (1 - dk(f)), 0, 0)), ('Head', lambda f, dk=dk: (14 * dk(f), 0, 0))]
         c.look = dict(at=lambda f, x=x: Vector((x * 2.5, -20, 1.6)).lerp(Vector((px(f), 0, 1.2)), E_((f - 74) / 7)), w=lambda f, dk=dk: .8 * (1 - dk(f)))
-        c.reach.append(dict(side='Left', at=(lambda c: (lambda f: c.world(f) @ Vector((.34, -.16, 1.75 + .12 * math.sin(f * .9)))))(c), w=lambda f, i=i: E_((f - 75 - i) / 5)))      # at the end a fist goes up
+        up_ = lambda f, i=i: E_((f - 75 - i) / 6)                    # at the end rifle and fist go up
+        c.gun = Gun(c, aim=lambda f, dk=dk: 1 - dk(f), joy=up_, kick=lambda f, rc=rc, dk=dk: rc(f) * (dk(f) < .1) * (f < 76))
+        c.reach.append(dict(side='Left', at=(lambda c: (lambda f: c.world(f) @ Vector((.50, -.12, 1.80 + .12 * math.sin(f * .9)))))(c), w=up_))
         c.solid = True
         c.bake()
         c.dk = dk
@@ -71,7 +73,7 @@ def army3():
         near = min(abs(f - t) for t in HIT)
         S.show(f, 'shout' if near < 5 else 'grit' if f < 76 else 'happy')
         for c in L:
-            c.show(f)
+            c.show(f), c.gun.show(f)
         Fl.go(L, f, lambda i: L[i].dk(f) < .1 and f < 76 and (f + 9 * i) % 26 < 18)
         for t in HIT:
             p = one(t, f)
