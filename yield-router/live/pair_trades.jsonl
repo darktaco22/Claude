@@ -332,3 +332,4 @@
 {"book": "auto pairs, no loners", "pair": "XYZ100/INTC", "side": -1, "opened": 1798739100, "hours": 18.75, "bp": -6.5}
 {"book": "auto pairs, calm bigger", "pair": "SP500/INTC", "side": -1, "opened": 1798739100, "hours": 18.75, "bp": 16.9}
 {"book": "auto pairs, calm bigger", "pair": "XYZ100/INTC", "side": -1, "opened": 1798739100, "hours": 18.75, "bp": -6.5}
+{"book": "asia pairs", "pair": "CXMT/MU", "side": -1, "opened": 1798678800, "hours": 36.0, "bp": -288.4}

@@ -8,6 +8,7 @@ Brake (12-29, verify/brake_*.py): no shorts while the S&P 500 is under its level
 0.70 -> 0.81, worst drop 49% -> 36%; 2016-26 0.57 -> 0.60 to 0.68, 27% -> 25 to 26%. sp500_old.json: S&P 500 closes to 2026-03-31, later ones from its own market.
 New Year pause (12-31, RESEARCH question 96): no positions from the last close of December until three January trading days are over. The past year's losers jump then: best minus
 worst tenth -3.2% in those 3 days 1964-2005 (t -6.0, best ahead in 5 of 42 years), -1.9% 2006-26 (t -1.6, 6 of 21 years; without 2009, where the brake was on, -0.9%, t -1.2).
+Caution (01-01, RESEARCH question 120): momentum over ALL US stocks (Ken French factor) gave only 0.10 return per risk in 2005-26, so the edge rests on volatile, busy names. Plan with +$0.15 a day.
 SPCX is not in it: before June 2026 that ticker was another fund; it joins once its perp has a year of candles."""
 import json, math, os, statistics, time
 from labs import _trend as T

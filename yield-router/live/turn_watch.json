@@ -1,44 +1,44 @@
 {
- "t": 1798807272,
+ "t": 1798808231,
  "market": {
   "BTC": {
-   "px": 49411.0,
-   "prev": 51061.0,
-   "funding": 6.67,
+   "px": 49343.0,
+   "prev": 50999.0,
+   "funding": 6.41,
    "support": 42489.0,
-   "vs_support": 0.1629,
+   "vs_support": 0.1613,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1615.6,
-   "prev": 1640.9,
-   "funding": 6.87
+   "px": 1614.5,
+   "prev": 1638.9,
+   "funding": 6.54
   },
   "SOL": {
-   "px": 60.723,
-   "prev": 62.25,
-   "funding": 10.73,
+   "px": 60.665,
+   "prev": 62.498,
+   "funding": 10.15,
    "support": 52.214,
-   "vs_support": 0.163,
+   "vs_support": 0.1619,
    "next": 52.214
   },
   "fng": 19,
   "realized": 49295,
   "realized_date": "2026-12-30",
-  "mvrv": 1.002
+  "mvrv": 1.001
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    false,
-   "MVRV 1.002 (BTC $49,411 vs realized $49,295)"
+   "MVRV 1.001 (BTC $49,343 vs realized $49,295)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +6.7%/yr"
+   "BTC funding +6.4%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +10.7%/yr"
+   "SOL funding +10.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $60.72 vs support $52.21 (+16.3%)"
+   "SOL $60.66 vs support $52.21 (+16.2%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $49,411.00 vs support $42,489.00 (+16.3%)"
+   "BTC $49,343.00 vs support $42,489.00 (+16.1%)"
   ]
  },
  "news": {
@@ -65,29 +65,12 @@
    "google news: 'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold\u2014Betting on a 2027 Bullion Comeback?"
   ],
   "Short squeeze / relief": [
-   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
-   "google news: Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?"
+   "google news: Crypto Market Today, Dec. 31: Bitcoin's Rally Fizzles as Prices Slip Below $50,000. Can Crypto Rebound in 2027?",
+   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798475230,
-   "mvrv": 0.976,
-   "btc": 48256.0,
-   "sol": 58.5776,
-   "fund_btc": 6.03,
-   "fund_sol": 9.51,
-   "fng": 13,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 1,
-    "Short squeeze / relief": 1
-   }
-  },
   {
    "t": 1798476171,
    "mvrv": 0.979,
@@ -4773,6 +4756,21 @@
    "sol": 60.723,
    "fund_btc": 6.67,
    "fund_sol": 10.73,
+   "fng": 19,
+   "on": [],
+   "news": {
+    "Capitulation": 3,
+    "Dip buying": 1,
+    "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798808231,
+   "mvrv": 1.001,
+   "btc": 49343.0,
+   "sol": 60.665,
+   "fund_btc": 6.41,
+   "fund_sol": 10.15,
    "fng": 19,
    "on": [],
    "news": {

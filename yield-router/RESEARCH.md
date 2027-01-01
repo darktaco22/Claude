@@ -8507,3 +8507,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - New Year pause worked: 'strong against weak stocks' holds nothing since the 01:00 decision, at $1,019.34.
 - Trend finder, 12-31 09:33 to 21:41: 57 distinct runners missed (70 rows), none with a topic. Themes among them: New Year coins (2027 twice, 2026, 365), SatRush copies (Rushwhale, SATOSHIBA, minecat). Replay of three runners: $LEANBOY linked to 'quantum' and would have made +$9.38, CATOSHI +$12.33 open, KINS not linked. Live, $LEANBOY was refused again and again: story 65 hours old, later liquidity $52,137 under the needed $54,500. Both are owner or safety rules, so no change.
 - New Year coins: '2027' was missed twice although they are meant to be linked since 12-29: belongs to the 01-05 review.
+
+## 01-01 calm stocks against wild stocks 13:04 (13:04 written; question 120, by me): no, and a warning for 'strong against weak stocks'
+- Plan before any return (research/lowrisk): Ken French library, US stocks by month, calmest fifth bought, wildest fifth shorted, each side by its own past market beta, 10% yearly swing, costs in. Three sortings; design to 2004-12, kept 2005-01 to 2026-10 read once.
+- Design return per risk: by beta 0.25, by variance 0.37, by variance left after the market (RESVAR) 0.45 (picked). Worst drops 50 to 58%.
+- Kept: 0.31 (t 1.4), +$0.10 a day per $1,000, worst drop 34%; 2005-15 0.57, 2016-26 0.07. Mark was 0.6. Closed, no lab book.
+- By the way: the library's momentum factor (the idea behind 'strong against weak stocks') gave 0.81 per risk in 1964-84, 0.64 in 1985-2004, 0.14 in 2005-15, -0.12 in 2016-20, 0.18 in 2021-26. Our test on 60 volatile, busy stocks showed 0.57 to 0.67 in 2016-26, so the book's edge rests on that choice of stocks, not on momentum in general. Plan with 0.3 per risk (about +$0.15 a day at its 20% swing) instead of 0.5. The factor covers small stocks too and holds no brake, so it is no direct test of our list.
+- No size changed: the book is paper, $1,000 of its own, judged on 03-29; its part in the three- and five-part accounts is judged on 02-26.

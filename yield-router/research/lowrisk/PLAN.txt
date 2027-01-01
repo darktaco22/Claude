@@ -1,0 +1,8 @@
+QUESTION 120 (written 2027-01-01 13:04 UTC, before any return was read): is there a second stock rule next to 'strong against weak stocks' that earns on its own: calm stocks against wild stocks?
+(The 'no' to low volatility in the brief was measured on coins.)
+Data: Ken French library, monthly, US stocks, value weighted fifths, 1963-07 to the newest month. Three variants, no others: sorted by beta, by variance, by variance left after the market (RESVAR).
+Rule: buy the calmest fifth, short the wildest fifth, each side divided by its own market beta of the past 36 months (so the market cancels out), each side less the riskless rate (that is the funding). The whole is set to a 10% yearly swing by its own past 36 months, at most 3 dollars of positions per dollar.
+Costs: 0.095% a side on the dollars traded; 30% of the positions change a month for variance and RESVAR, 8% for beta.
+Design 1966-07 to 2004-12 picks one variant (highest return per risk after costs). Kept: 2005-01 to the end, read once, that variant only.
+Pass: kept years at least 0.6 per risk after costs; monthly link with the library's momentum factor under 0.3; momentum and this rule half and half at least 0.15 per risk better than momentum alone in both halves of the kept years; not carried by two months.
+If it passes: a lab book on the Hyperliquid stock perps with the prices we have. If not: closed, no variants.
