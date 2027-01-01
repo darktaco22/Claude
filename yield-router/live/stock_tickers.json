@@ -191,6 +191,10 @@
 "bank of america",
 0
 ],
+"BAX": [
+"baxter international",
+0
+],
 "BB": [
 "blackberry limited",
 0
@@ -333,7 +337,7 @@
 ],
 "COPR": [
 "idaho copper",
-1798747767
+1798751024
 ],
 "COST": [
 "costco wholesale",
@@ -603,6 +607,10 @@
 "icahn enterprises l.p",
 0
 ],
+"INDI": [
+"indie semiconductor",
+0
+],
 "INSW": [
 "international seaways",
 0
@@ -673,6 +681,14 @@
 ],
 "KSS": [
 "kohl's",
+0
+],
+"LAC": [
+"lithium americas",
+0
+],
+"LCID": [
+"lucid",
 0
 ],
 "LEN": [
@@ -1137,10 +1153,14 @@
 ],
 "TGB": [
 "trekor metals limited",
-1798738008
+1798753657
 ],
 "TGT": [
 "target",
+0
+],
+"TLN": [
+"talen energy",
 0
 ],
 "TLT": [
@@ -1281,7 +1301,7 @@
 ],
 "WNW": [
 "meiwu technology company limited",
-1798747767
+1798801470
 ],
 "WRBY": [
 "warby parker",
