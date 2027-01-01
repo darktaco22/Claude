@@ -1,4 +1,4 @@
-# Decision journal (updated 01-01 12:20 UTC)
+# Decision journal (updated 01-01 12:46 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -23,10 +23,10 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 ## Open now (unrealized, best first)
 
 - +14.10  operator trades: zone short SOL
-- +4.67  experiment unhedged_multi: ZEC-USDC for 9.3h, fees so far +0.22
-- +0.58  operator attention (5 min): JUP-SOL for 1.0h, fees so far +0.01
-- -9.62  experiment unhedged_park: ANT-SOL for 21.3h, fees so far +2.27
-- -12.43  experiment unhedged: ANT-SOL for 21.3h, fees so far +2.93
+- +4.67  experiment unhedged_multi: ZEC-USDC for 9.8h, fees so far +0.22
+- +0.58  operator attention (5 min): JUP-SOL for 1.4h, fees so far +0.01
+- -9.62  experiment unhedged_park: ANT-SOL for 21.8h, fees so far +2.27
+- -12.43  experiment unhedged: ANT-SOL for 21.8h, fees so far +2.93
 
 ## Consistency by book (all days so far)
 
