@@ -1,5 +1,12 @@
 # Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
 
+
+## STATE 2027-01-02 (newest)
+- Fight review of the longer sam5: 0 issues, 3 passes. All game clips viewed at larger size.
+- Found and fixed at full size: soldiers now hold, aim, carry and raise their rifles (`games2.Gun`), muzzle fire at the muzzle (`Flash`); race cars, drivers and the truck drawn crisp like characters (ids 12-15); the truck overtakes BETWEEN the cars and the lens goes up to Pepe; loose pieces never on a face or filling the lens (`film.tidy`).
+- `patch.py SHOT a-b,c-d` redoes single pictures of a finished shot through the queue. Redone in full: army1, army2, army3, race0, race2. Patched: bat1, bat3, sam5, hop.
+- Then: games part to the user first (leap..ember2), then the ending, then the whole film.
+
 ## STATE 2027-01-01 night: third pass, longer cut (4637 frames, about 3:13)
 The user's two newest lists (ending; games) are word for word at the end of `BRIEF.md`. Every named point is built: tackle on the boss's line, models face forward (`guests.YAW`), cars that drive, soldiers that fight, tricks on every tower jump, a real ninja fight, fork in the floor and a nod, handshakes and peace signs.
 - New files, read by film.py in this order: `tricks.py` (Tricks: front spin wheel splits back sit cork layout star twist), `games7.py` (race0, race2), `games8.py` (sam1-5; choreography `blades.py`, reviewed with `../memetrix3/fights/imagine_blades.py`), `games9.py` (army3: three grenades batted away). `party.py`: peace signs, giant, nod. `thanks` is in ending.py.

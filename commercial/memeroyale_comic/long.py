@@ -341,8 +341,8 @@ def bat2():
 class Truck:
     """The red pickup. Its wheels turn with the road and steer."""
 
-    def __init__(s, h=2.15):
-        s.g = Gu.Guest('o/pickup', h=h, idm=22, smooth=2)
+    def __init__(s, h=2.15, idm=22):
+        s.g = Gu.Guest('o/pickup', h=h, idm=idm, smooth=2)
         s.L = s.g.dim[1] * s.g.scale
         bpy.context.view_layer.update()
         R_ = s.g.root.matrix_world.inverted()

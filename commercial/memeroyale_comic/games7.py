@@ -10,7 +10,7 @@ class Car:
     def __init__(s, kind, x, y, drift=2.4, spun=None, seed=0, puffs=14):
         uid, h, wy, wz, wr = CARS[kind]
         s.x, s.y, s.drift, s.spun, s.seed, s.h = x, y, drift, spun or (lambda f: 0.0), seed, h
-        g = s.g = Gu.Guest(uid, h=h, idm=22 + seed % 3, smooth=2)
+        g = s.g = Gu.Guest(uid, h=h, idm=12 + seed % 3, smooth=2)      # drawn like the characters: crisp, inked
         o = g.meshes[0]
         bpy.context.view_layer.update()
         M = np.array(o.matrix_world)
@@ -98,16 +98,16 @@ def race0():
     smoke and catches it. Out of the smoke comes the red truck, Pepe standing on the back; it takes them on the outside and roars past the lens."""
     O, g = Wd.coast()
     ex = coastset()
-    T = Truck()
+    T = Truck(idm=15)
     P, Ba, Li, C = Pepe('grit', grip=True), Baton(), Lights(3), Chick(.30)
     G.lights((140, 40), (320, 26), (230, 12))
     N, V, HIT = 89, .80, 30
-    bear = Car('imagine', Mo.keys((-20, .4), (0, 1.5), (13, -.9), (28, 1.0), (44, 2.3), (58, 1.5), (72, 2.2), (100, .6)), lambda f: 15.2 + V * f + .6 * math.sin(f * .07), seed=0)
+    bear = Car('imagine', Mo.keys((-20, .4), (0, 1.5), (13, -.9), (28, 1.0), (44, 2.5), (56, 3.0), (72, 3.0), (100, 2.0)), lambda f: 15.2 + V * f + .6 * math.sin(f * .07), seed=0)
     kx = Mo.keys((-20, 2.6), (0, 2.5), (14, 1.3), (22, 1.9), (HIT, .55), (40, 2.2), (60, 2.9), (100, 2.6))
     lx = Mo.keys((-20, -1.6), (0, -1.5), (14, -.4), (22, -1.4), (HIT, -.85), (40, -2.4), (56, -1.9), (100, -1.2))
     toon = Car('cartoon', kx, lambda f: 11.6 + V * f + .5 * math.sin(f * .11 + 1) + 1.2 * smooth((f - HIT) / 30), seed=1)
     log = Car('wooden', lx, lambda f: 11.2 + V * f - 3.6 * smooth((f - HIT - 2) / 22) + 1.5 * smooth((f - 60) / 24), spun=lambda f: -360 * Mo.ease((f - HIT - 2) / 27), seed=2)
-    tx = Mo.keys((-20, 0), (0, .4), (18, -.6), (34, .6), (48, 2.9), (64, 2.6), (88, 1.0), (100, .6))
+    tx = Mo.keys((-20, 0), (0, .4), (18, -.6), (34, .5), (48, .75), (64, .35), (88, .1), (100, .1))
     ty = lambda f: 1.0 + V * f + 14.5 * smooth((f - 22) / 66) + .004 * max(0, f - 40) ** 2
 
     def truck(f):
@@ -148,7 +148,10 @@ def race0():
         e = smooth(f / 88)
         fy = 21.0 + V * f - 4.5 * smooth((f - 30) / 50)              # the camera car gives way: they come up to it and go by
         kk = math.exp(-max(0, f - HIT) / 4) * (f >= HIT)
-        return dict(cam=(Vector((-1.9 + .9 * math.sin(f * .045), fy, .85 + .5 * e)) + shake(f, .010 + .05 * kk), (.35 + .5 * smooth((f - 40) / 30), fy - 8.5, .95 + .25 * e), 21, -6 + 9 * e), look=dict(white=0), focus=6)
+        up_ = smooth((f - 46) / 14) * (1 - smooth((f - 74) / 12))       # the lens goes up and turns with Pepe as he flies past, then back to the three
+        w_ = .80 * smooth((f - 54) / 11) * (1 - smooth((f - 71) / 8))
+        at_ = Vector((.35 + .5 * smooth((f - 40) / 30), fy - 8.5, .95 + .25 * e + .5 * up_)).lerp(a.joint('Head', f) + Vector((0, 0, -.1)), w_)
+        return dict(cam=(Vector((-1.9 + .9 * math.sin(f * .045) - .35 * up_, fy, .85 + .5 * e + 1.15 * up_)) + shake(f, .010 + .05 * kk), at_, 21, -6 + 9 * e), look=dict(white=0), focus=6)
     return draw, O
 
 
@@ -161,7 +164,7 @@ def race2():
     GY, ON, N = 88, 26, 84
     gt = Gu.Guest('o/mr_turbo-race-gantry', h=8.6, idm=22, smooth=2)
     gt.place((0, GY, 0), 0)
-    T = Truck()
+    T = Truck(idm=15)
     P, Ba, Li, C = Pepe('shout', grip=True), Baton(), Lights(3), Chick(.30)
     G.lights((228, 42), (40, 24), (140, 10))
     Jt = Jet(['3dff7a', 'ffffff', 'b8ffb0', 'ffe27a'])
