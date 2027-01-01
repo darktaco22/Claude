@@ -1,0 +1,8 @@
+QUESTION 128 (written 2027-01-01 22:37 UTC, after question 127 failed its own mark, before any new price was loaded)
+Question 127: no cell reached t 2.5 on 484 older questions. Best: Yes at 5 to 20 cents, 30 days before the deadline: No earned +5.3% a trade, t 1.7, 61 events; Yes came 4.7% of the time at a price of 10.5%. The newer period of 127 has not been read.
+One cell, no variants: buy No 30 days before the deadline when Yes costs 5 to 20 cents. Rules, costs and code as in question 127 (test.py).
+Fresh sample: all other older questions (deadline to 2026-04-30) from events that were not in the first sample, at least 31 days from start to deadline, at most 4 per event: about 1,880 from about 1,540 events. The first 61 events are NOT counted in.
+Mark on the fresh sample: at least +2.5% a trade with t 2.5, above zero at 2 cents worse, and t of at least 2 when trades are grouped by month of the deadline (many questions hang on the same news).
+Missed: closed for good. Reached: the newer period (deadline from 2026-05-01: the 127 sample plus all other events, about 1,340 more questions) is loaded and read once with the marks of question 127 (+3%, t 2, above zero at 2 cents worse, 80 events, not one subject).
+If that holds too: a $1,000 paper account that buys No at real offers, small amounts over many questions.
+This is the 7th try on this idea (6 cells before it).

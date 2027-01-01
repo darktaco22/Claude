@@ -8562,3 +8562,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - '... | Official Team' (Fomofamily, TikTok US, Mr Beast, Meta): 37 runs of 36 coins since early December. The group rule (3 runners in 24 h) would have been on for 6. Not added: they pose as real brands, no story behind them. DECU and eCash2: no news of today found in a web search.
 - Trades: NIO bought 14:34, sold 17:12 (+$2.16; test account +$3.15); bought again 21:10 ($95; test account $157), open.
 - clob.polymarket.com/prices-history answers 410 since today (replacement: data-api v2/prices-history with token_id and bucketSeconds; its last row, 0 seconds, is the settlement). No live code used it; order books and trades still come. The loader of question 127 had lost 90 minutes to it and now uses the new address.
+
+## 01-01 is No too cheap in questions 'will it happen by a date'? 22:37 (22:37 written; question 127, by me): not proven, mark missed; one version goes to a fresh sample
+- Plan first (research/deadline): 1,500 random closed Polymarket questions with a deadline in the text, open 20 days or more, no filter on volume; No bought 30, 14 or 7 days before the deadline at the daily price plus a cent and the fee, held to the end. Six cells, mark t 2.5 on deadlines to 2026-04-30 (541 questions, 484 with prices).
+- Yes at 5 to 20 cents: 30 days +5.3% a trade (t 1.7, 61 events; cost 10.5%, came 4.7%), 14 days +4.5% (t 1.4, 69), 7 days +3.5% (t 0.9, 51). Yes at 20 to 50 cents: +7.6% (t 0.6, 35), -4.9%, -10.1%. No cell passes; the newer period was not read.
+- All three long-shot cells point the same way, with far too few events. So question 128: only '30 days, 5 to 20 cents', on 1,543 other events of the same years, own marks (research/deadline/PLAN2.txt).
