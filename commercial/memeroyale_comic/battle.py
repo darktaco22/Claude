@@ -92,38 +92,43 @@ def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21), lens=None):
     return L, go
 
 
-def skyhole(c=HOLE, R=11.5):
+def skyhole(c=HOLE, R=10.5):
     """The net, seen from below: turning rings of cubes, sheets of code, a white heart."""
     g = np.random.default_rng(8)
     MT = dict(code=Q.mat('ml_code', idm=27, tex='ml_code', alpha=True), code2=Q.mat('ml_code2', idm=27, tex='ml_code2', alpha=True), w=Q.mat('r_w', 'ffffff', 27), c=Q.mat('r_c', '49e6ff', 27), p=Q.mat('r_p', 'ff4fb4', 27), y=Q.mat('r_y', 'ffc24a', 27), d=Q.mat('r_dark', '1a1252', 27, grain=False), d2=Q.mat('r_dark2', '3a1c8a', 27, grain=False))
-    T = []
-    for k in range(5):
+    T, NR, DZ = [], 7, 8.0
+    for k in range(NR):                                            # a deep pipe: rings of cubes, walls of code between them, white at the far end
         q = mall.Quads()
-        r = R * (1 - .17 * k)
-        n = int(46 - 6 * k)
+        r, r1 = R * (1 - .07 * k), R * (1 - .07 * (k + 1))
+        n = 46 - 3 * k
         for i in range(n):
             a = 2 * math.pi * i / n
             j = g.uniform(-.06, .06) * R
-            s = R * (.10 - .012 * k) * g.uniform(.5, 1.25)
-            q.box('cpwyc'[g.integers(0, 5)], (math.cos(a) * (r + j), math.sin(a) * (r + j), g.uniform(-1, 1) + 5 * k), (math.cos(a), math.sin(a), 0), s, s, s)
-        for i in range(12):
-            a = 2 * math.pi * (i + .5) / 12
+            s = R * (.10 - .005 * k) * g.uniform(.5, 1.25)
+            q.box('cpwyc'[g.integers(0, 5)], (math.cos(a) * (r + j), math.sin(a) * (r + j), g.uniform(-1, 1) + DZ * k), (math.cos(a), math.sin(a), 0), s, s, s)
+        for i in range(16):
+            a = 2 * math.pi * (i + .5) / 16
             n_ = Vector((math.cos(a), math.sin(a), 0))
             x0, y0 = g.integers(0, 8) / 8, g.random()
-            q.quad(('code', 'code2')[i % 2], n_ * r * .98 + Vector((0, 0, 5 * k + 2)), n_.cross(Vector((0, 0, 1))), Vector((0, 0, 1)), r * .5, 6, (x0, y0, x0 + .25, y0 + .08))
-        V = [(0, 0, 5 * k + 5.2)] + [(math.cos(a) * r * 1.02, math.sin(a) * r * 1.02, 5 * k + 5.2) for a in np.linspace(0, 6.283, 40, endpoint=False)]
+            q.quad(('code', 'code2')[i % 2], n_ * r1 * .97 + Vector((0, 0, DZ * (k + .5))), n_.cross(Vector((0, 0, 1))), Vector((0, 0, 1)), r * .39, DZ, (x0, y0, x0 + .25, y0 + .10))
         O = q.done(MT)
-        if k == 4:
-            q.quad('w', (0, 0, 5 * k + 5), (1, 0, 0), (0, 1, 0), r * 1.1, r * 1.1)
-            O += q.done(MT)
-        o = Q.mesh('mall_disc', V, [(0, (i + 1) % 40 + 1, i + 1) for i in range(40)], [(0, 0)] * 120, MT['d' if k % 2 else 'd2'], False)
+        N = 40
+        ring = lambda rr, z: [(math.cos(t) * rr, math.sin(t) * rr, z) for t in np.linspace(0, 6.2832, N, endpoint=False)]
+        V = ring(r * 1.0, DZ * k) + ring(r1, DZ * (k + 1))
+        F = [(i, (i + 1) % N, N + (i + 1) % N, N + i) for i in range(N)]
+        if k == NR - 1:
+            V += [(0, 0, DZ * NR)]
+            o = Q.mesh('mall_heart', V[N:], [(N, (i + 1) % N, i) for i in range(N)], [(0, 0)] * (3 * N), MT['w'], False)
+            O.append(o)
+            V = V[:2 * N]
+        o = Q.mesh('mall_disc', V, F, [(0, 0)] * (4 * N), MT['d' if k % 2 else 'd2'], False)
         T.append((O + [o], k))
 
     def go(s, f):
         for O, k in T:
             for o in O:
                 o.hide_render = s < .02
-                o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(math.radians(38), 4, 'X') @ Matrix.Rotation(f * (.02 + .012 * k) * (-1) ** k, 4, 'Z') @ Matrix.Diagonal((max(s, .01), max(s, .01), 1, 1))
+                o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(math.radians(-52), 4, 'X') @ Matrix.Rotation(f * (.02 + .012 * k) * (-1) ** k, 4, 'Z') @ Matrix.Diagonal((max(s, .01), max(s, .01), 1, 1))
     return go
 
 
@@ -215,16 +220,16 @@ def war4():
     hole = skyhole()
     C, go = rising(140, 9, .08, .5, 9, lens=(0, -4.5, .7))
     tr, _ = rising(60, 21, .06, .24, 1)
-    G.lights((200, 74), (20, 30), (120, 20))
+    G.lights((212, 38), (8, 46), (120, 20))
     GO = 35
 
     def where(f):
         k = max(0, f - GO)
-        w = min(1, (k / 27) ** 1.9)
+        w = min(1, (k / 29) ** 1.5)
         lift = .9 * smooth(f / 26) + .10 * math.sin(f / 3.4) * smooth((f - 8) / 12)
-        r = 2.6 * math.sin(math.pi * w ** .7)
+        r = 1.1 * math.sin(math.pi * w ** .7)
         a = k * .42
-        return Vector((-.8 * (1 - w) + r * math.sin(a), HOLE.y * w ** 1.35, lift + (HOLE.z - lift) * w ** .85 + .5 * r * math.cos(a) * (w > 0)))
+        return Vector((-.8 * (1 - w) ** 3 + r * math.sin(a), (HOLE.y + 6) * w ** 1.1, lift + (HOLE.z + 4.5 - lift) * w ** .92))
 
     def draw(f):
         q = f // 2 * 2 if f < GO else f
@@ -236,7 +241,7 @@ def war4():
         if st > 0:                                                 # drawn out like taffy, arms first
             AM = [('LeftArm', (.25, -.05, 1)), ('RightArm', (-.25, -.05, 1)), ('LeftForeArm', (.05, 0, 1)), ('RightForeArm', (-.05, 0, 1)), ('LeftUpLeg', (.10, .1, -1)), ('RightUpLeg', (-.10, -.1, -1)), ('LeftLeg', (.02, .1, -1)), ('RightLeg', (-.02, .1, -1))]
         P.act(B.pz('idle', 10, AM, (-20 * st, 0, 12 * math.sin(q / 4) * (1 - st)), (0, 0, 0)), tuple(p), 190 + 14 * k, roll=6 * s * (1 - st))
-        g = 1 - .6 * smooth((k - 18) / 9)
+        g = 1
         P.t.root.scale = (g * (1 - .22 * st), g * (1 - .22 * st), g * (1 + .55 * st))
         wv = math.sin(q * .62)
         up = smooth((q - 12) / 10)
@@ -246,10 +251,16 @@ def war4():
         for i, (o, a, r, t0, sp, v) in enumerate(tr):                # cubes shed along his way
             b = GO + 2 + i * .45
             o.hide_render = f < b
-            c = where(b) + Vector((math.cos(a), math.sin(a), 0)) * (.25 + .05 * (f - b)) * r + Vector((0, 0, .05 * (f - b) ** 1.5))
+            c = where(b) + Vector((math.cos(a), math.sin(a), 0)) * (.25 + .05 * (f - b)) * r + Vector((0, 0, .05 * max(0, f - b) ** 1.5))
             o.matrix_world = Matrix.Translation(c) @ Matrix.Rotation(sp * (f - b) * .03, 4, 'XYZ'[i % 3])
         e = smooth((f - GO + 2) / 13)
-        return dict(cam=((.15 - .3 * smooth(f / 40), -4.7 + .5 * smooth(f / 40), .62), (.05 * (1 - e), .3 + 3.2 * e, 1.35 + .25 * smooth(f / 30) + e * 3.7), 21 - 5 * e, -4 + 10 * smooth(f / 60)), look=dict(aim=tuple(HOLE), zoom=.006 + .05 * e, emhaze=.22, rays=.08 + .34 * e, chroma=.002 + .006 * e), focus=5)
+        v = max(0, f - 48) / 19                                      # and the camera goes in after him
+        v = v ** 2.6
+        c0, a0 = Vector((.15 - .3 * smooth(f / 40), -4.7 + .5 * smooth(f / 40), .62)), Vector((.05 * (1 - e), .3 + 3.2 * e, 1.35 + .25 * smooth(f / 30) + e * 3.7))
+        ax = Vector((0, math.cos(math.radians(38)), math.sin(math.radians(38))))      # the axis of the pipe
+        c1 = HOLE + ax * 8
+        cm = c0.lerp(c1, v)
+        return dict(cam=(cm, cm + (a0 - c0).normalized().lerp(ax, smooth(v * 1.6)) * 10, 21 - 5 * e - 2 * v, -4 + 10 * smooth(f / 60) + 30 * v), look=dict(aim=tuple(HOLE + ax * 50), zoom=.006 + .05 * e + .08 * v, emhaze=.22, rays=.08 + .34 * e, white=.9 * max(0, v - .55) / .45, chroma=.002 + .006 * e), focus=5)
     return draw, [o for o in O if o.name.split('.')[0] in LIGHT]
 
 
