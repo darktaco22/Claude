@@ -19,6 +19,9 @@ MAP = dict(pelvis='Hips', spine_01='Spine', spine_02='Spine1', spine_03='Spine2'
 for _a, _b in (('l', 'Left'), ('r', 'Right')):
     MAP.update({'clavicle_' + _a: _b + 'Shoulder', 'upperarm_' + _a: _b + 'Arm', 'lowerarm_' + _a: _b + 'ForeArm', 'hand_' + _a: _b + 'Hand', 'thigh_' + _a: _b + 'UpLeg', 'calf_' + _a: _b + 'Leg', 'foot_' + _a: _b + 'Foot', 'ball_' + _a: _b + 'ToeBase'})
 BACK = {v: k for k, v in MAP.items()}
+BIPED = dict(Hips='Hip', Spine='Waist', Spine1='Spine01', Spine2='Spine02', Neck='NeckTwist01', Head='Head')
+for _a, _b in (('L_', 'Left'), ('R_', 'Right')):
+    BIPED.update({_b + 'Shoulder': _a + 'Clavicle', _b + 'Arm': _a + 'Upperarm', _b + 'ForeArm': _a + 'Forearm', _b + 'Hand': _a + 'Hand', _b + 'UpLeg': _a + 'Thigh', _b + 'Leg': _a + 'Calf', _b + 'Foot': _a + 'Foot', _b + 'ToeBase': _a + 'ToeBase'})
 ORDER = ['Hips', 'Spine', 'Spine1', 'Spine2', 'Neck', 'Head'] + [a + b for a in ('Left', 'Right') for b in ('Shoulder', 'Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot', 'ToeBase')]
 UP = {'Hips': None, 'Spine': 'Hips', 'Spine1': 'Spine', 'Spine2': 'Spine1', 'Neck': 'Spine2', 'Head': 'Neck'}
 for _b in ('Left', 'Right'):
@@ -77,7 +80,7 @@ class Rig:
         s.X, s.Xq, s.Xs = X, X.to_quaternion(), X.to_scale().x
         B = s.arm.data.bones
         mx = PRE + 'Hips' in B
-        have = {b: (PRE + b if mx else BACK[b]) for b in ORDER}            # mixamo names, or the mannequin's own (baton, samurai, kagehira)
+        have = {b: (PRE + b if mx else BIPED[b] if 'Waist' in B else BACK[b]) for b in ORDER}      # mixamo names, the biped's (cowboy), or the mannequin's own (baton, samurai, kagehira)
         s.nm = {b: n for b, n in have.items() if n in B}
         s.rest = {b: X @ B[s.nm[b]].head_local for b in ORDER if b in s.nm}
         for b in ORDER:                                              # a joint this rig does not have sits on its parent (toes: a little ahead of the foot)
@@ -182,6 +185,8 @@ class Act:
         s.sq = lambda f: 1.0                                        # squash < 1 < stretch
         s.seq, s.mods, s.reach, s.hang, s.look = [], [], [], None, None
         s.drag, s.feet, s.thr = .5, (lambda f: 1.0), .05
+        s.home = False
+        s.carry = None                                               # lambda f: Matrix of what he stands on (a truck, a hen): path, looks and reaches are then told in ITS space
         s.force = []                                                 # [(from, to)]: both feet stand here whatever the clip says (landings)
 
     def play(s, t, smp, blend=6):
@@ -439,7 +444,7 @@ class Act:
         Z = Matrix.Diagonal((1 / math.sqrt(g), 1 / math.sqrt(g), g, 1))
         if R_.pepe:
             R_.who.t.lean.rotation_euler = (0, 0, 0)
-        R_.root.matrix_world = M @ Z
+        R_.root.matrix_world = (s.carry(f) @ M if s.carry else M) @ Z
 
     def show(s, f, face=None):
         for g in Gu.GUESTS:
@@ -450,22 +455,26 @@ class Act:
         for g in Gu.GUESTS:
             g.sleep(False)
 
+    def _c(s, f):
+        return s.carry(f) if s.carry and not s.home else Matrix.Identity(4)
+
     def joint(s, b, f):
         f = min(max(int(round(f)), s.F[0]), s.F[-1])
         D, P, M = s.J[f]
-        return M @ P[b]
+        return s._c(f) @ M @ P[b]
 
     def hand(s, k, f):
         f = min(max(int(round(f)), s.F[0]), s.F[-1])
         D, P, M = s.J[f]
-        return M @ (P[k + 'Hand'] + D[k + 'Hand'] @ s.R.palm[k])
+        return s._c(f) @ M @ (P[k + 'Hand'] + D[k + 'Hand'] @ s.R.palm[k])
 
     def ball(s, k, f):
         D, P, M = s.J[min(max(int(round(f)), s.F[0]), s.F[-1])]
-        return M @ (P[k + 'Foot'] + D[k + 'Foot'] @ s.R.ball[k])
+        return s._c(f) @ M @ (P[k + 'Foot'] + D[k + 'Foot'] @ s.R.ball[k])
 
     def report(s, name=''):
         """What the eye would catch: sliding feet, jumps in the motion, feet under the floor, hands off their target."""
+        s.home = True                                                # judged in the space he moves in
         out, F = [], [f for f in s.F if f >= 0]
         sl = [((s.ball(k, f + 1) - s.ball(k, f)).length, f, k) for k in SIDES for f in F[:-1] if s.goal[k].get(f, (0,))[0] >= 1 and s.goal[k].get(f + 1, (0,))[0] >= 1]
         out.append('slide %.3f at %s' % max(sl)[:2] if sl else 'no steps')
@@ -484,6 +493,7 @@ class Act:
             if d:
                 out.append(f'{g["side"]} hand off %.3f at %d' % max(d))
         out.append('steps ' + ' '.join(f'{f}{k[0]}' for f, k, c in s.steps if f >= 0))
+        s.home = False
         return f'ACT {name}: ' + '; '.join(out)
 
 

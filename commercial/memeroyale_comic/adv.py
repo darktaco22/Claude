@@ -16,7 +16,7 @@ class Chick:
         a, b, M = bone(P, 'Head')
         R_ = P.t.root.matrix_world.to_3x3().normalized()
         u = (b - a).normalized()
-        q = f // 2 * 2
+        q = f
         p = a + u * CH[2] + R_ @ Vector((CH[0], CH[1], 0)) + Vector((0, 0, .03 * abs(math.sin(q * .45)) + hop))
         d = R_ @ Vector((0, -1, 0))
         s.g.sleep(True)

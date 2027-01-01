@@ -86,7 +86,7 @@ def bat3():
     for o in bpy.data.objects:                                     # the next press would stand between the lens and them
         if o.name.startswith(('phead', 'pframe')) and o.location.y < 3:
             o.hide_render = o.hide_viewport = True
-    G.lights((208, 46), (30, 32), (100, 10))
+    G.lights((168, 18), (30, 32), (262, 12))
     bt = Gu.Guest('baton', h=1.55, idm=4, smooth=6)
     for o in bt.meshes:
         G.proxy(o, 0, 0)
