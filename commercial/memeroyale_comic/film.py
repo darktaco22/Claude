@@ -424,6 +424,9 @@ def store():
 
 exec(compile(open(HERE + '/battle.py').read(), HERE + '/battle.py', 'exec'))                 # war1-4, fall
 exec(compile(open(HERE + '/long.py').read(), HERE + '/long.py', 'exec'))                     # the long version
+exec(compile(open(HERE + '/long2.py').read(), HERE + '/long2.py', 'exec'))                     # the long version
+exec(compile(open(HERE + '/long3.py').read(), HERE + '/long3.py', 'exec'))                     # the long version
+exec(compile(open(HERE + '/long4.py').read(), HERE + '/long4.py', 'exec'))                     # the long version
 
 
 def main():

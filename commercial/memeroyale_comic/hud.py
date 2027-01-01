@@ -130,3 +130,30 @@ def split(im, a, q, f):
     gl = cv2.GaussianBlur(cv2.dilate(a.astype(np.float32), np.ones((9, 9))), (0, 0), 3)[..., None]        # a white cut-out edge
     o = bg * (1 - gl) + gl
     return (o * (1 - m) + im * m) * u + im * (1 - u)
+
+
+def splash(im, a, q, f):
+    """A hero card: a burst of two colours behind the figure, dots, a white cut-out edge."""
+    H, W = im.shape[:2]
+    p = Pad(np.zeros_like(im))
+    w = W / p.k
+    c0, c1, c2 = q['cols']
+    p.poly([(0, 0), (w, 0), (w, 804), (0, 804)], c1)
+    g = np.random.default_rng(q['i'] * 9 + f // 2)
+    cx, cy = w * (.5 + .1 * (-1) ** q['i']), 470
+    n = 22
+    r0 = f * .012
+    for i in range(n):
+        t0 = 2 * np.pi * i / n + r0 + g.uniform(-.03, .03)
+        t1 = t0 + 2 * np.pi / n * g.uniform(.35, .6)
+        p.poly([(cx, cy), (cx + 2200 * np.cos(t0), cy + 2200 * np.sin(t0)), (cx + 2200 * np.cos(t1), cy + 2200 * np.sin(t1))], c0)
+    for y in range(0, 804, 26):                                    # dots that grow toward the lower corner
+        for x in range(int(y / 26) % 2 * 13, int(w), 26):
+            d = ((x / w if q['i'] % 2 else 1 - x / w) + y / 804 - .9) * 11
+            if d > 1:
+                p.c.drawCircle(x * p.k, y * p.k, min(d, 11) * p.k, p.col(c2, .9))
+    bg = p.done()
+    m = cv2.GaussianBlur(a.astype(np.float32), (0, 0), 1.2 * H / 1006)[..., None]
+    gl = cv2.GaussianBlur(cv2.dilate(a.astype(np.float32), np.ones((15, 15))), (0, 0), 2)[..., None]
+    o = bg * (1 - gl) + gl
+    return o * (1 - m) + im * m

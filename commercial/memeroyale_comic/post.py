@@ -108,6 +108,9 @@ def run(r, x, f):
             q = cv2.GaussianBlur(r['a'].astype(np.float32), (0, 0), 1.2 * im.shape[0] / 1006)[..., None]
             hit = hit * (1 - q) + im * q
         im = hit
+    if k.get('splash'):
+        import hud
+        im = hud.splash(im, r['a'], k['splash'], f)
     if k.get('vs'):
         import hud
         im = hud.split(im, r['a'], k['vs'], f)
@@ -144,6 +147,12 @@ def run(r, x, f):
     if k.get('invert'):
         g = im.mean(-1, keepdims=True)
         im = np.clip((.62 - g) * 4 + .5, 0, 1) * np.array((1, .97, .94))
+    if k.get('pool'):                                               # only a small pool of light is left
+        H, W = im.shape[:2]
+        x, y = k.get('at', (.5, .5))
+        Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
+        d = np.hypot((X / W - x) * W / H, Y / H - y)
+        im = im * (1 - k['pool'] * np.clip((d - .28) / .75, 0, 1) ** .8)[..., None]
     if k.get('fade'):
         im = im * (1 - k['fade'])
     if k.get('hud'):

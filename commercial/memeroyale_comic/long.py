@@ -373,12 +373,12 @@ def race1():
         A_ = B.arm(B.RA, (-.55, -.10, .85), (-.30, -.15, .95)) + B.arm(B.LA, (.55, -.70, -.30), (.15, -.85, -.25))
         P.act(dict(clip=('ready', 6), aims=A_ + poses.WIDE, hips=(0, 0, -.12), turn={'Spine': (10 + 3 * math.sin(q), 0, 0), 'Head': (-10, 0, 0)}), tuple(bed), 180, face='shout', pitch=pitch * .6)
         Ba.hold(P, (-.3, -.2, 1))
-        S.go(curve_dune, 20 + 30 * smooth(f / 40) + .25 * f, f, jaw=.3 + .65 * smooth((f - 8) / 12), hide=lambda p: p.z < -4)
+        S.go(lambda s: Vector((-12.5 + 1.5 * math.sin(s / 9), 70 - s, 8.5 + 4.0 * math.sin(s / 10.5 - 1.2))), 70 - (y + 4.0 - 6 * smooth(f / 44)), f, jaw=.35 + .6 * smooth((f - 8) / 12), look=(-3, y - 6, z + 2), hide=lambda p: p.z < -3)
         Du.go((0, 12.4, 3.6), s_ - 10, v=10, bias=(0, -4, 3))
-        D2.go((3.5, 31, 1.0), f - 6, v=17, bias=(0, -6, 8))
+        D2.go((-12, 18, 1.0), f - 4, v=17, bias=(0, -12, 8))
         e = f / 44
         cy = -10.5
-        return dict(cam=(Vector((6.6 - 1.2 * e, 2.5 - 6.5 * e, 6.2 + 2.0 * e)) + shake(f, .015), (.1, y + 2.0, z + 1.2), 20, 9 - 15 * e), look=dict(enter(f, 45, b=3), zoom=.02 + .02 * e, aim=(0, y, z + 1), held=1, rays=.10), focus=8)
+        return dict(cam=(Vector((6.4 - 1.0 * e, y + 3.4 - 3.6 * e, max(z + 1.1, h(6.4, y + 2) + 1.0))) + shake(f, .015), (.1, y + .9, z + 1.55), 21, 9 - 15 * e), look=dict(enter(f, 45, b=3), zoom=.02 + .02 * e, aim=(0, y, z + 1), held=1, rays=.10), focus=8)
     curve_dune = curve([(20, 75, -30), (12, 58, -14), (7, 46, -3), (4, 36, 6.5), (2, 27, 11.5), (0, 20, 11.5), (-1, 12, 9.0)])
     return draw, O
 
@@ -570,7 +570,7 @@ def sam1():
 def sam2():
     """Close: the thumb pushes, the steel comes out, an eye opens over the collar."""
     O, go = Wd.blades()
-    L = crowd([dict(uid='samurai', h=1.95, clip='ualSword_Enter', at=(0, 1.6, 0), to=180)])
+    L = crowd([dict(uid='samurai', h=1.95, clip='ualSword_Block', at=(0, 1.6, 0), to=180)])
     g, _ = L[0]
     S = Serpent(R=3.0, n=40, seed=3)
     way = curve([(30, 70, 30), (16, 52, 24), (-4, 40, 16), (-6, 30, 9), (0, 24, 6.5), (0, 20, 6.0)])
@@ -580,7 +580,7 @@ def sam2():
         q = f // 2 * 2
         go(f)
         g.sleep(True)
-        g.pose('ualSword_Enter', .05 + q / 24 * .9, loop=False)
+        g.pose('ualSword_Block', max(0, q - 8) / 24 * .8, loop=False)
         g.place((0, 1.6, 0), 180 + 6)
         g.sleep(False)
         S.go(way, way.length - 15 + .25 * f, f, jaw=.5 + .4 * math.sin(f * .3))
@@ -591,46 +591,47 @@ def sam2():
 
 @shot(67, 'ink')
 def sam3():
-    """One cut. Black, white, red - and the beast slides apart in two halves."""
+    """One cut. Black, white, red - and the beast slides apart in two halves behind him."""
     O, go = Wd.blades()
     P, Ba = Pepe('shock'), Baton()
-    L = crowd([dict(uid='samurai', h=1.95, clip='ualSword_Dash', at=(0, 0, 0), to=0)])
+    L = crowd([dict(uid='samurai', h=1.95, clip='ualSword_Dash', at=(0, 0, 0), to=90)])
     g, _ = L[0]
     S = Serpent(R=2.3, n=40, seed=3)
-    way = curve([(-46, 56, 26), (-24, 48, 22), (-4, 40, 20), (8, 32, 13), (5, 24, 6.5), (1.0, 17, 4.2), (.2, 9, 2.9), (.2, 2, 2.5)])
-    G.lights((20, 22), (350, 26), (200, 12))
+    way = curve([(70, 62, 30), (52, 46, 24), (38, 32, 17), (26, 20, 8.5), (17, 12, 4.4), (8, 8.6, 3.5), (-2, 7.8, 3.3), (-16, 7.5, 3.3)])
+    G.lights((222, 26), (350, 26), (150, 12))
     CUT_ = 24
     Bu = Wd.Burst(200, [('ff3a24', 1), ('1d1240', 0), ('35206e', 0), ('ffffff', 1), ('ff2f8e', 1)], seed=9, size=(.06, .5), up=1)
-    sl = serpent.put('slash', serpent.boxes('slash', [('w', (0, 0, 0), (26, .05, .16), None, 1), ('w', (0, .05, 0), (15, .05, .30), None, 1)], dict(w=Wd.m('sl', 'ffffff', 27))), False)
+    sl = serpent.put('slash', serpent.boxes('slash', [('w', (0, 0, 0), (26, .05, .10), None), ('w', (0, .05, 0), (17, .05, .20), None)], dict(w=Wd.m('sl', 'ffffff', 27))), False)
+    C0 = Vector((0, 7.6, 3.35))
+    n = Vector((.16, -.10, 1)).normalized()
 
     def draw(f):
         q = f // 2 * 2
-        go(f * (1 if f < CUT_ else .5))
-        k = smooth((f - 12) / 11)
-        y = .2 + 9.5 * k
-        g.sleep(True)
-        g.pose('ualSword_Dash' if f < CUT_ else 'ualSword_Idle', .1 + max(0, q - 8) / 24 if f < CUT_ else (q - CUT_) / 24, loop=f >= CUT_)
-        x = .1 + 2.3 * math.sin(math.pi * min(1, k) * .5) * .45
-        g.place((x, y, 0), 4 if f < CUT_ + 1 else 4)
-        g.sleep(False)
-        P.act('crouch', (-2.1, -.4, 0), 12, face='shock')
-        Ba.hold(P, (-.2, .1, 1))
-        u = way.length - 15 + 7.5 * smooth(f / CUT_) + (.03 * max(0, f - CUT_))
-        S.go(way, u, f, jaw=.9 if f < CUT_ else .5, shake=1 if f < CUT_ else 4)
-        a = max(0, f - CUT_ - 3)
-        n = Vector((.25, -.15, 1)).normalized()
-        if a > 0:                                                  # everything above the cut slides off, everything below sinks
-            for o in S.objs:
-                p = o.matrix_world.translation
-                c = Vector((.2, 14, 3.4))
-                up = (p - c).dot(n) > -.1 if o not in S.seg or S.seg.index(o) > 2 else S.seg.index(o) % 2 == 0
-                d = Vector((.10, -.02, .035)) * a + Vector((0, 0, -.0035)) * a * a if up else Vector((-.07, 0, -.03)) * a - Vector((0, 0, .002)) * a * a
-                o.matrix_world = Matrix.Translation(d * (1 + .5 * ((id(o) >> 5) % 5) / 5)) @ o.matrix_world
-        Bu.go((.2, 12, 3.2), f - CUT_ - 2, v=13, bias=(2, 0, 3), drag=1.8)
         b = f - CUT_
-        sl.hide_render = not 0 <= b < 7
-        sl.matrix_world = Matrix.Translation((.2, 8.6, 2.6)) @ Matrix.Rotation(math.radians(-22), 4, 'Y') @ Matrix.Diagonal((1, 1, max(.05, 1.6 - .25 * b), 1))
+        go(f * (1 if b < 0 else .4))
+        k = smooth((f - 13) / 10)
+        g.sleep(True)
+        if b < 0:
+            g.pose('ualSword_Dash', .05 + max(0, q - 12) / 24, loop=False)
+        else:
+            g.pose('ualSword_Idle', (q - CUT_) / 24)
+        g.place((-4.6 + 7.3 * k, 2.3, 0), 90 if b < 34 else 90 + 50 * smooth((f - CUT_ - 34) / 7))
+        g.sleep(False)
+        P.act('crouch', (-2.9, -.9, 0), 42, face='shock')
+        Ba.hold(P, (-.2, .1, 1))
+        S.go(way, way.length - 32 + 18.0 * smooth(f / CUT_) + .02 * max(0, b), f, jaw=.9 if b < 0 else .55, shake=1 if b < 0 else 3)
+        a = max(0, b - 5)
+        if a > 0:                                                  # everything above the cut slides off, everything below sinks
+            for i, o in enumerate(S.objs):
+                p = o.matrix_world.translation
+                up = (p - C0).dot(n) > -.1 if (p - C0).length < 4.5 else i % 2 == 0
+                v = .7 + .6 * ((i * 7) % 5) / 5
+                d = (Vector((-.055, -.01, .030)) * a - Vector((0, 0, .0020)) * a * a if up else Vector((.05, 0, -.02)) * a - Vector((0, 0, .0016)) * a * a) * v
+                o.matrix_world = Matrix.Translation(d) @ Matrix.Translation(p) @ Matrix.Rotation(.012 * a * v * (1 if up else -1), 4, 'Y') @ Matrix.Translation(-p) @ o.matrix_world
+        Bu.go(C0, b - 4, v=13, bias=(0, -2, 3), drag=1.8)
+        sl.hide_render = not 0 <= b < 8
+        sl.matrix_world = Matrix.Translation(C0 + Vector((0, -2.6, -.2))) @ Matrix.Rotation(math.radians(-9), 4, 'Y') @ Matrix.Diagonal((1, 1, max(.05, 1.6 - .2 * b), 1))
         e = f / 66
-        iv = 1.0 if b in (0, 1) else 0
-        return dict(cam=(Vector((-.9 + .8 * e, -4.6 + .9 * smooth(f / 20), .6)) + shake(f, .08 * math.exp(-max(0, b) / 4) if b >= 0 else 0), (.3, 9, 2.9), 20, -6 + 9 * e), look=dict(enter(f, 67, a=1, b=8), invert=iv, duo=('0c0408', 'ffe8d0', 'ff3a24') if b in (2, 3, 4) else None, rays=.5 * math.exp(-max(0, b) / 6) if b >= 0 else 0, raycol='ffffff'), focus=5)
+        x = -1.6 + 2.0 * smooth((f - 11) / 14)
+        return dict(cam=(Vector((x + .3 * e, -4.9 + .5 * e, .62)) + shake(f, .08 * math.exp(-max(0, b) / 4) if b >= 0 else 0), (x * .6, 7, 2.75), 21, -5 + 9 * e), look=dict(enter(f, 67, a=1, b=7), invert=1.0 if b in (0, 1) else 0, duo=('0c0408', 'ffe8d0', 'ff3a24') if b in (2, 3, 4) else None, rays=.5 * math.exp(-max(0, b) / 6) if b >= 0 else 0, raycol='ffffff', aim=tuple(C0), zoom=.04 if 13 < f < 24 else 0), focus=5)
     return draw, O
