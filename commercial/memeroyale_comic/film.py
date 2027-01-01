@@ -448,7 +448,7 @@ exec(compile(open(HERE + '/desert.py').read(), HERE + '/desert.py', 'exec'))    
 exec(compile(open(HERE + '/ending.py').read(), HERE + '/ending.py', 'exec'))               # the gate at the end: he sits down, they all come
 exec(compile(open(HERE + '/party.py').read(), HERE + '/party.py', 'exec'))                 # peace signs, waves, the giant's fork
 exec(compile(open(HERE + '/games2.py').read(), HERE + '/games2.py', 'exec'))               # race, dashes, War City
-for _n in ('games3', 'games4', 'games5', 'games6', 'games7'):                       # tower and blades, temple and arena, the hall
+for _n in ('games3', 'games4', 'games5', 'games6', 'games7', 'games8'):                       # tower and blades, temple and arena, the hall
     if os.path.exists(f'{HERE}/{_n}.py'):
         exec(compile(open(f'{HERE}/{_n}.py').read(), f'{HERE}/{_n}.py', 'exec'))
 

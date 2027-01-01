@@ -201,10 +201,10 @@ def hop2():
 
 
 # ================================================================================================ A Hundred Blades
-def petals(n=220, seed=3):
+def petals(n=220, seed=3, cols=('ff3a24',)):
     g = random.Random(seed)
-    me = serpent.boxes('pt_', [('pe', (0, 0, 0), (.12, .03, .09), None)], dict(pe=Wd.m('pt_pe', 'ff3a24', 27)))
-    L = [(serpent.put(f'pt{i}', me, False), g.random(), Vector((g.gauss(0, 1), g.gauss(0, 1), g.gauss(.4, .7)))) for i in range(n)]
+    ME = [serpent.boxes('pt_' + c, [('pe', (0, 0, 0), (.12, .03, .09), None)], dict(pe=Wd.m('pt_' + c, c, 27))) for c in cols]
+    L = [(serpent.put(f'pt{i}', ME[i % len(ME)], False), g.random(), Vector((g.gauss(0, 1), g.gauss(0, 1), g.gauss(.4, .7)))) for i in range(n)]
 
     def go(src, f):
         """src: [(x, y, height, frame it bursts)]"""
