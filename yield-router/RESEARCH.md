@@ -8550,3 +8550,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 2018-21: coin trend 1.64 per risk, +$0.97 a day per $1,000; market trend 0.07, +$0.04; mix 1.20, +$0.71. 2022-26: 0.44 / +$0.25, 0.33 / +$0.19, mix 0.55 / +$0.31 (ahead by $0.06 a day, t 0.3). Worst drop since 2018: coin trend 19%, market trend 41%, mix 27%.
 - Marks (0.15 better per risk in both halves, drop not deeper) missed. They do move apart (link -0.02), but the market rule earns too little to pay for its drops. No change; the planned 01-11 question 'half coin trend, half market trend' is answered with it.
 - Market trend by year, $ a day: 2018 -0.18, -0.16, +0.29, +0.21, 2022 +0.90, 2023 -0.65, +0.23, +0.55, 2026 -0.09. Plan for the lab book 'slow trend, whole markets' with about 0.2 per risk, not 0.35 to 0.5: its first good days ($1,017) say nothing. Missing here: Korea, copper, platinum, Brent.
+
+## 01-01 should the coin trend rule avoid the side that pays high funding? 19:04 (19:04 written; question 126, by me): no, the gain is gone in the kept years
+- Plan first (research/trendfunding): base rule as live on the 30 most traded Binance perps, dead ones in, real funding and costs. Left out if its side paid over 20% or over 40% a year in the last 7 days, or weights tilted by what is paid. Design 2021-24, kept 2025-01 to 2026-11.
+- Design, return per risk: base 0.77 (+$0.45 a day per $1,000), over 20% out 0.74, over 40% out 0.87 (+$0.49), tilt 0.85 (+$0.49). Only the 40% rule reached the mark of 0.10, by 0.002.
+- Kept years, read once: base 0.74 (+$0.40), 40% rule 0.71 (+$0.38), difference -$0.02 a day, t -0.5; one day later -$0.03. Closed, trend book unchanged.
+- On the side: funding now pays the rule (+$0.12 a day in 2025-26, -$0.06 in 2021-24), because it is often short coins whose longs pay. That is a third of its profit since 2025.

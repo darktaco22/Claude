@@ -1,0 +1,9 @@
+QUESTION 126 (written 2027-01-01 19:04 UTC, before any result): does the coin trend rule earn more when it avoids the side that pays high funding?
+Reason: funding costs the rule 2 to 7% a year, and a side that pays a lot is crowded. Never tried inside the trend rule (only the other way round: funding income with prices ignored).
+Data and base rule: research/trendwide (30 most traded Binance perps of each moment, dead ones in, real funding, costs 0.095%), 2021-01 to 2026-11.
+Paid = funding of the last 7 days of a coin's side (long pays positive, short pays negative funding), as a yearly rate, known at the close of the decision day.
+  S20: a position whose side pays over 20% a year is left out. S40: the same at 40%. TILT: weight times (1 - paid / 40%), never under 0.5 or over 1.5.
+After that the book is sized to its 20% swing as before. Three variants, no others.
+Design 2021-24 picks the best one, if at least 0.10 return per risk above the base rule; else stop.
+Kept 2025-01 to 2026-11 read once: at least 0.10 per risk and some dollars above the base rule, daily difference t over 1, still ahead with one more day of delay, worst drop not over 1.2 times as deep.
+If it passes: into trend_book.py with Hyperliquid's own funding.
