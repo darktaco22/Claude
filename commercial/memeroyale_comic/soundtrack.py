@@ -377,10 +377,14 @@ else:
 
 
 def main(dst):
+    if cut.ADV:
+        out['fx'] = .42 * np.tanh(out['fx'] / .42)                     # blows are rounded before they meet the music, so the limiter never pulls it down
     x = sum(out.values())
     lev = {k: round(20 * np.log10(np.sqrt((v ** 2).mean()) + 1e-9), 1) for k, v in out.items()}
     f = np.arange(N) / SR * FPS
     x *= np.interp(f, [0, 10, cut.TOTAL + 10, cut.TOTAL + TAIL * FPS - 1], [0, 1, 1, 0])[:, None]
+    if cut.ADV:                                                      # the song's half gives room, the score's half comes up: crossing over, the film does not get small
+        x *= np.interp(f, [0, S['dive'], S['dive'] + 30, S['land'] + 24, S['reveal'] + 24], [1.05, 1.05, .60, .60, 1.10])[:, None]
     # limiter: looks 4 ms ahead, lets go in 90 ms
     x *= 1.25
     pk = np.abs(x).max(1)
@@ -397,6 +401,7 @@ def main(dst):
     sf.write(dst, np.clip(x * y[:, None], -.97, .97), SR, subtype='PCM_24')
     print('levels', lev, 'limiter at most', round(20 * np.log10(y[w:-w].min()), 1), 'dB')
     m = (np.clip(x * y[:, None], -.97, .97) ** 2).mean(1)
+    print('limiter deeper than 4 dB for', round(float((y < .63).mean() * N / SR), 1), 's, than 7 dB for', round(float((y[w:-w] < .447).mean() * N / SR), 1), 's')
     print('by second', ' '.join(f'{10 * np.log10(m[i * SR:(i + 1) * SR].mean() + 1e-9):.0f}' for i in range(N // SR)))
 
 
