@@ -77,8 +77,13 @@ def repaint(m, key, idm):
     return q
 
 
+# models that were built looking somewhere else than at -y: measured, put right here once and for all (the user saw the hen run sideways)
+YAW = {'o/chicken': -90.0, 'o/mr_cartoon': 90.0, 'o/mr_wooden': -90.0, 'o/mr_imagine': 55.5}
+
+
 class Guest:
     def __init__(s, uid, h=1.7, idm=2, clip=None, smooth=8, yaw=0.0, drop=(), extra=()):
+        yaw = yaw or YAW.get(uid, 0.0)
         s.uid, s.smooth, s.idm = uid, smooth, idm
         old, oa = set(bpy.data.objects), set(bpy.data.actions)
         p = f'{CAST}/{uid}.glb' if os.path.exists(f'{CAST}/{uid}.glb') else f'{CAST}/{uid}.fbx'

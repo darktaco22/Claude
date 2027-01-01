@@ -339,12 +339,32 @@ def bat2():
 
 # ================================================================================================ Dune Rampage, Meme Race
 class Truck:
+    """The red pickup. Its wheels turn with the road and steer."""
+
     def __init__(s, h=2.15):
         s.g = Gu.Guest('o/pickup', h=h, idm=22, smooth=2)
         s.L = s.g.dim[1] * s.g.scale
+        bpy.context.view_layer.update()
+        R_ = s.g.root.matrix_world.inverted()
+        s.W = []
+        for k in ('fl', 'fr', 'rl', 'rr'):
+            q = [o for o in s.g.meshes if any(f'{n}-{k}' in o.name for n in ('rubber', 'steel'))]
+            V_ = np.concatenate([np.array([(R_ @ o.matrix_world @ v.co)[:] for v in o.data.vertices]) for o in q])
+            B_ = [R_ @ o.matrix_world for o in q]
+            for o in q:                                              # hung on the root itself: a parent in between is one picture late
+                o.parent, o.matrix_parent_inverse = s.g.root, Matrix.Identity(4)
+            s.W.append((q, B_, Vector((V_.min(0) + V_.max(0)) / 2), k[0] == 'f'))
 
-    def place(s, p, heading, pitch=0, roll=0):
+    def place(s, p, heading, pitch=0, roll=0, steer=0.0, spin=None):
         s.g.place(p, heading, pitch, roll)
+        M = s.g.root.matrix_world
+        an = spin if spin is not None else -abs(p[1]) * .62              # a turn the eye can follow, tied to the road
+        if spin is None and heading > 90:
+            an = p[1] * .62
+        for q, B_, c, fr in s.W:
+            T_ = M @ Matrix.Translation(c) @ (Matrix.Rotation(math.radians(steer), 4, 'Z') if fr else Matrix.Identity(4)) @ Matrix.Rotation(an, 4, 'X') @ Matrix.Translation(-c)
+            for o, b in zip(q, B_):
+                o.matrix_world = T_ @ b
 
 
 @shot(45, 'dune')

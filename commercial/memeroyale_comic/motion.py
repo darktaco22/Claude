@@ -191,6 +191,7 @@ class Act:
         s.drag, s.feet, s.thr = .5, (lambda f: 1.0), .05
         s.lock = lambda f: 1.0                                       # 0: feet still stay above the floor but are not held (turning on the spot)
         s.home = False
+        s.solid = False
         s.carry = None                                               # lambda f: Matrix of what he stands on (a truck, a hen): path, looks and reaches are then told in ITS space
         s.force = []                                                 # [(from, to)]: both feet stand here whatever the clip says (landings)
 
@@ -241,7 +242,7 @@ class Act:
                     D, P = R_.fk(L, h)
                     t = M.inverted() @ Vector(s.look['at'](f)) - (P['Head'] + Vector((0, 0, .25 * R_.leg / .35)))
                     yaw = max(-62, min(62, math.degrees(math.atan2(t.x, -t.y))))
-                    pit = max(-30, min(48, math.degrees(math.atan2(t.z, math.hypot(t.x, t.y)))))
+                    pit = max(-30, min(s.look.get('up', 28), math.degrees(math.atan2(t.z, math.hypot(t.x, t.y)))))
                     g = euler(-pit, 0, 0)
                     g = Quaternion((0, 0, 1), rad(yaw)) @ g
                     for b, k in (('Spine2', .28), ('Head', 1.0)):
@@ -398,8 +399,9 @@ class Act:
                 if f in goal[k]:
                     w, c = goal[k][f]
                     b = b.lerp(c, w)
-                if s.feet(f) > 0 and b.z < G_[k][f]:
-                    b.z += (G_[k][f] - b.z) * s.feet(f)
+                sf = 1.0 if s.solid else s.feet(f)                   # solid: free feet (a hop on the spot) still never go under the floor
+                if sf > 0 and b.z < G_[k][f]:
+                    b.z += (G_[k][f] - b.z) * sf
                 t = M.inverted() @ b - D[k + 'Foot'] @ R_.ball[k]
                 T[k][f] = t
                 if f in goal[k]:                                     # hips come down until the standing leg reaches

@@ -93,7 +93,8 @@ def bat3():
     HIT, SLAM, V = 20, 31, .285
     glide = lambda f, tau: V * (min(f, SLAM) - HIT) + (V * tau * (1 - math.exp(-(f - SLAM) / tau)) if f > SLAM else 0)
     BY = lambda f: 11.0 - (glide(f, 8.5) if f > HIT else 0)
-    PY = lambda f: 11.62 + V * (HIT - f) if f <= HIT else 11.62 - glide(f, 5.0)
+    GAP = .36                                                          # chest to back: this close, and it stays so all the way down the line
+    PY = lambda f: 11.0 + GAP + V * (HIT - f) if f <= HIT else BY(f) + GAP + .30 * Mo.ease((f - 46) / 10)
     b = Mo.Act(Mo.Rig(bt), 67, ground=BELT)
     b.path, b.to = (lambda f: (-.12, BY(f))), Mo.keys((0, 180), (54, 180), (66, 118))
     b.play(-14, Mo.clip('Fixing_Kneeling', 1.5, t0=1.2, loop=False))
@@ -109,15 +110,16 @@ def bat3():
     b.bake()
     print(b.report('bat3 boss'), flush=True)
     a = Mo.Act(Mo.Rig(P), 67, ground=BELT)
-    a.path, a.to = (lambda f: (.28 - .10 * Mo.ease((f - 8) / 10) * (1 - Mo.ease((f - 40) / 12)), PY(f))), Mo.keys((0, 180), (52, 180), (64, 192))
+    a.path, a.to = (lambda f: (-.10 + .30 * (1 - Mo.ease(f / 15)) + .42 * Mo.ease((f - 46) / 12), PY(f))), Mo.keys((0, 180), (52, 180), (64, 192))
     a.play(-14, a.gait('Sprint_Loop'))
     a.play(HIT - 3, Mo.clip('Slide_Start', 2.0), 3)
     a.play(HIT + 7, Mo.clip('Slide_Loop', 1, loop=True), 3)
     a.play(46, Mo.clip('Slide_Exit', 1.0), 4)
     a.play(55, Mo.clip('Idle_Loop', 1, loop=True), 6)
-    a.mods.append(('Spine', lambda f: (10 * (1 - Mo.ease((f - HIT + 3) / 4)) + 16 * Mo.ease((f - HIT + 1) / 3) * (1 - Mo.ease((f - 40) / 8)), 0, 0)))
-    on = lambda f: Mo.ease((f - HIT + 4) / 6) * (1 - Mo.ease((f - 35) / 7))
-    a.reach += [dict(side=k, at=lambda f, k=k: b.joint(k + 'Arm', f) + Vector((0, .13, .02)), w=on) for k in Mo.SIDES]
+    a.mods.append(('Spine', lambda f: (10 * (1 - Mo.ease((f - HIT + 6) / 5)) + 24 * Mo.ease((f - HIT + 6) / 5) * (1 - Mo.ease((f - 42) / 8)), 0, 0)))
+    a.mods.append(('Head', lambda f: (0, 0, -34 * Mo.ease((f - HIT + 4) / 4) * (1 - Mo.ease((f - 42) / 8)))))      # cheek against his back
+    on = lambda f: Mo.ease((f - HIT + 5) / 5) * (1 - Mo.ease((f - 43) / 7))
+    a.reach += [dict(side=k, at=lambda f, k=k, x=x: b.joint('Spine1', f) + Vector((x, -.02, .06)), w=on) for k, x in (('Left', .25), ('Right', -.25))]      # both arms round his middle, and they hold on
     a.look = dict(at=lambda f: b.joint('Head', f) + Vector((0, 0, .15)), w=lambda f: .75)
     a.sq = Mo.keys((0, 1), (HIT - 1, 1.04), (HIT + 2, .92), (HIT + 6, 1.02), (HIT + 9, 1))
     a.bake()
@@ -144,7 +146,8 @@ def bat3():
         y = sum(w * BY(f + i) for i, w in zip(range(-6, 7), WIN)) / sum(WIN)
         g, e = smooth((f - HIT + 2) / 14), f / 66
         w = smooth((f - 44) / 18)
-        cam = Vector((1.75 + .30 * g - .5 * w, y - 2.9 - .25 * g - .15 * w, 2.25 + .05 * g)) + shock(f, HIT, .05) + shock(f, SLAM, .15)
+        sd = smooth((f - 4) / 12) * (1 - w)                          # from the side: the body check has to be SEEN to land
+        cam = Vector((1.75 + .30 * g - .5 * w + .55 * sd, y - 2.9 - .25 * g - .15 * w + 1.9 * sd, 2.25 + .05 * g - .12 * sd)) + shock(f, HIT, .05) + shock(f, SLAM, .15)
         return dict(cam=(cam, (.10 + .05 * g, y + 1.25 - .55 * g, 2.25 - .22 * g + .12 * w), 22, 6 - 9 * e), look=dict(
             echo=dict(way=(tuple(h), tuple(a.joint('Hips', f - 2))), k=.5 * smooth((f - HIT) / 4) * (1 - smooth((f - SLAM) / 9)), cols=('3dffa0', 'ffc83a', 'ff8a2e')) if HIT < f < SLAM + 9 else None,
             marks=[(tuple((a.hand('Left', HIT) + a.hand('Right', HIT)) / 2), dict(r=.38, age=f - HIT, col='ffe14a'))] if 0 <= f - HIT < 5 else []), focus=3.4)
@@ -203,7 +206,7 @@ def bat2():
         u = (f - REL) / (CATCH - REL)
         x = math.sin(math.pi / 2 * min(1, u * 1.15))                 # over his hat to the far side first, then down into the hand: never across the face
         return Vector((p.x + (q.x - p.x) * x - .16 * math.sin(math.pi * u), p.y + (q.y - p.y) * u, p.z + (q.z - p.z) * u + .95 * math.sin(math.pi * max(0, u) ** 1.35)))
-    a.look = dict(at=lambda f: (path.get(f) or Vector((*BX, 2.4))), w=lambda f: .9 * (1 - .6 * Mo.ease((f - CATCH - 8) / 8)))
+    a.look = dict(at=lambda f: (path.get(f) or Vector((*BX, 2.4))), w=lambda f: .9 * (1 - .6 * Mo.ease((f - CATCH - 8) / 8)), up=16)
     a.bake()                                                         # once for the hand, then again with his eyes on the baton
     for f in range(REL, CATCH + 1):
         path[f] = fly(f)

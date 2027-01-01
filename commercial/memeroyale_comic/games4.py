@@ -260,7 +260,7 @@ def ember1():
 
 @shot(112, 'ember')
 def ember2():
-    """One, two, three: out it comes. It takes him with it, twice round like a hammer thrower, until he lets go. The giant puts the foot down, very carefully. Nothing. It smiles, and waves."""
+    """One, two, three: out it comes. It takes him with it, twice round like a hammer thrower, until he lets go. The giant puts the foot down, very carefully. Nothing. It looks down at him, and nods."""
     O, go = Wd.embers()
     P, Li, C = Pepe('grit', grip=True), Lights(9), Chick(.30)
     N, OUT, REL = 112, 34, 50
@@ -303,7 +303,7 @@ def ember2():
     w = give(lambda f: Vector((1.0, 2.4, 4.4)), lambda f: Li.spot(8, 9, px(f), f), 78, 104, .1)
     Tr = Trail('ffb02e')
     GO = Vector((-2.5, -.5, .0))                                     # and where it ends up, upright in the floor
-    CL = [(-14, 'Idle', 1.0, True), (OUT, 'HitReact', .9, False), (62, 'Yes', 1.0, True), (84, 'Wave', 1.0, True)]
+    CL = [(-14, 'Idle', 1.0, True), (OUT, 'HitReact', .9, False), (62, 'Yes', 1.0, True), (101, 'Idle', 1.0, True)]                  # a slow, deep nod (never the fork waved about)
     DL = 16
 
     def blade(f):

@@ -294,7 +294,7 @@ def army2():
     H = lambda f: a.world(f) @ Vector((hx(f), hy(f), hz(f)))
     D_ = lambda f: (a.world(f).to_3x3() @ Vector((dx(f), dy(f), dz(f)))).normalized()
     a.reach += [dict(side='Right', at=H, w=hw), dict(side='Left', at=lambda f: H(f) - D_(f) * .15, w=hw)]
-    a.look = dict(at=lambda f: shell(f) if f < 60 else Vector((-9, -40, 24)).lerp(Vector((-2.2, 2.2, 1.6)), E_((f - 70) / 10)), w=lambda f: .9)
+    a.look = dict(at=lambda f: shell(f) if f < 60 else Vector((-9, -40, 24)).lerp(Vector((-2.2, 2.2, 1.6)), E_((f - 70) / 10)), w=lambda f: .9, up=6)
     wn = lambda f: E_((f - 84) / 8) * (1 - E_((f - 99) / 8))
     a.reach.append(dict(side='Right', at=local(a, -.42, -.36, 1.18), w=wn))
     a.bake()
