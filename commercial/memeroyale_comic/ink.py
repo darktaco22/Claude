@@ -135,6 +135,41 @@ def stroke(cv, p, w, paint, rng, taper=(.16, .22), boil=.8, dry=.0):
     cv.drawPath(pa, paint)
 
 
+def inframe(strokes, W, H, m=.25):
+    """Cut strokes to the picture and a margin. A line that passes the lens ends millions of pixels away (34 million once): the pen would draw all of it and eat 4 GB."""
+    a, b = np.array((-m * W, -m * H)), np.array((W * (1 + m), H * (1 + m)))
+    out = []
+    for s in strokes:
+        if s.get('z', 1) < .05:                                   # at or behind the lens: its points are mirrored rubbish
+            continue
+        p = np.asarray(s['p'], np.float64)
+        if np.all((p >= a) & (p <= b)):
+            out.append(s)
+            continue
+        run = []
+        for q0, q1 in zip(p, p[1:]):
+            d, t0, t1 = q1 - q0, 0.0, 1.0
+            for k in (0, 1):
+                if abs(d[k]) < 1e-9:
+                    if not a[k] <= q0[k] <= b[k]:
+                        t1 = -1
+                    continue
+                u, v = sorted(((a[k] - q0[k]) / d[k], (b[k] - q0[k]) / d[k]))
+                t0, t1 = max(t0, u), min(t1, v)
+            if t0 >= t1:
+                continue
+            e0, e1 = q0 + d * t0, q0 + d * t1
+            if run and np.abs(run[-1] - e0).max() < .01:
+                run.append(e1)
+            else:
+                if len(run) > 1:
+                    out.append(dict(s, p=np.round(run, 2).tolist()))
+                run = [e0, e1]
+        if len(run) > 1:
+            out.append(dict(s, p=np.round(run, 2).tolist()))
+    return out
+
+
 def pen(strokes, ids, sun2, res, S=1.0, base=4.2, seed=0, boil=.8, want=('sil', 'crease')):
     """All strokes of a drawing as an ink coverage picture 0..1."""
     W, H = res

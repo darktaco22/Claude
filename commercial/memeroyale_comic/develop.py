@@ -237,6 +237,7 @@ def develop(path, look, seed=0, back=None, keep_ink=.62, focus=None, only=None):
     d = load(path + '.exr')
     J = json.load(open(path + '.json'))
     W, H = J['res']
+    J['strokes'] = I.inframe(J['strokes'], W, H)
     S = H / 1006
     rng = np.random.default_rng(seed)
     ch = (d['id'] > 0) & (d['id'] < 20)

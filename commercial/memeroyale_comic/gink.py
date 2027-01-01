@@ -105,9 +105,13 @@ def strokes(g, res):
                 c = np.empty(n * 3, np.float32)
                 s.points.foreach_get('co', c)
                 w = np.c_[c.reshape(-1, 3), np.ones(n)] @ M.T @ V.T
-                p = w @ P.T
-                xy = (p[:, :2] / p[:, 3:] * (.5, -.5) + .5) * res
-                out.append(dict(l=l.info, p=np.round(xy, 2).tolist(), z=round(float(-w[:, 2].mean()), 3)))
+                ok = -w[:, 2] > .06                                  # the parts behind the lens are cut off, the rest stays
+                for r in np.split(np.arange(n), np.flatnonzero(np.diff(ok)) + 1):
+                    if not ok[r[0]] or len(r) < 2:
+                        continue
+                    p = w[r] @ P.T
+                    xy = (p[:, :2] / p[:, 3:] * (.5, -.5) + .5) * res
+                    out.append(dict(l=l.info, p=np.round(xy, 2).tolist(), z=round(float(-w[r, 2].mean()), 3)))
     for m in g.grease_pencil_modifiers:
         m.show_viewport = False
     return out
