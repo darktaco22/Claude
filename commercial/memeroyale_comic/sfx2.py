@@ -267,7 +267,9 @@ soles('sam4', .07, .11, kind='earth'), soles('sam5', .12, .07, kind='earth')
 def steel(f, g=.3, p=0, f0=1240, long=1.3):
     """Two blades meet: a crack, a ring, a spray."""
     put(verb(filt(noise(.14), 2400, 12000) * shape(.14, .0005, .02), .8, .35), f, g, p)
-    put(verb(metal(f0, long) + .6 * metal(f0 * 1.53, long * .7), 1.6, .45), f, g * .42, p), put(thud(.2, 130, 1, 1), f, g * .6, p)
+    for q, k, d in ((f0, .42, long), (f0 * 1.53, .25, long * .7)):
+        put(verb(metal(q, d), 1.6, .45), f, g * k, p)
+    put(thud(.2, 130, 1, 1), f, g * .6, p)
 
 
 cut_ = lambda f, g=.2, p=(-.5, .5): put(whoosh(.24, 700, 4200, .8, .45), f - 4, g, p)
