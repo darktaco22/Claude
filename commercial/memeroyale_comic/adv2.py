@@ -393,12 +393,12 @@ def temple2():
     O, g = Wd.temple()
     P, Ba, Li, C = Pepe('grit'), Baton(), Lights(8), Chick(.30)
     Y = 20
-    L = crowd([dict(uid='explorer', h=1.75, yaw=-90, clip=None, at=(-2.0, Y - 2.6, 0), to=20), dict(uid='o/tr_jaguar', h=1.15, yaw=-90, clip='preset:quadruped:walk', fps=6, at=(2.2, Y - 2.4, 0), to=335)]) if ('explorer' in (getattr(Gu, 'KNOWN', ()) or ())) else crowd([dict(uid='explorer_run', h=1.75, yaw=-90, clip=None, fps=3, at=(-2.1, Y - 2.2, 0), to=20), dict(uid='o/tr_jaguar', h=1.15, yaw=-90, clip='preset:quadruped:walk', fps=6, at=(-.2 + 1.9, Y - 4.2, 0), to=350)])
+    L = crowd([dict(uid='explorer', h=1.75, yaw=-90, clip=None, at=(-2.0, Y - 2.6, 0), to=20), dict(uid='o/tr_jaguar', h=1.15, yaw=-90, clip='preset:quadruped:walk', fps=6, at=(2.2, Y - 2.4, 0), to=335)]) if ('explorer' in (getattr(Gu, 'KNOWN', ()) or ())) else crowd([dict(uid='explorer_run', h=1.75, yaw=-90, clip=None, fps=3, at=(-2.2, Y - 1.5, 0), to=20), dict(uid='o/tr_jaguar', h=1.15, yaw=-90, clip='preset:quadruped:walk', fps=6, at=(-3.2, Y + .4, 0), to=150)])
     bo = boulder()
     G.lights((215, 46), (25, 34), (110, 15))
     HIT = 20
     Sp = Wd.Burst(120, [('3dff7a', 1), ('ffe27a', 1), ('ffffff', 1), ('a8a07a', 0)], seed=4, size=(.03, .12), floor=0, up=1)
-    Du = Wd.Burst(90, [('d8c89a', 0), ('a8a07a', 0)], seed=8, size=(.1, .5), floor=0, up=.6, name='du')
+    Du = Wd.Burst(90, [('d8c89a', 0), ('a8a07a', 0)], seed=8, size=(.05, .20), floor=0, up=.6, name='du')
     w = give((-1.5, Y - 1.9, 1.15), lambda f: Li.spot(7, 8, (0, Y, 0), f), 66, 86, .1)
     Tr = Trail('b8ff6a')
 
@@ -421,7 +421,7 @@ def temple2():
         Tr.go(lambda t: w(t) if t < 90 else None, f)
         step_crowd(L, f)
         Sp.go((0, py + .8, .2), f - HIT, v=10, drag=1.6)
-        Du.go((0, py + 2.2, .2), f - HIT, v=8, bias=(0, -3, 1), drag=2)
+        Du.go((0, py + 2.2, .2), f - HIT, v=5, bias=(-2, 2, 1), drag=2)
         k = (.13 * s if f >= HIT else .03)
         e = f / 91
         out = smooth((f - 44) / 18)
@@ -599,7 +599,7 @@ def lineup():
     O = hall()
     P, Ba, C = Pepe('shock'), Baton(), Chick(.30)
     Y = YD - 2.0
-    PL = [(-1.5, Y - 2.0), (1.55, Y - 1.9), (-2.9, Y - 2.6), (2.95, Y - 2.8), (-.55, Y - 3.5), (3.5, Y - 4.5), (1.15, Y - 3.8), (-3.7, Y - 4.3)]
+    PL = [(-1.35, Y - 2.0), (2.15, Y - 1.9), (-2.45, Y - 2.5), (3.0, Y - 1.7), (.15, Y - 3.3), (3.9, Y - 3.4), (1.2, Y - 3.1), (-3.75, Y - 2.7)]      # worked out as bearings from the last camera: 5-7 degrees between neighbours
     L = heroes(PL)
     dm = crowd([dict(uid='ae_Big_Demon', h=6.2, clip='Wave', at=(-1.2, Y - 10.5, 0), to=4, smooth=2)])
     Ds = [(Wd.Portal(R=r, col=c, seed=3 + i), p, t) for i, (p, r, c, t) in enumerate([((-3.2, Y - 14, 3.0), 2.6, 'ffb02e', 0), ((3.3, Y - 13, 2.6), 2.2, '3dffa0', 5), ((-13, Y - 21, 9), 3.4, '37e0ff', 10), ((13, Y - 19, 11), 3.4, 'ff6ac0', 15), ((-9, Y - 25, 18), 3.0, 'ffc83a', 22), ((9, Y - 27, 21), 3.0, 'ff8a3a', 28), ((0, Y - 28, 14), 3.6, '8adf6a', 33)])]
