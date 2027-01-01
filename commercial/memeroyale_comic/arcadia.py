@@ -67,13 +67,15 @@ def leap():
     a.air = Mo.arc(OFF, ON, .75)
     a.feet = lambda f: 0.0 if OFF < f < ON - 1 else 1.0
     a.play(-14, a.gait('Sprint_Loop'))
-    a.play(OFF - 1, lambda f, s: Mo.sample('Sprint_Loop', .13 + .05 * (f - s) / 16, True), 4)
+    a.play(OFF - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 16, True), 4)
     a.play(ON - 3, Mo.clip('NinjaJump_Land', 1.0), 3)
     a.play(ON + 12, a.gait('Walk_Loop'), 6)
     a.play(ON + 23, Mo.clip('Idle_Loop', 1, loop=True), 6)
     a.play(58, a.gait('Sprint_Loop'), 6)
     a.force = [(ON, ON + 12)]
     a.mods.append(('Spine', lambda f: (14 * Mo.ease((f - 2) / 6) * (1 - Mo.ease((f - ON + 4) / 8)) + 14 * Mo.ease((f - 53) / 6), 0, 0)))
+    fl = lambda f: Mo.ease((f - OFF + 1) / 5) * (1 - Mo.ease((f - ON + 5) / 5))
+    a.mods += [('RightUpLeg', lambda f: (-34 * fl(f), 0, 0)), ('LeftUpLeg', lambda f: (20 * fl(f), 0, 0))]
     a.dip = lambda f: .16 * max(0, 1 - abs(f - OFF + 2) / 3) + .22 * Mo.ease((f - 52) / 5) * (1 - Mo.ease((f - 58) / 5))
     a.sq = Mo.keys((0, 1), (OFF - 2, .95), (OFF + 3, 1.07), (ON - 5, 1.0), (ON + 1, 1.02), (ON + 3, .88), (ON + 7, 1.03), (ON + 11, 1))
     up = lambda s: (lambda f: a.world(f) @ Vector(((.62 if s == 'Left' else -.55), -.35, 1.18)))
@@ -139,8 +141,10 @@ def arc1():
     a.feet = lambda f: 0.0 if J0 < f < J1 - 1 else 1.0
     run_ = a.gait('Sprint_Loop')
     a.play(-14, run_)
-    a.play(J0 - 1, lambda f, s: Mo.sample('Sprint_Loop', .13 + .05 * (f - s) / 13, True), 3)
+    a.play(J0 - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 13, True), 3)
     a.play(J1 - 1, run_, 4)
+    fl = lambda f: Mo.ease((f - J0 + 1) / 5) * (1 - Mo.ease((f - J1 + 5) / 5))
+    a.mods += [('RightUpLeg', lambda f: (-34 * fl(f), 0, 0)), ('LeftUpLeg', lambda f: (20 * fl(f), 0, 0))]
     a.dip = lambda f: .14 * max(0, 1 - abs(f - J0 + 2) / 3) + .20 * max(0, 1 - abs(f - J1 - 2) / 4)
     a.sq = Mo.keys((0, 1), (J0 - 3, .95), (J0 + 2, 1.06), (J1 - 3, 1.0), (J1 + 2, .93), (J1 + 6, 1.02), (J1 + 9, 1))
     a.mods.append(('Spine', lambda f: (8, 0, 0)))
@@ -181,9 +185,12 @@ def arc2():
     H, props, hgt, gx, y0 = meadow()
     P, Bl = Pepe('shout', grip=True), Balloon()
     G.lights((215, 40), (40, 26), (110, 15))
-    clk = lambda f: f if f < 12 else 12 + (f - 12) * .42 if f < 42 else 24.6 + (f - 42)
+    C = [0.0]                                                        # time stretches and lets go again smoothly
+    for f in range(4 * 80):
+        C.append(C[-1] + .25 * (1 - .60 * Mo.ease((f / 4 - 8) / 7) * (1 - Mo.ease((f / 4 - 40) / 4))))
+    clk = lambda f: C[int(round(f * 4))] if f >= 0 else f
     X0, Y = gx + 14.0, y0 + .4
-    OFF, CT = 9.0, 24.6                                               # leaves the ground; grabs the rope (in the scene's own time)
+    OFF, CT = 9.0, clk(42)                                             # leaves the ground; grabs the rope (in the scene's own time)
     FC = 42
     Z0 = hgt(X0, Y)
     drop = lambda t: .30 * Mo.ease((t - CT) / 5) + .85 * smooth((t - CT - 3) / 24)
@@ -199,8 +206,10 @@ def arc2():
     a.air = lambda f: fly(T(f)) if T(f) < CT else fly(CT)
     a.feet = lambda f: 1.0 if T(f) <= OFF else 0.0
     a.play(-14, a.gait('Sprint_Loop'))
-    a.play(int(OFF) - 1, lambda f, s: Mo.sample('Sprint_Loop', .13 + .06 * (T(f) - OFF) / 16, True), 4)
+    a.play(int(OFF) - 1, lambda f, s: Mo.sample('Sprint_Loop', .20 + .36 * Mo.ease((T(f) - OFF - 1) / 13), True), 4)
     a.play(FC - 1, lambda f, s: Mo.sample('NinjaJump_Idle_Loop', f / 24, True), 7)
+    sc = lambda f: math.cos(math.pi * Mo.ease((T(f) - OFF - 1) / 13)) * Mo.ease((T(f) - OFF + 1) / 4) * (1 - Mo.ease((T(f) - CT + 1) / 4))
+    a.mods += [('RightUpLeg', lambda f: (-30 * sc(f), 0, 0)), ('LeftUpLeg', lambda f: (30 * sc(f), 0, 0))]
     a.dip = lambda f: .2 * max(0, 1 - abs(T(f) - OFF + 2) / 3)
     a.sq = lambda f: Mo.keys((0, 1), (6, .93), (11, 1.08), (19, 1.02), (CT, 1.05), (CT + 2, 1.10), (CT + 6, .97), (CT + 10, 1))(T(f))
     lag = lambda t: -26 * math.sin((t - CT) * .21 - .9) * math.exp(-(t - CT) / 22) if t > CT else 0
@@ -208,7 +217,7 @@ def arc2():
     a.tilt = lambda f: ((10 * Mo.ease((T(f) - OFF + 2) / 6) * (1 - Mo.ease((T(f) - 16) / 8)) + lag0 * Mo.ease((T(f) - 15) / (CT - 15)) if T(f) <= CT else lag(T(f))), 0, 0)
     a.mods.append(('LeftUpLeg', lambda f: (-.7 * lag(T(f)) if T(f) > CT else 0, 0, 0)))
     a.mods.append(('RightUpLeg', lambda f: (-.45 * lag(T(f) - 1.5) if T(f) > CT else 0, 0, 0)))
-    a.hang = dict(side='Left', at=lambda f: rope(T(f), 1.22), w=lambda f: Mo.ease((T(f) - 12) / (CT - 12)), dir=(.25, 0, 1), arm=(.30, -.60, 1))
+    a.hang = dict(side='Left', at=lambda f: rope(T(f), 1.22), w=lambda f: Mo.ease((T(f) - OFF + 1) / (CT - OFF - 1)), dir=(.25, 0, 1), arm=(.30, -.60, 1))
     a.reach = [dict(side='Right', local=True, at=lambda f: Vector((-.66, .12, .95)), w=lambda f: Mo.ease((T(f) - OFF + 3) / 8) * (1 - Mo.ease((T(f) - CT - 1) / 9))),
                dict(side='Right', local=True, at=lambda f: Vector((-.66 - .05 * math.sin(T(f) * .25), .05 - .012 * lag(T(f)), .78 + .06 * math.sin(T(f) * .25 + 1))), w=lambda f: Mo.ease((T(f) - CT - 1) / 10))]
     a.look = dict(at=lambda f: rope(T(f), .2), w=lambda f: Mo.ease((T(f) - 4) / 6) * (1 - .45 * Mo.ease((T(f) - CT) / 8)))
@@ -236,7 +245,7 @@ def arc2():
         return dict(cam=(cam, (h.x + .55 * (1 - e), Y, h.z + .30 + .55 * g + .30 * smooth((b - 3) / 18)), 23, 5 - 7 * e),
                     look=dict(style=dict(kind='pop', k=k, aim=tuple(hit)) if k > 0 else None,
                               marks=[(tuple(hit), dict(r=.42, age=b, col='ffe14a'))] if 0 <= b < 5 else [],
-                              echo=dict(way=(tuple(h), tuple(a.joint('Spine1', f - 4))), k=.8 * smooth((t - OFF - 1) / 3) * (1 - smooth((t - 18) / 6))) if air and t < 24 else None,
+                              echo=dict(way=(tuple(h), tuple(a.joint('Spine1', f - (2 if f < 14 else 3)))), k=.62 * smooth((t - OFF - 1) / 3) * (1 - smooth((t - 18) / 6))) if air and t < 24 else None,
                               ), focus=4)
     return draw, keep(H)
 

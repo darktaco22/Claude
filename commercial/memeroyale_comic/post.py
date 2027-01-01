@@ -117,7 +117,7 @@ def run(r, x, f):
     if k.get('echo') or k.get('style') or k.get('energy'):
         import styles
         if k.get('echo'):
-            im = styles.echo(im, r['a'], r['bg'], k['echo'], f)
+            im = styles.echo(im, r['a'] & (np.abs(r['d']['id'] - k['echo'].get('only', 1) - .15) < .3), r['bg'], k['echo'], f)      # the ghosts of ONE of them
         for q in ([k['style']] if isinstance(k.get('style'), dict) else k.get('style') or []):
             im = styles.apply(im, r['a'], r, q, f)
         if k.get('energy'):
