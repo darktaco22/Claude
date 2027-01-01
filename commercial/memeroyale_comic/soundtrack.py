@@ -376,13 +376,14 @@ def main(dst):
     f = np.arange(N) / SR * FPS
     x *= np.interp(f, [0, 10, cut.TOTAL + 10, cut.TOTAL + TAIL * FPS - 1], [0, 1, 1, 0])[:, None]
     if cut.ADV:                                                      # the song's half gives room, the score's half comes up: crossing over, the film does not get small
-        x *= np.interp(f, [0, S['dive'], S['dive'] + 30, S['land'] + 24, S['reveal'] + 24], [1.05, 1.05, .60, .60, 1.10])[:, None]
+        x *= np.interp(f, [0, S['dive'], S['dive'] + 30, S['land'] + 24, S['reveal'] + 24], [1.05, 1.05, .60, .60, .84])[:, None]
+        x *= np.interp(f, [0, S['alone'] - 14, S['alone'] + 14, S['lineup'] - 14, S['lineup'] + 6, cut.TOTAL + 999], [1, 1, .52, .52, 1, 1])[:, None]      # he sits alone: the room gets small, then the party is big
     # limiter: looks 4 ms ahead, lets go in 90 ms
     x *= 1.25
     pk = np.abs(x).max(1)
     w = int(.004 * SR)
     from scipy.ndimage import maximum_filter1d
-    g = np.minimum(1, .89 / (maximum_filter1d(pk, 2 * w + 1) + 1e-9))
+    g = np.minimum(1, .78 / (maximum_filter1d(pk, 2 * w + 1) + 1e-9))
     a = np.exp(-1 / (.09 * SR))
     y, v = np.empty(N), 1.0
     for i in range(0, N, 16):                                         # control rate 3 kHz
@@ -390,9 +391,9 @@ def main(dst):
         v = t if t < v else 1 - (1 - v) * a ** 16 if t > 1 - (1 - v) * a ** 16 else t
         y[i:i + 16] = v
     y = np.convolve(y, np.hanning(w) / np.hanning(w).sum(), 'same')
-    sf.write(dst, np.clip(x * y[:, None], -.97, .97), SR, subtype='PCM_24')
+    sf.write(dst, np.clip(x * y[:, None], -.80, .80), SR, subtype='PCM_24')
     print('levels', lev, 'limiter at most', round(20 * np.log10(y[w:-w].min()), 1), 'dB')
-    m = (np.clip(x * y[:, None], -.97, .97) ** 2).mean(1)
+    m = (np.clip(x * y[:, None], -.80, .80) ** 2).mean(1)
     print('limiter deeper than 4 dB for', round(float((y < .63).mean() * N / SR), 1), 's, than 7 dB for', round(float((y[w:-w] < .447).mean() * N / SR), 1), 's')
     print('by second', ' '.join(f'{10 * np.log10(m[i * SR:(i + 1) * SR].mean() + 1e-9):.0f}' for i in range(N // SR)))
 

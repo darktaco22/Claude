@@ -363,7 +363,7 @@ def home2():
     a.play(44, Mo.clip('Walk_Loop', .9, loop=True), 4)
     a.play(R0 + 1, a.gait('Sprint_Loop'), 5)
     a.play(J0 - 1, lambda f, s: Mo.sample('Sprint_Loop', .21 + .05 * (f - s) / 14, True), 3)
-    a.air = lambda f: (Mo.arc(J0, J1 + 2, .55)(f) - (gate_floor(0, Y(f)) if f > J0 else 0) + .20 * Mo.ease((f - J0) / 9))
+    a.air = lambda f: (Mo.arc(J0, J1 + 4, .80)(f) - (gate_floor(0, Y(f)) if f > J0 else 0) + .62 * Mo.ease((f - J0) / 10))
     a.feet = lambda f: 0.0 if f > J0 else 1.0
     a.dip = lambda f: .18 * max(0, 1 - abs(f - J0 + 2) / 3) + .14 * max(0, 1 - abs(f - R0) / 4)
     wv = lambda f: math.sin(f * .62)
@@ -386,11 +386,15 @@ def home2():
         c.bake()
         print(c.report('home2 ' + nm), flush=True)
     Cu = Wd.Burst(120, RAIN, seed=8, size=(.03, .16), grav=.4, up=1, floor=0)
+    Sp = Wd.Burst(110, RAIN, seed=21, size=(.04, .17), grav=.5, up=.6, floor=0)      # the gate splashes when he goes through it
+
+    GO = next(f for f in range(J0, N) if Y(f) > YD + .25)           # he is through
+    print('THROUGH', GO, flush=True)
 
     def draw(f):
         D.go(f, [1] * 9, top=1, open_=smooth((f - 2) / 16) * (1 + .10 * math.exp(-max(0, f - J1) / 4) * (f >= J1 - 1)))
         a.show(f, 'smile_o' if f < 24 else 'happy' if f < R0 else 'shout')
-        hide_ = Y(f) > YD + .55
+        hide_ = f >= GO
         for o in bpy.data.objects:
             if hide_ and o.type == 'MESH' and (o == P.t.o or o.data == P.t.o.data):
                 o.hide_render = True
@@ -399,6 +403,8 @@ def home2():
         sling(Ba, P)
         perch(C, a, f, 0, .08 * abs(math.sin(f * .6)))
         Cu.go((0, YD - 4, 4.5), f % 56, v=7, drag=1.2)
-        e = smooth(f / 111)
-        return dict(cam=((.62 - .6 * e, X0 - 3.9 + 1.5 * e, 1.05 + .25 * e), (0, YD - .8 * (1 - e), 1.55 + .45 * e), 21, 4 - 5 * e), look=dict(white=smooth((f - 101) / 10)), focus=4)
+        Sp.go((0, YD - .15, 1.75), f - GO, v=5.5, drag=1.6)
+        e, u = smooth(f / J0), max(0.0, (f - J0 - 3) / (N - J0 - 3))
+        rush = u * u * (1.6 - .6 * u)                               # the camera jumps after him
+        return dict(cam=((.62 - .56 * e - .06 * rush, X0 - 3.9 + 1.3 * e + 3.3 * rush, 1.05 - .15 * e + .95 * rush), (0, YD - .8 * (1 - e) + .8 * rush, 1.55 - .25 * e + .62 * smooth((f - J0 + 4) / 16)), 21 - 2 * rush, 4 - 4 * e + 7 * rush), look=dict(white=smooth((f - 104) / 7)), focus=4)
     return draw, O

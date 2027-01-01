@@ -327,9 +327,11 @@ crowdroar(2.0, .13, A_('relay', 70))
 for i in range(14):
     put(thud(.16, 120, .8, .8), A_('relay', 76 + 2.0 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7))
 portal(A_('home2', 8), .26), crowdroar(3.4, .08, A_('home2', 10)), chirp(A_('home2', 30), .08, .1, 1150)
-for f in (46, 50, 56, 60, 63, 67, 71, 75, 80, 83):
-    step((A_('home2', f), .12 if f > 58 else .07, 0))
-put(whoosh(.5, 400, 3200, .5, .6), A_('home2', 84), .22), portal(A_('home2', 99), .24, True), put(whoosh(1.0, 300, 6500, .85, .8), A_('home2', 92), .34)
+for f in (46, 50, 56, 63, 72, 80, 84):
+    step((A_('home2', f), .14 if f > 58 else .07, 0))
+put(whoosh(.5, 400, 3200, .5, .6), A_('home2', 84), .22), portal(A_('home2', 94), .24, True), put(whoosh(.9, 300, 6500, .85, .8), A_('home2', 90), .34), put(verb(boom(1.5, 48, 1.3), 1.6, .4), A_('home2', 94), .46)      # through: the gate splashes
+for i in range(26):
+    put(ping(rng.choice([1046, 1318, 1568, 2093, 2637]), .22, 2.76, 1.1), A_('home2', 94) + rng.gamma(2, 3), .05, rng.uniform(-.8, .8))
 # ---------------------------------------------------------------- the page turns of edit.py: three panels slap down
 import edit
 for s in edit.WIPE:
