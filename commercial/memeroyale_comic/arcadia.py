@@ -236,15 +236,18 @@ def arc2():
         e = f / 66
         b = f - FC
         k = 0 if b < 0 else (.20, .30, .34, .33, .29, .22, .14, .06)[b] if b < 8 else 0
-        h, h0 = a.joint('Spine1', f), a.joint('Spine1', f - 1)
+        h = a.joint('Spine1', f)
+        W_ = [(math.exp(-(i / 4.5) ** 2), a.joint('Spine1', f + i)) for i in range(-11, 12)]
+        m = sum((w * q for w, q in W_), Vector()) / sum(w for w, q in W_)      # the camera follows with a soft hand: his jump and his swing stay visible
+        fist = a.hand('Left', f)
         air = OFF + 1 < t < CT
         sh = Vector((0, 0, .07 * math.exp(-b / 3.5) * math.cos(b * 2.2))) if b >= 0 else Vector()
         g = smooth((t - 4) / 20)
         d = 3.5 + .9 * smooth((f - 10) / 26) + 1.0 * smooth((b - 3) / 20)
-        cam = Vector((h.x + .7 - 1.0 * e, Y - d, Z0 + .75 + .35 * g)) + sh
-        return dict(cam=(cam, (h.x + .55 * (1 - e), Y, h.z + .30 + .55 * g + .30 * smooth((b - 3) / 18)), 23, 5 - 7 * e),
-                    look=dict(style=dict(kind='pop', k=k, aim=tuple(hit)) if k > 0 else None,
-                              marks=[(tuple(hit), dict(r=.42, age=b, col='ffe14a'))] if 0 <= b < 5 else [],
+        cam = Vector((m.x + .7 - 1.0 * e, Y - d, Z0 + .75 + .35 * g)) + sh
+        return dict(cam=(cam, (m.x + .55 * (1 - e), Y, m.z + .30 + .55 * g + .42 * smooth((b - 3) / 18)), 23, 5 - 7 * e),
+                    look=dict(style=dict(kind='pop', k=k, aim=tuple(fist)) if k > 0 else None,
+                              marks=[(tuple(fist), dict(r=.42, age=b, col='ffe14a'))] if 0 <= b < 5 else [],
                               echo=dict(way=(tuple(h), tuple(a.joint('Spine1', f - (2 if f < 14 else 3)))), k=.62 * smooth((t - OFF - 1) / 3) * (1 - smooth((t - 18) / 6))) if air and t < 24 else None,
                               ), focus=4)
     return draw, keep(H)

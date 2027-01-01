@@ -733,4 +733,5 @@ The user rejected a whole finished film for its animation. Every still had been 
 - **A style change needs a visible cause and opens at it.** Paint running out of a footprint reads at once; a full-screen flip reads as a glitch.
 - Smooth on ones when the camera moves on ones: characters on twos under a gliding camera judder.
 - A sky made of flat cards shows its edges as soon as a camera turns: use one closed ring.
-
+- A burst that belongs to a hand follows the hand for its whole life; fixed in the air it is left behind after three frames.
+- The camera follows a smoothed track of the hero (Gaussian over about 9 frames), never his raw hips: following them raw snaps the horizon at every take-off and hides the swing.
