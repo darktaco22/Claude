@@ -23,10 +23,36 @@ def cam(f):
     return np.array(j['m']), j['lens'] / 36 * W, j['focus']
 
 
-def depth(f):
-    F = OpenEXR.File(f'{deep}/{f:04d}.exr', separate_channels=True)
-    C = {n: c.pixels for p in F.parts for n, c in p.channels.items()}
-    return np.minimum(next(v for k, v in C.items() if k.endswith('Depth.Z')).astype(np.float32), 60)
+def depth(f, pretend=False):
+    p = f'{deep}/{f:04d}.exr'
+    if not pretend and os.path.exists(p):
+        F = OpenEXR.File(p, separate_channels=True)
+        C = {n: c.pixels for q in F.parts for n, c in q.channels.items()}
+        return np.minimum(next(v for k, v in C.items() if k.endswith('Depth.Z')).astype(np.float32), 60)
+    return between(f)
+
+
+def between(f):
+    """Distance picture of a frame that was not rendered: looked up in its neighbours along every ray (the room stands still, the camera crawls)."""
+    have = [int(os.path.basename(q)[:4]) for q in glob.glob(deep + '/????.exr')]
+    have = [q for q in have if q != f]
+    M, k, _ = cam(f)
+    ray = np.stack([(X + .5 - W / 2) / k, -(Y + .5 - H / 2) / k, -np.ones_like(X)], -1) @ M[:3, :3].T
+    L = []
+    for q in (max([h for h in have if h < f] or [min(have)]), min([h for h in have if h > f] or [max(have)])):
+        zq = depth(q)
+        Mq, kq, _ = cam(q)
+        for z in (zq.copy(), cv2.erode(zq, np.ones((9, 9)))):                 # two starts: from the surface behind and from the one in front
+            for _ in range(7):
+                x, y, zz = project(Mq, kq, ray * z[..., None] + M[:3, 3])
+                d = cv2.remap(zq, x.astype(np.float32), y.astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+                z = (z * np.clip(d / np.maximum(zz, .05), .25, 4)).astype(np.float32)
+            e = np.abs(d / np.maximum(zz, .05) - 1) + 1e3 * ((x < 0) | (y < 0) | (x > W - 1) | (y > H - 1)) * .001
+            L.append((z, e))
+    Z, E = np.stack([z for z, e in L]), np.stack([e for z, e in L])
+    good = E < .01
+    z = np.where(good, Z, 1e6).min(0)                                          # of the surfaces that agree, the nearest
+    return np.where(good.any(0), z, np.take_along_axis(Z, E.argmin(0)[None], 0)[0]).astype(np.float32)
 
 
 def project(M, k, P):

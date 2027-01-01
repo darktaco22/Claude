@@ -1,0 +1,35 @@
+# Handoff: INTO IMAGINE (Meme Royale x Imagine, "living comic" film, 1920 x 804, 24 fps)
+
+Read `BRIEF.md` first: the user's script word for word, their notes and what is locked (photoreal room; painted ink-and-dots look for
+everything inside the computer; every game goes through the same pipeline so all look like "one code", the Imagine universe).
+Characters are memes, never "cartoons". The user writes the flash warning.
+
+## Shots and cut
+`cut.py` holds the cut, on the bars of the user's song (130.06 BPM): room 217 f, dive 84, ride, [battle], land, reveal, walk, flyby, store.
+**battle is not in the first proof**: memes fight in the castle arena of the loading screen, the net opens in the sky and sucks Pepe up
+in cubes. It goes between ride and land. Blows must pass `../memetrix3/review.py` first (reuse the reviewed Episode 1 duels).
+
+| part | files | how |
+|---|---|---|
+| room | `room.py`, `roomwarp.py`, `roomfx.py` | Cycles key pictures every 12-24 frames + a depth picture every 4th frame; roomwarp re-projects them onto all 217 frames, puts the sharp game screen on the monitor, blurs by depth, film finish |
+| dive | `dive.py` | 2D: screen picture -> LCD lamps -> a gap between green and blue opens on the ride (frames 60-83 show ride 0-23) |
+| drawn shots | `film.py` (`@shot`), `mall.py`, `guests.py`, `gink.py`, `ink.py`, `develop.py`, `looks.py`, `post.py`, `paint.py` | Blender writes light in R/G/B + ids + depth (EXR) and Line Art strokes (JSON); `paint.py` paints, inks and dots them |
+| sound | `soundtrack.py` | song stems (bridge small from the desk speaker, last chorus at the drop, hats taken out) + synthesised effects |
+| film | `assemble.sh OUT.mp4` | frames by the cut + sound |
+
+## Render (everything big in /dev/shm, which a restart empties)
+    python3 mallart.py                                     # signs, windows, code (TEX=/dev/shm/gp/tex)
+    queue.sh /dev/shm/full land reveal walk flyby store    # run again to fill gaps; exit 3 = run again
+    room.py -- /dev/shm/roomd 0 1 depth ; room.py -- /dev/shm/room 0 1 12 80 32 0,12,24,...
+    roomwarp.py /dev/shm/room /dev/shm/roomd /dev/shm/roomf i n ; dive.py /dev/shm/dive /dev/shm/ride i/n
+Memory: a mall Blender is 2.5 GB, the room 4-5 GB. One room process at a time beside a pair of mall ones, or the kernel kills them.
+Draft of a shot: `shot.sh SHOT OUT 1 1 503 0,40,80` (about 5 s a frame).
+
+## Downloads (not in git)
+Poly Haven props (CC0) in /dev/shm/ph, game covers and models from imaginestudio.fun and its games in /dev/shm/img and /dev/shm/cast
+(`guests.py` lists the paths; packed GLBs are opened with `web/unpack.mjs`).
+
+## Good to know
+- `film.clear()` prints `CROWD Error` when two people come closer than their widths at any time of the shot. Keep it silent.
+- `Guest.gait()` measures how fast a clip walks, so feet do not slide.
+- Meshes are hidden while bones are set and the pen (Line Art) only runs inside `strokes()`: posing with it on crashes Blender.

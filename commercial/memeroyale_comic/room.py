@@ -465,7 +465,7 @@ def cam_at(f):
 def main():
     av = sys.argv[sys.argv.index('--') + 1:]
     deep = av[3] == 'depth'
-    out, part, parts, step = av[0], int(av[1]), int(av[2]), 1 if deep else int(av[3])
+    out, part, parts, step = av[0], int(av[1]), int(av[2]), 4 if deep else int(av[3])          # roomwarp.between() works out the depths in between
     pc, spp = int(av[4]) if len(av) > 4 else 100, int(av[5]) if len(av) > 5 else 64
     only = [int(x) for x in av[6].split(',')] if len(av) > 6 else None
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -500,7 +500,12 @@ def main():
         for o in bpy.data.objects:
             if o.type == 'LIGHT':
                 o.hide_render = True
-    F = only or list(range(0, N, step))[part::parts]
+    if deep:                                                     # where the camera is, for every frame
+        for f in range(N):
+            loc, look, lens, roll = cam_at(f)
+            m = (look - loc).to_track_quat('-Z', 'Y').to_matrix() @ Matrix.Rotation(math.radians(roll), 3, 'Z')
+            json.dump(dict(m=[list(r) for r in Matrix.Translation(loc) @ m.to_4x4()], lens=lens, focus=(SCR - loc).length), open(f'{out}/{f:04d}.json', 'w'))
+    F = only or sorted(set(range(0, N, step)) | {N - 1})[part::parts]
     for f in F:
         p = f'{out}/{f:04d}.' + ('exr' if deep else 'png')
         if os.path.exists(p):

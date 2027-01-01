@@ -691,3 +691,15 @@ The user turned down a full episode for sound and animation. What measuring agai
 - **Nothing changes in a cut that the viewer did not see or guess**: a hat that comes off must be put back on in the picture; whoever was in the room stays in the next wide shot or walks out.
 - **A name imported inside one branch of a function is local to the whole function** (`from look import joint` under `if` broke every other prop): import at the top.
 - **Know where every room's floor begins and check every pair of feet against it** (`memeroyale_paper/brayden/ground.py FLOOR`): feet above the line where wall meets floor float, however right the furniture is. Size by distance comes from one horizon per room: k = k0 * (h - y) / (h - y0) (playground: h 2.05, k0 .80 at y0 -1.80). Nobody is exempt from the check because he stands behind something. Counters and shelves reach the floor too.
+
+## Lessons from "Into Imagine" (painted comic look, photoreal push-in)
+- **Static photoreal set, moving camera**: render a clean key picture every 12-24 frames and a one-sample depth picture every 4th frame, then re-project
+  (`memeroyale_comic/roomwarp.py`). Nine keys replace 217 frames. Depths in between are looked up along the rays of the neighbours (1 % of pixels off).
+- **A lit screen in a dark room**: two strengths, one for the room's light and a far lower one for the lens (Light Path, Is Camera Ray), or it burns out. Put the real picture in afterwards by homography.
+- **Painter's input in one sample**: three suns in pure red, green and blue (key, rim, fill) + flat colour, smoothed normals, ids and depth as AOVs. The look is then decided in 2D, without rendering again.
+- **Line Art as data**: read the evaluated Grease Pencil strokes, project them, draw them yourself. Keep the modifier off except while reading: it re-runs on every bone you set and can crash Blender.
+- Joining thousands of strokes must use a grid of end points (the plain way took minutes), and only strokes that touch a figure deserve the slow brush.
+- **One motion library on any rig** with the same bone names: copy each bone's world turn against the T-pose. Measure the clip's walking speed at the standing foot.
+- Web games pack models with meshopt and KTX2: `memeroyale_comic/web/unpack.mjs` opens them.
+- Memory, not CPU, kills parallel Blenders here (`dmesg | grep -i killed`): add up their peaks before starting one more. Cap scanned textures (`texture_limit_render`).
+- Persistent data on for a camera-only move, off when a long run keeps growing.
