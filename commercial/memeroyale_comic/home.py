@@ -1,4 +1,4 @@
-"""The last shot: out of the glass again, backwards through the dark room. He stands in the middle of his own game's menu. Then the title; then something pink wakes up in the picture.
+"""The last shot: out of the glass again, backwards through the dark room. He stands in the middle of his own game's menu. Then the title.
 home.py OUT i n [frames]   (reads the room keys and depths, /dev/shm/full/homepic with its mattes)"""
 import os
 import sys
@@ -27,7 +27,7 @@ def screen(f):
     im, m = cv2.imread(f'{HP}/{q:04d}.jpg').astype(np.float32) / 255, cv2.imread(f'{HP}/{q:04d}.m.png', 0).astype(np.float32) / 255
     x0, x1 = 480, 1440
     im, m = im[:, x0:x1], m[:, x0:x1]
-    k = .98
+    k = 1.225                                                        # he is filmed at 40 mm so that his feet are in the picture
     y = 1246 - 340 * max(0, 1 - ss(f / 10)) + (0 if f < 10 else 10 * np.sin(min(1, (f - 10) / 6) * np.pi))
     T = np.float32([[k, 0, 1280 - 480 * k], [0, k, y - FOOT * k]])
     o = BG.copy()
@@ -40,16 +40,6 @@ def screen(f):
     a = a[..., None]
     o = o * (1 - edge) + edge
     o = o * (1 - a) + c * a
-    g = f - 150
-    if g >= 0:                                                       # it is not quite gone: rows slip, pink and cyan squares, more every second drawing
-        r = np.random.default_rng(900 + g // 2)
-        for _ in range(3 + g // 2):
-            y0, h = r.integers(0, 1340), r.integers(20, 110)
-            o[y0:y0 + h] = np.roll(o[y0:y0 + h], int(r.integers(-160, 160)), 1)
-        for _ in range(3 + g):
-            s = int(r.integers(50, 230))
-            x, y0 = int(r.integers(0, 2560 - s)), int(r.integers(0, 1440 - s))
-            o[y0:y0 + s, x:x + s] = ((.55, .18, 1), (1, .88, .22), (.12, .05, .08))[r.integers(0, 3)]
     return o
 
 

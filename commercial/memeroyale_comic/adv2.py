@@ -699,7 +699,7 @@ def dash(name, n, kind, nl, cols, chick_, baton_):
         V = .17
         D0, D1 = Wd.Portal(R=1.7, col=cols[0], seed=3), Wd.Portal(R=2.0, col=cols[1], seed=5)
         L = crowd([dict(uid=AR + 'merchant', h=1.6, clip='walk', at=(-3.0, Y0 + 9, 0), to=180, go=1), dict(uid=AR + 'bunny', h=1.2, clip='idle', at=(3.2, Y0 + 5.5, 0), to=200), dict(uid='samurai', h=1.95, clip='ualWalk_Loop', at=(3.1, Y0 + 13, 0), to=180, go=1)])
-        G.lights((215, 42) if kind != 'front' else (150, 42), (20, 30), (110, 8))
+        G.lights((215, 42) if kind != 'front' else (24, 14), (20, 30), (110, 8))
         J = n - 12
 
         def draw(f):
@@ -723,7 +723,10 @@ def dash(name, n, kind, nl, cols, chick_, baton_):
             elif kind == 'over':                                   # from above, turning
                 cam = (Vector((1.2 - 2.0 * e, yf - 2.2 + .5 * e, 5.6 - 2.2 * e)) + shake(f, .012), (0, yf + 1.3, .9), 21, -16 + 30 * e)
             else:                                                  # low in front of him
-                cam = (Vector((.9 - 1.6 * e, yf + 3.5 - .4 * e, .5)) + shake(f, .014), (0, yf, 1.45), 20, 8 - 14 * e)
+                yc = yf + 3.5 - .4 * e                              # never through the way out: it brakes before it and he leaps over the lens
+                lim = Y0 + V * 1.25 * n - 1.0
+                yc = min(yc, lim - .6 * math.exp(-max(0, yc - lim + .6) / .6)) if yc > lim - .6 else yc
+                cam = (Vector((.9 - 1.6 * e, yc, .5)) + shake(f, .014), (0, min(yf, yc - 1.5), 1.45 + .5 * hop_), 20, 8 - 14 * e)
             w = .05 if kind != 'front' else .0
             return dict(cam=cam, look=dict(held=1, zoom=.012, echo=dict(v=(-.055, .012) if kind == 'side' else (0, .05), k=.85), chroma=.002, white=.8 * smooth((f - n + 5) / 4)), focus=4)
         return draw, O

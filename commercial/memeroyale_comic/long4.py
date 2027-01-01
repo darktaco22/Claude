@@ -502,17 +502,18 @@ def bye():
 
 @shot(160, 'mall')
 def homepic():
-    """Him alone, for the monitor at the end: back in his own game, the baton on his shoulder. He looks round, sees us, salutes. Only his cut-out is used (home.py)."""
-    P, Ba = Pepe('smile'), Baton()
+    """Him alone, for the monitor at the end: back in his own game, the baton on his shoulder. He looks round, sees us, waves. Only his cut-out is used (home.py)."""
+    P, Ba, C = Pepe('smile'), Baton(), Chick(.30)
     G.lights((205, 40), (30, 34), (110, 12))
 
     def draw(f):
         q = f // 2 * 2
         b = math.sin(2 * math.pi * f / 44.29)
         w = smooth((q - 34) / 8) * (1 - smooth((q - 66) / 8))                          # the baton goes up once
-        u = smooth((q - 92) / 6) * (1 - smooth((q - 128) / 8))                         # and a hand to the hat
+        u = smooth((q - 92) / 6) * (1 - smooth((q - 128) / 8))                         # and he waves at us, beside his face, never over it
         side = smooth((q - 4) / 6) - 2 * smooth((q - 16) / 6) + smooth((q - 28) / 6)
-        P.act(dict(clip=('ready', 6), aims=B.arm(B.RA, (-.50, -.25, -.55 + 1.25 * w), (-.10 - .1 * w, -.55 * (1 - w), .72 + .2 * w)) + B.arm(B.LA, (.55, -.20 - .2 * u, -.70 + .85 * u), (.18 - .75 * u, -.45, -.45 + 1.0 * u)) + poses.WIDE, hips=(.03 * b, 0, -.02 - .02 * abs(b)), turn={'Spine': (0, 3 * b, 0), 'Head': (-4, 4 * b, 26 * side)}), (0, 0, 0), 180, face='smile' if q < 34 or q > 72 else 'shout')
+        P.act(dict(clip=('ready', 6), aims=B.arm(B.RA, (-.50, -.25, -.55 + 1.25 * w), (-.10 - .1 * w, -.55 * (1 - w), .72 + .2 * w)) + B.arm(B.LA, (.55, -.20 - .2 * u, -.70 + .85 * u), (.18 + (.22 + .22 * math.sin(q * .55)) * u, -.45 + .2 * u, -.45 + 1.4 * u)) + poses.WIDE, hips=(.03 * b, 0, -.02 - .02 * abs(b)), turn={'Spine': (0, 3 * b, 0), 'Head': (-4, 4 * b, 26 * side)}), (0, 0, 0), 180, face='smile_o' if q < 28 else 'shout' if q < 72 else 'happy')
         Ba.hold(P, (-.35 * (1 - w) - .1, .45 * (1 - w), .8))
-        return dict(cam=((0, -6.2, 1.15), (0, 0, .98), 50, 0), matte=True, look=dict(), focus=0)
+        C.ride(P, f, 0, .05 * abs(math.sin(f * .3)) * (w + u))
+        return dict(cam=((0, -6.2, 1.15), (0, 0, .98), 40, 0), matte=True, look=dict(), focus=0)
     return draw, []
