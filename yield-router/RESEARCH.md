@@ -8544,3 +8544,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 28 closed trades since 12-01: -$0.40 booked, +$14.49 replayed on hourly closes without funding. The same rule started at random hours in the same names: +$1.05 on average, middle half -$19 to +$21; chance to do as well as the news 32%.
 - Hedged with the Nasdaq (coins with Bitcoin) over the same hours: -$0.81 a trade, t -0.9, 44% won; with the S&P 500 -$1.05. Bad headlines mostly come after the fall.
 - Mark was 30%: book closed to new trades, open shorts run out.
+
+## 01-01 coin trend and slow market trend together for the idle cash? 18:05 (18:05 written; question 125, by me): no, coin trend alone stays
+- Plan before the two were put together (research/twotrends). Coin trend as in question 114, market trend exactly as the lab book but on 9 of its 13 markets (ProShares fund values: S&P 500, Nasdaq, Japan, gold, silver, oil, euro, yen, bonds), costs in, longs pay 4% a year. One mix: 0.7 of each.
+- 2018-21: coin trend 1.64 per risk, +$0.97 a day per $1,000; market trend 0.07, +$0.04; mix 1.20, +$0.71. 2022-26: 0.44 / +$0.25, 0.33 / +$0.19, mix 0.55 / +$0.31 (ahead by $0.06 a day, t 0.3). Worst drop since 2018: coin trend 19%, market trend 41%, mix 27%.
+- Marks (0.15 better per risk in both halves, drop not deeper) missed. They do move apart (link -0.02), but the market rule earns too little to pay for its drops. No change; the planned 01-11 question 'half coin trend, half market trend' is answered with it.
+- Market trend by year, $ a day: 2018 -0.18, -0.16, +0.29, +0.21, 2022 +0.90, 2023 -0.65, +0.23, +0.55, 2026 -0.09. Plan for the lab book 'slow trend, whole markets' with about 0.2 per risk, not 0.35 to 0.5: its first good days ($1,017) say nothing. Missing here: Korea, copper, platinum, Brent.

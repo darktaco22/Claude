@@ -1,0 +1,9 @@
+QUESTION 125 (written 2027-01-01 18:04 UTC, before the two were put together): is the coin trend rule better when part of its risk goes to the slow trend on whole markets?
+Why now: the short-term account's idle cash follows the coin trend rule at 1x, the long-term account's cash at 1.5x. Review of 'half coin trend, half slow market trend' is planned for 01-11, but two weeks of paper can prove nothing; years can.
+Known already: each rule alone in these years (coin trend 2018-26 by year; slow market trend 0.50 to 0.61 per risk since 2015, seen by bot macro). Never looked at: both together outside the three- and five-part mixes of 2020-26, and 2018 to mid 2020.
+Coin trend: daily results of question 114 (30 most traded coins, dead ones in, costs and funding), 2018-01 to 2026-11.
+Market trend: rule exactly as labs/market_trend.py (signs of 65, 130, 261 weekdays, 1 / swing of 60 weekdays, 20% yearly swing, at most 4x, average of 20 answers), held from the next close. Prices: ProShares daily fund values, half the daily change of the 2x funds: S&P 500 SSO, Nasdaq QLD, Japan EZJ, gold UGL, silver AGQ, oil UCO, euro ULE, yen YCL, bonds UBT. Korea, copper, platinum and Brent are missing (9 of 13).
+Costs: 3 bp on what is traded, longs pay 4% a year, shorts get nothing.
+One mix only: 0.7 of each (the same swing as 1.0 coin trend if they are unrelated).
+Pass: in 2018-21 AND in 2022-26 return per risk at least 0.15 above coin trend alone; 2022-26 not fewer dollars a day; worst drop not deeper over the whole time; link between the two under 0.3.
+If it passes: idle cash of the short-term account at once 0.7 coin trend + 0.7 market trend; the long-term cash the same way at its 1.5x size (1.05 + 1.05) together with its review on 01-04.

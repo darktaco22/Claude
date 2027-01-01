@@ -3,6 +3,7 @@ change (65, 130, 261 weekdays), equal risk (60-weekday swing), book sized to a 2
 STATUS: did NOT pass the frozen test of bots/macro (the pick of the design years, 12 months only, made 0.29 return per risk in 2015-11 to 2026-03, 0.30 was needed). This rule, its
 neighbour, made 0.61 in 1991-2015 and 0.50 after, worst drop -50% and -42%; simply holding the same 13 markets made 0.61 after 2015. Paper test only, on its own
 $1,000 and as a small part of 'all in one, five parts' (combo_book.py), where it counts because it moves with none of the other sources.
+Checked 01-01 (RESEARCH question 125) on 9 of the markets, 2018 to 2026 with costs: only 0.21 return per risk, worst drop -41%. Plan with little.
 market_closes.json: closes before each perp was listed (funds, FRED, World Bank monthly averages for copper and platinum), scaled to the perp; later days come from the perp's own candles."""
 import json, math, os, statistics, time
 from labs import _trend as T

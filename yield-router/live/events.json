@@ -1,15 +1,25 @@
 {
- "t": 1798813394.145835,
+ "t": 1798825166.9483907,
  "events": [
   {
-   "topic": "Rose Parade",
-   "event": "Delayed Rose Parade broadcast, Saturday",
-   "date": "2027-01-02"
+   "topic": "Notre Dame vs Iowa",
+   "event": "CFP quarterfinal, Cotton Bowl in Arlington",
+   "date": "2027-01-01"
   },
   {
-   "topic": "Dada OTT release",
-   "event": "Balakrishna film Dada expected on streaming",
-   "date": "2027-01-14"
+   "topic": "Georgia vs BYU",
+   "event": "College Football Playoff quarterfinal game",
+   "date": "2027-01-01"
+  },
+  {
+   "topic": "Texas vs Wake Forest",
+   "event": "College Football Playoff quarterfinal game",
+   "date": "2027-01-01"
+  },
+  {
+   "topic": "Tesla deliveries",
+   "event": "Tesla deliveries report could set new high",
+   "date": "2027-01-04"
   }
  ]
 }
