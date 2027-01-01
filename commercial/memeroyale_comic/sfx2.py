@@ -340,6 +340,9 @@ for f in (38, 45, 51):                                             # the sword c
 for i in range(6):
     put(whoosh(.14, 900, 2200, .5, .5), A_('ember2', 50 + 2.6 * i), .09, -.1 * i)
 put(verb(metal(700, .9), 1.2, .4), A_('ember2', 66), .22, -.6), put(thud(.3, 120, 1, 1), A_('ember2', 66), .16, -.6), growl(1.5, 92, 120, .16, A_('ember2', 64)), put(verb(boom(1.0, 42, 1.0), 1.2, .3), A_('ember2', 48), .26)
+for f in (72, 88):                                                # it jumps for joy
+    put(verb(boom(1.7, 33, 1.7), 1.7, .4), A_('ember2', f), .62), put(crackle(.7, 100, 1500, 90), A_('ember2', f + 1), .15)
+put(whoosh(.4, 420, 1900, .55, .5), A_('ember2', 91), .18), put(verb(metal(1180, .9), 1.2, .5), A_('ember2', 102), .10, .3), crowdroar(1.0, .06, A_('ember2', 98))
 gift('ember2', 78, 104)
 # ---------------------------------------------------------------- home
 amb('door3', 544, lambda d: filt(noise(d), 180, 800, 1), .055)
