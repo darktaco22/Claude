@@ -405,7 +405,7 @@ def thanks():
     a.dip = lambda f: .12 * max(0, -pump(f)) + .10 * up_(f, 106, 111, 5, 2)
     a.sq = lambda f: 1 + .07 * max(0, pump(f)) - .05 * max(0, -pump(f))
     alive(a, 0, S1 + 10, 108)
-    a.reach += [dict(side='Right', at=hd, w=lambda f: up_(f, S0 - 7, S1, 8, 5)),
+    a.reach += [dict(side='Right', at=lambda f: hd(f) + Vector((.055, 0, 0)), w=lambda f: up_(f, S0 - 7, S1, 8, 5)),      # his hand is short and sits close to the wrist: 5 cm further, or they shake air
                 dict(side='Right', at=local(a, lambda f: -.36 + .07 * math.sin(f * 2.3), -.34, lambda f: .80 + .04 * math.sin(f * 2.3 + 1)), w=lambda f: up_(f, S1 + 1, S1 + 13, 4, 5))]      # ow: shaking it out
     pv = peace(a, 'Left', 88, 999, .62, None, .40)
     a.reach.append(dict(side='Right', at=local(a, -.52, -.12, 1.25), w=lambda f: Mo.ease((f - 110) / 6)))
@@ -418,7 +418,7 @@ def thanks():
     b.lock = lambda f: 1.0 if f < S1 + 6 or f > S1 + 24 else 0.0
     b.dip = lambda f: .05 * max(0, -pump(f)) + .03 * up_(f, S0 + 4, S1, 4, 6)
     b.mods.append(('Spine', lambda f: (9 * up_(f, S0 - 8, S1, 8, 7) - 7 * pump(f), 0, 0)))
-    b.reach.append(dict(side='Right', at=lambda f: hd(f) + Vector((.02, 0, .01)), w=lambda f: up_(f, S0 - 12, S1, 11, 6)))
+    b.reach.append(dict(side='Right', at=lambda f: hd(f) + Vector((-.03, 0, .01)), w=lambda f: up_(f, S0 - 12, S1, 11, 6)))
     b.look = dict(at=lambda f: a.world(f) @ Vector((0, 0, 1.0)), w=lambda f: .9 * (1 - Mo.ease((f - S1 - 8) / 10)))
     wave(b, 'Right', S1 + 24, 999, 2, .9), alive(b, 2, S1 + 24, k=.08)
     # the rest of them
@@ -465,7 +465,7 @@ def thanks():
     jg = actor('o/tr_jaguar', 1.05, 14)
     jp, jt = walkto(JAG, (1.45, YD - 4.35), -4, 74, -12)
     J = Own(jg, 'preset:quadruped:walk', 'preset:quadruped:walk', jp, jt)
-    K_ = Giant(actor('ae_Big_Demon', 6.0, 15), lambda f: GIANT, lambda f: 0, -99, stood=True, nods=[(20, 27, 26, 7), (98, 110, 46, 9)])
+    K_ = Giant(actor('ae_Big_Demon', 6.0, 15), lambda f: (GIANT[0] - .45, GIANT[1]), lambda f: 0, -99, stood=True, nods=[(20, 27, 26, 7), (98, 110, 46, 9)])
     apart('thanks', [('jaguar', jp), ('boss', bp)] + [(nm, c.path) for nm, g, c in L if nm != 'boss'] + [('pepe', a.path)], N, .46)
     Cu = Wd.Burst(150, RAIN, seed=8, size=(.03, .15), grav=.35, up=.8, floor=0)
     St = Wd.Burst(30, RAIN, seed=6, size=(.015, .05), grav=.9, up=.6, floor=0)

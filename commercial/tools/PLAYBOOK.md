@@ -769,3 +769,5 @@ The user rejected a whole finished film for its animation. Every still had been 
 - A car that turns right round in a race reads as a mistake. Let it fishtail (under 25 degrees) and catch it.
 - A swing trail in the weapon's own colour reads as a bent weapon: nearly white, thin, short.
 - End poses with a raised weapon: out to its own side, never between face and lens.
+- Contact is judged in the picture, not by the reach numbers: two palms at the same point can still show a gap when a model's hand is short (Pepe's sits close to the wrist). Aim each hand 3 to 6 cm past the meeting point.
+- Look at what stands behind a chin or hat: a fork tip there became a beard. Move the far thing a little.
