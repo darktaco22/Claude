@@ -1,5 +1,5 @@
 {
- "t": 1798852481,
+ "t": 1798854340,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
@@ -20,45 +20,17 @@
   ],
   "Dip buying": [
    "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR",
-   "google news: Robert Kiyosaki Told Followers to Buy the Dip\u2014Then Dumped All His Crypto in 2026"
+   "google news: Robert Kiyosaki Told Followers to Buy the Dip\u2014Then Dumped All His Crypto in 2026",
+   "google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR"
   ],
   "Short squeeze / relief": [
-   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
-   "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?",
    "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery",
-   "google news: Bitcoin recovery hinges on Fed and realized-price"
+   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
+   "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798520351,
-   "mvrv": 0.997,
-   "btc": 49196.8,
-   "sol": 60.2054,
-   "fund_btc": 10.95,
-   "fund_sol": 6.17,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1
-   }
-  },
-  {
-   "t": 1798521275,
-   "mvrv": 0.997,
-   "btc": 49167.0,
-   "sol": 60.19,
-   "fund_btc": 10.95,
-   "fund_sol": 1.53,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {}
-  },
   {
    "t": 1798522236,
    "mvrv": null,
@@ -4764,6 +4736,39 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798853393,
+   "mvrv": 0.956,
+   "btc": 47115.0,
+   "sol": 58.058,
+   "fund_btc": -0.15,
+   "fund_sol": -10.19,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 3,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798854340,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 3,
+    "Short squeeze / relief": 3
    }
   }
  ]

@@ -394,3 +394,4 @@
 {"book": "chip pairs, calm bigger", "pair": "MU/DRAM", "side": 1, "opened": 1798686000, "hours": 46.0, "bp": -133.8}
 {"book": "asia pairs", "pair": "SKHX/SNDK", "side": -1, "opened": 1798743600, "hours": 30.0, "bp": -56.3}
 {"book": "asia pairs", "pair": "GIGADEV/MU", "side": -1, "opened": 1798840800, "hours": 3.0, "bp": 170.5}
+{"book": "auto pairs, random twin", "pair": "NVDA/MRVL", "side": 1, "opened": 1798844400, "hours": 2.5, "bp": 33.7}

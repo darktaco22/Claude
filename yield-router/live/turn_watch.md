@@ -1,4 +1,4 @@
-# Turnaround watch (updated 2027-01-02 01:14 UTC)
+# Turnaround watch (updated 2027-01-02 01:45 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
@@ -12,12 +12,12 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 1
   - google news: US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery
-- **Dip buying**: 2
+- **Dip buying**: 3
   - google news: ‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR
   - google news: Robert Kiyosaki Told Followers to Buy the Dip—Then Dumped All His Crypto in 2026
-- **Short squeeze / relief**: 4
+  - google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR
+- **Short squeeze / relief**: 3
+  - google news: US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery
   - google news: When Will Bitcoin Recover? Two Reports Point to the Same Month
   - google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?
-  - google news: US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery
-  - google news: Bitcoin recovery hinges on Fed and realized-price
 - **Bottom talk**: 0
