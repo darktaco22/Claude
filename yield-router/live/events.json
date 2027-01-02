@@ -1,15 +1,10 @@
 {
- "t": 1798837151.869732,
+ "t": 1798848932.6345332,
  "events": [
   {
-   "topic": "Rose Bowl",
-   "event": "Texas vs. Wake Forest CFP quarterfinal, rescheduled after flooding",
+   "topic": "Rose Bowl CFP",
+   "event": "Texas vs Wake Forest CFP quarterfinal (moved from Friday)",
    "date": "2027-01-02"
-  },
-  {
-   "topic": "Sugar Bowl CFP semifinal",
-   "event": "Utah vs. Notre Dame, first College Football Playoff semifinal",
-   "date": "2027-01-15"
   }
  ]
 }

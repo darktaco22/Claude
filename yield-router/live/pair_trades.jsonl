@@ -380,3 +380,17 @@
 {"book": "chip pairs", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
 {"book": "chip pairs, double size", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
 {"book": "chip pairs, calm bigger", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
+{"book": "auto pairs", "pair": "SMSN/MU", "side": -1, "opened": 1798839000, "hours": 3.0, "bp": 41.8}
+{"book": "auto pairs, no loners", "pair": "SMSN/MU", "side": -1, "opened": 1798839000, "hours": 3.0, "bp": 41.8}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/MU", "side": -1, "opened": 1798839000, "hours": 3.0, "bp": 41.8}
+{"book": "chip pairs", "pair": "SKHX/MU", "side": -1, "opened": 1798686000, "hours": 46.0, "bp": -117.1}
+{"book": "chip pairs", "pair": "SMSN/MU", "side": -1, "opened": 1798844400, "hours": 2.0, "bp": 34.8}
+{"book": "chip pairs", "pair": "MU/DRAM", "side": 1, "opened": 1798686000, "hours": 46.0, "bp": -133.8}
+{"book": "chip pairs, double size", "pair": "SKHX/MU", "side": -1, "opened": 1798686000, "hours": 46.0, "bp": -117.1}
+{"book": "chip pairs, double size", "pair": "SMSN/MU", "side": -1, "opened": 1798844400, "hours": 2.0, "bp": 34.8}
+{"book": "chip pairs, double size", "pair": "MU/DRAM", "side": 1, "opened": 1798686000, "hours": 46.0, "bp": -133.8}
+{"book": "chip pairs, calm bigger", "pair": "SKHX/MU", "side": -1, "opened": 1798686000, "hours": 46.0, "bp": -117.1}
+{"book": "chip pairs, calm bigger", "pair": "SMSN/MU", "side": -1, "opened": 1798844400, "hours": 2.0, "bp": 34.8}
+{"book": "chip pairs, calm bigger", "pair": "MU/DRAM", "side": 1, "opened": 1798686000, "hours": 46.0, "bp": -133.8}
+{"book": "asia pairs", "pair": "SKHX/SNDK", "side": -1, "opened": 1798743600, "hours": 30.0, "bp": -56.3}
+{"book": "asia pairs", "pair": "GIGADEV/MU", "side": -1, "opened": 1798840800, "hours": 3.0, "bp": 170.5}

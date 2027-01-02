@@ -1,44 +1,44 @@
 {
- "t": 1798848693,
+ "t": 1798851577,
  "market": {
   "BTC": {
-   "px": 47174.0,
-   "prev": 49426.0,
-   "funding": -2.03,
+   "px": 46825.0,
+   "prev": 49249.0,
+   "funding": -6.09,
    "support": 42489.0,
-   "vs_support": 0.1103,
+   "vs_support": 0.102,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1543.2,
-   "prev": 1602.4,
-   "funding": -6.74
+   "px": 1535.0,
+   "prev": 1593.7,
+   "funding": -8.12
   },
   "SOL": {
-   "px": 58.269,
-   "prev": 59.991,
-   "funding": -19.75,
+   "px": 57.505,
+   "prev": 59.89,
+   "funding": -17.97,
    "support": 52.214,
-   "vs_support": 0.116,
+   "vs_support": 0.1013,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49264,
   "realized_date": "2026-12-31",
-  "mvrv": 0.958
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.958 (BTC $47,174 vs realized $49,264)"
+   "MVRV 0.950 (BTC $46,825 vs realized $49,264)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
-   false,
-   "BTC funding -2.0%/yr"
+   true,
+   "BTC funding -6.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    true,
-   "SOL funding -19.8%/yr"
+   "SOL funding -18.0%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,17 +46,18 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $58.27 vs support $52.21 (+11.6%)"
+   "SOL $57.51 vs support $52.21 (+10.1%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,174.00 vs support $42,489.00 (+11.0%)"
+   "BTC $46,825.00 vs support $42,489.00 (+10.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
+   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery",
    "google news: The Casualties of 2026\u2019s Crypto Winter as Hundreds of Projects Go Dark"
   ],
   "Dip buying": [
@@ -64,52 +65,14 @@
    "google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR"
   ],
   "Short squeeze / relief": [
-   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month"
+   "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
+   "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?",
+   "google news: Bitcoin recovery hinges on Fed and realized-price",
+   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798516639,
-   "mvrv": 0.994,
-   "btc": 49129.0,
-   "sol": 60.199,
-   "fund_btc": 10.95,
-   "fund_sol": 2.61,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Short squeeze / relief": 1
-   }
-  },
-  {
-   "t": 1798517546,
-   "mvrv": 0.997,
-   "btc": 49198.0,
-   "sol": 60.17,
-   "fund_btc": 10.95,
-   "fund_sol": 9.69,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {}
-  },
-  {
-   "t": 1798518489,
-   "mvrv": 0.998,
-   "btc": 49220.0,
-   "sol": 60.175,
-   "fund_btc": 10.95,
-   "fund_sol": 10.58,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {}
-  },
   {
    "t": 1798519412,
    "mvrv": 0.997,
@@ -4786,6 +4749,63 @@
     "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798849601,
+   "mvrv": 0.944,
+   "btc": 46523.0,
+   "sol": 57.284,
+   "fund_btc": -6.77,
+   "fund_sol": -19.25,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798850609,
+   "mvrv": 0.946,
+   "btc": 46623.0,
+   "sol": 57.36,
+   "fund_btc": -8.09,
+   "fund_sol": -18.2,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798851577,
+   "mvrv": 0.95,
+   "btc": 46825.0,
+   "sol": 57.505,
+   "fund_btc": -6.09,
+   "fund_sol": -17.97,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "BTC funding capitulation (< -5%/yr)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
+   "news": {
+    "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
    }
   }
  ]
