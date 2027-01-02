@@ -424,3 +424,7 @@
 {"book": "auto pairs, random twin", "pair": "SKHX/MRVL", "side": 1, "opened": 1798849800, "hours": 8.5, "bp": 71.4}
 {"book": "asia pairs", "pair": "TSM/AVGO", "side": -1, "opened": 1798848000, "hours": 10.0, "bp": 22.3}
 {"book": "asia pairs", "pair": "TSM/SMH", "side": -1, "opened": 1798848000, "hours": 10.0, "bp": 13.9}
+{"book": "asia pairs", "pair": "KIOXIA/MU", "side": -1, "opened": 1798707600, "hours": 50.0, "bp": -332.1}
+{"book": "asia pairs", "pair": "KIOXIA/SNDK", "side": -1, "opened": 1798722000, "hours": 46.0, "bp": -272.0}
+{"book": "asia pairs", "pair": "TSM/ASML", "side": 1, "opened": 1798844400, "hours": 12.0, "bp": 33.9}
+{"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": -1, "opened": 1798869600, "hours": 5.0, "bp": 51.0}
