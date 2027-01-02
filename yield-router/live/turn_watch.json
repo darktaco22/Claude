@@ -1,44 +1,44 @@
 {
- "t": 1798905852,
+ "t": 1798907830,
  "market": {
   "BTC": {
-   "px": 46968.0,
-   "prev": 49082.0,
-   "funding": 7.22,
+   "px": 46708.0,
+   "prev": 49022.0,
+   "funding": 9.13,
    "support": 42489.0,
-   "vs_support": 0.1054,
+   "vs_support": 0.0993,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1500.2,
-   "prev": 1616.4,
-   "funding": -4.23
+   "px": 1488.62,
+   "prev": 1611.4,
+   "funding": -12.21
   },
   "SOL": {
-   "px": 57.163,
-   "prev": 60.551,
-   "funding": 9.73,
+   "px": 56.609,
+   "prev": 60.568,
+   "funding": 3.63,
    "support": 52.214,
-   "vs_support": 0.0948,
+   "vs_support": 0.0842,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49248,
   "realized_date": "2027-01-01",
-  "mvrv": 0.954
+  "mvrv": 0.948
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.954 (BTC $46,968 vs realized $49,248)"
+   "MVRV 0.948 (BTC $46,708 vs realized $49,248)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +7.2%/yr"
+   "BTC funding +9.1%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding +9.7%/yr"
+   "SOL funding +3.6%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.16 vs support $52.21 (+9.5%)"
+   "SOL $56.61 vs support $52.21 (+8.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,968.00 vs support $42,489.00 (+10.5%)"
+   "BTC $46,708.00 vs support $42,489.00 (+9.9%)"
   ]
  },
  "news": {
@@ -65,44 +65,11 @@
    "google news: 5 Crypto and AI Data Center Stocks Fell 45%+ in 2026. Which Could Rebound in 2027?",
    "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery",
    "google news: Negative Funding Increases the Likelihood of a Bitcoin Short Squeeze",
-   "google news: Bitcoin Price Rebound Faces Headwinds as Risks Persist: Will it Crash Below $40k?",
-   "google news: Bitcoin Rebounds Above $47,000 After Falling to $46,346"
+   "google news: Bitcoin Price Rebound Faces Headwinds as Risks Persist: Will it Crash Below $40k?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798573275,
-   "mvrv": 0.969,
-   "btc": 47777.0,
-   "sol": 58.7392,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798574210,
-   "mvrv": 0.97,
-   "btc": 47837.0,
-   "sol": 58.9821,
-   "fund_btc": 10.95,
-   "fund_sol": 10.95,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Dip buying": 1,
-    "Short squeeze / relief": 5
-   }
-  },
   {
    "t": 1798575192,
    "mvrv": 0.971,
@@ -4826,6 +4793,38 @@
    "news": {
     "Capitulation": 1,
     "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798906851,
+   "mvrv": 0.95,
+   "btc": 46793.0,
+   "sol": 56.868,
+   "fund_btc": 8.33,
+   "fund_sol": 6.87,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 6
+   }
+  },
+  {
+   "t": 1798907830,
+   "mvrv": 0.948,
+   "btc": 46708.0,
+   "sol": 56.609,
+   "fund_btc": 9.13,
+   "fund_sol": 3.63,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Capitulation": 1,
+    "Short squeeze / relief": 5
    }
   }
  ]
