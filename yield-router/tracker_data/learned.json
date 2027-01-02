@@ -2,75 +2,83 @@
  "source_weights": {
   "bluesky": 2.0,
   "entertainment news": 0.5,
-  "google news": 1.53,
+  "google news": 1.486,
   "wikipedia": 0.5,
   "wikipedia spike": 0.5,
-  "x trends": 0.753,
-  "apewisdom": 1.408,
-  "coingecko": 1.611,
+  "x trends": 0.699,
+  "apewisdom": 1.269,
+  "coingecko": 1.538,
   "hacker news": 2.0,
-  "telegram": 1.614,
-  "google trends": 0.908,
-  "polymarket": 0.768,
-  "4chan /biz/": 1.139,
+  "telegram": 1.68,
+  "google trends": 0.868,
+  "polymarket": 0.751,
+  "4chan /biz/": 1.162,
   "news": 2.0,
   "gaming news": 0.5,
-  "mastodon": 1.129,
-  "coinmarketcap search": 1.8,
-  "stocktwits": 1.997,
+  "mastodon": 1.173,
+  "coinmarketcap search": 1.66,
+  "stocktwits": 1.848,
   "lemmy": 2.0,
-  "youtube trending": 0.61,
+  "youtube trending": 0.683,
   "scheduled event": 2.0,
   "tiktok": 1.798,
-  "spotify": 1.256,
-  "yahoo trending": 1.739,
+  "spotify": 1.262,
+  "yahoo trending": 1.635,
   "know your meme": 2.0,
-  "runner words": 0.718,
+  "runner words": 0.648,
   "urban dictionary": 2.0,
   "stock jump": 2.0
  },
  "runner_words": {
-  "tapp": {
-   "n": 2,
-   "added": 1798821108
-  },
   "inferon": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "infr": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "project": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "client": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "pct": {
    "n": 2,
-   "added": 1798821108
-  },
-  "chiune": {
-   "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "chim": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
+  },
+  "chiune": {
+   "n": 2,
+   "added": 1798894319
   },
   "self": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "rush": {
    "n": 2,
-   "added": 1798821108
+   "added": 1798894319
   },
   "catoshi": {
+   "n": 2,
+   "added": 1798894319
+  },
+  "gang": {
+   "n": 2,
+   "added": 1798894319
+  },
+  "syndicate": {
+   "n": 2,
+   "added": 1798894319
+  },
+  "tapp": {
    "n": 2,
    "added": 1798821108
   },
@@ -157,13 +165,9 @@
   "sixm": {
    "n": 2,
    "added": 1798301054
-  },
-  "inutility": {
-   "n": 2,
-   "added": 1798224919
   }
  },
- "updated": 1798821108,
- "matched_30d": 62,
- "runners_30d": 223
+ "updated": 1798894319,
+ "matched_30d": 64,
+ "runners_30d": 235
 }
