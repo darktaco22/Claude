@@ -476,3 +476,7 @@
 {"book": "auto pairs", "pair": "SMSN/INTC", "side": 1, "opened": 1798864200, "hours": 11.5, "bp": 16.4}
 {"book": "auto pairs, no loners", "pair": "SMSN/INTC", "side": 1, "opened": 1798864200, "hours": 11.5, "bp": 16.4}
 {"book": "auto pairs, calm bigger", "pair": "SMSN/INTC", "side": 1, "opened": 1798864200, "hours": 11.5, "bp": 16.4}
+{"book": "chip pairs", "pair": "MU/DRAM", "side": 1, "opened": 1798873200, "hours": 10.0, "bp": 28.9}
+{"book": "chip pairs, double size", "pair": "MU/DRAM", "side": 1, "opened": 1798873200, "hours": 10.0, "bp": 28.9}
+{"book": "chip pairs, calm bigger", "pair": "MU/DRAM", "side": 1, "opened": 1798873200, "hours": 10.0, "bp": 28.9}
+{"book": "cloud pairs", "pair": "CRWV/NBIS", "side": -1, "opened": 1798852500, "hours": 15.75, "bp": 20.9}

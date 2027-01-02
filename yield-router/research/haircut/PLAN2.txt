@@ -1,0 +1,10 @@
+QUESTION 148 (written 2027-01-02 17:03 UTC; seen: some single results while searching the log for the words design / kept; not seen: any ratio over all of them): how much of a design result is left in the years kept back?
+Cases: every question in RESEARCH.md since 12-27 where ONE rule was picked on design years and the SAME rule's number for the kept years is written down in the same unit (return per risk first, else % a trade, else % or $ a year). One case per question, the picked rule only, not the best of the kept years.
+Left out: tests stopped before the kept years (counted, no ratio), live paper results (question 147), pure checks of others' factors without a pick.
+Measure: ratio kept / design per case; the median, the middle half, the share above 0; separately for (a) rules that passed their design mark and (b) rules read although they missed it.
+Bias known beforehand: rules with a good kept result are more often written down with both numbers, so the median is rather too high.
+Use: the median of (a), cut to 0..1, replaces the quarter of question 147 as the planning factor only if (a) has at least 12 cases; otherwise it is reported beside it. No account is opened or closed because of it.
+ADDED 17:05, while reading the log, before any median was computed:
+- Group (c): tests whose log prints both periods for all versions; the version best in the design period is taken, whatever came after. Reported separately, does not decide.
+- Ideas that only change an existing rule count by their gain over the base in both periods.
+- Left out because of the data error found 12-29 17:51: all temperature favourites and the corrected price. Left out without a design number: shadow-trade combinations, 50-day coins (both lost later).

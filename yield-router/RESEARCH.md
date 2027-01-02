@@ -8704,3 +8704,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - One factor by swing and links: 0.31 +- 0.09 as planned, but HLP alone decided that (it swings $0.1 a day). With a fairer yardstick, chosen after seeing that (swing at least tested income / 0.33): -0.55 +- 0.51 from five days alone; together with the prior (0.5 +- 0.3) 0.23 +- 0.26.
 - Every account's distance from its test is within 1.7 swings with that yardstick: nothing is proven broken, nothing proven to work.
 - From now on plans count a quarter of a tested income instead of 60%. So a tested rule needs about $4 a day per $1,000 to plan for $1. Same script again on 01-11.
+
+## 01-02 how much of our test results was left in the years kept back? 17:05 (17:05 written; question 148, by me): about a fifth; coin ideas nothing, stock and market ideas half
+- Plan first (research/haircut/PLAN2.txt, table in old.py): every test since 12-27 with one rule picked on one period and the same number written down for another: 28 cases. Added while reading, before any median: group (c), ten tests with both periods printed for all versions, best of the first period taken.
+- The 28: median 0.19 of the design result left (5 to 95% range 0.03 to 0.31), middle half -0.15 to +0.50; 19 of 28 still above zero, 7 kept half or more. Group (c): median 0.01, 5 of 10 above zero. Four rules read although they had missed their mark: too few to say anything.
+- Split made after seeing the table, so a hint only: coin ideas 0.02 (19 cases, 10 above zero, 2 kept half or more); stocks, whole markets and Kalshi 0.54 (9 cases, all above zero, 5 kept half or more). Most of these were known effects with ten or more design years; most coin ideas were our own finds on three to five years.
+- The coin trend rule is the one coin idea that kept nearly everything (0.77 to 0.74 per risk; 1.26 on 2018 to mid 2020).
+- Units differ (return per risk, % a trade, % a year), cases are not independent, and the list holds only tests whose two numbers were written down.
+- By plan the planning factor goes from a quarter to a fifth for results from one period. Rules confirmed on unseen years count with the number of those years.
