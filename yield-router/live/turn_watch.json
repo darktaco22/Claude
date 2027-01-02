@@ -1,5 +1,5 @@
 {
- "t": 1798893350,
+ "t": 1798894318,
  "market": {
   "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
@@ -25,23 +25,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798560999,
-   "mvrv": 0.976,
-   "btc": 48133.0,
-   "sol": 59.575,
-   "fund_btc": 10.95,
-   "fund_sol": 3.09,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 3
-   }
-  },
   {
    "t": 1798561924,
    "mvrv": 0.974,
@@ -4796,6 +4779,19 @@
   },
   {
    "t": 1798893350,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Short squeeze / relief": 3
+   }
+  },
+  {
+   "t": 1798894318,
    "mvrv": null,
    "btc": null,
    "sol": null,
