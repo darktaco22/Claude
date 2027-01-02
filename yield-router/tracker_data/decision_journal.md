@@ -1,4 +1,4 @@
-# Decision journal (updated 01-02 15:18 UTC)
+# Decision journal (updated 01-02 16:17 UTC)
 
 What made and lost money, so we keep doing what pays consistently (owner 12-02). Paper books; $ net of costs.
 
@@ -6,15 +6,15 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 | Book | $ today |
 |---|---|
-| operator (all) | +1.68 |
-| experiment trend_lp | +0.19 |
+| operator (all) | +1.52 |
+| experiment trend_lp | +0.20 |
 | carry book | +0.08 |
 | experiment fast_switch | +0.08 |
 | experiment spread3 | +0.08 |
 | experiment unhedged | -0.65 |
-| experiment unhedged_park | -8.98 |
-| operator attention (5 min) | -16.69 |
-| experiment unhedged_multi | -20.19 |
+| experiment unhedged_park | -5.21 |
+| experiment unhedged_multi | -11.47 |
+| operator attention (5 min) | -18.37 |
 
 ## Today's closed decisions, best first
 
@@ -28,25 +28,25 @@ What made and lost money, so we keep doing what pays consistently (owner 12-02).
 
 ## Open now (unrealized, best first)
 
-- +25.39  operator trades: zone short SOL
-- -0.67  operator attention (5 min): SPCX-USDC for 0.7h, fees so far +0.01
-- -4.01  experiment unhedged_park: ZEC-USDC for 10.3h, fees so far +0.80
-- -4.42  experiment unhedged_multi: HYPE-USDC for 14.3h, fees so far +0.23
-- -13.79  experiment unhedged_multi: ZEC-USDC for 14.3h, fees so far +0.48
+- +25.23  operator trades: zone short SOL
+- +1.85  experiment unhedged_multi: HYPE-USDC for 15.3h, fees so far +0.51
+- -0.24  experiment unhedged_park: ZEC-USDC for 11.3h, fees so far +1.08
+- -2.35  operator attention (5 min): SPCX-USDC for 1.7h, fees so far +0.06
+- -11.34  experiment unhedged_multi: ZEC-USDC for 15.3h, fees so far +0.66
 
 ## Consistency by book (all days so far)
 
 | Book | days | total $ | avg $/day | days up | worst day |
 |---|---|---|---|---|---|
-| experiment unhedged_multi | 26 | +148.34 | +5.71 | 16/26 | -22.69 |
-| experiment trend_lp | 32 | +155.48 | +4.86 | 19/32 | -36.37 |
+| experiment unhedged_multi | 26 | +157.06 | +6.04 | 16/26 | -22.69 |
+| experiment trend_lp | 32 | +155.49 | +4.86 | 19/32 | -36.37 |
 | experiment unhedged | 32 | +150.82 | +4.71 | 17/32 | -53.91 |
 | experiment fast_switch | 32 | +117.04 | +3.66 | 22/32 | -12.92 |
 | carry book | 32 | +76.17 | +2.38 | 23/32 | -11.16 |
 | experiment spread3 | 32 | +54.38 | +1.70 | 25/32 | -7.89 |
-| operator (all) | 32 | -75.77 | -2.37 | 18/32 | -39.27 |
-| experiment unhedged_park | 32 | -100.35 | -3.14 | 12/32 | -49.29 |
-| operator attention (5 min) | 30 | -122.98 | -4.10 | 14/30 | -45.03 |
+| operator (all) | 32 | -75.93 | -2.37 | 18/32 | -39.27 |
+| experiment unhedged_park | 32 | -96.58 | -3.02 | 12/32 | -49.29 |
+| operator attention (5 min) | 30 | -124.66 | -4.16 | 14/30 | -45.03 |
 | fast farm (5 min) | 25 | -195.46 | -7.82 | 8/25 | -72.90 |
 | short-term (closed trades) | 25 | -212.52 | -8.50 | 13/25 | -136.29 |
 
@@ -158,15 +158,15 @@ Return by time held: 2-8h 149x avg -0.27%, <2h 82x avg -0.30%, >8h 232x avg +0.4
 | Narrative | real trades | won | real $ | verdict | practice trades | practice avg | practice won |
 |---|---|---|---|---|---|---|---|
 | NIO (SOL falling) | 37 | 59% | +99.91 | learning | 5 | +22.4% | 100% |
-| AI / tech | 49 | 41% | +44.62 | learning | 576 | -5.5% | 37% |
+| AI / tech | 49 | 41% | +44.62 | learning | 577 | -5.5% | 37% |
 | games / film / music | 3 | 67% | +1.85 | learning | 38 | -10.6% | 24% |
 | animals | 1 | 0% | -2.67 | learning | 6 | +2.5% | 50% |
-| no topic | 9 | 33% | -25.50 | avoid | 617 | -4.5% | 34% |
-| viral X post | 13 | 38% | -31.26 | learning | 1534 | -9.1% | 33% |
+| no topic | 9 | 33% | -25.50 | avoid | 619 | -4.5% | 34% |
+| viral X post | 13 | 38% | -31.26 | learning | 1537 | -9.2% | 33% |
 | news about the coin | 13 | 31% | -53.96 | avoid | 131 | -8.9% | 33% |
 | calendar / holiday | 4 | 0% | -54.93 | learning | 134 | -11.2% | 30% |
-| other | 48 | 38% | -92.14 | learning | 794 | -7.5% | 33% |
-| crypto / finance | 14 | 21% | -98.44 | learning | 216 | -4.2% | 35% |
+| other | 48 | 38% | -92.14 | learning | 797 | -7.5% | 33% |
+| crypto / finance | 14 | 21% | -98.44 | learning | 217 | -4.1% | 35% |
 
 | Story size at the buy | real trades | won | real $ | verdict | practice trades | practice avg |
 |---|---|---|---|---|---|---|
