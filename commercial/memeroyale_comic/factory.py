@@ -118,8 +118,8 @@ def bat3():
     a.play(55, Mo.clip('Idle_Loop', 1, loop=True), 6)
     a.mods.append(('Spine', lambda f: (10 * (1 - Mo.ease((f - HIT + 6) / 5)) + 24 * Mo.ease((f - HIT + 6) / 5) * (1 - Mo.ease((f - 42) / 8)), 0, 0)))
     a.mods.append(('Head', lambda f: (0, 0, -34 * Mo.ease((f - HIT + 4) / 4) * (1 - Mo.ease((f - 42) / 8)))))      # cheek against his back
-    on = lambda f: Mo.ease((f - HIT + 5) / 5) * (1 - Mo.ease((f - 43) / 7))
-    a.reach += [dict(side=k, at=lambda f, k=k, x=x: b.joint('Spine1', f) + Vector((x, -.02, .06)), w=on) for k, x in (('Left', .25), ('Right', -.25))]      # both arms round his middle, and they hold on
+    on = lambda f: Mo.ease((f - HIT + 5) / 5) * (1 - Mo.ease((f - 53) / 8))          # they stay on him and help him up: let go at 43 his hand went across the other one's face
+    a.reach += [dict(side=k, at=lambda f, k=k, x=x: b.joint('Spine1', f) + Vector((x, -.02, .06 - .10 * Mo.ease((f - 44) / 6))), w=on) for k, x in (('Left', .25), ('Right', -.25))]      # both arms round his middle, and they hold on
     a.look = dict(at=lambda f: b.joint('Head', f) + Vector((0, 0, .15)), w=lambda f: .75)
     a.sq = Mo.keys((0, 1), (HIT - 1, 1.04), (HIT + 2, .92), (HIT + 6, 1.02), (HIT + 9, 1))
     a.bake()
