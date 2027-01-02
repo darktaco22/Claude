@@ -8690,3 +8690,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Plan first (research/niomore). 10-21 to 11-30, sum per $ used: present rule 53 trades +525%; 0.75% instead of 1%: 93 trades, +8.0% a trade, +743%; 2 hours between purchases instead of 4: 62, +588%; the fall over 30 minutes: 74, +613%. Picked: 0.75%.
 - One check, 12-01 to 01-02: present rule 49 trades, +4.9% a trade, +241%; 0.75%: 77 trades, +1.6% (range -0.8% to +4.0%), +121%, in the second half only +7%. Needed 10% more and over 2% a trade: failed. Nothing changed; the other two were not checked and are not taken up.
 - NIO's rule has now been tried earlier, later, stricter and looser (questions 143 to 145): 1% in 15 minutes by closes stays.
+
+## 01-02 are the purchases of the temperature account real? 15:09 (15:09 written; question 146, by me): yes, but its profit is two lucky steps and partly an estimate
+- Plan first (research/realfills). All 347 steps bought since 12-29 against the public trades of their markets (146,000 trades): 323 'sure' (others sold more than our shares strictly below our price: even the last in line was served), 16 need the first place in line, 8 looked unexplained. Of those 5 are only averages of several fills (explained with 2 cents of room), one for 55%, and 2 a real fault.
+- The fault (mine): bids end after 12 hours, but the look after the outage of 12-31 (22 to 11 o'clock) still counted the trades of all those hours: 2 steps, $5.6, both lost. Fixed in weather_patient.poll, tested on a copy.
+- Settled, 199 steps of 125 events: +$91.3 on $861, by event +2.8% a step, t -0.1. The sure ones +$40.7 on $833. By day of the bid: 12-29 +$154.4 (Shanghai and a Wuhan step at 7 cents), 12-30 -$49.6, 12-31 -$15.2. So no sign of an edge beyond the first day.
+- Value: the account at $1,097 has $41.71 paid out; the rest is open steps at the middle price. Sold at once at the best bid it would be $1,078. Now shown in the status.
+- The judgement stays 02-27, the luck check 01-12.

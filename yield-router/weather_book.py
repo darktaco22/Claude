@@ -100,7 +100,9 @@ def settle(B, now, log=None):
                 g = p['sh'] * x - p['cost']; row = dict(p, book=k, won=x, r=round(g / p['cost'], 5), closed=now); row.pop('now')
                 if k == 'pos': B['real'] += g; B['trades'] += 1; done += 1
                 else: B['sum'].append([p['ev'], p['t'] // 86400, round(g / p['cost'], 5), round(p['cost'], 2)]); open(log or LOG, 'a').write(json.dumps(row) + '\n')
-            else: p['now'] = round(p['sh'] * x, 4); keep.append(p)
+            else:
+                q = m.get('bestBid') if p['side'] == 'Yes' else None if m.get('bestAsk') is None else 1 - float(m['bestAsk'])
+                p['now'] = round(p['sh'] * x, 4); p['low'] = round(p['sh'] * (x if m.get('closed') else float(q or 0)), 4); keep.append(p)      # low: what the best bid would pay now
         B[k] = keep
     B['val'] = CAP + B['real'] + sum(p['now'] - p['cost'] for p in B['pos']); return done
 

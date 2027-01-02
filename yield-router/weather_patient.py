@@ -80,7 +80,7 @@ def book(B, b, sh, now):
 
 
 def poll(B, now):
-    """1. trades since the last look against the price that stood then, 2. new price: one tick above the best bid."""
+    """1. trades since the last look against the price that stood then, 2. new price: one tick above the best bid. Trades after a bid's 12 hours never count (01-02: two did after the outage of 12-31)."""
     n = 0
     if B.get('poll') and any(b['px'] or 'hi' in b for b in B['bids']):
         X = trades(sorted({b['c'] for b in B['bids'] if b['px'] or 'hi' in b}), B['poll'])
@@ -89,7 +89,7 @@ def poll(B, now):
                 if 'hi' in b and any(x['timestamp'] <= now and ((x['token_id'] == b['tok'] and x['side'] == 'SELL') or (x['token_id'] == b['oth'] and x['side'] == 'BUY')) for x in X): b['left'] = 0.0     # sold over the limit: out
                 continue
             lim = b['px'] - (0.00001 if b['join'] else -1e-9)
-            z = sum(float(x['size']) for x in X if x['timestamp'] <= now and ((x['token_id'] == b['tok'] and x['side'] == 'SELL' and float(x['price']) <= lim) or (x['token_id'] == b['oth'] and x['side'] == 'BUY' and 1 - float(x['price']) <= lim)))
+            z = sum(float(x['size']) for x in X if x['timestamp'] <= min(now, b['t'] + HOURS * 3600) and ((x['token_id'] == b['tok'] and x['side'] == 'SELL' and float(x['price']) <= lim) or (x['token_id'] == b['oth'] and x['side'] == 'BUY' and 1 - float(x['price']) <= lim)))
             k = min(z, b['left'] / b['px'])
             if k * b['px'] >= 0.05: book(B, b, k, now); b['left'] = round(b['left'] - k * b['px'], 4); n += 1
     B['bids'] = [b for b in B['bids'] if b['left'] >= 0.25 and now - b['t'] < HOURS * 3600]; bk = {}; t = int(time.time())
@@ -138,5 +138,5 @@ def lines(name=FIRST):
     except Exception as e: return [f'State file unreadable ({e}).']
     if not B: return ['Not started yet.']
     m, t, n = W.stat(B['sum']); d = max(1 / 24, (B['last_t'] - B['start']) / 86400)
-    return [('STOPPED 12-29 (no edge on complete data), open steps are paid out. ' if name in STOP else '') + f"**${B['val']:,.2f}** from $1,000 ({B['val'] - W.CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}), {len(B['bids'])} bids standing. "
+    return [('STOPPED 12-29 (no edge on complete data), open steps are paid out. ' if name in STOP else '') + f"**${B['val']:,.2f}** from $1,000 ({B['val'] - W.CAP:+.2f} over {d:.1f} days), {B['trades']} settled, {len(B['pos'])} open (${sum(p['cost'] for p in B['pos']):,.0f}; sold at once at the best bid the account would be ${W.CAP + B['real'] + sum(p.get('low', p['now']) - p['cost'] for p in B['pos']):,.2f}), {len(B['bids'])} bids standing. "
             f"All signals: {n} events settled, {m:+.2f}% a trade, t {t:.1f}. " + ('Same steps as above, bought with a waiting bid instead of the offer.' if name == FIRST else 'Any step and side at 5 to 95c, bid at least 2c under the corrected last price.')]
