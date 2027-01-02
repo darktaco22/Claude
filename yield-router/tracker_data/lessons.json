@@ -1,5 +1,5 @@
 {
- "updated": 1798894339,
+ "updated": 1798898685,
  "buckets": {
   "spike|story": {
    "n": 51,
@@ -29,12 +29,12 @@
    "verdict": "learning"
   },
   "steady|story": {
-   "n": 83,
-   "avg": 0.0017,
-   "won": 0.52,
+   "n": 84,
+   "avg": 0.0013,
+   "won": 0.51,
    "pools": 14,
    "days": 27,
-   "usd": 112.99,
+   "usd": 97.71,
    "verdict": "learning"
   },
   "steady|no story": {
@@ -83,8 +83,8 @@
   },
   "ZEC": {
    "LP (unhedged)": {
-    "n": 50,
-    "avg": -0.0041
+    "n": 51,
+    "avg": -0.0046
    },
    "LP + SOL short": {
     "n": 1,
@@ -220,9 +220,9 @@
    "avg": -0.0027
   },
   ">8h": {
-   "n": 231,
-   "avg": 0.005
+   "n": 232,
+   "avg": 0.0049
   }
  },
- "decisions": 462
+ "decisions": 463
 }
