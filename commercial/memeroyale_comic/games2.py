@@ -361,9 +361,9 @@ def army2():
     def shell(f):
         t, b = clk(f), f - HIT
         return A.lerp(H_, t / TH) + Vector((0, 0, 3.0 * math.sin(math.pi * t / TH))) if b < 0 else H_.lerp(Z_, min(1, b / 20))
-    # the swing in his own space: handle and direction of the baton. Wound up over the right shoulder, round through his right, contact ahead of him, finished over the left
-    hx, hy, hz = Mo.keys((0, -.34), (26, -.42), (31, -.44), (35, -.34), (HIT, -.06), (42, .30), (48, .40), (62, .40)), Mo.keys((0, -.12), (26, .02), (31, .05), (35, -.30), (HIT, -.50), (42, -.38), (48, -.14), (62, -.14)), Mo.keys((0, 1.02), (26, 1.10), (31, 1.10), (35, .96), (HIT, .94), (42, 1.06), (48, 1.20), (62, 1.18))
-    dx, dy, dz = Mo.keys((0, -.25), (26, -.15), (31, -.25), (35, -.96), (HIT, -.08), (42, .90), (48, .62), (62, .6)), Mo.keys((0, .25), (26, .55), (31, .70), (35, -.05), (HIT, -.99), (42, -.10), (48, .62), (62, .6)), Mo.keys((0, .94), (26, .82), (31, .66), (35, .22), (HIT, .12), (42, .42), (48, .48), (62, .5))
+    # the swing in his own space: handle and direction of the baton. Wound up over the right shoulder, round through his right, contact ahead of him, finished in front of the chest, the baton out to the left (over the shoulder went through his head)
+    hx, hy, hz = Mo.keys((0, -.34), (26, -.42), (31, -.44), (35, -.34), (HIT, -.06), (42, .05), (48, .08), (62, .06)), Mo.keys((0, -.12), (26, .02), (31, .05), (35, -.30), (HIT, -.50), (42, -.52), (48, -.48), (62, -.44)), Mo.keys((0, 1.02), (26, 1.10), (31, 1.10), (35, .96), (HIT, .88), (42, .74), (48, .72), (62, .74))
+    dx, dy, dz = Mo.keys((0, -.25), (26, -.15), (31, -.25), (35, -.96), (HIT, -.08), (42, .92), (48, .90), (62, .88)), Mo.keys((0, .25), (26, .55), (31, .70), (35, -.05), (HIT, -.99), (42, -.22), (48, .06), (62, .02)), Mo.keys((0, .94), (26, .82), (31, .66), (35, .22), (HIT, .12), (42, .10), (48, .14), (62, .2))
     a = Mo.Act(Mo.Rig(P), N)
     step_ = Mo.keys((0, 0), (30, 0), (37, -.17), (104, -.17))
     a.path, a.to = (lambda f: (0, step_(f))), Mo.keys((0, 196), (26, 204), (31, 206), (HIT, 176), (46, 158), (62, 160), (74, 180), (82, 148), (104, 148))
@@ -380,6 +380,7 @@ def army2():
     a.look = dict(at=lambda f: shell(f) if f < 60 else Vector((-9, -40, 24)).lerp(Vector((-2.2, 2.2, 1.6)), E_((f - 70) / 10)), w=lambda f: .9, up=6)
     wn = lambda f: E_((f - 84) / 8) * (1 - E_((f - 99) / 8))
     a.reach.append(dict(side='Right', at=local(a, -.42, -.36, 1.18), w=wn))
+    a.free = True
     a.bake()
     print(a.report('army2 pepe'), flush=True)
     L, Fl = [], Flash(4)

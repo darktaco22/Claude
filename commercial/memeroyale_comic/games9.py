@@ -1,5 +1,5 @@
 # More to do in every game (the user, 2027-01-01: "multiple additions we could add to make the video a bit longer and also more entertaining"). Read by film.py last.
-Bl.ST.update(wR=((-.44, .02, 1.22), (-.62, .52, .58)), wL=((.30, -.14, 1.26), (.70, .48, .52)), hitF=((-.05, -.56, 1.10), (.10, -.98, .16)), hitUp=((-.22, -.44, 1.46), (-.10, -.45, .90)), fin=((.34, -.30, 1.30), (.86, .30, .42)), finR=((-.50, -.22, 1.34), (-.90, .10, .42)))
+Bl.ST.update(wR=((-.44, .02, 1.22), (-.62, .52, .58)), wL=((.05, -.60, .84), (.95, .10, .06)), hitF=((-.05, -.56, 1.10), (.10, -.98, .16)), hitUp=((-.22, -.44, 1.46), (-.10, -.45, .90)), fin=((.06, -.62, .84), (.98, -.08, .02)), finR=((-.50, -.22, 1.34), (-.90, .10, .42)))
 
 
 @shot(89, 'front')
@@ -41,6 +41,7 @@ def army3():
     def gren(f):
         t = next((t for t in HIT if f <= t + 7), HIT[-1])
         return one(t, f)
+    S.a.free = True
     S.bake()
     print(A.report('army3 pepe'), flush=True)
     M = dict(g=Wd.m('gr_g', '3a5a3a', 20), y=Wd.m('gr_y', 'ffd24a', 27), r=Wd.m('gr_r', 'ff4a2a', 27))

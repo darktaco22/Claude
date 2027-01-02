@@ -185,6 +185,19 @@ def bend(H, K, A, T, a, b, pole):
 
 
 BELLY = (.20, .17)                                                   # half width and depth of Pepe's body inside the robe, for legs of .33
+HEAD = ((0, -.085, .175), (.215, .215, .20))                         # his head: middle seen from the head joint, half sizes
+
+
+def solid(D, P, u, p, fat=0.0):
+    """How deep a point is inside Pepe: 0 at the skin, 1 in the middle, below 0 outside. fat: everything that much bigger (metres)."""
+    a, b = P['Hips'], P['Neck']
+    t = (p - a).dot(b - a) / (b - a).length_squared
+    m = -9.0
+    if t < 1.05:
+        v = D['Spine2'].inverted() @ (p - a.lerp(b, max(0, t)))
+        m = 1 - math.sqrt((v.x / (BELLY[0] * u + fat)) ** 2 + (v.y / (BELLY[1] * u + fat)) ** 2 + (v.z / (.2 * u) if t < 0 else 0) ** 2)
+    v = D['Head'].inverted() @ (p - P['Head']) - Vector(HEAD[0]) * u
+    return max(m, 1 - math.sqrt(sum((v[i] / (HEAD[1][i] * u + fat)) ** 2 for i in range(3))))
 
 
 class Act:
@@ -204,6 +217,7 @@ class Act:
         s.home = False
         s.solid = False
         s.curl = None                                                # {'Right': degrees a finger joint}
+        s.free = False                                               # True: hands and elbows are kept out of the chest (Pepe's measures)
         s.carry = None                                               # lambda f: Matrix of what he stands on (a truck, a hen): path, looks and reaches are then told in ITS space
         s.force = []                                                 # [(from, to)]: both feet stand here whatever the clip says (landings)
 
@@ -318,6 +332,8 @@ class Act:
                         D, P = R_.fk(L, h)
                         g['body'](f, lambda b: M @ P[b])
                     s._arm(L, h, M, g['side'], (M @ Vector(g['at'](f))) if g.get('local') else Vector(g['at'](f)), ease(w), g.get('dir'))
+        if s.free:
+            s._free(S, F)
         s.S = S
         s.J = {}
         for f in F:
@@ -329,6 +345,66 @@ class Act:
         if os.environ.get('STEPS'):                                  # steps.sh: every footfall, for the sounds (frame, metres across, metres along, leg length)
             print('STEPS', 'pepe' if s.R.pepe else getattr(s.R.who, 'uid', '?'), round(s.R.leg, 2), ' '.join(f'{f}:{c.x:.1f}:{c.y:.1f}' for f, k, c in s.steps if 0 <= f <= s.n), flush=True)
         return s
+
+    def _free(s, S, F):
+        """Arms that would go through the body: the hand is brought out in front of the chest and back to its own side, then the elbow is swung round the line shoulder - hand until the forearm is clear. Both corrections are smoothed over the frames."""
+        R_ = s.R
+        u = R_.leg / .33
+
+        def soft(o, r):
+            g = [math.exp(-.5 * (i / (r * .6)) ** 2) for i in range(-r, r + 1)]
+            return {f: sum(o[min(F[-1], max(F[0], f + i))] * g[i + r] for i in range(-r, r + 1)) / sum(g) for f in F}
+
+        def deep(D, P, K, E, W):
+            return max([solid(D, P, u, K.lerp(E, .75), -.02)] + [solid(D, P, u, E.lerp(W, i / 6), .03) for i in range(7)])
+        for k, x in (('Left', 1), ('Right', -1)):
+            X, Y = {}, {}
+            for f in F:
+                L, h, M = S[f]
+                D, P = R_.fk(L, h)
+                C = D['Spine2']
+                p = P[k + 'Hand'] + D[k + 'Hand'] @ R_.palm[k]
+                v = C.inverted() @ (p - P['Spine2'])
+                X[f] = max(0.0, .05 * u - v.x * x) * ease((.16 * u - v.y) / (.12 * u)) * ease((.66 * u - v.z) / (.12 * u))
+                p, y = p + C @ Vector((X[f] * x, 0, 0)), 0.0
+                while v.y < .14 * u and y < .5 and solid(D, P, u, p + C @ Vector((0, -y, 0)), .07) > 0:
+                    y += .02
+                Y[f] = y
+            X, Y = soft(X, 5), soft(Y, 5)
+            for f in F:
+                if X[f] + Y[f] > .004:
+                    L, h, M = S[f]
+                    D, P = R_.fk(L, h)
+                    c = P[k + 'Hand'] + D[k + 'Hand'] @ R_.palm[k] + D['Spine2'] @ Vector((X[f] * x, -Y[f], 0))
+                    s._arm(L, h, M, k, M @ c, 1.0, M.to_3x3() @ (D[k + 'Hand'] @ R_.palm[k]))
+            A, C_ = {}, {}
+            T = list(range(-150, 151, 10))
+            for f in F:                                              # what every elbow angle costs; then the smoothest cheap way through all frames
+                L, h, M = S[f]
+                D, P = R_.fk(L, h)
+                H, K, W = P[k + 'Arm'], P[k + 'ForeArm'], P[k + 'Hand']
+                n = (W - H).normalized()
+                C_[f] = [6 * max(0, deep(D, P, H, H + Quaternion(n, math.radians(g)) @ (K - H), W)) + abs(g) / 300 for g in T]
+            B, back = C_[F[0]], {}
+            for f in F[1:]:
+                N, q = [], []
+                for i in range(len(T)):
+                    j = min(range(max(0, i - 4), min(len(T), i + 5)), key=lambda j: B[j] + .06 * (i - j) ** 2)
+                    N.append(B[j] + .06 * (i - j) ** 2 + C_[f][i])
+                    q.append(j)
+                B, back[f] = N, q
+            i = min(range(len(T)), key=lambda i: B[i])
+            for f in reversed(F):
+                A[f] = float(T[i])
+                i = back[f][i] if f in back else i
+            A = soft(A, 3)
+            for f in F:
+                if abs(A[f]) > .5:
+                    L, h, M = S[f]
+                    D, P = R_.fk(L, h)
+                    q = Quaternion((P[k + 'Hand'] - P[k + 'Arm']).normalized(), math.radians(A[f]))
+                    L[k + 'Arm'] = D[k + 'Shoulder'].inverted() @ q @ D[k + 'Arm']
+                    L[k + 'Hand'] = (q @ D[k + 'ForeArm']).inverted() @ D[k + 'Hand']
 
     def _arm(s, L, h, M, k, at, w, dir_=None, soft=False):
         """Solved for a full grip, then mixed in by weight: no jump when a reach begins."""
@@ -507,28 +583,19 @@ class Act:
         return s._c(f) @ M @ (P[k + 'Foot'] + D[k + 'Foot'] @ s.R.ball[k])
 
     def arms(s):
-        """Arms that go through the body or across it: the whole forearm against a belly the size of his own (Pepe) . -> {side: (worst depth 0..1, frame, frames)}, and how far a hand is over on the other side of the chest."""
+        """Arms that go through the body or the head (Pepe) -> {side: 'worst depth @ frame (frames)'}."""
         R_, o = s.R, {}
         u = R_.leg / .33
-        for k, x in (('Left', 1), ('Right', -1)):
-            bad, over = [], []
-            for f in [f for f in s.F if f >= 0]:
+        for k in SIDES:
+            bad = []
+            for f in [f for f in s.F if 0 <= f < s.n]:
                 D, P, M = s.J[f]
-                q = D['Spine2'].inverted()
-                a, b = P['Hips'], P['Neck']
                 e, w = P[k + 'ForeArm'], P[k + 'Hand'] + D[k + 'Hand'] @ R_.palm[k]
-                for i in range(1, 7):
-                    p = e.lerp(w, i / 6)
-                    t = max(.0, min(.95, (p - a).dot(b - a) / (b - a).length_squared))
-                    v = q @ (p - a.lerp(b, t))
-                    d = math.hypot(v.x / (BELLY[0] * u), v.y / (BELLY[1] * u))
-                    if d < 1:
-                        bad.append((1 - d, f))
-                v = q @ (w - P['Spine2'])
-                if v.x * x < -.10 * u:
-                    over.append((-v.x * x / u, f))
-            if bad or over:
-                o[k] = ('in %.2f@%d (%d)' % (*max(bad), len({f for _, f in bad})) if bad else '') + (' over %.2f@%d (%d)' % (*max(over), len({f for _, f in over})) if over else '')
+                d = max(solid(D, P, u, e.lerp(w, i / 6)) for i in range(7))
+                if d > .12:
+                    bad.append((d, f))
+            if bad:
+                o[k] = 'in %.2f@%d (%d)' % (*max(bad), len(bad))
         return o
 
     def report(s, name=''):

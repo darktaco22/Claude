@@ -192,9 +192,10 @@ def race2():
     back = lambda f: E_((f - ON + 11) / 10)
     a.mods += [('Spine', lambda f: (8 + 6 * push(f) + 2 * math.sin(f * .9) * push(f), -12 * push(f) - 1.3 * truck(f)[2], -14 * back(f)))]
     a.reach += [dict(side='Left', at=lambda f: Vector((.05, -.60, 1.02)), w=lambda f: 1.0),
-                dict(side='Right', at=lambda f: Vector((-.42, -.05, 1.25)).lerp(Vector((-.20, .58, .92 + .02 * math.sin(f * 2.1) * push(f))), back(f)), w=lambda f: 1.0)]
+                dict(side='Right', at=lambda f: Vector((-.50, -.10, .98)).lerp(Vector((-.20, .58, .74 + .02 * math.sin(f * 2.1) * push(f))), back(f)) - Vector((0, 0, .16 * math.sin(math.pi * back(f)))), w=lambda f: 1.0)]
     a.look = dict(at=lambda f: Vector((-.5, -7, 1.3)).lerp(Vector((-.9, 3.5, 1.0)), E_((f - 8) / 9) * (1 - E_((f - ON - 7) / 9))), w=lambda f: .9)
     a.sq = Mo.keys((0, 1), (ON - 6, 1), (ON - 1, .93), (ON + 4, 1.05), (ON + 14, 1))
+    a.free = True
     a.bake()
     print(a.report('race2 pepe'), flush=True)
     Tp = [(Wd.Burst(7, SMOKE, seed=300 + i, size=(.06, .30), floor=0, up=.5, grav=-.4, name=f'tp{i}'), 4 * i) for i in range(12)]
@@ -209,7 +210,7 @@ def race2():
         Mo.grip(P, 'Right', 1.0), Mo.grip(P, 'Left', .7)
         a.show(f, 'grit' if f < ON else 'shout' if f < 74 else 'happy')
         s = back(f)
-        d = (M.to_3x3() @ Vector((-.15 * (1 - s) - .05 - .62 * s, .96 * s - .15 * (1 - s), 1 - .92 * s))).normalized()
+        d = (M.to_3x3() @ Vector((-.15 * (1 - s) - .05 - .62 * s, .96 * s - .15 * (1 - s), (1 - s) ** 1.7 + .05))).normalized()
         hd = a.hand('Right', f)
         Ba.at(hd + d * .18, d)
         Li.go(a.joint('Hips', f) - Vector((0, 0, .62)), f, 3)
