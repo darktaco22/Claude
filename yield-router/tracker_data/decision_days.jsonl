@@ -322,9 +322,9 @@
 {"day": "2027-01-02", "book": "carry book", "usd": 0.08}
 {"day": "2027-01-02", "book": "experiment fast_switch", "usd": 0.08}
 {"day": "2027-01-02", "book": "experiment spread3", "usd": 0.08}
-{"day": "2027-01-02", "book": "experiment trend_lp", "usd": 0.19}
+{"day": "2027-01-02", "book": "experiment trend_lp", "usd": 0.2}
 {"day": "2027-01-02", "book": "experiment unhedged", "usd": -0.65}
-{"day": "2027-01-02", "book": "experiment unhedged_multi", "usd": -20.19}
-{"day": "2027-01-02", "book": "experiment unhedged_park", "usd": -8.98}
-{"day": "2027-01-02", "book": "operator (all)", "usd": 1.68}
-{"day": "2027-01-02", "book": "operator attention (5 min)", "usd": -16.69}
+{"day": "2027-01-02", "book": "experiment unhedged_multi", "usd": -11.47}
+{"day": "2027-01-02", "book": "experiment unhedged_park", "usd": -5.21}
+{"day": "2027-01-02", "book": "operator (all)", "usd": 1.52}
+{"day": "2027-01-02", "book": "operator attention (5 min)", "usd": -18.37}
