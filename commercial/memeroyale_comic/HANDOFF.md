@@ -6,6 +6,7 @@
 - Found and fixed at full size: soldiers now hold, aim, carry and raise their rifles (`games2.Gun`), muzzle fire at the muzzle (`Flash`); race cars, drivers and the truck drawn crisp like characters (ids 12-15); the truck overtakes BETWEEN the cars and the lens goes up to Pepe; loose pieces never on a face or filling the lens (`film.tidy`).
 - `patch.py SHOT a-b,c-d` redoes single pictures of a finished shot through the queue. Redone in full: army1, army2, army3, race0, race2. Patched: bat1, bat3, sam5, hop.
 - The knight model carries every weapon at once: `guests.DROP` keeps one sword and one shield (all knight scenes).
+- 2027-01-02, 02:10 UTC: GAMES PART SENT (leap to ember2, 94.5 s). Next: the ending (alone to home2), then the opening and the whole film. ffmpeg's AAC overshot by 5 dB: film_part.sh and final.sh now go 2.2 dB lower with the fast coder (peak -2.2).
 - 2027-01-02: race0 (no spin), army3 (raised baton), temple1 (gallop), sam5 (pale trail) and bat3 40-66 (helps him up) are drawn again; mix.wav is up to date with them. Then games part `film_part.sh /dev/shm/games.mp4 leap ember2`, then the ending.
 - Then: games part to the user first (leap..ember2), then the ending, then the whole film.
 
