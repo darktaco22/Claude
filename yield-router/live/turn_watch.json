@@ -1,15 +1,56 @@
 {
- "t": 1798847747,
+ "t": 1798848693,
  "market": {
-  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
-  "fng": 19,
+  "BTC": {
+   "px": 47174.0,
+   "prev": 49426.0,
+   "funding": -2.03,
+   "support": 42489.0,
+   "vs_support": 0.1103,
+   "next": 42489.0
+  },
+  "ETH": {
+   "px": 1543.2,
+   "prev": 1602.4,
+   "funding": -6.74
+  },
+  "SOL": {
+   "px": 58.269,
+   "prev": 59.991,
+   "funding": -19.75,
+   "support": 52.214,
+   "vs_support": 0.116,
+   "next": 52.214
+  },
+  "fng": 12,
   "realized": 49264,
-  "realized_date": "2026-12-31"
+  "realized_date": "2026-12-31",
+  "mvrv": 0.958
  },
  "triggers": {
+  "BTC under its realized price (MVRV < 1)": [
+   true,
+   "MVRV 0.958 (BTC $47,174 vs realized $49,264)"
+  ],
+  "BTC funding capitulation (< -5%/yr)": [
+   false,
+   "BTC funding -2.0%/yr"
+  ],
+  "SOL funding capitulation (< -5%/yr)": [
+   true,
+   "SOL funding -19.8%/yr"
+  ],
   "Extreme fear (F&G <= 10)": [
    false,
-   "Fear & Greed 19"
+   "Fear & Greed 12"
+  ],
+  "SOL at or under its near support": [
+   false,
+   "SOL $58.27 vs support $52.21 (+11.6%)"
+  ],
+  "BTC at or under its near support": [
+   false,
+   "BTC $47,174.00 vs support $42,489.00 (+11.0%)"
   ]
  },
  "news": {
@@ -28,22 +69,6 @@
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798515665,
-   "mvrv": 0.993,
-   "btc": 49086.0,
-   "sol": 60.24,
-   "fund_btc": 10.95,
-   "fund_sol": 1.14,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1,
-    "Short squeeze / relief": 2
-   }
-  },
   {
    "t": 1798516639,
    "mvrv": 0.994,
@@ -4739,6 +4764,24 @@
    "fund_sol": null,
    "fng": 19,
    "on": [],
+   "news": {
+    "Capitulation": 1,
+    "Dip buying": 2,
+    "Short squeeze / relief": 1
+   }
+  },
+  {
+   "t": 1798848693,
+   "mvrv": 0.958,
+   "btc": 47174.0,
+   "sol": 58.269,
+   "fund_btc": -2.03,
+   "fund_sol": -19.75,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)",
+    "SOL funding capitulation (< -5%/yr)"
+   ],
    "news": {
     "Capitulation": 1,
     "Dip buying": 2,
