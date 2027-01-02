@@ -1,0 +1,14 @@
+QUESTION 149 (written 2027-01-02 18:04 UTC; seen: file format and the first five days; not seen: any return of a rule): does holding each US industry only while it trends up earn more per risk than holding them all?
+Source of the idea: a published paper on trend following in 48 US industries (good result from 1926 on). Its rule is known, so the design years are not proof; the kept years are only partly unseen by its authors. Ours: with costs, one full day of waiting and a financing charge.
+Data: Ken French library, 49 industries, value weighted, daily, 1926-07 to 2026-10; T-bill rate from the factor file. Industries count once they have 300 days of data.
+Rules (long or cash, no shorts), three variants:
+ V votes: share of the four signs of the 21, 63, 126 and 252-day change that are up
+ A average: 1 while the price stands over its 200-day average, else 0
+ B breakout: in at a new 20-day high, out at a new 40-day low
+Size: every industry gets the same risk (60-day swing); the book is scaled so that ALL industries held would swing 20% a year (60 days), at most 3x in all. Same scale for the rule and for holding. The average of the last 5 days' answers, traded one full day after the close that gave them.
+Costs: 3 bp a side on what is traded; the T-bill rate plus 3% a year on what is held (what Hyperliquid longs paid lately above bills).
+Control H: all industries held all the time, same scale and charges. Control M: variant picked, on the average of all industries as one market (tells whether picking industries matters).
+Design 1927-07 to 2004-12, reported as 1927-62 and 1963-2004 (old daily data has stale prices, which flatters trend rules: a variant must pass in 1963-2004 alone as well). Kept: 2005-01 to 2026-10, read once, for the picked variant, H and M.
+Marks: design return per risk at least 0.15 above H in both parts and above 0.6 in 1963-2004. Kept: above 0.6, at least 0.10 above H, worst drop (at the same swing) smaller than H's.
+If passed: a second plan for the tradable version (Hyperliquid's index, sector and stock markets). If not: closed, no variants afterwards.
+First the evaluation on made-up data: days shuffled (no trend: rule must not beat H) and a planted slow trend (must be found).

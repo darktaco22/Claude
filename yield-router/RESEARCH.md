@@ -8712,3 +8712,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The coin trend rule is the one coin idea that kept nearly everything (0.77 to 0.74 per risk; 1.26 on 2018 to mid 2020).
 - Units differ (return per risk, % a trade, % a year), cases are not independent, and the list holds only tests whose two numbers were written down.
 - By plan the planning factor goes from a quarter to a fifth for results from one period. Rules confirmed on unseen years count with the number of those years.
+
+## 01-02 hold US industries only while they trend up? 18:04 (18:04 written; question 149, by me): better than holding them all, but too little money; stopped before the kept years
+- Plan first (research/industry): 49 US industries, daily 1926 to 2026-10 (Ken French library), long or cash, three rules (votes of 1 to 12 months, 200-day average, 20-day breakout), one full day of waiting, 3 bp a side, T-bill rate plus 3% a year on what is held. Evaluation first tried on shuffled days (nothing found) and on a planted trend (found).
+- Return per risk, all held / votes / average / breakout: 1927-62 0.49 / 0.88 / 0.86 / 0.73; 1963-2004 0.18 / 0.41 / 0.35 / 0.40. Ahead of holding with t 2.5 to 5.4 in every case.
+- In money at a 20% yearly swing 1963-2004: +$0.22 a day per $1,000 for the best, +$0.10 for holding; worst drop 80% of the start money added up over 42 years. The mark was 0.6 per risk: missed, so 2005 to 2026 was not read and no variant follows.
+- What it says: following the trend does help in stocks too, mostly by standing aside in long falls, but after financing it is worth half of what the coin trend rule makes ($0.45).
