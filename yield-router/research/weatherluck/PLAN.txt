@@ -1,0 +1,5 @@
+QUESTION 132 (written 2027-01-02 03:04 UTC, before the record was summed up): is the profit of 'temperature markets, all prices' skill or luck so far?
+Record: every settled  trade since 2026-12-29 (live/weather_all_log.jsonl) plus the open ones at their present price.
+Measures: profit a trade with one value per event and one per day; the same outcomes drawn 20,000 times at fair prices (each event: our steps win with the chance we paid for them); by Yes / No, by price paid, by city half; without the best event and the best city.
+Reading: under 5% of the fair draws as good = likely skill; 5 to 20% = open; above 20% = luck so far. The expected size from the test was +4.37% a trade (+1.57% at one cent worse).
+No change of the rule follows from this (judged on 2027-02-27); only whether the real accounts may follow it earlier: not unless under 1% AND at least 14 days.

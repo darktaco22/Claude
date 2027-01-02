@@ -8594,3 +8594,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Kept 2024-01 to 2026-11, read once: +$0.62 a day, 1.62 per risk, worst drop 8%, +$0.51 without the best month, +$0.49 if the price must go 1% through. Missed one mark: averaged by day +1.05%, t 0.8 (2 was needed). By year $554, $5, $102.
 - Tie-break with its own rule written first (PLAN2): Binance spot 2017-10 to 2020-08: +$0.05 a day, worst drop 16%, -$0.04 without the best month, -$0.03 at 1% through; by day +3.15%, t 6.3. The dollars miss by far: closed.
 - What it says: the days with many fills (the whole market falling) carry most of the money, and they turned out well in 2021 and 2024 and badly in 2017-20; days with few fills did the opposite (average by day +3.15% then, +1.05% since 2024). Neither half is steady. Splitting them now would be fitted to seen data.
+
+## 01-02 is the profit of the temperature account skill or luck? 03:04 (03:04 written; question 132, by me): not to be told apart from luck yet
+- Plan first (research/weatherluck). All 181 filled steps settled since 12-29 ($785 paid in; the account itself took 86 of them, +$40.78 realised, $1,066 with the open ones): +$82.79, +10.5% a trade.
+- One value per event: t 0.7 (112 events, 49 up); per day t 0.6: 12-30 +$154.39, 12-31 -$49.56, 01-01 -$22.04. One event (Shanghai, +$68) is most of it; without the best day -$71.60.
+- 20,000 draws at fair prices (each step wins as often as we paid for it): 20.6% are as good. By price: under 20 cents +$133 on 26 trades (4 won, 2.3 expected), 20 to 50 cents -$48, 50 to 80 +$3, over 80 -$6. Yes +$109, No -$27.
+- So far luck cannot be ruled out; no money follows it. Nothing changes: judged on 2027-02-27 as planned, next look with this script at 14 days (01-12).

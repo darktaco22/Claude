@@ -397,3 +397,7 @@
 {"book": "auto pairs, random twin", "pair": "NVDA/MRVL", "side": 1, "opened": 1798844400, "hours": 2.5, "bp": 33.7}
 {"book": "asia pairs", "pair": "GIGADEV/SNDK", "side": -1, "opened": 1798840800, "hours": 4.0, "bp": 159.5}
 {"book": "auto pairs, random twin", "pair": "AMD/MRVL", "side": -1, "opened": 1798840800, "hours": 4.0, "bp": 13.6}
+{"book": "auto pairs", "pair": "CRWV/CBRS", "side": 1, "opened": 1798848900, "hours": 2.0, "bp": 61.5}
+{"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798848900, "hours": 2.0, "bp": 61.5}
+{"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798848900, "hours": 2.0, "bp": 61.5}
+{"book": "asia pairs", "pair": "SMSN/SNDK", "side": -1, "opened": 1798740000, "hours": 33.0, "bp": -72.8}
