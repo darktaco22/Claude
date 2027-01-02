@@ -8574,7 +8574,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Long shots are a little too dear 30 days out (about 3 points), but the offer takes it, as 7 days and 1 day before the end (12-29). The newer period stays unread. Only waiting bids could earn it: that is what question 118 measures.
 
 ## 01-02 daily review 01:24 (01:28 written): strikes on Iran; two new coin groups
-- News: new US and Israeli strikes on Iran from about 22:00 UTC on 01-01. SOL and BTC fell, NIO rose 28% in 100 minutes. The BTC hold book lost $61, SOL hold $45, the trend books gained.
+- News: new US and Israeli strikes on Iran, first reports of explosions 22:26 UTC on 01-01 (Arab News, Jerusalem Post), talk of them since 20:35. SOL fell from $60.64 at 20:00 to $58.32 at 23:15; NIO, bought 21:10, rose 28% by 22:50. The BTC hold book lost $61, SOL hold $45, the trend books gained.
 - Trend finder since 21:30: 29 distinct runners missed, none with a topic. Seven of today's were war or peace coins ('iran' was a topic since 14:39 on 01-01, but 'Warcoin' or 'Peace Coin' does not say Iran) and seven came from the SIR launch site. Both are groups now (CHANGELOG 01:28); tried on a copy of the state, lookalikes ('Trade War', 'Star Wars', 'Peace and Quiet') stay out.
 - Automatic word rule on 964 runners: 37 words a day, nearly all junk. Closed; the word list stays a hint for people.
 - Short-term: two NIO trades, +$24.61; account $979.59 (+$26 since 22:00 on 12-31). Test account $1,083.76 (+$36.32 and +$3.10 on NIO). NIO since the start: 37 trades, 22 won, +$100.

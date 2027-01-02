@@ -1082,7 +1082,7 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 'Looksmaxing / Clavicular wave': (re.compile(r'\blooks[\s-]?max|\bclavicular\b|\bquanticular\b|\bincels?\b|\binvoluntary\s+celibate', re.I),
                  'Coins about looksmaxing and the streamer Clavicular (@clavicular), his posts and his jokes (Looksmax, Clavicular Coin, Quanticular, '
                  'The Market Mover, Testicular, Involuntary Celibate)'),
-                # review 01-02 01:24: new US and Israeli strikes on Iran (news from 22:00 on 01-01; 'iran' was a topic since 14:39), and war and peace coins
+                # review 01-02 01:24: new US and Israeli strikes on Iran (first reports 22:26 on 01-01; 'iran' was a topic since 14:39), and war and peace coins
                 # ran without one: Warcoin +1,702%, Spread World Peace +1,193%, Year of the Warfighter +577%, Peace Coin +459%; the same on 12-28 (WAR,
                 # warcoin $468k, Monitoring the Situation). 12 of 3,241 missed coins match, all members; 7 of their 15 runs would have had the topic.
                 # The words must stand in the coin's NAME (before the first ';'); 'trade war' does not count.
