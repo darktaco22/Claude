@@ -100,16 +100,38 @@ for i in range(3):
 put(filt(noise(.35), 500, 2600) * np.hanning(int(.35 * SR)), A_('flyby', 54), .08)                                   # the hat
 put(whoosh(.5, 400, 2400, .7, .6), A_('store', 114), .18)
 # ---------------------------------------------------------------- the gate
-soles('door1', .13, .05), soles('door2', .07)
-put(filt(noise(.3), 700, 3200) * np.hanning(int(.3 * SR)), A_('door1', 48), .07)           # he skids
-for f in (28.0, 35.8, 43.0):
-    put(verb(thud(.3, 120, .8, .9), 1.2, .5), A_('door2', f), .20)          # he knocks
-put(verb(sweep(.5, 180, 90) * np.linspace(1, 0, int(.5 * SR)) ** 2, 1.2, .5), A_('door2', 58), .07)
-put(verb(filt(np.sign(sweep(.4, 70, 95)) * np.hanning(int(.4 * SR)), 120, 900), .9, .3), A_('door2', 47), .08)      # his whole weight on it: it creaks
-put(thud(.18, 150, .8, .4), A_('door2', 67), .10)
-for i in range(6):
+soles('door1', .13, .05), soles('door2', .13, .05), soles('gate', .07)
+for f in (14, 26):                                                 # two skips for joy
+    put(whoosh(.3, 500, 1600, .5, .5), A_('door1', f), .09)
+
+
+def glass(f0=880, d=.9, g=(1, .7, .5, .3)):
+    """A pane that was hit: a few partials that do not fit each other."""
+    t = tt(d)
+    return sum(k * np.sin(2 * np.pi * f0 * m * t + i) * np.exp(-t * (5 + 3 * i)) for i, (m, k) in enumerate(zip((1, 1.58, 2.41, 3.37), g))) * np.minimum(1, t / .002) * .4
+
+
+BK = A_('door2', 32)
+put(thud(.45, 74, 1.1, .9), BK, .75), put(thud(.16, 210, .7, .8), BK, .34), put(verb(glass(620, 1.2), .9, .35), BK, .34), put(verb(glass(1180, .8), 1.2, .5), BK + 1, .12)
+put(verb(filt(noise(.9), 1800, 7000) * np.exp(-tt(.9) * 5), 1.2, .5), BK, .07)                         # the ring that runs over it
+put(filt(np.sign(sweep(.32, 520, 260)) * np.hanning(int(.32 * SR)), 300, 1900), A_('door2', 38), .05)      # he comes off it, squeaking
+put(whoosh(.45, 1100, 240, .5, .6), A_('door2', 40), .17), put(thud(.5, 62, 1.1, 1.0), A_('door2', 50), .42), put(thud(.2, 120, .7, .7), A_('door2', 53), .16)
+put(verb(sweep(.14, 900, 1900) * np.hanning(int(.14 * SR)), .6, .3), A_('door2', 35), .07, .5)           # the rabbit
+for i in range(11):                                                # stars round his head
+    f0 = (1568, 1864, 2093, 2489)[i % 4]
+    put(verb(np.sin(2 * np.pi * f0 * tt(.16)) * np.exp(-tt(.16) * 22), 1.0, .5), A_('door2', 68 + 2.9 * i), .075, .6 * np.sin(i * 1.6))
+for f, g in ((23, .7), (37, 1.0)):                                 # a finger on the glass
+    put(thud(.10, 260, .6, .8), A_('gate', f), .32 * g), put(verb(glass(990, .8), 1.1, .5), A_('gate', f), .28 * g)
+for i in range(40):                                                # the lock puts itself together
+    f0 = rng.uniform(1400, 2600)
+    put(np.sin(2 * np.pi * f0 * tt(.03)) * np.exp(-tt(.03) * 120), A_('gate', 40 + 15 * (i / 40) + rng.uniform(-.5, .5)), .05, rng.uniform(-.4, .4))
+put(thud(.22, 110, .9, .6), A_('gate', 50), .24)
+for f in (53, 70):                                                 # no
+    for k in (0, 3.2):
+        put(filt(np.sign(np.sin(2 * np.pi * 155 * tt(.11))) + .7 * np.sign(np.sin(2 * np.pi * 164 * tt(.11))), 120, 1500) * np.hanning(int(.11 * SR)) ** .3, A_('gate', f + k), .17)
+for i in range(5):
     f0 = rng.uniform(2600, 3800)
-    put(verb(np.concatenate([sweep(.06, f0, f0 * 1.3) * np.hanning(int(.06 * SR)), np.zeros(1500), sweep(.06, f0 * 1.1, f0 * 1.4) * np.hanning(int(.06 * SR))]), 1.4, .6), A_('door2', 78 + 5 * i), .03 + .004 * i, .6)
+    put(verb(np.concatenate([sweep(.06, f0, f0 * 1.3) * np.hanning(int(.06 * SR)), np.zeros(1500), sweep(.06, f0 * 1.1, f0 * 1.4) * np.hanning(int(.06 * SR))]), 1.4, .6), A_('gate', 88 + 3 * i), .03 + .004 * i, .6)
 # ---------------------------------------------------------------- Arcadia
 amb('leap', 300, wind_(300, 620), .10)
 for i in range(40):

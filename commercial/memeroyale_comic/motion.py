@@ -184,6 +184,9 @@ def bend(H, K, A, T, a, b, pole):
     return H + u * (a * c) + n * (a * math.sqrt(1 - c * c)), H + u * l
 
 
+BELLY = (.20, .17)                                                   # half width and depth of Pepe's body inside the robe, for legs of .33
+
+
 class Act:
     ALL = []
 
@@ -321,6 +324,8 @@ class Act:
             L, h, M = S[f]
             D, P = R_.fk(L, h)
             s.J[f] = (D, P, M)
+        if os.environ.get('STEPS') and s.R.pepe:
+            print('ARMS', s.arms(), flush=True)
         if os.environ.get('STEPS'):                                  # steps.sh: every footfall, for the sounds (frame, metres across, metres along, leg length)
             print('STEPS', 'pepe' if s.R.pepe else getattr(s.R.who, 'uid', '?'), round(s.R.leg, 2), ' '.join(f'{f}:{c.x:.1f}:{c.y:.1f}' for f, k, c in s.steps if 0 <= f <= s.n), flush=True)
         return s
@@ -500,6 +505,31 @@ class Act:
     def ball(s, k, f):
         D, P, M = s.J[min(max(int(round(f)), s.F[0]), s.F[-1])]
         return s._c(f) @ M @ (P[k + 'Foot'] + D[k + 'Foot'] @ s.R.ball[k])
+
+    def arms(s):
+        """Arms that go through the body or across it: the whole forearm against a belly the size of his own (Pepe) . -> {side: (worst depth 0..1, frame, frames)}, and how far a hand is over on the other side of the chest."""
+        R_, o = s.R, {}
+        u = R_.leg / .33
+        for k, x in (('Left', 1), ('Right', -1)):
+            bad, over = [], []
+            for f in [f for f in s.F if f >= 0]:
+                D, P, M = s.J[f]
+                q = D['Spine2'].inverted()
+                a, b = P['Hips'], P['Neck']
+                e, w = P[k + 'ForeArm'], P[k + 'Hand'] + D[k + 'Hand'] @ R_.palm[k]
+                for i in range(1, 7):
+                    p = e.lerp(w, i / 6)
+                    t = max(.0, min(.95, (p - a).dot(b - a) / (b - a).length_squared))
+                    v = q @ (p - a.lerp(b, t))
+                    d = math.hypot(v.x / (BELLY[0] * u), v.y / (BELLY[1] * u))
+                    if d < 1:
+                        bad.append((1 - d, f))
+                v = q @ (w - P['Spine2'])
+                if v.x * x < -.10 * u:
+                    over.append((-v.x * x / u, f))
+            if bad or over:
+                o[k] = ('in %.2f@%d (%d)' % (*max(bad), len({f for _, f in bad})) if bad else '') + (' over %.2f@%d (%d)' % (*max(over), len({f for _, f in over})) if over else '')
+        return o
 
     def report(s, name=''):
         """What the eye would catch: sliding feet, jumps in the motion, feet under the floor, hands off their target."""

@@ -27,6 +27,10 @@ def people(n, spec, seen=None, name=''):
             c.reach.append(dict(side='Left' if sd > 0 else 'Right', at=lambda f, c=c, H=H, i=i, sd=sd: c.world(f) @ Vector((sd * (.42 + .16 * math.sin(f * (.52 + .03 * (i % 4)) + i)) * H, -.25 * H, 1.95 * H)), w=lambda f, t=s.get('from_', 0): E_((f - t) / 9)))
         elif do == 'cheer':
             c.reach += cheer(c, i, s.get('from_', 0))
+        elif do == 'gasp':                                            # both hands to the mouth, and a jump back
+            t = s.get('from_', 0)
+            c.reach += [dict(side=k, at=lambda f, c=c, H=H, x=x: c.world(f) @ Vector((x * .20 * H, -.80 * H, 1.78 * H)), w=lambda f, t=t: E_((f - t) / 5)) for k, x in (('Left', 1), ('Right', -1))]
+            c.air, c.feet = Mo.arc(t, t + 8, .14), lambda f, t=t: 0.0 if t < f < t + 8 else 1.0
         c.bake()
         L.append((s['uid'].split('_')[-1], c))
     apart(name, [(nm, c.path) for nm, c in L], n, .50)

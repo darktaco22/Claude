@@ -2,7 +2,8 @@
 import glob
 import json
 import os
-o = {}
+h = os.path.dirname(os.path.abspath(__file__))
+o = json.load(open(h + '/contacts.json')) if os.path.exists(h + '/contacts.json') else {}      # shots that were not stepped again keep what they had
 for p in sorted(glob.glob('/dev/shm/tmp/acts/*.txt')):
     L = []
     for l in open(p):
@@ -12,6 +13,5 @@ for p in sorted(glob.glob('/dev/shm/tmp/acts/*.txt')):
             if s:
                 L.append([w[1], float(w[2]), s])
     o[os.path.basename(p)[:-4]] = L
-h = os.path.dirname(os.path.abspath(__file__))
 json.dump(o, open(h + '/contacts.json', 'w'), separators=(',', ':'))
 print({k: sum(len(a[2]) for a in v) for k, v in o.items()})

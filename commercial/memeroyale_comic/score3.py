@@ -18,8 +18,11 @@ B = {k: np.zeros((LEN, 2), np.float32) for k in ('kick', 'drum', 'bass', 'chord'
 SEND = {k: np.zeros((LEN, 2), np.float32) for k in ('verb', 'echo')}
 KICKS = []
 at = lambda s, f=0: (S[s] + f) / FPS                                 # a frame, in seconds of film
-bar = lambda b: T0 + b * BAR
-bars = lambda s, f=0: (S[s] + f - cut.DROP) / FPS / BAR               # a frame, in bars
+RAW = False                                                         # bars are written in the numbers of the first finished cut; two bars went in at the gate (cut.NEWBARS), so later ones are moved on here. RAW = True: real bars of the film
+NB0, NBN = cut.NEWBARS
+bar = lambda b: T0 + (b + (NBN if b >= NB0 - 1e-6 and not RAW else 0)) * BAR
+_rb = lambda x: x - NBN if x >= NB0 + NBN - .02 else x
+bars = lambda s, f=0: _rb((S[s] + f - cut.DROP) / FPS / BAR)               # a frame, in bars
 
 
 def mid(s):
@@ -451,10 +454,21 @@ bassline(15, 19.5, BOUNCE, g=.44), chords(15, 19.5, STAB, g=.085, ln=2)
 hook(15, 17, chop, .20, verb=.25, echo=.3), hook(17, 19, chop, .22, verb=.25, echo=.3), hook(17, 19, pluck, .13, 12, echo=.2)
 add('fx', at('flyby', 44), growl(30, 1.1), .30)
 bassline(12.25, 15, 'X.......X...X...', sub, .40), dr(12.25, 14, rim='x.....x...x.....')
-# the dark gate: everything goes small and low
-pads(19.5, 23.8, .10, ['Bbm', 'Gb'], 900), bassline(20, 23.8, 'X.....X.....X...', sub, .40, ['Bbm', 'Gb'])
-dr(20, 23.8, snap='....X.......X..x', rim='X..x..x....x..x.'), arp(20, 23.8, lambda m: epiano(m, .25), .13, (0, None, 2, None, 3, None, 1, None), 16, ['Bbm', 'Gb'], 0)
-line('Bb4:3 Db5:3 F5:2 Eb5:8', 21, chop, .16, verb=.5, echo=.5), line('Bb4:3 Db5:3 Ab5:2 F5:8', 22, chop, .14, verb=.5, echo=.5)
+# his own gate: he struts up to it in full swing; bonk (bar 22, on the beat): the band goes on, but under water, as he hears it; then small and curious, and the lock has its own notes
+dr(19.5, 22, kick=FOUR, clap=HOUSE, rim='..x..x.x..x..x.x', g=.95), bassline(19.5, 22, BOUNCE, g=.44), chords(19.5, 22, STAB, g=.09, ln=2), arp(19.5, 22, g=.12), pads(19.5, 22, .08)
+hook(20, 22, chop, .20, verb=.25, echo=.3), hook(20, 22, pluck, .13, 12, echo=.2), riser(bar(21.25), bar(22), .08)
+hit(at('door2', 32), 'Bbm', .8), under(at('door2', 32), at('door2', 74), 560, .5)
+dr(22, 23.8, kick='X.......X.......', snap='....X.......X..x', rim='X..x..x....x..x.', g=.9), bassline(22, 23.8, 'X.....X.....X...', sub, .46, ['Bbm', 'Gb']), pads(22, 23.8, .13, ['Bbm', 'Gb'], 1100)
+arp(22, 23.8, lambda m: epiano(m, .25), .16, (0, None, 2, None, 3, None, 1, None), 16, ['Bbm', 'Gb'], 0), line('Db5:3 C5:3 Bb4:2 F4:8', 22.5, lambda m, d: epiano(m, d), .16, verb=.4, echo=.4)
+RAW = True
+pads(23.8, 25.82, .13, ['Bbm', 'Gb'], 1100), bassline(23.8, 25.8, 'X.....X.....X...', sub, .46, ['Bbm', 'Gb']), dr(23.8, 25.8, kick='X.......X.......', snap='....X.......X..x', rim='X..x..x....x..x.', g=.9)
+arp(23.8, 25.8, lambda m: epiano(m, .25), .16, (0, None, 2, None, 3, None, 1, None), 16, ['Bbm', 'Gb'], 0)
+hit(at('gate', 38), 'Gb', .55)
+for i, q in enumerate(('Bb4', 'Db5', 'Eb5', 'F5', 'Ab5', 'Bb5', 'Db6', 'Eb6', 'F6')):      # nine lamps, nine notes
+    add('lead', at('gate', 54 + 1.9 * i), bell(mid(q)), .22, .5 * (-1) ** i, .4, .3)
+add('chord', at('gate', 75), epiano(mid('Db5'), .9), .16, verb=.5), add('chord', at('gate', 75), epiano(mid('Ab4'), .9), .16, verb=.5)
+riser(bar(25.15), at('store'), .12)
+RAW = False
 # the hole in the wall, daylight: it winds up
 chords(23.8, 27, 'X..X..X.X..X..X.', g=.10, ln=1.5, fc=3800), bassline(24, 26.75, 'X.X.X.X.X.X.X.X.', g=.34), dr(24, 26, kick=FOUR, g=.8), dr(24, 26.5, clap=HOUSE)
 arp(24, 26.75, g=.15), roll(25.5, 26.85), riser(bar(24.5), at('leap', 18), .26)
