@@ -58,7 +58,7 @@ Meme Royale episode 1 "The Red Candle" (about 5 minute anime episode, third cut,
 Meme Royale cut-paper comedy "SAVE BRAYDEN": fourth version finished 2026-12-31 (12:24; new Grandma voice, Apple Watch and upgrade jokes, call centre, head massage with the hat fetched back). Every version before it, and the older "REJECTED", is dead. State, notes and how to redraw a scene: `commercial/memeroyale_paper/HANDOFF.md`.
 
 Meme Royale x Imagine film "Into Imagine" (photoreal room, through the pixels, Imagine mall, nine games; painted living-comic look): the 2:49 adventure version was sent 2027-01-01
-and the user rejected its animation. Every shot was redone on the motion layer (`motion.py`), with new scenes; the finished 3:15 film is ready since 2027-01-02. State, pipeline and next steps: top of `commercial/memeroyale_comic/HANDOFF.md`, the user's script and notes in `BRIEF.md` beside it.
+and the user rejected its animation. Every shot was redone on the motion layer (`motion.py`), with new scenes; the finished 3:15 film was sent 2027-01-02; since then the gate was rebuilt (he walks into it like a closed glass door). State, pipeline and next steps: top of `commercial/memeroyale_comic/HANDOFF.md`, the user's script and notes in `BRIEF.md` beside it.
 
 ## Fight animation: every fight goes through the 3-pass review before anyone sees it
 

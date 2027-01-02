@@ -775,3 +775,10 @@ The user rejected a whole finished film for its animation. Every still had been 
 - Loose things flying about: test their path against the line from lens to face as well as against the lens (`battle.rising(face=)`).
 - /dev/shm does not survive a VM restart. Finished shots go to the real disk the moment they are done (lower CRF or delete old rejects to make room), never as links into memory; done marks too. 2027-01-02 cost six hours of rendering.
 - A title that pops in starts bigger than it ends: check its FIRST frame against the picture edge, not only the settled one (Into Imagine's closing title lost its top edge for four frames).
+
+### Arms, chests and glass doors (Into Imagine, 2027-01-02)
+- Know which side is which before typing a hand target: with the motion layer's heading 0 he looks along +y and his RIGHT hand is at world +x. Two swapped numbers sent both arms through his chest, and nobody saw it on a contact sheet; the user did.
+- Test it with numbers: forearm and hand against an ellipse for the chest AND an ellipsoid for the head, every frame, every shot. First prove that the test catches the known bad shot, then look at the pictures of whatever it flags (bent backs and hidden arms are false alarms).
+- A short-armed character cannot finish a swing over the far shoulder: the arm takes the way through the head. End in front of the chest, staff level, below the chin: that also keeps the face free.
+- Walking into glass is funny from BEHIND the glass: camera inside, eyes shut and smiling, flat (scale along the glass normal) for six frames, hands splayed, rings run over the pane from the point of touch, then he drops out of the picture and the empty frame holds before the hat comes up.
+- Inserting time in a finished film: shift the score's bar function after the cut instead of editing every later number.
