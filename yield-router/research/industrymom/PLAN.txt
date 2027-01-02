@@ -1,0 +1,10 @@
+QUESTION 150 (written 2027-01-02 19:03 UTC; seen: question 149's results on the same file, design years only; not seen: any ranking of industries): do the strongest US industries go on beating the weakest?
+Source: known since a 1999 paper (Moskowitz and Grinblatt), so the design years are no proof.
+Data: as in question 149 (49 industries, value weighted, daily, 1926-07 to 2026-10), ranked once they have 300 days.
+Three variants, rank by the return of: L12 the past 252 days without the last 21; L6 the past 126 days; L1 the past 21 days.
+Long the best fifth, short the worst fifth, equal risk in each name (60-day swing), both sides the same money; the average of the last 20 days' answers, traded one full day after the close; book scaled to a 20% yearly swing by its own last 60 days, at most 3x in all.
+Costs: 3 bp a side on what is traded; longs pay the T-bill rate plus 3% a year, shorts receive the T-bill rate plus 1%.
+Design 1928 to 2004 in two parts, 1928-62 and 1963-2004; kept 2005-01 to 2026-10, read once, picked variant only.
+Marks: design above 0.5 per risk in both parts (pick: the best in 1963-2004 among those). Kept: above 0.5, positive in both halves (2005-15, 2016-26), worst drop under 40% at the 20% swing.
+Planning after a pass: numbers from the kept years count in full. Then a second plan for the tradable version. If missed: closed, no variants afterwards.
+First on made-up data: shuffled days (must lose its costs) and planted differences that last a year (must be found).

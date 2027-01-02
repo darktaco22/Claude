@@ -8718,3 +8718,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Return per risk, all held / votes / average / breakout: 1927-62 0.49 / 0.88 / 0.86 / 0.73; 1963-2004 0.18 / 0.41 / 0.35 / 0.40. Ahead of holding with t 2.5 to 5.4 in every case.
 - In money at a 20% yearly swing 1963-2004: +$0.22 a day per $1,000 for the best, +$0.10 for holding; worst drop 80% of the start money added up over 42 years. The mark was 0.6 per risk: missed, so 2005 to 2026 was not read and no variant follows.
 - What it says: following the trend does help in stocks too, but after financing it is worth half of what the coin trend rule makes ($0.45). Where the lead over holding came from, 1963-2004 at the same swing (why.py): 56% while the market stood within 5% of its high, 36% at 5 to 15% under it, 8% deeper: it holds little in falls (0.54x against 1.31x), which leaves room for more near the highs.
+
+## 01-02 strongest US industries against the weakest 19:04 (19:04 written; question 150, by me): good in 1963-2004, too weak before; stopped before the kept years
+- Plan first (research/industrymom): same file as question 149, long the best fifth of 49 industries, short the worst, equal risk, 20% yearly swing, 3 bp a side, longs pay bills plus 3%, shorts receive bills plus 1%. Ranked by 12 months without the last, 6 months or 1 month. Made-up data first: shuffled days lose, planted differences are found.
+- Return per risk 1928-62 / 1963-2004: 12 months 0.42 / 0.93 (+$0.23 / +$0.51 a day per $1,000), 6 months 0.20 / 0.71, 1 month -0.06 / 0.82. Worst drop 76% of the start money in the better part.
+- The mark was 0.5 in both parts: missed by 0.08, so 2005 to 2026 was not read. The older half matters here, because the idea was published in 1999 from the good years, and the library's momentum factor made only 0.14, -0.12 and 0.18 in the three parts since 2005 (question 120).
+
+## 01-02 does 'strong against weak stocks' hold the kind of stock its test was made on? 19:04 (19:04 written; question 151, by me): yes
+- The test used the 60 most volatile of the 150 busiest stocks; on big calm names the rule earns nothing. Today's live list has 40 names with a middle yearly swing of 82% (last 60 closes to 12-24); only AAPL, LLY, MSFT, NFLX, AMZN and BABA are under 40%.
+- Difference that stays: 40 names instead of 60 (before the volume filter), most of them chips, AI or crypto. In the test 40 names gave 0.55 per risk against 0.57 for 60. No change; the account is in its New Year pause until about 01-07.
