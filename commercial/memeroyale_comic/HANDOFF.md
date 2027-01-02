@@ -7,6 +7,7 @@
 - `patch.py SHOT a-b,c-d` redoes single pictures of a finished shot through the queue. Redone in full: army1, army2, army3, race0, race2. Patched: bat1, bat3, sam5, hop.
 - The knight model carries every weapon at once: `guests.DROP` keeps one sword and one shield (all knight scenes).
 - 2027-01-02, 03:20 UTC: ENDING SENT (door3 to home2, 30 s). Left: reveal, land, war1-4 in the queue, then rebuild the ride/room/dive/homepic/home pictures and `final.sh`.
+- `bash rooms.sh` (after the queue is empty, never beside it) makes room, dive, homepic and home again. store was missing from the queue, added.
 - 2027-01-02, 02:10 UTC: GAMES PART SENT (leap to ember2, 94.5 s). Next: the ending (alone to home2), then the opening and the whole film. ffmpeg's AAC overshot by 5 dB: film_part.sh and final.sh now go 2.2 dB lower with the fast coder (peak -2.2).
 - 2027-01-02: race0 (no spin), army3 (raised baton), temple1 (gallop), sam5 (pale trail) and bat3 40-66 (helps him up) are drawn again; mix.wav is up to date with them. Then games part `film_part.sh /dev/shm/games.mp4 leap ember2`, then the ending.
 - Then: games part to the user first (leap..ember2), then the ending, then the whole film.
@@ -50,6 +51,7 @@ Treatment `ADVENTURE.md`, notes `BRIEF.md`. The 55 s film is the "teaser" (TEASE
    room `python3 roomwarp.py /dev/shm/room /dev/shm/roomd /dev/shm/roomf i n`, dive `python3 dive.py /dev/shm/dive /dev/shm/ride i/n` (needs the ride as pictures).
 3. Sound: `python3 score2.py /dev/shm/score.wav` (original orchestral score, film time), then `python3 soundtrack.py /dev/shm/mix.wav` (song until he lands, `sfx2.py` for the rest).
 4. Film: `bash final.sh OUT.mp4` (edit.py: captions, page turns, lists what is missing; adds mix.wav; checks black, frozen, loudness, quiet holes). The dive needs the first 30 ride pictures: `ffmpeg -i ride.mp4 -frames:v 30 -start_number 0 -q:v 1 /dev/shm/ride/%04d.jpg`.
+No preview beside a running render of the mall: the kernel kills one of its two Blenders and the render goes on at half speed (2027-01-02, twice).
 Drafts: `bash dr.sh "shot f,f"`. It refuses with "no room" when memory is short; until 2027-01-01 it hid that and showed the OLD picture. What is at a place in a picture: `PROBE=x,y`.
 
 ---------------------------------------------------------------- older: the teaser
