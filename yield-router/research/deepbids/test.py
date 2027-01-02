@@ -18,13 +18,14 @@ if sys.argv[1] == 'made-up':
     for lab, back in (('walk', 0.), ('crashes half undone', .5)):
         r = R.normal(0, .005, n); cr = R.random(n) < .003; d = np.where(cr, -R.uniform(.05, .15, n), 0); c = 100 * np.exp(np.cumsum(r + d * (1 - back))); lo = np.minimum(np.roll(c, 1), c) * (1 - abs(R.normal(0, .002, n))); lo = np.where(cr, np.roll(c, 1) * np.exp(r + d), lo); lo[0] = c[0]; T = trades(lo, c, np.ones(n, bool), 6, 0); print(lab, len(T), 'trades', f'{np.mean([x[1] for x in T]):+.2%}')
     sys.exit()
-W, MODE = sys.argv[1], sys.argv[2]; F = [f for f in sorted(glob.glob(W.rstrip('/') + '/*USDT.npz')) if os.path.basename(f)[:-8] not in SKIP]; nd = 0; X = []
+W, MODE = sys.argv[1], sys.argv[2]; DROP = set(open(os.path.join(W.rstrip('/'), '../young/drop.txt')).read().split()); F = [f for f in sorted(glob.glob(W.rstrip('/') + '/*USDT.npz')) if os.path.basename(f)[:-8] not in SKIP and os.path.basename(f)[:-4] not in DROP]; nd = 0; X = []
 for f in F: z = np.load(f); X.append((int(z['a']), z['z'])); nd = max(nd, (int(z['a']) + z['z'].shape[1]) // 24)
 V = np.zeros((len(F), nd + 1))
 for i, (a, z) in enumerate(X):
-    v = np.zeros(nd * 24); m = min(len(v) - a, z.shape[1]); v[a:a + m] = np.nan_to_num(z[4][:m]) * np.nan_to_num(z[3][:m]); V[i, 1:] = np.cumsum(v.reshape(nd, 24).sum(1))
+    v = np.zeros(nd * 24); m = min(len(v) - a, z.shape[1]); v[a:a + m] = np.nan_to_num(z[4][:m]); V[i, 1:] = np.cumsum(v.reshape(nd, 24).sum(1))
 top = np.zeros((len(F), nd), bool)
 for d in range(30, nd): q = np.where([a // 24 + 30 <= d for a, _ in X], V[:, d] - V[:, d - 30], 0); j = np.argsort(-q, kind='stable')[:30]; top[j[q[j] > 0], d] = True
+print('most often among the 30:', [os.path.basename(F[i])[:-8] for i in np.argsort(-top.sum(1))[:14]])
 def book(k, hold, through=.002):
     T = []
     for i, (a, z) in enumerate(X):

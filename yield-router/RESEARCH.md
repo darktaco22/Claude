@@ -8588,7 +8588,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - NIO, the control: +2.2% a trade, random +0.4%, better than only 75%. The plan says the screen is blind then: NIO's gain comes in the first minutes (12-28: +6.1% one minute after the trigger, +1.3% after 30), which 15-minute bars miss. The kept weeks were not read (only 8 falls).
 - Not followed up with one-minute prices: about 25 minutes of loading a coin, and no coin gives a reason to start with it.
 
-## 01-02 standing buy orders far under the market 02:08 (02:08 written; questions 130 and 131, by me): strong to 2024, not dependable, closed
+## 01-02 (WRONG COIN LIST, see the correction below) standing buy orders far under the market 02:08 (02:08 written; questions 130 and 131, by me): strong to 2024, not dependable, closed
 - Plan first (research/deepbids): every hour a bid on the 30 busiest Binance perps, 6 or 10 usual hourly swings (at least 3%) under the last close, sold at the close of the same hour, 3 or 24 hours later; 5% of the account a coin; the low must go 0.2% through the bid; costs 0.015% in, 0.25% out. Six variants.
 - Design 2020-10 to 2023-12: all six made money; best per risk '10 swings, 3 hours': 704 trades, +3.73% a trade, t 6.4, +$1.12 a day per $1,000, worst drop 7%, every year up (but $779 of it in 2021).
 - Kept 2024-01 to 2026-11, read once: +$0.62 a day, 1.62 per risk, worst drop 8%, +$0.51 without the best month, +$0.49 if the price must go 1% through. Missed one mark: averaged by day +1.05%, t 0.8 (2 was needed). By year $554, $5, $102.
@@ -8600,3 +8600,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - One value per event: t 0.7 (112 events, 49 up); per day t 0.6: 12-30 +$154.39, 12-31 -$49.56, 01-01 -$22.04. One event (Shanghai, +$68) is most of it; without the best day -$71.60.
 - 20,000 draws at fair prices (each step wins as often as we paid for it): 20.6% are as good. By price: under 20 cents +$133 on 26 trades (4 won, 2.3 expected), 20 to 50 cents -$48, 50 to 80 +$3, over 80 -$6. Yes +$109, No -$27.
 - So far luck cannot be ruled out; no money follows it. Nothing changes: judged on 2027-02-27 as planned, next look with this script at 14 days (01-12).
+
+## 01-02 correction: standing buy orders far under the market, rerun on the right coins 04:05 (04:05 written; questions 130 and 131, by me): closed, more clearly than before
+- My mistake: the volume column was already in dollars and the test multiplied it by the price again, so 'the 30 busiest coins' were mostly high-priced ones. Found while preparing question 133. No other test script does this. Same plan, variants and marks; stock and metal markets now left out.
+- Design 2020-10 to 2023-12: all six made money again; best per risk '6 swings, 3 hours': 2,175 trades, +1.28% a trade, by day t 5.9, 2.29 per risk, +$1.19 a day, worst drop 13%, every year up ($735 of it in 2021).
+- Kept 2024-01 to 2026-11, read for that one: +$0.60 a day, t 2.0, 1.09 per risk, but worst drop 21% (mark 15%): missed. By year $307, $12, $325. At 1% through: +$0.32 a day.
+- 2017-10 to 2020-08: -$0.10 a day, worst drop 42%; at 1% through -$0.44. The earlier pick (10 swings, 3 hours) on the right coins: -$0.01. Closed.

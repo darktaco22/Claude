@@ -8,3 +8,7 @@ Design 2020-10 to 2023-12 picks one: best return per risk with an average trade 
 Kept 2024-01 to 2026-11, read once: t 2, at least $0.15 a day, still up without its best day and without its best month, worst drop under 15%, and above zero with the bid needing 1% of trade-through.
 If it passes: a paper book on Hyperliquid with fills only from real trades below the bid.
 Known weakness: in the worst minutes an exchange can stall, and stops of others are filled first; an hourly low can be one tiny trade.
+
+CORRECTION (written 2027-01-02 04:04 UTC, before the rerun): the volume column is already in dollars; test.py and test2.py multiplied it by the price again, so 'the 30 largest' were mostly high-priced coins. Fixed in both files. Everything else stays exactly as written: six variants, the same marks, design picks one, kept 2024-26 for that one, then the old spot years with the rule of PLAN2.
+The stock, metal and index markets (scratchpad young/drop.txt, same rule as question 106) should have been left out as well; the main reading leaves them out, which only touches 2025-11 onward.
+Caution: the kept years were already read once for the wrong coin list, so a pass now counts for less: it only earns a paper book, no money in the real accounts.

@@ -1,4 +1,4 @@
-"""Question 131: test.py with the old spot years, one variant. python3 -I test2.py <old folder>"""
+"""Question 131: test.py with the old spot years, one variant. python3 -I test2.py <old folder> <k> <hold>"""
 import datetime as D, glob, os, sys, warnings
 import numpy as np
 warnings.filterwarnings('ignore'); SKIP = {'USDC', 'TUSD', 'PAX', 'BUSD', 'USDS', 'USDP', 'FDUSD', 'EUR', 'GBP', 'AUD', 'DAI', 'SUSD', 'UST', 'USDE', 'USD1', 'BTCDOM', 'DEFI', 'XAU', 'XAG', 'PAXG', 'XAUT'}; D0 = D.date(2017, 8, 1); dn = lambda *a: (D.date(*a) - D0).days
@@ -22,7 +22,7 @@ W = sys.argv[1]; F = [f for f in sorted(glob.glob(W.rstrip('/') + '/*USDT.npz'))
 for f in F: z = np.load(f); o = int(z['a']) if 'a' in z.files else 0; X.append((o, z['z'])); nd = max(nd, (o + z['z'].shape[1]) // 24)
 V = np.zeros((len(F), nd + 1))
 for i, (a, z) in enumerate(X):
-    v = np.zeros(nd * 24); m = min(len(v) - a, z.shape[1]); v[a:a + m] = np.nan_to_num(z[4][:m]) * np.nan_to_num(z[3][:m]); V[i, 1:] = np.cumsum(v.reshape(nd, 24).sum(1))
+    v = np.zeros(nd * 24); m = min(len(v) - a, z.shape[1]); v[a:a + m] = np.nan_to_num(z[4][:m]); V[i, 1:] = np.cumsum(v.reshape(nd, 24).sum(1))
 top = np.zeros((len(F), nd), bool)
 for d in range(30, nd): q = np.where([a // 24 + 30 <= d for a, _ in X], V[:, d] - V[:, d - 30], 0); j = np.argsort(-q, kind='stable')[:30]; top[j[q[j] > 0], d] = True
 def book(k, hold, through=.002):
@@ -45,4 +45,4 @@ def show(lab, T, a, b):
     yr = {}
     for g, q in mo.items(): yr[g[:4]] = yr.get(g[:4], 0) + 1000 * q
     print(f"{lab:26} {len(T):5} trades on {len(e):4} days, {np.mean([x[1] for x in T]):+.2%} a trade (by day {e.mean():+.2%}, t {t:.1f}; bought at the close instead {np.nanmean([x[2] for x in T]):+.2%}), per risk {y.mean() / y.std() * 365 ** .5:+.2f}, $ a day {1000 * y.mean():+.2f}, worst drop {(1 - v / np.maximum.accumulate(v)).max():.0%}, $ a year", {g: round(q) for g, q in yr.items()}); return y, mo
-a, b = dn(2017, 10, 1), min(nd, dn(2020, 9, 1)); print('coins', len(F), 'days', nd); y, mo = show('2017-10 to 2020-08', book(10, 3), a, b); print(f'without the best day {1000 * (y.sum() - y.max()) / len(y):+.2f}, without the best month {1000 * (y.sum() - max(mo.values())) / len(y):+.2f} $ a day'); show('1% through', book(10, 3, .01), a, b)
+K_, H_ = int(sys.argv[2]), int(sys.argv[3]); a, b = dn(2017, 10, 1), min(nd, dn(2020, 9, 1)); print('coins', len(F), 'days', nd); y, mo = show('2017-10 to 2020-08', book(K_, H_), a, b); print(f'without the best day {1000 * (y.sum() - y.max()) / len(y):+.2f}, without the best month {1000 * (y.sum() - max(mo.values())) / len(y):+.2f} $ a day'); show('1% through', book(K_, H_, .01), a, b)

@@ -1,0 +1,11 @@
+QUESTION 133 (written 2027-01-02 04:05 UTC, before any result): when a coin's perp trades clearly under (over) its spot price, does it pay to buy (sell) the perp until the gap is gone?
+Reason: a perp far under spot means forced or panicked selling in the perp; the buyer is paid twice, by the gap closing and by the funding the shorts then pay. Never tested here (funding ranks were, the gap by the hour was not).
+Data: Binance archive, premium index by the hour (gap of the perp to the spot index) and the hourly perp candles already here, 2020-09 to 2026-11, dead coins in; stock, metal and index markets out (drop.txt). Each day the 30 coins with the largest dollar volume of the 30 days before, listed 30 days or more.
+Signal at the close of an hour: average gap of that hour's open and close, minus the coin's own median gap of the 30 days before. Limit T = 0.3% or 0.6%.
+Trade: entry at the average of open, high, low and close of the NEXT hour. Out at the same kind of price one hour after the gap is back inside a quarter of T, at the latest after 8 or 24 hours. One position per coin.
+Funding as Binance computes it: average gap of the 8 hours before 0:00, 8:00 and 16:00 UTC, plus the 0.01% rule, paid only if the position is open then.
+Size 5% of the account a coin, at most 150% in all. Costs 0.045% + 0.05% a side.
+Variants (8): buy discounts / sell premiums x T 0.3 / 0.6% x 8 / 24 hours.
+Design 2020-10 to 2023-12 picks one: best return per risk with t 3 (one value a day), every full year up, at least $0.20 a day per $1,000, worst drop under 20%. None: closed.
+Kept 2024-01 to 2026-11, read once: above 1.0 per risk, t 2, at least $0.20 a day, still up without its best day and its best month, still above 0.7 per risk entered one hour later, worst drop under 20%.
+If it passes: a $1,000 paper book on Hyperliquid (its own gap is in the live feed).
