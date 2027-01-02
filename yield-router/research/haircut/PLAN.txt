@@ -1,0 +1,11 @@
+QUESTION 147 (written 2027-01-02 16:04 UTC; seen: today's account values; not seen: any comparison with the tested income): how much of a tested $ a day arrives live?
+Tested = the number written in CHANGELOG.md or the lab file on the day the account started, per $1,000, as tested (not the later, lower planning numbers):
+ trend book 0.58; trend double 1.16; chip pairs 3.00; chip double 6.00; chip calm bigger 3.65; cloud pairs 1.26; auto pairs 7.07; no loners 6.68; auto calm bigger 3.27; random twin 0.15; Asia pairs 1.43;
+ all in one 6.59; careful 3.30; three parts 1.05; five parts 1.42; slow trend 0.27; paid to hold 0.85; strong against weak 0.35; against the crowd 0.36; impatient buyers 0.44; funding income 1.03; HLP 0.28;
+ JLP hedged 0.15; temperature 4.00; all prices 8.00. Left out: patient and busy (no number for the account), crash buy (no trade), wallet (no test).
+Live = account value from its start ($1,000) to now, ledger.
+1. Table: tested, live, daily swing (from 4-hour steps), live minus tested in units of the swing over those days.
+2. One factor k (live = k x tested) for all accounts at once, weighted by swing AND links between the accounts (generalised least squares; the link matrix pulled half way to 'no links' because there are few steps). With its range.
+3. The same without the pair accounts, and for the pair accounts alone.
+Use: k's best guess, pulled to 0.5 by its own uncertainty (prior 0.5 give or take 0.3: published strategies lose about a quarter to a half out of sample), becomes the planning factor in BRIEF.md. No account is opened or closed because of it.
+CHANGE 16:04, AFTER the first result (factor 0.31 +- 0.09): the swing of five holiday days is too small a yardstick. HLP (swing $0.1 a day) decided the factor alone, and the chip pairs swung $3.9 a day against about $9 in the replay of question 139. New yardstick for all accounts: the larger of the live swing and tested income / 0.33 (the best steadiness any of our tests claimed, 6.3 a year). Both results are reported.

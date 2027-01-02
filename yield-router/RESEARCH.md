@@ -8697,3 +8697,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Settled, 199 steps of 125 events: +$91.3 on $861, +2.8% a step, t by event -0.1. The sure ones +$40.7 on $833. By day of the bid: 12-29 +$154.4 (Shanghai and a Wuhan step at 7 cents), 12-30 -$49.6, 12-31 -$15.2. So no sign of an edge beyond the first day.
 - Value: the account at $1,097 has $41.71 paid out; the rest is open steps at the middle price. Sold at once at the best bid it would be $1,078. Now shown in the status.
 - The judgement stays 02-27, the luck check 01-12.
+
+## 01-02 how much of a tested result arrives live? 16:04 (16:04 written; question 147, by me): about a quarter until we know better
+- Plan first (research/haircut): 25 paper accounts with a tested $ a day written down at their start, live until 01-02 15:00 (4 to 10 days). Plain sums: live +$81 against tested +$314, a quarter; the temperature accounts alone are +$95 and -$32 of it.
+- Pair accounts and the other accounts differ: the eight pair accounts with a real tested income -$102 and the random twin +$26, together -$76 against +$170; neither pairs nor mixes +$161 against +$81.
+- One factor by swing and links: 0.31 +- 0.09 as planned, but HLP alone decided that (it swings $0.1 a day). With a fairer yardstick, chosen after seeing that (swing at least tested income / 0.33): -0.55 +- 0.51 from five days alone; together with the prior (0.5 +- 0.3) 0.23 +- 0.26.
+- Every account's distance from its test is within 1.7 swings with that yardstick: nothing is proven broken, nothing proven to work.
+- From now on plans count a quarter of a tested income instead of 60%. So a tested rule needs about $4 a day per $1,000 to plan for $1. Same script again on 01-11.
