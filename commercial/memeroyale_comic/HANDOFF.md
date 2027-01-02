@@ -6,6 +6,7 @@
 - Found and fixed at full size: soldiers now hold, aim, carry and raise their rifles (`games2.Gun`), muzzle fire at the muzzle (`Flash`); race cars, drivers and the truck drawn crisp like characters (ids 12-15); the truck overtakes BETWEEN the cars and the lens goes up to Pepe; loose pieces never on a face or filling the lens (`film.tidy`).
 - `patch.py SHOT a-b,c-d` redoes single pictures of a finished shot through the queue. Redone in full: army1, army2, army3, race0, race2. Patched: bat1, bat3, sam5, hop.
 - The knight model carries every weapon at once: `guests.DROP` keeps one sword and one shield (all knight scenes).
+- 2027-01-02, 04:20 UTC: every shot rendered once; land (robe through the floor) and war2 (a cube over his mouth) fixed and being redrawn; `rooms.sh` running. Then `steps.sh land`, contacts.py, soundtrack.py, `final.sh`, checks, send the whole film.
 - 2027-01-02, 03:50 UTC: new ending SENT with the calm handshake (the user: "No jumping on the handshake"). contacts.json and mix.wav are current.
 - 2027-01-02, 03:20 UTC: ENDING SENT (door3 to home2, 30 s). Left: reveal, land, war1-4 in the queue, then rebuild the ride/room/dive/homepic/home pictures and `final.sh`.
 - `bash rooms.sh` (after the queue is empty, never beside it) makes room, dive, homepic and home again. store was missing from the queue, added.

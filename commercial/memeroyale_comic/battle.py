@@ -63,8 +63,8 @@ def duel(name='c5b', **kw):
     return S, R, show, hits
 
 
-def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21), lens=None):
-    """Cubes the net pulls out of the world: they start on the grass and wind up into the hole."""
+def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21), lens=None, face=None):
+    """Cubes the net pulls out of the world: they start on the grass and wind up into the hole. None ever comes between the lens and a face."""
     g = np.random.default_rng(seed)
     cols = ('c', 'p', 'w', 'y', 'g', 'v')
     MT = dict(c=Q.mat('r_c', '49e6ff', 27), p=Q.mat('r_p', 'ff4fb4', 27), w=Q.mat('r_w', 'ffffff', 27), y=Q.mat('r_y', 'ffc24a', 27), g=Q.mat('ar_cg', '86b94a', 22, grain=False), v=Q.mat('ar_cv', '7d7a9a', 22, grain=False))
@@ -83,6 +83,10 @@ def rising(n, seed, lo, hi, spread, top=27.0, center=(0, 21), lens=None):
         return Vector((center[0] * w + math.cos(an) * rr, center[1] * w + math.sin(an) * rr, .15 + z))
 
     near = [bool(lens) and min((way(a, r, 1.1 * s * s + .5 * s, s) - Vector(lens)).length for s in np.linspace(0, 2.4, 40)) < 1.5 + .0 for o, a, r, t0, sp, v in L]      # never through the lens
+    if face:
+        A, B = Vector(lens), Vector(face)
+        off = lambda p: (p - A - (B - A) * min(1, max(0, (p - A).dot(B - A) / (B - A).length_squared))).length
+        near = [b or min(off(way(a, r, 1.1 * s * s + .5 * s, s)) for s in np.linspace(0, 2.4, 90)) < .42 for b, (o, a, r, t0, sp, v) in zip(near, L)]
 
     def go(t, k):
         """t seconds of pull, k 0..1 how many of them have let go."""

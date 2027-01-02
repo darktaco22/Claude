@@ -25,7 +25,7 @@ def war2():
     """Close: something hums. His fists sink, cubes lift off the grass round him, one rises past his nose and he follows it with his eyes, up and up. Behind him one after another stops fighting."""
     O, M = arena.build()
     P, step = Pepe('grit', grip=True), crew()
-    C, go = rising(90, 3, .04, .16, 3.2, center=(0, 0), lens=(.4, -2.4, .9))
+    C, go = rising(90, 3, .04, .16, 3.2, center=(0, 0), lens=(.4, -2.4, .9), face=(-.05, 0, 1.28))
     a = Mo.Act(Mo.Rig(P), 56)
     a.path, a.to = (lambda f: (0, 0)), lambda f: 196 - 8 * E_((f - 12) / 14)
     a.play(-14, Mo.clip('Sword_Idle', 1.2, loop=True)), a.play(14, Mo.clip('Idle_Loop', 1, loop=True), 14)

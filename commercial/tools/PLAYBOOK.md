@@ -771,3 +771,5 @@ The user rejected a whole finished film for its animation. Every still had been 
 - End poses with a raised weapon: out to its own side, never between face and lens.
 - Contact is judged in the picture, not by the reach numbers: two palms at the same point can still show a gap when a model's hand is short (Pepe's sits close to the wrist). Aim each hand 3 to 6 cm past the meeting point.
 - Look at what stands behind a chin or hat: a fork tip there became a beard. Move the far thing a little.
+- A foot check does not see a robe or knees under the floor. Short legs: keep extra crouch under 7 cm and look at the last pictures of every landing zoomed in.
+- Loose things flying about: test their path against the line from lens to face as well as against the lens (`battle.rising(face=)`).

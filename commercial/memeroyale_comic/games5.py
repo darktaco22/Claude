@@ -76,7 +76,7 @@ def land():
     a.play(HIT_ - 2, Mo.clip('NinjaJump_Land', .9), 3)
     a.play(HIT_ + 12, Mo.clip('Crouch_Idle_Loop', 1, loop=True), 10)
     a.tilt = lambda f: (20 * (1 - E_((f - 8) / 9)), 14 * math.sin(f * .5) * (1 - E_((f - 9) / 8)), 0)
-    a.dip = lambda f: .30 * pulse(f, HIT_, 16) * E_((f - HIT_ + 1) / 2) + .10 * E_((f - HIT_ - 6) / 8)
+    a.dip = lambda f: .07 * pulse(f, HIT_, 16) * E_((f - HIT_ + 1) / 2)      # no deeper: with .30 his short legs and the robe went through the floor
     a.sq = Mo.keys((0, 1.03), (HIT_ - 2, 1.10), (HIT_ + 2, .86), (HIT_ + 7, 1.03), (HIT_ + 12, 1), (N, 1))
     fl = lambda f: 1 - E_((f - HIT_ + 3) / 4)
     wi = lambda f, s: a.world(f) @ Vector((s * (.60 + .05 * math.cos(f * 1.05)), -.10 + .26 * math.sin(f * 1.05 + s), 1.34 + .26 * math.cos(f * 1.05 + s)))
