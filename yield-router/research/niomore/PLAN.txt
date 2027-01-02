@@ -1,0 +1,7 @@
+QUESTION 145 (written 2027-01-02 14:09 UTC; seen: the present rule on 10-21 to 01-02 (102 trades), stricter and later rules worse on 10-21 to 11-30; NOT seen: any looser rule): can NIO trade MORE often without losing its edge? The account earns the sum, and NIO is only held a few hours a day.
+Data and exits as in questions 143 and 144 (live exits, 2.24% a round trip, bought one minute after the trigger).
+Rules against the present one (first close 1% under the highest close of 15 minutes, 4 hours between purchases):
+ L: 0.75% instead of 1%.
+ C: 2 hours between purchases instead of 4 (never while holding).
+ S: the fall measured over 30 minutes instead of 15.
+Pick on 10-21 to 11-30: the highest sum, if it beats the present rule by 10% or more. Check once on 12-01 to 01-02: live if its sum beats the present rule's by 10% or more AND the average a trade stays above 2%. Otherwise nothing changes and the idea goes on the "No" list. Three rules are tried, one is checked.

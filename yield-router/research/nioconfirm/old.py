@@ -8,7 +8,7 @@ while s['before'] > 1792540800:
         bad += 1; print('refused', bad, r.stdout[:100], flush=True)
         if bad > 15: sys.exit(3)
         time.sleep(90); continue
-    if not L: break
+    if not L or min(c[0] for c in L) >= s['before']: break            # nothing older
     for c in L: s['bars'][str(c[0])] = c[1:6]
     s['before'] = min(c[0] for c in L); json.dump(s, open(f, 'w')); print(time.strftime('%m-%d %H:%M', time.gmtime(s['before'])), len(s['bars']), flush=True); time.sleep(45)
 print('done', len(s['bars']))

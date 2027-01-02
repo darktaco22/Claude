@@ -8679,3 +8679,14 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - NIO hardly moves in the first five minutes after the first low (+0.1% to +0.4%), and +2.5% after ten. So seconds do not matter, a confirmed fall does.
 - Missed falls since 12-14: seven, six of them in the outage of 12-15 to 12-18, one on 12-23 13:32 that just reached 1%. The replay includes them: every outage costs NIO trades.
 - Checked on made-up prices without an edge first: -3.3% a trade for both (cost 2.24%, rest within chance).
+
+## 01-02 does waiting for a confirmed SOL fall make NIO pay more? 14:09 (14:09 written; question 144, by me): no, the present rule is best; nothing changed
+- Plan first (research/nioconfirm), on minutes the earlier test had not touched: 10-21 15:58 to 11-30, live exits, 2.24% for the round trip. Sum of the results per $ used: present rule (first close 1% down) 53 trades, +9.9% a trade (range +6.2% to +13.5%), 35 won, +525%. SOL still down after 3 minutes: 42 trades, +7.1%, +297%. After 5 minutes: 42, +5.1%, +215%. A fall of 1.5%: 25, +4.1%, +101%.
+- The present rule wins both halves against all three, so by plan December was not read for the others.
+- All 102 replayed trades of the present rule by ten days (research/nioconfirm/weeks.py): 10-21 +14.9% a trade (12 trades), 11-01 +14.9% (10), 11-11 +9.9% (18), 11-21 +1.5% (13), 12-01 +8.0% (24), 12-11 -2.4% (12, sum -28%), 12-21 to 01-02 +6.0% (13). One losing stretch of seven; weaker since late November, not steadily shrinking.
+- So both earlier (first low) and later (3 to 5 minutes) are worse than what we do.
+
+## 01-02 can NIO trade more often? 14:09 (14:09 written; question 145, by me): no, the looser trigger made more in October and November and half as much in December
+- Plan first (research/niomore). 10-21 to 11-30, sum per $ used: present rule 53 trades +525%; 0.75% instead of 1%: 93 trades, +8.0% a trade, +743%; 2 hours between purchases instead of 4: 62, +588%; the fall over 30 minutes: 74, +613%. Picked: 0.75%.
+- One check, 12-01 to 01-02: present rule 49 trades, +4.9% a trade, +241%; 0.75%: 77 trades, +1.6% (range -0.8% to +4.0%), +121%, in the second half only +7%. Needed 10% more and over 2% a trade: failed. Nothing changed; the other two were not checked and are not taken up.
+- NIO's rule has now been tried earlier, later, stricter and looser (questions 143 to 145): 1% in 15 minutes by closes stays.
