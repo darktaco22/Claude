@@ -1,15 +1,15 @@
-# Turnaround watch (updated 2027-01-02 07:50 UTC)
+# Turnaround watch (updated 2027-01-02 08:37 UTC)
 
 Watching only; the long-term buys stay with the 3-stage bottom plan.
 
 ## Market triggers
 
-- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.950 (BTC $46,783 vs realized $49,264)
+- FIRING: BTC under its realized price (MVRV < 1): MVRV 0.952 (BTC $46,875 vs realized $49,264)
 - not yet: BTC funding capitulation (< -5%/yr): BTC funding +10.9%/yr
-- not yet: SOL funding capitulation (< -5%/yr): SOL funding -2.5%/yr
+- FIRING: SOL funding capitulation (< -5%/yr): SOL funding -7.9%/yr
 - not yet: Extreme fear (F&G <= 10): Fear & Greed 12
-- not yet: SOL at or under its near support: SOL $57.33 vs support $52.21 (+9.8%)
-- not yet: BTC at or under its near support: BTC $46,783.00 vs support $42,489.00 (+10.1%)
+- not yet: SOL at or under its near support: SOL $57.40 vs support $52.21 (+9.9%)
+- not yet: BTC at or under its near support: BTC $46,875.00 vs support $42,489.00 (+10.3%)
 
 ## News signals in the last 24h (patterns from the 2018, 2020 and 2022 turns)
 
@@ -17,8 +17,7 @@ Watching only; the long-term buys stay with the 3-stage bottom plan.
 - **Inflation cooling**: 0
 - **Capitulation**: 1
   - google news: US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery
-- **Dip buying**: 1
-  - google news: ‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR
+- **Dip buying**: 0
 - **Short squeeze / relief**: 3
   - google news: When Will Bitcoin Recover? Two Reports Point to the Same Month
   - google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?
