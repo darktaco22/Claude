@@ -8,10 +8,11 @@ def med30(x):                                                                   
         q = x[max(0, d - 30) * 24:d * 24]; q = q[np.isfinite(q)]
         if len(q) >= 240: m[d * 24:(d + 1) * 24] = np.median(q)
     return m
-def trades(gap, avg, close, ok, side, T, hold, late=0):
+def trades(gap, avg, close, ok, side, T, hold, late=0, real=None):
     """gap: perp against spot by the hour; avg: average price of the hour. Entry at avg of hour t+1+late. -> (entry hour, exit hour, return after costs and funding, funding)"""
     g = gap - med30(gap); n = len(g); out, free = [], 0; fund = np.zeros(n); G = np.nan_to_num(gap)
     for h in range(8, n, 8): p = G[h - 8:h].mean(); fund[h] = p + min(max(.0001 - p, -.0005), .0005)      # paid by longs at the full hour h, the start of bar h
+    if real is not None: fund = np.where(np.isfinite(real), real, 0.)                # the real payments, where the archive has the month; 0 between payments
     for t in np.flatnonzero(ok & (g * side <= -T)):
         e = t + 1 + late
         if e < free or e + 1 >= n or not np.isfinite(avg[e]): continue
@@ -36,9 +37,14 @@ for i, s in enumerate(N):
     for f in P[s]:
         r = np.load(f)
         if len(r): h = r[:, 0].astype(int); k = (h >= 0) & (h < nd * 24); gap[h[k]] = (r[k, 1] + r[k, 2]) / 2
-    S[s] = (gap, avg, close, np.repeat(top[i], 24) & np.isfinite(close) & np.isfinite(gap))
+    real = np.zeros(nd * 24)
+    for f in P[s]:
+        f = f.replace('/g/', '/f/'); r = np.load(f) if os.path.exists(f) else np.zeros((0, 2))
+        if len(r): h = r[:, 0].astype(int); k = (h >= 0) & (h < nd * 24); real[h[k]] = r[k, 1]
+    S[s] = (gap, avg, close, np.repeat(top[i], 24) & np.isfinite(close) & np.isfinite(gap), real)
+BT = S['BTCUSDT'][1]
 def book(side, T, hold, late=0):
-    R = sorted((*x, s) for s, v in S.items() for x in trades(*v, side, T, hold, late)); op, out = [], []
+    R = sorted((*x, s) for s, v in S.items() for x in trades(*v[:4], side, T, hold, late, v[4])); op, out = [], []
     for x in R:
         op = [e for e in op if e > x[0]]
         if len(op) < 30: op.append(x[1]); out.append(x)
@@ -52,7 +58,7 @@ def show(lab, R, a, b):
     for i, q in enumerate(y): mo[(D0 + D.timedelta(a + i)).strftime('%Y-%m')] += q
     yr = collections.defaultdict(float)
     for g, q in mo.items(): yr[g[:4]] += 1000 * q
-    w = sorted(who.items(), key=lambda q: -q[1]); print(f"{lab:28} {len(R):5} trades on {len(e):4} days, {np.mean([x[2] for x in R]):+.2%} a trade (funding {np.mean([x[3] for x in R]):+.2%}), by day {e.mean():+.2%} t {e.mean() / e.std(ddof=1) * len(e) ** .5:.1f}, per risk {y.mean() / y.std() * 365 ** .5:+.2f}, $ a day {1000 * y.mean():+.2f}, worst drop {(1 - v / np.maximum.accumulate(v)).max():.0%}, by year", {g: round(q) for g, q in yr.items()}, 'best', [(s[:-4], round(q)) for s, q in w[:3]], 'worst', [(s[:-4], round(q)) for s, q in w[-2:]]); return y, mo
+    w = sorted(who.items(), key=lambda q: -q[1]); print(f"{lab:28} {len(R):5} trades on {len(e):4} days, {np.mean([x[2] for x in R]):+.2%} a trade (funding {np.mean([x[3] for x in R]):+.2%}, Bitcoin meanwhile {np.nanmean([BT[x[1]] / BT[x[0]] - 1 for x in R]):+.2%}), by day {e.mean():+.2%} t {e.mean() / e.std(ddof=1) * len(e) ** .5:.1f}, per risk {y.mean() / y.std() * 365 ** .5:+.2f}, $ a day {1000 * y.mean():+.2f}, worst drop {(1 - v / np.maximum.accumulate(v)).max():.0%}, by year", {g: round(q) for g, q in yr.items()}, 'best', [(s[:-4], round(q)) for s, q in w[:3]], 'worst', [(s[:-4], round(q)) for s, q in w[-2:]]); return y, mo
 if MODE == 'design':
     for side in (1, -1):
         for T in (.003, .006):

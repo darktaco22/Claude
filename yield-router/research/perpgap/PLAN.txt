@@ -9,3 +9,6 @@ Variants (8): buy discounts / sell premiums x T 0.3 / 0.6% x 8 / 24 hours.
 Design 2020-10 to 2023-12 picks one: best return per risk with t 3 (one value a day), every full year up, at least $0.20 a day per $1,000, worst drop under 20%. None: closed.
 Kept 2024-01 to 2026-11, read once: above 1.0 per risk, t 2, at least $0.20 a day, still up without its best day and its best month, still above 0.7 per risk entered one hour later, worst drop under 20%.
 If it passes: a $1,000 paper book on Hyperliquid (its own gap is in the live feed).
+
+ADDED 2027-01-02 04:08 UTC, after the design years, before the kept years: the computed funding ignores Binance's caps (SOL: -0.044% a day computed, -0.013% real) and funding is half of the profit. So the real payments (archive, fundingRate) replace the formula; no other change. The pick is made again by the same rule on the design years with real funding, then the kept years are read once.
+Also shown, without deciding: Bitcoin's move during the same hours (is it only a rising market?).

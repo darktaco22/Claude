@@ -8606,3 +8606,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 2020-10 to 2023-12: all six made money again; best per risk '6 swings, 3 hours': 2,175 trades, +1.28% a trade, by day t 5.9, 2.29 per risk, +$1.19 a day, worst drop 13%, every year up ($735 of it in 2021).
 - Kept 2024-01 to 2026-11, read for that one: +$0.60 a day, t 2.0, 1.09 per risk, but worst drop 21% (mark 15%): missed. By year $307, $12, $325. At 1% through: +$0.32 a day.
 - 2017-10 to 2020-08: -$0.10 a day, worst drop 42%; at 1% through -$0.44. The earlier pick (10 swings, 3 hours) on the right coins: -$0.01. Closed.
+
+## 01-02 buy perps that trade under their spot price, sell those over it 04:10 (04:10 written; question 133, by me): near miss, kept years not read
+- Plan first (research/perpgap): hourly gap of the perp to the spot index (Binance archive, 3,830 coin-months, the 30 busiest coins of each day, dead ones in), entry in the hour after the gap passes 0.3 or 0.6% against the coin's own normal, out when it is closed or after 8 / 24 hours, 5% of the account a coin, 0.095% a side. Eight variants.
+- First reading used the funding formula: the pick (buy at 0.3%, 24 h) made +$0.74 a day per $1,000, 1.92 per risk, every year up. But the formula ignores Binance's caps and paid too much (SOL about three times), so the real payments were loaded before the kept years were touched.
+- Design 2020-10 to 2023-12 with real funding, same variant: 1,236 trades, +1.22% a trade (0.48% of it funding; Bitcoin itself +0.27% in the same hours), by day t 3.5, 1.68 per risk, +$0.64 a day, worst drop 11%; by year $54, $494, -$10, $220. The rule was every full year up: 2022 misses by $10 (LUNA alone -$108). No other buying variant does better (2022: -$52 to -$119).
+- Selling coins that trade over spot loses in all four variants.
+- By the plan closed in this form. The kept years 2024-26 are unread, so a new plan may still use them once: question 134, the same without coins in free fall, with the eight tries counted and a higher mark.
