@@ -1,4 +1,4 @@
-# What $1,000 in each paper book is worth (01-02 09:33 UTC)
+# What $1,000 in each paper book is worth (01-02 10:04 UTC)
 
 Paper money. 'Since 12-24' is the honest column for pool books: before that their price losses were counted too low.
 
@@ -6,8 +6,8 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 |---|---|---|---|---|---|---|
 | attention LP ZEC | $1,127 | +12.72 | 6/10 | -6.0% | $1,182 (overstated) | 32 |
 | lab temperature markets, all prices | $1,081 | +16.16 | 4/5 | -0.0% | $1,081 | 5 |
-| short-term trader (real) | $1,063 | +6.32 | 8/10 | -0.8% | $780 | 33 |
 | bad-news shorts | $1,052 | +5.25 | 9/10 | -0.2% | $1,023 | 33 |
+| short-term trader (real) | $1,050 | +4.97 | 8/10 | -0.6% | $784 | 33 |
 | lab auto pairs, random twin | $1,029 | +4.85 | 4/6 | -1.6% | $1,029 | 6 |
 | lab slow trend, whole markets | $1,026 | +5.11 | 4/5 | -0.7% | $1,026 | 5 |
 | lab trend, double size | $1,022 | +3.72 | 4/6 | -5.7% | $1,022 | 6 |
@@ -42,7 +42,7 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | SOL allocator | $999 | -0.15 | 5/10 | -1.5% | $1,008 | 33 |
 | lab trend, coins + stocks + commodities (stopped 12-28) | $998 | -0.29 | 0/6 | -0.2% | $998 | 6 |
 | attention LP HYPE | $997 | -0.26 | 5/10 | -4.1% | $1,061 (overstated) | 24 |
-| coin books (real) | $997 | -0.26 | 3/10 | -1.8% | $1,090 | 33 |
+| coin books (real) | $997 | -0.29 | 3/10 | -2.0% | $1,043 | 33 |
 | lab JLP pool, hedged | $995 | -0.81 | 3/6 | -0.5% | $995 | 6 |
 | attention LP+hedge ZEC | $994 | -0.63 | 6/10 | -0.9% | $1,099 (overstated) | 32 |
 | playbook SOL hold | $993 | -0.68 | 4/10 | -4.5% | $969 | 24 |
@@ -75,7 +75,7 @@ Paper money. 'Since 12-24' is the honest column for pool books: before that thei
 | operator 5-min farm | $948 | -5.23 | 4/10 | -6.5% | $810 (overstated) | 32 |
 | attention LP MU | $933 | -6.75 | 4/10 | -6.7% | $996 (overstated) | 24 |
 | exp unhedged | $932 | -6.76 | 4/10 | -7.7% | $1,152 (overstated) | 32 |
-| runner book | $931 | -6.91 | 5/10 | -7.4% | $836 | 34 |
+| runner book | $911 | -8.92 | 5/10 | -9.6% | $801 | 34 |
 | exp unhedged_park | $873 | -12.73 | 1/10 | -12.7% | $808 (overstated) | 29 |
 
 ## Running tests

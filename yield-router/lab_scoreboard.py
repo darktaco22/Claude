@@ -20,8 +20,8 @@ if os.path.exists(f): TESTS += [tuple(x) for x in json.load(open(f))]
 def chain(d, since=''):
     v = pk = 1000.0; dd = 0.0; r = []
     for k in sorted(d):
-        if k < since or not d[k]['start'] or d[k]['start'] <= 0: continue
-        x = d[k]['pnl'] / d[k]['start']; v *= 1 + x; pk = max(pk, v); dd = min(dd, v / pk - 1); r.append(x)
+        if k < since or not d[k]['cap'] or d[k]['cap'] <= 0: continue
+        x = d[k]['pnl'] / d[k]['cap']; v *= 1 + x; pk = max(pk, v); dd = min(dd, v / pk - 1); r.append(x)
     return dict(v=v, dd=dd, n=len(r), green=sum(x > 0 for x in r), day=(v - 1000) / len(r) if r else 0.0)
 
 

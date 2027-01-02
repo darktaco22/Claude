@@ -422,3 +422,5 @@
 {"book": "chip pairs, calm bigger", "pair": "SMSN/DRAM", "side": 1, "opened": 1798858800, "hours": 4.0, "bp": 12.8}
 {"book": "auto pairs, random twin", "pair": "MRVL/ORCL", "side": 1, "opened": 1798841700, "hours": 8.75, "bp": 34.3}
 {"book": "auto pairs, random twin", "pair": "SKHX/MRVL", "side": 1, "opened": 1798849800, "hours": 8.5, "bp": 71.4}
+{"book": "asia pairs", "pair": "TSM/AVGO", "side": -1, "opened": 1798848000, "hours": 10.0, "bp": 22.3}
+{"book": "asia pairs", "pair": "TSM/SMH", "side": -1, "opened": 1798848000, "hours": 10.0, "bp": 13.9}

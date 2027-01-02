@@ -1,20 +1,15 @@
 {
- "t": 1798872405.9508371,
+ "t": 1798883828.9795184,
  "events": [
   {
    "topic": "Rose Bowl Game",
-   "event": "Rescheduled college football game after heavy rain",
+   "event": "Game rescheduled to Saturday after flooding",
    "date": "2027-01-02"
   },
   {
-   "topic": "Trump Impeachment Articles",
-   "event": "Democrats file articles of impeachment against Trump",
+   "topic": "Trump impeachment articles",
+   "event": "Democrats file impeachment articles against Trump",
    "date": "2027-01-03"
-  },
-  {
-   "topic": "Ethereum Software Upgrade",
-   "event": "Validators' deadline to update software before penalty pause",
-   "date": "2027-01-07"
   }
  ]
 }

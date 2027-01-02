@@ -192,15 +192,16 @@ def daily(rows=None):
     books = sorted({b for r in rows for b in r['v']})
     for b in books:
         series = _clean([(r['t'], r['v'][b] - r['dep'].get(b, 0)) for r in rows if b in r['v']])
+        put = [(r['t'], r['dep'].get(b, 0) or 0) for r in rows if b in r['v']]
         if b == 'short-term trader (real)': series = _trader_early(rows) + series
         byday = collections.OrderedDict()
         for t, v in series: byday.setdefault(day_of(t), []).append(v)
-        prev = None
+        prev = None; last_t = {d: max(t for t, _ in series if day_of(t) == d) for d in byday} if any(x for _, x in put) else {}; moved = 0.0
         for d, vals in byday.items():
             start = prev if prev is not None else 1000.0 if b.startswith('lab ') or b in ('trend book', 'multi farm 5m') else vals[0]     # opening costs count too
             best = max(vals) - start; pnl = vals[-1] - start
-            out[b][d] = dict(pnl=pnl, start=start, best=best, giveback=max(0.0, best - pnl), hours=len(vals))
-            prev = vals[-1]
+            out[b][d] = dict(pnl=pnl, start=start, cap=start + moved, best=best, giveback=max(0.0, best - pnl), hours=len(vals))      # cap: the money really in the account that morning (01-02: returns were divided by `start`, which leaves out money added later)
+            prev = vals[-1]; moved = next((x for t, x in reversed(put) if t <= last_t[d]), 0.0) if last_t else 0.0
     return out
 
 
@@ -244,7 +245,7 @@ MOVE = 0.004                       # pool exit + entry + perp fees per $ moved b
 
 
 def _rets(D, books, today):
-    return {b: {d: x['pnl'] / x['start'] for d, x in D.get(b, {}).items() if d != today and x['hours'] >= 6 and x['start'] > 0}
+    return {b: {d: x['pnl'] / x['cap'] for d, x in D.get(b, {}).items() if d != today and x['hours'] >= 6 and x['cap'] > 0}
             for b in books}
 
 

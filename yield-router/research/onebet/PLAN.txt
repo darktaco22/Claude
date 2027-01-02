@@ -1,0 +1,8 @@
+QUESTION 141 (written 2027-01-02 10:03 UTC, before any link was computed; known: single links of 12-30, 'strong against weak' with cloud pairs +0.62, slow trend +0.68): how many of our paper accounts are separate bets?
+Data: tracker_data/book_ledger.jsonl, value minus money put in, from 12-28 06:00 (when most lab books run) to now; changes over 4-hour steps (last value known at the step), books that moved in at least half of the steps. Second cut from 12-24 for the older books. About 30 steps: single links are noisy (a link under about 0.36 is nothing), so only groups are read.
+1. Groups: average-link grouping, books join while the average link is 0.6 or more.
+2. How many bets: (sum of eigenvalues)^2 / sum of squares, against the same books with their times shifted at random (1,000 draws).
+3. What the common bet is: links of each book with Bitcoin, SOL (playbook hold books) and chip stocks (SMH).
+4. The two real accounts (long-term, short-term): which group they are in.
+Use: a group counts as ONE piece of evidence at the reviews. Nothing is bought or sold on 5 days of links; 'five parts' keeps its review of 02-26. Only if the two real accounts are in the same group (0.6 or more) do I look at whether their idle cash should follow different rules.
+CHANGE 10:04, before any result was seen (the script stopped on missing values): steps without a ledger row in the last 2 hours are left out (outage of 12-31), so one step is longer; the first cut starts 12-29 12:00, when the last of the all-in-one books had started.
