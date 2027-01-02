@@ -8651,3 +8651,8 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - The books run as the rule says: chip pairs live -$8.79, rule on the same hours -$5.86; cloud -$10.93 / -$9.20 (live checks every 15 minutes, the replay hourly); Asia -$7.28 / -$7.44.
 - In the replay before 12-28 (the time the rules were found on, so too kind): chip +$4.12 a day, cloud +$1.67, Asia +$2.21. Stretches as long as the live one that were as bad: 12.5%, 17.1%, 11.2%; the three together 6.4% (first half of the replay 2.1%, second half 10.6%). If the same swings had no edge at all: 22.3%.
 - By the plan (2 to 10%): watched, decided on the review day (01-11). The five days fit 'no edge' about three times better than 'edge as tested', but both are possible.
+
+## 01-02 trend + improvement run 09:34 (09:34 written): no change
+- Runners since 01-01 21:35: 57 missed, none with a topic in our feeds; 33 sweeps linked coins. Biggest linked one: LiveWar (live war tracker), +24,877% in six hours, linked at 02:10 with liquidity of $4,919 (minimum $5,000), not bought because its setup is not proven.
+- That setup ('trend watch, up 50% or more in the last hour'), all 222 finished practice trades since 12-11: live exits -14.7% a trade (halves -13.6% / -15.9%), best of 19 exit rules -4.1% (buy 20% under the peak); held 24 hours without a stop -37.0%, although one coin made +2,573%. With the story under 6 h old (46 trades): -24.2%, best rule -9.2%. LiveWar itself (still open, peak +2,255%) does not turn this: one such coin in 222 adds about 3 to 10 points to 'hold 24 h', which stays far negative. Staying out was right.
+- War and peace group (since 01-02, review 01-09): no finished practice trade yet.
