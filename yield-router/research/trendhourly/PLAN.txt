@@ -1,0 +1,10 @@
+QUESTION 135 (written 2027-01-02 06:04 UTC, before any result): does the coin trend rule earn more per risk when the swings behind its sizes are measured from hourly prices?
+Reason: 30 daily closes say little about how wild a coin is now; 24 readings a day say it far better, so sizes could react sooner and with less noise. The side (21/28/35/42 days) stays the same.
+Data and base rule: research/trendwide (30 most traded Binance perps of each moment, dead ones in, real funding, costs 0.095%), 2021-01 to 2026-11; hourly closes of the same perps.
+Swing of a coin = root of the average daily sum of squared hourly moves. Swing of the book = the same for the sum of weight x hourly move.
+  H30: coins and book over 30 days. H10: coins and book over 10 days. B10: coins as now (30 daily closes), only the book over 10 days of hours.
+Hourly and daily swings differ in level, so all are compared per risk; the dollars of the variant are also shown at the base rule's swing. Three variants, no others.
+A coin-day with under 80% of its hours keeps the daily measure.
+Design 2021-24 picks the best one, if at least 0.10 return per risk above the base rule; else stop.
+Kept 2025-01 to 2026-11 read once: at least 0.10 per risk ahead, daily difference (both at the same swing) t over 1, still ahead with one more day of delay, worst drop at the same swing not over 1.2 times as deep.
+If it passes: into trend_book.py with Hyperliquid's own hourly candles.

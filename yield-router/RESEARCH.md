@@ -8623,3 +8623,11 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - 50%: 1,167 trades, +0.95% a trade, t 3.2, 1.73 per risk, +$0.47 a day, worst drop 6%; by year $26, $336, -$28, $220: 2022 down, missed. 30%: +0.66%, t 2.8 (3 needed), 1.40 per risk, +$0.27 a day; every year up: missed.
 - The filter did take LUNA out, but also the best rebounds of 2021 and 2022: coins in free fall were a good part of the profit, not only of the loss. After taking off Bitcoin's move +0.8 to +0.9% a trade remains in every version.
 - 2024 to 2026-11 was never read for this idea, and no third round follows.
+
+## 01-02 trend rule with swings measured from hourly prices 06:05 (06:05 written; question 135, by me): no better
+- Plan first (research/trendhourly): same coins, sides and costs as the trend rule; only the swings behind the sizes come from hourly instead of daily closes. Three versions, design 2021-24, mark +0.10 per risk.
+- Base 0.77 per risk, +$0.45 a day per $1,000. Coins and book over 30 days of hours: 0.77 (+0.007, t 0.1); over 10 days 0.67; only the book over 10 days 0.67, both with deeper drops (25 to 26% against 19% at the same swing). Stopped; 2025-26 not read for it. Reacting faster to wild weeks costs money, as with the earlier brake (question 114).
+
+## 01-02 Polymarket's Bitcoin and Ethereum price questions against Deribit's options 06:05 (06:05 written; question 136, step 0, by me): priced the same, closed
+- Plan first (research/optiongap): all open 'above X on day D' questions ending in 1 to 7 days (64 Bitcoin, 66 Ethereum with both sides offered), order books against the chance implied by Deribit's option prices, read within half a minute. Taker fee 1% x p x (1 - p).
+- Middle of the market minus the option chance: typically 0.7 cents (Bitcoin) and 0.5 cents (Ethereum), on average -0.3 and +0.1. Offers 2 cents or more too cheap after the fee: 0 of 65 usable ones (the mark was 10%). One snapshot on a quiet Saturday morning; no recorder started.

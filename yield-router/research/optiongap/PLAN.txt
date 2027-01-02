@@ -1,0 +1,6 @@
+QUESTION 136, step 0 (written 2027-01-02 06:05 UTC, before any price was compared): are Polymarket's 'Bitcoin / Ethereum above X on day D' questions priced differently from Deribit's options, by more than the costs?
+Reason: options are priced by professionals, these questions partly by bettors. An earlier test used past swings as the fair chance (+3.9 cents, then -4.2): not good enough. Option prices are the better judge.
+Snapshot, both sides read within two minutes: every open 'above' question of BTC and ETH ending in 1 to 7 days, best bid and offer with sizes from the public order book; Deribit's mark volatility of all options.
+Fair chance = slope of the option price against the strike (smile included), variance drawn in a straight line between the expiries around the question's end, Deribit's own forward.
+Edge = fair chance minus the offer for Yes (or minus the offer for No), minus the taker fee of the market. Only offers from 5 to 95 cents with 50 dollars or more behind them.
+Go on (an hourly recorder, then a paper account) only if at least 10% of the questions show 2 cents or more after the fee, on both coins, and the gaps do not all point the same way (that would be a fault of the model or of the clock, not an edge). Else closed.
