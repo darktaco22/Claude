@@ -428,3 +428,18 @@
 {"book": "asia pairs", "pair": "KIOXIA/SNDK", "side": -1, "opened": 1798722000, "hours": 46.0, "bp": -272.0}
 {"book": "asia pairs", "pair": "TSM/ASML", "side": 1, "opened": 1798844400, "hours": 12.0, "bp": 33.9}
 {"book": "asia pairs", "pair": "HYUNDAI/TSLA", "side": -1, "opened": 1798869600, "hours": 5.0, "bp": 51.0}
+{"book": "cloud pairs", "pair": "NBIS/IREN", "side": -1, "opened": 1798834500, "hours": 15.0, "bp": -17.4}
+{"book": "auto pairs, random twin", "pair": "CRCL/AMD", "side": 1, "opened": 1798839000, "hours": 14.0, "bp": 29.2}
+{"book": "auto pairs, random twin", "pair": "SKHX/CRCL", "side": -1, "opened": 1798839000, "hours": 14.0, "bp": 0.0}
+{"book": "auto pairs", "pair": "SMSN/SKHY", "side": -1, "opened": 1798872300, "hours": 5.0, "bp": 16.5}
+{"book": "auto pairs, no loners", "pair": "SMSN/SKHY", "side": -1, "opened": 1798872300, "hours": 5.0, "bp": 16.5}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/SKHY", "side": -1, "opened": 1798872300, "hours": 5.0, "bp": 16.5}
+{"book": "chip pairs", "pair": "SKHX/MU", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 43.9}
+{"book": "chip pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 18.5}
+{"book": "chip pairs, double size", "pair": "SKHX/MU", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 43.9}
+{"book": "chip pairs, double size", "pair": "SKHY/DRAM", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 18.5}
+{"book": "chip pairs, calm bigger", "pair": "SKHX/MU", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 43.9}
+{"book": "chip pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798855200, "hours": 10.0, "bp": 18.5}
+{"book": "auto pairs", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
+{"book": "auto pairs, no loners", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
+{"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}

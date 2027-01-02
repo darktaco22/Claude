@@ -1,0 +1,7 @@
+QUESTION 143 (written 2027-01-02 12:04 UTC; seen: the trader's check gaps of the last 4 hours, median 37 s, 33% over 60 s, longest 173 s, and SOL's minutes around the buy of 01-01 21:10; not seen: delays and NIO's minute prices): how fast do we buy NIO after SOL's fall, and what would faster earn?
+Data: SOL-USD 1-minute candles (Coinbase), NIO 1-minute candles (GeckoTerminal) from 20 minutes before to 60 minutes after each of the 37 purchases.
+1. Delay = our buying time minus the end of the first minute whose LOW is 1% under the highest high of the 15 minutes before ('touch'), and the same with closes only ('close'); first such minute within the 30 minutes before the purchase.
+2. NIO's price by minute after the touch against its price at the end of the touch minute: average over the trades at 1, 2, 3, 5, 10 and 30 minutes.
+3. What speed is worth: NIO's close in the minute of our purchase against its close one minute after the touch, averaged; the 5% to 95% range by redrawing trades.
+4. Falls we did not buy at all since 12-14 (4 hours between purchases, trader running or not).
+Rule: if speed is worth 0.5% a trade or more on average and the range's lower end is above zero, SOL gets its own check every 10 seconds in a background thread. Otherwise nothing changes.
