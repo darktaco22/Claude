@@ -410,3 +410,6 @@
 {"book": "auto pairs", "pair": "SKHY/DRAM", "side": 1, "opened": 1798849800, "hours": 3.5, "bp": 12.8}
 {"book": "auto pairs, no loners", "pair": "SKHY/DRAM", "side": 1, "opened": 1798849800, "hours": 3.5, "bp": 12.8}
 {"book": "auto pairs, calm bigger", "pair": "SKHY/DRAM", "side": 1, "opened": 1798849800, "hours": 3.5, "bp": 12.8}
+{"book": "auto pairs", "pair": "SMSN/SKHY", "side": -1, "opened": 1798844400, "hours": 5.25, "bp": 22.1}
+{"book": "auto pairs, no loners", "pair": "SMSN/SKHY", "side": -1, "opened": 1798844400, "hours": 5.25, "bp": 22.1}
+{"book": "auto pairs, calm bigger", "pair": "SMSN/SKHY", "side": -1, "opened": 1798844400, "hours": 5.25, "bp": 22.1}

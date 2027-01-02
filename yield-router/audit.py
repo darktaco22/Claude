@@ -424,10 +424,19 @@ def test_account():
     except Exception as e: flag('MED', 'test account', f'check failed: {e}')
 
 
+def big_files(root=HERE, limit=80e6):
+    """Audit 01-02: live/shadow_results.jsonl grows about 6 MB a week; GitHub refuses a file over 100 MB, and then no push works at all."""
+    for d in ('live', 'tracker_data'):
+        for r, _, F in os.walk(os.path.join(root, d)):
+            for f in F:
+                n = os.path.getsize(os.path.join(r, f)) if os.path.exists(os.path.join(r, f)) else 0
+                if n > limit: flag('MED', 'repository', f"{d}/{f} is {n / 1e6:.0f} MB; GitHub refuses pushes over 100 MB: move its old lines to a packed file")
+
+
 if __name__ == '__main__':
     news_rules()
     if '--lock-news' in sys.argv: sys.exit(0)
-    short_term(); long_term(); finder_caches(); sweep_links(); test_account(); event_flood()
+    short_term(); long_term(); finder_caches(); sweep_links(); test_account(); event_flood(); big_files()
     order = {'HIGH': 0, 'MED': 1}
     for sev, book, msg in sorted(ISSUES, key=lambda x: order[x[0]]): print(f'{sev:4} [{book}] {msg}')
     print(f"{len(ISSUES)} issue(s), {sum(s == 'HIGH' for s, _, _ in ISSUES)} high" if ISSUES else 'no issues found')

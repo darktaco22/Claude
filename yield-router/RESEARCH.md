@@ -8613,3 +8613,7 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Design 2020-10 to 2023-12 with real funding, same variant: 1,236 trades, +1.22% a trade (0.48% of it funding; Bitcoin itself +0.27% in the same hours), by day t 3.5, 1.68 per risk, +$0.64 a day, worst drop 11%; by year $54, $494, -$10, $220. The rule was every full year up: 2022 misses by $10 (LUNA alone -$108). No other buying variant does better (2022: -$52 to -$119).
 - Selling coins that trade over spot loses in all four variants.
 - By the plan closed in this form. The kept years 2024-26 are unread, so a new plan may still use them once: question 134, the same without coins in free fall, with the eight tries counted and a higher mark.
+
+## 01-02 audit 04:49 (04:49 written): clean
+- audit.py: no issues. Last 300 events: no errors. Code changed since yesterday (coin feed grace time, two coin groups, news shorts off, one-day payback) read: no fault; two open bad-news shorts (SPCX, COIN) run out as planned. All running books were marked at 04:00.
+- Ahead of time: live/shadow_results.jsonl is 19.5 MB and grows about 6 MB a week; over 100 MB GitHub refuses every push (about April). audit.py now warns from 80 MB (tried with a low limit: it flags the file).
