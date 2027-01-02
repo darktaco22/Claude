@@ -1,4 +1,7 @@
 # Temple Rush and the Arena of Embers on the motion layer, read by film.py after games3.py.
+from mathutils import Quaternion
+
+
 def melt(g, P, f, t_):
     """A guest's own clips, one melting into the next. P: [(from frame, clip, speed, loops)]."""
     def one(i):
@@ -15,6 +18,62 @@ def melt(g, P, f, t_):
         for b in g.arm.pose.bones:
             l, q, c = A_[b.name]
             b.location, b.rotation_quaternion, b.scale = l.lerp(b.location, k), q.slerp(b.rotation_quaternion, k), c.lerp(b.scale, k)
+
+
+class Gallop:
+    """A real gallop for the jaguar, whose own file only knows a walk: fore and hind legs in pairs, the body stretches (phase 0) and gathers (.5), tail against it. The lowest paw is on the ground, plus the bit of flight when it is stretched."""
+    # the file's names mislead: limbs 1 are the FORE legs, Spine_0..2 neck and head, Head_0 and bone_19/20 the tail; it looks to its own +x
+    FORE, HIND = ('tripo::1_%s_Limb_', ((1.0, 0), (.0, -58), (.0, -40))), ('tripo::0_%s_Limb_', ((.35, 0), (.9, 18), (.0, -50), (.0, 10)))
+
+    def __init__(s, g):
+        s.g = g
+        g.sleep(True)
+        g.pose('preset:quadruped:walk', 0, 24)
+        s.Q = {b.name: Quaternion() for b in g.arm.pose.bones}
+        for b in g.arm.pose.bones:
+            b.location, b.rotation_quaternion = (0, 0, 0), s.Q[b.name]
+        g.sleep(False)
+        g.root.matrix_world = Matrix()
+        s.z = []
+        for i in range(24):
+            s.pose(i / 24)
+            bpy.context.view_layer.update()
+            dg, lo = bpy.context.evaluated_depsgraph_get(), 9
+            for o in g.meshes:
+                e = o.evaluated_get(dg)
+                m = e.to_mesh()
+                c = np.empty(len(m.vertices) * 3)
+                m.vertices.foreach_get('co', c)
+                M = np.array(e.matrix_world)
+                lo = min(lo, float((c.reshape(-1, 3) @ M[2, :3] + M[2, 3]).min()))
+                e.to_mesh_clear()
+            s.z.append(lo)
+
+    def turn(s, n, th):
+        """Turn a bone about the animal's own side axis (+ = the far end goes forward)."""
+        b = s.g.arm.pose.bones[n]
+        ax = b.bone.matrix_local.to_3x3().inverted() @ Vector((0, -1, 0))
+        b.rotation_quaternion = s.Q[n] @ Quaternion(s.Q[n].inverted() @ ax, math.radians(th))
+
+    def pose(s, ph):
+        w = 2 * math.pi
+        for (nm, J), A, p0 in ((s.FORE, 42, .02), (s.HIND, 40, .50)):
+            for side, off in (('Left', -.045), ('Right', .045)):
+                q = w * (ph - p0 - off)
+                sw, fl = A * math.cos(q), max(0, -math.sin(q)) ** 1.2        # swing; folded only on the way forward
+                for i, (a, b) in enumerate(J):
+                    s.turn(nm % side + str(i), a * sw + b * fl)
+        c = math.cos(w * ph)
+        s.turn('tripo::Spine_0', -5 * c), s.turn('tripo::Spine_1', -6 * c - 6), s.turn('tripo::Spine_2', 9 * c)
+        s.turn('tripo::Head_0', 16 * math.cos(w * (ph - .12))), s.turn('bone_19', 10 * math.cos(w * ph))
+
+    def show(s, ph, at, pitch=0.0, air=0.0):
+        s.pose(ph)
+        u = ph % 1 * 24
+        i = int(u)
+        z = s.z[i % 24] + (s.z[(i + 1) % 24] - s.z[i % 24]) * (u - i)
+        c = math.cos(2 * math.pi * ph)
+        s.g.root.matrix_world = Matrix.Translation((at[0], at[1], air - z + .09 * max(0, c) ** 2)) @ Matrix.Rotation(math.radians(pitch - 4 * math.sin(2 * math.pi * ph)), 4, 'X')
 
 
 def halves(R=2.35, seed=4):
@@ -79,9 +138,10 @@ def temple1():
     x_.bake()
     print(a.report('temple1 pepe')), print(x_.report('temple1 explorer'), 'stone at the column', TC, flush=True)
     jg = actor('o/tr_jaguar', 1.05, 14)
-    J = Own(jg, 'preset:quadruped:walk', 'preset:quadruped:walk', lambda f: (2.0, Y0 - 1.2 - V * f), lambda f: 180)
+    J = Gallop(jg)
     JH = HOP - 1.2 / V
     jz = Mo.arc(JH - 9, JH + 9, .95)
+    jp = lambda f: .64 + (f - JH + 9) * V / 2.3 if f < JH - 9 else .64 + .74 * (f - JH + 9) / 18 if f < JH + 9 else 1.38 + (f - JH - 9) * V / 2.3      # one long stretched leap over the gap
     bo = boulder()
     G.lights((212, 50), (25, 34), (110, 15))
     Du = Puffs(a, cols=[('d8c89a', 0), ('a8a07a', 0)], n=7, size=(.03, .09), big=(HOP + 7,), name='du')
@@ -91,9 +151,7 @@ def temple1():
         Mo.grip(P, 'Right', 1.0), Mo.grip(P, 'Left', .4)
         a.show(f, 'shock' if 18 < f < 42 else 'shout' if f > 62 or HOP - 7 < f < HOP + 7 else 'grit')
         x_.show(f)
-        J.show(f)
-        jy = Y0 - 1.2 - V * f
-        jg.root.matrix_world = Matrix.Translation((2.0, jy, jz(f) + .07 * abs(math.sin(J.run[f] / J.cyc * math.pi)))) @ Matrix.Rotation(math.radians(-16 * math.cos(math.pi * min(1, max(0, (f - JH + 9) / 18))) * (JH - 9 < f < JH + 9) - 5 * math.sin(J.run[f] / J.cyc * 2 * math.pi)), 4, 'X')
+        J.show(jp(f), (2.0, Y0 - 1.2 - V * f), -16 * math.cos(math.pi * min(1, max(0, (f - JH + 9) / 18))) * (JH - 9 < f < JH + 9), jz(f))
         d = (a.world(f).to_3x3() @ Vector((-.25, -.55, .75))).normalized()
         Ba.at(a.hand('Right', f) + d * .18, d)
         Li.go(a.joint('Hips', f) - Vector((0, 0, .62)), f, 7)

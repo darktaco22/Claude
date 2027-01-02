@@ -184,7 +184,7 @@ put(motor(3.8, 120, 175), A_('race0', -2), .22), put(motor(2.6, 210, 300), A_('r
 for f, p in ((11, -.3), (26, .4), (46, .6)):
     put(skid(.45, 820 + 9 * f), A_('race0', f), .06, p)
 put(verb(thud(.5, 90, 1.4, 1.4), .8, .25), A_('race0', 30), .50), put(verb(metal(520, .8), 1.0, .35), A_('race0', 30), .16), put(crackle(.5, 1200, 7000, 90), A_('race0', 30), .10)
-put(skid(1.15, 980), A_('race0', 32), .12, (-.1, -.7)), put(filt(noise(1.1), 250, 2200) * np.hanning(int(1.1 * SR)), A_('race0', 32), .12, (-.1, -.7))
+put(skid(.45, 980), A_('race0', 32), .12, (-.1, -.5)), put(skid(.40, 900), A_('race0', 42), .09, (-.5, -.6)), put(filt(noise(1.1), 250, 2200) * np.hanning(int(1.1 * SR)), A_('race0', 32), .12, (-.1, -.7))
 put(whoosh(.6, 400, 1500, .6, .6), A_('race0', 62), .22, (.5, -.6)), put(motor(.9, 320, 210) * np.hanning(int(.9 * SR)), A_('race0', 64), .16, (.3, -.9))
 put(motor(1.3, 150, 190), A_('race2', -3), .24), put(motor(2.4, 210, 330), A_('race2', 26), .24)
 for i, (f, p) in enumerate(((6, .7), (40, .7), (55, .8))):

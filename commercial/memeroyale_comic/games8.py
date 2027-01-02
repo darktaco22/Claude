@@ -36,8 +36,8 @@ def mouth(a, f):
 class Swish:
     """The path of a fast blade as one crescent: only while it is fast, thick at the blade and nothing at the tail."""
 
-    def __init__(s, S, col='ffffff', n=7, tail=2.3, fast=.34):
-        s.S, s.n, s.tail, s.fast = S, n, tail, fast
+    def __init__(s, S, col='ffffff', n=7, tail=2.3, fast=.34, wide=.26):
+        s.S, s.n, s.tail, s.fast, s.wide = S, n, tail, fast, wide
         me = bpy.data.meshes.new('swish')
         me.from_pydata([(0, 0, 0)] * (2 * n + 2), [], [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)])
         me.attributes.new('sn', 'FLOAT_VECTOR', 'POINT')
@@ -62,7 +62,7 @@ class Swish:
             u = i / s.n
             p, d = s.at(f - s.tail * k * u)
             w = (1 - u) ** .8
-            L += [p + d * (.90 - .26 * w * k), p + d * .90]
+            L += [p + d * ((.90 - s.wide * w * k)), p + d * .90]
         s.o.data.vertices.foreach_set('co', np.array([x[:] for x in L]).ravel())
         s.o.data.update()
 
@@ -185,7 +185,7 @@ def sam5():
         d = Vector((x + 1.8, y, 0)).normalized()
         w = Mo.keys((-20, 5.2), (38 + 2 * i, 4.6), (74 + i, 0), (90 + i, 0), (106, -1.1))
         R_.append(ninja(i, (lambda f, x=x, y=y, d=d, w=w: (x + d.x * w(f), y + d.y * w(f))), (lambda f, d=d: math.degrees(math.atan2(-d.x, -d.y))), Bl.N2, [(-20, 'high'), (62 + i, 'high'), (74 + i, 'guard'), (88 + i, 'guard'), (97 + i % 4, 'high'), (110, 'high')], gait='Jog_Fwd_Loop', stop=70 + i, again=90 + i, look=lambda f: Vector((-1.8, 0, 1.3))))
-    Sw = [Swish(S, '8affb0', fast=.24), Swish(U, 'ff8a6a'), Swish(V, 'ff8a6a')]
+    Sw = [Swish(S, 'f2fff6', fast=.24, wide=.13, tail=1.7), Swish(U, 'ff8a6a'), Swish(V, 'ff8a6a')]
     Sp = Wd.Burst(26, SPARK, seed=3, size=(.02, .07), floor=0, up=.9, grav=7, name='sk')
     Bo = [Wd.Burst(40, [('3dff7a', 1), ('ffffff', 1), ('ffe27a', 1)], seed=5 + i, size=(.03, .12), floor=0, up=.9, grav=5, name=f'bo{i}') for i in (0, 1)]
     P1, P2 = petals(130, 5, PET), petals(130, 9, PET)

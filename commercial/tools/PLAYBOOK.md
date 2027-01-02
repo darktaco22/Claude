@@ -761,3 +761,11 @@ The user rejected a whole finished film for its animation. Every still had been 
 - Burst pieces that fly at the lens grow into blank plates, and orbiting lights cross faces. `film.tidy(f)` runs after every camera is set: no piece wider than 5% of the picture, none in front of a head. `TIDY=1 film.py -- SHOT ...` lists the affected pictures without rendering; `patch.py SHOT a-b` redoes only those.
 - A prop that is glued to the chest reads as "not held" the moment hands move. Detach it, compute its pose from the character's own joints (`reach` entry with `body=`), and let BOTH hands reach for it (`games2.Gun`: aim, carry, joy). Fire comes out of the muzzle, never out of a hand.
 - Check finished clips at full size at least once per scene: thumbnails hid both faults.
+
+### Animals and cars (Into Imagine, 2027-01-02)
+- A walk clip played fast is not a run. `games4.Gallop` builds one from rotations: fore and hind legs in opposite phase, each pair 9% apart, legs fold only on the way forward, neck and tail against the body, body height measured
+  from the mesh so the lowest paw is on the ground; for a leap hold one stretched cycle over the whole flight.
+- Check which bone moves what before posing an auto-rigged model: the jaguar's `Head_0` is its tail and its `0_` legs are the hind ones. Draw 12 phases from the side first.
+- A car that turns right round in a race reads as a mistake. Let it fishtail (under 25 degrees) and catch it.
+- A swing trail in the weapon's own colour reads as a bent weapon: nearly white, thin, short.
+- End poses with a raised weapon: out to its own side, never between face and lens.

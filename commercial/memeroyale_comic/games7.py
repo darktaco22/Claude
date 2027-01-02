@@ -94,8 +94,8 @@ def onbed(T, truck):
 
 @shot(89, 'coast')
 def race0():
-    """The race is on. We are on the road right in front of them, going backwards: the bear leads, the log and the girl in the teapot car trade paint behind it, bump, and the log goes round once in its own
-    smoke and catches it. Out of the smoke comes the red truck, Pepe standing on the back; it takes them on the outside and roars past the lens."""
+    """The race is on. We are on the road right in front of them, going backwards: the bear leads, the log and the girl in the teapot car trade paint behind it, bump, and the log fishtails in its own
+    smoke and catches it (never round: a car that faces the wrong way looks like a mistake). Out of the smoke comes the red truck, Pepe standing on the back; it takes them on the outside and roars past the lens."""
     O, g = Wd.coast()
     ex = coastset()
     T = Truck(idm=15)
@@ -106,7 +106,7 @@ def race0():
     kx = Mo.keys((-20, 2.6), (0, 2.5), (14, 1.3), (22, 1.9), (HIT, .55), (40, 2.2), (60, 2.9), (100, 2.6))
     lx = Mo.keys((-20, -1.6), (0, -1.5), (14, -.4), (22, -1.4), (HIT, -.85), (40, -2.4), (56, -1.9), (100, -1.2))
     toon = Car('cartoon', kx, lambda f: 11.6 + V * f + .5 * math.sin(f * .11 + 1) + 1.2 * smooth((f - HIT) / 30), seed=1)
-    log = Car('wooden', lx, lambda f: 11.2 + V * f - 3.6 * smooth((f - HIT - 2) / 22) + 1.5 * smooth((f - 60) / 24), spun=lambda f: -360 * Mo.ease((f - HIT - 2) / 27), seed=2)
+    log = Car('wooden', lx, lambda f: 11.2 + V * f - 3.6 * smooth((f - HIT - 2) / 22) + 1.5 * smooth((f - 60) / 24), spun=lambda f: -24 * math.sin(max(0, f - HIT - 1) * .36) * math.exp(-max(0, f - HIT - 1) / 11), seed=2)
     tx = Mo.keys((-20, 0), (0, .4), (18, -.6), (34, .5), (48, .75), (64, .35), (88, .1), (100, .1))
     ty = lambda f: 1.0 + V * f + 14.5 * smooth((f - 22) / 66) + .004 * max(0, f - 40) ** 2
 

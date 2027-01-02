@@ -472,7 +472,7 @@ def tidy(f):
         p, z = M.translation.copy(), big or M.col[0].xyz.length
         v = p - C
         d = v.length
-        k = 1 if big else min(1, .05 * w * d / max(z, 1e-6))
+        k = 1 if big else min(1, 0.03 * w * d / max(z, 1e-6))
         for q, r in F:
             e = q - C
             if d < e.length and v.dot(e) > 0:

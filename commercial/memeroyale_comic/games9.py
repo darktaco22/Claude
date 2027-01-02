@@ -18,9 +18,9 @@ def army3():
     a_turn = Mo.keys((0, 0), (50, 0), (68, 360), (89, 360))
     PT = {HIT[0]: (-.42, -.95, 1.12), HIT[1]: (.52, -.92, 1.18), HIT[2]: (-.05, -.78, 1.72)}
     D = dict(path=lambda f: (px(f), 0), to=lambda f: 180 + a_turn(f), reach=.80, tall=.86, two=False, air=lambda f: Mo.arc(58, 73, .42)(f) + .0, feet=lambda f: 0.0 if 57 < f < 73 else 1.0, lock=lambda f: 1.0,
-             strokes=[(-20, 'wR'), (14, 'wR'), (HIT[0], 'hitF'), (25, 'fin'), (34, 'wL'), (37, 'wL'), (HIT[1], 'hitF'), (47, 'finR'), (56, 'wR'), (60, 'wR'), (HIT[2], 'hitUp'), (71, 'fin'), (80, 'guard'), (89, 'guard')],
+             strokes=[(-20, 'wR'), (14, 'wR'), (HIT[0], 'hitF'), (25, 'fin'), (34, 'wL'), (37, 'wL'), (HIT[1], 'hitF'), (47, 'finR'), (56, 'wR'), (60, 'wR'), (HIT[2], 'hitUp'), (71, 'hitUp'), (78, 'win'), (89, 'win')],
              meet={t: ((lambda f, t=t: Vector(PT[t]) + Vector((px(t), 0, 0))), t) for t in HIT},
-             dip=lambda f: .12 + .04 * math.sin(f * .5) + .16 * max(0, 1 - abs(f - 13) / 6) + .16 * max(0, 1 - abs(f - 36) / 6) + .34 * max(0, 1 - abs(f - 55) / 5) + .30 * max(0, 1 - abs(f - 75) / 5),
+             dip=lambda f: .12 + .04 * math.sin(f * .5) + .16 * max(0, 1 - abs(f - 13) / 6) + .16 * max(0, 1 - abs(f - 36) / 6) + .34 * max(0, 1 - abs(f - 55) / 5) + .30 * max(0, 1 - abs(f - 75) / 5) + .07 * (f > 79) * (1 - math.cos((f - 79) * .9)),
              spine=[(-20, 6, 0, -18), (13, 8, 0, -26), (20, 14, 0, 6), (26, 8, 0, 26), (36, 8, 0, 28), (42, 14, 0, -4), (48, 8, 0, -26), (56, 18, 0, -24), (66, -10, 0, 8), (72, 12, 0, 20), (80, 4, 0, 0), (89, 2, 0, 0)],
              plays=lambda q: [(-14, Mo.clip('Sword_Idle', 1.1, loop=True), 6)], more=[dict(side='Left', at=lambda f: A.world(f) @ Vector((.48, -.22, 1.02)), w=lambda f: .7)],
              look=dict(at=lambda f: gren(f) if f < 74 else Vector((1.6, -.2, 1.5)), w=lambda f: .8 * (1 - E_((f - 53) / 4) * (1 - E_((f - 68) / 4))), up=10))
