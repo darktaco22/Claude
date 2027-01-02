@@ -1,44 +1,44 @@
 {
- "t": 1798899125,
+ "t": 1798901067,
  "market": {
   "BTC": {
-   "px": 46739.0,
-   "prev": 49386.0,
-   "funding": 3.77,
+   "px": 46788.0,
+   "prev": 48948.0,
+   "funding": 5.24,
    "support": 42489.0,
-   "vs_support": 0.1,
+   "vs_support": 0.1012,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1508.96,
-   "prev": 1617.6,
-   "funding": -10.98
+   "px": 1509.1,
+   "prev": 1608.9,
+   "funding": -5.2
   },
   "SOL": {
-   "px": 57.079,
-   "prev": 60.92,
-   "funding": -2.56,
+   "px": 57.135,
+   "prev": 60.471,
+   "funding": -3.08,
    "support": 52.214,
-   "vs_support": 0.0932,
+   "vs_support": 0.0942,
    "next": 52.214
   },
   "fng": 12,
   "realized": 49248,
   "realized_date": "2027-01-01",
-  "mvrv": 0.949
+  "mvrv": 0.95
  },
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.949 (BTC $46,739 vs realized $49,248)"
+   "MVRV 0.950 (BTC $46,788 vs realized $49,248)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +3.8%/yr"
+   "BTC funding +5.2%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
    false,
-   "SOL funding -2.6%/yr"
+   "SOL funding -3.1%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.08 vs support $52.21 (+9.3%)"
+   "SOL $57.13 vs support $52.21 (+9.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $46,739.00 vs support $42,489.00 (+10.0%)"
+   "BTC $46,788.00 vs support $42,489.00 (+10.1%)"
   ]
  },
  "news": {
@@ -60,46 +60,14 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
-   "google news: Negative Funding Increases the Likelihood of a Bitcoin Short Squeeze",
+   "google news: 5 Crypto and AI Data Center Stocks Fell 45%+ in 2026. Which Could Rebound in 2027?",
    "google news: Bitcoin Price Rebound Faces Headwinds as Risks Persist: Will it Crash Below $40k?",
-   "google news: Will Rising Oil Prices Threaten Bitcoin\u2019s Price Recovery in 2027?",
-   "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?"
+   "google news: Negative Funding Increases the Likelihood of a Bitcoin Short Squeeze",
+   "google news: Will Rising Oil Prices Threaten Bitcoin\u2019s Price Recovery in 2027?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798566769,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 12,
-   "on": [],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 4
-   }
-  },
-  {
-   "t": 1798567681,
-   "mvrv": 0.975,
-   "btc": 48086.0,
-   "sol": 59.005,
-   "fund_btc": 10.95,
-   "fund_sol": 8.14,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 2,
-    "Dip buying": 1,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1798568638,
    "mvrv": null,
@@ -4824,6 +4792,36 @@
    "sol": 57.079,
    "fund_btc": 3.77,
    "fund_sol": -2.56,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798900049,
+   "mvrv": 0.95,
+   "btc": 46767.1,
+   "sol": 57.115,
+   "fund_btc": 1.56,
+   "fund_sol": -3.24,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Short squeeze / relief": 5
+   }
+  },
+  {
+   "t": 1798901067,
+   "mvrv": 0.95,
+   "btc": 46788.0,
+   "sol": 57.135,
+   "fund_btc": 5.24,
+   "fund_sol": -3.08,
    "fng": 12,
    "on": [
     "BTC under its realized price (MVRV < 1)"
