@@ -5,7 +5,7 @@
 - User's note on the sent film: his arms went through his body at the Meme Royale portal; have him walk into it like a closed glass door, and so learn about the quest (BRIEF.md). Done in `gate.py` (read last by film.py): `door1` (marches at it, skipping), `door2` (seen from inside the glass: BONK at 32, flat, falls, dizzy), `gate` (pokes it, lock + 0/9, nine lamps blink, he gets it, the warm light of the next hole). 25 s proof sent (walk .. store).
 - Film is two bars longer: 4726 frames. `cut.NEWBARS`: score3.py goes on counting in the OLD bar numbers after the gate (RAW = True: real bars), so all later music is the same.
 - `motion.solid / Act.arms` = automatic check for arms inside his body or head, printed by steps.sh (`ARMS {...}`; only Pepe). `a.free = True` brings hands and elbows out. army2, army3, race2 had the fault and are redrawn (swings end in front of the chest). Looked at and fine: bat3, ember2, hop, sam5, temple2, thanks, war3, war4, dash2, dash3.
-- Next: queue `/root/gp/queue_gate.txt` through `rq.sh` until QUEUE EMPTY, then mix.wav, `CRF=23 bash final.sh`, checks, send the whole film.
+- All rendered; the whole film (3:18, 4726 frames + fade, -12.2 LUFS, peak -1.9 dBFS, no missing, black or frozen picture before the fade) was SENT 2027-01-02 about 16:20 UTC; copy at /root/gp/Into_Imagine_full.mp4. Next: the user's notes on it.
 
 ## STATE 2027-01-02, 12:00 UTC: THE WHOLE FILM IS FINISHED
 - 3:15 (4637 frames + fade), every shot on the motion layer, all clips on the disk (/root/gp/clips, 51 entries of cut.py complete). Sent copy: `CRF=23 bash final.sh OUT` (about 290 MB; the default CRF 18 makes 683 MB).
