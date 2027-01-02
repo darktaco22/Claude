@@ -444,3 +444,6 @@
 {"book": "auto pairs, no loners", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
 {"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
 {"book": "auto pairs, random twin", "pair": "DRAM/CRCL", "side": -1, "opened": 1798839000, "hours": 14.75, "bp": -15.8}
+{"book": "auto pairs", "pair": "IREN/CRCL", "side": 1, "opened": 1798871400, "hours": 6.75, "bp": 51.5}
+{"book": "auto pairs, no loners", "pair": "IREN/CRCL", "side": 1, "opened": 1798871400, "hours": 6.75, "bp": 51.5}
+{"book": "auto pairs, calm bigger", "pair": "IREN/CRCL", "side": 1, "opened": 1798871400, "hours": 6.75, "bp": 51.5}

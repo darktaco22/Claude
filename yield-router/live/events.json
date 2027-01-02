@@ -1,15 +1,10 @@
 {
- "t": 1798883828.9795184,
+ "t": 1798895162.1382444,
  "events": [
   {
    "topic": "Rose Bowl Game",
-   "event": "Game rescheduled to Saturday after flooding",
+   "event": "Rose Bowl game, postponed by flooding, rescheduled to Saturday",
    "date": "2027-01-02"
-  },
-  {
-   "topic": "Trump impeachment articles",
-   "event": "Democrats file impeachment articles against Trump",
-   "date": "2027-01-03"
   }
  ]
 }
