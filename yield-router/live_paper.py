@@ -1081,7 +1081,22 @@ RUNNER_WAVES = {'Bitcoin runes / ordinals wave': (re.compile(r'\brunes?|ordinals
                 # coins match, all members; replay over 25 days: 10 of their 27 runs would have had the topic. 'mog' and 'maxxing' alone do not count.
                 'Looksmaxing / Clavicular wave': (re.compile(r'\blooks[\s-]?max|\bclavicular\b|\bquanticular\b|\bincels?\b|\binvoluntary\s+celibate', re.I),
                  'Coins about looksmaxing and the streamer Clavicular (@clavicular), his posts and his jokes (Looksmax, Clavicular Coin, Quanticular, '
-                 'The Market Mover, Testicular, Involuntary Celibate)')}
+                 'The Market Mover, Testicular, Involuntary Celibate)'),
+                # review 01-02 01:24: new US and Israeli strikes on Iran (news from 22:00 on 01-01; 'iran' was a topic since 14:39), and war and peace coins
+                # ran without one: Warcoin +1,702%, Spread World Peace +1,193%, Year of the Warfighter +577%, Peace Coin +459%; the same on 12-28 (WAR,
+                # warcoin $468k, Monitoring the Situation). 12 of 3,241 missed coins match, all members; 7 of their 15 runs would have had the topic.
+                # The words must stand in the coin's NAME (before the first ';'); 'trade war' does not count.
+                'War and peace coins wave': (re.compile(
+                    r"^[^;]*(?:\bwar\s?coin\b|\bww(?:3|iii)\b|(?<!trade )(?<!star )(?<!bidding )(?<!price )\bwar\b(?!\s+(?:chest|machine|again))|\bworld\s+peace\b|"
+                    r"\bpeace\s?(?:coin|house|deal|talks|treaty)\b|\bwarfighter|\bmonitoring\s+the\s+situation\b|\biran(?:ian)?s?\b|\btehran\b|\bkhamenei\b|\bceasefire\b)", re.I),
+                 'Coins about war and peace in the news, such as the US and Israeli strikes on Iran (Warcoin, World War 3, Spread World Peace, Peace Coin, '
+                 'Year of the Warfighter, Monitoring the Situation)'),
+                # review 01-02 01:24: coins launched on sir ('SIR | Self-Improving Replicator. Claude agents with their own coin'), which send bits of themselves to
+                # other wallets: since 12-31 06:36 SIR +9,302%, self-replicating faucet +12,455%, margaret +1,667%, Herpes +1,194%, Large Meme +755%, BabySir,
+                # Kilroy was here. 8 of 3,241 missed coins match, all members; 6 of their 16 runs would have had the topic.
+                'Self-replicating agent coins wave': (re.compile(r'\bself[ -]improving\s+replicator|\bself[ -]?replicat|^[^;]*\breplicators?\b', re.I),
+                 'Coins launched by the Self-Improving Replicator (SIR): AI agents with their own coin that spread themselves from wallet to wallet '
+                 '(SIR, self-replicating faucet, margaret, Self-aware Virus, Large Meme, Herpes)')}
 RUNNER_WAVE = dict(min_n=3, hours=24)   # cycle 12-19 03:33: 12 -> 24h. These metas run for days, not hours: the stranger wave had 3 real
 # runners in 13h (DAREKATO 12-18 14:12, Smartest Country 'quiz a random stranger' +678% 01:43, TwoStrangers +901% 02:57) and stayed off, so
 # TwoStrangers itself was logged missed. Members still need the wave's own words (name / site); the linker's wave links so far are 4/4 sound.

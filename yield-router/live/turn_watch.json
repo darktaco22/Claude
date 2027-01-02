@@ -1,93 +1,36 @@
 {
- "t": 1798851577,
+ "t": 1798852481,
  "market": {
-  "BTC": {
-   "px": 46825.0,
-   "prev": 49249.0,
-   "funding": -6.09,
-   "support": 42489.0,
-   "vs_support": 0.102,
-   "next": 42489.0
-  },
-  "ETH": {
-   "px": 1535.0,
-   "prev": 1593.7,
-   "funding": -8.12
-  },
-  "SOL": {
-   "px": 57.505,
-   "prev": 59.89,
-   "funding": -17.97,
-   "support": 52.214,
-   "vs_support": 0.1013,
-   "next": 52.214
-  },
+  "error": "hyperliquid: HTTP Error 429: Too Many Requests",
   "fng": 12,
   "realized": 49264,
-  "realized_date": "2026-12-31",
-  "mvrv": 0.95
+  "realized_date": "2026-12-31"
  },
  "triggers": {
-  "BTC under its realized price (MVRV < 1)": [
-   true,
-   "MVRV 0.950 (BTC $46,825 vs realized $49,264)"
-  ],
-  "BTC funding capitulation (< -5%/yr)": [
-   true,
-   "BTC funding -6.1%/yr"
-  ],
-  "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -18.0%/yr"
-  ],
   "Extreme fear (F&G <= 10)": [
    false,
    "Fear & Greed 12"
-  ],
-  "SOL at or under its near support": [
-   false,
-   "SOL $57.51 vs support $52.21 (+10.1%)"
-  ],
-  "BTC at or under its near support": [
-   false,
-   "BTC $46,825.00 vs support $42,489.00 (+10.2%)"
   ]
  },
  "news": {
   "Fed pivot": [],
   "Inflation cooling": [],
   "Capitulation": [
-   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery",
-   "google news: The Casualties of 2026\u2019s Crypto Winter as Hundreds of Projects Go Dark"
+   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery"
   ],
   "Dip buying": [
    "google news: \u2018I Buy Bitcoin on Every Floor,\u2019 Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin\u2019s Slide Weighed on MSTR",
-   "google news: 'I Buy Bitcoin on Every Floor,' Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin's Slide Weighed on MSTR"
+   "google news: Robert Kiyosaki Told Followers to Buy the Dip\u2014Then Dumped All His Crypto in 2026"
   ],
   "Short squeeze / relief": [
    "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
    "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?",
-   "google news: Bitcoin recovery hinges on Fed and realized-price",
-   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery"
+   "google news: US-Israel Strikes on Iran Wipe Out Bitcoin\u2019s New Year Recovery",
+   "google news: Bitcoin recovery hinges on Fed and realized-price"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798519412,
-   "mvrv": 0.997,
-   "btc": 49200.8,
-   "sol": 60.193,
-   "fund_btc": 10.95,
-   "fund_sol": 7.87,
-   "fng": 12,
-   "on": [
-    "BTC under its realized price (MVRV < 1)"
-   ],
-   "news": {
-    "Capitulation": 1
-   }
-  },
   {
    "t": 1798520351,
    "mvrv": 0.997,
@@ -4804,6 +4747,21 @@
    ],
    "news": {
     "Capitulation": 2,
+    "Dip buying": 2,
+    "Short squeeze / relief": 4
+   }
+  },
+  {
+   "t": 1798852481,
+   "mvrv": null,
+   "btc": null,
+   "sol": null,
+   "fund_btc": null,
+   "fund_sol": null,
+   "fng": 12,
+   "on": [],
+   "news": {
+    "Capitulation": 1,
     "Dip buying": 2,
     "Short squeeze / relief": 4
    }

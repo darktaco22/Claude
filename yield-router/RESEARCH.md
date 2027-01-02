@@ -8572,3 +8572,12 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Plan before loading (research/deadline/PLAN2.txt): only the best cell of question 127 (Yes at 5 to 20 cents, 30 days before the deadline in the question), on 1,883 other questions from 1,543 other events, deadlines 2025-01 to 2026-04.
 - 494 trades in 462 events: Yes cost 10.6% and came 7.7%; No earned +2.0% a trade at one cent over the price (t 1.4; grouped by month 2.1, 11 of 16 months up), +0.9% at two cents (t 0.6), -0.2% at three. Marks were +2.5%, t 2.5. The +5.3% of the first 61 events was mostly luck.
 - Long shots are a little too dear 30 days out (about 3 points), but the offer takes it, as 7 days and 1 day before the end (12-29). The newer period stays unread. Only waiting bids could earn it: that is what question 118 measures.
+
+## 01-02 daily review 01:24 (01:28 written): strikes on Iran; two new coin groups
+- News: new US and Israeli strikes on Iran from about 22:00 UTC on 01-01. SOL and BTC fell, NIO rose 28% in 100 minutes. The BTC hold book lost $61, SOL hold $45, the trend books gained.
+- Trend finder since 21:30: 29 distinct runners missed, none with a topic. Seven of today's were war or peace coins ('iran' was a topic since 14:39 on 01-01, but 'Warcoin' or 'Peace Coin' does not say Iran) and seven came from the SIR launch site. Both are groups now (CHANGELOG 01:28); tried on a copy of the state, lookalikes ('Trade War', 'Star Wars', 'Peace and Quiet') stay out.
+- Automatic word rule on 964 runners: 37 words a day, nearly all junk. Closed; the word list stays a hint for people.
+- Short-term: two NIO trades, +$24.61; account $979.59 (+$26 since 22:00 on 12-31). Test account $1,083.76 (+$36.32 and +$3.10 on NIO). NIO since the start: 37 trades, 22 won, +$100.
+- Long-term coin books $979.30 (-$3.17): NEET, USELESS and STONK hold their first stage, no new buys. Bad-news shorts +$6.36 (three left to run out), pump shorts -$9.01.
+- Lab, 12-31 22:00 to 01-02 00:00: trend double size +$22.89, impatient buyers +$9.54, five parts +$9.20, against the crowd +$7.04, slow trend whole markets +$6.84; cloud pairs -$5.04, auto pairs -$6.29, funding income -$7.63. Temperature all prices $1,069.83.
+- Bugs: none new. 14 of 14 tracker runs on 01-01 succeeded. Outage 12-31 21:52 to 01-01 11:04 was the usage limit.
