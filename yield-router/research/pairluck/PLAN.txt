@@ -1,0 +1,7 @@
+QUESTION 139 (written 2027-01-02 09:04 UTC; seen before: today's values of the live pair books; not seen: any replay with data after 12-30): the stock-pair books are all under $1,000 after five days. Bad luck or no edge?
+Method: the live code itself (chip_pairs.run) replayed hour by hour on all hourly Hyperliquid candles there are (about 200 days), with each live book's own cost per $ traded, no funding (the live funding is taken out of the live result too). Books: chip pairs, cloud pairs (hourly instead of 15-minute), Asia pairs.
+1. Does the live result match the rule on the same hours (within $5)? If not, the fault is in running it.
+2. Every stretch as long as the live one in the replay before 12-28: share of stretches as bad as the live result or worse, as tested, and if the same returns had an average of zero.
+3. The same for the three books together, one third each.
+Reading, for the three together: under 2% as bad if the edge were real: the books are cut to half size at once. 2 to 10%: watched, decided on the review day. Over 10%: normal bad luck, nothing changes.
+Known weakness: the test period is the one the rules were found on, so the 'as tested' share is too kind to the rule.

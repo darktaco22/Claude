@@ -8645,3 +8645,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Coins without a hedge: +$0.74 (PUMP +$2.84, NEET +$2.39, ZEC +$1.89, USELESS -$4.40).
 - Hedged parts: -$8.14, of which $10 are ten resets at $1 each (PUMP 4, closed on 12-28; ZEC 5; SOL 1). Price, funding and staking together +$2. ZEC pays $0.50 a day for a short of about $17: left as it is, the owner keeps the ZEC and SOL books unchanged; reported to them.
 - A 10% fall of SOL costs the account about 2.9% (10 days, link 0.75). Lending alone would have made +$1.1.
+
+## 01-02 are the stock-pair books unlucky or without an edge? 09:12 (09:12 written; question 139, by me): watched, no change yet
+- Plan first (research/pairluck): the live code replayed on all hourly Hyperliquid candles since 06-08 with each book's own live cost, no funding; live results without funding.
+- The books run as the rule says: chip pairs live -$8.79, rule on the same hours -$5.86; cloud -$10.93 / -$9.20 (live checks every 15 minutes, the replay hourly); Asia -$7.28 / -$7.44.
+- In the replay before 12-28 (the time the rules were found on, so too kind): chip +$4.12 a day, cloud +$1.67, Asia +$2.21. Stretches as long as the live one that were as bad: 12.5%, 17.1%, 11.2%; the three together 6.4% (first half of the replay 2.1%, second half 10.6%). If the same swings had no edge at all: 22.3%.
+- By the plan (2 to 10%): watched, decided on the review day (01-11). The five days fit 'no edge' about three times better than 'edge as tested', but both are possible.
