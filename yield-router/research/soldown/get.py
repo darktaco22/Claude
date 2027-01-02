@@ -3,13 +3,16 @@ import json, os, subprocess, sys, time
 W = sys.argv[1].rstrip('/') + '/'; t0 = time.time(); last = {}; GT = 'https://api.geckoterminal.com/api/v2/networks/solana/'; A, Z = 1795305600, 1798848000       # 2026-11-22, 2027-01-02
 NIO = '7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump'
 def get(u, gap):
-    for k in range(5):
+    for k in range(60):
+        stop()
         h = u.split('/')[2]; time.sleep(max(0, last.get(h, 0) + gap - time.time())); last[h] = time.time(); r = subprocess.run(['curl', '-s', '--compressed', '-m', '40', '-A', 'research-client/1.0', '-w', '\n%{http_code}', u], capture_output=True, text=True).stdout; body, _, code = r.rpartition('\n')
         if code == '200':
             try: return json.loads(body)
             except Exception: pass
         if code == '404': return None
-        print('  retry', code, u[:110], flush=True); time.sleep(20 * (k + 1))
+        if k % 10 == 0: print('  refused', code, u[:110], flush=True)
+        time.sleep(35)                                                          # the address is shared: wait calmly, never more than one request at a time
+    raise SystemExit('no answer after 60 tries: nothing saved for this coin')     # a refused request must never count as 'no prices'
 def stop():
     if time.time() - t0 > 6300: print('RELAUNCH'); sys.exit(3)
 if not os.path.exists(W + 'sol.json'):

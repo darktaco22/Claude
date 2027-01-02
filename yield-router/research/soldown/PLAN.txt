@@ -8,3 +8,4 @@ Measure: average a trade minus the average of the same rule at random times of t
 Design: to 2026-12-18. Picked: at least 12 trades, +2% a trade, better than 98% of the random draws. If NIO itself does not stand out, the screen is blind and the test says nothing.
 Kept: 12-19 to 01-01, read once, the picked coins together: +1% a trade, one average per SOL drop, t 1.5, better than random.
 If it passes: measured first as shadow trades beside NIO (rule: meme coins are only bought when linked to a trend; NIO is the owner's own exception).
+Note 00:09 UTC (no price seen): GeckoTerminal refuses most requests at the moment; the loader waits 35 s after each refusal. DefiLlama has no NIO prices. 49 coins have a pool.
