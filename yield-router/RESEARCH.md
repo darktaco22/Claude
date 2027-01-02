@@ -8638,3 +8638,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Trend signals: -$18.3 against the plain wallet in 24 days, t -1.9, fees $51.0 against $19.7. Switched off. Instead 'wallet_weekly' (new shares every 7th day) runs from today; tried on a copy of the state over 20 made-up days.
 - Both wallets went wholly into lending today: none of our pool books has earned over the last 7 days.
 - SOL allocator: one change in 33 days (a third into SOL on 12-06), +$3.8 from it, 5th best of 33 possible days. Too little to judge.
+
+## 01-02 which parts of the long-term account earn and which cost? 08:04 (08:04 written; question 138, by me): the old farm and the hedge fees cost, the trend rule earns
+- Plan first (research/ltparts). All 190 hourly states in git from 12-23 01:00 to 01-02 06:00, split into coins, hedged parts and cash reserve; the parts add up to the change of the total (-$17.21) within $0.52.
+- Cash reserve in the unhedged farm until 12-28: -$17.63 (way out included). In the trend rule at 1.5x since: +$7.30 in five days; the unhedged farm lost another 4.6% in that time, about $32 on the same money. Input for the review of 01-03.
+- Coins without a hedge: +$0.74 (PUMP +$2.84, NEET +$2.39, ZEC +$1.89, USELESS -$4.40).
+- Hedged parts: -$8.14, of which $10 are ten resets at $1 each (PUMP 4, closed on 12-28; ZEC 5; SOL 1). Price, funding and staking together +$2. ZEC pays $0.50 a day for a short of about $17: left as it is, the owner keeps the ZEC and SOL books unchanged; reported to them.
+- A 10% fall of SOL costs the account about 2.9% (10 days, link 0.75). Lending alone would have made +$1.1.

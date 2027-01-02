@@ -1,0 +1,4 @@
+QUESTION 138 (written 2027-01-02 08:04 UTC; seen before: the total (-$19.6 since 12-23) and today's value of each coin book): which parts of the long-term account earned and which cost since the reset to $1,000 on 12-23?
+Source: every hourly state of the tracker in git. Three parts per coin book: coins held without a hedge, the hedged part (coin plus short), the cash reserve (farm until 12-28, trend rule since). Flows between parts taken out; the three must add up to the change of the total within $1.
+Also: how much of the account falls when Bitcoin or SOL fall 10%, from the daily changes, and what the same $1,000 in lending would have made.
+This is a description of ten days, not a proof: no rule changes from it alone. It feeds the review of 01-03 (reserve: 1.5x trend against the unhedged farm).
