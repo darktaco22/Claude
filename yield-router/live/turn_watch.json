@@ -1,25 +1,25 @@
 {
- "t": 1798891462,
+ "t": 1798892402,
  "market": {
   "BTC": {
-   "px": 47117.9,
-   "prev": 49443.0,
-   "funding": 1.13,
+   "px": 47139.0,
+   "prev": 49392.0,
+   "funding": 2.91,
    "support": 42489.0,
-   "vs_support": 0.1089,
+   "vs_support": 0.1094,
    "next": 42489.0
   },
   "ETH": {
-   "px": 1530.9,
-   "prev": 1613.3,
-   "funding": -8.46
+   "px": 1532.5,
+   "prev": 1613.6,
+   "funding": -8.03
   },
   "SOL": {
-   "px": 57.5626,
-   "prev": 60.667,
-   "funding": -7.62,
+   "px": 57.654,
+   "prev": 60.717,
+   "funding": -4.22,
    "support": 52.214,
-   "vs_support": 0.1024,
+   "vs_support": 0.1042,
    "next": 52.214
   },
   "fng": 12,
@@ -30,15 +30,15 @@
  "triggers": {
   "BTC under its realized price (MVRV < 1)": [
    true,
-   "MVRV 0.957 (BTC $47,118 vs realized $49,248)"
+   "MVRV 0.957 (BTC $47,139 vs realized $49,248)"
   ],
   "BTC funding capitulation (< -5%/yr)": [
    false,
-   "BTC funding +1.1%/yr"
+   "BTC funding +2.9%/yr"
   ],
   "SOL funding capitulation (< -5%/yr)": [
-   true,
-   "SOL funding -7.6%/yr"
+   false,
+   "SOL funding -4.2%/yr"
   ],
   "Extreme fear (F&G <= 10)": [
    false,
@@ -46,11 +46,11 @@
   ],
   "SOL at or under its near support": [
    false,
-   "SOL $57.56 vs support $52.21 (+10.2%)"
+   "SOL $57.65 vs support $52.21 (+10.4%)"
   ],
   "BTC at or under its near support": [
    false,
-   "BTC $47,117.90 vs support $42,489.00 (+10.9%)"
+   "BTC $47,139.00 vs support $42,489.00 (+10.9%)"
   ]
  },
  "news": {
@@ -60,26 +60,12 @@
   "Dip buying": [],
   "Short squeeze / relief": [
    "google news: When Will Bitcoin Recover? Two Reports Point to the Same Month",
+   "google news: Negative Funding Increases the Likelihood of a Bitcoin Short Squeeze",
    "google news: Has Ethereum Historically Outperformed Bitcoin When Recoveries Begin?"
   ],
   "Bottom talk": []
  },
  "history": [
-  {
-   "t": 1798559100,
-   "mvrv": null,
-   "btc": null,
-   "sol": null,
-   "fund_btc": null,
-   "fund_sol": null,
-   "fng": 12,
-   "on": [],
-   "news": {
-    "Capitulation": 1,
-    "Dip buying": 2,
-    "Short squeeze / relief": 4
-   }
-  },
   {
    "t": 1798560028,
    "mvrv": 0.978,
@@ -4849,6 +4835,21 @@
    ],
    "news": {
     "Short squeeze / relief": 2
+   }
+  },
+  {
+   "t": 1798892402,
+   "mvrv": 0.957,
+   "btc": 47139.0,
+   "sol": 57.654,
+   "fund_btc": 2.91,
+   "fund_sol": -4.22,
+   "fng": 12,
+   "on": [
+    "BTC under its realized price (MVRV < 1)"
+   ],
+   "news": {
+    "Short squeeze / relief": 3
    }
   }
  ]

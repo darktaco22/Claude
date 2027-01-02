@@ -443,3 +443,4 @@
 {"book": "auto pairs", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
 {"book": "auto pairs, no loners", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
 {"book": "auto pairs, calm bigger", "pair": "META/INTC", "side": -1, "opened": 1798738200, "hours": 42.5, "bp": -157.2}
+{"book": "auto pairs, random twin", "pair": "DRAM/CRCL", "side": -1, "opened": 1798839000, "hours": 14.75, "bp": -15.8}
