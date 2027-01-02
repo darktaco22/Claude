@@ -5,7 +5,7 @@
 - 3:15 (4637 frames + fade), every shot on the motion layer, all clips on the disk (/root/gp/clips, 51 entries of cut.py complete). Sent copy: `CRF=23 bash final.sh OUT` (about 290 MB; the default CRF 18 makes 683 MB).
 - Checked: no missing, black or frozen picture (only the fade at the end), no silent hole, -12.3 LUFS, peak -2.3 dBFS, a picture of every second looked at. Fixed last: the closing title was cut off at the top while it popped in (home.py y 136, size 100).
 - To change a shot: edit, `prev.sh`, delete /root/gp/done/SHOT (or patch.py), `bash film.sh OUT`. If home/room/dive change, delete that clip and its folder first.
-- Next: the user's notes on the whole film.
+- SENT to the user 2027-01-02 about 12:00 UTC; the sent file is kept at /root/gp/Into_Imagine_full.mp4. Next: the user's notes on it.
 
 ## STATE 2027-01-01, late
 - Fight review of the longer sam5: 0 issues, 3 passes. All game clips viewed at larger size.
