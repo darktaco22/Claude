@@ -1,0 +1,7 @@
+QUESTION 134 (written 2027-01-02 05:03 UTC, after the design years of question 133, before any result of this one; 2024-26 unread)
+Question 133's best version (buy a perp 0.3% or more under its own normal gap to spot, out when the gap is closed or after 24 hours) missed 'every full year up' by $10 in 2022; LUNA's collapse cost $108.
+Change, one reason: a coin in free fall trades under its spot price because it is dying, not because somebody was forced to sell for an hour. So no entry while the coin's close is far under its highest close of the last 7 days.
+Two versions: free fall = 50% or more under that high, or 30% or more. Everything else as in PLAN.txt, real funding. With the eight of question 133: ten tries in all, no more.
+Design 2020-10 to 2023-12 picks the better one per risk, if: t 3 by day, every full year up, at least $0.20 a day per $1,000, worst drop under 20%. Else closed for good.
+Kept 2024-01 to 2026-11, read once, marks raised because of the ten tries: above 1.2 per risk, t 2.5 by day, at least $0.25 a day, 2024 and 2025 both up, still up without the best day and without the best month, above 0.8 per risk entered one hour later, worst drop under 15%, and after taking off Bitcoin's move in the same hours still above zero with t 1.5.
+Passes: a $1,000 paper book, with entries on Hyperliquid's own gap. Misses: closed, no third round.

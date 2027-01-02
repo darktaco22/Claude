@@ -8617,3 +8617,9 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 01-02 audit 04:49 (04:49 written): clean
 - audit.py: no issues. Last 300 events: no errors. Code changed since yesterday (coin feed grace time, two coin groups, news shorts off, one-day payback) read: no fault; two open bad-news shorts (SPCX, COIN) run out as planned. All running books were marked at 04:00.
 - Ahead of time: live/shadow_results.jsonl is 19.5 MB and grows about 6 MB a week; over 100 MB GitHub refuses every push (about April). audit.py now warns from 80 MB (tried with a low limit: it flags the file).
+
+## 01-02 perps under their spot price, without coins in free fall 05:04 (05:04 written; question 134, by me): no, closed for good
+- Plan first (research/perpgap/PLAN2.txt): question 133's pick, but no entry while the coin is 50% (or 30%) under its highest close of 7 days; design years only, ten tries in all, marks raised.
+- 50%: 1,167 trades, +0.95% a trade, t 3.2, 1.73 per risk, +$0.47 a day, worst drop 6%; by year $26, $336, -$28, $220: 2022 down, missed. 30%: +0.66%, t 2.8 (3 needed), 1.40 per risk, +$0.27 a day; every year up: missed.
+- The filter did take LUNA out, but also the best rebounds of 2021 and 2022: coins in free fall were a good part of the profit, not only of the loss. After taking off Bitcoin's move +0.8 to +0.9% a trade remains in every version.
+- 2024 to 2026-11 was never read for this idea, and no third round follows.
