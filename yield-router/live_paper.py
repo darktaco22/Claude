@@ -1471,7 +1471,7 @@ def launch_watch(S):
         import pump_stream; pump_stream.start(); snap = pump_stream.snapshot()
     except Exception: return
     _guard_tick()
-    S['pump_stream'] = dict(connected=snap['connected'], msgs=snap['msgs'], new=len(snap['new']), graduated=len(snap['graduated']), t=t0)
+    S['pump_stream'] = dict(connected=snap['connected'], msgs=snap['msgs'], new=len(snap['new']), graduated=len(snap['graduated']), t=t0, since=snap.get('since', 0))
     try: AL = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'live', 'topic_aliases.json')))
     except Exception: AL = {}
     words = lambda x: re.findall(r'[a-z0-9]+', (x or '').lower())

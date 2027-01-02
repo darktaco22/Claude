@@ -58,12 +58,12 @@ def _flush():
 
 def start():
     if STATE.get('started'): return
-    STATE['started'] = True
+    STATE['started'] = True; STATE['since'] = time.time()
     threading.Thread(target=_run, daemon=True).start(); threading.Thread(target=_flush, daemon=True).start()
 
 
 def snapshot():
-    with _lock: return dict(new=dict(STATE['new']), graduated=dict(STATE['graduated']), connected=STATE['connected'], msgs=STATE['msgs'])
+    with _lock: return dict(new=dict(STATE['new']), graduated=dict(STATE['graduated']), connected=STATE['connected'], msgs=STATE['msgs'], since=STATE.get('since', 0))
 
 
 if __name__ == '__main__':
