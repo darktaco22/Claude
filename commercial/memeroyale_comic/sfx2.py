@@ -384,9 +384,8 @@ crowdroar(2.0, .13, A_('relay', 70))
 for i in range(14):
     put(thud(.16, 120, .8, .8), A_('relay', 76 + 2.0 * i), .05 + .03 * rng.random(), rng.uniform(-.7, .7))
 soles('thanks', .09, .09)
-for i in range(5):                                                 # the handshake: he leaves the floor with every shake
-    f = A_('thanks', 32 + 8.6 * i)
-    put(thud(.16, 140, .9, .9), f + 5, .15), put(filt(noise(.2), 400, 2000) * np.hanning(int(.2 * SR)), f, .10), put(sweep(.14, 300, 460) * np.hanning(int(.14 * SR)), f, .05)
+for i in range(4):                                                 # the handshake: cloth, no jumping (the user's note)
+    put(filt(noise(.18), 500, 2200) * np.hanning(int(.18 * SR)), A_('thanks', 35 + 8.6 * i), .06)
 put(filt(noise(.09), 500, 2600) * shape(.09, .002, .02), A_('thanks', 29), .20)
 for f in (16, 52, 76, 90):                                         # the peace signs
     put(verb(ping(1568, .3, 2.0, .7), 1.0, .4), A_('thanks', f + 6), .05, rng.uniform(-.5, .5))

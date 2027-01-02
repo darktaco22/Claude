@@ -378,7 +378,7 @@ def relay():
 
 @shot(133, 'mall')
 def thanks():
-    """Thank you, everybody. The boss marches up and shakes his hand, far too hard: he comes off the floor with every shake. Then the girl gives him a peace sign and he gives one back. Behind them
+    """Thank you, everybody. The boss walks up and shakes his hand, warmly, both with their feet on the floor (the user: "No jumping on the handshake"). Then the girl gives him a peace sign and he gives one back. Behind them
     nobody keeps still: they jump, wave, salute, bow; the cat trots through, and the giant, its fork standing beside it, nods."""
     O = hall()
     P, Ba, C = Pepe('smile_o', grip=True), Baton(), Chick(.30)
@@ -392,21 +392,17 @@ def thanks():
     PER = 8.6
     am = lambda f: up_(f, S0 + 5, S1 - 3, 3, 4)
     pump = lambda f: math.sin((f - S0 - 5) / PER * 2 * math.pi) * am(f)
-    hd = lambda f: Vector((.085, YD - 2.52, .70 + .15 * pump(f)))
+    hd = lambda f: Vector((.085, YD - 2.52, .72 + .075 * pump(f)))
     # him
     a.path = lambda f: (PX.x, PX.y)
     a.to = Mo.keys((0, 128), (16, 104), (S0, 76), (S1 + 6, 76), (S1 + 18, -62), (106, -58), (116, 8), (132, 8))
     a.play(-14, Mo.clip('Idle_Loop', 1, loop=True))
-    lift = lambda f: .17 * max(0, pump(f)) * (f > S0 + 10)
-    a.air = lambda f: lift(f) + Mo.arc(112, 122, .16)(f) + Mo.arc(122, 132, .16)(f)
-    a.feet = lambda f: 0.0 if lift(f) > .012 or 112 < f < 132 else 1.0
-    a.lock = lambda f: 1.0 if f < S0 + 9 else 0.0
+    a.lock = lambda f: 1.0 if f < S1 + 4 else 0.0
     a.solid = True
-    a.dip = lambda f: .12 * max(0, -pump(f)) + .10 * up_(f, 106, 111, 5, 2)
-    a.sq = lambda f: 1 + .07 * max(0, pump(f)) - .05 * max(0, -pump(f))
+    a.dip = lambda f: .02 * max(0, -pump(f)) + .035 * max(0, math.sin((f - 110) / 11 * 2 * math.pi)) * (f > 110)      # he stays on the floor, happy in the knees
+    a.sq = lambda f: 1 + .008 * pump(f)
     alive(a, 0, S1 + 10, 108)
-    a.reach += [dict(side='Right', at=lambda f: hd(f) + Vector((.055, 0, 0)), w=lambda f: up_(f, S0 - 7, S1, 8, 5)),      # his hand is short and sits close to the wrist: 5 cm further, or they shake air
-                dict(side='Right', at=local(a, lambda f: -.36 + .07 * math.sin(f * 2.3), -.34, lambda f: .80 + .04 * math.sin(f * 2.3 + 1)), w=lambda f: up_(f, S1 + 1, S1 + 13, 4, 5))]      # ow: shaking it out
+    a.reach += [dict(side='Right', at=lambda f: hd(f) + Vector((.055, 0, 0)), w=lambda f: up_(f, S0 - 7, S1, 8, 5))]      # his hand is short and sits close to the wrist: 5 cm further, or they shake air
     pv = peace(a, 'Left', 88, 999, .62, None, .40)
     a.reach.append(dict(side='Right', at=local(a, -.52, -.12, 1.25), w=lambda f: Mo.ease((f - 110) / 6)))
     a.look = dict(at=lambda f: b.joint('Head', f).lerp(Ac['girl'][1].joint('Head', f), Mo.ease((f - S1 - 5) / 10)).lerp(Vector((.2, YD + 2, 1.5)), Mo.ease((f - 108) / 8)), w=lambda f: .9)
@@ -416,8 +412,8 @@ def thanks():
     b.seq = []
     b.play(-14, b.gait('Walk_Loop')), b.play(25, Mo.clip('Idle_Loop', 1.1, loop=True), 7)
     b.lock = lambda f: 1.0 if f < S1 + 6 or f > S1 + 24 else 0.0
-    b.dip = lambda f: .05 * max(0, -pump(f)) + .03 * up_(f, S0 + 4, S1, 4, 6)
-    b.mods.append(('Spine', lambda f: (9 * up_(f, S0 - 8, S1, 8, 7) - 7 * pump(f), 0, 0)))
+    b.dip = lambda f: .02 * max(0, -pump(f)) + .03 * up_(f, S0 + 4, S1, 4, 6)
+    b.mods.append(('Spine', lambda f: (9 * up_(f, S0 - 8, S1, 8, 7) - 3 * pump(f), 0, 0)))
     b.reach.append(dict(side='Right', at=lambda f: hd(f) + Vector((-.03, 0, .01)), w=lambda f: up_(f, S0 - 12, S1, 11, 6)))
     b.look = dict(at=lambda f: a.world(f) @ Vector((0, 0, 1.0)), w=lambda f: .9 * (1 - Mo.ease((f - S1 - 8) / 10)))
     wave(b, 'Right', S1 + 24, 999, 2, .9), alive(b, 2, S1 + 24, k=.08)
@@ -472,7 +468,7 @@ def thanks():
     E1 = Mo.keys((0, 0), (24, 0), (66, .12), (100, 1), (133, 1.08))
 
     def draw(f):
-        a.show(f, 'smile_o' if f < S0 + 2 else 'shock' if f < S1 + 3 else 'side' if f < S1 + 13 else 'smile' if f < 92 else 'happy')
+        a.show(f, 'smile_o' if f < S1 + 9 else 'smile' if f < 92 else 'happy')
         Mo.grip(P, 'Right', .7 * up_(f, S0 - 3, S1, 4, 4) + .1), Mo.grip(P, 'Left', .15 * (1 - pv(f)))
         Vp.show(f, pv(f), .06 * math.sin(f * .5))
         for nm, g, c in L:
@@ -481,11 +477,11 @@ def thanks():
             v_.show(f, k_(f), .05 * math.sin(f * .45 + 1))
         J.show(f), K_.show(f)
         sling(Ba, P)
-        perch(C, a, f, 0, .30 * max(0, pump(f)) + .22 * abs(math.sin(f * .28)) * (f > 108))
+        perch(C, a, f, 0, .22 * abs(math.sin(f * .28)) * (f > 108))
         Cu.go((0, YD - 5, 5.2), (f + 10) % 70, v=6, drag=1.2, life=64)
         St.go(hd(f), f - S0 - 2, v=1.6, drag=2, life=20)
         e = E1(f)
-        cam = Vector((.16 - .28 * e, YD - .62 + .34 * e, 1.06 + .54 * e)) + shake(f, .010 * abs(pump(f)))
+        cam = Vector((.16 - .28 * e, YD - .62 + .34 * e, 1.06 + .54 * e)) + shake(f, .002)
         return dict(cam=(cam, (.02 - .12 * e, YD - 2.7 - 1.6 * e, .93 + .51 * e), 19.5 - 1.5 * e, 3 * math.sin(f / 133 * math.pi) - 2), look={}, focus=2.2)
     return draw, O
 
