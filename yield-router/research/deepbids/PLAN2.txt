@@ -1,0 +1,5 @@
+QUESTION 131 (written 2027-01-02 02:07 UTC, before these years were read for this idea)
+Question 130: design passed (bid 10 swings under, sold after 3 hours: +3.73% a trade, t 6.4, +$1.12 a day). Kept 2024-26: +$0.62 a day, 1.62 per risk, worst drop 8%, +$0.51 without its best month, +$0.49 with 1% of trade-through, BUT one value a day only t 0.8 (mark 2): missed. 2024 +$554, 2025 +$5, 2026 +$102.
+Tie-break on years never used for it: Binance spot, hourly, 2017-08 to 2020-08 (folder 'old'), the same rule without any change (10 swings, 3 hours, 30 largest coins, same costs).
+Yes: average trade above zero with t 2 (one value a day), at least +$0.30 a day per $1,000, above zero without its best month and with 1% of trade-through, worst drop under 15%. Then a $1,000 paper book starts, with fills only from real trades, and is judged on its own after 30 fills or on 2027-03-31.
+No: closed, no more variants.

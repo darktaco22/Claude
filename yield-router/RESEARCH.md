@@ -8581,3 +8581,16 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 - Long-term coin books $979.30 (-$3.17): NEET, USELESS and STONK hold their first stage, no new buys. Bad-news shorts +$6.36 (three left to run out), pump shorts -$9.01.
 - Lab, 12-31 22:00 to 01-02 00:00: trend double size +$22.89, impatient buyers +$9.54, five parts +$9.20, against the crowd +$7.04, slow trend whole markets +$6.84; cloud pairs -$5.04, auto pairs -$6.29, funding income -$7.63. Temperature all prices $1,069.83.
 - Bugs: none new. 14 of 14 tracker runs on 01-01 succeeded. Outage 12-31 21:52 to 01-01 11:04 was the usage limit.
+
+## 01-02 do other Solana coins rise when SOL falls, as NIO does? 02:06 (02:06 written; question 129, by me): none found, and the test was too coarse to be sure
+- Plan first (research/soldown): 49 busy coins older than 60 days, 15-minute pool prices, bought at the close of a 15-minute bar in which SOL fell 1% or more, NIO's own exits, 1% costs a side, against 1,000 draws of random entry times of the same coin. Design 11-22 to 12-18: 44 falls, 23 trades a coin.
+- No coin reached the mark (+2% a trade, better than 98% of the draws). Best: STRK +1.2% (92%), FRONTIER +1.0% (81%); 42 coins had enough trades, all others lost after costs. ZEC held up best against its own random times (99%) but still lost 0.4%.
+- NIO, the control: +2.2% a trade, random +0.4%, better than only 75%. The plan says the screen is blind then: NIO's gain comes in the first minutes (12-28: +6.1% one minute after the trigger, +1.3% after 30), which 15-minute bars miss. The kept weeks were not read (only 8 falls).
+- Not followed up with one-minute prices: about 25 minutes of loading a coin, and no coin gives a reason to start with it.
+
+## 01-02 standing buy orders far under the market 02:08 (02:08 written; questions 130 and 131, by me): strong to 2024, not dependable, closed
+- Plan first (research/deepbids): every hour a bid on the 30 busiest Binance perps, 6 or 10 usual hourly swings (at least 3%) under the last close, sold at the close of the same hour, 3 or 24 hours later; 5% of the account a coin; the low must go 0.2% through the bid; costs 0.015% in, 0.25% out. Six variants.
+- Design 2020-10 to 2023-12: all six made money; best per risk '10 swings, 3 hours': 704 trades, +3.73% a trade, t 6.4, +$1.12 a day per $1,000, worst drop 7%, every year up (but $779 of it in 2021).
+- Kept 2024-01 to 2026-11, read once: +$0.62 a day, 1.62 per risk, worst drop 8%, +$0.51 without the best month, +$0.49 if the price must go 1% through. Missed one mark: averaged by day +1.05%, t 0.8 (2 was needed). By year $554, $5, $102.
+- Tie-break with its own rule written first (PLAN2): Binance spot 2017-10 to 2020-08: +$0.05 a day, worst drop 16%, -$0.04 without the best month, -$0.03 at 1% through; by day +3.15%, t 6.3. The dollars miss by far: closed.
+- What it says: when one coin crashes alone the bid is paid nearly every time; when the whole market falls many bids fill at once and the result is a coin flip with most of the money on it. 2021 and 2024 were good flips. Splitting the two after seeing this would be a new idea fitted to seen data; only live fills could judge it.

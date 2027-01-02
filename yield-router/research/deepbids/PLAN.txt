@@ -1,0 +1,10 @@
+QUESTION 130 (written 2027-01-02 02:07 UTC, before any result): do standing buy orders far under the market earn money from forced sales?
+Reason: in a crash, positions are sold by force at any price; prices overshoot for minutes. Whoever has a bid waiting there is paid for it. Never tested here (only buying one hour AFTER a crash).
+Data: hourly Binance perps 2020-09 to 2026-11, dead ones in (folder 'hourly'). Each day the 30 coins with the largest dollar volume of the 30 days before, listed 30 days or more.
+Order: at the start of every hour a bid at the last close times (1 - k x the coin's usual hourly swing of the last 7 days), at least 3% under it. Filled only if the hour's low is another 0.2% under the bid. One position per coin.
+Size: 5% of the account per coin, at most 150% in all. Costs 0.015% for the waiting order, 0.25% for the sale.
+Variants (6): k = 6 or 10; sold at the close of the same hour, 3 hours later, or 24 hours later.
+Design 2020-10 to 2023-12 picks one: best return per risk with an average trade above zero at t 3 (one value a day), every year up, at least $0.20 a day per $1,000. None: closed.
+Kept 2024-01 to 2026-11, read once: t 2, at least $0.15 a day, still up without its best day and without its best month, worst drop under 15%, and above zero with the bid needing 1% of trade-through.
+If it passes: a paper book on Hyperliquid with fills only from real trades below the bid.
+Known weakness: in the worst minutes an exchange can stall, and stops of others are filled first; an hourly low can be one tiny trade.
