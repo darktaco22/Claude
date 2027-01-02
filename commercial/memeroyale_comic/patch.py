@@ -18,6 +18,6 @@ for p in sorted(glob.glob(f'{T}/????.jpg')):
         n += 1
     else:
         os.replace(p, f'{D}/{f:04d}.jpg')
-m = f'/dev/shm/tmp/qdone_{s}'
+m = f'/root/gp/done/{s}'
 os.path.exists(m) and os.remove(m)
 print(s, 'pictures to redo:', n)
