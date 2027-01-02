@@ -1,0 +1,9 @@
+QUESTION 144 (written 2027-01-02 13:03 UTC; seen: question 143 on 12-01 to 01-02: first lows +2.46% a trade, closes +4.92%; NIO +0.1 to +0.4% in the first five minutes after the first low, +2.5% after ten; NOT seen: any NIO minute before 11-30, any waiting rule): does NIO pay more when SOL's fall is confirmed for some minutes?
+Data: NIO minutes since 10-21 (or as far back as GeckoTerminal has them), SOL-USD minutes (Coinbase). Live exits, 4 hours between purchases, bought one minute after the deciding minute, 2.24% a round trip, as in question 143.
+Rules (three, against the present one = buy at the first close 1% under the highest close of 15 minutes):
+ W3: three minutes later SOL's close is still at or under the trigger price; else no purchase (the fall can trigger again).
+ W5: the same after five minutes.
+ D: a close 1.5% down instead of 1%.
+Pick: on 10-21 to 11-30 only, the rule with the highest SUM of results (the account earns the sum, not the average), if it beats the present rule there. Check once on 12-01 to 01-02.
+Goes live if its sum beats the present rule's in the check by 10% or more; otherwise nothing changes and the idea goes on the "No" list. If the present rule is best in the older weeks, the newer weeks are not read.
+Weakness: about 40 trades in each part, so a near tie says nothing.
