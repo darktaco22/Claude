@@ -1,0 +1,10 @@
+QUESTION 129 (written 2027-01-02 00:04 UTC, before any price was loaded): are there other Solana coins that rise when SOL falls, as NIO does?
+Reason: NIO (bought when SOL drops 1% in 15 minutes) is the only short-term trade that keeps working (37 trades, +$100). Never asked for other coins.
+Coins: today's most traded and best organic-score coins on Jupiter plus coins whose name speaks of falling (bear, crash, short, inverse, dump, down, rekt, red), older than 60 days, pool over $80,000, over $30,000 traded a day, no dollar coins, staked SOL, wrapped coins or stock tokens. At most 50, NIO among them as the control.
+  Known weakness: today's list holds only coins that are still alive and busy.
+Prices: GeckoTerminal, largest pool, 15-minute bars, price in the pool's own second coin (stands still without trades, as a pool does) times SOL in dollars (Coinbase), 2026-11-22 to 2027-01-01.
+Trade: SOL closes a 15-minute bar at least 1% under the close before; buy the coin at the close of that bar; sell when SOL is back at its 4-hour high, at -20%, or after 12 hours; one trade at a time per coin; 1% costs a side. Second look only: bought one bar later.
+Measure: average a trade minus the average of the same rule at random times of the same coin (1,000 draws), so that a coin that simply rose does not count.
+Design: to 2026-12-18. Picked: at least 12 trades, +2% a trade, better than 98% of the random draws. If NIO itself does not stand out, the screen is blind and the test says nothing.
+Kept: 12-19 to 01-01, read once, the picked coins together: +1% a trade, one average per SOL drop, t 1.5, better than random.
+If it passes: measured first as shadow trades beside NIO (rule: meme coins are only bought when linked to a trend; NIO is the owner's own exception).

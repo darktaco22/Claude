@@ -377,3 +377,6 @@
 {"book": "auto pairs", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}
 {"book": "auto pairs, no loners", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}
 {"book": "auto pairs, calm bigger", "pair": "CRWV/CBRS", "side": 1, "opened": 1798844400, "hours": 0.75, "bp": 47.0}
+{"book": "chip pairs", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
+{"book": "chip pairs, double size", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
+{"book": "chip pairs, calm bigger", "pair": "SMSN/DRAM", "side": -1, "opened": 1798585200, "hours": 73.0, "bp": -89.7}
