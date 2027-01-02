@@ -9,7 +9,7 @@ import book_ledger as BL
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'live', 'lab_scoreboard.md')
 SINCE_FIX = '2026-12-24'
 NOTPOOL = ('SOL allocator', 'playbook', 'trend book', 'bad-news', 'pump shorts', 'runner book', 'short-term trader', 'coin books', 'lab ')
-CLOSED = {'fast farm (research)': 'closed 12-28', 'lab trend, coins + stocks + commodities': 'stopped 12-28', 'lab temperature markets': 'stopped 12-29', 'lab temperature markets, patient': 'stopped 12-29'}
+CLOSED = {'wallet_signals': 'signals off 01-02, all in lending', 'fast farm (research)': 'closed 12-28', 'lab trend, coins + stocks + commodities': 'stopped 12-28', 'lab temperature markets': 'stopped 12-29', 'lab temperature markets, patient': 'stopped 12-29'}
 TESTS = [('Long-term cash: 1.5x trend, a quarter lent', '12-28', 'the unhedged farm', '01-04'),
          ('Test account: a quarter per trade', '12-28', 'half per trade', '01-04'),
          ('Trend book (long and short, legit coins)', '12-23', 'new', '01-20')]

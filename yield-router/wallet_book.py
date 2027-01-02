@@ -38,7 +38,11 @@ ORIG = ['carry book', 'spread3', 'fast_switch', 'unhedged', 'trend_lp', 'SOL all
 # reserves sit) +$29.67, green 5/7; yesterday's best across ALL books -$26.15, 4/7. It is the candidate home for idle money.
 VAULT_AV = ['carry book', 'spread3', 'fast_switch']    # + every attention_lp '<sym> hedged LP' whose pool is deep enough
 MIN_TVL = 100000.0                                      # a hedged pool book qualifies only with >= $100k in its pool (ANT's fell to $25k)
-VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=True),
+# 01-02 (RESEARCH question 137, 25 days): the 7-day record chose better than 99% of random shares (+$63 per $1,000 over equal shares, $17 of fees), but nearly
+# all of it while the pool books were overstated (before 12-23); in the 9 days since, 56%. Unproven, left as it is;
+# the trend signals made it worse (-$18, t -1.9, $51 of fees), so 'wallet_signals' is off: everything in lending, no moves. In its place
+# 'wallet_weekly': the same record, but new shares only every 7th day (every day while it holds nothing), to save moving fees.
+VARIANTS = {'wallet': dict(signals=False), 'wallet_signals': dict(signals=False, off='01-02'), 'wallet_weekly': dict(signals=False, every=7),
             'vault': dict(signals=False, avenues='vault', rule='green2')}
 def avenues_for(cfg, st, V):
     if cfg.get('avenues') != 'vault': return cfg.get('avenues', ORIG)
@@ -213,6 +217,8 @@ def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
     notes = []; Ms = M if cfg['signals'] else None
     hrs = (now - W.get('last_t', now)) / 3600
     W['lend'] *= (1 + lend_apy) ** (hrs / 8760); W['banked'] *= (1 + lend_apy) ** (hrs / 8760); W['last_t'] = now
+    if cfg.get('off') and not W['units']: W['val'] = W['lend'] + W['banked'] + W['cash']; W['day'] = day; return notes      # switched off: interest only
+    if cfg.get('every') and not W['day'] and not W['rets']: W['rets'] = {a: dict(r) for a, r in ((st.get('wallet') or {}).get('rets') or {}).items()}   # starts with the plain wallet's record
     def val():
         return W['lend'] + W['banked'] + W['cash'] + sum(u * V.get(a, W['snap'].get(a, 0)) for a, u in W['units'].items())
     if W.get('day') != day:                                  # once a day: score, bank half the gain, re-split
@@ -224,6 +230,10 @@ def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
         bank = BANK * gain if gain > 0 else 0.0              # keep half of the day's profit, never re-risked
         W['banked'] += bank
         w, _ = (split_green(W['rets'], list(V), keep=[a for a, u in W['units'].items() if u * V.get(a, 0) > 1]) if cfg.get('rule') == 'green2' else split(W['rets'], list(V), Ms))
+        if cfg.get('off'): w = dict(lending=1.0)
+        if cfg.get('every'):                                 # new shares only every 7th day; in between every avenue keeps its units
+            if W['units'] and now - W.get('split_t', 0) < cfg['every'] * 86400 - 7200: w = {a: W['units'].get(a, 0) * V[a] / max(v0 - W['banked'], 1e-9) for a in V}
+            else: W['split_t'] = now
         moved, cost = _resplit(W, V, w, v0 - W['banked'], MIN_MOVE, not W['day'])
         if W['day']: W['days'][W['day']] = round(gain, 2)
         W['snap'] = dict(V); W['day'] = day; W['v_day'] = val(); W['intra'] = 0
@@ -245,7 +255,7 @@ def _run_one(st, key, cfg, V, M, why, now, day, lend_apy):
 def run(st, lend_apy):
     now = time.time(); day = time.strftime('%Y-%m-%d', time.gmtime(now))
     V = values(st)
-    try: M, why = signals(st)
+    try: M, why = signals(st) if any(c['signals'] for c in VARIANTS.values()) else ({}, {})
     except Exception: M, why = {}, {}
     notes = []
     for key, cfg in VARIANTS.items():
@@ -265,6 +275,8 @@ def lines(st):
               f"${W['banked']:.2f}; moving fees so far ${W.get('moved_cost', 0):.2f}. "
               + ("Split = 7-day record x trend signals (pool trading vs 24h pace, story in today's topics)." if VARIANTS[key]['signals']
                  else "Split = 2 hedged avenues, 50% each: one is kept while most of its last 7 days are green and it earns, else the one with the most green days replaces it (12-25)." if VARIANTS[key].get('rule') == 'green2'
+                 else "SWITCHED OFF 01-02: the trend signals made the split worse; all in lending." if VARIANTS[key].get('off')
+                 else "Split = 7-day record, new shares only every 7th day." if VARIANTS[key].get('every')
                  else "Split = 7-day record only (control)."), '',
               '| Avenue | Share | $ in it | Avg day (last 7) | Trend signal |', '|---|---|---|---|---|']
         for a, u in sorted(W['units'].items(), key=lambda kv: -kv[1] * V.get(kv[0], 0)):

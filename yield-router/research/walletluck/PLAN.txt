@@ -1,0 +1,7 @@
+QUESTION 137 (written 2027-01-02 07:04 UTC; seen before: the values of both wallets, their fees and their lists of moves; not seen: any comparison with equal shares or chance): does moving a $1,000 wallet toward 'what worked in the last 7 days' beat standing still?
+Books: 'wallet' (record of the last 7 days, once a day) and 'wallet_signals' (the same plus trend signals, up to three more moves a day), both since 12-08; the SOL allocator since 12-01.
+1. Skill of the daily choice: each day's shares times that day's result of each avenue (book ledger, hourly values of every book), against equal shares in the same avenues and against 20,000 draws in which each day's shares are dealt to the avenues at random. Before moving costs.
+2. Costs: what the moves cost against what the choice added.
+3. Signals: daily difference between the two wallets, t.
+4. SOL allocator: it changed its mix once (12-06). Value if the same change had come on any other day; rank of the real day. One decision proves nothing; shown only.
+What follows: choice better than 95% of the draws AND worth more than its costs: the rule is kept and may be used elsewhere. Worse than half of the draws, or worth less than its costs: the wallet moves at most once a week from now on. Signals below the plain wallet with t under -1.5: signals switched off. In between: no change.

@@ -59,7 +59,7 @@ def book_values(st, opa=None, ff=None, lp=None):
     av = {'carry book': V.get('carry book'), 'spread3': V.get('exp spread3'), 'fast_switch': V.get('exp fast_switch'),
           'unhedged': V.get('exp unhedged'), 'trend_lp': V.get('exp trend_lp'), 'SOL allocator': V.get('SOL allocator'),
           'fast farm': V.get('fast farm (research)'), 'operator 5m': V.get('operator 5-min farm')}
-    for w in ('wallet', 'wallet_signals', 'vault'):
+    for w in ('wallet', 'wallet_signals', 'wallet_weekly', 'vault'):
         W = st.get(w)
         if isinstance(W, dict) and 'units' in W:
             V[w] = W.get('lend', 0) + W.get('banked', 0) + W.get('cash', 0) + sum(

@@ -8631,3 +8631,10 @@ Owner: 'I want us to make the most profit possible, have something that takes pr
 ## 01-02 Polymarket's Bitcoin and Ethereum price questions against Deribit's options 06:05 (06:05 written; question 136, step 0, by me): priced the same, closed
 - Plan first (research/optiongap): all open 'above X on day D' questions ending in 1 to 7 days (64 Bitcoin, 66 Ethereum with both sides offered), order books against the chance implied by Deribit's option prices, read within half a minute. Taker fee 1% x p x (1 - p).
 - Middle of the market minus the option chance: typically 0.7 cents (Bitcoin) and 0.5 cents (Ethereum), on average -0.3 and +0.1. Offers 2 cents or more too cheap after the fee: 0 of 65 usable ones (the mark was 10%). One snapshot on a quiet Saturday morning; no recorder started.
+
+## 01-02 do our wallets choose better than chance? 07:05 (07:05 written; question 137, by me): signals no, plain record unproven
+- Plan first (research/walletluck). The wallets split $1,000 over our pool and SOL books by their last 7 days; each day's shares were compared with equal shares and with 20,000 random deals of the same shares, 12-08 to 01-01 (25 days).
+- Plain wallet: +$83.5 per $1,000 before $16.6 of moving fees, equal shares +$19.9, t 2.3, better than 99% of the deals. But +$58 of the +$63 gained came before 12-19, when the pool books were overstated (fixed 12-23). In the 9 days with right values: -$17.2 against -$19.2, $9.8 of fees, better than 56%. By my rule it is kept; I do not count it as proof and use it nowhere else.
+- Trend signals: -$18.3 against the plain wallet in 24 days, t -1.9, fees $51.0 against $19.7. Switched off. Instead 'wallet_weekly' (new shares every 7th day) runs from today; tried on a copy of the state over 20 made-up days.
+- Both wallets went wholly into lending today: none of our pool books has earned over the last 7 days.
+- SOL allocator: one change in 33 days (a third into SOL on 12-06), +$3.8 from it, 5th best of 33 possible days. Too little to judge.
