@@ -774,3 +774,4 @@ The user rejected a whole finished film for its animation. Every still had been 
 - A foot check does not see a robe or knees under the floor. Short legs: keep extra crouch under 7 cm and look at the last pictures of every landing zoomed in.
 - Loose things flying about: test their path against the line from lens to face as well as against the lens (`battle.rising(face=)`).
 - /dev/shm does not survive a VM restart. Finished shots go to the real disk the moment they are done (lower CRF or delete old rejects to make room), never as links into memory; done marks too. 2027-01-02 cost six hours of rendering.
+- A title that pops in starts bigger than it ends: check its FIRST frame against the picture edge, not only the settled one (Into Imagine's closing title lost its top edge for four frames).

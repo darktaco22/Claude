@@ -59,6 +59,6 @@ for f in (ONLY or range(N))[PART::PARTS]:
         a = f - 84
         k = 1 - .30 * ss(a / 12)
         im = im * k
-        im = hud.draw(im.astype(np.float32), [dict(kind='title', t='INTO IMAGINE', age=a, y=128, size=118, col='ffffff', shade='7a3cff'),
-                                              dict(kind='title', t='MEME ROYALE  x  IMAGINE', age=a - 14, y=196, size=42, col='ffe27a', shade='ff2f6e')], f)
+        im = hud.draw(im.astype(np.float32), [dict(kind='title', t='INTO IMAGINE', age=a, y=136, size=100, col='ffffff', shade='7a3cff'),
+                                              dict(kind='title', t='MEME ROYALE  x  IMAGINE', age=a - 14, y=199, size=40, col='ffe27a', shade='ff2f6e')], f)
     cv2.imwrite(p, (np.clip(im, 0, 1)[:, :, ::-1] * 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96])
